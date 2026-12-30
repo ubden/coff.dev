@@ -1,0 +1,21 @@
+name: Something is wrong / Bir şey yanlış
+description: A crash, a wrong result, a drawing or a value that does not match the real product.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / Ne oldu, ne bekliyordun?
+      description: English or Turkish. A screenshot helps. / Türkçe ya da İngilizce. Ekran görüntüsü işe yarar.
+    validations:
+      required: true
+  - type: textarea
+    id: circuit
+    attributes:
+      label: Your circuit / Devren
+      description: Save it to a file and drop the file here. Take passwords out of the program first. / Dosyaya kaydedip buraya bırak. Önce programdaki parolaları sil.
+  - type: input
+    id: version
+    attributes:
+      label: Version and system / Sürüm ve sistem
+      placeholder: "0.1.0, Windows 11"

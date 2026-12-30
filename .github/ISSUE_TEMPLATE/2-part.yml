@@ -1,0 +1,19 @@
+name: A board or part is missing / Eksik kart ya da parça
+description: Tell us which one you would like to use.
+labels: [catalogue]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Maker and model / Marka ve model
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Page or datasheet of the maker / Üreticinin sayfası ya da veri sayfası
+      placeholder: https://
+  - type: textarea
+    id: why
+    attributes:
+      label: What would you build with it? / Onunla ne yapacaksın?
