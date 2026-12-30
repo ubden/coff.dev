@@ -26,7 +26,9 @@
     {"use": "silk-path", "at": [2.15, 6.1], "w": 0.6, "h": 0.6, "d": "M-0.3 0A0.3 0.3 0 1 0 0.3 0A0.3 0.3 0 1 0 -0.3 0z", "fill": true, "color": "#dfe3e6"},
     {"use": "silk-text", "at": [4.75, 6.1], "text": "101", "size": 2.1, "weight": 600, "color": "#dfe3e6"}
   ],
-  "limits": {},
+  "limits": {
+    "inductanceMicrohenries": {"value": 100, "source": "datasheet", "where": "Electrical Characteristics - RLB0914 Series, inductance, RLB0914-101KL"}
+  },
   "guide": [
     {"text": {"tr": "Yönü yoktur; hangi bacağın nereye geldiği fark etmez.", "en": "It has no direction; it does not matter which leg goes where."}, "pins": ["1", "2"]},
     {"text": {"tr": "Besleme süzgeci: bobini artı kablonun içine koy. Arkasına, artı ile GND arasına 100 µF bağla. Motorun ya da çeviricinin paraziti böylece azalır.", "en": "Supply filter: put the inductor into the plus wire. Behind it connect 100 µF between plus and GND. This reduces the noise of a motor or a converter."}, "pins": ["1", "2"]},
@@ -37,5 +39,5 @@
     {"id": "datasheet", "title": "RLB series radial lead inductors datasheet, Bourns (REV. 02/26), model RLB0914-101KL", "url": "https://www.bourns.com/docs/Product-Datasheets/RLB.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Bourns RLB datasheet, page 1, RLB0914: 8.7 mm wide, 12.0 mm tall, legs 0.65 mm wide and 5.0 mm apart, here 5.08 mm; outline with a waist and dark sleeve from the drawing and the photo; page 2: print. The legs are 18 and 25 mm long and drawn shorter. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "Checked for one real part, Bourns RLB0914-101KL: 0.28 Ω at most, 1.1 A and 2.1 A typical (page 6); other 100 µH coils differ a lot. The format has no name for inductance or for the current of a coil, so both stand only in the texts."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Checked for one real part, Bourns RLB0914-101KL: 0.28 Ω at most, 1.1 A and 2.1 A typical (page 6); other 100 µH coils differ a lot. The format has no name for the current of a coil, so it stands only in the texts."}
 }

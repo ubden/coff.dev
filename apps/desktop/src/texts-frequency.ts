@@ -1,0 +1,31 @@
+import { t } from './texts.ts';
+
+/** Words of the view that asks a circuit about signals of every frequency. */
+export const F = {
+  frequency: t('Frekans', 'Frequency'),
+  hint: t('A ucundan her frekansta bir sinyal girseydi, B ucuna ne kadarı ulaşırdı?', 'If a signal of every frequency went in at lead A, how much of it would arrive at lead B?'),
+  times: t('Geçen', 'Passes'),
+  timesHint: t('Sinyalin ne kadarı ulaşıyor? ×1 (0 dB) hepsi demektir, ×0,1 (−20 dB) onda biri.', 'How much of the signal arrives? ×1 (0 dB) is all of it, ×0.1 (−20 dB) a tenth.'),
+  degrees: t('Kayma', 'Shift'),
+  degreesHint: t('Dalga ne kadar kayıyor? 360° tam bir dalgadır. Eksi geç, artı erken geliyor demektir.', 'How far does the wave shift? 360° is one whole wave. Minus means that it comes late, plus that it comes early.'),
+  noise: t('Gürültü', 'Noise'),
+  noiseHint: t('Hiç sinyal yokken devrenin kendi hışırtısı. Dirençlerin ısısından ve yükselteçlerin içinden gelir.', 'What the circuit hisses by itself while there is no signal. It comes from the heat of the resistors and from inside the amplifiers.'),
+  chart: t('Frekansa göre çizgi', 'Curve over the frequency'),
+  none: t('Çizimde sinyalin gireceği pine tıkla. Bu A ucu olur. Sonra ölçmek istediğin pine tıkla.', 'Click the pin where the signal goes in. That becomes lead A. Then click the pin you want to measure.'),
+  one: t('Sinyal A ucundan giriyor. Şimdi ölçmek istediğin pine tıkla.', 'The signal goes in at A. Now click the pin you want to measure.'),
+  same: t('A ucu toprağa bağlı, oradan sinyal giremez. Ucu devrenin girişine tak.', 'Lead A sits on ground, no signal can go in there. Put it on the input of the circuit.'),
+  loose: t('Uçlardan biri hiçbir yere bağlı olmayan bir pinde.', 'One of the leads is on a pin that is connected to nothing.'),
+  groundless: t('A ucundan toprağa giden bir yol yok. A ucunu devrenin girişine, siyah ucu eksi tarafına tak.', 'There is no way from lead A to ground. Put lead A on the input of the circuit and the black lead on its minus side.'),
+  unsettled: t('Kısa devre var ya da devre durulmuyor, bu yüzden hesaplanamıyor.', 'There is a short circuit, or the circuit does not come to rest, so this cannot be worked out.'),
+  input: t('Sinyal girişi', 'Signal goes in'),
+  all: t('Bütün frekanslar', 'Every frequency'),
+  upTo: t("{}'e kadar", 'Up to {}'),
+  above: t("{}'den sonra", 'From {}'),
+  nothing: t('Buraya ulaşmıyor', 'Does not arrive here'),
+  most: t('en çok {}', '{} at most'),
+  maker: t('en çok {}', 'mostly {}'),
+  stuck: t('{} yükseltmiyor: beslemesi yok ya da çıkışı ucunda duruyor. Girişini iki besleme ucunun arasında bir gerilimde tut.', '{} does not amplify: it has no supply, or its output is at its end. Keep its input at a voltage between the two ends of the supply.'),
+  speedless: t('{} için hız bilinmiyor, sınırsız hızlı sayıldı.', 'The speed of {} is not known; it counts as endlessly fast.'),
+  noiseless: t('{} kendi gürültüsünü belgesinde vermiyor, sayılmadı.', 'The datasheet of {} does not name its own noise; it is not counted.'),
+  save: t('Tabloyu indir (CSV)', 'Save the table (CSV)'),
+} as const;

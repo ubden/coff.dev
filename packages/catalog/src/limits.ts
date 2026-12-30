@@ -155,6 +155,26 @@ export const LIMITS = {
     label: { tr: 'Karşı tarafa geçen akım payı', en: 'Share of the current that passes on' },
     plain: { tr: 'LED\'den geçen akımın bu kadarı öteki taraftan geçebilir.', en: 'This much of the current through the LED can pass on the other side.' },
   },
+  bandwidthKilohertz: {
+    unit: 'kHz',
+    label: { tr: 'Yetişebildiği en yüksek frekans', en: 'Highest frequency it keeps up with' },
+    plain: { tr: 'Sinyali büyütmeden tekrarlarken. 10 kat büyütürken yalnız bunun onda birine yetişir.', en: 'While it only repeats a signal. When it makes it 10 times larger it keeps up with a tenth of that.' },
+  },
+  noiseNanovolts: {
+    unit: 'nV/√Hz',
+    label: { tr: 'Girişindeki kendi gürültüsü', en: 'Its own noise at the input' },
+    plain: { tr: 'Ne kadar küçükse zayıf sinyaller o kadar temiz kalır.', en: 'The smaller it is, the cleaner weak signals stay.' },
+  },
+  noisePicoamps: {
+    unit: 'pA/√Hz',
+    label: { tr: 'Girişindeki gürültü akımı', en: 'Noise current at its input' },
+    plain: { tr: 'Girişte büyük dirençler varsa bu akım onların üstünde gürültüye dönüşür.', en: 'Large resistors at the input turn this current into noise.' },
+  },
+  inductanceMicrohenries: {
+    unit: 'µH',
+    label: { tr: 'Endüktansı', en: 'Inductance' },
+    plain: { tr: 'Ne kadar büyükse akımın değişmesine o kadar karşı koyar.', en: 'The larger it is, the more it holds against changes of the current.' },
+  },
   voltsMax: {
     unit: 'V',
     label: { tr: 'Dayanabileceği en çok gerilim', en: 'Highest voltage it survives' },

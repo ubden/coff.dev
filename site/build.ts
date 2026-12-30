@@ -171,13 +171,13 @@ ${LIVE.map((x, i) => `<button type="button" data-live="${x.id}" aria-pressed="${
 <div><h3>${t('Bugün çalışıyor', 'Works today')}</h3><ul>
 ${line(t('Programın.', 'Your program.'), t('Arduino ve MicroPython, satır satır da izlenir. Hata metinleri sade dille.', 'Arduino and MicroPython, line by line if you like. Mistakes are explained in plain words.'))}
 ${line(t('Gerçek değerler.', 'Real numbers.'), t('Bütün devrenin gerilimi ve akımı hesaplanır; ölçü aleti, osiloskop, bin kat yavaşlayan zaman.', 'Voltage and current of the whole circuit, with a meter, an oscilloscope and time that slows down a thousand times.'))}
+${line(t('Frekans ve gürültü.', 'Frequency and noise.'), t('Bir ucu girişe, bir ucu çıkışa tak: hangi frekansın ne kadarı geçiyor, en çok hangi parça hışırdıyor, çizgi olarak gör.', 'Put one lead on the input and one on the output: see how much of every frequency arrives and which part hisses the most.'))}
 ${line(t('Ekran, sensör, motor.', 'Displays, sensors, motors.'), t('Alışılmış kütüphanelerine karşılık verirler. Kartın web sayfasını ekrandaki telefonda aç.', 'They answer to their usual libraries. Open the page of your board on a phone on the screen.'))}
 ${line(t('Kart değişimi.', 'Another board.'), t('Arduino’nun yerine ESP32 koy; kablolar ve program ona uysun.', 'Put an ESP32 in the place of an Arduino: the wires and the program follow.'))}
 ${line(t('Arıza sözlüğü.', 'Fault dictionary.'), t(`Gördüğün hata metnini yapıştır, ne yapacağını oku. ${count.faults} kayıt.`, `Paste the error you see and read what to do. ${count.faults} entries.`))}
 </ul></div>
 <div><h3>${t('Henüz yok', 'Not yet')}</h3><ul>
 ${line(t('Gerçek kart.', 'Your real board.'), t('Pinlerini çizimde göstermek yazıldı ama masadaki bir kartla denenmedi. Karta program yükleme sırada.', 'Showing its pins in the drawing is written, but nobody has tried it with a board on a desk. Uploading a program comes next.'))}
-${line(t('Frekans ve gürültü analizi.', 'Frequency and noise analysis.'), t('Üstünde çalışıyoruz.', 'We are working on it.'))}
 ${line(t('Bluetooth ve kamera görüntüsü.', 'Bluetooth and camera pictures.'), t('Simülasyonda daha yok.', 'Not in the simulation so far.'))}
 ${line(t('Baskı devre çizimi.', 'Printed circuit boards.'), t('Bunun için başka bir program gerekir.', 'You need another program for these.'))}
 </ul></div>

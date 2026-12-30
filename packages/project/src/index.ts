@@ -18,3 +18,4 @@ export * from './bench.ts';
 export * from './grips.ts';
 export { noteOf, type Sound } from './ears.ts';
 export * from './wave.ts';
+export { bandOf, decades, decibels, type Curve, type Gap, type NoSweep, type PassBand, type Sweep } from './sweep.ts';

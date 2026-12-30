@@ -1,12 +1,14 @@
 import { nameOf, toCsv, waveOf, type End, type Items, type Project, type Trace, type Wave } from '@coff/project';
 import { useEffect, useRef, useState } from 'react';
 import { fileName } from '../files.ts';
+import { Frequencies, ViewSwitch, type View } from './Frequencies.tsx';
 import { handOver } from '../save.ts';
 import { touch, type Leads } from '../leads.ts';
 import type { Run } from '../run.ts';
 import { sheetOf, spanOf, stepOf } from '../scale.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
+import { F } from '../texts-frequency.ts';
 import { M } from '../texts-messages.ts';
 import { Icon } from './Icon.tsx';
 import { Messages } from './Messages.tsx';
@@ -31,7 +33,7 @@ const STANDS = 0.6;
 
 const nice = (least: number) => SPANS.find((s) => s >= least * 0.999) ?? SPANS.at(-1)!;
 
-interface Channel {
+export interface Channel {
   place: number;
   letter: string;
   color: string;
@@ -65,7 +67,9 @@ interface Props {
 export function Meter({ run, leads, project, items, blackNext, setBlackNext, setLeads, onClose }: Props) {
   const text = useText();
   const lang = useApp((s) => s.lang);
-  const [talks, setTalks] = useState(false);
+  const [side, setSide] = useState<'volts' | 'talks' | 'waves'>('volts');
+  const [view, setView] = useState<View>('times');
+  const volts = side === 'volts';
   const look = useApp((s) => s.look);
   const number = useNumber();
   const percent = usePercent();
@@ -127,7 +131,7 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
     const size = new ResizeObserver(draw);
     if (canvas.current) size.observe(canvas.current);
     return () => size.disconnect();
-  }, [talks]);
+  }, [side]);
 
   const step = (by: number) => setChosen(SPANS[Math.max(0, Math.min(SPANS.length - 1, SPANS.indexOf(nice(span)) + by))]!);
   const hover = (x: number | null) => {
@@ -153,19 +157,32 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
     handOver(new Blob([toCsv([['s', ...lines.map((l) => l.name)], ...rows], lang)], { type: 'text/csv' }), `${fileName(project.name || text(T.untitled))} - ${text(T.meter)}.csv`);
   };
 
+  const blackLead = (
+    <li className="black">
+      <button type="button" className="chip" aria-pressed={blackNext} onClick={() => (black ? setLeads({ ...leads, black: null }) : setBlackNext(!blackNext))}>
+        <i />
+        {black ? endName(black, project, items, text) : blackNext ? text(T.blackNext) : text(T.blackGround)}
+        {black && <Icon name="close" size={14} />}
+      </button>
+    </li>
+  );
+
   return (
     <section className="meter" aria-label={text(T.meter)}>
       <header>
         <div className="switch" role="group">
-          <button type="button" aria-pressed={!talks} title={text(T.meterHint)} onClick={() => setTalks(false)}>
+          <button type="button" aria-pressed={volts} title={text(T.meterHint)} onClick={() => setSide('volts')}>
             {text(M.volts)}
           </button>
-          <button type="button" aria-pressed={talks} title={text(M.hint)} onClick={() => setTalks(true)}>
+          <button type="button" aria-pressed={side === 'talks'} title={text(M.hint)} onClick={() => setSide('talks')}>
             {text(M.messages)}
           </button>
+          <button type="button" aria-pressed={side === 'waves'} title={text(F.hint)} onClick={() => setSide('waves')}>
+            {text(F.frequency)}
+          </button>
         </div>
-        <TimeSwitch run={run} />
-        <div className="spans" role="group" aria-label={text(T.span)} hidden={talks}>
+        {side === 'waves' ? <ViewSwitch view={view} setView={setView} /> : <TimeSwitch run={run} />}
+        <div className="spans" role="group" aria-label={text(T.span)} hidden={!volts}>
           <button type="button" className="button plain" aria-label={text(T.spanLess)} title={text(T.spanLess)} onClick={() => step(-1)}>
             <Icon name="minus" />
           </button>
@@ -185,8 +202,12 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
           <Icon name="close" />
         </button>
       </header>
-      {talks ? (
+      {side === 'talks' ? (
         <Messages run={run} project={project} items={items} />
+      ) : side === 'waves' ? (
+        <Frequencies view={view} run={run} channels={channels} black={black} project={project} items={items} onOff={(end) => setLeads(touch(leads, end, false))}>
+          {blackLead}
+        </Frequencies>
       ) : (
         <>
           <div className="scope">
@@ -196,15 +217,15 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
           <ul className="leads">
             {channels.map((c) => {
               const wave = waves.get(c.place);
-              const volts = run.solved.volts(...c.end);
+              const now = run.solved.volts(...c.end);
               const zero = black ? run.solved.volts(...black) : 0;
-              const known = volts !== undefined && zero !== undefined;
+              const known = now !== undefined && zero !== undefined;
               const facts = known && wave ? [...(wave.hertz ? [hertzText(wave.hertz, number), percent(wave.duty!)] : []), ...(wave.high - wave.low > 0.05 ? [`${tidy(wave.low, number)} ${wave.low < 0 ? '…' : '–'} ${tidy(wave.high, number)} V`] : [])] : [];
               return (
                 <li key={c.place}>
                   <i style={{ background: c.color }}>{c.letter}</i>
                   <span>
-                    <b>{known ? `${tidy(wave?.hertz ? wave.mean : volts - zero, number)} V` : text(T.pinFloats)}</b>
+                    <b>{known ? `${tidy(wave?.hertz ? wave.mean : now - zero, number)} V` : text(T.pinFloats)}</b>
                     <em>{facts.length ? facts.join(' · ') : endName(c.end, project, items, text)}</em>
                   </span>
                   <button type="button" className="button plain" aria-label={`${text(T.leadOff)}: ${endName(c.end, project, items, text)}`} title={text(T.leadOff)} onClick={() => setLeads(touch(leads, c.end, false))}>
@@ -215,18 +236,12 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
             })}
             {spoken && (
               <li className="talks">
-                <button type="button" className="chip" onClick={() => setTalks(true)}>
+                <button type="button" className="chip" onClick={() => setSide('talks')}>
                   {text(M.here).replace('{}', spoken)}
                 </button>
               </li>
             )}
-            <li className="black">
-              <button type="button" className="chip" aria-pressed={blackNext} onClick={() => (black ? setLeads({ ...leads, black: null }) : setBlackNext(!blackNext))}>
-                <i />
-                {black ? endName(black, project, items, text) : blackNext ? text(T.blackNext) : text(T.blackGround)}
-                {black && <Icon name="close" size={14} />}
-              </button>
-            </li>
+            {blackLead}
           </ul>
         </>
       )}
@@ -258,7 +273,7 @@ export function TimeSwitch({ run }: { run: Run }) {
 type Say = ReturnType<typeof useText>;
 type Digits = (n: number) => string;
 
-function endName([uid, pin]: End, project: Project, items: Items, text: Say): string {
+export function endName([uid, pin]: End, project: Project, items: Items, text: Say): string {
   const placed = project.items.find((i) => i.uid === uid);
   const item = placed && items.get(placed.item);
   return item ? `${item.kind === 'board' ? '' : `${text(nameOf(placed, item))} `}${pin}`.trim() : pin;
@@ -272,7 +287,7 @@ function seconds(s: number, number: Digits): string {
   return `${number(Number((s / size).toPrecision(3)))} ${unit}`;
 }
 
-const hertzText = (hz: number, number: Digits) => (hz >= 1000 ? `${number(Number((hz / 1000).toPrecision(3)))} kHz` : `${number(Number(hz.toPrecision(3)))} Hz`);
+export const hertzText = (hz: number, number: Digits) => (hz >= 1e6 ? `${number(Number((hz / 1e6).toPrecision(3)))} MHz` : hz >= 1000 ? `${number(Number((hz / 1000).toPrecision(3)))} kHz` : `${number(Number(hz.toPrecision(3)))} Hz`);
 
 /** Volts from the bottom to the top of the screen. It stays as it is while everything fits well. */
 function fitScale(trace: Trace | undefined, shown: Line[], from: number, span: number, now: { low: number; high: number }): { low: number; high: number } {

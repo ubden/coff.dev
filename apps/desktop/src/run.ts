@@ -1,5 +1,5 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
-import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Trace } from '@coff/project';
+import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type NoSweep, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, keepStored, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
 import { NOTCH_DEGREES } from './grasp.ts';
@@ -181,6 +181,17 @@ export class Run {
     return b < 0 ? (i) => trace.volts(a, i) : (i) => trace.volts(a, i) - trace.volts(b, i);
   }
 
+  /** What becomes of signals of every frequency on their way from one pin to others. The time does not go on for that. */
+  sweep(input: End, outputs: readonly End[], black: End | null): Sweep | NoSweep {
+    return this.bench.sweep(input, outputs, black);
+  }
+
+  /** Changes with everything that a sweep depends on. */
+  get mark(): string {
+    return `${this.benches} ${this.bench.mark}`;
+  }
+  private benches = 0;
+
   /** Takes over what changed on the desk or under the hands. */
   follow(project: Project, items: Items, hands: AllHands): void {
     const other = !sameCircuit(project, this.bench.project) || items !== this.bench.items;
@@ -191,6 +202,7 @@ export class Run {
     if (other) {
       const known = new Set(this.project.items.map((i) => i.uid));
       this.bench = new Bench(project, items, this.held, this.bench);
+      this.benches++;
       this.rig.move(this.bench);
       this.traced = this.probes.length ? this.bench.record(this.probes) : undefined;
       for (const uid of this.programs.keys()) if (!project.items.some((i) => i.uid === uid)) this.programs.delete(uid);

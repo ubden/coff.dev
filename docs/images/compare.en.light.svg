@@ -103,8 +103,8 @@
 <text x="598" y="514" fill="#4a606a" font-size="14">Rarely</text>
 <circle cx="761" cy="509" r="9" fill="#178a45"/><path d="M757 509l3 3.2 5.2-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="778" y="514" fill="#13232a" font-size="14">Yes</text>
-<circle cx="941" cy="509" r="8" fill="none" stroke="#b06f00" stroke-width="2" stroke-dasharray="3.2 3"/>
-<text x="958" y="514" fill="#13232a" font-size="14">Planned</text>
+<circle cx="941" cy="509" r="9" fill="#178a45"/><path d="M937 509l3 3.2 5.2-6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="514" fill="#13232a" font-size="14" font-weight="600">Yes</text>
 <path d="M24 532H918" stroke="#d3dee2"/>
 <text x="24" y="560" fill="#13232a">Printed circuit boards</text>
 <circle cx="401" cy="555" r="8" fill="none" stroke="#8fa2ab" stroke-width="2"/>

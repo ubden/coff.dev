@@ -69,7 +69,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 | 3D robot yürür, tutar, taşır | Nadiren | Yok | Yok | Evet |
 | Kart değişince kablo ve kod da uyar | Nadiren | Nadiren | Nadiren | Evet |
 | Gerçek kartın pinleri çizimde yanar | Nadiren | Nadiren | Nadiren | Yazıldı, denenmedi |
-| Frekans ve gürültü analizi | Nadiren | Nadiren | Evet | Planda |
+| Frekans ve gürültü analizi | Nadiren | Nadiren | Evet | Evet |
 | Baskı devre tasarımı | Nadiren | Bazıları | Bazıları | Yok |
 
 </details>
@@ -88,6 +88,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Robotlar:** tekerlekli, paletli, iki, dört ve altı bacaklı robotlar, robot kol, el, konveyör ve taret; duvarlı, çizgili, lambalı ve yokuşlu yerlerde.
 - **Lab içinde WiFi.** Kartının sayfasını ekrandaki telefonda aç. Program internete çıkmaz.
 - **Seri ekran, çizici, ölçü aleti ve osiloskop.**
+- **Frekans ve gürültü.** Bir ucu girişe, bir ucu çıkışa tak: ölçü aleti her frekansın ne kadarının geçtiğini, ne kadar kaydığını ve en çok hangi parçanın hışırdadığını çizer.
 
 **Kendi kartın**
 - **Terminal:** hattın hızını kendi bulur.
@@ -109,7 +110,8 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - Raspberry Pi 3, 4, 5 ve Zero 2 W kablolanır ve denetlenir ama henüz program çalıştırmaz.
 - 310 parçanın 192'sinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
-- Bluetooth Low Energy, kamera görüntüsü, `PORTB` gibi kayıtlara doğrudan erişim ve frekans analizi henüz yok.
+- Bluetooth Low Energy, kamera görüntüsü ve `PORTB` gibi kayıtlara doğrudan erişim henüz yok.
+- Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.
 - Coff.dev henüz gerçek karta program yükleyemiyor.
 
 </details>

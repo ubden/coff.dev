@@ -69,7 +69,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 | Robots drive, walk and carry in 3D | Rarely | No | No | Yes |
 | Another board: wires and code follow | Rarely | Rarely | Rarely | Yes |
 | Pins of your real board light up | Rarely | Rarely | Rarely | Written, untried |
-| Frequency and noise analysis | Rarely | Rarely | Yes | Planned |
+| Frequency and noise analysis | Rarely | Rarely | Yes | Yes |
 | Printed circuit boards | Rarely | Some do | Some do | No |
 
 </details>
@@ -88,6 +88,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Robots** on wheels, tracks, two, four and six legs, an arm, a hand, a conveyor belt and a turret, in rooms with walls, lines, lamps and hills.
 - **WiFi inside of the lab.** Open the page of your board on a phone on the screen. The program does not reach the internet.
 - **Serial monitor, plotter, meter and oscilloscope.**
+- **Frequency and noise.** Put one lead on the input and one on the output: the meter draws how much of every frequency arrives, how far it shifts, and which part hisses the most.
 
 **Your own board**
 - **A terminal** that finds the speed of the line by itself.
@@ -109,7 +110,8 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - The Raspberry Pi 3, 4, 5 and Zero 2 W can be wired and checked, but run no program yet.
 - 192 of the 310 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing.
-- Bluetooth Low Energy, camera pictures, direct access to registers such as `PORTB`, and frequency analysis are not there yet.
+- Bluetooth Low Energy, camera pictures and direct access to registers such as `PORTB` are not there yet.
+- Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.
 - A program cannot be uploaded to a real board from Coff.dev yet.
 
 </details>

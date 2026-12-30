@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { solveCircuit, variedOhms, type Hands } from '../src/index.ts';
+import { wire } from './desk.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const ohms = (value: number) => ({ item: 'resistor', props: { ohms: value } });
@@ -51,6 +52,11 @@ describe('solveCircuit', () => {
     const s = solve({ u: 'uno', r: ohms(220) }, 'u.5V-u.GND1 u.3V3-r.1 r.2-u.GND2');
     expect(s.short).toEqual({ uid: 'u', pin: '5V' });
     expect(s.volts('u', '5V')).toBeUndefined();
+  });
+
+  it('keeps the supply when a pin that comes first in the drawing sits on it', () => {
+    expect(solve({ u: 'uno', r: ohms(220) }, 'u.D2-u.5V u.5V-r.1 r.2-u.GND2').volts('r', '1')).toBeCloseTo(5, 1);
+    expect(wire({ u: 'arduino/uno-r3' }, ['u:GND1 u:5V']).rest().short).toEqual({ uid: 'u', pin: '5V' });
   });
 
   it('follows a button with the resistor inside the chip', () => {

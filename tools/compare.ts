@@ -2,7 +2,7 @@
 // Kinds of tools, not products: single programs differ, and names of others do not belong into our advertising.
 import { writeFileSync } from 'node:fs';
 
-type Mark = 'yes' | 'some' | 'rarely' | 'no' | 'planned' | 'untried';
+type Mark = 'yes' | 'some' | 'rarely' | 'no' | 'untried';
 type Pair = readonly [tr: string, en: string];
 
 export const COLUMNS: readonly [Pair, Pair, Pair, Pair] = [
@@ -21,7 +21,7 @@ export const ROWS: readonly (readonly [Pair, readonly [Mark, Mark, Mark, Mark]])
   [['3D robot yürür, tutar, taşır', 'Robots drive, walk and carry in 3D'], ['rarely', 'no', 'no', 'yes']],
   [['Kart değişince kablo ve kod da uyar', 'Another board: wires and code follow'], ['rarely', 'rarely', 'rarely', 'yes']],
   [['Gerçek kartın pinleri çizimde yanar', 'Pins of your real board light up'], ['rarely', 'rarely', 'rarely', 'untried']],
-  [['Frekans ve gürültü analizi', 'Frequency and noise analysis'], ['rarely', 'rarely', 'yes', 'planned']],
+  [['Frekans ve gürültü analizi', 'Frequency and noise analysis'], ['rarely', 'rarely', 'yes', 'yes']],
   [['Baskı devre tasarımı', 'Printed circuit boards'], ['rarely', 'some', 'some', 'no']],
 ];
 export const WORDS: Record<Mark, Pair> = {
@@ -29,7 +29,6 @@ export const WORDS: Record<Mark, Pair> = {
   some: ['Bazıları', 'Some do'],
   rarely: ['Nadiren', 'Rarely'],
   no: ['Yok', 'No'],
-  planned: ['Planda', 'Planned'],
   untried: ['Yazıldı, denenmedi', 'Written, untried'],
 };
 export const NOTE: Pair = [
@@ -52,7 +51,6 @@ const x = (column: number) => FIRST + 24 + column * COLUMN;
 function icon(mark: Mark, cx: number, cy: number, look: (typeof LOOKS)['dark']): string {
   if (mark === 'yes') return `<circle cx="${cx}" cy="${cy}" r="9" fill="${look.yes}"/><path d="M${cx - 4} ${cy}l3 3.2 5.2-6" fill="none" stroke="${look.page}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
   if (mark === 'some' || mark === 'untried') return `<circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="${look.some}" stroke-width="2"/><path d="M${cx} ${cy - 8}a8 8 0 0 0 0 16z" fill="${look.some}"/>`;
-  if (mark === 'planned') return `<circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="${look.some}" stroke-width="2" stroke-dasharray="3.2 3"/>`;
   return `<circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="${look.none}" stroke-width="2"/>`;
 }
 

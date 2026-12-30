@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
-import type { AllHands, End, Items, Project } from '@coff/project';
+import { bandOf, type AllHands, type End, type Items, type Project } from '@coff/project';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { endsOf, NO_LEADS, onDesk, touch } from '../src/leads.ts';
 import { pinInProgram, pulseHertz } from '../src/power.ts';
@@ -50,6 +50,31 @@ describe('a running circuit', () => {
     expect(run.source.read('u', 'D9')).toMatchObject({ on: true });
     run.stop();
     expect(next).toBeUndefined();
+  });
+
+  it('answers for every frequency and says when the answer is old', () => {
+    const parts: Items = new Map([...items, ...['parts/generic/capacitor-ceramic/part.json'].map(load).map((i) => [i.id, i] as const)]);
+    const filter = (nanofarads: number): Project => ({
+      ...project,
+      items: [place('u', 'arduino/uno-r3'), place('r', 'generic/resistor', { ohms: 1600 }), place('c', 'generic/capacitor-ceramic', { nanofarads })],
+      wires: [wire('a', ['u', 'D9'], ['r', '1']), wire('b', ['r', '2'], ['c', '1']), wire('c', ['c', '2'], ['u', 'GND1'])],
+    });
+    const run = new Run(filter(100), parts, new Map(), () => undefined);
+    const corner = () => {
+      const sweep = run.sweep(['r', '1'], [['r', '2']], null);
+      if (typeof sweep === 'string') throw new Error(sweep);
+      return bandOf(sweep.hertz, sweep.curves[0]!.times)!.to!;
+    };
+    expect(corner() / 994.7).toBeCloseTo(1, 1);
+    const { mark, time } = run;
+    frames(20);
+    expect(run.mark).toBe(mark);
+    run.follow(filter(1000), parts, new Map());
+    expect(run.mark).not.toBe(mark);
+    expect(corner() / 99.47).toBeCloseTo(1, 1);
+    expect(run.sweep(['u', 'GND1'], [['r', '2']], null)).toBe('same');
+    expect(run.time - time).toBeLessThan(1);
+    run.stop();
   });
 
   it('lets a robot drive, carries it and brings it back', () => {

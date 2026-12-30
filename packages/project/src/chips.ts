@@ -1,4 +1,4 @@
-import { counterWidths, isDevice, jobOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
+import { counterWidths, isDevice, jobOf, limitOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
 import { Block, Contact, Line, type Part } from './flow.ts';
 import { above, clamp } from './math.ts';
 import { buildMover } from './movers.ts';
@@ -194,7 +194,8 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
       const { gain } = works;
       const [high, low] = strengthOf(out);
       const rest = list('reference')[i];
-      add(
+      const [speed, volts, amps] = (['bandwidthKilohertz', 'noiseNanovolts', 'noisePicoamps'] as const).map((name) => limitOf(item, name)?.value);
+      const block = add(
         // The last node is not a pin: how hard the output pulls, from -1 to 1. Next to nothing between the inputs moves it, but only as far as that.
         new Block(uid, [out, p, m, plus, minus, undefined, ...(rest ? [rest] : [])], [node(out), node(p), node(m), vcc, gnd, socket.inner(), ...(rest ? [node(rest)] : [])], ([o, a, b, up, down, u, middle]) => {
           const supply = up! - down!;
@@ -211,6 +212,21 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
           return [takes - gives, 0, 0, gives, -takes, rule, ...(rest ? [0] : [])];
         }),
       );
+      block.finer = (s, v) => {
+        const [o, a, b, , , u, middle] = block.nodes as [number, number, number, number, number, number, number?];
+        if ((4 * (v[vcc]! - v[gnd]!)) / lowest <= 1 || Math.abs(v[u]!) >= 1) return void s.stuck.push(uid);
+        // Whatever hangs on its output, that follows the inputs as the maker says: many times at low frequencies, and only once at its bandwidth.
+        const rule = s.still.row(u).fill(0);
+        rule[o]! += 1 / GAIN + (gain ? 1 / gain : 0);
+        rule[a]! -= 1;
+        rule[b]! += 1;
+        if (gain) for (const [node, share] of middle === undefined ? ([[vcc, 0.5], [gnd, 0.5]] as const) : ([[middle, 1]] as const)) rule[node]! -= share / gain;
+        if (speed) s.moving.row(u)[o]! += 1 / (2 * Math.PI * speed * 1000 * (gain ?? 1));
+        else s.gaps.push({ uid, what: 'speed' });
+        if (volts) s.hiss(uid, u, undefined, (volts * 1e-9) ** 2);
+        else s.gaps.push({ uid, what: 'noise' });
+        for (const input of [a, b]) s.hiss(uid, input, gnd, ((amps ?? 0) * 1e-12) ** 2);
+      };
     });
     return undefined;
   }

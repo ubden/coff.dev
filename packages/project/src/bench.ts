@@ -3,11 +3,12 @@ import { buildChip, type Chip, type Turn } from './chips.ts';
 import { isDiode, ledLimit, ledsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import { buttonsOf } from './grips.ts';
-import { Block, Capacitor, Contact, Curve, junction, Line, Reader, type Part } from './flow.ts';
+import { Block, Capacitor, Coil, Contact, Curve, junction, Line, Reader, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 import { overloadsOf, wireAmps, type Solved } from './solved.ts';
+import { closer, GRAINS, HEAT, sweepOf, wide, type NoSweep, type Sweep } from './sweep.ts';
 
 /** A pin that switches on and off by itself: `duty` is the share of the time it is 1. */
 export interface Pulse {
@@ -205,6 +206,7 @@ export class Bench {
   private count: number;
   private readonly parts: Part[] = [];
   private readonly caps: Capacitor[] = [];
+  private coils = 0;
   private readonly chips: Chip[] = [];
   /** Nodes whose number is no voltage but how hard an amplifier pulls, from -1 to 1. */
   private readonly pulls: number[] = [];
@@ -582,8 +584,10 @@ export class Bench {
       for (const p of [...item.pins].sort((a, b) => last(a.id) - last(b.id))) {
         if (!wired(p.id)) continue;
         const node = this.nodeOf(uid, p.id);
-        if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node)) this.source(uid, p.id, ground.id, p.volts);
-        fed.add(node);
+        if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node)) {
+          this.source(uid, p.id, ground.id, p.volts);
+          fed.add(node);
+        }
         if (p.kind === 'io') this.pin(uid, p.id, ground.id, limitOf(item, 'logicVolts', { pin: p })?.value);
       }
       for (const { pin, pulled } of buttonsOf(item)) {
@@ -727,12 +731,13 @@ export class Bench {
         const behind = volts === undefined || volts > 1 ? one : pass;
         const [control, foot, least] = [this.nodeOf(uid, base), this.nodeOf(uid, 'E'), CONDUCTS * (volts ?? BASE_VOLTS)];
         this.opens.push((v) => sign * (v[control]! - v[foot]!) > least);
-        this.block(uid, [base, 'C', 'E'], ([b, c, e]) => {
+        const block = this.block(uid, [base, 'C', 'E'], ([b, c, e]) => {
           const [forward, back] = [pass(sign * (b! - e!)), behind(sign * (b! - c!))];
           const into = sign * (forward - back - back / 2);
           const control = sign * (forward / gain + back / 2);
           return [control, into, -into - control];
         });
+        block.noise = ([control, into]) => [[0, 2, GRAINS * Math.abs(control!)], [1, 2, GRAINS * Math.abs(into!)]];
       } else if (gate && leg('D') && leg('S')) {
         // One that pulls to plus works the other way round.
         const sign = has('SINK') ? 1 : -1;
@@ -744,10 +749,12 @@ export class Bench {
         const half = (volts: number) => (steep * Math.max(0, volts - least) ** 2) / 2;
         const [control, foot] = [this.nodeOf(uid, gate), this.nodeOf(uid, 'S')];
         this.opens.push((v) => sign * (v[control]! - v[foot]!) > least);
-        this.block(uid, [gate, 'D', 'S'], ([g, d, s]) => {
+        const block = this.block(uid, [gate, 'D', 'S'], ([g, d, s]) => {
           const amps = sign * (half(sign * (g! - s!)) - half(sign * (g! - d!)) - body(sign * (s! - d!)));
           return [0, amps, -amps];
         });
+        // Its channel hisses as a resistor does: fully open as the one it is then, half open as two thirds of its steepness.
+        block.noise = (_, rows) => [[1, 2, HEAT * Math.max(Math.abs(rows[1]![1]!), (2 / 3) * Math.abs(rows[1]![0]!))]];
       }
       return;
     }
@@ -763,7 +770,11 @@ export class Bench {
       const [ohms, nano, micro] = ['ohms', 'nanofarads', 'microfarads'].map((name) => propOf(item, placed.props, name));
       if (!first || !second) return;
       const farads = typeof nano === 'number' ? nano * 1e-9 : typeof micro === 'number' ? micro * 1e-6 : 0;
-      if (typeof ohms === 'number') line(uid, first.id, second.id, Math.max(ohms, 0.01));
+      const micros = limit('inductanceMicrohenries');
+      if (typeof ohms === 'number' && micros) {
+        this.coils++;
+        this.add(new Coil(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], Math.max(ohms, 0.01), micros * 1e-6));
+      } else if (typeof ohms === 'number') line(uid, first.id, second.id, Math.max(ohms, 0.01));
       else if (farads > 0) this.caps.push(this.add(new Capacitor(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], farads * unlike(uid))));
       return;
     }
@@ -1232,6 +1243,32 @@ export class Bench {
     this.jump(true);
     this.checkShort();
     return this.look();
+  }
+
+  /**
+   * What becomes of a small signal of any frequency on its way from one pin to others, near the point where the
+   * circuit rests with these hands. Measured against ground, or against the pin of the black lead. Without `hertz`
+   * it shows the frequencies at which something happens.
+   */
+  sweep(input: End, outputs: readonly End[], black: End | null, hertz?: readonly number[]): Sweep | NoSweep {
+    const calm = new Bench(this.project, this.items, this.hands, this);
+    // A pin that switches holds its mean, as behind a filter.
+    for (const [part, p] of calm.pulses) part.volts = p.volts * p.duty;
+    calm.pulses.clear();
+    calm.rest();
+    if (calm.short || calm.lost) return 'unsettled';
+    const node = ([uid, pin]: End) => calm.nets.of(uid, pin)?.id ?? calm.loose.get(pinKey(uid, pin));
+    const [from, zero] = [node(input), black ? node(black) : undefined];
+    if (from === undefined || (black && zero === undefined)) return 'loose';
+    const rest = { parts: calm.parts, v: calm.v, nodes: calm.count, coils: calm.coils, leak: LEAK, fixed: calm.fixed, grounded: (n: number) => calm.zeroOf.has(calm.island.root(n)) };
+    const look = (at: readonly number[]) => sweepOf(rest, from, zero, outputs.map(node), at);
+    const first = look(hertz ?? wide());
+    return hertz || typeof first === 'string' ? first : look(closer(first));
+  }
+
+  /** Changes with everything that a sweep depends on. */
+  get mark(): string {
+    return `${this.version} ${this.scene}`;
   }
 
   private checkShort(): void {

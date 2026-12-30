@@ -1,4 +1,5 @@
 import type { Equations } from './math.ts';
+import { GRAINS, HEAT, type Small } from './sweep.ts';
 
 type Pair = readonly [string | undefined, string | undefined];
 
@@ -15,6 +16,8 @@ export interface Part {
   enter(m: Equations, v: Float64Array): void;
   /** Whether current could pass between two of its ends right now. */
   joins(v: Float64Array): [number, number][];
+  /** Enters what it does to small signals of any frequency near these voltages, and the noise it makes. */
+  small(s: Small, v: Float64Array): void;
 }
 
 /** Two ends with a straight line between volts and amperes: a resistor, a supply, a contact. `volts` is what it holds without current. */
@@ -53,6 +56,25 @@ export class Line implements Part {
   joins(): [number, number][] {
     return this.passes > 1e-8 ? [[this.nodes[0], this.nodes[1]]] : [];
   }
+  small(s: Small, v: Float64Array): void {
+    this.enter(s.still, v);
+    s.hiss(this.uid, this.nodes[0], this.nodes[1], HEAT * this.passes);
+  }
+}
+
+/** A coil. For a steady current it is only its wire; the faster the current changes, the more it holds against that. */
+export class Coil extends Line {
+  readonly henries: number;
+  constructor(uid: string, pins: Pair, nodes: readonly [number, number], ohms: number, henries: number) {
+    super(uid, pins, nodes, 1 / ohms);
+    this.henries = henries;
+  }
+  override small(s: Small): void {
+    const at = s.current(this.nodes[0], this.nodes[1]);
+    s.still.row(at)[at]! -= 1 / this.passes;
+    s.moving.row(at)[at]! -= this.henries;
+    s.hiss(this.uid, at, undefined, HEAT / this.passes);
+  }
 }
 
 /** Keeps a charge. Between two moments it acts like a resistor with a supply behind it. */
@@ -79,6 +101,9 @@ export class Capacitor extends Line {
     this.passes = 0;
   }
   across = (v: Float64Array): number => v[this.nodes[0]]! - v[this.nodes[1]]!;
+  override small(s: Small): void {
+    s.farads(this.nodes[0], this.nodes[1], this.farads);
+  }
 }
 
 /** A contact inside a chip. How well it conducts depends on the voltage that feeds the chip, between the two nodes of `feed`. */
@@ -156,12 +181,20 @@ export class Curve implements Part {
     const volts = v[this.nodes[0]]! - v[this.nodes[1]]!;
     return (this.pass(volts + H) - this.pass(volts)) / H > 1e-8 ? [[this.nodes[0], this.nodes[1]]] : [];
   }
+  small(s: Small, v: Float64Array): void {
+    this.enter(s.still, v);
+    s.hiss(this.uid, this.nodes[0], this.nodes[1], GRAINS * Math.abs(this.pass(v[this.nodes[0]]! - v[this.nodes[1]]!)));
+  }
 }
 
 /** Any number of ends. `pass` turns the voltages at its ends into the currents that go in there. */
 export class Block implements Part {
   /** Places in `nodes` that belong to circuits which only light or a magnet joins, for example the two sides of an optocoupler. */
   apart: readonly (readonly number[])[] | undefined;
+  /** Noise between two of its ends in A²/Hz, by their places in `nodes`. `rows`: how much each current changes with each voltage. */
+  noise: ((amps: readonly number[], rows: readonly (readonly number[])[]) => (readonly [into: number, from: number, square: number])[]) | undefined;
+  /** For small signals it is more than the straight line of its currents, as an amplifier that gets weaker the faster it has to go. */
+  finer: ((s: Small, v: Float64Array) => void) | undefined;
   amps: number[];
   readonly uid: string;
   readonly pins: readonly (string | undefined)[];
@@ -213,6 +246,14 @@ export class Block implements Part {
   joins(v: Float64Array): [number, number][] {
     const { rows } = this.slopes(v);
     return rows.flatMap((row, i) => row.flatMap((g, j): [number, number][] => (i !== j && Math.abs(g) > 1e-8 ? [[this.nodes[i]!, this.nodes[j]!]] : [])));
+  }
+  small(s: Small, v: Float64Array): void {
+    this.enter(s.still, v);
+    if (this.noise) {
+      const { amps, rows } = this.slopes(v);
+      for (const [into, from, square] of this.noise(amps, rows)) s.hiss(this.uid, this.nodes[into]!, this.nodes[from]!, square);
+    }
+    this.finer?.(s, v);
   }
 }
 
