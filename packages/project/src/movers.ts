@@ -337,7 +337,8 @@ export function buildMover(kit: Kit): boolean {
       const [size, off, sleep, reset] = [inputs('size'), inputs('off')[0], inputs('sleep')[0], inputs('reset')[0]];
       const power = list('power')[0]!;
       const out = list('out');
-      const most = works.amps ?? (item.limits.outputMilliampsMax?.value ?? item.limits.switchMilliampsMax?.value ?? 1000) / 1000;
+      const knob = item.senses?.some((s) => s.id === 'amps');
+      const fixed = works.amps ?? (item.limits.outputMilliampsMax?.value ?? item.limits.switchMilliampsMax?.value ?? 1000) / 1000;
       // The current of a coil goes through one switch on its way in and through another on its way out.
       const lost = [works.drive![0]!.high, works.drive![0]!.low].reduce((sum, pairs) => sum + (pairs ? (pairs.at(-1)![0] / pairs.at(-1)![1]) * 1000 : 0), 0);
       // Resistors on the board hold these while no signal does.
@@ -355,7 +356,7 @@ export function buildMover(kit: Kit): boolean {
             const volts = up! - down!;
             if (!runs() || volts < 2) return [0, 0, 0, 0];
             // It switches so fast that the coil gets just the current it should have, as far as the supply can push it.
-            const want = most * Math.cos((((memory[0]! / 32) * 90 - shift) * Math.PI) / 180);
+            const want = (knob ? socket.sense('amps') : fixed) * Math.cos((((memory[0]! / 32) * 90 - shift) * Math.PI) / 180);
             const drop = (x! - y!) * Math.sign(want);
             const amps = Math.sign(want) * Math.min(Math.abs(want), Math.max(0, volts - drop) / lost);
             const middle = ((x! + y!) / 2 - (up! + down!) / 2) / 2000;

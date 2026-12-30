@@ -4,7 +4,7 @@ import { Equations } from './math.ts';
 import { buildNets, buildPieces, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 
-export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts';
+export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil';
 
 export interface Overload {
   kind: Trouble;
@@ -89,6 +89,7 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
         together += value;
         check('pin', uid, value, limitOf(item, 'ioMilliampsMax', { pin: p })?.value ?? limitOf(item, 'ioMilliampsSafe', { pin: p })?.value, p.id);
       } else if (item.works && CARRIES.has(p.kind) && !p.functions?.includes('SINK')) check('pin', uid, milliamps(p.id), limitOf(item, 'ioMilliampsMax', { pin: p })?.value, p.id);
+      if (item.works?.as === 'stepper' && item.works.pins?.coils?.includes(p.id)) check('coil', uid, milliamps(p.id), limitOf(item, 'supplyMilliamps', placed)?.value, p.id);
       if (p.functions?.includes('SINK') || (p.functions?.includes('BASE') && p.id === 'C')) check('switch', uid, milliamps(p.id), limitOf(item, 'switchMilliampsMax', placed)?.value, p.id);
     }
     const total = limitOf(item, 'ioMilliampsTotal', placed)?.value;

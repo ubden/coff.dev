@@ -400,6 +400,7 @@ export const OVERLOAD: Record<Trouble, Text> = {
   rail: t('{0} hattı yetmiyor: {1} mA isteniyor, en çok {2} mA verir.', 'The {0} line is too weak: {1} mA are needed, it gives {2} mA at most.'),
   heat: t('Fazla ısınıyor: {1} W, sınırı {2} W.', 'It gets too hot: {1} W, its limit is {2} W.'),
   switch: t('{0} bacağından {1} mA geçiyor, en çok {2} mA dayanır.', '{1} mA flow through leg {0}, it survives {2} mA.'),
+  coil: t('Motor ısınır: {0} ucundan {1} mA geçiyor, bobini {2} mA için. Sürücünün akım ayarını düşür.', 'The motor gets hot: {1} mA flow through {0}, its coil is made for {2} mA. Turn the current of the driver down.'),
   volts: t('Gerilim fazla: {1} V geliyor, en çok {2} V ister.', 'Too many volts: it gets {1} V and takes {2} V at most.'),
 };
 

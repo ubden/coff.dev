@@ -351,6 +351,26 @@ describe('step motor 17HS13 with a driver', () => {
     expect(Math.abs(walk(off, 5))).toBeGreaterThan(5);
   });
 
+  it('needs more current for a large motor, and too much makes a small one hot', () => {
+    const large = new Desk(wire({ u: uno, b: 'mean-well/gst25a12-p1j', d: 'pololu/a4988-carrier', m: 'stepperonline/17hs19-2004s1' }, ['b:+ d:VMOT', 'b:- d:GND1', 'u:GND1 d:GND2', 'u:D3 d:STEP', 'u:D4 d:DIR', ...boards.a4988.wires]));
+    large.set({ D3: 'low', D4: 'high' }, 0.02);
+    const weak = Math.abs(walk(large, 50));
+    large.bench.setHands(hands({ u: { pins: { D3: 'low', D4: 'high' } }, d: { sense: { amps: 1.5 } } }));
+    large.bench.run(0.05);
+    const pins = { D4: 'high' } as const;
+    const from = large.bench.turn('m')!.turn;
+    for (let i = 0; i < 50; i++) for (const D3 of ['high', 'low'] as const) (large.bench.setHands(hands({ u: { pins: { ...pins, D3 } }, d: { sense: { amps: 1.5 } } })), large.bench.run(0.001));
+    expect(Math.abs(large.bench.turn('m')!.turn - from)).toBeCloseTo(90, 0);
+    expect(large.bench.look().overloads.filter((o) => o.kind === 'coil')).toEqual([]);
+    expect(weak).toBeCloseTo(0, 5);
+
+    const small = desk('a4988');
+    expect(small.bench.look().overloads.filter((o) => o.kind === 'coil')).toEqual([]);
+    small.bench.setHands(hands({ u: { pins: { D3: 'low', D4: 'high' } }, d: { sense: { amps: 1 } } }));
+    small.bench.run(0.05);
+    expect(small.bench.look().overloads.some((o) => o.kind === 'coil' && o.uid === 'm' && o.max === 400)).toBe(true);
+  });
+
   it('gives each coil its share of 0.4 A, also while the motor stands', () => {
     const d = desk('a4988');
     walk(d, 1);
