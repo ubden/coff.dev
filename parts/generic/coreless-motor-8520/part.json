@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "generic/coreless-motor-8520",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Coreless motor 8520 with propeller (3.7 V)",
+  "title": {"tr": "Pervaneli dron motoru (8520)", "en": "Drone motor with propeller (8520)"},
+  "category": "motor",
+  "summary": {"tr": "Küçük dronların motoru: 8,5 mm çapında, 5 gram. Boşta dakikada 45.000 tur atar ve 75 mm'lik pervaneyi döndürür. Dakikalarca tam güçte çalıştırılmaz, çabuk ısınır.", "en": "The motor of small drones: 8.5 mm wide, 5 grams. Without a load it makes 45,000 turns a minute, and it turns a propeller of 75 mm. Do not run it at full power for minutes, it gets hot quickly."},
+  "aliases": ["8520", "coreless", "coreless motor", "çekirdeksiz motor", "dron motoru", "drone motor", "pervane", "propeller", "quadcopter", "716", "fırçalı motor", "brushed motor"],
+  "size": [75, 75],
+  "pins": [
+    {"id": "+", "at": [35.4, 74.6], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Pervaneyle dönerken 1,75 A'e kadar çeker; kartın pini bunun yüzde birini bile zor verir. Araya lojik seviyeli bir MOSFET koy.", "en": "Never connect the motor straight to a pin of the board. With its propeller it draws up to 1.75 A; a pin hardly gives a hundredth of that. Put a logic level MOSFET in between."}, "source": "amazon"}, {"level": "info", "text": {"tr": "Kırmızı ya da siyah kablo. Kabloların yeri değişirse pervane ters döner ve aşağı değil yukarı üfler.", "en": "The red or the black wire. Swap the wires and the propeller turns the other way and blows up instead of down."}, "source": "abra"}]},
+    {"id": "-", "label": "−", "at": [39.6, 74.6], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Pervaneyle dönerken 1,75 A'e kadar çeker; kartın pini bunun yüzde birini bile zor verir. Araya lojik seviyeli bir MOSFET koy.", "en": "Never connect the motor straight to a pin of the board. With its propeller it draws up to 1.75 A; a pin hardly gives a hundredth of that. Put a logic level MOSFET in between."}, "source": "amazon"}, {"level": "info", "text": {"tr": "Mavi ya da beyaz kablo.", "en": "The blue or the white wire."}, "source": "amazon"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [35.4, 69.6], "to": [0, 5], "width": 0.8},
+    {"use": "leg", "at": [39.6, 69.6], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [36.3, 55], "color": "#d0332a", "width": 0.9, "points": [[0.3, -14.5], [0.1, -7], [-0.4, 0], [-0.8, 8], [-0.9, 14.6]]},
+    {"use": "cable", "at": [38.7, 55], "color": "#2f5fd0", "width": 0.9, "points": [[-0.3, -14.5], [-0.1, -7], [0.4, 0], [0.8, 8], [0.9, 14.6]]},
+    {"use": "disc", "id": "motor", "at": [37.5, 37.5], "d": 8.5, "tone": "#c6cbcf", "height": 20, "material": "metal", "title": {"tr": "Motor", "en": "Motor"}, "info": {"tr": "İçinde demir çekirdek yoktur; yalnız kendi üstüne sarılmış ince bir tel bobin döner. Bu yüzden çok hafiftir ve çok çabuk hızlanır.", "en": "It has no iron core; only a thin coil of wire wound onto itself turns. That makes it very light and very quick to speed up."}},
+    {"use": "disc", "at": [37.5, 37.5], "d": 7, "tone": "#26292d", "height": 20.2},
+    {"use": "shaft", "id": "turning", "at": [37.5, 37.5], "d": 6, "tone": "#dfe5e9", "from": 22, "height": 23.4, "title": {"tr": "Pervanenin dönüşü", "en": "How the propeller turns"}, "info": {"tr": "Dakikada on binlerce turu göz izleyemez; bu yüzden pervane burada çok daha yavaş döner. Yönü ve hızın azalıp artması gerçektir.", "en": "The eye cannot follow tens of thousands of turns a minute, so the propeller turns far slower here. Its direction and how the speed rises and falls are real."}, "blades": 37.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1, "source": "amazon", "where": "table, starting voltage 1.0 V at most", "when": {"tr": "Bu gerilimin altında dönmeye başlamayabilir. Uçmak için 3 V'un üstü gerekir.", "en": "Below this it may not start to turn. Flying needs more than 3 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "abra", "where": "Specifications, voltage 3.7-5 VDC", "when": {"tr": "Bu satıcının verdiği üst sınır. Başka satıcılar 3,7 V yazar; tek hücreli lityum pil en güvenlisidir.", "en": "The upper edge of this shop. Others say 3.7 V; one lithium cell is the safest supply."}},
+    "supplyMilliamps": {"value": 1750, "source": "amazon", "where": "table, rated load current 1750 mA max", "when": {"tr": "Pervaneyle dönerken en çok. Pervanesiz en çok 200 mA.", "en": "At most while it turns its propeller. Without one at most 200 mA."}},
+    "supplyMilliampsPeak": {"value": 2000, "source": "abra", "where": "Specifications, max current 2 A", "when": {"tr": "Kalkarken en çok.", "en": "At most when it starts."}}
+  },
+  "works": {
+    "as": "motor",
+    "pins": {"plus": "+", "minus": "-"},
+    "spins": [[0.8, 0], [3.2, 45000]],
+    "source": "amazon",
+    "where": "Table: 45,000 turns a minute without a load at the rated 3.2 V; starting voltage 0.8 V. In between a straight line. With the propeller it is 30,500"
+  },
+  "guide": [
+    {"text": {"tr": "Motorun bir ucunu pilin artısına, öteki ucunu lojik seviyeli bir MOSFET'in (örneğin IRLZ44N) D bacağına bağla. S bacağı GND'ye gider.", "en": "Connect one end of the motor to the plus of the battery and the other one to the leg D of a logic level MOSFET (for example an IRLZ44N). S goes to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Kartın PWM pini ile G arasına 220 Ω, G ile GND arasına 10 kΩ koy. 10 kΩ, kart açılırken motorun kendiliğinden dönmesini önler.", "en": "Put 220 Ω between the PWM pin of the board and G, and 10 kΩ from G to GND. The 10 kΩ keep the motor from starting by itself while the board wakes up."}},
+    {"text": {"tr": "Motorun iki ucu arasına bir diyot koy; çizgili ucu artı tarafa gelsin.", "en": "Put a diode across the two ends of the motor, with its ring on the plus side."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Pervaneyi takmadan önce programını dene. Dönen pervaneye elini, saçını ve gözünü yaklaştırma.", "en": "Try your program before you put the propeller on. Keep hands, hair and eyes away from a turning propeller."}},
+    {"text": {"tr": "Dronda iki motor saat yönünde, iki motor ters yönde döner; aynı yönde dönenler çaprazdır. Pervaneler de iki türlüdür, karıştırma.", "en": "In a drone two motors turn clockwise and two the other way round; those that turn the same way stand across from each other. There are two kinds of propellers too, do not mix them up."}}
+  ],
+  "sources": [
+    {"id": "amazon", "title": "YoungRC 8520 Coreless Motor 8.5 x 20mm + 75mm CW CCW Propeller (shop page with a data table)", "url": "https://www.amazon.com/dp/B0BV6P4XYX", "accessed": "2026-12-31"},
+    {"id": "abra", "title": "D-M-8520 8.5x20mm Coreless Motor Reverse, ABRA Electronics (shop page with data)", "url": "https://abra-electronics.com/quadcopters/motors/d-m-8520-8520-coreless-motor-reverse.html", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Body 8.5 mm wide and 20 mm long, propeller 75 mm: both shop pages. Seen from above, as it hangs in a drone. The shape of the blades is judged from the photos. Drawn from scratch.",
+  "review": {
+    "state": "draft",
+    "date": "2026-12-31",
+    "open": "Motors of this size are sold with 35,000 to 53,000 turns a minute; the numbers are from one shop page. No maker's data sheet was found. The bench knows the speed without a load; the propeller slows the real motor to about two thirds."
+  }
+}

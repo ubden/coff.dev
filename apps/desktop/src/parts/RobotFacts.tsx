@@ -1,17 +1,17 @@
-import { Arm, Balancer, Belt, degrees, Hand, Turret, Walker, type Robot, type Tally } from '@coff/robot';
+import { Arm, Balancer, Belt, degrees, Drone, Hand, Plotter, Rover, Turret, Walker, type Robot, type Tally } from '@coff/robot';
 import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
-import { useNumber } from './Pins.tsx';
+import { useNumber, usePercent } from './Pins.tsx';
 
 /** What a running robot does right now, in the numbers that matter for its kind. */
 export function RobotFacts({ robot }: { robot: Robot }) {
   const text = useText();
   const number = useNumber();
+  const percent = usePercent();
   /** `|| 0` turns -0 into 0. */
   const round = (v: number, digits: number) => number(Math.round(v * 10 ** digits) / 10 ** digits || 0);
   const cm = (mm: number) => `${round(mm / 10, 1)} cm`;
   const way: [string, string] = [text(R.way), `${round(robot.way / 1000, 2)} m`];
-  const goals = robot.place.goals?.length ?? 0;
   const facts: [name: string, value: string][] = [];
   if (robot instanceof Arm) {
     facts.push([text(R.ahead), cm(robot.reach.ahead)], [text(R.height), cm(robot.reach.z)], [text(R.holds), text(robot.holds ? R[`${robot.holds.cube.look}Cube`] : R.nothing)]);
@@ -28,15 +28,28 @@ export function RobotFacts({ robot }: { robot: Robot }) {
   } else if (robot instanceof Hand) {
     const { sign } = robot;
     facts.push([text(R.fingers), `${number(robot.count)} / ${number(robot.bent.length)}`], ...(sign ? [[text(R.sign), text(R[sign])] as [string, string]] : []));
+  } else if (robot instanceof Plotter) {
+    facts.push([text(R.pen), text(robot.stuck ? R.penStuck : robot.writes ? R.penDown : R.penUp)], [text(R.penAt), robot.at.map((v) => round(v, 1)).join(' / ') + ' mm'], [text(R.ink), cm(robot.ink)]);
+  } else if (robot instanceof Drone) {
+    facts.push([text(R.flies), robot.crashed ? text(R.crashed) : cm(robot.z)], [text(R.highest), cm(robot.highest)], [text(R.slope), `${round(degrees(Math.max(Math.abs(robot.pitch), Math.abs(robot.roll))), 0)}°`], [text(R.speed), `${round(Math.hypot(robot.pace, robot.drift) / 10, 0)} cm/s`]);
   } else if (robot instanceof Turret) {
-    facts.push([text(R.pan), `${round(degrees(robot.yaw), 0)}°`], [text(R.tilt), `${round(degrees(robot.pitch), 0)}°`]);
+    facts.push([text(R.pan), `${round(degrees(robot.yaw), 0)}°`]);
+    if (robot.fit.joints.length > 1) facts.push([text(R.tilt), `${round(degrees(robot.pitch), 0)}°`]);
+    if (robot.sun) facts.push([text(R.panelSees), percent(robot.facing())]);
     if (robot.fit.laser) facts.push([text(R.laser), text(!robot.beam ? R.laserOff : robot.beam.meets === undefined ? R.laserPast : R.laserOn)]);
     if (robot.fit.joints.length > 2) facts.push([text(R.ballsLeft), number(robot.left)], [text(R.knocked), number(robot.downs)]);
   } else {
-    facts.push([text(R.speed), `${round(Math.abs(robot.pace) / 10, 0)} cm/s`], way);
+    const { fit, place, cover, drift, dark } = robot;
+    facts.push([text(R.speed), robot instanceof Rover && robot.falls ? text(R.offTable) : `${round(Math.abs(robot.pace) / 10, 0)} cm/s`], way);
+    if (fit.body === 'mecanum') facts.push([text(R.sideways), `${round(Math.abs(drift) / 10, 0)} cm/s`]);
+    if (robot instanceof Rover && fit.body === 'car') facts.push([text(R.steer), `${round(robot.steered, 0)}°`]);
+    if (robot instanceof Rover && fit.pen) facts.push([text(R.pen), text(robot.writes ? R.penDown : R.penUp)]);
+    if (cover) facts.push([text(place.cover === 'grass' ? R.mown : R.cleaned), percent(cover.share)]);
+    const candles = place.lamps.filter((l) => l.flame).length;
+    if (candles && fit.fans) facts.push([text(R.putOut), `${number(dark.size)} / ${number(candles)}`]);
     if (robot.place.hills?.length) facts.push([text(R.slope), `${round(degrees(Math.acos(Math.min(1, robot.up[2]))), 0)}°`], [text(R.level), `${round(robot.z, 0)} mm`]);
   }
-  if (goals) facts.push([text(R.done), `${number(robot.done)} / ${number(goals)}`]);
+  if (robot.tasks) facts.push([text(robot.place.goals?.some((g) => g.out) ? R.pushedOut : R.done), `${number(robot.done)} / ${number(robot.tasks)}`]);
   return (
     <dl className="gauges">
       {facts.map(([name, value]) => (

@@ -14,7 +14,7 @@ const hold = (at: Record<string, number>, perMinute: Motors['perMinute'] = () =>
 describe('which robot somebody builds from the same circuit', () => {
   it('offers what the parts are enough for, and takes the first one unless told otherwise', () => {
     expect(fit(2, motor).builds).toEqual(['wheels', 'tracks', 'balance']);
-    expect(fit(4, motor).builds).toEqual(['wheels', 'tracks']);
+    expect(fit(4, motor).builds).toEqual(['wheels', 'tracks', 'mecanum']);
     expect(fit(4, servo).body).toBe('arm');
     expect(fit(4, servo, 'biped').body).toBe('biped');
     expect(fit(5, servo, 'hand').joints.map((j) => j.role)).toEqual(['thumb', 'index', 'tall', 'ring', 'small']);

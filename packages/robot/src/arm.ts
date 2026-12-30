@@ -1,8 +1,8 @@
 import type { Point } from '@coff/catalog';
 import { push, under, type Loose } from './cubes.ts';
-import type { Fit, Role } from './fit.ts';
+import type { Eye, Fit, Role } from './fit.ts';
 import type { Place } from './places.ts';
-import { clamp, Robot, type Motors } from './robot.ts';
+import { clamp, COLOURS, LIT, Robot, type Motors, type Reading } from './robot.ts';
 import { degrees, radians } from './shapes.ts';
 
 /** Millimetres of an arm whose rods always keep its hand level. */
@@ -24,6 +24,8 @@ export const ARM = {
 /** The claw is shut at this angle of its servo and a millimetre wider with each of these degrees. */
 const SHUT = 20;
 const EACH = 4 / 3;
+/** Millimetres above the table up to which a color sensor sees something. */
+const NEAR = 45;
 /** The largest turn of a joint that is worked out in one go. */
 const STEP = 1.5;
 
@@ -155,6 +157,14 @@ export class Arm extends Robot {
       // The palm.
       push(loose, x - (ARM.finger / 2 + 14) * cos, y - (ARM.finger / 2 + 14) * sin, 12);
     }
+  }
+
+  /** A color sensor lies on the table and sees the cube above it, when that is near enough. */
+  protected override notice(eye: Eye): Reading {
+    const { x, y } = this.eye(eye, () => 90);
+    const over = this.cubes.find((c) => c.z < NEAR && Math.max(Math.abs(c.x - x), Math.abs(c.y - y)) < c.cube.size / 2 + 4);
+    const [red, green, blue] = over ? COLOURS[over.cube.look].map((v) => v * (1 - over.z / (2 * NEAR))) : [3, 3, 3];
+    return this.sense(eye, { red: red!, green: green!, blue: blue!, lux: over ? LIT : LIT / 5 }, 1);
   }
 
   private carry(): void {

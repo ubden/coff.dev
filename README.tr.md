@@ -77,7 +77,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 ## Neler yapar
 
 **Kur**
-- **134 kart ve 651 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
+- **134 kart ve 653 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - **Tek adımda başka kart.** Arduino'nun yerine ESP32 koy: kablolar aynı işi yapan pinlere geçer, program uyar, yeni kart istiyorsa 5 V'luk sinyale iki direnç eklenir.
 - **Hatalar sen kablo çekerken bulunur:** kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım.
 
@@ -85,7 +85,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Arduino ve MicroPython** programları devrede çalışır. Yazarken öneri gelir, istersen satır satır ilerlersin, hatalar sade sözlerle anlatılır.
 - **Gerçek sayılar.** Bütün devrenin gerilim ve akımları hesaplanır. Zamanı bin kat yavaşlat, kondansatörün dolmasını izle.
 - **Ekranlar, sensörler ve motorlar** bilinen kütüphaneleriyle karşılık verir. Kaydırıcıyla sensörü ısıt, ekrana dokun, kumandaya bas.
-- **Robotlar:** tekerlekli, paletli, iki, dört ve altı bacaklı robotlar, robot kol, el, konveyör ve taret; duvarlı, çizgili, lambalı ve yokuşlu yerlerde.
+- **Robotlar:** tekerlekli, paletli, direksiyonlu ve yana da giden arabalar, iki, dört, altı ve sekiz bacaklılar, robot kolu, el, konveyör bandı, taretler, çizim makinesi ve dron; duvarlı, çizgili, lambalı, tozlu ve tepeli yerlerde.
 - **Lab içinde WiFi.** Kartının sayfasını ekrandaki telefonda aç. Program internete çıkmaz.
 - **Seri ekran, çizici, ölçü aleti ve osiloskop,** masada da sinyal üreteci ve akım sınırlı güç kaynağı. Ölçü aleti gerilimi, etkin değeri, direnci ve kablodaki akımı okur, diyotun yönünü söyler; osiloskop tetik bekler, dalganın tayfını ve bozulmasını gösterir, kaydı CSV ya da VCD olarak indirir.
 - **Gerçek masadaki gibi.** Düğmelere fareyle ya da klavyenden seçtiğin tuşla bas. Bir kabloyu başka bir kablonun üstüne bırak, birleşsinler. Dirençsiz LED yanar, yerine yenisini takarsın.
@@ -112,7 +112,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - FreeRTOS'un görevleri, kuyrukları, semaforları ve zamanlayıcıları ESP32'de (iki çekirdekte) ve Uno'da çalışır. Görevin yığınındaki baytlar sayılmaz; biraz küçük kalan yığın burada fark edilmez.
 - MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) kablolanır ve denetlenir ama henüz program çalıştırmaz.
-- 651 parçanın 468'inde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
+- 653 parçanın 470'inde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
 - Bluetooth Low Energy ve kamera görüntüsü henüz yok.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.

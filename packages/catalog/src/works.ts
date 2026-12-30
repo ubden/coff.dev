@@ -50,7 +50,7 @@ export interface Works {
    * voltage at which it just stands still, so it has 0 turns. Above the last pair it goes on along the same line.
    */
   spins?: [volts: number, turns: number][];
-  /** For "photodiode": microamperes that light lets through, at some values of `lux`. Flat outside. */
+  /** For "photodiode" and "solar": microamperes that light makes, at some values of `lux`. Flat outside. */
   light?: [lux: number, microamps: number][];
   /** For "step-driver": the parts of a step by the number at `size`: [1, 2, 4, 8, …]. */
   sizes?: number[];
@@ -201,6 +201,8 @@ export const WORKS = {
   laser: { plus: 'one', minus: 'one' },
   /** Lets a current through from its cathode to its anode that grows with the light, see `light`. */
   photodiode: { anode: 'one', cathode: 'one' },
+  /** Makes a current out of light, see `light`. `volts`: what it reaches in its brightest light when nothing is connected. */
+  solar: { plus: 'one', minus: 'one' },
   /**
    * Moves the current in two coils on by one step at each pulse. `size`: pins that choose smaller steps, lowest
    * bit first; `fault`: joined to `sleep` with 10 kΩ on the board, so it is 1 while the driver is awake.
@@ -425,7 +427,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   if ((works.as === 'current-sensor') !== !!works.perAmp) bad('"perAmp" belongs to the behaviour "current-sensor"');
   const resists = ['current-sensor', 'signal'].includes(works.as) || SLIDERS.has(works.as) || MEASURED.has(works.as);
   if (resists ? !(works.ohms! > 0) && works.as !== 'ina219' : works.ohms !== undefined) bad('"ohms" belongs to parts that measure a current, to signal generators and to resistors with a sliding contact');
-  if (['shunt', 'signal'].includes(works.as) !== !!works.volts) bad('"volts" belongs to the behaviours "shunt" and "signal"');
+  if (['shunt', 'signal', 'solar'].includes(works.as) !== !!works.volts) bad('"volts" belongs to the behaviours "shunt", "signal" and "solar"');
   if (works.tails && !['digit-driver', 'digit-counter'].includes(works.as)) bad('"tails" belongs to a digit');
   if (works.levels) {
     const { up, down, of } = works.levels;
@@ -451,7 +453,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   }
   if ((works.as === 'motor') !== !!works.spins) bad('"spins" belongs to the behaviour "motor"');
   if (works.spins && (works.spins.length < 2 || works.spins[0]![1] !== 0 || !rises(works.spins))) bad('"spins" needs two rising pairs or more, and the first one has 0 turns');
-  if ((works.as === 'photodiode') !== !!works.light) bad('"light" belongs to the behaviour "photodiode"');
+  if (['photodiode', 'solar'].includes(works.as) !== !!works.light) bad('"light" belongs to the behaviours "photodiode" and "solar"');
   if (works.light && (works.light.length < 2 || !rises(works.light) || !senses.has('lux'))) bad('"light" needs two rising pairs or more, and "lux" in "senses"');
   if (works.amps !== undefined && (works.as !== 'step-driver' || !(works.amps > 0))) bad('"amps" is the current of a "step-driver"');
   const outputs = new Set([...OUTPUTS.flatMap((job) => jobOf(works, job)), ...Object.keys(works.gates ?? {})]);

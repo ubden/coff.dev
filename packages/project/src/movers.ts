@@ -26,6 +26,9 @@ const RUN_UP = 0.12;
 /** A motor that turns wants to be looked at again after this many seconds. */
 const LOOK = 0.02;
 
+/** How gently the current of a solar cell falls near its highest voltage, as a share of that voltage: from the measured curve of the Voltaic P123. */
+const BEND = 0.0925;
+
 /** Turns in a second that the eye can still follow when it sees about 30 pictures in that time. */
 const FOLLOWS = 3.5;
 
@@ -120,6 +123,13 @@ export function buildMover(kit: Kit): boolean {
       // In front of the light it is an ordinary junction. The one of the BPW34 has 0.35 V while 47 µA pass.
       const forward = junction(0.35, 47e-6, 0.026);
       add(new Curve(uid, [anode, cathode], [node(anode), node(cathode)], (volts) => forward(volts) - between(works.light!, socket.sense('lux')) * 1e-6));
+      return true;
+    }
+    case 'solar': {
+      const ends = [list('plus')[0]!, list('minus')[0]!] as const;
+      const most = works.light!.at(-1)![1] * 1e-6;
+      const forward = junction(works.volts!, most, works.volts! * BEND);
+      add(new Curve(uid, [...ends], [node(ends[0]), node(ends[1])], (volts) => forward(volts) - between(works.light!, socket.sense('lux')) * 1e-6));
       return true;
     }
     case 'motor': {

@@ -18,11 +18,12 @@ export interface Wall extends Box {
   look: (typeof WALL_LOOKS)[number];
 }
 
-/** A black line on the light floor. */
+/** A line on the light floor. It is black unless it has a color. */
 export interface Stripe {
   points: readonly Point[];
   closed?: true;
   width: number;
+  look?: (typeof WALL_LOOKS)[number];
 }
 
 export interface Lamp {
@@ -45,6 +46,10 @@ export interface Cube {
 export interface Goal {
   at: Point;
   size: number;
+  /** Only something of this color belongs there. */
+  look?: (typeof WALL_LOOKS)[number];
+  /** The other way round: a circle, so wide, in which nothing may stay. */
+  out?: true;
 }
 
 /** A round hill, or a hollow when `tall` is below zero. */
@@ -110,6 +115,10 @@ export function readDrive(data: unknown): Drive {
     const l = list(v);
     return l.length === 2 ? [number(l[0]), number(l[1])] : fail();
   };
+  const paint = (v: unknown) => {
+    const look = WALL_LOOKS.find((l) => l === v);
+    return look && { look };
+  };
   const { place, start, things, seats, build } = record(data);
   const drive: Drive = { place: typeof place === 'string' ? place : fail() };
   if (start !== undefined) {
@@ -124,8 +133,8 @@ export function readDrive(data: unknown): Drive {
         return { at: point(at), size: point(size), tall: number(tall), look: WALL_LOOKS.find((l) => l === look) ?? 'wall', ...(turned !== undefined && { turned: number(turned) }) };
       }),
       stripes: list(t.stripes).map((s) => {
-        const { points, closed, width } = record(s);
-        return { points: list(points).map(point), width: number(width), ...(closed === true && { closed }) };
+        const { points, closed, width, look } = record(s);
+        return { points: list(points).map(point), width: number(width), ...(closed === true && { closed }), ...paint(look) };
       }),
       lamps: list(t.lamps).map((l) => {
         const { at, candela, flame } = record(l);
@@ -137,7 +146,12 @@ export function readDrive(data: unknown): Drive {
           return { at: point(at), size: number(size), look: WALL_LOOKS.find((l) => l === look) ?? 'red', ...(turned !== undefined && { turned: number(turned) }) };
         }),
       }),
-      ...(t.goals !== undefined && { goals: list(t.goals).map((g) => ({ at: point(record(g).at), size: number(record(g).size) })) }),
+      ...(t.goals !== undefined && {
+        goals: list(t.goals).map((g) => {
+          const { at, size, look, out } = record(g);
+          return { at: point(at), size: number(size), ...paint(look), ...(out === true && { out }) };
+        }),
+      }),
       ...(t.hills !== undefined && { hills: list(t.hills).map((h) => ({ at: point(record(h).at), radius: number(record(h).radius), tall: number(record(h).tall) })) }),
       ...(t.targets !== undefined && {
         targets: list(t.targets).map((g) => {

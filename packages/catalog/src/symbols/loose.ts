@@ -333,9 +333,10 @@ export const servo = define<{ w: number; h: number; tone?: string; angle?: numbe
  * The shaft of a motor from above. `arm`: a white arm of this length sits on it, otherwise a small red mark
  * shows how it turns. `flat`: how wide the shaft is where it is filed off. `cut`: how much is filed off one side only.
  * `cross`: a small wheel with four spokes. It stands for the end of a shaft that lies on its side, as seen from
- * its front, because from above nobody could see such a shaft turn.
+ * its front, because from above nobody could see such a shaft turn. `blades`: a propeller with two blades that
+ * reach this far from the middle.
  */
-export const shaft = define<{ d: number; from?: number; height: number; tone?: string; flat?: number; cut?: number; arm?: number; cross?: true }>({
+export const shaft = define<{ d: number; from?: number; height: number; tone?: string; flat?: number; cut?: number; arm?: number; cross?: true; blades?: number }>({
   size: (p) => [p.d, p.d],
   draw: () => undefined,
   turns: (p) => {
@@ -343,7 +344,7 @@ export const shaft = define<{ d: number; from?: number; height: number; tone?: s
     return {
       at: [0, 0],
       start: 0,
-      reach: Math.max(r, p.arm ?? 0) + 1,
+      reach: Math.max(r, p.arm ?? 0, p.blades ?? 0) + 1,
       draw: (pen) => {
         const x = Math.sqrt(Math.max(0, r * r - f * f));
         const fill = { linear: [-r, -r, r, r] as [number, number, number, number], stops: [[0, lighter(tone, 0.3)], [0.5, tone], [1, darker(tone, 0.3)]] as [number, string][] };
@@ -358,12 +359,21 @@ export const shaft = define<{ d: number; from?: number; height: number; tone?: s
           pen.circle(0, 0, r * 0.8, { fill: darker(tone, 0.35) });
           for (const [x, y] of [[r * 0.8, 0], [0, r * 0.8]] as const) pen.line([[-x, -y], [x, y]], tone, r * 0.26);
         }
+        if (p.blades) {
+          const [far, wide] = [p.blades, p.blades * 0.14];
+          for (const way of [1, -1]) {
+            pen.path(`M${way * r * 0.5} 0C${way * far * 0.3} ${way * -wide * 1.3} ${way * far * 0.7} ${way * -wide * 1.1} ${way * far} ${way * -wide * 0.45}Q${way * far * 1.02} ${way * wide * 0.2} ${way * far * 0.94} ${way * wide * 0.35}C${way * far * 0.6} ${way * wide * 0.5} ${way * far * 0.3} ${way * wide * 0.45} ${way * r * 0.5} 0z`, { fill: { linear: [0, -wide, 0, wide], stops: [[0, lighter(tone, 0.25)], [1, darker(tone, 0.12)]] }, stroke: darker(tone, 0.4), width: 0.18 });
+            // One tip has a color, so that the eye can see it turn.
+            if (way > 0) pen.path(`M${far * 0.86} ${-wide * 0.78}Q${far * 0.95} ${-wide * 0.62} ${far} ${-wide * 0.45}Q${far * 1.02} ${wide * 0.2} ${far * 0.94} ${wide * 0.35}L${far * 0.86} ${wide * 0.4}z`, { fill: '#e0352b' });
+          }
+          pen.circle(0, 0, r, { fill, stroke: darker(tone, 0.5), width: 0.12 });
+        }
         if (p.arm) arm(pen, p.arm);
-        else pen.line([[0, -r * 0.86], [0, 0]], '#e0352b', Math.max(0.35, r * 0.26));
+        else if (!p.blades) pen.line([[0, -r * 0.86], [0, 0]], '#e0352b', Math.max(0.35, r * 0.26));
       },
       solids: [
         { body: 'cylinder', at: [0, 0], r, z: [p.from ?? 0, p.height], material: 'metal' },
-        ...(p.arm ? [{ body: 'box' as const, at: [0, 1 - p.arm / 2] as [number, number], size: [4, p.arm + 2] as [number, number], z: [p.height, p.height + 1.6] as [number, number], material: 'plastic-white' as const, radius: 1.8 }] : [{ body: 'box' as const, at: [0, -r * 0.45] as [number, number], size: [Math.max(0.5, r * 0.3), r * 0.9] as [number, number], z: [p.height, p.height + 0.3] as [number, number], material: '#e0352b' as const }]),
+        ...(p.blades ? [1, -1].map((way) => ({ body: 'box' as const, at: [(way * p.blades!) / 2, 0] as [number, number], size: [p.blades!, p.blades! * 0.18] as [number, number], z: [p.height - 1.6, p.height - 0.6] as [number, number], material: (way > 0 ? '#e0352b' : 'plastic-white') as '#e0352b', radius: p.blades! * 0.08 })) : p.arm ? [{ body: 'box' as const, at: [0, 1 - p.arm / 2] as [number, number], size: [4, p.arm + 2] as [number, number], z: [p.height, p.height + 1.6] as [number, number], material: 'plastic-white' as const, radius: 1.8 }] : [{ body: 'box' as const, at: [0, -r * 0.45] as [number, number], size: [Math.max(0.5, r * 0.3), r * 0.9] as [number, number], z: [p.height, p.height + 0.3] as [number, number], material: '#e0352b' as const }]),
       ],
     };
   },

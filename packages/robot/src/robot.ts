@@ -1,4 +1,7 @@
 import { senseOf, type Point, type SenseName } from '@coff/catalog';
+import type { Cube } from '@coff/project';
+import { aimsOf, faceOf, walk, type Aim } from './aims.ts';
+import { Cover } from './cover.ts';
 import { PLATES, type Eye, type Fit, type Lamp } from './fit.ts';
 import { keep, looseOf, settle, type Loose } from './cubes.ts';
 import { fenceOf, type Place } from './places.ts';
@@ -40,13 +43,22 @@ export const CONE = { sonar: 15, beam: 12.5 } as const;
 /** Percent of the light that the floor and the line send back. */
 const FLOOR = 90;
 const LINE = 5;
+/** Percent of red, green and blue light that the surfaces send back. */
+export const COLOURS: Record<Cube['look'], readonly [red: number, green: number, blue: number]> = {
+  red: [78, 14, 12],
+  green: [16, 58, 24],
+  blue: [10, 26, 72],
+  wood: [62, 44, 24],
+  wall: [88, 87, 82],
+};
+/** Lux on what a color sensor looks at: its own white light shines on it from close by. */
+export const LIT = 1500;
 /** Radius of the spot on the floor that a sensor sees. */
 const SPOT = 2.5;
 /** Millimetres at which a flame sensor notices a candle. */
 const FLAME = 1000;
-/** Millimetres between two points of the trail, and how many there are. */
-const TRAIL = 6;
-const TRAILS = 4000;
+/** So many points of the trail are kept. */
+const TRAILS = 20_000;
 
 export const clamp = (v: number, low: number, high: number): number => Math.max(low, Math.min(high, v));
 
@@ -64,7 +76,8 @@ export abstract class Robot {
   /** How far legs lift it, and how far ahead of its place it is drawn. */
   high = 0;
   off = 0;
-  readonly trail: Point[] = [];
+  /** The way it took. A pen that was lifted begins again where `first` stands. */
+  readonly trail: (readonly [x: number, y: number, first?: true])[] = [];
   /** Counts how often the trail changed. */
   marks = 0;
   /** Seconds of the world, and when it last ran into something. */
@@ -73,10 +86,19 @@ export abstract class Robot {
   /** Millimetres a second along its nose, and radians a second. */
   pace = 0;
   spin = 0;
+  /** Millimetres a second to its left. */
+  drift = 0;
   /** Millimetres so far. */
   way = 0;
   cubes: Loose[];
-  protected readonly blocks: Block[];
+  aims: Aim[];
+  /** Lamps by their number that something has put out. */
+  readonly dark = new Set<number>();
+  /** Dust or grass, for one that rolls over it. */
+  cover: Cover | undefined;
+  /** What stands still, and that together with what moves. */
+  protected fixed: Block[];
+  protected blocks: Block[];
 
   constructor(fit: Fit, place: Place) {
     this.fit = fit;
@@ -84,8 +106,11 @@ export abstract class Robot {
     const [x, y, turned] = place.start;
     this.start = { x, y, a: radians(turned) };
     this.pose = { ...this.start };
-    this.blocks = [...(place.open ? [] : fenceOf(place)), ...place.walls].map(blockOf);
+    this.fixed = this.blocks = [...(place.open ? [] : fenceOf(place)), ...place.walls].map(blockOf);
     this.cubes = (place.cubes ?? []).map(looseOf);
+    this.aims = aimsOf(place);
+    if (place.cover) this.cover = new Cover(place, this.fixed);
+    this.lead();
   }
 
   /** A change of the wiring or of a box does not send it back to the start. */
@@ -93,13 +118,24 @@ export abstract class Robot {
     const { start } = this;
     if (!earlier || earlier.fit.body !== this.fit.body || earlier.place.id !== this.place.id) return;
     if (earlier.place.cubes === this.place.cubes) this.cubes = earlier.cubes;
+    this.aims = this.aims.map((aim) => earlier.aims.find((a) => a.target === aim.target) ?? aim);
     if (earlier.start.x !== start.x || earlier.start.y !== start.y || earlier.start.a !== start.a) return;
     this.pose = { ...earlier.pose };
     this.time = earlier.time;
     this.way = earlier.way;
     this.trail.push(...earlier.trail);
     this.marks = earlier.marks + 1;
+    if (earlier.place === this.place) this.cover = earlier.cover;
+    if (earlier.place.lamps === this.place.lamps) for (const i of earlier.dark) this.dark.add(i);
+    this.lead();
     this.collide();
+  }
+
+  /** Moves the targets that move and puts all of them in the way. */
+  protected lead(): void {
+    if (!this.aims.length) return;
+    walk(this.aims, this.time, this.pose);
+    this.blocks = [...this.fixed, ...this.aims.filter((a) => !a.hit).map(faceOf)];
   }
 
   /** Back to where it was put down. */
@@ -108,8 +144,12 @@ export abstract class Robot {
     this.cubes = (this.place.cubes ?? []).map(looseOf);
     this.trail.length = 0;
     this.marks++;
-    this.way = this.pace = this.spin = 0;
+    this.way = this.pace = this.spin = this.drift = 0;
     this.bumped = -Infinity;
+    this.dark.clear();
+    if (this.place.cover) this.cover = new Cover(this.place, this.fixed);
+    for (const aim of this.aims) Object.assign(aim, { down: 0, hit: false, put: false });
+    this.lead();
   }
 
   /** Lets the time go on. */
@@ -117,12 +157,14 @@ export abstract class Robot {
     const before = { ...this.pose };
     this.move(seconds, motors);
     this.time += seconds;
+    this.lead();
     keep(this.cubes, this.blocks, this.place.size);
     settle(this.cubes, seconds);
     const { pose } = this;
     const [dx, dy] = [pose.x - before.x, pose.y - before.y];
     this.way += Math.hypot(dx, dy);
     this.pace = seconds > 0 ? (dx * Math.cos(pose.a) + dy * Math.sin(pose.a)) / seconds : 0;
+    this.drift = seconds > 0 ? (dy * Math.cos(pose.a) - dx * Math.sin(pose.a)) / seconds : 0;
     this.spin = seconds > 0 ? (pose.a - before.a) / seconds : 0;
     this.mark();
   }
@@ -132,10 +174,21 @@ export abstract class Robot {
   /** Pushes the robot out of the walls. */
   protected abstract collide(): void;
 
+  /** Where its trail is drawn now. Undefined while the pen is up. */
+  protected nib(): Point | undefined {
+    return [this.pose.x, this.pose.y];
+  }
+  /** Millimetres between two points of the trail. */
+  protected readonly grain: number = 6;
+  private lifted = true;
+
   private mark(): void {
+    const at = this.nib();
+    if (!at) this.lifted = true;
     const last = this.trail.at(-1);
-    if (last && Math.hypot(last[0] - this.pose.x, last[1] - this.pose.y) < TRAIL) return;
-    this.trail.push([this.pose.x, this.pose.y]);
+    if (!at || (!this.lifted && last && Math.hypot(last[0] - at[0], last[1] - at[1]) < this.grain)) return;
+    this.trail.push(this.lifted ? [...at, true] : at);
+    this.lifted = false;
     if (this.trail.length > TRAILS) this.trail.splice(0, TRAILS / 4);
     this.marks++;
   }
@@ -154,12 +207,24 @@ export abstract class Robot {
     if (loose && !loose.held) Object.assign(loose, { x, y, z: 0, fall: 0 });
   }
 
-  /** Puts a target somewhere else. Only a turret has some. */
-  putTarget(_index: number, _at: Point): void {}
+  /** Puts a target somewhere else. */
+  putTarget(index: number, [x, y]: Point): void {
+    const aim = this.aims[index];
+    if (aim) Object.assign(aim, { x, y, down: 0, hit: false, put: true });
+    this.lead();
+  }
 
-  /** How many of the marked squares have a cube on them. */
+  /** How many of the marked squares have a cube on them that belongs there, or how many cubes are out of the ring. */
   get done(): number {
-    return (this.place.goals ?? []).filter(({ at, size }) => this.cubes.some((c) => !c.held && !c.fall && Math.max(Math.abs(c.x - at[0]), Math.abs(c.y - at[1])) <= size / 2)).length;
+    const { goals = [] } = this.place;
+    const [ring] = goals.filter((g) => g.out);
+    if (ring) return this.cubes.filter((c) => Math.hypot(c.x - ring.at[0], c.y - ring.at[1]) > ring.size / 2).length;
+    return goals.filter(({ at, size, look }) => this.cubes.some((c) => !c.held && !c.fall && (!look || look === c.cube.look) && Math.max(Math.abs(c.x - at[0]), Math.abs(c.y - at[1])) <= size / 2)).length;
+  }
+  /** How many there are to do. */
+  get tasks(): number {
+    const { goals = [] } = this.place;
+    return goals.some((g) => g.out) ? this.cubes.length : this.cubes.length && goals.length;
   }
 
   /** How high the floor is here. */
@@ -208,18 +273,36 @@ export abstract class Robot {
       case 'floor':
         return this.sense(eye, { white: this.white(from.x, from.y) }, 1);
       case 'gyro':
-        // Its x looks ahead and its y to the left.
-        return this.sense(eye, { spin: degrees(this.spin), pitch: -degrees(Math.asin(clamp(this.up[0], -1, 1))), roll: degrees(Math.atan2(this.up[1], this.up[2])) }, 0.002);
+        // Its x looks ahead and its y to the left. North is away from the viewer.
+        return this.sense(eye, { heading: (((90 - degrees(this.pose.a)) % 360) + 360) % 360, spin: degrees(this.spin), pitch: -degrees(Math.asin(clamp(this.up[0], -1, 1))), roll: degrees(Math.atan2(this.up[1], this.up[2])) }, 0.002);
       case 'flame':
         return this.sense(eye, { flame: 100 * this.shine(from, true) }, 1);
-      case 'light': {
-        const lux = this.place.lux + this.shine(from, false);
-        const { varies } = eye.item;
-        return varies ? { turned: Math.round(shareAt(varies.steps, lux) * 1000) / 1000 } : this.sense(eye, { lux }, lux < 20 ? 0.1 : 1);
+      case 'light':
+        return this.lit(eye, this.place.lux + this.shine(from, false));
+      case 'colour': {
+        const [red, green, blue] = this.paint(from.x, from.y);
+        return this.sense(eye, { red, green, blue, lux: LIT }, 1);
       }
-      case 'colour':
-        return undefined;
     }
+  }
+
+  /** What a light sensor makes of so many lux. */
+  protected lit(eye: Eye, lux: number): Reading {
+    const { varies } = eye.item;
+    return varies ? { turned: Math.round(shareAt(varies.steps, lux) * 1000) / 1000 } : this.sense(eye, { lux }, lux < 20 ? 0.1 : 1);
+  }
+
+  /** The light that the floor sends back at this place. */
+  private paint(x: number, y: number): readonly [red: number, green: number, blue: number] {
+    if (this.beyond(x, y)) return [0, 0, 0];
+    const on = this.place.stripes.filter(({ points, closed, width }) => awayFrom(points, !!closed, x, y) < width / 2).at(-1);
+    return on ? (on.look ? COLOURS[on.look] : [LINE, LINE, LINE]) : [FLOOR, FLOOR - 2, FLOOR - 6];
+  }
+
+  /** Whether this place is beside a table. */
+  protected beyond(x: number, y: number): boolean {
+    const [w, h] = this.place.size;
+    return !!this.place.open && (x < 0 || y < 0 || x > w || y > h);
   }
 
   /** What a distance sensor looks at: where it is, then the ends of its rays from the right to the left. */
@@ -254,18 +337,19 @@ export abstract class Robot {
     });
   }
 
-  /** Percent of its light that a sensor above this place gets back. */
+  /** Percent of its infrared light that a sensor above this place gets back. Colored paint sends back as much of it as the floor. */
   white(x: number, y: number): number {
+    if (this.beyond(x, y)) return 0;
     let black = 0;
-    for (const { points, closed, width } of this.place.stripes) black = Math.max(black, clamp((width / 2 + SPOT - awayFrom(points, !!closed, x, y)) / (2 * SPOT), 0, 1));
+    for (const { points, closed, width, look } of this.place.stripes) if (!look) black = Math.max(black, clamp((width / 2 + SPOT - awayFrom(points, !!closed, x, y)) / (2 * SPOT), 0, 1));
     return FLOOR + (LINE - FLOOR) * black;
   }
 
   /** Lux from the lamps, or how near a flame looks from 0 to 1. */
   private shine({ x, y, a }: Pose, flames: boolean): number {
     let all = 0;
-    for (const { at, candela, flame } of this.place.lamps) {
-      if (flames && !flame) continue;
+    for (const [i, { at, candela, flame }] of this.place.lamps.entries()) {
+      if ((flames && !flame) || this.dark.has(i)) continue;
       const [dx, dy] = [at[0] - x, at[1] - y];
       const away = Math.hypot(dx, dy) || 1;
       const facing = (dx * Math.cos(a) + dy * Math.sin(a)) / away;

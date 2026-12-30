@@ -1,6 +1,6 @@
 import { senseOf, type Text } from '@coff/catalog';
 import { nameOf, type Lamp, type Target, type Things, type Wall } from '@coff/project';
-import { Balancer, fitRobot, placeFor, placeOf, placesFor, placeSuiting, radians, STAYS, thingsOf, type Body, type Build, type Eye, type Fit, type Reading } from '@coff/robot';
+import { Balancer, fitRobot, placeFor, placeOf, placesFor, placeSuiting, radians, ROLLS, STAYS, thingsOf, type Body, type Build, type Eye, type Fit, type Reading } from '@coff/robot';
 import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
 import { Button } from './Button.tsx';
@@ -11,8 +11,9 @@ import { carry, type RobotState } from './RobotView.tsx';
 
 /** Millimetres in front of the robot at which something new appears. An arm has to reach it. */
 const AHEAD: Partial<Record<Body, number>> = { arm: 150, belt: 150, turret: 360 };
-const ASSUMED = { wheels: R.assumed, tracks: R.assumedTracks, balance: R.assumedBalance, arm: R.assumedArm, hand: R.assumedHand, legs: R.assumedLegs, biped: R.assumedBiped, belt: R.assumedBelt, turret: R.assumedTurret } as const satisfies Record<Body, Text>;
-const BUILT = { wheels: R.rolls, tracks: R.tracks, balance: R.balancing, arm: R.arm, biped: R.biped, hand: R.hand, four: R.four, six: R.six, eight: R.eight } as const satisfies Record<Build, Text>;
+const ASSUMED = { wheels: R.assumed, tracks: R.assumedTracks, mecanum: R.assumedMecanum, car: R.assumedCar, plotter: R.assumedPlotter, drone: R.assumedDrone, balance: R.assumedBalance, arm: R.assumedArm, hand: R.assumedHand, legs: R.assumedLegs, biped: R.assumedBiped, belt: R.assumedBelt, turret: R.assumedTurret } as const satisfies Record<Body, Text>;
+const FIRST: Partial<Record<Body, Text>> = { belt: R.beltFirst, turret: R.turretFirst, hand: R.handFirst, plotter: R.plotterFirst, drone: R.droneFirst };
+const BUILT = { wheels: R.rolls, tracks: R.tracks, mecanum: R.mecanum, car: R.car, plotter: R.plotter, belt: R.belt, balance: R.balancing, arm: R.arm, biped: R.biped, hand: R.hand, four: R.four, six: R.six, eight: R.eight } as const satisfies Record<Build, Text>;
 
 interface Props extends RobotState {
   onPick: (uid: string) => void;
@@ -29,7 +30,12 @@ export function RobotPanel(props: Props) {
   const ready = placeOf(drive?.place);
   const belt = fit.body === 'belt';
   const turret = fit.body === 'turret';
-  const hand = fit.body === 'hand';
+  const plotter = fit.body === 'plotter';
+  /** Nothing can be put in front of these. */
+  const alone = fit.body === 'hand' || plotter;
+  const sunny = !!place.sun;
+  const radar = turret && fit.joints.length === 1;
+  const seated = [...(STAYS.has(fit.body) || fit.body === 'car' ? fit.joints : []), ...(fit.pen ? [{ uid: fit.pen, role: 'pen' as const, flipped: undefined }] : [])];
   const suiting = placesFor(fit.body);
   const places = suiting.includes(ready) ? suiting : [ready, ...suiting];
   const { builds = [] } = fit;
@@ -101,10 +107,14 @@ export function RobotPanel(props: Props) {
         </select>
       )}
       <p className="quiet">{text(ready.tip)}</p>
-      {robot ? <RobotFacts robot={robot} /> : <p className="quiet">{text(belt ? R.beltFirst : turret ? R.turretFirst : hand ? R.handFirst : R.powerFirst)}</p>}
+      {robot ? <RobotFacts robot={robot} /> : <p className="quiet">{text(sunny ? R.sunFirst : radar ? R.radarFirst : FIRST[fit.body] ?? R.powerFirst)}</p>}
       <div className="presses">
-        <Button label={text(R.left)} onClick={() => carry(props, pose, { a: pose.a + radians(15) })} />
-        <Button label={text(R.right)} onClick={() => carry(props, pose, { a: pose.a - radians(15) })} />
+        {!plotter && (
+          <>
+            <Button label={text(R.left)} onClick={() => carry(props, pose, { a: pose.a + radians(15) })} />
+            <Button label={text(R.right)} onClick={() => carry(props, pose, { a: pose.a - radians(15) })} />
+          </>
+        )}
         {robot instanceof Balancer && (
           <>
             <Button label={text(R.nudge)} onClick={() => robot.nudge(1)} />
@@ -112,8 +122,8 @@ export function RobotPanel(props: Props) {
             <Button label={text(R.liftUp)} onClick={() => run!.carry({})} />
           </>
         )}
-        {run && <Button label={text(R.home)} onClick={() => run.goHome()} />}
-        {run && <Button label={text(R.startHere)} onClick={() => carry({ run: null, setDrive }, pose, {})} />}
+        {run && <Button label={text(plotter ? R.newPaper : R.home)} onClick={() => run.goHome()} />}
+        {run && !plotter && fit.body !== 'drone' && <Button label={text(R.startHere)} onClick={() => carry({ run: null, setDrive }, pose, {})} />}
       </div>
       {run && <Phone run={run} />}
 
@@ -137,12 +147,12 @@ export function RobotPanel(props: Props) {
         <>
           <h3>{text(R.wheels)}</h3>
           <ul className="robot-rows" title={text(R.flipHint)}>
-            {fit.wheels.map(({ uid, side, flipped }) => {
+            {fit.wheels.map(({ uid, side, x, flipped }, i) => {
               const speed = run?.stands(uid)?.perMinute;
               return (
                 <li key={uid}>
                   <button type="button" onClick={() => onPick(uid)}>
-                    {belt ? '' : `${text(side === 'left' ? R.leftWheel : R.rightWheel)}: `}{text(nameOf(placedOf(uid), items.get(placedOf(uid).item)!))}
+                    {belt || fit.body === 'car' ? '' : `${plotter ? 'XY'[i] : text(fit.body === 'drone' ? (x > 0 ? (side === 'left' ? R.leftFront : R.rightFront) : side === 'left' ? R.leftBack : R.rightBack) : side === 'left' ? R.leftWheel : R.rightWheel)}: `}{text(nameOf(placedOf(uid), items.get(placedOf(uid).item)!))}
                   </button>
                   {speed !== undefined && <b>{text(R.perMinute).replace('{}', number(Math.round((flipped ? -1 : 1) * speed) || 0))}</b>}
                   <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid, flipped)}>
@@ -154,19 +164,21 @@ export function RobotPanel(props: Props) {
           </ul>
         </>
       )}
-      {STAYS.has(fit.body) && fit.joints.length > 0 && (
+      {seated.length > 0 && (
         <>
-          <h3>{text(belt ? R.gates : R.joints)}</h3>
+          <h3>{text(belt ? R.gates : fit.body === 'arm' || fit.body === 'hand' ? R.joints : R.servos)}</h3>
           <ul className="robot-rows" title={text(R.flipServo)}>
-            {fit.joints.map(({ uid, role, flipped }) => (
+            {seated.map(({ uid, role, flipped }) => (
               <li key={uid}>
                 <button type="button" onClick={() => onPick(uid)}>
                   {role === 'gate' ? '' : `${text(R[role])}: `}{text(nameOf(placedOf(uid), items.get(placedOf(uid).item)!))}
                 </button>
                 {run?.life && <b>{number(Math.round(run.life.bearing(uid)))}°</b>}
-                <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid, flipped)}>
-                  {text(R.flip)}
-                </button>
+                {flipped !== undefined && (
+                  <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid, flipped)}>
+                    {text(R.flip)}
+                  </button>
+                )}
               </li>
             ))}
           </ul>
@@ -183,9 +195,9 @@ export function RobotPanel(props: Props) {
           </div>
         </>
       )}
-      {!hand && <h3>{text(belt ? R.row : R.floor)}</h3>}
-      <div className="presses" hidden={hand}>
-        {turret && (
+      {!alone && !sunny && <h3>{text(belt ? R.row : R.floor)}</h3>}
+      <div className="presses" hidden={alone || sunny}>
+        {(turret || ROLLS.has(fit.body)) && (
           <>
             <Button label={text(R.target)} onClick={() => addTarget({})} />
             <Button label={text(R.movingTarget)} onClick={() => addTarget({ seconds: 12 })} />
@@ -205,7 +217,7 @@ export function RobotPanel(props: Props) {
         {stripes.length > 0 && <Button label={text(R.wipe)} onClick={() => setThings({ stripes: [] })} />}
         {drive?.things && <Button label={text(R.asBefore)} onClick={() => (setTaken(null), setDrive({ things: undefined }))} />}
       </div>
-      <p className="quiet foot">{text(ASSUMED[fit.body])}</p>
+      <p className="quiet foot">{text(sunny ? R.assumedSun : radar ? R.assumedRadar : ASSUMED[fit.body])}</p>
       <div className="presses">
         <Button label={text(R.leave)} onClick={onLeave} />
       </div>

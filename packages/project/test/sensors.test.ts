@@ -186,6 +186,22 @@ describe('parts that follow the light and the heat', () => {
     expect(b.probe('s', 'A', 'K')!).toBeCloseTo(0.35, 1);
   });
 
+  it('the solar panel P123 gives what its curves say', () => {
+    const load = (ohm: number, lux: number) => {
+      const b = wire({ u: uno, s: 'voltaic/p123-solar-panel', r: ohms(ohm) }, ['s:+ r:1', 'r:2 s:-', 's:- u:GND1']);
+      feel(b, { lux });
+      return b.probe('s', '+', '-')!;
+    };
+    // Bright sun: nearly nothing connected, then its best point of 6 V and 100 mA, then nearly a short circuit.
+    expect(load(1_000_000, 120_000)).toBeCloseTo(6.92, 1);
+    expect(load(60, 120_000)).toBeCloseTo(6, 0);
+    expect(load(1, 120_000)).toBeCloseTo(0.1175, 2);
+    // Half of the light gives half of the current, but nearly the whole voltage.
+    expect(load(1, 60_000)).toBeCloseTo(0.059, 2);
+    expect(load(1_000_000, 60_000)).toBeGreaterThan(6);
+    expect(load(1000, 0)).toBeCloseTo(0, 2);
+  });
+
   it.each([['generic/ldr-5mm'], ['vishay/ntc-10k']])('%s changes its resistance from one end to the other', (id) => {
     const b = wire({ u: uno, s: id, r: ohms(10_000) }, ['u:5V s:1', 's:2 r:1', 'r:2 u:GND1', 's:2 u:A0']);
     const at = (turned: number) => {

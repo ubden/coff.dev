@@ -1,8 +1,8 @@
 import { senseOf, type Point } from '@coff/catalog';
-import type { Target } from '@coff/project';
+import { faceOf } from './aims.ts';
 import type { Eye, Fit } from './fit.ts';
 import type { Place } from './places.ts';
-import { clamp, CONE, Robot, type Motors, type Pose, type Spot } from './robot.ts';
+import { clamp, CONE, Robot, type Motors, type Pose, type Reading, type Spot } from './robot.ts';
 import { blockOf, radians, rayAt, type Block } from './shapes.ts';
 
 /** A head that turns and nods, in millimetres seen from the middle of its foot. */
@@ -34,10 +34,11 @@ const PUSHER = { back: 60, gone: 120 } as const;
 /** A ball that lies still goes away after so many seconds, and targets stand up again when all have been down for so long. */
 const GONE = 2.5;
 const AGAIN = 3;
-/** Depth of a target. */
-const DEEP = 14;
 /** Seconds in which one falls over. */
 const FALL = 0.35;
+/** Lux of a clear winter sun, straight from the front, and the seconds it needs from one side to the other. */
+const SUN = 40_000;
+const DAY = 40;
 /** How far the light of the laser is followed. */
 const FAR = 4000;
 
@@ -49,20 +50,6 @@ export interface Ball {
   v: [number, number, number];
   /** Seconds since it hit something. */
   age: number;
-}
-
-/** A target as it stands now. */
-export interface Aim {
-  readonly target: Target;
-  x: number;
-  y: number;
-  /** Where its face looks, in radians. */
-  a: number;
-  /** 0 stands, 1 lies. */
-  down: number;
-  hit: boolean;
-  /** Somebody has put it where it is, so it stays there. */
-  put: boolean;
 }
 
 /** Where the light of the laser goes. */
@@ -78,7 +65,6 @@ export class Turret extends Robot {
   /** Radians to the left and above the level. */
   yaw = 0;
   pitch = 0;
-  aims: Aim[];
   balls: Ball[] = [];
   left: number = TURRET.balls;
   shots = 0;
@@ -94,13 +80,11 @@ export class Turret extends Robot {
 
   constructor(fit: Fit, place: Place, earlier?: Robot) {
     super(fit, place);
-    this.aims = (place.targets ?? []).map((target) => ({ target, x: target.at[0], y: target.at[1], a: 0, down: 0, hit: false, put: false }));
+    // It looks over the fence.
+    this.fixed = this.blocks = place.walls.map(blockOf);
     this.goOn(earlier);
-    if (earlier instanceof Turret) {
-      ({ yaw: this.yaw, pitch: this.pitch, balls: this.balls, left: this.left, shots: this.shots, downs: this.downs } = earlier);
-      this.aims = this.aims.map((aim) => earlier.aims.find((a) => a.target === aim.target) ?? aim);
-    }
-    this.stand();
+    if (earlier instanceof Turret) ({ yaw: this.yaw, pitch: this.pitch, balls: this.balls, left: this.left, shots: this.shots, downs: this.downs } = earlier);
+    this.lead();
   }
 
   protected collide(): void {
@@ -111,35 +95,13 @@ export class Turret extends Robot {
 
   override put(x: number, y: number, a?: number): void {
     super.put(x, y, a);
-    this.stand();
+    this.lead();
   }
 
   override reset(): void {
     super.reset();
     this.balls = [];
     [this.left, this.shots, this.downs, this.quiet] = [TURRET.balls, 0, 0, 0];
-    for (const aim of this.aims) Object.assign(aim, { down: 0, hit: false, put: false });
-    this.stand();
-  }
-
-  override putTarget(index: number, [x, y]: Point): void {
-    const aim = this.aims[index];
-    if (aim) Object.assign(aim, { x, y, down: 0, hit: false, put: true });
-    this.stand();
-  }
-
-  /** Moves the targets that move, turns their faces to the turret and puts them in the way of its sensors. */
-  private stand(): void {
-    for (const aim of this.aims) {
-      const { at, to, seconds = 8 } = aim.target;
-      if (to && !aim.put && !aim.hit) {
-        // Slower at both ends, like a swing.
-        const share = (1 - Math.cos((this.time / seconds) * 2 * Math.PI)) / 2;
-        [aim.x, aim.y] = [at[0] + (to[0] - at[0]) * share, at[1] + (to[1] - at[1]) * share];
-      }
-      if (!aim.hit) aim.a = Math.atan2(this.pose.y - aim.y, this.pose.x - aim.x);
-    }
-    this.blocks.splice(0, this.blocks.length, ...this.place.walls.map(blockOf), ...this.aims.filter((a) => !a.hit).map(faceOf));
   }
 
   protected move(seconds: number, motors: Motors): void {
@@ -155,7 +117,7 @@ export class Turret extends Robot {
     }
     const { throwers = [] } = this.fit;
     this.spinning = throwers.reduce((all, uid) => all + Math.abs(motors.perMinute(uid)), 0) / Math.max(1, throwers.length);
-    this.stand();
+    this.lead();
     this.fly(seconds);
     this.beam = this.fit.laser && motors.lit?.(this.fit.laser) ? this.follow(...this.muzzle(TURRET.laser, -TURRET.below)) : undefined;
     const all = this.aims.length > 0 && this.aims.every((a) => a.hit);
@@ -249,6 +211,39 @@ export class Turret extends Robot {
     return { from, to: [from[0] + dx * far, from[1] + dy * far, from[2] + rise * far], ...(meets !== undefined && { meets }) };
   }
 
+  /** Where the sun stands: radians to the left and above the level. It rises on the left. */
+  get sun(): { yaw: number; high: number } | undefined {
+    if (!this.place.sun) return undefined;
+    // It goes there and comes back, so that nobody has to wait for the next morning.
+    const share = 1 - Math.abs(((this.time / DAY) % 2) - 1);
+    return { yaw: radians(75 - 150 * share), high: radians(12 + 40 * Math.sin(Math.PI * share)) };
+  }
+
+  /** Cosine of the angle between the sun and where something on the head looks, or 0 when the sun is behind it. */
+  facing(turned = 0, raised = 0): number {
+    const { sun } = this;
+    if (!sun) return 0;
+    const [side, up] = [radians(turned), radians(raised)];
+    // Seen from the head: ahead, to the left, up. Then the head nods and turns.
+    const [ahead, left, high] = [Math.cos(up) * Math.cos(side), Math.cos(up) * Math.sin(side), Math.sin(up)];
+    const [far, z] = [ahead * Math.cos(this.pitch) - high * Math.sin(this.pitch), ahead * Math.sin(this.pitch) + high * Math.cos(this.pitch)];
+    const a = this.pose.a + this.yaw;
+    const [x, y] = [far * Math.cos(a) - left * Math.sin(a), far * Math.sin(a) + left * Math.cos(a)];
+    return Math.max(0, x * Math.cos(sun.high) * Math.cos(sun.yaw) + y * Math.cos(sun.high) * Math.sin(sun.yaw) + z * Math.sin(sun.high));
+  }
+
+  /** Light sensors and the solar cell move with the head. */
+  protected override notice(eye: Eye, bearing: (uid: string) => number): Reading | undefined {
+    return eye.kind === 'light' && this.place.sun ? this.lit(eye, this.place.lux + SUN * this.facing(eye.turned, eye.raised)) : super.notice(eye, bearing);
+  }
+
+  override feel(bearing: (uid: string) => number): Map<string, Reading> {
+    const all = super.feel(bearing);
+    const { cell } = this.fit;
+    if (cell && this.place.sun) all.set(cell, { sense: { lux: Math.round(this.place.lux + SUN * this.facing()) } });
+    return all;
+  }
+
   /** Its sensors sit on the plate that turns. */
   override eye({ at, turned }: Eye): Pose {
     const a = this.pose.a + this.yaw;
@@ -268,8 +263,6 @@ export class Turret extends Robot {
     return [[from.x, from.y, TURRET.eyes], ...ends];
   }
 }
-
-const faceOf = ({ x, y, a, target }: Aim): Block => ({ x, y, w: DEEP / 2, d: target.size / 2, cos: Math.cos(a), sin: Math.sin(a) });
 
 function bounce(ball: Ball, rest: number): void {
   ball.v = [-ball.v[0] * rest, -ball.v[1] * rest, ball.v[2] * 0.5];

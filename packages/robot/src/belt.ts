@@ -3,7 +3,7 @@ import type { Cube } from '@coff/project';
 import type { Loose } from './cubes.ts';
 import type { Eye, Fit } from './fit.ts';
 import type { Place } from './places.ts';
-import { clamp, CONE, Robot, type Motors, type Reading, type Spot } from './robot.ts';
+import { clamp, COLOURS, CONE, LIT, Robot, type Motors, type Reading, type Spot } from './robot.ts';
 import { blockOf, overlap, radians, type Block } from './shapes.ts';
 
 /** A conveyor in millimetres. x goes the way its belt moves, y to the left of that, and the origin is below its middle. */
@@ -43,17 +43,7 @@ const GRAVITY = 9810;
 /** How much higher the waiting row stands for each millimetre before the belt. */
 export const SLOPE = 0.16;
 
-/** Percent of red, green and blue light that the surfaces send back. */
-const COLOURS: Record<Cube['look'], readonly [red: number, green: number, blue: number]> = {
-  red: [78, 14, 12],
-  green: [16, 58, 24],
-  blue: [10, 26, 72],
-  wood: [62, 44, 24],
-  wall: [88, 87, 82],
-};
 const RUBBER = [5, 5, 5] as const;
-/** Lux on what a colour sensor looks at: its own white light shines on it from close by. */
-const LIT = 1500;
 
 /** Where a cube is on its way: it waits, rides, goes down a ramp, lies in a box, or somebody has put it on the table. */
 type Where = 'row' | 'belt' | 'ramp' | 'box' | 'table';

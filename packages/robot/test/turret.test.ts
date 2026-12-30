@@ -17,7 +17,7 @@ const PUSH = at('push', 80, servo);
 const fit = (...more: Placed[]): Fit => fitRobot(desk(...HEAD, ...more), all)!;
 
 describe('which circuit is a turret', () => {
-  it('has two or three servos and something to look or to aim with', () => {
+  it('has up to three servos and something to look or to aim with', () => {
     const eyes = fit(at('b', 60, sonar), at('a', 50, sonar), PUSH);
     expect(eyes.body).toBe('turret');
     expect(eyes.joints.map((j) => `${j.uid} ${j.role}`)).toEqual(['pan pan', 'tilt tilt', 'push push']);
@@ -26,7 +26,8 @@ describe('which circuit is a turret', () => {
     expect(placeSuiting(fit(at('l', 50, laser)))).toBe('aim');
     expect(fit(at('l', 50, laser)).laser).toEqual({ uid: 'l', plus: 'S', minus: 'GND' });
     expect(fitRobot(desk(...HEAD), all)).toBeUndefined();
-    expect(fitRobot(desk(HEAD[0]!, at('a', 50, sonar)), all)).toBeUndefined();
+    expect(fitRobot(desk(HEAD[0]!), all)).toBeUndefined();
+    expect(fitRobot(desk(at('a', 50, sonar)), all)).toBeUndefined();
   });
 });
 

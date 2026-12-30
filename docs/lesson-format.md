@@ -18,7 +18,20 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 
 The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
 
-A circuit with two gear motors, four servos (an arm), five servos (a hand), eight and more servos (legs), one gear motor with a sensor or a servo (a conveyor belt), or two and three servos with a distance sensor or a laser (a turret) can also have a `drive`, the floor its robot moves on: `{ "place": "line" }`. Where the same parts are enough for several robots, `"build"` says which one: `wheels`, `tracks` or `balance` for two motors, `arm` or `biped` for four servos, `arm` or `hand` for five, `four`, `six` or `eight` legs for more. Without it the first of these is taken, and six legs from 18 servos on. The places are in [places.ts](../packages/robot/src/places.ts). The servos are read in the order they lie on the desk, row by row from left to right: base, shoulder, elbow and claw of an arm; hip, thigh and knee of each leg, front left, front right, back left, back right; both hips and then both feet of a robot on two legs; the fingers of a hand from the thumb on. The first two servos beside a belt turn an arm across it: 90 degrees is out of the way, 45 sends a cube aside. Its sensors hang above the belt, the one that lies furthest to the left on the desk comes first. The servos of a turret turn its head, lift it, and draw the pusher that throws a ball: back below 60 degrees, gone at 120. The lesson page then shows the robot next to the drawing.
+A circuit whose motors can move something can also have a `drive`, the floor its robot moves on: `{ "place": "line" }`. The places are in [places.ts](../packages/robot/src/places.ts). The motors and sensors say which robot it is:
+
+| Parts | Robot |
+|---|---|
+| Two or four gear motors | Wheels or tracks |
+| One gear motor with a sensor or servos | A conveyor belt, or a car that is steered |
+| Two step motors, a servo for the pen | A drawing machine |
+| Four, five, eight and more servos | An arm, a hand, legs |
+| One to three servos with a distance sensor, a laser or light sensors | A radar, a turret, a panel that follows the sun |
+| Four quick motors with propellers and a gyroscope | A drone |
+
+Where the same parts are enough for several robots, `"build"` says which one: `wheels`, `tracks`, `balance` or, with step motors, `plotter` for two motors, `mecanum` for four, `belt` or `car` for one motor and a servo, `arm` or `biped` for four servos, `arm` or `hand` for five, `four`, `six` or `eight` legs for more. Without it the first of these is taken, and six legs from 18 servos on. On a robot with wheels a servo turns the first distance sensor; without one it holds a pen, which draws from 100 degrees on. A quick motor on it is a fan that blows ahead. `things` in the `drive` puts walls, lines, lamps, cubes, squares, hills and boards on the floor in place of those that belong to it.
+
+The motors of four wheels are read from left to right: front and back left, then front and back right. The two motors that lie further up on the desk are the front of a drone. The servos are read in the order they lie on the desk, row by row from left to right: base, shoulder, elbow and claw of an arm; hip, thigh and knee of each leg, front left, front right, back left, back right; both hips and then both feet of a robot on two legs; the fingers of a hand from the thumb on. The first two servos beside a belt turn an arm across it: 90 degrees is out of the way, 45 sends a cube aside. Its sensors hang above the belt, the one that lies furthest to the left on the desk comes first. The servos of a turret turn its head, lift it, and draw the pusher that throws a ball: back below 60 degrees, gone at 120. The lesson page then shows the robot next to the drawing.
 
 ### What the tests check
 

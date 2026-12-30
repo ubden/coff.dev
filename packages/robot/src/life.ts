@@ -4,9 +4,11 @@ import { Balancer } from './balancer.ts';
 import { Belt } from './belt.ts';
 import { Biped } from './biped.ts';
 import type { Body, Fit } from './fit.ts';
+import { Drone } from './drone.ts';
 import { Hand } from './hand.ts';
 import { Legs } from './legs.ts';
 import type { Place } from './places.ts';
+import { Plotter } from './plotter.ts';
 import type { Motors, Reading, Robot } from './robot.ts';
 import { Rover } from './rover.ts';
 import { Turret } from './turret.ts';
@@ -17,7 +19,7 @@ export const LOOK = 5e-3;
 /** Volts at which a laser made for 5 V can be seen. */
 const LIT = 2.5;
 
-const MADE: Record<Body, new (fit: Fit, place: Place, earlier?: Robot) => Robot> = { wheels: Rover, tracks: Rover, balance: Balancer, arm: Arm, hand: Hand, legs: Legs, biped: Biped, belt: Belt, turret: Turret };
+const MADE: Record<Body, new (fit: Fit, place: Place, earlier?: Robot) => Robot> = { wheels: Rover, tracks: Rover, mecanum: Rover, car: Rover, plotter: Plotter, drone: Drone, balance: Balancer, arm: Arm, hand: Hand, legs: Legs, biped: Biped, belt: Belt, turret: Turret };
 
 /** Ties the motors and sensors of a running circuit to a robot on its floor. */
 export class Life {
@@ -43,8 +45,8 @@ export class Life {
 
   /** The circuit has run for so many seconds, and the robot does the same. Tells whether its sensors notice something new. */
   follow(bench: Bench, seconds: number): boolean {
-    const { joints, neck } = this.robot.fit;
-    for (const uid of neck ? [...joints.map((j) => j.uid), neck] : joints.map((j) => j.uid)) {
+    const { joints, neck, pen } = this.robot.fit;
+    for (const uid of [...joints.map((j) => j.uid), ...(neck ? [neck] : []), ...(pen ? [pen] : [])]) {
       const shown = bench.turn(uid)?.shows;
       if (typeof shown === 'number') this.servos.set(uid, shown);
     }

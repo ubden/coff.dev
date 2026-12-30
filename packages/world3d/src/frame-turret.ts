@@ -9,6 +9,7 @@ const AXLE = TURRET.up - TABLE;
 /** Between the two sheets that carry the head. */
 const APART = 27;
 const TOY = '#ea7b3c';
+const DARK = '#2a2f33';
 const TUBE = { transparent: true, opacity: 0.32, roughness: 0.15 } as const;
 
 /** A round table that a servo turns, with a head on it that another one lifts. What the head carries depends on the circuit. */
@@ -31,9 +32,11 @@ export function turretFrame(fit: Fit, itemOf: ItemOf): Frame {
   const cheek = () => drill(outline([[-34, 3], [32, 3], [16, AXLE - 14], [11, AXLE + 10], [-11, AXLE + 10], [-17, AXLE - 14]], 7), [0, AXLE, 5], [0, 30, 11]);
   for (const side of [-1, 1]) shop.loose(shop.put(sheet(cheek()), wood, [0, 0, side * APART], table), 0, 0, side * 24);
   shop.put(new THREE.BoxGeometry(3, 26, 2 * APART - 3), wood[0]!, [-26, 16, 0], table);
-  const tilt = uidOf('tilt')!;
-  servo(shop, tilt, itemOf(tilt), shop.loose(shop.group([0, AXLE, APART + 1.5], table), 0, 0, 58)).rotation.x = -Math.PI / 2;
-  if (fit.eyes.length) {
+  const tilt = uidOf('tilt');
+  if (tilt) servo(shop, tilt, itemOf(tilt), shop.loose(shop.group([0, AXLE, APART + 1.5], table), 0, 0, 58)).rotation.x = -Math.PI / 2;
+  const looks = fit.eyes.some((e) => e.kind !== 'light');
+  const lights = fit.eyes.some((e) => e.kind === 'light') || !!fit.cell;
+  if (looks) {
     // The sensors stand on a shelf in front.
     const shelf = shop.group([0, 0, 0], table);
     shop.put(floorSheet(outline([[14, -54], [36, -54], [42, 0], [36, 54], [14, 54]], 5)), wood, [0, TURRET.eyes - TABLE - 16, 0], shelf);
@@ -66,7 +69,14 @@ export function turretFrame(fit: Fit, itemOf: ItemOf): Frame {
     horn = shop.group([0, 0, 4], back);
     shop.put(new RoundedBoxGeometry(5, 24, 2.4, 2, 1.1), '#f0efe9', [0, 10, 0], horn);
     shop.put(new THREE.BoxGeometry(30, 4, 24), wood[0]!, [-32, -17, 0], head);
-  } else {
+  } else if (lights) {
+    // An upright board that carries a solar cell, and above it a cross between the light sensors: its shadow tells them where the light is.
+    shop.put(new RoundedBoxGeometry(4, 78, 78, 3, 2), wood[0]!, [18, 0, 0], head);
+    shop.put(new THREE.BoxGeometry(24, 12, 30), '#59636a', [4, 0, 0], head);
+    shop.put(new RoundedBoxGeometry(4, 54, 58, 3, 2), wood[0]!, [18, 64, 0], head);
+    shop.put(new THREE.BoxGeometry(30, 50, 2), DARK, [34, 64, 0], head);
+    if (fit.eyes.filter((e) => e.kind === 'light').length > 2) shop.put(new THREE.BoxGeometry(30, 2, 54), DARK, [34, 64, 0], head);
+  } else if (tilt || fit.laser) {
     shop.put(new RoundedBoxGeometry(58, 22, 30, 3, 4), '#e8ecef', [10, 0, 0], head, { roughness: 0.4 });
     along(10, 6, '#59636a', [40, 0, 0], head);
   }

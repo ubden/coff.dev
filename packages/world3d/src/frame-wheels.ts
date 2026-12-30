@@ -17,9 +17,10 @@ export function motor(shop: Workshop, uid: string, itemOf: ItemOf, x: number, ou
   }
 }
 
-/** A wheel with its tyre, `out` is 1 on the right. */
-export function wheel(shop: Workshop, uid: string, x: number, out: number): THREE.Object3D {
-  const node = shop.loose(shop.group([x, RADIUS, (out * TRACK) / 2]), 0, 0, out * 70);
+/** A wheel with its tyre, `out` is 1 on the right and `away` how far it is from the middle. */
+export function wheel(shop: Workshop, uid: string, x: number, out: number, away = TRACK / 2, to: THREE.Object3D = shop.node): THREE.Object3D {
+  const node = shop.group([x, to === shop.node ? RADIUS : 0, out * away], to);
+  if (to === shop.node) shop.loose(node, 0, 0, out * 70);
   node.userData.uid = uid;
   shop.put(new THREE.CylinderGeometry(RADIUS, RADIUS, WHEEL.wide, 48).rotateX(Math.PI / 2), '#1b1d1f', undefined, node, { roughness: 0.9 });
   for (const face of [-1, 1]) {
@@ -35,12 +36,33 @@ export function wheel(shop: Workshop, uid: string, x: number, out: number): THRE
   return node;
 }
 
+/** Rollers around a wheel that can roll to its side. They stand at 45 degrees, on opposite corners the same way. */
+const ROLLERS = 9;
+
+function mecanumWheel(shop: Workshop, uid: string, x: number, out: number): THREE.Object3D {
+  const node = shop.loose(shop.group([x, RADIUS, (out * TRACK) / 2]), 0, 0, out * 70);
+  node.userData.uid = uid;
+  const wide = WHEEL.wide + 4;
+  shop.put(new THREE.CylinderGeometry(RADIUS - 11, RADIUS - 11, wide - 6, 40).rotateX(Math.PI / 2), YELLOW, undefined, node);
+  for (const face of [-1, 1]) shop.put(new THREE.CylinderGeometry(RADIUS - 6, RADIUS - 6, 1.6, 40).rotateX(Math.PI / 2), '#59636a', [0, 0, (face * wide) / 2], node, METAL);
+  const lean = out * Math.sign(x) * (Math.PI / 4);
+  for (let i = 0; i < ROLLERS; i++) {
+    const a = (i * 2 * Math.PI) / ROLLERS;
+    const spoke = shop.group([0, 0, 0], node);
+    spoke.rotation.z = a;
+    const roller = shop.put(new THREE.CapsuleGeometry(6, wide - 2, 6, 16).rotateX(Math.PI / 2), '#1b1d1f', [0, RADIUS - 6.4, 0], spoke, { roughness: 0.9 });
+    roller.rotation.y = lean;
+  }
+  shop.put(new THREE.CylinderGeometry(5, 5, wide + 3, 20).rotateX(Math.PI / 2), '#8f969b', undefined, node, { metalness: 0.8 });
+  return node;
+}
+
 export function wheelFrame(fit: Fit, itemOf: ItemOf): Frame {
   const shop = new Workshop();
   const wheels = fit.wheels.map(({ uid, side, x }) => {
     const out = side === 'left' ? -1 : 1;
     motor(shop, uid, itemOf, x, out, TRACK / 2 - WHEEL.wide / 2);
-    const node = wheel(shop, uid, x, out);
+    const node = fit.body === 'mecanum' ? mecanumWheel(shop, uid, x, out) : wheel(shop, uid, x, out);
     return { uid, node };
   });
   if (fit.wheels.length === 2) {

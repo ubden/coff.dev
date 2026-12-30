@@ -1,12 +1,12 @@
 import type { Target } from '@coff/project';
-import { TURRET, type Turret } from '@coff/robot';
+import { Turret, TURRET, type Robot } from '@coff/robot';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { LOOKS } from './ground.ts';
 
 const LASER = '#ff2f25';
 
-/** What a turret aims at, the light of its laser and the balls that fly. */
+/** The boards that a robot aims at or follows, the light of its laser and the balls that fly. */
 export class Range {
   readonly node = new THREE.Group();
   private readonly boards = new THREE.Group();
@@ -34,7 +34,9 @@ export class Range {
   }
 
   /** True when something that throws a shadow has moved. */
-  show({ aims, balls, beam }: Turret, held?: number): boolean {
+  show(robot: Robot, held?: number): boolean {
+    const { aims } = robot;
+    const { balls, beam } = robot instanceof Turret ? robot : { balls: [], beam: undefined };
     let moved = false;
     if (aims.length !== this.shown.length || aims.some((a, i) => a.target !== this.shown[i])) {
       this.clear();
@@ -68,14 +70,6 @@ export class Range {
       this.beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), way.normalize());
     }
     return moved;
-  }
-
-  /** There is no turret. */
-  rest(): void {
-    if (this.shown.length) this.clear();
-    this.shown = [];
-    this.balls.count = 0;
-    this.beam.visible = this.dot.visible = false;
   }
 
   private clear(): void {

@@ -67,7 +67,7 @@ describe('files', () => {
     const drive: Drive = {
       place: 'line',
       start: [100, 200, 90],
-      things: { walls: [{ at: [1, 2], size: [3, 4], tall: 5, look: 'red', turned: 6 }], stripes: [{ points: [[0, 0], [10, 0]], width: 20, closed: true }], lamps: [{ at: [7, 8], candela: 9, flame: true }] },
+      things: { walls: [{ at: [1, 2], size: [3, 4], tall: 5, look: 'red', turned: 6 }], stripes: [{ points: [[0, 0], [10, 0]], width: 20, closed: true }, { points: [[5, 0], [5, 9]], width: 90, look: 'red' }], lamps: [{ at: [7, 8], candela: 9, flame: true }], goals: [{ at: [1, 2], size: 60, look: 'blue' }, { at: [3, 4], size: 500, out: true }] },
       seats: { a: { at: [1, 2], turned: 3 }, b: { flipped: true } },
     };
     const p = { ...emptyProject('car'), drive };

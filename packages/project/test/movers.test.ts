@@ -447,7 +447,7 @@ describe('bars that light by their legs', () => {
 });
 
 describe('shafts that can be seen to turn', () => {
-  it.each(['towerpro/sg90', 'towerpro/mg996r', 'generic/stepper-28byj-48', 'stepperonline/17hs13-0404s1', 'generic/dc-motor-130', 'dfrobot/fit0016-gearmotor', 'generic/rotary-encoder-ky-040'])('%s', (id) => {
+  it.each(['towerpro/sg90', 'towerpro/mg996r', 'generic/stepper-28byj-48', 'stepperonline/17hs13-0404s1', 'generic/dc-motor-130', 'generic/coreless-motor-8520', 'dfrobot/fit0016-gearmotor', 'generic/rotary-encoder-ky-040'])('%s', (id) => {
     const item = load(id);
     const [piece, more] = itemTurning(item);
     expect(piece?.slides).toBeUndefined();

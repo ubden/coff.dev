@@ -7,6 +7,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export const LOOKS = { wall: '#e4e2da', wood: '#c39a63', red: '#d9534a', blue: '#3f7fd0', green: '#4fa565' } as const;
 const FLOOR = '#d6d3c9';
 const TABLE = '#e6dcc8';
+const MOWN = '#a9cc86';
 export const INK = '#17181a';
 /** Millimetres between two corners of a floor with hills. */
 const MESH = 20;
@@ -47,7 +48,7 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
   const ctx = canvas.getContext('2d')!;
   // Millimetres, with y away from the viewer as on the floor.
   ctx.setTransform(fine, 0, 0, -fine, 0, h * fine);
-  ctx.fillStyle = open ? TABLE : FLOOR;
+  ctx.fillStyle = open ? TABLE : place.cover === 'grass' ? MOWN : FLOOR;
   ctx.fillRect(0, 0, w, h);
   for (const { at: [x, y], radius, tall } of hills) {
     const shade = ctx.createRadialGradient(x, y, 0, x, y, radius);
@@ -71,11 +72,21 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
   for (let x = 100; x < w; x += 100) (ctx.moveTo(x, 0), ctx.lineTo(x, h));
   for (let y = 100; y < h; y += 100) (ctx.moveTo(0, y), ctx.lineTo(w, y));
   ctx.stroke();
-  for (const { at: [x, y], size } of goals) {
-    ctx.fillStyle = 'rgba(58,160,92,.28)';
-    ctx.strokeStyle = '#3aa05c';
+  for (const { at: [x, y], size, look = 'green', out } of goals) {
+    ctx.fillStyle = ctx.strokeStyle = LOOKS[look];
     ctx.lineWidth = 2.5;
+    if (out) {
+      // Nothing may stay inside of this ring.
+      ctx.globalAlpha = 0.09;
+      ctx.beginPath();
+      ctx.arc(x, y, size / 2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      continue;
+    }
+    ctx.globalAlpha = 0.28;
     ctx.fillRect(x - size / 2, y - size / 2, size, size);
+    ctx.globalAlpha = 1;
     ctx.strokeRect(x - size / 2, y - size / 2, size, size);
   }
   ctx.lineCap = ctx.lineJoin = 'round';
@@ -85,8 +96,10 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
   ctx.beginPath();
   for (const { at, to } of targets) if (to) (ctx.moveTo(...at), ctx.lineTo(...to));
   ctx.stroke();
-  ctx.strokeStyle = INK;
-  for (const { points, closed, width } of stripes) {
+  for (const { points, closed, width, look } of stripes) {
+    ctx.strokeStyle = look ? LOOKS[look] : INK;
+    // A short piece of color is a field with straight ends, and the line goes on over it.
+    ctx.lineCap = look ? 'butt' : 'round';
     ctx.lineWidth = width;
     ctx.beginPath();
     points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
@@ -97,17 +110,19 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
     // Where it starts and where it looks.
     const { front, back, wide } = PLATES[body];
     const side = body === 'legs' ? 70 : body === 'tracks' ? 40 : 16;
+    // The arms of a drone reach further than its plate, and its place has a mark of its own.
+    const tip = body === 'drone' ? 128 : front + 52;
     ctx.translate(start[0], start[1]);
     ctx.rotate(radians(start[2]));
     ctx.strokeStyle = ctx.fillStyle = 'rgba(24,120,170,.45)';
     ctx.lineWidth = 3;
     ctx.setLineDash([14, 10]);
-    ctx.strokeRect(back - 12, -wide / 2 - side, front - back + 30, wide + 2 * side);
+    if (body !== 'drone') ctx.strokeRect(back - 12, -wide / 2 - side, front - back + 30, wide + 2 * side);
     ctx.setLineDash([]);
     ctx.beginPath();
-    ctx.moveTo(front + 52, 0);
-    ctx.lineTo(front + 28, -14);
-    ctx.lineTo(front + 28, 14);
+    ctx.moveTo(tip, 0);
+    ctx.lineTo(tip - 24, -14);
+    ctx.lineTo(tip - 24, 14);
     ctx.fill();
   }
   mesh.material.map!.needsUpdate = true;
