@@ -23,7 +23,8 @@
   "limits": {
     "switchMilliampsMax": {"value": 600, "source": "datasheet", "where": "page 1, Maximum ratings, collector current DC: -600 mA", "when": {"tr": "Kesin üst sınırdır. B'de 1 kΩ varken 5 V'luk kartta yaklaşık 40 mA'e, 3,3 V'luk kartta 25 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 1 kΩ at B it switches on fully up to about 40 mA from a 5 V board and 25 mA from a 3.3 V board."}},
     "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Maximum ratings, collector-emitter voltage, B open: -60 V", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
-    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 1, Maximum ratings, power dissipation, footnote on the leg temperature", "when": {"tr": "Üst sınırdır, bacakları 25 °C'de kalırsa. Sıcak yerde daha azdır.", "en": "The upper edge, while its legs stay at 25 °C. It is less in a warm place."}}
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 1, Maximum ratings, power dissipation, footnote on the leg temperature", "when": {"tr": "Üst sınırdır, bacakları 25 °C'de kalırsa. Sıcak yerde daha azdır.", "en": "The upper edge, while its legs stay at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 100, "source": "datasheet", "where": "page 2, Characteristics, DC current gain at -IC = 150 mA, -VCE = 10 V, min", "when": {"tr": "150 mA geçerken en az bu kadar. Kimi parçada 300'e kadar çıkar.", "en": "At least this much while 150 mA flow. Some parts reach 300."}}
   },
   "guide": [
     {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, B, C.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: E, B, C."}, "pins": ["E", "B", "C"]},

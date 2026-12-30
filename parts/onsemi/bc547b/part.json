@@ -23,7 +23,9 @@
   "limits": {
     "switchMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector current (DC)", "when": {"tr": "Kesin üst sınırdır. 1 kΩ taban direnciyle 5 V'luk kartta 80 mA'in, 3,3 V'luk kartta 45 mA'in altında kal.", "en": "This is the absolute upper edge. With a 1 kΩ base resistor stay below 80 mA from a 5 V board and below 45 mA from a 3.3 V board."}},
     "switchVoltsMax": {"value": 45, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector-emitter voltage, BC547", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
-    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector power dissipation", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. Sıcak yerde daha azdır.", "en": "The absolute upper edge, not a working value. It is less in a warm place."}}
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector power dissipation", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. Sıcak yerde daha azdır.", "en": "The absolute upper edge, not a working value. It is less in a warm place."}},
+    "currentGain": {"value": 200, "source": "datasheet", "where": "page 2, hFE Classification, class B: 200 to 450 at VCE = 5 V, IC = 2 mA", "when": {"tr": "2 mA geçerken en az bu kadar. Kimi parçada 450'ye kadar çıkar.", "en": "At least this much while 2 mA flow. Some parts reach 450."}},
+    "baseVolts": {"value": 0.66, "source": "datasheet", "where": "page 2, Electrical Characteristics, base-emitter on voltage at VCE = 5 V, IC = 2 mA, typ", "when": {"tr": "2 mA geçerken tipik.", "en": "Typical while 2 mA flow."}}
   },
   "guide": [
     {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: C, B, E.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: C, B, E."}, "pins": ["C", "B", "E"]},

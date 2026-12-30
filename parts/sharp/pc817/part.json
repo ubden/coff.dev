@@ -28,7 +28,9 @@
     "reverseVoltsMax": {"value": 6, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
     "switchVoltsMax": {"value": 80, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
     "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. LED'den 5 mA geçerken C'den en az 2,5 mA geçeceğine güvenebilirsin.", "en": "The absolute upper edge. With 5 mA through the LED you can rely on at least 2.5 mA at C, not on more."}},
-    "powerWattsMax": {"value": 0.2, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, total power dissipation: 200 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+    "powerWattsMax": {"value": 0.2, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, total power dissipation: 200 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 4, Electro-optical Characteristics, forward voltage at IF = 20 mA"},
+    "transferPercent": {"value": 50, "source": "datasheet", "where": "page 4, Electro-optical Characteristics, collector current at IF = 5 mA, VCE = 5 V: 2.5 mA min", "when": {"tr": "LED'den 5 mA geçerken en az. Kimi parçada 600'e kadar çıkar.", "en": "At least this much with 5 mA through the LED. Some parts reach 600."}}
   },
   "guide": [
     {"text": {"tr": "Noktayı sol üste getir. Solda yukarıdan aşağı A ve K, sağda yukarıdan aşağı C ve E durur.", "en": "Turn the dot to the top left. From top to bottom there are A and K on the left, C and E on the right."}, "pins": ["A", "K", "C", "E"]},

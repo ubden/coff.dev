@@ -152,6 +152,28 @@ describe('chips of the catalogue', () => {
     expect(Math.abs(s.amps('ra', '1')) * 1000).toBeLessThan(9);
   });
 
+  it('SN74LS47N shows digits on a display whose plus leg is shared', () => {
+    const letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+    const show = (display: string, plus: string, digits: number[]) => {
+      const parts: Parameters<typeof wire>[0] = { u: uno, c: `${TI}sn74ls47n`, s: display };
+      const wires = [...fed('c'), 'u:5V c:LT', 'u:5V c:RBI', 'u:D2 c:A', 'u:D3 c:B', 'u:D4 c:C', 'u:D5 c:D', `s:${plus} u:5V`];
+      for (const l of letters) {
+        parts[`r${l}`] = ['generic/resistor', { ohms: 330 }];
+        wires.push(`c:${l} r${l}:1`, `r${l}:2 s:${l}`);
+      }
+      const d = new Desk(wire(parts, wires));
+      return digits.map((n) => {
+        const s = d.set({ D2: n & 1 ? 'high' : 'low', D3: n & 2 ? 'high' : 'low', D4: n & 4 ? 'high' : 'low', D5: n & 8 ? 'high' : 'low' });
+        expect(s.overloads).toEqual([]);
+        // About 9 mA flow through a bar that is lit.
+        return letters.map((l) => ((s.light('s', l) ?? 0) > 7e-3 ? 1 : 0)).join('');
+      });
+    };
+    expect(show('kingbright/sa56-11', 'A1', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])).toEqual(['1111110', '0110000', '1101101', '1111001', '0110011', '1011011', '0011111', '1110000', '1111111', '1110011']);
+    // Its sister with a shared minus leg stays dark at this chip.
+    expect(show('kingbright/sc56-11', 'K1', [8])).toEqual(['0000000']);
+  });
+
   it('SN74HC74N takes over its input at the rising clock', () => {
     const d = new Desk(wire({ u: uno, f: `${TI}sn74hc74n` }, [...fed('f'), 'u:D2 f:1D', 'u:D3 f:1CLK', 'u:5V f:1PRE', 'u:D4 f:1CLR']));
     const out = (change: Parameters<Desk['set']>[0]) => ones(d.set(change), 'f', ['1Q', '1/Q']);

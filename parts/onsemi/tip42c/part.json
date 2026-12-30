@@ -23,7 +23,9 @@
   "limits": {
     "switchMilliampsMax": {"value": 6000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. B'den çıkan akımın 10 katına kadar tam açılır.", "en": "The absolute upper edge, and only with a big heat sink. It opens fully up to 10 times the current that leaves at B."}},
     "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, TIP42C", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
-    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 1, Maximum Ratings, total power dissipation at TA = 25 °C", "when": {"tr": "Soğutucusuz ve çevresindeki hava 25 °C iken kesin üst sınırdır.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C."}}
+    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 1, Maximum Ratings, total power dissipation at TA = 25 °C", "when": {"tr": "Soğutucusuz ve çevresindeki hava 25 °C iken kesin üst sınırdır.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C."}},
+    "currentGain": {"value": 30, "source": "datasheet", "where": "page 2, On Characteristics, DC current gain at IC = 0.3 A, VCE = 4.0 V, min", "when": {"tr": "300 mA geçerken en az bu kadar. 3 A'de 15'e kadar düşebilir.", "en": "At least this much while 300 mA flow. It can fall to 15 at 3 A."}},
+    "baseVolts": {"value": 0.64, "source": "datasheet", "where": "page 5, Figure 10, VBE at VCE = 4.0 V, IC = 120 mA, 25 °C, read from the curve", "when": {"tr": "120 mA geçerken tipik. 6 A'de en çok 2 V olur.", "en": "Typical while 120 mA flow. It is 2 V at most at 6 A."}}
   },
   "guide": [
     {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},

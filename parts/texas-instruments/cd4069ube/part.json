@@ -48,5 +48,5 @@
     {"id": "datasheet", "title": "CD4069UB CMOS hex inverter datasheet, Texas Instruments (SCHS054E, revised January 2019)", "url": "https://www.ti.com/lit/ds/symlink/cd4069ub.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "TI datasheet SCHS054E: page 3 (pin configuration, legs 1 to 14). Case PDIP with 14 legs: two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The 2.6 V at 3.3 V are 0.8 x VDD. The outputs have no current limit because the sheet names no single working value. The 2 mA and the 6 mA for the LED come from the typical curves. Inverters side by side, 100 nF and 10 kΩ are common practice. The calculation cannot run a blinker of two inverters yet."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 2.6 V at 3.3 V are 0.8 x VDD. The outputs have no current limit because the sheet names no single working value. The 2 mA and the 6 mA for the LED come from the typical curves. Inverters side by side, 100 nF and 10 kΩ are common practice."}
 }

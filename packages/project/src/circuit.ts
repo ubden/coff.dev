@@ -242,10 +242,10 @@ export class Circuit {
   }
 
   /**
-   * Highest voltage a net can have when it hangs on resistors. "held" says which nets have a voltage of
-   * their own. Every switch, knob and light dependent resistor is tried at both of its ends.
+   * Highest voltage a net can have when it hangs on resistors, and the ohms it comes through. "held" says
+   * which nets have a voltage of their own. Every switch, knob and light dependent resistor is tried at both of its ends.
    */
-  throughResistors(from: Known, held: (k: Known) => number | undefined): number | undefined {
+  throughResistors(from: Known, held: (k: Known) => number | undefined): { volts: number; ohms: number } | undefined {
     // Straight on ground or on a supply: no resistor can change that.
     if (from.grounds.length || from.rails.length) return undefined;
     const index = new Map<Known, number>();
@@ -280,7 +280,7 @@ export class Circuit {
       }
     };
 
-    let top = 0;
+    let top = { volts: 0, ohms: Infinity };
     for (const end of [undefined, ...ends.values()]) {
       const n = free.length;
       const rows = free.map((k, r) => {
@@ -297,19 +297,20 @@ export class Circuit {
         }
         return row;
       });
-      top = Math.max(top, solveFirst(rows));
+      const reached = solveFirst(rows);
+      if (reached.volts > top.volts) top = reached;
     }
     return top;
   }
 }
 
-/** Solves the equations and gives the first unknown. The matrix is small and its diagonal is the largest. */
-function solveFirst(rows: number[][]): number {
+/** Solves the equations for the first net. The matrix is small and its diagonal is the largest. */
+function solveFirst(rows: number[][]): { volts: number; ohms: number } {
   const n = rows.length;
   for (let c = n - 1; c > 0; c--)
     for (let r = 0; r < c; r++) {
       const f = rows[r]![c]! / rows[c]![c]!;
       if (f) for (let i = 0; i <= n; i++) rows[r]![i]! -= f * rows[c]![i]!;
     }
-  return rows[0]![n]! / rows[0]![0]!;
+  return { volts: rows[0]![n]! / rows[0]![0]!, ohms: 1 / rows[0]![0]! };
 }

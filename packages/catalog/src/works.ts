@@ -68,6 +68,8 @@ export interface Works {
 export interface Drive {
   /** Supply voltage for which the numbers hold. */
   supply: number;
+  /** Only for these outputs, where the chip has some that are stronger or weaker than the others. Nothing else in `drive` holds for them then. */
+  pins?: string[];
   /** Towards plus, while the output is 1. Missing: the output only pulls to ground. */
   high?: [volts: number, milliamps: number][];
   /** Towards ground, while the output is 0. */
@@ -341,9 +343,14 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   if ((works.as === 'photodiode') !== !!works.light) bad('"light" belongs to the behaviour "photodiode"');
   if (works.light && (works.light.length < 2 || !rises(works.light) || !senses.has('lux'))) bad('"light" needs two rising pairs or more, and "lux" in "senses"');
   if (works.amps !== undefined && (works.as !== 'step-driver' || !(works.amps > 0))) bad('"amps" is the current of a "step-driver"');
+  const outputs = new Set([...OUTPUTS.flatMap((job) => jobOf(works, job)), ...Object.keys(works.gates ?? {})]);
+  if (works.drive?.length && works.drive.every((d) => d.pins)) bad('"drive" needs an entry without "pins" for the other outputs');
   for (const d of works.drive ?? []) {
     if (!(d.supply > 0)) bad('"drive" needs the supply voltage');
+    if (d.pins && (!d.pins.length || !SWITCHES.has(works.as))) bad('"pins" in "drive" names outputs of a chip that switches');
+    for (const id of d.pins ?? []) if (!pins.has(id) || !outputs.has(id)) bad(`"drive" is for "${id}", which is not an output`);
     if (!d.high && !d.low) bad('"drive" needs "high" or "low"');
+    if (CONTACTS.has(works.as) && !(d.high ?? d.low)?.some(([, milliamps]) => milliamps > 0)) bad('"drive" of a contact needs a pair with a current');
     for (const list of [d.high, d.low]) {
       if (!list) continue;
       if (!list.some(([, mA]) => mA > 0)) bad('"drive" needs a pair with a current');
@@ -378,6 +385,12 @@ export function counterWidths(works: Works): number[] {
 
 /** Behaviours of chips that switch between 0 and 1, which can have some gates more. */
 const SWITCHES: ReadonlySet<string> = new Set(['gates', 'timer', 'ring-counter', 'shift-out', 'shift-in', 'decoder', 'digit-driver', 'digit-counter', 'flip-flops', 'jk-flip-flops', 'latches', 'counter', 'data-selector', 'one-shots', 'comparators', 'pull-downs', 'pull-ups', 'half-bridges', 'h-bridges', 'selector', 'changeovers', 'switches']);
+
+/** Behaviours that connect pins with each other. `drive` says how well. */
+const CONTACTS: ReadonlySet<string> = new Set(['selector', 'changeovers', 'switches']);
+
+/** Jobs of pins that give 0 or 1. */
+const OUTPUTS = ['out', 'inverse', 'carry', 'next', 'discharge', 'timing'];
 
 /** Both numbers of each pair are larger than those of the pair before. */
 const rises = (pairs: readonly (readonly [number, number])[]): boolean => pairs.every(([x, y], i) => x >= 0 && y >= 0 && (i === 0 || (x > pairs[i - 1]![0] && y > pairs[i - 1]![1])));

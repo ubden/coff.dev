@@ -47,7 +47,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       const [w, h] = item.size;
       mkdirSync(out, { recursive: true });
       const name = folder.replace('/', '_');
-      const svg = toSvg(drawItem(item), [-BLEED, -BLEED, w + 2 * BLEED, h + 2 * BLEED], `g${gallery.length}`);
+      const svg = toSvg(drawItem(item), [-BLEED, -BLEED, w + 2 * BLEED, h + 2 * BLEED], `g${gallery.length}-`);
       writeFileSync(join(out, `${name}.svg`), svg);
       gallery.push(`<figure id="${name}" style="--w:${w + 2 * BLEED};--h:${h + 2 * BLEED}">${svg}<figcaption>${item.name}</figcaption></figure>`);
     }

@@ -36,12 +36,12 @@ node tools/check-items.ts --svg out <part of the folder name>     then open out/
 - `style`: `header` (default, hole with a pin), `hole` (bare hole), `castellated`, `socket` (female header; draw the strip with the `header` symbol), `lead` (leg of a loose part; draw it with `leg`), `contact` (breadboard), `flat` (contact that lies on the board: ring for a crocodile clip, strip of an edge connector, small plug such as Qwiic; draw the gold with `mounting-hole` and `ring`, `silk-path` or `plug`).
 - `side`: where the label stands outside the item.
 - `functions`: the rules understand `I2C SDA`, `I2C SCL`, `SPI MOSI`, `SPI MISO`, `SPI SCK`, `SPI CS`, `UART TX`, `UART RX`, `PWM`, `ANALOG OUT` (sensor output that must be measured), and every name that starts with `ADC` (board pin that can measure). They must be written exactly like this and stand on the pins the board uses for them by default. Other names, such as `I2C1 SDA`, are only shown.
-- Words for the legs of transistors and drivers: `BASE` (needs a current, so a resistor), `GATE` (needs a voltage, see the limit `turnOnVolts`), `SINK` (connects the load to ground when it is on: collector of an NPN, drain of an N-channel MOSFET, open output of a driver). An open output never pushes a wire up, so it needs a pull-up resistor. The legs themselves are `passive`; the outputs of a driver chip are `output` and `optional`.
+- Words for the legs of transistors and drivers: `BASE` (needs a current, so a resistor), `GATE` (needs a voltage, see the limit `turnOnVolts`), `SINK` (connects the load to ground when it is on: collector of an NPN, drain of an N-channel MOSFET, open output of a driver). An open output never pushes a wire up, so it needs a pull-up resistor; the rules say so when a board pin reads it without one. The legs themselves are `passive`; the outputs of a driver chip are `output` and `optional`.
 - The legs of an item of the category `led` are called `A` (plus) and `K` (minus); the rules find the direction of the light by these names. Diodes (category `semiconductor`) use the same two names. The first leg of a capacitor with a plus side is `+`, the second `-`; capacitors without one use `1` and `2`. The category of all capacitors is `passive`.
 - `limits`: a limit that holds for this pin only, for example 50 mA for the 3.3 V pin while the 5 V pin gives 500 mA. It wins over the limit of the whole item. Allowed are `railMilliampsMax`, `logicVolts`, `outputVoltsMax`, `ioVoltsMax`, `inputHighVoltsMin`, `ioMilliampsSafe`, `ioMilliampsUp`, `ioMilliampsMax`, `pwmHertz`, `forwardVolts` and `forwardMilliampsMax`. Give a sensor with `ANALOG OUT` its `outputVoltsMax` when it stays below the supply voltage; without it the rules expect the full supply voltage on the wire.
 - `adjustable`: a `rail` whose voltage the user sets. `{"prop": "volts"}` names a setting with a number, for a module with a screw. `{"pin": "ADJ", "volts": 1.25}` is a regulator with two resistors: the rules find them in the circuit and work out the voltage.
 - `ownSupply`: a `supply` pin that must not be fed from the board, for example the motor supply of a driver.
-- `optional`: a pin that usually stays free, for example the second bus of a sensor or a board pin that is wired to the board's own memory. The app does not suggest a wire for it and does not count it as a free pin.
+- `optional`: a pin that usually stays free, for example the second bus of a sensor or a board pin that is wired to the board's own memory. Every other input of a CMOS chip (`inputHighVoltsMin` with `ofSupply`) needs a wire, or the rules warn. The app does not suggest a wire for it and does not count it as a free pin.
 - `notes`: things a beginner would trip over. `danger` can damage something, `caution` causes wrong behaviour, `info` is good to know.
 - `joined`: pins that are the same wire inside the item, for example all GND pins.
 - `contacts`: pairs of pins that a button, switch or knob connects. A button has one pair, `[["1", "3"]]`; a switch with three legs has two, the common leg first: `[["2", "1"], ["2", "3"]]`. A potentiometer gives its wiper and both ends in the same way. Every part of the category `switch` needs it; the wiring check looks through these pairs. If none of the pins in the pairs is a supply or ground, as in a relay or an optocoupler, the check treats them as a circuit of their own. A relay names the contact that is closed at rest first.
@@ -66,15 +66,36 @@ Inputs of many chips follow their own supply: they read "1" from 0.7 x VCC on an
 "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet"}
 ```
 
-Some chips are strong towards GND and weak towards plus. `ioMilliampsSafe` then holds towards GND and `ioMilliampsUp` for a pin that is 1. A speaker or a buzzer with a coil gets `coilOhms` and is heard as fast as its voltage changes; one that beeps by itself gets `toneHertz`. A Zener diode gets `zenerVolts`.
+Some chips are strong towards GND and weak towards plus. `ioMilliampsSafe` then holds towards GND and `ioMilliampsUp` for a pin that is 1. A speaker or a buzzer with a coil gets `coilOhms` and is heard as fast as its voltage changes; one that beeps by itself gets `toneHertz`.
 
 `pwmHertz` is the speed of PWM on a board when a program sets nothing else. Pins with another speed get their own.
 
 Boards also name the speed and memory of their main chip: `clockMegahertz`, `flashKilobytes` (memory for the program) and `ramKilobytes`. Use the memory that belongs to the board as it is sold: a separate memory chip counts when programs are stored in it. 1 MB is 1024 KB. When a board is sold with different sizes, write the smallest one and name the others in `when`.
 
+`ioMilliampsTotal` is what all outputs may give together. With power on, the app adds up the pins of a board; at a chip it looks at the current through the supply and ground legs.
+
+### Values of semiconductors
+
+With these limits the circuit calculation follows the real part. All of them are optional: without one it uses the usual value in the last column.
+
+| Limit | Meaning | Without it |
+| --- | --- | --- |
+| `forwardMilliamps` | the current at which `forwardVolts` was measured, for LEDs, diodes and the light of an optocoupler | LED: `forwardVolts` belongs to a small current. Diode: `forwardMilliampsMax` |
+| `zenerMilliamps` | the test current of `zenerVolts` | 5 mA |
+| `zenerOhms` | the dynamic resistance at that current; it says how far the voltage falls with less current | 6 Ω |
+| `currentGain` | how many times the base current can flow from C to E | 100 |
+| `baseVolts` | voltage between B and E while 2 % of `switchMilliampsMax` flow. Above 1 V the app takes it for two transistors in one (Darlington), which also keeps about 0.7 V between C and E | 0.7 V |
+| `transferPercent` | share of the light current that an optocoupler passes on | 50 % |
+| `thresholdVolts` | voltage at G at which a MOSFET starts to open | half of `turnOnVolts` |
+| `onOhms` | resistance between D and S with `turnOnVolts` at G | 0.1 Ω |
+
+Take the typical value. If the sheet has none, take the smallest one for a gain and the middle of the smallest and the largest one for a threshold, and say in `when` which one it is. If a value was read from a curve, say so in `where`. Leave out what the sheet does not say.
+
+A MOSFET between shut and open follows a square law: nothing flows below `thresholdVolts`, above it the current grows with the square of the rest. The curve is drawn through the one point that the sheet gives, `onOhms` at `turnOnVolts`. So an IRF520N with only 5 V at its gate carries part of the current, and some more voltage than `turnOnVolts` lowers the resistance a little further. This is good enough to see whether a motor turns or an LED lights up. The curves in the sheet are better close to the threshold.
+
 ## Behaviour
 
-`works` tells the circuit calculation what a chip does with its pins. A chip with it works in a circuit with power on: a 555 blinks, a counter counts, a driver turns its motor.
+`works` tells the circuit calculation what a chip does with its pins. A chip with it works in a circuit with power on: a 555 blinks, a counter counts, a driver turns its motor. Its `supplyVoltsMin` says when it switches off: `h-bridges` and `step-driver` watch their supply like the real ones and stop below 94 % of it, other chips stop below 82 %, and `amplifiers` get weaker below one half.
 
 ```
 "works": {
@@ -88,7 +109,7 @@ Boards also name the speed and memory of their main chip: `clockMegahertz`, `fla
 
 - `as`: one of the behaviours in [works.ts](../packages/catalog/src/works.ts), with a sentence about each: `gates`, `timer`, `ring-counter`, `counter`, `shift-out`, `shift-in`, `decoder`, `data-selector`, `digit-driver`, `digit-counter`, `flip-flops`, `jk-flip-flops`, `latches`, `one-shots`, `comparators`, `amplifiers`, `shunt`, `current-sensor`, `pull-downs`, `pull-ups`, `half-bridges`, `h-bridges`, `selector`, `changeovers`, `switches`, `sensor`, `ranger`, `servo`, `motor`, `laser`, `stepper`, `step-driver`, `photodiode`, `encoder` and `level-shifter`.
 - `pins`: which pin does which job, one name or a list. The jobs of each behaviour are in the same file. Lists that belong together stand in the same order: the first input belongs to the first output.
-- `drive`: how strong the outputs are. Each pair is the voltage that the output loses and the current in mA that flows then, both rising. `high` counts from the supply down, `low` from ground up. In the example a pin that is 1 loses 0.2 V at 4 mA, so 4.3 V are left of 4.5 V. Take the typical values of the datasheet, not the guaranteed ones: the app shows what usually happens. Give several supplies when the datasheet has them; the app works out the ones in between. A first pair with 0 mA says that nothing flows below that voltage.
+- `drive`: how strong the outputs are. Each pair is the voltage that the output loses and the current in mA that flows then, both rising. `high` counts from the supply down, `low` from ground up. In the example a pin that is 1 loses 0.2 V at 4 mA, so 4.3 V are left of 4.5 V. Take the typical values of the datasheet, not the guaranteed ones: the app shows what usually happens. Give several supplies when the datasheet has them; the app works out the ones in between. A first pair with 0 mA says that nothing flows below that voltage. An entry with `pins` holds only for the outputs it names, for example `{"supply": 4.5, "pins": ["SER OUT"], "high": [[0.3, 4]], "low": [[0.3, 4]]}`: use it when some outputs are stronger or weaker than the others. For `switches`, `selector` and `changeovers` the first pair with a current gives the resistance of the closed contact; it is worked out for the supply the chip gets.
 - `levels`: when an input changes to 1 (`up`) and back to 0 (`down`), as a share of the supply or, with `"of": "volts"`, in volts. Needed for Schmitt triggers and for inputs that do not follow the supply. Without it an input changes at half the supply.
 - `open`: inputs that something on the module holds at 1 while no wire is connected, for example a jumper. The inputs of old TTL chips such as the 74LS00 belong here too.
 - `inverts`: pins that work the other way round. The behaviour says for each job whether it works at 1 or at 0; list an input here when the chip does the opposite, for example a counter that counts when its clock falls, or a `load` that works at 0. An output in the list shows the opposite.

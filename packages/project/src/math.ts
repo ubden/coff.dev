@@ -1,6 +1,8 @@
 /** Linear equations of a fixed size that are filled and solved again and again. The last column is the right side. */
 export class Equations {
   readonly size: number;
+  /** The determinant of what was solved last is below zero. In a circuit that is a point where nothing stays, like a ball on top of a hill. */
+  hill = false;
   private readonly rows: Float64Array[];
 
   constructor(size: number) {
@@ -24,11 +26,14 @@ export class Equations {
   /** Writes the unknowns into `out`. False when there is no single answer. Uses the rows up. */
   solve(out: Float64Array): boolean {
     const { rows, size: n } = this;
+    this.hill = false;
     for (let c = 0; c < n; c++) {
       let best = c;
       for (let r = c + 1; r < n; r++) if (Math.abs(rows[r]![c]!) > Math.abs(rows[best]![c]!)) best = r;
       const row = rows[best]!;
       if (Math.abs(row[c]!) < 1e-18) return false;
+      // Every change of places turns the sign round.
+      if (row[c]! < 0 !== (best !== c)) this.hill = !this.hill;
       rows[best] = rows[c]!;
       rows[c] = row;
       for (let r = c + 1; r < n; r++) {

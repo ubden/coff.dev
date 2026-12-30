@@ -71,5 +71,5 @@
     {"id": "design", "title": "Adafruit DRV8871 Breakout PCB (open Eagle design file), Adafruit", "url": "https://github.com/adafruit/Adafruit-DRV8871-Breakout-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 20.32 x 24.13 mm, holes, pins, terminals and parts: dimensions read from the open Eagle file. Colours and printed names: photo on the Adafruit product page. Drawn with the two screw terminals soldered in. Drawn from scratch, without the logos.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "Terminals are green on the newer photo and blue on an older one. By the formula of the sheet (64 kV / 30 kΩ) the limit is 2.1 A, Adafruit rounds to 2 A. The calculation knows neither this limit nor the chip switching off below 6.1 V."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Terminals are green on the newer photo and blue on an older one. By the formula of the sheet (64 kV / 30 kΩ) the limit is 2.1 A, Adafruit rounds to 2 A. The calculation does not know this limit. The chip stops when its supply falls below 6.1 V and starts again at 6.3 V (typical values of its sheet); the calculation does the same."}
 }

@@ -1,5 +1,5 @@
 import { counterWidths, isDevice, jobOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
-import { Block, Line, type Part } from './flow.ts';
+import { Block, Contact, Line, type Part } from './flow.ts';
 import { above, clamp } from './math.ts';
 import { buildMover } from './movers.ts';
 
@@ -28,6 +28,8 @@ export interface Chip {
   bits: boolean[];
   /** Works out the outputs. `before`: the bits until now; `awake`: the power came on a while ago. */
   react(before: readonly boolean[], awake: boolean): void;
+  /** Its inputs have nothing to do with each other, so it can answer one of them before the others. */
+  single: boolean;
   /** When its power came on. */
   since: number;
   /** What it remembers. Survives when the circuit around it is changed. */
@@ -54,6 +56,14 @@ export type Level = boolean | undefined;
 
 /** Amplification of an amplifier that nothing holds back. */
 const GAIN = 1e5;
+/** 1 / ohms of what leaks through an output even where its pairs say that nothing flows. It gives a pin without a load its voltage. */
+const SEEPS = 1e-6;
+/** Drivers that watch their supply, because switches that are only half open would burn. */
+const GUARDED: ReadonlySet<string> = new Set(['h-bridges', 'step-driver']);
+/** Shares of its lowest supply voltage at which a chip starts and at which it stops. The DRV8871 needs 6.5 V, starts at 6.3 V and stops at 6.1 V. */
+const sharesOf = (works: Works) => (GUARDED.has(works.as) ? [0.97, 0.94] : [0.85, 0.82]) as readonly [starts: number, stops: number];
+/** Behaviours that only care about what their inputs are, not about how they changed. */
+const STEADY: ReadonlySet<string> = new Set(['gates', 'comparators', 'data-selector', 'pull-downs', 'pull-ups', 'half-bridges']);
 
 /** Amperes for the volts an output loses, along the pairs of the maker. */
 function along(pairs: readonly [number, number][], volts: number): number {
@@ -78,6 +88,29 @@ export function strength(drive: readonly Drive[], side: 'high' | 'low'): (lost: 
     const lower = known[next - 1]!;
     const share = (supply - lower.supply) / (upper.supply - lower.supply);
     return along(lower.pairs, lost) * (1 - share) + along(upper.pairs, lost) * share;
+  };
+}
+
+/** What the item says about the strength of this output: its own lines, or else those for all. */
+const driveOf = (works: Works, pin: string): Drive[] => {
+  const all = works.drive ?? [];
+  const own = all.filter((d) => d.pins?.includes(pin));
+  return own.length ? own : all.filter((d) => !d.pins);
+};
+
+/** Ohms of a contact in the chip for any supply: in a straight line between the voltages the maker names, and flat outside. */
+function contactOhms(drive: readonly Drive[]): (supply: number) => number {
+  const known = drive
+    .map((d): [number, number] => {
+      const [volts, milliamps] = (d.high ?? d.low!).find(([, mA]) => mA > 0)!;
+      return [d.supply, (volts / milliamps) * 1000];
+    })
+    .sort((a, b) => a[0] - b[0]);
+  return (supply) => {
+    const next = known.findIndex(([volts]) => volts >= supply);
+    if (next <= 0) return known.at(next)![1];
+    const [[low, from], [high, to]] = [known[next - 1]!, known[next]!];
+    return from + ((to - from) * (supply - low)) / (high - low);
   };
 }
 
@@ -138,7 +171,9 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
   const plus = supplies.find((id) => id !== list('power')[0]) ?? supplies[0];
   const minus = item.pins.find((p) => p.kind === 'ground')?.id ?? item.pins[0]!.id;
   const [vcc, gnd] = [node(plus ?? minus), node(minus)];
-  const [high, low] = [strength(works.drive ?? [], 'high'), strength(works.drive ?? [], 'low')];
+  const strengthOf = (pin: string) => [strength(driveOf(works, pin), 'high'), strength(driveOf(works, pin), 'low')] as const;
+  const lowest = item.limits.supplyVoltsMin?.value ?? 2;
+  const [starts, stops] = sharesOf(works);
   const levels = works.levels ?? { up: 0.5, down: 0.48 };
 
   if (works.as === 'shunt') {
@@ -157,6 +192,7 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
     list('out').forEach((out, i) => {
       const [p, m] = [list('plus')[i]!, list('minus')[i]!];
       const { gain } = works;
+      const [high, low] = strengthOf(out);
       const rest = list('reference')[i];
       add(
         // The last node is not a pin: how hard the output pulls, from -1 to 1. Next to nothing between the inputs moves it, but only as far as that.
@@ -165,10 +201,13 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
           // With a fixed amplification the output is what the inputs differ, that many times.
           const back = gain ? (o! - (middle ?? (up! + down!) / 2)) / gain : 0;
           const rule = u! / GAIN + 10 * (above(u! - 1, 0.02) - above(-u! - 1, 0.02)) - (a! - b!) + back;
-          if (supply < 1) return [0, 0, 0, 0, 0, u!, ...(rest ? [0] : [])];
+          // Nothing switches an amplifier off. It works far below the supply its maker recommends, and then gets weaker.
+          const awake = clamp((4 * supply) / lowest - 1);
+          if (!awake) return [0, 0, 0, 0, 0, u!, ...(rest ? [0] : [])];
           const pull = u! - above(u! - 1, 0.02) + above(-u! - 1, 0.02);
-          const gives = pull > 0 ? pull * high(up! - o!, supply) : 0;
-          const takes = pull < 0 ? -pull * low(o! - down!, supply) : 0;
+          // An output that pulls neither way still leaks to both sides. Without that nothing holds it, and its voltage would only be noise.
+          const gives = awake * ((pull > 0 ? pull * high(up! - o!, supply) : 0) + (up! - o!) * SEEPS);
+          const takes = awake * ((pull < 0 ? -pull * low(o! - down!, supply) : 0) + (o! - down!) * SEEPS);
           return [takes - gives, 0, 0, gives, -takes, rule, ...(rest ? [0] : [])];
         }),
       );
@@ -176,10 +215,9 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
     return undefined;
   }
 
-  const chip: Chip = { uid, watch: [], bits: [], react: () => undefined, memory: [], since: 0, alarm: Infinity };
+  const chip: Chip = { uid, watch: [], bits: [], react: () => undefined, memory: [], single: STEADY.has(works.as), since: 0, alarm: Infinity };
   const watch = (f: Chip['watch'][number]): number => (chip.bits.push(false), chip.watch.push(f) - 1);
-  const least = 0.85 * (item.limits.supplyVoltsMin?.value ?? 2);
-  if (plus) watch((v) => v[vcc]! - v[gnd]! - least);
+  if (plus) watch((v, now) => v[vcc]! - v[gnd]! - lowest * (now ? stops : starts));
   // Without a supply pin it works on its input signals alone.
   else watch(() => 1);
 
@@ -209,12 +247,13 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
     let level: Level;
     const free = frees.filter((f) => f.outs.includes(pin)).map((f) => f.at);
     const upside = inverts.has(pin);
+    const [high, low] = strengthOf(pin);
     add(
       new Block(uid, power ? [pin, power, minus] : [pin, minus], power ? [node(pin), node(power), gnd] : [node(pin), gnd], (at) => {
         const [o, up, down] = power ? at : [at[0]!, 0, at[1]!];
-        const supply = power ? up! - down! : (works.drive![0]!.supply);
+        const supply = power ? up! - down! : driveOf(works, pin)[0]!.supply;
         const gives = level === true ? high(up! - o!, supply) : 0;
-        const takes = level === false ? low(o! - down!, supply) : 0;
+        const takes = level === false ? low(o! - down!, supply) + (o! - down!) * SEEPS : 0;
         return power ? [takes - gives, gives, -takes] : [takes, -takes];
       }),
     );
@@ -222,11 +261,11 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
   };
   const outputs = (job: string, power?: string) => list(job).map((pin) => output(pin, power));
   const { memory } = chip;
-  /** Contacts between pins, open for now. Their resistance is what the first pair of `drive` says. */
+  /** Contacts between pins, open for now. */
   const contacts = (from: string[], to: string[]) => {
-    const [volts, milliamps] = works.drive![0]!.high?.[0] ?? works.drive![0]!.low![0]!;
-    const lines = to.map((pin, i) => add(new Line(uid, [from[i]!, pin], [node(from[i]!), node(pin)], 0)));
-    return (i: number, on: boolean) => (lines[i]!.passes = on ? milliamps / volts / 1000 : 0);
+    const ohms = contactOhms(works.drive!);
+    const lines = to.map((pin, i) => add(new Contact(uid, [from[i]!, pin], [node(from[i]!), node(pin)], [vcc, gnd], ohms)));
+    return (i: number, on: boolean) => lines[i]!.close(on);
   };
   /** The gates of the chip. `inner` keeps the wires inside, which later gates use. */
   const gates = () => {

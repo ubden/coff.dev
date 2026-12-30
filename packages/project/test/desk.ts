@@ -24,8 +24,8 @@ export function build(parts: Record<string, string | [string, Placed['props']]>,
     name: 'test',
     items: placed,
     wires: wires.map((w, i) => {
-      const gap = w.indexOf(' ');
-      const [from, to] = [w.slice(0, gap), w.slice(gap + 1)].map((e) => [e.slice(0, e.indexOf(':')), e.slice(e.indexOf(':') + 1)] as [string, string]);
+      // Some pins have a space in their name.
+      const [from, to] = w.split(/ (?=[^ :]+:)/).map((e) => [e.slice(0, e.indexOf(':')), e.slice(e.indexOf(':') + 1)] as [string, string]);
       for (const [uid, pin] of [from!, to!]) if (!items.get(typeof parts[uid] === 'string' ? (parts[uid] as string) : parts[uid]![0])!.pins.some((p) => p.id === pin)) throw new Error(`no pin ${uid}:${pin}`);
       return { id: `w${i}`, from: from!, to: to!, color: 'green' };
     }),

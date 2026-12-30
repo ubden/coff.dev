@@ -19,7 +19,10 @@
   "limits": {
     "zenerVolts": {"value": 5.1, "source": "datasheet", "where": "page 2, Electrical Characteristics, Zener voltage at 5 mA", "when": {"tr": "5 mA geçerken; diyottan diyoda 4,8 ile 5,4 V arasında değişir.", "en": "At 5 mA; it is between 4.8 and 5.4 V from one diode to the next."}},
     "forwardVolts": {"value": 1.5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA", "when": {"tr": "Ters takılırsa, yani A artıda ise, 200 mA'de en çok. O zaman 5,1 V'ta tutmaz.", "en": "At most at 200 mA when it is the wrong way round, with A at plus. Then it does not hold 5.1 V."}},
-    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case at 25 °C", "when": {"tr": "Kesin üst sınırdır; 5,1 V'ta yaklaşık 98 mA eder. Çalışırken 5-10 mA yeter; üretici 5,1 V'u 5 mA'de ölçer.", "en": "The absolute upper edge; at 5.1 V this is about 98 mA. For normal use 5 to 10 mA is enough; the maker measures the 5.1 V at 5 mA."}}
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case at 25 °C", "when": {"tr": "Kesin üst sınırdır; 5,1 V'ta yaklaşık 98 mA eder. Çalışırken 5-10 mA yeter; üretici 5,1 V'u 5 mA'de ölçer.", "en": "The absolute upper edge; at 5.1 V this is about 98 mA. For normal use 5 to 10 mA is enough; the maker measures the 5.1 V at 5 mA."}},
+    "zenerMilliamps": {"value": 5, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IZT1, BZX55C5V1"},
+    "zenerOhms": {"value": 35, "source": "datasheet", "where": "page 2, Electrical Characteristics, dynamic resistance ZZ at IZT1, BZX55C5V1, max", "when": {"tr": "5 mA'de en çok. 1 mA'de 550 Ω'a kadar çıkar.", "en": "At most, at 5 mA. At 1 mA it can be up to 550 Ω."}},
+    "forwardMilliamps": {"value": 200, "source": "datasheet", "where": "page 1, forward voltage at IF = 200 mA"}
   },
   "guide": [
     {"text": {"tr": "Çizgili ucu (K) artı tarafa, öbür ucu (A) GND'ye bağla. Normal diyotla karşılaştırırsan ters durur; doğrusu budur.", "en": "Connect the end with the band (K) to the plus side and the other end (A) to GND. Compared with a normal diode it sits backwards; that is right."}, "pins": ["K", "A"]},

@@ -18,6 +18,95 @@ describe('a part that measures the current of another', () => {
   });
 });
 
+describe('an output that only joins with ground', () => {
+  const TI = 'texas-instruments/';
+  const uno = 'arduino/uno-r3';
+  const ohms = (value: number): [string, { ohms: number }] => ['generic/resistor', { ohms: value }];
+  const about = (parts: Parameters<typeof desk>[0], wires: string[]) => {
+    const { project, items } = desk(parts, wires);
+    return checkProject(project, items).filter((f) => f.rule === 'open-output');
+  };
+  const chips: [string, string, string[]][] = [
+    ['lm339n', '1OUT', ['u:5V c:VCC', 'u:GND1 c:GND']],
+    ['lm393p', '1OUT', ['u:5V c:VCC', 'u:GND1 c:GND']],
+    ['lm311p', 'COLOUT', ['u:5V c:VCC+', 'u:GND1 c:VCC-', 'u:GND2 c:EMITOUT']],
+    ['drv5023ajqlpg', 'OUT', ['u:5V c:VCC', 'u:GND1 c:GND']],
+  ];
+
+  it.each(chips)('%s leaves the pin that reads it in the air', (chip, out, supply) => {
+    const wires = [...supply, `c:${out} u:D2`];
+    const [found, ...more] = about({ u: uno, c: TI + chip }, wires);
+    expect(more).toEqual([]);
+    expect(found).toMatchObject({ level: 'info', pins: [['c', out], ['u', 'D2']] });
+    for (const said of [found!.text.tr, found!.text.en]) expect(said).toMatch(/10 kΩ.*INPUT_PULLUP/s);
+    expect(about({ u: uno, c: TI + chip, r: ohms(10_000) }, [...wires, 'u:D2 r:1', 'r:2 u:5V'])).toEqual([]);
+  });
+
+  it('is quiet where the board of the output carries the resistor itself', () => {
+    expect(about({ u: uno, d: 'pololu/drv8825-carrier' }, ['u:GND1 d:GND1', 'd:FLT u:D2'])).toEqual([]);
+    expect(about({ u: uno, d: 'adafruit/drv8833-breakout' }, ['u:GND1 d:GND', 'd:FLT u:D2'])).toHaveLength(1);
+  });
+
+  it('is told more clearly where the pin has no resistor inside', () => {
+    const [found] = about({ e: 'espressif/esp32-devkitc-v4', c: `${TI}drv5023ajqlpg` }, ['e:3V3 c:VCC', 'e:GND1 c:GND', 'c:OUT e:GPIO34']);
+    expect(found?.level).toBe('caution');
+    expect(found!.text.tr).toContain('3,3 V');
+    for (const said of [found!.text.tr, found!.text.en]) expect(said).not.toContain('INPUT_PULLUP');
+  });
+
+  it('says nothing where something else lifts the wire, or where nobody reads it', () => {
+    const wires = ['u:5V c:VCC', 'u:GND1 c:GND', 'c:OUT u:D2'];
+    expect(about({ u: uno, c: `${TI}drv5023ajqlpg`, r: ohms(330), d: 'generic/led-5mm' }, [...wires, 'u:5V r:1', 'r:2 d:A', 'd:K u:D2'])).toEqual([]);
+    expect(about({ u: uno, c: `${TI}drv5023ajqlpg`, r: ohms(330), d: 'generic/led-5mm' }, ['u:5V c:VCC', 'u:GND1 c:GND', 'u:5V r:1', 'r:2 d:A', 'd:K c:OUT'])).toEqual([]);
+  });
+});
+
+describe('a loose input of a chip', () => {
+  const TI = 'texas-instruments/';
+  const loose = (chip: string, wires: string[], board = 'arduino/uno-r3') => {
+    const { project, items } = desk({ u: board, c: TI + chip }, wires);
+    return checkProject(project, items).filter((f) => f.rule === 'loose-input');
+  };
+  const register = ['u:5V c:VCC', 'u:GND1 c:GND', 'u:D2 c:SER', 'u:D3 c:SRCLK', 'u:D4 c:RCLK'];
+
+  it('is named with the chip, in both languages', () => {
+    const [found, ...more] = loose('sn74hc595n', register);
+    expect(more).toEqual([]);
+    expect(found).toMatchObject({ level: 'caution' });
+    expect(found!.pins.map(([, pin]) => pin).sort()).toEqual(['OE', 'SRCLR']);
+    expect(found!.text.tr).toMatch(/OE.*boşta/i);
+    expect(found!.text.en).toMatch(/OE.*random/);
+  });
+  it('is quiet when every input has a wire', () => expect(loose('sn74hc595n', [...register, 'u:5V c:SRCLR', 'u:GND2 c:OE'])).toEqual([]));
+  it('is not made better by joining two loose ones', () => expect(loose('sn74hc595n', [...register, 'c:SRCLR c:OE'])).toHaveLength(1));
+  it('waits until the chip has its supply', () => expect(loose('sn74hc595n', ['u:D2 c:SER'])).toEqual([]));
+  it('is no trouble for an old TTL chip, which reads it as 1', () => expect(loose('sn74ls00n', ['u:5V c:VCC', 'u:GND1 c:GND', 'u:D2 c:1A'])).toEqual([]));
+});
+
+describe('a diode that holds a pin below its limit', () => {
+  const ohms = (value: number): [string, { ohms: number }] => ['generic/resistor', { ohms: value }];
+  const high = (parts: Parameters<typeof desk>[0], wires: string[]) => {
+    const { project, items } = desk(parts, wires);
+    return checkProject(project, items).some((f) => f.rule === 'too-many-volts');
+  };
+  const nine = (diode?: string, ...wires: string[]) => high({ u: 'arduino/uno-r3', b: 'generic/battery-9v', r: ohms(1000), ...(diode ? { d: diode } : {}) }, ['b:- u:GND1', 'b:+ r:1', 'r:2 u:D2', ...wires]);
+
+  it('may be a Zener diode to ground or a Schottky diode to the supply', () => {
+    expect(nine()).toBe(true);
+    expect(nine('vishay/1n4732a', 'd:K u:D2', 'd:A u:GND2')).toBe(false);
+    expect(nine('vishay/bat85s', 'd:A u:D2', 'd:K u:5V')).toBe(false);
+  });
+  it('has to sit the right way round and must not drop too much', () => {
+    expect(nine('vishay/bat85s', 'd:K u:D2', 'd:A u:5V')).toBe(true);
+    // 0.7 V and more above 5 V are too much for this pin.
+    expect(nine('vishay/1n4148', 'd:A u:D2', 'd:K u:5V')).toBe(true);
+  });
+  it('holds less with more current', () => {
+    const esp = (r: number) => high({ e: 'espressif/esp32-devkitc-v4', r: ohms(r), d: 'vishay/bat85s' }, ['e:5V r:1', 'r:2 e:GPIO4', 'd:A e:GPIO4', 'd:K e:3V3']);
+    expect([esp(10_000), esp(1000), esp(100)]).toEqual([false, false, true]);
+  });
+});
+
 describe('checkProject', () => {
   it('has nothing to say about a correct light', () => expect(rules({ u: 'uno', r: 'resistor', d: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1')).toEqual([]));
   it('has nothing to say about a correct sensor', () => expect(rules({ e: 'esp', b: 'bme' }, 'e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL')).toEqual([]));

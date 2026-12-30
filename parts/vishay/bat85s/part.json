@@ -19,7 +19,8 @@
   "limits": {
     "forwardVolts": {"value": 0.5, "source": "datasheet", "where": "page 1, Electrical Characteristics, forward voltage at IF = 30 mA, max", "when": {"tr": "İçinden 30 mA geçerken en çok. 10 mA'de en çok 0,4 V, 1 mA'de 0,32 V, 100 mA'de 0,8 V.", "en": "At most, while 30 mA flows. It is 0.4 V at most at 10 mA, 0.32 V at 1 mA and 0.8 V at 100 mA."}},
     "forwardMilliampsMax": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward continuous current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Motor ya da LED şeridi için değildir.", "en": "The absolute upper edge, at 25 °C. It is not for a motor or an LED strip."}},
-    "reverseVoltsMax": {"value": 30, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. 1N4148 daha çoğuna dayanır.", "en": "The absolute upper edge, at 25 °C. A 1N4148 survives more."}}
+    "reverseVoltsMax": {"value": 30, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. 1N4148 daha çoğuna dayanır.", "en": "The absolute upper edge, at 25 °C. A 1N4148 survives more."}},
+    "forwardMilliamps": {"value": 30, "source": "datasheet", "where": "page 1, Electrical Characteristics, forward voltage at IF = 30 mA"}
   },
   "guide": [
     {"text": {"tr": "Siyah çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the black line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},

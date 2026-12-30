@@ -65,6 +65,12 @@ const endsOf = (item: Item): [Pin, Pin] | undefined => {
 
 /** Notes about measuring while WiFi is on. They say nothing about a pin that only switches. */
 const WHILE_WIFI = /^(?:Analog reading|While WiFi is on, measuring)/;
+/** Notes about a pin that a resistor on its board holds at 1, and about one of a board that has none inside. */
+const HELD_UP = /resistor on the board holds it at 1|(?:has|is|carries) an? [\d.]+ kΩ (?:pull-up )?resistor|resistors? (?:for this line )?(?:is|are) (?:already )?on the board|ties this pin to 3\.3 V|connects this pin to 5 V/;
+const NO_PULL_UP = /no built-in pull-up|INPUT_PULLUP does not work/;
+const notes = (c: Contact, about: RegExp): boolean => c.pin.notes?.some((n) => about.test(n.text.en)) ?? false;
+/** Parts that the circuit follows from one end to the other. */
+const LINKS = new Set(['passive', 'led', 'switch']);
 /** A pin of a part that knows on and off only. */
 const switches = (c: Contact): boolean => c.pin.kind === 'input' || ((c.pin.kind === 'io' || c.pin.kind === 'output') && !c.pin.functions?.includes('ANALOG OUT'));
 
@@ -290,6 +296,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
           [end(part), end(digital)],
         );
     }
+    checkOpenOutput(k);
     // Two parts with one address
     // A module may offer the bus on both of its edges; it is still one part.
     const bus = parts.filter((c) => has(c, 'I2C SDA') && c.item.i2c).filter((c, i, all) => all.findIndex((o) => o.placed.uid === c.placed.uid) === i);
@@ -445,6 +452,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (both && item.limits.coilOhms) checkWinding(placed, item, me, both, item.limits.coilOhms.value);
     if (item.limits.zenerVolts) checkZener(placed, item, me, item.limits.zenerVolts.value);
     checkDropout(placed, item, me);
+    checkInputs(placed, item, me);
   }
 
   /** A capacitor with a plus leg must not be turned round, and none may see more volts than it survives. */
@@ -630,10 +638,9 @@ export function checkProject(project: Project, items: Items): Finding[] {
       return;
     }
     const open = circuit.throughResistors(k, (n) => driversOf(n, to).find(({ c }) => isSignal(c))?.volts);
-    // A Zener diode on the same wire keeps the voltage down.
-    const held = k.real.flatMap((c) => (c.pin.id === 'K' && c.item.limits.zenerVolts && netOf(c.placed, 'A')?.grounds.length ? [c.item.limits.zenerVolts.value] : []));
-    const volts = open === undefined ? undefined : Math.min(open, ...held);
-    if (volts !== undefined && volts > max + 0.05)
+    if (!open) return;
+    const volts = Math.min(open.volts, ...k.real.flatMap((c) => holds(c, open) ?? []));
+    if (volts > max + 0.05)
       add(
         'too-many-volts',
         'caution',
@@ -641,6 +648,59 @@ export function checkProject(project: Project, items: Items): Finding[] {
         t(`${name(to).tr} ${what} pinine dirençlerin üzerinden ${v(Math.round(volts * 10) / 10, 'tr')} V'a kadar gelebilir, sınırı ${v(max, 'tr')} V. Akım küçük kalır ama pin zamanla bozulabilir. Daha düşük bir gerilim kullan ya da GND'ye giden direnci küçült.`, `Up to ${v(Math.round(volts * 10) / 10, 'en')} V can reach ${what} of ${name(to).en} through the resistors, its limit is ${v(max, 'en')} V. The current stays small, but the pin can suffer over time. Use a lower voltage or a smaller resistor to GND.`),
         [end(to)],
       );
+  }
+
+  /** Volts at which a diode on the wire lets the rest flow away: a Zener diode into ground, any other one into a supply. */
+  function holds(c: Contact, open: { volts: number; ohms: number }): number | undefined {
+    const { zenerVolts, forwardMilliamps } = c.item.limits;
+    if (c.pin.id === 'K' && zenerVolts && netOf(c.placed, 'A')?.grounds.length) return zenerVolts.value;
+    const rail = c.pin.id === 'A' && isDiode(c.item) ? netOf(c.placed, 'K')?.volts : undefined;
+    const drop = limitOf(c.item, 'forwardVolts', c.placed)?.value;
+    if (rail === undefined || drop === undefined) return undefined;
+    // With less current than in the data sheet less voltage stays across it.
+    const milliamps = Math.max(0.001, ((open.volts - rail - drop) / open.ohms) * 1000);
+    return rail + (forwardMilliamps ? Math.max(0, drop + 0.052 * Math.log(milliamps / forwardMilliamps.value)) : drop);
+  }
+
+  /** An output that only joins with ground leaves the pin that reads it in the air half of the time. */
+  function checkOpenOutput(k: Known): void {
+    const out = k.real.find((c) => has(c, 'SINK'));
+    const reader = k.real.find((c) => c.item.kind === 'board' && (c.pin.kind === 'io' || c.pin.kind === 'input'));
+    const volts = reader && level(reader);
+    if (!out || !reader || volts === undefined || k.rails.length || k.grounds.length || [out, reader].some((c) => notes(c, HELD_UP))) return;
+    // Modules, motors and coils on the same wire may lift it, and so may a light sensor.
+    if (k.ways.some((w) => w.kind === 'unknown') || k.real.some((c) => c.item.kind === 'part' && !has(c, 'SINK') && c.pin.kind !== 'input' && c.pin.kind !== 'control' && !LINKS.has(c.item.category) && !isDiode(c.item))) return;
+    if (circuit.walk(k, out.placed.uid, 'up').some((s) => s.k.rails.length || (s.k !== k && s.k.real.some(canDrive)))) return;
+    // The chip behind the output may survive less than the resistor inside the board gives it.
+    const bears = (limitAt(out, 'ioVoltsMax') ?? Infinity) >= volts;
+    const inside = bears && reader.pin.kind === 'io' && !notes(reader, NO_PULL_UP);
+    add(
+      'open-output',
+      inside ? 'info' : 'caution',
+      t('Bu çıkış tek başına 1 veremez', 'This output cannot give a 1 by itself'),
+      t(
+        `${name(out).tr} ${out.pin.label ?? out.pin.id} bacağı yalnız GND'ye bağlanabilir. Bağlanmadığı zaman ${reader.pin.id} pini boşta kalır ve gelişigüzel 0 ya da 1 okur. ${reader.pin.id} ile ${v(bears ? volts : 3.3, 'tr')} V arasına 10 kΩ koy.${inside ? ` Programda bu pini INPUT_PULLUP yapmak da yeter; o zaman kartın içindeki direnç aynı işi görür.` : ''}`,
+        `${out.pin.label ?? out.pin.id} of ${name(out).en} can only join with GND. While it does not, ${reader.pin.id} is left in the air and reads 0 or 1 at random. Put 10 kΩ between ${reader.pin.id} and ${v(bears ? volts : 3.3, 'en')} V.${inside ? ` Setting the pin to INPUT_PULLUP in the program is enough too; then a resistor inside the board does the same.` : ''}`,
+      ),
+      [end(out), end(reader)],
+    );
+  }
+
+  /** The inputs of a CMOS chip take no current. One without a wire follows every little disturbance. */
+  function checkInputs(placed: Placed, item: Item, me: Text): void {
+    // The threshold of a CMOS input is a share of the supply; older families have a fixed one and read a loose input as 1.
+    if (item.category !== 'chip' || !item.limits.inputHighVoltsMin?.ofSupply || !item.pins.some((p) => p.kind === 'supply' && feed(placed, p.id))) return;
+    const isInput = (p: Pin) => p.kind === 'input' || p.kind === 'control';
+    const loose = item.pins.filter((p) => isInput(p) && !p.optional && (netOf(placed, p.id)?.real.every((c) => c.item.kind === 'part' && isInput(c.pin)) ?? true));
+    if (!loose.length) return;
+    const list = loose.map((p) => p.label ?? p.id).join(', ');
+    add(
+      'loose-input',
+      'caution',
+      t('Çipin girişi boşta', 'An input of the chip is loose'),
+      t(`${me.tr} için ${list} bir yere bağlı değil. Boştaki giriş gelişigüzel 0 ya da 1 okur; çip bir gün çalışır, ertesi gün çalışmaz. Kullanmadığın girişi GND'ye ya da artıya bağla. Pinin açıklaması birini söylüyorsa onu seç.`, `${list} of ${me.en} ${loose.length > 1 ? 'are' : 'is'} not connected to anything. A loose input reads 0 or 1 at random; the chip works one day and fails the next. Connect an input that you do not use to GND or to plus. If the notes of the pin name one of them, take that one.`),
+      loose.map((p): End => [placed.uid, p.id]),
+    );
   }
 
   // Everything that hangs on one signal pin

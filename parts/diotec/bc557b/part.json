@@ -23,7 +23,9 @@
   "limits": {
     "switchMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum ratings, collector current DC: -100 mA", "when": {"tr": "Kesin üst sınırdır. B'de 1 kΩ varken 5 V'luk kartta yaklaşık 80 mA'e, 3,3 V'luk kartta 45 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 1 kΩ at B it switches on fully up to about 80 mA from a 5 V board and 45 mA from a 3.3 V board."}},
     "switchVoltsMax": {"value": 45, "source": "datasheet", "where": "page 1, Maximum ratings, collector-emitter voltage, B open: -45 V", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
-    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Maximum ratings, power dissipation, footnote on the leg temperature", "when": {"tr": "Üst sınırdır, bacakları 25 °C'de kalırsa. Sıcak yerde daha azdır.", "en": "The upper edge, while its legs stay at 25 °C. It is less in a warm place."}}
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Maximum ratings, power dissipation, footnote on the leg temperature", "when": {"tr": "Üst sınırdır, bacakları 25 °C'de kalırsa. Sıcak yerde daha azdır.", "en": "The upper edge, while its legs stay at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 200, "source": "datasheet", "where": "page 2, Characteristics, DC current gain at -VCE = 5 V, -IC = 100 mA, group B, typ", "when": {"tr": "100 mA geçerken tipik.", "en": "Typical while 100 mA flow."}},
+    "baseVolts": {"value": 0.66, "source": "datasheet", "where": "page 2, Characteristics, base-emitter voltage at -VCE = 5 V, -IC = 2 mA, typ", "when": {"tr": "2 mA geçerken tipik. 100 mA'de 0,9 V'a çıkar.", "en": "Typical while 2 mA flow. It rises to 0.9 V at 100 mA."}}
   },
   "guide": [
     {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: C, B, E.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: C, B, E."}, "pins": ["C", "B", "E"]},

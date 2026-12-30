@@ -1,5 +1,5 @@
 import { isFeatureName } from './features.ts';
-import { isLimitName } from './limits.ts';
+import { isLimitName, type LimitName } from './limits.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { checkSenses } from './senses.ts';
 import { SYMBOLS, type Shape } from './symbols/index.ts';
@@ -16,7 +16,27 @@ const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
-const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper', 'motor', 'photodiode']);
+const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper', 'motor', 'photodiode', 'shunt']);
+
+/** Limits that only mean something next to others: each one needs all of the names behind it. */
+const NEEDS: Partial<Record<LimitName, readonly LimitName[]>> = {
+  forwardMilliamps: ['forwardVolts'],
+  zenerMilliamps: ['zenerVolts'],
+  zenerOhms: ['zenerVolts', 'zenerMilliamps'],
+  thresholdVolts: ['turnOnVolts'],
+  onOhms: ['turnOnVolts'],
+};
+
+/** The limits from which the calculation makes the curve of a semiconductor. */
+function checkCurve(item: Item, bad: (where: string, what: string) => void): void {
+  const value = (name: LimitName) => item.limits?.[name]?.value;
+  for (const [name, others] of Object.entries(NEEDS)) {
+    if (value(name as LimitName) !== undefined) for (const other of others) if (value(other) === undefined) bad(`limit ${name}`, `needs "${other}"`);
+  }
+  for (const name of [...Object.keys(NEEDS), 'currentGain', 'baseVolts', 'transferPercent'] as LimitName[]) if (value(name)! <= 0) bad(`limit ${name}`, 'must be above zero');
+  if (value('thresholdVolts')! >= value('turnOnVolts')!) bad('limit thresholdVolts', 'it starts to open below the voltage that opens it fully');
+  if (value('forwardMilliamps')! > value('forwardMilliampsMax')!) bad('limit forwardMilliamps', 'is above the highest current');
+}
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
 export function validateItem(data: unknown, folder?: string): string[] {
@@ -179,6 +199,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   const low = item.limits?.supplyVoltsMin?.value;
   const high = item.limits?.supplyVoltsMax?.value;
   if (low !== undefined && high !== undefined && low > high) bad('limits', 'the lowest supply voltage is above the highest');
+  checkCurve(item, bad);
 
   if (item.i2c) {
     if (!item.i2c.addresses?.length) bad('i2c', 'needs an address');

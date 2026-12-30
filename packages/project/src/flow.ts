@@ -38,7 +38,7 @@ export class Line implements Part {
     this.amps[0] = i;
     this.amps[1] = -i;
   }
-  enter(m: Equations): void {
+  enter(m: Equations, _v?: Float64Array): void {
     const { passes: g, volts } = this;
     if (!g) return;
     const [a, b] = this.nodes;
@@ -81,6 +81,31 @@ export class Capacitor extends Line {
   across = (v: Float64Array): number => v[this.nodes[0]]! - v[this.nodes[1]]!;
 }
 
+/** A contact inside a chip. How well it conducts depends on the voltage that feeds the chip, between the two nodes of `feed`. */
+export class Contact extends Line {
+  private readonly feed: readonly [plus: number, minus: number];
+  private readonly ohms: (supply: number) => number;
+  constructor(uid: string, pins: Pair, nodes: readonly [number, number], feed: readonly [number, number], ohms: (supply: number) => number) {
+    super(uid, pins, nodes, 0);
+    this.feed = feed;
+    this.ohms = ohms;
+  }
+  close(on: boolean): void {
+    this.passes = on ? 1 / this.ohms(0) : 0;
+  }
+  private fit(v: Float64Array): void {
+    if (this.passes) this.passes = 1 / this.ohms(v[this.feed[0]]! - v[this.feed[1]]!);
+  }
+  override flow(v: Float64Array): void {
+    this.fit(v);
+    super.flow(v);
+  }
+  override enter(m: Equations, v: Float64Array): void {
+    this.fit(v);
+    super.enter(m);
+  }
+}
+
 /** Reads the voltages every time they have been worked out. Nothing flows through it. */
 export class Reader extends Line {
   private readonly read: (v: Float64Array) => void;
@@ -101,7 +126,7 @@ export class Curve implements Part {
   readonly uid: string;
   readonly pins: Pair;
   readonly nodes: readonly [number, number];
-  private readonly pass: (volts: number) => number;
+  readonly pass: (volts: number) => number;
   constructor(uid: string, pins: Pair, nodes: readonly [number, number], pass: (volts: number) => number) {
     this.uid = uid;
     this.pins = pins;

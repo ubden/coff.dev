@@ -43,6 +43,26 @@ describe('validateItem', () => {
   it('finds a limit that cannot belong to one pin', () => expect(broken((i) => (i.pins[0].limits = { supplyVoltsMax: i.limits.logicVolts }))).toContain('cannot be given for one pin'));
   it('finds a limit by a choice that does not exist', () => expect(broken((i) => (i.limits.logicVolts.by = { prop: 'color', values: { red: 1 } }))).toContain('is none'));
   it('finds a wrong I2C address', () => expect(broken((i) => (i.i2c = { addresses: ['0x9c'], source: 'guide' }))).toContain('7-bit'));
+
+  const part = (id: string, change: (item: any) => void = () => {}) => {
+    const item = JSON.parse(readFileSync(join(root, 'parts', id, 'part.json'), 'utf8'));
+    change(item);
+    return validateItem(item, id).join('\n');
+  };
+  const as = (value: number) => ({ value, source: 'datasheet' });
+
+  it('finds a value of a curve without the one it belongs to', () => {
+    expect(part('vishay/1n4732a', (i) => delete i.limits.zenerMilliamps)).toContain('limit zenerOhms: needs "zenerMilliamps"');
+    expect(part('vishay/1n4732a', (i) => delete i.limits.zenerVolts)).toContain('limit zenerMilliamps: needs "zenerVolts"');
+    expect(part('infineon/irf520n', (i) => delete i.limits.turnOnVolts)).toContain('limit onOhms: needs "turnOnVolts"');
+    expect(part('vishay/4n25', (i) => delete i.limits.forwardVolts)).toContain('limit forwardMilliamps: needs "forwardVolts"');
+  });
+  it('finds values of a curve that make no sense', () => {
+    expect(part('onsemi/tip122', (i) => (i.limits.currentGain = as(0)))).toContain('must be above zero');
+    expect(part('infineon/irf520n', (i) => (i.limits.thresholdVolts = as(12)))).toContain('it starts to open below');
+    expect(part('vishay/4n25', (i) => (i.limits.forwardMilliamps = as(500)))).toContain('above the highest current');
+  });
+  it('lets a shunt reference do without a supply pin', () => expect(part('texas-instruments/tl431aclp', (i) => i.pins.forEach((p: any) => (p.kind = 'passive')))).toBe(''));
 });
 
 describe('checkWorks', () => {
@@ -67,4 +87,15 @@ describe('checkWorks', () => {
     expect(check({ ...works, gates: undefined })).toContain('the same number of pins');
   });
   it('finds a missing job', () => expect(check({ as: 'timer', gates: undefined })).toContain('needs pins for "trigger"'));
+  it('finds a contact without a resistance', () => expect(check({ as: 'switches', gates: undefined, pins: { on: 'A', one: 'B', other: 'Y' }, drive: [{ supply: 5, high: [[0.5, 0]] }] })).toContain('a pair with a current'));
+  it('lets some outputs have a strength of their own', () => {
+    const own = (pins: string[]) => ({ supply: 5, pins, high: [[0.4, 0.35]], low: [[0.4, 0.35]] });
+    const two = { gates: { Y: ['nand', 'A', 'B'], Z: ['not', 'A'] } };
+    expect(check({ ...two, drive: [...good.drive!, own(['Z'])] })).toBe('');
+    expect(check({ ...two, drive: [own(['Y', 'Z'])] })).toContain('an entry without "pins"');
+    expect(check({ ...two, drive: [...good.drive!, own([])] })).toContain('names outputs');
+    expect(check({ ...two, drive: [...good.drive!, own(['A'])] })).toContain('"A", which is not an output');
+    expect(check({ ...two, drive: [...good.drive!, own(['X'])] })).toContain('"X", which is not an output');
+    expect(check({ as: 'step-driver', gates: undefined, drive: [...good.drive!, own(['Y'])] })).toContain('a chip that switches');
+  });
 });

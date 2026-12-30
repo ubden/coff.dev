@@ -9,6 +9,7 @@ export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts';
 export interface Overload {
   kind: Trouble;
   uid: string;
+  /** Names of several pins with a plus between them where only their sum is too much. */
   pin?: string;
   value: number;
   max: number;
@@ -64,6 +65,9 @@ export function meanOf(list: readonly Solved[]): Solved {
   };
 }
 
+/** Pins of a chip through which a load can draw its current: outputs, and legs that go either way. */
+const CARRIES = new Set(['output', 'io', 'passive']);
+
 /** Limits that the currents break. */
 export function overloadsOf(present: { placed: Placed; item: Item }[], solved: Solved): Overload[] {
   const out: Overload[] = [];
@@ -77,12 +81,20 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
       const pin = pair.find((p) => solved.light(uid, p) !== undefined);
       if (pin !== undefined) check('light', uid, milliamps(pin), ledLimit(item, 'forwardMilliampsMax', placed, pair), pin);
     }
+    let together = 0;
     for (const p of item.pins) {
       if (p.kind === 'rail') check('rail', uid, milliamps(p.id), limitOf(item, 'railMilliampsMax', { pin: p })?.value, p.id);
-      else if (item.kind === 'board' && p.kind === 'io') check('pin', uid, milliamps(p.id), limitOf(item, 'ioMilliampsMax', { pin: p })?.value ?? limitOf(item, 'ioMilliampsSafe', { pin: p })?.value, p.id);
-      else if (item.works && p.kind === 'output' && !p.functions?.includes('SINK')) check('pin', uid, milliamps(p.id), limitOf(item, 'ioMilliampsMax', { pin: p })?.value, p.id);
+      else if (item.kind === 'board' && p.kind === 'io') {
+        const value = milliamps(p.id);
+        together += value;
+        check('pin', uid, value, limitOf(item, 'ioMilliampsMax', { pin: p })?.value ?? limitOf(item, 'ioMilliampsSafe', { pin: p })?.value, p.id);
+      } else if (item.works && CARRIES.has(p.kind) && !p.functions?.includes('SINK')) check('pin', uid, milliamps(p.id), limitOf(item, 'ioMilliampsMax', { pin: p })?.value, p.id);
       if (p.functions?.includes('SINK') || (p.functions?.includes('BASE') && p.id === 'C')) check('switch', uid, milliamps(p.id), limitOf(item, 'switchMilliampsMax', placed)?.value, p.id);
     }
+    const total = limitOf(item, 'ioMilliampsTotal', placed)?.value;
+    if (total !== undefined && item.kind === 'part') for (const { pin, value } of throughSupply(item, uid, solved)) check('pin', uid, value, total, pin);
+    // Hardly any board comes close, and this is asked many times a second.
+    else if (total !== undefined && together > total) for (const { pin, value } of boardSums(item, uid, solved)) check('pin', uid, value, total, pin);
     const watts = wattsOf(item, uid, solved);
     if (watts !== undefined) check('heat', uid, watts, limitOf(item, 'powerWattsMax', placed)?.value);
     const top = limitOf(item, 'supplyVoltsMax', placed)?.value;
@@ -92,6 +104,19 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
     if (a !== undefined && b !== undefined) check('volts', uid, Math.abs(a - b), top, plus!.id);
   }
   return out;
+}
+
+/** What the outputs of a chip give together flows through its supply leg, what they take through its ground leg. Means, because lights that take turns never load a chip together. */
+const throughSupply = (item: Item, uid: string, solved: Solved): { pin: string; value: number }[] =>
+  item.pins.filter((p) => p.kind === 'supply' || p.kind === 'ground').map((p) => ({ pin: p.id, value: Math.abs(solved.amps(uid, p.id)) * 1000 }));
+
+/** What the pins of a board give together, and what they take. */
+function boardSums(item: Item, uid: string, solved: Solved): { pin: string; value: number }[] {
+  const pins = item.pins.filter((p) => p.kind === 'io');
+  return [1, -1].map((way) => {
+    const loaded = pins.map((p) => ({ pin: p.id, value: solved.amps(uid, p.id) * way * 1000 })).filter(({ value }) => value > 1);
+    return { pin: loaded.map((l) => l.pin).join(' + '), value: loaded.reduce((sum, l) => sum + l.value, 0) };
+  });
 }
 
 /** Heat of a part whose currents are all known. */

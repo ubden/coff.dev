@@ -85,6 +85,11 @@ export const LIMITS = {
     label: { tr: 'Akım geçerken üstünde kalan gerilim', en: 'Voltage across it while current flows' },
     plain: { tr: 'Direnç hesabında bu gerilim çıkarılır.', en: 'Subtract this when you work out the resistor.' },
   },
+  forwardMilliamps: {
+    unit: 'mA',
+    label: { tr: 'Bu gerilimin ölçüldüğü akım', en: 'Current this voltage was measured at' },
+    plain: { tr: 'Akım geçerken üstünde kalan gerilim bu akımda ölçülür. Akım azalınca o da biraz azalır.', en: 'The voltage across it is measured at this current. With less current it is a little lower.' },
+  },
   forwardMilliampsMax: {
     unit: 'mA',
     label: { tr: 'Sürekli en çok akım', en: 'Highest continuous current' },
@@ -115,6 +120,16 @@ export const LIMITS = {
     label: { tr: 'Tuttuğu gerilim', en: 'Voltage it holds' },
     plain: { tr: 'Çizgili ucu artıda iken gerilim bunun üstüne çıkmaz. Önünde mutlaka bir direnç olmalı.', en: 'With the ringed end at plus the voltage does not rise above this. It always needs a resistor in front.' },
   },
+  zenerMilliamps: {
+    unit: 'mA',
+    label: { tr: 'Tuttuğu gerilimin ölçüldüğü akım', en: 'Current it holds its voltage at' },
+    plain: { tr: 'Tuttuğu gerilim bu akımda ölçülür. Akım azalınca tuttuğu gerilim de düşer.', en: 'The voltage it holds is measured at this current. With less current it holds a lower one.' },
+  },
+  zenerOhms: {
+    unit: 'Ω',
+    label: { tr: 'Gerilimi tutarken direnci', en: 'Resistance while it holds the voltage' },
+    plain: { tr: 'Ne kadar küçükse akım değişince gerilim o kadar az oynar.', en: 'The smaller it is, the less the voltage moves when the current changes.' },
+  },
   switchVoltsMax: {
     unit: 'V',
     label: { tr: 'Anahtarlayabileceği en çok gerilim', en: 'Highest voltage it can switch' },
@@ -125,6 +140,21 @@ export const LIMITS = {
     label: { tr: 'Anahtarlayabileceği en çok akım', en: 'Most current it can switch' },
     plain: { tr: 'Kontaklardan bundan fazla akım geçmemeli.', en: 'Do not pass more than this through the contacts.' },
   },
+  currentGain: {
+    unit: '×',
+    label: { tr: 'Akım kazancı', en: 'Current gain' },
+    plain: { tr: 'B pininden geçen akımın kabaca bu kadar katı C ile E arasından geçebilir.', en: 'Between C and E it can pass roughly this many times the current that flows through B.' },
+  },
+  baseVolts: {
+    unit: 'V',
+    label: { tr: 'Açıkken B ile E arasındaki gerilim', en: 'Voltage between B and E when open' },
+    plain: { tr: 'B pinindeki direnci hesaplarken pinin geriliminden bunu çıkar.', en: 'Subtract this from the volts of the pin when you work out the resistor at B.' },
+  },
+  transferPercent: {
+    unit: '%',
+    label: { tr: 'Karşı tarafa geçen akım payı', en: 'Share of the current that passes on' },
+    plain: { tr: 'LED\'den geçen akımın bu kadarı öteki taraftan geçebilir.', en: 'This much of the current through the LED can pass on the other side.' },
+  },
   voltsMax: {
     unit: 'V',
     label: { tr: 'Dayanabileceği en çok gerilim', en: 'Highest voltage it survives' },
@@ -134,6 +164,16 @@ export const LIMITS = {
     unit: 'V',
     label: { tr: 'Tam açılması için gereken gerilim', en: 'Voltage that opens it fully' },
     plain: { tr: 'Kontrol pinine bundan azı gelirse yarım açılır ve ısınır.', en: 'With less on the control pin it opens only half way and gets hot.' },
+  },
+  thresholdVolts: {
+    unit: 'V',
+    label: { tr: 'Açılmaya başladığı gerilim', en: 'Voltage at which it starts to open' },
+    plain: { tr: 'G pinine bundan azı gelirse kapalı kalır. Tam açılması için daha fazlası gerekir.', en: 'With less than this at G it stays closed. To open fully it needs more.' },
+  },
+  onOhms: {
+    unit: 'Ω',
+    label: { tr: 'Tam açıkken direnci', en: 'Resistance when fully open' },
+    plain: { tr: 'Ne kadar küçükse o kadar az ısınır.', en: 'The smaller it is, the less it heats up.' },
   },
   dropoutVolts: {
     unit: 'V',

@@ -19,7 +19,10 @@
   "limits": {
     "zenerVolts": {"value": 12, "source": "datasheet", "where": "page 2, Electrical Characteristics, Zener voltage nominal at IZT1 = 21 mA; tolerance 5 % on page 1", "when": {"tr": "21 mA geçerken; diyottan diyoda 11,4 ile 12,6 V arasında değişir.", "en": "At 21 mA; it is between 11.4 and 12.6 V from one diode to the next."}},
     "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA", "when": {"tr": "Ters takılırsa, yani A artıda ise, 200 mA'de en çok. O zaman 12 V'ta tutmaz.", "en": "At most at 200 mA when it is the wrong way round, with A at plus. Then it does not hold 12 V."}},
-    "powerWattsMax": {"value": 1.3, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case kept at 25 °C", "when": {"tr": "Kesin üst sınırdır, bacakları 25 °C'de kalırsa. Üretici bu tür için en çok 76 mA'e izin verir.", "en": "The absolute upper edge, while its legs stay at 25 °C. The maker allows 76 mA at most for this type."}}
+    "powerWattsMax": {"value": 1.3, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case kept at 25 °C", "when": {"tr": "Kesin üst sınırdır, bacakları 25 °C'de kalırsa. Üretici bu tür için en çok 76 mA'e izin verir.", "en": "The absolute upper edge, while its legs stay at 25 °C. The maker allows 76 mA at most for this type."}},
+    "zenerMilliamps": {"value": 21, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IZT1, 1N4742A"},
+    "zenerOhms": {"value": 9, "source": "datasheet", "where": "page 2, Electrical Characteristics, dynamic resistance ZZT at IZT1, 1N4742A, typ", "when": {"tr": "21 mA'de tipik. Akım azalınca büyür: 0,25 mA'de 700 Ω'a kadar çıkar.", "en": "Typical at 21 mA. It grows when the current gets smaller, up to 700 Ω at 0.25 mA."}},
+    "forwardMilliamps": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage at IF = 200 mA"}
   },
   "guide": [
     {"text": {"tr": "Çizgili uç K'dir ve artı tarafa bakar. Normal diyotla karşılaştırırsan ters durur; doğrusu budur.", "en": "The end with the band is K and points to plus. Compared with a normal diode it sits backwards; that is right."}, "pins": ["K", "A"]},
