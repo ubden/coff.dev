@@ -11,8 +11,11 @@ use tauri_plugin_updater::{Update, UpdaterExt};
 /// Built for the Microsoft Store with `COFF_CHANNEL=store`. The Store updates that one.
 pub const STORE: bool = matches!(option_env!("COFF_CHANNEL"), Some(channel) if matches!(channel.as_bytes(), b"store"));
 
-/// One small file for each channel. The release workflow writes them.
-const FEED: &str = "https://github.com/ubden/coff.dev/releases/download/updates";
+/// One small file for each channel. The release workflow writes them. `tools/trial.ts` builds with a place of its own.
+const FEED: &str = match option_env!("COFF_FEED") {
+    Some(feed) => feed,
+    None => "https://github.com/ubden/coff.dev/releases/download/updates",
+};
 
 /// The version that was found, and its installer once it is here.
 #[derive(Default)]

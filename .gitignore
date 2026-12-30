@@ -10,6 +10,7 @@ CLAUDE.local.md
 /target/
 /apps/desktop/src-tauri/target/
 /apps/desktop/src-tauri/gen/
+/apps/desktop/crates.json
 node_modules/
 dist/
 *.tsbuildinfo

@@ -6,7 +6,7 @@
   "identifier": "dev.coff.desktop",
   "build": {
     "beforeDevCommand": "npm run dev",
-    "beforeBuildCommand": "npm run build",
+    "beforeBuildCommand": "npm run build:shell",
     "devUrl": "http://localhost:5178",
     "frontendDist": "../dist"
   },

@@ -1,11 +1,12 @@
-import { licences } from 'virtual:licences';
-import { useSyncExternalStore } from 'react';
+import { lazy, Suspense, useSyncExternalStore } from 'react';
 import { UpdateBox } from '../parts/UpdateBox.tsx';
 import { useText } from '../store.ts';
 import { UPDATE } from '../texts-update.ts';
 import { T } from '../texts.ts';
 import { updates } from '../update.ts';
 import manifest from '../../package.json';
+
+const Licences = lazy(() => import('../parts/Licences.tsx'));
 
 export function AboutScreen() {
   const text = useText();
@@ -42,19 +43,9 @@ export function AboutScreen() {
       <p>{text(T.privacy)}</p>
       <p className="quiet">{text(T.trademarks)}</p>
       <h2>{text(T.thanks)}</h2>
-      <div className="licences">
-        {licences.map((l) => (
-          <details key={l.name}>
-            <summary>
-              <strong>{l.name}</strong> <span>{l.version}</span> <code>{l.licence}</code>
-            </summary>
-            <a href={l.url} target="_blank" rel="noreferrer">
-              {l.url}
-            </a>
-            <pre>{l.text}</pre>
-          </details>
-        ))}
-      </div>
+      <Suspense>
+        <Licences />
+      </Suspense>
     </div>
   );
 }

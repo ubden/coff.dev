@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:shell": "node ../../tools/crates.ts && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

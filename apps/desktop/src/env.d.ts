@@ -19,7 +19,9 @@ declare module 'virtual:catalogue' {
 }
 
 declare module 'virtual:licences' {
-  export const licences: { name: string; version: string; licence: string; url: string; text: string }[];
+  /** Every text once. The packages name theirs by its place in here. */
+  export const texts: string[];
+  export const licences: { name: string; version: string; licence: string; url: string; texts: number[] }[];
 }
 
 declare module '@fontsource-variable/instrument-sans';

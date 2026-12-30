@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
+import type { Licensed } from '../../tools/crates.ts';
 
 const root = resolve(import.meta.dirname, '../..');
 const NAME = 'virtual:licences';
@@ -14,7 +15,10 @@ interface Manifest {
   dependencies?: Record<string, string>;
 }
 
-/** Lists the open source packages that really end up in the program, with their licence texts. */
+/**
+ * Lists the open source packages that really end up in the program, with their licence texts. The installed program has
+ * Rust packages too: tools/crates.ts wrote them down before.
+ */
 export function licences(): Plugin {
   const find = (name: string, from: string): string | undefined => {
     for (let at = from; ; at = dirname(at)) {
@@ -28,7 +32,7 @@ export function licences(): Plugin {
     resolveId: (id) => (id === NAME ? `\0${NAME}` : undefined),
     load(id) {
       if (id !== `\0${NAME}`) return undefined;
-      const seen = new Map<string, { name: string; version: string; licence: string; url: string; text: string }>();
+      const seen = new Map<string, Licensed>();
       const visit = (file: string) => {
         const m = JSON.parse(readFileSync(file, 'utf8')) as Manifest;
         const folder = dirname(file);
@@ -42,13 +46,19 @@ export function licences(): Plugin {
             const text = readdirSync(dirname(next)).find((f) => /^(licen[cs]e|copying)/i.test(f));
             const repo = typeof d.repository === 'string' ? d.repository : d.repository?.url;
             const url = d.homepage ?? repo?.replace(/^git\+/, '').replace(/\.git$/, '') ?? `https://www.npmjs.com/package/${dep}`;
-            seen.set(dep, { name: dep, version: d.version, licence: d.license ?? 'see text', url, text: text ? readFileSync(join(dirname(next), text), 'utf8') : '' });
-          } else seen.set(dep, { name: '', version: '', licence: '', url: '', text: '' });
+            seen.set(dep, { name: dep, version: d.version, licence: d.license ?? 'see text', url, texts: text ? [readFileSync(join(dirname(next), text), 'utf8')] : [] });
+          } else seen.set(dep, { name: '', version: '', licence: '', url: '', texts: [] });
           visit(next);
         }
       };
       visit(join(root, 'apps/desktop/package.json'));
-      return `export const licences = ${JSON.stringify([...seen.values()].filter((l) => l.name).sort((a, b) => a.name.localeCompare(b.name)))};`;
+      const crates = join(import.meta.dirname, 'crates.json');
+      const list = [...[...seen.values()].filter((l) => l.name), ...(existsSync(crates) ? (JSON.parse(readFileSync(crates, 'utf8')) as Licensed[]) : [])];
+      // Hundreds of packages share a few texts.
+      const texts = [...new Set(list.flatMap((l) => l.texts))];
+      const place = new Map(texts.map((t, i) => [t, i]));
+      const licences = list.sort((a, b) => a.name.localeCompare(b.name)).map((l) => ({ ...l, texts: l.texts.map((t) => place.get(t)) }));
+      return `export const texts = ${JSON.stringify(texts)};\nexport const licences = ${JSON.stringify(licences)};`;
     },
   };
 }
