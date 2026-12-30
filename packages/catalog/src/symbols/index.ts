@@ -2,6 +2,7 @@ import type { Point, Text } from '../types.ts';
 import * as board from './board.ts';
 import type { SymbolDef } from './define.ts';
 import * as loose from './loose.ts';
+import * as sockets from './sockets.ts';
 import * as through from './through.ts';
 
 /** Names that can stand in the "use" field of a drawing. */
@@ -61,6 +62,14 @@ export const SYMBOLS = {
   dots: through.dots,
   stick: through.stick,
   keypad: through.keypad,
+  port: sockets.port,
+  'flat-socket': sockets.flatSocket,
+  'antenna-socket': sockets.antennaSocket,
+  camera: sockets.camera,
+  'side-button': sockets.sideButton,
+  'antenna-track': sockets.antennaTrack,
+  'lid-chip': sockets.lidChip,
+  'light-field': sockets.lightField,
 } as const;
 
 export type SymbolName = keyof typeof SYMBOLS;

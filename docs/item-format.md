@@ -57,7 +57,7 @@ If a number depends on a setting, `by` names the setting and gives a value for e
 
 ## Drawing
 
-`drawing` is a list of symbols, first is lowest. `use` names the symbol, `at` is the middle of it, `rot` turns it clockwise in degrees. The symbols and their parameters are in [board.ts](../packages/catalog/src/symbols/board.ts) (things soldered on a board), [loose.ts](../packages/catalog/src/symbols/loose.ts) (loose parts and bigger bodies) and [through.ts](../packages/catalog/src/symbols/through.ts) (chips with two rows of legs, transistors, diodes, wires, number displays, keypads); the JSON name of each is in [index.ts](../packages/catalog/src/symbols/index.ts).
+`drawing` is a list of symbols, first is lowest. `use` names the symbol, `at` is the middle of it, `rot` turns it clockwise in degrees. The symbols and their parameters are in [board.ts](../packages/catalog/src/symbols/board.ts) (things soldered on a board), [loose.ts](../packages/catalog/src/symbols/loose.ts) (loose parts and bigger bodies) and [through.ts](../packages/catalog/src/symbols/through.ts) (chips with two rows of legs, transistors, diodes, wires, number displays, keypads) and [sockets.ts](../packages/catalog/src/symbols/sockets.ts) (USB-A, HDMI, network, audio and card sockets, flat cable clamps, cameras, antennas, light fields); the JSON name of each is in [index.ts](../packages/catalog/src/symbols/index.ts).
 
 - Pads and printed pin names are drawn automatically from `pins`. `pcb.pinText` sets letter size and distance; `max` is the room for a name.
 - Give a symbol an `id`, `title` and `info` when it is worth clicking: main chip, regulator, connector, button, light. The info text says what it does in one to three sentences.

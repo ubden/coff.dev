@@ -65,10 +65,12 @@ export const silkPath = define<{ d: string; w: number; h: number; width?: number
       : pen.path(p.d, { stroke: p.color ?? '#e6e9eb', width: p.width ?? 0.15, opacity: 0.9, round: true }),
 });
 
-export const mountingHole = define<{ d: number; ring?: boolean }>({
+/** `ring`: gold around the hole; a number gives its width in millimetres. */
+export const mountingHole = define<{ d: number; ring?: boolean | number }>({
   size: (p) => [p.d, p.d],
   draw: (pen, p) => {
-    if (p.ring) pen.circle(0, 0, p.d / 2 + 0.75, { fill: { radial: [0, 0, p.d / 2 + 0.75], stops: [[0, '#f0cf7a'], [1, '#b98d35']] } });
+    const ring = p.d / 2 + (p.ring === true ? 0.75 : p.ring || 0);
+    if (p.ring) pen.circle(0, 0, ring, { fill: { radial: [0, 0, ring], stops: [[0, '#f0cf7a'], [1, '#b98d35']] } });
     pen.circle(0, 0, p.d / 2, { fill: '#0c1114', stroke: '#050708', width: 0.12 });
   },
 });
