@@ -42,6 +42,7 @@
     "ioVoltsMax": {"value": 5.5, "source": "pcf8574", "where": "Table 7 Limiting values, input voltage max VDD + 0.5 V", "when": {"tr": "Modül 5 V ile beslenirken.", "en": "While the module runs on 5 V."}}
   },
   "i2c": {"addresses": ["0x27", "0x3f"], "source": "pcf8574"},
+  "works": {"as": "hd44780-i2c", "source": "pcf8574", "where": "Writing to the port and reading it; RS, RW, E, light and D4 to D7 are on P0 to P7 as usual"},
   "guide": [
     {"text": {"tr": "GND pinini GND pinine, VCC pinini kartın 5 V veren pinine bağla.", "en": "Connect GND to GND and VCC to the pin of the board that gives 5 V."}, "pins": ["GND", "VCC"]},
     {"text": {"tr": "5 V ile çalışan kartta SDA ve SCL pinlerini kartın aynı adlı pinlerine doğrudan bağla. Arduino Uno kartında SDA A4, SCL A5 pinidir.", "en": "On a 5 V board connect SDA and SCL straight to the pins with the same names. On an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["SDA", "SCL"]},

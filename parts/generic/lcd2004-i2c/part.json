@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "generic/lcd2004-i2c",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "LCD2004 I2C",
+  "title": {"tr": "LCD ekran 20x4", "en": "LCD 20x4"},
+  "category": "display",
+  "summary": {"tr": "Dört satırlık büyük yazı ekranı, her satıra 20 harf sığar. Arkasındaki küçük kart sayesinde yalnız dört kabloyla bağlanır.", "en": "A large text screen with four lines of 20 letters each. Thanks to the small board on its back it needs only four wires."},
+  "chip": "PCF8574",
+  "aliases": ["LCD", "2004", "2004A", "20x4", "HD44780", "PCF8574", "ekran", "karakter ekran", "display", "screen"],
+  "size": [101, 60],
+  "pcb": {"outline": {"shape": "path", "d": "M3.6 0H100.4A0.6 0.6 0 0 1 101 0.6V59.4A0.6 0.6 0 0 1 100.4 60H3.6A0.6 0.6 0 0 1 3 59.4V0.6A0.6 0.6 0 0 1 3.6 0z"}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [0.9, 6.35], "kind": "ground", "style": "lead", "side": "left", "functions": ["GND"]},
+    {"id": "VCC", "at": [0.9, 8.89], "kind": "supply", "style": "lead", "side": "left", "volts": 5, "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Ekran en az 4,5 V ister. 3,3 V verirsen yazılar görünmeyebilir.", "en": "The screen needs at least 4.5 V. On 3.3 V the letters may not show."}, "source": "lcd"}]},
+    {"id": "SDA", "at": [0.9, 11.43], "kind": "io", "style": "lead", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "danger", "text": {"tr": "Arkadaki kart bu hattı kendi besleme gerilimine çeker, yani modül 5 V alınca hatta 5 V olur. ESP32 ve Pico gibi 3,3 V kartlarda araya seviye çevirici koy.", "en": "The board on the back pulls this line up to its own supply, so with 5 V on the module the line carries 5 V. On 3.3 V boards such as the ESP32 and Pico put a level shifter in between."}, "source": "solderhub"}]},
+    {"id": "SCL", "at": [0.9, 13.97], "kind": "input", "style": "lead", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "danger", "text": {"tr": "Arkadaki kart bu hattı kendi besleme gerilimine çeker, yani modül 5 V alınca hatta 5 V olur. ESP32 ve Pico gibi 3,3 V kartlarda araya seviye çevirici koy.", "en": "The board on the back pulls this line up to its own supply, so with 5 V on the module the line carries 5 V. On 3.3 V boards such as the ESP32 and Pico put a level shifter in between."}, "source": "solderhub"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [3.3, 6.35], "to": [-2.75, 0], "width": 0.64},
+    {"use": "leg", "at": [3.3, 8.89], "to": [-2.75, 0], "width": 0.64},
+    {"use": "leg", "at": [3.3, 11.43], "to": [-2.75, 0], "width": 0.64},
+    {"use": "leg", "at": [3.3, 13.97], "to": [-2.75, 0], "width": 0.64},
+    {"use": "mounting-hole", "at": [5.5, 2.5], "d": 3.5, "ring": true},
+    {"use": "mounting-hole", "at": [98.5, 2.5], "d": 3.5, "ring": true},
+    {"use": "mounting-hole", "at": [5.5, 57.5], "d": 3.5, "ring": true},
+    {"use": "mounting-hole", "at": [98.5, 57.5], "d": 3.5, "ring": true},
+    {"use": "pads", "id": "backpack", "at": [32.05, 2.5], "cols": 16, "rows": 1, "pitch": [2.54, 2.54], "size": [1.6, 1.9], "tone": "tin", "title": {"tr": "Ekranın 16 pini", "en": "The 16 pins of the screen"}, "info": {"tr": "Arkadaki küçük I2C kartı bu 16 noktaya lehimlidir. Üzerindeki PCF8574 çipi iki kablodan gelen veriyi bu pinlere dağıtır. Karttaki mavi ayar yazının koyuluğunu değiştirir. Soldan çıkan dört pin de o karta aittir.", "en": "The small I2C board on the back is soldered to these 16 points. Its PCF8574 chip takes the data from two wires and passes it on to these pins. The blue knob on that board sets how dark the letters are. The four pins that stick out on the left belong to that board too."}},
+    {"use": "silk-text", "at": [11.1, 2.5], "text": "1", "size": 1.6},
+    {"use": "silk-text", "at": [53.8, 2.5], "text": "16", "size": 1.6},
+    {"use": "block", "at": [7.3, 30], "w": 6, "h": 41, "tone": "#222528", "r": 0.2, "height": 1},
+    {"use": "block", "at": [36, 30], "w": 6, "h": 41, "tone": "#222528", "r": 0.2, "height": 1},
+    {"use": "block", "at": [67.9, 30], "w": 6, "h": 41, "tone": "#222528", "r": 0.2, "height": 1},
+    {"use": "block", "at": [96.7, 30], "w": 6, "h": 41, "tone": "#222528", "r": 0.2, "height": 1},
+    {"use": "block", "at": [52, 30], "w": 97.5, "h": 40, "tone": "#17191b", "r": 0.6, "height": 9.4, "material": "plastic-black"},
+    {"use": "silk-frame", "at": [52, 12.4], "w": 88.4, "h": 1, "r": 0.5, "width": 0.2, "color": "#454a4f"},
+    {"use": "silk-frame", "at": [52, 47.7], "w": 88.4, "h": 1, "r": 0.5, "width": 0.2, "color": "#454a4f"},
+    {"use": "block", "at": [52, 30], "w": 76, "h": 26, "tone": "#1f46d8", "r": 1, "height": 9.5, "material": "plastic-blue"},
+    {"use": "screen", "id": "screen", "at": [52, 30], "w": 70.4, "h": 20.8, "frame": [0, 0, 0, 0], "kind": "lcd-blue", "pixels": [100, 32], "height": 9.55, "title": {"tr": "Yazı alanı", "en": "Text area"}, "info": {"tr": "Dört satır, her satırda 20 harf. Işık yanıyor ama harf görünmüyorsa arkadaki mavi ayarı küçük bir tornavidayla yavaşça çevir.", "en": "Four lines with 20 letters each. If the light is on but you see no letters, turn the blue knob on the back slowly with a small screwdriver."}},
+    {"use": "silk-path", "at": [52, 30], "w": 76, "h": 26, "fill": true, "color": "#2350dc", "d": "M-37.7 -12.7H37.7V12.7H-37.7zM-35.07 -10.27V10.27H35.07V-10.27z"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "lcd", "where": "Section 5.2.1, supply voltage VDD, min", "when": {"tr": "Ekranın kendisi. Arkadaki PCF8574 çipi tek başına 2,5 V ile de çalışır.", "en": "The screen itself. The PCF8574 chip on the back alone also runs on 2.5 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "lcd", "where": "Section 5.2.1, supply voltage VDD, max", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 41.7, "source": "lcd", "where": "Section 5.2.1, IDD max 1.7 mA + LED backlight current max 40 mA", "when": {"tr": "Arka ışık yanarken. Arkadaki küçük kartın kendi ışığı bunun içinde değildir.", "en": "With the light behind the screen on. The small light on the back board is not included."}},
+    "inputHighVoltsMin": {"value": 3.5, "source": "pcf8574", "where": "Recommended operating conditions, VIH min = 0.7 x VCC", "when": {"tr": "Modül 5 V ile beslenirken.", "en": "While the module runs on 5 V."}},
+    "ioVoltsMax": {"value": 5.5, "source": "pcf8574", "where": "Absolute maximum ratings, input voltage range max VCC + 0.5 V", "when": {"tr": "Modül 5 V ile beslenirken bozulmadan dayandığı en üst uç.", "en": "The very edge it survives while the module runs on 5 V."}}
+  },
+  "i2c": {"addresses": ["0x27", "0x3f"], "source": "solderhub"},
+  "works": {"as": "hd44780-i2c", "source": "pcf8574", "where": "Writing to the port and reading it; RS, RW, E, light and D4 to D7 are on P0 to P7 as usual"},
+  "guide": [
+    {"text": {"tr": "GND pinini GND pinine, VCC pinini kartın 5 V veren pinine bağla.", "en": "Connect GND to GND and VCC to the pin of the board that gives 5 V."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "5 V ile çalışan kartta SDA ve SCL pinlerini kartın aynı adlı pinlerine doğrudan bağla. Arduino Uno kartında SDA A4, SCL A5 pinidir.", "en": "On a 5 V board connect SDA and SCL straight to the pins with the same names. On an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "3,3 V ile çalışan kartta (ESP32, Pico) SDA ve SCL hatlarına bir seviye çevirici koy. VCC yine 5 V alır.", "en": "On a 3.3 V board (ESP32, Pico) put a level shifter into the SDA and SCL lines. VCC still gets 5 V."}, "pins": ["VCC", "SDA", "SCL"]},
+    {"text": {"tr": "Programda adres olarak 0x27, boyut olarak 20 sütun ve 4 satır yaz. Ekran yanıt vermezse 0x3F dene: arkadaki çip PCF8574A ise adres budur.", "en": "Use the address 0x27 and the size 20 columns and 4 rows in the program. If the screen does not answer, try 0x3F: that is the address when the chip on the back is a PCF8574A."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Işık yanıyor ama yazı yoksa ya da yalnız dolu kareler görünüyorsa arkadaki mavi ayarı çevir.", "en": "If the light is on but there is no text, or you only see solid blocks, turn the blue knob on the back."}},
+    {"text": {"tr": "Birinci satıra sığmayan yazı ikinci satıra değil üçüncü satıra geçer. Bu yüzden her satırı ayrı ayrı yazdır.", "en": "Text that does not fit into the first line goes on in the third line, not in the second. So print every line on its own."}}
+  ],
+  "sources": [
+    {"id": "lcd", "title": "2004A-V3.0 LCD module manual, in Chinese (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/198/C1646-001_datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "pcf8574", "title": "PCF8574 Remote 8-bit I/O expander for I2C bus datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/pcf8574.pdf", "accessed": "2026-12-30"},
+    {"id": "solderhub", "title": "LCD2004 I2C 20x4 LCD: pinout, address and code, SolderHub (guide)", "url": "https://solderhub.com/en/displays/lcd2004-i2c", "accessed": "2026-12-30"},
+    {"id": "photo", "title": "Photo of the back of a 2004 LCD with I2C board, Addicore (shop)", "url": "https://www.addicore.com/cdn/shop/products/AD157-4.jpg", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Circuit board 98 x 60 mm, metal frame 97.5 x 40 mm, window 76 x 26 mm, letter area 70.4 x 20.8 mm, holes, the row of 16 pins, the tabs and the two grooves of the frame: 2004A-V3.0 manual, section 3. The four pins belong to the I2C board on the back; their order and their height are judged from the photo of the back at Addicore. On the real screen their tips end just behind the left edge; here they stick out a little so that wires can reach them. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The height of the four pins is judged from a photo, within about 1 mm. The version in the manual has the I2C chip on the screen itself, with the pins near the middle of the left edge. The current of the small light on the I2C board is not known, and its pull-ups are only described in a guide, not by a maker."}
+}
