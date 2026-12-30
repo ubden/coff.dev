@@ -224,7 +224,7 @@ export const ledChip = define<{ color: LedColor; size?: '0603' | '0805'; light?:
 });
 
 /** Addressable colour light (WS2812 and similar). */
-export const rgbLed = define<{ size?: number; light?: LightSignal }>({
+export const rgbLed = define<{ size?: number }>({
   size: (p) => [p.size ?? 5, p.size ?? 5],
   draw: (pen, p) => {
     const s = p.size ?? 5;
@@ -241,7 +241,7 @@ export const rgbLed = define<{ size?: number; light?: LightSignal }>({
     { body: 'box', at: [0, 0], size: [p.size ?? 5, p.size ?? 5], z: [0, 1.4], material: 'plastic-white' },
     { body: 'cylinder', at: [0, 0], r: (p.size ?? 5) * 0.36, z: [1.4, 1.45], material: 'led-white' },
   ],
-  lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: p.light }],
+  lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: undefined }],
 });
 
 export const button = define<{ w: number; h: number; cap?: 'round' | 'square'; capSize?: number; capColor?: string; body?: 'metal' | 'black' }>({

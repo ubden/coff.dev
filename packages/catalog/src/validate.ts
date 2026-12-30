@@ -10,7 +10,7 @@ const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
-const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits'];
+const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'ownSupply'];
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
 export function validateItem(data: unknown, folder?: string): string[] {
@@ -90,6 +90,7 @@ export function validateItem(data: unknown, folder?: string): string[] {
     if (p.style !== undefined && !PIN_STYLES.includes(p.style)) bad(where, `unknown style "${p.style}"`);
     if (p.side !== undefined && !SIDES.includes(p.side)) bad(where, `unknown side "${p.side}"`);
     if ((p.kind === 'rail' || p.kind === 'supply') && item.kind === 'board' && p.volts === undefined) bad(where, 'a power pin of a board needs "volts"');
+    if (p.ownSupply && p.kind !== 'supply') bad(where, '"ownSupply" only makes sense for a supply pin');
     if (point(where, p.at)) {
       const [x, y] = p.at;
       if (x < -0.01 || y < -0.01 || x > w + 0.01 || y > h + 0.01) bad(where, `stands outside the item (${x}, ${y})`);

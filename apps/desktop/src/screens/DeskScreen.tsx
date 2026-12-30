@@ -29,7 +29,7 @@ export function DeskScreen() {
   const [solid, setSolid] = useState(false);
   const [sample, setSample] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; title: string; note: string } | null>(null);
-  const [shelf, setShelf] = useState(true);
+  const [shelf, setShelf] = useState(() => window.innerWidth > 820);
 
   // Forget what is picked when it is gone, for example after an undo step.
   const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : project.items.some((i) => i.uid === picked.uid));

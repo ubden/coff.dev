@@ -1,5 +1,5 @@
 import type { Target } from '@coff/canvas';
-import { titleOf, type Item, type PropValues } from '@coff/catalog';
+import { brandOf, titleOf, type Item, type PropValues } from '@coff/catalog';
 import { deskBox, emptyProject, fitPart, freshId, type End, type Project } from '@coff/project';
 import { useMemo, useState } from 'react';
 import { entries } from 'virtual:catalogue';
@@ -44,7 +44,7 @@ function Page({ item }: { item: Item }) {
       </section>
       <section className="item-text">
         <Button look="plain" icon="back" label={text(T.back)} onClick={() => history.back()} />
-        <p className="over">{item.brand}</p>
+        {brandOf(item) && <p className="over">{brandOf(item)}</p>}
         <h1>{text(titleOf(item))}</h1>
         <p className="lead">{text(item.summary)}</p>
         <div className="actions">

@@ -1,0 +1,258 @@
+{
+ "id": "dimmer",
+ "order": 3,
+ "minutes": 20,
+ "title": {
+  "tr": "Işığı kıs",
+  "en": "Dim the light"
+ },
+ "summary": {
+  "tr": "Bir potansiyometreyi çevirerek ışığın parlaklığını ayarla.",
+  "en": "Set the brightness of a light by turning a knob."
+ },
+ "project": {
+  "format": 1,
+  "name": "Dim the light",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "pot",
+    "item": "generic/potentiometer",
+    "at": [
+     128.11,
+     17.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı D9'a bağla",
+    "en": "Connect the light to D9"
+   },
+   "text": {
+    "tr": "Devre öncekiyle aynı, yalnız kablo D8 yerine D9'a gider. D9 PWM yapabilir: ışığı saniyede yüzlerce kez açıp kapatır, gözün bunu daha az ışık olarak görür.",
+    "en": "The circuit is the same as before, only the wire goes to D9 instead of D8. D9 can do PWM: it switches the light on and off hundreds of times a second, and your eye sees that as less light."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "bb",
+     "a5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Potansiyometreyi tak",
+    "en": "Plug in the potentiometer"
+   },
+   "text": {
+    "tr": "İki dış bacak 5 V'a ve GND'ye gider. Orta bacak, çevirdikçe 0 V ile 5 V arasında değişen bir gerilim verir.",
+    "en": "The two outer legs go to 5 V and GND. The middle leg gives a voltage between 0 V and 5 V that changes as you turn the knob."
+   },
+   "pins": [
+    [
+     "pot",
+     "1"
+    ],
+    [
+     "pot",
+     "2"
+    ],
+    [
+     "pot",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Orta bacağı A0'a bağla",
+    "en": "Connect the middle leg to A0"
+   },
+   "text": {
+    "tr": "A0 gerilimi ölçebilir. 0 V'u 0, 5 V'u 1023 olarak okur. D pinleri bunu yapamaz, yalnız 0 ve 1 görür.",
+    "en": "A0 can measure a voltage. It reads 0 V as 0 and 5 V as 1023. The D pins cannot do this, they only see 0 and 1."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "pot",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayıları izle",
+    "en": "Watch the numbers"
+   },
+   "text": {
+    "tr": "Programı yükledikten sonra Arduino IDE'de seri ekranı aç. Düğmeyi çevirdikçe okunan sayıların değiştiğini görürsün.",
+    "en": "After uploading, open the serial monitor in the Arduino IDE. You will see the numbers change while you turn the knob."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int KNOB_PIN = A0;\nconst int LED_PIN = 9;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int knob = analogRead(KNOB_PIN);         // 0 ile 1023 arası\n  int light = map(knob, 0, 1023, 0, 255);  // parlaklık 0 ile 255 arasıdır\n  analogWrite(LED_PIN, light);\n  Serial.println(knob);\n  delay(50);\n}\n",
+  "en": "const int KNOB_PIN = A0;\nconst int LED_PIN = 9;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int knob = analogRead(KNOB_PIN);         // 0 to 1023\n  int light = map(knob, 0, 1023, 0, 255);  // brightness goes from 0 to 255\n  analogWrite(LED_PIN, light);\n  Serial.println(knob);\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Seri ekranda 512 görürsen A0'da kaç volt vardır?",
+    "en": "How many volts are on A0 when the monitor shows 512?"
+   },
+   "answer": {
+    "tr": "Yaklaşık 2,5 V. Hesabı: 512 ÷ 1023 × 5 V.",
+    "en": "About 2.5 V. The sum: 512 ÷ 1023 × 5 V."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Düğme ters yönde çalışıyorsa ne yaparsın?",
+    "en": "What do you do if the knob works the wrong way round?"
+   },
+   "answer": {
+    "tr": "Dış bacaklardaki kırmızı ve siyah kabloyu yer değiştir ya da map satırına 0, 255 yerine 255, 0 yaz.",
+    "en": "Swap the red and the black wire on the outer legs, or write 255, 0 instead of 0, 255 in the map line."
+   }
+  }
+ ]
+}

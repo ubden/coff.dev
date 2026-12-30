@@ -7,6 +7,7 @@ const rules = (...args: Parameters<typeof build>) => checkProject(build(...args)
 describe('checkProject', () => {
   it('has nothing to say about a correct light', () => expect(rules({ u: 'uno', r: 'resistor', d: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1')).toEqual([]));
   it('has nothing to say about a correct sensor', () => expect(rules({ e: 'esp', b: 'bme' }, 'e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL')).toEqual([]));
+  it('lets a small part hang on a pin', () => expect(rules({ u: 'uno', b: 'bme' }, 'u.D2-b.VCC u.GND1-b.GND')).not.toContain('pin-current'));
   it('has nothing to say about an empty desk or loose parts', () => expect(rules({ u: 'uno', s: 'sonar', d: 'led' })).toEqual([]));
 
   const cases: [string, Record<string, string>, string][] = [
@@ -15,7 +16,11 @@ describe('checkProject', () => {
     ['led-no-resistor', { u: 'uno', d: 'led' }, 'u.D2-d.A d.K-u.GND1'],
     ['led-reversed', { u: 'uno', r: 'resistor', d: 'led' }, 'u.D2-r.1 r.2-d.K d.A-u.GND1'],
     ['too-many-volts', { e: 'esp', s: 'sonar' }, 'e.5V-s.VCC e.GND-s.GND e.IO4-s.ECHO'],
-    ['too-many-volts', { u: 'uno', b: 'bme' }, 'u.3V3-b.VCC u.GND1-b.GND u.A4-b.SDA u.A5-b.SCL'],
+    ['too-many-volts', { u: 'uno', x: 'button3v' }, 'u.3V3-x.VCC u.GND1-x.GND u.D2-x.IN'],
+    ['bus-volts', { u: 'uno', b: 'bme' }, 'u.3V3-b.VCC u.GND1-b.GND u.A4-b.SDA u.A5-b.SCL'],
+    ['own-supply', { u: 'uno', l: 'driver' }, 'u.5V-l.VS u.GND1-l.GND u.D3-l.IN'],
+    ['pin-current', { u: 'uno', a: 'beeper' }, 'u.D2-a.VCC u.GND1-a.GND'],
+    ['power-peak', { u: 'uno', a: 'pump' }, 'u.5V-a.VCC u.GND1-a.GND'],
     ['supply-high', { u: 'uno', b: 'bme' }, 'u.5V-b.VCC u.GND1-b.GND'],
     ['supply-low', { e: 'esp', s: 'sonar' }, 'e.3V3-s.VCC e.GND-s.GND'],
     ['no-supply', { u: 'uno', s: 'sonar' }, 'u.GND1-s.GND u.D2-s.TRIG'],
@@ -88,5 +93,15 @@ describe('fitPart', () => {
     expect(f.level).toBe('ok');
     expect(f.wiring).toEqual([['VCC', '3V3'], ['GND', 'GND'], ['SCL', 'SCL'], ['SDA', 'SDA']]);
   });
-  it('never says ok when data is missing', () => expect(fitPart(get('sonar'), get('uno')).level).toBe('unknown'));
+  it('never says ok when data is missing', () => {
+    const { ioVoltsMax: _, ...limits } = get('button3v').limits;
+    expect(fitPart({ ...get('button3v'), limits }, get('uno')).level).toBe('unknown');
+  });
+  it('accepts a signal that does not exceed the supply of the part', () => expect(fitPart(get('sonar'), get('uno')).level).toBe('ok'));
+  it('never feeds a motor driver from the board', () => {
+    const f = fitPart(get('driver'), get('uno'));
+    expect(f.level).toBe('extra');
+    expect(f.wiring).toEqual([['GND', 'GND1'], ['IN', 'D3']]);
+  });
+  it('leaves pins alone that usually stay empty', () => expect(fitPart(get('bme'), get('esp')).wiring.map(([p]) => p)).not.toContain('INT'));
 });

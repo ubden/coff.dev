@@ -31,7 +31,7 @@ export class SampleSource implements PinSource {
   }
 
   private start(uid: string, item: Item): Map<string, PinState> {
-    const map = new Map<string, PinState>([['power', { on: true }]]);
+    const map = new Map<string, PinState>([['power', { on: true }], ...(item.internal ?? []).map((id): [string, PinState] => [id, { on: true }])]);
     const safe = item.pins.filter((p) => p.kind === 'io' && !(p.notes ?? []).some((n) => n.level === 'danger'));
     const wired = safe.filter((p) => this.nets.of(uid, p.id));
     const order = [...wired, ...safe.filter((p) => !wired.includes(p)).sort((a, b) => seed(a.id) - seed(b.id))];

@@ -1,0 +1,3529 @@
+[
+  {
+    "id": "missing-library",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Kütüphane bulunamadı", "en": "Library not found" },
+    "codes": [
+      "fatal error: KeyboardController.h: No such file or directory"
+    ],
+    "match": [
+      "fatal error: [^\\s:]+\\.(h|hpp|hh): No such file or directory"
+    ],
+    "meaning": {
+      "tr": "Programın #include satırında adı geçen dosya bilgisayarında yok. Çoğu zaman o parçanın kütüphanesi kurulmamıştır.",
+      "en": "The file named in an #include line of your program is not on your computer. Most of the time the library of that part is not installed."
+    },
+    "fix": [
+      {
+        "tr": "Kütüphane yöneticisini aç, iletideki dosya adını ara (sondaki .h olmadan) ve kütüphaneyi kur.",
+        "en": "Open the library manager, search for the file name in the message (without the .h) and install the library."
+      },
+      {
+        "tr": "Adın yazılışını denetle; büyük ve küçük harf fark eder.",
+        "en": "Check the spelling of the name; capital and small letters matter."
+      },
+      {
+        "tr": "Doğru kartı seçtiğinden emin ol. WiFi.h gibi bazı dosyalar yalnız belli kartlarla gelir.",
+        "en": "Check that the right board is selected. Some files, such as WiFi.h, only come with certain boards."
+      }
+    ],
+    "sources": [
+      { "id": "compile", "title": "If your sketch doesn’t compile, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4402764401554-If-your-sketch-doesn-t-compile", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "stray-character",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Programda görünmeyen ya da yabancı bir işaret var", "en": "There is a hidden or foreign character in the program" },
+    "codes": [
+      "stray '\\342' in program",
+      "extended character “ is not valid in an identifier"
+    ],
+    "match": [
+      "stray ['‘][^'’]+['’] in program",
+      "extended character .{0,8}is not valid in an identifier"
+    ],
+    "meaning": {
+      "tr": "Derleyici tanımadığı bir işaret buldu. Bu çoğu zaman programı bir internet sayfasından kopyalayınca olur; düz tırnağın yerine kıvrık tırnak gelir.",
+      "en": "The compiler found a character it does not know. This usually happens when you copy a program from a web page: straight quotes turn into curly ones."
+    },
+    "fix": [
+      {
+        "tr": "Gösterilen satırdaki tırnakları sil ve klavyeden yeniden yaz.",
+        "en": "Delete the quotes in the line shown and type them again on the keyboard."
+      },
+      {
+        "tr": "Satırdaki tire ve boşlukları da silip yeniden yaz; görünmeyen işaretler oralarda saklanır.",
+        "en": "Delete and retype the dashes and spaces in that line too; hidden characters hide there."
+      },
+      {
+        "tr": "Programı bir sayfadan değil, varsa asıl dosyasından al.",
+        "en": "Take the program from its original file instead of a web page if you can."
+      }
+    ],
+    "sources": [
+      { "id": "gccclex", "title": "GCC source code, c-family/c-lex.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/c-family/c-lex.cc", "accessed": "2026-12-30" },
+      { "id": "libcppcharset", "title": "GCC 14, libcpp/charset.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/libcpp/charset.cc", "accessed": "2026-12-30" },
+      { "id": "forumquote", "title": "Error: extended character ” is not valid in an identifier, Arduino Forum", "url": "https://forum.arduino.cc/t/error-extended-character-is-not-valid-in-an-identifier/989196", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "missing-semicolon",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Noktalı virgül eksik", "en": "Missing semicolon" },
+    "codes": [
+      "expected ',' or ';' before",
+      "expected ';' before"
+    ],
+    "match": [
+      "expected (['‘],['’] or )?['‘];['’] (before|at end of input)"
+    ],
+    "meaning": {
+      "tr": "Derleyici bir satırın sonunda noktalı virgül bekledi, ama başka bir şey gördü. Eksik olan işaret çoğu zaman gösterilen satırda değil, bir üst satırdadır.",
+      "en": "The compiler expected a semicolon at the end of a line but saw something else. The missing sign is often not in the line shown but in the line above it."
+    },
+    "fix": [
+      {
+        "tr": "Gösterilen satırın bir üstündeki satırın sonuna bak, eksikse ; koy.",
+        "en": "Look at the end of the line above the one shown and add ; if it is missing."
+      },
+      {
+        "tr": "Noktalı virgül (;) yerine iki nokta (:) yazmış olabilirsin; işarete dikkatle bak.",
+        "en": "You may have typed a colon (:) instead of a semicolon (;); look closely at the sign."
+      },
+      {
+        "tr": "Gösterilen satırın içinde fazladan bir işaret ya da yarım kalmış bir ayraç var mı diye bak.",
+        "en": "Look for an extra sign or an unfinished bracket inside the line shown."
+      },
+      {
+        "tr": "Birden çok hata varsa önce ilkini düzelt ve yeniden derle; ötekiler çoğu zaman kendiliğinden gider.",
+        "en": "If there are several errors, fix the first one and compile again; the others often go away by themselves."
+      }
+    ],
+    "sources": [
+      { "id": "compile", "title": "If your sketch doesn’t compile, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4402764401554-If-your-sketch-doesn-t-compile", "accessed": "2026-12-30" },
+      { "id": "gcccommon", "title": "GCC source code, c-family/c-common.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/c-family/c-common.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "missing-brace",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Süslü ayraç eksik ya da fazla", "en": "Missing or extra curly bracket" },
+    "codes": [
+      "expected '}' at end of input",
+      "expected declaration before '}' token"
+    ],
+    "match": [
+      "expected ['‘]\\}['’] at end of input",
+      "expected declaration before ['‘]\\}['’] token"
+    ],
+    "meaning": {
+      "tr": "Açılan her { işaretinin bir } eşi olmalı. Programda bu işaretlerden biri eksik ya da fazla.",
+      "en": "Every { needs a matching }. One of these signs is missing or extra in your program."
+    },
+    "fix": [
+      {
+        "tr": "İmleci bir ayracın yanına getir; düzenleyici eşini gösterir. Eşi olmayanı bul.",
+        "en": "Put the cursor next to a bracket; the editor shows its partner. Find the one without a partner."
+      },
+      {
+        "tr": "\"at end of input\" yazıyorsa bir } eksiktir, \"before '}' token\" yazıyorsa bir } fazladır.",
+        "en": "If it says \"at end of input\", a } is missing; if it says \"before '}' token\", there is one } too many."
+      },
+      {
+        "tr": "Satırları otomatik biçimlendir; girintinin bozulduğu yer hatanın yerini gösterir.",
+        "en": "Use automatic formatting; the indentation shows where things go wrong."
+      }
+    ],
+    "sources": [
+      { "id": "compile", "title": "If your sketch doesn’t compile, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4402764401554-If-your-sketch-doesn-t-compile", "accessed": "2026-12-30" },
+      { "id": "gcccommon", "title": "GCC source code, c-family/c-common.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/c-family/c-common.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "not-declared",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Bu ad tanınmıyor", "en": "This name is not known" },
+    "codes": [
+      "was not declared in this scope"
+    ],
+    "match": [
+      "was not declared in this scope"
+    ],
+    "meaning": {
+      "tr": "Programda kullandığın bir ad, o yerde tanımlı değil. Ya yanlış yazılmıştır ya da başka bir ayraç bloğunun içinde tanımlanmıştır.",
+      "en": "A name you use is not defined at that place. It is either misspelled or defined inside another pair of brackets."
+    },
+    "fix": [
+      {
+        "tr": "Adın yazılışını denetle: digitalwrite değil digitalWrite. Büyük ve küçük harf fark eder.",
+        "en": "Check the spelling: digitalWrite, not digitalwrite. Capital and small letters matter."
+      },
+      {
+        "tr": "Değişkeni setup() içinde tanımlayıp loop() içinde kullanıyorsan tanımı en üste, işlevlerin dışına taşı.",
+        "en": "If you define a variable in setup() and use it in loop(), move the definition to the top, outside the functions."
+      },
+      {
+        "tr": "Ad bir kütüphaneden geliyorsa #include satırını ekle.",
+        "en": "If the name comes from a library, add its #include line."
+      }
+    ],
+    "sources": [
+      { "id": "compile", "title": "If your sketch doesn’t compile, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4402764401554-If-your-sketch-doesn-t-compile", "accessed": "2026-12-30" },
+      { "id": "gcclex", "title": "GCC source code, cp/lex.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/cp/lex.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "does-not-name-a-type",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Bu ad bir tür olarak tanınmıyor", "en": "Name is not a type" },
+    "codes": [
+      "does not name a type"
+    ],
+    "match": [
+      "does not name a type"
+    ],
+    "meaning": {
+      "tr": "Derleyici satırın başında int gibi bir tür adı bekledi, ama tanımadığı bir ad gördü. Komutlar işlevlerin dışına yazılınca da bu ileti çıkar.",
+      "en": "The compiler expected a type such as int at the start of the line but saw a name it does not know. This also appears when commands are written outside a function."
+    },
+    "fix": [
+      {
+        "tr": "Satır bir komutsa (örneğin Serial.begin) onu setup() ya da loop() ayraçlarının içine taşı.",
+        "en": "If the line is a command (for example Serial.begin), move it inside the brackets of setup() or loop()."
+      },
+      {
+        "tr": "Satırda bir kütüphane türü varsa (örneğin Servo) onun #include satırını en üste ekle.",
+        "en": "If the line uses a type from a library (for example Servo), add its #include line at the top."
+      },
+      {
+        "tr": "Tür adının yazılışını denetle.",
+        "en": "Check the spelling of the type."
+      }
+    ],
+    "sources": [
+      { "id": "gccparser", "title": "GCC source code, cp/parser.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/cp/parser.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "missing-setup-or-loop",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "setup() ya da loop() yok", "en": "setup() or loop() is missing" },
+    "codes": [
+      "undefined reference to `setup'",
+      "undefined reference to `loop'"
+    ],
+    "match": [
+      "undefined reference to [`'‘](setup|loop)(\\(\\))?['’]"
+    ],
+    "meaning": {
+      "tr": "Her Arduino programında bir setup() ve bir loop() işlevi bulunmalı. Bunlardan biri yok ya da adı yanlış yazılmış.",
+      "en": "Every Arduino program needs one setup() and one loop() function. One of them is missing or misspelled."
+    },
+    "fix": [
+      {
+        "tr": "Programında void setup() { } ve void loop() { } bölümlerinin ikisi de bulunsun. İçleri boş kalabilir.",
+        "en": "Check that your program has both void setup() { } and void loop() { }. They may be empty, but they must be there."
+      },
+      {
+        "tr": "Adların yazılışını denetle: Setup değil setup.",
+        "en": "Check the spelling: setup, not Setup."
+      },
+      {
+        "tr": "Doğru dosyayı açtığından emin ol; boş bir program da bu iletiyi verir.",
+        "en": "Check that you opened the right file; an empty program also gives this message."
+      }
+    ],
+    "sources": [
+      { "id": "compile", "title": "If your sketch doesn’t compile, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4402764401554-If-your-sketch-doesn-t-compile", "accessed": "2026-12-30" },
+      { "id": "ldmain", "title": "GNU linker source code, ldmain.c", "url": "https://github.com/espressif/binutils-gdb/blob/esp-gdb-17.1/ld/ldmain.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "undefined-reference",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "İşlevin gövdesi bulunamadı", "en": "The body of a function was not found" },
+    "codes": [
+      "undefined reference to"
+    ],
+    "match": [
+      "undefined reference to\\b(?! [`'‘](setup|loop)\\b)"
+    ],
+    "meaning": {
+      "tr": "Program bir işlevi çağırıyor, ama o işlevin içi hiçbir yerde yazılı değil. Adı duyurulmuş, kendisi eksik kalmıştır.",
+      "en": "The program calls a function, but the inside of that function is not written anywhere. Its name was announced, but the function itself is missing."
+    },
+    "fix": [
+      {
+        "tr": "İletideki işlev adını programında ara; tanımının adı ve parametreleri çağrıyla aynı olmalı.",
+        "en": "Search your program for the function name in the message; its definition must have the same name and parameters as the call."
+      },
+      {
+        "tr": "İşlev bir kütüphanedense kütüphaneyi sil ve yeniden kur; dosyalarından biri eksik olabilir.",
+        "en": "If the function belongs to a library, remove and install the library again; one of its files may be missing."
+      },
+      {
+        "tr": "Kütüphanenin seçtiğin kartı desteklediğinden emin ol.",
+        "en": "Check that the library supports the board you selected."
+      }
+    ],
+    "sources": [
+      { "id": "ldmain", "title": "GNU linker source code, ldmain.c", "url": "https://github.com/espressif/binutils-gdb/blob/esp-gdb-17.1/ld/ldmain.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "multiple-definition",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Aynı şey iki kez tanımlanmış", "en": "The same thing is defined twice" },
+    "codes": [
+      "multiple definition of"
+    ],
+    "match": [
+      "multiple definition of"
+    ],
+    "meaning": {
+      "tr": "Aynı adlı işlev ya da değişken iki ayrı dosyada tanımlı. Bağlayıcı hangisini kullanacağını bilemez.",
+      "en": "A function or variable with the same name is defined in two different files. The linker does not know which one to use."
+    },
+    "fix": [
+      {
+        "tr": "Program klasöründe eski bir kopya dosya var mı diye bak; klasördeki bütün .ino ve .cpp dosyaları birlikte derlenir.",
+        "en": "Look for an old copy in the program folder; all .ino and .cpp files in the folder are compiled together."
+      },
+      {
+        "tr": "Değişkeni .h dosyasında tanımladıysan tanımı bir .cpp dosyasına taşı, .h içinde yalnız extern satırını bırak.",
+        "en": "If you defined a variable in a .h file, move the definition to a .cpp file and keep only the extern line in the .h file."
+      },
+      {
+        "tr": "İki kütüphane aynı kesmeyi ya da zamanlayıcıyı kullanıyorsa birini başka bir kütüphaneyle değiştir.",
+        "en": "If two libraries use the same interrupt or timer, replace one of them with another library."
+      }
+    ],
+    "sources": [
+      { "id": "ldmain", "title": "GNU linker source code, ldmain.c", "url": "https://github.com/espressif/binutils-gdb/blob/esp-gdb-17.1/ld/ldmain.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "redefinition",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Aynı ad bir dosyada iki kez kullanılmış", "en": "The same name is used twice in one file" },
+    "codes": [
+      "redefinition of",
+      "conflicting declaration"
+    ],
+    "match": [
+      "redefinition of",
+      "conflicting declaration"
+    ],
+    "meaning": {
+      "tr": "Aynı adı aynı dosyada iki kez tanımladın. Bu çoğu zaman iki örnek program birleştirilince olur; ikisinde de setup() ve loop() vardır.",
+      "en": "You defined the same name twice in one file. This often happens when two example programs are joined; both of them have a setup() and a loop()."
+    },
+    "fix": [
+      {
+        "tr": "İki setup() varsa içlerini tek bir setup() içinde birleştir; loop() için de aynısını yap.",
+        "en": "If there are two setup() functions, put their contents into one; do the same for loop()."
+      },
+      {
+        "tr": "İletinin altındaki \"previously\" satırına bak; ilk tanımın yerini gösterir.",
+        "en": "Look at the \"previously\" line below the message; it shows where the first definition is."
+      },
+      {
+        "tr": "İki ayrı değişken gerekiyorsa birinin adını değiştir.",
+        "en": "If you need two different variables, rename one of them."
+      }
+    ],
+    "sources": [
+      { "id": "gccdecl", "title": "GCC source code, cp/decl.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/cp/decl.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "invalid-conversion",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Türler birbirine uymuyor", "en": "The types do not fit together" },
+    "codes": [
+      "invalid conversion from"
+    ],
+    "match": [
+      "invalid conversion from"
+    ],
+    "meaning": {
+      "tr": "Bir yere başka türden bir değer koymaya çalıştın; örneğin sayı beklenen yere yazı. Derleyici bunu kendiliğinden çeviremez. Arduino Uno gibi AVR kartlarda bu yalnız uyarı olarak çıkabilir; yine de düzelt.",
+      "en": "You tried to put a value of another type somewhere, for example text where a number is expected. The compiler cannot convert it by itself. On AVR boards such as the Arduino Uno it may appear only as a warning; fix it all the same."
+    },
+    "fix": [
+      {
+        "tr": "İletide iki tür yazar: birincisi senin verdiğin, ikincisi beklenen. Değeri beklenen türe göre yaz.",
+        "en": "The message names two types: the first is what you gave, the second is what is expected. Write the value in the expected type."
+      },
+      {
+        "tr": "Tek harf için tek tırnak ('a'), yazı için çift tırnak (\"a\") kullan.",
+        "en": "Use single quotes for one letter ('a') and double quotes for text (\"a\")."
+      },
+      {
+        "tr": "Kütüphanenin örnek programına bak ve işlevi oradaki gibi çağır.",
+        "en": "Look at the example of the library and call the function the same way."
+      }
+    ],
+    "sources": [
+      { "id": "gcccall", "title": "GCC source code, cp/call.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/cp/call.cc", "accessed": "2026-12-30" },
+      { "id": "avrplat", "title": "ArduinoCore-avr, platform.txt", "url": "https://github.com/arduino/ArduinoCore-avr/blob/master/platform.txt", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "no-matching-function",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "İşlev bu değerlerle çağrılamaz", "en": "The function cannot be called with these values" },
+    "codes": [
+      "no matching function for call to"
+    ],
+    "match": [
+      "no matching function for call to"
+    ],
+    "meaning": {
+      "tr": "Bu adda bir işlev var, ama verdiğin değerlerin sayısı ya da türü ona uymuyor. Kütüphanenin yeni sürümünde işlev değişmiş de olabilir.",
+      "en": "A function with this name exists, but the number or type of the values you gave does not fit. The function may also have changed in a newer version of the library."
+    },
+    "fix": [
+      {
+        "tr": "İletinin altındaki \"candidate\" satırlarına bak; işlevin beklediği değerler orada yazar.",
+        "en": "Look at the \"candidate\" lines below the message; they show which values the function expects."
+      },
+      {
+        "tr": "Kütüphanenin örnek programını aç ve çağrıyı karşılaştır.",
+        "en": "Open the example of the library and compare the call."
+      },
+      {
+        "tr": "Eski bir anlatımı izliyorsan kütüphanenin o anlatımdaki sürümünü kur.",
+        "en": "If you follow an old tutorial, install the library version used there."
+      }
+    ],
+    "sources": [
+      { "id": "gcccall", "title": "GCC source code, cp/call.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/cp/call.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "no-member",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Nesnenin böyle bir komutu yok", "en": "The object has no such command" },
+    "codes": [
+      "has no member named"
+    ],
+    "match": [
+      "has no member named"
+    ],
+    "meaning": {
+      "tr": "Noktadan sonra yazdığın komut bu nesnede yok. Ad yanlış yazılmıştır ya da kütüphanenin sürümü farklıdır.",
+      "en": "The command you wrote after the dot does not exist for this object. The name is misspelled or the library has a different version."
+    },
+    "fix": [
+      {
+        "tr": "Komutun yazılışını denetle: Serial.printn değil Serial.println.",
+        "en": "Check the spelling of the command: Serial.println, not Serial.printn."
+      },
+      {
+        "tr": "Kütüphanenin örneklerine bak; komutun adı değişmiş olabilir.",
+        "en": "Look at the examples of the library; the command may have a new name."
+      },
+      {
+        "tr": "Aynı adda iki kütüphane kuruluysa kullanmadığını kaldır.",
+        "en": "If two libraries with the same name are installed, remove the one you do not use."
+      }
+    ],
+    "sources": [
+      { "id": "gcctypeck", "title": "GCC source code, cp/typeck.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/cp/typeck.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "argument-count",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Eksik ya da fazla değer verildi", "en": "Too few or too many values" },
+    "codes": [
+      "too few arguments to function",
+      "too many arguments to function"
+    ],
+    "match": [
+      "too (few|many) arguments to function"
+    ],
+    "meaning": {
+      "tr": "İşlevi beklediğinden az (few) ya da çok (many) değerle çağırdın.",
+      "en": "You called the function with fewer or more values than it expects."
+    },
+    "fix": [
+      {
+        "tr": "İletide işlevin tam yazılışı görünür; ayracın içindeki değerleri say ve çağrını ona uydur.",
+        "en": "The message shows the full form of the function; count the values in the brackets and match your call."
+      },
+      {
+        "tr": "Virgülleri denetle: digitalWrite(13, HIGH) iki değer alır.",
+        "en": "Check the commas: digitalWrite(13, HIGH) takes two values."
+      },
+      {
+        "tr": "Ondalık sayıda virgül değil nokta kullan: 2,5 iki değer sayılır, 2.5 tek değerdir.",
+        "en": "Use a point, not a comma, in decimal numbers: 2,5 counts as two values, 2.5 is one."
+      }
+    ],
+    "sources": [
+      { "id": "gcccommon", "title": "GCC source code, c-family/c-common.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/c-family/c-common.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "function-inside-function",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "İşlev başka bir işlevin içine yazılmış", "en": "A function is written inside another function" },
+    "codes": [
+      "a function-definition is not allowed here"
+    ],
+    "match": [
+      "a function-definition is not allowed here"
+    ],
+    "meaning": {
+      "tr": "Bir işlev başka bir işlevin ayraçları içinde başlıyor. Genellikle bir önceki işlevin kapanan } işareti unutulmuştur.",
+      "en": "A function starts inside the brackets of another function. Usually the closing } of the function before it was forgotten."
+    },
+    "fix": [
+      {
+        "tr": "Gösterilen satırın hemen üstündeki işlevin sonuna } koy.",
+        "en": "Add } at the end of the function just above the line shown."
+      },
+      {
+        "tr": "Kendi işlevlerini setup() ve loop() ayraçlarının dışına yaz.",
+        "en": "Write your own functions outside the brackets of setup() and loop()."
+      }
+    ],
+    "sources": [
+      { "id": "gccparser", "title": "GCC source code, cp/parser.cc", "url": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-14/gcc/cp/parser.cc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "decimal-comma",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Sayı beklenmeyen yerde", "en": "A number in the wrong place" },
+    "codes": [
+      "expected unqualified-id before numeric constant"
+    ],
+    "match": [
+      "expected unqualified-id before numeric constant"
+    ],
+    "meaning": {
+      "tr": "Derleyici bir ad beklerken bir sayı gördü. En sık nedeni ondalık sayıda nokta yerine virgül kullanmaktır.",
+      "en": "The compiler expected a name but saw a number. The most common reason is a comma instead of a point in a decimal number."
+    },
+    "fix": [
+      {
+        "tr": "Ondalık sayıları noktayla yaz: 3,3 değil 3.3.",
+        "en": "Write decimal numbers with a point: 3.3, not 3,3."
+      },
+      {
+        "tr": "Değişken adı rakamla başlayamaz: 2led değil led2 yaz.",
+        "en": "Check that no variable name starts with a digit: led2, not 2led."
+      },
+      {
+        "tr": "Aynı adı #define ile bir sayıya verdiysen değişkenin adını değiştir.",
+        "en": "If you gave the same name to a number with #define, rename the variable."
+      }
+    ],
+    "sources": [
+      { "id": "compile", "title": "If your sketch doesn’t compile, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4402764401554-If-your-sketch-doesn-t-compile", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "sketch-too-big",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Program karta sığmıyor", "en": "The program does not fit on the board" },
+    "codes": [
+      "Sketch too big; see",
+      "text section exceeds available space in board"
+    ],
+    "match": [
+      "Sketch too big; see",
+      "text section exceeds available space in board"
+    ],
+    "meaning": {
+      "tr": "Derlenen program, kartın program belleğinden (flash) büyük.",
+      "en": "The compiled program is larger than the program memory (flash) of the board."
+    },
+    "fix": [
+      {
+        "tr": "Kullanmadığın kütüphaneleri ve #include satırlarını kaldır; en çok yeri onlar tutar.",
+        "en": "Remove libraries and #include lines you do not use; they take the most space."
+      },
+      {
+        "tr": "ESP32 kullanıyorsan Tools > Partition Scheme altından daha büyük uygulama alanı olan bir seçenek seç.",
+        "en": "On an ESP32, choose an option with a larger app area under Tools > Partition Scheme."
+      },
+      {
+        "tr": "Tekrarlanan satırları tek bir işlevde topla.",
+        "en": "Put repeated lines into one function."
+      },
+      {
+        "tr": "Yine sığmıyorsa belleği daha büyük bir karta geç.",
+        "en": "If it still does not fit, use a board with more memory."
+      }
+    ],
+    "sources": [
+      { "id": "sizer", "title": "arduino-cli source code, sizer.go", "url": "https://github.com/arduino/arduino-cli/blob/master/internal/arduino/builder/sizer.go", "accessed": "2026-12-30" },
+      { "id": "size", "title": "Reduce the size and memory usage of your sketch, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/360013825179-Reduce-the-size-and-memory-usage-of-your-sketch", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "not-enough-memory",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Değişkenler çalışma belleğine sığmıyor", "en": "The variables do not fit in working memory" },
+    "codes": [
+      "Not enough memory; see",
+      "data section exceeds available space in board"
+    ],
+    "match": [
+      "Not enough memory; see",
+      "data section exceeds available space in board"
+    ],
+    "meaning": {
+      "tr": "Programın değişkenleri kartın çalışma belleğinden (RAM) büyük. Büyük diziler ve uzun yazılar bu belleği doldurur.",
+      "en": "The variables of your program are larger than the working memory (RAM) of the board. Large arrays and long texts fill it up."
+    },
+    "fix": [
+      {
+        "tr": "Büyük dizileri küçült; 1000 ölçüm yerine 100 ölçüm sakla.",
+        "en": "Make large arrays smaller; keep 100 readings instead of 1000."
+      },
+      {
+        "tr": "Sabit yazıları F() içine al: Serial.println(F(\"Merhaba\")). Böylece RAM yerine flash bellekte dururlar.",
+        "en": "Put fixed texts in F(): Serial.println(F(\"Hello\")). They then stay in flash instead of RAM."
+      },
+      {
+        "tr": "Değişmeyen tabloları PROGMEM ile flash belleğe koy.",
+        "en": "Put tables that never change into flash with PROGMEM."
+      }
+    ],
+    "sources": [
+      { "id": "sizer", "title": "arduino-cli source code, sizer.go", "url": "https://github.com/arduino/arduino-cli/blob/master/internal/arduino/builder/sizer.go", "accessed": "2026-12-30" },
+      { "id": "size", "title": "Reduce the size and memory usage of your sketch, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/360013825179-Reduce-the-size-and-memory-usage-of-your-sketch", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "region-overflowed",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Bellek bölgesi taştı", "en": "A memory region overflowed" },
+    "codes": [
+      "region `dram0_0_seg' overflowed by",
+      "will not fit in region"
+    ],
+    "match": [
+      "will not fit in region",
+      "region [`'‘][^'’]+['’] overflowed by \\d+ bytes?"
+    ],
+    "meaning": {
+      "tr": "Bağlayıcı, programı bellek bölgelerine yerleştirirken yer kalmadı. İletide taşan bölgenin adı yazar; bu ad, sığmayanın değişkenler mi yoksa program mı olduğunu gösterir.",
+      "en": "The linker ran out of room while placing the program in memory. The message names the region that overflowed; the name shows whether the variables or the program do not fit."
+    },
+    "fix": [
+      {
+        "tr": "Bölgenin adı dram0_0_seg, RAM, data ya da bss ise değişkenler sığmıyordur: büyük dizileri küçült.",
+        "en": "If the region is called dram0_0_seg, RAM, data or bss, the variables do not fit: make large arrays smaller."
+      },
+      {
+        "tr": "Adında iram, irom, flash ya da text geçiyorsa program sığmıyordur: kullanmadığın kütüphaneleri kaldır.",
+        "en": "If the name contains iram, irom, flash or text, the program does not fit: remove libraries you do not use."
+      },
+      {
+        "tr": "Doğru kartı seçtiğinden emin ol; daha küçük bir kart seçili olabilir.",
+        "en": "Check that the right board is selected; a smaller board may be chosen."
+      }
+    ],
+    "sources": [
+      { "id": "ldlang", "title": "GNU linker source code, ldlang.c", "url": "https://github.com/espressif/binutils-gdb/blob/esp-gdb-17.1/ld/ldlang.c", "accessed": "2026-12-30" },
+      { "id": "size", "title": "Reduce the size and memory usage of your sketch, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/360013825179-Reduce-the-size-and-memory-usage-of-your-sketch", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "platform-not-installed",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Kartın desteği kurulu değil", "en": "Support for the board is not installed" },
+    "codes": [
+      "platform not installed"
+    ],
+    "match": [
+      "platform not installed",
+      "platform \\S+ is not installed"
+    ],
+    "meaning": {
+      "tr": "Seçtiğin kartın derleme araçları bilgisayarında yok. ESP32 ya da Pico gibi kartlar için destek ayrıca kurulur.",
+      "en": "The build tools for the board you selected are not on your computer. Support for boards such as the ESP32 or Pico is installed separately."
+    },
+    "fix": [
+      {
+        "tr": "Doğru kartı seçtiğinden emin ol.",
+        "en": "Check that you selected the right board."
+      },
+      {
+        "tr": "Kart yöneticisini (Boards Manager) aç, kartının ailesini ara ve kur.",
+        "en": "Open the Boards Manager, search for the family of your board and install it."
+      },
+      {
+        "tr": "Kart listede yoksa üreticinin verdiği ek kart adresini ayarlara ekle ve yeniden ara.",
+        "en": "If the board is not in the list, add the extra board address from its maker to the settings and search again."
+      }
+    ],
+    "sources": [
+      { "id": "platform", "title": "Compilation error: Platform not found, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/360020846379-Compilation-error-Platform-not-found-platform-not-installed", "accessed": "2026-12-30" },
+      { "id": "clierr", "title": "arduino-cli source code, cmderrors.go", "url": "https://github.com/arduino/arduino-cli/blob/master/commands/cmderrors/cmderrors.go", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "avr-not-responding",
+    "stage": "upload",
+    "family": ["avr"],
+    "title": { "tr": "Arduino yanıt vermiyor", "en": "The Arduino does not answer" },
+    "codes": [
+      "avrdude: stk500_recv(): programmer is not responding",
+      "programmer is not responding"
+    ],
+    "match": [
+      "programmer is not responding"
+    ],
+    "meaning": {
+      "tr": "Bilgisayar porta ulaştı, ama karttaki yükleyiciden (bootloader) yanıt gelmedi. Çoğu zaman yanlış kart ya da yanlış port seçilmiştir.",
+      "en": "The computer reached the port, but the bootloader on the board did not answer. Usually the wrong board or the wrong port is selected."
+    },
+    "fix": [
+      {
+        "tr": "Tools > Board altında kartını, Tools > Port altında portunu yeniden seç.",
+        "en": "Select your board again under Tools > Board and your port under Tools > Port."
+      },
+      {
+        "tr": "0 ve 1 numaralı pinlere takılı kabloları çıkar; yükleme bu pinleri kullanır.",
+        "en": "Unplug the wires on pins 0 and 1; uploading uses these pins."
+      },
+      {
+        "tr": "Kartın eski bir Nano ise Tools > Processor altından \"ATmega328P (Old Bootloader)\" seç.",
+        "en": "If your board is an older Nano, choose \"ATmega328P (Old Bootloader)\" under Tools > Processor."
+      },
+      {
+        "tr": "USB kablosunu değiştir ve karta takılı bütün parçaları çıkarıp yeniden dene.",
+        "en": "Change the USB cable, remove all parts from the board and try again."
+      }
+    ],
+    "sources": [
+      { "id": "stk63", "title": "avrdude 6.3 source code, stk500.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/stk500.c", "accessed": "2026-12-30" },
+      { "id": "stk", "title": "avrdude source code, stk500.c", "url": "https://github.com/avrdudes/avrdude/blob/main/src/stk500.c", "accessed": "2026-12-30" },
+      { "id": "avrerr", "title": "Error: avrdude when uploading, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4401874331410--Error-avrdude-when-uploading", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "avr-not-in-sync",
+    "stage": "upload",
+    "family": ["avr"],
+    "title": { "tr": "Kart ile bilgisayar anlaşamadı (not in sync)", "en": "The computer and the board are not in sync" },
+    "codes": [
+      "not in sync: resp=0x00",
+      "not in sync: resp="
+    ],
+    "match": [
+      "not in sync: resp="
+    ],
+    "meaning": {
+      "tr": "Bilgisayar karta \"hazır mısın\" diye sordu, ama beklediği yanıtı alamadı. resp= sonrasındaki sayı, onun yerine gelen bayttır.",
+      "en": "The computer asked the board if it is ready but did not get the expected answer. The number after resp= is the byte that came instead."
+    },
+    "fix": [
+      {
+        "tr": "Tools > Board altında elindeki kartı, Tools > Port altında onun portunu seç.",
+        "en": "Select your board under Tools > Board and its port under Tools > Port."
+      },
+      {
+        "tr": "Kartın Nano ise Tools > Processor altından \"ATmega328P (Old Bootloader)\" seçeneğini dene.",
+        "en": "If your board is a Nano, try \"ATmega328P (Old Bootloader)\" under Tools > Processor."
+      },
+      {
+        "tr": "0 ve 1 numaralı pinlere takılı kabloları çıkar; yükleme bu pinleri kullanır.",
+        "en": "Unplug the wires on pins 0 and 1; uploading uses these pins."
+      },
+      {
+        "tr": "Yükleme başlarken karttaki reset düğmesine bir kez basmayı dene.",
+        "en": "Try pressing the reset button once just as the upload starts."
+      },
+      {
+        "tr": "Kabloyu değiştir ve kartı çoklayıcı yerine doğrudan bilgisayara tak.",
+        "en": "Change the cable and plug the board straight into the computer, not into a USB hub."
+      }
+    ],
+    "sources": [
+      { "id": "stk63", "title": "avrdude 6.3 source code, stk500.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/stk500.c", "accessed": "2026-12-30" },
+      { "id": "stk", "title": "avrdude source code, stk500.c", "url": "https://github.com/avrdudes/avrdude/blob/main/src/stk500.c", "accessed": "2026-12-30" },
+      { "id": "avrerr", "title": "Error: avrdude when uploading, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4401874331410--Error-avrdude-when-uploading", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "avr-nano-bootloader",
+    "stage": "upload",
+    "family": ["avr"],
+    "title": { "tr": "Nano: yanlış işlemci seçimi (eski bootloader)", "en": "Nano: wrong processor choice (old bootloader)" },
+    "codes": [
+      "avrdude: stk500_getsync() attempt 10 of 10: not in sync: resp="
+    ],
+    "match": [
+      "attempt 10 of 10: not in sync"
+    ],
+    "meaning": {
+      "tr": "Kart on denemenin hiçbirinde anlaşılır bir yanıt vermedi. Klasik Nano kartlarda bunun sık nedeni bootloader farkıdır: 2018 öncesi kartlar ve birçok benzeri eski sürümü kullanır.",
+      "en": "The board gave no usable answer in any of the ten tries. On classic Nano boards a common reason is the bootloader: boards from before 2018 and many copies use the old one."
+    },
+    "fix": [
+      {
+        "tr": "Tools > Processor altından \"ATmega328P (Old Bootloader)\" seç ve yeniden yükle.",
+        "en": "Choose \"ATmega328P (Old Bootloader)\" under Tools > Processor and upload again."
+      },
+      {
+        "tr": "Olmazsa \"ATmega328P\", o da olmazsa \"ATmega168\" seçeneğini dene.",
+        "en": "If that fails, try \"ATmega328P\", then \"ATmega168\"."
+      },
+      {
+        "tr": "Kartın Nano değilse Tools > Board ve Tools > Port seçimini denetle.",
+        "en": "If your board is not a Nano, check Tools > Board and Tools > Port."
+      }
+    ],
+    "sources": [
+      { "id": "nano", "title": "Select the right processor for Arduino Nano, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4401874304274-Select-the-right-processor-for-Arduino-Nano", "accessed": "2026-12-30" },
+      { "id": "avrerr", "title": "Error: avrdude when uploading, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4401874331410--Error-avrdude-when-uploading", "accessed": "2026-12-30" },
+      { "id": "stk63", "title": "avrdude 6.3 source code, stk500.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/stk500.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "avr-timeout",
+    "stage": "upload",
+    "family": ["avr"],
+    "title": { "tr": "Mega yanıt vermiyor (zaman aşımı)", "en": "The Mega does not answer (timeout)" },
+    "codes": [
+      "stk500v2_ReceiveMessage(): timeout",
+      "stk500v2_getsync(): timeout communicating with programmer",
+      "timeout communicating with programmer"
+    ],
+    "match": [
+      "stk500v2_ReceiveMessage\\(\\): timeout",
+      "timeout communicating with programmer"
+    ],
+    "meaning": {
+      "tr": "Bilgisayar, Arduino Mega gibi kartların kullandığı yolla seslendi ve süre dolana kadar yanıt gelmedi.",
+      "en": "The computer called the board in the way boards such as the Arduino Mega use, and no answer came before the time ran out."
+    },
+    "fix": [
+      {
+        "tr": "Tools > Board altında elindeki kartın seçili olduğunu denetle.",
+        "en": "Check that the board under Tools > Board is really the one you have."
+      },
+      {
+        "tr": "Doğru portu seç; kartı çıkarınca listeden kaybolan port seninkidir.",
+        "en": "Select the right port; the one that disappears when you unplug the board is yours."
+      },
+      {
+        "tr": "0 ve 1 numaralı pinlerdeki kabloları çıkar.",
+        "en": "Unplug the wires on pins 0 and 1."
+      },
+      {
+        "tr": "Başka bir USB kablosu dene.",
+        "en": "Try another USB cable."
+      }
+    ],
+    "sources": [
+      { "id": "stkv263", "title": "avrdude 6.3 source code, stk500v2.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/stk500v2.c", "accessed": "2026-12-30" },
+      { "id": "stkv2", "title": "avrdude source code, stk500v2.c", "url": "https://github.com/avrdudes/avrdude/blob/main/src/stk500v2.c", "accessed": "2026-12-30" },
+      { "id": "avrerr", "title": "Error: avrdude when uploading, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4401874331410--Error-avrdude-when-uploading", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "avr-signature",
+    "stage": "upload",
+    "family": ["avr"],
+    "title": { "tr": "Karttaki çip seçilenden farklı", "en": "The chip on the board is not the selected one" },
+    "codes": [
+      "Yikes!  Invalid device signature.",
+      "invalid device signature",
+      "Expected signature for"
+    ],
+    "match": [
+      "invalid device signature",
+      "expected signature for"
+    ],
+    "meaning": {
+      "tr": "Her AVR çipi kendini kısa bir kodla (imza) tanıtır. Okunan kod, seçtiğin karttaki çipin koduyla aynı değil.",
+      "en": "Every AVR chip identifies itself with a short code, the signature. The code that was read is not the one of the chip on the selected board."
+    },
+    "fix": [
+      {
+        "tr": "Tools > Board ve Tools > Processor altında doğru çipi seç; üzerindeki yazıyı okuyabilirsin.",
+        "en": "Select the right chip under Tools > Board and Tools > Processor; you can read the text printed on it."
+      },
+      {
+        "tr": "İmza 00 00 00 ya da ff ff ff ise çip değil bağlantı sorunludur; programlayıcı kablolarını denetle.",
+        "en": "If the signature is 00 00 00 or ff ff ff, the connection is the problem, not the chip; check the programmer wires."
+      },
+      {
+        "tr": "-F seçeneğiyle denetimi atlama; yanlış çipe yüklenen program çalışmaz.",
+        "en": "Do not skip the check with -F; a program for another chip will not work."
+      }
+    ],
+    "sources": [
+      { "id": "avrmain63", "title": "avrdude 6.3 source code, main.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/main.c", "accessed": "2026-12-30" },
+      { "id": "avrmain", "title": "avrdude source code, main.c", "url": "https://github.com/avrdudes/avrdude/blob/main/src/main.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "avr-verify",
+    "stage": "upload",
+    "family": ["avr"],
+    "title": { "tr": "Yüklenen program geri okununca farklı çıktı", "en": "The uploaded program reads back differently" },
+    "codes": [
+      "verification error, first mismatch at byte",
+      "flash verification mismatch",
+      "verification error; content mismatch"
+    ],
+    "match": [
+      "verification error, first mismatch at byte",
+      "\\bverification mismatch\\b",
+      "verification error; content mismatch"
+    ],
+    "meaning": {
+      "tr": "Program karta yazıldı, sonra denetlemek için geri okundu ve bir baytı farklı çıktı. Veri yolda bozulmuş ya da yazma tamamlanmamıştır.",
+      "en": "The program was written and then read back as a check, and one byte was different. The data was damaged on the way or the writing did not finish."
+    },
+    "fix": [
+      {
+        "tr": "Yeniden yükle; bir kerelik bir aksaklık olabilir.",
+        "en": "Upload again; it may have been a one-time error."
+      },
+      {
+        "tr": "Kısa ve sağlam bir USB kablosu kullan, kartı doğrudan bilgisayara tak.",
+        "en": "Use a short, good USB cable and plug the board straight into the computer."
+      },
+      {
+        "tr": "Karta bağlı parçaları çıkar ve yeniden dene.",
+        "en": "Remove the parts connected to the board and try again."
+      }
+    ],
+    "sources": [
+      { "id": "avravr63", "title": "avrdude 6.3 source code, avr.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/avr.c", "accessed": "2026-12-30" },
+      { "id": "avrupd63", "title": "avrdude 6.3, update.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/update.c", "accessed": "2026-12-30" },
+      { "id": "avrupd", "title": "avrdude, src/update.c", "url": "https://github.com/avrdudes/avrdude/blob/main/src/update.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "port-permission-linux",
+    "stage": "upload",
+    "family": [],
+    "title": { "tr": "Linux: porta erişim iznin yok", "en": "Linux: you may not use the port" },
+    "codes": [
+      "avrdude: ser_open(): can't open device \"/dev/ttyACM0\": Permission denied",
+      "Hint: Try to add user into dialout or uucp group."
+    ],
+    "match": [
+      "(ttyUSB|ttyACM)\\d*.*Permission denied",
+      "Permission denied.*(ttyUSB|ttyACM)",
+      "add user into dialout or uucp group"
+    ],
+    "meaning": {
+      "tr": "Kart bağlı ve port görünüyor, ama kullanıcı hesabının seri portu açma izni yok. Linux bu izni bir grup üzerinden verir.",
+      "en": "The board is connected and the port exists, but your user account may not open serial ports. Linux gives this right through a group."
+    },
+    "fix": [
+      {
+        "tr": "Uçbirimde şunu çalıştır: sudo usermod -a -G dialout $USER",
+        "en": "Run this in a terminal: sudo usermod -a -G dialout $USER"
+      },
+      {
+        "tr": "Arch Linux kullanıyorsan dialout yerine uucp yaz.",
+        "en": "On Arch Linux write uucp instead of dialout."
+      },
+      {
+        "tr": "Bilgisayarı yeniden başlat; izin ancak yeniden oturum açınca geçerli olur.",
+        "en": "Restart the computer; the right only works after you log in again."
+      },
+      {
+        "tr": "Yine olmazsa portu kullanan başka bir program var mı diye bak.",
+        "en": "If it still fails, check whether another program is using the port."
+      }
+    ],
+    "sources": [
+      { "id": "linuxport", "title": "Fix port access on Linux, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/360016495679-Fix-port-access-on-Linux", "accessed": "2026-12-30" },
+      { "id": "esptool", "title": "esptool source code, loader.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/loader.py", "accessed": "2026-12-30" },
+      { "id": "idfserial", "title": "ESP-IDF Programming Guide, Establish Serial Connection", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/get-started/establish-serial-connection.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "port-not-there",
+    "stage": "upload",
+    "family": [],
+    "title": { "tr": "Seçili port yok", "en": "The selected port does not exist" },
+    "codes": [
+      "avrdude: ser_open(): can't open device \"/dev/cu.usbmodem14101\": No such file or directory",
+      "Hint: Check if the port is correct and ESP connected",
+      "can't open device \"\\\\.\\COM3\": Sistem belirtilen dosyayı bulamıyor."
+    ],
+    "match": [
+      "(can['’]t open device|cannot open port|could not open port)[^\\n]*(No such file or directory|cannot find the file|Sistem belirtilen dosyay.{1,3} bulam.{1,3}yor)",
+      "Check if the port is correct and ESP connected"
+    ],
+    "meaning": {
+      "tr": "Yükleme, artık var olmayan bir porta yapılmak istendi. Kart çıkarılmış ya da başka bir porta geçmiş olabilir.",
+      "en": "The upload was sent to a port that is not there any more. The board may be unplugged or may have moved to another port."
+    },
+    "fix": [
+      {
+        "tr": "Kartı çıkarıp yeniden tak, sonra port listesinden yeni portu seç.",
+        "en": "Unplug the board, plug it in again and select the new port in the list."
+      },
+      {
+        "tr": "Kablonu değiştir; bazı kablolar yalnız şarj eder, veri taşımaz.",
+        "en": "Change the cable; some cables only charge and carry no data."
+      },
+      {
+        "tr": "Listede hiç port yoksa USB çipinin sürücüsünü kur (CP210x ya da CH340).",
+        "en": "If there is no port at all, install the driver of the USB chip (CP210x or CH340)."
+      }
+    ],
+    "sources": [
+      { "id": "avrerr", "title": "Error: avrdude when uploading, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4401874331410--Error-avrdude-when-uploading", "accessed": "2026-12-30" },
+      { "id": "serposix63", "title": "avrdude 6.3 source code, ser_posix.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/ser_posix.c", "accessed": "2026-12-30" },
+      { "id": "serposix", "title": "avrdude source code, ser_posix.c", "url": "https://github.com/avrdudes/avrdude/blob/main/src/ser_posix.c", "accessed": "2026-12-30" },
+      { "id": "esptool", "title": "esptool source code, loader.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/loader.py", "accessed": "2026-12-30" },
+      { "id": "robotistan1", "title": "Arduino: \"Sistem belirtilen dosyayı bulamıyor\" hatası, Robotistan Forum", "url": "https://forum.robotistan.com/t/arduino-sistem-belirtilen-dosyayi-bulamiyor-hatasi-nasil-duzeltilir/591", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "port-busy",
+    "stage": "upload",
+    "family": [],
+    "title": { "tr": "Portu başka bir program kullanıyor", "en": "Another program is using the port" },
+    "codes": [
+      "the port is busy or doesn't exist.",
+      "can't open device \"\\\\.\\COM3\": Access is denied.",
+      "can't open device \"\\\\.\\COM3\": Erişim engellendi.",
+      "can't open device \"/dev/ttyACM0\": Device or resource busy",
+      "Hint: Check if the port is not used by another task"
+    ],
+    "match": [
+      "the port is busy or doesn['’]t exist",
+      "Check if the port is not used by another task",
+      "(can['’]t open device|cannot open port|could not open port)[^\\n]*(Access is denied|resource busy|Eri.{1,3}im engellendi)"
+    ],
+    "meaning": {
+      "tr": "Bir seri portu aynı anda yalnız bir program açabilir. Port açılamadı; çoğu zaman açık kalmış bir seri ekran onu tutuyordur.",
+      "en": "Only one program at a time can open a serial port. The port could not be opened; most often a serial monitor that is still open is holding it."
+    },
+    "fix": [
+      {
+        "tr": "Seri ekranı ve portu kullanan öteki programları kapat (ikinci bir Arduino penceresi, 3B yazıcı programı gibi).",
+        "en": "Close the serial monitor and other programs that use the port, such as a second Arduino window or 3D printer software."
+      },
+      {
+        "tr": "Kartı çıkarıp yeniden tak ve portu yeniden seç.",
+        "en": "Unplug the board, plug it in again and select the port again."
+      },
+      {
+        "tr": "Hangi programın tuttuğunu bulamazsan bilgisayarı yeniden başlat.",
+        "en": "If you cannot find the program that holds it, restart the computer."
+      }
+    ],
+    "sources": [
+      { "id": "esptool", "title": "esptool source code, loader.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/loader.py", "accessed": "2026-12-30" },
+      { "id": "esptool48", "title": "esptool 4.8.1 source code, loader.py", "url": "https://github.com/espressif/esptool/blob/v4.8.1/esptool/loader.py", "accessed": "2026-12-30" },
+      { "id": "serwin63", "title": "avrdude 6.3 source code, ser_win32.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/ser_win32.c", "accessed": "2026-12-30" },
+      { "id": "portblock", "title": "Find and stop process blocking a port, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4407830972050-Find-and-stop-process-blocking-a-port", "accessed": "2026-12-30" },
+      { "id": "avrerr", "title": "Error: avrdude when uploading, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4401874331410--Error-avrdude-when-uploading", "accessed": "2026-12-30" },
+      { "id": "robotistan2", "title": "Arduino yükleme hatası, Robotistan Forum", "url": "https://forum.robotistan.com/t/arduino-yukleme-hatasi/4381", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "com-state-ch340",
+    "stage": "upload",
+    "family": ["avr"],
+    "title": { "tr": "Port ayarlanamadı (CH340 sürücüsü)", "en": "The port could not be set up (CH340 driver)" },
+    "codes": [
+      "avrdude: ser_open(): can't set com-state for",
+      "cannot set com-state for"
+    ],
+    "match": [
+      "(can['’]t|cannot) set com-state for"
+    ],
+    "meaning": {
+      "tr": "Port açıldı, ama hızı ayarlanamadı. Windows üzerinde bazı CH340 USB çipleri, sürücünün yeni sürümüyle bu hatayı verir.",
+      "en": "The port was opened, but its speed could not be set. On Windows some CH340 USB chips give this error with a newer version of the driver."
+    },
+    "fix": [
+      {
+        "tr": "Kartı çıkarıp yeniden tak ve bir kez daha dene.",
+        "en": "Unplug the board, plug it in again and try once more."
+      },
+      {
+        "tr": "CH340 sürücüsünün 3.7.2022.01 sürümünü kur; adımlar Arduino destek sayfasındadır.",
+        "en": "Install version 3.7.2022.01 of the CH340 driver; the Arduino support page has the steps."
+      },
+      {
+        "tr": "Windows sürücüyü yeniden güncellerse Aygıt Yöneticisi'nde \"Sürücüyü Geri Al\" düğmesini kullan.",
+        "en": "If Windows updates the driver again, use \"Roll Back Driver\" in Device Manager."
+      }
+    ],
+    "sources": [
+      { "id": "comstate", "title": "avrdude: ser_open(): can’t set com-state for COMn, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/13148652511260-avrdude-ser-open-can-t-set-com-state-for-COMn", "accessed": "2026-12-30" },
+      { "id": "serwin63", "title": "avrdude 6.3 source code, ser_win32.c", "url": "https://github.com/avrdudes/avrdude/blob/v6.3/ser_win32.c", "accessed": "2026-12-30" },
+      { "id": "serwin", "title": "avrdude source code, ser_win32.c", "url": "https://github.com/avrdudes/avrdude/blob/main/src/ser_win32.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "no-port-shown",
+    "stage": "upload",
+    "family": [],
+    "title": { "tr": "Kart port listesinde görünmüyor", "en": "The board does not show up as a port" },
+    "codes": [
+      "No boards found.",
+      "no upload port provided"
+    ],
+    "match": [
+      "No boards found\\.",
+      "no upload port provided"
+    ],
+    "meaning": {
+      "tr": "Bilgisayar bağlı bir kart göremiyor ya da yükleme için port seçilmemiş. En sık nedeni veri taşımayan bir USB kablosudur.",
+      "en": "The computer sees no connected board, or no port was chosen for the upload. The most common reason is a USB cable that carries no data."
+    },
+    "fix": [
+      {
+        "tr": "Kablonu değiştir; bazı kablolar yalnız şarj eder.",
+        "en": "Change the cable; some cables only charge."
+      },
+      {
+        "tr": "Başka bir USB girişi dene, çoklayıcı kullanma.",
+        "en": "Try another USB socket and do not use a hub."
+      },
+      {
+        "tr": "Karta bağlı parçaları çıkar; bir kısa devre kartın açılmasını engelleyebilir.",
+        "en": "Remove the parts connected to the board; a short circuit can keep it from starting."
+      },
+      {
+        "tr": "Kartın USB çipine uygun sürücüyü kur (CP210x ya da CH340).",
+        "en": "Install the driver for the USB chip on your board (CP210x or CH340)."
+      }
+    ],
+    "sources": [
+      { "id": "noport", "title": "If your board is not detected by Arduino IDE, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4412955149586-If-your-board-does-not-appear-on-a-port-in-Arduino-IDE", "accessed": "2026-12-30" },
+      { "id": "cli", "title": "arduino-cli source code, message list en.po", "url": "https://github.com/arduino/arduino-cli/blob/master/internal/locales/data/en.po", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "driver-cp210x",
+    "stage": "upload",
+    "family": [],
+    "title": { "tr": "CP210x sürücüsü eksik olabilir", "en": "The CP210x driver may be missing" },
+    "codes": [
+      "CP210x USB to UART Bridge"
+    ],
+    "meaning": {
+      "tr": "Birçok ESP32 kartında USB bağlantısını CP2102 gibi bir CP210x çipi sağlar. Bilgisayarda sürücüsü yoksa kart bir port olarak görünmez.",
+      "en": "On many ESP32 boards a CP210x chip such as the CP2102 makes the USB connection. Without its driver the board does not appear as a port."
+    },
+    "fix": [
+      {
+        "tr": "Kartta USB girişinin yanındaki küçük çipin yazısına bak; CP2102 ya da CP2104 yazıyorsa doğru yerdesin.",
+        "en": "Read the small chip next to the USB socket; if it says CP2102 or CP2104, you are in the right place."
+      },
+      {
+        "tr": "Windows'ta Aygıt Yöneticisi bu adı bir COM numarasıyla gösteriyorsa sürücü zaten kuruludur; o portu seç.",
+        "en": "If Device Manager on Windows shows this name with a COM number, the driver is already installed; select that port."
+      },
+      {
+        "tr": "Silicon Labs sayfasından işletim sistemine uygun CP210x sürücüsünü indirip kur.",
+        "en": "Download the CP210x driver for your system from the Silicon Labs page and install it."
+      },
+      {
+        "tr": "Kartı çıkarıp yeniden tak; Windows'ta Aygıt Yöneticisi > Bağlantı noktaları altında görünmeli.",
+        "en": "Unplug the board and plug it in again; on Windows it should appear in Device Manager under Ports."
+      },
+      {
+        "tr": "Yine görünmüyorsa kabloyu değiştir.",
+        "en": "If it still does not appear, change the cable."
+      }
+    ],
+    "sources": [
+      { "id": "cp210x", "title": "CP210x USB to UART Bridge VCP Drivers, Silicon Labs", "url": "https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers", "accessed": "2026-12-30" },
+      { "id": "idfserial", "title": "ESP-IDF Programming Guide, Establish Serial Connection", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/get-started/establish-serial-connection.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "driver-ch340",
+    "stage": "upload",
+    "family": [],
+    "title": { "tr": "CH340 sürücüsü eksik olabilir", "en": "The CH340 driver may be missing" },
+    "codes": [
+      "USB-SERIAL CH340"
+    ],
+    "meaning": {
+      "tr": "Birçok uygun fiyatlı Arduino benzeri ve NodeMCU kartında USB bağlantısını CH340 çipi sağlar. Sürücü yoksa kart port listesinde çıkmaz.",
+      "en": "On many low-cost Arduino copies and NodeMCU boards a CH340 chip makes the USB connection. Without its driver the board is missing from the port list."
+    },
+    "fix": [
+      {
+        "tr": "Kartta USB girişinin yanındaki çipin yazısını oku; CH340 yazıyorsa doğru yerdesin.",
+        "en": "Read the chip next to the USB socket; if it says CH340, you are in the right place."
+      },
+      {
+        "tr": "Windows'ta Aygıt Yöneticisi \"USB-SERIAL CH340 (COM…)\" gösteriyorsa sürücü zaten kuruludur; o portu seç.",
+        "en": "If Device Manager on Windows shows \"USB-SERIAL CH340 (COM…)\", the driver is already installed; select that port."
+      },
+      {
+        "tr": "Göstermiyorsa CH340 sürücüsünü kur ve kartı yeniden tak. Çoğu bilgisayar onu kendiliğinden kurar, olmazsa elle kurman gerekir.",
+        "en": "If it does not, install the CH340 driver and plug the board in again. Most computers install it by themselves, otherwise you have to do it by hand."
+      },
+      {
+        "tr": "Yine görünmüyorsa kabloyu değiştir; bazı kablolar yalnız şarj eder.",
+        "en": "If it still does not appear, change the cable; some cables only charge."
+      }
+    ],
+    "sources": [
+      { "id": "ch340", "title": "How to Install CH340 Drivers, SparkFun", "url": "https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all", "accessed": "2026-12-30" },
+      { "id": "comstate", "title": "avrdude: ser_open(): can’t set com-state for COMn, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/13148652511260-avrdude-ser-open-can-t-set-com-state-for-COMn", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp-wrong-boot-mode",
+    "stage": "upload",
+    "family": ["esp32"],
+    "title": { "tr": "Çip yükleme kipine geçmedi", "en": "The chip did not enter download mode" },
+    "codes": [
+      "Wrong boot mode detected (0x13)! The chip needs to be in download mode."
+    ],
+    "match": [
+      "Wrong boot mode detected \\(0x[0-9a-f]+\\)"
+    ],
+    "meaning": {
+      "tr": "Bilgisayar çiple konuşabiliyor, ama çip yükleme kipine geçmek yerine normal açıldı. Kart bunu kendiliğinden yapamadıysa elle yaparsın.",
+      "en": "The computer can talk to the chip, but the chip started normally instead of entering download mode. If the board cannot do this by itself, you do it by hand."
+    },
+    "fix": [
+      {
+        "tr": "BOOT düğmesini basılı tut, EN (RST) düğmesine bir kez bas, sonra BOOT'u bırak ve yeniden yükle.",
+        "en": "Hold the BOOT button, press EN (RST) once, release BOOT and upload again."
+      },
+      {
+        "tr": "Yükleme sırasında açılış pinlerine bağlı parçaları çıkar: ESP32'de GPIO0 ve GPIO2, S2 ve S3'te GPIO0 ve GPIO46, C3'te GPIO8 ve GPIO9.",
+        "en": "While you upload, remove the parts on the boot pins: GPIO0 and GPIO2 on an ESP32, GPIO0 and GPIO46 on an S2 or S3, GPIO8 and GPIO9 on a C3."
+      },
+      {
+        "tr": "Her seferinde oluyorsa \"Connecting...\" yazısı çıkınca BOOT düğmesini basılı tut.",
+        "en": "If it happens every time, hold the BOOT button when \"Connecting...\" appears."
+      }
+    ],
+    "sources": [
+      { "id": "esptrouble", "title": "esptool documentation, Troubleshooting", "url": "https://github.com/espressif/esptool/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" },
+      { "id": "bootmode", "title": "esptool documentation, Boot Mode Selection", "url": "https://github.com/espressif/esptool/blob/master/docs/en/advanced-topics/boot-mode-selection.rst", "accessed": "2026-12-30" },
+      { "id": "esptool", "title": "esptool source code, loader.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/loader.py", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp-no-serial-data",
+    "stage": "upload",
+    "family": ["esp32", "esp8266"],
+    "title": { "tr": "Çipten hiç veri gelmedi", "en": "No data came from the chip" },
+    "codes": [
+      "No serial data received."
+    ],
+    "match": [
+      "No serial data received"
+    ],
+    "meaning": {
+      "tr": "Port açıldı, ama çipten tek bir bayt bile gelmedi. Bu çoğu zaman donanımla ilgilidir: yanlış port, kötü kablo, besleme yok ya da RX ve TX bağlı değil.",
+      "en": "The port was opened, but not a single byte came from the chip. This is usually about hardware: wrong port, bad cable, no power, or RX and TX not connected."
+    },
+    "fix": [
+      {
+        "tr": "Doğru portu seç; kartı çıkarınca kaybolan port seninkidir.",
+        "en": "Check the port; the one that disappears when you unplug the board is yours."
+      },
+      {
+        "tr": "Kabloyu değiştir.",
+        "en": "Change the cable."
+      },
+      {
+        "tr": "BOOT düğmesini basılı tut, EN düğmesine bas ve yeniden yükle.",
+        "en": "Hold BOOT, press EN and upload again."
+      },
+      {
+        "tr": "Ayrı bir USB dönüştürücü kullanıyorsan onun TX ucunu çipin RX ucuna, RX ucunu TX ucuna bağla.",
+        "en": "If you use a separate USB adapter, connect its TX to RX of the chip and its RX to TX."
+      }
+    ],
+    "sources": [
+      { "id": "esptrouble", "title": "esptool documentation, Troubleshooting", "url": "https://github.com/espressif/esptool/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" },
+      { "id": "esptool", "title": "esptool source code, loader.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/loader.py", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp-packet-header",
+    "stage": "upload",
+    "family": ["esp32", "esp8266"],
+    "title": { "tr": "ESP bağlantı isteğine yanıt vermedi", "en": "The ESP did not answer the connection" },
+    "codes": [
+      "Failed to connect to ESP32: Timed out waiting for packet header",
+      "Failed to connect to ESP8266: Timed out waiting for packet header"
+    ],
+    "match": [
+      "Timed out waiting for packet header"
+    ],
+    "meaning": {
+      "tr": "Yükleme aracı çipe seslendi, ama süre dolana kadar yanıt gelmedi. Çip büyük olasılıkla yükleme kipine geçmedi.",
+      "en": "The upload tool called the chip, but no answer came in time. The chip most likely did not enter download mode."
+    },
+    "fix": [
+      {
+        "tr": "\"Connecting...\" yazısı çıkınca BOOT düğmesini basılı tut, yükleme başlayınca bırak.",
+        "en": "Hold the BOOT button when \"Connecting...\" appears and release it when the upload starts."
+      },
+      {
+        "tr": "Kablonu değiştir; bazı kablolar yalnız şarj eder. Kartı çoklayıcı yerine doğrudan bilgisayara tak.",
+        "en": "Change the cable; some cables only charge. Plug the board straight into the computer, not into a hub."
+      },
+      {
+        "tr": "TX ve RX pinlerine bağlı bir şey varsa çıkar.",
+        "en": "Remove anything connected to the TX and RX pins."
+      },
+      {
+        "tr": "Her yüklemede BOOT'a basman gerekiyorsa EN (RST) ile GND arasına 10 µF kondansatör tak; uzun bacağı (artı) EN tarafına gelsin.",
+        "en": "If you need to press BOOT for every upload, put a 10 µF capacitor between EN (RST) and GND, with its long leg (plus) on EN."
+      }
+    ],
+    "sources": [
+      { "id": "ardesp", "title": "Arduino core for the ESP32, Troubleshooting", "url": "https://github.com/espressif/arduino-esp32/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" },
+      { "id": "e8upload", "title": "Arduino core for the ESP8266, Upload Errors", "url": "https://github.com/esp8266/Arduino/blob/master/doc/faq/a01-upload-failed.rst", "accessed": "2026-12-30" },
+      { "id": "esptrouble", "title": "esptool documentation, Troubleshooting", "url": "https://github.com/espressif/esptool/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp-invalid-head",
+    "stage": "upload",
+    "family": ["esp32", "esp8266"],
+    "title": { "tr": "Çipten bozuk veri geldi", "en": "Damaged data came from the chip" },
+    "codes": [
+      "Failed to connect to ESP8266: Invalid head of packet (0xF0)",
+      "Possible serial noise or corruption."
+    ],
+    "match": [
+      "Invalid head of packet \\(0x[0-9a-f]+\\)",
+      "Possible serial noise or corruption"
+    ],
+    "meaning": {
+      "tr": "Çipten veri geldi, ama anlaşılır değildi. Kötü kablo, zayıf besleme ya da çipin normal açılıp kendi yazılarını göndermesi buna yol açar.",
+      "en": "Data came from the chip, but it made no sense. A bad cable, weak power, or a chip that started normally and sends its own text can cause this."
+    },
+    "fix": [
+      {
+        "tr": "Daha kısa ve sağlam bir USB kablosu kullan.",
+        "en": "Use a shorter, better USB cable."
+      },
+      {
+        "tr": "Kartı breadboard'dan çıkarıp yeniden dene; breadboard bazı pinleri birbirine değdirebilir.",
+        "en": "Take the board off the breadboard and try again; a breadboard can short some of its pins."
+      },
+      {
+        "tr": "Upload Speed ayarını düşür (örneğin 115200).",
+        "en": "Lower the Upload Speed setting, for example to 115200."
+      },
+      {
+        "tr": "Çipi elle yükleme kipine al: BOOT basılıyken EN düğmesine bas.",
+        "en": "Enter download mode by hand: press EN while holding BOOT."
+      }
+    ],
+    "sources": [
+      { "id": "esptrouble", "title": "esptool documentation, Troubleshooting", "url": "https://github.com/espressif/esptool/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" },
+      { "id": "e8upload", "title": "Arduino core for the ESP8266, Upload Errors", "url": "https://github.com/esp8266/Arduino/blob/master/doc/faq/a01-upload-failed.rst", "accessed": "2026-12-30" },
+      { "id": "esptool", "title": "esptool source code, loader.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/loader.py", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp-chip-mismatch",
+    "stage": "upload",
+    "family": ["esp32", "esp8266"],
+    "title": { "tr": "Karttaki çip seçilenden farklı", "en": "The chip is not the one you selected" },
+    "codes": [
+      "Wrong --chip argument?",
+      "Wrong chip argument?"
+    ],
+    "match": [
+      "Wrong (--)?chip argument\\?"
+    ],
+    "meaning": {
+      "tr": "Program bir çip için derlendi, ama bağlı kartta başka bir çip var. \"This chip is\" sözünden sonra elindeki çipin adı yazar.",
+      "en": "The program was built for one chip, but the connected board has another. The name after \"This chip is\" is the chip you really have."
+    },
+    "fix": [
+      {
+        "tr": "Tools > Board altından iletide yazan çipe uygun kartı seç; örneğin ESP32-S3 için \"ESP32S3 Dev Module\".",
+        "en": "Under Tools > Board choose a board that fits the chip in the message, for example \"ESP32S3 Dev Module\" for an ESP32-S3."
+      },
+      {
+        "tr": "Birden çok kart bağlıysa doğru portu seçtiğinden emin ol.",
+        "en": "If several boards are connected, check that you selected the right port."
+      },
+      {
+        "tr": "Yeniden derle ve yükle; ESP32, S2, S3 ve C3 programları birbirinin yerine geçmez.",
+        "en": "Compile and upload again; programs for the ESP32, S2, S3 and C3 are not interchangeable."
+      }
+    ],
+    "sources": [
+      { "id": "esptool", "title": "esptool source code, loader.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/loader.py", "accessed": "2026-12-30" },
+      { "id": "esptool48", "title": "esptool 4.8.1 source code, loader.py", "url": "https://github.com/espressif/esptool/blob/v4.8.1/esptool/loader.py", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp-stopped-responding",
+    "stage": "upload",
+    "family": ["esp32", "esp8266"],
+    "title": { "tr": "Yükleme yarıda kesildi", "en": "The upload stopped halfway" },
+    "codes": [
+      "The chip stopped responding.",
+      "Packet content transfer stopped"
+    ],
+    "match": [
+      "The chip stopped responding",
+      "Packet content transfer stopped"
+    ],
+    "meaning": {
+      "tr": "Yükleme başladı, ama çip yarı yolda sustu. Çoğu zaman hız kabloya göre yüksektir ya da besleme zayıftır.",
+      "en": "The upload started, but the chip went silent halfway. Most often the speed is too high for the cable or the power is weak."
+    },
+    "fix": [
+      {
+        "tr": "Upload Speed ayarını 115200 yap ve yeniden dene.",
+        "en": "Set Upload Speed to 115200 and try again."
+      },
+      {
+        "tr": "Kabloyu değiştir, kartı doğrudan bilgisayara tak.",
+        "en": "Change the cable and plug the board straight into the computer."
+      },
+      {
+        "tr": "Motor, röle ya da LED şerit gibi akım çeken parçaları yükleme sırasında çıkar.",
+        "en": "Disconnect parts that draw a lot of current, such as motors, relays or LED strips, while uploading."
+      }
+    ],
+    "sources": [
+      { "id": "esptool", "title": "esptool source code, loader.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/loader.py", "accessed": "2026-12-30" },
+      { "id": "esptrouble", "title": "esptool documentation, Troubleshooting", "url": "https://github.com/espressif/esptool/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" },
+      { "id": "espinit", "title": "esptool, __init__.py", "url": "https://github.com/espressif/esptool/blob/master/esptool/__init__.py", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp8266-espcomm",
+    "stage": "upload",
+    "family": ["esp8266"],
+    "title": { "tr": "ESP8266 yüklemeye yanıt vermiyor", "en": "The ESP8266 does not answer the upload" },
+    "codes": [
+      "espcomm_sync failed",
+      "espcomm_open failed"
+    ],
+    "match": [
+      "espcomm_(sync|open) failed"
+    ],
+    "meaning": {
+      "tr": "\"open failed\" portun açılamadığını, \"sync failed\" portun açıldığını ama ESP8266'nın yanıt vermediğini söyler. Eski yükleme aracı bu iletileri yazar.",
+      "en": "\"open failed\" means the port could not be opened; \"sync failed\" means it was opened but the ESP8266 did not answer. The older upload tool prints these messages."
+    },
+    "fix": [
+      {
+        "tr": "Doğru portu seç ve açık seri ekranı kapat.",
+        "en": "Check that the right port is selected and the serial monitor is closed."
+      },
+      {
+        "tr": "Kart listesinden elindeki ESP8266 kartını seç.",
+        "en": "Select your exact ESP8266 board in the list."
+      },
+      {
+        "tr": "Upload Speed ayarını düşür ya da daha kısa bir kablo kullan.",
+        "en": "Lower the Upload Speed setting or use a shorter cable."
+      },
+      {
+        "tr": "Kartta düğme varsa FLASH basılıyken RST düğmesine bas ve yeniden yükle.",
+        "en": "If the board has buttons, press RST while holding FLASH and upload again."
+      }
+    ],
+    "sources": [
+      { "id": "e8upload", "title": "Arduino core for the ESP8266, Upload Errors", "url": "https://github.com/esp8266/Arduino/blob/master/doc/faq/a01-upload-failed.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "pico-no-drive",
+    "stage": "upload",
+    "family": ["rp2"],
+    "title": { "tr": "Pico'nun diski (RPI-RP2) bulunamadı", "en": "The drive of the Pico (RPI-RP2) was not found" },
+    "codes": [
+      "No drive to deploy."
+    ],
+    "match": [
+      "No drive to deploy"
+    ],
+    "meaning": {
+      "tr": "Program Pico'ya, bir USB belleğe dosya kopyalar gibi yüklenir. Yükleme aracı bu diski aradı ve bulamadı. Disk RPI-RP2 adıyla, Pico 2'de RP2350 adıyla ve yalnız BOOTSEL kipinde görünür.",
+      "en": "A program is loaded onto the Pico like a file onto a USB stick. The upload tool looked for that drive and did not find it. The drive is called RPI-RP2, or RP2350 on a Pico 2, and is visible only in BOOTSEL mode."
+    },
+    "fix": [
+      {
+        "tr": "Pico'yu çıkar, BOOTSEL düğmesini basılı tutarken yeniden tak, sonra düğmeyi bırak.",
+        "en": "Unplug the Pico, plug it in again while holding the BOOTSEL button, then release the button."
+      },
+      {
+        "tr": "Disk bilgisayarda görününce yeniden yükle.",
+        "en": "Upload again when the drive appears on the computer."
+      },
+      {
+        "tr": "Disk çıkmıyorsa kabloyu değiştir; bazı kablolar yalnız şarj eder.",
+        "en": "If no drive appears, change the cable; some cables only charge."
+      },
+      {
+        "tr": "Kartı başka bir USB girişine tak, çoklayıcı kullanma.",
+        "en": "Use another USB socket and no hub."
+      },
+      {
+        "tr": "Dosya kopyalandıktan sonra diskin kaybolması normaldir; Pico yeni programı başlatmıştır.",
+        "en": "It is normal that the drive disappears after a file was copied; the Pico has started the new program."
+      }
+    ],
+    "sources": [
+      { "id": "uf2conv", "title": "Arduino core for the RP2040 source code, uf2conv.py", "url": "https://github.com/earlephilhower/arduino-pico/blob/master/tools/uf2conv.py", "accessed": "2026-12-30" },
+      { "id": "picoinst", "title": "Arduino core for the RP2040, Installation", "url": "https://github.com/earlephilhower/arduino-pico/blob/master/docs/install.rst", "accessed": "2026-12-30" },
+      { "id": "pico", "title": "Pico microcontroller boards, Raspberry Pi Documentation", "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "pico-not-in-bootsel",
+    "stage": "upload",
+    "family": ["rp2"],
+    "title": { "tr": "Yükleme kipinde bir Pico yok", "en": "No Pico in upload mode" },
+    "codes": [
+      "No accessible RP-series devices in BOOTSEL mode were found.",
+      "No accessible RP2040 devices in BOOTSEL mode were found."
+    ],
+    "match": [
+      "No accessible .+ devices? in BOOTSEL mode (were|was) found"
+    ],
+    "meaning": {
+      "tr": "picotool, BOOTSEL kipinde bir kart aradı ve bulamadı. Kart bağlı olsa bile normal çalışırken bu kipte değildir.",
+      "en": "picotool looked for a board in BOOTSEL mode and found none. A board that is running normally is not in this mode, even if it is connected."
+    },
+    "fix": [
+      {
+        "tr": "Pico'yu çıkar, BOOTSEL düğmesini basılı tutarken yeniden tak.",
+        "en": "Unplug the Pico and plug it in again while holding the BOOTSEL button."
+      },
+      {
+        "tr": "Başka bir kablo dene; bazı kablolar veri taşımaz.",
+        "en": "Check that the cable carries data; try another one."
+      },
+      {
+        "tr": "Windows'ta kart BOOTSEL kipindeyken de bulunmuyorsa picotool sayfasındaki sürücü adımlarını uygula.",
+        "en": "If it is not found on Windows even in BOOTSEL mode, follow the driver steps on the picotool page."
+      }
+    ],
+    "sources": [
+      { "id": "picotool", "title": "picotool source code, main.cpp", "url": "https://github.com/raspberrypi/picotool/blob/master/main.cpp", "accessed": "2026-12-30" },
+      { "id": "picotool112", "title": "picotool 1.1.2 source code, main.cpp", "url": "https://github.com/raspberrypi/picotool/blob/1.1.2/main.cpp", "accessed": "2026-12-30" },
+      { "id": "pico", "title": "Pico microcontroller boards, Raspberry Pi Documentation", "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "stm32-no-target",
+    "stage": "upload",
+    "family": ["stm32"],
+    "title": { "tr": "ST-Link çipe ulaşamıyor", "en": "The ST-Link cannot reach the chip" },
+    "codes": [
+      "No target answered on SWD",
+      "init mode failed (unable to connect to the target)"
+    ],
+    "match": [
+      "No target answered on SWD",
+      "init mode failed \\(unable to connect to the target\\)"
+    ],
+    "meaning": {
+      "tr": "ST-Link programlayıcı bilgisayara bağlı, ama STM32 çipi ona yanıt vermiyor. Çoğu zaman bir kablo eksiktir ya da kart beslenmiyordur.",
+      "en": "The ST-Link programmer is connected to the computer, but the STM32 chip does not answer it. Usually a wire is missing or the board has no power."
+    },
+    "fix": [
+      {
+        "tr": "Dört kabloyu denetle: 3.3V, GND, SWDIO ve SWCLK. SWDIO ile SWCLK yer değiştirmiş olabilir.",
+        "en": "Check the four wires: 3.3V, GND, SWDIO and SWCLK. SWDIO and SWCLK may be swapped."
+      },
+      {
+        "tr": "Karttaki güç ışığının yandığını denetle.",
+        "en": "Check that the power light on the board is on."
+      },
+      {
+        "tr": "Reset düğmesini basılı tut, bağlantı başlayınca bırak.",
+        "en": "Hold the reset button and release it when the connection starts."
+      },
+      {
+        "tr": "Karttaki program SWD pinlerini başka işe ayırmış olabilir. BOOT0'ı 1 konumuna al, kartı yeniden başlat ve öyle yükle; sonra BOOT0'ı yine 0 konumuna getir.",
+        "en": "The program on the board may use the SWD pins for something else. Set BOOT0 to 1, restart the board and upload like that; then set BOOT0 back to 0."
+      }
+    ],
+    "sources": [
+      { "id": "stlink", "title": "stlink source code, usb.c", "url": "https://github.com/stlink-org/stlink/blob/testing/src/stlink-lib/usb.c", "accessed": "2026-12-30" },
+      { "id": "openocd", "title": "OpenOCD source code, stlink_usb.c", "url": "https://github.com/openocd-org/openocd/blob/master/src/jtag/drivers/stlink_usb.c", "accessed": "2026-12-30" },
+      { "id": "stltut", "title": "stlink documentation, Tutorial", "url": "https://github.com/stlink-org/stlink/blob/testing/doc/tutorial.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "low-memory",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Uyarı: boş bellek az", "en": "Warning: little free memory" },
+    "codes": [
+      "Low memory available, stability problems may occur."
+    ],
+    "match": [
+      "Low memory available, stability problems may occur"
+    ],
+    "meaning": {
+      "tr": "Bu bir hata değil, uyarıdır. Program karta sığdı, ama çalışırken kullanacağı boş RAM az; kart beklenmedik anda takılabilir ya da yeniden başlayabilir.",
+      "en": "This is a warning, not an error. The program fits, but little RAM is left while it runs; the board may hang or restart unexpectedly."
+    },
+    "fix": [
+      {
+        "tr": "Sabit yazıları F() içine al: Serial.println(F(\"Merhaba\")).",
+        "en": "Put fixed texts in F(): Serial.println(F(\"Hello\"))."
+      },
+      {
+        "tr": "Dizileri küçült ve kullanmadığın kütüphaneleri kaldır.",
+        "en": "Make arrays smaller and remove libraries you do not use."
+      },
+      {
+        "tr": "Kart kararlı çalışıyorsa uyarıyı şimdilik geçebilirsin.",
+        "en": "If the board runs steadily, you can leave the warning for now."
+      }
+    ],
+    "sources": [
+      { "id": "sizer", "title": "arduino-cli source code, sizer.go", "url": "https://github.com/arduino/arduino-cli/blob/master/internal/arduino/builder/sizer.go", "accessed": "2026-12-30" },
+      { "id": "size", "title": "Reduce the size and memory usage of your sketch, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/360013825179-Reduce-the-size-and-memory-usage-of-your-sketch", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "multiple-libraries",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Aynı adda birden çok kütüphane var", "en": "Several libraries have the same name" },
+    "codes": [
+      "Multiple libraries were found for"
+    ],
+    "match": [
+      "Multiple libraries were found for"
+    ],
+    "meaning": {
+      "tr": "Bu bir hata değil, bilgidir. Aranan dosya birden çok kütüphanede bulundu ve biri seçildi. \"Used\" satırı kullanılanı, \"Not used\" satırları ötekileri gösterir.",
+      "en": "This is information, not an error. The file was found in several libraries and one was chosen. The \"Used\" line shows the chosen one, the \"Not used\" lines the others."
+    },
+    "fix": [
+      {
+        "tr": "Program derlendiyse ve \"Used\" satırındaki kütüphane doğruysa bir şey yapma.",
+        "en": "If the program compiled and the library in the \"Used\" line is the right one, do nothing."
+      },
+      {
+        "tr": "Yanlış kütüphane seçildiyse kullanmadığını kaldır.",
+        "en": "If the wrong library was chosen, remove the one you do not use."
+      },
+      {
+        "tr": "Derleme başarısızsa asıl hatayı aşağıdaki satırlarda ara.",
+        "en": "If the build failed, look for the real error in the lines below."
+      }
+    ],
+    "sources": [
+      { "id": "multilib", "title": "Error: Multiple libraries were found, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4406379650578-Error-Multiple-libraries-were-found", "accessed": "2026-12-30" },
+      { "id": "cli", "title": "arduino-cli source code, message list en.po", "url": "https://github.com/arduino/arduino-cli/blob/master/internal/locales/data/en.po", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "library-other-architecture",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "Kütüphane başka bir çip ailesi için yazılmış", "en": "The library is written for another chip family" },
+    "codes": [
+      "claims to run on"
+    ],
+    "match": [
+      "claims to run on"
+    ],
+    "meaning": {
+      "tr": "Kütüphane, seçtiğin kartın çip ailesini desteklediğini söylemiyor. Çalışabilir de, derlenmeyebilir de.",
+      "en": "The library does not say that it supports the chip family of your board. It may work, or it may not compile."
+    },
+    "fix": [
+      {
+        "tr": "Program derlenip çalışıyorsa uyarıyı geçebilirsin.",
+        "en": "If the program compiles and works, you can ignore the warning."
+      },
+      {
+        "tr": "Doğru kartı seçtiğinden emin ol.",
+        "en": "Check that the right board is selected."
+      },
+      {
+        "tr": "Derlenmiyorsa kartının ailesi için yazılmış bir kütüphane ara; örneğin servo için ESP32Servo.",
+        "en": "If it does not compile, look for a library made for your chip family, for example ESP32Servo for servos."
+      }
+    ],
+    "sources": [
+      { "id": "cli", "title": "arduino-cli source code, message list en.po", "url": "https://github.com/arduino/arduino-cli/blob/master/internal/locales/data/en.po", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "exit-status-1",
+    "stage": "build",
+    "family": [],
+    "title": { "tr": "İşlem yarıda kaldı: asıl hata yukarıda", "en": "It stopped halfway: the real error is above" },
+    "codes": [
+      "exit status 1",
+      "Failed uploading: uploading error: exit status 1",
+      "collect2: error: ld returned 1 exit status"
+    ],
+    "match": [
+      "\\bexit status 1\\b",
+      "uploading error: exit status \\d+",
+      "ld returned 1 exit status"
+    ],
+    "meaning": {
+      "tr": "Bu satır yalnız derlemenin ya da yüklemenin bitmediğini söyler, nedenini söylemez. Neden, üstteki satırlarda yazar.",
+      "en": "This line only says that the build or the upload did not finish; it does not say why. The reason is in the lines above it."
+    },
+    "fix": [
+      {
+        "tr": "Derlerken çıktıysa yukarı çık, \"error:\" geçen ilk satırı bul ve önce onu düzelt.",
+        "en": "If it appeared while compiling, scroll up, find the first line with \"error:\" and fix that one first."
+      },
+      {
+        "tr": "Yüklerken çıktıysa bunun hemen üstündeki avrdude ya da esptool satırlarını oku.",
+        "en": "If it appeared while uploading, read the avrdude or esptool lines just above it."
+      },
+      {
+        "tr": "Bulduğun satırı kopyalayıp burada ara.",
+        "en": "Copy the line you found and search for it here."
+      }
+    ],
+    "sources": [
+      { "id": "compile", "title": "If your sketch doesn’t compile, Arduino Support", "url": "https://support.arduino.cc/hc/en-us/articles/4402764401554-If-your-sketch-doesn-t-compile", "accessed": "2026-12-30" },
+      { "id": "forumupload", "title": "Failed uploading: uploading error: exit status 1, Arduino Forum", "url": "https://forum.arduino.cc/t/failed-uploading-uploading-error-exit-status-1/1177663", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-brownout",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Besleme gerilimi düştü (brownout)", "en": "The supply voltage dropped (brownout)" },
+    "codes": [
+      "Brownout detector was triggered"
+    ],
+    "match": [
+      "Brownout detector was triggered"
+    ],
+    "meaning": {
+      "tr": "Çipin gerilimi güvenli sınırın altına düştü ve çip kendini korumak için yeniden başladı. Bu çoğu zaman WiFi açılırken ya da bir motor çalışınca olur.",
+      "en": "The voltage of the chip fell below the safe level and the chip restarted to protect itself. This often happens when WiFi starts or a motor turns on."
+    },
+    "fix": [
+      {
+        "tr": "Daha kısa ve kalın bir USB kablosu kullan, kartı çoklayıcı yerine doğrudan bilgisayara ya da en az 1 A veren bir adaptöre tak.",
+        "en": "Use a shorter, thicker USB cable and plug the board straight into the computer or into an adapter that gives at least 1 A."
+      },
+      {
+        "tr": "Motor, servo, röle ve LED şeritleri ayrı bir kaynaktan besle; GND uçlarını birleştir.",
+        "en": "Power motors, servos, relays and LED strips from a separate supply and join the GND wires."
+      },
+      {
+        "tr": "Kartın besleme pinleri yakınına (5V–GND) 100 µF ya da daha büyük bir kondansatör tak; artı ve eksi ucuna dikkat et.",
+        "en": "Add a capacitor of 100 µF or more near the supply pins of the board (5V–GND); mind its plus and minus legs."
+      },
+      {
+        "tr": "Parçaları tek tek çıkarıp hangisinin gerilimi düşürdüğünü bul.",
+        "en": "Remove the parts one by one to find the one that pulls the voltage down."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "esptrouble", "title": "esptool documentation, Troubleshooting", "url": "https://github.com/espressif/esptool/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" },
+      { "id": "servo", "title": "Servo Motor Basics with Arduino, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/05.servo-motors/servo-motors.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-rst-brownout",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Yeniden başlama nedeni: düşük gerilim", "en": "Restart reason: low voltage" },
+    "codes": [
+      "rst:0xf (RTCWDT_BROWN_OUT_RESET)"
+    ],
+    "match": [
+      "rst:0xf\\b"
+    ],
+    "meaning": {
+      "tr": "Çip son kez besleme gerilimi yetersiz kaldığı için yeniden başladı.",
+      "en": "The chip last restarted because the supply voltage was too low."
+    },
+    "fix": [
+      {
+        "tr": "USB kablosunu değiştir ve kartı doğrudan bilgisayara tak.",
+        "en": "Change the USB cable and plug the board straight into the computer."
+      },
+      {
+        "tr": "Çok akım çeken parçaları (motor, servo, LED şerit) ayrı bir kaynaktan besle, GND uçlarını birleştir.",
+        "en": "Power parts that draw a lot of current (motor, servo, LED strip) from a separate supply and join the GND wires."
+      },
+      {
+        "tr": "Pille çalışıyorsan pili şarj et ya da değiştir.",
+        "en": "If you use a battery, charge or replace it."
+      }
+    ],
+    "sources": [
+      { "id": "rtc", "title": "ESP-IDF source code, ESP32 ROM reset reasons (rtc.h)", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_rom/esp32/include/esp32/rom/rtc.h", "accessed": "2026-12-30" },
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-stack-canary",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Görevin yığını (stack) taştı", "en": "The stack of a task overflowed" },
+    "codes": [
+      "Debug exception reason: Stack canary watchpoint triggered",
+      "***ERROR*** A stack overflow in task",
+      "Guru Meditation Error: Core  0 panic'ed (Stack protection fault)."
+    ],
+    "match": [
+      "Stack canary watchpoint triggered",
+      "panic['’]ed \\(Stack protection fault\\)",
+      "A stack overflow in task .+ has been detected"
+    ],
+    "meaning": {
+      "tr": "Her görevin geçici değişkenleri için sınırlı bir yeri (yığın) vardır. İletide adı yazan görev bu yeri aştı ve çip durdu. Arduino programının kendi görevi loopTask adını taşır.",
+      "en": "Every task has a limited space, the stack, for its temporary variables. The task named in the message used more than that and the chip stopped. The Arduino program itself runs in the task called loopTask."
+    },
+    "fix": [
+      {
+        "tr": "İşlev içinde tanımladığın büyük dizileri dışarı taşı ya da başlarına static yaz.",
+        "en": "Move large arrays out of functions or put static in front of them."
+      },
+      {
+        "tr": "Görevi xTaskCreate ile sen başlattıysan yığın boyutunu artır (örneğin 2048 yerine 4096).",
+        "en": "If you started the task with xTaskCreate, give it a larger stack, for example 4096 instead of 2048."
+      },
+      {
+        "tr": "Kendini durmadan çağıran bir işlev var mı diye bak.",
+        "en": "Look for a function that keeps calling itself."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "rtosport", "title": "ESP-IDF, FreeRTOS port.c for Xtensa", "url": "https://github.com/espressif/esp-idf/blob/master/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c", "accessed": "2026-12-30" },
+      { "id": "ardmain", "title": "Arduino core for the ESP32, main.cpp", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/main.cpp", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-loadprohibited",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Geçersiz bir adresten okuma", "en": "Reading from an invalid address" },
+    "codes": [
+      "Guru Meditation Error: Core  0 panic'ed (LoadProhibited)",
+      "Guru Meditation Error: Core  0 panic'ed (Load access fault)"
+    ],
+    "match": [
+      "\\bLoadProhibited\\b",
+      "Load access fault"
+    ],
+    "meaning": {
+      "tr": "Program, bellekte olmayan bir yerden okumaya çalıştı ve çip kendini durdurdu. Çoğu zaman daha hazırlanmamış bir nesne ya da işaretçi kullanılmıştır.",
+      "en": "The program tried to read from a place in memory that does not exist and the chip stopped itself. Usually an object or pointer was used before it was ready."
+    },
+    "fix": [
+      {
+        "tr": "Kullandığın her parça için begin() ya da init() komutunu setup() içinde çağır ve sonucunu denetle.",
+        "en": "Check that you call begin() or init() for every part in setup() and test the result."
+      },
+      {
+        "tr": "Dizilerin sınırını aşma: 10 elemanlı bir dizinin son elemanı 9 numaradır.",
+        "en": "Stay inside your arrays: the last element of an array of 10 is number 9."
+      },
+      {
+        "tr": "\"Backtrace\" satırını ESP Exception Decoder ile çöz; hatanın hangi satırda olduğunu gösterir.",
+        "en": "Decode the \"Backtrace\" line with ESP Exception Decoder; it shows the line of the error."
+      },
+      {
+        "tr": "EXCVADDR sıfır ya da sıfıra yakınsa boş (NULL) bir işaretçi kullanılmıştır.",
+        "en": "If EXCVADDR is zero or close to zero, an empty (NULL) pointer was used."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "panicr", "title": "ESP-IDF source code, RISC-V panic_arch.c", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_system/port/arch/riscv/panic_arch.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-storeprohibited",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Geçersiz bir adrese yazma", "en": "Writing to an invalid address" },
+    "codes": [
+      "Guru Meditation Error: Core  0 panic'ed (StoreProhibited)",
+      "Guru Meditation Error: Core  0 panic'ed (Store access fault)"
+    ],
+    "match": [
+      "\\bStoreProhibited\\b",
+      "Store access fault"
+    ],
+    "meaning": {
+      "tr": "Program, yazmaması gereken bir bellek adresine yazmaya çalıştı ve çip kendini durdurdu.",
+      "en": "The program tried to write to a memory address it may not use and the chip stopped itself."
+    },
+    "fix": [
+      {
+        "tr": "Dizilere yazarken sınırı aşma; döngülerde <= yerine < gerekebilir.",
+        "en": "Check that you do not write past the end of an array; a loop may need < instead of <=."
+      },
+      {
+        "tr": "malloc ile bellek aldıysan sonucun NULL olmadığını denetle.",
+        "en": "If you use malloc, check that the result is not NULL."
+      },
+      {
+        "tr": "Nesneleri kullanmadan önce begin() ya da init() çağır.",
+        "en": "Call begin() or init() before you use an object."
+      },
+      {
+        "tr": "\"Backtrace\" satırını ESP Exception Decoder ile çöz.",
+        "en": "Decode the \"Backtrace\" line with ESP Exception Decoder."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "panicr", "title": "ESP-IDF source code, RISC-V panic_arch.c", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_system/port/arch/riscv/panic_arch.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-illegal-instruction",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Çip geçersiz bir komutla karşılaştı", "en": "The chip met an invalid instruction" },
+    "codes": [
+      "Guru Meditation Error: Core  0 panic'ed (IllegalInstruction)",
+      "Guru Meditation Error: Core  0 panic'ed (Illegal instruction)"
+    ],
+    "match": [
+      "\\bIllegalInstruction\\b",
+      "panic['’]ed \\(Illegal instruction\\)"
+    ],
+    "meaning": {
+      "tr": "Çip çalıştıramayacağı bir komut okudu. Değer döndürmesi gereken bir işlevin return satırı eksik olabilir ya da flash belleğe giden pinler kullanılmıştır.",
+      "en": "The chip read an instruction it cannot run. A function that should return a value may have no return line, or pins that go to the flash are in use."
+    },
+    "fix": [
+      {
+        "tr": "Değer döndüren her işlevin (int, bool, String gibi) sonunda return satırı olmalı; eksikse ekle.",
+        "en": "Check that every function with a type (int, bool, String) ends with return."
+      },
+      {
+        "tr": "ESP32'de GPIO6–11 pinlerini boş bırak; bunlar flash belleğe bağlıdır.",
+        "en": "On an ESP32 leave GPIO6–11 empty; they are connected to the flash."
+      },
+      {
+        "tr": "Kendi FreeRTOS görevin varsa ya sonsuz döngüde kalmalı ya da vTaskDelete(NULL) ile bitmeli.",
+        "en": "If you have a FreeRTOS task, check that it loops forever or ends with vTaskDelete(NULL)."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "gpio32", "title": "ESP-IDF Programming Guide, ESP32 GPIO table", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/peripherals/gpio/esp32.inc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-divide-by-zero",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Sıfıra bölme", "en": "Division by zero" },
+    "codes": [
+      "Guru Meditation Error: Core  0 panic'ed (IntegerDivideByZero)"
+    ],
+    "match": [
+      "\\bIntegerDivideByZero\\b"
+    ],
+    "meaning": {
+      "tr": "Program bir tam sayıyı sıfıra bölmeye çalıştı. Bunun sonucu olmadığı için çip durdu.",
+      "en": "The program tried to divide a whole number by zero. This has no result, so the chip stopped."
+    },
+    "fix": [
+      {
+        "tr": "Bölme (/) ve kalan (%) işlemlerinde bölen değişkenin sıfır olup olmadığını önce if ile denetle.",
+        "en": "Before you divide (/) or take a remainder (%), test with if that the divisor is not zero."
+      },
+      {
+        "tr": "Bölen bir sensörden geliyorsa sensörün 0 verebileceğini hesaba kat.",
+        "en": "If the divisor comes from a sensor, remember that the sensor may give 0."
+      },
+      {
+        "tr": "Hangi satır olduğunu bulmak için \"Backtrace\" satırını ESP Exception Decoder ile çöz.",
+        "en": "Decode the \"Backtrace\" line with ESP Exception Decoder to find the line."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-interrupt-wdt",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Kesme bekçisi (interrupt watchdog) çipi durdurdu", "en": "The interrupt watchdog stopped the chip" },
+    "codes": [
+      "Interrupt wdt timeout on CPU0",
+      "Interrupt wdt timeout on CPU1"
+    ],
+    "match": [
+      "Interrupt wdt timeout on CPU[01]"
+    ],
+    "meaning": {
+      "tr": "Kesmeler çok uzun süre kapalı kaldı. Genellikle bir kesme işlevi (ISR) uzun iş yapıyor ya da bekliyordur.",
+      "en": "Interrupts were blocked for too long. Usually an interrupt function (ISR) does long work or waits for something."
+    },
+    "fix": [
+      {
+        "tr": "attachInterrupt ile bağladığın işlevde delay() ve Serial.print() kullanma; yalnız bir değişkeni değiştir, işi loop() içinde yap.",
+        "en": "Do not use delay() or Serial.print() in the function you gave to attachInterrupt; only change a variable there and do the work in loop()."
+      },
+      {
+        "tr": "noInterrupts() ile interrupts() arasını kısa tut.",
+        "en": "Keep the part between noInterrupts() and interrupts() short."
+      },
+      {
+        "tr": "Düğme gibi titreyen bir girişe kesme bağladıysan kesmeler üst üste gelebilir; girişi loop() içinde oku.",
+        "en": "If the interrupt is on a bouncing input such as a button, interrupts can pile up; read the input in loop() instead."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "wdts", "title": "ESP-IDF Programming Guide, Watchdogs", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/system/wdts.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-task-wdt",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Bir görev işlemciyi bırakmıyor", "en": "A task does not let go of the processor" },
+    "codes": [
+      "Task watchdog got triggered. The following tasks/users did not reset the watchdog in time:",
+      "Task watchdog got triggered."
+    ],
+    "match": [
+      "Task watchdog got triggered"
+    ],
+    "meaning": {
+      "tr": "Bir görev işlemciyi saniyelerce hiç bırakmadan kullandı, arka plandaki işlere sıra gelmedi. \"Tasks currently running\" satırı o anda çalışan görevi gösterir.",
+      "en": "One task used the processor for seconds without a pause, so background work got no turn. The \"Tasks currently running\" line shows the task that was running."
+    },
+    "fix": [
+      {
+        "tr": "Uzun süren while ve for döngülerinin içine delay(1) koy.",
+        "en": "Put delay(1) inside long while and for loops."
+      },
+      {
+        "tr": "Bir şeyi bekleyen döngülere süre sınırı koy; sensör yanıt vermezse döngü sonsuza dek sürer.",
+        "en": "Give loops that wait for something a time limit; if a sensor does not answer, the loop never ends."
+      },
+      {
+        "tr": "Kendi FreeRTOS görevinin döngüsünde vTaskDelay kullan.",
+        "en": "Use vTaskDelay in the loop of your own FreeRTOS task."
+      }
+    ],
+    "sources": [
+      { "id": "wdts", "title": "ESP-IDF Programming Guide, Watchdogs", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/system/wdts.rst", "accessed": "2026-12-30" },
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-corrupt-heap",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Ayrılmış bellek bozuldu", "en": "Allocated memory was damaged" },
+    "codes": [
+      "CORRUPT HEAP: Bad tail at",
+      "CORRUPT HEAP:"
+    ],
+    "match": [
+      "CORRUPT HEAP:"
+    ],
+    "meaning": {
+      "tr": "Program, malloc ya da new ile aldığı bellek alanının dışına yazdı ve yanındaki veriyi bozdu. Hata, bozulma olduktan sonra fark edilir.",
+      "en": "The program wrote outside the memory it got from malloc or new and damaged the data next to it. The error is noticed after the damage was done."
+    },
+    "fix": [
+      {
+        "tr": "Aldığın alanın boyunu ve ona yazan döngünün sınırını karşılaştır.",
+        "en": "Compare the size of the memory you asked for with the limit of the loop that writes to it."
+      },
+      {
+        "tr": "Yazılar için sondaki sıfıra da yer ayır: 5 harf 6 bayt ister.",
+        "en": "Leave room for the zero at the end of a text: 5 letters need 6 bytes."
+      },
+      {
+        "tr": "Bir alanı free ya da delete ettikten sonra bir daha kullanma.",
+        "en": "Do not use memory again after free or delete."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-psram-wrong-setting",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "ESP32 sürekli yeniden başlıyor (flash ya da PSRAM ayarı)", "en": "The ESP32 keeps restarting (flash or PSRAM setting)" },
+    "codes": [
+      "assert failed: do_core_init startup.c:326 (flash_ret == ESP_OK)"
+    ],
+    "match": [
+      "assert failed: do_core_init"
+    ],
+    "meaning": {
+      "tr": "Seçilen flash ya da PSRAM ayarı elindeki modüle uymuyor; çip açılamıyor ve durmadan yeniden başlıyor. ESP32-S3 modüllerinde bu bellekler farklı türlerde olur, bu yüzden ayarı modüle göre seçmek gerekir.",
+      "en": "The flash or PSRAM setting does not fit your module, so the chip cannot start and keeps restarting. ESP32-S3 modules come with different kinds of these memories, so the setting has to be chosen for the module."
+    },
+    "fix": [
+      {
+        "tr": "Modülün metal kapağındaki kodu oku (örneğin N8R2 ya da N16R8). R'den önceki sayı flash, R'den sonraki PSRAM boyudur.",
+        "en": "Read the code on the metal cover of the module, for example N8R2 or N16R8. The number before the R is the size of the flash, the one after it the size of the PSRAM."
+      },
+      {
+        "tr": "Kodda R2 varsa Tools > PSRAM altında \"QSPI PSRAM\", R8 varsa \"OPI PSRAM\" seç. Kodda R yoksa PSRAM ayarını kapalı bırak.",
+        "en": "If the code has R2, choose \"QSPI PSRAM\" under Tools > PSRAM; if it has R8, choose \"OPI PSRAM\". If there is no R in the code, leave PSRAM off."
+      },
+      {
+        "tr": "Üstteki satırda \"Detected size ... smaller than\" yazıyorsa Tools > Flash Size altında modülünün flash boyunu seç.",
+        "en": "If the line above says \"Detected size ... smaller than\", choose the flash size of your module under Tools > Flash Size."
+      },
+      {
+        "tr": "Programı yeni ayarla yeniden yükle.",
+        "en": "Upload the program again with the new setting."
+      }
+    ],
+    "sources": [
+      { "id": "ardesp", "title": "Arduino core for the ESP32, Troubleshooting", "url": "https://github.com/espressif/arduino-esp32/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" },
+      { "id": "forumflash", "title": "USB and COM port in ESP32-S3, Arduino Forum", "url": "https://forum.arduino.cc/t/usb-and-com-port-it-is-flashed-through-one-but-serial-works-through-the-other-in-esp32-s3/1315516", "accessed": "2026-12-30" },
+      { "id": "issue7078", "title": "arduino-esp32, issue 7078", "url": "https://github.com/espressif/arduino-esp32/issues/7078", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-psram-missing",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "PSRAM başlatılamadı", "en": "PSRAM could not be started" },
+    "codes": [
+      "PSRAM init failed!",
+      "PSRAM not supported!",
+      "PSRAM test failed!",
+      "PSRAM not initialized!"
+    ],
+    "match": [
+      "PSRAM (init failed|not supported|test failed|not initialized)!"
+    ],
+    "meaning": {
+      "tr": "PSRAM, bazı ESP32 modüllerinde bulunan ek bellektir. Program onu kullanmak istedi, ama ya modülde yok ya da ayarı yanlış.",
+      "en": "PSRAM is extra memory found on some ESP32 modules. The program wanted to use it, but your module does not have it or the setting is wrong."
+    },
+    "fix": [
+      {
+        "tr": "Modülünde PSRAM olup olmadığına bak: ESP32-WROVER'da vardır, sıradan ESP32-WROOM-32'de yoktur.",
+        "en": "Check whether your module has PSRAM: the ESP32-WROVER has it, the ordinary ESP32-WROOM-32 does not."
+      },
+      {
+        "tr": "Varsa Tools > PSRAM ayarını aç; S3 kartlarda doğru türü (QSPI ya da OPI) seç.",
+        "en": "If it does, turn on Tools > PSRAM; on S3 boards choose the right kind (QSPI or OPI)."
+      },
+      {
+        "tr": "Yoksa daha az bellek kullan; örneğin kamera görüntüsünü küçült.",
+        "en": "If it does not, use less memory, for example a smaller camera picture."
+      }
+    ],
+    "sources": [
+      { "id": "psramc", "title": "Arduino core for the ESP32 source code, esp32-hal-psram.c", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-psram.c", "accessed": "2026-12-30" },
+      { "id": "ardesp", "title": "Arduino core for the ESP32, Troubleshooting", "url": "https://github.com/espressif/arduino-esp32/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-error-check",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Bir ESP-IDF işlevi hata döndürdü", "en": "An ESP-IDF function returned an error" },
+    "codes": [
+      "ESP_ERROR_CHECK failed: esp_err_t 0x107 (ESP_ERR_TIMEOUT)",
+      "ESP_ERROR_CHECK failed: esp_err_t"
+    ],
+    "match": [
+      "ESP_ERROR_CHECK failed: esp_err_t"
+    ],
+    "meaning": {
+      "tr": "Bir işlev başarısız oldu ve program orada durdu. Ayraç içinde hatanın adı, alttaki satırlarda dosyası ve satır numarası yazar.",
+      "en": "A function failed and the program stopped there. The brackets show the name of the error; the lines below show the file and line number."
+    },
+    "fix": [
+      {
+        "tr": "Ayraç içindeki ada bak: ESP_ERR_TIMEOUT parça yanıt vermedi, ESP_ERR_NO_MEM bellek kalmadı, ESP_ERR_INVALID_ARG yanlış değer verildi demektir.",
+        "en": "Read the name in the brackets: ESP_ERR_TIMEOUT means a part did not answer, ESP_ERR_NO_MEM no memory was left, ESP_ERR_INVALID_ARG a wrong value was given."
+      },
+      {
+        "tr": "\"expression:\" satırındaki işlevi programında bul ve verdiğin değerleri denetle.",
+        "en": "Find the function in the \"expression:\" line in your program and check the values you give it."
+      },
+      {
+        "tr": "Zaman aşımı varsa o parçanın kablolarını ve beslemesini denetle.",
+        "en": "For a timeout, check the wires and power of that part."
+      }
+    ],
+    "sources": [
+      { "id": "errh", "title": "ESP-IDF Programming Guide, Error Handling", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/error-handling.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-invalid-header",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Flash bellekte çalışacak program yok", "en": "There is no program to run in the flash" },
+    "codes": [
+      "invalid header: 0xffffffff",
+      "flash read err, 1000",
+      "No bootable app partitions in the partition table"
+    ],
+    "match": [
+      "invalid header: 0x[0-9a-f]{6,8}",
+      "flash read err, \\d+",
+      "No bootable app partitions"
+    ],
+    "meaning": {
+      "tr": "Çip açılırken flash belleği okudu, ama çalıştırabileceği geçerli bir program bulamadı. 0xffffffff, belleğin boş olduğunu gösterir.",
+      "en": "At start the chip read the flash but found no valid program to run. 0xffffffff means that the memory is empty."
+    },
+    "fix": [
+      {
+        "tr": "Programı yeniden yükle; bellek silinmiş olabilir.",
+        "en": "Upload the program again; the memory may have been erased."
+      },
+      {
+        "tr": "GPIO12 pinine bağlı bir şey varsa çıkar; ESP32 açılırken bu pin yüksekse flash yanlış gerilimle çalışır.",
+        "en": "Remove anything on GPIO12; if this pin is high when an ESP32 starts, the flash gets the wrong voltage."
+      },
+      {
+        "tr": "ESP32'de GPIO6–11 pinlerini boş bırak; bunlar flash belleğe gider.",
+        "en": "On an ESP32 leave GPIO6–11 empty; they go to the flash."
+      },
+      {
+        "tr": "Kartı doğrudan bilgisayara tak ve sağlam bir kablo kullan.",
+        "en": "Plug the board straight into the computer and use a good cable."
+      }
+    ],
+    "sources": [
+      { "id": "bootldr", "title": "ESP-IDF Programming Guide, Bootloader", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/bootloader.rst", "accessed": "2026-12-30" },
+      { "id": "bootmode", "title": "esptool documentation, Boot Mode Selection", "url": "https://github.com/espressif/esptool/blob/master/docs/en/advanced-topics/boot-mode-selection.rst", "accessed": "2026-12-30" },
+      { "id": "gpio32", "title": "ESP-IDF Programming Guide, ESP32 GPIO table", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/peripherals/gpio/esp32.inc", "accessed": "2026-12-30" },
+      { "id": "flenc", "title": "ESP-IDF Programming Guide, Flash Encryption", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/security/flash-encryption.rst", "accessed": "2026-12-30" },
+      { "id": "bootutil", "title": "ESP-IDF, bootloader_utility.c", "url": "https://github.com/espressif/esp-idf/blob/master/components/bootloader_support/src/bootloader_utility.c", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-download-boot",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Çip yükleme kipinde bekliyor", "en": "The chip is waiting in download mode" },
+    "codes": [
+      "boot:0x3 (DOWNLOAD_BOOT(UART0/UART1/SDIO_REI_REO_V2))"
+    ],
+    "match": [
+      "boot:0x[0-9a-f]+ \\(DOWNLOAD"
+    ],
+    "meaning": {
+      "tr": "Çip programını çalıştırmıyor, yeni bir program yüklenmesini bekliyor. Açılırken GPIO0 (C3'te GPIO9) düşük, yani GND'de kalırsa bu olur; BOOT düğmesi de bu pine bağlıdır.",
+      "en": "The chip is not running your program; it waits for a new one to be uploaded. This happens when GPIO0 (GPIO9 on a C3) is low, at GND, during the start; the BOOT button is on this pin too."
+    },
+    "fix": [
+      {
+        "tr": "BOOT düğmesini bırak ve EN (RST) düğmesine bir kez bas.",
+        "en": "Release the BOOT button and press EN (RST) once."
+      },
+      {
+        "tr": "Bu pine bağlı düğme, sensör ya da kabloyu çıkar; başka bir pine taşı.",
+        "en": "Remove the button, sensor or wire from this pin and move it to another one."
+      },
+      {
+        "tr": "BOOT düğmesi basılı kalmış olabilir; denetle.",
+        "en": "Check that the BOOT button is not stuck."
+      }
+    ],
+    "sources": [
+      { "id": "bootmode", "title": "esptool documentation, Boot Mode Selection", "url": "https://github.com/espressif/esptool/blob/master/docs/en/advanced-topics/boot-mode-selection.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-rst-software",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Yeniden başlama nedeni: yazılım (çipin tamamı)", "en": "Restart reason: software (the whole chip)" },
+    "codes": [
+      "rst:0x3 (SW_RESET)"
+    ],
+    "match": [
+      "rst:0x3\\b"
+    ],
+    "meaning": {
+      "tr": "Çipi yazılım baştan başlattı. Sıradan ESP32'de ESP.restart() bu satırı değil 0xc yazdırır; 0x3 çoğu zaman açılış programının çalıştıracak geçerli bir program bulamadığını gösterir.",
+      "en": "Software restarted the chip. On an ordinary ESP32, ESP.restart() gives 0xc and not this line; 0x3 usually means that the bootloader found no valid program to run."
+    },
+    "fix": [
+      {
+        "tr": "Yakındaki satırlarda \"invalid header\", \"flash read err\" ya da \"No bootable app\" yazıyorsa programı yeniden yükle.",
+        "en": "If the lines nearby say \"invalid header\", \"flash read err\" or \"No bootable app\", upload the program again."
+      },
+      {
+        "tr": "Tools > Flash Size ve Partition Scheme ayarlarının kartına uyduğundan emin ol, sonra yeniden yükle.",
+        "en": "Check that Flash Size and Partition Scheme under Tools fit your board, then upload again."
+      },
+      {
+        "tr": "Üstte \"Guru Meditation Error\" ya da \"assert failed\" varsa önce onu burada ara; ESP32-C3 gibi yeni çipler çökmeden sonra da bu satırı yazabilir.",
+        "en": "If \"Guru Meditation Error\" or \"assert failed\" stands above it, search for that here first; newer chips such as the ESP32-C3 can print this line after a crash too."
+      }
+    ],
+    "sources": [
+      { "id": "rtc", "title": "ESP-IDF source code, ESP32 ROM reset reasons (rtc.h)", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_rom/esp32/include/esp32/rom/rtc.h", "accessed": "2026-12-30" },
+      { "id": "bootutil", "title": "ESP-IDF, bootloader_utility.c", "url": "https://github.com/espressif/esp-idf/blob/master/components/bootloader_support/src/bootloader_utility.c", "accessed": "2026-12-30" },
+      { "id": "sysint32", "title": "ESP-IDF, system_internal.c for the ESP32", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_system/port/soc/esp32/system_internal.c", "accessed": "2026-12-30" },
+      { "id": "issue7078", "title": "arduino-esp32, issue 7078", "url": "https://github.com/espressif/arduino-esp32/issues/7078", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-rst-deep-sleep",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Derin uykudan uyandı", "en": "It woke up from deep sleep" },
+    "codes": [
+      "rst:0x5 (DEEPSLEEP_RESET)"
+    ],
+    "match": [
+      "rst:0x5\\b"
+    ],
+    "meaning": {
+      "tr": "Bu bir hata değildir. Çip derin uykudaydı ve uyandı; uyanınca program setup() bölümünden yeniden başlar.",
+      "en": "This is not an error. The chip was in deep sleep and woke up; after waking, the program starts again from setup()."
+    },
+    "fix": [
+      {
+        "tr": "Uyku boyunca saklanacak değişkenlerin başına RTC_DATA_ATTR yaz; ötekiler sıfırlanır.",
+        "en": "Put RTC_DATA_ATTR in front of variables that must survive sleep; the others are reset."
+      },
+      {
+        "tr": "Beklemediğin anda uyanıyorsa uyandırma pinini 10 kΩ dirençle sabitle; boşta kalan pin rastgele değişir.",
+        "en": "If it wakes up unexpectedly, hold the wake-up pin with a 10 kΩ resistor; a loose pin changes at random."
+      }
+    ],
+    "sources": [
+      { "id": "rtc", "title": "ESP-IDF source code, ESP32 ROM reset reasons (rtc.h)", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_rom/esp32/include/esp32/rom/rtc.h", "accessed": "2026-12-30" },
+      { "id": "digital", "title": "Digital Pins, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/01.digital-pins/digital-pins.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-rst-tg0-watchdog",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Yeniden başlama nedeni: bekçi zamanlayıcı 0", "en": "Restart reason: watchdog of timer 0" },
+    "codes": [
+      "rst:0x7 (TG0WDT_SYS_RESET)"
+    ],
+    "match": [
+      "rst:0x7\\b"
+    ],
+    "meaning": {
+      "tr": "Bekçi (watchdog), program çok uzun süre takılınca çipi yeniden başlatan bir sayaçtır. Bu satır durmadan yineleniyorsa çip programı flash bellekten okuyamıyor olabilir.",
+      "en": "A watchdog is a counter that restarts the chip when the program hangs for too long. If this line repeats without end, the chip may be unable to read its program from the flash."
+    },
+    "fix": [
+      {
+        "tr": "Satır yineleniyor ve \"flash read err\" ya da \"invalid header\" görüyorsan programı yeniden yükle.",
+        "en": "If the line repeats and you see \"flash read err\" or \"invalid header\", upload the program again."
+      },
+      {
+        "tr": "Program bir süre çalışıp sonra düşüyorsa uzun döngülere delay(1) koy.",
+        "en": "If the program runs for a while and then stops, put delay(1) in long loops."
+      },
+      {
+        "tr": "ESP32'de GPIO6–12 pinlerine bağlı parçaları çıkar.",
+        "en": "On an ESP32 remove the parts on GPIO6–12."
+      }
+    ],
+    "sources": [
+      { "id": "rtc", "title": "ESP-IDF source code, ESP32 ROM reset reasons (rtc.h)", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_rom/esp32/include/esp32/rom/rtc.h", "accessed": "2026-12-30" },
+      { "id": "flenc", "title": "ESP-IDF Programming Guide, Flash Encryption", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/security/flash-encryption.rst", "accessed": "2026-12-30" },
+      { "id": "wdts", "title": "ESP-IDF Programming Guide, Watchdogs", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/system/wdts.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-rst-tg1-watchdog",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Yeniden başlama nedeni: bekçi zamanlayıcı 1", "en": "Restart reason: watchdog of timer 1" },
+    "codes": [
+      "rst:0x8 (TG1WDT_SYS_RESET)"
+    ],
+    "match": [
+      "rst:0x8\\b"
+    ],
+    "meaning": {
+      "tr": "Çipi 1 numaralı zamanlayıcının bekçisi yeniden başlattı. ESP32 bu bekçiyi kesmelerin çok uzun süre kapalı kalmasına karşı kullanır.",
+      "en": "The watchdog of timer 1 restarted the chip. The ESP32 uses this watchdog to guard against interrupts being blocked for too long."
+    },
+    "fix": [
+      {
+        "tr": "Kesme işlevlerini kısa tut; içlerinde delay() ve Serial.print() kullanma.",
+        "en": "Keep interrupt functions short; do not use delay() or Serial.print() in them."
+      },
+      {
+        "tr": "noInterrupts() kullandıysan hemen ardından interrupts() çağır.",
+        "en": "If you use noInterrupts(), call interrupts() soon after it."
+      },
+      {
+        "tr": "Üstteki satırlarda \"Guru Meditation Error\" varsa önce onu ara.",
+        "en": "If the lines above contain \"Guru Meditation Error\", search for that first."
+      }
+    ],
+    "sources": [
+      { "id": "rtc", "title": "ESP-IDF source code, ESP32 ROM reset reasons (rtc.h)", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_rom/esp32/include/esp32/rom/rtc.h", "accessed": "2026-12-30" },
+      { "id": "wdts", "title": "ESP-IDF Programming Guide, Watchdogs", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/system/wdts.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-rst-rtc-watchdog",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Yeniden başlama nedeni: açılış çok uzun sürdü", "en": "Restart reason: starting took too long" },
+    "codes": [
+      "rst:0x10 (RTCWDT_RTC_RESET)",
+      "rst:0x10 (RTCWDT_RTC_RST)"
+    ],
+    "match": [
+      "rst:0x10\\b"
+    ],
+    "meaning": {
+      "tr": "Çip açılırken takıldı ve bekçi onu yeniden başlattı. Kararsız besleme ya da flash bellekteki bozuk program buna yol açar.",
+      "en": "The chip got stuck while starting and the watchdog restarted it. An unstable supply or a damaged program in the flash can cause this."
+    },
+    "fix": [
+      {
+        "tr": "Kartı sağlam bir kabloyla doğrudan bilgisayara tak ve bağlı parçaları çıkar.",
+        "en": "Plug the board straight into the computer with a good cable and remove the connected parts."
+      },
+      {
+        "tr": "Programı yeniden yükle.",
+        "en": "Upload the program again."
+      },
+      {
+        "tr": "GPIO12 pinini boş bırak; açılırken yüksekse ESP32 flash belleği okuyamayabilir.",
+        "en": "Leave GPIO12 empty; if it is high at start, the ESP32 may be unable to read the flash."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "rtc", "title": "ESP-IDF source code, ESP32 ROM reset reasons (rtc.h)", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_rom/esp32/include/esp32/rom/rtc.h", "accessed": "2026-12-30" },
+      { "id": "bootmode", "title": "esptool documentation, Boot Mode Selection", "url": "https://github.com/espressif/esptool/blob/master/docs/en/advanced-topics/boot-mode-selection.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "wifi-no-ap-found",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "WiFi: ağ bulunamadı", "en": "WiFi: network not found" },
+    "codes": [
+      "Reason: 201 - NO_AP_FOUND"
+    ],
+    "match": [
+      "Reason:? ?201\\b",
+      "\\bNO_AP_FOUND\\b"
+    ],
+    "meaning": {
+      "tr": "Kart çevreyi taradı, ama verdiğin adda bir ağ göremedi. ESP32, S2, S3 ve C3 yalnız 2,4 GHz ağlara bağlanır; 5 GHz ağları görmez.",
+      "en": "The board searched but did not see a network with the name you gave. The ESP32, S2, S3 and C3 only connect to 2.4 GHz networks and do not see 5 GHz ones."
+    },
+    "fix": [
+      {
+        "tr": "Ağ adını (SSID) harfi harfine denetle; büyük ve küçük harf fark eder.",
+        "en": "Check the network name (SSID) letter by letter; capital and small letters matter."
+      },
+      {
+        "tr": "Yönlendiricinde 2,4 GHz yayınının açık olduğundan emin ol.",
+        "en": "Check that 2.4 GHz is turned on in your router."
+      },
+      {
+        "tr": "Kartı yönlendiriciye yaklaştır.",
+        "en": "Move the board closer to the router."
+      }
+    ],
+    "sources": [
+      { "id": "station", "title": "ESP-IDF Programming Guide, Wi-Fi Station Scenarios", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/wifi-driver/station-scenarios.rst", "accessed": "2026-12-30" },
+      { "id": "sta", "title": "Arduino core for the ESP32 source code, STA.cpp", "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/WiFi/src/STA.cpp", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "wifi-wrong-password",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "WiFi: parola büyük olasılıkla yanlış ya da eksik", "en": "WiFi: the password is probably wrong or missing" },
+    "codes": [
+      "Reason: 15 - 4WAY_HANDSHAKE_TIMEOUT",
+      "Reason: 204 - HANDSHAKE_TIMEOUT",
+      "Reason: 202 - AUTH_FAIL"
+    ],
+    "match": [
+      "Reason:? ?(15|202|204|210|211)\\b",
+      "\\b(4WAY_)?HANDSHAKE_TIMEOUT\\b",
+      "\\bAUTH_FAIL\\b"
+    ],
+    "meaning": {
+      "tr": "Kart ağı buldu, ama giriş tamamlanamadı. Bunun en sık nedeni yanlış paroladır; zayıf sinyal de buna yol açabilir.",
+      "en": "The board found the network but could not finish logging in. The most common reason is a wrong password; a weak signal can cause it too."
+    },
+    "fix": [
+      {
+        "tr": "Parolayı harfi harfine yeniden yaz; büyük ve küçük harflere ve boşluklara dikkat et.",
+        "en": "Type the password again letter by letter; mind capital letters and spaces."
+      },
+      {
+        "tr": "Sayı 210 ya da 211 ise güvenlik türü uymuyordur: ağ parolalıysa programda parola ver, parolasızsa boş bırak.",
+        "en": "If the number is 210 or 211, the kind of security does not fit: give a password in the program if the network has one, and leave it empty if it has none."
+      },
+      {
+        "tr": "Kartı yönlendiriciye yaklaştır.",
+        "en": "Move the board closer to the router."
+      },
+      {
+        "tr": "Telefonunla parolasını bildiğin bir 2,4 GHz bağlantı noktası aç ve kartı ona bağla; böylece sorunun kartta mı ağda mı olduğunu anlarsın.",
+        "en": "Open a 2.4 GHz hotspot on your phone with a password you know and connect the board to it; this shows whether the board or the network is the problem."
+      }
+    ],
+    "sources": [
+      { "id": "station", "title": "ESP-IDF Programming Guide, Wi-Fi Station Scenarios", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/wifi-driver/station-scenarios.rst", "accessed": "2026-12-30" },
+      { "id": "sta", "title": "Arduino core for the ESP32 source code, STA.cpp", "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/WiFi/src/STA.cpp", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "wifi-beacon-timeout",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "WiFi: bağlantı koptu", "en": "WiFi: the connection was lost" },
+    "codes": [
+      "Reason: 200 - BEACON_TIMEOUT"
+    ],
+    "match": [
+      "Reason:? ?200\\b",
+      "\\bBEACON_TIMEOUT\\b"
+    ],
+    "meaning": {
+      "tr": "Kart bağlıydı, ama yönlendiricinin düzenli işaretlerini bir süre duyamadı ve bağlantıyı kesti.",
+      "en": "The board was connected but did not hear the regular signals of the router for a while and dropped the connection."
+    },
+    "fix": [
+      {
+        "tr": "Kartı yönlendiriciye yaklaştır; antenin yanında metal, pil ya da kablo bırakma.",
+        "en": "Move the board closer to the router; keep metal, batteries and wires away from the antenna."
+      },
+      {
+        "tr": "Beslemeyi denetle; zayıf besleme WiFi'yi de zayıflatır.",
+        "en": "Check the power; a weak supply also weakens WiFi."
+      },
+      {
+        "tr": "Programına, bağlantı kopunca yeniden bağlanan bir bölüm ekle.",
+        "en": "Add a part to your program that connects again when the connection is lost."
+      }
+    ],
+    "sources": [
+      { "id": "station", "title": "ESP-IDF Programming Guide, Wi-Fi Station Scenarios", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/wifi-driver/station-scenarios.rst", "accessed": "2026-12-30" },
+      { "id": "sta", "title": "Arduino core for the ESP32 source code, STA.cpp", "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/WiFi/src/STA.cpp", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-adc2-wifi",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "WiFi açıkken bu pinden analog okunamaz", "en": "This analog pin does not work while WiFi is on" },
+    "codes": [
+      "ADC2 is in use by Wi-Fi."
+    ],
+    "match": [
+      "ADC2 is in use by Wi-?Fi"
+    ],
+    "meaning": {
+      "tr": "ESP32'nin iki analog okuyucusu vardır. İkincisini (ADC2) WiFi kullanır; WiFi açıkken ona bağlı pinlerden değer okunamaz.",
+      "en": "The ESP32 has two analog readers. WiFi uses the second one (ADC2), so its pins give no readings while WiFi is on."
+    },
+    "fix": [
+      {
+        "tr": "Sensörü ADC1 pinlerinden birine taşı; sıradan ESP32'de bunlar GPIO32, 33, 34, 35, 36 ve 39'dur.",
+        "en": "Move the sensor to an ADC1 pin; on an ordinary ESP32 these are GPIO32, 33, 34, 35, 36 and 39."
+      },
+      {
+        "tr": "Programdaki pin numarasını da değiştir.",
+        "en": "Change the pin number in the program too."
+      },
+      {
+        "tr": "Pini değiştiremiyorsan değeri WiFi'yi açmadan önce oku.",
+        "en": "If you cannot change the pin, read the value before you turn WiFi on."
+      }
+    ],
+    "sources": [
+      { "id": "adc2x", "title": "Arduino core for the ESP32 2.0.17 source code, esp32-hal-adc.c", "url": "https://github.com/espressif/arduino-esp32/blob/2.0.17/cores/esp32/esp32-hal-adc.c", "accessed": "2026-12-30" },
+      { "id": "gpio32", "title": "ESP-IDF Programming Guide, ESP32 GPIO table", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/peripherals/gpio/esp32.inc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-i2c-error",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "I2C parçası yanıt vermiyor", "en": "The I2C part does not answer" },
+    "codes": [
+      "i2cRead returned Error",
+      "i2cWriteReadNonStop returned Error",
+      "i2c_master_transmit failed:"
+    ],
+    "match": [
+      "i2c(Read|WriteReadNonStop) returned Error",
+      "i2c_master_(transmit|receive|transmit_receive) failed"
+    ],
+    "meaning": {
+      "tr": "Kart, I2C hattındaki bir parçaya seslendi ve yanıt alamadı. Kablolar, adres ya da çekme dirençleri yanlış olabilir.",
+      "en": "The board called a part on the I2C lines and got no answer. The wires, the address or the pull-up resistors may be wrong."
+    },
+    "fix": [
+      {
+        "tr": "SDA ve SCL kablolarını denetle; yer değiştirmiş olabilirler. Sıradan ESP32'de SDA GPIO21, SCL GPIO22'dir; S3 ve C3 kartlarında çoğu zaman GPIO8 ve GPIO9'dur.",
+        "en": "Check the SDA and SCL wires; they may be swapped. On an ordinary ESP32, SDA is GPIO21 and SCL is GPIO22; on S3 and C3 boards they are usually GPIO8 and GPIO9."
+      },
+      {
+        "tr": "Parçanın beslemesini ve GND bağlantısını denetle.",
+        "en": "Check the power and GND of the part."
+      },
+      {
+        "tr": "Bir I2C tarayıcı örneği çalıştır ve bulduğu adresi programındakiyle karşılaştır.",
+        "en": "Run an I2C scanner example and compare the address it finds with the one in your program."
+      },
+      {
+        "tr": "SDA ve SCL ile 3.3V arasına 4,7 kΩ birer direnç tak; modülünde zaten varsa gerekmez.",
+        "en": "Put a 4.7 kΩ resistor from SDA and from SCL to 3.3V; you do not need them if your module has them already."
+      }
+    ],
+    "sources": [
+      { "id": "wire", "title": "Arduino core for the ESP32 source code, Wire.cpp", "url": "https://github.com/espressif/arduino-esp32/blob/master/libraries/Wire/src/Wire.cpp", "accessed": "2026-12-30" },
+      { "id": "idfi2c", "title": "ESP-IDF Programming Guide, I2C", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/peripherals/i2c.rst", "accessed": "2026-12-30" },
+      { "id": "adwire", "title": "Wire (I2C), Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/05.communication/01.wire/wire.md", "accessed": "2026-12-30" },
+      { "id": "i2cng", "title": "Arduino core for the ESP32, esp32-hal-i2c-ng.c", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-i2c-ng.c", "accessed": "2026-12-30" },
+      { "id": "pins32", "title": "Arduino core for the ESP32, pins_arduino.h of the ESP32", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h", "accessed": "2026-12-30" },
+      { "id": "pinss3", "title": "Arduino core for the ESP32, pins_arduino.h of the ESP32-S3", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32s3/pins_arduino.h", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "bme280-not-found",
+    "stage": "run",
+    "family": [],
+    "title": { "tr": "BME280 sensörü bulunamadı", "en": "The BME280 sensor was not found" },
+    "codes": [
+      "Could not find a valid BME280 sensor, check wiring, address, sensor ID!"
+    ],
+    "match": [
+      "Could not find a valid BME280 sensor"
+    ],
+    "meaning": {
+      "tr": "Program BME280 sensörüne seslendi, ama ondan doğru yanıtı alamadı. Sensörün adresi 0x76 ya da 0x77 olabilir; program yanlış adrese sesleniyor olabilir.",
+      "en": "The program called the BME280 sensor but did not get the right answer. The sensor can have address 0x76 or 0x77; the program may be calling the wrong one."
+    },
+    "fix": [
+      {
+        "tr": "Programda adresi değiştir: bme.begin(0x76) olmazsa bme.begin(0x77) dene.",
+        "en": "Change the address in the program: if bme.begin(0x76) fails, try bme.begin(0x77)."
+      },
+      {
+        "tr": "SDA, SCL, VCC ve GND kablolarını tek tek denetle.",
+        "en": "Check the SDA, SCL, VCC and GND wires one by one."
+      },
+      {
+        "tr": "Altındaki \"SensorID was\" satırı 0x56, 0x57 ya da 0x58 gösteriyorsa elindeki sensör BMP280'dir. O nem ölçmez ve kendi kütüphanesini ister.",
+        "en": "If the \"SensorID was\" line below shows 0x56, 0x57 or 0x58, your sensor is a BMP280. It does not measure humidity and needs its own library."
+      }
+    ],
+    "sources": [
+      { "id": "bmeino", "title": "BME280 library, bme280test example, Adafruit", "url": "https://github.com/adafruit/Adafruit_BME280_Library/blob/master/examples/bme280test/bme280test.ino", "accessed": "2026-12-30" },
+      { "id": "bme", "title": "BME280 Data sheet, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "dht-read-failed",
+    "stage": "run",
+    "family": [],
+    "title": { "tr": "DHT sensöründen değer okunamadı", "en": "No reading from the DHT sensor" },
+    "codes": [
+      "Failed to read from DHT sensor!"
+    ],
+    "match": [
+      "Failed to read from DHT sensor"
+    ],
+    "meaning": {
+      "tr": "Kart DHT11 ya da DHT22 sensöründen geçerli bir değer alamadı. Kablo, pin numarası ya da sensör türü yanlış olabilir.",
+      "en": "The board got no valid value from the DHT11 or DHT22 sensor. The wiring, the pin number or the sensor type may be wrong."
+    },
+    "fix": [
+      {
+        "tr": "Programdaki DHTPIN numarası, veri kablosunu taktığın pinle aynı olmalı.",
+        "en": "Check that DHTPIN in the program is the pin where the data wire is."
+      },
+      {
+        "tr": "DHTTYPE satırında doğru sensörü seç: DHT11 ya da DHT22.",
+        "en": "Choose the right sensor in the DHTTYPE line: DHT11 or DHT22."
+      },
+      {
+        "tr": "Veri ucu ile besleme arasına 10 kΩ direnç tak; üç bacaklı modüllerde çoğu zaman zaten vardır.",
+        "en": "Put a 10 kΩ resistor between data and supply; modules with three pins usually have it already."
+      },
+      {
+        "tr": "Okumalar arasında en az 2 saniye bekle.",
+        "en": "Wait at least 2 seconds between readings."
+      }
+    ],
+    "sources": [
+      { "id": "dht", "title": "DHT sensor library, DHTtester example, Adafruit", "url": "https://github.com/adafruit/DHT-sensor-library/blob/master/examples/DHTtester/DHTtester.ino", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "spiffs-mount-failed",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Dosya alanı açılamadı (SPIFFS)", "en": "The file area could not be opened (SPIFFS)" },
+    "codes": [
+      "SPIFFS: mount failed, -10025",
+      "Mounting SPIFFS failed! Error: -1"
+    ],
+    "match": [
+      "SPIFFS: mount failed",
+      "Mounting SPIFFS failed"
+    ],
+    "meaning": {
+      "tr": "Flash bellekteki dosya alanı daha hiç hazırlanmamış ya da bozulmuş. Yeni bir kartta ilk açılışta görülmesi olağandır.",
+      "en": "The file area in the flash has never been prepared or is damaged. On a new board it is normal to see this at the first start."
+    },
+    "fix": [
+      {
+        "tr": "Programda SPIFFS.begin(true) yaz; alan açılamazsa biçimlendirilir. Bu, alandaki dosyaları siler.",
+        "en": "Write SPIFFS.begin(true) in the program; the area is formatted if it cannot be opened. This deletes the files in it."
+      },
+      {
+        "tr": "Tools > Partition Scheme altında SPIFFS alanı olan bir seçenek seç.",
+        "en": "Choose an option with a SPIFFS area under Tools > Partition Scheme."
+      },
+      {
+        "tr": "Dosyaların varsa biçimlendirdikten sonra yeniden yükle.",
+        "en": "If you have files, upload them again after formatting."
+      }
+    ],
+    "sources": [
+      { "id": "ardesp", "title": "Arduino core for the ESP32, Troubleshooting", "url": "https://github.com/espressif/arduino-esp32/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "sd-mount-failed",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "SD kart açılamadı", "en": "The SD card could not be opened" },
+    "codes": [
+      "f_mount failed: (3) The physical drive cannot work"
+    ],
+    "match": [
+      "sdcard_mount\\(\\): f_mount failed",
+      "f_mount failed: \\(3\\)"
+    ],
+    "meaning": {
+      "tr": "Kart, SD kartla konuşamadı. En sık nedeni gevşek ya da uzun kablolardır.",
+      "en": "The board could not talk to the SD card. Loose or long wires are the most common reason."
+    },
+    "fix": [
+      {
+        "tr": "Kabloları kısalt ve sıkıca tak; breadboard yerine lehimli ya da sağlam bir bağlantı daha iyi çalışır.",
+        "en": "Use short wires and push them in firmly; a soldered or solid connection works better than a breadboard."
+      },
+      {
+        "tr": "CS, MOSI, MISO ve SCK pinlerini programındakilerle karşılaştır.",
+        "en": "Compare the CS, MOSI, MISO and SCK pins with the ones in your program."
+      },
+      {
+        "tr": "SD kartı çıkarıp yeniden tak ve bilgisayarda FAT32 olarak biçimlendir; bu, içindekileri siler.",
+        "en": "Take the SD card out and put it back, and format it as FAT32 on a computer; this deletes its contents."
+      }
+    ],
+    "sources": [
+      { "id": "ardesp", "title": "Arduino core for the ESP32, Troubleshooting", "url": "https://github.com/espressif/arduino-esp32/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp8266-exception-28",
+    "stage": "run",
+    "family": ["esp8266"],
+    "title": { "tr": "ESP8266: geçersiz bir adrese erişim", "en": "ESP8266: access to an invalid address" },
+    "codes": [
+      "Exception (28):",
+      "Exception (29):"
+    ],
+    "match": [
+      "Exception \\((28|29)\\)"
+    ],
+    "meaning": {
+      "tr": "Program bellekte kullanamayacağı bir yere erişti; 28 okuma, 29 yazma demektir. excvaddr, erişilmek istenen adresi gösterir.",
+      "en": "The program used a place in memory it may not touch; 28 means reading, 29 means writing. excvaddr shows the address it wanted."
+    },
+    "fix": [
+      {
+        "tr": "excvaddr sıfıra yakınsa boş bir işaretçi kullanılmıştır; nesneleri kullanmadan önce begin() ile hazırla.",
+        "en": "If excvaddr is close to zero, an empty pointer was used; check that you prepare your objects with begin()."
+      },
+      {
+        "tr": "Dizilerin sınırını aşma.",
+        "en": "Do not go past the end of your arrays."
+      },
+      {
+        "tr": "Stack bölümünü ESP Exception Decoder'a yapıştır; hatalı satırı gösterir.",
+        "en": "Paste the stack part into ESP Exception Decoder; it shows the faulty line."
+      }
+    ],
+    "sources": [
+      { "id": "e8exc", "title": "Arduino core for the ESP8266, Exception Causes", "url": "https://github.com/esp8266/Arduino/blob/master/doc/exception_causes.rst", "accessed": "2026-12-30" },
+      { "id": "e8pm", "title": "Arduino core for the ESP8266 source code, core_esp8266_postmortem.cpp", "url": "https://github.com/esp8266/Arduino/blob/master/cores/esp8266/core_esp8266_postmortem.cpp", "accessed": "2026-12-30" },
+      { "id": "e8crash", "title": "Arduino core for the ESP8266, My ESP Crashes", "url": "https://github.com/esp8266/Arduino/blob/master/doc/faq/a02-my-esp-crashes.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp8266-soft-wdt",
+    "stage": "run",
+    "family": ["esp8266"],
+    "title": { "tr": "ESP8266: program çok uzun süre takıldı", "en": "ESP8266: the program hung for too long" },
+    "codes": [
+      "Soft WDT reset"
+    ],
+    "match": [
+      "Soft WDT reset"
+    ],
+    "meaning": {
+      "tr": "ESP8266 aynı anda WiFi işini de yapar. Programın ona uzun süre sıra vermedi ve bekçi (watchdog) kartı yeniden başlattı.",
+      "en": "The ESP8266 also has to do the WiFi work. Your program gave it no turn for a long time and the watchdog restarted the board."
+    },
+    "fix": [
+      {
+        "tr": "Uzun while ve for döngülerinin içine delay(0) ya da yield() koy.",
+        "en": "Put delay(0) or yield() inside long while and for loops."
+      },
+      {
+        "tr": "Bir şeyi bekleyen döngülere süre sınırı koy.",
+        "en": "Give loops that wait for something a time limit."
+      },
+      {
+        "tr": "Kesme işlevlerini kısa tut; onların içinde delay() ve yield() kullanılamaz.",
+        "en": "Keep interrupt functions short; delay() and yield() cannot be used in them."
+      }
+    ],
+    "sources": [
+      { "id": "e8pm", "title": "Arduino core for the ESP8266 source code, core_esp8266_postmortem.cpp", "url": "https://github.com/esp8266/Arduino/blob/master/cores/esp8266/core_esp8266_postmortem.cpp", "accessed": "2026-12-30" },
+      { "id": "e8crash", "title": "Arduino core for the ESP8266, My ESP Crashes", "url": "https://github.com/esp8266/Arduino/blob/master/doc/faq/a02-my-esp-crashes.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "millis-overflow",
+    "stage": "run",
+    "family": [],
+    "title": { "tr": "Süre hesabı çok büyük bir sayı veriyor", "en": "A time calculation gives a huge number" },
+    "codes": [
+      "4294967295"
+    ],
+    "meaning": {
+      "tr": "unsigned long türü 0 ile 4294967295 arasındaki sayıları tutar, eksi sayı tutamaz. Sonuç eksi çıkması gerekirken 4294967295'e yakın dev bir sayı görünür. millis() de bu türdendir; yaklaşık 50 gün sonra sıfırdan başlar.",
+      "en": "The type unsigned long holds numbers from 0 to 4294967295 and no negative ones. Where the result should be negative, a huge number near 4294967295 appears instead. millis() has this type too; it starts again from zero after about 50 days."
+    },
+    "fix": [
+      {
+        "tr": "Çıkarmanın sırasını denetle: geçen süre millis() - baslangic ile bulunur, baslangic - millis() ile değil.",
+        "en": "Check the order of the subtraction: the time that has passed is millis() - start, not start - millis()."
+      },
+      {
+        "tr": "Süreyi if (millis() - baslangic >= sure) ile denetle; bu yazım millis() sıfırlanınca da doğru çalışır.",
+        "en": "Test the time with if (millis() - start >= duration); this form also works when millis() returns to zero."
+      },
+      {
+        "tr": "Zamanı saklayan değişkenleri int değil unsigned long yap; Arduino Uno'da int en çok 32767 tutar.",
+        "en": "Store times in unsigned long, not int; on an Arduino Uno an int holds at most 32767."
+      }
+    ],
+    "sources": [
+      { "id": "millis", "title": "Arduino Language Reference, millis()", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Time/millis.adoc", "accessed": "2026-12-30" },
+      { "id": "ulong", "title": "Arduino Language Reference, unsigned long", "url": "https://github.com/arduino/reference-en/blob/master/Language/Variables/Data%20Types/unsignedLong.adoc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-abort",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Program kendini durdurdu (abort)", "en": "The program stopped itself (abort)" },
+    "codes": [
+      "abort() was called at PC"
+    ],
+    "match": [
+      "abort\\(\\) was called at PC"
+    ],
+    "meaning": {
+      "tr": "Program devam edemeyeceği bir durumla karşılaştı ve durduruldu. Örneğin bellek bitmiş ya da bir denetim başarısız olmuş olabilir.",
+      "en": "The program met a situation in which it could not continue and was stopped. For example, memory ran out or a check failed."
+    },
+    "fix": [
+      {
+        "tr": "Bu satırın hemen üstündeki iletiyi oku; neden çoğu zaman orada yazar.",
+        "en": "Read the message just above this line; the reason is usually there."
+      },
+      {
+        "tr": "\"Backtrace\" satırını ESP Exception Decoder ile çöz.",
+        "en": "Decode the \"Backtrace\" line with ESP Exception Decoder."
+      },
+      {
+        "tr": "ESP.getFreeHeap() ile boş belleği yazdır; durmadan azalıyorsa bellek geri verilmiyordur.",
+        "en": "Print the free memory with ESP.getFreeHeap(); if it keeps falling, memory is not being given back."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-rst-cpu",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Yeniden başlama nedeni: yazılım (işlemci)", "en": "Restart reason: software (processor)" },
+    "codes": [
+      "rst:0xc (SW_CPU_RESET)",
+      "rst:0xc (RTC_SW_CPU_RST)"
+    ],
+    "match": [
+      "rst:0xc\\b"
+    ],
+    "meaning": {
+      "tr": "Çip yazılımla yeniden başladı. Bu satır hem ESP.restart() komutundan hem de bir çökmeden sonra çıkar; çökme varsa nedeni bu satırın üstünde yazar.",
+      "en": "The chip was restarted by software. This line appears both after ESP.restart() and after a crash; if there was a crash, its reason is above this line."
+    },
+    "fix": [
+      {
+        "tr": "Üstteki satırlarda \"Guru Meditation Error\", \"Brownout\" ya da \"abort()\" ara ve onu burada bul.",
+        "en": "Look for \"Guru Meditation Error\", \"Brownout\" or \"abort()\" in the lines above and search for it here."
+      },
+      {
+        "tr": "Hiçbiri yoksa programında ESP.restart() geçen yerlere bak.",
+        "en": "If there is none, look for ESP.restart() in your program."
+      }
+    ],
+    "sources": [
+      { "id": "rtc", "title": "ESP-IDF source code, ESP32 ROM reset reasons (rtc.h)", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_rom/esp32/include/esp32/rom/rtc.h", "accessed": "2026-12-30" },
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "ardesp", "title": "Arduino core for the ESP32, Troubleshooting", "url": "https://github.com/espressif/arduino-esp32/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-backtrace",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Çökme izi (Backtrace)", "en": "Crash trace (Backtrace)" },
+    "codes": [
+      "Backtrace: 0x40086e7c:0x3ffb4ff0"
+    ],
+    "match": [
+      "Backtrace: ?0x[0-9a-f]+:0x[0-9a-f]+"
+    ],
+    "meaning": {
+      "tr": "Bu satır, çöktüğü anda programın hangi işlevlerin içinde olduğunu adreslerle gösterir. Nedeni söylemez, ama yeri bulmaya yarar.",
+      "en": "This line shows with addresses which functions the program was in when it crashed. It does not tell the reason, but it helps to find the place."
+    },
+    "fix": [
+      {
+        "tr": "Önce bunun üstündeki satırı oku; çökmenin nedeni orada yazar.",
+        "en": "First read the line above it; the reason of the crash is there."
+      },
+      {
+        "tr": "Satırın tamamını ESP Exception Decoder'a yapıştır; adresleri dosya adına ve satır numarasına çevirir.",
+        "en": "Paste the whole line into ESP Exception Decoder; it turns the addresses into file names and line numbers."
+      },
+      {
+        "tr": "Kendi dosyanın adının geçtiği ilk satıra bak; hata çoğu zaman oradadır.",
+        "en": "Look at the first line with the name of your own file; the error is usually there."
+      }
+    ],
+    "sources": [
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" },
+      { "id": "errh", "title": "ESP-IDF Programming Guide, Error Handling", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/error-handling.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "esp32-rst-power-on",
+    "stage": "run",
+    "family": ["esp32"],
+    "title": { "tr": "Olağan açılış: her şey yolunda", "en": "Normal start: all is well" },
+    "codes": [
+      "rst:0x1 (POWERON_RESET)"
+    ],
+    "match": [
+      "rst:0x1\\b"
+    ],
+    "meaning": {
+      "tr": "Bu bir hata değildir. Karta güç geldi ya da EN (RST) düğmesine basıldı ve çip olağan biçimde açıldı.",
+      "en": "This is not an error. The board got power or the EN (RST) button was pressed, and the chip started normally."
+    },
+    "fix": [
+      {
+        "tr": "Bir kez görüyorsan bir şey yapma.",
+        "en": "If you see it once, do nothing."
+      },
+      {
+        "tr": "Kendiliğinden yineleniyorsa güç kesiliyordur; kabloyu ve besleme bağlantılarını denetle.",
+        "en": "If it repeats by itself, the power is being interrupted; check the cable and the supply wires."
+      }
+    ],
+    "sources": [
+      { "id": "rtc", "title": "ESP-IDF source code, ESP32 ROM reset reasons (rtc.h)", "url": "https://github.com/espressif/esp-idf/blob/master/components/esp_rom/esp32/include/esp32/rom/rtc.h", "accessed": "2026-12-30" },
+      { "id": "bootmode", "title": "esptool documentation, Boot Mode Selection", "url": "https://github.com/espressif/esptool/blob/master/docs/en/advanced-topics/boot-mode-selection.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "garbage-characters",
+    "stage": "run",
+    "family": [],
+    "title": { "tr": "Seri ekranda anlamsız işaretler", "en": "Strange characters in the serial monitor" },
+    "codes": [
+      "⸮⸮⸮"
+    ],
+    "match": [
+      "⸮{2,}",
+      "\\uFFFD{2,}"
+    ],
+    "meaning": {
+      "tr": "Kart ile seri ekran farklı hızda konuşuyor; bu yüzden harfler bozuk görünüyor.",
+      "en": "The board and the serial monitor use different speeds, so the letters look broken."
+    },
+    "fix": [
+      {
+        "tr": "Seri ekranın hızını programdaki sayıyla aynı yap: Serial.begin(115200) varsa 115200 baud seç.",
+        "en": "Set the speed of the serial monitor to the number in the program: for Serial.begin(115200) choose 115200 baud."
+      },
+      {
+        "tr": "ESP32 açılış yazılarını 115200, ESP8266 ise 74880 baud ile gönderir. Bu yüzden ESP8266 açılırken birkaç bozuk işaret görmek olağandır.",
+        "en": "The ESP32 sends its start-up text at 115200 baud, the ESP8266 at 74880. That is why a few broken characters are normal when an ESP8266 starts."
+      },
+      {
+        "tr": "Hız doğruysa GND kablosunu ve kablo temaslarını denetle.",
+        "en": "If the speed is right, check the GND wire and the contacts."
+      }
+    ],
+    "sources": [
+      { "id": "begin", "title": "Arduino Language Reference, Serial.begin()", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Communication/Serial/begin.adoc", "accessed": "2026-12-30" },
+      { "id": "esptrouble", "title": "esptool documentation, Troubleshooting", "url": "https://github.com/espressif/esptool/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" },
+      { "id": "ardesp", "title": "Arduino core for the ESP32, Troubleshooting", "url": "https://github.com/espressif/arduino-esp32/blob/master/docs/en/troubleshooting.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "led-no-resistor",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "LED dirençsiz bağlanmış", "en": "LED without a resistor" },
+    "codes": [],
+    "meaning": {
+      "tr": "LED akımı kendisi sınırlamaz. Araya direnç koymazsan fazla akım geçer; LED de kartın pini de yanabilir.",
+      "en": "An LED does not limit the current by itself. Without a resistor too much current flows, and both the LED and the pin of the board can burn out."
+    },
+    "fix": [
+      {
+        "tr": "Gücü kes ve LED ile pin arasına 220 Ω bir direnç tak.",
+        "en": "Turn the power off and put a 220 Ω resistor between the LED and the pin."
+      },
+      {
+        "tr": "220 Ω yoksa 330 Ω ya da 1 kΩ da olur; LED yalnız biraz sönük yanar.",
+        "en": "If you have no 220 Ω, 330 Ω or 1 kΩ also works; the LED is just a little dimmer."
+      },
+      {
+        "tr": "Direncin hangi bacakta olduğu fark etmez; önemli olan LED ile aynı yolda olmasıdır.",
+        "en": "It does not matter which leg has the resistor, as long as it is in the same path as the LED."
+      }
+    ],
+    "sources": [
+      { "id": "blink", "title": "Blink, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/built-in-examples/01.basics/Blink/Blink.md", "accessed": "2026-12-30" },
+      { "id": "digital", "title": "Digital Pins, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/01.digital-pins/digital-pins.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "led-reversed",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "LED ters takılmış", "en": "LED the wrong way round" },
+    "codes": [],
+    "meaning": {
+      "tr": "LED akımı yalnız bir yönde geçirir. Ters takılırsa yanmaz.",
+      "en": "An LED lets current pass in one direction only. The wrong way round, it does not light up."
+    },
+    "fix": [
+      {
+        "tr": "Uzun bacağı (anot) dirence ve pine, kısa bacağı (katot) GND ucuna bağla.",
+        "en": "Connect the long leg (anode) to the resistor and the pin, the short leg (cathode) to GND."
+      },
+      {
+        "tr": "Bacaklar kesilmişse gövdeye bak; düz kenarın yanındaki bacak eksi uçtur.",
+        "en": "If the legs were cut, look at the body; the leg next to the flat edge is the negative one."
+      },
+      {
+        "tr": "Yine yanmıyorsa programda doğru pinin OUTPUT yapıldığından emin ol.",
+        "en": "If it still does not light up, check that the program sets the right pin to OUTPUT."
+      }
+    ],
+    "sources": [
+      { "id": "polarity", "title": "Polarity, SparkFun", "url": "https://learn.sparkfun.com/tutorials/polarity/all", "accessed": "2026-12-30" },
+      { "id": "blink", "title": "Blink, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/built-in-examples/01.basics/Blink/Blink.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "no-common-ground",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "GND uçları birleştirilmemiş", "en": "The GND wires are not joined" },
+    "codes": [],
+    "meaning": {
+      "tr": "Bir sinyalin yüksek mi düşük mü olduğu GND'ye göre anlaşılır. İki kartın ya da kart ile dış kaynağın GND uçları ayrıysa sinyal anlamını yitirir; parça çalışmaz ya da saçmalar.",
+      "en": "Whether a signal is high or low is measured against GND. If two boards, or a board and an outside supply, do not share GND, the signal has no meaning; the part does nothing or behaves oddly."
+    },
+    "fix": [
+      {
+        "tr": "Dış kaynağın eksi ucunu kartın bir GND pinine bağla.",
+        "en": "Connect the minus of the outside supply to a GND pin of the board."
+      },
+      {
+        "tr": "İki kart konuşuyorsa GND pinlerini de bir kabloyla birleştir.",
+        "en": "If two boards talk to each other, join their GND pins with a wire too."
+      },
+      {
+        "tr": "Artı uçları birbirine bağlama; yalnız GND ortak olur.",
+        "en": "Do not join the plus wires; only GND is shared."
+      }
+    ],
+    "sources": [
+      { "id": "aduart", "title": "UART, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/05.communication/09.uart/uart.md", "accessed": "2026-12-30" },
+      { "id": "motor", "title": "Transistor Motor Control, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/09.transistor-motor-control/09.transistor-motor-control.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "floating-input",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "Giriş pini boşta kalmış", "en": "The input pin is left open" },
+    "codes": [],
+    "meaning": {
+      "tr": "Hiçbir yere bağlı olmayan giriş, çevredeki elektrikten etkilenir ve rastgele 0 ya da 1 okunur. Düğme basılı değilken de basılmış gibi görünebilir.",
+      "en": "An input that is connected to nothing picks up electricity around it and reads 0 or 1 at random. A button may look pressed when it is not."
+    },
+    "fix": [
+      {
+        "tr": "Düğmeyi pin ile GND arasına bağla ve programda pinMode(pin, INPUT_PULLUP) yaz.",
+        "en": "Connect the button between the pin and GND and write pinMode(pin, INPUT_PULLUP) in the program."
+      },
+      {
+        "tr": "INPUT_PULLUP kullanınca basılı düğme LOW, boştaki düğme HIGH okunur; koşulu buna göre yaz.",
+        "en": "With INPUT_PULLUP a pressed button reads LOW and a free one HIGH; write your condition that way."
+      },
+      {
+        "tr": "ESP32'de GPIO34–39 pinlerinin iç direnci yoktur; düğmeyi yine GND'ye bağla ve pin ile 3.3V arasına 10 kΩ direnç tak.",
+        "en": "On an ESP32, GPIO34–39 have no internal resistor; keep the button to GND and put a 10 kΩ resistor between the pin and 3.3V."
+      }
+    ],
+    "sources": [
+      { "id": "digital", "title": "Digital Pins, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/01.digital-pins/digital-pins.md", "accessed": "2026-12-30" },
+      { "id": "pullup", "title": "INPUT | INPUT_PULLUP | OUTPUT, Arduino Language Reference", "url": "https://docs.arduino.cc/language-reference/en/variables/constants/inputOutputPullup/", "accessed": "2026-12-30" },
+      { "id": "gpio32", "title": "ESP-IDF Programming Guide, ESP32 GPIO table", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/peripherals/gpio/esp32.inc", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "5v-into-3v3-pin",
+    "stage": "wiring",
+    "family": ["esp32", "esp8266", "rp2", "stm32"],
+    "title": { "tr": "3,3 V pine 5 V sinyal verilmiş", "en": "5 V signal into a 3.3 V pin" },
+    "codes": [],
+    "meaning": {
+      "tr": "ESP32 ve Pico gibi kartlar 3,3 V ile çalışır. Pine kartın beslemesinden yüksek bir gerilim, örneğin 5 V verirsen pin ya da çip kalıcı olarak bozulabilir.",
+      "en": "Boards such as the ESP32 and the Pico work with 3.3 V. If you put a higher voltage such as 5 V on a pin, the pin or the chip can be damaged for good."
+    },
+    "fix": [
+      {
+        "tr": "Gücü hemen kes ve 5 V sinyal veren kabloyu çıkar.",
+        "en": "Turn the power off at once and remove the wire with the 5 V signal."
+      },
+      {
+        "tr": "Araya bir seviye dönüştürücü (level shifter) tak.",
+        "en": "Put a level shifter in between."
+      },
+      {
+        "tr": "Tek yönlü yavaş bir sinyal için iki dirençli bölücü yeter: sinyal ile pin arasına 1 kΩ, pin ile GND arasına 2 kΩ.",
+        "en": "For a slow one-way signal two resistors are enough: 1 kΩ between signal and pin, 2 kΩ between pin and GND."
+      },
+      {
+        "tr": "Parça 3,3 V ile de çalışıyorsa onu 3V3 pininden besle.",
+        "en": "If the part also works with 3.3 V, power it from the 3V3 pin."
+      }
+    ],
+    "sources": [
+      { "id": "pullup", "title": "INPUT | INPUT_PULLUP | OUTPUT, Arduino Language Reference", "url": "https://docs.arduino.cc/language-reference/en/variables/constants/inputOutputPullup/", "accessed": "2026-12-30" },
+      { "id": "level", "title": "5 V and 3.3 V Guide, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/05.5v-3v3/5v-3v3-guide.md", "accessed": "2026-12-30" },
+      { "id": "esp32ds", "title": "ESP32 Series Datasheet, Espressif", "url": "https://documentation.espressif.com/esp32_datasheet_en.html", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "pin-overcurrent",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "Bir pinden fazla akım çekiliyor", "en": "Too much current from one pin" },
+    "codes": [],
+    "meaning": {
+      "tr": "Kartın pinleri yalnız küçük akım verebilir. Arduino Uno'da pin başına üst sınır 40 mA'dır, öteki kartlarda daha düşük olabilir. Motor, röle ya da çok sayıda LED doğrudan pine bağlanırsa pin bozulabilir.",
+      "en": "The pins of a board can give only a small current. On an Arduino Uno the upper limit is 40 mA per pin; on other boards it can be lower. A motor, a relay or many LEDs connected straight to a pin can damage it."
+    },
+    "fix": [
+      {
+        "tr": "Parçayı pinden ayır.",
+        "en": "Disconnect the part from the pin."
+      },
+      {
+        "tr": "Araya bir transistör, MOSFET ya da hazır sürücü modülü koy; pin yalnız onu açıp kapatsın.",
+        "en": "Put a transistor, a MOSFET or a ready-made driver module in between; the pin then only switches that."
+      },
+      {
+        "tr": "Parçayı ayrı bir kaynaktan besle ve GND uçlarını birleştir.",
+        "en": "Power the part from a separate supply and join the GND wires."
+      },
+      {
+        "tr": "LED kullanıyorsan her birine ayrı direnç tak.",
+        "en": "If you use LEDs, give each one its own resistor."
+      }
+    ],
+    "sources": [
+      { "id": "digital", "title": "Digital Pins, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/01.digital-pins/digital-pins.md", "accessed": "2026-12-30" },
+      { "id": "motor", "title": "Transistor Motor Control, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/09.transistor-motor-control/09.transistor-motor-control.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "motor-on-board-5v",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "Motor ya da servo kartın 5V pininden besleniyor", "en": "Motor or servo powered from the 5V pin" },
+    "codes": [],
+    "meaning": {
+      "tr": "Küçük bir servo bile zorlanınca 800 mA kadar akım çekebilir. Bilgisayarın USB girişi genellikle 500 mA verir; kart ısınır, kapanır ya da zarar görür.",
+      "en": "Even a small servo can draw up to 800 mA under load. The USB port of a computer usually gives 500 mA; the board gets hot, switches off or is damaged."
+    },
+    "fix": [
+      {
+        "tr": "Motoru ya da servoyu ayrı bir kaynaktan besle; küçük bir servo için 5 V 1 A adaptör yeter.",
+        "en": "Power the motor or servo from a separate supply; a 5 V 1 A adapter is enough for a small servo."
+      },
+      {
+        "tr": "Kaynağın eksi ucunu kartın GND pinine bağla.",
+        "en": "Connect the minus of the supply to GND of the board."
+      },
+      {
+        "tr": "Karttan servoya yalnız sinyal kablosunu götür.",
+        "en": "Run only the signal wire from the board to the servo."
+      },
+      {
+        "tr": "Servonun beslemesine 100 µF bir kondansatör ekle; artı ve eksi ucuna dikkat et.",
+        "en": "Add a 100 µF capacitor to the supply of the servo; mind its plus and minus legs."
+      }
+    ],
+    "sources": [
+      { "id": "servo", "title": "Servo Motor Basics with Arduino, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/05.servo-motors/servo-motors.md", "accessed": "2026-12-30" },
+      { "id": "power", "title": "Power Pins, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/10.power-pins/power-pins.md", "accessed": "2026-12-30" },
+      { "id": "motor", "title": "Transistor Motor Control, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/09.transistor-motor-control/09.transistor-motor-control.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "restart-when-motor-starts",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "Motor çalışınca kart yeniden başlıyor", "en": "The board restarts when a motor starts" },
+    "codes": [],
+    "meaning": {
+      "tr": "Motor en çok akımı kalkarken çeker. Motor ile kart aynı kaynağı kullanıyorsa gerilim o anda düşer ve kart yeniden başlar.",
+      "en": "A motor draws the most current when it starts. If the motor and the board share a supply, the voltage drops at that moment and the board restarts."
+    },
+    "fix": [
+      {
+        "tr": "Motoru ayrı bir kaynaktan besle, GND uçlarını birleştir.",
+        "en": "Power the motor from a separate supply and join the GND wires."
+      },
+      {
+        "tr": "Besleme uçlarına 100 µF ya da daha büyük bir kondansatör ekle.",
+        "en": "Add a capacitor of 100 µF or more to the supply wires."
+      },
+      {
+        "tr": "ESP32 kullanıyorsan seri ekranda \"Brownout detector was triggered\" yazısını ara; nedeni doğrular.",
+        "en": "On an ESP32 look for \"Brownout detector was triggered\" in the serial monitor; it confirms the reason."
+      },
+      {
+        "tr": "Motoru bir transistörle yalnız tek yönde çalıştırıyorsan iki ucu arasına bir diyot tak (1N4001 gibi), çizgili ucu artıya gelsin; motor dururken oluşan gerilimi söndürür. Hazır motor sürücü modülünde bu diyodu takma: motor ters dönünce kısa devre olur.",
+        "en": "If you run the motor with a transistor in one direction only, put a diode such as a 1N4001 across it with its stripe towards plus; it absorbs the voltage made when the motor stops. Do not add it to a ready-made motor driver module: it makes a short circuit when the motor turns the other way."
+      }
+    ],
+    "sources": [
+      { "id": "motor", "title": "Transistor Motor Control, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/09.transistor-motor-control/09.transistor-motor-control.md", "accessed": "2026-12-30" },
+      { "id": "servo", "title": "Servo Motor Basics with Arduino, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/05.servo-motors/servo-motors.md", "accessed": "2026-12-30" },
+      { "id": "fatal", "title": "ESP-IDF Programming Guide, Fatal Errors", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-guides/fatal-errors.rst", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "i2c-no-pullup",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "I2C hattında çekme direnci yok", "en": "No pull-up resistors on I2C" },
+    "codes": [],
+    "meaning": {
+      "tr": "I2C'de parçalar SDA ve SCL hattını yalnız aşağı çeker; yukarı çeken dirençlerdir. Direnç yoksa parça hiç bulunmaz ya da ara sıra kaybolur.",
+      "en": "On I2C the parts only pull SDA and SCL down; resistors pull them up. Without them a part is not found at all or disappears now and then."
+    },
+    "fix": [
+      {
+        "tr": "Modülünde direnç var mı diye bak: çoğu hazır modülün kartında 472 ya da 103 yazan küçük dirençler bulunur.",
+        "en": "Check whether your module has resistors already: most ready-made modules carry tiny ones marked 472 or 103."
+      },
+      {
+        "tr": "Yoksa SDA ile besleme ve SCL ile besleme arasına 4,7 kΩ birer direnç tak. ESP32, ESP8266, Pico ve STM32 gibi 3,3 V kartlarda besleme olarak 3.3V kullan, 5 V değil.",
+        "en": "If not, put a 4.7 kΩ resistor between SDA and the supply and another between SCL and the supply. On 3.3 V boards such as the ESP32, ESP8266, Pico and STM32 use 3.3V as the supply, not 5 V."
+      },
+      {
+        "tr": "Kabloları kısalt; uzun kablo sinyali bozar.",
+        "en": "Use shorter wires; long ones spoil the signal."
+      }
+    ],
+    "sources": [
+      { "id": "idfi2c", "title": "ESP-IDF Programming Guide, I2C", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/peripherals/i2c.rst", "accessed": "2026-12-30" },
+      { "id": "adwire", "title": "Wire (I2C), Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/05.communication/01.wire/wire.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "i2c-same-address",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "İki I2C parçasının adresi aynı", "en": "Two I2C parts have the same address" },
+    "codes": [],
+    "meaning": {
+      "tr": "I2C hattındaki her parçanın ayrı bir adresi olmalı. İki parça aynı adresi kullanırsa ikisi birden yanıt verir ve değerler karışır.",
+      "en": "Every part on an I2C line needs its own address. If two parts use the same one, both answer at once and the values get mixed up."
+    },
+    "fix": [
+      {
+        "tr": "Bir I2C tarayıcı örneği çalıştır; iki parça varken tek adres çıkıyorsa adresler çakışıyordur.",
+        "en": "Run an I2C scanner example; if two parts show only one address, they clash."
+      },
+      {
+        "tr": "Parçalardan birinin adres ucunu değiştir. BME280'de SDO ucu GND'ye bağlıysa adres 0x76, sensörün 3,3 V beslemesine bağlıysa 0x77 olur.",
+        "en": "Change the address pin of one part. On a BME280 the address is 0x76 with SDO on GND and 0x77 with SDO on the 3.3 V supply of the sensor."
+      },
+      {
+        "tr": "Programda da yeni adresi yaz.",
+        "en": "Write the new address in the program too."
+      },
+      {
+        "tr": "Adres değişmiyorsa ve kartında ikinci bir I2C hattı varsa (ESP32'de vardır) parçalardan birini ona bağla.",
+        "en": "If the address cannot be changed and your board has a second I2C line (the ESP32 has one), connect one part to that."
+      }
+    ],
+    "sources": [
+      { "id": "adwire", "title": "Wire (I2C), Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/05.communication/01.wire/wire.md", "accessed": "2026-12-30" },
+      { "id": "bme", "title": "BME280 Data sheet, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "sensor-wrong-voltage",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "Sensör yanlış gerilimle besleniyor", "en": "The sensor gets the wrong voltage" },
+    "codes": [],
+    "meaning": {
+      "tr": "Her sensörün çalıştığı bir gerilim aralığı vardır. Örneğin BME280 çipi 1,71–3,6 V ister, 4,25 V üstünde bozulabilir; 5 V isteyen bir parça da 3,3 V ile saçma değer verebilir.",
+      "en": "Every sensor has a voltage range. The BME280 chip, for example, needs 1.71 to 3.6 V and can be damaged above 4.25 V; a part made for 5 V may give nonsense at 3.3 V."
+    },
+    "fix": [
+      {
+        "tr": "Gücü kes ve sensörün belgesinde \"supply voltage\" satırını bul.",
+        "en": "Turn the power off and find the \"supply voltage\" line in the datasheet of the sensor."
+      },
+      {
+        "tr": "3,3 V isteyen parçayı 3V3 pinine, 5 V isteyeni 5V pinine bağla.",
+        "en": "Connect a 3.3 V part to the 3V3 pin and a 5 V part to the 5V pin."
+      },
+      {
+        "tr": "Modülün üstünde gerilim düzenleyici olabilir; o zaman çipin değil modülün belgesine bak.",
+        "en": "The module may have its own voltage regulator; then read the page of the module, not of the chip."
+      },
+      {
+        "tr": "Sensör aşırı ısındıysa ya da artık hiç yanıt vermiyorsa bozulmuş olabilir; yenisiyle dene.",
+        "en": "If the sensor got very hot or no longer answers, it may be broken; try a new one."
+      }
+    ],
+    "sources": [
+      { "id": "bme", "title": "BME280 Data sheet, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "short-circuit",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "Artı ile GND kısa devre olmuş", "en": "Short circuit between supply and GND" },
+    "codes": [],
+    "meaning": {
+      "tr": "Beslemenin artı ucu, arada bir parça olmadan GND'ye değiyor. Çok büyük akım geçer; kart kapanır, ısınır ya da bozulur.",
+      "en": "The plus of the supply touches GND with no part in between. A very large current flows; the board switches off, gets hot or breaks."
+    },
+    "fix": [
+      {
+        "tr": "USB kablosunu, pili ve bütün öteki kaynakları hemen çıkar. Sıcak parçalara dokunma.",
+        "en": "Unplug USB, the battery and all other supplies at once. Do not touch hot parts."
+      },
+      {
+        "tr": "Breadboard'da artı ve eksi hattı birleştiren kabloyu ara; ters takılmış bir parça da buna yol açar.",
+        "en": "Look for a wire that joins the plus and minus rails; a part put in the wrong way can do it too."
+      },
+      {
+        "tr": "Ölçü aletini süreklilik (bip) kipine al, güç kapalıyken 5V ile GND arasını ölç. Sürekli ötüyorsa kısa devre vardır; kısa bir bip sorun değildir.",
+        "en": "Set a multimeter to continuity (beep) and measure between 5V and GND with the power off. A steady beep means a short circuit; a brief one is no problem."
+      },
+      {
+        "tr": "Parçaları tek tek yeniden tak ve her adımda kartın ışığının yandığını gör.",
+        "en": "Put the parts back one by one and watch the light of the board each time."
+      }
+    ],
+    "sources": [
+      { "id": "digital", "title": "Digital Pins, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/01.digital-pins/digital-pins.md", "accessed": "2026-12-30" },
+      { "id": "level", "title": "5 V and 3.3 V Guide, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/05.5v-3v3/5v-3v3-guide.md", "accessed": "2026-12-30" },
+      { "id": "breadboard", "title": "How to Use a Breadboard, SparkFun", "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/all", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "breadboard-split-rail",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "Breadboard'un besleme hattı ortadan bölünmüş", "en": "The breadboard rail is split in the middle" },
+    "codes": [],
+    "meaning": {
+      "tr": "Bazı büyük breadboard'larda kenardaki artı ve eksi hatlar ortada kesiktir. Hattın bir yarısına güç verirsen öteki yarıdaki parçalar çalışmaz.",
+      "en": "On some large breadboards the plus and minus rails at the side are cut in the middle. If you power one half, the parts on the other half do not work."
+    },
+    "fix": [
+      {
+        "tr": "Renkli çizgiye bak; ortada kesiliyorsa hat da bölünmüştür.",
+        "en": "Look at the coloured line; if it stops in the middle, the rail is split too."
+      },
+      {
+        "tr": "İki yarıyı kısa bir kabloyla birleştir: artı ile artı, eksi ile eksi.",
+        "en": "Join the two halves with a short wire: plus to plus, minus to minus."
+      },
+      {
+        "tr": "Sol ve sağ kenardaki hatlar da birbirine bağlı değildir; ikisini de kullanacaksan onları da birleştir.",
+        "en": "The rails on the left and right side are not connected either; join them if you use both."
+      },
+      {
+        "tr": "Emin değilsen ölçü aletinin süreklilik (bip) kipiyle denetle.",
+        "en": "If you are not sure, check with the continuity (beep) mode of a multimeter."
+      }
+    ],
+    "sources": [
+      { "id": "breadboard", "title": "How to Use a Breadboard, SparkFun", "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard/all", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "rx-tx-swapped",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "RX ve TX kabloları çaprazlanmamış", "en": "The RX and TX wires are not crossed" },
+    "codes": [],
+    "meaning": {
+      "tr": "TX gönderir, RX dinler. TX ucunu TX ucuna bağlarsan iki taraf da konuşur ama kimse duymaz; hiç veri gelmez.",
+      "en": "TX sends and RX listens. If you connect TX to TX, both sides talk but nobody hears; no data arrives."
+    },
+    "fix": [
+      {
+        "tr": "Kabloları çaprazla: birinin TX ucu ötekinin RX ucuna, RX ucu TX ucuna.",
+        "en": "Cross the wires: TX of one side to RX of the other, and RX to TX."
+      },
+      {
+        "tr": "İki tarafın GND uçlarını birleştir.",
+        "en": "Join the GND of both sides."
+      },
+      {
+        "tr": "İki tarafta da aynı hızı kullan, örneğin 9600.",
+        "en": "Use the same speed on both sides, for example 9600."
+      },
+      {
+        "tr": "5 V ile çalışan bir kartın TX ucunu ESP32'ye doğrudan bağlama; araya seviye dönüştürücü koy.",
+        "en": "Do not connect TX of a 5 V board straight to an ESP32; use a level shifter."
+      }
+    ],
+    "sources": [
+      { "id": "aduart", "title": "UART, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/05.communication/09.uart/uart.md", "accessed": "2026-12-30" },
+      { "id": "level", "title": "5 V and 3.3 V Guide, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/05.5v-3v3/5v-3v3-guide.md", "accessed": "2026-12-30" }
+    ]
+  },
+  {
+    "id": "analog-value-jumps",
+    "stage": "wiring",
+    "family": [],
+    "title": { "tr": "Analog değer durmadan oynuyor", "en": "The analog value keeps jumping" },
+    "codes": [],
+    "meaning": {
+      "tr": "Analog pin çevredeki gürültüyü de ölçer. Değerin birkaç birim oynaması olağandır; çok oynuyorsa pin boşta, kablo uzun ya da besleme gürültülüdür.",
+      "en": "An analog pin also measures the noise around it. A change of a few units is normal; if it jumps a lot, the pin is open, the wire is long or the supply is noisy."
+    },
+    "fix": [
+      {
+        "tr": "Sensörün çıkışı gerçekten okuduğun pine bağlı olmalı, GND de ortak olmalı; ikisini de denetle.",
+        "en": "Check that the sensor output is really on the pin you read and that GND is shared."
+      },
+      {
+        "tr": "Art arda 10–64 kez oku ve ortalamasını al.",
+        "en": "Read 10 to 64 times in a row and use the average."
+      },
+      {
+        "tr": "Pin ile GND arasına 100 nF bir seramik kondansatör tak.",
+        "en": "Put a 100 nF ceramic capacitor between the pin and GND."
+      },
+      {
+        "tr": "Sensör kablosunu motor ve röle kablolarından uzak tut.",
+        "en": "Keep the sensor wire away from motor and relay wires."
+      }
+    ],
+    "sources": [
+      { "id": "adccal", "title": "ESP-IDF Programming Guide, ADC Calibration, Minimize Noise", "url": "https://github.com/espressif/esp-idf/blob/master/docs/en/api-reference/peripherals/adc/adc_calibration.rst", "accessed": "2026-12-30" },
+      { "id": "analog", "title": "Analog Input Pins, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/02.analog-input/analog-input.md", "accessed": "2026-12-30" },
+      { "id": "digital", "title": "Digital Pins, Arduino Documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/01.digital-pins/digital-pins.md", "accessed": "2026-12-30" }
+    ]
+  }
+]

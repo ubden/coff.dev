@@ -1,5 +1,5 @@
 import type { Target } from '@coff/canvas';
-import { titleOf, type Item } from '@coff/catalog';
+import { brandOf, titleOf, type Item } from '@coff/catalog';
 import { buildNets, checkProject, fitPart, freshId, nameOf, pinKey, powerBudget, WIRE_COLORS, type End, type Items, type Placed, type Project, type Turn, type Wire } from '@coff/project';
 import { WIRE_TONES } from '@coff/canvas';
 import { useMemo } from 'react';
@@ -43,7 +43,7 @@ export function Inspector(props: Props) {
   );
 }
 
-function Head({ over, title, onClose }: { over?: string; title: string; onClose?: () => void }) {
+function Head({ over, title, onClose }: { over?: string | undefined; title: string; onClose?: () => void }) {
   const text = useText();
   return (
     <header className="card-head">
@@ -178,7 +178,7 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
   };
   return (
     <>
-      <Head over={item.brand} title={text(nameOf(placed, item))} onClose={() => onPick(null)} />
+      <Head over={brandOf(item)} title={text(nameOf(placed, item))} onClose={() => onPick(null)} />
       <p className="lead">{text(item.summary)}</p>
       <div className="actions">
         <Button icon="turn" label={text(T.turn)} onClick={() => change({ rot: ((placed.rot + 90) % 360) as Turn })} />

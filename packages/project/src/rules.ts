@@ -40,6 +40,10 @@ const name = (c: Contact): Text => nameOf(c.placed, c.item);
 const has = (c: Contact, f: string): boolean => c.pin.functions?.includes(f) ?? false;
 const canMeasure = (c: Contact): boolean => c.pin.functions?.some((f) => f.startsWith('ADC')) ?? false;
 
+/** Current a part takes from its supply while it works, if the catalogue knows it. */
+const feedsOn = (item: Item): number | undefined => (item.limits.supplyMilliamps ?? item.limits.supplyMilliampsPeak)?.value;
+const isI2C = (c: Contact): boolean => has(c, 'I2C SDA') || has(c, 'I2C SCL');
+
 const isBreadboard = (c: Contact): boolean => c.item.category === 'breadboard';
 const isSignal = (c: Contact): boolean => c.pin.kind === 'io' || c.pin.kind === 'input' || c.pin.kind === 'output';
 const isResistor = (item: Item): boolean => item.category === 'passive' && item.props?.ohms !== undefined && item.pins.length === 2;
@@ -141,6 +145,20 @@ export function checkProject(project: Project, items: Items): Finding[] {
       const fromSignal = isSignal(worst.c);
       if (max !== undefined && worst.volts > max + 0.001) {
         seen.add(to.placed.uid);
+        // Nothing drives an I2C line high; resistors pull it up, so only a small current flows.
+        if (fromSignal && isI2C(to) && isI2C(worst.c)) {
+          add(
+            'bus-volts',
+            'caution',
+            t('I2C hattının gerilimi fazla', 'The I2C line has too many volts'),
+            t(
+              `${name(worst.c).tr} hattı ${v(worst.volts, 'tr')} V'a çeker, ${name(to).tr} en çok ${v(max, 'tr')} V'a dayanır. Akım küçük kaldığı için çoğu zaman çalışır, ama sınırın dışındadır. Güvenli yol, araya iki yönlü seviye çevirici koymaktır.`,
+              `${name(worst.c).en} pulls the line up to ${v(worst.volts, 'en')} V, ${name(to).en} survives ${v(max, 'en')} V at most. The current is small, so it mostly works, but it is outside the limit. The safe way is a two-way level shifter.`,
+            ),
+            [end(worst.c), end(to)],
+          );
+          continue;
+        }
         add(
           'too-many-volts',
           'danger',
@@ -244,7 +262,16 @@ export function checkProject(project: Project, items: Items): Finding[] {
     for (const p of supplies) {
       const k = netOf(placed, p.id);
       const volts = k?.volts;
-      if (volts === undefined) {
+      const fromBoard = p.ownSupply && k?.rails.find((c) => c.item.kind === 'board');
+      if (fromBoard)
+        add(
+          'own-supply',
+          'danger',
+          t('Bu besleme karttan alınmaz', 'This supply must not come from the board'),
+          t(`${me.tr} için ${p.label ?? p.id} motorların akımını taşır. Kart bu akımı veremez; pil ya da adaptör bağla ve GND'leri birleştir.`, `${p.label ?? p.id} of ${me.en} carries the current of the motors. The board cannot supply it; connect a battery or an adapter and join the grounds.`),
+          [[placed.uid, p.id], end(fromBoard)],
+        );
+      else if (volts === undefined) {
         const onSignal = k?.real.find((c) => c.item.kind === 'board' && isSignal(c));
         if (onSignal && item.category === 'motor')
           add(
@@ -254,7 +281,20 @@ export function checkProject(project: Project, items: Items): Finding[] {
             t(`${me.tr} ${onSignal.pin.id} pininden besleniyor. Motor pinin verebileceğinden çok akım çeker; ayrı besleme kullan ve GND'leri birleştir.`, `${me.en} is fed from ${onSignal.pin.id}. A motor draws far more than a pin can give; use a separate supply and connect the grounds.`),
             [[placed.uid, p.id], end(onSignal)],
           );
-        else if (supplies.length === 1)
+        else if (onSignal && feedsOn(item)) {
+          // Small parts such as a buzzer may hang on a pin if they draw little enough.
+          const need = feedsOn(item)!;
+          const safe = limitOf(onSignal.item, 'ioMilliampsSafe', onSignal)?.value;
+          const most = limitOf(onSignal.item, 'ioMilliampsMax', onSignal)?.value;
+          if (safe !== undefined && need > safe)
+            add(
+              'pin-current',
+              most !== undefined && need > most ? 'danger' : 'caution',
+              t('Pinden fazla akım çekiliyor', 'Too much current from a pin'),
+              t(`${me.tr} ${v(need, 'tr')} mA çeker, ${onSignal.pin.id} pini için önerilen en çok ${v(safe, 'tr')} mA. Araya transistör koy ya da daha az çeken bir parça kullan.`, `${me.en} draws ${v(need, 'en')} mA, the recommended maximum for ${onSignal.pin.id} is ${v(safe, 'en')} mA. Put a transistor in between or use a part that draws less.`),
+              [[placed.uid, p.id], end(onSignal)],
+            );
+        } else if (supplies.length === 1)
           add('no-supply', 'caution', t('Beslemesi eksik', 'No supply'), t(`${me.tr} için ${p.label ?? p.id} pini bir güç pinine bağlı değil.`, `${p.label ?? p.id} of ${me.en} is not connected to a power pin.`), [[placed.uid, p.id]]);
       } else if (max !== undefined && volts > max + 0.001)
         add(
@@ -378,13 +418,24 @@ export function checkProject(project: Project, items: Items): Finding[] {
 
   for (const b of powerBudget(project, items)) {
     if (b.max === undefined || b.total <= b.max) continue;
-    add(
-      'power',
-      'danger',
-      t('Besleme yetmez', 'The supply is too weak'),
-      t(`${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(b.total, 'tr')} mA ister. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most, the parts want ${v(b.total, 'en')} mA. Use a separate supply.`),
-      [[b.uid, b.pin]],
-    );
+    // Enough while it runs, but not for the short peaks: that is a warning, not a fault.
+    const steady = b.uses.reduce((sum, u) => sum + (u.milliamps ?? u.peak ?? 0), 0);
+    if (steady > b.max)
+      add(
+        'power',
+        'danger',
+        t('Besleme yetmez', 'The supply is too weak'),
+        t(`${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(steady, 'tr')} mA çeker. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most, the parts draw ${v(steady, 'en')} mA. Use a separate supply.`),
+        [[b.uid, b.pin]],
+      );
+    else
+      add(
+        'power-peak',
+        'caution',
+        t('Besleme anlık akıma yetmeyebilir', 'The supply may fail at peaks'),
+        t(`Bağlı parçalar kısa süreliğine ${v(b.total, 'tr')} mA çekebilir, ${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir. Kart o anda yeniden başlayabilir; ayrı besleme daha güvenlidir.`, `The parts can draw ${v(b.total, 'en')} mA for a moment, ${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most. The board may restart then; a separate supply is safer.`),
+        [[b.uid, b.pin]],
+      );
   }
 
   const order = { danger: 0, caution: 1, info: 2 };

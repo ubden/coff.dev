@@ -52,8 +52,8 @@ export const LIMITS = {
   },
   ioMilliampsMax: {
     unit: 'mA',
-    label: { tr: 'Bir pinden en çok akım (kesin sınır)', en: 'Most current from one pin (absolute limit)' },
-    plain: { tr: 'Bu sınıra hiç gelinmemeli.', en: 'Never design up to this value.' },
+    label: { tr: 'Bir pinden en çok akım', en: 'Most current from one pin' },
+    plain: { tr: 'Bu değere yaklaşma; devreni önerilen akıma göre kur.', en: 'Stay well below this; plan with the recommended current.' },
   },
   ioMilliampsSafe: {
     unit: 'mA',

@@ -1,0 +1,367 @@
+{
+ "id": "thermometer",
+ "order": 6,
+ "minutes": 45,
+ "title": {
+  "tr": "Masa termometresi",
+  "en": "Desk thermometer"
+ },
+ "summary": {
+  "tr": "Sıcaklığı ve nemi ölç, küçük bir ekranda göster. İki parçalı ilk projen.",
+  "en": "Measure temperature and humidity and show them on a small screen. Your first project with two modules."
+ },
+ "project": {
+  "format": 1,
+  "name": "Desk thermometer",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     96.03,
+     13.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "dht",
+    "item": "aosong/dht22",
+    "at": [
+     137.69,
+     2.34
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     143.37,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+21"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Rayları bağla",
+    "en": "Connect the rails"
+   },
+   "text": {
+    "tr": "5 V alttaki artı raya, GND alttaki eksi raya gider. Sağdaki iki kablo gücü üstteki raylara da taşır.",
+    "en": "5 V goes to the lower plus rail, GND to the lower minus rail. The two wires on the right carry the power to the upper rails too."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "bb",
+     "L+25"
+    ],
+    [
+     "bb",
+     "R+25"
+    ],
+    [
+     "bb",
+     "L-24"
+    ],
+    [
+     "bb",
+     "R-24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı tak",
+    "en": "Plug in the screen"
+   },
+   "text": {
+    "tr": "Takmadan önce ekranın üstündeki yazıya bak: bazı modüllerde GND ile VCC'nin yeri değişiktir. SCL kartın SCL pinine, SDA kartın SDA pinine gider. Ekranla konuşan bu iki kabloluk hatta I2C denir.",
+    "en": "Read the print on the screen first: on some modules GND and VCC are swapped. SCL goes to SCL of the board, SDA to SDA. This connection with two wires is called I2C."
+   },
+   "pins": [
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "uno",
+     "SCL"
+    ],
+    [
+     "uno",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü tak",
+    "en": "Plug in the sensor"
+   },
+   "text": {
+    "tr": "DHT22'nin ızgaralı yüzü sana baksın. Soldan sağa: besleme, veri, boş, GND. Üçüncü bacak kullanılmaz.",
+    "en": "Turn the DHT22 so that its grille faces you. From left to right: supply, data, unused, GND. The third leg stays empty."
+   },
+   "pins": [
+    [
+     "dht",
+     "VDD"
+    ],
+    [
+     "dht",
+     "DATA"
+    ],
+    [
+     "dht",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "10 kΩ direnci unutma",
+    "en": "Do not forget the 10 kΩ resistor"
+   },
+   "text": {
+    "tr": "Veri hattını 5 V'a çeken bu direnç olmazsa sensör cevap vermeyebilir. Üç bacaklı DHT22 modüllerinde bu direnç kartın üstündedir.",
+    "en": "This resistor pulls the data line up to 5 V; without it the sensor may not answer. DHT22 modules with three pins already have it on the board."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kütüphaneleri kur",
+    "en": "Install the libraries"
+   },
+   "text": {
+    "tr": "Arduino IDE'de Kütüphane Yöneticisi'ni aç ve \"Adafruit SSD1306\" ile Adafruit'in \"DHT sensor library\" kütüphanesini kur. Yanında istenen öteki kütüphaneleri de kabul et.",
+    "en": "Open the Library Manager in the Arduino IDE and install \"Adafruit SSD1306\" and the \"DHT sensor library\" by Adafruit. Accept the other libraries they ask for."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <DHT.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nDHT sensor(3, DHT22);  // veri bacağı D3'te\n\nvoid setup() {\n  Serial.begin(9600);\n  sensor.begin();\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    Serial.println(\"Ekran bulunamadi\");\n    while (true) {\n    }\n  }\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  float temperature = sensor.readTemperature();\n  float humidity = sensor.readHumidity();\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 8);\n  if (isnan(temperature) || isnan(humidity)) {\n    screen.print(\"Sensor yok\");  // ekranın yazı tipinde Türkçe harf yok\n  } else {\n    screen.print(temperature, 1);\n    screen.print(\" C\");\n    screen.setCursor(0, 36);\n    screen.print(\"Nem %\");\n    screen.print(humidity, 0);\n  }\n  screen.display();\n  delay(2000);  // DHT22 iki saniyede bir yeni değer verir\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <DHT.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nDHT sensor(3, DHT22);  // data leg on D3\n\nvoid setup() {\n  Serial.begin(9600);\n  sensor.begin();\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    Serial.println(\"Screen not found\");\n    while (true) {\n    }\n  }\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  float temperature = sensor.readTemperature();\n  float humidity = sensor.readHumidity();\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 8);\n  if (isnan(temperature) || isnan(humidity)) {\n    screen.print(\"No sensor\");  // check the wires of the sensor\n  } else {\n    screen.print(temperature, 1);\n    screen.print(\" C\");\n    screen.setCursor(0, 36);\n    screen.print(\"RH %\");\n    screen.print(humidity, 0);\n  }\n  screen.display();\n  delay(2000);  // the DHT22 has a new value every two seconds\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekran karanlık kalıyor. Önce neye bakarsın?",
+    "en": "The screen stays dark. What do you check first?"
+   },
+   "answer": {
+    "tr": "Önce GND ve VCC'nin yeri doğru mu, sonra SDA ile SCL yer değiştirmiş mi diye bak. İkisi de doğruysa modülün adresi 0x3D olabilir; programda 0x3C yerine onu dene.",
+    "en": "First check that GND and VCC are the right way round, then that SDA and SCL are not swapped. If both are right, the module may use the address 0x3D; try that instead of 0x3C."
+   }
+  },
+  {
+   "ask": {
+    "tr": "delay(2000) yerine delay(100) yazarsan ne olur?",
+    "en": "What happens with delay(100) instead of delay(2000)?"
+   },
+   "answer": {
+    "tr": "Ekran daha sık yenilenir ama sayı değişmez, çünkü DHT22 yaklaşık iki saniyede bir ölçüm yapar. Kütüphane arada eski değeri verir.",
+    "en": "The screen is drawn more often but the number does not change, because the DHT22 measures about once every two seconds. In between the library returns the old value."
+   }
+  }
+ ]
+}

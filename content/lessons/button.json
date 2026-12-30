@@ -1,0 +1,256 @@
+{
+ "id": "button",
+ "order": 2,
+ "minutes": 20,
+ "title": {
+  "tr": "Düğmeyle yak",
+  "en": "Light with a button"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca yanan, bırakınca sönen bir ışık yap.",
+  "en": "Make a light that is on while you hold a button."
+ },
+ "project": {
+  "format": 1,
+  "name": "Light with a button",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "btn",
+    "item": "generic/push-button-6mm",
+    "at": [
+     130.67,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı kur",
+    "en": "Build the light"
+   },
+   "text": {
+    "tr": "Direnç, LED ve D8 kablosu \"İlk ışık\" dersindekiyle aynı.",
+    "en": "The resistor, the LED and the D8 wire are the same as in \"First light\"."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi ortaya tak",
+    "en": "Put the button across the middle"
+   },
+   "text": {
+    "tr": "Düğme breadboard'un ortasındaki boşluğun üstüne oturur. Aynı yandaki iki bacak içeriden hep bağlıdır. Düğmeye basınca sol taraf ile sağ taraf birleşir.",
+    "en": "The button sits across the gap in the middle of the breadboard. The two legs on the same side are always connected inside. Pressing the button joins the left side and the right side."
+   },
+   "pins": [
+    [
+     "btn",
+     "1"
+    ],
+    [
+     "btn",
+     "2"
+    ],
+    [
+     "btn",
+     "3"
+    ],
+    [
+     "btn",
+     "4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi karta bağla",
+    "en": "Connect the button"
+   },
+   "text": {
+    "tr": "Bir tarafı D2'ye, öbür tarafı eksi raya bağla. Düğmeye basınca D2, GND'ye değer ve 0 okunur.",
+    "en": "Connect one side to D2 and the other side to the minus rail. When you press the button, D2 touches GND and reads 0."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "bb",
+     "a16"
+    ],
+    [
+     "bb",
+     "a18"
+    ],
+    [
+     "bb",
+     "L-15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boştaki pini unutma",
+    "en": "Mind the open pin"
+   },
+   "text": {
+    "tr": "Düğmeye basılmıyorken D2 hiçbir yere bağlı değildir ve rastgele 0 ya da 1 okur. INPUT_PULLUP, kartın içindeki bir dirençle pini 5 V'a çeker. Böylece basılı değilken hep 1 okunur.",
+    "en": "While nobody presses the button, D2 is connected to nothing and reads 0 or 1 at random. INPUT_PULLUP pulls the pin up to 5 V with a resistor inside the board, so it always reads 1 when the button is not pressed."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON_PIN = 2;\nconst int LED_PIN = 8;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);  // basılınca 0 okunur\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    digitalWrite(LED_PIN, HIGH);      // basılı: ışık yanar\n  } else {\n    digitalWrite(LED_PIN, LOW);       // bırakıldı: ışık söner\n  }\n}\n",
+  "en": "const int BUTTON_PIN = 2;\nconst int LED_PIN = 8;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);  // reads 0 while pressed\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    digitalWrite(LED_PIN, HIGH);      // pressed: light on\n  } else {\n    digitalWrite(LED_PIN, LOW);       // released: light off\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Programda neden LOW \"basılı\" demek?",
+    "en": "Why does LOW mean \"pressed\" here?"
+   },
+   "answer": {
+    "tr": "Düğme D2'yi GND'ye bağlar. GND 0 V'tur, bu yüzden basılınca LOW okunur.",
+    "en": "The button connects D2 to GND. GND is 0 V, so the pin reads LOW when it is pressed."
+   }
+  },
+  {
+   "ask": {
+    "tr": "INPUT_PULLUP yerine INPUT yazarsan ne olur?",
+    "en": "What happens with INPUT instead of INPUT_PULLUP?"
+   },
+   "answer": {
+    "tr": "Düğme basılı değilken pin boşta kalır. Işık kendi kendine yanıp sönebilir, elini yaklaştırınca bile değişebilir.",
+    "en": "The pin is left open while the button is not pressed. The light may flicker by itself, even when you only move your hand close to it."
+   }
+  }
+ ]
+}

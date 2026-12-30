@@ -1,0 +1,290 @@
+{
+ "id": "distance",
+ "order": 5,
+ "minutes": 30,
+ "title": {
+  "tr": "Mesafe ölçer",
+  "en": "Distance meter"
+ },
+ "summary": {
+  "tr": "Sesle mesafe ölç, 20 cm'den yakın bir şey olunca ışığı yak.",
+  "en": "Measure a distance with sound and switch a light on when something is closer than 20 cm."
+ },
+ "project": {
+  "format": 1,
+  "name": "Distance meter",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "sonar",
+    "item": "generic/hc-sr04",
+    "at": [
+     115.12,
+     -5.82
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "f18"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "f19"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "f20"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensörü tak",
+    "en": "Plug in the sensor"
+   },
+   "text": {
+    "tr": "HC-SR04 üst sıraya oturur, gözleri dışarı bakar. Bir gözü duyamayacağın kadar ince bir ses çıkarır, öbürü yankıyı dinler.",
+    "en": "The HC-SR04 sits in the top row with its eyes facing outwards. One eye sends a sound too high for you to hear, the other listens for the echo."
+   },
+   "pins": [
+    [
+     "sonar",
+     "VCC"
+    ],
+    [
+     "sonar",
+     "Trig"
+    ],
+    [
+     "sonar",
+     "Echo"
+    ],
+    [
+     "sonar",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güç ver",
+    "en": "Give it power"
+   },
+   "text": {
+    "tr": "VCC artı raya, GND eksi raya gider. Bu sensör 5 V ile çalışır.",
+    "en": "VCC goes to the plus rail, GND to the minus rail. This sensor runs on 5 V."
+   },
+   "pins": [
+    [
+     "bb",
+     "f17"
+    ],
+    [
+     "bb",
+     "L+15"
+    ],
+    [
+     "bb",
+     "f20"
+    ],
+    [
+     "bb",
+     "L-17"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Trig ve Echo",
+    "en": "Trig and Echo"
+   },
+   "text": {
+    "tr": "Trig \"ölç\" komutunu alır, D6'ya bağlanır. Echo, ses gidip dönene kadar 1 kalır, D7'ye bağlanır. Uno 5 V ile çalıştığı için Echo doğrudan bağlanabilir. 3,3 V ile çalışan bir kartta araya gerilim bölücü gerekir.",
+    "en": "Trig takes the \"measure\" command and goes to D6. Echo stays 1 until the sound has come back and goes to D7. The Uno works with 5 V, so Echo can be connected directly. A 3.3 V board needs a voltage divider here."
+   },
+   "pins": [
+    [
+     "uno",
+     "D6"
+    ],
+    [
+     "uno",
+     "D7"
+    ],
+    [
+     "sonar",
+     "Trig"
+    ],
+    [
+     "sonar",
+     "Echo"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süreyi mesafeye çevir",
+    "en": "Turn time into distance"
+   },
+   "text": {
+    "tr": "Ses saniyede yaklaşık 343 metre gider, yani 1 cm için 29 mikrosaniye gerekir. Ses hem gidip hem döndüğü için 58'e böleriz.",
+    "en": "Sound travels about 343 metres a second, so 1 cm takes 29 microseconds. The sound goes there and back, so we divide by 58."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int TRIG_PIN = 6;\nconst int ECHO_PIN = 7;\nconst int LED_PIN = 8;\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(TRIG_PIN, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG_PIN, HIGH);  // 10 mikrosaniyelik \"ölç\" komutu\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n\n  unsigned long echo = pulseIn(ECHO_PIN, HIGH, 30000);  // yankı gelmezse 0\n  float cm = echo / 58.0;\n\n  if (echo > 0 && cm < 20) {\n    digitalWrite(LED_PIN, HIGH);\n  } else {\n    digitalWrite(LED_PIN, LOW);\n  }\n\n  Serial.print(cm);\n  Serial.println(\" cm\");\n  delay(100);\n}\n",
+  "en": "const int TRIG_PIN = 6;\nconst int ECHO_PIN = 7;\nconst int LED_PIN = 8;\n\nvoid setup() {\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  digitalWrite(TRIG_PIN, LOW);\n  delayMicroseconds(2);\n  digitalWrite(TRIG_PIN, HIGH);  // \"measure\" command, 10 microseconds long\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n\n  unsigned long echo = pulseIn(ECHO_PIN, HIGH, 30000);  // 0 when no echo comes back\n  float cm = echo / 58.0;\n\n  if (echo > 0 && cm < 20) {\n    digitalWrite(LED_PIN, HIGH);\n  } else {\n    digitalWrite(LED_PIN, LOW);\n  }\n\n  Serial.print(cm);\n  Serial.println(\" cm\");\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yankı 1160 mikrosaniye sürerse mesafe kaç santimetredir?",
+    "en": "How far away is the object when the echo takes 1160 microseconds?"
+   },
+   "answer": {
+    "tr": "20 cm. Hesabı: 1160 ÷ 58.",
+    "en": "20 cm. The sum: 1160 ÷ 58."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Sensör yastığa tutunca neden yanlış ölçer?",
+    "en": "Why does the sensor measure wrongly when you point it at a pillow?"
+   },
+   "answer": {
+    "tr": "Yumuşak yüzey sesi yutar, geri dönen yankı çok zayıf kalır. Eğik yüzey de sesi başka yöne yansıtır.",
+    "en": "A soft surface swallows the sound and the echo is too weak. A slanted surface sends the sound somewhere else."
+   }
+  }
+ ]
+}

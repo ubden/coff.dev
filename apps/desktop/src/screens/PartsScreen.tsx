@@ -1,4 +1,4 @@
-import { titleOf } from '@coff/catalog';
+import { brandOf, titleOf } from '@coff/catalog';
 import { entries } from 'virtual:catalogue';
 import { Icon } from '../parts/Icon.tsx';
 import { CategoryRow, SearchField, useSearch } from '../parts/Shelf.tsx';
@@ -22,7 +22,7 @@ export function PartsScreen() {
           <li key={e.id}>
             <a className="tile" href={routeHash({ screen: 'item', id: e.id })}>
               <Thumb id={e.id} width={200} height={190} />
-              <span className="tile-brand">{e.brand}</span>
+              {brandOf(e) && <span className="tile-brand">{brandOf(e)}</span>}
               <strong>{text(titleOf(e))}</strong>
               <span className="tile-text">{text(e.summary)}</span>
               <span className={`state ${e.state}`}>

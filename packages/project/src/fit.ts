@@ -47,7 +47,8 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const max = part.limits.supplyVoltsMax?.value;
   const rails = board.pins.filter((p) => p.kind === 'rail' && p.volts !== undefined);
   let volts: number | undefined;
-  if (supply) {
+  if (supply?.ownSupply) add('extra', t(`${supply.label ?? supply.id} için pil ya da adaptör gerekir, karttan beslenmez. GND'leri birleştir.`, `${supply.label ?? supply.id} needs a battery or an adapter, not the board. Connect the grounds.`));
+  else if (supply) {
     if (min === undefined || max === undefined) add('unknown', t('Besleme gerilimi bilinmiyor.', 'The supply voltage is not known.'));
     else {
       const fits = rails.filter((r) => r.volts! >= min && r.volts! <= max);
@@ -61,7 +62,7 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
         const can = limitOf(board, 'railMilliampsMax', { pin: rail })?.value;
         if (part.category === 'motor') add('extra', t(`${tr(volts)} V ile çalışır, ama motor akımı için ayrı besleme önerilir. GND'leri birleştir.`, `It runs on ${en(volts)} V, but give the motor its own supply. Connect the grounds.`));
         else if (need !== undefined && can !== undefined && need > can) add('extra', t(`${tr(need)} mA çeker, kart en çok ${tr(can)} mA verir. Ayrı besleme gerekir.`, `It draws ${en(need)} mA, the board gives ${en(can)} mA at most. It needs its own supply.`));
-        else add('ok', t(`${rail.id} pininden beslenir (${tr(volts)} V).`, `Runs from the ${rail.id} pin (${en(volts)} V).`));
+        else add('ok', t(`${rail.label ?? rail.id} pininden beslenir (${tr(volts)} V).`, `Runs from the ${rail.label ?? rail.id} pin (${en(volts)} V).`));
       }
     }
   }
@@ -76,7 +77,7 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const partMax = part.limits.ioVoltsMax?.value;
   const partHigh = part.limits.inputHighVoltsMin?.value;
   const partLevel = part.limits.logicVolts?.value ?? volts;
-  const signals = part.pins.filter((p) => ['io', 'input', 'output'].includes(p.kind));
+  const signals = part.pins.filter((p) => !p.optional && ['io', 'input', 'output'].includes(p.kind));
   let toPart = false;
   let toBoard = false;
   for (const p of signals) {
@@ -102,9 +103,13 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
     else if (boardHigh !== undefined && partLevel < boardHigh - 0.001) add('extra', t(`Sinyali ${tr(partLevel)} V, kart "1" için ${tr(boardHigh)} V bekler. Seviye çevirici gerekir.`, `Its signal is ${en(partLevel)} V, the board expects ${en(boardHigh)} V for "1". It needs a level shifter.`));
     else add('ok', t('Sinyalleri kart için güvenli.', 'Its signals are safe for the board.'));
   }
+  // Nothing drives an I2C line high; resistors pull it up, so the current stays small.
+  const pulled = signals.length > 0 && signals.every((p) => p.functions?.some((f) => f.startsWith('I2C S')));
   if (toPart && logic !== undefined) {
-    if (partMax !== undefined && logic > partMax + 0.001) add('extra', t(`Kart ${tr(logic)} V sinyal verir, parça en çok ${tr(partMax)} V alır. Seviye çevirici gerekir.`, `The board sends ${en(logic)} V, the part takes ${en(partMax)} V at most. It needs a level shifter.`));
+    if (partMax !== undefined && logic > partMax + 0.001 && pulled) add('extra', t(`Kart hattı ${tr(logic)} V'a çeker, parçanın sınırı ${tr(partMax)} V. Çoğu zaman çalışır, güvenli yol seviye çeviricidir.`, `The board pulls the lines up to ${en(logic)} V, the limit of the part is ${en(partMax)} V. It mostly works; the safe way is a level shifter.`));
+    else if (partMax !== undefined && logic > partMax + 0.001) add('extra', t(`Kart ${tr(logic)} V sinyal verir, parça en çok ${tr(partMax)} V alır. Seviye çevirici gerekir.`, `The board sends ${en(logic)} V, the part takes ${en(partMax)} V at most. It needs a level shifter.`));
     else if (partHigh !== undefined && logic < partHigh - 0.001) add('extra', t(`Kart ${tr(logic)} V sinyal verir, parça ${tr(partHigh)} V bekler. Seviye çevirici gerekir.`, `The board sends ${en(logic)} V, the part expects ${en(partHigh)} V. It needs a level shifter.`));
+    else if (partMax === undefined && volts !== undefined && logic <= volts + 0.001) add('ok', t('Kartın sinyali parçanın kendi besleme gerilimini geçmez, uygundur.', 'The signal of the board does not exceed the supply voltage of the part, which is fine.'));
     else if (partMax === undefined) add('unknown', t('Parçanın pinlerine verilebilecek en çok gerilim bilinmiyor.', 'The highest voltage for the pins of the part is not known.'));
     else add('ok', t('Kartın sinyalleri parça için güvenli.', 'The signals of the board are safe for the part.'));
   }

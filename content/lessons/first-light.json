@@ -1,0 +1,235 @@
+{
+ "id": "first-light",
+ "order": 1,
+ "minutes": 15,
+ "title": {
+  "tr": "İlk ışık",
+  "en": "First light"
+ },
+ "summary": {
+  "tr": "Bir LED bağla ve yarım saniyede bir yakıp söndür.",
+  "en": "Connect an LED and blink it every half second."
+ },
+ "project": {
+  "format": 1,
+  "name": "First light",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Direnci tak",
+    "en": "Plug in the resistor"
+   },
+   "text": {
+    "tr": "Direncin bir bacağını breadboard'un 5. sütununa, öbürünü 9. sütununa tak. Direncin yönü yoktur, ters takılmaz. Görevi akımı sınırlamak: 220 Ω ile LED'den yaklaşık 14 mA geçer.",
+    "en": "Put one leg of the resistor into column 5 of the breadboard and the other into column 9. A resistor has no direction, it cannot be the wrong way round. Its job is to limit the current: with 220 Ω about 14 mA flow through the LED."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'i tak",
+    "en": "Plug in the LED"
+   },
+   "text": {
+    "tr": "Uzun bacak (artı) 9. sütuna, dirençle aynı sütuna gelir. Aynı sütundaki beş delik içeriden birbirine bağlıdır, yani uzun bacak artık dirence değiyor. Kısa bacak (eksi) 10. sütuna gelir.",
+    "en": "The long leg (plus) goes into column 9, the same column as the resistor. The five holes of a column are connected inside, so the long leg now touches the resistor. The short leg (minus) goes into column 10."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "GND kablosunu çek",
+    "en": "Add the GND wires"
+   },
+   "text": {
+    "tr": "Kartın GND pininden breadboard'un eksi rayına siyah bir kablo çek. Sonra 10. sütunu eksi raya bağla. Akım karta buradan geri döner; dönüş yolu yoksa ışık yanmaz.",
+    "en": "Run a black wire from a GND pin of the board to the minus rail of the breadboard. Then connect column 10 to the minus rail. The current returns to the board this way; without a way back the light stays off."
+   },
+   "pins": [
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "bb",
+     "L-1"
+    ],
+    [
+     "bb",
+     "a10"
+    ],
+    [
+     "bb",
+     "L-9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "D8'i bağla",
+    "en": "Connect D8"
+   },
+   "text": {
+    "tr": "Kartın D8 pininden 5. sütuna yeşil bir kablo çek. Artık program D8'e 1 yazınca pin 5 V verir, akım dirençten ve LED'den geçer, ışık yanar.",
+    "en": "Run a green wire from pin D8 to column 5. When the program now writes 1 to D8, the pin gives 5 V, current flows through the resistor and the LED, and the light comes on."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "bb",
+     "a5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı yükle",
+    "en": "Upload the program"
+   },
+   "text": {
+    "tr": "Programı Arduino IDE'ye yapıştır, kart olarak Arduino Uno'yu seç ve yükle. LED yarım saniye yanıp yarım saniye sönmeli.",
+    "en": "Paste the program into the Arduino IDE, choose Arduino Uno as the board and upload it. The LED should be on for half a second and off for half a second."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int LED_PIN = 8;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);     // D8'den dışarı sinyal vereceğiz\n}\n\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH);  // ışığı yak\n  delay(500);                   // yarım saniye bekle\n  digitalWrite(LED_PIN, LOW);   // ışığı söndür\n  delay(500);\n}\n",
+  "en": "const int LED_PIN = 8;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);     // we send a signal out of D8\n}\n\nvoid loop() {\n  digitalWrite(LED_PIN, HIGH);  // light on\n  delay(500);                   // wait half a second\n  digitalWrite(LED_PIN, LOW);   // light off\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "LED'i ters takarsan ne olur?",
+    "en": "What happens if you plug the LED in the wrong way round?"
+   },
+   "answer": {
+    "tr": "Yanmaz. LED akımı tek yönde geçirir. Bu devrede bozulmaz; bacakları yer değiştirince yanar.",
+    "en": "It stays dark. An LED lets current through in one direction only. It is not damaged in this circuit; swap the legs and it lights up."
+   }
+  },
+  {
+   "ask": {
+    "tr": "220 Ω yerine 1000 Ω takarsan ne değişir?",
+    "en": "What changes with 1000 Ω instead of 220 Ω?"
+   },
+   "answer": {
+    "tr": "Akım yaklaşık 14 mA'den 3 mA'e düşer ve ışık zayıflar. Hesabı: (5 V − 1,9 V) ÷ 1000 Ω = 0,0031 A.",
+    "en": "The current drops from about 14 mA to 3 mA and the light gets weaker. The sum: (5 V − 1.9 V) ÷ 1000 Ω = 0.0031 A."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Işığı saniyede beş kez yakıp söndürmek için ne yazarsın?",
+    "en": "What do you write to blink five times a second?"
+   },
+   "answer": {
+    "tr": "Saniyede beş kez demek, her yanıp sönme 200 ms sürer demek. İki delay satırına da 100 yaz.",
+    "en": "Five times a second means that one on and off takes 200 ms. Write 100 in both delay lines."
+   }
+  }
+ ]
+}

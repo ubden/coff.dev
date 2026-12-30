@@ -1,3 +1,4 @@
+import { brandOf } from '@coff/catalog';
 import { useMemo, useRef, useState } from 'react';
 import { entries } from 'virtual:catalogue';
 import { hasFaults, hasLessons } from '../content.ts';
@@ -81,7 +82,7 @@ export function HomeScreen() {
           {hero?.name} · {text(T.sample)}
         </p>
       </section>
-      <footer>{`${count('board')} ${text(T.boardsWord)} · ${count('part')} ${text(T.partsWord)} · ${new Set(entries.map((e) => e.brand)).size} ${text(T.makes)}`}</footer>
+      <footer>{`${count('board')} ${text(T.boardsWord)} · ${count('part')} ${text(T.partsWord)} · ${new Set(entries.flatMap((e) => brandOf(e) ?? [])).size} ${text(T.makes)}`}</footer>
     </div>
   );
 }

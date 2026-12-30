@@ -17,6 +17,9 @@ const PCB: Record<PcbColor, string> = {
 /** The everyday name when there is one, else the model name. */
 export const titleOf = (item: Pick<Item, 'name' | 'title'>): Text => item.title ?? { tr: item.name, en: item.name };
 
+/** The maker. Things without a maker, such as a resistor, have none to show. */
+export const brandOf = (item: Pick<Item, 'brand'>): string | undefined => (item.brand === 'Generic' ? undefined : item.brand);
+
 export function defaultProps(item: Item): PropValues {
   return Object.fromEntries(Object.entries(item.props ?? {}).map(([k, p]) => [k, p.default]));
 }

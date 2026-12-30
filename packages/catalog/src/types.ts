@@ -56,6 +56,10 @@ export interface Pin {
    */
   functions?: string[];
   notes?: PinNote[];
+  /** Stays empty in ordinary use, so no wire is suggested for it: interrupt outputs, extra buses. */
+  optional?: true;
+  /** Power input that never comes from a board, for example the motor supply of a driver. */
+  ownSupply?: true;
   /** Limits of this pin where they differ from those of the whole item. */
   limits?: Partial<Record<PinLimitName, Limit>>;
 }
