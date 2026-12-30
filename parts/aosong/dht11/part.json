@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "aosong/dht11",
+  "kind": "part",
+  "brand": "Aosong",
+  "name": "DHT11",
+  "title": {"tr": "Sıcaklık ve nem sensörü (DHT11)", "en": "Temperature and humidity sensor (DHT11)"},
+  "category": "sensor",
+  "summary": {"tr": "Havanın sıcaklığını ve nemini ölçen ucuz, mavi sensör. DHT22 gibi çalışır ama daha kaba ölçer: yalnız 0 ile 50 derece arasında ve 2 derece kadar yanılabilir.", "en": "A cheap blue sensor for the temperature and the humidity of the air. It works like the DHT22 but measures less exactly: only between 0 and 50 degrees, and it can be off by 2 degrees."},
+  "aliases": ["DHT", "DHT-11", "nem sensörü", "sıcaklık sensörü", "humidity", "temperature"],
+  "size": [12, 23.5],
+  "pins": [
+    {"id": "VDD", "at": [2.19, 23.1], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["3.3-5.5 V"], "notes": [{"level": "info", "text": {"tr": "Izgaralı yüzü sana, bacakları aşağı baktığında soldan birinci bacak budur.", "en": "With the grille facing you and the legs down, this is the first leg from the left."}, "source": "manual"}]},
+    {"id": "DATA", "at": [4.73, 23.1], "kind": "io", "style": "lead", "side": "bottom", "functions": ["Data"], "notes": [{"level": "caution", "text": {"tr": "DATA ile VDD arasına bir direnç koy (pull-up). Üretici 5,1 kΩ önerir. Kimse konuşmazken DATA hattını bu direnç yüksek tutar; direnç yoksa program okuma hatası verebilir.", "en": "Put a resistor between DATA and VDD (a pull-up). The maker recommends 5.1 kΩ. It keeps the DATA line high while nobody is talking; without it the program may report read errors."}, "source": "manual"}, {"level": "info", "text": {"tr": "Tek kablo kullanır ama DS18B20 ile aynı dili konuşmaz. İkisini aynı hatta bağlama.", "en": "It uses a single wire, but it does not speak the same language as the DS18B20. Do not put both on one line."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [7.27, 23.1], "kind": "nc", "style": "lead", "side": "bottom", "functions": ["Not used"], "notes": [{"level": "info", "text": {"tr": "İçeride hiçbir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it open."}, "source": "manual"}]},
+    {"id": "GND", "at": [9.81, 23.1], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "caution", "text": {"tr": "GND en sağdaki dördüncü bacaktır, üçüncü değil.", "en": "GND is the fourth leg on the far right, not the third one."}, "source": "manual"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.19, 15], "to": [0, 8.5], "width": 0.5},
+    {"use": "leg", "at": [4.73, 15], "to": [0, 8.5], "width": 0.5},
+    {"use": "leg", "at": [7.27, 15], "to": [0, 8.5], "width": 0.5},
+    {"use": "leg", "at": [9.81, 15], "to": [0, 8.5], "width": 0.5},
+    {"use": "block", "id": "housing", "at": [6, 7.75], "w": 12, "h": 15.5, "tone": "#2f93d6", "r": 0.5, "height": 5.5, "material": "plastic-blue", "title": {"tr": "Izgaralı gövde", "en": "Housing with grille"}, "info": {"tr": "Hava deliklerden içeri girer. İçeride nemi ve sıcaklığı ölçen iki küçük parça ile sonucu sayıya çeviren bir çip vardır. Üstünü kapatma ve suya batırma.", "en": "Air enters through the holes. Inside are two small parts that sense humidity and temperature and a chip that turns the result into numbers. Do not cover it and do not put it in water."}},
+    {"use": "silk-path", "at": [6, 7.75], "w": 12, "h": 15.5, "fill": true, "color": "#1d6fae", "d": "M-3.17 -7.68h1.35v1.1h-1.35zM-0.77 -7.68h1.35v1.1h-1.35zM1.63 -7.68h1.35v1.1h-1.35zM-5.95 -3.03h0.65v1.25h-0.65zM5.3 -3.03h0.65v1.25h-0.65zM-5.95 -0.53h0.65v1.25h-0.65zM5.3 -0.53h0.65v1.25h-0.65zM-5.95 4.43h0.65v1.25h-0.65zM5.3 4.43h0.65v1.25h-0.65z"},
+    {"use": "silk-path", "at": [6, 7.75], "w": 12, "h": 15.5, "fill": true, "color": "#122a3a", "d": "M-3.17 -5.42h1.35v1.25h-1.35zM-0.77 -5.42h1.35v1.25h-1.35zM1.63 -5.42h1.35v1.25h-1.35zM-3.17 -3.03h1.35v1.25h-1.35zM-0.77 -3.03h1.35v1.25h-1.35zM1.63 -3.03h1.35v1.25h-1.35zM-3.17 -0.53h1.35v1.25h-1.35zM-0.77 -0.53h1.35v1.25h-1.35zM1.63 -0.53h1.35v1.25h-1.35zM-3.17 2.03h1.35v1.25h-1.35zM-0.77 2.03h1.35v1.25h-1.35zM1.63 2.03h1.35v1.25h-1.35zM-3.17 4.43h1.35v1.25h-1.35zM-0.77 4.43h1.35v1.25h-1.35zM1.63 4.43h1.35v1.25h-1.35zM-5.3 -3.03h1v1.25h-1zM4.3 -3.03h1v1.25h-1zM-5.3 -0.53h1v1.25h-1zM4.3 -0.53h1v1.25h-1zM-5.3 4.43h1v1.25h-1zM4.3 4.43h1v1.25h-1z"},
+    {"use": "silk-path", "at": [6, 7.75], "w": 12, "h": 15.5, "fill": true, "color": "#07141d", "d": "M-3.17 -5.42h1.35v0.25h-1.35zM-0.77 -5.42h1.35v0.25h-1.35zM1.63 -5.42h1.35v0.25h-1.35zM-3.17 -3.03h1.35v0.25h-1.35zM-0.77 -3.03h1.35v0.25h-1.35zM1.63 -3.03h1.35v0.25h-1.35zM-3.17 -0.53h1.35v0.25h-1.35zM-0.77 -0.53h1.35v0.25h-1.35zM1.63 -0.53h1.35v0.25h-1.35zM-3.17 2.03h1.35v0.25h-1.35zM-0.77 2.03h1.35v0.25h-1.35zM1.63 2.03h1.35v0.25h-1.35zM-3.17 4.43h1.35v0.25h-1.35zM-0.77 4.43h1.35v0.25h-1.35zM1.63 4.43h1.35v0.25h-1.35z"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "manual", "where": "Section 5 Parameters, power supply DC 3.3 to 5.5 V", "when": {"tr": "3,3 V ile beslerken kabloyu kısa tut; üretici en çok 1 metre der.", "en": "Keep the wires short with 3.3 V; the maker says 1 metre at most."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "manual", "where": "Section 5 Parameters, power supply DC 3.3 to 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "Section 7 Electrical Characteristics, current supply, measuring, max", "when": {"tr": "Ölçüm yaparken en çok. Beklerken yaklaşık 0,05 mA.", "en": "At most while it measures. About 0.05 mA while it waits."}}
+  },
+  "senses": [{"id": "celsius", "min": 0, "max": 50, "source": "datasheet"}, {"id": "humidity", "min": 20, "max": 90, "source": "datasheet"}],
+  "works": {"as": "dht", "pins": {"data": "DATA"}, "source": "manual", "where": "Section 7 Serial Communications Description: 40 bits after a start signal of at least 18 ms"},
+  "guide": [
+    {"text": {"tr": "Izgaralı yüzü kendine, bacakları aşağı çevir. Soldan sağa: VDD, DATA, boş, GND.", "en": "Turn the grille towards you with the legs pointing down. From left to right: VDD, DATA, empty, GND."}, "pins": ["VDD", "DATA", "NC", "GND"]},
+    {"text": {"tr": "5 V ile çalışan kartta VDD bacağını 5 V pinine, 3,3 V ile çalışan kartta (ESP32, Pico) 3,3 V pinine bağla. GND bacağı GND pinine gider.", "en": "On a 5 V board connect VDD to the 5 V pin, on a 3.3 V board (ESP32, Pico) to the 3.3 V pin. GND goes to GND."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "DATA bacağını kartın bir dijital pinine bağla. DATA ile VDD arasına 5,1 kΩ ya da ona yakın bir direnç tak. Sensörün küçük bir kart üstündeyse önce kartta direnç olup olmadığına bak.", "en": "Connect DATA to a digital pin of the board. Put a resistor of 5.1 kΩ or close to it between DATA and VDD. If your sensor sits on a small board, check first whether the board already has one."}, "pins": ["DATA", "VDD"]},
+    {"text": {"tr": "Programda sensör türü olarak DHT11 seç. DHT22 seçersen sayılar saçma çıkar.", "en": "Choose DHT11 as the sensor type in the program. With DHT22 the numbers make no sense."}},
+    {"text": {"tr": "Güç verdikten sonra 1 saniye bekle ve iki okuma arasında en az 2 saniye bırak. Üretici en doğru sonuç için 5 saniyeden uzun beklemeni önerir. Daha hassas ölçüm ya da sıfırın altı gerekiyorsa DHT22 kullan.", "en": "Wait 1 second after power on and leave at least 2 seconds between two readings. For the best values the maker recommends more than 5 seconds. If you need finer values or temperatures below zero, use a DHT22."}}
+  ],
+  "sources": [
+    {"id": "manual", "title": "DHT11 Product Manual, Aosong (copy at Seeed Studio)", "url": "https://files.seeedstudio.com/wiki/Grove-TemperatureAndHumidity_Sensor/res/DHT11.pdf", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "Temperature and humidity module DHT11, Aosong Electronics (copy at bastlik.cz)", "url": "https://bastlik.cz/user/documents/upload/datasheet_DHT11_EN.pdf", "accessed": "2026-12-30"},
+    {"id": "drawing", "title": "DHT11 Product Manual with dimension drawing, Aosong (copy at Waveshare)", "url": "https://files.waveshare.com/upload/c/c7/DHT11_datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 12 x 15.5 x 5.5 mm, legs 8 mm and pitch 2.54 mm: dimension drawing in the Aosong manual. Colour and the pattern of the holes: photo in the same manual. The pattern differs a little between production years. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Three Aosong documents are in use and differ. The supply starts at 3.3 V in two and at 3.5 V in one; one table goes up to 6 V, the text to 5.5 V. The measuring current is 0.3 mA or up to 1.5 mA; the higher value is used. One drawing shows 1 kΩ instead of 5.1 kΩ. None gives a highest voltage for DATA."}
+}

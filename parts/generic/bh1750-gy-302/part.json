@@ -45,6 +45,8 @@
     "inputHighVoltsMin": {"value": 2.31, "source": "datasheet", "where": "Electrical characteristics, SCL, SDA input H voltage 1, min 0.7 x DVI", "when": {"tr": "Çip 3,3 V ile çalışırken.", "en": "While the chip runs on 3.3 V."}}
   },
   "i2c": {"addresses": ["0x23", "0x5c"], "legs": ["ADDR"], "source": "datasheet"},
+  "senses": [{"id": "lux"}],
+  "works": {"as": "bh1750", "source": "datasheet", "where": "Instruction set architecture, measurement sequence example"},
   "guide": [
     {"text": {"tr": "Pin adları kartın arkasında yazar. Sensör sana bakarken ve pinler soldayken yukarıdan aşağıya ADDR, SDA, SCL, GND ve VCC gelir.", "en": "The names of the pins are printed on the back. With the sensor facing you and the pins on the left they are, from top to bottom, ADDR, SDA, SCL, GND and VCC."}, "pins": ["ADDR", "SDA", "SCL", "GND", "VCC"]},
     {"text": {"tr": "VCC pinini 3,3 V ile çalışan kartta (ESP32, Pico) 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla. GND, GND'ye gider.", "en": "Connect VCC to 3.3 V on a 3.3 V board (ESP32, Pico) and to 5 V on a 5 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},

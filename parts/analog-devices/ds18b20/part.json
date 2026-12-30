@@ -31,6 +31,8 @@
     "inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "DC Electrical Characteristics, Input Logic-High, local power", "when": {"tr": "VDD bacağından beslenirken.", "en": "When it is powered through the VDD leg."}},
     "ioVoltsMax": {"value": 5.5, "source": "datasheet", "where": "DC Electrical Characteristics, Input Logic-High, max: the lower of 5.5 V or VDD + 0.3 V", "when": {"tr": "Sensör 5,2 V ve üstüyle beslenirken. 3,3 V ile beslenirken en çok 3,6 V.", "en": "When the sensor is supplied with 5.2 V or more. At 3.3 V supply it is 3.6 V."}}
   },
+  "senses": [{"id": "celsius", "min": -55, "max": 125, "source": "datasheet"}],
+  "works": {"as": "ds18b20", "pins": {"data": "DQ"}, "source": "datasheet", "where": "Memory map, ROM and function commands, 1-Wire signaling"},
   "guide": [
     {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, DQ, VDD.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: GND, DQ, VDD."}, "pins": ["GND", "DQ", "VDD"]},
     {"text": {"tr": "GND bacağını GND pinine bağla. VDD bacağı 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine gider.", "en": "Connect GND to GND. VDD goes to 5 V on a 5 V board and to 3.3 V on a 3.3 V board."}, "pins": ["GND", "VDD"]},

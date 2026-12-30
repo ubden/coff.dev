@@ -29,6 +29,8 @@
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 3 Technical Specification, Power supply", "when": {"tr": "Aynı belgenin 7. bölümü en çok 6 V yazar. Küçük olan değeri kullan.", "en": "Section 7 of the same document says 6 V at most. Use the lower value."}},
     "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "Section 7 Electrical Characteristics, measuring, max", "when": {"tr": "Ölçüm yaparken en çok. Beklerken yaklaşık 0,05 mA.", "en": "At most while it measures. About 0.05 mA while it waits."}}
   },
+  "senses": [{"id": "celsius", "min": -40, "max": 80, "source": "datasheet"}, {"id": "humidity"}],
+  "works": {"as": "dht", "pins": {"data": "DATA"}, "source": "datasheet", "where": "Section 6 Operating specifications: 40 bits after a start signal of at least 1 ms"},
   "guide": [
     {"text": {"tr": "Izgaralı yüzü kendine, bacakları aşağı çevir. Soldan sağa: VDD, DATA, boş, GND.", "en": "Turn the grille towards you with the legs pointing down. From left to right: VDD, DATA, empty, GND."}, "pins": ["VDD", "DATA", "NC", "GND"]},
     {"text": {"tr": "5 V ile çalışan kartta VDD bacağını 5 V pinine, 3,3 V ile çalışan kartta (ESP32, Pico) 3,3 V pinine bağla. GND bacağı GND pinine gider.", "en": "On a 5 V board connect VDD to the 5 V pin, on a 3.3 V board (ESP32, Pico) to the 3.3 V pin. GND goes to GND."}, "pins": ["VDD", "GND"]},

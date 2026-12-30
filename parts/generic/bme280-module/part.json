@@ -31,6 +31,8 @@
     "ioVoltsMax": {"value": 5, "source": "leap", "where": "Schematic: SCL and SDA pass through BSS138 level shifters and are pulled up to VIN by 10 kΩ; tested on a 5 V Arduino Uno", "when": {"tr": "Yalnız 4 pinli modül, VIN pini 5 V alırken. 6 pinli modülün ve çipin kendisinin pinleri 3,3 V beslemede en çok 3,6 V kaldırır.", "en": "Only the 4 pin module while VIN gets 5 V. The pins of the 6 pin module and of the bare chip survive 3.6 V at most on a 3.3 V supply."}}
   },
   "i2c": {"addresses": ["0x76", "0x77"], "source": "datasheet"},
+  "senses": [{"id": "celsius"}, {"id": "humidity"}, {"id": "hectopascal"}],
+  "works": {"as": "bme280", "source": "datasheet", "where": "Section 5 Global memory map and register description, section 4.2.3 Compensation formulas"},
   "guide": [
     {"text": {"tr": "Önce modülündeki pinleri say. 4 pin ve VIN yazısı varsa bu çizimdeki regülatörlü modüldür. Regülatör, gelen gerilimi çipin istediği 3,3 V seviyesine düşüren parçadır. 6 pin varsa besleme olarak yalnız 3,3 V ver.", "en": "Count the pins of your module first. Four pins and the word VIN mean the module drawn here, with a regulator. The regulator is the part that lowers the incoming voltage to the 3.3 V the chip wants. If it has six pins, supply it with 3.3 V only."}, "pins": ["VIN"]},
     {"text": {"tr": "3,3 V ile çalışan kartta (ESP32, Pico): VIN pinini 3,3 V pinine, GND pinini GND pinine, SCL ve SDA pinlerini kartın aynı adlı pinlerine bağla.", "en": "On a 3.3 V board (ESP32, Pico): connect VIN to 3.3 V, GND to GND, and SCL and SDA to the pins with the same names on the board."}, "pins": ["VIN", "GND", "SCL", "SDA"]},

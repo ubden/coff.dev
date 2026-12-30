@@ -54,6 +54,8 @@
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Table 7, input high voltage VIH max VDD", "when": {"tr": "VIN 5 V iken. Sinyal, besleme gerilimini geçmemeli.", "en": "With VIN at 5 V. The signal must not exceed the supply voltage."}}
   },
   "i2c": {"addresses": ["0x38"], "source": "pinouts"},
+  "senses": [{"id": "celsius"}, {"id": "humidity"}],
+  "works": {"as": "aht20", "source": "datasheet", "where": "Section 5 Sensor communication, section 6 Signal transformation"},
   "guide": [
     {"text": {"tr": "VIN pinini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, GND'ye gider.", "en": "Connect VIN to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla. Arduino Uno'da SDA A4, SCL A5 pinidir.", "en": "Connect SDA and SCL to the pins with the same names on the board. On an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["SDA", "SCL"]},
