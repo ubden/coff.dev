@@ -27,6 +27,8 @@ const PATHS = {
   box: 'M4 8l8-4 8 4v8.5l-8 4-8-4zM4 8l8 4 8-4M12 12v8.5',
   plug: 'M8 3v5M16 3v5M5.5 8h13v3.5a6.5 6.5 0 0 1-13 0zM12 18v3',
   panel: 'M4 5h16v14H4zM10 5v14',
+  bands: 'M2 12h4M18 12h4M6 8h12v8H6zM9.5 8v8M12.5 8v8M15.5 8v8',
+  battery: 'M3 8h15v8H3zM21 11v2M6.5 11v2M10 11v2M13.5 11v2',
   link: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
 } as const;
 

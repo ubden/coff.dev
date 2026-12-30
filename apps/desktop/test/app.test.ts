@@ -5,6 +5,7 @@ import type { Item } from '@coff/catalog';
 import type { Items, Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { readText } from '../src/files.ts';
+import { readNumber } from '../src/number.ts';
 import { parseRoute, routeHash, type Route } from '../src/route.ts';
 import { SampleSource } from '../src/sample.ts';
 import * as texts from '../src/texts.ts';
@@ -30,6 +31,8 @@ describe('texts of the interface', () => {
 
 describe('addresses', () => {
   const routes: Route[] = [
+    { screen: 'tools' },
+    { screen: 'tools', id: 'led' },
     { screen: 'home' },
     { screen: 'desk' },
     { screen: 'parts' },
@@ -106,5 +109,15 @@ describe('files from outside', () => {
     await expect(readText(zip('sketch.ino', new Uint8Array(3), 0))).rejects.toThrow();
     await expect(readText(new Blob(['PK\u0003\u0004 broken']))).rejects.toThrow();
     await expect(readText(zip('diagram.json', deflateRawSync(new Uint8Array(20_000_000)), 8))).rejects.toThrow('too big');
+  });
+});
+
+describe('a typed number', () => {
+  it('may have a comma, a point or a letter for thousands', () => {
+    expect(readNumber('4,7')).toBe(4.7);
+    expect(readNumber(' 4.7k ')).toBe(4700);
+    expect(readNumber('1M')).toBe(1e6);
+    expect(readNumber('.5')).toBe(0.5);
+    for (const bad of ['', '.', 'abc', '1,2,3', '-5']) expect(readNumber(bad)).toBeUndefined();
   });
 });

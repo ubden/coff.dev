@@ -9,8 +9,9 @@ import { ItemScreen } from './screens/ItemScreen.tsx';
 import { KitsScreen } from './screens/KitsScreen.tsx';
 import { LessonsScreen } from './screens/LessonsScreen.tsx';
 import { PartsScreen } from './screens/PartsScreen.tsx';
+import { ToolsScreen } from './screens/ToolsScreen.tsx';
 import { app, go, routeHash, say, setLang, useApp, useText, type Route } from './store.ts';
-import { T } from './texts.ts';
+import { T, TOOL } from './texts.ts';
 
 export function App() {
   const route = useApp((s) => s.route);
@@ -25,6 +26,7 @@ export function App() {
   else if (route.screen === 'faults') screen = <FaultsScreen query={route.query} />;
   else if (route.screen === 'lessons') screen = <LessonsScreen {...(route.id ? { id: route.id } : {})} />;
   else if (route.screen === 'kits') screen = <KitsScreen {...(route.id ? { id: route.id } : {})} />;
+  else if (route.screen === 'tools') screen = <ToolsScreen {...(route.id ? { id: route.id } : {})} />;
   else if (route.screen === 'about') screen = <AboutScreen />;
   else screen = <HomeScreen />;
 
@@ -45,6 +47,7 @@ export function App() {
           {hasLessons && link({ screen: 'lessons' }, text(T.lessons))}
           {hasKits && link({ screen: 'kits' }, text(T.kits))}
           {link({ screen: 'parts' }, text(T.parts), ['item'])}
+          {link({ screen: 'tools' }, text(TOOL.all))}
           {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
           {link({ screen: 'about' }, text(T.about))}
         </div>

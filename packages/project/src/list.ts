@@ -18,15 +18,17 @@ export function standsIn(p: Placed, project: Project, items: Items): { board: Pl
   return undefined;
 }
 
+const figure = (n: number, lang: Lang) => (Math.round(n * 1000) / 1000).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
+
+/** "220 Ω", "4,7 kΩ", "1 MΩ". */
+export const ohmText = (ohms: number, lang: Lang): string => (ohms < 1000 ? `${figure(ohms, lang)} Ω` : ohms < 1e6 ? `${figure(ohms / 1000, lang)} kΩ` : `${figure(ohms / 1e6, lang)} MΩ`);
+
 /** Value of a part as it is written on a bag: "10 kΩ", "red". */
 export function settingsOf(item: Item, props: Placed['props'], lang: Lang): string[] {
-  const number = (n: number) => (Math.round(n * 1000) / 1000).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
   return Object.entries(item.props ?? {}).flatMap(([name, p]) => {
     const value = propOf(item, props, name);
     if (p.type === 'choice') return p.options.find((o) => o.value === value)?.label[lang].toLocaleLowerCase(lang) ?? [];
-    const n = Number(value);
-    if (p.unit !== 'Ω' || n < 1000) return `${number(n)} ${p.unit}`;
-    return n < 1e6 ? `${number(n / 1000)} kΩ` : `${number(n / 1e6)} MΩ`;
+    return p.unit === 'Ω' ? ohmText(Number(value), lang) : `${figure(Number(value), lang)} ${p.unit}`;
   });
 }
 

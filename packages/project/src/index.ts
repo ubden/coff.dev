@@ -9,3 +9,4 @@ export * from './lesson.ts';
 export * from './kit.ts';
 export * from './list.ts';
 export * from './wokwi.ts';
+export * from './calc.ts';

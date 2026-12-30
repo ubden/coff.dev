@@ -21,6 +21,7 @@ npm run dev
 - **Compatibility and power budget** for each part and board.
 - **Take it with you.** A circuit as PNG, SVG or PDF, with a parts list and a wiring table for spreadsheets.
 - **Open Wokwi circuits** from a `diagram.json` or the downloaded archive.
+- **Tools for the bench:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, and a converter that turns a picture into code for a display.
 - **Lessons and a kit**, with circuits that pass the wiring check and programs for the Arduino IDE.
 - **Fault dictionary.** Paste the message you got and read what to do.
 

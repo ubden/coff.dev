@@ -309,6 +309,48 @@ code, .code { font-variant-ligatures: none; }
 .licences summary code { float: right; color: var(--soft); }
 .licences pre { margin: 10px 0; padding: 14px; background: var(--deep); border-radius: 10px; white-space: pre-wrap; font: 400 12.5px/1.6 var(--mono); max-height: 320px; overflow: auto; }
 
+/* Tools */
+.tools { min-height: 100%; display: grid; grid-template-columns: 252px minmax(0, 1fr); }
+.tools > nav { display: grid; align-content: start; gap: 2px; padding: 24px 12px; background: var(--panel); border-right: 1px solid var(--edge); }
+.tools > nav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; color: var(--soft); text-decoration: none; }
+.tools > nav a:hover { color: var(--text); }
+.tools > nav a[aria-current] { color: var(--text); background: var(--edge); }
+.tools > nav a[aria-current] .icon { color: var(--gold); }
+.tools > section { max-width: 940px; padding: 36px clamp(20px, 5vw, 64px) 64px; }
+.tools .lead { margin-top: 8px; }
+.sum { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px 40px; margin-top: 26px; align-items: start; }
+.sum > .fields { gap: 18px; margin: 0; }
+.sum .field { margin: 0; }
+.field > label { color: var(--soft); font-size: 14px; }
+.field b { font-weight: 500; color: var(--text); }
+.number { display: flex; gap: 6px; align-items: center; }
+.number input { min-width: 0; flex: 1; }
+.number input[aria-invalid='true'] { border-color: var(--danger); }
+.sum .switch { justify-self: start; margin: 0; }
+.colors { flex-wrap: wrap; }
+.colors.small { gap: 6px; }
+.colors.small button { width: 23px; height: 23px; }
+.fields .button { justify-self: start; }
+.fields .button span { color: inherit; font-size: inherit; }
+.with-button { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fields .check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.fields .check input { width: 18px; height: 18px; accent-color: var(--live); }
+.fields input[type='range'] { padding: 0; border: 0; background: none; accent-color: var(--live); }
+.answer { padding: 22px 24px; border-radius: 14px; background: var(--raised); border: 1px solid var(--edge); }
+.answer-picture { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 120px; margin-bottom: 16px; }
+.answer-picture svg { max-width: 100%; }
+.answer .big { display: block; font-size: 42px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.answer .field { margin-top: 18px; }
+.answer details p { margin-top: 6px; }
+.schematic path { fill: none; stroke: #a9b8be; stroke-width: 2.4; stroke-linecap: round; }
+.schematic circle { fill: #a9b8be; }
+.schematic .hot { fill: #e0483f; }
+.schematic .live { fill: var(--live); }
+.schematic text { fill: var(--text); font: 500 15px var(--sans); }
+.schematic text.live { font-size: 19px; font-weight: 600; }
+.pixels { display: block; width: 100%; max-height: 360px; object-fit: contain; image-rendering: pixelated; margin-bottom: 14px; border-radius: 6px; background: #06090c; }
+
 /* Picture, lists and paper */
 .sheet { width: min(980px, 100% - 32px); max-height: calc(100% - 32px); padding: 0; border: 1px solid var(--edge-strong); border-radius: 16px; background: var(--panel); color: var(--text); overflow: auto; }
 .sheet::backdrop { background: #060a0cb8; }
@@ -363,6 +405,10 @@ code, .code { font-variant-ligatures: none; }
   .shelf { grid-column: 1; z-index: 6; width: 220px; border-right: 1px solid var(--edge); }
   .toggle { font-size: 0; gap: 0; }
   .bar { gap: 12px; padding: 0 12px; }
+  .tools { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .tools > nav { display: flex; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--edge); scrollbar-width: none; }
+  .tools > nav a { white-space: nowrap; }
+  .sum { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .bar { gap: 6px; }

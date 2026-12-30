@@ -2,7 +2,7 @@ export type Route =
   | { screen: 'home' | 'desk' | 'parts' | 'about' }
   | { screen: 'item'; id: string }
   | { screen: 'faults'; query: string }
-  | { screen: 'lessons' | 'kits'; id?: string };
+  | { screen: 'lessons' | 'kits' | 'tools'; id?: string };
 
 export function parseRoute(hash: string): Route {
   const [path = '', search = ''] = hash.replace(/^#\/?/, '').split('?');
@@ -17,7 +17,7 @@ export function parseRoute(hash: string): Route {
   if (screen === 'parts' && rest.length === 2) return { screen: 'item', id: rest.join('/') };
   if (screen === 'desk' || screen === 'parts' || screen === 'about') return { screen };
   if (screen === 'faults') return { screen, query: new URLSearchParams(search).get('q') ?? '' };
-  if (screen === 'lessons' || screen === 'kits') return rest[0] ? { screen, id: rest[0] } : { screen };
+  if (screen === 'lessons' || screen === 'kits' || screen === 'tools') return rest[0] ? { screen, id: rest[0] } : { screen };
   return { screen: 'home' };
 }
 
@@ -25,6 +25,6 @@ export function routeHash(r: Route): string {
   if (r.screen === 'home') return '#/';
   if (r.screen === 'item') return `#/parts/${r.id}`;
   if (r.screen === 'faults') return r.query ? `#/faults?q=${encodeURIComponent(r.query.replace(/[\ud800-\udfff]/gu, ''))}` : '#/faults';
-  if ((r.screen === 'lessons' || r.screen === 'kits') && r.id) return `#/${r.screen}/${r.id}`;
+  if ((r.screen === 'lessons' || r.screen === 'kits' || r.screen === 'tools') && r.id) return `#/${r.screen}/${r.id}`;
   return `#/${r.screen}`;
 }

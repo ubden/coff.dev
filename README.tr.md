@@ -21,6 +21,7 @@ npm run dev
 - Her parça ve kart için **uyumluluk ve güç bütçesi**.
 - **Yanında götür.** Devreni PNG, SVG ya da PDF olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
 - **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
+- **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu ve resmi ekran koduna çeviren dönüştürücü.
 - **Dersler ve bir kit.** Devreleri kablo denetiminden geçer, programları Arduino IDE içindir.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 

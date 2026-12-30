@@ -1,5 +1,5 @@
 import type { Category, PinKind, Text } from '@coff/catalog';
-import type { FitLevel, WireColor } from '@coff/project';
+import type { Band, FitLevel, WireColor } from '@coff/project';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
 
@@ -270,3 +270,110 @@ export const FUNCTION_HELP: [RegExp, Text][] = [
   [/^GATE$/, t('gerilim verince MOSFET\'i açar', 'a voltage here switches the MOSFET on')],
   [/^SINK$/, t('açılınca kendisine bağlı parçayı GND\'ye bağlar', 'connects the part to GND when it is switched on')],
 ];
+
+/** Colours of the bands on a resistor. */
+export const BAND: Record<Band, Text> = {
+  black: t('siyah', 'black'),
+  brown: t('kahverengi', 'brown'),
+  red: t('kırmızı', 'red'),
+  orange: t('turuncu', 'orange'),
+  yellow: t('sarı', 'yellow'),
+  green: t('yeşil', 'green'),
+  blue: t('mavi', 'blue'),
+  purple: t('mor', 'purple'),
+  gray: t('gri', 'gray'),
+  white: t('beyaz', 'white'),
+  gold: t('altın', 'gold'),
+  silver: t('gümüş', 'silver'),
+};
+
+export const TOOL = {
+  all: t('Araçlar', 'Tools'),
+  how: t('Nasıl hesaplandı?', 'How is it worked out?'),
+  hot: t('Direnç {} mW ısı üretir. Küçük (çeyrek watt) direnç fazla ısınır, daha büyüğünü kullan.', 'The resistor turns {} mW into heat. A small quarter watt resistor gets too hot, use a bigger one.'),
+  supply: t('Besleme', 'Supply'),
+
+  led: t('LED direnci', 'LED resistor'),
+  ledNote: t('LED tek başına çok akım çeker ve bozulur. Önüne konacak direnci bul.', 'An LED alone draws too much current and dies. Find the resistor that goes in front of it.'),
+  ledColor: t('LED rengi', 'Colour of the LED'),
+  ledCurrent: t('İstediğin akım', 'Current you want'),
+  ledCount: t('Art arda bağlı LED sayısı', 'LEDs in a row'),
+  ledAnswer: t('direnç kullan. LED\'den {} mA akım geçer.', 'is the resistor to use. {} mA flow through the LED.'),
+  ledHow: t('Satılan dirençlerden bunun hemen üstündeki seçilir, böylece akım istediğini geçmez.', 'The next higher value in the shop is chosen, so the current stays below what you asked for.'),
+  ledDark: t('Bu besleme yetmez: LED yanmak için {} V ister.', 'This supply is too weak: the LED needs {} V to light up.'),
+  ledTooMuch: t('Bu akım LED\'i bozar, en çok {} mA dayanır.', 'This current destroys the LED, it takes {} mA at most.'),
+  ledPin: t('Kartın pini bu kadar akım veremez. Araya bir transistör koy.', 'A pin of a board cannot give this much. Put a transistor in between.'),
+
+  bands: t('Direnç renkleri', 'Resistor colours'),
+  bandsNote: t('Direncin üstündeki renkleri sırayla seç, değerini oku. Aralığı geniş olan ya da altın renkli bant en sağda dursun.', 'Pick the colours on the resistor one after the other and read its value. Hold it so that the gold band, or the one with the wider gap, is on the right.'),
+  bandCount: t('Bant sayısı', 'Number of bands'),
+  bandWord: t('bant', 'bands'),
+  band: t('bant', 'band'),
+  bandsAnswer: t('Sapması en çok %{}: gerçek değeri {} ile {} arasındadır.', 'At most {}% off: the real value is between {} and {}.'),
+  bandsBack: t('Ya da değeri yaz, renkleri gör', 'Or type the value and see the colours'),
+  bandsHow: t('İlk {} bant rakamları verir. Sonraki bant kaç sıfır ekleneceğini, sonuncusu sapmayı söyler.', 'The first {} bands are digits. The next one says how many zeros follow, the last one how far off the value can be.'),
+
+  divider: t('Gerilim bölücü', 'Voltage divider'),
+  dividerNote: t('İki dirençle bir gerilimi küçült. Örnek: 5 V veren sensörü 3,3 V\'luk karta bağlamak.', 'Make a voltage smaller with two resistors, for example to connect a 5 V sensor to a 3.3 V board.'),
+  dividerIn: t('Giren gerilim', 'Voltage going in'),
+  dividerUpper: t('Üstteki direnç', 'Upper resistor'),
+  dividerLower: t('GND tarafındaki direnç', 'Resistor on the GND side'),
+  dividerWant: t('İstediğin gerilim', 'Voltage you want'),
+  dividerFind: t('Direnç bul', 'Find resistors'),
+  dividerAnswer: t('ortadaki noktadan çıkar. Dirençlerden sürekli {} mA geçer.', 'comes out in the middle. {} mA flow through the resistors all the time.'),
+  dividerSafe: t('3,3 V ile çalışan kartlar için uygun.', 'Fine for boards that work with 3.3 V.'),
+  dividerFive: t('3,3 V ile çalışan kartlar için yüksek, yalnız 5 V\'luk karta bağla.', 'Too high for boards that work with 3.3 V, connect it only to a 5 V board.'),
+  dividerHigh: t('Bütün kartlar için yüksek, pine bağlama.', 'Too high for every board, do not connect it to a pin.'),
+  dividerSignal: t('Yalnız sinyal içindir. Motor ya da kart beslemek için gerilim düşürücü modül kullan.', 'This is for signals only. Use a step-down module to feed a motor or a board.'),
+
+  ohm: t('Ohm kanunu', 'Ohm\'s law'),
+  ohmNote: t('Gerilim, akım ve dirençten ikisini yaz, üçüncüsünü bul.', 'Give two of voltage, current and resistance and find the third.'),
+  ohmFind: t('Hangisini arıyorsun?', 'Which one are you looking for?'),
+  volts: t('Gerilim', 'Voltage'),
+  milliamps: t('Akım', 'Current'),
+  ohms: t('Direnç', 'Resistance'),
+  ohmPower: t('Bu sırada {} mW ısı oluşur.', 'This makes {} mW of heat.'),
+
+  battery: t('Pil ne kadar gider?', 'How long does a battery last?'),
+  batteryNote: t('Pilin kapasitesini ve devrenin çektiği akımı yaz.', 'Give the capacity of the battery and the current the circuit draws.'),
+  batteryKind: t('Pil', 'Battery'),
+  batteryCapacity: t('Kapasite', 'Capacity'),
+  batteryDraw: t('Devrenin çektiği akım', 'Current of the circuit'),
+  batteryOther: t('başka', 'other'),
+  aa: t('AA kalem pil', 'AA battery'),
+  aaa: t('AAA ince kalem pil', 'AAA battery'),
+  nine: t('9 V pil', '9 V battery'),
+  lithium: t('18650 lityum pil', '18650 lithium cell'),
+  coin: t('CR2032 düğme pil', 'CR2032 coin cell'),
+  days: t('gün', 'days'),
+  hours: t('saat', 'hours'),
+  minutes: t('dakika', 'minutes'),
+  batteryAnswer: t('kadar çalışır. Pil eskidikçe ve soğukta süre kısalır.', 'or so. An old battery or a cold place makes it shorter.'),
+  coinWeak: t('Düğme pil bu kadar akımı uzun süre veremez.', 'A coin cell cannot give this much for long.'),
+  nineWeak: t('9 V pil bu akımda çabuk düşer. Motor ve WiFi için AA ya da lityum pil daha iyidir.', 'A 9 V battery drops quickly at this current. AA or lithium cells are better for motors and WiFi.'),
+
+  capacitor: t('Kondansatör kodu', 'Capacitor code'),
+  capacitorNote: t('Küçük kondansatörün üstünde değer yazmaz, kod yazar. Kodu yaz, değeri oku.', 'Small capacitors show a code, not a value. Type the code and read the value.'),
+  capacitorCode: t('Üstünde yazan', 'What is printed on it'),
+  capacitorUnknown: t('Bu bir kondansatör koduna benzemiyor. Kod iki ya da üç rakamdır.', 'This does not look like a capacitor code. A code has two or three digits.'),
+  capacitorHow: t('İlk iki rakam değeri, üçüncüsü arkasına kaç sıfır geleceğini söyler. Sonuç pikofaraddır (pF).', 'The first two digits are the value, the third says how many zeros follow. The result is in picofarads (pF).'),
+
+  picture: t('Resimden ekran kodu', 'Picture to display code'),
+  pictureNote: t('Bir resim seç, programına ekleyip ekranda göstereceğin hâle gelsin. Resim bilgisayarından çıkmaz.', 'Choose a picture and get it in the form your program can show on a display. The picture stays on your computer.'),
+  pictureOpen: t('Resim seç', 'Choose a picture'),
+  pictureBad: t('Bu dosya açılamadı. PNG ya da JPG dene.', 'This file cannot be opened. Try a PNG or JPG.'),
+  picturePreview: t('Ekranda görünüşü', 'How it looks on the display'),
+  pictureFill: t('Ekranı doldur, taşanı kes', 'Fill the display and cut off the rest'),
+  pictureDither: t('Gri tonları noktalarla göster', 'Show grey tones with points'),
+  pictureInvert: t('Açık ve koyuyu değiştir', 'Swap light and dark'),
+  pictureThreshold: t('Hangi parlaklıktan sonra yansın', 'How bright a point must be to light up'),
+  pictureCopy: t('Kodu kopyala', 'Copy the code'),
+  pictureUse: t('Ekranda göstermek için', 'To show it on the display'),
+  pictureFits: t('yer kaplar.', 'of memory.'),
+  pictureBig: t('yer kaplar. Arduino Uno\'ya sığmaz, ESP32 ya da Pico kullan.', 'of memory. Too much for an Arduino Uno, use an ESP32 or a Pico.'),
+  screen: t('Ekran', 'Display'),
+  width: t('Genişlik', 'Width'),
+  height: t('Yükseklik', 'Height'),
+  bytes: t('bayt', 'bytes'),
+  moreLines: t('satır daha', 'more lines'),
+};
