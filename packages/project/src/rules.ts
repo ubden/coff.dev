@@ -509,7 +509,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
         'led-no-resistor',
         'danger',
         t('LED dirençsiz bağlı', 'LED without a resistor'),
-        t(`${when.tr}${me.tr} için akımı sınırlayan bir direnç yok; LED ya da pin yanabilir. Araya 220 Ω koy.`, `${when.en}no resistor limits the current of ${me.en}; the LED or the pin can burn out. Add 220 Ω.`),
+        t(`${when.tr}${me.tr} için akımı sınırlayan bir direnç yok; LED ya da pin yanabilir. Araya 220 Ω koy.`, `${when.en}No resistor limits the current of ${me.en}; the LED or the pin can burn out. Add 220 Ω.`),
         ends,
       );
       return;

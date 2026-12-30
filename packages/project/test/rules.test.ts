@@ -52,6 +52,12 @@ describe('checkProject', () => {
   ];
   for (const [rule, parts, wires] of cases) it(`finds "${rule}" in ${wires}`, () => expect(rules(parts, wires)).toContain(rule));
 
+  it('writes whole sentences in both languages', () => {
+    // The names in the test catalogue are written small.
+    const names = [...catalogue.values()].flatMap((i) => [i.name, ...i.pins.map((p) => p.id)]);
+    for (const [, parts, wires] of cases) for (const { title, text } of checkProject(build(parts, wires), catalogue)) for (const said of [title.tr, title.en, text.tr, text.en]) if (!names.some((n) => said.startsWith(n))) expect(said).toMatch(/^[^a-zçğıöşü].*[^\s]$/);
+  });
+
   it('has nothing to say about a motor with a transistor, a resistor and a diode', () =>
     expect(rules({ u: 'uno', q: 'npn', r: 'resistor', m: 'motor', d: 'diode' }, 'u.D2-r.1 r.2-q.B q.E-u.GND1 q.C-m.1 m.2-u.5V d.K-u.5V d.A-q.C')).toEqual([]));
 
