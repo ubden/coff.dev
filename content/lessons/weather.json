@@ -1,0 +1,333 @@
+{
+ "id": "weather",
+ "order": 16,
+ "minutes": 30,
+ "title": {
+  "tr": "Hava istasyonu",
+  "en": "Weather station"
+ },
+ "summary": {
+  "tr": "Sıcaklık, nem ve hava basıncını ölç, küçük ekranda göster.",
+  "en": "Measure temperature, humidity and air pressure and show them on a small display."
+ },
+ "project": {
+  "format": 1,
+  "name": "Weather station",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     5.23,
+     0.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "bme",
+    "item": "generic/bme280-module",
+    "at": [
+     61.59,
+     25.39
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     58,
+     66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "b27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "b28"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart yerinde dursun",
+    "en": "Leave the board where it is"
+   },
+   "text": {
+    "tr": "Önceki dersin LED'ini, direncini ve sensörünü çıkar. Kart ilk derste taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
+    "en": "Take out the LED, the resistor and the sensor of the last lesson. The board stays where you put it in the first lesson: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND2"
+    ],
+    [
+     "bb",
+     "a1"
+    ],
+    [
+     "bb",
+     "a2"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hava sensörünü tak",
+    "en": "Plug in the weather sensor"
+   },
+   "text": {
+    "tr": "BME280'i bacakları c sırasında 25-28. sütunlara gelecek şekilde tak. VIN artı raya, GND eksi raya, SCL D22'ye (14. sütun), SDA D21'e (11. sütun) gider. Bacak sırası modülden modüle değişir, üstündeki yazıya bak. Üstünde BMP280 yazan modül nemi ölçmez ve bu programla açılmaz.",
+    "en": "Plug the BME280 in with its legs in row c, columns 25 to 28. VIN goes to the plus rail, GND to the minus rail, SCL to D22 (column 14) and SDA to D21 (column 11). The order of the legs differs between modules, read the print. A module marked BMP280 does not measure humidity and does not start with this program."
+   },
+   "pins": [
+    [
+     "bme",
+     "VIN"
+    ],
+    [
+     "bme",
+     "GND"
+    ],
+    [
+     "bme",
+     "SCL"
+    ],
+    [
+     "bme",
+     "SDA"
+    ],
+    [
+     "bb",
+     "a14"
+    ],
+    [
+     "bb",
+     "a11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Ekran masada durur; bir ucu dişi dört kablo kullan. GND eksi raya, VCC artı raya gider. SCL ile SDA sensörün iki telini paylaşır: 27. ve 28. sütunlara tak.",
+    "en": "The display lies on the desk; use four wires with a socket at one end. GND goes to the minus rail, VCC to the plus rail. SCL and SDA share the two wires of the sensor: plug them into columns 27 and 28."
+   },
+   "pins": [
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "bb",
+     "b27"
+    ],
+    [
+     "bb",
+     "b28"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki parça, iki tel",
+    "en": "Two parts, two wires"
+   },
+   "text": {
+    "tr": "Sensör ve ekran aynı iki teli kullanır, çünkü her birinin ayrı bir adresi var: sensör 0x76, ekran 0x3C. Kart önce adresi söyler, yalnız o parça cevap verir. Bu yola I2C denir.",
+    "en": "The sensor and the display use the same two wires, because each has an address of its own: 0x76 for the sensor, 0x3C for the display. The board first says the address and only that part answers. This is called I2C."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kütüphaneleri kur ve yükle",
+    "en": "Install the libraries and upload"
+   },
+   "text": {
+    "tr": "Kütüphane Yöneticisi'nden \"Adafruit BME280 Library\" ile \"Adafruit SSD1306\" kütüphanelerini kur. Yanında gelen öbür kütüphaneleri de kurmasına izin ver. Sensöre hafifçe üfle: sıcaklık ve nem yükselir.",
+    "en": "Install \"Adafruit BME280 Library\" and \"Adafruit SSD1306\" from the Library Manager and let it add the libraries they need. Breathe on the sensor: temperature and humidity go up."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_BME280.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_BME280 sensor;\n\nvoid stopWith(const char* message) {\n  while (true) {\n    Serial.println(message);\n    delay(2000);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();  // SDA D21, SCL D22\n  if (!sensor.begin(0x76)) {\n    stopWith(\"Sensor bulunamadi, kablolara bak\");\n  }\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    stopWith(\"Ekran icin bellek yetmedi\");\n  }\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(sensor.readTemperature(), 1);\n  screen.print(\" C\");\n  screen.setCursor(0, 24);\n  screen.print(\"Nem %\");\n  screen.print(sensor.readHumidity(), 0);\n  screen.setCursor(0, 48);\n  screen.print(sensor.readPressure() / 100.0, 0);  // Pascal'ı hPa'ya çevirir\n  screen.print(\" hPa\");\n  screen.display();\n  delay(1000);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <Adafruit_BME280.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nAdafruit_BME280 sensor;\n\nvoid stopWith(const char* message) {\n  while (true) {\n    Serial.println(message);\n    delay(2000);\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();  // SDA D21, SCL D22\n  if (!sensor.begin(0x76)) {\n    stopWith(\"No sensor, check the wires\");\n  }\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    stopWith(\"Not enough memory for the display\");\n  }\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(sensor.readTemperature(), 1);\n  screen.print(\" C\");\n  screen.setCursor(0, 24);\n  screen.print(\"RH %\");\n  screen.print(sensor.readHumidity(), 0);\n  screen.setCursor(0, 48);\n  screen.print(sensor.readPressure() / 100.0, 0);  // turns Pascal into hPa\n  screen.print(\" hPa\");\n  screen.display();\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Basınç sana ne anlatır?",
+    "en": "What does the pressure tell you?"
+   },
+   "answer": {
+    "tr": "Birkaç saat içinde belirgin düşüyorsa çoğu zaman yağış ya da rüzgâr gelir, yükseliyorsa hava açar. Deniz kıyısında 1013 hPa civarı okursun; her 8 metre çıkışta yaklaşık 1 hPa azalır.",
+    "en": "If it drops clearly within a few hours, rain or wind often follows; if it rises, the sky clears. By the sea you read about 1013 hPa; it falls by about 1 hPa for every 8 metres you climb."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Seri ekranda \"Sensor bulunamadi\" yazıyor. Neye bakarsın?",
+    "en": "The serial monitor says \"No sensor\". What do you check?"
+   },
+   "answer": {
+    "tr": "Önce VIN ve GND, sonra SCL ile SDA yer değiştirmiş mi diye bak. İkisi de doğruysa modülün adresi 0x77 olabilir; programdaki 0x76 yerine onu dene.",
+    "en": "First VIN and GND, then whether SCL and SDA are swapped. If both are right, the module may use the address 0x77; try it in place of 0x76."
+   }
+  }
+ ]
+}

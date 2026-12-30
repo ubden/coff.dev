@@ -22,7 +22,8 @@ npm run dev
 - **Take it with you.** A circuit as PNG, SVG or PDF, with a parts list and a wiring table for spreadsheets.
 - **Open Wokwi circuits** from a `diagram.json` or the downloaded archive.
 - **Tools for the bench:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, and a converter that turns a picture into code for a display.
-- **Lessons and a kit**, with circuits that pass the wiring check and programs for the Arduino IDE.
+- **Lessons and two kits** (Arduino Uno and ESP32), with circuits that pass the wiring check and programs for the Arduino IDE.
+- **Ask somebody.** Copy a circuit as text with its limits and warnings and paste it into a chat with a friend or an assistant.
 - **Fault dictionary.** Paste the message you got and read what to do.
 
 Programs are not compiled or run yet. "Sample values" shows made up values and says so.
@@ -59,7 +60,7 @@ The interface uses React and TypeScript, PixiJS for the drawing and three.js for
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems as described in [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), and for the files of the catalogue and the lessons [docs/item-format.md](docs/item-format.md) and [docs/lesson-format.md](docs/lesson-format.md). Report security problems as described in [SECURITY.md](SECURITY.md).
 
 ## License
 

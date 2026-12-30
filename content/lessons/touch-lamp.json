@@ -1,0 +1,273 @@
+{
+ "id": "touch-lamp",
+ "order": 13,
+ "minutes": 25,
+ "title": {
+  "tr": "Dokunmatik lamba",
+  "en": "Touch lamp"
+ },
+ "summary": {
+  "tr": "ESP32 parmağını düğmesiz de fark eder. Bir kablonun ucuna dokun, ışık yansın.",
+  "en": "The ESP32 feels your finger without any button. Touch the end of a wire and the light comes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "Touch lamp",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     5.23,
+     0.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.27,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.4,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a32"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kartı tak",
+    "en": "Plug in the board"
+   },
+   "text": {
+    "tr": "Kartı breadboard'un sol ucuna tak, USB girişi dışarı baksın. 3V3 yazan pin 1. sütuna gelir. Bu kart geniştir: alttaki sırada her pin için yalnız bir boş delik kalır, bize o yeter. Senin kartında pinlerin sırası başkaysa üstündeki yazılara göre bağla.",
+    "en": "Plug the board into the left end of the breadboard with the USB socket facing out. The pin marked 3V3 goes into column 1. This board is wide: each pin of the lower row has only one free hole left, which is all we need. If the pins of your board stand in another order, go by the names printed on it."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "D23"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Raylara güç ver",
+    "en": "Power the rails"
+   },
+   "text": {
+    "tr": "1. sütundaki 3V3 pinini artı raya, 2. sütundaki GND pinini eksi raya bağla. ESP32 3,3 V ile çalışır; pinlerine 5 V verme, çip bozulur.",
+    "en": "Connect pin 3V3 in column 1 to the plus rail and GND in column 2 to the minus rail. The ESP32 works with 3.3 V; never put 5 V on its pins, that damages the chip."
+   },
+   "pins": [
+    [
+     "bb",
+     "a1"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "a2"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığı kur",
+    "en": "Build the light"
+   },
+   "text": {
+    "tr": "Direnci 40. sütundan 44. sütuna tak. LED'in uzun bacağı 44'e, kısa bacağı 45'e gelir. 45. sütunu eksi raya bağla. Kartın D18 pini 9. sütundadır; oradan 40. sütuna yeşil bir kablo çek.",
+    "en": "Put the resistor from column 40 to column 44. The long leg of the LED goes into 44, the short one into 45. Connect column 45 to the minus rail. Pin D18 of the board sits in column 9; run a green wire from there to column 40."
+   },
+   "pins": [
+    [
+     "bb",
+     "a9"
+    ],
+    [
+     "bb",
+     "a40"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "bb",
+     "L-37"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dokunma ucunu yap",
+    "en": "Make the touch wire"
+   },
+   "text": {
+    "tr": "D4 pini 5. sütundadır. Oradan 32. sütuna sarı bir kablo çek. Aynı sütuna bir kablo daha tak ve öbür ucunu havada bırak: dokunacağın yer o metal uç. İstersen ucuna bir parça alüminyum folyo sar, büyür.",
+    "en": "Pin D4 sits in column 5. Run a yellow wire from there to column 32. Plug one more wire into the same column and leave its other end in the air: that metal end is where you touch. Wrap a piece of aluminium foil around it if you want it bigger."
+   },
+   "pins": [
+    [
+     "bb",
+     "a5"
+    ],
+    [
+     "bb",
+     "a32"
+    ],
+    [
+     "esp",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı yükle",
+    "en": "Upload the program"
+   },
+   "text": {
+    "tr": "Arduino IDE'nin Kart Yöneticisi'nde \"esp32\" ara ve Espressif'in paketini kur. Kart olarak \"DOIT ESP32 DEVKIT V1\" seç, programı yükle. Bazı kartlarda ekranda \"Connecting\" yazınca karttaki BOOT düğmesini basılı tutmak gerekir. Kart açılırken uca dokunma; program o sırada boş değeri ölçer.",
+    "en": "Search for \"esp32\" in the Boards Manager of the Arduino IDE and install the package by Espressif. Choose \"DOIT ESP32 DEVKIT V1\" as the board and upload the program. Some boards want you to hold their BOOT button while the screen says \"Connecting\". Do not touch the wire while the board starts; the program measures the idle value then."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int TOUCH_PIN = 4;\nconst int LED_PIN = 18;\n\nint idle = 0;         // kimse dokunmazken ölçülen değer\nbool on = false;      // ışık açık mı?\nbool before = false;  // az önce dokunuluyor muydu?\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  delay(500);\n  long sum = 0;\n  for (int i = 0; i < 20; i++) {\n    sum = sum + touchRead(TOUCH_PIN);\n    delay(10);\n  }\n  idle = sum / 20;    // 20 ölçümün ortalaması\n}\n\nvoid loop() {\n  int value = touchRead(TOUCH_PIN);\n  bool touched = abs(value - idle) > idle / 4;  // dörtte birden çok değişti mi?\n  if (touched && !before) {\n    on = !on;         // açıksa kapat, kapalıysa aç\n    digitalWrite(LED_PIN, on);\n  }\n  before = touched;\n  delay(50);\n}\n",
+  "en": "const int TOUCH_PIN = 4;\nconst int LED_PIN = 18;\n\nint idle = 0;         // value while nobody touches\nbool on = false;      // is the light on?\nbool before = false;  // was it touched a moment ago?\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  delay(500);\n  long sum = 0;\n  for (int i = 0; i < 20; i++) {\n    sum = sum + touchRead(TOUCH_PIN);\n    delay(10);\n  }\n  idle = sum / 20;    // average of 20 readings\n}\n\nvoid loop() {\n  int value = touchRead(TOUCH_PIN);\n  bool touched = abs(value - idle) > idle / 4;  // changed by more than a quarter?\n  if (touched && !before) {\n    on = !on;         // off if it was on, on if it was off\n    digitalWrite(LED_PIN, on);\n  }\n  before = touched;\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kart parmağını nasıl fark ediyor?",
+    "en": "How does the board feel your finger?"
+   },
+   "answer": {
+    "tr": "Vücudun biraz elektrik yükü tutar. ESP32 ucu saniyede binlerce kez doldurup boşaltır; dokununca dolması uzar ve ölçtüğü sayı değişir. Telefon ekranı da buna benzer bir yolla çalışır.",
+    "en": "Your body holds a little electric charge. The ESP32 fills and empties the wire thousands of times a second; when you touch it, filling takes longer and the number it measures changes. A phone screen works in a similar way."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Işık kendi kendine yanıp sönüyorsa ne yaparsın?",
+    "en": "What do you do if the light switches by itself?"
+   },
+   "answer": {
+    "tr": "Kabloyu kısalt ve öbür kablolardan uzaklaştır. Yetmezse programdaki idle / 4 yerine idle / 3 yaz; o zaman daha büyük bir değişim bekler.",
+    "en": "Use a shorter wire and keep it away from the others. If that is not enough, write idle / 3 instead of idle / 4; the program then waits for a bigger change."
+   }
+  }
+ ]
+}

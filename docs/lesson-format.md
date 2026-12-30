@@ -1,0 +1,49 @@
+# Lessons and kits
+
+A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons for the parts of one box, `content/kits/<id>.json`. Both are read by the app as they are; there is no build step.
+
+## Lesson
+
+| Field | Meaning |
+|---|---|
+| `id` | Same as the file name, lower case with dashes |
+| `order` | Position in the list, a number no other lesson has |
+| `title`, `summary` | Turkish and English, like every text here: `{ "tr": "...", "en": "..." }` |
+| `minutes` | Time a beginner needs, building included |
+| `project` | The finished circuit, the same format the app saves |
+| `steps` | `title`, `text` and, if the step talks about pins, `pins` as `[["uno", "D8"], ["led", "A"]]`. The drawing points at them |
+| `code` | The program, once with Turkish and once with English comments |
+| `questions` | `ask` and `answer`: something to think about, not a test |
+
+The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
+
+### What the tests check
+
+`npm test` builds every lesson. It fails if
+
+- a text is missing in one language;
+- a step points at a pin that does not exist;
+- a part is not connected;
+- the wiring check has a warning about the circuit;
+- the two programs differ in more than comments and texts on a screen;
+- a program has no `setup()` or no `loop()`.
+
+### How to write one
+
+- One new idea per lesson. Everything else should be known from a lesson before it.
+- Say which column or pin a leg goes to, then say why.
+- Short sentences, words a 12 year old knows. A technical word is fine if the same sentence explains it.
+- Give the current when a part is driven by a pin, and keep it below `ioMilliampsSafe` of the board.
+- Wires: red for plus, black for GND, other colours for signals. Allowed are red, black, yellow, green, blue, orange, purple and white.
+- Name the library and its author, and say what the person sees when it works.
+- Texts that appear on a small display use letters its font has. Most libraries have no `ı`, `ş` or `ğ`.
+- Try the program on a real board if you own one, and say so in the pull request. If you could not, say that too.
+
+## Kit
+
+| Field | Meaning |
+|---|---|
+| `id`, `order`, `title`, `summary` | As in a lesson |
+| `lessons` | Lesson ids in the order to do them |
+
+A kit uses one board. The app adds up the parts of its lessons, so there is no part list to write.

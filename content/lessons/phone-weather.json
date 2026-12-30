@@ -1,0 +1,240 @@
+{
+ "id": "phone-weather",
+ "order": 17,
+ "minutes": 25,
+ "title": {
+  "tr": "Hava durumu telefonunda",
+  "en": "The weather on your phone"
+ },
+ "summary": {
+  "tr": "Son iki projeyi birleştir: sensörün ölçtüklerini telefonunda canlı gör.",
+  "en": "Join the last projects: see live what the sensor measures on your phone."
+ },
+ "project": {
+  "format": 1,
+  "name": "Phone weather",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     5.23,
+     0.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "bme",
+    "item": "generic/bme280-module",
+    "at": [
+     61.59,
+     25.39
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart yerinde dursun",
+    "en": "Leave the board where it is"
+   },
+   "text": {
+    "tr": "Kart ilk derste taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
+    "en": "The board stays where you put it in the first lesson: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND2"
+    ],
+    [
+     "bb",
+     "a1"
+    ],
+    [
+     "bb",
+     "a2"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensör yerinde kalsın",
+    "en": "Keep the sensor"
+   },
+   "text": {
+    "tr": "BME280 \"Hava istasyonu\" dersindeki gibi bağlı kalır. Ekran artık telefonun; küçük ekranı çıkarabilirsin.",
+    "en": "The BME280 stays connected as in \"Weather station\". Your phone is the display now; you can take out the small one."
+   },
+   "pins": [
+    [
+     "bme",
+     "VIN"
+    ],
+    [
+     "bme",
+     "GND"
+    ],
+    [
+     "bme",
+     "SCL"
+    ],
+    [
+     "bme",
+     "SDA"
+    ],
+    [
+     "bb",
+     "a14"
+    ],
+    [
+     "bb",
+     "a11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yükle ve bağlan",
+    "en": "Upload and connect"
+   },
+   "text": {
+    "tr": "Parolayı değiştir, programı yükle, telefonunla \"Coff-Hava\" ağına bağlan ve tarayıcıya 192.168.4.1 yaz. Sayfa her 5 saniyede kendini yeniler.",
+    "en": "Change the password, upload the program, connect your phone to the network \"Coff-Weather\" and type 192.168.4.1 into the browser. The page reloads itself every 5 seconds."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kartı dolaştır",
+    "en": "Take the board for a walk"
+   },
+   "text": {
+    "tr": "Kartı bir USB taşınabilir şarj cihazına tak ve buzdolabının yanına, pencerenin önüne, güneşe koy. Telefondan hangi yerin serin, hangisinin nemli olduğunu izle.",
+    "en": "Plug the board into a USB power bank and put it beside the fridge, by the window or in the sun. Watch on your phone which place is cool and which one is damp."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_BME280.h>\n\nconst char* WIFI_NAME = \"Coff-Hava\";\nconst char* WIFI_PASSWORD = \"kendi-parolan\";  // en az 8 karakter, kendininkini yaz\n\nWebServer server(80);\nAdafruit_BME280 sensor;\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'>\";\n  page += \"<meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='5'>\";  // 5 saniyede bir yenile\n  page += \"<body style='font-family:sans-serif;text-align:center'>\";\n  page += \"<h1>\" + String(sensor.readTemperature(), 1) + \" °C</h1>\";\n  page += \"<h2>Nem %\" + String(sensor.readHumidity(), 0) + \"</h2>\";\n  page += \"<p>\" + String(sensor.readPressure() / 100.0, 0) + \" hPa</p>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  while (!sensor.begin(0x76)) {\n    Serial.println(\"Sensor bulunamadi, kablolara bak\");\n    delay(2000);\n  }\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n#include <Wire.h>\n#include <Adafruit_BME280.h>\n\nconst char* WIFI_NAME = \"Coff-Weather\";\nconst char* WIFI_PASSWORD = \"your-password\";  // at least 8 characters, use your own\n\nWebServer server(80);\nAdafruit_BME280 sensor;\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'>\";\n  page += \"<meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='5'>\";  // reload every 5 seconds\n  page += \"<body style='font-family:sans-serif;text-align:center'>\";\n  page += \"<h1>\" + String(sensor.readTemperature(), 1) + \" °C</h1>\";\n  page += \"<h2>Humidity \" + String(sensor.readHumidity(), 0) + \" %</h2>\";\n  page += \"<p>\" + String(sensor.readPressure() / 100.0, 0) + \" hPa</p>\";\n  server.send(200, \"text/html\", page);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  while (!sensor.begin(0x76)) {\n    Serial.println(\"No sensor, check the wires\");\n    delay(2000);\n  }\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);\n  server.on(\"/\", showPage);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sensör havanın değil de kartın sıcaklığını ölçüyor olabilir mi?",
+    "en": "Could the sensor be measuring the board instead of the air?"
+   },
+   "answer": {
+    "tr": "Evet, biraz. ESP32 WiFi açıkken ısınır ve yakınındaki havayı da ısıtır. Sensörü kablolarla karttan uzaklaştırırsan ölçtüğün sayı bir iki derece düşebilir.",
+    "en": "Yes, a little. The ESP32 gets warm while WiFi is on and warms the air around it. Move the sensor away from the board with longer wires and the number may drop by a degree or two."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Aynı anda iki telefon bağlanırsa ne olur?",
+    "en": "What happens when two phones connect at once?"
+   },
+   "answer": {
+    "tr": "İkisi de aynı sayfayı görür. Kart istekleri sırayla yanıtlar; bu ağa aynı anda dört cihaz bağlanabilir.",
+    "en": "Both see the same page. The board answers one after the other; four devices can join this network at the same time."
+   }
+  }
+ ]
+}

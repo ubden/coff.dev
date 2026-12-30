@@ -1,0 +1,7 @@
+{
+  "id": "esp32",
+  "order": 2,
+  "title": { "tr": "ESP32 kiti", "en": "ESP32 kit" },
+  "summary": { "tr": "WiFi'li bir kartla dokunmatik lamba, telefondan yanan ışık, bitki bekçisi ve hava istasyonu. Başlangıç kitinden sonrası için.", "en": "A touch lamp, a light you switch from your phone, a plant keeper and a weather station with a board that has WiFi. For after the starter kit." },
+  "lessons": ["touch-lamp", "phone-lamp", "plant", "weather", "phone-weather"]
+}

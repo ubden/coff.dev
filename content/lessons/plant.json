@@ -1,0 +1,308 @@
+{
+ "id": "plant",
+ "order": 15,
+ "minutes": 25,
+ "title": {
+  "tr": "Bitki bekçisi",
+  "en": "Plant keeper"
+ },
+ "summary": {
+  "tr": "Toprağın nemini ölç, bitki susayınca kırmızı ışık yansın.",
+  "en": "Measure how wet the soil is. A red light tells you when the plant is thirsty."
+ },
+ "project": {
+  "format": 1,
+  "name": "Plant keeper",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     5.23,
+     0.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.27,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.4,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "soil",
+    "item": "dfrobot/sen0193",
+    "at": [
+     40,
+     66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "soil",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "soil",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "soil",
+     "A"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart yerinde dursun",
+    "en": "Leave the board where it is"
+   },
+   "text": {
+    "tr": "Kart ilk derste taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar.",
+    "en": "The board stays where you put it in the first lesson: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND2"
+    ],
+    [
+     "bb",
+     "a1"
+    ],
+    [
+     "bb",
+     "a2"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık yerinde kalsın",
+    "en": "Keep the light"
+   },
+   "text": {
+    "tr": "Işık önceki derslerdekiyle aynı: D18, direnç, LED, eksi ray.",
+    "en": "The light is the same as before: D18, resistor, LED, minus rail."
+   },
+   "pins": [
+    [
+     "bb",
+     "a9"
+    ],
+    [
+     "bb",
+     "a40"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "bb",
+     "L-37"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Nem sensörünü bağla",
+    "en": "Connect the moisture sensor"
+   },
+   "text": {
+    "tr": "Sensörün kablosunda üç tel var: siyah eksi raya, kırmızı artı raya, sarı D4'e (5. sütun) gider. Tellerin ucu dişiyse araya erkek uçlu birer kablo tak.",
+    "en": "The cable of the sensor has three wires: black goes to the minus rail, red to the plus rail and yellow to D4 (column 5). If the wires end in sockets, put a jumper wire with pins in between."
+   },
+   "pins": [
+    [
+     "soil",
+     "GND"
+    ],
+    [
+     "soil",
+     "VCC"
+    ],
+    [
+     "soil",
+     "A"
+    ],
+    [
+     "bb",
+     "a5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kuru ve ıslak sayını bul",
+    "en": "Find your dry and wet numbers"
+   },
+   "text": {
+    "tr": "Programı yükle ve seri ekranı 115200 hızında aç. Sensör havadayken yazan sayıyı not et. Sonra sensörü çizgisine kadar bir bardak suya sok ve o sayıyı da yaz. Bu iki sayıyı programdaki DRY ve WET yerine koyup yeniden yükle. Üstteki elektronik kısım ıslanmamalı.",
+    "en": "Upload the program and open the serial monitor at 115200. Note the number while the sensor is in the air. Then put it into a glass of water up to its line and note that number too. Write the two numbers in place of DRY and WET and upload again. The electronic part at the top must stay dry."
+   }
+  },
+  {
+   "title": {
+    "tr": "Toprağa batır",
+    "en": "Put it into the soil"
+   },
+   "text": {
+    "tr": "Sensörü çizgisine kadar toprağa batır. Nem yüzde 30'un altına inince ışık yanar. Bitkini sulayınca birkaç saniyede söner.",
+    "en": "Push the sensor into the soil up to its line. The light comes on when the moisture drops below 30 percent. Water the plant and it goes out within seconds."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int SENSOR_PIN = 4;\nconst int LED_PIN = 18;\nconst int DRY = 2600;  // sensör havadayken okunan sayı\nconst int WET = 1100;  // sensör sudayken okunan sayı\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  int value = analogRead(SENSOR_PIN);\n  int percent = map(value, DRY, WET, 0, 100);\n  percent = constrain(percent, 0, 100);  // 0'ın altına, 100'ün üstüne çıkmasın\n\n  Serial.print(\"Okunan: \");\n  Serial.print(value);\n  Serial.print(\"  Nem: %\");\n  Serial.println(percent);\n\n  digitalWrite(LED_PIN, percent < 30);   // susadıysa yak\n  delay(1000);\n}\n",
+  "en": "const int SENSOR_PIN = 4;\nconst int LED_PIN = 18;\nconst int DRY = 2600;  // number while the sensor is in the air\nconst int WET = 1100;  // number while the sensor is in water\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  int value = analogRead(SENSOR_PIN);\n  int percent = map(value, DRY, WET, 0, 100);\n  percent = constrain(percent, 0, 100);  // stay between 0 and 100\n\n  Serial.print(\"Reading: \");\n  Serial.print(value);\n  Serial.print(\"  Moisture: %\");\n  Serial.println(percent);\n\n  digitalWrite(LED_PIN, percent < 30);   // on when it is thirsty\n  delay(1000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Toprak ıslandıkça sayı neden küçülüyor?",
+    "en": "Why does the number get smaller when the soil gets wetter?"
+   },
+   "answer": {
+    "tr": "Sensör böyle yapılmış: çevresinde ne kadar çok su varsa çıkışındaki gerilim o kadar düşer. map komutu bunu ters çevirir, büyük sayı kuru, küçük sayı ıslak olur.",
+    "en": "The sensor is made that way: the more water around it, the lower the voltage at its output. The map command turns this round, so a big number means dry and a small one wet."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Bu projeye WiFi eklersen ölçüm neden bozulur?",
+    "en": "Why does the measurement fail when you add WiFi?"
+   },
+   "answer": {
+    "tr": "ESP32'de D4'ün ölçüm birimini WiFi de kullanır, ikisi aynı anda çalışmaz. WiFi'li projede sensörü kartın öbür kenarındaki D34'e bağla; onun ölçüm birimi ayrıdır.",
+    "en": "On the ESP32 WiFi uses the same measuring unit as D4, and both cannot run at once. In a project with WiFi connect the sensor to D34 on the other edge of the board; that one has its own unit."
+   }
+  }
+ ]
+}

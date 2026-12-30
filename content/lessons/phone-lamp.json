@@ -1,0 +1,235 @@
+{
+ "id": "phone-lamp",
+ "order": 14,
+ "minutes": 30,
+ "title": {
+  "tr": "Telefondan yak",
+  "en": "Switch it from your phone"
+ },
+ "summary": {
+  "tr": "Kart kendi WiFi ağını kurar ve küçük bir sayfa açar. Işığı telefonundan yakarsın, internet gerekmez.",
+  "en": "The board makes its own WiFi network and serves a small page. Switch the light from your phone, no internet needed."
+ },
+ "project": {
+  "format": 1,
+  "name": "Phone lamp",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     5.23,
+     0.05
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.27,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.4,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart yerinde dursun",
+    "en": "Leave the board where it is"
+   },
+   "text": {
+    "tr": "Kart ilk derste taktığın yerde kalır: 3V3 pini 1. sütunda, a1 artı raya, a2 eksi raya bağlı. Kablo sökerken ve takarken USB'yi çıkar. Işık \"Dokunmatik lamba\" dersindekiyle aynıdır, sarı dokunma kablosunu çıkarabilirsin.",
+    "en": "The board stays where you put it in the first lesson: pin 3V3 in column 1, a1 connected to the plus rail, a2 to the minus rail. Unplug USB while you change the wires. The light is the same as in \"Touch lamp\"; you can take out the yellow touch wire."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "GND2"
+    ],
+    [
+     "bb",
+     "a1"
+    ],
+    [
+     "bb",
+     "a2"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığı denetle",
+    "en": "Check the light"
+   },
+   "text": {
+    "tr": "D18 (9. sütun) direnç üzerinden LED'in uzun bacağına, kısa bacak eksi raya gider.",
+    "en": "D18 (column 9) goes through the resistor to the long leg of the LED, the short leg to the minus rail."
+   },
+   "pins": [
+    [
+     "bb",
+     "a9"
+    ],
+    [
+     "bb",
+     "a40"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "bb",
+     "L-37"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parolayı seç ve yükle",
+    "en": "Choose a password and upload"
+   },
+   "text": {
+    "tr": "Programın başındaki parolayı kendi parolanla değiştir; en az 8 karakter olmalı, yoksa ağ açılmaz. WiFi ve WebServer kütüphaneleri ESP32 paketiyle birlikte gelir, ayrıca bir şey kurmazsın.",
+    "en": "Replace the password at the top of the program with your own; it needs 8 characters or more, otherwise the network does not start. The WiFi and WebServer libraries come with the ESP32 package, there is nothing else to install."
+   }
+  },
+  {
+   "title": {
+    "tr": "Telefonunla bağlan",
+    "en": "Connect your phone"
+   },
+   "text": {
+    "tr": "Telefonun WiFi listesinde \"Coff-Lamba\" ağını seç ve parolayı yaz. Telefon \"bu ağda internet yok\" derse bağlı kalmayı seç. Tarayıcıya 192.168.4.1 yaz: sayfada tek bir düğme var, basınca ışık yanar ya da söner.",
+    "en": "Choose the network \"Coff-Lamp\" in the WiFi list of your phone and type the password. If the phone says \"no internet\", choose to stay connected. Type 192.168.4.1 into the browser: the page has a single button that switches the light on or off."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst char* WIFI_NAME = \"Coff-Lamba\";\nconst char* WIFI_PASSWORD = \"kendi-parolan\";  // en az 8 karakter, kendininkini yaz\nconst int LED_PIN = 18;\n\nWebServer server(80);\nbool on = false;\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'>\";\n  page += \"<meta name='viewport' content='width=device-width'>\";\n  page += \"<body style='font-family:sans-serif;text-align:center'>\";\n  if (on) {\n    page += \"<h1>Işık açık</h1><a href='/off' style='font-size:2em'>Söndür</a>\";\n  } else {\n    page += \"<h1>Işık kapalı</h1><a href='/on' style='font-size:2em'>Yak</a>\";\n  }\n  server.send(200, \"text/html\", page);\n}\n\nvoid change(bool state) {\n  on = state;\n  digitalWrite(LED_PIN, on);\n  server.sendHeader(\"Location\", \"/\");  // işini yap ve ana sayfaya dön\n  server.send(303);\n}\n\nvoid switchOn() {\n  change(true);\n}\n\nvoid switchOff() {\n  change(false);\n}\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);  // kendi ağını kur\n  server.on(\"/\", showPage);\n  server.on(\"/on\", switchOn);\n  server.on(\"/off\", switchOff);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();  // telefondan istek geldi mi?\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst char* WIFI_NAME = \"Coff-Lamp\";\nconst char* WIFI_PASSWORD = \"your-password\";  // at least 8 characters, use your own\nconst int LED_PIN = 18;\n\nWebServer server(80);\nbool on = false;\n\nvoid showPage() {\n  String page = \"<!doctype html><meta charset='utf-8'>\";\n  page += \"<meta name='viewport' content='width=device-width'>\";\n  page += \"<body style='font-family:sans-serif;text-align:center'>\";\n  if (on) {\n    page += \"<h1>The light is on</h1><a href='/off' style='font-size:2em'>Switch off</a>\";\n  } else {\n    page += \"<h1>The light is off</h1><a href='/on' style='font-size:2em'>Switch on</a>\";\n  }\n  server.send(200, \"text/html\", page);\n}\n\nvoid change(bool state) {\n  on = state;\n  digitalWrite(LED_PIN, on);\n  server.sendHeader(\"Location\", \"/\");  // do the job and go back to the page\n  server.send(303);\n}\n\nvoid switchOn() {\n  change(true);\n}\n\nvoid switchOff() {\n  change(false);\n}\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);  // start its own network\n  server.on(\"/\", showPage);\n  server.on(\"/on\", switchOn);\n  server.on(\"/off\", switchOff);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();  // did the phone ask for something?\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Işığı dünyanın öbür ucundan yakabilir misin?",
+    "en": "Can you switch the light from the other side of the world?"
+   },
+   "answer": {
+    "tr": "Hayır. Bu ağ yalnız kartın çevresinde çalışır, aynı odada ya da yan odada olman gerekir. Uzaktan yakmak için kartın ev ağına bağlanması ve arada güvenli bir sunucu olması gerekir.",
+    "en": "No. This network only reaches as far as the board does, about the same room or the next one. To switch it from far away the board has to join your home network and needs a safe server in between."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Parolayı neden değiştirdik?",
+    "en": "Why did we change the password?"
+   },
+   "answer": {
+    "tr": "Buradaki parolayı bu dersi okuyan herkes bilir. Komşun da ağa girip ışığını yakabilirdi. Gerçek cihazlarda da en sık yapılan hata fabrika parolasını bırakmaktır.",
+    "en": "Everybody who reads this lesson knows the password in it. A neighbour could join and switch your light. Leaving the factory password is also the most common mistake with real devices."
+   }
+  }
+ ]
+}

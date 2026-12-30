@@ -22,7 +22,8 @@ npm run dev
 - **Yanında götür.** Devreni PNG, SVG ya da PDF olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
 - **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu ve resmi ekran koduna çeviren dönüştürücü.
-- **Dersler ve bir kit.** Devreleri kablo denetiminden geçer, programları Arduino IDE içindir.
+- **Dersler ve iki kit** (Arduino Uno ve ESP32). Devreleri kablo denetiminden geçer, programları Arduino IDE içindir.
+- **Birine sor.** Devreni sınırları ve uyarılarıyla birlikte yazı olarak kopyala, bir arkadaşına ya da yapay zekâya yapıştır.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 
 Programlar henüz derlenmez ve çalıştırılmaz. "Örnek değerler" uydurma değer gösterir ve bunu yazar.
@@ -51,7 +52,7 @@ Arayüz React ve TypeScript ile yazılıyor; çizim PixiJS, 3D three.js kullanı
 | `packages/canvas/`, `packages/world3d/` | Masa, çizim olarak ve 3D |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
 | `content/` | Dersler, kitler, arıza sözlüğü |
-| `docs/` | [Parça dosyası nasıl yazılır](docs/item-format.md) (İngilizce) |
+| `docs/` | [Parça dosyası](docs/item-format.md) ve [ders dosyası](docs/lesson-format.md) nasıl yazılır (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `tools/` | Depo kuralları ve yardımcı betikler |
 
