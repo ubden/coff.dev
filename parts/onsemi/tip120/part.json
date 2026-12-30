@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "onsemi/tip120",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP120",
+  "title": {"tr": "Darlington transistör (TIP120)", "en": "Darlington transistor (TIP120)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Motor, pompa ya da LED şeridi gibi büyük yükler için elektronik anahtar (NPN Darlington transistör). Çok küçük bir akımla açılır, ama açıkken gerilimin 1 V kadarını kendinde tutar ve ısınır.", "en": "An electronic switch for bigger loads such as a motor, a pump or an LED strip (NPN Darlington transistor). A very small current opens it, but it keeps about 1 V for itself while it is on and gets warm."},
+  "aliases": ["TIP120G", "TIP121", "TIP122", "Darlington", "transistör", "transistor", "NPN", "TO-220", "motor", "anahtar", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca akım buradan girip E'den çıkar.", "en": "The minus end of the load goes here. When the transistor is on the current enters here and leaves at E."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["TIP120"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "İçinde arka arkaya iki transistör vardır; bu yüzden 0,5 A ile 3 A arasındaki yüklerde B'ye giren akım en az 1000 kat büyüyebilir. Isı metal sırttan çıkar; büyük akımda buraya soğutucu vidalanır.", "en": "Two transistors sit inside in a row, so with loads from 0.5 A to 3 A the current into B can become at least 1000 times bigger. The heat leaves through the metal back; for big currents a heat sink is screwed on here."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 2, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 2, Maximum Ratings, collector-emitter voltage, TIP120", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 2, Maximum Ratings, total power dissipation at ambient temperature 25 °C", "when": {"tr": "Soğutucusuz ve çevresindeki hava 25 °C iken kesin üst sınırdır.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. Bununla 5 V'luk kartta yaklaşık 0,8 A, 3,3 V'luk kartta yaklaşık 0,4 A taşıyacak kadar açılır.", "en": "Board pin → 1 kΩ resistor → B. With it the transistor opens far enough for about 0.8 A from a 5 V board and about 0.4 A from a 3.3 V board."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yükün kaynağının eksisi ile kartın GND'si birleşmeli.", "en": "Connect E to GND. The minus of the load supply and the GND of the board must be joined."}, "pins": ["E"]},
+    {"text": {"tr": "Yükün artı ucunu kendi kaynağına, eksi ucunu C'ye bağla. Yük bir motor ya da bobinse iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect the plus end of the load to its own supply and the minus end to C. If the load is a motor or a coil put a 1N4007 across its two ends, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "Açıkken kendine 1 A'de yaklaşık 0,9 V, 3 A'de en çok 2 V ayırır. 6 V'luk pille çalışan motora bu yüzden 5 V kadar gelir.", "en": "While it is on it keeps about 0.9 V for itself at 1 A and up to 2 V at 3 A. A motor on a 6 V battery therefore gets only about 5 V."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Isıyı hesapla: akım × bu gerilim. 1 A için yaklaşık 1 W eder ve gövde elini yakacak kadar ısınabilir. Daha az ısınan seçenek IRLZ44N gibi bir MOSFET'tir.", "en": "Work out the heat: current × this voltage. For 1 A it is about 1 W and the body can get hot enough to burn you. A MOSFET such as the IRLZ44N stays cooler."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP120, TIP121, TIP122, TIP125, TIP126, TIP127 plastic medium-power complementary silicon transistors datasheet, onsemi (TIP120/D, Rev. 10, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet TIP120/D: page 1 (leg order 1 base, 2 collector, 3 emitter, tab = collector) and page 8 (case 221A: 10.10 x 15.12 x 4.45 mm, legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 0.8 and 0.4 A are worked out with the ratio 250 of load to base current that the sheet uses for full opening (pages 2 and 6) and about 1.5 V at the base (Figure 11). The gain of at least 1000 is given at 0.5 A and at 3 A with 3 V between C and E (page 2); with small loads it is lower (Figure 9). The 0.9 V at 1 A are the typical curve of Figure 11 on page 6; the table on page 2 only promises 2 V at 3 A and 4 V at 5 A. The heat: 62.5 °C per watt without a heat sink (page 2), so the advice to stay below 1 A without one is worked out. The 65 W of page 2 are left out because they need a case kept at 25 °C. The diode between C and E in Figure 1 does not replace the one across the motor. The current part is sold as TIP120G (page 7)."}
+}

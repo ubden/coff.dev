@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "sharp/pc817",
+  "kind": "part",
+  "brand": "Sharp",
+  "name": "PC817XNNSZ1B",
+  "title": {"tr": "Optokuplör (PC817)", "en": "Optocoupler (PC817)"},
+  "category": "semiconductor",
+  "summary": {"tr": "İki devreyi birbirine elektrikle değil ışıkla bağlayan parça. İçinde bir LED ile ışığı görünce açılan bir transistör vardır. Kartını, gürültülü ya da daha yüksek gerilimli bir devreden ayırır.", "en": "A part that links two circuits with light instead of electricity. Inside are an LED and a transistor that opens when it sees the light. It keeps your board apart from a noisy circuit or one with a higher voltage."},
+  "aliases": ["PC817", "PC817C", "PC817X", "817", "EL817", "optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "ışıkla yalıtım", "yalıtım", "DIP-4"],
+  "size": [8.42, 5.08],
+  "pins": [
+    {"id": "A", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Kartın pinini 330 Ω ile bağla; direnç olmazsa LED ya da pin bozulabilir.", "en": "The plus end of the LED inside. Connect the board pin through 330 Ω; without a resistor the LED or the pin can be damaged."}, "source": "datasheet"}]},
+    {"id": "K", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu. Kartın GND'sine bağlanır.", "en": "The minus end of the LED inside. It connects to GND of the board."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Öbür devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the other circuit."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. Buradan 1 okumak için C ile öbür devrenin artısı arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 here put 10 kΩ between C and the plus of the other circuit."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 2.54], "pins": 4},
+    {"use": "block", "id": "chip", "at": [4.21, 2.54], "w": 6.5, "h": 4.6, "tone": "#24272b", "r": 0.25, "text": ["PC817"], "textColor": "#c3c8cd", "textSize": 1.3, "height": 4, "material": "chip", "title": {"tr": "Optokuplör", "en": "Optocoupler"}, "info": {"tr": "Köşedeki nokta A bacağını gösterir. Nokta sol üstteyken solda A ve K, sağda C ve E vardır.", "en": "The dot in the corner marks leg A. With the dot at the top left, A and K are on the left, C and E on the right."}},
+    {"use": "disc", "at": [2.05, 1.3], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["A", "K"]],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 4, Electro-optical Characteristics, forward voltage at 20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,4 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.4 V."}},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici değerleri 5 mA ve 20 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The sheet gives its figures for 5 mA and 20 mA."}},
+    "reverseVoltsMax": {"value": 6, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
+    "switchVoltsMax": {"value": 80, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. LED'den 5 mA geçerken C'den en az 2,5 mA geçeceğine güvenebilirsin.", "en": "The absolute upper edge. With 5 mA through the LED you can rely on at least 2.5 mA at C, not on more."}},
+    "powerWattsMax": {"value": 0.2, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, total power dissipation: 200 mW", "when": {"tr": "Bütün parça için kesin üst sınırdır.", "en": "The absolute upper edge for the whole part."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda yukarıdan aşağı A ve K, sağda yukarıdan aşağı C ve E durur.", "en": "Turn the dot to the top left. From top to bottom there are A and K on the left, C and E on the right."}, "pins": ["A", "K", "C", "E"]},
+    {"text": {"tr": "Kart tarafı: pin → 330 Ω → A, K → kartın GND'si. LED'den 5 V'luk kartta yaklaşık 12 mA, 3,3 V'luk kartta yaklaşık 6 mA geçer.", "en": "Board side: pin → 330 Ω → A, K → GND of the board. About 12 mA flow through the LED from a 5 V board and about 6 mA from a 3.3 V board."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Öbür taraf: E → o devrenin GND'si, C → 10 kΩ → o devrenin artısı. Sinyali C'den al.", "en": "Other side: E → GND of that circuit, C → 10 kΩ → plus of that circuit. Take the signal from C."}, "pins": ["E", "C"]},
+    {"text": {"tr": "Sinyal tersine döner: kartın pini 1 iken C 0 olur, pin 0 iken C 1 olur.", "en": "The signal is flipped: while the board pin is 1, C goes down to 0; while the pin is 0, C is 1."}, "pins": ["A", "C"]},
+    {"text": {"tr": "İki devreyi gerçekten ayırmak istiyorsan GND'lerini birleştirme. Birleştirirsen parça yine çalışır, ama ayırma işi biter.", "en": "To keep the two circuits really apart do not join their grounds. If you join them the part still works, but they are no longer separate."}, "pins": ["K", "E"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "PC817XxNSZ1B series DIP 4 pin general purpose photocoupler datasheet, Sharp (OP18002EN, 15 January 2018)", "url": "https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Sharp datasheet OP18002EN, page 2: legs 1 anode, 2 cathode, 3 emitter, 4 collector, dot at the anode, print, rows 7.62 mm apart, legs 2.54 mm apart, body 6.5 x 4.6 mm. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The part is the kind that is not sorted by gain (PC817XNNSZ1B, page 5); PC817 with a letter A to D behind it is sorted. How much current C can carry depends on the letter of the gain group; the 2.5 mA at 5 mA (page 4, with 5 V between C and E) hold for every group. The 330 Ω and 10 kΩ are worked out and not in the sheet. The isolation voltage of 5 kV for one minute (page 4) has no limit name."}
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "microchip/24lc256",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "24LC256",
+  "title": {"tr": "Bellek çipi (24LC256)", "en": "Memory chip (24LC256)"},
+  "category": "chip",
+  "summary": {"tr": "Elektrik kesilince de unutmayan bellek çipi. İki kabloyla (I2C) bağlanır ve 32.768 harf ya da küçük sayı saklar. Ayarları ve ölçümleri yazmak için uygundur.", "en": "A memory chip that does not forget when the power goes off. It connects with two wires (I2C) and keeps 32,768 letters or small numbers. It suits settings and measurements."},
+  "aliases": ["24LC256-I/P", "24C256", "EEPROM", "bellek", "hafıza", "memory", "256 Kbit", "32 KB", "I2C", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "A0", "at": [0.4, 1.27], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Adres seçici. GND'ye bağlıysa adres değişmez, VCC'ye bağlıysa adrese 1 eklenir. Boşta bırakma.", "en": "Address selector. At GND the address does not change, at VCC it adds 1 to the address. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "A1", "at": [0.4, 3.81], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Adres seçici. GND'ye bağlıysa adres değişmez, VCC'ye bağlıysa adrese 2 eklenir. Boşta bırakma.", "en": "Address selector. At GND the address does not change, at VCC it adds 2 to the address. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "A2", "at": [0.4, 6.35], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Adres seçici. GND'ye bağlıysa adres değişmez, VCC'ye bağlıysa adrese 4 eklenir. Boşta bırakma.", "en": "Address selector. At GND the address does not change, at VCC it adds 4 to the address. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "SDA", "at": [8.02, 8.89], "kind": "io", "style": "lead", "side": "right", "functions": ["I2C SDA"], "notes": [{"level": "caution", "text": {"tr": "I2C veri hattı. Bu hatla VCC arasında bir direnç olmalı. Bağlı başka modülde yoksa 10 kΩ ekle.", "en": "The I2C data line. There must be a resistor between this line and VCC. If no other module on the line has one add 10 kΩ."}, "source": "datasheet"}]},
+    {"id": "SCL", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "I2C saat hattı.", "en": "The I2C clock line."}, "source": "datasheet"}]},
+    {"id": "WP", "at": [8.02, 3.81], "kind": "control", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Yazma koruması. GND'ye bağlıysa yazabilirsin; VCC'ye bağlıysa yalnız okunur. Boşta bırakma.", "en": "Write protection. At GND you can write; at VCC the chip can only be read. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["24LC256"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Kareli bir deftere benzer: 32.768 numaralı karesi vardır, her kareye 0 ile 255 arasında bir sayı yazılır. Defter kapansa da yazılar kalır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a notebook with squares: it has 32,768 numbered squares and each one holds a number from 0 to 255. What you wrote stays even when the notebook is closed."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "datasheet", "where": "page 1, device selection table, 24LC256, VCC range"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 1, device selection table, 24LC256, VCC range", "when": {"tr": "Çalışma aralığının üst ucu. 6,5 V'un üstü çipi bozabilir.", "en": "The top end of the working range. More than 6.5 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.4, "source": "datasheet", "where": "page 3, DC Characteristics, ICC read max at 5.5 V: 400 µA", "when": {"tr": "Okurken en çok. Beklerken çok daha azdır.", "en": "At most while reading. It is much less while waiting."}},
+    "supplyMilliampsPeak": {"value": 3, "source": "datasheet", "where": "page 3, DC Characteristics, ICC write max at 5.5 V", "when": {"tr": "Yazarken en çok.", "en": "At most while writing."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "page 3, DC Characteristics, high-level input voltage: 0.7 VCC", "when": {"tr": "VCC 5 V iken. VCC 3,3 V ise yaklaşık 2,3 V yeter.", "en": "With VCC at 5 V. With VCC at 3.3 V about 2.3 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, all inputs and outputs: up to VCC + 1.0 V", "when": {"tr": "VCC 5 V iken. Pinlere VCC'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VCC at 5 V. Never give a pin more than VCC; when it is fed with 3.3 V the limit is 3.3 V."}}
+  },
+  "i2c": {"addresses": ["0x50", "0x51", "0x52", "0x53", "0x54", "0x55", "0x56", "0x57"], "legs": ["A0", "A1", "A2"], "source": "datasheet"},
+  "guide": [
+    {"text": {"tr": "VCC'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VCC to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VCC", "VSS"]},
+    {"text": {"tr": "A0, A1, A2 ve WP bacaklarını GND'ye bağla. Adres 0x50 olur ve yazma açık kalır.", "en": "Connect A0, A1, A2 and WP to GND. The address is 0x50 and writing is allowed."}, "pins": ["A0", "A1", "A2", "WP"]},
+    {"text": {"tr": "SDA ve SCL bacaklarını kartın aynı adlı pinlerine bağla. Hatta dirençli başka modül yoksa SDA ile VCC, SCL ile VCC arasına birer 10 kΩ koy.", "en": "Connect SDA and SCL to the pins with the same names on the board. If no other module with resistors is on the lines put 10 kΩ between SDA and VCC and 10 kΩ between SCL and VCC."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Programda adres olarak 0x50 yaz. Sekiz çipi aynı iki kabloya bağlayabilirsin: A0'ı VCC'ye bağlarsan adres 1, A1'de 2, A2'de 4 artar.", "en": "Use the address 0x50 in the program. Eight chips fit on the same two wires: with A0 at VCC the address grows by 1, with A1 by 2, with A2 by 4."}, "pins": ["A0", "A1", "A2"]},
+    {"text": {"tr": "Yazdıktan sonra 5 ms bekle; çip bu sırada yanıt vermez. Bir seferde en çok 64 sayı yazılır ve hepsi aynı 64'lük bölüme sığmalıdır (0–63, 64–127 gibi). Sığmazsa bölümün başındaki sayıların üstüne yazar.", "en": "Wait 5 ms after writing; the chip does not answer during that time. At most 64 numbers can be written in one go, and all of them must fit into the same block of 64 (0 to 63, 64 to 127 and so on). If they do not fit the chip writes over the numbers at the start of the block."}},
+    {"text": {"tr": "Aynı yere bir milyondan çok kez yazılabilir. Yine de her saniye değil, yalnız değer değişince yaz.", "en": "The same place can be written more than a million times. Still write only when the value changes, not every second."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "24AA256/24LC256/24FC256 256K I2C serial EEPROM datasheet, Microchip (DS20001203Y, 2022)", "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA256-24LC256-24FC256-256K-I2C-Serial-EEPROM-DS20001203.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Microchip datasheet DS20001203Y: page 7 (pin numbers of the package PDIP) and pages 35 and 36 (package drawing of the PDIP with 8 legs). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The addresses come from the control byte on page 10: 1010 and then A2, A1, A0. The sheet asks for a pull-up at SDA only (page 7: typically 10 kΩ for 100 kHz, 2 kΩ for 400 kHz); boards whose I2C pins only pull down need one at SCL too. The limit for the pins is written as VCC to stay on the safe side; more than VCC + 1 V is above the absolute maximum (page 3). The million write cycles hold for a block of 64 at 25 °C (page 5 and page 11). The 100 nF at the supply are common practice. This file describes the PDIP case; the MSOP case has no working A0 and A1, the SOT-23 case none of the three (page 7)."}
+}

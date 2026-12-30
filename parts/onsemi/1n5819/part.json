@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "onsemi/1n5819",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "1N5819",
+  "title": {"tr": "Schottky diyot (1N5819)", "en": "Schottky diode (1N5819)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Akım için tek yönlü kapı. Kendine 1N4007'den daha az gerilim ayırır, bu yüzden pille çalışan devreleri ters bağlantıdan korumak için uygundur.", "en": "A one-way gate for current. It keeps less voltage for itself than a 1N4007, so it suits battery circuits that need protection against a battery put in backwards."},
+  "aliases": ["diyot", "diode", "Schottky", "1N5817", "1N5818", "1N581x", "1N5819G", "1N5819RLG", "ters bağlantı koruması", "flyback", "koruma diyodu", "DO-41"],
+  "size": [11.36, 3.1],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.55], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.55], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.55], "span": 10.16, "kind": "small", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "Akımı çizginin olduğu tarafa doğru geçirir, geri yönde durdurur. Görünüşü 1N4007'ye çok benzer; ayırmak için üstündeki yazıyı oku.", "en": "It lets current flow towards the line and stops it the other way. It looks much like a 1N4007; read the print to tell them apart."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.6, "source": "datasheet", "where": "page 2, Electrical Characteristics, maximum instantaneous forward voltage, 1N5819, at 1.0 A", "when": {"tr": "İçinden 1 A geçerken en çok. 0,1 A geçerken en çok 0,34 V.", "en": "At most, while 1 A flows. While 0.1 A flows it is 0.34 V at most."}},
+    "forwardMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 2, Maximum Ratings, average rectified forward current (lead at 90 °C, reverse voltage up to 0.2 x VR)", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 40, "source": "datasheet", "where": "page 2, Maximum Ratings, DC blocking voltage, 1N5819", "when": {"tr": "Kesin üst sınırdır. Aynı seride 1N5817 yalnız 20 V'a dayanır.", "en": "The absolute upper edge. In the same series the 1N5817 survives only 20 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Ters takılan pile karşı: pilin artısı → A, K → devrenin artısı. 1 A geçerken diyot kendine en çok 0,6 V ayırır; 1N4007 en çok 1,1 V ayırır.", "en": "Against a battery put in backwards: plus of the battery → A, K → plus of the circuit. While 1 A flows this diode keeps 0.6 V at most for itself, a 1N4007 up to 1.1 V."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motoru ya da röle bobinini korumak için diyodu iki ucu arasına koy: K artı uca, A öbür uca. Motor çalışırken diyottan akım geçmez, kapanırken geçer.", "en": "To protect a motor or a relay coil put the diode across its two ends: K to the plus end, A to the other end. No current flows through the diode while the motor runs; it does when the motor switches off."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Yalnız 40 V'a dayanır. Daha yüksek gerilimde 1N4007 kullan.", "en": "It survives only 40 V. Use a 1N4007 for higher voltages."}},
+    {"text": {"tr": "Ters yönde küçük bir akım sızdırır: 40 V'ta ve 25 °C'ta en çok 1 mA. Isındıkça bu artar.", "en": "A small current leaks the wrong way: 1 mA at most at 40 V and 25 °C. It grows when the diode gets warm."}},
+    {"text": {"tr": "Diyodu akımı geçiren yönde artı ile GND arasına tek başına bağlama, kısa devre olur.", "en": "Do not connect the diode alone between plus and GND in the direction that lets current through; that is a short circuit."}, "pins": ["A", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N5817, 1N5818, 1N5819 axial lead rectifiers datasheet, onsemi (1N5817/D, Rev. 11, August 2021)", "url": "https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf", "accessed": "2026-12-30"},
+    {"id": "1n4007", "title": "1N4001 to 1N4007 general purpose plastic rectifier datasheet, Vishay (document 88503, 29-Apr-2020)", "url": "https://www.vishay.com/docs/88503/1n4001.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet 1N5817/D, page 7: body 4.10 to 5.20 mm long and 2.00 to 2.70 mm thick, wire 0.71 to 0.86 mm. The band at the cathode: page 1. The legs are drawn 10.16 mm apart (four breadboard holes), in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The value of the 1N4007 in the guide comes from page 2 of the Vishay sheet. The sheet only speaks of a polarity band and not of its colour; the light band is what these black diodes usually have. The leakage of 10 mA at 100 °C and the short surge of 25 A (page 2) have no limit name. The label of forwardVolts in the app speaks of a light that is lit, which does not suit a diode."}
+}

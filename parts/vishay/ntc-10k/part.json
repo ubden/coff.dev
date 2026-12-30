@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "vishay/ntc-10k",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "NTCLE100E3103JB0A",
+  "title": {"tr": "Sıcaklık sensörü (10 kΩ NTC)", "en": "Temperature sensor (10 kΩ NTC)"},
+  "category": "sensor",
+  "summary": {"tr": "Sıcaklığa duyarlı direnç. Isındıkça direnci düşer, soğudukça yükselir. 25 °C'ta 10 kΩ'dur.", "en": "A resistor that reacts to temperature. Its resistance drops when it gets warm and rises when it gets cold. At 25 °C it is 10 kΩ."},
+  "aliases": ["NTC", "termistör", "thermistor", "10K", "10 kΩ", "NTCLE100E3103JB0", "NTCLE100E3", "sıcaklık sensörü", "ısı sensörü", "temperature sensor", "B3977"],
+  "size": [3.8, 11],
+  "pins": [
+    {"id": "1", "at": [0.63, 10.7], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "at": [3.17, 10.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.63, 5.4], "to": [0, 5.3], "width": 0.6},
+    {"use": "leg", "at": [3.17, 5.4], "to": [0, 5.3], "width": 0.6},
+    {"use": "block", "at": [0.68, 4.75], "w": 0.9, "h": 2.3, "tone": "#b8ad98", "r": 0.42, "height": 2},
+    {"use": "block", "at": [3.12, 4.75], "w": 0.9, "h": 2.3, "tone": "#b8ad98", "r": 0.42, "height": 2},
+    {"use": "block", "id": "bead", "at": [1.9, 2], "w": 3.3, "h": 3.7, "tone": "#2a49c8", "r": 1.6, "height": 2.8, "title": {"tr": "Sıcaklığı ölçen uç", "en": "Tip that measures the temperature"}, "info": {"tr": "Boyalı ucun içinde sıcaklığa duyarlı küçük bir parça vardır. Ölçmek istediğin yere bu uç değmeli. Sıcaklık değişince farkın üçte ikisini yaklaşık 15 saniyede yakalar.", "en": "A small piece that reacts to temperature sits inside the painted tip. This tip has to touch what you want to measure. When the temperature changes it makes up two thirds of the difference in about 15 seconds."}},
+    {"use": "block", "at": [1.9, 3.82], "w": 3.2, "h": 0.55, "tone": "#b8ad98", "r": 0.2, "height": 2.7},
+    {"use": "silk-path", "at": [1.9, 4.4], "w": 3.4, "h": 2.6, "fill": true, "color": "#c3b8a3", "d": "M-1.68 -1.15Q0 -0.65 1.68 -1.15C1.72 -0.4 1.66 0.6 1.52 1.35Q1.27 1.55 0.98 1.35C0.92 0.75 0.95 0.2 0.62 -0.05Q0 -0.42 -0.62 -0.05C-0.95 0.2 -0.92 0.75 -0.98 1.35Q-1.27 1.55 -1.52 1.35C-1.66 0.6 -1.72 -0.4 -1.68 -1.15Z"},
+    {"use": "silk-path", "at": [1.9, 3.25], "w": 3.4, "h": 0.6, "width": 0.12, "color": "#2f8f97", "d": "M-1.66 0Q0 0.5 1.66 0"},
+    {"use": "silk-path", "at": [1.35, 1.35], "w": 0.6, "h": 0.8, "fill": true, "color": "#93a6f0", "d": "M-0.2 0A0.2 0.36 0 1 1 0.2 0A0.2 0.36 0 1 1 -0.2 0Z"}
+  ],
+  "limits": {
+    "voltsMax": {"value": 50, "source": "datasheet", "where": "page 2, note at the power derating curve: voltage on the NTC should always be below 50 V DC", "when": {"tr": "Üst sınırdır. Kartın 3,3 V ya da 5 V'u yeter; yüksek gerilim parçayı ısıtıp ölçümü bozar.", "en": "The upper edge. The 3.3 V or 5 V of the board are enough; a high voltage warms the part and spoils the reading."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Quick Reference Data, maximum power dissipation at 55 °C: 500 mW", "when": {"tr": "Kesin üst sınırdır. Ölçerken bunun çok altında kal: her 7 mW parçayı yaklaşık 1 °C ısıtır.", "en": "The absolute upper edge. Stay far below it when you measure: every 7 mW warm the part by about 1 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "NTC'nin yönü yoktur, iki bacağı aynıdır. Kart direnci doğrudan ölçemez; bu yüzden yanına 10 kΩ'luk bir direnç gerekir.", "en": "An NTC has no direction, both legs are the same. A board cannot measure resistance directly, so it needs a 10 kΩ resistor next to it."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Bir bacağı kartın 3,3 V pinine bağla. 5 V ile çalışan kartta 5 V kullan.", "en": "Connect one leg to the 3.3 V pin of the board. On a 5 V board use 5 V."}, "pins": ["1"]},
+    {"text": {"tr": "Öbür bacağı analog ölçüm yapabilen bir pine bağla. 10 kΩ direnci de bu noktayla GND arasına bağla.", "en": "Connect the other leg to a pin that can measure analog voltage. Put the 10 kΩ resistor between this point and GND."}, "pins": ["2"]},
+    {"text": {"tr": "Isındıkça okunan değer büyür. NTC 0 °C'ta yaklaşık 33 kΩ, 25 °C'ta 10 kΩ, 50 °C'ta 3,6 kΩ'dur. 25 °C'ta analog pinde beslemenin yarısını ölçersin.", "en": "More warmth gives a bigger reading. The NTC has about 33 kΩ at 0 °C, 10 kΩ at 25 °C and 3.6 kΩ at 50 °C. At 25 °C you measure half of the supply at the analog pin."}},
+    {"text": {"tr": "Okunan değeri dereceye çevirmek için termistör hesabı yapan bir kütüphane kullan. İki sayı ister: 25 °C'taki direnç 10.000 Ω ve B değeri 3977.", "en": "To turn the reading into degrees use a library that does the thermistor sums. It asks for two numbers: the resistance at 25 °C, 10,000 Ω, and the B value, 3977."}},
+    {"text": {"tr": "−40 °C ile 125 °C arasında çalışır. Boyası güvenilir bir yalıtım değildir: ucunu suya ya da elektrik geçen çıplak metale değdirme. Su için kapalı metal kılıflı bir sensör seç.", "en": "It works from −40 °C to 125 °C. Do not trust its paint as insulation: keep the tip away from water and from bare metal that carries electricity. For water choose a sensor in a closed metal tube."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "NTCLE100E3 NTC thermistors, radial leaded, standard precision datasheet, Vishay BCcomponents (document 29049, 07-May-2025)", "url": "https://www.vishay.com/docs/29049/ntcle100.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet 29049: page 2 (body 3.3 mm wide, wire 0.6 mm, legs 2.54 mm apart) and the picture on page 1 (blue tip on a gray coating that runs down both legs). The legs are drawn shorter than they are (24 mm). Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Order number: 103 = 10 kΩ, J = 5 %, B0A = bulk and RoHS version that the maker prefers for new designs (page 2). H = 3 % and G = 2 % exist too. The resistance values are those of the table on page 10. Many kits hold another 10 kΩ NTC with another B value; the wiring is the same, the B value in the program differs. The 7 mW per °C and the 15 seconds (thermal time constant) are given for information only (page 1). The maker gives no insulation value for the coating and does not intend the part to be potted (page 1). Two-leg parts of the category sensor are not checked as resistors by the wiring check, the same as for the light sensor."}
+}
