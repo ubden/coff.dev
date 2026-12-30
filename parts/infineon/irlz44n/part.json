@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "infineon/irlz44n",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRLZ44N",
+  "category": "semiconductor",
+  "summary": {"tr": "Büyük akımları açıp kapatan elektronik anahtar (N kanallı MOSFET). LED şeridi, motor ya da pompa için uygundur. Kontrol bacağı sürekli akım istemez, yalnız gerilim ister.", "en": "An electronic switch for big currents (N-channel MOSFET). It suits LED strips, motors and pumps. Its control leg needs no steady current, only a voltage."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "logic level", "IRLZ44", "IRLZ44NPbF", "TO-220", "LED şerit", "motor", "anahtar"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 16, "source": "datasheet", "where": "page 1, Absolute Maximum Rating, gate-to-source voltage ±16 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V'luk kartlarda dikkat: üretici tam açılmayı en az 4 V için garanti ediyor. 3,3 V'ta küçük akımları açabilir, büyük akımda ısınır. O durumda 2,5 V'ta tam açılan bir MOSFET seç.", "en": "Take care with 3.3 V boards: the maker guarantees full opening from 4 V. At 3.3 V it can switch small currents but gets hot with big ones. In that case choose a MOSFET that opens fully at 2.5 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bu bacağa 16 V'tan fazlası gelmemeli. 24 V'luk bir beslemeye doğrudan bağlama.", "en": "This leg must not get more than 16 V. Never connect it straight to a 24 V supply."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün akımı buradan girer. MOSFET açılınca D ile S arasında neredeyse hiç direnç kalmaz.", "en": "The current of the load enters here. When the MOSFET opens there is almost no resistance left between D and S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Akım buradan çıkar, GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "The current leaves here; it connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRLZ44N"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Çipin ısısı metal sırttan çıkar; büyük akımda buraya soğutucu vidalanır. Metal, D bacağına bağlıdır.", "en": "The heat of the chip leaves through the metal back; for big currents a heat sink is screwed on here. The metal is connected to leg D."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 4, "source": "datasheet", "where": "page 2, static drain-to-source on-resistance, 0.035 Ω max at VGS = 4.0 V, ID = 21 A", "when": {"tr": "Üreticinin değer verdiği en düşük gerilim: 4 V'ta en çok 0,035 Ω. 5 V'ta 0,025 Ω'a iner.", "en": "The lowest voltage the maker gives a value for: 0.035 Ω at most at 4 V. At 5 V it falls to 0.025 Ω."}},
+    "switchMilliampsMax": {"value": 33000, "source": "datasheet", "where": "page 1, Absolute Maximum Rating, continuous drain current at TC = 100 °C, VGS at 10 V", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa ve G'de 10 V varsa. Soğutucusuz birkaç amperi geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less and 10 V at G. Without a heat sink stay at a few amperes."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, drain-to-source breakdown voltage, min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "Kartın pinini G'ye bağla. G ile S arasına da 10 kΩ koy: kart açılırken pin boşta kalınca MOSFET kendiliğinden açılmasın.", "en": "Connect the board pin to G. Also put 10 kΩ between G and S, so that the MOSFET stays off while the board starts and its pin is floating."}, "pins": ["G", "S"]},
+    {"text": {"tr": "S'yi GND'ye bağla. Yükün kaynağının eksisi ile kartın GND'si birleşmeli, yoksa MOSFET sinyali anlamaz.", "en": "Connect S to GND. The minus of the load supply and the GND of the board must be joined, or the MOSFET does not understand the signal."}, "pins": ["S"]},
+    {"text": {"tr": "Yükün artı ucunu kendi kaynağına, eksi ucunu D'ye bağla. Yükün akımı karttan geçmez.", "en": "Connect the plus end of the load to its own supply and the minus end to D. The current of the load does not go through the board."}, "pins": ["D"]},
+    {"text": {"tr": "Yük bir motor ya da bobinse iki ucu arasına bir diyot koy; çizgili ucu artı tarafa gelsin.", "en": "If the load is a motor or a coil put a diode across its two ends, with the line towards plus."}, "pins": ["D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,025 Ω. 3 A için 3 × 3 × 0,025 = 0,23 W eder, soğutucu gerekmez. 10 A için 2,5 W eder, soğutucu şarttır.", "en": "Work out the heat: current × current × 0.025 Ω. For 3 A it is 3 × 3 × 0.025 = 0.23 W, no heat sink needed. For 10 A it is 2.5 W, and a heat sink is a must."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRLZ44NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-08-12)", "url": "https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Infineon datasheet, page 1 (leg order G, D, S and tab = drain) and page 8 (TO-220: width 9.65 to 10.67 mm, height 14.22 to 16.51 mm, leg pitch 2.54 mm, legs 12.7 to 14.73 mm). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet gives no on-resistance below 4 V; Figure 1 on page 3 shows typical curves for 3.0 V and 2.5 V only. The headline value of 47 A holds with the case at 25 °C. The few amperes without a heat sink are judged from 62 °C/W (page 1) and 0.025 Ω, which grows when the chip gets hot (Figure 4). The 110 W of page 1 are left out because they need a case kept at 25 °C. The 10 kΩ between G and S are common practice and not in the sheet."}
+}

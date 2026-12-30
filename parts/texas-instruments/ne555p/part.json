@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "texas-instruments/ne555p",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "NE555P",
+  "category": "chip",
+  "summary": {"tr": "Kart ve program olmadan zaman tutan çip. İki direnç ve bir kondansatörle LED yakıp söndürür, ses üretir ya da bir düğmeye basınca belli bir süre çalışır.", "en": "A chip that keeps time without a board and without a program. With two resistors and a capacitor it blinks an LED, makes a tone or stays on for a set time after a button press."},
+  "aliases": ["555", "NE555", "timer", "zamanlayıcı", "LM555", "flaşör", "blink", "osilatör", "oscillator", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "GND", "at": [0.4, 1.27], "kind": "ground", "style": "lead", "side": "left"},
+    {"id": "TRIG", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Başlat girişi. Gerilimi beslemenin üçte birinin altına inince OUT 1 olur.", "en": "The start input. When its voltage falls below one third of the supply, OUT becomes 1."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [0.4, 6.35], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış. Kart pinlerinden çok daha fazla akım verebilir, 200 mA'e kadar. LED bağlarken yine direnç koy.", "en": "The output. It can give much more current than a board pin, up to 200 mA. An LED still needs its resistor."}, "source": "datasheet"}]},
+    {"id": "RESET", "at": [0.4, 8.89], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Kullanmıyorsan VCC'ye bağla. GND'ye bağlanırsa çıkış hep 0 kalır.", "en": "Connect it to VCC if you do not use it. If it goes to GND the output stays 0."}, "source": "datasheet"}]},
+    {"id": "CONT", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Boş kalabilir. CONT ile GND arasına konan 10 nF çalışmayı daha kararlı yapabilir.", "en": "It can stay free. 10 nF between CONT and GND can make it work more steadily."}, "source": "datasheet"}]},
+    {"id": "THRES", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Bitir girişi. Gerilimi beslemenin üçte ikisini geçince OUT 0 olur.", "en": "The stop input. When its voltage rises above two thirds of the supply, OUT becomes 0."}, "source": "datasheet"}]},
+    {"id": "DISCH", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Kondansatörü boşaltan bacak. OUT 0 iken GND'ye bağlanır, OUT 1 iken boştadır.", "en": "The leg that empties the capacitor. It is joined with GND while OUT is 0 and open while OUT is 1."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "En az 4,5 V ister. 3,3 V ile besleme.", "en": "It needs at least 4.5 V. Do not feed it with 3.3 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VCC ile GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between VCC and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["NE555P"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Çip, dışarıdaki kondansatörün gerilimini izler; dolunca çıkışı 0, boşalınca 1 yapar.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. The chip watches the voltage of the capacitor outside: when it is full the output becomes 0, when it is empty it becomes 1."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage, NE555"},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage, NE555", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 18 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 18 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 6, "source": "datasheet", "where": "page 6, Electrical Characteristics, supply current, output low, no load, VCC = 5 V, max", "when": {"tr": "5 V'ta, çıkışta bir şey yokken en çok. 15 V'ta 15 mA'e çıkar.", "en": "At most, at 5 V with nothing at the output. At 15 V it rises to 15 mA."}},
+    "ioMilliampsMax": {"value": 200, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, output current ±200 mA", "when": {"tr": "OUT için çalışma aralığının üst ucu. Bu kadar akımda çıkış gerilimi çok düşer ve çip ısınır; LED için 10 mA yeter.", "en": "The top end of the working range for OUT. With that much current the output voltage falls a lot and the chip gets hot; 10 mA is enough for an LED."}}
+  },
+  "guide": [
+    {"text": {"tr": "Saniyede bir yanıp sönen LED: VCC'yi 5 V'a, GND'yi GND'ye bağla. RESET'i de VCC'ye bağla.", "en": "An LED that blinks once a second: connect VCC to 5 V and GND to GND. Connect RESET to VCC as well."}, "pins": ["VCC", "GND", "RESET"]},
+    {"text": {"tr": "VCC ile DISCH arasına 10 kΩ, DISCH ile THRES arasına 68 kΩ koy.", "en": "Put 10 kΩ between VCC and DISCH and 68 kΩ between DISCH and THRES."}, "pins": ["VCC", "DISCH", "THRES"]},
+    {"text": {"tr": "THRES ile TRIG'i birbirine bağla. 10 µF'lık kondansatörün artı bacağı buraya, eksi bacağı GND'ye gelir.", "en": "Join THRES and TRIG. The plus leg of a 10 µF capacitor goes here, its minus leg to GND."}, "pins": ["THRES", "TRIG", "GND"]},
+    {"text": {"tr": "OUT → 330 Ω → LED'in uzun bacağı, kısa bacak → GND.", "en": "OUT → 330 Ω → long leg of the LED, short leg → GND."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Çipe yakın, VCC ile GND arasına 100 nF ekle. LED düzensiz yanıp sönüyorsa CONT ile GND arasına da 10 nF koy.", "en": "Add 100 nF between VCC and GND close to the chip. If the LED blinks unevenly put 10 nF between CONT and GND too."}, "pins": ["VCC", "GND", "CONT"]},
+    {"text": {"tr": "Süreyi hesapla: 0,693 × (birinci direnç + 2 × ikinci direnç) × kondansatör. Burada 0,693 × (10.000 + 2 × 68.000) × 0,00001 = 1,01 saniye eder.", "en": "Work out the time: 0.693 × (first resistor + 2 × second resistor) × capacitor. Here it is 0.693 × (10,000 + 2 × 68,000) × 0.00001 = 1.01 seconds."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "NA555, NE555, SA555, SE555 precision timers datasheet, Texas Instruments (SLFS022K, revised March 2026)", "url": "https://www.ti.com/lit/ds/symlink/ne555.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SLFS022K, page 3 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "At 5 V the output reaches only about 3.3 V while it delivers 100 mA (typical, page 6), so the app overestimates the LED current a little when it reckons with 5 V. The inputs must not get more than VCC (page 4); no fixed number is given because VCC is free between 4.5 and 16 V. The values of the example (10 kΩ, 68 kΩ, 10 µF) are chosen with the formula on page 12. The 10 nF at CONT come from the circuit on page 14; page 12 only says that a capacitor there can improve operation."}
+}

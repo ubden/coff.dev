@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l7805cv",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L7805CV",
+  "category": "power",
+  "summary": {"tr": "Daha yüksek bir gerilimden sabit 5 V yapan üç bacaklı parça. Örneğin 9 V'luk bir adaptörle 5 V'luk sensörleri beslersin. Fazla gerilimi ısıya çevirir.", "en": "A part with three legs that makes a steady 5 V from a higher voltage. With a 9 V adapter, for example, you can feed 5 V sensors. It turns the extra voltage into heat."},
+  "aliases": ["7805", "LM7805", "L7805", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "5V", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 7 V ver: 7,5 V, 9 V ya da 12 V'luk bir adaptör uygundur. 5 V verirsen çıkışta 5 V kalmaz.", "en": "Give this leg at least 7 V: an adapter with 7.5 V, 9 V or 12 V is fine. If you give it 5 V, the output will not reach 5 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına, bacaklara çok yakın 0,33 µF ya da daha büyük bir kondansatör koy.", "en": "If the supply is far away put a capacitor of 0.33 µF or more between IN and GND, very close to the legs."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Adaptörün eksisi ve beslediğin devrenin GND'si burada birleşir. Üstteki metal parça da GND'dir.", "en": "The minus of the adapter and the GND of the circuit meet here. The metal tab at the top is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "5 V çıkışı. OUT ile GND arasına konan 0,1 µF, akım birden değiştiğinde gerilimi daha sakin tutar.", "en": "The 5 V output. A 0.1 µF capacitor between OUT and GND keeps the voltage calmer when the current changes suddenly."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["L7805CV"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Fazla gerilim burada ısıya dönüşür. Çok ısınırsa parça kendini kapatır, soğuyunca yeniden açılır. Metal sırta soğutucu vidalayabilirsin.", "en": "The extra voltage turns into heat here. When it gets too hot the part switches itself off and comes back when it has cooled down. You can screw a heat sink to the metal back."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 7, "source": "datasheet", "where": "page 13, Table 10 (L7805C), output voltage 4.75 to 5.25 V for VI = 7 to 18 V", "when": {"tr": "Çıkışın 5 V'ta kalması için, 1 A'e kadar.", "en": "So that the output stays at 5 V, up to 1 A."}},
+    "supplyVoltsMax": {"value": 35, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, DC input voltage for VO = 5 to 18 V", "when": {"tr": "Kesin üst sınırdır. Çıkışın 5 V'ta kalması 18 V'a kadar garanti edilir; ısınmasın diye 12 V'u geçmemen iyi olur.", "en": "This is the absolute upper edge. The output is guaranteed up to 18 V; to keep it cool it is better not to go above 12 V."}},
+    "supplyMilliamps": {"value": 8, "source": "datasheet", "where": "page 13, Table 10 (L7805C), quiescent current, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 13, Table 10 (L7805C), dropout voltage at IO = 1 A, typical", "when": {"tr": "Tipik değer, 1 A çekilirken.", "en": "Typical value while 1 A is drawn."}},
+    "railMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, description, and page 13, Table 10 (L7805C), IO = 5 mA to 1 A", "when": {"tr": "Yalnız iyi bir soğutucuyla. Soğutucusuz ve 12 V girişle yaklaşık 200 mA'de kal, yoksa çok ısınır.", "en": "Only with a good heat sink. Without one and with 12 V at the input stay at about 200 mA, or it gets very hot."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Adaptörün ya da pilin artısını IN'e, eksisini GND'ye bağla. Gerilim 7 V ile 12 V arasında olsun.", "en": "Connect the plus of the adapter or battery to IN and its minus to GND. The voltage should be between 7 V and 12 V."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 330 nF (0,33 µF), OUT ile GND arasına 100 nF (0,1 µF) kondansatör koy.", "en": "Put a 330 nF (0.33 µF) capacitor between IN and GND and a 100 nF (0.1 µF) one between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Beslediğin parçaları OUT ile GND arasına bağla. OUT'u, USB'den beslenen bir kartın 5V pinine bağlama; iki kaynak birbirini zorlar.", "en": "Connect the parts you want to feed between OUT and GND. Do not join OUT with the 5V pin of a board that runs from USB; the two supplies would fight."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 12 V giriş ve 0,2 A için 7 × 0,2 = 1,4 W eder. Soğutucu yoksa her 1 W, çipi çevredeki havadan yaklaşık 50 °C daha sıcak yapar; 1,4 W ile bu fark yaklaşık 70 °C olur. Çalışırken dokunma.", "en": "Work out the heat: (input − 5) × current. For 12 V and 0.2 A it is 7 × 0.2 = 1.4 W. Without a heat sink every 1 W makes the chip about 50 °C hotter than the air around it; with 1.4 W that is about 70 °C. Do not touch it while it works."}},
+    {"text": {"tr": "Daha çok akım gerekiyorsa daha düşük giriş gerilimi seç (örneğin 7,5 V) ya da soğutucu tak.", "en": "If you need more current choose a lower input voltage (7.5 V, for example) or add a heat sink."}, "pins": ["IN"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = GND: ST datasheet DS0422, page 3, Figure 2 (TO-220). Size: page 34, Table 19 (TO-220 dual gauge): 10 to 10.4 mm wide, 15.25 to 15.75 mm tall, hole 3.75 to 3.85 mm, legs 2.4 to 2.7 mm apart and 13 to 14 mm long. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "35 V is an absolute maximum; the sheet guarantees the 5 V output only for 7 to 18 V. The 200 mA without a heat sink are worked out from 50 °C/W (page 4, Table 2) and 12 V at the input. The sheet states that at least 5 mA must flow for good regulation (page 13); the format has no limit name for that. The real tab has cut corners at the top, the drawn one is a plain rectangle."}
+}

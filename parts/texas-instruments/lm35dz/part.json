@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm35dz",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM35DZ",
+  "category": "sensor",
+  "summary": {"tr": "Sıcaklığı gerilim olarak veren üç bacaklı sensör: her 1 °C için 10 mV. Basit bağlantıyla 2 °C ile 100 °C arasını ölçer ve kartın analog pinine bağlanır.", "en": "A sensor with three legs that gives the temperature as a voltage: 10 mV for every 1 °C. With simple wiring it measures from 2 °C to 100 °C and connects to an analog pin of the board."},
+  "aliases": ["LM35", "LM35D", "sıcaklık sensörü", "temperature sensor", "termometre", "analog", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "+VS", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "+VS ile GND yer değiştirirse sensör bozulabilir; ters yönde en çok 0,2 V'a dayanır. Bacakları yazılı düz yüze bakarak say.", "en": "If +VS and GND are swapped the sensor can break; it stands only 0.2 V the wrong way round. Count the legs while you look at the flat printed side."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "En az 4 V ister. 3,3 V'luk kartta da kartın 5 V pininden besle.", "en": "It needs at least 4 V. On a 3.3 V board feed it from the 5 V pin as well."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [2.85, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 1, "source": "datasheet", "where": "page 1, 10 mV per °C; page 4, LM35D rated up to 100 °C", "when": {"tr": "100 °C'de.", "en": "At 100 °C."}}}, "notes": [{"level": "info", "text": {"tr": "Sıcaklık çıkışı: 25 °C'de 0,25 V, 100 °C'de 1,00 V. Kartın gerilim ölçebilen (analog) bir pinine gider.", "en": "The temperature output: 0.25 V at 25 °C, 1.00 V at 100 °C. It goes to a pin of the board that can measure a voltage (an analog pin)."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Düz yüz sana, bacaklar aşağı bakarken en sağdaki bacak.", "en": "The leg on the far right when the flat side faces you and the legs point down."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "DS18B20 aynı gövdededir ama bacak sırası terstir: onda GND en soldadır.", "en": "The DS18B20 has the same body but the opposite order: its GND is on the far left."}, "source": "ds18b20"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LM35", "DZ"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. Sensör kendi gövdesinin sıcaklığını ölçer. Elinle tutarsan elinin, sıcak bir parçaya yakınsa o parçanın sıcaklığından etkilenir.", "en": "The printed side is flat, the back is round. The sensor measures the temperature of its own body. If you hold it, it feels your hand; close to a hot part it feels that part."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage"},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage", "when": {"tr": "Çalışma aralığının üst ucu. Kartla kullanırken 5 V yeterlidir.", "en": "The top end of the working range. With a board 5 V is enough."}},
+    "supplyMilliamps": {"value": 0.08, "source": "datasheet", "where": "page 10, quiescent current, LM35D, VS = 5 V, 25 °C, limit", "when": {"tr": "5 V ve 25 °C'de en çok. O kadar azdır ki sensör kendini neredeyse hiç ısıtmaz.", "en": "At most, at 5 V and 25 °C. It is so small that the sensor hardly warms itself."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: +VS, VOUT, GND. DS18B20'de sıra tam tersidir, karıştırma.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: +VS, VOUT, GND. On a DS18B20 the order is the other way round, so do not mix them up."}, "pins": ["+VS", "VOUT", "GND"]},
+    {"text": {"tr": "+VS bacağını 5 V pinine, GND bacağını GND pinine bağla. 3,3 V bu sensöre yetmez.", "en": "Connect +VS to the 5 V pin and GND to GND. 3.3 V is not enough for this sensor."}, "pins": ["+VS", "GND"]},
+    {"text": {"tr": "VOUT bacağını kartın bir analog pinine bağla. Çıkış 100 °C'de bile 1 V'tur, bu yüzden 3,3 V'luk kartların pinlerine de zarar vermez.", "en": "Connect VOUT to an analog pin of the board. Even at 100 °C the output is 1 V, so it does not harm the pins of 3.3 V boards either."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Sıcaklığı hesapla: ölçülen gerilim × 100. Örneğin 0,23 V → 23 °C.", "en": "Work out the temperature: measured voltage × 100. For example 0.23 V → 23 °C."}},
+    {"text": {"tr": "Değer sürekli oynuyorsa sensöre yakın bir yere, +VS ile GND arasına 100 nF koy ve birkaç ölçümün ortalamasını al.", "en": "If the value keeps jumping put 100 nF between +VS and GND close to the sensor and take the average of a few readings."}, "pins": ["+VS", "GND"]},
+    {"text": {"tr": "Uzun kablo VOUT çıkışını bozabilir: sensör, kablonun yaptığı küçük kondansatörü sürmekte zorlanır. Kabloyu kısa tut ya da VOUT'a sensörün hemen yanında 2 kΩ direnç ekle.", "en": "A long cable can disturb VOUT: the sensor has trouble driving the small capacitor the cable forms. Keep it short or add a 2 kΩ resistor in line with VOUT right at the sensor."}, "pins": ["VOUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM35 precision centigrade temperature sensors datasheet, Texas Instruments (SNIS159H, revised December 2017)", "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf", "accessed": "2026-12-30"},
+    {"id": "ds18b20", "title": "DS18B20 programmable resolution 1-Wire digital thermometer datasheet, Analog Devices (page 1, Pin Configurations)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SNIS159H, page 3: leg order of the TO-92 package LP (shown there from below; seen from the flat side it is +VS, VOUT, GND). Body 4.30 x 4.30 mm according to page 1; drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "35 V is the absolute maximum of the supply (page 4). The LM35D is rated for 0 to 100 °C (page 4); with one supply and no extra parts the sheet shows it from 2 °C (page 1)."}
+}

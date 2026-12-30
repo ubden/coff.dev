@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "generic/capacitor-electrolytic",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Electrolytic capacitor 25 V",
+  "title": {"tr": "Elektrolitik kondansatör", "en": "Electrolytic capacitor"},
+  "category": "passive",
+  "summary": {"tr": "Küçük bir teneke kutuya benzeyen elektrik deposu. Motor ya da servo aniden çok akım çektiğinde gerilimin düşmesini azaltır. Artı ve eksi bacağı vardır, ters bağlanmaz.", "en": "A store of electricity that looks like a small tin can. When a motor or a servo suddenly draws a lot of current, it keeps the voltage from dropping as much. It has a plus and a minus leg and must not be connected backwards."},
+  "aliases": ["kondansatör", "kapasitör", "capacitor", "elko", "kutuplu kondansatör", "polarized", "100uF", "470uF", "1000uF", "filtre", "smoothing"],
+  "size": [5.4, 12],
+  "props": {
+    "microfarads": {"type": "number", "label": {"tr": "Kapasite", "en": "Capacitance"}, "unit": "µF", "default": 100, "min": 1, "max": 10000}
+  },
+  "pins": [
+    {"id": "+", "at": [1.43, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. Kondansatör yeniyken uzun olan budur.", "en": "The plus leg. On a new capacitor it is the longer one."}, "source": "rubycon"}, {"level": "danger", "text": {"tr": "Ters bağlama. Artı bacak her zaman gerilimi daha yüksek olan tarafa gelir; ters bağlanan kondansatör patlayabilir.", "en": "Do not connect it backwards. The plus leg always belongs to the side with the higher voltage; a reversed capacitor can burst."}, "source": "sparkfun"}]},
+    {"id": "-", "label": "−", "at": [3.97, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. Gövdedeki renkli şerit ve − işareti genellikle bu tarafı gösterir.", "en": "The minus leg. The coloured stripe and the − sign on the body usually mark this side."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.43, 4.2], "to": [-0.75, 2.6]},
+    {"use": "leg", "at": [0.68, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.68, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.43, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [3.97, 4.2], "to": [0, 7.5]},
+    {"use": "cap-radial", "id": "body", "at": [2.7, 2.7], "d": 5, "height": 11, "tone": "#1e2126", "title": {"tr": "Kondansatör gövdesi", "en": "Capacitor body"}, "info": {"tr": "Yukarıdan görünüşü. Açık renkli şerit eksi bacağın tarafındadır. Kapasite ve dayandığı gerilim gövdenin yanında yazar, örneğin 100 µF 25 V.", "en": "Seen from above. The light stripe is on the side of the minus leg. The capacitance and the voltage it survives are printed on the side of the body, for example 100 µF 25 V."}}
+  ],
+  "limits": {
+    "voltsMax": {"value": 25, "source": "rubycon", "where": "page 2, Standard Size, column 25 V, row 100 µF (5 x 11 mm)", "when": {"tr": "Üstünde 25 V yazan tip için. Bu üst sınırdır. 6,3 V'luk olanlar da vardır; her zaman gövdedeki sayıya bak.", "en": "For a type marked 25 V. This is the upper edge. There are also types for 6.3 V, so always read the number on the body."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bacaklar kesilmişse gövdedeki şeride bak: şerit eksi tarafı gösterir.", "en": "The long leg is plus, the short leg is minus. If the legs have been cut, look for the stripe on the body: it shows the minus side."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Motor, servo ya da LED şeridi olan devrede kondansatörü besleme hattına koy: artı bacak artı hatta, eksi bacak GND'ye. Çok akım çeken parçaya yakın dursun.", "en": "In a circuit with a motor, a servo or an LED strip put the capacitor across the supply: plus leg to the plus line, minus leg to GND. Keep it close to the part that draws a lot of current."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Gövdedeki gerilim, devrendeki en yüksek gerilimden büyük olmalı. 12 V'luk bir devre için 25 V'luk kondansatör iyi bir seçimdir.", "en": "The voltage on the body must be higher than the highest voltage in your circuit. For a 12 V circuit a 25 V capacitor is a good choice."}},
+    {"text": {"tr": "Gücü vermeden önce yönünü bir kez daha kontrol et. Ters bağlı kondansatör patlayabilir.", "en": "Check the direction once more before you switch the power on. A reversed capacitor can burst."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Gücü kestikten sonra kondansatör bir süre dolu kalabilir. Kabloları değiştirmeden önce birkaç saniye bekle.", "en": "After you switch the power off the capacitor can stay charged for a while. Wait a few seconds before you change the wires."}}
+  ],
+  "sources": [
+    {"id": "rubycon", "title": "PX series radial lead aluminum electrolytic capacitors datasheet, Rubycon", "url": "https://www.rubycon.co.jp/wp-content/uploads/catalog-aluminum/PX.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Capacitors, SparkFun tutorial (section Aluminum and Tantalum Electrolytic)", "url": "https://learn.sparkfun.com/tutorials/capacitors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Rubycon PX datasheet, page 1 (dimensions: lead 0.5 mm, lead spacing 2.0 mm for the 5 mm body, longer plus lead, black sleeve with a light stripe) and page 2 (100 µF 25 V: 5 x 11 mm). Seen from above with the legs folded out to 2.54 mm; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Voltage and size belong to one real type (Rubycon PX, 100 µF 25 V); bigger values have bigger bodies, the drawing keeps its size. In the PX series 25 V types run from 33 to 10,000 µF; smaller values are sold for 35 V and more. The Rubycon sheet shows the stripe only in a photo, so the sentence about the stripe rests on the SparkFun tutorial. The cross on top of the drawn can belongs to the drawing symbol; it is not a plus sign."}
+}

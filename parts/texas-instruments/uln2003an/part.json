@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "texas-instruments/uln2003an",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "ULN2003AN",
+  "category": "driver",
+  "summary": {"tr": "Yedi elektronik anahtarı tek gövdede toplayan çip. Kartın zayıf sinyalleriyle röle, küçük adım motoru ya da LED şeridi açıp kapatır.", "en": "A chip with seven electronic switches in one body. The weak signals of a board turn relays, a small stepper motor or LED strips on and off with it."},
+  "aliases": ["ULN2003", "ULN2003A", "Darlington", "sürücü", "driver", "step motor", "adım motoru", "stepper", "28BYJ-48", "röle", "relay", "DIP-16"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "1B", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1C çıkışının girişi. Kartın pinine doğrudan bağlanır, direnç çipin içindedir.", "en": "The input of output 1C. It connects straight to a pin of the board; the resistor is inside the chip."}, "source": "datasheet"}]},
+    {"id": "2B", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left"},
+    {"id": "3B", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left"},
+    {"id": "4B", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left"},
+    {"id": "5B", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "6B", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "7B", "at": [0.4, 16.51], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "E", "at": [0.4, 19.05], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Yedi çıkışın ortak GND bacağı. Çıkışların bütün akımı buradan geçer.", "en": "The GND leg shared by all seven outputs. All of their current flows through it."}, "source": "datasheet"}]},
+    {"id": "COM", "at": [8.02, 19.05], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Motor, röle ya da başka bir bobin kullanıyorsan COM'u yükün kaynağının artısına bağla. Kapanırken oluşan yüksek gerilimi bu bacak alır. Yalnız LED kullanıyorsan boş kalabilir.", "en": "If you use a motor, a relay or another coil connect COM to the plus of the load supply. This leg takes the high voltage that appears at switch-off. With LEDs only it can stay free."}, "source": "datasheet"}]},
+    {"id": "7C", "at": [8.02, 16.51], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "6C", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "5C", "at": [8.02, 11.43], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "4C", "at": [8.02, 8.89], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "3C", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "2C", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "1C", "at": [8.02, 1.27], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1B girişi 1 olunca bu çıkış GND'ye bağlanır. Yükün eksi ucu buraya, artı ucu yükün kaynağına gider.", "en": "When input 1B is 1 this output is joined with GND. The minus end of the load goes here, its plus end to the supply of the load."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 10.16], "pins": 16, "text": ["ULN2003AN"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Her girişin çıkışı tam karşısındadır: 1B'nin karşısında 1C. Girişlerin direnci ve bobinler için koruma diyotları içindedir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. Each input has its output right across: 1C is across from 1B. The resistors for the inputs and the protection diodes for coils are inside."}}
+  ],
+  "limits": {
+    "inputHighVoltsMin": {"value": 2.4, "source": "datasheet", "where": "page 5, Electrical Characteristics, ULN2003A, on-state input voltage, IC = 200 mA, max", "when": {"tr": "Bir çıkıştan 200 mA geçirmek için. 300 mA için 3 V gerekir.", "en": "To pass 200 mA through one output. For 300 mA it needs 3 V."}},
+    "ioVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, input voltage", "when": {"tr": "Girişler için kesin üst sınırdır. Kartın 3,3 V ya da 5 V'luk sinyali yeterlidir.", "en": "The absolute upper edge for the inputs. The 3.3 V or 5 V signal of a board is enough."}},
+    "switchVoltsMax": {"value": 50, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "Çıkışlar için kesin üst sınırdır.", "en": "The absolute upper edge for the outputs."}},
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, peak collector current", "when": {"tr": "Tek çıkışın kısa süreli kesin üst sınırıdır. Sürekli kullanımda çıkış başına 300 mA'in altında kal; birçok çıkış birlikte açıksa daha da az.", "en": "The absolute upper edge for one output for a short time. In steady use stay below 300 mA per output, and lower still when many outputs are on together."}}
+  },
+  "guide": [
+    {"text": {"tr": "E bacağını kartın GND pinine bağla. Yükün ayrı kaynağı varsa onun eksisi de buraya gelir.", "en": "Connect E to GND of the board. If the load has its own supply, its minus goes here too."}, "pins": ["E"]},
+    {"text": {"tr": "1B'yi (gerekirse 2B, 3B ve 4B'yi de) kartın dijital pinlerine doğrudan bağla. Araya direnç koyman gerekmez.", "en": "Connect 1B (and 2B, 3B, 4B if you need them) straight to digital pins of the board. You do not need resistors in between."}, "pins": ["1B", "2B", "3B", "4B"]},
+    {"text": {"tr": "Yükün artı ucunu kendi kaynağının artısına, eksi ucunu karşıdaki çıkışa (1B için 1C) bağla. Çıkış yalnız GND'ye bağlar, kendisi gerilim vermez.", "en": "Connect the plus end of the load to the plus of its supply and the minus end to the output across (1C for 1B). The output only joins with GND, it gives no voltage by itself."}, "pins": ["1C", "2C", "3C", "4C"]},
+    {"text": {"tr": "Motor ya da röle varsa COM'u aynı kaynağın artısına bağla.", "en": "With a motor or a relay connect COM to the plus of the same supply."}, "pins": ["COM"]},
+    {"text": {"tr": "LED kullanıyorsan her LED'e kendi direncini koy: artı → direnç → LED → çıkış.", "en": "With LEDs give each one its own resistor: plus → resistor → LED → output."}, "pins": ["1C"]},
+    {"text": {"tr": "Çip kendine gerilim ayırır: 100 mA geçerken en çok 1,1 V. 5 V'luk bir motora bu yüzden yaklaşık 4 V kalır.", "en": "The chip keeps some voltage for itself: at most 1.1 V while 100 mA flows. A 5 V motor therefore gets about 4 V."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "ULN2002A, ULN2003A, ULN2003AI, ULN2004A high-voltage, high-current Darlington transistor arrays datasheet, Texas Instruments (SLRS027T, revised March 2025)", "url": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SLRS027T: page 3 (pin numbers) and page 1 (PDIP body 19.30 x 6.35 mm). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 300 mA in steady use come from the example on page 16 (20 to 300 mA per channel); how much all outputs together may carry depends on the heat (curves in the sheet) and on the 2.5 A for leg E (page 4)."}
+}

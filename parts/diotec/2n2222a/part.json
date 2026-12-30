@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "diotec/2n2222a",
+  "kind": "part",
+  "brand": "Diotec",
+  "name": "2N2222A",
+  "category": "semiconductor",
+  "summary": {"tr": "Kartın küçük sinyaliyle daha büyük bir akımı açıp kapatan elektronik anahtar (NPN transistör). Küçük bir röle, bir buzzer ya da birkaç LED için uygundur.", "en": "An electronic switch that turns a bigger current on and off with the small signal of a board (NPN transistor). It suits a small relay, a buzzer or a few LEDs."},
+  "aliases": ["transistör", "transistor", "NPN", "2N2222", "PN2222A", "P2N2222A", "BJT", "TO-92", "anahtar", "switch", "röle sürücü"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "E", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası üreticiye göre değişir. Diotec'te soldan sağa E, B, C; onsemi P2N2222A'da ise C, B, E. Üstündeki yazıya ve kendi parçanın veri sayfasına bak.", "en": "The order of the legs depends on the maker. Diotec has E, B, C from left to right, but the onsemi P2N2222A has C, B, E. Look at the print and at the datasheet of your own part."}, "source": "onsemi"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası üreticiye göre değişir. Diotec'te soldan sağa E, B, C; onsemi P2N2222A'da ise C, B, E. Üstündeki yazıya ve kendi parçanın veri sayfasına bak.", "en": "The order of the legs depends on the maker. Diotec has E, B, C from left to right, but the onsemi P2N2222A has C, B, E. Look at the print and at the datasheet of your own part."}, "source": "onsemi"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["2N", "2222A"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. Bacak sırası bu düz yüze bakarak sayılır. Ortadaki bacağa (B) giren küçük akım, C'den E'ye geçen büyük akımı açar.", "en": "The printed side is flat, the back is round. The legs are counted while you look at this flat side. A small current into the middle leg (B) opens the way for a big current from C to E."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 600, "source": "datasheet", "where": "page 1, Maximum ratings, collector current DC", "when": {"tr": "Sürekli akımın kesin üst sınırı, 25 °C'de. 1 kΩ taban direnciyle 5 V'luk kartta yaklaşık 40 mA'e, 3,3 V'luk kartta 25 mA'e kadar tam açılır.", "en": "The absolute upper edge for steady current at 25 °C. With a 1 kΩ base resistor it opens fully up to about 40 mA from a 5 V board and 25 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 40, "source": "datasheet", "where": "page 1, Maximum ratings, collector-emitter voltage, B open", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 1, Maximum ratings, power dissipation, footnote 3", "when": {"tr": "Üst sınırdır, bacakları 25 °C'de kalırsa. Sıcak yerde daha azdır.", "en": "The upper edge, while its legs stay at 25 °C. It is less in a warm place."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Bu parçada soldan sağa: E, B, C. Başka üreticinin 2N2222'sinde E ile C yer değiştirmiş olabilir.", "en": "Turn the flat printed side towards you with the legs pointing down. On this part from left to right: E, B, C. On a 2N2222 from another maker E and C can be swapped."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. Bu direnç, kartın pininden çıkan akımı 5 mA'in altında tutar.", "en": "Board pin → 1 kΩ resistor → B. This resistor keeps the current from the board pin below 5 mA."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Yükü artı besleme ile C arasına koy. LED kullanıyorsan kendi direncini de ekle.", "en": "Put the load between the plus supply and C. If the load is an LED, add its own resistor too."}, "pins": ["C"]},
+    {"text": {"tr": "Motor ya da röle bobini kapanırken yüksek gerilim üretir. İki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "A motor or a relay coil makes a high voltage when it switches off. Put a 1N4007 across its two ends, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "Ne kadar akım açabilir? Tabana giren akımı 10 ile çarp. 5 V'ta 1 kΩ ile (5 − 0,6) ÷ 1000 = 4,4 mA girer, yani transistör yaklaşık 44 mA'e kadar tam açılır. Daha büyük motor için IRLZ44N ya da ULN2003 seç.", "en": "How much current can it switch? Multiply the base current by 10. At 5 V with 1 kΩ it is (5 − 0.6) ÷ 1000 = 4.4 mA, so the transistor opens fully up to about 44 mA. For a bigger motor choose an IRLZ44N or a ULN2003."}, "pins": ["B", "C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2N2222A general purpose NPN transistor datasheet, Diotec Semiconductor (version 2026-03-10)", "url": "https://diotec.com/request/datasheet/2n2222a.pdf", "accessed": "2026-12-30"},
+    {"id": "onsemi", "title": "P2N2222A amplifier transistor datasheet, onsemi (Rev. 7, leg order 1 collector, 2 base, 3 emitter)", "url": "https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Diotec datasheet: page 1 (leg order seen from the printed side) and page 2 (body 4.6 x 4.6 mm, legs bent to 2.54 mm on taped parts, at least 12.5 mm long). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The product page of onsemi lists its P2N2222A as obsolete (read 2026-12-30), so the current part of Diotec is described here. The rule base current x 10 follows the test points of the sheet (150 mA with 15 mA, 500 mA with 50 mA); the 40 and 25 mA are worked out with it and with the 0.6 V of the SparkFun tutorial. The Diotec sheet gives no base voltage; the onsemi sheet gives 0.6 to 1.2 V at 150 mA (page 2), so the real values can be a little lower."}
+}
