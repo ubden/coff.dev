@@ -7,6 +7,8 @@ export type Ground = 'dark' | 'white' | 'none';
 export interface SheetOptions {
   lang: 'tr' | 'en';
   ground?: Ground;
+  /** Whether the names are for a dark page. Follows the ground unless the drawing has none of its own. */
+  dark?: boolean;
   /** Names below the items; a small picture does without. */
   named?: boolean;
 }
@@ -15,20 +17,23 @@ export interface Sheet {
   ops: Op[];
   /** Visible area in millimetres. */
   box: [x: number, y: number, w: number, h: number];
+  /** The way of every wire. */
+  wires: Map<string, Point[]>;
 }
 
 const MARGIN = 9;
 
 /** The whole desk as a still picture: items, wires and the names of what stands alone. */
-export function drawSheet(project: Project, items: Items, { lang, ground = 'dark', named = true }: SheetOptions): Sheet {
+export function drawSheet(project: Project, items: Items, { lang, ground = 'dark', dark = ground === 'dark', named = true }: SheetOptions): Sheet {
   const boxes = project.items.flatMap((p) => {
     const item = items.get(p.item);
     return item ? [deskBox(p, item)] : [];
   });
-  if (!boxes.length) return { ops: [], box: [0, 0, 100, 60] };
+  const wires = new Map<string, Point[]>();
+  if (!boxes.length) return { ops: [], box: [0, 0, 100, 60], wires };
 
   const ops: Op[] = [];
-  const ink = ground === 'dark' ? '#e8eef0' : '#1c2a30';
+  const ink = dark ? '#e8eef0' : '#1c2a30';
   // Breadboards lie below everything that stands in them.
   const order = [...project.items].sort((a, b) => Number(items.get(b.item)?.category === 'breadboard') - Number(items.get(a.item)?.category === 'breadboard'));
   for (const p of order) {
@@ -50,6 +55,7 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
     if (!a || !b) continue;
     const points = wirePoints(a.at, b.at, a.out, b.out);
     reach.push(...points);
+    wires.set(wire.id, points);
     ops.push(...wireOps(points, WIRE_TONES[wire.color] ?? WIRE_TONES.green!));
   }
 
@@ -77,7 +83,7 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
   const area = `M${left} ${top}H${right}V${bottom}H${left}z`;
   if (ground === 'white') ops.unshift({ op: 'path', d: area, fill: '#ffffff' });
   if (ground === 'dark') ops.unshift({ op: 'path', d: area, fill: { linear: [left, top, left + (right - left) * 0.35, bottom], stops: [[0, '#1b2c33'], [1, '#0f191e']] } });
-  return { ops, box };
+  return { ops, box, wires };
 }
 
 type Box = readonly [x: number, y: number, w: number, h: number];

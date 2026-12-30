@@ -1,3 +1,5 @@
+import { projectInPage } from '@coff/canvas';
+
 /** The key that goes with a letter, as it is written on this computer. */
 export const MOD = /Mac/.test(globalThis.navigator?.platform ?? '') ? '⌘' : 'Ctrl+';
 
@@ -7,10 +9,13 @@ export const fileName = (name: string): string => name.replace(/[\\/:*?"<>|\u000
 /** No circuit is this big; stops a damaged or hostile archive from filling the memory. */
 const MOST_BYTES = 8_000_000;
 
-/** Text of a file, or of `diagram.json` when it is a zip archive, as Wokwi gives its projects out. */
+/** Text of a project file. It is also taken out of a page saved by Coff.dev, and out of a zip archive as Wokwi gives its projects out. */
 export async function readText(file: Blob): Promise<string> {
   const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
-  if (head[0] !== 0x50 || head[1] !== 0x4b) return file.text();
+  if (head[0] !== 0x50 || head[1] !== 0x4b) {
+    const text = await file.text();
+    return projectInPage(text) ?? text;
+  }
   const data = await file.arrayBuffer();
   const view = new DataView(data);
   // The list of files is at the end, behind a comment of up to 64 KB.

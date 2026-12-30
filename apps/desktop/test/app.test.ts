@@ -103,6 +103,7 @@ describe('files from outside', () => {
     expect(await readText(new Blob([text]))).toBe(text);
     expect(await readText(zip('demo/diagram.json', new TextEncoder().encode(text), 0))).toBe(text);
     expect(await readText(zip('diagram.json', deflateRawSync(text), 8))).toBe(text);
+    expect(await readText(new Blob(['<!doctype html><script type="application/json" id="coff-project">{"a":1}</script><script>go()</script>']))).toBe('{"a":1}');
   });
 
   it('are refused when nothing useful or far too much is inside', async () => {

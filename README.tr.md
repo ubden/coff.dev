@@ -19,7 +19,7 @@ npm run dev
 - **Kablo denetimi.** Kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım: sen kablo çekerken veri sayfalarındaki değerlerden bulunur.
 - **Kendini anlatan parçalar.** Çizimdeki her pin ve entegre tıklanır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - Her parça ve kart için **uyumluluk ve güç bütçesi**.
-- **Yanında götür.** Devreni PNG, SVG ya da PDF olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
+- **Yanında götür.** Devreni PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
 - **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu ve resmi ekran koduna çeviren dönüştürücü.
 - **Dört kitte 26 ders** (Arduino Uno, ESP32 ve Raspberry Pi Pico). Devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython içindir.

@@ -1,4 +1,4 @@
-import { drawSheet, sheetCanvas, sheetSvg, WIRE_TONES, type Ground } from '@coff/canvas';
+import { drawSheet, sheetCanvas, sheetPage, sheetSvg, WIRE_TONES, type Ground } from '@coff/canvas';
 import { partsList, seatList, tellCircuit, toCsv, wireList, type Items, type Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fileName, handOver } from '../files.ts';
@@ -43,6 +43,7 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
 
   const png = () => sheetCanvas(sheet).toBlob((blob) => blob && handOver(blob, `${name}.png`), 'image/png');
   const svg = () => handOver(new Blob([sheetSvg(sheet)], { type: 'image/svg+xml' }), `${name}.svg`);
+  const page = () => handOver(new Blob([sheetPage(project, items, { lang, look: ground === 'dark' ? 'dark' : 'light', title, brand: 'Coff.dev' })], { type: 'text/html' }), `${name}.html`);
   const csv = (what: string, rows: (string | number)[][]) => handOver(new Blob([toCsv(rows, lang)], { type: 'text/csv' }), `${name} - ${what}.csv`);
   const partsFile = () =>
     csv(text(T.partsListWord), [
@@ -78,8 +79,10 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
           </div>
           <Button look="main" icon="save" label={text(T.savePng)} onClick={png} />
           <Button icon="save" label={text(T.saveSvg)} onClick={svg} />
+          <Button icon="save" label={text(T.savePage)} onClick={page} />
           <Button icon="print" label={text(T.print)} onClick={() => setPaper(sheetCanvas(drawSheet(project, items, { lang, ground: 'white' }), 4000).toDataURL())} />
         </div>
+        <p className="quiet sheet-note">{text(T.savePageText)}</p>
         <section>
           <div className="sheet-title">
             <h3>{text(T.partsListWord)}</h3>

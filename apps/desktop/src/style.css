@@ -428,6 +428,7 @@ code, .code { font-variant-ligatures: none; }
 .sheet-frame.none img { background: repeating-conic-gradient(#e4e9eb 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .sheet-actions .switch { margin: 0 auto 0 0; }
+.sheet-note { margin-top: 10px; font-size: 14px; }
 .sheet section { margin-top: 22px; }
 .sheet-title h3 { margin: 0; font-size: 16px; }
 .sheet table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 14.5px; }
@@ -442,7 +443,7 @@ code, .code { font-variant-ligatures: none; }
   #root > *:not(:has(.sheet)), .screen > *:not(:has(.sheet)), .desk > *:not(.sheet) { display: none !important; }
   #root, .screen, .screen > .desk { display: block !important; overflow: visible; background: none; }
   .sheet { position: absolute; inset: 0 auto auto 0; margin: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; border: 0; background: #fff; color: #16242a; overflow: visible; }
-  .sheet::backdrop, .sheet .button, .sheet-actions, .sheet-ask { display: none; }
+  .sheet::backdrop, .sheet .button, .sheet-actions, .sheet-note, .sheet-ask { display: none; }
   .sheet-body { padding: 0; }
   .sheet-frame { min-height: 0; }
   .sheet-frame img { max-height: 110mm; border-radius: 0; box-shadow: none; }

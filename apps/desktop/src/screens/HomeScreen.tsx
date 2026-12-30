@@ -58,7 +58,7 @@ export function HomeScreen() {
             <input
               ref={file}
               type="file"
-              accept=".coff,.json,.zip"
+              accept=".coff,.json,.zip,.html"
               hidden
               onChange={async (e) => {
                 const [f] = e.target.files ?? [];
