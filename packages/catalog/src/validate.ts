@@ -3,6 +3,7 @@ import { isLimitName } from './limits.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { SYMBOLS } from './symbols/index.ts';
 import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
+import { checkWorks } from './works.ts';
 
 const KINDS = ['board', 'part'];
 const CATEGORIES = ['board', 'breadboard', 'passive', 'led', 'switch', 'sensor', 'display', 'motor', 'sound', 'driver', 'module', 'semiconductor', 'chip', 'power'];
@@ -10,7 +11,7 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'leds', 'drawing', 'limits', 'features', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'leds', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
@@ -183,6 +184,12 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     }
     cites('i2c', item.i2c.source);
     for (const f of ['I2C SDA', 'I2C SCL']) if (!item.pins.some((p) => p.functions?.includes(f))) bad('i2c', `no pin has the function "${f}"`);
+  }
+
+  if (item.works) {
+    checkWorks(item.works, pins, (what) => bad('works', what));
+    cites('works', item.works.source);
+    for (const kind of ['supply', 'ground']) if (item.works.as !== 'pull-downs' && !item.pins.some((p) => p.kind === kind)) bad('works', `needs a pin of the kind "${kind}"`);
   }
 
   // Props

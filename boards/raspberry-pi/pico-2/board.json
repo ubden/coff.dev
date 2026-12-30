@@ -162,7 +162,8 @@
     "adcVoltsMax": {"value": 3.3, "source": "rp2350", "where": "Table 1685, ADC input range up to ADC_AVDD", "when": {"tr": "ADC_VREF 3,3 V'tayken (kartın normal hâli).", "en": "With ADC_VREF at 3.3 V (the normal state of the board)."}},
     "clockMegahertz": {"value": 150, "source": "datasheet", "where": "Chapter 1, key features"},
     "flashKilobytes": {"value": 4096, "source": "datasheet", "where": "Chapter 1, key features: 4 MB"},
-    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Chapter 1, key features"}
+    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Chapter 1, key features"},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-micro", "source": "datasheet", "where": "Chapter 1, key features"}
@@ -175,6 +176,7 @@
     {"text": {"tr": "Değişen gerilimi ölçmek için GP26, GP27 ya da GP28'i kullan; gerilim 3,3 V'u geçmesin.", "en": "Use GP26, GP27 or GP28 to measure a changing voltage; keep it at 3.3 V or less."}, "pins": ["GP26", "GP27", "GP28"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino-Pico core, wiring_analog.cpp (default of analogWrite), Earle F. Philhower", "url": "https://github.com/earlephilhower/arduino-pico/blob/master/cores/rp2040/wiring_analog.cpp", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Raspberry Pi Pico 2 Datasheet, release 5, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "rp2350", "title": "RP2350 Datasheet, release 9, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "sdk", "title": "Raspberry Pi Pico SDK: default pins of the board \"pico2\"", "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico2.h", "accessed": "2026-12-30"},

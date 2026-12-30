@@ -115,7 +115,8 @@
     "adcVoltsMax": {"value": 2.45, "source": "datasheet", "where": "Table 4-4, page 44, effective range with Atten = 3", "when": {"tr": "En geniş ölçüm ayarında.", "en": "At the widest measuring range."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Section 4.1.1, page 26: up to 240 MHz"},
     "flashKilobytes": {"value": 4096, "source": "repo", "where": "Read-me, Quick start, step 4: Flash Size 4MB; choice of 4 MB and 16 MB: source \"boards\", lilygo_t_display.menu.FlashSize", "when": {"tr": "En küçük sürümde. Arduino'nun kart ayarında 16 MB'lık sürüm için de bir seçenek var.", "en": "On the smallest version. The board settings of Arduino also have a choice for a version with 16 MB."}},
-    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Features, page 4: 520 KB SRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}}
+    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Features, page 4: 520 KB SRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "datasheet", "where": "Product Overview, page 2: 2.4 GHz Wi-Fi-and-Bluetooth combo chip"},
@@ -134,6 +135,7 @@
     {"text": {"tr": "Pille kullanacaksan arkadaki sokete tek hücreli, koruma devreli 3,7 V lityum pil takılır. Sokette artı ve eksi işareti yok; sıradan emin değilsen takma, bilen birine sor. Ters takılan pil kartı bozabilir.", "en": "For battery use, a single-cell 3.7 V lithium battery with a protection circuit goes into the socket at the back. The socket has no plus and minus marks; if you are not sure of the order, do not plug it in and ask someone who knows. A battery the wrong way round can damage the board."}}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "repo", "title": "TTGO T-Display: read-me, pin table and pin picture V1.1, LILYGO", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "TTGO T-Display schematic (ESP32-TFT, 26 June 2019), LILYGO", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/schematic/ESP32-TFT(6-26).pdf", "accessed": "2026-12-30"},
     {"id": "footprint", "title": "TTGO T-Display KiCad footprint in the LILYGO repository", "url": "https://github.com/Xinyuan-LilyGO/TTGO-T-Display/blob/master/kicad/TTGO_T_Display/footprints/TTGO_T_Display.pretty/TTGO-T-Display.kicad_mod", "accessed": "2026-12-30"},

@@ -103,7 +103,8 @@
     "adcVoltsMax": {"value": 3.2, "source": "wemos", "where": "Technical specs, Analog Input Pins", "when": {"tr": "Kartın A0 pininde. Çipin kendi ucu en çok 1 V alır.", "en": "At the A0 pin of the board. The chip itself takes 1 V at most."}},
     "clockMegahertz": {"value": 160, "source": "wemos", "where": "Technical specs, Clock Speed: 80/160MHz", "when": {"tr": "Arduino kartı 80 MHz ile başlatır; 160 MHz menüden seçilir.", "en": "Arduino starts the board at 80 MHz; 160 MHz is chosen in the menu."}},
     "flashKilobytes": {"value": 4096, "source": "wemos", "where": "Technical specs, Flash: 4M Bytes; about 1 MB for one program in boards.txt (source boards)", "when": {"tr": "Tek bir program bunun en çok 1 MB kadarını kullanabilir.", "en": "One program can use about 1 MB of it at most."}},
-    "ramKilobytes": {"value": 80, "source": "boards", "where": "d1_mini.upload.maximum_data_size=81920; about 50 KB while connected: ESP8266EX datasheet, Section 3.1.2", "when": {"tr": "Programının verileri için ayrılan kısım. WiFi bağlıyken bunun yaklaşık 50 KB'ı boş kalır.", "en": "The part meant for the data of your program. About 50 KB of it stays free while WiFi is connected."}}
+    "ramKilobytes": {"value": 80, "source": "boards", "where": "d1_mini.upload.maximum_data_size=81920; about 50 KB while connected: ESP8266EX datasheet, Section 3.1.2", "when": {"tr": "Programının verileri için ayrılan kısım. WiFi bağlıyken bunun yaklaşık 50 KB'ı boş kalır.", "en": "The part meant for the data of your program. About 50 KB of it stays free while WiFi is connected."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "chip", "where": "Section 1.1"},
@@ -118,6 +119,7 @@
     {"text": {"tr": "Pille çalışan projede kart uyuyup kendi kendine uyansın istiyorsan D0'ı RST'ye bağla.", "en": "If a battery project should sleep and wake up by itself, connect D0 to RST."}, "pins": ["D0", "RST"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "ESP8266 Arduino core, core_esp8266_wiring_pwm.cpp (default of analogWrite)", "url": "https://github.com/esp8266/Arduino/blob/master/cores/esp8266/core_esp8266_wiring_pwm.cpp", "accessed": "2026-12-30"},
     {"id": "wemos", "title": "LOLIN D1 mini, WEMOS documentation", "url": "https://www.wemos.cc/en/latest/d1/d1_mini.html", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "D1 mini schematic V4.0.0, WEMOS", "url": "https://www.wemos.cc/en/latest/_static/files/sch_d1_mini_v4.0.0.pdf", "accessed": "2026-12-30"},
     {"id": "dimensions", "title": "D1 mini dimension drawing V4.0.0, WEMOS", "url": "https://www.wemos.cc/en/latest/_static/files/dim_d1_mini_v4.0.0.pdf", "accessed": "2026-12-30"},

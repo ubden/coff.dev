@@ -184,7 +184,8 @@
     "adcVoltsMax": {"value": 3.3, "source": "chip", "where": "Chapter 6.23.2, page 383: inputs AIN0 to AIN7 cannot exceed VDD, with VDD = 3.3 V"},
     "clockMegahertz": {"value": 64, "source": "specs", "where": "Clock speed, Processor"},
     "flashKilobytes": {"value": 1024, "source": "specs", "where": "Memory, nRF52840: 1 MB flash; room for a program: source \"boards\", nano33ble.upload.maximum_size = 983040 bytes", "when": {"tr": "Arduino programına bunun 960 KB'ı kalır.", "en": "960 KB of it are left for an Arduino program."}},
-    "ramKilobytes": {"value": 256, "source": "specs", "where": "Memory, nRF52840: 256 KB SRAM"}
+    "ramKilobytes": {"value": 256, "source": "specs", "where": "Memory, nRF52840: 256 KB SRAM"},
+    "pwmHertz": {"value": 500, "source": "analogwrite", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "bluetooth-le", "source": "datasheet", "where": "Features, NINA B306 Module, page 3"},
@@ -199,6 +200,7 @@
     {"text": {"tr": "Üstündeki sensörleri okumak için Arduino_BMI270_BMM150, Bluetooth için ArduinoBLE kitaplığını kur.", "en": "Install the library Arduino_BMI270_BMM150 to read the sensors on the board and ArduinoBLE for Bluetooth."}}
   ],
   "sources": [
+    {"id": "analogwrite", "title": "analogWrite(), Arduino Language Reference (table of PWM pins and frequencies)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc", "accessed": "2026-12-30"},
     {"id": "specs", "title": "Arduino Nano 33 BLE Rev2 tech specs ABX00071 / ABX00072, Arduino documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/hardware/nano/boards/nano-33-ble-rev2/tech-specs.yml", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino Nano 33 BLE Rev2 Product Reference Manual ABX00071, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00071-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "pinout", "title": "Arduino Nano 33 BLE Rev2 full pinout ABX00071, Arduino", "url": "https://docs.arduino.cc/resources/pinouts/ABX00071-full-pinout.pdf", "accessed": "2026-12-30"},

@@ -66,7 +66,8 @@
     "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Table 648, ADC input range up to ADC_AVDD"},
     "clockMegahertz": {"value": 133, "source": "wiki", "where": "Specification, Processor: up to 133 MHz; 200 MHz is the first choice in boards.txt (source boards), allowed at 1.15 V: RP2040 datasheet, Section 1.2", "when": {"tr": "Kart üreticisinin verdiği değer. Arduino kartı 200 MHz ile başlatır; hız menüden seçilir.", "en": "The value given by the maker of the board. Arduino starts the board at 200 MHz; the speed is chosen in the menu."}},
     "flashKilobytes": {"value": 2048, "source": "wiki", "where": "Specification, Flash: 2 MB Onboard Flash"},
-    "ramKilobytes": {"value": 264, "source": "wiki", "where": "Specification, RAM: 264 KB SRAM"}
+    "ramKilobytes": {"value": 264, "source": "wiki", "where": "Specification, RAM: 264 KB SRAM"},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-c", "source": "wiki", "where": "Specification, Power: input voltage (Type-C)"}
@@ -80,6 +81,7 @@
     {"text": {"tr": "Değişen gerilimi D0'dan ölçebilirsin; programdaki adı A0. Gerilim 3,3 V'u geçmesin.", "en": "You can measure a changing voltage on D0; its name in the program is A0. Keep it at 3.3 V or less."}, "pins": ["D0"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino-Pico core, wiring_analog.cpp (default of analogWrite), Earle F. Philhower", "url": "https://github.com/earlephilhower/arduino-pico/blob/master/cores/rp2040/wiring_analog.cpp", "accessed": "2026-12-30"},
     {"id": "wiki", "title": "Getting Started with Seeed Studio XIAO RP2040, Seeed Studio Wiki", "url": "https://wiki.seeedstudio.com/XIAO-RP2040/", "accessed": "2026-12-30"},
     {"id": "design", "title": "XIAO RP2040 v1.3 schematic and KiCad board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040_v1.3_SCH&PCB_20260304.zip", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "RP2040 Datasheet, release 14, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf", "accessed": "2026-12-30"},

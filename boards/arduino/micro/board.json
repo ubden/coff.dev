@@ -29,7 +29,7 @@
     {"id": "MISO", "at": [1.27, 43.61], "kind": "io", "side": "left", "functions": ["SPI MISO", "D14"], "notes": [{"level": "info", "text": {"tr": "SPI bu kartta bu pindedir. Uno şemalarındaki D11, D12 ve D13 burada SPI değildir.", "en": "SPI is on this pin here. D11, D12 and D13 from drawings made for the Uno are not SPI on this board."}, "source": "core"}]},
     {"id": "SCK", "at": [1.27, 46.15], "kind": "io", "side": "left", "functions": ["SPI SCK", "D15"], "notes": [{"level": "info", "text": {"tr": "SPI bu kartta bu pindedir. Uno şemalarındaki D11, D12 ve D13 burada SPI değildir.", "en": "SPI is on this pin here. D11, D12 and D13 from drawings made for the Uno are not SPI on this board."}, "source": "core"}]},
     {"id": "D12", "at": [16.51, 5.51], "kind": "io", "side": "right", "functions": ["ADC", "A11"], "notes": [{"level": "info", "text": {"tr": "Analog ölçüm de yapar: programda A11 yaz.", "en": "It can also measure: write A11 in the program."}, "source": "core"}]},
-    {"id": "D11", "at": [16.51, 8.05], "kind": "io", "side": "right", "functions": ["PWM"]},
+    {"id": "D11", "at": [16.51, 8.05], "kind": "io", "side": "right", "functions": ["PWM"], "limits": {"pwmHertz": {"value": 980, "source": "analogwrite"}}},
     {"id": "D10", "at": [16.51, 10.59], "kind": "io", "side": "right", "functions": ["PWM", "ADC", "A10"], "notes": [{"level": "info", "text": {"tr": "Analog ölçüm de yapar: programda A10 yaz.", "en": "It can also measure: write A10 in the program."}, "source": "core"}]},
     {"id": "D9", "at": [16.51, 13.13], "kind": "io", "side": "right", "functions": ["PWM", "ADC", "A9"], "notes": [{"level": "info", "text": {"tr": "Analog ölçüm de yapar: programda A9 yaz.", "en": "It can also measure: write A9 in the program."}, "source": "core"}]},
     {"id": "D8", "at": [16.51, 15.67], "kind": "io", "side": "right", "functions": ["ADC", "A8"], "notes": [{"level": "info", "text": {"tr": "Analog ölçüm de yapar: programda A8 yaz.", "en": "It can also measure: write A8 in the program."}, "source": "core"}]},
@@ -37,7 +37,7 @@
     {"id": "D6", "at": [16.51, 20.75], "kind": "io", "side": "right", "functions": ["PWM", "ADC", "A7"], "notes": [{"level": "info", "text": {"tr": "Analog ölçüm de yapar: programda A7 yaz.", "en": "It can also measure: write A7 in the program."}, "source": "core"}]},
     {"id": "D5", "at": [16.51, 23.29], "kind": "io", "side": "right", "functions": ["PWM"]},
     {"id": "D4", "at": [16.51, 25.83], "kind": "io", "side": "right", "functions": ["ADC", "A6"], "notes": [{"level": "info", "text": {"tr": "Analog ölçüm de yapar: programda A6 yaz.", "en": "It can also measure: write A6 in the program."}, "source": "core"}]},
-    {"id": "D3", "at": [16.51, 28.37], "kind": "io", "side": "right", "functions": ["PWM", "I2C SCL", "INT0"], "notes": [{"level": "info", "text": {"tr": "I2C kullanırken SCL budur.", "en": "With I2C this is SCL."}, "source": "pinout"}]},
+    {"id": "D3", "at": [16.51, 28.37], "kind": "io", "side": "right", "functions": ["PWM", "I2C SCL", "INT0"], "notes": [{"level": "info", "text": {"tr": "I2C kullanırken SCL budur.", "en": "With I2C this is SCL."}, "source": "pinout"}], "limits": {"pwmHertz": {"value": 980, "source": "analogwrite"}}},
     {"id": "D2", "at": [16.51, 30.91], "kind": "io", "side": "right", "functions": ["I2C SDA", "INT1"], "notes": [{"level": "info", "text": {"tr": "I2C kullanırken SDA budur.", "en": "With I2C this is SDA."}, "source": "pinout"}]},
     {"id": "GND2", "label": "GND", "at": [16.51, 33.45], "kind": "ground", "side": "right"},
     {"id": "RESET2", "label": "RST", "at": [16.51, 35.99], "kind": "control", "side": "right", "notes": [{"level": "info", "text": {"tr": "GND'ye kısa süre bağlarsan kart yeniden başlar.", "en": "Connect it to GND for a moment to restart the board."}, "source": "cad"}]},
@@ -141,7 +141,8 @@
     "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
     "clockMegahertz": {"value": 16, "source": "specs", "where": "Clock speed, Processor"},
     "flashKilobytes": {"value": 32, "source": "specs", "where": "Memory, FLASH; boot loader: source \"boards\", micro.upload.maximum_size = 28672 bytes", "when": {"tr": "4 KB'ını açılış yazılımı (bootloader) kullanır; programına 28 KB kalır.", "en": "The boot loader takes 4 KB of it; 28 KB are left for your program."}},
-    "ramKilobytes": {"value": 2.5, "source": "specs", "where": "Memory, SRAM"}
+    "ramKilobytes": {"value": 2.5, "source": "specs", "where": "Memory, SRAM"},
+    "pwmHertz": {"value": 490, "source": "analogwrite", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-micro", "source": "specs", "where": "USB connector"}
@@ -155,6 +156,7 @@
     {"text": {"tr": "Kartı klavye ya da fare yapacaksan programa bir düğme ekle ve tuşları yalnız düğmeye basınca gönder. Sürekli tuş gönderen bir program, yeni program yüklemeni zorlaştırır.", "en": "If the board is to act as a keyboard or a mouse, add a button and only send keys while it is pressed. A program that keeps sending keys makes it hard to upload a new one."}}
   ],
   "sources": [
+    {"id": "analogwrite", "title": "analogWrite(), Arduino Language Reference (table of PWM pins and frequencies)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc", "accessed": "2026-12-30"},
     {"id": "specs", "title": "Arduino Micro tech specs A000053, Arduino documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/hardware/hero/boards/micro/tech-specs.yml", "accessed": "2026-12-30"},
     {"id": "pinout", "title": "Arduino Micro full pinout A000053, Arduino documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/hardware/hero/boards/micro/downloads/A000053-full-pinout.pdf", "accessed": "2026-12-30"},
     {"id": "guide", "title": "Getting Started with the Arduino Leonardo, Leonardo ETH and Micro, Arduino documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/retired/06.getting-started-guides/ArduinoLeonardoMicro/ArduinoLeonardoMicro.md", "accessed": "2026-12-30"},

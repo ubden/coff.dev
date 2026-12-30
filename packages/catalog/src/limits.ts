@@ -150,6 +150,11 @@ export const LIMITS = {
     label: { tr: 'Çalışma belleği (RAM)', en: 'Working memory (RAM)' },
     plain: { tr: 'Program çalışırken kullandığı yer. Büyük ekran resimleri ve uzun yazılar burayı doldurur.', en: 'Room the program uses while it runs. Large pictures and long texts fill it up.' },
   },
+  pwmHertz: {
+    unit: 'Hz',
+    label: { tr: 'PWM hızı', en: 'PWM speed' },
+    plain: { tr: 'analogWrite kullanınca pin saniyede bu kadar kez açılıp kapanır.', en: 'With analogWrite the pin switches on and off this many times each second.' },
+  },
   capacityMilliampHours: {
     unit: 'mAh',
     label: { tr: 'Pil kapasitesi', en: 'Battery capacity' },

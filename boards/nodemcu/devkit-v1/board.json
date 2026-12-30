@@ -145,7 +145,8 @@
     "adcVoltsMax": {"value": 3.2, "source": "schematic", "where": "ADC sheet: divider R13 220 kΩ, R14 100 kΩ, so 1 V x 320 / 100; the chip measures 0 to 1.0 V (ESP8266EX Datasheet, Section 4.9)", "when": {"tr": "Kartın A0 pininde. Çipin kendi ucu en çok 1 V ölçer.", "en": "At the A0 pin of the board. The chip itself measures 1 V at most."}},
     "clockMegahertz": {"value": 160, "source": "chip", "where": "Section 3.1.1: maximum clock speed of 160 MHz; 80 MHz is the first choice in boards.txt (source boards)", "when": {"tr": "Arduino kartı 80 MHz ile başlatır; 160 MHz menüden seçilir.", "en": "Arduino starts the board at 80 MHz; 160 MHz is chosen in the menu."}},
     "flashKilobytes": {"value": 4096, "source": "parts", "where": "README, introduction: ESP-12-E core, 32 Mbit (4 MB) flash version; about 1 MB for one program in boards.txt (source boards)", "when": {"tr": "Tek bir program bunun en çok 1 MB kadarını kullanabilir.", "en": "One program can use about 1 MB of it at most."}},
-    "ramKilobytes": {"value": 80, "source": "boards", "where": "nodemcuv2.upload.maximum_data_size=81920; about 50 KB while connected: ESP8266EX datasheet, Section 3.1.2", "when": {"tr": "Programının verileri için ayrılan kısım. WiFi bağlıyken bunun yaklaşık 50 KB'ı boş kalır.", "en": "The part meant for the data of your program. About 50 KB of it stays free while WiFi is connected."}}
+    "ramKilobytes": {"value": 80, "source": "boards", "where": "nodemcuv2.upload.maximum_data_size=81920; about 50 KB while connected: ESP8266EX datasheet, Section 3.1.2", "when": {"tr": "Programının verileri için ayrılan kısım. WiFi bağlıyken bunun yaklaşık 50 KB'ı boş kalır.", "en": "The part meant for the data of your program. About 50 KB of it stays free while WiFi is connected."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "chip", "where": "Section 1.1"},
@@ -160,6 +161,7 @@
     {"text": {"tr": "Değişen gerilimi A0'dan ölç; gerilim 3,2 V'u geçmesin.", "en": "Measure a changing voltage on A0; keep it at 3.2 V or less."}, "pins": ["A0"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "ESP8266 Arduino core, core_esp8266_wiring_pwm.cpp (default of analogWrite)", "url": "https://github.com/esp8266/Arduino/blob/master/cores/esp8266/core_esp8266_wiring_pwm.cpp", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "NODEMCU DEVKIT V1.0 schematic and layout, NodeMCU team", "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/master/NODEMCU_DEVKIT_V1.0.PDF", "accessed": "2026-12-30"},
     {"id": "guide", "title": "NODE MCU DEVKIT INSTRUCTION V1.0 (2015-1-28), NodeMCU team", "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0/blob/master/Documents/NODEMCU-DEVKIT-V1.0-INSTRUCTION-EN.pdf", "accessed": "2026-12-30"},
     {"id": "parts", "title": "NODEMCU DEVKIT V1.0 repository: README with the parts list and board photo, NodeMCU team", "url": "https://github.com/nodemcu/nodemcu-devkit-v1.0", "accessed": "2026-12-30"},

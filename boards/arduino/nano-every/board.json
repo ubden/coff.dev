@@ -158,7 +158,8 @@
     "adcVoltsMax": {"value": 5, "source": "adc", "where": "init(): analogReference(VDD), VDD is 5 V on this board", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
     "clockMegahertz": {"value": 16, "source": "boards", "where": "nona4809.build.f_cpu = 16000000L; tech specs: the chip itself can do 20 MHz", "when": {"tr": "Arduino'nun kullandığı hız. Çip 20 MHz'e kadar çıkabilir.", "en": "The speed Arduino uses. The chip itself can go up to 20 MHz."}},
     "flashKilobytes": {"value": 48, "source": "specs", "where": "Memory, ATmega4809: 48KB Flash; boot loader: source \"boards\", nona4809.upload.maximum_size = 49152 bytes"},
-    "ramKilobytes": {"value": 6, "source": "specs", "where": "Memory, ATmega4809: 6KB SRAM"}
+    "ramKilobytes": {"value": 6, "source": "specs", "where": "Memory, ATmega4809: 6KB SRAM"},
+    "pwmHertz": {"value": 976, "source": "analogwrite", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-micro", "source": "specs", "where": "USB connector"}
@@ -172,6 +173,7 @@
     {"text": {"tr": "Uno ve Nano için yazılmış programların çoğu burada da çalışır. Eski çipin iç ayarlarını doğrudan değiştiren bazı kütüphaneler çalışmayabilir; Arduino IDE'de Araçlar menüsündeki Registers emulation ayarını dene.", "en": "Most programs written for the Uno and the Nano run here too. Some libraries that change the inner settings of the old chip directly may not; try the setting Registers emulation in the Tools menu of the Arduino IDE."}}
   ],
   "sources": [
+    {"id": "analogwrite", "title": "analogWrite(), Arduino Language Reference (table of PWM pins and frequencies)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc", "accessed": "2026-12-30"},
     {"id": "specs", "title": "Arduino Nano Every tech specs ABX00028, Arduino documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/hardware/nano/boards/nano-every/tech-specs.yml", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino Nano Every User Manual ABX00028, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00028-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "pinout", "title": "Arduino Nano Every full pinout ABX00028, Arduino", "url": "https://docs.arduino.cc/resources/pinouts/ABX00028-full-pinout.pdf", "accessed": "2026-12-30"},

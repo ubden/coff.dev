@@ -32,8 +32,8 @@
     {"id": "D9", "at": [16.51, 13.26], "kind": "io", "side": "right", "functions": ["PWM"]},
     {"id": "D8", "at": [16.51, 15.8], "kind": "io", "side": "right"},
     {"id": "D7", "at": [16.51, 18.34], "kind": "io", "side": "right"},
-    {"id": "D6", "at": [16.51, 20.88], "kind": "io", "side": "right", "functions": ["PWM"]},
-    {"id": "D5", "at": [16.51, 23.42], "kind": "io", "side": "right", "functions": ["PWM"]},
+    {"id": "D6", "at": [16.51, 20.88], "kind": "io", "side": "right", "functions": ["PWM"], "limits": {"pwmHertz": {"value": 980, "source": "analogwrite"}}},
+    {"id": "D5", "at": [16.51, 23.42], "kind": "io", "side": "right", "functions": ["PWM"], "limits": {"pwmHertz": {"value": 980, "source": "analogwrite"}}},
     {"id": "D4", "at": [16.51, 25.96], "kind": "io", "side": "right"},
     {"id": "D3", "at": [16.51, 28.5], "kind": "io", "side": "right", "functions": ["PWM", "INT1"]},
     {"id": "D2", "at": [16.51, 31.04], "kind": "io", "side": "right", "functions": ["INT0"]},
@@ -127,12 +127,14 @@
     "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
     "clockMegahertz": {"value": 16, "source": "datasheet", "where": "Features, ATmega328 Microcontroller, page 2"},
     "flashKilobytes": {"value": 32, "source": "datasheet", "where": "Features, ATmega328 Microcontroller, page 2", "when": {"tr": "2 KB'ını açılış yazılımı (bootloader) kullanır; programına 30 KB kalır.", "en": "The boot loader takes 2 KB of it; 30 KB are left for your program."}},
-    "ramKilobytes": {"value": 2, "source": "datasheet", "where": "Features, ATmega328 Microcontroller, page 2"}
+    "ramKilobytes": {"value": 2, "source": "datasheet", "where": "Features, ATmega328 Microcontroller, page 2"},
+    "pwmHertz": {"value": 490, "source": "analogwrite", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-mini", "source": "datasheet", "where": "Features, Power, page 2: Mini-B USB connection"}
   ],
   "sources": [
+    {"id": "analogwrite", "title": "analogWrite(), Arduino Language Reference (table of PWM pins and frequencies)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc", "accessed": "2026-12-30"},
     {"id": "product", "title": "Arduino Nano: Tech Specs and FAQ, Arduino Official Store", "url": "https://store.arduino.cc/products/arduino-nano", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino Nano Product Reference Manual A000005, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "chip", "title": "ATmega48A/PA/88A/PA/168A/PA/328/P Data Sheet DS40002061B, Microchip", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf", "accessed": "2026-12-30"},

@@ -304,7 +304,8 @@
     "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino Renesas Boards, AR_DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
     "clockMegahertz": {"value": 48, "source": "datasheet", "where": "Section 5, Microcontroller", "when": {"tr": "Programının çalıştığı RA4M1 çipinin hızı. WiFi'yi ayrı bir çip (ESP32-S3) sağlar.", "en": "Speed of the RA4M1, the chip that runs your program. WiFi comes from a separate chip, the ESP32-S3."}},
     "flashKilobytes": {"value": 256, "source": "datasheet", "where": "Section 5, Microcontroller; boot loader: source \"memory\", programs start at 0x4000", "when": {"tr": "16 KB'ını açılış yazılımı (bootloader) kullanır; programına 240 KB kalır.", "en": "The boot loader takes 16 KB of it; 240 KB are left for your program."}},
-    "ramKilobytes": {"value": 32, "source": "datasheet", "where": "Section 5, Microcontroller"}
+    "ramKilobytes": {"value": 32, "source": "datasheet", "where": "Section 5, Microcontroller"},
+    "pwmHertz": {"value": 490, "source": "analogwrite", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "datasheet", "where": "Section 6"},
@@ -320,6 +321,7 @@
     {"text": {"tr": "3,3 V ile çalışan I2C modüllerini Qwiic girişine takabilirsin: orada hat da besleme de 3,3 V'tur. Programda Wire yerine Wire1 yaz. Öteki pinler 5 V verir; 3,3 V'luk parçalar için araya seviye çevirici koy.", "en": "You can plug I2C modules that work at 3.3 V into the Qwiic port: the lines and the supply there are 3.3 V. Write Wire1 instead of Wire in the program. The other pins give 5 V; put a level shifter in between for 3.3 V parts."}, "pins": ["QWIIC_SDA", "QWIIC_SCL"]}
   ],
   "sources": [
+    {"id": "analogwrite", "title": "analogWrite(), Arduino Language Reference (table of PWM pins and frequencies)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino UNO R4 WiFi Product Reference Manual ABX00087, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00087-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "manual", "title": "Arduino UNO R4 WiFi User Manual (cheat sheet), Arduino", "url": "https://docs.arduino.cc/tutorials/uno-r4-wifi/cheat-sheet/", "accessed": "2026-12-30"},
     {"id": "vrtc", "title": "Arduino UNO R4 WiFi VRTC and OFF Pins, Arduino", "url": "https://docs.arduino.cc/tutorials/uno-r4-wifi/vrtc-off/", "accessed": "2026-12-30"},

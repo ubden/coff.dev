@@ -88,6 +88,7 @@
     "switchVoltsMax": {"value": 35, "source": "handson", "where": "Brief Data, Power Supply: DC 5 V - 35 V"},
     "switchMilliampsMax": {"value": 2000, "source": "chip", "where": "Table 1, output current per channel, DC operation", "when": {"tr": "Her motor için, çip iyi soğutulurken.", "en": "For each motor, with the chip well cooled."}}
   },
+  "works": {"as": "half-bridges", "pins": {"in": ["IN1", "IN2", "IN3", "IN4"], "on": ["ENA", "ENA", "ENB", "ENB"], "power": "12V", "out": ["OUT1", "OUT2", "OUT3", "OUT4"]}, "levels": {"up": 2.3, "down": 1.5, "of": "volts"}, "open": ["ENA", "ENB"], "drive": [{"supply": 12, "high": [[0.7, 0], [1.35, 1000], [2, 2000]], "low": [[0.7, 0], [1.2, 1000], [1.7, 2000]]}], "source": "chip", "where": "Electrical characteristics, saturation voltage at 1 A and 2 A, typical"},
   "guide": [
     {"text": {"tr": "Motorun iki ucunu OUT1 ve OUT2 vidalarına bağla. İkinci motor varsa OUT3 ve OUT4 vidalarına gider.", "en": "Connect the two ends of the motor to the screws OUT1 and OUT2. A second motor goes to OUT3 and OUT4."}, "pins": ["OUT1", "OUT2", "OUT3", "OUT4"]},
     {"text": {"tr": "Motor pilinin artısını 12V vidasına, eksisini GND vidasına bağla. Çipte biraz gerilim kaybolur, pilin motorun istediğinden birkaç volt yüksek olmalı.", "en": "Connect the plus of the motor battery to the 12V screw and the minus to the GND screw. Some voltage is lost in the chip, so the battery should give a few volts more than the motor wants."}, "pins": ["12V", "GND"]},

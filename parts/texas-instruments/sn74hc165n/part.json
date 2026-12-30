@@ -40,6 +40,7 @@
     "ioMilliampsMax": {"value": 25, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, continuous output current ±25 mA", "when": {"tr": "Tek çıkış için kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge for one output, not a working value."}},
     "ioMilliampsTotal": {"value": 50, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, continuous current through VCC or GND ±50 mA", "when": {"tr": "Bütün çıkışların toplamı için kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge for all outputs together, not a working value."}}
   },
+  "works": {"as": "shift-in", "pins": {"load": "SH/LD", "clock": "CLK", "stop": "CLK INH", "data": "SER", "in": ["A", "B", "C", "D", "E", "F", "G", "H"], "out": "QH", "inverse": "/QH"}, "drive": [{"supply": 4.5, "high": [[0.2, 4]], "low": [[0.17, 4]]}, {"supply": 6, "high": [[0.2, 5.2]], "low": [[0.15, 5.2]]}], "source": "datasheet", "where": "Function table; electrical characteristics, typical values"},
   "guide": [
     {"text": {"tr": "VCC'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), GND'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VCC to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and GND to GND. Put 100 nF between them close to the chip."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "CLK INH ve SER'i GND'ye bağla.", "en": "Connect CLK INH and SER to GND."}, "pins": ["CLK INH", "SER"]},

@@ -211,7 +211,8 @@
     "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino Renesas Boards, AR_DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
     "clockMegahertz": {"value": 48, "source": "datasheet", "where": "Features, page 2"},
     "flashKilobytes": {"value": 256, "source": "datasheet", "where": "Features, page 2; boot loader: source \"memory\", programs start at 0x4000", "when": {"tr": "16 KB'ını açılış yazılımı (bootloader) kullanır; programına 240 KB kalır.", "en": "The boot loader takes 16 KB of it; 240 KB are left for your program."}},
-    "ramKilobytes": {"value": 32, "source": "datasheet", "where": "Features, page 2"}
+    "ramKilobytes": {"value": 32, "source": "datasheet", "where": "Features, page 2"},
+    "pwmHertz": {"value": 490, "source": "analogwrite", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-c", "source": "datasheet", "where": "Section 6, USB Connector"}
@@ -224,6 +225,7 @@
     {"text": {"tr": "Pinler 5 V verir. 3,3 V ile çalışan bir parçanın sinyal pinleri 5 V'a dayanmıyorsa araya seviye çevirici ya da iki dirençli gerilim bölücü koy.", "en": "The pins give 5 V. If the signal pins of a 3.3 V part cannot take 5 V, put a level shifter or a divider made of two resistors in between."}}
   ],
   "sources": [
+    {"id": "analogwrite", "title": "analogWrite(), Arduino Language Reference (table of PWM pins and frequencies)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino UNO R4 Minima Product Reference Manual ABX00080, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "manual", "title": "Arduino UNO R4 Minima User Manual (cheat sheet), Arduino", "url": "https://docs.arduino.cc/tutorials/uno-r4-minima/cheat-sheet/", "accessed": "2026-12-30"},
     {"id": "chip", "title": "RA4M1 Group Datasheet R01DS0355EJ0110 Rev.1.10, Renesas", "url": "https://www.renesas.com/en/document/dst/ra4m1-group-datasheet", "accessed": "2026-12-30"},

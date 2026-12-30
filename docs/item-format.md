@@ -38,7 +38,7 @@ node tools/check-items.ts --svg out <part of the folder name>     then open out/
 - `functions`: the rules understand `I2C SDA`, `I2C SCL`, `SPI MOSI`, `SPI MISO`, `SPI SCK`, `SPI CS`, `UART TX`, `UART RX`, `PWM`, `ANALOG OUT` (sensor output that must be measured), and every name that starts with `ADC` (board pin that can measure). They must be written exactly like this and stand on the pins the board uses for them by default. Other names, such as `I2C1 SDA`, are only shown.
 - Words for the legs of transistors and drivers: `BASE` (needs a current, so a resistor), `GATE` (needs a voltage, see the limit `turnOnVolts`), `SINK` (connects the load to ground when it is on: collector of an NPN, drain of an N-channel MOSFET, open output of a driver). An open output never pushes a wire up, so it needs a pull-up resistor. The legs themselves are `passive`; the outputs of a driver chip are `output` and `optional`.
 - The legs of an item of the category `led` are called `A` (plus) and `K` (minus); the rules find the direction of the light by these names. Diodes (category `semiconductor`) use the same two names. The first leg of a capacitor with a plus side is `+`, the second `-`; capacitors without one use `1` and `2`. The category of all capacitors is `passive`.
-- `limits`: a limit that holds for this pin only, for example 50 mA for the 3.3 V pin while the 5 V pin gives 500 mA. It wins over the limit of the whole item. Allowed are `railMilliampsMax`, `logicVolts`, `outputVoltsMax`, `ioVoltsMax`, `inputHighVoltsMin`, `ioMilliampsSafe`, `ioMilliampsUp`, `ioMilliampsMax`, `forwardVolts` and `forwardMilliampsMax`. Give a sensor with `ANALOG OUT` its `outputVoltsMax` when it stays below the supply voltage; without it the rules expect the full supply voltage on the wire.
+- `limits`: a limit that holds for this pin only, for example 50 mA for the 3.3 V pin while the 5 V pin gives 500 mA. It wins over the limit of the whole item. Allowed are `railMilliampsMax`, `logicVolts`, `outputVoltsMax`, `ioVoltsMax`, `inputHighVoltsMin`, `ioMilliampsSafe`, `ioMilliampsUp`, `ioMilliampsMax`, `pwmHertz`, `forwardVolts` and `forwardMilliampsMax`. Give a sensor with `ANALOG OUT` its `outputVoltsMax` when it stays below the supply voltage; without it the rules expect the full supply voltage on the wire.
 - `adjustable`: a `rail` whose voltage the user sets. `{"prop": "volts"}` names a setting with a number, for a module with a screw. `{"pin": "ADJ", "volts": 1.25}` is a regulator with two resistors: the rules find them in the circuit and work out the voltage.
 - `ownSupply`: a `supply` pin that must not be fed from the board, for example the motor supply of a driver.
 - `optional`: a pin that usually stays free, for example the second bus of a sensor or a board pin that is wired to the board's own memory. The app does not suggest a wire for it and does not count it as a free pin.
@@ -68,7 +68,31 @@ Inputs of many chips follow their own supply: they read "1" from 0.7 x VCC on an
 
 Some chips are strong towards GND and weak towards plus. `ioMilliampsSafe` then holds towards GND and `ioMilliampsUp` for a pin that is 1. A speaker or a buzzer with a coil gets `coilOhms`, a Zener diode `zenerVolts`.
 
+`pwmHertz` is the speed of PWM on a board when a program sets nothing else. Pins with another speed get their own.
+
 Boards also name the speed and memory of their main chip: `clockMegahertz`, `flashKilobytes` (memory for the program) and `ramKilobytes`. Use the memory that belongs to the board as it is sold: a separate memory chip counts when programs are stored in it. 1 MB is 1024 KB. When a board is sold with different sizes, write the smallest one and name the others in `when`.
+
+## Behaviour
+
+`works` tells the circuit calculation what a chip does with its pins. A chip with it works in a circuit with power on: a 555 blinks, a counter counts, a driver turns its motor.
+
+```
+"works": {
+  "as": "gates",
+  "gates": {"1Y": ["nand", "1A", "1B"], "2Y": ["nand", "2A", "2B"]},
+  "drive": [{"supply": 4.5, "high": [[0.2, 4]], "low": [[0.17, 4]]}],
+  "source": "datasheet",
+  "where": "Electrical characteristics, typical values"
+}
+```
+
+- `as`: one of the behaviours in [works.ts](../packages/catalog/src/works.ts), with a sentence about each: `gates`, `timer`, `ring-counter`, `shift-out`, `shift-in`, `decoder`, `digit-driver`, `flip-flops`, `comparators`, `amplifiers`, `pull-downs`, `half-bridges`, `h-bridges` and `selector`.
+- `pins`: which pin does which job, one name or a list. The jobs of each behaviour are in the same file. Lists that belong together stand in the same order: the first input belongs to the first output.
+- `drive`: how strong the outputs are. Each pair is the voltage that the output loses and the current in mA that flows then, both rising. `high` counts from the supply down, `low` from ground up. In the example a pin that is 1 loses 0.2 V at 4 mA, so 4.3 V are left of 4.5 V. Take the typical values of the datasheet, not the guaranteed ones: the app shows what usually happens. Give several supplies when the datasheet has them; the app works out the ones in between. A first pair with 0 mA says that nothing flows below that voltage.
+- `levels`: when an input changes to 1 (`up`) and back to 0 (`down`), as a share of the supply or, with `"of": "volts"`, in volts. Needed for Schmitt triggers and for inputs that do not follow the supply. Without it an input changes at half the supply.
+- `open`: inputs that something on the module holds at 1 while no wire is connected, for example a jumper.
+
+A new behaviour is a function in [chips.ts](../packages/project/src/chips.ts). It needs a test in `chips.test.ts` with a real part from the catalogue.
 
 ## Features
 

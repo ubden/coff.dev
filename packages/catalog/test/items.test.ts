@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { itemSolids, validateItem, type Item } from '../src/index.ts';
+import { checkWorks, itemSolids, validateItem, type Item, type Works } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const files = (['boards', 'parts'] as const).flatMap((kind) =>
@@ -43,4 +43,28 @@ describe('validateItem', () => {
   it('finds a limit that cannot belong to one pin', () => expect(broken((i) => (i.pins[0].limits = { supplyVoltsMax: i.limits.logicVolts }))).toContain('cannot be given for one pin'));
   it('finds a limit by a choice that does not exist', () => expect(broken((i) => (i.limits.logicVolts.by = { prop: 'color', values: { red: 1 } }))).toContain('is none'));
   it('finds a wrong I2C address', () => expect(broken((i) => (i.i2c = { addresses: ['0x9c'], source: 'guide' }))).toContain('7-bit'));
+});
+
+describe('checkWorks', () => {
+  const good: Works = { as: 'gates', gates: { Y: ['nand', 'A', 'B'] }, drive: [{ supply: 5, high: [[0.2, 4]], low: [[0.17, 4]] }], source: 'datasheet' };
+  const check = (works: object, pins = ['A', 'B', 'Y', 'Z']) => {
+    const found: string[] = [];
+    checkWorks({ ...good, ...works } as Works, new Set(pins), (what) => found.push(what));
+    return found.join('\n');
+  };
+
+  it('accepts a complete one', () => expect(check({})).toBe(''));
+  it('finds an unknown behaviour', () => expect(check({ as: 'magic' })).toContain('unknown behaviour'));
+  it('finds an unknown field', () => expect(check({ speed: 3 })).toContain('unknown field "speed"'));
+  it('finds a pin that does not exist', () => expect(check({}, ['A', 'Y'])).toContain('pin "B" does not exist'));
+  it('finds a gate with too few inputs', () => expect(check({ gates: { Y: ['and', 'A'] } })).toContain('wrong number of inputs'));
+  it('finds an unknown gate', () => expect(check({ gates: { Y: ['maybe', 'A', 'B'] } })).toContain('unknown gate'));
+  it('finds a missing strength', () => expect(check({ drive: [] })).toContain('"drive" is missing'));
+  it('finds pairs that do not rise', () => expect(check({ drive: [{ supply: 5, low: [[0.4, 4], [0.2, 8]] }] })).toContain('have to rise'));
+  it('finds a threshold that makes no sense', () => expect(check({ levels: { up: 0.3, down: 0.6 } })).toContain('"levels"'));
+  it('finds lists of different length', () => {
+    const works = { as: 'comparators', pins: { plus: ['A', 'B'], minus: ['Z'], out: ['Y'] }, drive: good.drive, source: 'datasheet' } as const;
+    expect(check({ ...works, gates: undefined })).toContain('the same number of pins');
+  });
+  it('finds a missing job', () => expect(check({ as: 'timer', gates: undefined })).toContain('needs one pin for "trigger"'));
 });

@@ -118,7 +118,8 @@
     "adcVoltsMax": {"value": 2.45, "source": "datasheet", "where": "Table 4-4, Atten = 3: effective range 150 to 2450 mV", "when": {"tr": "En geniş ölçüm ayarında doğru ölçülen en yüksek gerilim.", "en": "The highest voltage that is measured correctly, at the widest range."}},
     "clockMegahertz": {"value": 240, "source": "boards", "where": "esp32cam.menu.CPUFreq.240, the first choice; ESP32 datasheet, Section 4.1.1: up to 240 MHz", "when": {"tr": "Arduino kartı bu hızda çalıştırır. Kart üreticisinin belgesinde 160 MHz yazar.", "en": "Arduino runs the board at this speed. The sheet of the board maker says 160 MHz."}},
     "flashKilobytes": {"value": 4096, "source": "spec", "where": "Page 2, SPI Flash: default 32 Mbit; program space 3145728 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun bu kart için ayarında bunun 3 MB'ı programına ayrılır.", "en": "With the Arduino setting for this board 3 MB of it is for your program."}},
-    "ramKilobytes": {"value": 520, "source": "spec", "where": "Page 2, RAM: 520KB SRAM +4M PSRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 4 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 4 MB of PSRAM."}}
+    "ramKilobytes": {"value": 520, "source": "spec", "where": "Page 2, RAM: 520KB SRAM +4M PSRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 4 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 4 MB of PSRAM."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "spec", "where": "Page 2, Wi-Fi: 802.11 b/g/n"},
@@ -136,6 +137,7 @@
     {"text": {"tr": "Arkadaki küçük kırmızı ışık GPIO33'e bağlıdır, bu pinin dışarı çıkan ucu yoktur. Ters çalışır: LOW yazınca yanar.", "en": "The small red light on the back is wired to GPIO33, which has no pin on the edge. It works the other way round: LOW turns it on."}}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "spec", "title": "ESP32-CAM Module, product specification V1.0, Ai-Thinker (copy at a shop)", "url": "https://cdn.shopify.com/s/files/1/0058/3145/8904/files/ESP32-CAM_Product_Specification.pdf?v=1714232476", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "ESP32_CAM schematic V1.6 (2018/1/30), copy in the Seeed Studio document repository", "url": "https://raw.githubusercontent.com/SeeedDocument/forum_doc/master/reg/ESP32_CAM_V1.6.pdf", "accessed": "2026-12-30"},
     {"id": "guide", "title": "ESP32-CAM AI-Thinker Pinout Guide: GPIOs Usage Explained, Random Nerd Tutorials", "url": "https://randomnerdtutorials.com/esp32-cam-ai-thinker-pinout/", "accessed": "2026-12-30"},

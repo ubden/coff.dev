@@ -144,12 +144,14 @@
     "adcVoltsMax": {"value": 3.3, "source": "rp2040", "where": "Table 648, ADC input range up to ADC_AVDD", "when": {"tr": "ADC_VREF 3,3 V'tayken (kartın normal hâli).", "en": "With ADC_VREF at 3.3 V (the normal state of the board)."}},
     "clockMegahertz": {"value": 133, "source": "datasheet", "where": "Chapter 1, key features: up to 133 MHz; 200 MHz: source \"rp2040\", section 2.15.3.1, note; start value: source \"clock\", SYS_CLK_HZ", "when": {"tr": "Çipin olağan iç geriliminde en yüksek hız; gerilim yükseltilince 200 MHz de olur. Üreticinin yazılım paketi (SDK) çipi 125 MHz ile başlatır.", "en": "The highest speed at the usual voltage inside the chip; with a raised one 200 MHz is possible too. The maker's software kit (SDK) starts the chip at 125 MHz."}},
     "flashKilobytes": {"value": 2048, "source": "datasheet", "where": "Chapter 1, key features: 2 MB"},
-    "ramKilobytes": {"value": 264, "source": "datasheet", "where": "Chapter 1, key features"}
+    "ramKilobytes": {"value": 264, "source": "datasheet", "where": "Chapter 1, key features"},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-micro", "source": "datasheet", "where": "Chapter 1, key features"}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino-Pico core, wiring_analog.cpp (default of analogWrite), Earle F. Philhower", "url": "https://github.com/earlephilhower/arduino-pico/blob/master/cores/rp2040/wiring_analog.cpp", "accessed": "2026-12-30"},
     {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Raspberry Pi Pico Datasheet, release 22, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "rp2040", "title": "RP2040 Datasheet, release 14, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf", "accessed": "2026-12-30"},

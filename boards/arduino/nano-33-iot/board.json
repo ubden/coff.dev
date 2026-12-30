@@ -151,7 +151,8 @@
     "adcVoltsMax": {"value": 3.3, "source": "aref", "where": "SAMD boards, AR_DEFAULT: the default analog reference of 3.3 V", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
     "clockMegahertz": {"value": 48, "source": "specs", "where": "Clock speed, Processor"},
     "flashKilobytes": {"value": 256, "source": "datasheet", "where": "Features, SAMD21G18A, page 2: 256 kB Flash; boot loader: first 8 KB, file flash_with_bootloader.ld next to source \"core\"", "when": {"tr": "Bunun 8 KB'ını açılış yazılımı (bootloader) kullanır.", "en": "The boot loader uses 8 KB of it."}},
-    "ramKilobytes": {"value": 32, "source": "boards", "where": "nano_33_iot.upload.maximum_data_size = 32768 bytes"}
+    "ramKilobytes": {"value": 32, "source": "boards", "where": "nano_33_iot.upload.maximum_data_size = 32768 bytes"},
+    "pwmHertz": {"value": 732, "source": "analogwrite", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "datasheet", "where": "Features, Nina W102, page 3"},
@@ -167,6 +168,7 @@
     {"text": {"tr": "Wi-Fi için WiFiNINA, Bluetooth için ArduinoBLE kitaplığını kur.", "en": "Install the library WiFiNINA for Wi-Fi and ArduinoBLE for Bluetooth."}}
   ],
   "sources": [
+    {"id": "analogwrite", "title": "analogWrite(), Arduino Language Reference (table of PWM pins and frequencies)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc", "accessed": "2026-12-30"},
     {"id": "specs", "title": "Arduino Nano 33 IoT tech specs ABX00027, Arduino documentation", "url": "https://github.com/arduino/docs-content/blob/main/content/hardware/nano/boards/nano-33-iot/tech-specs.yml", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino Nano 33 IoT Product Reference Manual ABX00027, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00027-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "pinout", "title": "Arduino Nano 33 IoT full pinout ABX00027, Arduino", "url": "https://docs.arduino.cc/resources/pinouts/ABX00027-full-pinout.pdf", "accessed": "2026-12-30"},

@@ -197,7 +197,8 @@
     "adcVoltsMax": {"value": 2.9, "source": "chip", "where": "Table 5-6, page 66, ATTEN3", "when": {"tr": "En geniş ölçüm ayarında (12 dB).", "en": "At the widest measuring range (12 dB)."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Features, page 2"},
     "flashKilobytes": {"value": 16384, "source": "datasheet", "where": "Section 9, External Flash Memory: 16 MB; room for a program: source \"boards\", nano_nora.upload.maximum_size = 3145728 bytes", "when": {"tr": "Olağan ayarda tek bir program en çok 3 MB olabilir; kalan yer dosyalar ve güncelleme içindir.", "en": "With the usual setting one program can have up to 3 MB; the rest is for files and updates."}},
-    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Features, page 2, and section 6.4, PSRAM; room for a program: source \"boards\", nano_nora.upload.maximum_data_size = 327680 bytes", "when": {"tr": "Programına bunun en çok 320 KB'ı kalır. Kartta ayrıca 8 MB ek bellek (PSRAM) var.", "en": "Up to 320 KB of it are left for your program. The board also has 8 MB of extra memory (PSRAM)."}}
+    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Features, page 2, and section 6.4, PSRAM; room for a program: source \"boards\", nano_nora.upload.maximum_data_size = 327680 bytes", "when": {"tr": "Programına bunun en çok 320 KB'ı kalır. Kartta ayrıca 8 MB ek bellek (PSRAM) var.", "en": "Up to 320 KB of it are left for your program. The board also has 8 MB of extra memory (PSRAM)."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "datasheet", "where": "Section 6.2"},
@@ -213,6 +214,7 @@
     {"text": {"tr": "LED için 220 Ω ya da daha büyük bir direnç kullan. Motor, röle ve LED şeridini doğrudan pine bağlama, araya transistör ya da sürücü koy. PWM aynı anda en çok 5 pinde çalışır.", "en": "Use a resistor of 220 Ω or more for an LED. Do not connect a motor, a relay or an LED strip straight to a pin, put a transistor or a driver in between. PWM works on at most 5 pins at the same time."}}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino Nano ESP32 Product Reference Manual ABX00083 / ABX00092, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/ABX00083-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "manual", "title": "Arduino Nano ESP32 User Manual (cheat sheet), Arduino", "url": "https://docs.arduino.cc/tutorials/nano-esp32/cheat-sheet/", "accessed": "2026-12-30"},
     {"id": "numbering", "title": "Nano ESP32 Selecting Pin Configuration, Arduino", "url": "https://docs.arduino.cc/tutorials/nano-esp32/pin-setup/", "accessed": "2026-12-30"},

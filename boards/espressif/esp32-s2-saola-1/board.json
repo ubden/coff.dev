@@ -177,7 +177,8 @@
     "adcVoltsMax": {"value": 2.3, "source": "datasheet", "where": "Table 5-6, page 50, effective range with ATTEN3", "when": {"tr": "En geniş ölçüm ayarında (ATTEN3).", "en": "At the widest measuring range (ATTEN3)."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Features, page 3: up to 240 MHz"},
     "flashKilobytes": {"value": 4096, "source": "guide", "where": "Description of Components: 4 MB external SPI flash; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.2 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 320, "source": "datasheet", "where": "Features, page 3: SRAM 320 KB; PSRAM from Description of Components in the user guide", "when": {"tr": "WiFi de bu belleği kullanır; programına daha azı kalır. WROVER modüllü kartta ayrıca 2 MB PSRAM var.", "en": "WiFi uses part of it too, so less is left for your program. The board with a WROVER module also has 2 MB of PSRAM."}}
+    "ramKilobytes": {"value": 320, "source": "datasheet", "where": "Features, page 3: SRAM 320 KB; PSRAM from Description of Components in the user guide", "when": {"tr": "WiFi de bu belleği kullanır; programına daha azı kalır. WROVER modüllü kartta ayrıca 2 MB PSRAM var.", "en": "WiFi uses part of it too, so less is left for your program. The board with a WROVER module also has 2 MB of PSRAM."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "guide", "where": "Description of Components: ESP32-S2-WROVER, Wi-Fi module"},
@@ -192,6 +193,7 @@
     {"text": {"tr": "Dokunmatik düğme için 5 numaralı pine bir kablo ya da folyo parçası bağla ve programda touchRead(5) kullan. Değer dokununca değişir.", "en": "For a touch button connect a wire or a piece of foil to pin 5 and use touchRead(5) in the program. The value changes when you touch it."}, "pins": ["GPIO5"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "guide", "title": "ESP32-S2-Saola-1 user guide v1.2, Espressif", "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s2/esp32-s2-saola-1/user_guide_v1.2.html", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "ESP32-S2-Saola-1 schematic V1.2, Espressif", "url": "https://dl.espressif.com/dl/schematics/ESP32-S2-SAOLA-1_V1.1_schematics.pdf", "accessed": "2026-12-30"},
     {"id": "dimensions", "title": "ESP32-S2-Saola-1 V1.2 dimensions, Espressif", "url": "https://dl.espressif.com/dl/schematics/ESP32-S2-Saola-1_V1.2_Dimensions.pdf", "accessed": "2026-12-30"},

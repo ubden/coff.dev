@@ -1,5 +1,6 @@
 import type { FeatureName } from './features.ts';
 import type { Shape } from './symbols/index.ts';
+import type { Works } from './works.ts';
 
 /** Every text a user can read exists in both languages. */
 export interface Text {
@@ -69,7 +70,7 @@ export interface Pin {
 }
 
 /** Limits that can differ from pin to pin. */
-export const PIN_LIMITS = ['railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsUp', 'ioMilliampsMax', 'forwardVolts', 'forwardMilliampsMax'] as const;
+export const PIN_LIMITS = ['railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsUp', 'ioMilliampsMax', 'pwmHertz', 'forwardVolts', 'forwardMilliampsMax'] as const;
 export type PinLimitName = (typeof PIN_LIMITS)[number];
 
 /** Fixed units per name, see LIMITS in limits.ts. */
@@ -214,8 +215,8 @@ export interface Item {
    * `legs`: pins that choose one of them by being on plus or on ground, the one that counts 1 first.
    */
   i2c?: { addresses: string[]; legs?: string[]; source: string };
-  /** Behaviour model in the simulation. Missing: the item can be drawn and wired only. */
-  behaviour?: string;
+  /** How the chip works while it has power. Missing: the desk only counts the current it needs. */
+  works?: Works;
   /** Short wiring instructions. */
   guide?: GuideStep[];
   sources: Source[];

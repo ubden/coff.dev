@@ -68,7 +68,8 @@
     "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Table 5-6, ATTEN3: effective range 0 to 3300 mV", "when": {"tr": "En geniş ölçüm ayarında (12 dB). 2023'ün ilk aylarında ve daha önce üretilen çiplerde sınır farklı olabilir.", "en": "At the widest measuring range (12 dB). Chips made in the first months of 2023 or earlier may have a different limit."}},
     "clockMegahertz": {"value": 160, "source": "wiki", "where": "Specifications, Processor: up to 160 MHz"},
     "flashKilobytes": {"value": 4096, "source": "wiki", "where": "Specifications, On-chip Memory: 4MB Flash; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.2 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 512, "source": "wiki", "where": "Specifications, On-chip Memory: 512KB SRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}}
+    "ramKilobytes": {"value": 512, "source": "wiki", "where": "Specifications, On-chip Memory: 512KB SRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "wiki", "where": "Specifications, Wireless"},
@@ -86,6 +87,7 @@
     {"text": {"tr": "Değişen gerilimi D0'dan ölçebilirsin; programdaki adı A0. Gerilim 3,3 V'u geçmesin.", "en": "You can measure a changing voltage on D0; its name in the program is A0. Keep it at 3.3 V or less."}, "pins": ["D0"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "wiki", "title": "Getting Started with Seeed Studio XIAO ESP32C6, Seeed Studio Wiki", "url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/", "accessed": "2026-12-30"},
     {"id": "design", "title": "XIAO ESP32C6 v1.0 schematic and KiCad board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/XIAO_ESP32_C6_v1.0_SCH&PCB_260114.zip", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "ESP32-C6 Series Datasheet v1.6, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf", "accessed": "2026-12-30"},

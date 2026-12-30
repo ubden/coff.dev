@@ -177,7 +177,8 @@
     "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Table 65, conversion range 0 to VREF+", "when": {"tr": "Kartta ölçümün üst ucu 3,3 V'tur.", "en": "On this board the top of the range is 3.3 V."}},
     "clockMegahertz": {"value": 100, "source": "maker", "where": "Chip information, STM32F411CE, Freq.; Arduino: source \"clock\", 25 MHz / 25 x 192 / 2", "when": {"tr": "En yüksek hız. Arduino'nun hazır ayarında 96 MHz ile çalışır.", "en": "The highest speed. With the ready-made Arduino setting it runs at 96 MHz."}},
     "flashKilobytes": {"value": 512, "source": "maker", "where": "Chip information, STM32F411CE, ROM; extra flash chip: schematic, \"FLASH\", to be bought and soldered by the user", "when": {"tr": "Çipin kendi belleği. Karttaki ek bellek çipinin yeri boş gelir.", "en": "The memory inside the chip. The place for an extra memory chip on the board comes empty."}},
-    "ramKilobytes": {"value": 128, "source": "maker", "where": "Chip information, STM32F411CE, RAM"}
+    "ramKilobytes": {"value": 128, "source": "maker", "where": "Chip information, STM32F411CE, RAM"},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-c", "source": "schematic", "where": "Type-C interface"}
@@ -191,6 +192,7 @@
     {"text": {"tr": "LED bağlamak için C13, C14 ve C15'i seçme; bu pinler çok zayıftır.", "en": "Do not choose C13, C14 and C15 for LEDs; these pins are very weak."}, "pins": ["PC13", "PC14", "PC15"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for STM32, pins_arduino.h (PWM_FREQUENCY), STMicroelectronics", "url": "https://github.com/stm32duino/Arduino_Core_STM32/blob/main/cores/arduino/pins_arduino.h", "accessed": "2026-12-30"},
     {"id": "maker", "title": "MiniSTM32F4x1 (Black Pill) repository: description, versions and upload steps, WeAct Studio", "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1", "accessed": "2026-12-30"},
     {"id": "versions", "title": "MiniSTM32F4x1 hardware release notes: what changed from V1.2 to V3.1, WeAct Studio", "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/README.md", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "STM32F4x1Cx schematic V3.1, WeAct Studio", "url": "https://github.com/WeActStudio/WeActStudio.MiniSTM32F4x1/blob/master/Hardware/MiniF4x1Cx_V31%20SchDoc.pdf", "accessed": "2026-12-30"},

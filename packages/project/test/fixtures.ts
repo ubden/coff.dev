@@ -62,6 +62,17 @@ export const catalogue: Items = new Map(
     item('expander', { category: 'chip', volts: { supplyVoltsMin: 2.5, supplyVoltsMax: 6, ioMilliampsSafe: 10, ioMilliampsUp: 0.3 }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('P0', 'io', [5, 9], { optional: true })] }),
     item('adjust', { category: 'power', volts: { supplyVoltsMin: 4, supplyVoltsMax: 40, dropoutVolts: 3 }, pins: [pin('ADJ', 'passive', [1, 9]), pin('OUT', 'rail', [3, 9], { adjustable: { pin: 'ADJ', volts: 1.25 } }), pin('IN', 'supply', [5, 9])] }),
     item('screw', { category: 'power', volts: { supplyVoltsMin: 4, supplyVoltsMax: 30 }, props: { volts: { type: 'number', label: text, unit: 'V', default: 5, min: 1.25, max: 26 } }, pins: [pin('IN', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('OUT', 'rail', [5, 9], { adjustable: { prop: 'volts' } })] }),
+    item('cap', { category: 'passive', volts: { voltsMax: 25 }, props: { microfarads: { type: 'number', label: text, unit: 'µF', default: 100, min: 0.0001, max: 10000 } }, pins: [pin('+', 'passive', [1, 9]), pin('-', 'passive', [3, 9])] }),
+    item('timer', {
+      category: 'chip', volts: { supplyVoltsMin: 4.5, supplyVoltsMax: 16 },
+      works: { as: 'timer', source: 's', pins: { trigger: 'TRIG', threshold: 'THRES', control: 'CONT', reset: 'RESET', discharge: 'DISCH', out: 'OUT' }, drive: [{ supply: 5, high: [[1.2, 0], [1.7, 100]], low: [[0.1, 5], [0.15, 8]] }] },
+      pins: [pin('GND', 'ground', [1, 9]), pin('TRIG', 'input', [3, 9]), pin('OUT', 'output', [5, 9]), pin('RESET', 'control', [7, 9]), pin('CONT', 'passive', [7, 1]), pin('THRES', 'input', [5, 1]), pin('DISCH', 'output', [3, 1], { functions: ['SINK'] }), pin('VCC', 'supply', [1, 1])],
+    }),
+    item('counter', {
+      category: 'chip', volts: { supplyVoltsMin: 3, supplyVoltsMax: 18 },
+      works: { as: 'ring-counter', source: 's', pins: { clock: 'CLK', stop: 'EN', reset: 'RST', out: ['0', '1', '2', '3'], carry: 'CO' }, drive: [{ supply: 5, high: [[0.4, 1], [2.5, 3.2]], low: [[0.4, 1]] }, { supply: 10, high: [[0.5, 2.6]], low: [[0.5, 2.6]] }] },
+      pins: [pin('VDD', 'supply', [1, 1]), pin('VSS', 'ground', [3, 1]), pin('CLK', 'input', [5, 1]), pin('EN', 'control', [7, 1]), pin('RST', 'control', [9, 1]), ...['0', '1', '2', '3', 'CO'].map((id, i) => pin(id, 'output', [1 + 2 * i, 9]))],
+    }),
     item('mains', { category: 'power', pins: [pin('PLUS', 'rail', [1, 9], { volts: 12 }), pin('MINUS', 'ground', [3, 9])] }),
     item('battery', { category: 'power', pins: [pin('PLUS', 'rail', [1, 9], { volts: 6 }), pin('MINUS', 'ground', [3, 9])] }),
     item('board', { category: 'breadboard', size: [30, 15], pins: holes, joined: Array.from({ length: 10 }, (_, c) => [...'abcde'].map((r) => `${r}${c + 1}`)) }),

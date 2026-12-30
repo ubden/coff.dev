@@ -149,7 +149,8 @@
     "adcVoltsMax": {"value": 3.15, "source": "warnings", "where": "Analog Okumada Maksimum Gerilim", "when": {"tr": "Yaklaşık değer: ölçüm burada en yüksek sayıya (4095) ulaşır. Pine en çok 3,3 V verilir.", "en": "Approximate: the reading reaches its highest number (4095) here. The pin itself takes 3.3 V at most."}},
     "clockMegahertz": {"value": 240, "source": "specs", "where": "Teknik Özellikler: 240 MHz, two cores"},
     "flashKilobytes": {"value": 4096, "source": "specs", "where": "Teknik Özellikler: 4 MB SPI Flash; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.2 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 520, "source": "specs", "where": "Teknik Özellikler: 520 KB SRAM, 8 MB PSRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 8 MB of PSRAM."}}
+    "ramKilobytes": {"value": 520, "source": "specs", "where": "Teknik Özellikler: 520 KB SRAM, 8 MB PSRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 8 MB of PSRAM."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "specs", "where": "Teknik Özellikler: 2.4 GHz Wi-Fi, 802.11b/g/n"},
@@ -168,6 +169,7 @@
     {"text": {"tr": "Kamera takacaksan A0 ile DAC2 arasındaki pinleri, D0, D1, D4, SCK, MISO ve MOSI'yi boş bırak; hafıza kartı takacaksan D9, D13, D14 ve D15'i.", "en": "If you plug in a camera, leave the pins from A0 to DAC2 and D0, D1, D4, SCK, MISO and MOSI free; with a memory card, D9, D13, D14 and D15."}, "pins": ["D9", "D13", "D14", "D15"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "specs", "title": "Deneyap Kart 1A, Teknik Özellikler, Deneyap Kart documentation", "url": "https://docs.deneyapkart.org/tr/Cards/Deneyap-Kart-1A/Technical-Specifications", "accessed": "2026-12-30"},
     {"id": "pins", "title": "Deneyap Kart 1A, Pin Tanımlamaları, Deneyap Kart documentation", "url": "https://docs.deneyapkart.org/tr/Cards/Deneyap-Kart-1A/Pin-Definitions-dy1A", "accessed": "2026-12-30"},
     {"id": "electrical", "title": "Deneyap Kart 1A, Elektriksel Özellikler, Deneyap Kart documentation", "url": "https://docs.deneyapkart.org/tr/Cards/Deneyap-Kart-1A/Electrical-Specifications-esp32", "accessed": "2026-12-30"},

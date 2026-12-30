@@ -106,7 +106,8 @@
     "adcVoltsMax": {"value": 2.45, "source": "datasheet", "where": "Table 4-4", "when": {"tr": "En geniş ölçüm ayarında (12 dB).", "en": "At the widest measuring range (12 dB)."}},
     "clockMegahertz": {"value": 240, "source": "datasheet", "where": "Section 4.1.1: up to 240 MHz"},
     "flashKilobytes": {"value": 4096, "source": "guide", "where": "Ordering Information: ESP32-DevKitC-32E and 32UE 4 MB, VE and VIE 8 MB", "when": {"tr": "WROOM modüllü kartta. WROVER modüllü kartta (VE, VIE) 8 MB var.", "en": "On the board with a WROOM module. The board with a WROVER module (VE, VIE) has 8 MB."}},
-    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Section 4.1.2: 520 KB of on-chip SRAM; PSRAM from Ordering Information in the user guide", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. WROVER modüllü kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board with a WROVER module also has 8 MB of PSRAM."}}
+    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Section 4.1.2: 520 KB of on-chip SRAM; PSRAM from Ordering Information in the user guide", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. WROVER modüllü kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board with a WROVER module also has 8 MB of PSRAM."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "module", "where": "Section 1.1"},
@@ -115,6 +116,7 @@
     {"what": "usb-micro", "source": "guide", "where": "Functional Description: USB-to-UART Port, Micro-USB"}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"},
     {"id": "guide", "title": "ESP32-DevKitC V4 User Guide, Espressif", "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "ESP32 Series Datasheet v5.3, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf", "accessed": "2026-12-30"},

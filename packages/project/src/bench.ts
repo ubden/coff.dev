@@ -1,0 +1,824 @@
+import { limitOf, propOf, type Item } from '@coff/catalog';
+import { buildChip, type Chip } from './chips.ts';
+import { isDiode, ledLimit, ledsOf } from './circuit.ts';
+import { Block, Capacitor, Curve, junction, Line, type Part } from './flow.ts';
+import { clamp, Equations, Links } from './math.ts';
+import { buildNets, pinKey } from './nets.ts';
+import type { Items, Placed, Project } from './project.ts';
+import { overloadsOf, wireAmps, type Solved } from './solved.ts';
+
+/** A pin that switches on and off by itself: `duty` is the share of the time it is 1. */
+export interface Pulse {
+  duty: number;
+  hertz: number;
+}
+
+export type PinHand = 'high' | 'low' | 'up' | Pulse;
+
+/** What a person does to the circuit while it has power. Nothing of this is part of the project. */
+export interface Hands {
+  /** Pins of a board: 1, 0, switching, or an input with the resistor to plus inside the chip switched on. Others are inputs. */
+  pins?: Record<string, PinHand>;
+  /** Places in the list of contacts that are closed. For a switch with two ways: `true` is the second one. */
+  closed?: number[];
+  /** Knob of a potentiometer or the light on a light sensor, 0 to 1. */
+  turned?: number;
+}
+
+export type AllHands = ReadonlyMap<string, Hands>;
+
+const SOURCE_OHMS = 0.05;
+const CONTACT_OHMS = 0.05;
+/** The resistor to plus inside a chip; 20 to 50 kΩ in an ATmega328P, 45 kΩ in an ESP32, 50 to 80 kΩ in an RP2040. */
+const PULL_OHMS = 45_000;
+/** Resistance of the crystal and the bond wires of a small LED. */
+const LED_OHMS = 10;
+/** Typical, the catalogue has no number for it: how much more current a transistor passes than its base gets. */
+const GAIN = 100;
+/** Typical for an optocoupler: half of the current of its light. */
+const TRANSFER = 0.5;
+const FET_OHMS = 0.1;
+const LEAK = 1e-10;
+const SHORT_AMPS = 5;
+/** Volts a capacitor may be off in one step. */
+const FINE = 0.01;
+/** Time a chip needs to answer. Real ones take 5 to 200 ns; it keeps chips that drive themselves from running in place. */
+const ANSWER = 2e-8;
+/** Chips that count do not count what happens while the power comes on. */
+const AWAKE = 1e-5;
+/** Slower than this a capacitor counts as settled. */
+const CREEP = 1e-4;
+
+/** Ohms of a part that light or heat changes, between the steps the maker names. */
+export function variedOhms(steps: readonly { ohms: number }[], turned: number): number {
+  const at = clamp(turned) * (steps.length - 1);
+  const i = Math.min(Math.floor(at), steps.length - 2);
+  const [a, b] = [steps[i]!.ohms, steps[i + 1]!.ohms];
+  return a * (b / a) ** (at - i);
+}
+
+/** Two ways, of which one is always closed. */
+export const isTwoWay = (item: Item): boolean => item.contacts?.length === 2 && item.contacts[0]![0] === item.contacts[1]![0];
+export const isKnob = (item: Item): boolean => !!item.contacts && typeof propOf(item, undefined, 'ohms') === 'number';
+/** The two ends of the coil of a bare relay. */
+const coilOf = (item: Item) => (item.contacts && item.limits.coilOhms ? item.pins.filter((p) => !item.contacts!.flat().includes(p.id)) : []);
+/** A contact that the item closes itself when its input gets a signal or its coil a voltage. */
+const isRelay = (item: Item): boolean => !!item.contacts && item.category !== 'switch' && (item.pins.some((p) => p.kind === 'input') || coilOf(item).length === 2);
+/** Contacts a person closes: buttons, switches, a magnet switch. */
+export const hasContacts = (item: Item): boolean => !!item.contacts && !isKnob(item) && !isRelay(item) && !item.leds;
+
+/** Average of everything over a stretch of time. */
+class Meter {
+  time = 0;
+  readonly volts: Float64Array;
+  readonly amps: number[][];
+  /** Joules turned into heat. */
+  readonly heat: Float64Array;
+  constructor(nodes: number, parts: readonly Part[]) {
+    this.volts = new Float64Array(nodes);
+    this.amps = parts.map((p) => p.nodes.map(() => 0));
+    this.heat = new Float64Array(parts.length);
+  }
+  clear(): void {
+    this.time = 0;
+    this.volts.fill(0);
+    this.heat.fill(0);
+    for (const a of this.amps) a.fill(0);
+  }
+}
+
+/** Voltages of some places over time. */
+export class Trace {
+  readonly nodes: readonly (number | undefined)[];
+  private readonly room = 1 << 17;
+  private readonly times = new Float64Array(this.room);
+  private readonly values: Float32Array[];
+  private next = 0;
+  /** Number of moments that are kept. */
+  length = 0;
+  constructor(nodes: readonly (number | undefined)[]) {
+    this.nodes = nodes;
+    this.values = nodes.map(() => new Float32Array(this.room));
+  }
+  add(time: number, v: Float64Array): void {
+    this.times[this.next] = time;
+    for (let i = 0; i < this.nodes.length; i++) this.values[i]![this.next] = this.nodes[i] === undefined ? Number.NaN : v[this.nodes[i]!]!;
+    this.next = (this.next + 1) % this.room;
+    this.length = Math.min(this.length + 1, this.room);
+  }
+  private place = (i: number): number => (this.next - this.length + i + this.room) % this.room;
+  time = (i: number): number => this.times[this.place(i)]!;
+  volts = (place: number, i: number): number => this.values[place]![this.place(i)]!;
+  /** First moment at or after this time. */
+  find(time: number): number {
+    let [low, high] = [0, this.length];
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if (this.time(middle) < time) low = middle + 1;
+      else high = middle;
+    }
+    return low;
+  }
+}
+
+/** The circuit with power on. Time goes on with `run`, `look` says what flows. */
+export class Bench {
+  readonly project: Project;
+  readonly items: Items;
+  /** Seconds since the power was switched on. */
+  time = 0;
+  /** A supply that is shorted. Everything is off from then on. */
+  short: { uid: string; pin: string } | undefined;
+  /** No steady state could be found. */
+  lost = false;
+  /** Nothing moves any more until somebody changes something. */
+  still = false;
+
+  private readonly present: { placed: Placed; item: Item }[];
+  private readonly nets;
+  private readonly loose = new Map<string, number>();
+  private count: number;
+  private readonly parts: Part[] = [];
+  private readonly caps: Capacitor[] = [];
+  private readonly chips: Chip[] = [];
+  private readonly lights = new Map<string, Part>();
+  private readonly supplies: { part: Line; uid: string; pin: string; heavy: number }[] = [];
+  private readonly skipped: string[] = [];
+  private readonly relays = new Map<string, () => readonly number[]>();
+  private readonly pulses = new Map<Line, Pulse & { cycle: number; on: boolean; next: number; volts: number }>();
+  /** Where an island of the circuit can have its zero, the first ones first. */
+  private readonly zeros: number[] = [];
+  private zeroOf = new Map<number, number>();
+  private island: Links;
+  private readonly fixed: Uint8Array;
+  private readonly follow: (() => void)[] = [];
+  private hands: AllHands = new Map();
+  private v: Float64Array;
+  private readonly tried: Float64Array;
+  private readonly moved: Float64Array;
+  private readonly base: Equations;
+  private readonly sum: Equations;
+  private step = 1e-4;
+  private soft = true;
+  private sudden = true;
+  private readonly meter: Meter;
+  /** The current of each part without the shortest peaks, and the most of it since the last look. */
+  private readonly slow: number[][];
+  private readonly heavy: number[][];
+  private readonly before: number[][];
+  /** Nodes that were connected to something at some time since the last look. */
+  private readonly held: Uint8Array;
+  private trace: Trace | undefined;
+  private readonly known = new Map<string, Float64Array>();
+
+  /** `earlier`: a bench of the same project before a change. Charges, counters and the time stay as they were. */
+  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench) {
+    this.project = project;
+    this.items = items;
+    this.nets = buildNets(project, items);
+    this.count = this.nets.list.length;
+    this.present = project.items.flatMap((placed) => {
+      const item = items.get(placed.item);
+      return item && item.category !== 'breadboard' ? [{ placed, item }] : [];
+    });
+    this.hands = hands;
+    const wireEnds = new Set(project.wires.flatMap((w) => [pinKey(...w.from), pinKey(...w.to)]));
+    for (const { placed, item } of this.present) this.build(placed, item, wireEnds);
+
+    const n = this.count;
+    this.fixed = new Uint8Array(n);
+    this.held = new Uint8Array(n);
+    this.island = new Links(n);
+    this.v = new Float64Array(n);
+    this.tried = new Float64Array(n);
+    this.moved = new Float64Array(n);
+    this.base = new Equations(n);
+    this.sum = new Equations(n);
+    this.meter = new Meter(n, this.parts);
+    [this.slow, this.heavy, this.before] = [0, 1, 2].map(() => this.parts.map((p) => p.nodes.map(() => 0))) as [number[][], number[][], number[][]];
+    if (earlier) this.inherit(earlier);
+    this.setHands(hands);
+  }
+
+  private inherit(earlier: Bench): void {
+    this.time = earlier.time;
+    for (const c of this.caps) {
+      const old = earlier.caps.find((o) => o.uid === c.uid && o.farads === c.farads);
+      if (old) c.charge = old.charge;
+    }
+    for (const c of this.chips) {
+      const old = earlier.chips.find((o) => o.uid === c.uid && o.watch.length === c.watch.length);
+      if (!old) continue;
+      c.bits = [...old.bits];
+      c.memory.splice(0, c.memory.length, ...old.memory);
+      c.since = old.since;
+      c.react(c.bits, true);
+    }
+  }
+
+  /** What the person does now. */
+  setHands(hands: AllHands): void {
+    this.hands = hands;
+    this.short = undefined;
+    this.lost = false;
+    for (const f of this.follow) f();
+    this.known.clear();
+    this.ground();
+    this.sudden = true;
+    this.still = false;
+  }
+
+  /** Gives each island one zero: the first ground of a supply in it. */
+  private ground(): void {
+    this.island = new Links(this.count);
+    for (const p of this.parts) {
+      if (p instanceof Line && !(p instanceof Capacitor) && !p.passes) continue;
+      for (const n of p.nodes) this.island.join(p.nodes[0]!, n);
+    }
+    this.zeroOf = new Map();
+    this.fixed.fill(0);
+    for (const z of this.zeros) {
+      const root = this.island.root(z);
+      if (this.zeroOf.has(root)) continue;
+      this.zeroOf.set(root, z);
+      this.fixed[z] = 1;
+    }
+  }
+
+  // The parts of the circuit
+
+  private nodeOf = (uid: string, pin: string): number => {
+    const net = this.nets.of(uid, pin);
+    if (net) return net.id;
+    const key = pinKey(uid, pin);
+    let node = this.loose.get(key);
+    if (node === undefined) this.loose.set(key, (node = this.count++));
+    return node;
+  };
+
+  private add = <P extends Part>(part: P): P => {
+    this.parts.push(part);
+    return part;
+  };
+
+  private line = (uid: string, a: string, b: string, ohms: number): Line => this.add(new Line(uid, [a, b], [this.nodeOf(uid, a), this.nodeOf(uid, b)], 1 / ohms));
+
+  private block = (uid: string, pins: string[], pass: (at: readonly number[]) => number[]): Block => this.add(new Block(uid, pins, pins.map((p) => this.nodeOf(uid, p)), pass));
+
+  private source(uid: string, plus: string, minus: string, volts: number, ohms = SOURCE_OHMS): Line {
+    const part = this.line(uid, plus, minus, ohms);
+    part.volts = volts;
+    this.supplies.push({ part, uid, pin: plus, heavy: 0 });
+    return part;
+  }
+
+  /** `extra`: straight resistance behind the junction. */
+  private diode(uid: string, a: string, k: string, pass: (v: number) => number, extra = 0): Curve {
+    const [from, to] = [this.nodeOf(uid, a), this.nodeOf(uid, k)];
+    if (!extra) return this.add(new Curve(uid, [a, k], [from, to], pass));
+    const inner = this.count++;
+    this.add(new Line(uid, [a, undefined], [from, inner], 1 / extra));
+    return this.add(new Curve(uid, [undefined, k], [inner, to], pass));
+  }
+
+  /** A pin of a board that a person sets. */
+  private pin(uid: string, pin: string, ground: string, logic: number | undefined): void {
+    const part = this.source(uid, pin, ground, 0);
+    this.follow.push(() => {
+      const hand = this.hands.get(uid)?.pins?.[pin];
+      this.pulses.delete(part);
+      const works = hand !== undefined && (logic !== undefined || hand === 'low');
+      part.passes = works ? 1 / (hand === 'up' ? PULL_OHMS : SOURCE_OHMS) : 0;
+      if (!works) return;
+      if (typeof hand === 'string') part.volts = hand === 'low' ? 0 : logic!;
+      else if (hand.duty <= 0 || hand.duty >= 1 || !(hand.hertz > 0)) part.volts = hand.duty > 0.5 ? logic! : 0;
+      else this.pulse(part, { ...hand, volts: logic! });
+    });
+  }
+
+  private pulse(part: Line, p: Pulse & { volts: number }): void {
+    const cycle = Math.floor(this.time * p.hertz + 1e-9);
+    const on = this.time * p.hertz - cycle < p.duty - 1e-9;
+    this.pulses.set(part, { ...p, cycle, on, next: (cycle + (on ? p.duty : 1)) / p.hertz });
+    part.volts = on ? p.volts : 0;
+  }
+
+  private build(placed: Placed, item: Item, wireEnds: ReadonlySet<string>): void {
+    const { uid } = placed;
+    const { line } = this;
+    const hand = () => this.hands.get(uid) ?? {};
+    const limit = (name: Parameters<typeof limitOf>[1]) => limitOf(item, name, placed)?.value;
+    const wired = (id: string) => !!this.nets.of(uid, id);
+    const ground = item.pins.find((p) => p.kind === 'ground' && wired(p.id)) ?? item.pins.find((p) => p.kind === 'ground');
+
+    // Boards take their power from the USB cable.
+    if (item.kind === 'board') {
+      if (!ground) return;
+      this.zeros.push(this.nodeOf(uid, ground.id));
+      // Two pins of the same line are one supply; the one with the wire speaks for it.
+      const fed = new Set<number>();
+      const last = (id: string) => Number(!wireEnds.has(pinKey(uid, id)));
+      for (const p of [...item.pins].sort((a, b) => last(a.id) - last(b.id))) {
+        if (!wired(p.id)) continue;
+        const node = this.nodeOf(uid, p.id);
+        if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node)) this.source(uid, p.id, ground.id, p.volts);
+        fed.add(node);
+        if (p.kind === 'io') this.pin(uid, p.id, ground.id, limitOf(item, 'logicVolts', { pin: p })?.value);
+      }
+      return;
+    }
+
+    for (const p of item.pins) {
+      if (p.kind !== 'rail' || !wired(p.id)) continue;
+      const set = p.adjustable;
+      const own = set && 'prop' in set ? propOf(item, placed.props, set.prop) : set ? set.volts : p.volts;
+      if (typeof own !== 'number') continue;
+      const base = set && 'pin' in set ? set.pin : ground?.id;
+      if (!base) continue;
+      const into = item.pins.find((o) => o.kind === 'supply');
+      if (!into) {
+        this.zeros.push(this.nodeOf(uid, base));
+        this.source(uid, p.id, base, own);
+        continue;
+      }
+      // It takes from its input what it gives. One that switches turns volts into amperes instead of heat.
+      const less = limit('dropoutVolts') ?? 0;
+      const switching = !!set && 'prop' in set;
+      const give = ([i, b, o]: readonly number[]) => Math.max(0, Math.min(b! + own - o!, i! - less - o!) / SOURCE_OHMS);
+      this.block(uid, [into.id, base, p.id], (at) => {
+        const amps = give(at);
+        const takes = switching ? amps * clamp((at[2]! - at[1]!) / Math.max(1, at[0]! - at[1]!)) : amps;
+        return [takes, amps - takes, -amps];
+      });
+    }
+
+    const has = (word: string) => item.pins.find((p) => p.functions?.includes(word))?.id;
+    const leg = (id: string) => item.pins.find((p) => p.id === id)?.id;
+    const passes = (limit('switchMilliampsMax') ?? 500) / 500;
+
+    const pairs = ledsOf(item);
+    for (const pair of pairs) {
+      const volts = ledLimit(item, 'forwardVolts', placed, pair) ?? 2;
+      const part = this.diode(uid, ...pair, junction(volts - 0.01 * LED_OHMS, 0.01, 0.05), LED_OHMS);
+      // The leg that only this light has stands for it.
+      const others = pairs.filter((o) => o !== pair).flat();
+      for (const id of pair) if (!others.includes(id)) this.lights.set(pinKey(uid, id), part);
+    }
+
+    const [first, second] = item.pins;
+    if (isKnob(item)) {
+      const [[middle, one], [, two]] = item.contacts as [[string, string], [string, string]];
+      const ohms = propOf(item, placed.props, 'ohms') as number;
+      const [a, b] = [line(uid, one, middle, ohms), line(uid, middle, two, ohms)];
+      this.follow.push(() => {
+        const at = clamp(hand().turned ?? 0.5);
+        a.passes = 1 / Math.max(1, ohms * at);
+        b.passes = 1 / Math.max(1, ohms * (1 - at));
+      });
+      return;
+    }
+    const coil = limit('coilOhms');
+    if (item.leds && has('SINK') && leg('C') && leg('E')) {
+      const lit = item.leds[0]!;
+      const pass = junction((limit('forwardVolts') ?? 1.2) - 0.01 * LED_OHMS, 0.01, 0.05);
+      // The same current as through the light, worked out from the voltage across it.
+      this.block(uid, [lit[0], lit[1], 'C', 'E'], ([a, k, c, e]) => {
+        let drop = a! - k!;
+        for (let i = 0; i < 20; i++) drop = (drop + a! - k! - LED_OHMS * Math.min(pass(drop), 1)) / 2;
+        const amps = TRANSFER * Math.max(0, pass(Math.min(drop, 3))) * Math.tanh((c! - e!) / 0.1);
+        return [0, 0, amps, -amps];
+      });
+    } else if (isRelay(item)) this.relay(uid, item, coil);
+    else if (item.contacts) {
+      const lines = item.contacts.map((pair) => line(uid, ...pair, CONTACT_OHMS));
+      this.follow.push(() => {
+        const closed = isTwoWay(item) ? [hand().closed?.length ? 1 : 0] : (hand().closed ?? []);
+        lines.forEach((l, i) => (l.passes = closed.includes(i) ? 1 / CONTACT_OHMS : 0));
+      });
+    }
+
+    if (item.works) {
+      const chip = buildChip(item.works, { uid, item, node: (pin) => this.nodeOf(uid, pin), wired, add: this.add, inner: () => this.count++ });
+      if (chip) this.chips.push(chip);
+    }
+
+    if (coil !== undefined && item.contacts) {
+      const [a, b] = coilOf(item);
+      if (a && b) line(uid, a.id, b.id, coil);
+      return;
+    }
+    if (coil !== undefined && first && second) return void line(uid, first.id, second.id, coil);
+    if (item.varies) {
+      const steps = item.varies.steps;
+      const part = line(uid, first!.id, second!.id, steps[0]!.ohms);
+      return void this.follow.push(() => (part.passes = 1 / variedOhms(steps, hand().turned ?? 0.5)));
+    }
+    if (isDiode(item)) {
+      const forward = junction(limit('forwardVolts') ?? 0.8, (limit('forwardMilliampsMax') ?? 200) / 1000, 0.052, 2);
+      const zener = limit('zenerVolts');
+      const back = zener === undefined ? undefined : junction(zener, 0.005, 0.03);
+      return void this.diode(uid, 'A', 'K', back ? (v) => forward(v) - back(-v) : forward);
+    }
+    if (item.category === 'semiconductor') {
+      const [base, gate] = [has('BASE'), has('GATE')];
+      if (base && leg('C') && leg('E')) {
+        // Only an NPN pulls to ground.
+        const sign = has('SINK') ? 1 : -1;
+        const pass = junction(0.7, 0.01, 0.026, passes * 2);
+        this.block(uid, [base, 'C', 'E'], ([b, c, e]) => {
+          const [forward, back] = [pass(sign * (b! - e!)), pass(sign * (b! - c!))];
+          const into = sign * (forward - back - back / 2);
+          const control = sign * (forward / GAIN + back / 2);
+          return [control, into, -into - control];
+        });
+      } else if (gate && leg('D') && leg('S')) {
+        // One that pulls to plus works the other way round.
+        const sign = has('SINK') ? 1 : -1;
+        const on = limit('turnOnVolts') ?? 4;
+        const body = junction(0.8, 0.01, 0.03, passes * 2);
+        this.block(uid, [gate, 'D', 'S'], ([g, d, s]) => {
+          const open = clamp((2 * sign * (g! - s!)) / on - 1) ** 2;
+          const amps = ((d! - s!) * open) / FET_OHMS - sign * body(sign * (s! - d!));
+          return [0, amps, -amps];
+        });
+      }
+      return;
+    }
+    const needs = limit('supplyMilliamps');
+    if (item.category === 'motor' && item.pins.length === 2) {
+      const top = limit('supplyVoltsMax');
+      if (needs && top) line(uid, first!.id, second!.id, top / (needs / 1000));
+      else this.skipped.push(uid);
+      return;
+    }
+    if (item.category === 'passive') {
+      const [ohms, nano, micro] = ['ohms', 'nanofarads', 'microfarads'].map((name) => propOf(item, placed.props, name));
+      if (!first || !second) return;
+      const farads = typeof nano === 'number' ? nano * 1e-9 : typeof micro === 'number' ? micro * 1e-6 : 0;
+      if (typeof ohms === 'number') line(uid, first.id, second.id, Math.max(ohms, 0.01));
+      else if (farads > 0) this.caps.push(this.add(new Capacitor(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], farads)));
+      return;
+    }
+    const supply = item.pins.find((p) => p.kind === 'supply' && wired(p.id));
+    if (supply && ground && needs) {
+      const least = limit('supplyVoltsMin') ?? 3;
+      this.block(uid, [supply.id, ground.id], ([p, m]) => {
+        const amps = (needs / 1000) * clamp((p! - m!) / least);
+        return [amps, -amps];
+      });
+    }
+    if (item.works) return;
+    if (item.pins.some((p) => ['io', 'input', 'output'].includes(p.kind)) ? !item.contacts && item.category !== 'sound' : item.category === 'motor' || item.category === 'sensor') this.skipped.push(uid);
+  }
+
+  /** Contacts that close when the input gets a signal, or the coil its voltage. */
+  private relay(uid: string, item: Item, coil: number | undefined): void {
+    const two = isTwoWay(item);
+    const lines = item.contacts!.map((pair) => this.line(uid, ...pair, CONTACT_OHMS));
+    const find = (kind: string) => item.pins.find((p) => p.kind === kind);
+    const [plus, minus, signal] = [find('supply'), find('ground'), find('input')].map((p) => p && this.nodeOf(uid, p.id));
+    const least = 0.75 * (item.limits.supplyVoltsMin?.value ?? 0);
+    const [a, b] = coilOf(item).map((p) => this.nodeOf(uid, p.id));
+    const at = (v: Float64Array, node: number | undefined) => (node === undefined ? 0 : v[node]!);
+    const chip: Chip = {
+      uid,
+      memory: [],
+      since: 0,
+      bits: [false],
+      watch: [
+        (v, now) => {
+          // A coil lets go at a much lower voltage than the one that pulls it.
+          if (coil !== undefined && a !== undefined && b !== undefined) return Math.abs(v[a]! - v[b]!) - (now ? 0.2 : 1) * Math.max(least, 1);
+          const fed = at(v, plus) - at(v, minus);
+          if (fed < Math.max(least, 1)) return -1;
+          return at(v, signal) - at(v, minus) - (limitOf(item, 'inputHighVoltsMin', { volts: fed })?.value ?? 0.6 * fed) + (now ? 0.2 : 0);
+        },
+      ],
+      react: () => {
+        lines.forEach((l, i) => (l.passes = (two ? (i === 1) === chip.bits[0] : chip.bits[0]) ? 1 / CONTACT_OHMS : 0));
+        this.ground();
+      },
+    };
+    this.follow.push(() => chip.react(chip.bits, true));
+    this.chips.push(chip);
+    this.relays.set(uid, () => (chip.bits[0] ? [two ? 1 : 0] : []));
+  }
+
+  // Solving
+
+  /** Newton's method: every curve is replaced by a straight line at the present voltages until nothing moves any more. */
+  private settle(start: Float64Array): boolean {
+    const { base, sum, tried, moved, count, parts } = this;
+    base.clear();
+    const bent: Part[] = [];
+    for (const p of parts) p instanceof Line ? p.enter(base) : bent.push(p);
+    for (let n = 0; n < count; n++) {
+      const row = base.row(n);
+      row[n]! += LEAK;
+      row[count]! += LEAK * start[n]!;
+    }
+    // Large steps are quick, small ones find their way around corners.
+    for (const [first, rounds] of [[Infinity, 60], [0.5, 300], [0.06, 1500]] as const) {
+      if (first === Infinity) tried.set(start);
+      else tried.fill(0);
+      let [most, best, waits] = [first as number, Infinity, 0];
+      for (let round = 0; round < rounds; round++) {
+        sum.copy(base);
+        for (const p of bent) p.enter(sum, tried);
+        for (let n = 0; n < count; n++) {
+          if (!this.fixed[n]) continue;
+          const row = sum.row(n);
+          row.fill(0);
+          row[n] = 1;
+        }
+        if (!sum.solve(moved)) break;
+        let far = 0;
+        for (let n = 0; n < count; n++) far = Math.max(far, Math.abs(moved[n]! - tried[n]!));
+        if (!Number.isFinite(far)) break;
+        // Steps that jump to and fro over a corner get shorter until they meet it.
+        if (far < best * 0.9) [best, waits] = [far, 0];
+        else if (++waits > 6 && best < 1) [most, waits] = [Math.min(most, far) / 2, 0];
+        const share = far > most ? most / far : 1;
+        for (let n = 0; n < count; n++) tried[n]! += (moved[n]! - tried[n]!) * share;
+        if (far < 1e-7 || !bent.length) return true;
+      }
+    }
+    return false;
+  }
+
+  /** Takes over the voltages that were tried. */
+  private accept(): void {
+    this.v.set(this.tried);
+    for (const p of this.parts) p.flow(this.v);
+  }
+
+  /** Works out the very moment after something switched. Chips that answer switch again. */
+  private jump(rest = false): void {
+    for (let round = 0; round < 40; round++) {
+      for (const c of this.caps) rest ? c.rest() : c.hold();
+      const key = this.caps.length ? '' : this.key();
+      const known = key ? this.known.get(key) : undefined;
+      if (known) this.tried.set(known);
+      else if (!this.settle(this.v)) return void (this.lost = true);
+      else if (key && this.known.size < 256) this.known.set(key, Float64Array.from(this.tried));
+      this.accept();
+      this.trace?.add(this.time, this.v);
+      if (!this.answer()) break;
+      this.time += ANSWER;
+      if (this.time > this.nextEdge()) this.edges();
+    }
+    this.hold();
+    this.sudden = false;
+    this.soft = true;
+  }
+
+  /** Everything that decides the voltages of a circuit without capacitors. */
+  private key(): string {
+    let key = '#';
+    for (const p of this.pulses.values()) key += p.on ? 1 : 0;
+    for (const c of this.chips) key += `,${c.bits.map(Number).join('')}.${c.memory.join('.')}`;
+    return key;
+  }
+
+  /** Lets the chips look at the voltages. True when one of them changed something. */
+  private answer(): boolean {
+    let any = false;
+    for (const c of this.chips) {
+      const now = c.watch.map((f, i) => f(this.v, c.bits[i]!) > 0);
+      if (now.every((b, i) => b === c.bits[i])) continue;
+      const before = c.bits;
+      c.bits = now;
+      if (!before[0]) c.since = this.time;
+      c.react(before, this.time - c.since > AWAKE);
+      any = true;
+    }
+    if (any) this.ground();
+    return any;
+  }
+
+  /** Notes the nodes that something conducting holds now. The others hang in the air, whatever number came out. */
+  private hold(): void {
+    const links = new Links(this.count);
+    for (const p of this.parts) for (const [a, b] of p.joins(this.v)) links.join(a, b);
+    for (let n = 0; n < this.count; n++) {
+      const zero = this.zeroOf.get(this.island.root(n));
+      if (zero !== undefined && links.root(zero) === links.root(n)) this.held[n] = 1;
+    }
+  }
+
+  private nextEdge(): number {
+    let next = Infinity;
+    for (const p of this.pulses.values()) next = Math.min(next, p.next);
+    return next;
+  }
+
+  /** Switches the pins whose moment has come. */
+  private edges(): void {
+    for (const [part, p] of this.pulses) {
+      while (p.next <= this.time + 1e-12) {
+        if (p.on) p.next = (p.cycle + 1) / p.hertz;
+        else p.next = (++p.cycle + p.duty) / p.hertz;
+        p.on = !p.on;
+      }
+      part.volts = p.on ? p.volts : 0;
+    }
+    this.sudden = true;
+  }
+
+  /** Goes on for one step, at most to `end`. */
+  private advance(end: number): void {
+    if (this.sudden) this.jump();
+    if (this.lost) return;
+    const edge = this.nextEdge();
+    const most = Math.min(end, edge) - this.time;
+    if (most <= 1e-13) {
+      this.time = Math.max(this.time, Math.min(end, edge));
+      if (edge <= this.time + 1e-12) this.edges();
+      return;
+    }
+    if (!this.caps.length) {
+      // Nothing moves between two edges.
+      this.measure(most, false);
+      this.time = Math.min(end, edge);
+      this.trace?.add(this.time, this.v);
+      if (edge <= end) this.edges();
+      return;
+    }
+    let h = Math.min(this.step, most);
+    let far = 0;
+    for (let tries = 0; ; tries++) {
+      for (const c of this.caps) c.step(h, this.soft);
+      if (!this.settle(this.v)) {
+        if (h < 1e-10) return void (this.lost = true);
+        h /= 8;
+        continue;
+      }
+      if (tries > 30 || h < 1e-10) break;
+      // How far the capacitors are from where they were heading.
+      far = 0;
+      for (const c of this.caps) {
+        const now = c.across(this.tried);
+        far = Math.max(far, Math.min(Math.abs(now - c.charge - (c.amps[0]! / c.farads) * h), 2 * Math.abs(now - c.charge)) / FINE);
+      }
+      if (this.soft) far *= 4;
+      if (far > 1.5) {
+        h = this.step = h * Math.max(0.1, 0.9 / Math.sqrt(far));
+        continue;
+      }
+      const share = this.crossing();
+      if (share === undefined) break;
+      h = Math.max(1e-10, h * share);
+    }
+    const next = h * Math.min(6, 0.9 / Math.sqrt(Math.max(far, 1e-4)));
+    this.step = h < this.step ? Math.max(this.step, next) : next;
+    this.parts.forEach((p, i) => p.amps.forEach((a, j) => (this.before[i]![j] = a)));
+    const old = Float64Array.from(this.v);
+    this.accept();
+    for (const c of this.caps) c.charge = c.across(this.v);
+    this.measure(h, true, old);
+    this.time = h === most ? Math.min(end, edge) : this.time + h;
+    this.soft = false;
+    this.trace?.add(this.time, this.v);
+    if (this.answer()) {
+      this.time += ANSWER;
+      this.sudden = true;
+    }
+    if (edge <= this.time + 1e-12) this.edges();
+  }
+
+  /** Share of the step after which the first chip should have answered. Undefined: none, or only just. */
+  private crossing(): number | undefined {
+    let first: number | undefined;
+    for (const c of this.chips)
+      c.watch.forEach((f, i) => {
+        const to = f(this.tried, c.bits[i]!);
+        if (to > 0 === c.bits[i]) return;
+        const from = f(this.v, c.bits[i]!);
+        if (Math.abs(to) < 0.002 || from > 0 !== c.bits[i]) return;
+        const share = from / (from - to) + 1e-4;
+        if (share < 0.999 && (first === undefined || share < first)) first = share;
+      });
+    return first;
+  }
+
+  /** Adds the step to the averages. `moved`: the currents changed from `before` to now. */
+  private measure(h: number, moved: boolean, old = this.v): void {
+    const { meter, v } = this;
+    meter.time += h;
+    for (let n = 0; n < this.count; n++) meter.volts[n]! += ((old[n]! + v[n]!) / 2) * h;
+    const fades = Math.exp(-h / 1e-4);
+    this.parts.forEach((p, i) => {
+      const [sums, before, slow, heavy] = [meter.amps[i]!, this.before[i]!, this.slow[i]!, this.heavy[i]!];
+      let heat = 0;
+      for (let j = 0; j < sums.length; j++) {
+        const now = p.amps[j]!;
+        const was = moved ? before[j]! : now;
+        sums[j]! += ((was + now) / 2) * h;
+        slow[j] = slow[j]! * fades + Math.abs(now) * (1 - fades);
+        heavy[j] = Math.max(heavy[j]!, slow[j]!);
+        const n = p.nodes[j]!;
+        heat += (was * old[n]! + now * v[n]!) / 2;
+      }
+      meter.heat[i]! += heat * h;
+    });
+    for (const s of this.supplies) {
+      const slow = Math.exp(-h / 0.01);
+      s.heavy = s.heavy * slow + Math.abs(s.part.amps[0]!) * (1 - slow);
+      if (s.heavy > SHORT_AMPS) this.short = { uid: s.uid, pin: s.pin };
+    }
+  }
+
+  /** Lets time go on. Stops early after `work` milliseconds of computing. Returns the seconds that passed. */
+  run(seconds: number, work = Infinity): number {
+    const start = this.time;
+    const end = start + seconds;
+    const stop = work === Infinity ? Infinity : performance.now() + work;
+    for (let i = 1; this.time < end - 1e-13 && !this.short && !this.lost; i++) {
+      this.advance(end);
+      if (i % 16 === 0 && performance.now() > stop) break;
+    }
+    this.still = !!this.short || this.lost || (!this.sudden && !this.pulses.size && this.caps.every((c) => Math.abs(c.amps[0]!) < CREEP * c.farads));
+    return this.time - start;
+  }
+
+  /** Everything after it has settled, without going there step by step: capacitors are full and let nothing through. */
+  rest(): Solved {
+    this.jump(true);
+    const shorted = this.supplies.find((s) => Math.abs(s.part.amps[0]!) > SHORT_AMPS);
+    if (shorted) this.short = { uid: shorted.uid, pin: shorted.pin };
+    return this.look();
+  }
+
+  /** Records the voltages of these pins from now on. */
+  record(ends: readonly (readonly [uid: string, pin: string])[]): Trace {
+    this.trace = new Trace(ends.map(([uid, pin]) => this.nets.of(uid, pin)?.id ?? this.loose.get(pinKey(uid, pin))));
+    this.trace.add(this.time, this.v);
+    return this.trace;
+  }
+
+  stopRecording(): void {
+    this.trace = undefined;
+  }
+
+  /** What flows: the average since the last look, or this very moment when no time has passed. */
+  look(): Solved {
+    const { meter, parts, heavy } = this;
+    const skipped = this.skipped;
+    const closed = (uid: string) => this.relays.get(uid)?.() ?? this.hands.get(uid)?.closed ?? [];
+    const closedNow = new Map(this.present.map(({ placed }) => [placed.uid, closed(placed.uid)]));
+    const nothing: Solved = { settled: !this.lost, volts: () => undefined, amps: () => 0, most: () => 0, wire: () => 0, light: () => undefined, watts: () => 0, closed: (uid) => closedNow.get(uid) ?? [], overloads: [], skipped };
+    if (this.lost) return nothing;
+    if (this.short) return { ...nothing, short: this.short };
+
+    const time = meter.time;
+    const volts = time ? meter.volts.map((x) => x / time) : Float64Array.from(this.v);
+    const amps = parts.map((p, i) => (time ? meter.amps[i]!.map((x) => x / time) : [...p.amps]));
+    const heat = new Map<string, number>();
+    parts.forEach((p, i) => {
+      const watts = time ? meter.heat[i]! / time : p.amps.reduce((sum, a, j) => sum + a * this.v[p.nodes[j]!]!, 0);
+      if (!(p instanceof Capacitor)) heat.set(p.uid, (heat.get(p.uid) ?? 0) + watts);
+    });
+
+    // With pulses a node may hang in the air for a part of the time; its mean still counts.
+    this.hold();
+    const held = Uint8Array.from(this.held);
+    const [into, most] = [new Map<string, number>(), new Map<string, number>()];
+    parts.forEach((p, i) =>
+      p.pins.forEach((pin, j) => {
+        if (pin === undefined) return;
+        const key = pinKey(p.uid, pin);
+        into.set(key, (into.get(key) ?? 0) + amps[i]![j]!);
+        most.set(key, (most.get(key) ?? 0) + (time ? heavy[i]![j]! : Math.abs(p.amps[j]!)));
+      }),
+    );
+    const places = new Map(parts.map((p, i) => [p, i]));
+    const top = heavy.map((h) => h[0]!);
+    const result: Solved = {
+      ...nothing,
+      volts: (uid, pin) => {
+        const node = this.nets.of(uid, pin)?.id ?? this.loose.get(pinKey(uid, pin));
+        return node !== undefined && held[node] ? volts[node] : undefined;
+      },
+      amps: (uid, pin) => into.get(pinKey(uid, pin)) ?? 0,
+      most: (uid, pin) => {
+        const light = this.lights.get(pinKey(uid, pin));
+        if (light) return time ? top[places.get(light)!]! : Math.abs(light.amps[0]!);
+        return Math.max(most.get(pinKey(uid, pin)) ?? 0, Math.abs(into.get(pinKey(uid, pin)) ?? 0));
+      },
+      light: (uid, pin) => {
+        const part = this.lights.get(pinKey(uid, pin));
+        return part && amps[places.get(part)!]![0]!;
+      },
+      watts: (uid) => heat.get(uid) ?? 0,
+      wire: wireAmps(this.project, this.items, this.nets.list, (uid, pin) => into.get(pinKey(uid, pin)) ?? 0),
+    };
+    result.overloads = overloadsOf(this.present, result);
+    meter.clear();
+    this.held.fill(0);
+    heavy.forEach((h, i) => h.splice(0, h.length, ...this.slow[i]!));
+    return result;
+  }
+}
+
+/** The steady state of a circuit: all voltages and currents after everything has settled. */
+export const solveCircuit = (project: Project, items: Items, hands: AllHands): Solved => new Bench(project, items, hands).rest();

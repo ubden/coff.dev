@@ -83,6 +83,7 @@
     "switchMilliampsMax": {"value": 1000, "source": "pinouts", "where": "Current limiting: two 0.2 Ω resistors on the board, a limit of 1 Amp per motor", "when": {"tr": "Bir motor için. Sürücü akımı bu değerde sınırlar.", "en": "For one motor. The driver limits the current at this value."}},
     "switchVoltsMax": {"value": 10.8, "source": "pinouts", "where": "Power pins, Vmotor: keep this voltage between 2.7V and 10.8V"}
   },
+  "works": {"as": "h-bridges", "pins": {"in": ["AIN1", "AIN2", "BIN1", "BIN2"], "out": ["AOUT1", "AOUT2", "BOUT1", "BOUT2"], "on": "SLP", "power": "VM"}, "levels": {"up": 2.5, "down": 0.7, "of": "volts"}, "drive": [{"supply": 5, "high": [[0.1, 500]], "low": [[0.08, 500]]}], "source": "datasheet", "where": "Table 1 and electrical characteristics, 200 mΩ and 160 mΩ, typical"},
   "guide": [
     {"text": {"tr": "Motor kaynağının artısını VMotor +, eksisini VMotor − vidasına bağla. 4 tane AA pil 6 V verir ve küçük motorlar için uygundur.", "en": "Connect the plus of the motor supply to the screw VMotor + and the minus to VMotor −. Four AA cells give 6 V, which suits small motors."}, "pins": ["VMOTOR", "GNDMOTOR"]},
     {"text": {"tr": "Üstteki GND pinini kartının GND pinine bağla. Bu kablo olmadan sinyaller anlaşılmaz.", "en": "Connect the GND pin at the top to GND of your board. Without this wire the signals make no sense."}, "pins": ["GND"]},

@@ -53,6 +53,7 @@
     "switchMilliampsMax": {"value": 1000, "source": "product", "where": "Features, output current 1 A continuous per channel, 3 A peak", "when": {"tr": "Bir motor için, sürekli. Motor kalkarken çok kısa süre 3 A verebilir.", "en": "For one motor, continuous. While the motor starts it can give 3 A for a very short time."}},
     "switchVoltsMax": {"value": 13.5, "source": "product", "where": "Features, recommended motor voltage (VMOT) 4.5 V to 13.5 V", "when": {"tr": "Önerilen üst değer. Çip 15 V üstünde bozulabilir.", "en": "The recommended upper value. Above 15 V the chip can be damaged."}}
   },
+  "works": {"as": "h-bridges", "pins": {"in": ["AIN1", "AIN2", "BIN1", "BIN2"], "out": ["AO1", "AO2", "BO1", "BO2"], "speed": ["PWMA", "PWMB"], "on": "STBY", "power": "VMOT"}, "levels": {"up": 0.7, "down": 0.3}, "drive": [{"supply": 5, "high": [[0.25, 1000]], "low": [[0.25, 1000]]}], "source": "datasheet", "where": "Control function table and electrical characteristics, 0.5 V for both sides at 1 A, typical"},
   "guide": [
     {"text": {"tr": "Pin adları kartın altında yazar. Bu görünüşte sol üstte GND, sağ üstte PWMA vardır.", "en": "The names of the pins are printed on the underside. In this view GND is at the top left and PWMA at the top right."}, "pins": ["GND1", "PWMA"]},
     {"text": {"tr": "VCC'yi 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, kartın GND pinine gider.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND of the board."}, "pins": ["VCC", "GND1"]},

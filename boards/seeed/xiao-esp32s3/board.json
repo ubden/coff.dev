@@ -78,7 +78,8 @@
     "adcVoltsMax": {"value": 2.5, "source": "board", "where": "Table 6-4, 11 dB attenuation (default)", "when": {"tr": "Arduino'nun normal ayarında. Daha yükseği doğru ölçülmez, 3,6 V'un üstü pini bozabilir.", "en": "With the normal setting of Arduino. Anything higher is not measured correctly, and more than 3.6 V can damage the pin."}},
     "clockMegahertz": {"value": 240, "source": "board", "where": "Table 1-1, Processor: up to 240 MHz"},
     "flashKilobytes": {"value": 8192, "source": "board", "where": "Table 1-1, Memory: on-board 8 MB Flash; program space 3342336 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 3 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 3 MB of it is for your program; the setting can be changed."}},
-    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Section 4.1.2.1: 512 KB on-chip SRAM; 8 MB PSRAM from Table 1-1 of the board datasheet", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 8 MB of PSRAM."}}
+    "ramKilobytes": {"value": 512, "source": "datasheet", "where": "Section 4.1.2.1: 512 KB on-chip SRAM; 8 MB PSRAM from Table 1-1 of the board datasheet", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 8 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 8 MB of PSRAM."}},
+    "pwmHertz": {"value": 1000, "source": "arduino-core", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "wifi", "source": "board", "where": "Table 1-1, Wireless"},
@@ -95,6 +96,7 @@
     {"text": {"tr": "Değişen gerilimi D0'dan ölçebilirsin; programdaki adı A0. Gerilim 2,5 V'u geçmesin.", "en": "You can measure a changing voltage on D0; its name in the program is A0. Keep it at 2.5 V or less."}, "pins": ["D0"]}
   ],
   "sources": [
+    {"id": "arduino-core", "title": "Arduino core for the ESP32, esp32-hal-ledc.c (default of analogWrite), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/cores/esp32/esp32-hal-ledc.c", "accessed": "2026-12-30"},
     {"id": "board", "title": "XIAO ESP32-S3 Series Datasheet, version 1.0, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/XIAO/Seeed_Studio_XIAO_ESP32-S3_Series_Datasheet-26.11.3.pdf", "accessed": "2026-12-30"},
     {"id": "wiki", "title": "Getting Started with Seeed Studio XIAO ESP32-S3 Series, Seeed Studio Wiki", "url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/", "accessed": "2026-12-30"},
     {"id": "design", "title": "XIAO ESP32S3 schematic and KiCad board file V1.5, Seeed Studio (the download is named v1.4)", "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/new-res/202003751_XIAO%20ESP32S3_v1.4_SCH&PCB_260226.zip", "accessed": "2026-12-30"},

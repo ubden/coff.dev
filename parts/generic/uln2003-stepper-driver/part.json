@@ -90,6 +90,7 @@
     "ioVoltsMax": {"value": 30, "source": "chip", "where": "Section 5.1, absolute maximum ratings, input voltage 30 V", "when": {"tr": "Çip girişinin bozulmadan dayandığı en üst uç. Normalde 3,3 V ya da 5 V sinyal ver.", "en": "The very edge the input of the chip survives. Normally give it 3.3 V or 5 V signals."}},
     "switchMilliampsMax": {"value": 500, "source": "module", "where": "Page 1, Maximum Current per output: 500 mA", "when": {"tr": "Tek çıkışın üst sınırı, sürekli kullanmak için değil.", "en": "The upper edge for a single output, not meant for steady use."}}
   },
+  "works": {"as": "pull-downs", "pins": {"in": ["IN1", "IN2", "IN3", "IN4"], "out": ["A", "B", "C", "D"], "common": "VIN"}, "levels": {"up": 2, "down": 1.9, "of": "volts"}, "drive": [{"supply": 5, "low": [[0.7, 0], [0.9, 100], [1, 200], [1.2, 350]]}], "source": "chip", "where": "Electrical characteristics, collector-emitter saturation voltage, typical"},
   "guide": [
     {"text": {"tr": "Motorun beyaz fişini yuvaya tak. Fiş tek yönde girer; mavi kablo A'ya, kırmızı kablo + ucuna gelir.", "en": "Push the white plug of the motor into the socket. It fits in one direction only; the blue wire arrives at A and the red wire at +."}, "pins": ["A", "B", "C", "D", "+"]},
     {"text": {"tr": "IN1, IN2, IN3 ve IN4 pinlerini kontrol kartının dört dijital pinine bağla. Uno örneklerinde 8, 9, 10 ve 11 kullanılır.", "en": "Connect IN1, IN2, IN3 and IN4 to four digital pins of the control board. Uno examples use 8, 9, 10 and 11."}, "pins": ["IN1", "IN2", "IN3", "IN4"]},

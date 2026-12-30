@@ -15,7 +15,7 @@
     {"id": "D1", "label": "TX0→1", "at": [67.31, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["UART TX", "TX0"], "notes": [{"level": "caution", "text": {"tr": "Program yükleme ve seri ekran bu pini kullanır.", "en": "Uploading and the serial monitor use this pin."}, "source": "product"}]},
     {"id": "D2", "label": "2", "at": [64.77, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM", "INT"]},
     {"id": "D3", "label": "3", "at": [62.23, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM", "INT"]},
-    {"id": "D4", "label": "4", "at": [59.69, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"]},
+    {"id": "D4", "label": "4", "at": [59.69, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"], "limits": {"pwmHertz": {"value": 980, "source": "analogwrite"}}},
     {"id": "D5", "label": "5", "at": [57.15, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"]},
     {"id": "D6", "label": "6", "at": [54.61, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"]},
     {"id": "D7", "label": "7", "at": [52.07, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"]},
@@ -24,7 +24,7 @@
     {"id": "D10", "label": "10", "at": [42.93, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"]},
     {"id": "D11", "label": "11", "at": [40.39, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"]},
     {"id": "D12", "label": "12", "at": [37.85, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"]},
-    {"id": "D13", "label": "13", "at": [35.31, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Karttaki L ışığı bu pine bağlı: pin açılınca ışık da yanar.", "en": "The L light on the board follows this pin: when the pin is on, the light is on too."}, "source": "product"}]},
+    {"id": "D13", "label": "13", "at": [35.31, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Karttaki L ışığı bu pine bağlı: pin açılınca ışık da yanar.", "en": "The L light on the board follows this pin: when the pin is on, the light is on too."}, "source": "product"}], "limits": {"pwmHertz": {"value": 980, "source": "analogwrite"}}},
     {"id": "D14", "label": "TX3 14", "at": [74.93, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["UART TX", "TX3"]},
     {"id": "D15", "label": "RX3 15", "at": [77.47, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["UART RX", "RX3"]},
     {"id": "D16", "label": "TX2 16", "at": [80.01, 2.54], "kind": "io", "style": "socket", "side": "top", "functions": ["UART TX", "TX2"]},
@@ -314,12 +314,14 @@
     "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
     "clockMegahertz": {"value": 16, "source": "datasheet", "where": "Features, ATmega2560 Processor, page 2"},
     "flashKilobytes": {"value": 256, "source": "datasheet", "where": "Features, ATmega2560 Processor, page 2", "when": {"tr": "8 KB'ını açılış yazılımı (bootloader) kullanır; programına 248 KB kalır.", "en": "The boot loader takes 8 KB of it; 248 KB are left for your program."}},
-    "ramKilobytes": {"value": 8, "source": "datasheet", "where": "Features, ATmega2560 Processor, page 2"}
+    "ramKilobytes": {"value": 8, "source": "datasheet", "where": "Features, ATmega2560 Processor, page 2"},
+    "pwmHertz": {"value": 490, "source": "analogwrite", "when": {"tr": "analogWrite ile, hiç ayar yapılmadan.", "en": "With analogWrite, without any setting."}}
   },
   "features": [
     {"what": "usb-b", "source": "datasheet", "where": "Board topology, page 6: USB B connector"}
   ],
   "sources": [
+    {"id": "analogwrite", "title": "analogWrite(), Arduino Language Reference (table of PWM pins and frequencies)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogWrite.adoc", "accessed": "2026-12-30"},
     {"id": "product", "title": "Arduino Mega 2560 Rev3: Tech Specs and FAQ, Arduino Official Store", "url": "https://store.arduino.cc/products/arduino-mega-2560-rev3", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino Mega 2560 Rev3 Product Reference Manual A000067, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "chip", "title": "ATmega640/1280/1281/2560/2561 Data Sheet DS40002211A, Microchip", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf", "accessed": "2026-12-30"},
