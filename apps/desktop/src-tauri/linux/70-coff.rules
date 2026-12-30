@@ -1,0 +1,2 @@
+# Lets the person at the computer use boards on USB without joining a group.
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb", TAG+="uaccess"

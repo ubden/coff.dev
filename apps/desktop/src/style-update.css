@@ -1,0 +1,16 @@
+.update-flag { display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px 0 9px; border-radius: 16px; background: var(--live); color: #04210f; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.update-flag svg { width: 18px; height: 18px; }
+.update-box { display: grid; gap: 12px; padding: 14px 16px; border-radius: var(--radius); background: var(--raised); }
+.update-box .note { margin: 0; padding: 0; background: none; font-size: 15px; }
+.update-box .actions { margin: 0; }
+.update-box progress { appearance: none; width: 100%; height: 8px; border: 0; border-radius: 4px; background: var(--edge); overflow: hidden; }
+.update-box progress::-webkit-progress-bar { background: var(--edge); }
+.update-box progress::-webkit-progress-value { background: var(--live); }
+.update-box progress::-moz-progress-bar { background: var(--live); }
+.update-box label { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+.update-box label input { margin-top: 4px; accent-color: var(--live); }
+.update-box small { display: block; color: var(--soft); font-size: 14px; }
+.update-news { padding: 12px 16px; border: 1px solid var(--edge); border-radius: 10px; }
+.update-news h3 { margin: 0 0 6px; font-size: 16px; }
+.update-news ul { margin: 0; padding-left: 18px; list-style: disc; }
+.update-news li + li { margin-top: 4px; }

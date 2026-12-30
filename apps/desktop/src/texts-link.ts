@@ -21,6 +21,12 @@ export const LINK = {
   codeCopy: t('Satırları kopyala', 'Copy the lines'),
   portTitle: t('Bağlan', 'Connect'),
   portText: t('Arduino IDE’nin Seri Port Ekranı açıksa kapat. Düğmeye bas ve listeden kartını seç.', 'Close the Serial Monitor of the Arduino IDE. Press the button and choose your board in the list.'),
+  portChoose: t('Arduino IDE’nin Seri Port Ekranı açıksa kapat. Kartını listeden seç ve Bağlan’a bas.', 'Close the Serial Monitor of the Arduino IDE. Choose your board in the list and press Connect.'),
+  port: t('Kart', 'Board'),
+  portNone: t(
+    'Kart görünmüyor. USB kablosunu tak. Takılıysa başka bir kablo dene: bazı kablolar yalnız şarj eder. CH340 çipli kartlar bir sürücü isteyebilir.',
+    'There is no board yet. Plug in the USB cable. If it is in, try another one: some cables only charge. Boards with a CH340 chip may need a driver.',
+  ),
   portStart: t('Uno, Nano ve Mega bağlanınca programa baştan başlar. Kartın bir motor ya da röle sürüyorsa buna hazır ol.', 'An Uno, Nano or Mega starts its program again when you connect. Be ready for that if your board drives a motor or a relay.'),
   connect: t('Bağlan', 'Connect'),
   speed: t('Hız', 'Speed'),
@@ -28,6 +34,7 @@ export const LINK = {
   seek: t('Hızı Coff bulsun', 'Let Coff find it'),
   seeking: t('{} hızı deneniyor. Kart her denemede baştan başlayabilir.', 'Trying a speed of {}. The board may start again with each try.'),
   choosing: t('Listeden kartını seç...', 'Choose your board in the list...'),
+  opening: t('Bağlanılıyor...', 'Connecting...'),
   already: t('Kartın şu anda bağlı.', 'Your board is connected right now.'),
   noSerial: t(
     'Bu tarayıcı USB’deki kartlara ulaşamıyor. Coff.dev’i bilgisayarda Chrome, Edge ya da Opera ile aç. Telefonda ve Safari’de olmaz.',
@@ -40,6 +47,10 @@ export const LINK = {
   ),
   busy: t('Kart seçildi ama hattı açılmadı. En olası neden: Arduino IDE’nin Seri Port Ekranı açık. Onu kapat ve yeniden dene.', 'The board was chosen, but its line did not open. Most likely the Serial Monitor of the Arduino IDE is open. Close it and try again.'),
   blocked: t('Tarayıcı USB’ye izin vermedi. Adres çubuğundaki site izinlerinden seri portlara izin ver ve yeniden dene.', 'The browser did not allow USB. Allow serial ports in the site settings next to the address and try again.'),
+  rights: t(
+    'Bilgisayar bu kapıyı kullanmana izin vermedi. Linux’ta terminale bir kez şunu yaz, sonra oturumu kapatıp aç: sudo usermod -aG dialout $USER',
+    'The computer did not let you use this port. On Linux, type this in a terminal once, then log out and in again: sudo usermod -aG dialout $USER',
+  ),
   gone: t('Kartın bağlantısı koptu. Kablo çıkmış olabilir.', 'The board is gone. The cable may be out.'),
   again: t('Yeniden bağlan', 'Connect again'),
 

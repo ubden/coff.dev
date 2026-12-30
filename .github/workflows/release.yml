@@ -1,0 +1,123 @@
+# A tag like v0.2.0 builds the program for Windows, macOS and Linux and puts everything into a draft.
+# Nobody gets it until a person publishes the draft. Then channels.yml tells the installed programs.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency: release-${{ github.ref_name }}
+
+jobs:
+  ready:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.notes.outputs.version }}
+      notes: ${{ steps.notes.outputs.notes }}
+      preview: ${{ steps.notes.outputs.preview }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Version, notes and keys
+        run: node tools/release.ts check "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run items
+      - id: notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          case "$version" in 0.*|*-*) preview=true ;; *) preview=false ;; esac
+          mark="$(openssl rand -hex 16)"
+          {
+            echo "version=$version"
+            echo "preview=$preview"
+            echo "notes<<$mark"
+            node tools/release.ts notes "$version"
+            echo "$mark"
+          } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: ready
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, on: windows-latest, args: '' }
+          - { name: Mac with Apple chip, on: macos-latest, args: '--target aarch64-apple-darwin', target: aarch64-apple-darwin }
+          - { name: Mac with Intel chip, on: macos-latest, args: '--target x86_64-apple-darwin', target: x86_64-apple-darwin }
+          # The oldest system that still has the right web view. What is built there runs on newer ones too.
+          - { name: Linux, on: ubuntu-22.04, args: '' }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.on }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libudev-dev xdg-utils
+      - if: matrix.target
+        working-directory: apps/desktop/src-tauri
+        run: rustup target add ${{ matrix.target }}
+      - run: npm ci
+      - uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1.0.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: apps/desktop
+          tauriScript: npx --yes @tauri-apps/cli@2.13.1
+          args: ${{ matrix.args }}
+          tagName: ${{ github.ref_name }}
+          releaseName: Coff.dev ${{ needs.ready.outputs.version }}
+          releaseBody: ${{ needs.ready.outputs.notes }}
+          releaseDraft: true
+          prerelease: ${{ needs.ready.outputs.preview }}
+          updaterJsonPreferNsis: true
+
+  store:
+    needs: ready
+    if: vars.STORE_NAME != ''
+    name: Microsoft Store
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Build without updates of its own
+        working-directory: apps/desktop
+        env:
+          COFF_CHANNEL: store
+        run: npx --yes @tauri-apps/cli@2.13.1 build --no-bundle --config src-tauri/tauri.store.json
+      - name: Pack
+        env:
+          VERSION: ${{ needs.ready.outputs.version }}
+          STORE_NAME: ${{ vars.STORE_NAME }}
+          STORE_PUBLISHER: ${{ vars.STORE_PUBLISHER }}
+          STORE_PUBLISHER_NAME: ${{ vars.STORE_PUBLISHER_NAME }}
+        run: tools/msix.ps1 -Version (node tools/release.ts store $env:VERSION) -Name $env:STORE_NAME -Publisher $env:STORE_PUBLISHER -PublisherName $env:STORE_PUBLISHER_NAME
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: microsoft-store
+          path: Coff.dev.msix
+          if-no-files-found: error

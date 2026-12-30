@@ -7,12 +7,12 @@
 .robot-panel p, .robot-panel dl, .robot-panel ul { margin: 0; padding: 0; list-style: none; }
 .robot-panel h3 { margin: 8px 0 0; }
 .robot-panel select { width: 100%; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
-.facts div { padding: 8px 12px; border-radius: var(--radius); background: var(--raised); }
-.facts dt { color: var(--soft); font-size: 13.5px; }
-.facts dd { margin: 0; font-size: 19px; font-variant-numeric: tabular-nums; }
-.ride > .facts { position: absolute; left: 16px; top: 16px; z-index: 2; pointer-events: none; }
-.ride > .facts div { border: 1px solid var(--edge); background: var(--panel); }
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.gauges div { padding: 8px 12px; border-radius: var(--radius); background: var(--raised); }
+.gauges dt { color: var(--soft); font-size: 13.5px; }
+.gauges dd { margin: 0; font-size: 19px; font-variant-numeric: tabular-nums; }
+.ride > .gauges { position: absolute; left: 16px; top: 16px; z-index: 2; pointer-events: none; }
+.ride > .gauges div { border: 1px solid var(--edge); background: var(--panel); }
 .robot-panel table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; }
 .robot-panel table th { font-weight: 400; text-align: left; color: var(--soft); font-size: 13.5px; }
 .robot-panel table td, .robot-panel thead th:not(:first-child) { text-align: right; padding: 4px 0; }

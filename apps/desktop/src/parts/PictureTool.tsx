@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { from565, pack565, packMono, toCode, toMono, type Picture } from '../bitmap.ts';
-import { handOver } from '../files.ts';
+import { handOver } from '../save.ts';
 import { useText } from '../store.ts';
 import { TOOL } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';

@@ -38,7 +38,7 @@ export function RobotFacts({ robot }: { robot: Robot }) {
   }
   if (goals) facts.push([text(R.done), `${number(robot.done)} / ${number(goals)}`]);
   return (
-    <dl className="facts">
+    <dl className="gauges">
       {facts.map(([name, value]) => (
         <div key={name}>
           <dt>{name}</dt>

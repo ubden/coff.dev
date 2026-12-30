@@ -2,8 +2,10 @@ import type { Text } from '@coff/catalog';
 import type { Items, PinSource, Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
-import { handOver } from '../files.ts';
 import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, SPEEDS, sureMatch, UsbTransport, zip, type Match } from '../link.ts';
+import { listPorts, portName, PortTransport, usualPort, type Port } from '../ports.ts';
+import { handOver } from '../save.ts';
+import { installed } from '../shell.ts';
 import { app, say, useText } from '../store.ts';
 import '../style-link.css';
 import { LINK } from '../texts-link.ts';
@@ -106,6 +108,28 @@ function Speed({ now, onChoose }: { now: number; onChoose: (speed: number) => vo
   );
 }
 
+/** The ports of this computer while `look` is on. A board that is plugged in shows up by itself. Undefined in a browser, which keeps the list to itself. */
+function usePorts(look: boolean): Port[] | undefined {
+  const [ports, setPorts] = useState<Port[]>();
+  useEffect(() => {
+    if (!look || !installed()) return;
+    let timer = 0;
+    let over = false;
+    const ask = async () => {
+      const now = await listPorts().catch(() => []);
+      if (over) return;
+      setPorts((before) => (JSON.stringify(before) === JSON.stringify(now) ? before : now));
+      timer = window.setTimeout(ask, 1200);
+    };
+    void ask();
+    return () => {
+      over = true;
+      clearTimeout(timer);
+    };
+  }, [look]);
+  return ports;
+}
+
 /** Three steps from a board in a box to a board in the drawing. `usual`: the speed in the program on the desk. */
 export function LinkDialog({ usual, onClose }: { usual: number; onClose: () => void }) {
   const text = useText();
@@ -115,6 +139,9 @@ export function LinkDialog({ usual, onClose }: { usual: number; onClose: () => v
   const { phase, trouble } = link;
   const serial = browserSerial();
   const open = phase === 'waiting' || phase === 'on';
+  const ports = usePorts(!open);
+  const [chosen, setChosen] = useState('');
+  const port = usualPort(ports ?? [], chosen);
   const wasOpen = useRef(open);
 
   useEffect(() => box.current?.showModal(), []);
@@ -169,22 +196,40 @@ export function LinkDialog({ usual, onClose }: { usual: number; onClose: () => v
           <li>
             <div>
               <h3>{text(LINK.portTitle)}</h3>
-              <p>{text(LINK.portText)}</p>
+              <p>{text(installed() ? LINK.portChoose : LINK.portText)}</p>
               <Remark look="caution" icon="warn" words={LINK.portStart} />
             </div>
           </li>
         </ol>
         {/* Always in sight: whoever comes back only needs this. */}
         <footer className="link-go">
-          {!serial ? (
+          {!serial && !installed() ? (
             <Remark look="caution" icon="warn" words={LINK.noSerial} />
           ) : open ? (
             <Remark look="good" icon="good" words={LINK.already} />
           ) : (
             <>
               {trouble && <Remark look="danger" icon="danger" words={LINK[trouble]} alert />}
+              {ports && !ports.some((p) => p.usb) && <Remark look="caution" icon="warn" words={LINK.portNone} />}
               <div className="link-connect">
-                <Button look="main" icon="plug" label={text(phase === 'opening' ? LINK.choosing : LINK.connect)} disabled={phase === 'opening'} onClick={() => void link.connect(new UsbTransport(serial), speed)} />
+                {ports && ports.length > 0 && (
+                  <label className="link-speed">
+                    {text(LINK.port)}
+                    <select value={port} onChange={(e) => setChosen(e.target.value)}>
+                      {!port && <option value="" />}
+                      {ports.map((p) => (
+                        <option key={p.path} value={p.path}>
+                          {portName(p)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                {installed() ? (
+                  <Button look="main" icon="plug" label={text(phase === 'opening' ? LINK.opening : LINK.connect)} disabled={!port || phase === 'opening'} onClick={() => void link.connect(new PortTransport(port), speed)} />
+                ) : (
+                  <Button look="main" icon="plug" label={text(phase === 'opening' ? LINK.choosing : LINK.connect)} disabled={phase === 'opening'} onClick={() => void link.connect(new UsbTransport(serial!), speed)} />
+                )}
                 <Speed now={speed} onChoose={setSpeed} />
                 <span className="quiet">{text(LINK.speedHint)}</span>
               </div>

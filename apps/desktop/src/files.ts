@@ -64,10 +64,3 @@ async function limited(stream: ReadableStream<Uint8Array>): Promise<string> {
     text += decoder.decode(value, { stream: true });
   }
 }
-
-/** Hands a finished file to the user. */
-export function handOver(data: Blob, name: string): void {
-  const url = URL.createObjectURL(data);
-  Object.assign(document.createElement('a'), { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}

@@ -4,7 +4,7 @@ import { fromBytes, toBytes } from '@coff/sketch';
 import { useMemo, useRef, useState } from 'react';
 // The package gives these out together with everything else once its list knows them.
 import { storedIn, type Files as Place } from '../../../../packages/sketch/src/devices/store-files.ts';
-import { handOver } from '../files.ts';
+import { handOver } from '../save.ts';
 import type { Run } from '../run.ts';
 import { useText } from '../store.ts';
 import { STORE } from '../texts-store.ts';

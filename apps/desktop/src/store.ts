@@ -39,7 +39,7 @@ export interface Notice {
   act?: { label: Text; run: () => void };
 }
 
-const KEY = { lang: 'coff.lang', look: 'coff.look', recent: 'coff.projects', open: 'coff.open', owned: 'coff.owned', sound: 'coff.sound' };
+const KEY = { lang: 'coff.lang', look: 'coff.look', recent: 'coff.projects', open: 'coff.open', owned: 'coff.owned', sound: 'coff.sound', restart: 'coff.restart' };
 
 function stored<T>(key: string, fallback: T): T {
   try {
@@ -67,17 +67,22 @@ const storedOwned = (): ReadonlySet<string> => {
   return new Set(Array.isArray(list) ? list.filter((k) => typeof k === 'string') : []);
 };
 
-/** The project that was on the desk before this window was loaded again. */
+/** The project that was on the desk before this window was loaded again, or before the program was updated. */
 function leftOpen(): { id: string; project: Project } | null {
   try {
-    const { id, project } = JSON.parse(sessionStorage.getItem(KEY.open) ?? 'null') as { id: string; project: Project };
-    return typeof id === 'string' ? { id, project: readProject(JSON.stringify(project)) } : null;
+    const restarted = localStorage.getItem(KEY.restart);
+    localStorage.removeItem(KEY.restart);
+    const { id, project } = JSON.parse(restarted ?? sessionStorage.getItem(KEY.open) ?? 'null') as { id: string; project: Project };
+    if (typeof id !== 'string') return null;
+    const open = { id, project: readProject(JSON.stringify(project)) };
+    if (restarted && open.project.items.length) window.history.replaceState(null, '', routeHash({ screen: 'desk' }));
+    return open;
   } catch {
     return null;
   }
 }
 
-const newId = (): string => crypto.randomUUID().slice(0, 8);
+const newId = (): string => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, '0')).join('');
 
 const before = leftOpen();
 let state: State = {
@@ -232,6 +237,13 @@ function saveNow(): void {
   set({ recent });
 }
 window.addEventListener('pagehide', saveNow);
+
+/** Puts the work away before the program closes for an update. The next start opens it again. */
+export function keepForRestart(): void {
+  saveNow();
+  keep(KEY.restart, { id: state.id, project: state.history.now });
+}
+
 window.addEventListener('storage', (e) => {
   if (e.key === KEY.recent) set({ recent: storedProjects() });
   if (e.key === KEY.owned) set({ owned: storedOwned() });

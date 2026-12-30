@@ -1,0 +1,67 @@
+# When a person publishes a release, the installed programs hear of it from here.
+# The release "updates" holds one small file for each channel: preview.json and stable.json.
+name: Channels
+
+on:
+  release:
+    # "released" also comes when a preview becomes a finished version.
+    types: [published, released]
+
+permissions:
+  contents: read
+
+concurrency: channels
+
+jobs:
+  tell:
+    if: startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+      PREVIEW: ${{ github.event.release.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Write the channels
+        run: |
+          mkdir new old
+          gh release download "$TAG" --pattern latest.json --dir new
+          version="$(jq -er .version new/latest.json)"
+          version="${version#v}"
+          test "v$version" = "$TAG"
+          jq -e '.platforms | length > 0 and all(.[]; (.signature | length > 0) and (.url | startswith("https://github.com/")))' new/latest.json
+          gh release view updates >/dev/null 2>&1 || gh release create updates --prerelease --latest=false \
+            --title "Update channels" --notes "The installed program reads these files. This is not a version."
+          gh release download updates --pattern '*.json' --dir old || true
+          tell() {
+            before="$(jq -r '.version // "0.0.0"' "old/$1.json" 2>/dev/null || echo 0.0.0)"
+            if node tools/release.ts newer "$version" "${before#v}"; then
+              cp new/latest.json "new/$1.json"
+              gh release upload updates "new/$1.json" --clobber
+              echo "$1: ${before#v} -> $version"
+            else
+              echo "$1 already has ${before#v}"
+            fi
+          }
+          tell preview
+          if [ "$PREVIEW" != "true" ]; then tell stable; fi
+      - name: Files for winget
+        run: |
+          version="${TAG#v}"
+          gh release download "$TAG" --pattern '*_x64-setup.exe' --dir setup
+          node tools/release.ts winget "$version" "setup/Coff.dev_${version}_x64-setup.exe" "winget/manifests/u/Ubden/Coff/$version"
+          cat winget/manifests/u/Ubden/Coff/"$version"/*.yaml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: winget
+          path: winget
+          if-no-files-found: error

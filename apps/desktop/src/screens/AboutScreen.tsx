@@ -1,10 +1,15 @@
 import { licences } from 'virtual:licences';
+import { useSyncExternalStore } from 'react';
+import { UpdateBox } from '../parts/UpdateBox.tsx';
 import { useText } from '../store.ts';
+import { UPDATE } from '../texts-update.ts';
 import { T } from '../texts.ts';
+import { updates } from '../update.ts';
 import manifest from '../../package.json';
 
 export function AboutScreen() {
   const text = useText();
+  const about = useSyncExternalStore(updates.subscribe, () => updates.state.about);
   return (
     <div className="page about">
       <header className="page-head">
@@ -14,10 +19,12 @@ export function AboutScreen() {
       <dl className="facts">
         <dt>{text(T.version)}</dt>
         <dd>
-          {manifest.version} <em>{text(T.devVersion)}</em>
+          {about?.version ?? manifest.version} {!about && <em>{text(T.devVersion)}</em>}
         </dd>
-        <dt>{text(T.updates)}</dt>
-        <dd>{text(T.updatesText)}</dd>
+        <dt>{text(UPDATE.title)}</dt>
+        <dd>
+          <UpdateBox />
+        </dd>
         <dt>{text(T.licence)}</dt>
         <dd>{text(T.licenceText)}</dd>
         <dt>{text(T.website)}</dt>

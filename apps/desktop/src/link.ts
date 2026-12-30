@@ -500,8 +500,8 @@ function handOf({ letter, value }: PinWord, item: Item, id: string): PinHand | u
 
 // ---- The line ----
 
-/** Why a port did not open. `cancelled`: the person closed the list of ports. `busy`: another program uses it. */
-export type OpenTrouble = 'cancelled' | 'busy' | 'blocked';
+/** Why a port did not open. `cancelled`: the person closed the list of ports. `busy`: another program uses it. `rights`: the computer keeps it for itself. */
+export type OpenTrouble = 'cancelled' | 'busy' | 'blocked' | 'rights';
 
 export class LineError extends Error {
   readonly why: OpenTrouble;

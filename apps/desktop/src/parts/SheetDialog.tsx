@@ -1,7 +1,8 @@
 import { drawSheet, sheetCanvas, sheetPage, sheetSvg, WIRE_TONES, type Ground } from '@coff/canvas';
 import { partsList, seatList, tellCircuit, toCsv, wireList, type Items, type Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { fileName, handOver } from '../files.ts';
+import { fileName } from '../files.ts';
+import { handOver } from '../save.ts';
 import { useApp, useText } from '../store.ts';
 import { T, WIRE_COLOR } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';

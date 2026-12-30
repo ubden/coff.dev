@@ -1,0 +1,60 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Coff.dev",
+  "mainBinaryName": "coff",
+  "version": "../package.json",
+  "identifier": "dev.coff.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:5178",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Coff.dev",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 380,
+        "minHeight": 520,
+        "center": true,
+        "backgroundColor": "#14232a",
+        "dragDropEnabled": false,
+        "zoomHotkeysEnabled": true
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app", "dmg", "deb", "rpm", "appimage"],
+    "createUpdaterArtifacts": true,
+    "publisher": "Ubden",
+    "copyright": "Ubden® and the contributors of Coff.dev",
+    "homepage": "https://coff.dev",
+    "license": "MIT OR Apache-2.0",
+    "category": "Education",
+    "shortDescription": "An electronics lab for real boards",
+    "longDescription": "Place real boards and parts, wire them, write the program and watch it run. Everything works without the internet.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": {
+      "webviewInstallMode": { "type": "embedBootstrapper" },
+      "nsis": { "installMode": "currentUser", "languages": ["English", "Turkish"], "installerIcon": "icons/icon.ico" }
+    },
+    "macOS": { "minimumSystemVersion": "12.0", "signingIdentity": "-" },
+    "linux": {
+      "deb": { "section": "education", "files": { "/usr/lib/udev/rules.d/70-coff.rules": "linux/70-coff.rules" } },
+      "rpm": { "files": { "/usr/lib/udev/rules.d/70-coff.rules": "linux/70-coff.rules" } }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": ["https://github.com/ubden/coff.dev/releases/download/updates/preview.json"],
+      "windows": { "installMode": "passive" }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { Component, type ReactNode } from 'react';
 import { hasFaults, hasKits, hasLessons } from './content.ts';
 import { Button } from './parts/Button.tsx';
+import { UpdateFlag } from './parts/UpdateBox.tsx';
 import { AboutScreen } from './screens/AboutScreen.tsx';
 import { CompareScreen, FIRST_BOARDS } from './screens/CompareScreen.tsx';
 import { DeskScreen } from './screens/DeskScreen.tsx';
@@ -54,6 +55,7 @@ export function App() {
           {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
           {link({ screen: 'about' }, text(T.about))}
         </div>
+        <UpdateFlag />
         <Button look="plain" icon={look === 'dark' ? 'sun' : 'moon'} label={text(look === 'dark' ? T.lookLight : T.lookDark)} onClick={() => setLook(look === 'dark' ? 'light' : 'dark')} />
         <button type="button" className="lang" lang={lang === 'tr' ? 'en' : 'tr'} onClick={() => setLang(lang === 'tr' ? 'en' : 'tr')}>
           {text(T.language)}
