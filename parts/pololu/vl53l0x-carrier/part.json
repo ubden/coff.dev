@@ -51,6 +51,8 @@
     "supplyMilliampsPeak": {"value": 40, "source": "product", "where": "Section Specifications, peak current can reach 40 mA"}
   },
   "i2c": {"addresses": ["0x29"], "source": "product"},
+  "senses": [{"id": "centimetres"}],
+  "works": {"as": "vl53l0x", "source": "datasheet", "where": "I2C interface, reference registers 0xC0 to 0xC2"},
   "guide": [
     {"text": {"tr": "Pin adları kartın arkasında yazar. Bu görünüşte yukarıdan aşağıya VDD, VIN, GND, SDA, SCL, XSHUT ve GPIO1 sırasıyla gelir.", "en": "The names of the pins are printed on the back. In this view they are, from top to bottom, VDD, VIN, GND, SDA, SCL, XSHUT and GPIO1."}, "pins": ["VDD", "VIN", "GND", "SDA", "SCL", "XSHUT", "GPIO1"]},
     {"text": {"tr": "VIN pinini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, GND'ye gider.", "en": "Connect VIN to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VIN", "GND"]},

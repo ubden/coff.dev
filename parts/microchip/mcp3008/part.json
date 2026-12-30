@@ -38,6 +38,7 @@
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, inputs −0.6 V to VDD + 0.6 V, taken without the 0.6 V", "when": {"tr": "VDD 5 V iken. Hiçbir bacağa VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give a leg more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}},
     "adcVoltsMax": {"value": 5, "source": "datasheet", "where": "page 4, Electrical Specifications, analog input range VSS to VREF", "when": {"tr": "VREF 5 V'a bağlıyken. Ölçebildiği en yüksek gerilim VREF kadardır.", "en": "With VREF at 5 V. The highest voltage it can measure is always VREF."}}
   },
+  "works": {"as": "mcp3008", "pins": {"in": ["CH0", "CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7"], "reference": "VREF"}, "source": "datasheet", "where": "Serial communication"},
   "guide": [
     {"text": {"tr": "VDD ve VREF'i kartın sinyal gerilimine bağla: 3,3 V'luk kartta 3V3, 5 V'luk kartta 5V.", "en": "Connect VDD and VREF to the signal voltage of the board: 3V3 on a 3.3 V board, 5V on a 5 V board."}, "pins": ["VDD", "VREF"]},
     {"text": {"tr": "AGND ve DGND'nin ikisini de GND'ye bağla. VDD ile GND arasına, çipe yakın 1 µF koy.", "en": "Connect both AGND and DGND to GND. Put 1 µF between VDD and GND close to the chip."}, "pins": ["AGND", "DGND", "VDD"]},

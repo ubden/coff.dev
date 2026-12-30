@@ -53,7 +53,9 @@
     "inputHighVoltsMin": {"value": 2.31, "source": "datasheet", "where": "Section 6.4, VIH min = 0.7 x VLOGIC", "when": {"tr": "Çip 3,3 V ile çalışırken.", "en": "While the chip runs on 3.3 V."}},
     "ioVoltsMax": {"value": 3.8, "source": "datasheet", "where": "Section 6.9, input voltage level max VDD + 0.5 V", "when": {"tr": "Çip 3,3 V ile çalışırken kesin sınır.", "en": "Absolute limit while the chip runs on 3.3 V."}}
   },
-  "i2c": {"addresses": ["0x68", "0x69"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x68", "0x69"], "legs": ["AD0"], "source": "datasheet"},
+  "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "celsius"}],
+  "works": {"as": "mpu6050", "source": "datasheet", "where": "Sections 6.1 to 6.3: sensitivity of the gyroscope, the accelerometer and the temperature sensor"},
   "guide": [
     {"text": {"tr": "3,3 V ile çalışan kartta (ESP32, Pico) VCC pinini 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla. GND pini GND pinine gider.", "en": "On a 3.3 V board (ESP32, Pico) connect VCC to 3.3 V, on a 5 V board to 5 V. GND goes to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL ve SDA pinlerini kartın aynı adlı pinlerine bağla. Arduino Uno kartında SDA A4, SCL A5 pinidir.", "en": "Connect SCL and SDA to the pins with the same names on the board. On an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["SCL", "SDA"]},

@@ -87,6 +87,8 @@
     {"text": {"tr": "Bağlantıları lehimle. Buradaki gerilim çok küçüktür; gevşek bir tel sayının sürekli oynamasına yol açar.", "en": "Solder the connections. The voltage here is very small, and a loose wire makes the number jump all the time."}, "pins": ["E+", "E-", "A+", "A-"]},
     {"text": {"tr": "Programda önce boş tartıyı sıfırla (tare). Sonra ağırlığını bildiğin bir şey koy ve sayıyı grama çeviren katsayıyı bul.", "en": "In the program first set the empty scale to zero (tare). Then put on something whose weight you know and find the factor that turns the number into grams."}}
   ],
+  "senses": [{"id": "grams"}],
+  "works": {"as": "hx711", "pins": {"data": "DT", "clock": "SCK"}, "source": "datasheet", "where": "Serial interface, reset and power-down sequence"},
   "sources": [
     {"id": "datasheet", "title": "HX711 24-Bit Analog-to-Digital Converter for Weigh Scales, Avia Semiconductor (copy at SparkFun)", "url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf", "accessed": "2026-12-30"},
     {"id": "handson", "title": "HX711 Weighing Sensors ADC Module, user guide, Handson Technology", "url": "https://handsontec.com/dataspecs/module/HX711.pdf", "accessed": "2026-12-30"},

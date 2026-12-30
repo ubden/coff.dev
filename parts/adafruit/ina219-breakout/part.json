@@ -24,7 +24,7 @@
     {"id": "VIN-", "at": [10.9, 3.81], "kind": "passive", "style": "socket", "side": "top", "functions": ["Measured current out"], "limits": {"ioVoltsMax": {"value": 26, "source": "datasheet", "where": "Section 7.1, Absolute Maximum Ratings, IN+, IN-: max 26 V", "when": {"tr": "GND'ye göre kesin üst sınır.", "en": "Absolute upper limit, measured against GND."}}}, "notes": [{"level": "info", "text": {"tr": "Akım buradan çıkar ve lambaya ya da motora gider.", "en": "The current leaves here and goes on to the lamp or the motor."}, "source": "pinouts"}, {"level": "danger", "text": {"tr": "VIN+ ile VIN- arasında yalnız 0,1 Ω direnç var. Bu iki ucu bir pilin artısına ve eksisine bağlarsan kısa devre olur.", "en": "There is only a 0.1 Ω resistor between VIN+ and VIN-. If you connect these two to the plus and the minus of a battery, you make a short circuit."}, "source": "product"}]},
     {"id": "VIN+", "at": [14.4, 3.81], "kind": "passive", "style": "socket", "side": "top", "functions": ["Measured current in"], "limits": {"ioVoltsMax": {"value": 26, "source": "datasheet", "where": "Section 7.1, Absolute Maximum Ratings, IN+, IN-: max 26 V", "when": {"tr": "GND'ye göre kesin üst sınır.", "en": "Absolute upper limit, measured against GND."}}}, "notes": [{"level": "info", "text": {"tr": "Pilin ya da adaptörün artısı buraya gelir. En çok 3,2 A ölçer.", "en": "The plus of the battery or the adapter goes here. It measures up to 3.2 A."}, "source": "product"}, {"level": "danger", "text": {"tr": "Buraya 26 V'tan fazlasını verme, çip bozulur. Prizdeki elektriği hiçbir zaman ölçme.", "en": "Never put more than 26 V here, it damages the chip. Never measure mains voltage from a wall socket."}, "source": "datasheet"}]}
   ],
-  "joined": [["VIN+", "VIN+2", "VIN-", "VIN-2"]],
+  "joined": [["VIN+", "VIN+2"], ["VIN-", "VIN-2"]],
   "drawing": [
     {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
     {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
@@ -68,6 +68,7 @@
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 7.1, Absolute Maximum Ratings, SCL max VS + 0.3 V", "when": {"tr": "VCC 5 V iken. Kesin sınır SCL için VCC'nin 0,3 V üstüdür.", "en": "With VCC at 5 V. The absolute limit for SCL is 0.3 V above VCC."}}
   },
   "i2c": {"addresses": ["0x40", "0x41", "0x44", "0x45"], "source": "pinouts"},
+  "works": {"as": "ina219", "pins": {"plus": "VIN+", "minus": "VIN-"}, "source": "datasheet", "where": "Register maps and programming the calibration register"},
   "guide": [
     {"text": {"tr": "VCC pinini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla. Arduino Uno'da SDA A4, SCL A5 pinidir.", "en": "Connect SDA and SCL to the pins with the same names on the board. On an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["SDA", "SCL"]},
@@ -84,5 +85,5 @@
     {"id": "design", "title": "Adafruit INA219 Current Sensor PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 25.4 x 20.32 mm, holes, pins, screws, plugs and parts: dimensions read from the open Eagle file. Chip in the bigger package, colours and printed names: photos on the Adafruit product page. Drawn from scratch, without the logos. The solder pads for the address are on the back and are not shown.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "VIN+ and VIN- are entered as joined, because only 0.1 Ω lies between them; the check sees the plus wire as unbroken. Boards come with different versions of the chip. One Adafruit page names 2.7 V as the lowest supply; the chip needs 3 V. The current of the power light is in no document."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Between VIN+ and VIN- lies a resistor of 0.1 Ω, which belongs to the behaviour of the part. Boards come with different versions of the chip. One Adafruit page names 2.7 V as the lowest supply; the chip needs 3 V. The current of the power light is in no document."}
 }
