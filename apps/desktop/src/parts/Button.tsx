@@ -1,4 +1,6 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { useText } from '../store.ts';
+import { T } from '../texts.ts';
 import { Icon, type IconName } from './Icon.tsx';
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -18,4 +20,16 @@ export function Button({ icon, look = 'soft', label, children, className = '', .
       {children}
     </button>
   );
+}
+
+/** Puts text on the clipboard and says so for a moment. */
+export function CopyButton({ label, words }: { label: string; words: () => string }) {
+  const text = useText();
+  const [copied, setCopied] = useState(false);
+  const copy = () =>
+    void navigator.clipboard.writeText(words()).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    });
+  return <Button icon={copied ? 'good' : 'copy'} label={copied ? text(T.copied) : label} onClick={copy} />;
 }

@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { from565, pack565, packMono, toCode, toMono, type Picture } from '../bitmap.ts';
 import { handOver } from '../files.ts';
 import { useText } from '../store.ts';
-import { T, TOOL } from '../texts.ts';
-import { Button } from './Button.tsx';
+import { TOOL } from '../texts.ts';
+import { Button, CopyButton } from './Button.tsx';
 import { NumberField } from './NumberField.tsx';
 import { useNumber } from './Pins.tsx';
 
@@ -28,7 +28,6 @@ export function PictureTool() {
   const [size, setSize] = useState({ width: 128, height: 64 });
   const [fill, setFill] = useState(false);
   const [options, setOptions] = useState({ threshold: 128, dither: true, invert: false });
-  const [copied, setCopied] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -118,16 +117,7 @@ export function PictureTool() {
         </code>
       </pre>
       <div className="actions">
-        <Button
-          icon="copy"
-          label={text(copied ? T.copied : TOOL.pictureCopy)}
-          onClick={() =>
-            void navigator.clipboard.writeText(made.code).then(() => {
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1500);
-            })
-          }
-        />
+        <CopyButton label={text(TOOL.pictureCopy)} words={() => made.code} />
         <Button icon="save" label="picture.h" onClick={() => handOver(new Blob([`#pragma once\n#include <Arduino.h>\n\n${made.code}`], { type: 'text/plain' }), 'picture.h')} />
       </div>
     </>

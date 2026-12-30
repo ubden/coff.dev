@@ -1,10 +1,10 @@
 import { drawSheet, sheetCanvas, sheetSvg, WIRE_TONES, type Ground } from '@coff/canvas';
-import { partsList, seatList, toCsv, wireList, type Items, type Project } from '@coff/project';
+import { partsList, seatList, tellCircuit, toCsv, wireList, type Items, type Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fileName, handOver } from '../files.ts';
 import { useApp, useText } from '../store.ts';
 import { T, WIRE_COLOR } from '../texts.ts';
-import { Button } from './Button.tsx';
+import { Button, CopyButton } from './Button.tsx';
 
 const GROUNDS = [
   ['dark', T.groundDark],
@@ -147,6 +147,13 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
             </table>
           </section>
         )}
+        <section className="sheet-ask">
+          <div className="sheet-title">
+            <h3>{text(T.askWithCircuit)}</h3>
+            <CopyButton label={text(T.copyCircuit)} words={() => tellCircuit(project, items, lang)} />
+          </div>
+          <p className="quiet">{text(T.askWithCircuitText)}</p>
+        </section>
       </div>
     </dialog>
   );

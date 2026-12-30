@@ -1,7 +1,7 @@
 import { needsOf, type Lesson } from '@coff/project';
 import { useEffect, useState } from 'react';
 import { useLessons } from '../content.ts';
-import { Button } from '../parts/Button.tsx';
+import { Button, CopyButton } from '../parts/Button.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
 import { loadItem, openProject, routeHash, useApp, useText } from '../store.ts';
@@ -37,7 +37,6 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   const lang = useApp((s) => s.lang);
   const items = useApp((s) => s.items);
   const [step, setStep] = useState(0);
-  const [copied, setCopied] = useState(false);
   const wanted = [...new Set(lesson.project.items.map((i) => i.item))];
   useEffect(() => wanted.forEach((i) => void loadItem(i)), [lesson]);
   const ready = wanted.every((i) => items.has(i));
@@ -73,16 +72,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
         <pre className="code">
           <code>{lesson.code[lang]}</code>
         </pre>
-        <Button
-          icon="copy"
-          label={text(copied ? T.copied : T.copyCode)}
-          onClick={() =>
-            void navigator.clipboard.writeText(lesson.code[lang]).then(() => {
-              setCopied(true);
-              setTimeout(() => setCopied(false), 1800);
-            })
-          }
-        />
+        <CopyButton label={text(T.copyCode)} words={() => lesson.code[lang]} />
         {lesson.questions.map((q) => (
           <details key={q.ask.en} className="question">
             <summary>{text(q.ask)}</summary>

@@ -375,7 +375,7 @@ code, .code { font-variant-ligatures: none; }
   #root > *:not(:has(.sheet)), .screen > *:not(:has(.sheet)), .desk > *:not(.sheet) { display: none !important; }
   #root, .screen, .screen > .desk { display: block !important; overflow: visible; background: none; }
   .sheet { position: absolute; inset: 0 auto auto 0; margin: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; border: 0; background: #fff; color: #16242a; overflow: visible; }
-  .sheet::backdrop, .sheet .button, .sheet-actions { display: none; }
+  .sheet::backdrop, .sheet .button, .sheet-actions, .sheet-ask { display: none; }
   .sheet-body { padding: 0; }
   .sheet-frame { min-height: 0; }
   .sheet-frame img { max-height: 110mm; border-radius: 0; box-shadow: none; }
