@@ -52,6 +52,33 @@ describe('a running circuit', () => {
     expect(next).toBeUndefined();
   });
 
+  it('lets a robot drive, carries it and brings it back', () => {
+    const cars: Items = new Map([...items, ...['parts/dfrobot/fit0016-gearmotor/part.json', 'parts/generic/hc-sr04/part.json'].map(load).map((i) => [i.id, i] as const)]);
+    const car: Project = {
+      ...project,
+      items: [place('u', 'arduino/uno-r3'), { ...place('l', 'dfrobot/fit0016-gearmotor'), at: [-100, 0] }, { ...place('m', 'dfrobot/fit0016-gearmotor'), at: [100, 0] }, place('s', 'generic/hc-sr04')],
+      wires: (['l', 'm'] as const).flatMap((uid, i) => [wire(`a${i}`, [uid, 'M1'], ['u', `D${8 + i}`]), wire(`b${i}`, [uid, 'M2'], ['u', 'GND1'])]),
+      drive: { place: 'room' },
+    };
+    const both: AllHands = new Map([['u', { pins: { D8: 'high', D9: 'high' } }]]);
+    const run = new Run(car, cars, both, () => undefined);
+    const { x } = run.life!.rover.pose;
+    const far = run.noticed('s')!.sense!.centimetres!;
+    frames(120);
+    expect(run.life!.rover.pose.x).toBeGreaterThan(x + 20);
+    expect(run.noticed('s')!.sense!.centimetres).toBeLessThan(far);
+    run.carry({ x: 1500 });
+    expect(run.life!.rover.pose.x).toBe(1500);
+    expect(run.noticed('s')!.sense!.centimetres).toBeLessThan(50);
+    run.goHome();
+    expect(run.life!.rover.pose.x).toBe(x);
+    // Without a floor it is only a circuit, and the person says what the sensor sees.
+    const { drive: _, ...plain } = car;
+    run.follow(plain, cars, both);
+    expect([run.life, run.noticed('s')]).toEqual([undefined, undefined]);
+    run.stop();
+  });
+
   it('runs slower and stops when asked', () => {
     const run = new Run(project, items, pwm, () => undefined);
     run.setPace(0.01);

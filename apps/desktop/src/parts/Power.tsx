@@ -5,6 +5,7 @@ import { useReducer, useRef } from 'react';
 import { useText } from '../store.ts';
 import { fedVolts, isFed, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
 import type { Run } from '../run.ts';
+import { R } from '../texts-robot.ts';
 import { OVERLOAD, T } from '../texts.ts';
 import { Files } from './Files.tsx';
 import { Icon } from './Icon.tsx';
@@ -160,7 +161,7 @@ const Fact = ({ name, value }: { name: string; value: string }) => (
   </div>
 );
 
-type Handed = Pick<Place, 'hands' | 'setHands' | 'placed' | 'item'>;
+type Handed = Pick<Place, 'hands' | 'setHands' | 'placed' | 'item'> & { run?: Run };
 
 /** Can a person do something with this part while the power is on? */
 const isMovable = (item: Item): boolean => hasContacts(item) || (item.kind === 'board' && itemGrips(item).some((g) => g.pin !== undefined)) || isKnob(item) || !!item.varies || !!item.senses?.length;
@@ -213,11 +214,13 @@ function Remote({ title, buttons, value, set }: { title: string; buttons: readon
 }
 
 /** What a sensor feels. */
-function Around({ hands, setHands, placed, sense }: Handed & { sense: Sense }) {
+function Around({ hands, setHands, placed, sense, run }: Handed & { sense: Sense }) {
   const text = useText();
   const number = useNumber();
   const { id, title, unit, min, max, start, step, wide, flips, buttons } = senseOf(sense);
-  const value = hands.get(placed.uid)?.sense?.[id] ?? start;
+  // On a robot it is the floor that decides.
+  const noticed = run?.noticed(placed.uid)?.sense?.[id];
+  const value = noticed ?? hands.get(placed.uid)?.sense?.[id] ?? start;
   const set = (v: number) => setHands(withHands(hands, placed.uid, { sense: { ...hands.get(placed.uid)?.sense, [id]: v } }));
   if (buttons) return <Remote title={text(title)} buttons={buttons} value={value} set={set} />;
   if (flips)
@@ -235,17 +238,19 @@ function Around({ hands, setHands, placed, sense }: Handed & { sense: Sense }) {
         {text(title)}
         <b>{unit === '%' ? text({ tr: `${value < 0 ? '-' : ''}%${number(Math.abs(value))}`, en: `${number(value)}%` }) : `${number(value)}${unit === '°' ? '' : ' '}${unit}`}</b>
       </span>
-      <input type="range" min={wide ? 0 : min} max={wide ? 1 : max} step={wide ? 0.005 : step} value={at} onChange={(e) => set(from(e.target.valueAsNumber))} />
+      <input type="range" min={wide ? 0 : min} max={wide ? 1 : max} step={wide ? 0.005 : step} value={at} disabled={noticed !== undefined} onChange={(e) => set(from(e.target.valueAsNumber))} />
+      {noticed !== undefined && <em>{text(R.measured)}</em>}
     </label>
   );
 }
 
-function Turned({ hands, setHands, placed, item }: Handed) {
+function Turned({ hands, setHands, placed, item, run }: Handed) {
   const text = useText();
   const round = useRound();
   const hand = hands.get(placed.uid);
   if (isKnob(item) || item.varies) {
-    const at = hand?.turned ?? 0.5;
+    const noticed = run?.noticed(placed.uid)?.turned;
+    const at = noticed ?? hand?.turned ?? 0.5;
     const steps = item.varies?.steps;
     const ohms = steps && variedOhms(steps, at);
     return (
@@ -254,7 +259,8 @@ function Turned({ hands, setHands, placed, item }: Handed) {
           {text(item.varies?.what ?? T.knob)}
           {ohms !== undefined && <b>{ohms >= 1e6 ? `${round(ohms / 1e6)} MΩ` : ohms >= 1000 ? `${round(ohms / 1000)} kΩ` : `${round(ohms)} Ω`}</b>}
         </span>
-        <input type="range" min={0} max={1} step={0.005} value={at} onChange={(e) => setHands(withHands(hands, placed.uid, { turned: e.target.valueAsNumber }))} />
+        <input type="range" min={0} max={1} step={0.005} value={at} disabled={noticed !== undefined} onChange={(e) => setHands(withHands(hands, placed.uid, { turned: e.target.valueAsNumber }))} />
+        {noticed !== undefined && <em>{text(R.measured)}</em>}
         {steps && (
           <span className="ends">
             <em>{text(steps[0]!.label)}</em>

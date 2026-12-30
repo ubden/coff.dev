@@ -21,13 +21,14 @@ npm run dev
 - **Displays, sensors and motors work with their usual libraries.** Text and colour displays, touch, electronic paper, colour lights, number displays, climate, motion, distance, light, weight and current sensors, clocks, keypads, card readers, infrared remotes, servos, steppers and small motors. Move a slider to warm a sensor up, point the remote, press on the display, and the program notices.
 - **Power on.** Voltages and currents of the whole circuit are worked out. Without a program you set the pins of the board yourself. Press the buttons, turn the knobs, and watch LEDs shine and the current move through the wires. An LED without a resistor or a short circuit shows up in numbers.
 - **Time passes.** Capacitors fill, a pin can switch as with `analogWrite`, a 555 blinks, a 4017 counts, motor drivers turn the motor both ways. Slow the time down a thousand times or stop it.
+- **Robots.** A circuit with two gear motors gets wheels and drives through a room with walls, a line to follow, a lamp or a candle. The motors turn as fast as their voltage says, and distance, line, light and flame sensors notice what is around them. Pick the robot up, move the boxes, draw your own track.
 - **Meter and oscilloscope.** Put up to three leads on pins of the drawing and see the voltage, its shape, the frequency and the duty cycle.
 - **Parts that explain themselves.** Every pin and chip of a drawing can be clicked. Limits come with their source; what nobody confirmed says "unknown".
 - **Compatibility and power budget** for each part and board, and boards side by side in one table.
 - **Take it with you.** A circuit as PNG, SVG, PDF or a page that opens in every browser, with a parts list and a wiring table for spreadsheets.
 - **Open Wokwi circuits** from a `diagram.json` or the downloaded archive.
 - **Tools for the bench:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, and a converter that turns a picture into code for a display.
-- **33 lessons in five kits.** Seven need no board and no program and run right on the lesson page: a light that fades, a stairs light, a running light, a motor that turns both ways. The others are for Arduino Uno, ESP32 and Raspberry Pi Pico, with circuits that pass the wiring check and programs for the Arduino IDE or MicroPython. Those that need no extra library run on their page.
+- **37 lessons in six kits.** Seven need no board and no program and run right on the lesson page: a light that fades, a stairs light, a running light, a motor that turns both ways. Four build a robot car. The others are for Arduino Uno, ESP32 and Raspberry Pi Pico, with circuits that pass the wiring check and programs for the Arduino IDE or MicroPython. Those that need no extra library run on their page.
 - **Ask somebody.** Copy a circuit as text with its limits and warnings and paste it into a chat with a friend or an assistant.
 - **Fault dictionary.** Paste the message you got and read what to do.
 
@@ -55,7 +56,8 @@ The interface uses React and TypeScript, PixiJS for the drawing and three.js for
 | `packages/catalog/` | Item format, drawing, checks for items, fault search |
 | `packages/project/` | Circuits: nets, wiring rules, power budget, lessons, kits |
 | `packages/sketch/` | Arduino programs: reads the C++, runs it in the circuit |
-| `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D |
+| `packages/robot/` | A circuit on wheels: how it moves and what its sensors notice |
+| `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Lessons, kits, fault dictionary |
 | `docs/` | [How an item file is written](docs/item-format.md) |

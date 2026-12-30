@@ -18,6 +18,8 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 
 The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
 
+A circuit with two gear motors can also have a `drive`, the floor its robot moves on: `{ "place": "line" }`. The places are in [places.ts](../packages/robot/src/places.ts). The lesson page then shows the robot next to the drawing.
+
 ### What the tests check
 
 `npm test` builds every lesson. It fails if

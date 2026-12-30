@@ -21,13 +21,14 @@ npm run dev
 - **Ekranlar, sensörler ve motorlar bilinen kütüphaneleriyle çalışır.** Yazı ekranı, renkli ve dokunmatik ekran, e-kâğıt, renkli ışık, sayı göstergesi; sıcaklık, hareket, mesafe, ışık, ağırlık ve akım sensörleri; saat, tuş takımı, kart okuyucu, kumanda, servo, adım motoru ve küçük motorlar. Kaydırıcıyla sensörü ısıt, kumandaya bas, ekrana dokun; program bunu fark eder.
 - **Elektrik ver.** Bütün devrenin gerilim ve akımları hesaplanır. Program yokken kartın pinlerini kendin açarsın. Düğmelere bas, potansiyometreyi çevir; LED'ler yansın, akım kablolarda aksın. Dirençsiz LED ve kısa devre sayılarla görünür.
 - **Zaman akar.** Kondansatör dolar, pin `analogWrite` gibi açılıp kapanır, 555 yanıp söner, 4017 sayar, motor sürücü motoru iki yöne döndürür. Zamanı bin kat yavaşlatabilir ya da durdurabilirsin.
+- **Robotlar.** İki dişli motoru olan bir devre tekerlek kazanır; duvarlı bir odada, çizgili bir pistte, lambaya ya da muma doğru yürür. Motorlar gerilimlerine göre döner; mesafe, çizgi, ışık ve alev sensörleri çevreyi fark eder. Robotu tutup taşı, kutuların yerini değiştir, kendi pistini çiz.
 - **Ölçü aleti ve osiloskop.** Çizimdeki pinlere en çok üç uç tak; gerilimi, dalga şeklini, frekansı ve doluluk oranını gör.
 - **Kendini anlatan parçalar.** Çizimdeki her pin ve entegre tıklanır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - Her parça ve kart için **uyumluluk ve güç bütçesi**, kartlar tek tabloda yan yana.
 - **Yanında götür.** Devreni PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
 - **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu ve resmi ekran koduna çeviren dönüştürücü.
-- **Beş kitte 33 ders.** Yedisi kart da program da istemez, ders sayfasında çalışır: yavaş sönen ışık, merdiven ışığı, yürüyen ışık, iki yöne dönen motor. Ötekiler Arduino Uno, ESP32 ve Raspberry Pi Pico içindir; devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython ile yüklenir. Ek kütüphane istemeyenler ders sayfasında çalışır.
+- **Altı kitte 37 ders.** Yedisi kart da program da istemez, ders sayfasında çalışır: yavaş sönen ışık, merdiven ışığı, yürüyen ışık, iki yöne dönen motor. Dördünde bir robot araba kurulur. Ötekiler Arduino Uno, ESP32 ve Raspberry Pi Pico içindir; devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython ile yüklenir. Ek kütüphane istemeyenler ders sayfasında çalışır.
 - **Birine sor.** Devreni sınırları ve uyarılarıyla birlikte yazı olarak kopyala, bir arkadaşına ya da yapay zekâya yapıştır.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 
@@ -55,7 +56,8 @@ Arayüz React ve TypeScript ile yazılıyor; çizim PixiJS, 3D three.js kullanı
 | `packages/catalog/` | Parça biçimi, çizim, parça denetimi, arıza araması |
 | `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, dersler, kitler |
 | `packages/sketch/` | Arduino programları: C++'ı okur, devrede çalıştırır |
-| `packages/canvas/`, `packages/world3d/` | Masa, çizim olarak ve 3D |
+| `packages/robot/` | Tekerlekli devre: nasıl yürüdüğü, sensörlerinin ne gördüğü |
+| `packages/canvas/`, `packages/world3d/` | Çizim olarak ve 3D masa, robotun yürüdüğü yer |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
 | `content/` | Dersler, kitler, arıza sözlüğü |
 | `docs/` | [Parça dosyası](docs/item-format.md) ve [ders dosyası](docs/lesson-format.md) nasıl yazılır (İngilizce) |

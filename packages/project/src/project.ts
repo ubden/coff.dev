@@ -1,4 +1,5 @@
 import { place, type Item, type Pin, type Point, type PropValues } from '@coff/catalog';
+import { readDrive, type Drive } from './drive.ts';
 
 export type Turn = 0 | 90 | 180 | 270;
 
@@ -37,6 +38,8 @@ export interface Project {
   name: string;
   items: Placed[];
   wires: Wire[];
+  /** The circuit is a robot, and this is where it drives. */
+  drive?: Drive;
 }
 
 /** Items by catalogue id. */
@@ -163,13 +166,13 @@ export function freshId(project: Project, prefix: string): string {
   for (let i = 1; ; i++) if (!used.has(`${prefix}${i}`)) return `${prefix}${i}`;
 }
 
-/** Reads a .coff file. Throws an Error whose message names the problem. */
 /** The same board with a program in this language. */
 export function withLanguage(placed: Placed, language: 'arduino' | 'python'): Placed {
   const { language: _, ...rest } = placed;
   return language === 'python' ? { ...rest, language } : rest;
 }
 
+/** Reads a .coff file. Throws an Error whose message names the problem. */
 export function readProject(text: string): Project {
   const data = JSON.parse(text) as Project;
   if (typeof data !== 'object' || data === null || data.format !== 1) throw new Error('format');
@@ -188,7 +191,7 @@ export function readProject(text: string): Project {
     if (!Array.isArray(w.from) || !Array.isArray(w.to)) throw new Error('structure');
     return uids.has(w.from[0]) && uids.has(w.to[0]);
   });
-  const project: Project = { format: 1, name: data.name, items: data.items, wires: [] };
+  const project: Project = { format: 1, name: data.name, items: data.items, wires: [], ...(data.drive !== undefined && { drive: readDrive(data.drive) }) };
   const ids = new Set(uids);
   for (const w of wires) {
     // Every wire needs an id of its own, or the desk would draw only one of them.

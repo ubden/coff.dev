@@ -1,0 +1,22 @@
+.sights { position: absolute; left: 16px; bottom: 16px; z-index: 2; margin: 0; border: 1px solid var(--edge); }
+.robot-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
+.robot-panel p, .robot-panel dl, .robot-panel ul { margin: 0; padding: 0; list-style: none; }
+.robot-panel h3 { margin: 8px 0 0; }
+.robot-panel select { width: 100%; }
+.robot-panel .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.robot-panel .facts div { padding: 8px 12px; border-radius: var(--radius); background: var(--raised); }
+.robot-panel .facts dt { color: var(--soft); font-size: 13.5px; }
+.robot-panel .facts dd { margin: 0; font-size: 19px; font-variant-numeric: tabular-nums; }
+.robot-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.robot-rows li { display: flex; align-items: center; gap: 10px; min-height: 34px; }
+.robot-rows li > button:first-child { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.robot-rows li > button:first-child:hover { color: var(--pick); }
+.robot-rows b { font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.robot-rows meter { width: 64px; }
+.robot-rows .press { white-space: nowrap; }
+.robot-panel .foot { margin: 6px 0 0; }
+/* The robot of a lesson, in the place of its drawing. */
+.ride { position: absolute; inset: 0; }
+.item-drawing.running > .ride { position: relative; inset: auto; min-height: 0; }
+.item-drawing.running > .ride .drawing { position: absolute; inset: 0; }
+.item-drawing .corner > .switch { margin: 0; border: 1px solid var(--edge-strong); }

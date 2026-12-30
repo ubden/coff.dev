@@ -17,8 +17,8 @@
     "what": {"tr": "Işık", "en": "Light"},
     "steps": [
       {"label": {"tr": "Karanlık", "en": "Dark"}, "ohms": 1000000},
-      {"label": {"tr": "Loş oda, 10 lüks", "en": "Dim room, 10 lux"}, "ohms": 12600},
-      {"label": {"tr": "Aydınlık oda, 100 lüks", "en": "Bright room, 100 lux"}, "ohms": 2500}
+      {"label": {"tr": "Loş oda, 10 lüks", "en": "Dim room, 10 lux"}, "ohms": 12600, "lux": 10},
+      {"label": {"tr": "Aydınlık oda, 100 lüks", "en": "Bright room, 100 lux"}, "ohms": 2500, "lux": 100}
     ],
     "source": "datasheet"
   },

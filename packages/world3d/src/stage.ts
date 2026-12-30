@@ -1,0 +1,172 @@
+import type { Look } from '@coff/canvas';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Materials } from './body.ts';
+
+/** A room with light, a camera that a hand turns around, and pictures only when something changed. */
+export class Stage {
+  protected readonly renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  protected readonly scene = new THREE.Scene();
+  protected readonly camera = new THREE.PerspectiveCamera(32, 1, 1, 4000);
+  protected readonly controls: OrbitControls;
+  protected readonly sun = new THREE.DirectionalLight('#fff4e4', 2.1);
+  protected readonly sky = new THREE.HemisphereLight('#cfe6ef', '#0c1216', 0.5);
+  protected readonly materials = new Materials();
+  protected readonly end = new AbortController();
+  protected readonly host: HTMLElement;
+  private frame = 0;
+
+  constructor(host: HTMLElement) {
+    this.host = host;
+    const { renderer, scene, camera, sun } = this;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 0.9;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    // The light stands still, so shadows only change together with the things.
+    renderer.shadowMap.autoUpdate = false;
+    renderer.domElement.style.cssText = 'display:block;touch-action:none;outline:none';
+    host.append(renderer.domElement);
+
+    this.lightRoom();
+    scene.environmentIntensity = 0.55;
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.radius = 5;
+    sun.shadow.bias = -0.0006;
+    scene.add(sun, sun.target, this.sky);
+
+    camera.position.set(0, 220, 220);
+    this.controls = new OrbitControls(camera, renderer.domElement);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.12;
+    this.controls.maxPolarAngle = Math.PI * 0.49;
+    this.controls.addEventListener('change', () => this.invalidate());
+  }
+
+  /** To be called at the end of the constructor, when everything that has a size is there. */
+  protected open(): void {
+    const { signal } = this.end;
+    const size = new ResizeObserver(() => this.resize());
+    size.observe(this.host);
+    signal.addEventListener('abort', () => size.disconnect());
+    // After the graphics driver was reset everything that was only drawn once is gone.
+    this.renderer.domElement.addEventListener(
+      'webglcontextrestored',
+      () => {
+        this.lightRoom();
+        this.renderer.shadowMap.needsUpdate = true;
+        this.invalidate();
+      },
+      { signal },
+    );
+    this.watchDensity();
+    this.resize();
+  }
+
+  /** The page behind the scene is dark or light. */
+  setLook(look: Look): void {
+    this.sky.groundColor.set(look === 'dark' ? '#0c1216' : '#8b9da5');
+    this.invalidate();
+  }
+
+  /** Reflections of a bright room, painted once by the graphics card. */
+  private lightRoom(): void {
+    this.scene.environment?.dispose();
+    const room = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = room.fromScene(new RoomEnvironment(), 0.04).texture;
+    room.dispose();
+  }
+
+  destroy(): void {
+    this.end.abort();
+    cancelAnimationFrame(this.frame);
+    this.controls.dispose();
+    this.materials.dispose();
+    this.scene.environment?.dispose();
+    this.renderer.dispose();
+    // Frees the memory of the graphics card now and not when the browser gets round to it.
+    this.renderer.forceContextLoss();
+    this.renderer.domElement.remove();
+  }
+
+  /** Lets the shadows cover a circle on the floor. */
+  protected shine(middle: THREE.Vector3, radius: number): void {
+    this.renderer.shadowMap.needsUpdate = true;
+    this.sun.target.position.copy(middle);
+    this.sun.position.copy(middle).add(new THREE.Vector3(-0.55, 1.2, -0.35).multiplyScalar(radius * 2.2));
+    const c = this.sun.shadow.camera;
+    c.left = c.bottom = -radius * 1.25;
+    c.right = c.top = radius * 1.25;
+    c.near = 1;
+    c.far = radius * 6;
+    c.updateProjectionMatrix();
+  }
+
+  /** Brings a ball into view, seen from this side. */
+  protected frameBall(middle: THREE.Vector3, radius: number, from: THREE.Vector3): void {
+    const half = Math.atan(Math.tan((this.camera.fov * Math.PI) / 360) * Math.min(1, this.camera.aspect));
+    this.controls.target.copy(middle);
+    this.camera.position.copy(middle).add(from.clone().normalize().multiplyScalar(radius / Math.sin(half)));
+    this.controls.update();
+    this.invalidate();
+  }
+
+  zoomBy(factor: number): void {
+    const { target } = this.controls;
+    this.camera.position.sub(target).divideScalar(factor).add(target);
+    this.controls.update();
+    this.invalidate();
+  }
+
+  renderNow(): void {
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  protected rayAt(clientX: number, clientY: number): THREE.Raycaster {
+    const box = this.renderer.domElement.getBoundingClientRect();
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((clientX - box.left) / box.width) * 2 - 1, 1 - ((clientY - box.top) / box.height) * 2), this.camera);
+    return ray;
+  }
+
+  protected clear(group: THREE.Group): void {
+    for (const child of [...group.children]) {
+      group.remove(child);
+      const mesh = child as THREE.Mesh;
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+      if (mesh instanceof THREE.InstancedMesh) mesh.dispose();
+    }
+  }
+
+  /** The window can move to a screen with other pixels while its size stays the same. */
+  private watchDensity(): void {
+    const { signal } = this.end;
+    const changed = () => {
+      this.resize();
+      this.watchDensity();
+    };
+    matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', changed, { signal, once: true });
+  }
+
+  protected resize(): void {
+    const { clientWidth: w, clientHeight: h } = this.host;
+    if (!w || !h) return;
+    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    this.renderer.setSize(w, h);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.invalidate();
+  }
+
+  protected invalidate(): void {
+    this.frame ||= requestAnimationFrame(() => {
+      this.frame = 0;
+      // With damping the camera keeps moving a little; "change" asks for the next picture.
+      this.controls.update();
+      this.renderNow();
+    });
+  }
+}

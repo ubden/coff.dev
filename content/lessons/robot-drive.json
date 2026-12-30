@@ -1,0 +1,458 @@
+{
+  "id": "robot-drive",
+  "order": 34,
+  "minutes": 60,
+  "title": {
+    "tr": "Robot arabanın ilk sürüşü",
+    "en": "First drive of a robot car"
+  },
+  "summary": {
+    "tr": "İki tekerlek, bir motor sürücü: robot ileri gider, döner ve bir kare çizer.",
+    "en": "Two wheels and a motor driver: the robot goes ahead, turns and drives a square."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      }
+    ],
+    "drive": {
+      "place": "room"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Motorları sürücüye bağla",
+        "en": "Connect the motors to the driver"
+      },
+      "text": {
+        "tr": "Sol motorun iki kablosu OUT1 ve OUT2'ye, sağ motorunki OUT3 ve OUT4'e gider. Motor çalışırken 170 mA, takılıp kalırsa 2 amperden çok çeker; kartın pini ise en çok 40 mA verebilir. Bu yüzden akımı sürücü verir, kart yalnız komut verir.",
+        "en": "The two wires of the left motor go to OUT1 and OUT2, those of the right motor to OUT3 and OUT4. A motor takes 170 mA while it runs and more than 2 amperes when something holds it; a pin of the board gives 40 mA at most. So the driver gives the current and the board only gives the orders."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT1"
+        ],
+        [
+          "driver",
+          "OUT2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki ayrı pil",
+        "en": "Two batteries"
+      },
+      "text": {
+        "tr": "Dört AA pil motorları besler: artısı sürücünün 12V vidasına (6 V da olur), eksisi GND vidasına. 9 V pil yalnız kartı besler: artısı VIN'e, eksisi GND'ye. Motorlar kalkarken pilin gerilimini düşürür; kart aynı pilde olsaydı yeniden başlayabilirdi. Bütün eksiler birbirine bağlı olmalı, yoksa sürücü karttan gelen 1 ile 0'ı ayıramaz.",
+        "en": "Four AA cells feed the motors: plus goes to the 12V screw of the driver (6 V is fine too), minus to its GND screw. The 9 V battery only feeds the board: plus to VIN, minus to GND. Motors pull the voltage down when they start; a board on the same battery could restart. All the minus sides must be joined, or the driver cannot tell a 1 of the board from a 0."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "12V"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "uno",
+          "GND1"
+        ],
+        [
+          "block",
+          "+"
+        ],
+        [
+          "block",
+          "-"
+        ],
+        [
+          "uno",
+          "VIN"
+        ],
+        [
+          "uno",
+          "GND3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Altı komut kablosu",
+        "en": "Six wires for the orders"
+      },
+      "text": {
+        "tr": "Sürücünün ENA ve ENB pinlerindeki iki küçük köprüyü (jumper) çıkar. IN1 ve IN2 sol motorun yönünü, ENA hızını seçer; IN3, IN4 ve ENB sağ motor için aynısını yapar. Hız analogWrite ile verilir, bu yüzden ENA ve ENB yanında ~ işareti olan pinlere, D10 ve D5'e gider.",
+        "en": "Take the two small bridges (jumpers) off the ENA and ENB pins of the driver. IN1 and IN2 choose the direction of the left motor and ENA its speed; IN3, IN4 and ENB do the same for the right one. The speed comes from analogWrite, so ENA and ENB go to pins with a ~ next to them, D10 and D5."
+      },
+      "pins": [
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "uno",
+          "D10"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D8"
+        ],
+        [
+          "uno",
+          "D7"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Tekerleklerin üstüne koy",
+        "en": "Put it on wheels"
+      },
+      "text": {
+        "tr": "Kart, sürücü ve piller bir plakanın üstüne, motorlar altına vidalanır; arkaya her yöne dönen küçük bir teker gelir. \"Robot\" düğmesine bas: devreni kurulmuş olarak görürsün.",
+        "en": "The board, the driver and the batteries are screwed onto a plate, the motors below it; a small wheel that rolls to all sides goes to the back. Press \"Robot\" to see your circuit put together."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yürüt",
+        "en": "Let it drive"
+      },
+      "text": {
+        "tr": "Elektrik ver. İki tekerlek aynı hızla dönünce robot düz gider; biri ileri, öbürü geri dönünce olduğu yerde döner. Mavi iz bir kare olmalı. Gerçek robotta süreler biraz farklı çıkar: köşe dik açı olmuyorsa ikinci delay sayısını değiştir. Bir tekerlek ters dönüyorsa motorun iki kablosunun yerini değiştir.",
+        "en": "Turn the power on. When both wheels turn at the same speed the robot goes straight; when one goes ahead and the other back it turns on the spot. The blue trail should be a square. A real robot needs slightly other times: if a corner is not a right angle, change the number in the second delay. If a wheel turns the wrong way, swap the two wires of its motor."
+      }
+    }
+  ],
+  "code": {
+    "tr": "// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  drive(200, 200);   // düz git\n  delay(1500);\n  drive(200, -200);  // sağa dön\n  delay(330);\n  drive(0, 0);       // dur\n  delay(300);\n}\n",
+    "en": "// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  drive(200, 200);   // straight ahead\n  delay(1500);\n  drive(200, -200);  // turn right\n  delay(330);\n  drive(0, 0);       // stop\n  delay(300);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "drive(200, 100) yazarsan robot nereye gider?",
+        "en": "Where does the robot go with drive(200, 100)?"
+      },
+      "answer": {
+        "tr": "Sağa doğru bir yay çizer. Sol tekerlek daha çok yol aldığı için robotun burnu yavaş kalan tekerleğe döner.",
+        "en": "It drives a curve to the right. The left wheel goes further, so the nose turns towards the slower wheel."
+      }
+    },
+    {
+      "ask": {
+        "tr": "analogWrite 200 yerine 40 olunca tekerlek neden dönmüyor?",
+        "en": "Why does the wheel stand still when analogWrite gets 40 in place of 200?"
+      },
+      "answer": {
+        "tr": "Sürücüde kaybolandan sonra motora ortalama 1 volttan az kalır. Boştaki motor bununla yavaşça döner, ama robotu taşıyan gerçek bir motor kalkamaz.",
+        "en": "After what the driver loses, less than 1 volt on average is left for the motor. With nothing to carry it still turns slowly, but a real motor under a robot cannot start."
+      }
+    }
+  ]
+}

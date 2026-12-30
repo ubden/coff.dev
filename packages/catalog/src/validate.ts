@@ -152,6 +152,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     text('varies.what', what);
     if (!(steps?.length >= 2) || steps.some((s) => !(s.ohms > 0))) bad('varies', 'needs two steps or more, each with its ohms');
     for (const s of steps ?? []) text('varies.steps', s.label);
+    if ((steps ?? []).some((s) => s.lux !== undefined && !(s.lux > 0))) bad('varies', 'lux needs to be above zero');
     if (!item.sources.some((s) => s.id === source)) bad('varies', `source "${source}" does not exist`);
     if (item.pins.length !== 2) bad('varies', 'only works for a part with two legs');
   }

@@ -1,0 +1,543 @@
+{
+  "id": "robot-avoid",
+  "order": 36,
+  "minutes": 45,
+  "title": {
+    "tr": "Çarpmayan robot",
+    "en": "A robot that hits nothing"
+  },
+  "summary": {
+    "tr": "Sola ve sağa bakan iki mesafe sensörü: robot kutuya yaklaşınca boş yana döner ve yoluna devam eder.",
+    "en": "Two distance sensors, one to the left and one to the right: near a box the robot turns to the free side and goes on."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ear1",
+        "item": "generic/hc-sr04",
+        "at": [
+          3.179999999999996,
+          95.18
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ear2",
+        "item": "generic/hc-sr04",
+        "at": [
+          48.900000000000006,
+          95.18
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "f6"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "f7"
+        ],
+        "to": [
+          "uno",
+          "D12"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "f8"
+        ],
+        "to": [
+          "uno",
+          "D11"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "bb",
+          "f9"
+        ],
+        "to": [
+          "bb",
+          "L-7"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "bb",
+          "f24"
+        ],
+        "to": [
+          "bb",
+          "L+22"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "bb",
+          "f25"
+        ],
+        "to": [
+          "uno",
+          "D4"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "bb",
+          "f26"
+        ],
+        "to": [
+          "uno",
+          "D3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "bb",
+          "f27"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "boxes"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Sol ve sağ kulak",
+        "en": "A left and a right ear"
+      },
+      "text": {
+        "tr": "Çizgi gözlerini çıkar. İki HC-SR04 breadboard'un üst sırasına yan yana oturur. İkisinin de VCC pini artı raya, GND pini eksi raya gider.",
+        "en": "Take the line eyes off. Two HC-SR04 sit side by side in the upper row of the breadboard. VCC of both goes to the plus rail, GND to the minus rail."
+      },
+      "pins": [
+        [
+          "ear1",
+          "VCC"
+        ],
+        [
+          "ear1",
+          "GND"
+        ],
+        [
+          "ear2",
+          "VCC"
+        ],
+        [
+          "ear2",
+          "GND"
+        ],
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "uno",
+          "GND2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Trig ve Echo",
+        "en": "Trig and Echo"
+      },
+      "text": {
+        "tr": "Sol sensörün Trig pini D12'ye, Echo pini D11'e; sağ sensörünki D4 ve D3'e bağlanır. D5'ten D10'a kadar olan pinler motor sürücüde.",
+        "en": "Trig of the left sensor goes to D12 and its Echo to D11; those of the right one go to D4 and D3. The pins from D5 to D10 belong to the motor driver."
+      },
+      "pins": [
+        [
+          "ear1",
+          "Trig"
+        ],
+        [
+          "ear1",
+          "Echo"
+        ],
+        [
+          "uno",
+          "D12"
+        ],
+        [
+          "uno",
+          "D11"
+        ],
+        [
+          "ear2",
+          "Trig"
+        ],
+        [
+          "ear2",
+          "Echo"
+        ],
+        [
+          "uno",
+          "D4"
+        ],
+        [
+          "uno",
+          "D3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Biraz dışa çevir",
+        "en": "Turn them outwards"
+      },
+      "text": {
+        "tr": "Sensörler robotun önünde yan yana durur; sol sensör 20 derece sola, sağ sensör 20 derece sağa bakar. Tek sensör yalnız tam önünü görürdü; robot, tekerleğinin çarpacağı bir kutuyu fark etmezdi.",
+        "en": "The sensors stand side by side at the front of the robot; the left one looks 20 degrees to the left, the right one 20 degrees to the right. A single sensor would only see what is straight ahead; the robot would not notice a box that its wheel is going to hit."
+      }
+    },
+    {
+      "title": {
+        "tr": "Boş yana dön",
+        "en": "Turn to the free side"
+      },
+      "text": {
+        "tr": "İki yanda da 20 cm boşluk varsa robot düz gider. Yoksa daha boş olan yanı seçer ve iki sensör de boşluk görene kadar o yana döner. Yönü bir kez seçmesi önemlidir: her ölçümde yeniden seçseydi köşede bir sağa bir sola dönüp kalırdı.",
+        "en": "With 20 cm free on both sides the robot goes straight. If not, it chooses the side with more room and turns that way until both sensors see free space. It matters that it chooses only once: choosing again after every measurement, it would stay in a corner and turn left and right forever."
+      }
+    },
+    {
+      "title": {
+        "tr": "Odaya bırak",
+        "en": "Let it loose in the room"
+      },
+      "text": {
+        "tr": "Elektrik ver. Mavi yelpazeler sensörlerin gördüğü yerdir. Kutuları fareyle tutup robotun önüne koy. Eğik duran bir kutuyu bazen geç fark eder: ses yandan çarpınca başka yöne gider, yankı dönmez.",
+        "en": "Turn the power on. The blue fans are what the sensors see. Take a box with the mouse and put it in front of the robot. Sometimes it notices a slanting box late: sound that hits it from the side goes elsewhere and no echo comes back."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int LEFT_TRIG = 12, LEFT_ECHO = 11;\nconst int RIGHT_TRIG = 4, RIGHT_ECHO = 3;\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nint freeWay(int trig, int echo) {  // boşluk, santimetre\n  digitalWrite(trig, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long time = pulseIn(echo, HIGH, 25000);\n  delay(10);                   // önceki sesin yankısı sönsün\n  if (time == 0) return 400;   // yankı yok, yol boş\n  return time / 58;\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(LEFT_TRIG, OUTPUT);\n  pinMode(LEFT_ECHO, INPUT);\n  pinMode(RIGHT_TRIG, OUTPUT);\n  pinMode(RIGHT_ECHO, INPUT);\n}\n\nvoid loop() {\n  int left = freeWay(LEFT_TRIG, LEFT_ECHO);\n  int right = freeWay(RIGHT_TRIG, RIGHT_ECHO);\n\n  if (left > 20 && right > 20) {\n    drive(180, 180);\n    return;\n  }\n\n  if (left > right) drive(-150, 150);  // sola\n  else drive(150, -150);               // sağa\n  while (freeWay(LEFT_TRIG, LEFT_ECHO) < 30 || freeWay(RIGHT_TRIG, RIGHT_ECHO) < 30) {\n    // boşluk görene kadar dön\n  }\n}\n",
+    "en": "const int LEFT_TRIG = 12, LEFT_ECHO = 11;\nconst int RIGHT_TRIG = 4, RIGHT_ECHO = 3;\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nint freeWay(int trig, int echo) {  // free space in centimetres\n  digitalWrite(trig, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(trig, LOW);\n  long time = pulseIn(echo, HIGH, 25000);\n  delay(10);                   // let the last echo fade\n  if (time == 0) return 400;   // no echo, nothing there\n  return time / 58;\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(LEFT_TRIG, OUTPUT);\n  pinMode(LEFT_ECHO, INPUT);\n  pinMode(RIGHT_TRIG, OUTPUT);\n  pinMode(RIGHT_ECHO, INPUT);\n}\n\nvoid loop() {\n  int left = freeWay(LEFT_TRIG, LEFT_ECHO);\n  int right = freeWay(RIGHT_TRIG, RIGHT_ECHO);\n\n  if (left > 20 && right > 20) {\n    drive(180, 180);\n    return;\n  }\n\n  if (left > right) drive(-150, 150);  // to the left\n  else drive(150, -150);               // to the right\n  while (freeWay(LEFT_TRIG, LEFT_ECHO) < 30 || freeWay(RIGHT_TRIG, RIGHT_ECHO) < 30) {\n    // turn until there is free space\n  }\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Düz giderken 20, dönerken 30 santimetreye bakıyoruz. Neden iki ayrı sayı?",
+        "en": "Going straight we look for 20 centimetres, while turning for 30. Why two numbers?"
+      },
+      "answer": {
+        "tr": "Aynı sayı olsaydı robot 20 cm sınırında bir döner bir gider, titrerdi. Kombiler de böyle çalışır: 20 derecede yanar, 21 derecede söner.",
+        "en": "With the same number the robot would turn and go, turn and go right at 20 cm, and shake. Heating at home works the same way: on at 20 degrees, off at 21."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Alçak bir eşiği ya da ince bir sandalye ayağını görür mü?",
+        "en": "Does it see a low step or the thin leg of a chair?"
+      },
+      "answer": {
+        "tr": "Çoğu zaman görmez. Sensör kendi yüksekliğine bakar, ince ve yuvarlak şeyler de az ses döndürür. Bunun için robotların önüne bir de çarpınca basılan düğme konur.",
+        "en": "Mostly not. The sensor looks at its own height, and thin round things send little sound back. That is why robots also have a bumper with a button at the front."
+      }
+    }
+  ]
+}

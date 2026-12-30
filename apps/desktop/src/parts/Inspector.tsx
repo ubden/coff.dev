@@ -1,7 +1,7 @@
 import { brandOf, titleOf, type Item } from '@coff/catalog';
 import { buildNets, checkProject, fitPart, freshId, nameOf, onlyItems, pinKey, powerBudget, turnItems, WIRE_COLORS, withCopy, withoutItems, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
 import { itemsTarget, WIRE_TONES, type Target } from '@coff/canvas';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { MOD } from '../files.ts';
 import { edit, go, useText } from '../store.ts';
 import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
@@ -19,6 +19,8 @@ interface Props {
   onWire: (from: End) => void;
   /** Only while the power is on. */
   power?: PowerState | null;
+  /** Stands here while nothing is picked, in place of the circuit. */
+  children?: ReactNode;
 }
 
 /** Right side of the desk: what is picked, or how the circuit is doing. */
@@ -42,7 +44,7 @@ export function Inspector(props: Props) {
       ) : placed && item ? (
         <ItemCard {...props} placed={placed} item={item} />
       ) : (
-        <CircuitCard {...props} />
+        props.children || <CircuitCard {...props} />
       )}
     </aside>
   );

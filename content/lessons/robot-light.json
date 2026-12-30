@@ -1,0 +1,535 @@
+{
+  "id": "robot-light",
+  "order": 37,
+  "minutes": 40,
+  "title": {
+    "tr": "Işığa giden robot",
+    "en": "A robot that goes to the light"
+  },
+  "summary": {
+    "tr": "İki ışık sensörünü karşılaştır: robot karanlık odada lambayı bulur ve önünde durur.",
+    "en": "Compare two light sensors: in a dark room the robot finds the lamp and stops in front of it."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "ldr1",
+        "item": "generic/ldr-5mm",
+        "at": [
+          20.589999999999996,
+          120.26
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "r1",
+        "item": "generic/resistor",
+        "at": [
+          23.81,
+          134.73999999999998
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 10000
+        }
+      },
+      {
+        "uid": "ldr2",
+        "item": "generic/ldr-5mm",
+        "at": [
+          61.230000000000004,
+          120.26
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "r2",
+        "item": "generic/resistor",
+        "at": [
+          64.45,
+          134.73999999999998
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 10000
+        }
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "a6"
+        ],
+        "to": [
+          "bb",
+          "L+5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "a11"
+        ],
+        "to": [
+          "bb",
+          "L-8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "b7"
+        ],
+        "to": [
+          "uno",
+          "A0"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "bb",
+          "a22"
+        ],
+        "to": [
+          "bb",
+          "L+21"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "bb",
+          "a27"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "bb",
+          "b23"
+        ],
+        "to": [
+          "uno",
+          "A1"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "lamp"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Sol ve sağ göz",
+        "en": "A left and a right eye"
+      },
+      "text": {
+        "tr": "İki ışık sensörünü (LDR) breadboard'un sol ve sağ yanına tak. Her birinin bir bacağı artı raya gider. Gerçek robotta ikisini de biraz dışa doğru çevir ve aralarına ışığı kesen küçük bir karton koy.",
+        "en": "Plug the two light sensors (LDR) into the left and the right side of the breadboard. One leg of each goes to the plus rail. On a real robot, turn both a little outwards and put a small piece of cardboard between them."
+      },
+      "pins": [
+        [
+          "ldr1",
+          "1"
+        ],
+        [
+          "ldr2",
+          "1"
+        ],
+        [
+          "bb",
+          "L+5"
+        ],
+        [
+          "bb",
+          "L+21"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Direnci ekle",
+        "en": "Add the resistors"
+      },
+      "text": {
+        "tr": "Sensörün öbür bacağından eksi raya 10 kΩ bir direnç gider. İkisinin birleştiği yer A0'a (sol) ve A1'e (sağ) bağlanır. Işık artınca sensörün direnci düşer, pindeki gerilim yükselir.",
+        "en": "A 10 kΩ resistor goes from the other leg of the sensor to the minus rail. The place where they meet goes to A0 (left) and A1 (right). With more light the sensor resists less and the voltage at the pin rises."
+      },
+      "pins": [
+        [
+          "ldr1",
+          "2"
+        ],
+        [
+          "ldr2",
+          "2"
+        ],
+        [
+          "r1",
+          "1"
+        ],
+        [
+          "r1",
+          "2"
+        ],
+        [
+          "r2",
+          "1"
+        ],
+        [
+          "r2",
+          "2"
+        ],
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Aydınlık yana dön",
+        "en": "Turn to the brighter side"
+      },
+      "text": {
+        "tr": "Sol göz daha çok ışık görüyorsa sağ tekerlek hızlanır ve robot sola döner. Fark ne kadar büyükse o kadar çok döner. Işık yeterince güçlenince robot lambanın önündedir ve durur.",
+        "en": "If the left eye sees more light the right wheel speeds up and the robot turns left. The larger the difference, the sharper it turns. When the light is strong enough the robot is in front of the lamp and stops."
+      },
+      "pins": [
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Karanlıkta dene",
+        "en": "Try it in the dark"
+      },
+      "text": {
+        "tr": "Elektrik ver; robot köşeden lambaya gider. Lambayı fareyle başka yere taşı, robot peşinden gelsin. Seri ekranda iki gözün ölçtüğü sayıları görürsün.",
+        "en": "Turn the power on and the robot drives from its corner to the lamp. Move the lamp with the mouse and the robot comes after it. The serial monitor shows the numbers of both eyes."
+      }
+    }
+  ],
+  "code": {
+    "tr": "// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int left = analogRead(A0);\n  int right = analogRead(A1);\n  Serial.print(left);\n  Serial.print(\" \");\n  Serial.println(right);\n\n  if (left + right > 1600) {\n    drive(0, 0);  // lambanın önündesin\n  } else {\n    int turn = constrain(right - left, -100, 100);  // sıfırdan büyükse sağa\n    drive(150 + turn, 150 - turn);\n  }\n  delay(50);\n}\n",
+    "en": "// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int left = analogRead(A0);\n  int right = analogRead(A1);\n  Serial.print(left);\n  Serial.print(\" \");\n  Serial.println(right);\n\n  if (left + right > 1600) {\n    drive(0, 0);  // in front of the lamp\n  } else {\n    int turn = constrain(right - left, -100, 100);  // above zero: to the right\n    drive(150 + turn, 150 - turn);\n  }\n  delay(50);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Robotu ışıktan kaçan yapmak için neyi değiştirirsin?",
+        "en": "What do you change to make the robot run away from the light?"
+      },
+      "answer": {
+        "tr": "drive içindeki + ve - işaretlerinin yerini. O zaman aydınlık yandaki tekerlek hızlanır ve robot karanlığa döner.",
+        "en": "Swap the + and the - in the call of drive. Then the wheel on the bright side speeds up and the robot turns into the dark."
+      }
+    },
+    {
+      "ask": {
+        "tr": "İki göz aynı ışıkta neden tam aynı sayıyı vermez?",
+        "en": "Why do the two eyes not give exactly the same number in the same light?"
+      },
+      "answer": {
+        "tr": "Işık sensörleri birbirinin tam eşi değildir, aynı türün iki tanesi bile çok farklı olabilir. Gerçek robotta ikisini aynı ışığa tut, aradaki farkı programda çıkar.",
+        "en": "No two light sensors are alike, even two of the same type can differ a lot. On a real robot hold both into the same light and take the difference off in the program."
+      }
+    }
+  ]
+}

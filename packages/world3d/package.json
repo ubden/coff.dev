@@ -9,6 +9,7 @@
     "@coff/canvas": "*",
     "@coff/catalog": "*",
     "@coff/project": "*",
+    "@coff/robot": "*",
     "three": "0.188.0"
   }
 }

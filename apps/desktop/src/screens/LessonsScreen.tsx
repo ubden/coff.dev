@@ -1,7 +1,9 @@
 import type { Target } from '@coff/canvas';
 import { speaksPython } from '@coff/sketch';
-import { hasContacts, needsOf, type AllHands, type Items, type Lesson, type Project } from '@coff/project';
-import { useEffect, useMemo, useState } from 'react';
+import { hasContacts, needsOf, type AllHands, type Drive, type Items, type Lesson, type Project } from '@coff/project';
+import { fitRobot } from '@coff/robot';
+import type { Floor, Taken } from '@coff/world3d';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useKits, useLessons } from '../content.ts';
 import { holdWith } from '../grasp.ts';
 import { highlight } from '../highlight.ts';
@@ -13,9 +15,11 @@ import { Icon } from '../parts/Icon.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
 import { PowerPanel } from '../parts/Power.tsx';
+import { changed, RobotView } from '../parts/RobotView.tsx';
 import { SoundSwitch } from '../parts/SoundSwitch.tsx';
 import { loadItem, openProject, routeHash, useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
+import { R } from '../texts-robot.ts';
 import { useRun } from '../use-run.ts';
 
 export function LessonsScreen({ id }: { id?: string }) {
@@ -59,8 +63,14 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   const ready = wanted.every((i) => items.has(i));
   const nameOfNeed = useNeedName();
   const { code } = lesson;
+  /** What the person moved on the floor of the robot. */
+  const [drive, setDrive] = useState<Drive>();
   /** The circuit with the program on its board. */
-  const project = useMemo(() => withProgram(lesson, lang, items), [lesson, lang, ready]);
+  const project = useMemo(() => ({ ...withProgram(lesson, lang, items), ...(drive && { drive }) }), [lesson, lang, ready, drive]);
+  const fit = useMemo(() => (ready && project.drive ? fitRobot(project, items) : undefined), [ready, project, items]);
+  const [riding, setRiding] = useState(false);
+  const [taken, setTaken] = useState<Taken | null>(null);
+  const floor = useRef<Floor>(null);
   const [on, setOn] = useState(false);
   const [hands, setHands] = useState<AllHands>(new Map());
   const [picked, setPicked] = useState<Target | null>(null);
@@ -71,9 +81,23 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   return (
     <div className="item lesson">
       <section className={`item-drawing ${run ? 'running' : ''}`}>
-        {ready && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onHold={holdWith(run, items, hands, setHands)} locked fitKey={`${lesson.id}${on}`} />}
+        {ready && fit && riding && (
+          <div className="ride">
+            <RobotView {...{ project, items, fit, run, taken, setTaken, floor }} inking={false} setInking={() => undefined} setDrive={(change) => setDrive(changed(project.drive, change))} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
+          </div>
+        )}
+        {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onHold={holdWith(run, items, hands, setHands)} locked fitKey={`${lesson.id}${on}`} />}
         {ready && (
           <div className="corner">
+            {fit && (
+              <div className="switch" role="group">
+                {[false, true].map((to) => (
+                  <button key={`${to}`} type="button" aria-pressed={riding === to} onClick={() => setRiding(to)}>
+                    {text(to ? R.robot : T.flat)}
+                  </button>
+                ))}
+              </div>
+            )}
             <SoundSwitch run={run} />
             <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHintLesson)} onClick={() => (setOn(!on), setPicked(null))}>
               <Icon name="bolt" />

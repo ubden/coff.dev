@@ -1,6 +1,7 @@
 import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/canvas';
 import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
-import type { World } from '@coff/world3d';
+import { fitRobot, placeSuiting } from '@coff/robot';
+import type { Floor, Taken, World } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Entry } from 'virtual:catalogue';
 import { fileName, handOver, MOD } from '../files.ts';
@@ -10,6 +11,8 @@ import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
 import { LEADS, Meter } from '../parts/Meter.tsx';
+import { RobotPanel } from '../parts/RobotPanel.tsx';
+import { changed, RobotView, type RobotState } from '../parts/RobotView.tsx';
 import { SheetDialog } from '../parts/SheetDialog.tsx';
 import { Shelf } from '../parts/Shelf.tsx';
 import { SoundSwitch } from '../parts/SoundSwitch.tsx';
@@ -17,6 +20,7 @@ import { WorldView } from '../parts/WorldView.tsx';
 import { endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
 import { holdWith } from '../grasp.ts';
 import { app, circuitIn, edit, loadItem, redoStep, undoStep, useApp, useProjectReady, useText } from '../store.ts';
+import { R } from '../texts-robot.ts';
 import { GRIPS, T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
 
@@ -30,12 +34,16 @@ export function DeskScreen() {
   const ready = useProjectReady();
   const desk = useRef<Desk>(null);
   const world = useRef<World>(null);
+  const floor = useRef<Floor>(null);
   const [picked, setPicked] = useState<Target | null>(null);
   const [pointed, setPointed] = useState<End[]>([]);
   const [wiring, setWiring] = useState(false);
   /** Pin a wire should start at once the drawing is there. */
   const [wireFrom, setWireFrom] = useState<End | null>(null);
-  const [solid, setSolid] = useState(false);
+  const [view, setView] = useState<'flat' | 'solid' | 'robot'>('flat');
+  /** What is picked on the floor of the robot, and whether the next stroke draws a line there. */
+  const [onFloor, setOnFloor] = useState<Taken | null>(null);
+  const [inking, setInking] = useState(false);
   const [on, setOn] = useState(false);
   const [hands, setHands] = useState<AllHands>(new Map());
   const [metering, setMetering] = useState(false);
@@ -55,13 +63,38 @@ export function DeskScreen() {
   const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : uidsOf(picked).every((uid) => project.items.some((i) => i.uid === uid)));
   const current = alive ? picked : null;
   useEffect(() => setPointed([]), [current, project]);
-  useEffect(() => (setPicked(null), setOn(false), setMetering(false), setLeads(NO_LEADS), setHands(new Map())), [id]);
+  useEffect(() => (setPicked(null), setOn(false), setMetering(false), setLeads(NO_LEADS), setHands(new Map()), setOnFloor(null), setInking(false), setView(app().history.now.drive ? 'robot' : 'flat')), [id]);
   // A circuit that comes with a program shows it.
   useEffect(() => {
     if (window.innerWidth > 820 && project.items.some((i) => i.code)) setSide('program');
   }, [id]);
 
   const run = useRun(on, project, items, hands);
+  const fit = useMemo(() => fitRobot(project, items), [project.items, project.drive, items]);
+  const driving = view === 'robot' && !!fit;
+  const solid = view === 'solid';
+  const setDrive: RobotState['setDrive'] = (change, name) => {
+    const now = app().history.now;
+    edit({ ...now, drive: changed(now.drive, change) }, name);
+  };
+  const robot: RobotState | undefined = fit && { project, items, fit, run, taken: onFloor, setTaken: setOnFloor, inking, setInking, setDrive };
+  /** Leaves the drawing for one of the other views. */
+  const goTo = (to: 'solid' | 'robot') => {
+    if (to === 'robot' && fit && !project.drive) setDrive({ place: placeSuiting(fit) });
+    setTip(null);
+    setWiring(false);
+    setMetering(false);
+    if (to === 'robot') setPicked(null);
+    setView(to);
+  };
+  /** What draws the view that is open. */
+  const stage = () => (driving ? floor : solid ? world : desk).current;
+  /** The circuit is only a circuit again. */
+  const leaveRobot = () => {
+    const { drive: _, ...rest } = app().history.now;
+    edit(rest);
+    setView('flat');
+  };
   const solved = run?.solved;
   const power = run && { hands, setHands, solved: run.solved, run, metering };
   const placedLeads = useMemo(() => onDesk(leads, project), [leads, project]);
@@ -85,7 +118,7 @@ export function DeskScreen() {
     setBlackNext(false);
     if (to) {
       setOn(true);
-      setSolid(false);
+      setView('flat');
     }
   };
 
@@ -153,7 +186,7 @@ export function DeskScreen() {
       if (mod && low === 'z') return act(e.shiftKey ? redoStep : undoStep);
       if (mod && low === 'y') return act(redoStep);
       if (e.key === 'Escape') return act(() => (desk.current?.cancel() ? undefined : setPicked(null)));
-      if (!mod && low === 'f') return act(() => (solid ? world.current?.fit() : desk.current?.fit()));
+      if (!mod && low === 'f') return act(() => stage()?.fit());
       if (!mod && low === 'e') return act(() => switchOn(!on));
       if (!mod && low === 'p') return act(() => setCoding(!coding));
       if (!mod && low === 'm') return act(() => switchMeter(!metering));
@@ -234,12 +267,17 @@ export function DeskScreen() {
         <Button look="plain" icon="save" label={`${text(T.save)} (${MOD}S)`} disabled={!project.items.length} onClick={save} />
         <Button look="plain" icon="picture" label={text(T.takeOut)} disabled={!project.items.length} onClick={() => setSheet(true)} />
         <div className="switch" role="group">
-          <button type="button" aria-pressed={!solid} onClick={() => setSolid(false)}>
+          <button type="button" aria-pressed={!solid && !driving} onClick={() => setView('flat')}>
             {text(T.flat)}
           </button>
-          <button type="button" aria-pressed={solid} onClick={() => (setTip(null), setWiring(false), setMetering(false), setSolid(true))}>
+          <button type="button" aria-pressed={solid} onClick={() => goTo('solid')}>
             {text(T.solid)}
           </button>
+          {fit && (
+            <button type="button" aria-pressed={driving} title={text(R.hint)} onClick={() => goTo('robot')}>
+              {text(R.robot)}
+            </button>
+          )}
         </div>
         <button type="button" className="toggle program-toggle" aria-pressed={coding} title={text(T.programHintKey)} onClick={() => setCoding(!coding)}>
           <Icon name="code" />
@@ -269,7 +307,9 @@ export function DeskScreen() {
         />
       )}
       <div className={`stage ${metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
-        {solid ? (
+        {driving && robot ? (
+          <RobotView {...robot} floor={floor} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
+        ) : solid ? (
           <WorldView world={world} project={project} items={items} picked={current} live={run?.source ?? null} onPick={click} onHold={hold} />
         ) : (
           <DeskView desk={desk} project={project} items={items} picked={current} pointed={pointed} live={run?.source ?? null} probes={probes} fitKey={`${id}${ready}`} onPick={click} onHold={hold} onEdit={(p) => edit(p)} onHover={show} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
@@ -283,12 +323,12 @@ export function DeskScreen() {
         {solved && (solved.short ? <p className="ribbon short">{text(T.powerShort).replace('{}', solved.short.pin)}</p> : ribbon && <p className="ribbon">{text(ribbon).replace('{}', String(Math.max(1, Math.round(run!.speed * 100))))}</p>)}
         {wiring && <p className="ribbon low">{text(T.wiringHint)}</p>}
         <div className="zoom">
-          <Button look="plain" icon="plus" label={text(T.zoomIn)} onClick={() => (solid ? world.current?.zoomBy(1.35) : desk.current?.zoomBy(1.5))} />
-          <Button look="plain" icon="minus" label={text(T.zoomOut)} onClick={() => (solid ? world.current?.zoomBy(1 / 1.35) : desk.current?.zoomBy(1 / 1.5))} />
-          <Button look="plain" icon="fit" label={`${text(T.fit)} (F)`} onClick={() => (solid ? world.current?.fit() : desk.current?.fit())} />
+          <Button look="plain" icon="plus" label={text(T.zoomIn)} onClick={() => stage()?.zoomBy(1.4)} />
+          <Button look="plain" icon="minus" label={text(T.zoomOut)} onClick={() => stage()?.zoomBy(1 / 1.4)} />
+          <Button look="plain" icon="fit" label={`${text(T.fit)} (F)`} onClick={() => stage()?.fit()} />
         </div>
         {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} onClose={() => switchMeter(false)} />}
-        {tip && !solid && !wiring && (
+        {tip && view === 'flat' && !wiring && (
           <div className="tip" style={{ left: tip.x, top: tip.y }}>
             <strong>{tip.title}</strong>
             {tip.note && <span>{tip.note}</span>}
@@ -296,7 +336,9 @@ export function DeskScreen() {
         )}
       </div>
       {sheet && <SheetDialog project={project} items={items} onClose={() => setSheet(false)} />}
-      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setSolid(false), setWireFrom(e))} power={power} />
+      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} power={power}>
+        {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
+      </Inspector>
     </div>
   );
 }

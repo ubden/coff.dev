@@ -1,0 +1,570 @@
+{
+  "id": "robot-line",
+  "order": 35,
+  "minutes": 45,
+  "title": {
+    "tr": "Çizgi izleyen robot",
+    "en": "A robot that follows a line"
+  },
+  "summary": {
+    "tr": "Yere bakan üç sensörle siyah çizgiyi hiç bırakma.",
+    "en": "Three sensors that look at the floor keep the robot on a black line."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye1",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          12,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye2",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          38,
+          172
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "eye3",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          64,
+          172
+        ],
+        "rot": 90
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "eye1",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "eye1",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "eye1",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A0"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "eye2",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+14"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "eye2",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-13"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "eye2",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A1"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "eye3",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+22"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "eye3",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-21"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "eye3",
+          "DO"
+        ],
+        "to": [
+          "uno",
+          "A2"
+        ],
+        "color": "blue"
+      }
+    ],
+    "drive": {
+      "place": "line"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Breadboard ekle",
+        "en": "Add a breadboard"
+      },
+      "text": {
+        "tr": "Önceki derste kurduğun araba duruyor. Üç sensörün hepsi 5 V ister, kartta ise tek 5V pini var. Breadboard'un alt artı rayı 5V'yi, eksi rayı GND'yi çoğaltır.",
+        "en": "Keep the car from the lesson before. All three sensors need 5 V, but the board has a single 5V pin. The lower plus rail of the breadboard makes many of it, the minus rail does the same for GND."
+      },
+      "pins": [
+        [
+          "uno",
+          "5V"
+        ],
+        [
+          "bb",
+          "L+1"
+        ],
+        [
+          "uno",
+          "GND2"
+        ],
+        [
+          "bb",
+          "L-1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Üç göz",
+        "en": "Three eyes"
+      },
+      "text": {
+        "tr": "Her TCRT5000 modülünün VCC pini artı raya, GND pini eksi raya gider. DO pinleri soldan sağa A0, A1 ve A2'ye bağlanır; analog pinler dijital giriş olarak da çalışır. Modülün bir gözü görünmez ışık yollar, öbürü yerden döneni ölçer: beyaz yer çok ışık döndürür, siyah çizgi az.",
+        "en": "VCC of each TCRT5000 module goes to the plus rail, GND to the minus rail. The DO pins go to A0, A1 and A2 from left to right; analog pins work as digital inputs too. One eye of the module sends light you cannot see, the other measures what the floor sends back: a white floor sends back a lot, a black line little."
+      },
+      "pins": [
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye2",
+          "DO"
+        ],
+        [
+          "eye3",
+          "DO"
+        ],
+        [
+          "uno",
+          "A0"
+        ],
+        [
+          "uno",
+          "A1"
+        ],
+        [
+          "uno",
+          "A2"
+        ],
+        [
+          "eye1",
+          "VCC"
+        ],
+        [
+          "eye1",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Yere yakın tak",
+        "en": "Mount them close to the floor"
+      },
+      "text": {
+        "tr": "Modüller robotun önüne, yerden 3 ile 8 mm yukarıya, aralarında 2 cm bırakılarak vidalanır. Çizgi 2 cm geniş olduğu için robot ortadayken yalnız orta göz çizgidedir.",
+        "en": "Screw the modules to the front of the robot, 3 to 8 mm above the floor and 2 cm apart. The line is 2 cm wide, so in the middle of it only the middle eye sees black."
+      }
+    },
+    {
+      "title": {
+        "tr": "Çizgiye dön",
+        "en": "Turn to the line"
+      },
+      "text": {
+        "tr": "DO siyahta 1, beyazda 0 verir. Sol göz siyahı görüyorsa çizgi solda kalmıştır: sol tekerlek yavaşlar, robot sola döner. Sağ göz için tersi olur. Hiçbiri görmüyorsa robot son yaptığını sürdürür ve çizgiyi yeniden bulur.",
+        "en": "DO gives 1 over black and 0 over white. If the left eye sees black the line is on the left: the left wheel slows down and the robot turns left. The right eye does the opposite. If none of them sees it, the robot goes on with what it did last and finds the line again."
+      },
+      "pins": [
+        [
+          "eye1",
+          "DO"
+        ],
+        [
+          "eye2",
+          "DO"
+        ],
+        [
+          "eye3",
+          "DO"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Pisti dolaştır",
+        "en": "Around the track"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Robotu izle\" düğmesine bas. Sonra kendi pistini dene: \"Çizgi çiz\" ile yere yeni bir yol çiz. Gerçek robotta beyaz kâğıda siyah elektrik bandı yapıştırabilirsin.",
+        "en": "Turn the power on and press \"Follow\". Then try a track of your own: draw a new line on the floor with \"Draw a line\". For a real robot, stick black electrical tape on white paper."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int EYE_LEFT = A0;\nconst int EYE_MIDDLE = A1;\nconst int EYE_RIGHT = A2;\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(EYE_LEFT, INPUT);\n  pinMode(EYE_MIDDLE, INPUT);\n  pinMode(EYE_RIGHT, INPUT);\n}\n\nvoid loop() {\n  bool left = digitalRead(EYE_LEFT);  // siyahta 1\n  bool middle = digitalRead(EYE_MIDDLE);\n  bool right = digitalRead(EYE_RIGHT);\n\n  if (left && !right) {\n    drive(60, 230);   // çizgi solda kaldı\n  } else if (right && !left) {\n    drive(230, 60);   // çizgi sağda kaldı\n  } else if (middle) {\n    drive(200, 200);  // tam üstünde\n  }\n}\n",
+    "en": "const int EYE_LEFT = A0;\nconst int EYE_MIDDLE = A1;\nconst int EYE_RIGHT = A2;\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  pinMode(EYE_LEFT, INPUT);\n  pinMode(EYE_MIDDLE, INPUT);\n  pinMode(EYE_RIGHT, INPUT);\n}\n\nvoid loop() {\n  bool left = digitalRead(EYE_LEFT);  // 1 over black\n  bool middle = digitalRead(EYE_MIDDLE);\n  bool right = digitalRead(EYE_RIGHT);\n\n  if (left && !right) {\n    drive(60, 230);   // the line is on the left\n  } else if (right && !left) {\n    drive(230, 60);   // the line is on the right\n  } else if (middle) {\n    drive(200, 200);  // right on it\n  }\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Robotu hızlandırınca virajda neden çizgiden çıkıyor?",
+        "en": "Why does the robot leave the line in a curve when you make it faster?"
+      },
+      "answer": {
+        "tr": "Göz çizgiyi gördükten sonra dönmeye başlayana kadar robot yol alır. Hızlandıkça bu yol uzar. Hızlı robotlar daha çok göz kullanır ve çizgiden ne kadar uzak olduklarına göre az ya da çok döner.",
+        "en": "Between the moment an eye sees the line and the turn the robot moves on. The faster it is, the longer that way. Quick robots have more eyes and turn a little or a lot, depending on how far they are from the line."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Çizgi yerine beyaz bant ve siyah yer olsaydı ne değişirdi?",
+        "en": "What would change with white tape on a black floor?"
+      },
+      "answer": {
+        "tr": "Gözler tersini söylerdi. Programda üç digitalRead sonucunun başına ! koymak yeter.",
+        "en": "The eyes would say the opposite. A ! in front of the three digitalRead calls is enough."
+      }
+    }
+  ]
+}

@@ -204,7 +204,7 @@ export interface Item {
   /** Pairs of pins that a button, a switch or a knob connects: ["2", "1"] and ["2", "3"] for a switch with three legs. */
   contacts?: [string, string][];
   /** Light, heat or something else changes the resistance between the two legs. At least two steps, from one end to the other. */
-  varies?: { what: Text; steps: { label: Text; ohms: number }[]; source: string };
+  varies?: { what: Text; steps: { label: Text; ohms: number; /** For light. */ lux?: number }[]; source: string };
   /** What a person can change around the item while the power is on: how warm it is, how far the wall is. */
   senses?: Sense[];
   /** Lights inside the item, plus leg first: ["R", "K"], ["G", "K"], ["B", "K"]. A plain LED needs no entry, its legs are "A" and "K". */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildNets, emptyProject, freshId, pluggedHoles, readProject, record, redo, snap, startHistory, toDesk, toItem, undo, writeProject, type Placed, type Turn } from '../src/index.ts';
+import { buildNets, emptyProject, freshId, pluggedHoles, readProject, record, redo, snap, startHistory, toDesk, toItem, undo, writeProject, type Drive, type Placed, type Turn } from '../src/index.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const get = (id: string) => catalogue.get(id)!;
@@ -60,6 +60,19 @@ describe('files', () => {
     expect(readProject(with_({ props: { color: 'pink' } })).items).toHaveLength(1);
     expect(() => readProject(with_({ code: 5 }))).toThrow();
     expect(readProject(with_({ code: 'void loop() {}' })).items[0]!.code).toBe('void loop() {}');
+  });
+
+  it('keeps the floor of a robot and refuses one that is something else', () => {
+    const drive: Drive = {
+      place: 'line',
+      start: [100, 200, 90],
+      things: { walls: [{ at: [1, 2], size: [3, 4], tall: 5, look: 'red', turned: 6 }], stripes: [{ points: [[0, 0], [10, 0]], width: 20, closed: true }], lamps: [{ at: [7, 8], candela: 9, flame: true }] },
+      seats: { a: { at: [1, 2], turned: 3 }, b: { flipped: true } },
+    };
+    const p = { ...emptyProject('car'), drive };
+    expect(readProject(writeProject(p))).toEqual(p);
+    for (const bad of [5, {}, { place: 1 }, { place: 'line', start: [1] }, { place: 'line', things: {} }, { place: 'line', things: { walls: [{ at: [1, 2] }], stripes: [], lamps: [] } }, { place: 'line', seats: { a: { at: ['x', 1] } } }])
+      expect(() => readProject(JSON.stringify({ ...p, drive: bad })), JSON.stringify(bad)).toThrow();
   });
   it('gives every wire an id of its own', () => {
     const wire = (id?: unknown) => ({ id, from: ['u', 'D2'], to: ['u', 'D3'], color: 'red' });

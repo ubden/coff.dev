@@ -1,5 +1,6 @@
 import { KNOB_DEGREES, type Item, type SenseName } from '@coff/catalog';
 import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Trace } from '@coff/project';
+import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, Rig, runsSketches, type Built, type Controller, type Device, type Language, type Net, type Talk } from '@coff/sketch';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
@@ -52,12 +53,15 @@ export class Run {
   private rush = false;
   /** An overload that is over still stands on the screen for a while. */
   private fading = false;
+  /** The robot that this circuit is, on its floor. */
+  life: Life | undefined;
 
   /** `numbers` is called when there are new ones. */
   constructor(project: Project, items: Items, hands: AllHands, numbers: () => void) {
     this.numbers = numbers;
     this.hands = hands;
-    this.bench = new Bench(project, items, hands);
+    this.settle(project, items);
+    this.bench = new Bench(project, items, this.held);
     this.rig = new Rig(this.bench);
     this.source = {
       kind: 'simulation',
@@ -156,18 +160,71 @@ export class Run {
   /** Takes over what changed on the desk or under the hands. */
   follow(project: Project, items: Items, hands: AllHands): void {
     const other = !sameCircuit(project, this.bench.project) || items !== this.bench.items;
-    if (!other && hands === this.hands) return;
+    const elsewhere = project.drive !== this.drive;
+    if (!other && !elsewhere && hands === this.hands) return;
     this.hands = hands;
+    if (other || elsewhere) this.settle(project, items);
     if (other) {
       const known = new Set(this.project.items.map((i) => i.uid));
-      this.bench = new Bench(project, items, hands, this.bench);
+      this.bench = new Bench(project, items, this.held, this.bench);
       this.rig.move(this.bench);
       this.traced = this.probes.length ? this.bench.record(this.probes) : undefined;
       for (const uid of this.programs.keys()) if (!project.items.some((i) => i.uid === uid)) this.programs.delete(uid);
       // A board that comes with a program, for example out of the clipboard, starts it.
       for (const placed of project.items) if (placed.code?.trim() && !known.has(placed.uid)) this.put(placed.uid);
-    } else this.bench.setHands(hands);
+    } else this.bench.setHands(this.held);
     this.jolt();
+  }
+
+  /** The way the project described its robot when it was put together. */
+  private drive: Project['drive'];
+
+  private settle(project: Project, items: Items): void {
+    this.drive = project.drive;
+    const fit = project.drive && fitRobot(project, items);
+    this.life = fit && new Life(fit, placeFor(project.drive), this.life);
+  }
+
+  /** What the person holds, and what the robot notices around it. */
+  private get held(): AllHands {
+    return this.life ? this.life.hands(this.hands) : this.hands;
+  }
+
+  /** What a sensor on the robot measures. Undefined for one that the person holds. */
+  noticed(uid: string): Reading | undefined {
+    return this.life?.readings.get(uid);
+  }
+
+  /** A hand puts the robot somewhere else. */
+  carry(to: Partial<Pose>): void {
+    if (!this.life) return;
+    const { x, y, a } = { ...this.life.rover.pose, ...to };
+    this.life.rover.put(x, y, a);
+    this.life.feel();
+    this.bench.setHands(this.held);
+    this.jolt();
+  }
+
+  /** The robot goes back to where it started. */
+  goHome(): void {
+    this.life?.rover.reset();
+    this.carry({});
+  }
+
+  /** Lets the circuit go on, and the robot with it. Returns the seconds that this computer managed. */
+  private advance(seconds: number): number {
+    if (!this.life) return this.rig.run(seconds, WORK);
+    const end = performance.now() + WORK;
+    let done = 0;
+    while (seconds - done > 1e-9 && !this.rig.halted) {
+      const left = end - performance.now();
+      if (left <= 0) break;
+      const went = this.rig.run(Math.min(LOOK, seconds - done), left);
+      if (!went) break;
+      done += went;
+      if (this.life.follow(this.bench, went)) this.bench.setHands(this.held);
+    }
+    return done;
   }
 
   /** Puts the program on its board and starts it. */
@@ -294,8 +351,8 @@ export class Run {
     const real = Math.min(0.1, Math.max(0, at - this.last) / 1000);
     this.last = at;
     const wanted = real * this.pace;
-    if (this.rush) this.rig.run(2, WORK);
-    else if (wanted > 0) this.speed += (this.rig.run(wanted, WORK) / wanted - this.speed) * 0.08;
+    if (this.rush) this.advance(2);
+    else if (wanted > 0) this.speed += (this.advance(wanted) / wanted - this.speed) * 0.08;
     if (this.rig.halted) {
       this.paused = true;
       this.rush = false;

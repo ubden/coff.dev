@@ -1,0 +1,97 @@
+import type { Point, Text } from '@coff/catalog';
+import type { Drive, Things, Wall } from '@coff/project';
+import { smooth } from './shapes.ts';
+
+/** A place where a robot can drive. */
+export interface Place extends Things {
+  id: string;
+  title: Text;
+  /** What it is good for. */
+  tip: Text;
+  size: Point;
+  /** x, y and degrees to the left. */
+  start: readonly [x: number, y: number, turned: number];
+  /** Light everywhere in the room, in lux. */
+  lux: number;
+}
+
+export const THICK = 20;
+const box = (x: number, y: number, w: number, d: number, look: Wall['look'], turned = 0, tall = 120): Wall => ({ at: [x, y], size: [w, d], turned, tall, look });
+
+/** Walls around the floor. They cannot be moved. */
+export const fenceOf = ({ size: [w, h] }: Place): Wall[] => [
+  box(w / 2, -THICK / 2, w + 2 * THICK, THICK, 'wall'),
+  box(w / 2, h + THICK / 2, w + 2 * THICK, THICK, 'wall'),
+  box(-THICK / 2, h / 2, THICK, h, 'wall'),
+  box(w + THICK / 2, h / 2, THICK, h, 'wall'),
+];
+
+/** Inner walls from one crossing of the corridors to another. */
+const maze = (cell: number, lines: readonly (readonly [x1: number, y1: number, x2: number, y2: number])[]): Wall[] =>
+  lines.map(([x1, y1, x2, y2]) => box(((x1 + x2) / 2) * cell, ((y1 + y2) / 2) * cell, (x2 - x1) * cell + 12, (y2 - y1) * cell + 12, 'wall', 0, 100));
+
+const ROOM: Point = [2000, 1500];
+const base = { walls: [], stripes: [], lamps: [], lux: 300, size: ROOM } as const;
+
+export const PLACES: readonly Place[] = [
+  {
+    ...base,
+    id: 'room',
+    title: { tr: 'Boş oda', en: 'Empty room' },
+    tip: { tr: 'İlk sürüş için: düz git, dön, dur.', en: 'For the first drive: go straight, turn, stop.' },
+    start: [400, 750, 0],
+  },
+  {
+    ...base,
+    id: 'line',
+    title: { tr: 'Çizgi pisti', en: 'Line track' },
+    tip: { tr: 'Siyah çizgiyi izleyen robotlar için. Çizgi 20 mm geniş.', en: 'For robots that follow the black line. It is 20 mm wide.' },
+    start: [1000, 252, 0],
+    stripes: [{ width: 20, closed: true, points: smooth([[1000, 250], [1400, 260], [1720, 480], [1640, 820], [1700, 1130], [1400, 1290], [1080, 1120], [830, 860], [600, 1080], [340, 1130], [240, 800], [330, 460], [600, 280]], true) }],
+  },
+  {
+    ...base,
+    id: 'boxes',
+    title: { tr: 'Kutulu oda', en: 'Room with boxes' },
+    tip: { tr: 'Uzaklık sensörüyle çarpmadan dolaşmak için.', en: 'For driving around with a distance sensor and hitting nothing.' },
+    start: [250, 300, 0],
+    walls: [box(850, 420, 180, 180, 'red', 20), box(1500, 350, 140, 260, 'blue'), box(1150, 900, 300, 120, 'green', -30), box(480, 1000, 160, 160, 'wood', 45), box(1700, 1100, 160, 160, 'red', 10), box(850, 1330, 120, 120, 'blue')],
+  },
+  {
+    ...base,
+    id: 'maze',
+    title: { tr: 'Labirent', en: 'Maze' },
+    tip: { tr: 'Duvarı izleyerek öbür köşeye varmak için. Yollar 40 cm geniş.', en: 'For reaching the far corner along the wall. The paths are 40 cm wide.' },
+    size: [2000, 1600],
+    start: [200, 200, 90],
+    walls: maze(400, [[1, 0, 1, 3], [2, 1, 2, 4], [3, 0, 3, 2], [3, 3, 4, 3], [4, 1, 4, 3], [2, 1, 2, 1]].filter(([a, b, c, d]) => a !== c || b !== d) as [number, number, number, number][]),
+  },
+  {
+    ...base,
+    id: 'lamp',
+    title: { tr: 'Karanlıkta lamba', en: 'Lamp in the dark' },
+    tip: { tr: 'Işığa giden robotlar için: iki ışık sensörü yeter.', en: 'For robots that go to the light: two light sensors are enough.' },
+    start: [300, 300, 90],
+    lux: 2,
+    lamps: [{ at: [1550, 1050], candela: 40 }],
+    walls: [box(1000, 1250, 240, 120, 'wood', 25)],
+  },
+  {
+    ...base,
+    id: 'fire',
+    title: { tr: 'Mum', en: 'Candle' },
+    tip: { tr: 'Alev sensörüyle mumu bulmak için.', en: 'For finding the candle with a flame sensor.' },
+    start: [300, 300, 0],
+    lux: 100,
+    lamps: [{ at: [1600, 1100], candela: 1, flame: true }],
+    walls: [box(900, 700, 200, 200, 'red', 30)],
+  },
+];
+
+export const placeOf = (id: string | undefined): Place => PLACES.find((p) => p.id === id) ?? PLACES[0]!;
+
+/** The place as the person left it. */
+export const placeFor = (drive: Drive | undefined): Place => {
+  const place = placeOf(drive?.place);
+  return { ...place, ...drive?.things, ...(drive?.start && { start: drive.start }) };
+};
