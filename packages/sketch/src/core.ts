@@ -309,6 +309,30 @@ export function pulse(m: Machine, n: number, duty: number, hertz?: number): void
   m.world.drive(n, duty <= 0 ? 'low' : duty >= 1 ? 'high' : { duty, hertz: hertz ?? p.hertz });
 }
 
+/** Chips whose interrupts have numbers of their own, with the pin of each. On the others the number is the pin. */
+const INTERRUPTS: Record<string, readonly number[]> = { atmega328p: [2, 3], atmega168: [2, 3], atmega2560: [2, 3, 21, 20, 19, 18], atmega32u4: [3, 2, 0, 1, 7], attiny85: [2] };
+
+function attachInterrupt(m: Machine, number: number, fn: FnRef, how: number): void {
+  takes(m, 4, 1);
+  const own = INTERRUPTS[m.world.chip.model];
+  if (own && !(number in own)) {
+    const pins = [...own].sort((a, b) => a - b).join(', ');
+    return m.world.note(
+      `interrupt ${number}`,
+      number < 0
+        ? `attachInterrupt bu kartta yalnız şu pinlerle çalışır: ${pins}. Başka bir pin yazdığın için işlev hiç çağrılmaz.`
+        : `attachInterrupt bu kartta pin numarası değil, kesme numarası ister. attachInterrupt(digitalPinToInterrupt(${number}), …) yaz${own.includes(number) ? '' : `, ama yalnız şu pinlerle çalışır: ${pins}`}.`,
+      number < 0
+        ? `On this board attachInterrupt only works with these pins: ${pins}. Your program names another one, so the function is never called.`
+        : `On this board attachInterrupt wants the number of the interrupt, not of the pin. Write attachInterrupt(digitalPinToInterrupt(${number}), …)${own.includes(number) ? '' : `, which only works with these pins: ${pins}`}.`,
+    );
+  }
+  const n = own ? own[number]! : number;
+  if (!pin(m, n)) return;
+  memory(m).interrupts.set(n, { fn, mode: how, last: m.world.level(n) });
+  m.world.watching = true;
+}
+
 function analogWrite(m: Machine, n: number, v: number): void {
   takes(m, 7, 0.5);
   const p = pin(m, n);
@@ -489,20 +513,10 @@ export const CORE: Library = {
       }
       return v;
     },
-    'int digitalPinToInterrupt(uint8_t pin)': (m: Machine, n: number) => {
-      const p = m.world.chip.pins.get(n);
-      return p ? n : -1;
-    },
-    'void attachInterrupt(int number, function run, int mode)': (m: Machine, n: number, fn: FnRef, how: number) => {
-      takes(m, 4, 1);
-      const { chip } = m.world;
-      // attachInterrupt(0, …) is the old way of writing pin 2 on the Uno.
-      if (chip.family === 'avr' && (n === 0 || n === 1) && chip.pins.get(n)?.id === `D${n}`) n += 2;
-      if (!pin(m, n)) return;
-      memory(m).interrupts.set(n, { fn, mode: how, last: m.world.level(n) });
-      m.world.watching = true;
-    },
-    'void detachInterrupt(int number)': (m: Machine, n: number) => void memory(m).interrupts.delete(n),
+    'int digitalPinToInterrupt(uint8_t pin)': (m: Machine, n: number) => INTERRUPTS[m.world.chip.model]?.indexOf(n) ?? (m.world.chip.pins.has(n) ? n : -1),
+    'void attachInterrupt(int number, function run, int mode)': attachInterrupt,
+    'void detachInterrupt(int number)': (m: Machine, n: number) => void memory(m).interrupts.delete(INTERRUPTS[m.world.chip.model]?.[n] ?? n),
+    'void abort()': (m: Machine) => void (m.halted = true),
     'void interrupts()': (m: Machine) => void (m.masked = 0),
     'void sei()': (m: Machine) => void (m.masked = 0),
     'void noInterrupts()': (m: Machine) => void (m.masked = 1),

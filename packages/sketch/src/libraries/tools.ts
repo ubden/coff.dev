@@ -9,6 +9,7 @@ import { IR_REMOTE } from './tools-remote.ts';
 import { SOFTWARE_SERIAL } from './tools-software-serial.ts';
 import { ACCEL_STEPPER, MULTI_STEPPER, STEPPER } from './tools-steppers.ts';
 import { TICKER } from './tools-ticker.ts';
+import { HCSR04, MS_TIMER, TIME_LIB, TIMER_ONE, ULTRASONIC } from './tools-timers.ts';
 
 /** Clocks, card readers, remote controls and chips with more pins. */
 export const TOOLS: Record<string, Library> = {
@@ -28,4 +29,9 @@ export const TOOLS: Record<string, Library> = {
   'IRremote.h': IR_REMOTE,
   'IRremote.hpp': IR_REMOTE,
   'Ticker.h': TICKER,
+  'TimerOne.h': TIMER_ONE,
+  'MsTimer2.h': MS_TIMER,
+  'TimeLib.h': TIME_LIB,
+  'Ultrasonic.h': ULTRASONIC,
+  'HCSR04.h': HCSR04,
 };
