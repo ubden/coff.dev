@@ -301,11 +301,11 @@ export const DEVICES = {
   ltr390: { out: 'maybe' },
   as7341: { out: 'maybe' },
   // Movement, direction, distance and fingers
-  adxl345: { out: 'many' },
-  lis3dh: { out: 'many' },
-  lsm6ds3: { out: 'many' },
+  adxl345: { out: 'some' },
+  lis3dh: { out: 'some' },
+  lsm6ds3: { out: 'some' },
   mpu9250: { out: 'maybe' },
-  bmi160: { out: 'many' },
+  bmi160: { out: 'some' },
   bno055: { reset: 'maybe', out: 'maybe' },
   hmc5883l: { out: 'maybe' },
   qmc5883l: { out: 'maybe' },
@@ -328,6 +328,7 @@ export const DEVICES = {
   ili9488: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe', touchSelect: 'maybe', touchIrq: 'maybe' },
   /** Electronic paper of other sizes. */
   ssd1680: { command: 'one', select: 'maybe', reset: 'maybe', busy: 'maybe' },
+  'ssd1680-red': { command: 'one', select: 'maybe', reset: 'maybe', busy: 'maybe' },
   // Clocks, volts and pins
   ds1307: { out: 'maybe' },
   pcf8523: { out: 'maybe' },

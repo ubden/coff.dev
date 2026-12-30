@@ -87,9 +87,10 @@ type ParamsOf<K extends SymbolName> = (typeof SYMBOLS)[K] extends SymbolDef<infe
  * - `flip:0` changes a contact over, `flip` a switch with two ways;
  * - `turn` turns the knob of a potentiometer, `turn:notches` one that a chip counts;
  * - `stick` pushes a stick to the side or down, `feel:touch` lays a finger on a sensor, `finger` one on a display;
+ * - `feel:keys=3` is the third button of a chip that counts its buttons itself;
  * - `reset` starts the program of the board again.
  */
-export type HandSpot = 'keys' | 'flip' | 'turn' | 'stick' | 'finger' | 'reset' | `press:${string}` | `flip:${number}` | `turn:${SenseName}` | `feel:${SenseName}`;
+export type HandSpot = 'keys' | 'flip' | 'turn' | 'stick' | 'finger' | 'reset' | `press:${string}` | `flip:${number}` | `turn:${SenseName}` | `feel:${SenseName}` | `feel:${SenseName}=${number}`;
 
 interface Placed {
   at: Point;

@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "adafruit/mlx90614-3v",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "MLX90614 3V infrared sensor (1747)",
+  "title": {"tr": "Temassız termometre sensörü, 3 V (MLX90614)", "en": "Contactless thermometer sensor, 3 V (MLX90614)"},
+  "category": "sensor",
+  "summary": {"tr": "ESP32 ve Pico için olan 3 V sürümü. Modülsüz, dört bacaklı metal kutu. Dokunmadan ölçer: çorbanın, elinin ya da duvarın sıcaklığını uzaktan okur. Yanına iki direnç takman gerekir ve bacakların sırası ancak metal çıkıntıya bakınca anlaşılır.", "en": "The 3 V version for an ESP32 or a Pico. A metal can with four legs and no module around it. It measures without touching: the temperature of soup, of your hand or of a wall. It needs two resistors beside it, and only the metal tab tells you which leg is which."},
+  "chip": "MLX90614ESF-BAA",
+  "aliases": ["1747", "MLX90614", "temassız termometre", "kızılötesi sıcaklık sensörü", "ateş ölçer", "contactless thermometer", "infrared", "IR", "Melexis", "I2C"],
+  "size": [10.96, 9.9],
+  "pins": [
+    {"id": "SCL", "at": [0.4, 3.68], "kind": "input", "style": "lead", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "caution", "text": {"tr": "I2C saat hattı. Bu hatla PWR arasında 10 kΩ direnç olmalı, sensörün yanında iki tane gelir. Hatta direnci olan başka modül varsa gerekmez.", "en": "The I2C clock line. It needs a 10 kΩ resistor to PWR; two come with the sensor. If another module on the line has one, it is not needed."}, "source": "product"}]},
+    {"id": "SDA", "at": [0.4, 6.22], "kind": "io", "style": "lead", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "caution", "text": {"tr": "I2C veri hattı. Bu hatla PWR arasında 10 kΩ direnç olmalı, sensörün yanında iki tane gelir. Hatta direnci olan başka modül varsa gerekmez.", "en": "The I2C data line. It needs a 10 kΩ resistor to PWR; two come with the sensor. If another module on the line has one, it is not needed."}, "source": "product"}]},
+    {"id": "PWR", "at": [10.56, 6.22], "kind": "supply", "style": "lead", "side": "right", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "2,7 ile 3,6 V arası ister. Kartın 3,3 V pinine bağla, 5 V'a bağlama.", "en": "It wants 2.7 to 3.6 V. Connect it to the 3.3 V pin of your board, never to 5 V."}, "source": "product"}]},
+    {"id": "GND", "at": [10.56, 3.68], "kind": "ground", "style": "lead", "side": "right", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [3.68, 3.68], "to": [-3.3, 0], "width": 0.45},
+    {"use": "leg", "at": [3.68, 6.22], "to": [-3.3, 0], "width": 0.45},
+    {"use": "leg", "at": [7.28, 3.68], "to": [3.3, 0], "width": 0.45},
+    {"use": "leg", "at": [7.28, 6.22], "to": [3.3, 0], "width": 0.45},
+    {"use": "block", "at": [5.48, 0.6], "w": 0.86, "h": 1, "tone": "#c9ad63", "r": 0.05, "height": 0.4, "material": "metal"},
+    {"use": "disc", "at": [5.48, 4.95], "d": 9.12, "tone": "#c3c7cb", "height": 0.5, "material": "metal"},
+    {"use": "can", "id": "sensor", "at": [5.48, 4.95], "d": 8.2, "height": 4.1, "mesh": false, "title": {"tr": "Metal kutu ve pencere", "en": "Metal can and window"}, "info": {"tr": "Ortadaki koyu pencereden 90 derecelik geniş bir koniye bakar. Pencereye dokunma, parmak izi ölçümü bozar.", "en": "Through the dark window in the middle it sees a wide cone of 90 degrees. Do not touch the window, a fingerprint spoils the measurement."}},
+    {"use": "disc", "at": [5.48, 4.95], "d": 5.6, "tone": "#aeb4b9", "height": 4.12, "material": "metal"},
+    {"use": "disc", "at": [5.48, 4.95], "d": 3.5, "tone": "#20262c", "height": 4.14}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "product", "where": "Technical details, power range"},
+    "supplyVoltsMax": {"value": 3.6, "source": "product", "where": "Technical details, power range", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "The top end of the working range."}},
+    "supplyMilliamps": {"value": 1.3, "source": "melexis", "where": "Tables 4 and 6, supply current, typical 1.3 mA, at most 2.5 mA"}
+  },
+  "i2c": {"addresses": ["0x5a"], "source": "product"},
+  "senses": [{"id": "target"}, {"id": "celsius"}],
+  "works": {"as": "mlx90614", "source": "melexis", "where": "Tables 8, 14 and 15, memory addresses and commands; section 4.1.4, SMBus words with the check byte"},
+  "guide": [
+    {"text": {"tr": "PWR bacağını kartın 3,3 V pinine, GND bacağını GND pinine bağla. Metal çıkıntı üstteyken PWR sağ altta, GND sağ üsttedir.", "en": "Connect PWR to the 3.3 V pin of your board and GND to GND. With the metal tab at the top, PWR is at the bottom right and GND at the top right."}, "pins": ["PWR", "GND"]},
+    {"text": {"tr": "SCL ve SDA bacaklarını kartın aynı adlı pinlerine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21. İki hattan da PWR'a birer 10 kΩ direnç koy.", "en": "Connect SCL and SDA to the pins of the same name: A5 and A4 on an Uno, 22 and 21 on an ESP32. Put a 10 kΩ resistor from each line to PWR."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Programda Adafruit MLX90614 kütüphanesini kullan, adres 0x5A. İki değer okursun: baktığı şey ve sensörün kendi sıcaklığı.", "en": "Use the Adafruit MLX90614 library, address 0x5A. You read two values: the thing it looks at and the temperature of the sensor itself."}},
+    {"text": {"tr": "Cisme yaklaş: 90 derecelik koninin içindeki her şeyin ortalamasını ölçer.", "en": "Go close: it measures the average of everything inside a cone of 90 degrees."}},
+    {"text": {"tr": "Parlak metali yanlış ölçer; üstüne mat bant yapıştır, bandı ölç. Camın arkasını göremez, camın kendisini ölçer. Tıbbi ateş ölçer değildir.", "en": "It measures shiny metal wrongly; put matt tape on it and measure the tape. It cannot see through glass, it measures the glass. It is not a medical thermometer."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Melexis Contact-less Infrared Sensor, MLX90614 3V, Adafruit product 1747", "url": "https://www.adafruit.com/product/1747", "accessed": "2026-12-30"},
+    {"id": "wiring", "title": "Using Melexis MLX90614 Non-Contact Sensors, wiring and test, Adafruit Learning System", "url": "https://learn.adafruit.com/using-melexis-mlx90614-non-contact-sensors/wiring-and-test", "accessed": "2026-12-30"},
+    {"id": "melexis", "title": "MLX90614 family data sheet, Melexis", "url": "https://melexis.com/-/media/files/documents/datasheets/mlx90614-datasheet-melexis.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Diameters of the can, the base, the window and the circle of the legs: Melexis data sheet, figure 41. Order of the legs seen from above with the tab at the top: photo on the Adafruit wiring page. The legs are drawn bent apart so that they fit a breadboard. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "No longer stocked by Adafruit. The missing resistors on SCL and SDA are not noticed by the simulator. Left out: PWM output, filters, a new address. Distance and shiny surfaces are not counted."}
+}

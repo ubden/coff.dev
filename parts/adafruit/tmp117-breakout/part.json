@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "adafruit/tmp117-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "TMP117 High Accuracy I2C Temperature Sensor",
+  "title": {"tr": "Çok hassas sıcaklık sensörü (Adafruit TMP117)", "en": "Very precise temperature sensor (Adafruit TMP117)"},
+  "category": "sensor",
+  "summary": {"tr": "Listedeki en doğru sıcaklık kartlarından biri: -20 ile 50 °C arasında en çok 0,1 derece şaşar. Bir serada ya da deneyde küçük değişimleri görmek için seç. Ateş ölçmek için tıbbi alet yerine geçmez. Saniyede bir yeni değer verir, daha hızlı okumak işe yaramaz.", "en": "One of the most exact temperature boards in the list: at most 0.1 degrees off between -20 and 50 °C. Choose it to see small changes in a greenhouse or an experiment. It does not replace a medical thermometer. It has a new value once a second, reading faster does not help."},
+  "chip": "TMP117",
+  "aliases": ["4821", "TMP117", "sıcaklık sensörü", "termometre", "hassas", "temperature", "precision", "thermometer", "STEMMA QT", "Qwiic", "I2C", "0x48"],
+  "size": [25.4, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [6.35, 15.24], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [8.89, 15.24], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [11.43, 15.24], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "SDA", "at": [13.97, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinouts"}]},
+    {"id": "INT", "at": [16.51, 15.24], "kind": "output", "side": "bottom", "functions": ["INTERRUPT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Sınır aşılınca, istersen her yeni değerde LOW olur. Direnci kartta hazırdır.", "en": "Goes LOW when a limit is passed or, if you like, at each new value. Its resistor is already on the board."}, "source": "pinouts"}]},
+    {"id": "ADDR", "at": [19.05, 15.24], "kind": "control", "side": "bottom", "functions": ["I2C address"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Boş kalırsa adres 0x48 olur. Güç pinine bağlarsan 0x49, SDA'ya bağlarsan 0x4A, SCL'ye bağlarsan 0x4B.", "en": "Left open the address is 0x48. Joined to the supply it is 0x49, joined to SDA 0x4A, joined to SCL 0x4B."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [22.86, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [2.54, 15.24], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 15.24], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [22.86, 15.24], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.5, "ring": 0.55},
+    {"use": "plug", "id": "stemma-right", "at": [23.02, 8.89], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second I2C part in here."}},
+    {"use": "plug", "id": "stemma-left", "at": [2.38, 8.89], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, güç, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, power, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "passive", "at": [7.24, 12.19], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [12.7, 6.99], "kind": "c", "size": "0603"},
+    {"use": "resistor-array", "at": [17.91, 8.76], "rot": 90, "w": 3.2, "h": 1.6, "ways": 4},
+    {"use": "led-chip", "id": "power-led", "at": [3.56, 5.21], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "at": [6.86, 6.1], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "silk-path", "at": [12.7, 8.2], "d": "M-1.6 3.1H-2.9V-2.6H2.9V3.1H1.6", "w": 5.8, "h": 5.7, "width": 0.55, "color": "#8d9296"},
+    {"use": "chip", "id": "chip", "at": [12.7, 8.89], "w": 2, "h": 2, "sides": [3, 0], "pitch": 0.65, "lead": "none", "height": 0.8, "mark": "top-left", "title": {"tr": "TMP117 sıcaklık çipi", "en": "TMP117 temperature chip"}, "info": {"tr": "Tıbbi termometreler için yapılmış küçük çip. 0,0078 derecelik adımlarla verir ve açılınca saniyede bir yeni değer hazırlar.", "en": "A tiny chip made for medical thermometers. It gives steps of 0.0078 degrees and after power on prepares a new value once a second."}},
+    {"use": "silk-text", "at": [12.7, 1.4], "text": "TMP117", "size": 1.4, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 2.8], "text": "Precision", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 4.1], "text": "Temperature Sensor", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [6.35, 17.05], "text": "VIN", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 13.55], "text": "GND", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 17.05], "text": "SCL", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 13.55], "text": "SDA", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 17.05], "text": "INT", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 13.55], "text": "ADDR", "size": 1.05, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.8, "source": "datasheet", "where": "Recommended Operating Conditions, V+ supply voltage min 1.8 V", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended Operating Conditions, V+ supply voltage max 5.5 V", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.135, "source": "datasheet", "where": "Electrical Characteristics, quiescent current during active conversion, typical 135 µA (max 220 µA)", "when": {"tr": "Yalnız çip ölçüm yaparken. Karttaki güç ışığı birkaç miliamper daha çeker.", "en": "The chip alone while it measures. The power light on the board takes a few milliamps more."}}
+  },
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "datasheet"},
+  "senses": [{"id": "celsius", "min": -55, "max": 150, "source": "datasheet"}],
+  "works": {"as": "tmp117", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 7.6 (register map) and 7.3 to 7.4 (modes, alert)"},
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit TMP117 kitaplığını kur. begin() ile başlat, getEvent(&temp) ile oku, sayı temp.temperature içindedir.", "en": "Install the Adafruit TMP117 library. Start with begin(), read with getEvent(&temp); the number is in temp.temperature."}},
+    {"text": {"tr": "Kart ısınan bir şeyin yanında durmasın. Çipin çevresindeki yarık, ısının karttan gelmesini zorlaştırmak içindir.", "en": "Keep the board away from anything warm. The slot around the chip is there to keep the heat of the board out."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit TMP117 ±0.1°C High Accuracy I2C Temperature Sensor, STEMMA QT / Qwiic, product 4821, Adafruit", "url": "https://www.adafruit.com/product/4821", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit TMP117 High-Accuracy I2C Temperature Monitor, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-tmp117-high-accuracy-i2c-temperature-monitor/pinouts", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "TMP117 data sheet SNOSD82, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/tmp117.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit TMP117 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-TMP117-PCB", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour, slot and print: picture of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The learning page calls the first pin VCC, the board prints VIN. The solder jumper for 0x49 on the back is not in the drawing. The memory of the chip that keeps settings without power is not simulated."}
+}

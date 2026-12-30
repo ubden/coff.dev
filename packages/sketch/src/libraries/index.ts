@@ -11,7 +11,7 @@ import { LINK } from './link.ts';
 import { MEASURE } from './measure.ts';
 import { MOTION } from './motion.ts';
 import { NET } from './net.ts';
-import { SH1106, SSD1306 } from './oled.ts';
+import { SSD1306 } from './oled.ts';
 import { PANELS } from './panels.ts';
 import { RADIO } from './radio.ts';
 import { ESP32_SERVO, SERVO } from './servo.ts';
@@ -34,7 +34,6 @@ export const HEADERS: Record<string, Library> = {
   'ESP32Servo.h': ESP32_SERVO,
   'Adafruit_GFX.h': { ...GFX, classes: CANVASES },
   'Adafruit_SSD1306.h': SSD1306,
-  'Adafruit_SH110X.h': SH1106,
   ...FONT_HEADERS,
   ...LIGHTS,
   ...TEXT,

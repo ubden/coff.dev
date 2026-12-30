@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "generic/cjmcu-75",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "CJMCU-75 LM75A Temperature Module",
+  "title": {"tr": "Alarmlı sıcaklık sensörü (LM75A, CJMCU-75)", "en": "Temperature sensor with alarm (LM75A, CJMCU-75)"},
+  "category": "sensor",
+  "summary": {"tr": "Odanın ya da bir kutunun içinin sıcaklığını 0,125 derecelik adımlarla ölçer, sınır aşılınca OS pini haber verir. Örneğin bir güç kaynağının fanını açtırabilirsin. 2 derece şaşabilir. En sık takılan yer: arkadaki A0, A1, A2 noktaları lehimlenmeden adres belli olmaz.", "en": "Measures the temperature of a room or inside a case in steps of 0.125 degrees, and its OS pin tells you when a limit is passed. It can switch on the fan of a power supply, for example. It may be 2 degrees off. The usual trap: without solder on the pads A0, A1, A2 at the back the address is not fixed."},
+  "chip": "LM75A",
+  "aliases": ["LM75", "LM75A", "LM75AD", "LM75B", "CJMCU-75", "sıcaklık sensörü", "termometre", "termostat", "fan kontrolü", "thermostat", "temperature", "I2C", "0x48"],
+  "size": [20, 13.1],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "purple", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki adres noktaları", "en": "Address pads on the back"}, "default": "0x48", "options": [{"value": "0x48", "label": {"tr": "Üçü de GND'ye (0x48)", "en": "All three to GND (0x48)"}}, {"value": "0x49", "label": {"tr": "A0 VCC'ye (0x49)", "en": "A0 to VCC (0x49)"}}, {"value": "0x4a", "label": {"tr": "A1 VCC'ye (0x4A)", "en": "A1 to VCC (0x4A)"}}, {"value": "0x4b", "label": {"tr": "A0, A1 VCC'ye (0x4B)", "en": "A0, A1 to VCC (0x4B)"}}, {"value": "0x4c", "label": {"tr": "A2 VCC'ye (0x4C)", "en": "A2 to VCC (0x4C)"}}, {"value": "0x4d", "label": {"tr": "A0, A2 VCC'ye (0x4D)", "en": "A0, A2 to VCC (0x4D)"}}, {"value": "0x4e", "label": {"tr": "A1, A2 VCC'ye (0x4E)", "en": "A1, A2 to VCC (0x4E)"}}, {"value": "0x4f", "label": {"tr": "A0, A1, A2 VCC'ye (0x4F)", "en": "A0, A1, A2 to VCC (0x4F)"}}]}
+  },
+  "pins": [
+    {"id": "VCC", "at": [1.35, 1.47], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "schematic"}]},
+    {"id": "GND", "at": [1.35, 4.01], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SDA", "at": [1.35, 6.55], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "schematic"}]},
+    {"id": "SCL", "at": [1.35, 9.09], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "schematic"}]},
+    {"id": "OS", "at": [1.35, 11.63], "kind": "output", "side": "left", "functions": ["INTERRUPT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıcaklık üst sınırı (çip açılınca 80 °C) geçince LOW olur, alt sınırın (75 °C) altına inince yine HIGH. Sınırları programdan değiştirebilirsin.", "en": "Goes LOW when the upper limit is passed (80 °C after power on) and HIGH again below the lower limit (75 °C). You can change the limits in the program."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [16.8, 3], "d": 3, "ring": 0.8},
+    {"use": "silk-text", "at": [3.6, 1.47], "text": "VCC", "size": 1.05, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.6, 4.01], "text": "GND", "size": 1.05, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.6, 6.55], "text": "SDA", "size": 1.05, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.6, 9.09], "text": "SCL", "size": 1.05, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.6, 11.63], "text": "OS", "size": 1.05, "weight": 700, "align": "left"},
+    {"use": "passive", "at": [8.4, 2.6], "kind": "c", "size": "0603"},
+    {"use": "passive", "id": "pull-scl", "at": [8.4, 4.2], "kind": "r", "size": "0603", "title": {"tr": "10 kΩ dirençler", "en": "10 kΩ resistors"}, "info": {"tr": "SDA ve SCL hatlarını boştayken 1 yapan iki direnç. Bu kartla ayrıca direnç takman gerekmez.", "en": "Two resistors that hold SDA and SCL at 1 at rest. With this board you do not need to add any."}},
+    {"use": "passive", "at": [8.4, 5.7], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [8.4, 7.3], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [8.4, 8.8], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "alarm-led", "at": [8.4, 10.4], "size": "0603", "color": "red", "title": {"tr": "Alarm ışığı", "en": "Alarm light"}, "info": {"tr": "OS pini LOW olunca yanar. Güç ışığı değildir: sönük durması kartın bozuk olduğunu göstermez.", "en": "Lit while the OS pin is LOW. It is not a power light: when it is dark, the board is not broken."}},
+    {"use": "chip", "id": "chip", "at": [14.6, 8.4], "w": 3.9, "h": 4.9, "text": ["LM75A"], "textSize": 0.95, "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "mark": "top-left", "title": {"tr": "LM75A sıcaklık çipi", "en": "LM75A temperature chip"}, "info": {"tr": "Kendi sıcaklığını ölçer ve 0,125 derecelik adımlarla verir. Çip karta yapışık olduğu için kartın sıcaklığını da duyar.", "en": "Measures its own temperature and gives it in steps of 0.125 degrees. As the chip sits on the board, it feels the warmth of the board too."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.8, "source": "datasheet", "where": "Table 13 (recommended operating conditions), supply voltage min 2.8 V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Table 13 (recommended operating conditions), supply voltage max 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.1, "source": "datasheet", "where": "Static characteristics, average supply current, normal mode, I2C-bus inactive, typical 100 µA (max 200 µA)", "when": {"tr": "Yalnız çip, tipik değer.", "en": "The chip alone, typical value."}}
+  },
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "source": "datasheet"},
+  "senses": [{"id": "celsius", "min": -55, "max": 125, "source": "datasheet"}],
+  "works": {"as": "lm75", "pins": {"out": "OS"}, "source": "datasheet", "where": "Section 7.4 (registers) and 7.5 to 7.7 (OS output)"},
+  "guide": [
+    {"text": {"tr": "Önce arkayı çevir: A0, A1 ve A2 noktalarının her birini lehimle GND ya da VCC tarafına birleştir. Üçü de GND olursa adres 0x48'dir.", "en": "Turn the board over first: join each of the pads A0, A1 and A2 with solder to the GND or the VCC side. With all three on GND the address is 0x48."}},
+    {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Kütüphanesiz de okunur: 0x48 adresine 0 gönder, 2 bayt iste, ilk bayt tam dereceyi verir. Hazır kitaplık istersen Temperature LM75 Derived'ı kur.", "en": "You can read it without a library: send 0 to the address 0x48 and ask for 2 bytes, the first one is the whole degrees. For a ready library install Temperature LM75 Derived."}},
+    {"text": {"tr": "Kartı ısınan parçalardan uzak tut; çip havayı değil, üstünde durduğu kartı ölçer.", "en": "Keep the board away from parts that get warm; the chip measures the board it sits on, not the air."}}
+  ],
+  "sources": [
+    {"id": "schematic", "title": "Using I2C board CJMCU-75 with LM75A: pictures of both sides and the traced circuit, Henryk Paluch", "url": "https://github.com/hpaluch/i2c-cjmcu-75", "accessed": "2026-12-30"},
+    {"id": "shop", "title": "CJMCU75 temperature sensor on LM75, MyProject (size, supply, addresses)", "url": "https://myproject.com.ua/cjmcu-75-lm75-datchik-temperaturi-ua.html", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "LM75B digital temperature sensor data sheet, NXP Semiconductors (compares it with the LM75A)", "url": "https://www.nxp.com/docs/en/data-sheet/LM75B.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Size 20 x 13.1 mm: shop page. Places of pins, hole and parts and the print: measured in the picture of the top side, with the 2.54 mm pin grid as the ruler. Circuit: the traced schematic. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The simulator starts with all three pads on GND; open pads are not simulated. Some sellers put a clone of the LM75 on the board that gives only half degrees. The alarm light is drawn but does not light up. Places carry the error of a photo, about 0.5 mm."}
+}

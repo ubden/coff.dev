@@ -1,3 +1,4 @@
+import { itemScreens, type Item } from '@coff/catalog';
 import { listed, takes } from '../core.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
@@ -44,7 +45,9 @@ class Display extends ColorGfx {
   /** False when the program never started the display. */
   ready(m: Machine): boolean {
     if (this.cable.begun) return true;
-    const call = { st7735: 'tft.initR(INITR_BLACKTAB);', st7789: 'tft.init(240, 240);', ili9341: 'tft.begin();' }[this.kind];
+    const glass = m.world.bus.at(this.cable.lines(m).clock).map((c) => c.device.site.item).find((i) => i.works?.as === this.kind);
+    const pixels = (glass && itemScreens(glass)[0]?.pixels) ?? [240, 240];
+    const call = { st7735: `tft.initR(${tabOf(glass) ?? 'INITR_BLACKTAB'});`, st7789: `tft.init(${pixels.join(', ')});`, ili9341: 'tft.begin();' }[this.kind];
     m.world.note('tft begin', `Ekran çalışmıyor, çünkü setup içinde ${call} yok.`, `The display does not work because ${call} is missing in setup.`);
     return false;
   }
@@ -109,17 +112,23 @@ class Display extends ColorGfx {
 /** Kinds of the display with this chip, by the color of the tab on its film. */
 const TABS = { INITR_GREENTAB: 0, INITR_REDTAB: 1, INITR_BLACKTAB: 2, INITR_18GREENTAB: 0, INITR_18REDTAB: 1, INITR_18BLACKTAB: 2, INITR_144GREENTAB: 1, INITR_MINI160x80: 4, INITR_HALLOWING: 5, INITR_MINI160x80_PLUGIN: 6 };
 
+/** The option for the glass of a part. */
+const tabOf = (glass: Item | undefined): string | undefined => (glass?.works?.as === 'st7735' ? ({ '128x128': 'INITR_144GREENTAB', '80x160': 'INITR_MINI160x80' }[itemScreens(glass)[0]?.pixels.join('x') ?? ''] ?? 'INITR_BLACKTAB') : undefined);
+
 function initR(m: Machine, d: Display, tab: number): void {
   // Green: the picture begins a little inside the memory. The small one lies in the middle of it.
   const [left, top] = tab === 0 ? [2, 1] : tab === 1 || tab === 5 ? [2, 3] : tab === 4 || tab === 6 ? [tab === 4 ? 24 : 26, tab === 4 ? 0 : 1] : [0, 0];
   const size: [number, number] = tab === 1 || tab === 5 ? [128, 128] : tab === 4 || tab === 6 ? [80, 160] : [128, 160];
+  // The square glass begins at another line when the picture is turned round.
+  const far = size[1] === 128 ? 1 : top;
   const order = tab === 2 || tab === 4 ? 0 : BGR;
-  d.start(m, size, [[MX | MY | order, left, top], [MY | MV | order, top, left], [order, left, top], [MX | MV | order, top, left]], 0);
+  d.start(m, size, [[MX | MY | order, left, top], [MY | MV | order, top, left], [order, left, far], [MX | MV | order, far, left]], 0);
   if (tab === 6) d.order(m, 0x21);
   if (tab === 5) d.turn(m, 2);
   const glass = d.cable.screens(m)[0]?.site.item;
-  if (tab !== 2 && glass?.works?.as === 'st7735')
-    m.world.note('tft tab', 'Bu ekran için initR(INITR_BLACKTAB) yaz. Başka bir seçenekle kırmızı ile mavi yer değiştirir ya da resim kayar.', 'Write initR(INITR_BLACKTAB) for this display. With another option red and blue change places or the picture is shifted.');
+  const fits = tabOf(glass);
+  if (fits && TABS[fits as keyof typeof TABS] !== tab)
+    m.world.note('tft tab', `Bu ekran için initR(${fits}) yaz. Başka bir seçenekle kırmızı ile mavi yer değiştirir ya da resim kayar.`, `Write initR(${fits}) for this display. With another option red and blue change places or the picture is shifted.`);
 }
 
 // ST7789
@@ -132,6 +141,9 @@ function init89(m: Machine, d: Display, w: number, h: number, mode: number): voi
   d.start(m, [w, h], [[MX | MY, left, top], [MY | MV, top, left], [0, left2, top2], [MX | MV, top2, left2]], 0);
   const glass = d.cable.screens(m)[0];
   if (!glass || glass.site.item.works!.as !== 'st7789') return;
+  const [wide, tall] = itemScreens(glass.site.item)[0]!.pixels;
+  if (w !== wide || h !== tall)
+    m.world.note('tft size', `Bu ekranda ${wide} x ${tall} nokta var, ama programda ${w} x ${h} yazıyor. Bu yüzden resim kayar ya da bir kenarda karışık noktalar kalır. tft.init(${wide}, ${tall}); yaz.`, `This display has ${wide} x ${tall} dots, but the program says ${w} x ${h}. So the picture is shifted, or random dots stay at one side. Write tft.init(${wide}, ${tall});`);
   if (glass.ports[0]!.select === undefined && mode !== 2 && mode !== 3)
     m.world.note('tft mode', 'Bu ekranda CS pini yok. Gerçekte çoğu kez siyah kalır; tft.init(240, 240, SPI_MODE3); yazınca çalışır.', 'This display has no CS pin. A real one often stays black; it works with tft.init(240, 240, SPI_MODE3);');
 }

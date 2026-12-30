@@ -9,6 +9,7 @@ import { PWM_SERVO_DRIVER } from './tools-pwm.ts';
 import { IR_REMOTE } from './tools-remote.ts';
 import { SOFTWARE_SERIAL } from './tools-software-serial.ts';
 import { ACCEL_STEPPER, MULTI_STEPPER, STEPPER } from './tools-steppers.ts';
+import { STREAM_STRING } from './tools-stream.ts';
 import { TICKER } from './tools-ticker.ts';
 import { HCSR04, MS_TIMER, TIME_LIB, TIMER_ONE, ULTRASONIC } from './tools-timers.ts';
 
@@ -31,6 +32,7 @@ export const TOOLS: Record<string, Library> = {
   'IRremote.h': IR_REMOTE,
   'IRremote.hpp': IR_REMOTE,
   'Ticker.h': TICKER,
+  'StreamString.h': STREAM_STRING,
   'TimerOne.h': TIMER_ONE,
   'MsTimer2.h': MS_TIMER,
   'TimeLib.h': TIME_LIB,

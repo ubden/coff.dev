@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "generic/gy-2561",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-2561 TSL2561 Light Sensor Module",
+  "title": {"tr": "Işık sensörü (GY-2561, TSL2561)", "en": "Light sensor (GY-2561, TSL2561)"},
+  "category": "sensor",
+  "summary": {"tr": "Lüks ölçen ucuz mavi kart. Işığı ve kızılötesini ayrı sayar, bu yüzden BH1750'den farklı olarak ampul mü LED mi sorusuna da yanıt verir. Perdeleri ışığa göre açan bir proje için uygundur. Pinlerin adları kartın arkasındadır, ters takmak kolaydır.", "en": "A cheap blue board that measures lux. It counts light and infrared apart, so unlike a BH1750 it can also tell a bulb from an LED. Good for a project that opens the curtains by the light. The pin names are on the back, so it is easy to plug it in the wrong way round."},
+  "chip": "TSL2561",
+  "aliases": ["GY-2561", "GY2561", "TSL2561", "TSL2561T", "ışık sensörü", "lüks ölçer", "aydınlık", "parlaklık", "kızılötesi", "light sensor", "lux meter", "luminosity", "infrared", "I2C", "0x39"],
+  "size": [13.1, 18],
+  "pcb": {"outline": {"shape": "rect"}, "color": "blue", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Adres noktaları (L ve H)", "en": "Address pads (L and H)"}, "default": "0x39", "options": [{"value": "0x39", "label": {"tr": "Boş (0x39)", "en": "Open (0x39)"}}, {"value": "0x29", "label": {"tr": "L'ye lehimli (0x29)", "en": "Joined to L (0x29)"}}, {"value": "0x49", "label": {"tr": "H'ye lehimli (0x49)", "en": "Joined to H (0x49)"}}]}
+  },
+  "pins": [
+    {"id": "INT", "at": [1.47, 16.7], "kind": "output", "side": "bottom", "functions": ["INTERRUPT", "SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Işık ayarladığın iki sınırın dışına çıkınca LOW olur ve programın silmesine kadar öyle kalır. Kullanmıyorsan boş bırak.", "en": "Goes LOW when the light leaves the two limits you have set and stays so until the program clears it. Leave it open if you do not use it."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Kartta bu pinin direnci yok. 10 kΩ bir dirençle kartının 3,3 V pinine bağla. 3,3 V'luk kartlarda bunun yerine pinMode(pin, INPUT_PULLUP) yeter.", "en": "The board has no resistor for this pin. Join it to the 3.3 V pin of your board with a 10 kΩ resistor. On 3.3 V boards pinMode(pin, INPUT_PULLUP) does it instead."}, "source": "shop"}]},
+    {"id": "SDA", "at": [4.01, 16.7], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "shop"}]},
+    {"id": "SCL", "at": [6.55, 16.7], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "shop"}]},
+    {"id": "GND", "at": [9.09, 16.7], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "VCC", "at": [11.63, 16.7], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Bazı kartlarda adı VIN'dir. Karttaki regülatör çipe 3,3 V verir.", "en": "Some boards call it VIN. The regulator on the board gives the chip 3.3 V."}, "source": "hand"}, {"level": "caution", "text": {"tr": "Satıcılar ayrı yazar: biri 5 V, biri yalnız 3,3 V der. ESP32 ve Pico'da 3,3 V kullan, bu her ikisine de uyar.", "en": "Sellers differ: one says 5 V, another 3.3 V only. With an ESP32 or a Pico use 3.3 V, which suits both."}, "source": "shop"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.2, 2.5], "d": 3},
+    {"use": "mounting-hole", "at": [10.9, 2.5], "d": 3},
+    {"use": "passive", "at": [6.55, 4.05], "kind": "c", "size": "0603"},
+    {"use": "block", "id": "sensor", "at": [6.55, 6.85], "w": 3.8, "h": 2.6, "tone": "#d9d2b8", "r": 0.12, "height": 1.1, "material": "plastic-white", "title": {"tr": "TSL2561 ışık çipi", "en": "TSL2561 light chip"}, "info": {"tr": "Saydam gövdede iki göz vardır: biri bütün ışığı, öteki yalnız kızılötesini görür. Kitaplık ikisinden gözün gördüğü parlaklığı hesaplar.", "en": "There are two eyes in the clear body: one sees all light, the other only infrared. The library works out from both how bright it looks to a person."}},
+    {"use": "block", "at": [4.986, 5.992], "w": 0.912, "h": 0.52, "tone": "#cfd4d6", "r": 0.03, "height": 1.12, "material": "metal"},
+    {"use": "block", "at": [4.986, 6.85], "w": 0.912, "h": 0.52, "tone": "#cfd4d6", "r": 0.03, "height": 1.12, "material": "metal"},
+    {"use": "block", "at": [4.986, 7.708], "w": 0.912, "h": 0.52, "tone": "#cfd4d6", "r": 0.03, "height": 1.12, "material": "metal"},
+    {"use": "block", "at": [8.114, 5.992], "w": 0.912, "h": 0.52, "tone": "#cfd4d6", "r": 0.03, "height": 1.12, "material": "metal"},
+    {"use": "block", "at": [8.114, 6.85], "w": 0.912, "h": 0.52, "tone": "#cfd4d6", "r": 0.03, "height": 1.12, "material": "metal"},
+    {"use": "block", "at": [8.114, 7.708], "w": 0.912, "h": 0.52, "tone": "#cfd4d6", "r": 0.03, "height": 1.12, "material": "metal"},
+    {"use": "block", "at": [6.55, 6.85], "w": 1.14, "h": 1.872, "tone": "#a58f62", "r": 0.05, "height": 1.13},
+    {"use": "block", "at": [6.55, 6.85], "w": 0.646, "h": 1.43, "tone": "#3a3329", "r": 0.03, "height": 1.14},
+    {"use": "silk-text", "at": [6.55, 9.2], "text": "TSL2561", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [0.75, 7.6], "rot": -90, "text": "L", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [0.75, 11], "rot": -90, "text": "H", "size": 1.1, "weight": 700},
+    {"use": "block", "at": [1.6, 8.4], "w": 1.3, "h": 0.6, "tone": "#cfd4d6", "r": 0.05, "height": 0.05, "material": "metal"},
+    {"use": "block", "id": "address-pads", "at": [1.6, 9.25], "w": 1.3, "h": 0.6, "tone": "#cfd4d6", "r": 0.05, "height": 0.05, "material": "metal", "title": {"tr": "Adres noktaları", "en": "Address pads"}, "info": {"tr": "Ortadaki noktayı lehimle L tarafına birleştirirsen adres 0x29, H tarafına birleştirirsen 0x49 olur. Boşken 0x39.", "en": "Join the middle pad with solder to the L side and the address is 0x29, to the H side and it is 0x49. Left open it is 0x39."}},
+    {"use": "block", "at": [1.6, 10.1], "w": 1.3, "h": 0.6, "tone": "#cfd4d6", "r": 0.05, "height": 0.05, "material": "metal"},
+    {"use": "passive", "id": "pull-ups", "at": [1.55, 12.9], "rot": 90, "kind": "r", "size": "0603", "title": {"tr": "10 kΩ dirençler", "en": "10 kΩ resistors"}, "info": {"tr": "SDA ve SCL hatlarını boştayken 1 yapan iki direnç. Bu kartla ayrıca direnç takman gerekmez.", "en": "Two resistors that hold SDA and SCL at 1 at rest. With this board you do not need to add any."}},
+    {"use": "passive", "at": [3.15, 12.9], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [4.65, 12.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [6.1, 12.9], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "sot23", "id": "regulator", "at": [8.85, 13], "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "passive", "at": [11.5, 12.9], "rot": 90, "kind": "c", "size": "0603"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "shop", "where": "Supply voltage 3.3 V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "hand", "where": "Description, Operating Voltage: 5Vdc", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.24, "source": "datasheet", "where": "Electrical Characteristics, IDD supply current, active, typical 0.24 mA (max 0.6 mA)", "when": {"tr": "Yalnız çip ölçüm yaparken.", "en": "The chip alone while it measures."}}
+  },
+  "i2c": {"addresses": ["0x29", "0x39", "0x49"], "source": "hand"},
+  "senses": [{"id": "lux", "min": 0.1, "max": 40000, "source": "hand"}],
+  "works": {"as": "tsl2561", "pins": {"out": "INT"}, "source": "datasheet", "where": "Register Set, Tables 2 to 12, and Calculating Lux"},
+  "guide": [
+    {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit TSL2561 kitaplığını kur. Nesneyi TSL2561_ADDR_FLOAT (0x39) ile kur, begin() ile başlat, getEvent(&event) ile oku; lüks event.light içindedir.", "en": "Install the Adafruit TSL2561 library. Make the object with TSL2561_ADDR_FLOAT (0x39), start with begin() and read with getEvent(&event); the lux are in event.light."}},
+    {"text": {"tr": "Güneşte sayaç dolar ve okuma başarısız olur. enableAutoRange(true) ile kazancı kendisi seçer; güçlü ışık için kısa ölçüm süresini (13 ms) kullan.", "en": "In the sun the counter gets full and the reading fails. With enableAutoRange(true) it picks the gain itself; use the short time (13 ms) for strong light."}}
+  ],
+  "sources": [
+    {"id": "hand", "title": "TSL2561 Light Luminosity Sensor Module, data specs, Handson Technology", "url": "https://handsontec.com/dataspecs/sensor/TSL2561%20Lux%20Sensor.pdf", "accessed": "2026-12-30"},
+    {"id": "shop", "title": "Luminosity Sensor TSL2561 (GY-2561), SP9004, ePartners (pictures of both sides, supply)", "url": "https://www.epartners.co.nz/products/sp9004", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "TSL2560, TSL2561 light-to-digital converter data sheet TAOS059N, TAOS (now ams OSRAM)", "url": "https://cdn-shop.adafruit.com/datasheets/TSL2561.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Size 18 x 13.1 mm and the holes: dimension drawing of Handson Technology. Order of the pins: print on the back and the wiring picture. Places of the parts: measured in the front picture of the shop. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "Handson Technology says 5 V, the other shop 3.3 V only. The circuit was read from the pictures: a 3.3 V regulator, 10 kΩ at SDA and SCL, none at INT. Whether these two hold the lines at 3.3 V or at VCC is not proven. Places carry the error of a photo, about 0.4 mm."}
+}

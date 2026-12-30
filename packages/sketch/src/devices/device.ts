@@ -112,6 +112,10 @@ export abstract class Device {
   receive(_bytes: readonly number[]): boolean {
     return true;
   }
+  /** Bytes for everybody on the wires (address 0). True: it has understood them. */
+  general(_bytes: readonly number[]): boolean {
+    return false;
+  }
   /** Bytes that a program asks for over I2C. */
   request(count: number): number[] {
     return new Array<number>(count).fill(255);

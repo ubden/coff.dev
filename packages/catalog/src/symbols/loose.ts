@@ -240,8 +240,12 @@ export const screen = define<{
   w: number;
   h: number;
   frame?: [left: number, top: number, right: number, bottom: number];
-  kind: 'oled' | 'lcd-green' | 'lcd-blue' | 'tft' | 'epaper';
+  kind: 'oled' | 'lcd-green' | 'lcd-blue' | 'lcd-grey' | 'tft' | 'epaper';
   pixels: [number, number];
+  /** The color of the light behind a glass that has one. */
+  shines?: string;
+  /** Radius of the corners of the picture, in dots. */
+  corner?: number;
   height?: number;
   /** A round glass with the width `w`, as on a watch. */
   round?: true;
@@ -254,7 +258,7 @@ export const screen = define<{
     const [l, t, r, b] = p.frame ?? [1.5, 1.5, 1.5, 1.5];
     const x = -p.w / 2;
     const y = -p.h / 2;
-    const metal = p.kind === 'lcd-green' || p.kind === 'lcd-blue';
+    const metal = p.kind.startsWith('lcd');
     if (p.round) {
       const rim = p.w / 2 + l;
       pen.shadow(-rim, -rim, 2 * rim, 2 * rim, rim, p.height ?? 2);
@@ -264,7 +268,7 @@ export const screen = define<{
     }
     pen.shadow(x - l, y - t, p.w + l + r, p.h + t + b, 0.4, p.height ?? 2);
     pen.block(x - l, y - t, p.w + l + r, p.h + t + b, metal ? '#1d2022' : p.kind === 'epaper' ? '#dfe1de' : '#0f1214', { r: 0.4, depth: metal ? 0.12 : 0.04 });
-    const glass = { oled: '#04070a', 'lcd-green': '#9fbf2f', 'lcd-blue': '#1f46d8', tft: '#0a0f14', epaper: '#eceee9' }[p.kind];
+    const glass = { oled: '#04070a', 'lcd-green': '#9fbf2f', 'lcd-blue': '#1f46d8', 'lcd-grey': '#a9b5a0', tft: '#0a0f14', epaper: '#eceee9' }[p.kind];
     pen.rect(x, y, p.w, p.h, { r: 0.15, fill: { linear: [x, y, x + p.w, y + p.h], stops: [[0, lighter(glass, 0.08)], [1, glass]] }, stroke: '#050607', width: 0.12 });
     // Reflection in the upper left; on an upright glass it ends at the edge before it reaches the bottom.
     const shine = p.w * 0.34;

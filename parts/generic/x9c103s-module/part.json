@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "generic/x9c103s-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "X9C103S digital potentiometer module",
+  "title": {"tr": "Programla dönen potansiyometre, 10 kΩ (X9C103S)", "en": "Potentiometer turned by a program, 10 kΩ (X9C103S)"},
+  "category": "module",
+  "summary": {"tr": "Düğmesini programın çevirdiği 10 kΩ potansiyometredir, 100 basamağı vardır. Bir ses devresinin sesini ya da bir güç modülünün ayarını karttan değiştirmede kullanılır. En çok 4,4 mA dayanır, motor ya da lamba doğrudan bağlanmaz.", "en": "A 10 kΩ potentiometer whose knob is turned by your program, with 100 steps. It is used to change the volume of an amplifier or the setting of a power module from a board. It stands 4.4 mA at most; no motor or lamp goes straight to it."},
+  "chip": "X9C103",
+  "aliases": ["X9C103", "X9C103S", "X9C104", "dijital potansiyometre", "digital potentiometer", "digipot", "ayarlı direnç", "variable resistor", "ses ayarı", "volume", "10k"],
+  "size": [27, 14],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": {"size": 1, "gap": 1.5, "max": 3}},
+  "pins": [
+    {"id": "VH", "at": [6.2, 4.41], "kind": "passive", "side": "left", "functions": ["Potentiometer end"], "limits": {"ioVoltsMax": {"value": 5, "source": "datasheet", "where": "Recommended operating conditions, terminal voltage VH/RH, VL/RL -5 V to +5 V", "when": {"tr": "GND ucuna göre üst sınır.", "en": "The upper edge, seen from GND."}}}, "notes": [{"level": "info", "text": {"tr": "Direncin bir ucu. Kontak yukarı gidince bu uca yaklaşır.", "en": "One end of the resistor. The contact comes nearer to it when it goes up."}, "source": "datasheet"}]},
+    {"id": "VW", "at": [6.2, 6.95], "kind": "passive", "side": "left", "functions": ["Potentiometer wiper"], "limits": {"ioMilliampsMax": {"value": 4.4, "source": "datasheet", "where": "Recommended operating conditions, wiper current ±4.4 mA max", "when": {"tr": "Üst sınırdır. LED şeridi ya da motoru doğrudan besleme.", "en": "The upper edge. Do not power an LED strip or a motor from it."}}}, "notes": [{"level": "info", "text": {"tr": "Kayan kontak. Gerilim ya da direnç buradan alınır.", "en": "The sliding contact. The voltage or the resistance is taken from here."}, "source": "datasheet"}]},
+    {"id": "VL", "at": [6.2, 9.49], "kind": "passive", "side": "left", "functions": ["Potentiometer end"], "limits": {"ioVoltsMax": {"value": 5, "source": "datasheet", "where": "Recommended operating conditions, terminal voltage VH/RH, VL/RL -5 V to +5 V", "when": {"tr": "GND ucuna göre üst sınır.", "en": "The upper edge, seen from GND."}}}, "notes": [{"level": "info", "text": {"tr": "Direncin öteki ucu. Kontak aşağı gidince bu uca yaklaşır.", "en": "The other end of the resistor. The contact comes nearer to it when it goes down."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [20.2, 1.87], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "U/D", "at": [20.2, 4.41], "kind": "input", "side": "right", "functions": ["Direction"], "limits": {"inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "DC operating characteristics, INC, U/D and CS input HIGH voltage VIH min 2 V", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "info", "text": {"tr": "1 iken kontak VH ucuna, 0 iken VL ucuna doğru gider.", "en": "At 1 the contact moves towards VH, at 0 towards VL."}, "source": "datasheet"}]},
+    {"id": "INC", "at": [20.2, 6.95], "kind": "input", "side": "right", "functions": ["Step"], "limits": {"inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "DC operating characteristics, INC, U/D and CS input HIGH voltage VIH min 2 V", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "info", "text": {"tr": "1'den 0'a her inişte kontak bir basamak kayar.", "en": "Each time it goes from 1 to 0 the contact moves by one step."}, "source": "datasheet"}]},
+    {"id": "CS", "at": [20.2, 9.49], "kind": "input", "side": "right", "functions": ["Chip select"], "limits": {"inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "DC operating characteristics, INC, U/D and CS input HIGH voltage VIH min 2 V", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "info", "text": {"tr": "0 iken çip dinler. INC 1 iken bunu 1 yaparsan yer kaydedilir ve elektrik kesilince unutulmaz.", "en": "The chip listens at 0. Set it to 1 while INC is 1 and the place is stored; it is not forgotten without power."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [20.2, 12.03], "kind": "supply", "side": "right", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "5 V ister, 3,3 V yetmez. Arka yüzde 3-5 V yazan modüllerde de böyledir.", "en": "It needs 5 V; 3.3 V is not enough. That is also true for modules with 3-5 V printed on the back."}, "source": "shop"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.4, 2.7], "d": 2.8, "ring": 0.4},
+    {"use": "mounting-hole", "at": [24.3, 2.7], "d": 2.8, "ring": 0.4},
+    {"use": "mounting-hole", "at": [2.4, 11.3], "d": 2.8, "ring": 0.4},
+    {"use": "mounting-hole", "at": [24.3, 11.3], "d": 2.8, "ring": 0.4},
+    {"use": "led-chip", "id": "power-led", "color": "red", "size": "0805", "at": [12.4, 1.4], "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Modüle güç gelince yanar.", "en": "Lit while the module has power."}},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [12.4, 3.6]},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [12.4, 12.4]},
+    {"use": "chip", "id": "chip", "at": [12.9, 8], "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "height": 1.6, "rot": 180, "title": {"tr": "X9C103 çipi", "en": "X9C103 chip"}, "info": {"tr": "İçinde art arda 99 direnç ve aralarında dolaşan bir kontak vardır. Kontağın yerini saklayabilir.", "en": "Inside are 99 resistors in a row and a contact that moves between them. It can store the place of the contact."}},
+    {"use": "silk-text", "at": [12.9, 7.3], "text": "X9C", "size": 0.95, "weight": 500, "color": "#aeb4bb"},
+    {"use": "silk-text", "at": [12.9, 8.7], "text": "103S", "size": 0.95, "weight": 500, "color": "#aeb4bb"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "Recommended operating conditions, supply voltage VCC 5 V ±10 %"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended operating conditions, supply voltage VCC 5 V ±10 %"},
+    "supplyMilliamps": {"value": 3, "source": "datasheet", "where": "DC operating characteristics, VCC active current ICC max 3 mA", "when": {"tr": "Yalnız çip, basamak değişirken en çok. Güç ışığı bunun içinde değildir.", "en": "The chip alone while it steps, at most. The power light is not included."}}
+  },
+  "works": {"as": "x9c103", "pins": {"select": "CS", "step": "INC", "direction": "U/D", "high": "VH", "slide": "VW", "low": "VL"}, "ohms": 10000, "source": "datasheet", "where": "Device description, Instructions and Programming, Mode Selection table; total resistance 10 kΩ, 100 wiper taps"},
+  "guide": [
+    {"text": {"tr": "VCC pinini 5 V'a, GND pinini GND'ye bağla.", "en": "Connect VCC to 5 V and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "INC, U/D ve CS pinlerini kartın üç dijital pinine bağla, örneğin 2, 3 ve 4.", "en": "Connect INC, U/D and CS to three digital pins of the board, for example 2, 3 and 4."}, "pins": ["INC", "U/D", "CS"]},
+    {"text": {"tr": "Denemek için VH pinini 5 V'a, VL pinini GND'ye, VW pinini A0 pinine bağla ve analogRead(A0) ile oku.", "en": "To try it out connect VH to 5 V, VL to GND and VW to A0, and read analogRead(A0)."}, "pins": ["VH", "VL", "VW"]},
+    {"text": {"tr": "X9C10X kitaplığında: X9C103 pot; pot.begin(2, 3, 4); pot.setPosition(50, true); Kitaplık olmadan: CS 0 iken INC pinini 1 ve 0 yaparak basamak basamak ilerle.", "en": "With the library X9C10X: X9C103 pot; pot.begin(2, 3, 4); pot.setPosition(50, true); Without a library: hold CS at 0 and move step by step with INC going to 1 and 0."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "X9C103S Digital Potentiometer Module, ProtoSupplies", "url": "https://protosupplies.com/product/x9c103s-digital-potentiometer-module/", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "X9C102, X9C103, X9C104, X9C503 Digitally Controlled Potentiometer, Renesas", "url": "https://www.renesas.com/en/document/dst/x9c102-x9c103-x9c104-x9c503-datasheet", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Size: shop page. Places of the pins and parts: photo on the same page, drawn over a millimetre grid; the pins of a row are 2.54 mm apart. Drawn from scratch, without logos.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The two rows do not stand exactly in the grid of a breadboard, says the shop page. The real total resistance can be 20 % off. Boards with X9C104 (100 kΩ) look the same."}
+}

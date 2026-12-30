@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "generic/gy-213v-hdc1080",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-213V-HDC1080",
+  "title": {"tr": "HDC1080 nem ve sıcaklık modülü (GY-213V)", "en": "HDC1080 humidity and temperature module (GY-213V)"},
+  "category": "sensor",
+  "summary": {"tr": "Nemi ve sıcaklığı I2C ile veren küçük mor kart. Sıcaklıkta yaklaşık 0,2, nemde yaklaşık 2 puan doğrulukla ölçer. Kartta regülatör yoktur ve arkasında 3,3 V ile beslenmesi yazılıdır.", "en": "A small purple board that gives humidity and temperature over I2C. It measures to within about 0.2 degrees and 2 points of humidity. It has no regulator, and the print on its back asks for 3.3 V."},
+  "chip": "HDC1080",
+  "aliases": ["CJMCU-1080", "GY213V", "HDC1000", "Texas Instruments", "nem", "sıcaklık", "humidity", "temperature", "I2C", "0x40"],
+  "size": [15.24, 15.24],
+  "pcb": {"outline": {"shape": "rect"}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "GND", "label": "-", "at": [3.81, 13.97], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Önünde yalnız eksi işareti vardır. Arkasında GND yazar.", "en": "The front only shows a minus sign. The back says GND."}, "source": "photo"}]},
+    {"id": "3V3", "label": "+", "at": [6.35, 13.97], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Arkasında Supply-3.3V yazar, 3,3 V ver. SDA ve SCL dirençleri bu pine bağlıdır; 5 V verirsen o hatlarda da 5 V olur ve ESP32 gibi kartlar zarar görür.", "en": "The back says Supply-3.3V, so give it 3.3 V. The resistors of SDA and SCL hang on this pin: with 5 V those lines carry 5 V too, which harms boards such as an ESP32."}, "source": "photo"}]},
+    {"id": "SDA", "label": "DA", "at": [8.89, 13.97], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. Ortadaki PU köprüsü lehimliyse direnci hazırdır.", "en": "Goes to the SDA pin of your board. Its resistor is ready as long as the bridge PU in the middle is joined."}, "source": "electropeak"}]},
+    {"id": "SCL", "label": "CL", "at": [11.43, 13.97], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Ortadaki PU köprüsü lehimliyse direnci hazırdır.", "en": "Goes to the SCL pin of your board. Its resistor is ready as long as the bridge PU in the middle is joined."}, "source": "electropeak"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [12.7, 2.54], "d": 3.3},
+    {"use": "chip", "id": "sensor", "at": [7.62, 4.4], "w": 3, "h": 3, "sides": [3, 0], "pitch": 1, "lead": "none", "height": 0.75, "mark": "none", "title": {"tr": "HDC1080 çipi", "en": "HDC1080 chip"}, "info": {"tr": "Üstündeki pencereden hava girer. Pencereye dokunma, su değdirme ve içine üfleme.", "en": "Air enters through the window on top. Do not touch the window, keep water away and do not blow into it."}},
+    {"use": "block", "at": [7.62, 4.4], "w": 1.3, "h": 1.3, "r": 0.1, "tone": "#c8641e", "height": 0.76},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [8.2, 7.1]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.3, 9.7]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [11.7, 9.7]},
+    {"use": "silk-frame", "at": [7.62, 9.7], "w": 3.2, "h": 1.9, "r": 0.4, "width": 0.18},
+    {"use": "block", "id": "pull-up-bridge", "at": [7.62, 9.7], "w": 2.5, "h": 1.2, "r": 0.3, "tone": "#c9ccd0", "height": 0.35, "title": {"tr": "Direnç köprüsü (PU)", "en": "Resistor bridge (PU)"}, "info": {"tr": "SDA ve SCL dirençlerini hatlara bağlar. Hatta çok sayıda I2C kartı varsa lehimi sökülüp dirençler ayrılabilir.", "en": "Connects the resistors to SDA and SCL. With many I2C boards on the lines the solder can be removed to take them off."}},
+    {"use": "silk-text", "at": [7.62, 8.05], "text": "PU", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 12], "text": "-", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [6.35, 12], "text": "+", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 12], "text": "DA", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 12], "text": "CL", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [13.3, 9.8], "rot": -90, "text": "Humidity &", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [14.5, 9.8], "rot": -90, "text": "Temp Sensor", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "Section 7.3 recommended operating conditions, VDD 2.7 to 5.5 V", "when": {"tr": "Çipin çalışma aralığının alt ucu.", "en": "Lower end of the working range of the chip."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 7.3 recommended operating conditions, VDD 2.7 to 5.5 V", "when": {"tr": "Çipin çalışma aralığının üst ucu. Aynı mor kart Si7021 ya da HTU21D ile de satılır; onlar 5 V'a dayanmaz.", "en": "Upper end of the working range of the chip. The same purple board is also sold with a Si7021 or HTU21D, and those do not stand 5 V."}},
+    "supplyMilliamps": {"value": 0.19, "source": "datasheet", "where": "Section 7.5, supply current during a humidity measurement, typical 190 µA", "when": {"tr": "Yalnız çip, nemi ölçtüğü anda. Isıtıcısı açılırsa 7,2 mA daha çeker.", "en": "The chip alone, at the moment it measures humidity. Its heater adds 7.2 mA when switched on."}},
+    "ioVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 7.1 gives 6 V as the absolute maximum of SCL and SDA; section 7.3 works up to 5.5 V", "when": {"tr": "SCL ve SDA için.", "en": "For SCL and SDA."}}
+  },
+  "i2c": {"addresses": ["0x40"], "source": "datasheet"},
+  "senses": [{"id": "celsius"}, {"id": "humidity"}],
+  "works": {"as": "hdc1080", "source": "datasheet", "where": "Section 8.5 programming, section 8.6 register maps, section 7.5 conversion times"},
+  "guide": [
+    {"text": {"tr": "+ pinini kartının 3,3 V pinine, - pinini GND pinine bağla. Sıraya dikkat et: kırmızı SparkFun HTU21D kartında artı ile eksi yer değiştirmiştir.", "en": "Connect + to the 3.3 V pin of your board and - to GND. Mind the order: on the red HTU21D board of SparkFun plus and minus are swapped."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "ClosedCube_HDC1080 kütüphanesini kur ve hdc1080.begin(0x40) yaz. readTemperature() ve readHumidity() her çağrıda yeni bir ölçüm yapar.", "en": "Install the library ClosedCube_HDC1080 and write hdc1080.begin(0x40). readTemperature() and readHumidity() take a new measurement at every call."}},
+    {"text": {"tr": "INA219 akım sensörü de 0x40 adresini kullanır. İkisini aynı hatta bağlayacaksan INA219 kartının adresini değiştir.", "en": "The current sensor INA219 uses 0x40 too. To have both on the same lines change the address of the INA219 board."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "HDC1080 Low Power, High Accuracy Digital Humidity Sensor with Temperature Sensor, SNAS672A, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/hdc1080.pdf", "accessed": "2026-12-30"},
+    {"id": "photo", "title": "ESP32 HDC1080 / GY-213V-HDC1080 pinout, espboards.dev (photos of both sides)", "url": "https://www.espboards.dev/sensors/hdc1080", "accessed": "2026-12-30"},
+    {"id": "mysensors", "title": "Air Humidity Sensor - Si7021, MySensors (guide with photos of the GY-21 and the GY-213V)", "url": "https://www.mysensors.org/build/humidity_si7021", "accessed": "2026-12-30"},
+    {"id": "electropeak", "title": "Interfacing HTU21D Temperature/Humidity Sensor with Arduino, ElectroPeak (the red board with the same bridge)", "url": "https://electropeak.com/learn/interfacing-htu21d-temperature-humidity-sensor-with-arduino/", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "HTU21D Breakout (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/HTU21D_Breakout", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Pins, print, colour and places of the parts: photos of both sides. Size and holes: the photos agree with the open SparkFun board of the same shape, with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The board has no maker who publishes a drawing, so the size is within about half a millimetre. The heater can be switched on, but its warmth is not in the values."}
+}

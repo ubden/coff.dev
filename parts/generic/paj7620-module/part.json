@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "generic/paj7620-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "CJMCU-7620 PAJ7620U2 Gesture Recognition Sensor Module",
+  "title": {"tr": "El hareketi sensörü (PAJ7620U2)", "en": "Hand gesture sensor (PAJ7620U2)"},
+  "category": "sensor",
+  "summary": {"tr": "Elinin üstünden hangi yöne geçtiğini, yaklaştığını, daire çizdiğini ya da el salladığını anlayan küçük mor kart. Lambayı dokunmadan açıp kapatabilirsin. Kartı çevirirsen yönler de döner; yukarı dediğin sola dönüşür.", "en": "A small purple board that tells which way your hand passes over it, whether it comes nearer, draws a circle or waves. Switch a lamp without touching it. Turn the board and the directions turn too: your up becomes a left."},
+  "chip": "PAJ7620U2",
+  "aliases": ["PAJ7620", "PAJ7620U2", "el hareketi", "jest", "hareket algılama", "dokunmadan", "gesture", "hand", "swipe", "touchless", "RevEng", "I2C", "0x73", "CJMCU", "CJMCU-7620"],
+  "size": [20.18, 16],
+  "pcb": {"outline": {"shape": "rect", "radius": 1}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [1.3, 2.92], "kind": "supply", "side": "left", "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "3,3 V ver. Satıcı sayfası bir yerde 5 V'a kadar, bir yerde 3,3 V'a kadar yazar; güvenli olan 3,3 V'tur. Arduino Uno'da 3.3V yazan pine bağla.", "en": "Give it 3.3 V. The shop page says up to 5 V in one place and up to 3.3 V in another; 3.3 V is the safe choice. On an Arduino Uno use the pin marked 3.3V."}, "source": "shop"}]},
+    {"id": "GND", "at": [1.3, 5.46], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SCL", "at": [1.3, 8], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "caution", "text": {"tr": "Kartının SCL pinine bağlanır. Uno gibi 5 V'luk bir kartta araya seviye çevirici koy.", "en": "Goes to the SCL pin of your board. With a 5 V board such as the Uno put a level shifter in between."}, "source": "shop"}]},
+    {"id": "SDA", "at": [1.3, 10.54], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "caution", "text": {"tr": "Kartının SDA pinine bağlanır. Uno gibi 5 V'luk bir kartta araya seviye çevirici koy.", "en": "Goes to the SDA pin of your board. With a 5 V board such as the Uno put a level shifter in between."}, "source": "shop"}]},
+    {"id": "INT", "at": [1.3, 13.08], "kind": "output", "side": "left", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Haber pini. Bir hareket görünce 0 olur, program hareketi okuyunca 1 olur. Boş bırakabilirsin.", "en": "Alarm pin. It goes to 0 when a movement was seen and back to 1 when the program reads it. You can leave it open."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "silk-text", "at": [4, 2.92], "text": "VCC", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [4, 5.46], "text": "GND", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [4, 8], "text": "SCL", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [4, 10.54], "text": "SDA", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [4, 13.08], "text": "INT", "size": 1.1, "weight": 700},
+    {"use": "mounting-hole", "at": [18.05, 2.63], "d": 3, "ring": 0.35},
+    {"use": "chip", "id": "sensor", "at": [13.1, 9.6], "rot": 90, "w": 5.2, "h": 3, "sides": [0, 0], "lead": "none", "height": 2, "mark": "none", "title": {"tr": "PAJ7620U2 çipi", "en": "PAJ7620U2 chip"}, "info": {"tr": "Bir pencereden gözün görmediği ışık çıkar, elinden geri dönen ışığa küçük bir kamera bakar. Çip resimleri kendisi karşılaştırır ve elinin hangi yöne gittiğini bulur.", "en": "Light that your eyes cannot see leaves through one window, and a tiny camera looks at what comes back from your hand. The chip compares the pictures by itself and finds out which way your hand went."}},
+    {"use": "block", "at": [13.1, 8.1], "w": 2, "h": 1.5, "tone": "#5b4a34", "r": 0.15, "height": 2.02},
+    {"use": "disc", "at": [13.1, 10.7], "d": 0.6, "tone": "#8a6a2a", "height": 2.03},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.85, 6.1]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.7, 7.5]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.6, 4]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.6, 3.7], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.6, 13.4]},
+    {"use": "sot23", "id": "regulator", "pins": 3, "at": [17.75, 10.4], "rot": 0, "title": {"tr": "Regülatör", "en": "Regulator"}, "info": {"tr": "Çipe temiz bir besleme sağlar.", "en": "Gives the chip a clean supply."}},
+    {"use": "sot23", "pins": 3, "at": [9.6, 3.9], "rot": 180},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.3, 9.6]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.3, 11.1]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.3, 12.65]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.8, "source": "shop", "where": "Electrical Parameters, Input Voltage 2.8V ~ 3.3V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.3, "source": "shop", "where": "Electrical Parameters, Input Voltage 2.8V ~ 3.3V", "when": {"tr": "Çalışma aralığının güvenli üst ucu.", "en": "Safe upper end of the working range."}},
+    "supplyMilliamps": {"value": 2.82, "source": "shop", "where": "Operating current: 2.82 mA (typical)", "when": {"tr": "Normal hızda, tipik.", "en": "At normal speed, typical."}}
+  },
+  "i2c": {"addresses": ["0x73"], "source": "shop"},
+  "senses": [{"id": "gesture"}],
+  "works": {"as": "paj7620", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 7: bank select 0xEF, ID 0x00 and 0x01, interrupt masks 0x41 and 0x42, flags 0x43 and 0x44, idle time and enable in bank 1"},
+  "guide": [
+    {"text": {"tr": "VCC pinini 3,3 V'a, GND pinini GND'ye bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect VCC to 3.3 V and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "RevEng PAJ7620 kütüphanesini kur. RevEng_PAJ7620 sensor; yaz, setup içinde sensor.begin() ile başlat. loop içinde sensor.readGesture() sana GES_UP, GES_LEFT ya da GES_WAVE gibi bir sonuç verir; hareket yoksa GES_NONE gelir.", "en": "Install the RevEng PAJ7620 library. Write RevEng_PAJ7620 sensor; and start it in setup with sensor.begin(). In loop sensor.readGesture() gives you a result such as GES_UP, GES_LEFT or GES_WAVE, or GES_NONE when nothing moved."}},
+    {"text": {"tr": "Elini çipin 5 ile 15 cm üstünden geçir. Çok yavaş ya da kolunla birlikte geçirirsen çip hareketi seçemeyebilir.", "en": "Move your hand 5 to 15 cm above the chip. If you move very slowly or with your whole arm, the chip may not make it out."}},
+    {"text": {"tr": "Yönler kartla birlikte döner. Pinler solda kalacak biçimde tutarsan RevEng kütüphanesinin yönleri tutar. Eski paj7620.h kütüphanesi yönleri başka adlandırır: orada yukarı yerine sağ ya da sol görürsen ya kartı çevir ya da adları programda değiştir.", "en": "The directions turn with the board. Hold it with the pins at the left and the directions of the RevEng library are right. The old library paj7620.h names them differently: if you see right or left instead of up there, turn the board or swap the names in your program."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "PAJ7620U2 gesture recognition sensor module, Siqma Robotics (shop page with data, size and photos)", "url": "https://store.siqma.com/CJMCU/paj7620u2-gesture-recognition-sensor.html", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "PAJ7620U2 data sheet, version 1.5, PixArt Imaging (copy at Seeed Studio)", "url": "https://files.seeedstudio.com/wiki/Grove_Gesture_V_1.0/res/PAJ7620U2_DS_v1.5_05012022_Confidential.pdf", "accessed": "2026-12-30"},
+    {"id": "library", "title": "RevEng PAJ7620, Arduino library by Aaron Crandall (names of the commands and directions)", "url": "https://github.com/acrandal/RevEng_PAJ7620", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Size, hole and names of the pins: shop page. Places of the holes, the chip and the small parts, and which way the chip sits: read from the two photos of the shop, straightened with the size of the board. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The shop page gives 3.3 to 5 V in one table and 2.8 to 3.3 V in another; the lower one is used. What the two small three-legged parts are is read from their look. Following a finger and the size of the hand are not simulated."}
+}

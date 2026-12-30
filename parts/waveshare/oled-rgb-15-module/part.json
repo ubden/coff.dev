@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "waveshare/oled-rgb-15-module",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "1.5inch RGB OLED Module",
+  "title": {"tr": "Renkli OLED ekran (1,5 inç)", "en": "Colour OLED display (1.5 inch)"},
+  "category": "display",
+  "summary": {"tr": "128 x 128 noktalı renkli ekran. Her nokta kendi ışığını verir, bu yüzden siyah gerçekten siyahtır ve karanlık resimler çok az akım ister. Hep aynı resmi günlerce gösterme, iz bırakır.", "en": "A colour display with 128 x 128 dots. Every dot makes its own light, so black is really black and dark pictures need little current. Do not show the same picture for days, it leaves a trace."},
+  "chip": "SSD1351",
+  "aliases": ["14747", "SSD1351", "OLED", "renkli OLED", "colour OLED", "color OLED", "renkli ekran", "1.5 inch", "1,5 inç", "128x128", "SPI ekran"],
+  "size": [44.5, 37],
+  "pcb": {"outline": {"shape": "path", "d": "M2 0H42.5A2 2 0 0 1 44.5 2V35A2 2 0 0 1 42.5 37H39.6A1.5 1.5 0 0 1 38.1 35.5H7.9A1.5 1.5 0 0 1 6.4 37H2A2 2 0 0 1 0 35V2A2 2 0 0 1 2 0z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [2.0, 10.88], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Modülde 3,3 V regülatörü var, bu yüzden 5 V da alır. Sinyaller yine 3,3 V olmalı.", "en": "The module has a 3.3 V regulator, so it takes 5 V too. The signals still have to be 3.3 V."}, "source": "sch"}]},
+    {"id": "GND", "at": [2.0, 13.42], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "DIN", "at": [2.0, 15.96], "kind": "input", "side": "left", "functions": ["SPI MOSI"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici 5 V da yazar, ama devre şemasında bu pin 3,3 V ile çalışan çipe doğrudan gider.", "en": "Give it 3.3 V signals only. The maker names 5 V too, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]},
+    {"id": "CLK", "at": [2.0, 18.5], "kind": "input", "side": "left", "functions": ["SPI SCK"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici 5 V da yazar, ama devre şemasında bu pin 3,3 V ile çalışan çipe doğrudan gider.", "en": "Give it 3.3 V signals only. The maker names 5 V too, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]},
+    {"id": "CS", "at": [2.0, 21.04], "kind": "input", "side": "left", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines each one gets a CS pin of its own."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici 5 V da yazar, ama devre şemasında bu pin 3,3 V ile çalışan çipe doğrudan gider.", "en": "Give it 3.3 V signals only. The maker names 5 V too, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]},
+    {"id": "DC", "at": [2.0, 23.58], "kind": "input", "side": "left", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici 5 V da yazar, ama devre şemasında bu pin 3,3 V ile çalışan çipe doğrudan gider.", "en": "Give it 3.3 V signals only. The maker names 5 V too, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]},
+    {"id": "RST", "at": [2.0, 26.12], "kind": "input", "side": "left", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici 5 V da yazar, ama devre şemasında bu pin 3,3 V ile çalışan çipe doğrudan gider.", "en": "Give it 3.3 V signals only. The maker names 5 V too, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 2.4, "ring": 0.6},
+    {"use": "mounting-hole", "at": [2.5, 34.9], "d": 2.4, "ring": 0.6},
+    {"use": "mounting-hole", "at": [42, 2.5], "d": 2.4, "ring": 0.6},
+    {"use": "mounting-hole", "at": [42, 34.9], "d": 2.4, "ring": 0.6},
+    {"use": "silk-text", "at": [3.4, 10.88], "text": "VCC", "size": 0.72, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.4, 13.42], "text": "GND", "size": 0.72, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.4, 15.96], "text": "DIN", "size": 0.72, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.4, 18.5], "text": "CLK", "size": 0.72, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.4, 21.04], "text": "CS", "size": 0.72, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.4, 23.58], "text": "DC", "size": 0.72, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [3.4, 26.12], "text": "RST", "size": 0.72, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [42.0, 18.5], "text": "1.5inch RGB OLED Module", "size": 1.5, "weight": 700, "rot": -90},
+    {"use": "block", "at": [22.1, 35.4], "w": 28.2, "h": 2.6, "tone": "#4c7f6d", "r": 0.3, "height": 0.5},
+    {"use": "block", "at": [22.1, 33.6], "w": 23, "h": 2.0, "tone": "#b9bab6", "r": 0.1, "height": 0.9},
+    {"use": "block", "at": [22.1, 17.3], "w": 34, "h": 34.2, "tone": "#1a2230", "r": 0.2, "height": 1.0},
+    {"use": "screen", "id": "screen", "at": [22.1, 16.0], "w": 26.86, "h": 26.86, "frame": [1.5, 1.5, 1.5, 1.5], "kind": "oled", "pixels": [128, 128], "height": 1.2, "title": {"tr": "Renkli OLED ekran", "en": "Colour OLED screen"}, "info": {"tr": "128 x 128 nokta, her nokta kırmızı, yeşil ve mavi üç minik ışıktan oluşur. Arkasında başka bir ışık yoktur; siyah nokta sönük noktadır.", "en": "128 x 128 dots, each made of three tiny lights: red, green and blue. There is no other light behind them; a black dot is a dot that is off."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V/5V"},
+    "supplyMilliamps": {"value": 60, "source": "wiki", "where": "Questions and answers, working current at 3.3 V: about 60 mA for full white and 4 mA for full black", "when": {"tr": "Bütün ekran beyazken, 3,3 V ile. Bütün ekran siyahken yaklaşık 4 mA.", "en": "With the whole screen white, at 3.3 V. With the whole screen black about 4 mA."}},
+    "inputHighVoltsMin": {"value": 2.64, "source": "chip", "where": "Table 12-1, DC characteristics, high logic input level, min 0.8 x VDDIO; calculated for VDDIO = 3.3 V", "when": {"tr": "Çip modüldeki 3,3 V ile çalışırken.", "en": "While the chip runs on the 3.3 V of the module."}},
+    "ioVoltsMax": {"value": 3.6, "source": "chip", "where": "Table 11-1, maximum ratings, input voltage up to VDDIO + 0.3 V; calculated for VDDIO = 3.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives while it runs on 3.3 V. Normally give it 3.3 V signals."}}
+  },
+  "works": {"as": "ssd1351", "pins": {"command": "DC", "select": "CS", "reset": "RST"}, "source": "wiki", "where": "Pinout: DC low is a command, high is data, CS and RST active low"},
+  "guide": [
+    {"text": {"tr": "GND pinini GND pinine, VCC pinini kartın 3,3 V ya da 5 V pinine bağla.", "en": "Connect GND to GND and VCC to the 3.3 V or the 5 V pin of the board."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "CLK pinini kartın SCK pinine, DIN pinini MOSI pinine bağla. CS, DC ve RST için üç boş dijital pin seç.", "en": "Connect CLK to SCK and DIN to MOSI of the board. Choose three free digital pins for CS, DC and RST."}, "pins": ["CLK", "DIN", "CS", "DC", "RST"]},
+    {"text": {"tr": "Programda Adafruit_SSD1351 kütüphanesini kullan: Adafruit_SSD1351 tft(128, 128, &SPI, CS, DC, RST); ve tft.begin(); yaz.", "en": "In the program use the library Adafruit_SSD1351: write Adafruit_SSD1351 tft(128, 128, &SPI, CS, DC, RST); and tft.begin();"}},
+    {"text": {"tr": "Yalnız güç bağlarsan ekran karanlık kalır, çünkü arka ışığı yoktur. Program bir şey çizince yanar.", "en": "With only the power connected the display stays dark, because it has no backlight. It lights up when the program draws something."}},
+    {"text": {"tr": "Uno gibi 5 V ile çalışan kartta sinyal hatlarına seviye çevirici koy. ESP32 ve Pico gibi 3,3 V kartlar doğrudan bağlanır.", "en": "On a 5 V board such as an Uno put a level shifter on the signal lines. 3.3 V boards such as ESP32 and Pico connect directly."}, "pins": ["DIN", "CLK", "CS", "DC", "RST"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "1.5inch RGB OLED Module, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/1.5inch_RGB_OLED_Module", "accessed": "2026-12-30"},
+    {"id": "product", "title": "1.5inch RGB OLED Module, Waveshare product page with size drawing and photos", "url": "https://www.waveshare.com/1.5inch-rgb-oled-module.htm", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "1.5inch RGB OLED Module schematic, Waveshare", "url": "https://files.waveshare.com/upload/a/a3/1.5inch_RGB_OLED_Module_Schematic.pdf", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "SSD1351 datasheet revision 1.5, Solomon Systech (copy at Waveshare)", "url": "https://files.waveshare.com/upload/a/a7/SSD1351-Revision_1.5.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 44.5 x 37 mm and holes: size drawing on the product page; pin row and glass measured on the same picture. Picture 26.86 mm square: wiki page. Pin order: photo of the back. The names are printed on the back and drawn on the front here; the socket on the back is not drawn. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The maker writes that supply and signals should have the same voltage, but the diagram shows no level shifter behind the 3.3 V regulator. The place of the picture inside the glass is measured on a photo."}
+}

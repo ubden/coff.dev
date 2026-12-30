@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "generic/st7735-tft-144",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "1.44 inch ST7735S TFT 128x128 (MSP1443)",
+  "title": {"tr": "Kare renkli ekran (1,44 inç)", "en": "Square colour display (1.44 inch)"},
+  "category": "display",
+  "summary": {"tr": "128 x 128 noktalı, küçük ve ucuz bir renkli ekran. Az nokta olduğu için Uno gibi yavaş bir kart da resmi çabuk doldurur. Sinyalleri 3,3 V olmalı, 5 V verme.", "en": "A small, cheap colour display with 128 x 128 dots. It has few dots, so even a slow board such as an Uno fills it quickly. Its signals must be 3.3 V, not 5 V."},
+  "chip": "ST7735S",
+  "aliases": ["ST7735", "ST7735S", "TFT", "renkli ekran", "colour display", "color display", "LCD", "1.44 inch", "1,44 inç", "128x128", "MSP1443", "SPI ekran", "greentab"],
+  "size": [29.7, 43.36],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.3}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [5.96, 40.86], "kind": "supply", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "En kolayı 5 V vermektir: arkadaki J1 köprüsü açıkken bir regülatör bunu 3,3 V'a düşürür. 3,3 V ile beslemek için J1'in lehimle kapatılması gerekir; J1 kapalıysa 5 V verme.", "en": "The easiest way is 5 V: while the bridge J1 on the back is open, a regulator lowers it to 3.3 V. For a 3.3 V supply J1 has to be closed with solder; do not give it 5 V when J1 is closed."}, "source": "sch"}]},
+    {"id": "GND", "at": [8.5, 40.86], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "CS", "at": [11.04, 40.86], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "wiki"}]},
+    {"id": "RESET", "at": [13.58, 40.86], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "wiki"}]},
+    {"id": "A0", "at": [16.12, 40.86], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Başka ekranlarda adı DC ya da RS olur. Analog pinle ilgisi yoktur.", "en": "Tells whether the data being sent is a picture or a command. Other displays call it DC or RS. It has nothing to do with an analog pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [18.66, 40.86], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"], "notes": [{"level": "caution", "text": {"tr": "Adı SDA olsa da bu I2C değildir. Kartın SPI veri çıkışına (MOSI) gider.", "en": "This is not I2C although it is called SDA. It goes to the SPI data output (MOSI) of the board."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "wiki"}]},
+    {"id": "SCK", "at": [21.2, 40.86], "kind": "input", "side": "bottom", "functions": ["SPI SCK"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "wiki"}]},
+    {"id": "LED", "at": [23.74, 40.86], "kind": "input", "side": "bottom", "functions": ["Backlight"], "notes": [{"level": "caution", "text": {"tr": "Arka ışığın akımı bu pinden gelir. 3,3 V pinine bağla; boş kalırsa ekran karanlık görünür.", "en": "The current of the backlight comes in here. Connect it to 3.3 V; left open the display looks dark."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "silk-frame", "at": [14.85, 40.86], "w": 20.4, "h": 2.6, "width": 0.2},
+    {"use": "silk-text", "at": [5.96, 38.78], "text": "VCC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [8.5, 38.78], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [11.04, 38.78], "text": "CS", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [13.58, 38.78], "text": "RST", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.12, 38.78], "text": "A0", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [18.66, 38.78], "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [21.2, 38.78], "text": "SCK", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [23.74, 38.78], "text": "LED", "size": 0.95, "weight": 700},
+    {"use": "block", "at": [14.85, 19.58], "w": 29.5, "h": 36.5, "tone": "#e4e6e8", "r": 0.4, "height": 2.4},
+    {"use": "screen", "id": "screen", "at": [14.85, 17.14], "w": 26.2, "h": 27.2, "frame": [0.85, 1.3, 0.85, 3.74], "kind": "tft", "pixels": [128, 128], "height": 2.6, "title": {"tr": "Renkli ekran", "en": "Colour screen"}, "info": {"tr": "128 x 128 nokta, her nokta kırmızı, yeşil ve mavi üç parçadan oluşur. Noktalar kendi ışığını vermez, arkasındaki beyaz ışık yanmazsa görünmezler.", "en": "128 x 128 dots, each made of a red, a green and a blue part. The dots make no light of their own; without the white light behind them you cannot see them."}},
+    {"use": "block", "at": [14.85, 35.8], "w": 16.75, "h": 3, "tone": "#a9772f", "r": 0.2, "height": 2.45},
+    {"use": "block", "at": [14.85, 35.6], "w": 9, "h": 1.4, "tone": "#1a1b1d", "r": 0.1, "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Product parameters, VCC power voltage 3.3V~5V", "when": {"tr": "3,3 V ile J1 köprüsü kapalı olmalı.", "en": "With 3.3 V the bridge J1 has to be closed."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Product parameters, VCC power voltage 3.3V~5V", "when": {"tr": "J1 köprüsü açıkken. J1 kapalıysa en çok 3,3 V ver.", "en": "With the bridge J1 open. If J1 is closed give it 3.3 V at most."}},
+    "logicVolts": {"value": 3.3, "source": "wiki", "where": "Product parameters, logic IO port voltage 3.3V (TTL)"},
+    "inputHighVoltsMin": {"value": 2.31, "source": "chip", "where": "Section 7.2, logic high input voltage, min 0.7 x VDDI; calculated for VDDI = 3.3 V", "when": {"tr": "Çip modüldeki 3,3 V ile çalışırken.", "en": "While the chip runs on the 3.3 V of the module."}},
+    "ioVoltsMax": {"value": 3.6, "source": "chip", "where": "Section 7.1, absolute operation range, -0.3 to VDDI + 0.3 V; calculated for VDDI = 3.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives while it runs on 3.3 V. Normally give it 3.3 V signals."}}
+  },
+  "works": {"as": "st7735", "pins": {"command": "A0", "select": "CS", "reset": "RESET", "light": "LED"}, "source": "wiki", "where": "Interface definition: A0 selects register or data, CS and RESET active low, LED lit when high"},
+  "guide": [
+    {"text": {"tr": "GND pinini GND pinine, VCC pinini kartın 5 V pinine bağla (3,3 V kullanacaksan VCC notundaki J1 köprüsüne bak). LED pinini 3,3 V pinine bağla.", "en": "Connect GND to GND and VCC to the 5 V pin of the board (for 3.3 V see the note about the bridge J1 at VCC). Connect LED to 3.3 V."}, "pins": ["GND", "VCC", "LED"]},
+    {"text": {"tr": "SCK pinini kartın SCK pinine, SDA pinini MOSI pinine bağla. CS, A0 ve RESET için üç boş dijital pin seç.", "en": "Connect SCK to SCK and SDA to MOSI of the board. Choose three free digital pins for CS, A0 and RESET."}, "pins": ["SCK", "SDA", "CS", "A0", "RESET"]},
+    {"text": {"tr": "Programda Adafruit_ST7735 kütüphanesini kullan ve tft.initR(INITR_144GREENTAB); yaz. Başka bir seçenekle resim bir iki nokta kayar ve kenarda karışık noktalar kalır.", "en": "In the program use the library Adafruit_ST7735 and write tft.initR(INITR_144GREENTAB); With another option the picture is shifted by a dot or two and stray dots stay at the edge."}},
+    {"text": {"tr": "Uno gibi 5 V ile çalışan kartta sinyal hatlarına seviye çevirici koy. ESP32 ve Pico gibi 3,3 V kartlar doğrudan bağlanır.", "en": "On a 5 V board such as an Uno put a level shifter on the signal lines. 3.3 V boards such as ESP32 and Pico connect directly."}, "pins": ["CS", "RESET", "A0", "SDA", "SCK"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "1.44inch SPI Module ST7735S SKU:MSP1443, LCD wiki (maker page)", "url": "https://www.lcdwiki.com/1.44inch_SPI_Module_ST7735S_SKU:MSP1443", "accessed": "2026-12-30"},
+    {"id": "size", "title": "MSP1443 dimension drawing, LCD wiki", "url": "https://www.lcdwiki.com/images/1/16/MSP1443-011.png", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "MSP1443 circuit diagram, LCD wiki", "url": "https://www.lcdwiki.com/res/MSP1443/MSP1443-1.4-SPI.pdf", "accessed": "2026-12-30"},
+    {"id": "panel", "title": "QD14414B 1.44 inch TFT specification v1.1, QDtech", "url": "https://www.lcdwiki.com/res/MSP1443/QD14414B_specification_v1.1.pdf", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "ST7735S datasheet, Sitronix (copy at LCD wiki)", "url": "https://www.lcdwiki.com/res/MSP1443/ST7735S_V1.1_20111121.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board, pin row and place of the panel: dimension drawing of the module. Panel 29.5 x 36.5 mm and picture 26.2 x 27.2 mm: outline drawing of the QD14414B. Colours: photos on the wiki page. On the real board the names are printed on the back. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "This is the board MSP1443; many shops sell copies with another pin order. The page gives no power. That the picture starts at column 2 and row 3 of the memory follows from the libraries, not from a page of the maker."}
+}

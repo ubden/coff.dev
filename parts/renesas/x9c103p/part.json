@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "renesas/x9c103p",
+  "kind": "part",
+  "brand": "Renesas",
+  "name": "X9C103P",
+  "title": {"tr": "Yerini unutmayan dijital potansiyometre (X9C103)", "en": "Digital potentiometer that keeps its place (X9C103)"},
+  "category": "chip",
+  "summary": {"tr": "Programın basamak basamak çevirdiği 10 kΩ'luk potansiyometre, 100 yeri vardır. SPI ya da I2C istemez, üç dijital pin yeter. Yerini elektrik kesilince de hatırlayabilir; ama nerede olduğunu programa söyleyemez, bu yüzden önce 100 basamak aşağı in ve oradan say.", "en": "A potentiometer of 10 kΩ with 100 places that your program turns step by step. It needs no SPI or I2C, three digital pins are enough. It can remember its place without power, but it cannot tell the program where it is, so first go down 100 steps and count from there."},
+  "aliases": ["X9C103", "X9C103PZ", "X9C103PIZ", "digital potentiometer", "digipot", "dijital potansiyometre", "ayarlı direnç", "ses ayarı", "volume", "DIP-8", "10k"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "INC", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "functions": ["Step"], "notes": [{"level": "info", "text": {"tr": "1'den 0'a her inişte sürgü bir basamak kayar.", "en": "Each time it goes from 1 to 0 the contact moves by one step."}, "source": "datasheet"}]},
+    {"id": "U/D", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "functions": ["Direction"], "notes": [{"level": "info", "text": {"tr": "1 iken sürgü VH ucuna, 0 iken VL ucuna doğru gider.", "en": "At 1 the contact moves towards VH, at 0 towards VL."}, "source": "datasheet"}]},
+    {"id": "VH", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "functions": ["High end"], "notes": [{"level": "info", "text": {"tr": "Direncin üst ucu.", "en": "The high end of the resistor."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "functions": ["GND"]},
+    {"id": "VW", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "functions": ["Wiper"], "notes": [{"level": "caution", "text": {"tr": "Sürgü. Üzerinden 4,4 mA'den fazlası geçmesin; motor ya da lamba sürmez.", "en": "The sliding contact. No more than 4.4 mA may flow through it; it cannot drive a motor or a lamp."}, "source": "datasheet"}]},
+    {"id": "VL", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "functions": ["Low end"], "notes": [{"level": "info", "text": {"tr": "Direncin alt ucu.", "en": "The low end of the resistor."}, "source": "datasheet"}]},
+    {"id": "CS", "at": [8.02, 3.81], "kind": "input", "style": "lead", "side": "right", "functions": ["Chip select"], "notes": [{"level": "info", "text": {"tr": "0 iken çip dinler. INC 1 iken bunu 1 yaparsan yer kaydedilir.", "en": "The chip listens at 0. Set it to 1 while INC is 1 and the place is stored."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "5 V ister, 3,3 V yetmez.", "en": "It needs 5 V; 3.3 V is not enough."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["X9C103P"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Sol üstteki iki bacak basamak ve yön girişidir, CS sağ yandadır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The two legs at the top left are the inputs for step and direction, CS is on the right side."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "Recommended operating conditions, supply voltage VCC 5 V ±10 %"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended operating conditions, supply voltage VCC 5 V ±10 %"},
+    "supplyMilliamps": {"value": 3, "source": "datasheet", "where": "DC operating characteristics, VCC active current ICC max 3 mA", "when": {"tr": "Basamak değişirken en çok.", "en": "At most, while it steps."}},
+    "inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "DC operating characteristics, INC, U/D and CS input HIGH voltage VIH min 2 V", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}},
+    "ioVoltsMax": {"value": 5, "source": "datasheet", "where": "Electrical specifications, VH and VL terminal voltage max +5 V"},
+    "ioMilliampsMax": {"value": 4.4, "source": "datasheet", "where": "Electrical specifications, wiper current max 4.4 mA", "when": {"tr": "Potansiyometrenin üç ucu için üst sınır.", "en": "The upper edge for the three ends of the potentiometer."}}
+  },
+  "works": {"as": "x9c103", "pins": {"select": "CS", "step": "INC", "direction": "U/D", "high": "VH", "slide": "VW", "low": "VL"}, "ohms": 10000, "source": "datasheet", "where": "Pin descriptions, Principles of operation, Mode selection table; total resistance 10 kΩ, 100 wiper taps"},
+  "guide": [
+    {"text": {"tr": "VCC bacağını 5 V'a, VSS bacağını GND'ye bağla.", "en": "Connect VCC to 5 V and VSS to GND."}, "pins": ["VCC", "VSS"]},
+    {"text": {"tr": "INC, U/D ve CS bacaklarını kartın üç dijital pinine bağla, örneğin 2, 3 ve 4.", "en": "Connect INC, U/D and CS to three digital pins of the board, for example 2, 3 and 4."}, "pins": ["INC", "U/D", "CS"]},
+    {"text": {"tr": "VH ucunu 5 V'a, VL ucunu GND'ye bağla. VW ucunda programla değişen bir gerilim çıkar.", "en": "Connect VH to 5 V and VL to GND. At VW there is a voltage that your program changes."}, "pins": ["VH", "VW", "VL"]},
+    {"text": {"tr": "X9C10X kitaplığında: X9C103 pot; pot.begin(2, 3, 4); pot.setPosition(50, true); Kitaplık olmadan CS 0 iken INC bacağını 1 ve 0 yaparak ilerle.", "en": "With the library X9C10X: X9C103 pot; pot.begin(2, 3, 4); pot.setPosition(50, true); Without a library move step by step with INC going to 1 and 0 while CS is 0."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "X9C102, X9C103, X9C104, X9C503 Digitally Controlled Potentiometer datasheet, Renesas (FN8222 Rev 4.00)", "url": "https://www.renesas.com/en/document/dst/x9c102-x9c103-x9c104-x9c503-datasheet", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Renesas datasheet FN8222: page 1 (pin configuration, 8 Ld PDIP) and page 3 (pin descriptions). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The place at which a new chip stands is not in the data sheet; the app begins in the middle. The end to end resistance differs by up to 20 % between chips."}
+}

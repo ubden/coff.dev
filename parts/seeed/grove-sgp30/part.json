@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "seeed/grove-sgp30",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - VOC and eCO2 Gas Sensor (SGP30)",
+  "title": {"tr": "Hava kalitesi sensörü (Grove SGP30)", "en": "Air quality sensor (Grove SGP30)"},
+  "category": "sensor",
+  "summary": {"tr": "Havadaki alkol, çözücü ve benzeri buharları (TVOC) milyarda bir olarak verir, bundan bir karbondioksit değeri tahmin eder (eCO2). Karbondioksiti gerçekten ölçmez. Açıldıktan sonraki ilk 15 saniye hep 400 ve 0 gelir.", "en": "Gives vapours such as alcohol and solvents in the air (TVOC) in parts per billion and guesses a carbon dioxide value from them (eCO2). It does not really measure carbon dioxide. In the first 15 seconds after the start it always says 400 and 0."},
+  "chip": "SGP30",
+  "aliases": ["Grove", "Seeed", "SGP30", "TVOC", "eCO2", "VOC", "gaz", "hava kalitesi", "gas", "air quality", "Sensirion", "I2C", "0x58"],
+  "size": [41.91, 23.85],
+  "pcb": {"outline": {"shape": "path", "d": "M0 9.23L0 2.73A0.8 0.8 0 0 1 0.8 1.93L7.81 1.93A0.3 0.3 0 0 0 8.1 1.63A1.93 1.93 0 0 1 11.91 1.63A0.3 0.3 0 0 0 12.2 1.93L27.31 1.93A0.3 0.3 0 0 1 27.6 2.23A2.42 2.42 0 0 0 32.41 2.23A0.3 0.3 0 0 1 32.7 1.93L39.2 1.93A0.8 0.8 0 0 1 40.01 2.73L40 9.83A0.2 0.2 0 0 0 40.21 10.03A1.91 1.91 0 0 1 40.2 13.83A0.2 0.2 0 0 0 40.01 14.03L40 21.13A0.81 0.81 0 0 1 39.2 21.93L32.7 21.93A0.3 0.3 0 0 1 32.41 21.63A2.42 2.42 0 0 0 27.6 21.63A0.3 0.3 0 0 1 27.31 21.93L12.1 21.93A0.2 0.2 0 0 0 11.91 22.13A1.92 1.92 0 0 1 8.1 22.13A0.2 0.2 0 0 0 7.91 21.93L0.8 21.93A0.8 0.8 0 0 1 0 21.13L0 14.63A0.3 0.3 0 0 1 0.3 14.33A2.42 2.42 0 0 0 0.3 9.53A0.3 0.3 0 0 1 0 9.23Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SCL", "at": [5.25, 14.92], "kind": "input", "style": "socket", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [5.25, 12.92], "kind": "io", "style": "socket", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Adresi 0x58'dir ve değişmez.", "en": "Its address is 0x58 and cannot be changed."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [5.25, 10.92], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimini ver: Uno için 5 V, ESP32 ya da Pico için 3,3 V. SCL ve SDA bu gerilime kadar çıkar. Sensörün kendisini modüldeki 1,8 V regülatör besler.", "en": "Feed it the signal voltage of your board: 5 V for an Uno, 3.3 V for an ESP32 or Pico. SCL and SDA rise up to this voltage. A 1.8 V regulator on the module feeds the sensor itself."}, "source": "sch"}]},
+    {"id": "GND", "at": [5.25, 8.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.93], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.93], "d": 2.2},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [22.93, 9.02]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [22.93, 7.24]},
+    {"use": "sot23", "id": "reg", "pins": 3, "at": [15.94, 11.68], "rot": 270, "title": {"tr": "1,8 V regülatör", "en": "1.8 V regulator"}, "info": {"tr": "VCC gerilimini sensörün istediği 1,8 V'a düşürür.", "en": "Lowers the voltage at VCC to the 1.8 V that the sensor wants."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [15.06, 8.13], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.83, 8.13], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [15.06, 15.37], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.83, 15.37], "rot": 90},
+    {"use": "sot23", "id": "shift", "pins": 3, "at": [19.37, 11.68], "rot": 270, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "Yanındaki eşiyle birlikte kartının sinyalini 1,8 V'a, sensörün cevabını da kartının gerilimine çevirir.", "en": "Together with its twin beside it, it converts the signal of your board to 1.8 V and the answer of the sensor to the voltage of your board."}},
+    {"use": "sot23", "pins": 3, "at": [22.92, 11.68], "rot": 270},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [22.93, 14.61]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [19.37, 14.61]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [20.39, 8.13], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [18.61, 8.13], "rot": 90},
+    {"use": "block", "id": "sensor", "at": [28.51, 11.68], "w": 2.45, "h": 2.45, "tone": "#c3c8cb", "r": 0.15, "height": 0.9, "material": "metal", "title": {"tr": "SGP30 çipi", "en": "SGP30 chip"}, "info": {"tr": "İçinde ısıtılan küçük levhalar vardır; buharlar bu levhaların direncini değiştirir. Üstündeki zarı çıkarma, su ve yapıştırıcı değdirme.", "en": "Tiny heated plates inside change their resistance when vapours reach them. Do not remove the membrane on top and keep water and glue away."}},
+    {"use": "disc", "at": [28.51, 11.68], "d": 1.3, "tone": "#e9e7e0", "height": 0.92},
+    {"use": "silk-text", "at": [11.75, 8.95], "text": "GND", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.75, 10.86], "text": "VCC", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.75, 12.89], "text": "SDA", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [11.75, 14.92], "text": "SCL", "size": 0.93, "align": "left"},
+    {"use": "block", "at": [10.35, 8.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.35, 10.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.35, 12.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [10.35, 14.92], "w": 1.6, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [5.25, 11.92], "w": 9.2, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.2, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [2.95, 11.92], "w": 4.4, "h": 8.4, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 5.25},
+    {"use": "block", "at": [3.65, 11.92], "w": 3, "h": 3.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.3}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, working voltage 3.3V/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, working voltage 3.3V/5V"},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "Q7 and Q8 (BSS138) convert SDA and SCL to 1.8 V, R20 to R23 of 10 kΩ pull both sides up", "when": {"tr": "SCL ve SDA için, VCC 5 V iken. VCC'ye 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VCC at 5 V. If VCC gets 3.3 V, the signals should be 3.3 V too."}},
+    "supplyMilliamps": {"value": 48.8, "source": "datasheet", "where": "Table 3, supply current in measurement mode at 25 °C and 1.8 V, typical 48.8 mA", "when": {"tr": "Yalnız çip, ölçüm sürerken.", "en": "The chip alone while it measures."}}
+  },
+  "i2c": {"addresses": ["0x58"], "source": "wiki"},
+  "senses": [{"id": "gas", "start": 10}],
+  "works": {"as": "sgp30", "source": "datasheet", "where": "Section 6: measurement commands in Table 10, 15 s of 400 ppm and 0 ppb after sgp30_iaq_init, checksum; Table 1 for the raw signals"},
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno'da 5V, ESP32 ya da Pico'da 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit_SGP30 kütüphanesinin sgp30test örneğini aç. Programda IAQmeasure saniyede bir çağrılmalı; çip kendini buna göre ayarlar.", "en": "Open the example sgp30test of the Adafruit_SGP30 library. Call IAQmeasure once a second in your program; the chip relies on this rhythm."}},
+    {"text": {"tr": "Bu sensör öğrenmek içindir. Gaz kaçağına, dumana ya da havasız kalmaya karşı can güvenliği için onaylı bir alarm cihazı kullan.", "en": "This sensor is for learning. To protect people from leaking gas, smoke or bad air use an approved alarm."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - VOC and eCO2 Gas Sensor (SGP30), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-VOC_and_eCO2_Gas_Sensor-SGP30/", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "Grove - VOC and eCO2 Gas Sensor (SGP30) v1.0, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-VOC_and_eCO2_Gas_Sensor-SGP30/res/Grove-VOC_and_eCO2_Gas_Sensor%20-SGP30.zip", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "Sensirion Gas Sensors Datasheet SGP30, version 1.0, May 2020", "url": "https://sensirion.com/media/documents/984E0DD5/61644B8B/Sensirion_Gas_Sensors_Datasheet_SGP30.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline: the usual Grove board of 20 x 40 mm. Places of the parts and printed names: read from the open board file. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "No document gives the answer of the sensor for a gas, so the way from the gas slider to ppb is our own. How the chip finds its zero anew over hours is left out. The eight test pads on the back are not counted as pins."}
+}

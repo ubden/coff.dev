@@ -1,6 +1,7 @@
 import { takes } from '../core.ts';
 import type { Functions, LibClass, Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
+import { SPI_BEGIN } from './bus-pins.ts';
 import { usualWire } from './tools-help.ts';
 import type { TwoWire } from './wire.ts';
 
@@ -147,6 +148,7 @@ const NEW: LibClass = {
     'void writeGPIOB(uint8_t levels)': (m: Machine, c: MorePins, v: number) => c.write(m, PORT + 1, v),
     // The legs for the address always count in the MCP23017, only its brother with SPI has to be told.
     'void enableAddrPins()': () => 0,
+    ...SPI_BEGIN,
     'void setupInterruptPin(uint8_t pin, uint8_t mode = 1)': (m: Machine, c: MorePins, pin: number, mode: number) => c.watch(m, pin, mode),
     'void disableInterruptPin(uint8_t pin)': (m: Machine, c: MorePins, pin: number) => c.ignore(m, pin),
     'void clearInterrupts()': (m: Machine, c: MorePins) => void c.both(m, CAUGHT),
@@ -169,7 +171,7 @@ const OLD: LibClass = {
   },
 };
 
-export const MCP23X17: Library = { classes: { Adafruit_MCP23X17: NEW }, constants: { MCP23XXX_ADDR: 0x20, MCP23XXX_INT_ERR: NO_PIN }, needs: ['Wire.h'] };
+export const MCP23X17: Library = { classes: { Adafruit_MCP23X17: NEW }, constants: { MCP23XXX_ADDR: 0x20, MCP23XXX_INT_ERR: NO_PIN }, needs: ['Wire.h', 'SPI.h'] };
 export const MCP23017: Library = { classes: { Adafruit_MCP23017: OLD }, constants: { MCP23017_ADDRESS: 0x20, MCP23017_INT_ERR: NO_PIN }, needs: ['Wire.h'] };
 
 /** The eight pins of a PCF8574. Two libraries share the name PCF8574.h, and their functions live together here. */

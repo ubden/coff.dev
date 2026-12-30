@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "sparkfun/tmp102-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "Digital Temperature Sensor - TMP102 (Qwiic)",
+  "title": {"tr": "Sıcaklık sensörü, Qwiic kablolu (SparkFun TMP102)", "en": "Temperature sensor with Qwiic plugs (SparkFun TMP102)"},
+  "category": "sensor",
+  "summary": {"tr": "TMP102 kartının kabloyla takılan, lehim istemeyen hâli. Yarım derece doğrulukla ölçer. Qwiic girişi olan bir kartla hızlı başlamak için uygundur; arkadaki noktalarla aynı kabloda dört tanesi çalışır. 3,3 V ister.", "en": "The TMP102 board that plugs in with a cable, without soldering. It measures to within half a degree. Good for a quick start with a board that has a Qwiic port; with the pads on the back four of them share one cable. It wants 3.3 V."},
+  "chip": "TMP102",
+  "aliases": ["SEN-16304", "TMP102", "Qwiic", "sıcaklık sensörü", "termometre", "temperature", "thermometer", "I2C", "0x48"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki adres noktaları", "en": "Address pads on the back"}, "default": "0x48", "options": [{"value": "0x48", "label": {"tr": "Geldiği gibi (0x48)", "en": "As delivered (0x48)"}}, {"value": "0x49", "label": {"tr": "0x49 lehimli", "en": "0x49 joined"}}, {"value": "0x4a", "label": {"tr": "0x4A lehimli", "en": "0x4A joined"}}, {"value": "0x4b", "label": {"tr": "0x4B lehimli", "en": "0x4B joined"}}]}
+  },
+  "pins": [
+    {"id": "GND", "at": [7.62, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "at": [10.16, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. 5 V çipi bozar, kartta regülatör yok.", "en": "3.3 V only. 5 V destroys the chip, the board has no regulator."}, "source": "product"}]},
+    {"id": "SDA", "at": [12.7, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 4.7 kΩ resistor is already on the board."}, "source": "product"}]},
+    {"id": "SCL", "at": [15.24, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 4,7 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 4.7 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "product"}]},
+    {"id": "ALERT", "at": [17.78, 24.13], "kind": "output", "side": "bottom", "functions": ["INTERRUPT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıcaklık üst sınırı geçince LOW olur, alt sınırın altına inince HIGH. Direnci kartta hazırdır.", "en": "Goes LOW when the temperature passes the upper limit and HIGH below the lower one. Its resistor is already on the board."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 22.86], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 22.86], "d": 3.3},
+    {"use": "plug", "id": "qwiic-right", "at": [22.78, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir Qwiic parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second Qwiic part in here."}},
+    {"use": "plug", "id": "qwiic-left", "at": [2.62, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablonun telleri: siyah GND, kırmızı 3,3 V, mavi SDA, sarı SCL. Alttaki pinlerle aynı hatlardır.", "en": "For connecting without soldering. The wires of the cable: black GND, red 3.3 V, blue SDA, yellow SCL. They are the same lines as the pins below."}},
+    {"use": "chip", "id": "chip", "at": [12.69, 12.71], "w": 1.2, "h": 1.6, "sides": [3, 0], "pitch": 0.5, "lead": "flat", "height": 0.6, "mark": "none", "title": {"tr": "TMP102 sıcaklık çipi", "en": "TMP102 temperature chip"}, "info": {"tr": "Pirinç tanesinden küçük bir termometre. 0,0625 derecelik adımlarla ölçer, saniyede 4 yeni değer hazırlar.", "en": "A thermometer smaller than a grain of rice. It measures in steps of 0.0625 degrees and prepares 4 new values a second."}},
+    {"use": "passive", "at": [13.46, 16.51], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "id": "pull-ups", "at": [13.46, 8.89], "rot": 90, "kind": "r", "size": "0603", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 4,7 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "passive", "at": [11.94, 8.89], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [11.94, 16.51], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [4.32, 6.6], "kind": "r", "size": "0603"},
+    {"use": "led-chip", "id": "power-led", "at": [4.32, 8.13], "size": "0603", "color": "red", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "silk-text", "at": [12.7, 3.4], "text": "Qwiic Temperature", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 5.1], "text": "TMP102", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [6.6, 7.4], "text": "PWR", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [22.2, 8.3], "text": "Qwiic", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [7.62, 21.4], "rot": -90, "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 21.4], "rot": -90, "text": "3V3", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 21.4], "rot": -90, "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [15.24, 21.4], "rot": -90, "text": "SCL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [17.78, 21.4], "rot": -90, "text": "ALERT", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.4, "source": "product", "where": "Product Overview: runs from 1.4V to 3.6V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "product", "where": "Product Overview: runs from 1.4V to 3.6V", "when": {"tr": "Çalışma aralığının üst ucu. Kesin sınır 4 V, onun üstü çipi bozar.", "en": "Upper end of the working range. The absolute limit is 4 V, more destroys the chip."}},
+    "supplyMilliamps": {"value": 0.055, "source": "datasheet", "where": "Section 6.4.1, active quiescent current during conversion 55 µA (typical)", "when": {"tr": "Yalnız çip ölçüm yaparken, tipik değer.", "en": "The chip alone while it measures, typical value."}}
+  },
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "datasheet"},
+  "senses": [{"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}],
+  "works": {"as": "tmp102", "pins": {"out": "ALERT"}, "source": "datasheet", "where": "Section 6.5 (registers) and 6.4 (modes, alert)"},
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SparkFun TMP102 kitaplığını kur. begin() ile başlat, readTempC() ile oku. Pille çalışıyorsan okumalar arasında sleep() ile uyutabilirsin.", "en": "Install the SparkFun TMP102 library. Start with begin() and read with readTempC(). On a battery put it to sleep with sleep() between readings."}},
+    {"text": {"tr": "Arduino Uno'ya da bağlanır: sinyal hatlarını kart 3,3 V'ta tutar, Uno bunu 1 olarak okur. Yalnız güç pini 3,3 V'a gitmeli.", "en": "It connects to an Arduino Uno too: the board holds the signal lines at 3.3 V and the Uno reads that as 1. Only the supply pin has to go to 3.3 V."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Digital Temperature Sensor, TMP102 (Qwiic), SEN-16304, SparkFun", "url": "https://www.sparkfun.com/products/16304", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "TMP102 data sheet SBOS397, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun Temperature Sensor TMP102 Qwiic (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/Temperature_Sensor_TMP102_Qwiic", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour and print: picture of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The address pads on the back are a setting here and not in the drawing. The solder pads that switch off the resistors and the power light are left out."}
+}

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "adafruit/small-8x8-matrix-backpack-12",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Small 1.2\" 8x8 LED Matrix w/I2C Backpack - Red",
+  "title": {"tr": "Işık matrisi 8x8, 3 cm (Adafruit 1049)", "en": "Light matrix 8x8, 3 cm (Adafruit 1049)"},
+  "category": "display",
+  "summary": {"tr": "3 cm kenarlı 64 kırmızı ışık; mini modelle aynı programla çalışır ama şekiller uzaktan da seçilir. Üç köprüyle sekiz farklı adres alır, yan yana sekiz tanesiyle kayan yazı yapabilirsin. Tuzağı yönüdür: pinler mini modelde üstte, bunda solda durur.", "en": "64 red lights in a square of 3 cm. It runs with the same program as the mini model, but shapes can be made out from farther away. Three bridges give eight addresses, so eight of them side by side can show running text. The trap is how to hold it: the pins are on top on the mini model, but at the left on this one."},
+  "chip": "HT16K33",
+  "aliases": ["1049", "1051", "1052", "1614", "1632", "1048", "HT16K33", "8x8", "LED matris", "LED matrix", "dot matrix", "nokta matris", "kayan yazı", "LED backpack", "STEMMA QT", "Qwiic", "I2C", "1.2"],
+  "size": [40.64, 32],
+  "pcb": {"outline": {"shape": "path", "d": "M2.54 0H38.1A2.54 2.54 0 0 1 40.64 2.54V29.46A2.54 2.54 0 0 1 38.1 32H2.54A2.54 2.54 0 0 1 0 29.46V2.54A2.54 2.54 0 0 1 2.54 0Z"}, "color": "blue", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki adres köprüleri", "en": "Address bridges on the back"}, "default": "0x70", "options": [{"value": "0x70", "label": {"tr": "Hepsi açık (0x70)", "en": "All open (0x70)"}}, {"value": "0x71", "label": {"tr": "A0 lehimli (0x71)", "en": "A0 soldered (0x71)"}}, {"value": "0x72", "label": {"tr": "A1 lehimli (0x72)", "en": "A1 soldered (0x72)"}}, {"value": "0x73", "label": {"tr": "A0 + A1 lehimli (0x73)", "en": "A0 + A1 soldered (0x73)"}}, {"value": "0x74", "label": {"tr": "A2 lehimli (0x74)", "en": "A2 soldered (0x74)"}}, {"value": "0x75", "label": {"tr": "A0 + A2 lehimli (0x75)", "en": "A0 + A2 soldered (0x75)"}}, {"value": "0x76", "label": {"tr": "A1 + A2 lehimli (0x76)", "en": "A1 + A2 soldered (0x76)"}}, {"value": "0x77", "label": {"tr": "A0 + A1 + A2 lehimli (0x77)", "en": "A0 + A1 + A2 soldered (0x77)"}}]}
+  },
+  "pins": [
+    {"id": "VCC", "at": [1.91, 19.81], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V. 5 V ile daha parlak yanar.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico. It is brighter on 5 V."}, "source": "wiring"}]},
+    {"id": "GND", "at": [1.91, 17.27], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SDA", "at": [1.91, 14.73], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. Ekranın ön yüzünde yalnız D yazar.", "en": "Goes to the SDA pin of your board. The front of the display only says D."}, "source": "wiring"}]},
+    {"id": "SCL", "at": [1.91, 12.19], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Ekranın ön yüzünde yalnız C yazar.", "en": "Goes to the SCL pin of your board. The front of the display only says C."}, "source": "wiring"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [1.91, 29.97], "d": 2},
+    {"use": "mounting-hole", "at": [1.91, 2.03], "d": 2},
+    {"use": "mounting-hole", "at": [38.73, 29.97], "d": 2},
+    {"use": "mounting-hole", "at": [38.73, 2.03], "d": 2},
+    {"use": "silk-text", "at": [1, 21.6], "text": "+", "size": 1.2},
+    {"use": "silk-text", "at": [1, 16], "text": "-", "size": 1.2},
+    {"use": "silk-text", "at": [1, 13.5], "text": "D", "size": 1.2},
+    {"use": "silk-text", "at": [1, 10.3], "text": "C", "size": 1.2},
+    {"use": "dots", "id": "matrix", "at": [20.32, 16], "cols": 8, "rows": 8, "w": 32, "h": 32, "pitch": 4, "d": 3, "tone": "#17191b", "off": "#77746f", "height": 7, "title": {"tr": "Işık matrisi", "en": "Light matrix"}, "info": {"tr": "Her biri 3 mm genişliğinde 64 kırmızı LED. Arkadaki çip onları sekiz satır halinde sırayla yakar.", "en": "64 red LEDs, 3 mm wide each. The chip on the back lights them in turn, in eight rows."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiring", "where": "1.2\" 8x8 Matrix Arduino Wiring and Setup: VCC the same voltage as the logic of the board", "when": {"tr": "VCC pini, çalışma aralığının alt ucu. Işıklar 5 V ile verilenden sönük yanar.", "en": "The VCC pin, lower end of the working range. The lights are dimmer than on 5 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiring", "where": "1.2\" 8x8 Matrix Arduino Wiring and Setup: VCC the same voltage as the logic of the board", "when": {"tr": "VCC pini, çalışma aralığının üst ucu.", "en": "The VCC pin, upper end of the working range."}},
+    "supplyMilliampsPeak": {"value": 160, "source": "faq", "where": "What is the current draw: 8x8 mono matrix, 8 x 20 mA = 160 mA max", "when": {"tr": "Bütün ışıklar en parlak ayarda yanarken, yaklaşık. Olağan bir yazı bunun onda biri ile yarısı kadar akım çeker.", "en": "With all lights on at the brightest setting, roughly. Usual contents take a tenth to a half of it."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "chip", "where": "Page 6, D.C. Characteristics, input high voltage: 0.7 VDD", "when": {"tr": "SDA ve SCL için, VCC 5 V iken. 3,3 V ile çalışan kartta VCC pinine de 3,3 V ver, o zaman 2,3 V yeter.", "en": "For SDA and SCL, with VCC at 5 V. On a 3.3 V board give VCC 3.3 V too, then 2.3 V is enough."}}
+  },
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "source": "address"},
+  "works": {"as": "ht16k33", "source": "chip", "where": "Command summary, display memory and system oscillator, pages 9 to 15 and 30"},
+  "guide": [
+    {"text": {"tr": "+ yazan VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. - yazan GND pinini kartın GND pinine bağla.", "en": "Connect VCC, marked +, to 5 V on an Arduino Uno or to 3.3 V on an ESP32 or a Pico. Connect GND, marked -, to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "D yazan SDA pinini kartının SDA pinine, C yazan SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA, marked D, to the SDA pin of your board and SCL, marked C, to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_LEDBackpack ve Adafruit_GFX kütüphanelerini kur. Programda Adafruit_8x8matrix kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit_LEDBackpack and Adafruit_GFX. Use Adafruit_8x8matrix in the program and write begin(0x70) in setup."}},
+    {"text": {"tr": "drawPixel(sütun, satır, LED_ON) tek bir ışığı yakar; sayma sol üstten 0 ile başlar. Çizgi, daire ve harf için Adafruit_GFX komutlarını kullan.", "en": "drawPixel(column, row, LED_ON) switches on a single light; counting starts with 0 at the upper left. Use the commands of Adafruit_GFX for lines, circles and letters."}},
+    {"text": {"tr": "Resim, pinler soldayken düz durur. Pinleri üste alacaksan setup içine setRotation(3) yaz.", "en": "The picture is upright with the pins at the left. If you want the pins on top, write setRotation(3) in setup."}},
+    {"text": {"tr": "Yazdıkların writeDisplay() satırından önce görünmez. Kütüphane resmi önce kartın belleğinde hazırlar.", "en": "Nothing shows before the line writeDisplay(). The library first prepares the picture in the memory of your board."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit Small 1.2\" 8x8 LED Matrix w/I2C Backpack - Red, product 1049, Adafruit", "url": "https://www.adafruit.com/product/1049", "accessed": "2026-12-30"},
+    {"id": "wiring", "title": "Adafruit LED Backpacks, 1.2\" 8x8 Matrix Arduino Wiring and Setup, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/1-2-8x8-arduino-wiring-and-setup", "accessed": "2026-12-30"},
+    {"id": "address", "title": "Adafruit LED Backpacks, Changing I2C Address, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address", "accessed": "2026-12-30"},
+    {"id": "faq", "title": "Adafruit LED Backpacks, F.A.Q., Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/faq", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit LED Backpacks (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpacks", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes and pins and the size of the display: read from the open Eagle file of the maker. Seen from the side with the lights; the chip and the small parts are on the other side. Drawn from scratch, without the logo. That the pins belong to the left: the guide says so at its end.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The guide says the labels A1 and A2 are swapped on some of these boards. STEMMA QT plugs on the back are not drawn."}
+}

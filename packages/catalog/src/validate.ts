@@ -318,7 +318,9 @@ function checkHand(item: Item, shape: Shape, pins: ReadonlySet<string>, bad: (wh
   } else if (does === 'turn' && what === undefined) {
     if (contacts !== 2 || item.props?.ohms?.type !== 'number') bad('"hand": "turn" is for a potentiometer; "turn:notches" names a sense');
   } else if (does === 'turn' || does === 'feel') {
-    if (what === undefined || !senses.includes(what)) bad(`"hand" needs the name of one of the senses of the item, "${what}" is none`);
+    const [name, level] = what?.split('=') ?? [];
+    if (level !== undefined && !(does === 'feel' && Number(level) > 0)) bad(`"hand" gives the wrong value "${level}"`);
+    if (name === undefined || !senses.includes(name)) bad(`"hand" needs the name of one of the senses of the item, "${what}" is none`);
   } else if (does === 'stick') {
     if (!senses.includes('across') || !senses.includes('along')) bad('"hand": "stick" needs the senses "across" and "along"');
   } else if (does === 'finger') {

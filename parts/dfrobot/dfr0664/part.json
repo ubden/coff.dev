@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "dfrobot/dfr0664",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "Fermion: 2.0\" 320x240 IPS TFT LCD Display",
+  "title": {"tr": "Renkli ekran, kart yuvalı (DFR0664, 2 inç)", "en": "Colour display with card slot (DFR0664, 2 inch)"},
+  "category": "display",
+  "summary": {"tr": "240 x 320 noktalı renkli ekran, arkasında microSD kart yuvası var. Yazı ve menü için 1,54 inçlik kardeşinden daha çok yeri vardır. Seviye çeviricisi sayesinde hem 5 V hem 3,3 V kartla çalışır.", "en": "A colour display with 240 x 320 dots and a microSD card slot on its back. It has more room for text and menus than its 1.54 inch sister. Its level shifter lets it work with both 5 V and 3.3 V boards."},
+  "chip": "ST7789",
+  "aliases": ["DFR0664", "ST7789", "Fermion", "TFT", "IPS", "renkli ekran", "colour display", "color display", "LCD", "microSD", "2.0 inch", "2,0 inç", "240x320", "SPI ekran", "2 inch", "2 inç", "320x240"],
+  "size": [35.7, 60],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.5}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [6.42, 1.4], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartında hangisi varsa onu ver, 3,3 V ya da 5 V. Modülün regülatörü ekran için gerilimi kendi düşürür.", "en": "Give it what your board has, 3.3 V or 5 V. The regulator of the module lowers it for the screen."}, "source": "wiki"}]},
+    {"id": "GND", "at": [8.96, 1.4], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "SCLK", "at": [11.5, 1.4], "kind": "input", "side": "top", "functions": ["SPI SCK"]},
+    {"id": "MOSI", "at": [14.04, 1.4], "kind": "input", "side": "top", "functions": ["SPI MOSI"]},
+    {"id": "MISO", "optional": true, "at": [16.58, 1.4], "kind": "output", "side": "top", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD kart içindir. Kart kullanmıyorsan boş bırak.", "en": "Only for the microSD card. Leave it open if you do not use a card."}, "source": "wiki"}]},
+    {"id": "CS", "at": [19.12, 1.4], "kind": "input", "side": "top", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines each one gets a CS pin of its own."}, "source": "wiki"}]},
+    {"id": "RES", "at": [21.66, 1.4], "kind": "input", "side": "top", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}]},
+    {"id": "DC", "at": [24.2, 1.4], "kind": "input", "side": "top", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}]},
+    {"id": "BL", "optional": true, "at": [26.74, 1.4], "kind": "input", "side": "top", "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Arka ışığın anahtarıdır. Boş kalırsa yanar, 0 olunca söner. Parlaklığı PWM ile kısabilirsin.", "en": "The switch of the backlight. It is lit while the pin is open and dark while it is 0. PWM can dim it."}, "source": "wiki"}]},
+    {"id": "SDCS", "optional": true, "at": [29.28, 1.4], "kind": "input", "side": "top", "functions": ["SPI CS", "Card"], "notes": [{"level": "info", "text": {"tr": "microSD kartı seçer. Ekranın CS pini ile karıştırma.", "en": "Selects the microSD card. Do not mix it up with CS of the screen."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2, 2], "d": 2, "ring": 0.55},
+    {"use": "mounting-hole", "at": [2, 58], "d": 2, "ring": 0.55},
+    {"use": "mounting-hole", "at": [33.7, 2], "d": 2, "ring": 0.55},
+    {"use": "mounting-hole", "at": [33.7, 58], "d": 2, "ring": 0.55},
+    {"use": "silk-text", "at": [6.42, 3.55], "text": "V", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [8.96, 3.55], "text": "G", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [11.5, 3.55], "text": "CK", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [14.04, 3.55], "text": "SI", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [16.58, 3.55], "text": "SO", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [19.12, 3.55], "text": "CS", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [21.66, 3.55], "text": "RT", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [24.2, 3.55], "text": "DC", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [26.74, 3.55], "text": "BL", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [29.28, 3.55], "text": "SC", "size": 0.85, "weight": 700, "rot": 90},
+    {"use": "block", "at": [17.85, 30.3], "w": 35.2, "h": 51.6, "tone": "#e6e8ea", "r": 0.3, "height": 1.5},
+    {"use": "block", "at": [17.85, 54.05], "w": 29, "h": 3.2, "tone": "#2a2c2f", "r": 0.2, "height": 1.6},
+    {"use": "silk-text", "at": [17.85, 58.35], "text": "2.0\" 320x240 IPS LCD(V1.0)", "size": 1.45, "weight": 400},
+    {"use": "screen", "id": "screen", "at": [17.85, 27.15], "w": 30.6, "h": 40.8, "frame": [1.95, 1.65, 2.15, 4.9], "kind": "tft", "pixels": [240, 320], "height": 1.7, "title": {"tr": "Renkli IPS ekran", "en": "Colour IPS screen"}, "info": {"tr": "240 x 320 nokta, her nokta kırmızı, yeşil ve mavi üç parçadan oluşur. Noktalar kendi ışığını vermez, arkasındaki beyaz ışık yanmazsa görünmezler. IPS, yandan bakınca da renklerin bozulmadığı ekran türüdür.", "en": "240 x 320 dots, each made of a red, a green and a blue part. The dots make no light of their own; without the white light behind them you cannot see them. IPS is a kind of screen whose colours stay right when seen from the side."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage 3.3V~5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage 3.3V~5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 29, "source": "wiki", "where": "Specification, full-screen power consumption about 29 mA (typ.) at 3.3 V and at 5 V", "when": {"tr": "Bütün ekran yanarken.", "en": "With the whole screen lit."}}
+  },
+  "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RES", "light": "BL"}, "open": ["BL", "RES"], "source": "sch", "where": "BLK switches transistor Q1 of the backlight and R2 pulls it up to VCC; R4 pulls RES up to VCC"},
+  "guide": [
+    {"text": {"tr": "VCC pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "CK yazan SCLK ve SI yazan MOSI kartın SPI pinlerine gider: Uno'da 13 ve 11, ESP32'de 18 ve 23.", "en": "SCLK, printed as CK, and MOSI, printed as SI, go to the SPI pins of the board: 13 and 11 on an Uno, 18 and 23 on an ESP32."}, "pins": ["SCLK", "MOSI"]},
+    {"text": {"tr": "CS, DC ve RT yazan RES için üç boş dijital pin seç.", "en": "Choose three free digital pins for CS, DC and RES, which is printed as RT."}, "pins": ["CS", "DC", "RES"]},
+    {"text": {"tr": "Programda Adafruit_ST7789 kütüphanesiyle tft.init(240, 320); yaz. Delikler üstteyken resim ters durursa tft.setRotation(2); ekle.", "en": "In the program write tft.init(240, 320); with the library Adafruit_ST7789. If the picture is upside down with the holes at the top, add tft.setRotation(2);"}},
+    {"text": {"tr": "microSD karttan resim okuyacaksan SO ve SC deliklerini de bağla. Kart ile ekran aynı SPI hattını paylaşır, seçme pinleri ayrıdır.", "en": "To read pictures from a microSD card connect SO and SC too. The card and the screen share the SPI lines but have their own select pins."}, "pins": ["MISO", "SDCS"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "DFR0664 Fermion: 2.0\" 320x240 IPS TFT LCD Display, DFRobot Wiki", "url": "https://wiki.dfrobot.com/dfr0664", "accessed": "2026-12-30"},
+    {"id": "product", "title": "DFR0664 product page with photos, DFRobot", "url": "https://www.dfrobot.com/product-2071.html", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "DFR0664 schematics, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21137/DFR0664_st7789-240-320-ips-lcd-display-module_schematics_v1.pdf", "accessed": "2026-12-30"},
+    {"id": "size", "title": "DFR0664 dimension drawing, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21137/DFR0664_st7789-240-320-ips-lcd-display-module_dimension_v1.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board, holes and pin row: dimension drawing of the maker. Glass and printed names: measured on the photo of the front with a ruler beside it. Picture 40.8 x 30.6 mm: wiki. The card slot, the level shifter and the socket for the flat cable (GDI) are on the back and are not drawn. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The diagram does not name the level shifter, so no voltage limit for the signals is given. The place of the picture inside the glass is taken from another board with the same glass size. The flat cable socket (GDI) and the card slot are not calculated."}
+}

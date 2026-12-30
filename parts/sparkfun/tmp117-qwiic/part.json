@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "sparkfun/tmp117-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "High Precision Temperature Sensor - TMP117 (Qwiic)",
+  "title": {"tr": "Çok hassas sıcaklık sensörü, Qwiic kablolu (SparkFun TMP117)", "en": "Very precise temperature sensor with Qwiic plugs (SparkFun TMP117)"},
+  "category": "sensor",
+  "summary": {"tr": "0,1 derece doğrulukla ölçen, kabloyla takılan kart. Bir odadaki küçük değişimi ya da iki termometre arasındaki farkı görmek için uygundur. Saniyede bir yeni değer hazırlar. SparkFun'ın kitaplığı begin() satırından önce Wire.begin() ister, unutulursa sensör bulunamaz.", "en": "A board that measures to within 0.1 degrees and plugs in with a cable. Good to see a small change in a room or the difference between two thermometers. It has a new value once a second. The SparkFun library wants Wire.begin() before begin(); without it the sensor is not found."},
+  "chip": "TMP117",
+  "aliases": ["SEN-15805", "TMP117", "Qwiic", "sıcaklık sensörü", "termometre", "hassas", "temperature", "precision", "thermometer", "I2C", "0x48"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki adres noktaları", "en": "Address pads on the back"}, "default": "0x48", "options": [{"value": "0x48", "label": {"tr": "Geldiği gibi (0x48)", "en": "As delivered (0x48)"}}, {"value": "0x49", "label": {"tr": "0x49 lehimli", "en": "0x49 joined"}}, {"value": "0x4a", "label": {"tr": "0x4A lehimli", "en": "0x4A joined"}}, {"value": "0x4b", "label": {"tr": "0x4B lehimli", "en": "0x4B joined"}}]}
+  },
+  "pins": [
+    {"id": "GND", "at": [7.62, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "at": [10.16, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Kart 1,8 ile 5,5 V arasında çalışır. Qwiic kablosu takılıysa 3,3 V ver, çünkü kablodaki öbür kartlar 5 V'a dayanmayabilir.", "en": "The board works from 1.8 to 5.5 V. With a Qwiic cable in place give it 3.3 V, as other boards on the cable may not stand 5 V."}, "source": "product"}]},
+    {"id": "SDA", "at": [12.7, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 2.2 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 2.2 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [15.24, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 2.2 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 2.2 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]},
+    {"id": "INT", "at": [17.78, 24.13], "kind": "output", "side": "bottom", "functions": ["INTERRUPT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Sınır aşılınca, istersen her yeni değerde LOW olur. Direnci kartta hazırdır.", "en": "Goes LOW when a limit is passed or, if you like, at each new value. Its resistor is already on the board."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 22.86], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 22.86], "d": 3.3},
+    {"use": "plug", "id": "qwiic-right", "at": [22.8, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir Qwiic parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second Qwiic part in here."}},
+    {"use": "plug", "id": "qwiic-left", "at": [2.6, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablonun telleri: siyah GND, kırmızı 3,3 V, mavi SDA, sarı SCL. Alttaki pinlerle aynı hatlardır.", "en": "For connecting without soldering. The wires of the cable: black GND, red 3.3 V, blue SDA, yellow SCL. They are the same lines as the pins below."}},
+    {"use": "silk-path", "at": [11.05, 12.7], "d": "M.5 -2.4C-.4 -2.4 -.5 -1.9 -.5 -1.2V1.2C-.5 1.9 -.4 2.4 .5 2.4", "w": 1, "h": 4.8, "width": 0.6, "color": "#e8e4e0"},
+    {"use": "silk-path", "at": [14.35, 12.7], "d": "M-.5 -2.4C.4 -2.4 .5 -1.9 .5 -1.2V1.2C.5 1.9 .4 2.4 -.5 2.4", "w": 1, "h": 4.8, "width": 0.6, "color": "#e8e4e0"},
+    {"use": "chip", "id": "chip", "at": [12.7, 12.7], "w": 2, "h": 2, "sides": [3, 0], "pitch": 0.65, "lead": "none", "height": 0.8, "mark": "top-left", "title": {"tr": "TMP117 sıcaklık çipi", "en": "TMP117 temperature chip"}, "info": {"tr": "Tıbbi termometreler için yapılmış küçük çip. 0,0078 derecelik adımlarla verir ve açılınca saniyede bir yeni değer hazırlar.", "en": "A tiny chip made for medical thermometers. It gives steps of 0.0078 degrees and after power on prepares a new value once a second."}},
+    {"use": "passive", "at": [9.53, 16.51], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [2.16, 18.9], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [6.35, 8.25], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [15.88, 16.51], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [24.05, 18.16], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "id": "pull-ups", "at": [21.72, 18.16], "rot": 90, "kind": "r", "size": "0603", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 2,2 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 2.2 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "led-chip", "id": "power-led", "at": [2.19, 17.42], "size": "0603", "color": "red", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "silk-text", "at": [12.7, 3.6], "text": "Qwiic Temperature", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 5.4], "text": "TMP117", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [4.9, 17.4], "text": "PWR", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [22.2, 8.3], "text": "Qwiic", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [7.62, 21.4], "rot": -90, "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [10.16, 21.4], "rot": -90, "text": "3.3V", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 21.4], "rot": -90, "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [15.24, 21.4], "rot": -90, "text": "SCL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [17.78, 21.4], "rot": -90, "text": "INT", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.8, "source": "product", "where": "Features, operating voltage range 1.8V to 5.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Features, operating voltage range 1.8V to 5.5V, typically 3.3V if using the Qwiic cable", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.135, "source": "datasheet", "where": "Electrical Characteristics, quiescent current during active conversion, typical 135 µA (max 220 µA)", "when": {"tr": "Yalnız çip ölçüm yaparken. Karttaki güç ışığı birkaç miliamper daha çeker.", "en": "The chip alone while it measures. The power light on the board takes a few milliamps more."}}
+  },
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "datasheet"},
+  "senses": [{"id": "celsius", "min": -55, "max": 150, "source": "datasheet"}],
+  "works": {"as": "tmp117", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 7.6 (register map) and 7.3 to 7.4 (modes, alert)"},
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SparkFun TMP117 kitaplığını kur. Önce Wire.begin(), sonra begin() yaz. dataReady() doğru olunca readTempC() ile oku.", "en": "Install the SparkFun TMP117 library. Write Wire.begin() first, then begin(). When dataReady() is true, read with readTempC()."}},
+    {"text": {"tr": "Çipin iki yanındaki yarıklar kartın ısısını uzak tutar. Kartı yine de ısınan bir kartın hemen üstüne koyma.", "en": "The slots on both sides of the chip keep the heat of the board away. Even so do not put it right on top of a warm board."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun High Precision Temperature Sensor, TMP117 (Qwiic), SEN-15805, SparkFun", "url": "https://www.sparkfun.com/products/15805", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "TMP117 data sheet SNOSD82, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/tmp117.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun High Precision Temperature Sensor TMP117 Qwiic (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/SparkFun_High_Precision_Temperature_Sensor_TMP117_Qwiic", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour, slots and print: picture of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The board prints 3.3V at the second pin; it is called 3V3 here. The address pads on the back are a setting here and not in the drawing. The memory of the chip that keeps settings without power is not simulated."}
+}

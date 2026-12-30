@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "adafruit/oled-gray-128x128-15",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Grayscale 1.5\" 128x128 OLED Graphic Display - STEMMA QT / Qwiic",
+  "title": {"tr": "1,5 inç gri tonlu OLED ekran (Adafruit 4741)", "en": "1.5 inch OLED display with greys (Adafruit 4741)"},
+  "category": "display",
+  "summary": {"tr": "128 x 128 noktalı, her noktası 16 ayrı parlaklıkta yanabilen kare ekran. Yumuşak gölgeli resimler, ibreli gösterge ve küçük fotoğraflar için iyidir. Tuzağı bellektir: resim kartta 8 kB yer ister; Arduino Uno'da 2 kB vardır, ESP32 ya da Pico gerekir.", "en": "A square display with 128 x 128 dots, each of which can shine in 16 steps. Good for pictures with soft shadows, a dial with a needle and small photos. The trap is the memory: the picture takes 8 kB on your board; an Arduino Uno has 2 kB, so you need an ESP32 or a Pico."},
+  "chip": "SSD1327",
+  "aliases": ["4741", "OLED", "gri tonlu ekran", "kare ekran", "ekran", "gösterge", "display", "screen", "grayscale", "greyscale", "1.5", "128x128", "SSD1327", "STEMMA QT", "Qwiic", "I2C"],
+  "size": [35.56, 46.99],
+  "pcb": {"outline": {"shape": "path", "d": "M2.54 0H33.02A2.54 2.54 0 0 1 35.56 2.54V44.45A2.54 2.54 0 0 1 33.02 46.99A2.54 2.54 0 0 1 30.48 44.45V41.91H5.08V44.45A2.54 2.54 0 0 1 2.54 46.99A2.54 2.54 0 0 1 0 44.45V2.54A2.54 2.54 0 0 1 2.54 0Z"}, "color": "black", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki adres köprüsü (A0)", "en": "Address bridge on the back (A0)"}, "default": "0x3d", "options": [{"value": "0x3d", "label": {"tr": "Açık (0x3D)", "en": "Open (0x3D)"}}, {"value": "0x3c", "label": {"tr": "Lehimli (0x3C)", "en": "Soldered (0x3C)"}}]}
+  },
+  "pins": [
+    {"id": "Data", "at": [8.89, 2.54], "kind": "io", "side": "top", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır.", "en": "Goes to the SDA pin of your board."}, "source": "wiring"}]},
+    {"id": "Clk", "at": [11.43, 2.54], "kind": "input", "side": "top", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır.", "en": "Goes to the SCL pin of your board."}, "source": "wiring"}]},
+    {"id": "DC", "at": [13.97, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["SPI data / command", "I2C address"], "notes": [{"level": "caution", "text": {"tr": "Kartın üstünde A0 da yazar. I2C'de boş bırak: GND'ye bağlarsan adres 0x3D yerine 0x3C olur.", "en": "Also marked A0 on the board. Leave it open with I2C: connected to GND it changes the address from 0x3D to 0x3C."}, "source": "pinouts"}]},
+    {"id": "Rst", "at": [16.51, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["RESET"], "notes": [{"level": "info", "text": {"tr": "Boş bırakabilirsin, ekran açılışta kendini sıfırlar. Programda pin yerine -1 yaz.", "en": "You can leave it open, the display resets itself at the start. Write -1 instead of a pin in the program."}, "source": "design"}]},
+    {"id": "CS", "at": [19.05, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile kullanırken gerekir. I2C'de boş bırak.", "en": "Only needed when you use it over SPI. Leave it open with I2C."}, "source": "pinouts"}]},
+    {"id": "3Vo", "at": [21.59, 2.54], "kind": "rail", "side": "top", "volts": 3.3, "optional": true, "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Ekranın regülatöründen çıkan 3,3 V'tur. Ekranı beslemek için VIN pinini kullan.", "en": "The 3.3 V that comes out of the regulator of the display. Use VIN to supply the display."}, "source": "pinouts"}]},
+    {"id": "VIN", "at": [24.13, 2.54], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: ESP32 ve Pico için 3,3 V, Arduino Mega için 5 V.", "en": "Give it the signal voltage of your board: 3.3 V for an ESP32 or a Pico, 5 V for an Arduino Mega."}, "source": "wiring"}]},
+    {"id": "GND", "at": [26.67, 2.54], "kind": "ground", "side": "top", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [33.02, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [2.54, 44.45], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [33.02, 44.45], "d": 2.5, "ring": 0.55},
+    {"use": "silk-text", "at": [11.43, 0.85], "text": "Clk", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 0.85], "text": "A0", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 0.85], "text": "Rst", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [21.59, 0.85], "text": "3Vo", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [26.67, 0.85], "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 4.25], "text": "Data", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 4.25], "text": "DC", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 4.25], "text": "CS", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [24.13, 4.25], "text": "VIN", "size": 1, "weight": 700},
+    {"use": "silk-frame", "at": [17.65, 23.24], "w": 33.8, "h": 36.5, "r": 0.2, "width": 0.2},
+    {"use": "block", "at": [17.65, 38], "w": 33.2, "h": 6.6, "tone": "#5b5546", "r": 0.2, "height": 0.7},
+    {"use": "block", "at": [17.65, 36.9], "w": 25, "h": 3.2, "tone": "#1b1d21", "r": 0.2, "height": 0.75},
+    {"use": "block", "at": [17.65, 38.3], "w": 15, "h": 4, "tone": "#c9ccd1", "r": 0.5, "height": 0.9},
+    {"use": "block", "at": [17.65, 41.8], "w": 9.6, "h": 1.2, "tone": "#c58a35", "r": 0.2, "height": 0.6},
+    {"use": "screen", "id": "screen", "at": [17.65, 20.42], "w": 26.86, "h": 26.86, "frame": [3.1, 1.7, 3.1, 2], "kind": "oled", "pixels": [128, 128], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta 16 basamakta yanar: 0 karanlık, 15 en parlak. Işığı nokta kendisi yapar, bu yüzden siyah gerçekten karanlıktır. Cam incedir, köşelerinden bastırma.", "en": "Each dot shines in 16 steps: 0 is dark, 15 is the brightest. The dot makes its light itself, so black is really dark. The glass is thin, do not press on its corners."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "wiring", "where": "Connect Vin (red wire) to the power supply, 3-5V is fine", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiring", "where": "Connect Vin (red wire) to the power supply, 3-5V is fine", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "product", "where": "all pins are fully level shifted so you can use with 3V or 5V devices", "when": {"tr": "Data ve Clk için, VIN 5 V iken. VIN 3,3 V ise sinyal de 3,3 V olmalı.", "en": "For Data and Clk with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x3d", "0x3c"], "source": "pinouts"},
+  "works": {"as": "ssd1327", "pins": {"command": "DC", "select": "CS", "reset": "Rst"}, "source": "datasheet", "where": "Command table; I2C bus interface; graphic display data RAM 128 x 128 x 4 bits"},
+  "guide": [
+    {"text": {"tr": "VIN ucunu ESP32 ya da Pico'nun 3,3 V pinine, GND ucunu GND pinine bağla. 5 V'luk bir kartta VIN 5 V alır.", "en": "Connect VIN to the 3.3 V pin of an ESP32 or a Pico and GND to GND. On a 5 V board VIN gets 5 V."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "Data ucunu SDA pinine, Clk ucunu SCL pinine bağla: ESP32'de 21 ve 22, Pico'da GP4 ve GP5.", "en": "Connect Data to SDA and Clk to SCL: 21 and 22 on an ESP32, GP4 and GP5 on a Pico."}, "pins": ["Data", "Clk"]},
+    {"text": {"tr": "Adafruit_SSD1327 kitaplığını kur. Ekranı Adafruit_SSD1327(128, 128, &Wire) ile tanımla, display.begin(0x3D) ile başlat.", "en": "Install the library Adafruit_SSD1327. Define the display with Adafruit_SSD1327(128, 128, &Wire) and start it with display.begin(0x3D)."}},
+    {"text": {"tr": "Renk yerine 0 ile 15 arasında bir parlaklık yaz. Çizdiklerin display.display() satırından önce görünmez.", "en": "Instead of a color write a brightness from 0 to 15. What you draw does not show before the line display.display()."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit Grayscale 1.5\" 128x128 OLED Graphic Display, product 4741, Adafruit", "url": "https://www.adafruit.com/product/4741", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit Grayscale 1.5\" 128x128 OLED Display, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-grayscale-1-5-128x128-oled-display/pinouts", "accessed": "2026-12-30"},
+    {"id": "wiring", "title": "Adafruit Grayscale 1.5\" 128x128 OLED Display, Arduino Wiring and Test, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-grayscale-1-5-128x128-oled-display/arduino-wiring-and-test", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "SSD1327 data sheet 1.8, Solomon Systech, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/111/025/original/SSD1327_v1.8.pdf", "accessed": "2026-12-30"},
+    {"id": "glass", "title": "P22102 OLED glass data sheet, RiTdisplay, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/114/045/original/P22102_oled.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit Grayscale 1.5\" 128x128 OLED PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-Grayscale-1.5-inch-128x128-OLED-PCB", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board outline, holes, pins and the place of the glass: open Eagle file of the maker. Lit area 26.86 x 26.86 mm from the data sheet of the glass, colors from the photos. Seen from the side with the display; plugs and small parts are on the other side. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The maker does not say how much current the board takes. The running value is calculated from the glass data sheet (32 mA at 15 V with all dots lit) with 85 percent for the voltage converter, an estimate. SPI, which needs two bridges on the back to be cut, is not calculated."}
+}

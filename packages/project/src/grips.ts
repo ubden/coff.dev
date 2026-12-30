@@ -9,6 +9,8 @@ export interface Grip extends HandPlace {
   /** Pin of a board that a button on it connects to ground, or to the supply when it is `high`. */
   pin?: string;
   sense?: SenseName;
+  /** What the sense is while the finger is there, 1 unless it says so. */
+  level?: number;
 }
 
 /** What a hand can do on the drawing of an item, topmost first. A plain button is one place as a whole. */
@@ -18,11 +20,12 @@ export function itemGrips(item: Item, props: PropValues = {}): Grip[] {
   return places.map((p) => ({ ...p, ...readHand(p.hand) }));
 }
 
-function readHand(hand: HandSpot): Pick<Grip, 'does' | 'contact' | 'pin' | 'sense'> {
+function readHand(hand: HandSpot): Pick<Grip, 'does' | 'contact' | 'pin' | 'sense' | 'level'> {
   const [does, what] = hand.split(/:(.*)/s) as [Grip['does'], string | undefined];
   if (does === 'press') return /^\d+$/.test(what!) ? { does, contact: Number(what) } : { does, pin: what! };
   if (does === 'flip') return { does, contact: Number(what ?? 1) };
-  return what === undefined ? { does } : { does, sense: what as SenseName };
+  const [sense, level] = what?.split('=') ?? [];
+  return sense === undefined ? { does } : { does, sense: sense as SenseName, ...(level !== undefined && { level: Number(level) }) };
 }
 
 /** Where a point of the item lies on the grip: 0 to 1 from its left and from its top. */

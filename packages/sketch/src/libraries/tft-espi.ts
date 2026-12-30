@@ -1,4 +1,4 @@
-import { jobOf, titleOf } from '@coff/catalog';
+import { itemScreens, jobOf, titleOf } from '@coff/catalog';
 import { decimals } from '../compile.ts';
 import { pulse, takes } from '../core.ts';
 import type { Device } from '../devices/device.ts';
@@ -7,15 +7,12 @@ import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { fontObjects, letterOf, lineOf, reach, READY } from './gfx-fonts.ts';
 import { drawing } from './gfx.ts';
+import { WideCable } from './panels-display.ts';
+import { setupOf } from './panels-espi.ts';
 import { Spi } from './spi.ts';
 import { Cable } from './tft-cable.ts';
 import { color565, ColorGfx } from './tft-color.ts';
 import { distance, glyph, hasFont, heightOf } from './tft-letters.ts';
-
-const MY = 0x80;
-const MX = 0x40;
-const MV = 0x20;
-const BGR = 0x08;
 
 /** This number in place of a color means: whatever is there already. */
 const UNDER = 0xffffff;
@@ -222,8 +219,8 @@ class Tft extends Paint {
     const pins = { cs: job('select'), dc: job('command'), rst: job('reset') };
     this.touchSelect = job('touchSelect');
     const light = job('light');
-    const own = { st7735: [128, 160], st7789: [240, 240], ili9341: [240, 320] }[this.kind] as [number, number];
-    this.size = this.asked[0] && this.asked[1] ? this.asked : own;
+    const own = setupOf(this.kind, itemScreens(item)[0]!.pixels as [number, number]);
+    this.size = this.asked[0] && this.asked[1] ? this.asked : own.size;
     const missing = [[sck, port!.clock], [mosi, port!.hears], [pins.dc, jobOf(works, 'command')[0]], ...(port!.select === undefined ? [] : [[pins.cs, port!.select]])].filter(([n]) => (n as number) < 0);
     if (missing.length) {
       const names = missing.map(([, id]) => id).join(', ');
@@ -231,9 +228,7 @@ class Tft extends Paint {
     }
     this.setup(m, titleOf(item), [
       `#define ${this.kind.toUpperCase()}_DRIVER`,
-      ...(this.kind === 'st7735' ? ['#define ST7735_BLACKTAB'] : []),
-      ...(this.kind === 'ili9341' ? [] : [`#define TFT_WIDTH ${own[0]}`, `#define TFT_HEIGHT ${own[1]}`]),
-      ...(this.kind === 'st7789' ? ['#define TFT_RGB_ORDER TFT_RGB'] : []),
+      ...own.lines,
       ...(miso >= 0 ? [`#define TFT_MISO ${miso}`] : []),
       `#define TFT_MOSI ${mosi}`,
       `#define TFT_SCLK ${sck}`,
@@ -245,7 +240,7 @@ class Tft extends Paint {
     ]);
     const spi = new Spi();
     spi.begin(m, { sck, mosi, miso });
-    const cable = (this.cable = new Cable(spi, pins, 27e6));
+    const cable = (this.cable = new (own.wide ? WideCable : Cable)(spi, pins, 27e6));
     cable.begin(m);
     cable.reset(m, 5, 20, 150);
     const pause = (ms: number) => void (m.time += ms * 1000);
@@ -253,8 +248,7 @@ class Tft extends Paint {
     pause(150);
     cable.order(m, 0x11);
     pause(120);
-    cable.order(m, 0x3a, [0x55]);
-    cable.order(m, this.kind === 'st7789' ? 0x21 : 0x20);
+    for (const [command, ...data] of own.steps) cable.order(m, command!, data);
     cable.order(m, 0x13);
     cable.order(m, 0x29);
     pause(this.kind === 'st7735' ? 100 : 25);
@@ -272,17 +266,15 @@ class Tft extends Paint {
     return this.cable;
   }
 
-  /** Where the picture begins in the memory: the square glass shows only one end of it. */
+  /** Where the picture begins in the memory: some glass shows only a part of it. */
   private get offset(): readonly [number, number] {
-    if (this.kind !== 'st7789' || this.size[0] !== 240 || this.size[1] !== 240) return [0, 0];
-    return this.rotation === 2 ? [0, 80] : this.rotation === 3 ? [80, 0] : [0, 0];
+    return setupOf(this.kind, this.size).starts[this.rotation]!;
   }
 
   turn(m: Machine, rotation: number): void {
     this.rotation = rotation & 3;
     if (!this.cable) return;
-    const walk = this.kind === 'ili9341' ? [MX | BGR, MV | BGR, MY | BGR, MX | MY | MV | BGR] : this.kind === 'st7735' ? [MX | MY, MV | MY, 0, MX | MV] : [0, MX | MV, MX | MY, MV | MY];
-    this.cable.order(m, 0x36, [walk[this.rotation]!]);
+    this.cable.order(m, 0x36, [setupOf(this.kind, this.size).walk[this.rotation]!]);
   }
 
   window(m: Machine, x: number, y: number, w: number, h: number): void {

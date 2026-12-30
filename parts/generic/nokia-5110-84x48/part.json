@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "generic/nokia-5110-84x48",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Nokia 5110 LCD module 84x48 (PCD8544, blue board)",
+  "title": {"tr": "Eski telefon ekranı (Nokia 5110)", "en": "Old phone display (Nokia 5110)"},
+  "category": "display",
+  "summary": {"tr": "Tuşlu Nokia telefonların 84 x 48 noktalı ekranı. Güneşte de okunur ve arka ışığı kapalıyken çok az akım çeker; pille çalışan bir hava istasyonuna yakışır. Tuzağı kontrasttır: ayar yanlışsa ekran bomboş ya da kapkara görünür.", "en": "The display of the Nokia phones with keys, 84 x 48 dots. It can be read in the sun and takes very little current while its light is off, which suits a weather station on batteries. The trap is the contrast: with a wrong setting the display looks empty or all black."},
+  "chip": "PCD8544",
+  "aliases": ["Nokia 5110", "Nokia 3310", "PCD8544", "LCD", "84x48", "84 x 48", "telefon ekranı", "phone display", "siyah beyaz ekran", "monochrome display", "grafik LCD", "graphic LCD", "SPI ekran"],
+  "size": [42.75, 45.2],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "RST", "at": [11.9, 41.9], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Çip açılışta bunu bekler; boş bırakırsan ekran çalışmayabilir.", "en": "The display restarts when this is 0. The chip waits for that after switching on; left open, the display may not work."}, "source": "chip"}, {"level": "caution", "text": {"tr": "Yalnız 3,3 V sinyal ver. Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. On a 5 V board such as an Uno put a level shifter in between."}, "source": "chip"}]},
+    {"id": "CE", "at": [14.44, 41.9], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer: 0 iken dinler. Kütüphanede adı CS olur.", "en": "Selects the display: it listens while this is 0. The library calls it CS."}, "source": "readme"}, {"level": "caution", "text": {"tr": "Yalnız 3,3 V sinyal ver. Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. On a 5 V board such as an Uno put a level shifter in between."}, "source": "chip"}]},
+    {"id": "DC", "at": [16.98, 41.9], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gelen baytın resim mi (1) komut mu (0) olduğunu söyler.", "en": "Tells whether a byte belongs to the picture (1) or is a command (0)."}, "source": "readme"}, {"level": "caution", "text": {"tr": "Yalnız 3,3 V sinyal ver. Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. On a 5 V board such as an Uno put a level shifter in between."}, "source": "chip"}]},
+    {"id": "DIN", "at": [19.52, 41.9], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Veri girişi. Ekran geriye bir şey göndermez, bu yüzden MISO ucu yoktur.", "en": "Data input. The display sends nothing back, so there is no MISO."}, "source": "readme"}, {"level": "caution", "text": {"tr": "Yalnız 3,3 V sinyal ver. Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. On a 5 V board such as an Uno put a level shifter in between."}, "source": "chip"}]},
+    {"id": "CLK", "at": [22.06, 41.9], "kind": "input", "side": "bottom", "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Saat girişi, saniyede en çok 4 milyon bit.", "en": "Clock input, at most 4 million bits in a second."}, "source": "readme"}, {"level": "caution", "text": {"tr": "Yalnız 3,3 V sinyal ver. Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. On a 5 V board such as an Uno put a level shifter in between."}, "source": "chip"}]},
+    {"id": "VCC", "at": [24.6, 41.9], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Kartın üstünde 3v-5v yazsa da 3,3 V ver. Çip 2,7 ile 3,3 V arasında çalışmak için yapılmıştır.", "en": "Give it 3.3 V, although the board says 3v-5v. The chip is made to work from 2.7 to 3.3 V."}, "source": "chip"}]},
+    {"id": "BL", "optional": true, "at": [27.14, 41.9], "kind": "input", "side": "bottom", "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Arka ışık: 1 olunca yanar. 330 ohm'luk bir dirençle 3,3 V'a bağla ya da bir PWM pininden kıs.", "en": "Backlight: on while this is 1. Connect it to 3.3 V through 330 ohms, or dim it from a PWM pin."}, "source": "guide"}]},
+    {"id": "GND", "at": [29.68, 41.9], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [4.1, 2], "d": 3.2},
+    {"use": "mounting-hole", "at": [38.4, 2], "d": 3.2},
+    {"use": "mounting-hole", "at": [4.1, 42.9], "d": 3.2},
+    {"use": "mounting-hole", "at": [38.4, 42.9], "d": 3.2},
+    {"use": "silk-text", "at": [11.8, 1.5], "text": "Nokia5110", "size": 1.6},
+    {"use": "silk-text", "at": [9.6, 3.5], "text": "3v-5v", "size": 1.4},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [23.2, 2.4]},
+    {"use": "silk-text", "at": [18.8, 2.4], "text": "C2", "size": 1.4},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [32, 2.4]},
+    {"use": "silk-text", "at": [27.6, 2.4], "text": "R4", "size": 1.4},
+    {"use": "silk-text", "at": [11.9, 44.2], "text": "RST", "size": 1.2},
+    {"use": "silk-text", "at": [14.44, 44.2], "text": "CE", "size": 1.2},
+    {"use": "silk-text", "at": [16.98, 44.2], "text": "DC", "size": 1.2},
+    {"use": "silk-text", "at": [19.52, 44.2], "text": "Din", "size": 1.2},
+    {"use": "silk-text", "at": [22.06, 44.2], "text": "Clk", "size": 1.2},
+    {"use": "silk-text", "at": [24.6, 44.2], "text": "Vcc", "size": 1.2},
+    {"use": "silk-text", "at": [27.14, 44.2], "text": "BL", "size": 1.2},
+    {"use": "silk-text", "at": [29.68, 44.2], "text": "Gnd", "size": 1.2},
+    {"use": "silk-frame", "at": [20.79, 41.9], "w": 20.4, "h": 2.6},
+    {"use": "block", "at": [21.5, 21.9], "w": 40.6, "h": 34.4, "tone": "#b9b2a4", "r": 0.4, "height": 4.2, "material": "metal"},
+    {"use": "screen", "id": "screen", "at": [21.4, 24.6], "w": 36.9, "h": 26.1, "frame": [0, 0, 0, 0], "kind": "lcd-grey", "pixels": [110, 64], "height": 4.3, "shines": "blue", "corner": 7, "title": {"tr": "LCD cam", "en": "LCD glass"}, "info": {"tr": "84 x 48 nokta. Noktalar ışık vermez, yalnız arkadan ya da önden gelen ışığı keser; bu yüzden gündüz arka ışık olmadan da okunur.", "en": "84 x 48 dots. They give no light, they only block the light from behind or in front; so by day it can be read without the backlight."}},
+    {"use": "silk-path", "at": [21.4, 24.6], "w": 36.9, "h": 26.1, "fill": true, "color": "#aca595", "d": "M-18.55 -13.15H18.55V13.15H-18.55z"},
+    {"use": "block", "at": [21.4, 24.6], "w": 36.9, "h": 26.1, "tone": "#a3b08f", "r": 2.4, "height": 4.25}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "chip", "where": "Section 10, DC characteristics, VDD1 supply voltage 1, min", "when": {"tr": "Ekranın çipi, VCC pini.", "en": "The chip of the display, VCC pin."}},
+    "supplyVoltsMax": {"value": 3.3, "source": "chip", "where": "Section 10, DC characteristics, VDD1 supply voltage 1, max", "when": {"tr": "Ekranın çipi, VCC pini. Karttaki 3v-5v yazısına değil, buna uy.", "en": "The chip of the display, VCC pin. Follow this and not the print 3v-5v on the board."}},
+    "supplyMilliamps": {"value": 0.24, "source": "chip", "where": "Section 10, IDD1 supply current 1 (normal mode), typ 240 uA", "when": {"tr": "Yalnız çip. Arka ışığın akımı ayrıdır ve BL pininden gelir.", "en": "The chip alone. The current of the backlight comes on top, through BL."}},
+    "inputHighVoltsMin": {"value": 2.31, "ofSupply": 0.7, "source": "chip", "where": "Section 10, VIH HIGH level input voltage, min 0.7 VDD; calculated for 3.3 V", "when": {"tr": "Ekran 3,3 V ile beslenirken bir 1 en az bu kadar olmalı.", "en": "While the display gets 3.3 V, a 1 has to be at least this high."}},
+    "ioVoltsMax": {"value": 3.8, "source": "chip", "where": "Section 9, limiting values, all input voltages up to VDD + 0.5 V; calculated for VDD = 3.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives while it runs on 3.3 V. Normally give it 3.3 V signals."}}
+  },
+  "works": {"as": "pcd8544", "pins": {"command": "DC", "select": "CE", "reset": "RST", "light": "BL"}, "source": "chip", "where": "Section 8, instructions, tables 1 to 5; pins of the module from the README of the wiring source"},
+  "guide": [
+    {"text": {"tr": "VCC pinini 3,3 V'a, GND pinini GND'ye bağla. BL pinini 330 ohm'luk bir dirençle 3,3 V'a bağlarsan arka ışık yanar; boş bırakırsan yalnız ışık söner.", "en": "Connect VCC to 3.3 V and GND to GND. With BL on 3.3 V through 330 ohms the backlight is on; left open, only the light stays off."}, "pins": ["VCC", "GND", "BL"]},
+    {"text": {"tr": "CLK pinini kartın SCK pinine, DIN pinini MOSI pinine bağla. DC, CE ve RST için üç boş dijital pin seç.", "en": "Connect CLK to SCK and DIN to MOSI of the board. Choose three free digital pins for DC, CE and RST."}, "pins": ["CLK", "DIN", "DC", "CE", "RST"]},
+    {"text": {"tr": "ESP32 ve Pico doğrudan bağlanır. Arduino Uno 5 V sinyal verir: beş sinyal hattına da seviye çevirici koy.", "en": "An ESP32 or a Pico connects directly. An Arduino Uno gives 5 V signals: put a level shifter on all five signal lines."}, "pins": ["RST", "CE", "DC", "DIN", "CLK"]},
+    {"text": {"tr": "Adafruit PCD8544 Nokia 5110 LCD library ve Adafruit GFX kütüphanelerini kur. Programda Adafruit_PCD8544 display(DC, CE, RST) yaz.", "en": "Install Adafruit PCD8544 Nokia 5110 LCD library and Adafruit GFX. Write Adafruit_PCD8544 display(DC, CE, RST) in the program."}},
+    {"text": {"tr": "display.begin() satırından sonra display.setContrast(57) yaz. Yazılar soluksa sayıyı büyüt, zemin de karardıysa küçült.", "en": "Write display.setContrast(57) after display.begin(). Raise the number if the letters are pale, lower it if the ground turns dark too."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "Nokia 5110 84x48 LCD Module, Art of Circuits", "url": "https://artofcircuits.com/product/nokia-5110-84x48-lcd-module", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "PCD8544 48 x 84 pixels matrix LCD controller/driver, product specification, Philips Semiconductors, 1999 (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/pcd8544.pdf", "accessed": "2026-12-30"},
+    {"id": "readme", "title": "MicroPython PCD8544, README with pinout and photos of this board, mcauser", "url": "https://github.com/mcauser/micropython-pcd8544", "accessed": "2026-12-30"},
+    {"id": "guide", "title": "Interface Nokia 5110 Graphic LCD Display with Arduino, Last Minute Engineers", "url": "https://lastminuteengineers.com/nokia-5110-lcd-arduino-tutorial/", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 42.75 x 45.2 mm: shop page. Holes, pins, metal frame, window and the field of dots: measured in the photos of the shop page and the README, with the 2.54 mm between the pins as the ruler. Pin order from the same photos. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "Red boards look alike but switch their light on with 0 instead of 1, and some list the pins in another order. Current of the backlight and value of R4 are not stated by any source and left out. Places inside the board come from photos, about 0.3 mm."}
+}

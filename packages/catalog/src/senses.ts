@@ -58,6 +58,7 @@ export const SENSES = {
   bend: { title: { tr: 'Bükülme', en: 'Bend' }, unit: '°', min: 0, max: 90, start: 0, step: 1 },
   uv: { title: { tr: 'Morötesi ışık (UV indeksi)', en: 'Ultraviolet light (UV index)' }, unit: '', min: 0, max: 11, start: 0, step: 0.1 },
   shaking: { title: { tr: 'Sallanıyor', en: 'It is shaken' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
+  falling: { title: { tr: 'Düşüyor', en: 'It is falling' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   roll: { title: { tr: 'Sağa sola eğim', en: 'Tilt to the side' }, unit: '°', min: -180, max: 180, start: 0, step: 1 },
   pitch: { title: { tr: 'Öne arkaya eğim', en: 'Tilt to the front' }, unit: '°', min: -90, max: 90, start: 0, step: 1 },
   spin: { title: { tr: 'Dönme hızı', en: 'Speed of turning' }, unit: '°/s', min: -250, max: 250, start: 0, step: 1 },

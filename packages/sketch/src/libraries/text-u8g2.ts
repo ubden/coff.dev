@@ -3,6 +3,8 @@ import { fromBytes, toBytes } from '../lex.ts';
 import type { Functions, Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
 import { Gfx } from './gfx.ts';
+import { Glass } from './glow-glass.ts';
+import { SPI_OBJECT } from './spi.ts';
 import { drawable, FONTS, glyph, has, type Letters } from './text-fonts.ts';
 import { theWire, TwoWire } from './wire.ts';
 
@@ -11,6 +13,7 @@ const NONE = 255;
 /** The four quarters of a circle: to the right and up, and the bits for them. */
 const QUARTERS = [[1, 1, 1], [-1, 1, 2], [-1, -1, 4], [1, -1, 8]] as const;
 type Chip = 'ssd1306' | 'sh1106';
+type Slow = Glass['kind'];
 
 /** What a display needs after switching on, from its datasheet. The place is set for each row of bytes. */
 const START: Record<Chip, number[]> = {
@@ -20,11 +23,14 @@ const START: Record<Chip, number[]> = {
 
 /** A display with dots as the library U8g2 uses it. The board remembers the whole picture or only a few rows of it. */
 class U8g2 extends Gfx {
-  private readonly chip: Chip;
+  private readonly chip: Chip | undefined;
+  /** A display without I2C, which has its own way to get the picture. */
+  private readonly glass: Glass | undefined;
   private readonly pins: { reset: number; clock: number; data: number };
   /** Rows of bytes that the board remembers; each has the height of eight dots. */
   private readonly pages: number;
-  private readonly buffer = new Uint8Array(1024);
+  private readonly rows: number;
+  private readonly buffer: Uint8Array;
   /** The first row of bytes that is drawn right now. */
   private page = 0;
   private address = 0x3c;
@@ -46,10 +52,14 @@ class U8g2 extends Gfx {
   private window: readonly [number, number, number, number] | undefined;
   private told = false;
 
-  constructor(chip: Chip, pages: number, rotation: number, reset: number, clock: number, data: number, soft = false) {
-    super(128, 64);
-    this.chip = chip;
-    this.pages = pages;
+  constructor(chip: Chip | Glass, pages: number, rotation: number, reset: number, clock: number, data: number, soft = false) {
+    const glass = chip instanceof Glass ? chip : undefined;
+    super(glass?.wide ?? 128, glass?.tall ?? 64);
+    this.glass = glass;
+    this.chip = chip instanceof Glass ? undefined : chip;
+    this.rows = this.tall / 8;
+    this.buffer = new Uint8Array(this.wide * this.rows);
+    this.pages = Math.min(pages, this.rows);
     this.rotation = rotation & 3;
     this.pins = { reset, clock, data };
     this.own = soft ? new TwoWire(0) : undefined;
@@ -59,7 +69,7 @@ class U8g2 extends Gfx {
   protected dot(x: number, y: number, color: number): void {
     const page = y >> 3;
     if (page < this.page || page >= this.page + this.pages) return;
-    const at = page * 128 + x;
+    const at = page * this.wide + x;
     const bit = 1 << (y & 7);
     if (color === 1) this.buffer[at]! |= bit;
     else if (color === 0) this.buffer[at]! &= ~bit;
@@ -109,6 +119,10 @@ class U8g2 extends Gfx {
   }
 
   start(m: Machine): void {
+    if (this.glass) {
+      this.begun = true;
+      return this.glass.start(m);
+    }
     const { reset, clock, data } = this.pins;
     const wire = this.own ?? theWire(m);
     if (clock !== NONE && data !== NONE) wire.begin(m, data, clock);
@@ -121,7 +135,7 @@ class U8g2 extends Gfx {
       m.time += 100_000;
     }
     this.begun = true;
-    this.order(m, ...START[this.chip]);
+    this.order(m, ...START[this.chip!]);
     this.flip(m, this.flipped);
   }
 
@@ -134,18 +148,23 @@ class U8g2 extends Gfx {
 
   flip(m: Machine, on: boolean): void {
     this.flipped = on;
-    if (this.begun) this.order(m, on ? 0xa0 : 0xa1, on ? 0xc0 : 0xc8);
+    if (this.begun && !this.glass) this.order(m, on ? 0xa0 : 0xa1, on ? 0xc0 : 0xc8);
   }
   sleep(m: Machine, on: boolean): void {
-    if (this.ready(m)) this.order(m, on ? 0xae : 0xaf);
+    if (!this.ready(m)) return;
+    if (this.glass) this.glass.sleep(m, on);
+    else this.order(m, on ? 0xae : 0xaf);
   }
   contrast(m: Machine, value: number): void {
-    if (this.ready(m)) this.order(m, 0x81, value);
+    if (!this.ready(m)) return;
+    if (this.glass) this.glass.contrast(m, value);
+    else this.order(m, 0x81, value);
   }
 
   /** Sends a part of the picture: rows of bytes, and columns in them. */
-  private sendPart(m: Machine, page: number, count: number, from = 0, wide = 128): void {
+  private sendPart(m: Machine, page: number, count: number, from = 0, wide = this.wide): void {
     if (!this.ready(m)) return;
+    if (this.glass) return this.glass.show(m, this.buffer, page, count, from, wide);
     // The memory of the SH1106 begins two dots left of the glass.
     const left = from + (this.chip === 'sh1106' ? 2 : 0);
     for (let p = page; p < Math.min(8, page + count); p++) {
@@ -158,17 +177,17 @@ class U8g2 extends Gfx {
   wipe(m: Machine): void {
     const kept = this.buffer.slice();
     this.buffer.fill(0);
-    this.sendPart(m, 0, 8);
+    this.sendPart(m, 0, this.rows);
     this.buffer.set(kept);
   }
 
   clear(m: Machine): void {
-    this.buffer.fill(0, this.page * 128, (this.page + this.pages) * 128);
+    this.buffer.fill(0, this.page * this.wide, (this.page + this.pages) * this.wide);
     takes(m, this.pages * 50, this.pages);
   }
 
   send(m: Machine): void {
-    if (this.pages < 8) m.world.note('u8g2 rows', `Adında _${this.pages}_ olan sınıf resmin yalnız ${this.pages * 8} satırını aklında tutar, sendBuffer bu yüzden ekranın yalnız üstünü çizer. Adında _F_ olan sınıfı seç ya da u8g2.firstPage(); do { … } while (u8g2.nextPage()); yaz.`, `The class with _${this.pages}_ in its name remembers only ${this.pages * 8} rows of the picture, so sendBuffer draws only the top of the display. Choose the class with _F_ in its name, or write u8g2.firstPage(); do { … } while (u8g2.nextPage());`);
+    if (this.pages < this.rows) m.world.note('u8g2 rows', `Adında _${this.pages}_ olan sınıf resmin yalnız ${this.pages * 8} satırını aklında tutar, sendBuffer bu yüzden ekranın yalnız üstünü çizer. Adında _F_ olan sınıfı seç ya da u8g2.firstPage(); do { … } while (u8g2.nextPage()); yaz.`, `The class with _${this.pages}_ in its name remembers only ${this.pages * 8} rows of the picture, so sendBuffer draws only the top of the display. Choose the class with _F_ in its name, or write u8g2.firstPage(); do { … } while (u8g2.nextPage());`);
     this.sendPart(m, this.page, this.pages);
   }
 
@@ -183,7 +202,7 @@ class U8g2 extends Gfx {
   next(m: Machine): number {
     this.sendPart(m, this.page, this.pages);
     this.page += this.pages;
-    if (this.page < 8) {
+    if (this.page < this.rows) {
       this.clear(m);
       return 1;
     }
@@ -413,11 +432,27 @@ const kind = (chip: Chip, pages: number, way: 'HW' | 'SW') => ({
   methods,
 });
 
+/** Displays without I2C. Only the PCD8544 has a pin D/C. `way`: HW uses the wires of SPI, SW any two pins. */
+const slow = (chip: Slow, pages: number, way: 'HW' | 'SW') => {
+  const dc = chip === 'pcd8544';
+  const make = (own: { clock: number; out: number } | undefined, rotation: number, [cs, ...rest]: number[]) =>
+    new U8g2(new Glass(chip, own ?? SPI_OBJECT, dc ? { cs: cs!, dc: rest[0]!, reset: rest[1]! } : { cs: cs!, reset: rest[0]! }), pages, rotation, NONE, NONE, NONE);
+  const pins = `uint8_t cs, ${dc ? 'uint8_t dc, ' : ''}uint8_t reset = ${NONE}`;
+  return {
+    make:
+      way === 'HW'
+        ? { [`(uint8_t rotation, ${pins})`]: (_m: Machine, rotation: number, ...rest: number[]) => make(undefined, rotation, rest) }
+        : { [`(uint8_t rotation, uint8_t clock, uint8_t data, ${pins})`]: (_m: Machine, rotation: number, clock: number, out: number, ...rest: number[]) => make({ clock, out }, rotation, rest) },
+    methods,
+  };
+};
+
 export const U8G2: Library = {
   classes: {
     // The names of the fonts are objects of this kind.
     u8g2_font_t: { make: {}, methods: {} },
     ...Object.fromEntries((['ssd1306', 'sh1106'] as const).flatMap((chip) => ([['1', 1], ['2', 2], ['F', 8]] as const).flatMap(([name, pages]) => (['HW', 'SW'] as const).map((way) => [`U8G2_${chip.toUpperCase()}_128X64_NONAME_${name}_${way}_I2C`, kind(chip, pages, way)])))),
+    ...Object.fromEntries((['HW', 'SW'] as const).flatMap((way) => ([['1', 1], ['2', 2], ['F', 8]] as const).flatMap(([name, pages]) => [[`U8G2_ST7920_128X64_${name}_${way}_SPI`, slow('st7920', pages, way)], [`U8G2_PCD8544_84X48_${name}_4W_${way}_SPI`, slow('pcd8544', pages, way)]]))),
   },
   constants: { U8G2_R0: 0, U8G2_R1: 1, U8G2_R2: 2, U8G2_R3: 3, U8X8_PIN_NONE: NONE, U8G2_DRAW_UPPER_RIGHT: 1, U8G2_DRAW_UPPER_LEFT: 2, U8G2_DRAW_LOWER_LEFT: 4, U8G2_DRAW_LOWER_RIGHT: 8, U8G2_DRAW_ALL: 15 },
   objects: Object.fromEntries([...FONTS].map(([name, font]) => [name, ['u8g2_font_t', () => font] as [string, () => unknown]])),

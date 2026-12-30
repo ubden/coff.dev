@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "sparkfun/adxl345-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Triple Axis Accelerometer Breakout - ADXL345",
+  "title": {"tr": "İvme ve vuruş sensörü (SparkFun ADXL345)", "en": "Acceleration and tap sensor (SparkFun ADXL345)"},
+  "category": "sensor",
+  "summary": {"tr": "Üç yönde ivmeyi ölçen sade bir kart: üstünde yalnız çip ve üç kondansatör vardır. Eğimi, sallanmayı, tek ve çift vuruşu bulur. Regülatörü ve hat dirençleri yoktur; 3,3 V'luk kartlar için iyidir, Arduino Uno ile seviye çevirici ister.", "en": "A plain board that measures acceleration in three directions: it carries only the chip and three capacitors. It finds tilt, shaking, single and double taps. It has no regulator and no line resistors; it suits 3.3 V boards and needs a level shifter with an Arduino Uno."},
+  "chip": "ADXL345",
+  "aliases": ["SEN-09836", "9836", "ADXL345", "ivme", "ivmeölçer", "eğim", "sallanma", "darbe", "vuruş", "titreşim", "accelerometer", "tilt", "shake", "tap", "vibration", "I2C", "SPI"],
+  "size": [20.32, 15.24],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [1.27, 13.97], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "VCC", "at": [3.81, 13.97], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "3,3 V ver. Çip en çok 3,6 V ile çalışır; Arduino Uno'da 5 V pinine değil, 3.3V yazan pine bağla.", "en": "Give it 3.3 V. The chip works with 3.6 V at most; on an Arduino Uno use the pin marked 3.3V, not 5V."}, "source": "datasheet"}]},
+    {"id": "CS", "at": [6.35, 13.97], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "caution", "text": {"tr": "I2C kullanacaksan bu pini VCC'ye bağla. Kartta onu tutan bir direnç yoktur; boş kalırsa çip I2C'ye cevap vermeyebilir.", "en": "To use I2C join this pin to VCC. No resistor on the board holds it; left open the chip may not answer over I2C."}, "source": "datasheet"}]},
+    {"id": "INT1", "at": [8.89, 13.97], "kind": "output", "side": "bottom", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Haber pini 1. Yeni ölçüm hazır olunca ya da programın seçtiği olay olunca sinyal verir. Çoğu projede boş kalır.", "en": "Alarm pin 1. It gives a signal when a new measurement is ready or when the event chosen by the program happens. Most projects leave it open."}, "source": "hookup"}]},
+    {"id": "INT2", "at": [11.43, 13.97], "kind": "output", "side": "bottom", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Haber pini 2. Yeni ölçüm hazır olunca ya da programın seçtiği olay olunca sinyal verir. Çoğu projede boş kalır.", "en": "Alarm pin 2. It gives a signal when a new measurement is ready or when the event chosen by the program happens. Most projects leave it open."}, "source": "hookup"}]},
+    {"id": "SDO", "at": [13.97, 13.97], "kind": "io", "side": "bottom", "functions": ["I2C address", "SPI MISO"], "notes": [{"level": "info", "text": {"tr": "I2C'de adresi seçer: GND'ye bağlıyken 0x53, VCC'ye bağlıyken 0x1D. Boş bırakma.", "en": "With I2C it chooses the address: 0x53 when connected to GND, 0x1D when connected to VCC. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "SDA", "at": [16.51, 13.97], "kind": "io", "side": "bottom", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "caution", "text": {"tr": "Kartının SDA pinine bağlanır. Uno gibi 5 V'luk bir kartta araya seviye çevirici koy: çip 3,6 V'tan fazlasını istemez.", "en": "Goes to the SDA pin of your board. With a 5 V board such as the Uno put a level shifter in between: the chip does not want more than 3.6 V."}, "source": "datasheet"}]},
+    {"id": "SCL", "at": [19.05, 13.97], "kind": "input", "side": "bottom", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "caution", "text": {"tr": "Kartının SCL pinine bağlanır. Uno gibi 5 V'luk bir kartta araya seviye çevirici koy: çip 3,6 V'tan fazlasını istemez.", "en": "Goes to the SCL pin of your board. With a 5 V board such as the Uno put a level shifter in between: the chip does not want more than 3.6 V."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.2, 3.3], "rot": -90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [14.1, 3.3], "rot": -90},
+    {"use": "passive", "kind": "c", "size": "tantalum", "at": [10.16, 2.16]},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [17.78, 2.54], "d": 3.3},
+    {"use": "chip", "id": "sensor", "w": 5, "h": 3, "sides": [0, 0], "lead": "none", "height": 0.9, "title": {"tr": "ADXL345 çipi", "en": "ADXL345 chip"}, "info": {"tr": "İçinde saç telinden ince yaylara asılı minik bir parça vardır. Eğince ya da sallayınca parça kayar, çip bu kaymayı ölçer. Dururken bile yer çekimini ölçer: düz duran modülde Z yönünde 1 g okunur.", "en": "Inside is a tiny piece that hangs on springs thinner than a hair. When you tilt or shake it the piece moves and the chip measures how far. Even at rest it measures gravity: a module that lies flat reads 1 g on Z."}, "at": [10.26, 7.14]},
+    {"use": "silk-text", "at": [4.06, 11.35], "rot": -90, "text": "VCC", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [1.52, 11.35], "rot": -90, "text": "GND", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [6.6, 11.72], "rot": -90, "text": "CS", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [14.22, 11.35], "rot": -90, "text": "SDO", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [16.76, 11.35], "rot": -90, "text": "SDA", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [19.3, 11.35], "rot": -90, "text": "SCL", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [9.14, 10.99], "rot": -90, "text": "INT1", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [11.68, 10.99], "rot": -90, "text": "INT2", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [19.67, 8.25], "text": "X", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [15.25, 3.68], "text": "Y", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [18.61, 5.84], "text": "Z", "size": 1.1, "weight": 700},
+    {"use": "silk-path", "at": [16.83, 6.92], "w": 4.44, "h": 4.7, "width": 0.3, "d": "M-1.59 1.59L2.22 1.59M-1.59 1.59L-1.59 -2.35M-1.59 -2.35L-2.22 -1.08M-1.59 -2.35L-0.83 -1.59M1.46 0.83L2.22 1.59M1.46 2.35L2.22 1.59"},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [17.78, 2.54], "d": 3.3}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "datasheet", "where": "Features, supply voltage range 2.0 V to 3.6 V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Features, supply voltage range 2.0 V to 3.6 V", "when": {"tr": "Çalışma aralığının üst ucu. Kartta regülatör yoktur, 5 V verme.", "en": "Upper end of the working range. There is no regulator, never give it 5 V."}},
+    "supplyMilliamps": {"value": 0.145, "source": "datasheet", "where": "Table 1, Power Supply, Supply Current at an output rate above 100 Hz, typical 145 µA", "when": {"tr": "Ölçüm yaparken, kartta başka akım çeken parça yok.", "en": "While it measures; nothing else on the board takes current."}},
+    "inputHighVoltsMin": {"value": 2.64, "ofSupply": 0.8, "source": "datasheet", "where": "Serial communications, digital input high level VIH min 0.8 x VDD I/O", "when": {"tr": "Besleme 3,3 V iken.", "en": "With a 3.3 V supply."}},
+    "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Absolute Maximum Ratings: digital pins VDD I/O + 0.3 V or 3.6 V, whichever is less", "when": {"tr": "Kesin sınır. Aşınca çip bozulabilir.", "en": "Absolute limit. Beyond it the chip can be damaged."}}
+  },
+  "i2c": {"addresses": ["0x53", "0x1d"], "legs": ["SDO"], "source": "datasheet"},
+  "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "shaking"}, {"id": "falling"}],
+  "works": {"as": "adxl345", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Table 16 Register Map and Register Definitions, Table 1 sensitivity"},
+  "guide": [
+    {"text": {"tr": "VCC pinini 3,3 V'a, GND pinini GND'ye bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect VCC to 3.3 V and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "I2C için CS pinini VCC'ye, SDO pinini GND'ye bağla. Adres 0x53 olur.", "en": "For I2C join CS to VCC and SDO to GND. The address becomes 0x53."}, "pins": ["CS", "SDO"]},
+    {"text": {"tr": "SDA ve SCL hatlarını kartının aynı adlı pinlerine bağla ve her birinden 3,3 V'a 4,7 kΩ'luk bir direnç koy: kartta bu dirençler yoktur.", "en": "Connect SDA and SCL to the pins with the same names and put a 4.7 kΩ resistor from each of them to 3.3 V: the board does not have these resistors."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "SparkFun_ADXL345 kütüphanesini kur. Örnekler SPI içindir; I2C için ADXL345 adxl = ADXL345(); satırını aç, setup içinde adxl.powerOn() çağır.", "en": "Install the SparkFun_ADXL345 library. Its examples use SPI; for I2C write ADXL345 adxl = ADXL345(); and call adxl.powerOn() in setup."}},
+    {"text": {"tr": "Sallanınca haber almak istersen vuruş (tap) özelliğini aç: SparkFun_ADXL345 kütüphanesinde eşik ve süre verilir, olay olunca INT1 pini 1 olur.", "en": "To be told when it is knocked, switch on tap detection: the SparkFun_ADXL345 library takes a threshold and a time, and pin INT1 goes to 1 when it happens."}, "pins": ["INT1"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Triple Axis Accelerometer Breakout - ADXL345, SEN-09836, SparkFun", "url": "https://www.sparkfun.com/products/9836", "accessed": "2026-12-30"},
+    {"id": "hookup", "title": "ADXL345 Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/adxl345-hookup-guide/all", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun ADXL345 Breakout, open Eagle files, SparkFun", "url": "https://github.com/sparkfun/ADXL345_Breakout", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "ADXL345 Digital Accelerometer data sheet, Rev. 0, Analog Devices (copy at SparkFun)", "url": "https://www.sparkfun.com/datasheets/Sensors/Accelerometer/ADXL345.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The guide of the maker wires the SPI version and shows level shifting with resistors for 5 V boards. That SDO and CS hang free on the board was read from the open design file."}
+}

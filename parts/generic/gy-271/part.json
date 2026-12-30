@@ -39,6 +39,8 @@
     "supplyMilliampsPeak": {"value": 2.6, "source": "qst", "where": "Table 2, page 4, peak current during measurement 2.6 mA", "when": {"tr": "Ölçüm anında, yalnız çip.", "en": "At the moment of measuring, the chip alone."}}
   },
   "i2c": {"addresses": ["0x0d"], "source": "qst"},
+  "senses": [{"id": "heading"}, {"id": "roll"}, {"id": "pitch"}],
+  "works": {"as": "qmc5883l", "pins": {"out": "DRDY"}, "source": "qst", "where": "Tables 13 to 21, register map; Table 2, sensitivity 12000 and 3000 LSB/G"},
   "guide": [
     {"text": {"tr": "VCC'yi kartın sinyal gerilimine, GND'yi GND'ye bağla. SCL ve SDA aynı adlı pinlere gider; Arduino Uno'da SDA A4, SCL A5'tir.", "en": "Connect VCC to the signal voltage of the board and GND to GND. SCL and SDA go to the pins with the same names; on an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["VCC", "GND", "SCL", "SDA"]},
     {"text": {"tr": "Önce I2C adresini tara. 0x0D bulursan çip QMC5883L, 0x1E bulursan HMC5883L, 0x2C bulursan QMC5883P olur. Her birinin kütüphanesi ayrıdır.", "en": "Scan for the I2C address first. 0x0D means the chip is a QMC5883L, 0x1E an HMC5883L and 0x2C a QMC5883P. Each of them needs its own library."}, "pins": ["SCL", "SDA"]},
@@ -53,5 +55,5 @@
     {"id": "p-version", "title": "GY-271 with QMC5883P, module datasheet, NZN", "url": "https://cdn.shopify.com/s/files/1/0664/6127/0112/files/GY271-QMC5883P-Datasheet-v3-r1-2026-10-07.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 14.8 x 13.5 mm and order of the pins: dimension drawing and pin list in the Handson guide. Chip, regulator, yellow capacitor and arrows: judged from the photos there, slightly moved so that the names of the pins fit in; the real board prints them on the back. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The name GY-271 is used for boards with three different chips; this file describes the QMC5883L. The Handson guide shows the same board with an HMC5883L. Its DRDY pin works the other way round there. No behaviour yet: the simulator knows neither chip and has no sense for the direction of north."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The name GY-271 is used for boards with three different chips; this file describes the QMC5883L. The Handson guide shows the same board with an HMC5883L. Its DRDY pin works the other way round there."}
 }

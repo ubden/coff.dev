@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "adafruit/mcp9808-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "MCP9808 High Accuracy I2C Temperature Sensor Breakout",
+  "title": {"tr": "Hassas sıcaklık sensörü (Adafruit MCP9808)", "en": "Precise temperature sensor (Adafruit MCP9808)"},
+  "category": "sensor",
+  "summary": {"tr": "Çoğu sensör 1 ya da 2 derece şaşarken bu kart -20 ile 100 °C arasında en çok yarım derece şaşar. Başka termometreleri onunla karşılaştırabilir ya da bir akvaryum odasını izleyebilirsin. Nemi ölçmez ve su geçirmez değildir.", "en": "Where most sensors are 1 or 2 degrees off, this board is at most half a degree off between -20 and 100 °C. Use it to check other thermometers or to watch the room of an aquarium. It does not measure humidity and it is not waterproof."},
+  "chip": "MCP9808",
+  "aliases": ["5027", "1782", "MCP9808", "sıcaklık sensörü", "termometre", "hassas", "temperature", "precision", "thermometer", "STEMMA QT", "Qwiic", "I2C", "0x18"],
+  "size": [25.4, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [6.35, 15.24], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V. Kartta regülatör yoktur, sinyaller de bu gerilime çıkar.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico. There is no regulator, the signals rise to this voltage too."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [8.89, 15.24], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [11.43, 15.24], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "SDA", "at": [13.97, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinouts"}]},
+    {"id": "ALERT", "at": [16.51, 15.24], "kind": "output", "side": "bottom", "functions": ["INTERRUPT", "SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Ayarladığın sınır aşılınca LOW olur.", "en": "Goes LOW when a limit you have set is passed."}, "source": "pinouts"}, {"level": "caution", "text": {"tr": "Kartta bu pinin direnci yok. Programda pinMode(pin, INPUT_PULLUP) yaz, yoksa pin havada kalır.", "en": "The board has no resistor for this pin. Write pinMode(pin, INPUT_PULLUP) in the program, or the pin floats."}, "source": "pinouts"}]},
+    {"id": "A0", "at": [19.05, 15.24], "kind": "control", "side": "bottom", "functions": ["I2C address"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Boş kalırsa adres 0x18, VIN'e bağlarsan 0x19 olur. Aynı hatta iki kart için kullan.", "en": "Left open the address is 0x18, joined to VIN it is 0x19. Use it for two boards on the same lines."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [22.86, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [2.54, 15.24], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 15.24], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [22.86, 15.24], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.5, "ring": 0.55},
+    {"use": "plug", "id": "stemma-right", "at": [23.02, 8.89], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second I2C part in here."}},
+    {"use": "plug", "id": "stemma-left", "at": [2.38, 8.89], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, güç, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, power, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "passive", "at": [8, 11.81], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [12.7, 6.35], "kind": "c", "size": "0603"},
+    {"use": "resistor-array", "at": [7.87, 8.89], "rot": 90, "w": 3.2, "h": 1.6, "ways": 4},
+    {"use": "led-chip", "id": "power-led", "at": [4.06, 5.21], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "resistor-array", "at": [17.53, 8.89], "rot": 90, "w": 3.2, "h": 1.6, "ways": 4},
+    {"use": "chip", "id": "chip", "at": [12.7, 8.89], "w": 3, "h": 3, "text": ["MCP", "9808"], "textSize": 0.7, "sides": [4, 0], "pitch": 0.65, "lead": "gull", "height": 1.1, "mark": "top-left", "title": {"tr": "MCP9808 sıcaklık çipi", "en": "MCP9808 temperature chip"}, "info": {"tr": "Çeyrek derece doğrulukla ölçer ve 0,0625 derecelik adımlarla verir. Yeni bir değer için çeyrek saniye ister.", "en": "Measures to within a quarter of a degree and gives steps of 0.0625 degrees. It needs a quarter of a second for a new value."}},
+    {"use": "silk-text", "at": [12.7, 1.9], "text": "MCP9808", "size": 1.45, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 3.9], "text": "Temp Sensor", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [6.35, 17.05], "text": "VIN", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 13.55], "text": "GND", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 17.05], "text": "SCL", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 13.55], "text": "SDA", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 17.05], "text": "ALERT", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 13.55], "text": "A0", "size": 1.05, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "pinouts", "where": "Power Pins, VIN: It can be 2.7-5.5VDC", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "pinouts", "where": "Power Pins, VIN: It can be 2.7-5.5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.2, "source": "datasheet", "where": "Features: Operating Current 200 µA (typical)", "when": {"tr": "Yalnız çip. Karttaki güç ışığı birkaç miliamper daha çeker.", "en": "The chip alone. The power light on the board takes a few milliamps more."}}
+  },
+  "i2c": {"addresses": ["0x18", "0x19"], "legs": ["A0"], "source": "pinouts"},
+  "senses": [{"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}],
+  "works": {"as": "mcp9808", "pins": {"out": "ALERT"}, "source": "datasheet", "where": "Section 5.1 (registers) and 5.2 (alert output)"},
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit MCP9808 kitaplığını kur. begin(0x18) ile başlat, readTempC() ile oku. İki okuma arasında en az 250 ms bekle, yoksa aynı sayıyı görürsün.", "en": "Install the Adafruit MCP9808 library. Start with begin(0x18) and read with readTempC(). Wait at least 250 ms between two readings, or you see the same number."}},
+    {"text": {"tr": "Kartı parmağınla tutarak ölçme: elinin sıcaklığı sayıyı birkaç derece yükseltir.", "en": "Do not hold the board while you measure: the warmth of your hand lifts the number by a few degrees."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "MCP9808 High Accuracy I2C Temperature Sensor Breakout, STEMMA QT, product 5027, Adafruit", "url": "https://www.adafruit.com/product/5027", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit MCP9808 Precision I2C Temperature Sensor Guide, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-mcp9808-precision-i2c-temperature-sensor-guide/pinouts", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "MCP9808 data sheet, Microchip Technology", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit MCP9808 Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker (STEMMA QT version). Colour and print: picture of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The jumpers A1 and A2 on the back give six more addresses; they are not in the drawing and not simulated. The older version without plugs has pins of its own for A1 and A2."}
+}

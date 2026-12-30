@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "sparkfun/mcp4725-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "I2C DAC Breakout, MCP4725 (BOB-12918)",
+  "title": {"tr": "Gerilim üreten çıkış (SparkFun MCP4725)", "en": "Output for a real voltage (SparkFun MCP4725)"},
+  "category": "module",
+  "summary": {"tr": "Kartına gerçek bir analog çıkış ekler: 0 V ile VCC arasında istediğin gerilimi verir. Osiloskopta sinüs dalgası çizmek için sevilen bir karttır. Adresi 0x60'tır; Adafruit için yazılmış örneklerde 0x62 geçer, onu değiştirmeyi unutma.", "en": "Gives your board a real analog output with any voltage from 0 V to VCC. Popular for drawing a sine wave on an oscilloscope. Its address is 0x60; examples written for the Adafruit board say 0x62, so remember to change that."},
+  "chip": "MCP4725",
+  "aliases": ["BOB-12918", "12918", "DAC", "analog çıkış", "gerilim", "dijital analog", "analog output", "voltage", "waveform", "sinüs", "dalga", "I2C", "12 bit"],
+  "size": [15.24, 15.24],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "ADDR lehim noktası", "en": "Solder pad ADDR"}, "default": "0x60", "options": [{"value": "0x60", "label": {"tr": "GND (0x60)", "en": "GND (0x60)"}}, {"value": "0x61", "label": {"tr": "VCC (0x61)", "en": "VCC (0x61)"}}]}
+  },
+  "pins": [
+    {"id": "OUT", "at": [1.27, 1.27], "kind": "output", "side": "left", "functions": ["Analog output"], "notes": [{"level": "caution", "text": {"tr": "İstenen gerilim buradan çıkar. Yalnız sinyal içindir, motor ya da lamba sürmez.", "en": "The voltage comes out here. It is only a signal and cannot drive a motor or a lamp."}, "source": "datasheet"}]},
+    {"id": "GND.2", "label": "GND", "at": [1.27, 3.81], "kind": "ground", "side": "left", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "OUT ile birlikte ölçü aletine ya da öteki devreye gider.", "en": "Goes to the meter or the other circuit together with OUT."}, "source": "guide"}]},
+    {"id": "SCL", "at": [1.27, 6.35], "kind": "input", "side": "left", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Electrical characteristics, SDA and SCL input high voltage VIH min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 4,7 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 4.7 kΩ resistor from this line to VCC is already on the board, so you do not need to add one."}, "source": "design"}]},
+    {"id": "SDA", "at": [1.27, 8.89], "kind": "io", "side": "left", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Electrical characteristics, SDA and SCL input high voltage VIH min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 4,7 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 4.7 kΩ resistor from this line to VCC is already on the board, so you do not need to add one."}, "source": "design"}]},
+    {"id": "VCC", "at": [1.27, 11.43], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "guide"}, {"level": "info", "text": {"tr": "Çıkışın en yüksek gerilimi de budur.", "en": "This is also the highest voltage of the output."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [1.27, 13.97], "kind": "ground", "side": "left", "functions": ["GND"]}
+  ],
+  "joined": [["GND", "GND.2"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [13.34, 1.9], "d": 3.302},
+    {"use": "mounting-hole", "at": [13.34, 13.34], "d": 3.302},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [9.53, 3.18], "rot": -90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.62, 3.18], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.71, 3.18], "rot": -90},
+    {"use": "sot23", "id": "chip", "pins": 6, "title": {"tr": "MCP4725 çipi", "en": "MCP4725 chip"}, "info": {"tr": "Programın yolladığı 0 ile 4095 arasındaki sayıyı 0 ile VCC arasında bir gerilime çevirir.", "en": "Turns a number from 0 to 4095 into a voltage between 0 V and VCC."}, "at": [7.62, 7.62]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [9.53, 11.43], "rot": -90},
+    {"use": "silk-text", "at": [3.9, 1.27], "text": "OUT", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.9, 3.81], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.9, 6.35], "text": "SCL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.9, 8.89], "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.9, 11.43], "text": "VCC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.9, 13.97], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [12.6, 7.62], "rot": 90, "text": "MCP4725", "size": 1.1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "Electrical characteristics, operating voltage VDD min 2.7 V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Electrical characteristics, operating voltage VDD max 5.5 V"},
+    "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Electrical characteristics, supply current IDD typ 210 µA", "when": {"tr": "Yalnız çip, çıkışında yük yokken.", "en": "The chip alone, without a load at the output."}}
+  },
+  "i2c": {"addresses": ["0x60", "0x61"], "source": "guide"},
+  "works": {"as": "mcp4725", "pins": {"out": "OUT"}, "source": "datasheet", "where": "Section 6.0 Theory of operation: write commands, power-down modes and the read command"},
+  "guide": [
+    {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "OUT ve yanındaki GND arasındaki gerilimi ölç.", "en": "Measure the voltage between OUT and the GND next to it."}, "pins": ["OUT", "GND.2"]},
+    {"text": {"tr": "Adafruit_MCP4725 kitaplığı bu kartla da çalışır, yalnız adresi değiştir: dac.begin(0x60);", "en": "The library Adafruit_MCP4725 works with this board too, only change the address: dac.begin(0x60);"}}
+  ],
+  "sources": [
+    {"id": "guide", "title": "MCP4725 Digital to Analog Converter Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-guide/all", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "MCP4725 12-Bit Digital-to-Analog Converter with EEPROM Memory, DS22039D, Microchip", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "MCP4725 Breakout (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/MCP4725_Breakout", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "Colours were not compared with a photo. The two solder bridges for the address and the resistors are not drawn."}
+}

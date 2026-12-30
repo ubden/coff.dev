@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "adafruit/bme680-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "BME680 Temperature, Humidity, Pressure and Gas Sensor",
+  "title": {"tr": "Hava kalitesi, basınç, nem ve sıcaklık sensörü (Adafruit BME680)", "en": "Air quality, pressure, humidity and temperature sensor (Adafruit BME680)"},
+  "category": "sensor",
+  "summary": {"tr": "Tek çipte dört ölçüm: sıcaklık, nem, hava basıncı ve havadaki gazlara duyarlı bir katmanın direnci. Çözücü, alkol ya da duman buharı artınca bu direnç düşer. Sonuç bir gaz adı ya da ppm değildir, yalnız bir ohm değeridir.", "en": "Four measurements in one chip: temperature, humidity, air pressure and the resistance of a layer that feels gases. With more vapour of solvents, alcohol or smoke this resistance falls. The result is no gas name and no ppm value, only a number in ohms."},
+  "chip": "BME680",
+  "aliases": ["3660", "VOC", "gaz", "hava kalitesi", "nem", "gas", "air quality", "humidity", "Bosch", "basınç", "rakım", "yükseklik", "hava durumu", "barometre", "pressure", "altitude", "barometer", "weather", "STEMMA QT", "Qwiic", "I2C", "SPI"],
+  "size": [25.4, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "SDO pini", "en": "SDO pin"}, "default": "0x77", "options": [{"value": "0x77", "label": {"tr": "Boşta (0x77)", "en": "Open (0x77)"}}, {"value": "0x76", "label": {"tr": "GND'ye bağlı (0x76)", "en": "Connected to GND (0x76)"}}]}
+  },
+  "pins": [
+    {"id": "VIN", "at": [5.08, 15.24], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "3Vo", "at": [7.62, 15.24], "kind": "rail", "side": "bottom", "volts": 3.3, "optional": true, "functions": ["3.3 V"], "limits": {"railMilliampsMax": {"value": 100, "source": "pinouts", "where": "Power Pins, 3Vo: you can grab up to 100mA from this", "when": {"tr": "En çok. Bu pinden beslediğin parçaların toplamı.", "en": "At most. All parts you supply from this pin together."}}}, "notes": [{"level": "caution", "text": {"tr": "Bu bir çıkıştır, buradan 3,3 V alırsın. Kartı beslemek için VIN pinini kullan.", "en": "This is an output, you take 3.3 V from it. Use VIN to supply the board."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [10.16, 15.24], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCK", "at": [12.7, 15.24], "kind": "input", "side": "bottom", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "info", "text": {"tr": "I2C'de SCL hattıdır, kartının SCL pinine bağlanır. Üstünde SCK yazdığı için karıştırma.", "en": "With I2C this is the SCL line and goes to the SCL pin of your board. Do not be misled by the print SCK."}, "source": "pinouts"}]},
+    {"id": "SDO", "at": [15.24, 15.24], "kind": "io", "side": "bottom", "optional": true, "functions": ["I2C address", "SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Boşken adres 0x77 olur, GND'ye bağlarsan 0x76. İki tanesini aynı karta bağlarken işe yarar. SPI kullanırken veri çıkışıdır.", "en": "Left open, the address is 0x77; connected to GND it is 0x76. That helps when two of them share one board. With SPI it is the data output."}, "source": "pinouts"}]},
+    {"id": "SDI", "at": [17.78, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "I2C'de SDA hattıdır, kartının SDA pinine bağlanır.", "en": "With I2C this is the SDA line and goes to the SDA pin of your board."}, "source": "pinouts"}]},
+    {"id": "CS", "at": [20.32, 15.24], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile bağlarken gerekir. I2C kullanıyorsan boş bırak.", "en": "Only needed when you connect it over SPI. Leave it open with I2C."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 15.24], "d": 2.54},
+    {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.54},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [7.49, 12.07]},
+    {"use": "sot23", "id": "regulator", "pins": 5, "at": [7.75, 8.89], "rot": -90, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi sensör çipinin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the sensor chip wants."}},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [8.13, 5.59]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.03, 8.86], "rot": 90},
+    {"use": "resistor-array", "at": [17.14, 6.35], "w": 3.2, "h": 1.6, "ways": 4},
+    {"use": "chip", "id": "shifter", "at": [17.02, 10.29], "w": 1.25, "h": 2, "sides": [3, 0], "pitch": 0.65, "lead": "gull", "height": 0.95, "mark": "none", "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "5 V ile çalışan bir kartın sinyallerini çipin gerilimine indirir. Bu yüzden Arduino Uno'ya araya parça koymadan bağlanır.", "en": "Lowers the signals of a 5 V board to the voltage of the chip. That is why it connects to an Arduino Uno without a part in between."}},
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [22.86, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "plug", "id": "stemma-right", "at": [23.15, 8.89], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second I2C part in here."}},
+    {"use": "plug", "id": "stemma-left", "at": [2.25, 8.89], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, güç, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, power, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "led-chip", "id": "power-led", "at": [3.56, 5.21], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.59, 5.33], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [12.75, 12.37]},
+    {"use": "diode-smd", "at": [12.7, 4.83], "rot": 180, "w": 1.8, "h": 1.25},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [11.43, 6.48]},
+    {"use": "shield", "id": "sensor", "w": 3, "h": 3, "height": 0.95, "title": {"tr": "BME680 çipi", "en": "BME680 chip"}, "info": {"tr": "Metal kapaktaki küçük delikten hava girer. Deliği kapatma, su değdirme ve içine üfleme.", "en": "Air enters through the tiny hole in the metal lid. Do not cover it, keep water away and do not blow into it."}, "at": [12.7, 8.89]},
+    {"use": "silk-text", "at": [5.21, 16.89], "text": "VIN", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [7.75, 13.59], "text": "3Vo", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [10.29, 16.89], "text": "GND", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [12.83, 13.59], "text": "SCK", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [17.78, 13.72], "text": "SDI", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 1.27], "text": "BME680", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [12.95, 3.18], "text": "Pres/Hum/Temp/Gas", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [0.98, 4.82], "text": "on", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [20.45, 16.89], "text": "CS", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [15.37, 16.89], "text": "SDO", "size": 1.1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Power Pins, VIN: a voltage regulator on board that will take 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, VIN: a voltage regulator on board that will take 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu. Çip daha düşük gerilimle çalışır, onu regülatör sağlar.", "en": "For the VIN pin, upper end of the working range. The chip runs on less, the regulator takes care of that."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "Table 2, supply current of the gas sensor with the heater at 320 °C in constant operation, typical 12 mA, max 13 mA", "when": {"tr": "Yalnız çip, gaz için ısınırken. Güç ışığı bunun içinde değildir.", "en": "The chip alone, while it heats for the gas value. The power light is not included."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "SPI Logic pins: all pins going into the breakout have level shifting circuitry to make them 3-5V logic level safe", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}},
+    "supplyMilliampsPeak": {"value": 18, "source": "datasheet", "where": "Table 2, peak supply current within the first ms of switching on the hotplate, max 18 mA", "when": {"tr": "Isıtıcı açılırken ilk milisaniyede.", "en": "In the first millisecond after the heater is switched on."}}
+  },
+  "i2c": {"addresses": ["0x77", "0x76"], "source": "pinouts"},
+  "senses": [{"id": "celsius"}, {"id": "humidity"}, {"id": "hectopascal"}, {"id": "gas", "start": 10}],
+  "works": {"as": "bme680", "source": "datasheet", "where": "Section 5 global memory map and register description, section 3.3 output compensation, section 6 digital interfaces"},
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "I2C için SCK pinini kartının SCL pinine, SDI pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "For I2C connect SCK to the SCL pin of your board and SDI to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCK", "SDI"]},
+    {"text": {"tr": "Adafruit_BME680 kütüphanesinin bme680test örneğini aç. Gaz değeri için çip küçük bir levhayı 320 °C'ye ısıtır; bu yüzden her ölçüm yaklaşık 0,2 saniye sürer.", "en": "Open the example bme680test of the Adafruit_BME680 library. For the gas value the chip heats a tiny plate to 320 °C, so each reading takes about 0.2 seconds."}},
+    {"text": {"tr": "Hava kalitesi puanı (IAQ) veren BSEC kütüphanesi Bosch'un kapalı yazılımıdır ve burada yoktur. Temiz havadaki direnci sakla, yeni değeri onunla karşılaştır: düşüyorsa havada buhar vardır.", "en": "The BSEC library that gives an air quality score (IAQ) is closed software of Bosch and is not here. Remember the resistance in clean air and compare: if it falls, there is vapour in the air."}},
+    {"text": {"tr": "Bu sensör öğrenmek içindir. Gaz kaçağına, dumana ya da havasız kalmaya karşı can güvenliği için onaylı bir alarm cihazı kullan.", "en": "This sensor is for learning. To protect people from leaking gas, smoke or bad air use an approved alarm."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit BME680 - Temperature, Humidity, Pressure and Gas Sensor, product 3660, Adafruit", "url": "https://www.adafruit.com/product/3660", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit BME680, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-bme680-humidity-temperature-barometic-pressure-voc-gas/pinouts", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "BME680 Low power gas, pressure, temperature and humidity sensor data sheet, BST-BME680-DS001, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme680-ds001.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit BME680 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-BME680-PCB", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. STEMMA QT version. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "No document gives the resistance for a gas concentration, so the curve from the gas slider to ohms is our own: 250 kΩ in clean air, a fifth for ten times the gas. SDO goes straight to the chip on the board; its edge is in the data sheet, Table 9."}
+}

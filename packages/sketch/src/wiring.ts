@@ -281,8 +281,9 @@ export class Wiring {
       const time = (10 * bytes.length) / baud;
       this.tap.add({ at, bus: 'uart', from: uid, pins: { TX: pin }, to, hertz: baud }, Array.from(bytes, (c) => c.charCodeAt(0) & 255), [], 20 / baud, at + time);
     }
+    // Two holes of the same board on this wire are still one ear.
+    for (const ear of new Set(others.map(([other, id]) => this.ears.get(`${other} ${id}`)))) ear?.hear(bytes, baud, at);
     for (const [other, id] of others) {
-      this.ears.get(`${other} ${id}`)?.hear(bytes, baud, at);
       const entry = this.places.get(other);
       if (entry && !(entry.place instanceof Aboard) && this.awake(entry)) entry.device.hear(id, bytes, baud, at);
     }
@@ -378,11 +379,17 @@ export class Lines implements Bus {
 
   say(pin: number, bytes: string, baud: number, later: number): void {
     this.carries.set(pin, 'UART TX');
-    for (const id of this.board.ids.get(pin) ?? []) this.wiring.say(this.uid, id, bytes, baud, this.now() + later);
+    for (const id of this.wires(pin)) this.wiring.say(this.uid, id, bytes, baud, this.now() + later);
+  }
+
+  /** The names of a pin, one for each wire: on a Nucleo D13 and PA5 are two holes with the same wire behind them. */
+  private wires(pin: number): readonly string[] {
+    const ids = this.board.ids.get(pin) ?? [];
+    return ids.length < 2 ? ids : ids.filter((id, i) => !this.wiring.bench.reach(this.uid, id).some(([uid, other]) => uid === this.uid && ids.indexOf(other) >= 0 && ids.indexOf(other) < i));
   }
 
   private reach(pin: number): readonly Contact[] {
-    const ids = this.board.ids.get(pin) ?? [];
+    const ids = this.wires(pin);
     return ids.length === 1 ? this.wiring.contacts(this.uid, ids[0]!) : ids.flatMap((id) => this.wiring.contacts(this.uid, id));
   }
 
@@ -419,12 +426,20 @@ export class Lines implements Bus {
 
   send(data: number, clock: number, address: number, bytes: readonly number[], hertz?: number): 0 | 2 | 3 {
     const device = this.find(data, clock, address);
+    if (!device && address === 0 && this.tellAll(data, clock, bytes)) return 0;
     // A program that only looks who is there gets no advice.
     if (!device && bytes.length) this.explain(data, clock, address);
     const answer = !device ? 2 : !bytes.length || device.receive(bytes) ? 0 : 3;
     if (device) this.advise(device);
     this.wiring.tap?.note({ ...this.head('i2c', { SDA: data, SCL: clock }, device ? [device] : [], hertz), address, asks: false, answer }, bytes);
     return answer;
+  }
+
+  /** Address 0 is for everybody: it is answered when one of them knows what the bytes mean. */
+  private tellAll(data: number, clock: number, bytes: readonly number[]): boolean {
+    const known = this.i2c(data, clock).filter((d) => this.wiring.device(d.site.uid) && d.general(bytes));
+    if (known.length) this.wiring.tap?.note({ ...this.head('i2c', { SDA: data, SCL: clock }, known, undefined), address: 0, asks: false, answer: 0 }, bytes);
+    return known.length > 0;
   }
 
   /** What a listener writes at the top of a message of this board. */
@@ -472,7 +487,11 @@ export class Lines implements Bus {
       const chosen = port.select === undefined || (asked && touches(asked, device, port.select)) || (device.site.level(port.select) ?? 1) < 0.5;
       return chosen ? [{ device, port, hears: touches(outs, device, port.hears), speaks: touches(ins, device, port.speaks) }] : [];
     });
-    if (!listeners.some((l) => l.hears || l.speaks)) this.explainSpi(lines);
+    if (listeners.some((l) => l.hears || l.speaks)) this.unheard = -Infinity;
+    else {
+      this.unheard += bytes.length;
+      this.explainSpi(lines);
+    }
     // Around each exchange the pin goes down and up again.
     if (asked) for (const { device, port } of listeners) if (port.select !== undefined) device.edge(port.select, false);
     const back = Array.from(bytes, (byte) => {
@@ -491,6 +510,9 @@ export class Lines implements Bus {
     }
     return back;
   }
+
+  /** Bytes over SPI that no part has heard, until one has heard something. */
+  private unheard = 0;
 
   /** Says why nobody listens to SPI, if there is a part that should. */
   private explainSpi(lines: SpiLines): void {
@@ -512,6 +534,12 @@ export class Lines implements Bus {
             ? this.note(key, `${tr} cevap vermiyor: ${id} ucu kartın ${pinName(number)} pinine bağlı olmalı.`, `${en} does not answer: its ${id} belongs to pin ${pinName(number)} of the board.`)
             : this.note(key, `${tr} cevap vermiyor: ${id} ucu ${now} pinine bağlı, program ise ${pinName(number)} pinini kullanıyor.`, `${en} does not answer: its ${id} is connected to ${now}, but the program uses pin ${pinName(number)}.`);
         }
+        // Some programs send a few bytes on purpose before they choose a chip, such as those for memory cards.
+        if (port.select === undefined || lines.select !== undefined || !(this.unheard > 30)) continue;
+        const now = pins[3];
+        return now === undefined
+          ? this.note(key, `${tr} dinlemiyor: ${port.select} ucunu kartın boş bir pinine bağla. Program konuşmadan önce o pini 0 yapmalı.`, `${en} does not listen: connect its ${port.select} to a free pin of the board. The program has to set that pin to 0 before it talks.`)
+          : this.note(key, `${tr} dinlemiyor: ${port.select} ucu ${now} pinine bağlı ve o pin hep 1. Program konuşmadan önce onu 0 yapmalı.`, `${en} does not listen: its ${port.select} is connected to ${now}, and that pin stays 1. The program has to set it to 0 before it talks.`);
       }
     }
   }

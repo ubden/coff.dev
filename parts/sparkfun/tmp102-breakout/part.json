@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "sparkfun/tmp102-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "Digital Temperature Sensor Breakout - TMP102",
+  "title": {"tr": "Küçük sıcaklık sensörü (SparkFun TMP102)", "en": "Small temperature sensor (SparkFun TMP102)"},
+  "category": "sensor",
+  "summary": {"tr": "15 mm'lik kare kart, yarım derece doğrulukla ölçer ve çok az akım çeker; pille aylarca çalışacak bir kayıt cihazı için iyidir. Tuzağı gerilimdir: güç pini en çok 3,6 V ister, Uno'nun 5 V pinine bağlanmaz.", "en": "A square board of 15 mm that measures to within half a degree and takes very little current; good for a logger that runs on a battery for months. The trap is the voltage: the supply pin takes at most 3.6 V, so never the 5 V pin of an Uno."},
+  "chip": "TMP102",
+  "aliases": ["SEN-13314", "SEN-11931", "TMP102", "sıcaklık sensörü", "termometre", "temperature", "thermometer", "düşük güç", "low power", "I2C", "0x48"],
+  "size": [15.24, 15.24],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [1.27, 13.97], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "VCC", "at": [3.81, 13.97], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Kartın üstünde 1.4-3.6V yazar.", "en": "The board prints 1.4-3.6V here."}, "source": "design"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V. 5 V çipi bozar, kartta regülatör yok.", "en": "3.3 V only. 5 V destroys the chip, the board has no regulator."}, "source": "product"}]},
+    {"id": "SDA", "at": [6.35, 13.97], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 4,7 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 4.7 kΩ resistor is already on the board."}, "source": "product"}]},
+    {"id": "SCL", "at": [8.89, 13.97], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 4,7 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 4.7 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "product"}]},
+    {"id": "ALT", "at": [11.43, 13.97], "kind": "output", "side": "bottom", "functions": ["INTERRUPT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıcaklık üst sınırı geçince LOW olur, alt sınırın altına inince HIGH. Direnci kartta hazırdır.", "en": "Goes LOW when the temperature passes the upper limit and HIGH below the lower one. Its resistor is already on the board."}, "source": "design"}]},
+    {"id": "ADD0", "at": [13.97, 13.97], "kind": "control", "side": "bottom", "functions": ["I2C address"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Boş kalırsa adres 0x48 olur. Güç pinine bağlarsan 0x49, SDA'ya bağlarsan 0x4A, SCL'ye bağlarsan 0x4B.", "en": "Left open the address is 0x48. Joined to the supply it is 0x49, joined to SDA 0x4A, joined to SCL 0x4B."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.05, "ring": 0.45},
+    {"use": "mounting-hole", "at": [12.7, 2.54], "d": 3.05, "ring": 0.45},
+    {"use": "passive", "at": [2.54, 10.16], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "id": "pull-ups", "at": [5.08, 10.16], "rot": 90, "kind": "r", "size": "0603", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 4,7 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "passive", "at": [7.62, 10.16], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [10.16, 10.16], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [12.7, 10.16], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "chip", "id": "chip", "at": [7.63, 6.34], "w": 1.2, "h": 1.6, "sides": [3, 0], "pitch": 0.5, "lead": "flat", "height": 0.6, "mark": "none", "title": {"tr": "TMP102 sıcaklık çipi", "en": "TMP102 temperature chip"}, "info": {"tr": "Pirinç tanesinden küçük bir termometre. 0,0625 derecelik adımlarla ölçer, saniyede 4 yeni değer hazırlar.", "en": "A thermometer smaller than a grain of rice. It measures in steps of 0.0625 degrees and prepares 4 new values a second."}},
+    {"use": "silk-text", "at": [7.62, 4], "text": "TMP102", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [1.27, 12.35], "text": "GND", "size": 0.82, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 12.35], "text": "VCC", "size": 0.82, "weight": 700},
+    {"use": "silk-text", "at": [6.35, 12.35], "text": "SDA", "size": 0.82, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 12.35], "text": "SCL", "size": 0.82, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 12.35], "text": "ALT", "size": 0.82, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 12.35], "text": "ADD0", "size": 0.82, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.4, "source": "product", "where": "Product Overview: runs from 1.4V to 3.6V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "product", "where": "Product Overview: runs from 1.4V to 3.6V", "when": {"tr": "Çalışma aralığının üst ucu. Kesin sınır 4 V, onun üstü çipi bozar.", "en": "Upper end of the working range. The absolute limit is 4 V, more destroys the chip."}},
+    "supplyMilliamps": {"value": 0.055, "source": "datasheet", "where": "Section 6.4.1, active quiescent current during conversion 55 µA (typical)", "when": {"tr": "Yalnız çip ölçüm yaparken, tipik değer.", "en": "The chip alone while it measures, typical value."}}
+  },
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "datasheet"},
+  "senses": [{"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}],
+  "works": {"as": "tmp102", "pins": {"out": "ALT"}, "source": "datasheet", "where": "Section 6.5 (registers) and 6.4 (modes, alert)"},
+  "guide": [
+    {"text": {"tr": "VCC pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect VCC to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SparkFun TMP102 kitaplığını kur. begin() ile başlat, readTempC() ile oku. Pille çalışıyorsan okumalar arasında sleep() ile uyutabilirsin.", "en": "Install the SparkFun TMP102 library. Start with begin() and read with readTempC(). On a battery put it to sleep with sleep() between readings."}},
+    {"text": {"tr": "Arduino Uno'ya da bağlanır: sinyal hatlarını kart 3,3 V'ta tutar, Uno bunu 1 olarak okur. Yalnız güç pini 3,3 V'a gitmeli.", "en": "It connects to an Arduino Uno too: the board holds the signal lines at 3.3 V and the Uno reads that as 1. Only the supply pin has to go to 3.3 V."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Digital Temperature Sensor Breakout, TMP102, SEN-13314, SparkFun", "url": "https://www.sparkfun.com/products/13314", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "TMP102 data sheet SBOS397, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun Digital Temperature Sensor Breakout TMP102 (open Eagle design files, zip), SparkFun", "url": "https://cdn.sparkfun.com/datasheets/Sensors/Temp/SparkFun_Digital_Temperature_Sensor_Breakout_-_TMP102.zip", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker. Colour and print: picture of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The board prints 1.4-3.6V next to the second pin; it is called VCC here, as in the design file. The older SEN-11931 has GND and VCC the other way round. The solder jumpers on the back are not in the drawing."}
+}

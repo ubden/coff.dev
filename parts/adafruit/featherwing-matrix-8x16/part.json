@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "id": "adafruit/featherwing-matrix-8x16",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "0.8\" 8x16 LED Matrix FeatherWing Display - Red",
+  "title": {"tr": "Feather için ışık matrisi 16x8 (Adafruit 3152)", "en": "Light matrix 16x8 for Feather boards (Adafruit 3152)"},
+  "category": "display",
+  "summary": {"tr": "Feather kartının üstüne takılan 128 kırmızı ışık: kayan yazılı bir yaka kartı ya da küçük bir oyun için yeter. Tuzağı kütüphanededir: ışıkları başka bağlandığı için Adafruit_8x16matrix ile resim karışır, Adafruit_8x16minimatrix gerekir.", "en": "128 red lights that plug onto a Feather board: enough for a badge with running text or a small game. The trap is in the library: the lights are wired in another way, so Adafruit_8x16matrix scrambles the picture and you need Adafruit_8x16minimatrix."},
+  "chip": "HT16K33",
+  "aliases": ["3152", "FeatherWing", "Feather", "HT16K33", "16x8", "8x16", "LED matris", "LED matrix", "dot matrix", "nokta matris", "kayan yazı", "scrolling text", "yaka kartı", "badge", "STEMMA QT", "Qwiic", "I2C", "0.8"],
+  "size": [50.8, 22.86],
+  "pcb": {"outline": {"shape": "path", "d": "M2.54 0H48.26A2.54 2.54 0 0 1 50.8 2.54V20.32A2.54 2.54 0 0 1 48.26 22.86H2.54A2.54 2.54 0 0 1 0 20.32V2.54A2.54 2.54 0 0 1 2.54 0Z"}, "color": "black", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki adres köprüleri", "en": "Address bridges on the back"}, "default": "0x70", "options": [{"value": "0x70", "label": {"tr": "Hepsi açık (0x70)", "en": "All open (0x70)"}}, {"value": "0x71", "label": {"tr": "A0 lehimli (0x71)", "en": "A0 soldered (0x71)"}}, {"value": "0x72", "label": {"tr": "A1 lehimli (0x72)", "en": "A1 soldered (0x72)"}}, {"value": "0x73", "label": {"tr": "A0 + A1 lehimli (0x73)", "en": "A0 + A1 soldered (0x73)"}}, {"value": "0x74", "label": {"tr": "A2 lehimli (0x74)", "en": "A2 soldered (0x74)"}}, {"value": "0x75", "label": {"tr": "A0 + A2 lehimli (0x75)", "en": "A0 + A2 soldered (0x75)"}}, {"value": "0x76", "label": {"tr": "A1 + A2 lehimli (0x76)", "en": "A1 + A2 soldered (0x76)"}}, {"value": "0x77", "label": {"tr": "A0 + A1 + A2 lehimli (0x77)", "en": "A0 + A1 + A2 soldered (0x77)"}}]}
+  },
+  "pins": [
+    {"id": "3V", "label": "3.3V", "at": [8.89, 21.59], "kind": "supply", "side": "bottom", "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Feather'ın 3,3 V çıkışından beslenir; pil ya da USB pinini kullanmaz.", "en": "It is fed from the 3.3 V output of the Feather and does not use the battery or USB pin."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [13.97, 21.59], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [41.91, 1.27], "kind": "io", "side": "top", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "SDA ve SCL hatlarındaki 10 kΩ dirençler kartın üstündedir.", "en": "The 10 kΩ resistors for SDA and SCL are on the board."}, "source": "design"}]},
+    {"id": "SDA", "at": [44.45, 1.27], "kind": "io", "side": "top", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Aynı iki kabloya farklı adresli başka kartlar da bağlanabilir.", "en": "Other boards with other addresses can share the same two wires."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": true},
+    {"use": "mounting-hole", "at": [2.54, 20.32], "d": 2.5, "ring": true},
+    {"use": "mounting-hole", "at": [48.26, 2.54], "d": 2.5},
+    {"use": "mounting-hole", "at": [48.26, 20.32], "d": 2.5},
+    {"use": "mounting-hole", "at": [16.51, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [19.05, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [21.59, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [24.13, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [26.67, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [29.21, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [31.75, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [34.29, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.83, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [39.37, 1.27], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [6.35, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [11.43, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [16.51, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [19.05, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [21.59, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [24.13, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [26.67, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [29.21, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [31.75, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [34.29, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [36.83, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [39.37, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [41.91, 21.59], "d": 1, "ring": 0.4},
+    {"use": "mounting-hole", "at": [44.45, 21.59], "d": 1, "ring": 0.4},
+    {"use": "dots", "id": "matrix", "at": [25.4, 11.43], "rot": 90, "cols": 8, "rows": 16, "w": 20, "h": 40.4, "pitch": 2.52, "d": 1.9, "tone": "#17191b", "off": "#77746f", "height": 6, "title": {"tr": "İki ışık matrisi yan yana", "en": "Two light matrices side by side"}, "info": {"tr": "Her biri 8x8 olan iki matris tek bir çipten yanar. Çip satırları çok hızlı sırayla yakar, göz bunu sürekli ışık olarak görür.", "en": "Two matrices of 8x8 that one chip lights. It lights the rows one after the other so fast that the eye sees a steady light."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5.5, "source": "chip", "where": "Page 6, D.C. Characteristics, operating voltage VDD, max", "when": {"tr": "Çipin çalışma aralığının üst ucu. Kart Feather'dan 3,3 V alacak şekilde tasarlanmıştır.", "en": "Upper end of the working range of the chip. The board is made to get 3.3 V from a Feather."}},
+    "supplyMilliamps": {"value": 120, "source": "pinouts", "where": "Power pins: about 120mA for most uses", "when": {"tr": "Yaklaşık değer. Ne kadar çok ışık yanarsa o kadar çok akım çeker.", "en": "A rough value. The more lights are on, the more current it takes."}},
+    "inputHighVoltsMin": {"value": 2.3, "ofSupply": 0.7, "source": "chip", "where": "Page 6, D.C. Characteristics, input high voltage: 0.7 VDD", "when": {"tr": "SDA ve SCL için, 3,3 V beslemede.", "en": "For SDA and SCL, with a supply of 3.3 V."}}
+  },
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "source": "pinouts"},
+  "works": {"as": "ht16k33", "source": "chip", "where": "Command summary, display memory and system oscillator, pages 9 to 15 and 30"},
+  "guide": [
+    {"text": {"tr": "Bacakları lehimle ve kartı Feather'ın üstüne tak: delikler tek bir yönde tam oturur. Burada kabloyla bağlayacaksan 3.3V ve GND ile başla.", "en": "Solder the pins and plug the board onto the Feather: the holes fit in one direction only. If you connect it with wires here, begin with 3.3V and GND."}, "pins": ["3V", "GND"]},
+    {"text": {"tr": "SDA'yı kartının SDA pinine, SCL'yi SCL pinine bağla. Adres 0x70'tir; ikinci bir kart için arkadaki köprülerden birini lehimle.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin. The address is 0x70; for a second board solder one of the bridges on the back."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_LEDBackpack ve Adafruit_GFX kütüphanelerini kur. Programda Adafruit_8x16minimatrix kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit_LEDBackpack and Adafruit_GFX. Use Adafruit_8x16minimatrix in the program and write begin(0x70) in setup."}},
+    {"text": {"tr": "Kütüphane alanı dik sayar: 8 sütun, 16 satır. Uzunlamasına yazı için setRotation(1) yaz.", "en": "The library counts the field upright: 8 columns, 16 rows. For writing along it write setRotation(1)."}},
+    {"text": {"tr": "Yazdıkların writeDisplay() satırından önce görünmez. Kütüphane resmi önce kartın belleğinde hazırlar.", "en": "Nothing shows before the line writeDisplay(). The library first prepares the picture in the memory of your board."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit 0.8\" 8x16 LED Matrix FeatherWing Display - Red, product 3152, Adafruit", "url": "https://www.adafruit.com/product/3152", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit 8x16 LED Matrix FeatherWing, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-8x16-led-matrix-featherwing/pinouts", "accessed": "2026-12-30"},
+    {"id": "usage", "title": "Adafruit 8x16 LED Matrix FeatherWing, Usage, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-8x16-led-matrix-featherwing/usage", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit LED Backpack FeatherWing PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpack-FeatherWing-PCB", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board outline, holes, pins, places of the two matrices and how their lights hang on the chip: open Eagle file of the maker, rev A, seen from the side of the lights. The gap of 0.3 mm between the two matrices is spread over the field. The chip and the bridges are on the other side. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The maker feeds the chip with 3.3 V, while its data sheet starts at 4.5 V. Only the holes that the wing uses are pins here. The photos show a newer version with a STEMMA QT plug on the back; the file read is rev A."}
+}

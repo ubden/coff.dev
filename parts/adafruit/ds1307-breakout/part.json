@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "adafruit/ds1307-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "DS1307 Real Time Clock Assembled Breakout Board (3296)",
+  "title": {"tr": "Saat modülü (Adafruit DS1307)", "en": "Clock module (Adafruit DS1307)"},
+  "category": "module",
+  "summary": {"tr": "Tarihi ve saati tutar, pil takılıyken kartın elektriği kesilse de saymaya devam eder. Bir sulama saatinde ya da veri kaydında işe yarar. 5 V ister; günde birkaç saniye şaşabilir, daha doğru bir saat için DS3231'e bak.", "en": "Keeps the date and the time and goes on counting without power while the battery is in. Good for a watering timer or a data logger. It needs 5 V and can be off by up to two seconds a day; look at the DS3231 for a more exact clock."},
+  "chip": "DS1307",
+  "aliases": ["3296", "264", "RTC", "real time clock", "saat", "tarih", "gerçek zamanlı saat", "takvim", "clock", "date", "data logger", "veri kaydı", "I2C"],
+  "size": [21.59, 25.4],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [3.81, 22.86], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "VCC", "at": [6.35, 22.86], "kind": "supply", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "5 V ister. 3,3 V verirsen çip cevap vermez.", "en": "It needs 5 V. With 3.3 V the chip does not answer."}, "source": "datasheet"}]},
+    {"id": "SDA", "at": [8.89, 22.86], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "Recommended DC operating conditions, Logic 1 input VIH min 2.2 V", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "caution", "text": {"tr": "Bu hattın direnci onu VCC'ye, yani 5 V'a bağlar. ESP32 ve Pico gibi 3,3 V'luk kartlarda araya seviye çevirici koy.", "en": "The resistor of this line pulls it to VCC, so to 5 V. With 3.3 V boards such as an ESP32 or a Pico put a level shifter in between."}, "source": "design"}]},
+    {"id": "SCL", "at": [11.43, 22.86], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "Recommended DC operating conditions, Logic 1 input VIH min 2.2 V", "when": {"tr": "Bu yüzden 3,3 V'luk bir kartın sinyalini de tanır.", "en": "That is why it also understands the signal of a 3.3 V board."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 10 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VCC is already on the board, so you do not need to add one."}, "source": "design"}]},
+    {"id": "SQW", "at": [13.97, 22.86], "kind": "output", "side": "bottom", "optional": true, "functions": ["Square wave"], "notes": [{"level": "info", "text": {"tr": "Program isterse saniyede 1, 4.096, 8.192 ya da 32.768 kez değişen bir sinyal verir. Yalnız GND tarafına çeker, pinMode(pin, INPUT_PULLUP) ile oku. Çoğu projede boş kalır.", "en": "On request it gives a signal that repeats 1, 4,096, 8,192 or 32,768 times per second. It only pulls to GND, so read it with pinMode(pin, INPUT_PULLUP). Most projects leave it open."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "crystal", "id": "crystal", "w": 8, "h": 3.8, "text": "32.768", "title": {"tr": "Kristal (32,768 kHz)", "en": "Crystal (32.768 kHz)"}, "info": {"tr": "Saniyede 32.768 kez titreşir. Çip bu titreşimleri sayarak bir saniyeyi bulur.", "en": "It swings 32,768 times per second. The chip counts these swings to know when a second has passed."}, "at": [16.13, 17.91]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [2.54, 18.41], "rot": -90},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [2.54, 14.73], "rot": -90},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [5.46, 20.57]},
+    {"use": "block", "at": [11.3, 6.86], "w": 20.4, "h": 4.4, "tone": "#bfc4ca", "r": 0.2, "height": 1, "material": "metal"},
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 3.9, "h": 3.9, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.2, "ring": 0.55},
+    {"use": "silk-frame", "at": [19.05, 22.86], "w": 3.9, "h": 3.9, "r": 1.95, "width": 0.22},
+    {"use": "mounting-hole", "at": [19.05, 22.86], "d": 2.2, "ring": 0.55},
+    {"use": "chip", "id": "chip", "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "height": 1.6, "title": {"tr": "DS1307 saat çipi", "en": "DS1307 clock chip"}, "info": {"tr": "Saniyeden yıla kadar sayar. İçinde programın istediğini yazabileceği 56 baytlık bir bellek de vardır, pil takılıyken bu da silinmez.", "en": "Counts from seconds to years. Inside there is also a memory of 56 bytes for your program, which keeps its contents while the battery is in."}, "at": [7.75, 16.76]},
+    {"use": "silk-text", "at": [18.59, 13.32], "rot": -90, "text": "RTC", "size": 1.55, "weight": 700},
+    {"use": "silk-text", "at": [11.85, 24.64], "text": "SCL", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [9.31, 21.21], "text": "SDA", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [6.51, 24.64], "text": "5V", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [2.33, 21.21], "text": "GND", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [14.39, 21.21], "text": "SQW", "size": 1.1, "weight": 700},
+    {"use": "disc", "id": "battery", "at": [11.3, 6.86], "d": 12.5, "tone": "#c9ced3", "height": 3.2, "title": {"tr": "Pil (CR1220)", "en": "Battery (CR1220)"}, "info": {"tr": "Kartın elektriği kesilince çip bu pille saymaya devam eder. Pil kartla birlikte gelmez, artı yüzü yukarı bakacak biçimde takılır.", "en": "When the board has no power, the chip goes on counting on this battery. It is not included; put it in with the plus side up."}},
+    {"use": "silk-text", "at": [11.3, 6.86], "text": "+", "size": 4, "weight": 700, "color": "#8b9299"},
+    {"use": "silk-text", "at": [20.4, 12.6], "rot": -90, "text": "DS1307", "size": 1.05, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "Recommended DC operating conditions, supply voltage VCC min 4.5 V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended DC operating conditions, supply voltage VCC max 5.5 V"},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "DC electrical characteristics, active supply current ICCA max 1.5 mA at 100 kHz", "when": {"tr": "En çok, veri konuşulurken.", "en": "At most, while data is sent."}}
+  },
+  "i2c": {"addresses": ["0x68"], "source": "datasheet"},
+  "works": {"as": "ds1307", "pins": {"out": "SQW"}, "source": "datasheet", "where": "Table 2, Timekeeper Registers; Control Register; I2C Data Bus"},
+  "guide": [
+    {"text": {"tr": "CR1220 pili yuvasına tak, artı yüzü yukarı baksın.", "en": "Put a CR1220 battery into the holder with the plus side up."}},
+    {"text": {"tr": "VCC pinini kartın 5 V pinine, GND pinini GND'ye bağla. 3,3 V yetmez.", "en": "Connect VCC to 5 V of the board and GND to GND. 3.3 V is not enough."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla: Uno'da A4 ve A5.", "en": "Connect SDA and SCL to the pins with the same names: A4 and A5 on an Uno."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "RTClib kitaplığındaki RTC_DS1307 sınıfını kullan. Saati ilk seferde rtc.adjust ile bir kez ayarla, sonra bu satırı sil.", "en": "Use the class RTC_DS1307 of the library RTClib. Set the time once with rtc.adjust, then remove that line."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit DS1307 Real Time Clock Assembled Breakout Board, product 3296, Adafruit", "url": "https://www.adafruit.com/product/3296", "accessed": "2026-12-30"},
+    {"id": "wiring", "title": "DS1307 Real Time Clock Breakout Board Kit, Wiring It Up, Adafruit Learning System", "url": "https://learn.adafruit.com/ds1307-real-time-clock-breakout-board-kit/wiring-it-up", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "DS1307 64 x 8, Serial, I2C Real-Time Clock, data sheet, Maxim Integrated", "url": "https://cdn-shop.adafruit.com/datasheets/DS1307.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "DS1307 breakout board (open Eagle design files, Rev B), Adafruit", "url": "https://github.com/adafruit/DS1307-breakout-board", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. The battery is drawn in its holder. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "Colours and the shape of the battery holder were not compared with a photo. The solder bridges on the back that switch off the two resistors are not shown. The product page also mentions 3.3 V signals with a 5 V supply; the data sheet allows the input level, but the resistors pull to 5 V."}
+}

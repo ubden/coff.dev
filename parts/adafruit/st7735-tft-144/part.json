@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "adafruit/st7735-tft-144",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit 1.44\" Color TFT LCD Display with MicroSD Card breakout",
+  "title": {"tr": "1,44 inç renkli ekran (Adafruit 2088)", "en": "1.44 inch colour display (Adafruit 2088)"},
+  "category": "display",
+  "summary": {"tr": "128 x 128 noktalı kare ekran. Az nokta demek çabuk boyanan resim demektir; Uno ile küçük oyun ve göstergeler için uygundur. Seviye çeviricisi olduğu için 5 V'luk kartla doğrudan çalışır.", "en": "A square screen with 128 x 128 dots. Few dots mean that a picture is painted quickly; good for small games and gauges with an Uno. Its level shifter lets it work directly with a 5 V board."},
+  "chip": "ST7735R",
+  "aliases": ["2088", "ST7735R", "renkli ekran", "ekran", "display", "colour screen", "color screen", "EYESPI", "microSD", "ST7735", "TFT", "LCD", "1.44", "1,44", "128x128", "greentab"],
+  "size": [43.18, 44.45],
+  "pcb": {"outline": {"shape": "path", "d": "M38.1 39.37H40.64A2.54 2.54 0 0 1 43.18 41.91A2.54 2.54 0 0 1 40.64 44.45H2.54A2.54 2.54 0 0 1 0 41.91A2.54 2.54 0 0 1 2.54 39.37H5.08V5.08H2.54A2.54 2.54 0 0 1 0 2.54A2.54 2.54 0 0 1 2.54 0H40.64A2.54 2.54 0 0 1 43.18 2.54A2.54 2.54 0 0 1 40.64 5.08H38.1z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "label": "Vin", "at": [34.29, 1.9], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "3V", "label": "3v3", "at": [31.75, 1.9], "kind": "rail", "side": "top", "optional": true, "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Karttaki regülatörden çıkan 3,3 V'tur, besleme girişi değildir. Boş kalabilir.", "en": "The 3.3 V from the regulator on the board, not an input for the supply. It may stay open."}, "source": "pinouts"}]},
+    {"id": "GND", "label": "Gnd", "at": [29.21, 1.9], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "SCK", "at": [26.67, 1.9], "kind": "input", "side": "top", "functions": ["SPI SCK"]},
+    {"id": "MISO", "label": "SO", "at": [24.13, 1.9], "kind": "output", "side": "top", "optional": true, "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD karttan okumak içindir, ekran bu pini kullanmaz.", "en": "Only for reading the microSD card, the display does not use it."}, "source": "pinouts"}]},
+    {"id": "MOSI", "label": "SI", "at": [21.59, 1.9], "kind": "input", "side": "top", "functions": ["SPI MOSI"]},
+    {"id": "TFT_CS", "label": "TCS", "at": [19.05, 1.9], "kind": "input", "side": "top", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer. Kart yuvasının CS pininden ayrı, kendi pini olmalı.", "en": "Selects the display. It needs a pin of its own, separate from the one of the card slot."}, "source": "pinouts"}]},
+    {"id": "RST", "at": [16.51, 1.9], "kind": "input", "side": "top", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "DC", "label": "D/C", "at": [13.97, 1.9], "kind": "input", "side": "top", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "SD_CS", "label": "CCS", "at": [11.43, 1.9], "kind": "input", "side": "top", "optional": true, "functions": ["SPI CS", "Card"], "notes": [{"level": "info", "text": {"tr": "Arkadaki microSD kart yuvası içindir. Kart kullanmayacaksan boş bırak.", "en": "For the microSD card slot on the back. Leave it open if you do not use a card."}, "source": "pinouts"}]},
+    {"id": "BL", "label": "Lite", "at": [8.89, 1.9], "kind": "input", "side": "top", "optional": true, "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Boşken arka ışık yanar. PWM verirsen parlaklığı ayarlarsın, 0 verince söner.", "en": "Left open the backlight is on. With PWM you set the brightness, with 0 it goes out."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [2.54, 41.91], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [40.64, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [40.64, 41.91], "d": 2.5, "ring": 0.55},
+    {"use": "silk-text", "at": [34.29, 3.75], "text": "Vin", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [31.75, 3.75], "text": "3v3", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [29.21, 3.75], "text": "Gnd", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [26.67, 3.75], "text": "SCK", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [24.13, 3.75], "text": "SO", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [21.59, 3.75], "text": "SI", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 3.75], "text": "TCS", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 3.75], "text": "RST", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 3.75], "text": "D/C", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 3.75], "text": "CCS", "size": 0.85, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 3.75], "text": "Lite", "size": 0.85, "weight": 700},
+    {"use": "block", "at": [21.59, 24.94], "w": 30.6, "h": 35, "tone": "#e9ebed", "r": 0.4, "height": 2.2},
+    {"use": "block", "at": [21.59, 41.9], "w": 20, "h": 1.2, "tone": "#c58a35", "r": 0.1, "height": 2.25},
+    {"use": "block", "at": [21.59, 39.6], "w": 28.4, "h": 2.6, "tone": "#1b1d20", "r": 0.1, "height": 2.3},
+    {"use": "screen", "id": "screen", "at": [21.59, 22.4], "w": 25.9, "h": 25.9, "frame": [1.4, 1.3, 1.4, 1.4], "kind": "tft", "pixels": [128, 128], "height": 2.4, "title": {"tr": "Renkli ekran", "en": "Colour screen"}, "info": {"tr": "Noktalar kendi ışığını vermez, arkalarındaki beyaz ışık yanmazsa görünmezler. Her nokta kırmızı, yeşil ve mavi üç parçadan oluşur.", "en": "The dots do not make light themselves; without the white light behind them you cannot see them. Each dot has a red, a green and a blue part."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Pinouts, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının alt ucu.", "en": "For the Vin pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu. Ekranın kendisi regülatörden 3,3 V alır.", "en": "For the Vin pin, upper end of the working range. The display itself gets 3.3 V from the regulator."}},
+    "supplyMilliamps": {"value": 25, "source": "product", "where": "Technical details: with full backlight draw is about 25 mA", "when": {"tr": "Arka ışık tam parlakken.", "en": "With the backlight at full brightness."}},
+    "ioVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts: use 3-5V logic level", "when": {"tr": "Kartın giriş pinleri. Seviye çevirici ekran için gerilimi indirir.", "en": "The input pins of the board. The level shifter lowers the voltage for the display."}}
+  },
+  "works": {"as": "st7735", "pins": {"command": "DC", "select": "TFT_CS", "reset": "RST", "light": "BL"}, "open": ["BL"], "source": "pinouts", "where": "Display pins; Lite / BL: by default pulled high (backlight on)"},
+  "guide": [
+    {"text": {"tr": "Vin pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCK ve MOSI pinlerini kartının SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23.", "en": "Connect SCK and MOSI to the SPI pins of your board: 13 and 11 on an Uno, 18 and 23 on an ESP32."}, "pins": ["SCK", "MOSI"]},
+    {"text": {"tr": "CS, RST ve DC pinlerini üç boş dijital pine bağla ve numaralarını programa yaz.", "en": "Connect CS, RST and DC to three free digital pins and write their numbers in the program."}, "pins": ["TFT_CS", "RST", "DC"]},
+    {"text": {"tr": "Programda Adafruit_ST7735 kütüphanesinde ekranı tft.initR(INITR_144GREENTAB); ile başlat. Başka bir seçenek resmi birkaç nokta kaydırır.", "en": "In the program start the screen with tft.initR(INITR_144GREENTAB); from the library Adafruit_ST7735. Another option shifts the picture by a few dots."}},
+    {"text": {"tr": "Lite pinine PWM vererek ekranı gece kısabilirsin; pilden çalışırken en çok akımı arka ışık ister.", "en": "With PWM on Lite you can dim the screen at night; on a battery the backlight wants most of the current."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit 1.44\" Color TFT LCD Display with MicroSD Card breakout, product 2088, Adafruit", "url": "https://www.adafruit.com/product/2088", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit 1.44\" Color TFT with Micro SD Socket, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-1-44-color-tft-with-micro-sd-socket/pinouts", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit 1.44 TFT Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-1.44-TFT-Breakout-PCB", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board, holes, pins and glass: read from the open Eagle file of the maker. Picture worked out from the 1.44 inch diagonal. Drawn upright, the maker shows it lying on its side. Colours: photo in the same place. The card slot is on the back. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The place of the picture inside the glass is an estimate. The card slot is not calculated."}
+}

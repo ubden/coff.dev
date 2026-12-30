@@ -1,24 +1,25 @@
+import { itemScreens } from '@coff/catalog';
 import { mode, takes, write } from '../core.ts';
 import type { Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 import { drawing, Gfx } from './gfx.ts';
-import { TwoWire } from './wire.ts';
+import { theWire, TwoWire } from './wire.ts';
 
 /** A display with one bit for each dot. The picture is drawn in the memory of the board and sent as a whole. */
 class Oled extends Gfx {
   readonly buffer: Uint8Array;
   address = 0;
   begun = false;
-  private readonly wire: TwoWire;
+  private readonly own: TwoWire | undefined;
   private readonly reset: number;
   private readonly hertz: number;
   private readonly kind: 'ssd1306' | 'sh1106';
 
-  constructor(kind: 'ssd1306' | 'sh1106', wide: number, tall: number, wire: TwoWire, reset: number, hertz: number) {
+  constructor(kind: 'ssd1306' | 'sh1106', wide: number, tall: number, wire: TwoWire | undefined, reset: number, hertz: number) {
     super(wide, tall);
     Object.assign(this, { color: 1, ground: 1 });
     this.kind = kind;
-    this.wire = wire;
+    this.own = wire;
     this.reset = reset;
     this.hertz = hertz;
     this.buffer = new Uint8Array(wide * Math.ceil(tall / 8));
@@ -34,7 +35,7 @@ class Oled extends Gfx {
 
   /** Commands go out in messages of their own, with a 0 in front. */
   order(m: Machine, ...bytes: number[]): void {
-    const { wire } = this;
+    const wire = this.own ?? theWire(m);
     const before = wire.of(m).hertz;
     wire.of(m).hertz = this.hertz;
     const room = TwoWire.room(m) - 1;
@@ -44,7 +45,14 @@ class Oled extends Gfx {
 
   begin(m: Machine, external: boolean, address: number, reset: boolean, starts: boolean): number {
     this.address = address || (this.tall === 32 ? 0x3c : 0x3d);
-    if (starts && !this.wire.of(m).begun) this.wire.begin(m);
+    const wire = this.own ?? theWire(m);
+    if (starts && !wire.of(m).begun) wire.begin(m);
+    const line = this.kind === 'ssd1306' ? wire.of(m).sda : undefined;
+    const glass = line === undefined ? undefined : m.world.bus.at(line).map(({ device: { site } }) => (site.item.works?.as === 'ssd1306' ? itemScreens(site.item)[0]?.pixels : undefined)).find((size) => size);
+    if (glass && (glass[0] !== this.wide || glass[1] !== this.tall)) {
+      const line = `Adafruit_SSD1306 display(${glass[0]}, ${glass[1]}, &Wire, ${this.reset});`;
+      m.world.note('oled size', `Kütüphane ekranı ${this.wide} x ${this.tall} sayıyor, takılı ekran ise ${glass[0]} x ${glass[1]}. Şöyle yaz: ${line}`, `The library takes the display for ${this.wide} x ${this.tall}, but this one has ${glass[0]} x ${glass[1]}. Write: ${line}`);
+    }
     if (reset && this.reset >= 0 && m.world.chip.pins.has(this.reset)) {
       mode(m, this.reset, 'out');
       write(m, this.reset, 0);
@@ -63,7 +71,8 @@ class Oled extends Gfx {
 
   show(m: Machine): void {
     if (!this.begun) return m.world.note('oled begin', 'Ekran çalışmıyor, çünkü setup içinde display.begin(…) yok.', 'The display does not work because display.begin(…) is missing in setup.');
-    const { wire, wide } = this;
+    const wire = this.own ?? theWire(m);
+    const { wide } = this;
     const before = wire.of(m).hertz;
     const room = TwoWire.room(m) - 1;
     const send = (bytes: Uint8Array) => {
@@ -104,6 +113,9 @@ export const SSD1306: Library = {
     Adafruit_SSD1306: {
       make: {
         '(uint8_t width, uint8_t height, TwoWire wire, int reset = -1, uint32_t hertz = 400000, uint32_t after = 100000)': (_m: Machine, w: number, h: number, wire: TwoWire, reset: number, hertz: number) => new Oled('ssd1306', w, h, wire, reset, hertz),
+        '(uint8_t width, uint8_t height)': (_m: Machine, w: number, h: number) => new Oled('ssd1306', w, h, undefined, -1, 400_000),
+        // As old programs write it.
+        '(int reset = -1)': (_m: Machine, reset: number) => new Oled('ssd1306', 128, 32, undefined, reset, 400_000),
       },
       methods: {
         ...methods,
@@ -117,7 +129,7 @@ export const SSD1306: Library = {
       },
     },
   },
-  constants: { ...colors, SSD1306_SWITCHCAPVCC: 2, SSD1306_EXTERNALVCC: 1 },
+  constants: { ...colors, SSD1306_LCDWIDTH: 128, SSD1306_LCDHEIGHT: 32, SSD1306_SWITCHCAPVCC: 2, SSD1306_EXTERNALVCC: 1 },
   needs: ['Adafruit_GFX.h', 'Wire.h'],
 };
 

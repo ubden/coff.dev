@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "seeed/grove-oled-112",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - OLED Display 1.12 (SH1107) V3.0",
+  "title": {"tr": "1,12 inç kare OLED ekran (Grove, SH1107)", "en": "1.12 inch square OLED display (Grove, SH1107)"},
+  "category": "display",
+  "summary": {"tr": "Tek kabloyla takılan, 128 x 128 noktalı kare ekran. Bir hava istasyonunun bütün değerlerini alt alta gösterebilir. Tuzağı sürümüdür: eski V1.0'da SSD1327 çipi, bunda SH1107 vardır; eski örnek programlar bu yüzden boş ekran bırakır. Resim 2 kB bellek ister, Arduino Uno'ya sığmaz.", "en": "A square display with 128 x 128 dots that plugs in with one cable. It can list every value of a weather station. The trap is the version: the old V1.0 has the chip SSD1327, this one SH1107, so old example programs leave the display empty. The picture takes 2 kB of memory, too much for an Arduino Uno."},
+  "chip": "SH1107",
+  "aliases": ["Grove", "OLED", "kare ekran", "ekran", "gösterge", "display", "screen", "square", "1.12", "128x128", "SH1107", "SH1107G", "monochrome", "I2C"],
+  "size": [44.4, 44.4],
+  "pcb": {"outline": {"shape": "path", "d": "M3 2.2H10.04A2.1 2.1 0 0 1 14.24 2.2H30.03A2.1 2.1 0 0 0 34.23 2.2H41.4A0.8 0.8 0 0 1 42.2 3V10.09A2.1 2.1 0 0 1 42.2 14.29V30.09A2.1 2.1 0 0 0 42.2 34.29V41.4A0.8 0.8 0 0 1 41.4 42.2H34.21A2.1 2.1 0 0 1 30.01 42.2H27.37V37.25H16.97V42.2H14.22A2.1 2.1 0 0 0 10.02 42.2H3A0.8 0.8 0 0 1 2.2 41.4V34.29A2.1 2.1 0 0 1 2.2 30.09V14.29A2.1 2.1 0 0 0 2.2 10.09V3A0.8 0.8 0 0 1 3 2.2Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [40.6, 19.2], "kind": "ground", "style": "contact", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [40.6, 21.2], "kind": "supply", "style": "contact", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: ESP32 ve Pico için 3,3 V, Arduino Mega için 5 V. SDA ve SCL hatları bu gerilime çekilidir.", "en": "Give it the signal voltage of your board: 3.3 V for an ESP32 or a Pico, 5 V for an Arduino Mega. The lines SDA and SCL are held at this voltage."}, "source": "brd"}]},
+    {"id": "SDA", "at": [40.6, 23.2], "kind": "io", "style": "contact", "side": "right", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SCL", "at": [40.6, 25.2], "kind": "input", "style": "contact", "side": "right", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [42.13, 12.18], "d": 2.2},
+    {"use": "mounting-hole", "at": [12.14, 2.19], "d": 2.2},
+    {"use": "mounting-hole", "at": [2.12, 32.19], "d": 2.2},
+    {"use": "mounting-hole", "at": [32.11, 42.19], "d": 2.2},
+    {"use": "mounting-hole", "at": [14.65, 5.48], "d": 1, "ring": 0.45},
+    {"use": "mounting-hole", "at": [17.19, 5.48], "d": 1, "ring": 0.45},
+    {"use": "mounting-hole", "at": [19.73, 5.48], "d": 1, "ring": 0.45},
+    {"use": "mounting-hole", "at": [22.27, 5.48], "d": 1, "ring": 0.45},
+    {"use": "mounting-hole", "at": [24.81, 5.48], "d": 1, "ring": 0.45},
+    {"use": "mounting-hole", "at": [27.35, 5.48], "d": 1, "ring": 0.45},
+    {"use": "mounting-hole", "at": [29.89, 5.48], "d": 1, "ring": 0.45},
+    {"use": "silk-text", "at": [37.6, 19.2], "text": "GND", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [37.6, 21.2], "text": "VCC", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [37.6, 23.2], "text": "SDA", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [37.6, 25.2], "text": "SCL", "size": 0.9, "weight": 700},
+    {"use": "block", "at": [22.17, 38.9], "w": 9.6, "h": 3.4, "tone": "#c58a35", "r": 0.3, "height": 0.5},
+    {"use": "block", "at": [22.17, 38.6], "w": 7.2, "h": 3.6, "tone": "#1b1d21", "r": 0.2, "height": 0.6},
+    {"use": "screen", "id": "screen", "at": [22.2, 19.2], "w": 20.08, "h": 20.08, "frame": [2.91, 2, 2.91, 7.95], "kind": "oled", "pixels": [128, 128], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta kendi ışığını verir, bu yüzden siyah yerler gerçekten karanlıktır. Cam incedir, köşelerinden bastırma. Hep aynı görüntü kalırsa o noktalar zamanla solar.", "en": "Each dot makes its own light, so black areas are really dark. The glass is thin, do not press on its corners. If the same picture always stays, those dots fade with time."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Pin table, VCC: power, 5V/3.3V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Pin table, VCC: power, 5V/3.3V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "i2c": {"addresses": ["0x3c", "0x3d"], "source": "lib"},
+  "works": {"as": "sh1107", "source": "chip", "where": "Command table; I2C bus interface; display data RAM 128 x 128 bits"},
+  "guide": [
+    {"text": {"tr": "Kablo yuvası kartın arkasındadır. Kırmızı tel ESP32 ya da Pico'da 3,3 V pinine, siyah tel GND pinine gider.", "en": "The cable socket is on the back. The red wire goes to the 3.3 V pin of an ESP32 or a Pico, the black one to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Beyaz tel SDA, sarı tel SCL içindir: ESP32'de 21 ve 22, Pico'da GP4 ve GP5.", "en": "The white wire is SDA and the yellow one SCL: 21 and 22 on an ESP32, GP4 and GP5 on a Pico."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_SH110X kitaplığını kur. Ekranı Adafruit_SH1107(128, 128, &Wire) ile tanımla, display.begin(0x3C, true) ile başlat.", "en": "Install the library Adafruit_SH110X. Define the display with Adafruit_SH1107(128, 128, &Wire) and start it with display.begin(0x3C, true)."}},
+    {"text": {"tr": "Yazdıkların display.display() satırından önce görünmez. İlk açılışta ekranda karışık noktalar olur; önce display.clearDisplay() yaz.", "en": "Nothing shows before the line display.display(). At the first start there are random dots on the display, so begin with display.clearDisplay()."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - OLED Display 1.12 (SH1107) V3.0, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-OLED-Display-1.12-SH1107_V3.0/", "accessed": "2026-12-30"},
+    {"id": "brd", "title": "Grove OLED Display 1.12 (SH1107) v3.0, Eagle files, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-OLED-Display-1.12-(SH1107)_V3.0/res/Grove%20OLED%20Display%201.12%20(SH1107)%20v3.0.zip", "accessed": "2026-12-30"},
+    {"id": "lib", "title": "U8g2, the library the wiki uses; address 0x078 for writing, which is 0x3C, olikraus", "url": "https://github.com/olikraus/u8g2/blob/master/csrc/u8x8_cad.c", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "SH1107 data sheet V2.1, Sino Wealth, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/5297/SH1107V2.1.pdf", "accessed": "2026-12-30"},
+    {"id": "glass", "title": "ZJY-2828TSWIG01 OLED glass data sheet, a glass of the same size, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/5297/ZJY-2828TSWIG01.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Shape of the board, holes, the frame of the glass and the order of the wires: board file, turned round because it is drawn from the side with the parts. Lit area: glass of the same size. Flat cable and colors: photo on the wiki page. The socket sits on the back; the four pins are drawn at the right edge, where the cable leaves. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The four names and contacts at the right edge are ours; the real front is empty there. The wiki does not name the address; 0x3C is the one U8g2 uses. The seven holes are for SPI, which needs lines to be cut, and are not calculated. The current is calculated from the glass of the same size at Adafruit."}
+}

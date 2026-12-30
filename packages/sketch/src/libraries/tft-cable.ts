@@ -14,7 +14,7 @@ export interface Pins {
 }
 
 /** Libraries for the chips of color displays, for hints to people. */
-const MADE_FOR: Record<string, string> = { st7735: 'Adafruit_ST7735.h', st7789: 'Adafruit_ST7789.h', ili9341: 'Adafruit_ILI9341.h', ssd1681: 'GxEPD2_BW.h' };
+const MADE_FOR: Record<string, string> = { st7735: 'Adafruit_ST7735.h', st7789: 'Adafruit_ST7789.h', ili9341: 'Adafruit_ILI9341.h', ssd1681: 'GxEPD2_BW.h', ssd1680: 'GxEPD2_BW.h', 'ssd1680-red': 'GxEPD2_3C.h', gc9a01: 'Adafruit_GC9A01A.h', ili9488: 'Arduino_GFX_Library.h', ssd1351: 'Adafruit_SSD1351.h', pcd8544: 'Adafruit_PCD8544.h', ssd1327: 'Adafruit_SSD1327.h', st7920: 'U8g2lib.h' };
 /** Microseconds of the program after which the wires are looked up again. */
 const LOOK = 500;
 

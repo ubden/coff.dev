@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "sparkfun/veml7700-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "Ambient Light Sensor - VEML7700 (Qwiic)",
+  "title": {"tr": "Işık sensörü, Qwiic kablolu (SparkFun VEML7700)", "en": "Light sensor with Qwiic plugs (SparkFun VEML7700)"},
+  "category": "sensor",
+  "summary": {"tr": "Kabloyla takılan, lehim istemeyen lüks ölçer. Penceresi kartın ortasında yukarı bakar, bu yüzden masaya düz koyup odayı ölçmek kolaydır. Bitkinin yeterince ışık alıp almadığına bakabilirsin. 3,3 V ister, Uno'nun 5 V pinine bağlanmaz.", "en": "A lux meter that plugs in with a cable, without soldering. Its window looks up from the middle of the board, so you can lay it flat on a table and measure the room. Use it to see whether a plant gets enough light. It wants 3.3 V, never the 5 V pin of an Uno."},
+  "chip": "VEML7700",
+  "aliases": ["SPX-18981", "SEN-18981", "VEML7700", "Qwiic", "ışık sensörü", "lüks ölçer", "aydınlık", "parlaklık", "light sensor", "lux meter", "ambient light", "SparkX", "I2C", "0x10"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [8.89, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "at": [11.43, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "5 V bağlama. Çip en çok 3,6 V ile çalışır, kartta regülatör yok.", "en": "Do not connect 5 V. The chip works with at most 3.6 V and the board has no regulator."}, "source": "product"}]},
+    {"id": "SDA", "at": [13.97, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 2.2 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 2.2 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [16.51, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 2.2 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 2.2 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 22.86], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 22.86], "d": 3.3},
+    {"use": "plug", "id": "qwiic-right", "at": [22.8, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir Qwiic parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second Qwiic part in here."}},
+    {"use": "plug", "id": "qwiic-left", "at": [2.6, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablonun telleri: siyah GND, kırmızı 3,3 V, mavi SDA, sarı SCL. Alttaki pinlerle aynı hatlardır.", "en": "For connecting without soldering. The wires of the cable: black GND, red 3.3 V, blue SDA, yellow SCL. They are the same lines as the pins below."}},
+    {"use": "block", "id": "sensor", "at": [12.7, 12.7], "w": 6.8, "h": 3, "tone": "#c3cacd", "r": 0.2, "height": 2.2, "material": "plastic-white", "title": {"tr": "VEML7700 ışık çipi", "en": "VEML7700 light chip"}, "info": {"tr": "Saydam plastiğin ortasındaki küçük kare ışığı görür. Rengi neredeyse insan gözü gibi tartar, bu yüzden sonucu lüks olarak verebilir.", "en": "The small square in the middle of the clear plastic sees the light. It weighs colors almost like a human eye, so it can give the result in lux."}},
+    {"use": "block", "at": [10.5, 12.5], "w": 1.6, "h": 1.5, "tone": "#e9edee", "r": 0.1, "height": 2.25},
+    {"use": "block", "at": [14.9, 12.5], "w": 1.6, "h": 1.5, "tone": "#e9edee", "r": 0.1, "height": 2.25},
+    {"use": "block", "at": [12.7, 13.05], "w": 1.7, "h": 1.9, "tone": "#dfe4e6", "r": 0.1, "height": 2.25},
+    {"use": "block", "at": [12.7, 13.15], "w": 0.95, "h": 0.95, "tone": "#7a7fa6", "r": 0.05, "height": 2.3},
+    {"use": "passive", "at": [10.16, 15.88], "rot": 90, "kind": "r", "size": "0402"},
+    {"use": "passive", "at": [11.43, 15.88], "rot": 90, "kind": "c", "size": "0402"},
+    {"use": "passive", "at": [12.7, 15.88], "rot": 90, "kind": "c", "size": "0402"},
+    {"use": "passive", "id": "pull-ups", "at": [13.97, 15.88], "rot": 90, "kind": "r", "size": "0402", "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 2,2 kΩ dirençleri. Bu kartla ayrıca direnç takman gerekmez.", "en": "The 2.2 kΩ resistors of SDA and SCL. With this board you do not need to add any."}},
+    {"use": "passive", "at": [15.24, 15.88], "rot": 90, "kind": "r", "size": "0402"},
+    {"use": "passive", "at": [2.86, 17.46], "kind": "r", "size": "0402"},
+    {"use": "led-chip", "id": "power-led", "at": [2.86, 19.05], "size": "0603", "color": "red", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "silk-text", "at": [12.7, 5.71], "text": "Ambient Light", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 7.4], "text": "Sensor", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 9.1], "text": "VEML7700", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [2.86, 20.4], "text": "PWR", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [22.2, 8.3], "text": "Qwiic", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 21.7], "rot": -90, "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 21.7], "rot": -90, "text": "3V3", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 21.7], "rot": -90, "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 21.7], "rot": -90, "text": "SCL", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "product", "where": "Features & Specs, Supply voltage: 2.5V (MIN)", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "product", "where": "Features & Specs, Supply voltage: 3.6V (MAX)", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.045, "source": "datasheet", "where": "Basic characteristics, supply current, power saving mode disabled, typical 45 µA", "when": {"tr": "Yalnız çip. Karttaki güç ışığı buna eklenir.", "en": "The chip alone. The power light on the board comes on top."}}
+  },
+  "i2c": {"addresses": ["0x10"], "source": "datasheet"},
+  "senses": [{"id": "lux", "min": 0, "max": 140000, "source": "datasheet"}],
+  "works": {"as": "veml7700", "source": "datasheet", "where": "Slave address and function description, command codes 0 to 7"},
+  "guide": [
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SparkFun VEML7700 kitaplığını kur. Önce Wire.begin(), sonra begin(), sonra getLux(). Wire.begin() unutulursa sensör bulunamaz.", "en": "Install the SparkFun VEML7700 library. First Wire.begin(), then begin(), then getLux(). Without Wire.begin() the sensor is not found."}},
+    {"text": {"tr": "Hazır kitaplıklar eski veri sayfasının katsayısını kullanır: çıkan lüks, yeni sayfaya göre yaklaşık yüzde 14 düşük kalır. Güçlü ışıkta fark büyür, çünkü bu kitaplık eğriyi düzeltmez.", "en": "The ready libraries use a factor of an older data sheet: their lux is about 14 percent lower than the new sheet says. In strong light the gap grows, as this library does not correct the curve."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Ambient Light Sensor, VEML7700 (Qwiic), SPX-18981, SparkFun", "url": "https://www.sparkfun.com/products/18981", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "VEML7700 data sheet, document 84286, Vishay Semiconductors", "url": "https://www.vishay.com/docs/84286/veml7700.pdf", "accessed": "2026-12-30"},
+    {"id": "appnote", "title": "Designing the VEML7700 Into an Application, document 84323, Vishay Semiconductors", "url": "https://www.vishay.com/docs/84323/designingveml7700.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun Ambient Light Sensor VEML7700 (open KiCad design files), SparkFun", "url": "https://github.com/sparkfun/SparkFun_Ambient_Light_Sensor-VEML7700", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open KiCad file of the maker. Colour and print: picture of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The shop page still gives older numbers (0.005 lux per count, 167 klx); the drawing and the simulator follow the data sheet of 2024. The solder pads that switch off the resistors and the power light are left out."}
+}

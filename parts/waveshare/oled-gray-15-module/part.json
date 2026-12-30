@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "waveshare/oled-gray-15-module",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "1.5inch OLED Module",
+  "title": {"tr": "1,5 inç gri tonlu OLED ekran (Waveshare, SPI)", "en": "1.5 inch OLED display with greys (Waveshare, SPI)"},
+  "category": "display",
+  "summary": {"tr": "128 x 128 noktalı, her noktası 16 ayrı parlaklıkta yanabilen kare ekran. SPI ile bağlandığı için resmi I2C'li benzerlerinden çok daha hızlı yeniler; akan bir grafik ya da ibreli gösterge için iyidir. Tuzağı bellektir: resim kartta 8 kB yer ister, Arduino Uno'da 2 kB vardır.", "en": "A square display with 128 x 128 dots, each of which can shine in 16 steps. It is wired with SPI and so draws a new picture much faster than its brothers with I2C; good for a moving graph or a dial with a needle. The trap is the memory: the picture takes 8 kB on your board, an Arduino Uno has 2 kB."},
+  "chip": "SSD1327",
+  "aliases": ["1.5inch OLED Module", "OLED", "gri tonlu ekran", "kare ekran", "ekran", "gösterge", "display", "screen", "grayscale", "greyscale", "1.5", "128x128", "SSD1327", "SPI"],
+  "size": [44.5, 37],
+  "pcb": {"outline": {"shape": "rect", "w": 44.5, "h": 37, "r": 2.5}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [2.65, 9.36], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Modülde 3,3 V regülatörü var, bu yüzden 5 V da alır. Sinyaller yine 3,3 V olmalı.", "en": "The module has a 3.3 V regulator, so it takes 5 V too. The signals still have to be 3.3 V."}, "source": "sch"}]},
+    {"id": "GND", "at": [2.65, 11.9], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "NC", "at": [2.65, 14.44], "kind": "nc", "side": "left", "functions": ["NC"], "optional": true},
+    {"id": "DIN", "at": [2.65, 16.98], "kind": "input", "side": "left", "functions": ["SPI MOSI"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici Arduino Uno'ya doğrudan bağlar, ama devre şemasında bu pin 3,3 V ile çalışan çipe düz gider.", "en": "Give it 3.3 V signals only. The maker connects an Arduino Uno directly, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]},
+    {"id": "CLK", "at": [2.65, 19.52], "kind": "input", "side": "left", "functions": ["SPI SCK"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici Arduino Uno'ya doğrudan bağlar, ama devre şemasında bu pin 3,3 V ile çalışan çipe düz gider.", "en": "Give it 3.3 V signals only. The maker connects an Arduino Uno directly, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]},
+    {"id": "CS", "at": [2.65, 22.06], "kind": "input", "side": "left", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines, each one gets a CS pin of its own."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici Arduino Uno'ya doğrudan bağlar, ama devre şemasında bu pin 3,3 V ile çalışan çipe düz gider.", "en": "Give it 3.3 V signals only. The maker connects an Arduino Uno directly, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]},
+    {"id": "DC", "at": [2.65, 24.6], "kind": "input", "side": "left", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilenin resim mi komut mu olduğunu söyler: 1 resim, 0 komut. Boş bir dijital pine bağlanır.", "en": "Tells whether what is sent is a picture or a command: 1 is a picture, 0 a command. It goes to a free digital pin."}, "source": "product"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici Arduino Uno'ya doğrudan bağlar, ama devre şemasında bu pin 3,3 V ile çalışan çipe düz gider.", "en": "Give it 3.3 V signals only. The maker connects an Arduino Uno directly, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]},
+    {"id": "RST", "at": [2.65, 27.14], "kind": "input", "side": "left", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display starts again when this is 0. It goes to a free digital pin."}, "source": "product"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Üretici Arduino Uno'ya doğrudan bağlar, ama devre şemasında bu pin 3,3 V ile çalışan çipe düz gider.", "en": "Give it 3.3 V signals only. The maker connects an Arduino Uno directly, but in the circuit diagram this pin goes straight to the chip, which runs on 3.3 V."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 2.4, "ring": 0.6},
+    {"use": "mounting-hole", "at": [42, 2.5], "d": 2.4, "ring": 0.6},
+    {"use": "mounting-hole", "at": [2.5, 34.5], "d": 2.4, "ring": 0.6},
+    {"use": "mounting-hole", "at": [42, 34.5], "d": 2.4, "ring": 0.6},
+    {"use": "silk-text", "at": [5.35, 9.36], "text": "VCC", "size": 0.85, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [5.35, 11.9], "text": "GND", "size": 0.85, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [5.35, 14.44], "text": "NC", "size": 0.85, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [5.35, 16.98], "text": "DIN", "size": 0.85, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [5.35, 19.52], "text": "CLK", "size": 0.85, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [5.35, 22.06], "text": "CS", "size": 0.85, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [5.35, 24.6], "text": "DC", "size": 0.85, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [5.35, 27.14], "text": "RST", "size": 0.85, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [41.6, 18.5], "text": "1.5inch OLED Module", "size": 1.5, "weight": 700, "rot": -90},
+    {"use": "block", "at": [22.2, 35.3], "w": 10, "h": 3.2, "tone": "#c58a35", "r": 0.2, "height": 0.5},
+    {"use": "block", "at": [22.2, 33.9], "w": 25, "h": 3.2, "tone": "#1b1d21", "r": 0.2, "height": 0.75},
+    {"use": "screen", "id": "screen", "at": [22.4, 15.5], "w": 26.86, "h": 26.86, "frame": [3, 1.4, 3, 4.7], "kind": "oled", "pixels": [128, 128], "height": 1.5, "title": {"tr": "OLED ekran", "en": "OLED screen"}, "info": {"tr": "Her nokta 16 basamakta yanar: 0 karanlık, 15 en parlak. Işığı nokta kendisi yapar, bu yüzden siyah gerçekten karanlıktır. Hep aynı görüntü kalırsa o noktalar zamanla solar.", "en": "Each dot shines in 16 steps: 0 is dark, 15 is the brightest. The dot makes its light itself, so black is really dark. If the same picture always stays, those dots fade with time."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Specifications, operating voltage 3.3V / 5V", "when": {"tr": "VCC pini için, çalışma aralığının alt ucu.", "en": "For the VCC pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Specifications, operating voltage 3.3V / 5V", "when": {"tr": "VCC pini için, çalışma aralığının üst ucu.", "en": "For the VCC pin, upper end of the working range."}},
+    "inputHighVoltsMin": {"value": 2.64, "source": "chip", "where": "Table 11-1, DC characteristics, high logic input level, min 0.8 x VCI; calculated for VCI = 3.3 V", "when": {"tr": "Çip modüldeki 3,3 V ile çalışırken.", "en": "While the chip runs on the 3.3 V of the module."}},
+    "ioVoltsMax": {"value": 3.6, "source": "chip", "where": "Table 10-1, maximum ratings, input voltage up to VCI + 0.3 V; calculated for VCI = 3.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives while it runs on 3.3 V. Normally give it 3.3 V signals."}}
+  },
+  "works": {"as": "ssd1327", "pins": {"command": "DC", "select": "CS", "reset": "RST"}, "source": "product", "where": "Control interface: CS low active, DC high for data and low for command, RST low active; 4-wire SPI is the factory setting (wiki)"},
+  "guide": [
+    {"text": {"tr": "GND ucunu GND pinine, VCC ucunu ESP32 ya da Pico'nun 3,3 V pinine bağla.", "en": "Connect GND to GND and VCC to the 3.3 V pin of an ESP32 or a Pico."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "CLK ucunu kartın SCK pinine, DIN ucunu MOSI pinine bağla. CS, DC ve RST için üç boş dijital pin seç. NC boş kalır.", "en": "Connect CLK to SCK and DIN to MOSI of the board. Choose three free digital pins for CS, DC and RST. NC stays empty."}, "pins": ["CLK", "DIN", "CS", "DC", "RST", "NC"]},
+    {"text": {"tr": "Adafruit_SSD1327 kitaplığını kur. Ekranı Adafruit_SSD1327 display(128, 128, &SPI, DC, RST, CS); ile tanımla, display.begin(); ile başlat.", "en": "Install the library Adafruit_SSD1327. Define the display with Adafruit_SSD1327 display(128, 128, &SPI, DC, RST, CS); and start it with display.begin();"}},
+    {"text": {"tr": "Renk yerine 0 ile 15 arasında bir parlaklık yaz. Çizdiklerin display.display() satırından önce görünmez.", "en": "Instead of a color write a brightness from 0 to 15. What you draw does not show before the line display.display()."}},
+    {"text": {"tr": "5 V'luk bir kartta sinyal hatlarına seviye çevirici koy. ESP32 ve Pico doğrudan bağlanır.", "en": "On a 5 V board put a level shifter on the signal lines. An ESP32 or a Pico connects directly."}, "pins": ["DIN", "CLK", "CS", "DC", "RST"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "1.5inch OLED Module, product page with size drawing and photos, Waveshare", "url": "https://www.waveshare.com/1.5inch-oled-module.htm", "accessed": "2026-12-30"},
+    {"id": "wiki", "title": "1.5inch OLED Module, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/1.5inch_OLED_Module", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "1.5inch OLED Module schematic, Waveshare", "url": "https://files.waveshare.com/upload/c/ce/1.5inch_OLED_Moudule.pdf", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "SSD1327 data sheet, Solomon Systech, copy at Waveshare", "url": "https://files.waveshare.com/upload/a/ac/SSD1327-datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 44.5 x 37 mm and lit area 26.86 x 26.86 mm: product page. Pin row, screws, glass and flat cable: measured on its size drawing. Pin order: photo of the back. The names are printed on the back and drawn on the front here; the socket on the back is not drawn. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The maker does not say how much current the module takes. The running value is calculated from the data sheet of a glass of the same size, with 85 percent for the voltage converter. I2C, which needs the bridges BS1 and BS2 moved, is not calculated. The 0.8 x VCI is read from a table whose rows are shifted."}
+}

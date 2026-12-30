@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "generic/st7789-ips-169",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "1.69 inch IPS 240x280 ST7789 (MSP1691)",
+  "title": {"tr": "Köşeleri yuvarlak renkli ekran (1,69 inç)", "en": "Colour display with round corners (1.69 inch)"},
+  "category": "display",
+  "summary": {"tr": "240 x 280 noktalı, akıllı saatlerdeki gibi köşeleri yuvarlak bir renkli ekran. 3,3 V ile çalışır, 5 V verme. En köşedeki noktalar camın dışında kalır.", "en": "A colour display with 240 x 280 dots and round corners as on a smart watch. It runs on 3.3 V, not on 5 V. The dots in the very corners lie outside of the glass."},
+  "chip": "ST7789",
+  "aliases": ["ST7789", "ST7789V", "1.69 inch", "1,69 inç", "240x280", "MSP1691", "TFT", "IPS", "renkli ekran", "colour display", "color display", "SPI ekran", "LCD"],
+  "size": [31, 48],
+  "pcb": {"outline": {"shape": "path", "d": "M1 0H30L31 1V47L30 48H1L0 47V1z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [6.61, 1.5], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "VCC", "at": [9.15, 1.5], "kind": "supply", "side": "top", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V ver. Bu modülde regülatör yok, VCC doğrudan ekrana gider; 5 V ekranı bozabilir.", "en": "Give it 3.3 V only. This module has no regulator, VCC goes straight to the display; 5 V can break it."}, "source": "sch"}]},
+    {"id": "SCL", "at": [11.69, 1.5], "kind": "input", "side": "top", "functions": ["SPI SCK"], "notes": [{"level": "caution", "text": {"tr": "Adı SCL olsa da bu I2C değildir. Kartın SPI saat pinine (SCK) gider.", "en": "This is not I2C although it is called SCL. It goes to the SPI clock pin (SCK) of the board."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "SDA", "at": [14.23, 1.5], "kind": "input", "side": "top", "functions": ["SPI MOSI"], "notes": [{"level": "caution", "text": {"tr": "Adı SDA olsa da bu I2C değildir. Kartın SPI veri çıkışına (MOSI) gider.", "en": "This is not I2C although it is called SDA. It goes to the SPI data output (MOSI) of the board."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "RES", "at": [16.77, 1.5], "kind": "input", "side": "top", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "DC", "at": [19.31, 1.5], "kind": "input", "side": "top", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "CS", "at": [21.85, 1.5], "kind": "input", "side": "top", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines each one gets a CS pin of its own."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Yalnız 3,3 V sinyal ver. Modülde seviye çevirici yok; Uno gibi 5 V ile çalışan kartta araya seviye çevirici koy.", "en": "Give it 3.3 V signals only. The module has no level shifter; on a 5 V board such as an Uno put a level shifter in between."}, "source": "sch"}]},
+    {"id": "BLK", "at": [24.39, 1.5], "kind": "input", "side": "top", "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Arka ışığın anahtarıdır: 1 olunca yanar, boş kalırsa sönük durur. Kısmayacaksan 3,3 V pinine bağla.", "en": "The switch of the backlight: lit while this is 1, dark while it is open. If you do not want to dim it, connect it to 3.3 V."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 2, "ring": true},
+    {"use": "mounting-hole", "at": [28.5, 2.5], "d": 2, "ring": true},
+    {"use": "mounting-hole", "at": [2.5, 45.5], "d": 2, "ring": true},
+    {"use": "mounting-hole", "at": [28.5, 45.5], "d": 2, "ring": true},
+    {"use": "silk-text", "at": [6.61, 3.75], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [9.15, 3.75], "text": "VCC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [11.69, 3.75], "text": "SCL", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [14.23, 3.75], "text": "SDA", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.77, 3.75], "text": "RES", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [19.31, 3.75], "text": "DC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [21.85, 3.75], "text": "CS", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [24.39, 3.75], "text": "BLK", "size": 0.95, "weight": 700},
+    {"use": "block", "at": [15.7, 43], "w": 13, "h": 0.8, "tone": "#b88a1f", "r": 0.05, "height": 0.35},
+    {"use": "screen", "id": "screen", "at": [15.501, 22.707], "w": 27.972, "h": 32.634, "frame": [1.05, 1.1, 1.05, 3.7], "kind": "tft", "pixels": [240, 280], "height": 1.86, "title": {"tr": "Renkli IPS ekran", "en": "Colour IPS screen"}, "info": {"tr": "240 x 280 nokta, her nokta kırmızı, yeşil ve mavi üç parçadan oluşur. Noktalar kendi ışığını vermez, arkasındaki beyaz ışık yanmazsa görünmezler. IPS, yandan bakınca da renklerin bozulmadığı ekran türüdür.", "en": "240 x 280 dots, each made of a red, a green and a blue part. The dots make no light of their own; without the white light behind them you cannot see them. IPS is a kind of screen whose colours stay right when seen from the side."}},
+    {"use": "silk-text", "at": [15.5, 45.4], "text": "1.69\" IPS 240x280(RGB)", "size": 1.5, "weight": 500}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Product parameters, VCC power voltage 3.3V", "when": {"tr": "Modülün VCC pini. Üretici tek değer yazar.", "en": "VCC pin of the module. The maker states a single value."}},
+    "supplyVoltsMax": {"value": 3.3, "source": "wiki", "where": "Product parameters, VCC power voltage 3.3V", "when": {"tr": "Modülün VCC pini. Üretici tek değer yazar.", "en": "VCC pin of the module. The maker states a single value."}},
+    "inputHighVoltsMin": {"value": 2.31, "source": "chip", "where": "Section 7.2, logic high level input voltage, min 0.7 x VDDI; calculated for VDDI = 3.3 V", "when": {"tr": "Çip modüldeki 3,3 V ile çalışırken.", "en": "While the chip runs on the 3.3 V of the module."}},
+    "ioVoltsMax": {"value": 3.8, "source": "chip", "where": "Section 7.1, Table 1, absolute maximum ratings, logic input voltage range up to VDDI + 0.5 V; calculated for VDDI = 3.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken bozulmadan dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge the chip survives while it runs on 3.3 V. Normally give it 3.3 V signals."}}
+  },
+  "works": {"as": "st7789", "pins": {"command": "DC", "select": "CS", "reset": "RES", "light": "BLK"}, "source": "sch", "where": "Circuit diagram: header with SCL, SDA, RES, RS (DC), CS and TFT_BL; the transistor Q1 switches the backlight, a 10K resistor keeps it off while BLK is open"},
+  "guide": [
+    {"text": {"tr": "GND pinini GND pinine, VCC pinini kartın 3,3 V pinine bağla. BLK pinini de 3,3 V pinine bağla, yoksa ekran karanlık kalır.", "en": "Connect GND to GND and VCC to the 3.3 V pin of the board. Connect BLK to 3.3 V too, otherwise the screen stays dark."}, "pins": ["GND", "VCC", "BLK"]},
+    {"text": {"tr": "SCL pinini kartın SCK pinine, SDA pinini MOSI pinine bağla. CS, DC ve RES için üç boş dijital pin seç.", "en": "Connect SCL to SCK and SDA to MOSI of the board. Choose three free digital pins for CS, DC and RES."}, "pins": ["SCL", "SDA", "CS", "DC", "RES"]},
+    {"text": {"tr": "Programda Adafruit_ST7789 kütüphanesini kullan ve tft.init(240, 280); yaz. Resmin camda kaymaması için ölçü doğru verilmelidir.", "en": "In the program use the library Adafruit_ST7789 and write tft.init(240, 280); The size has to be right, otherwise the picture is shifted on the glass."}},
+    {"text": {"tr": "Uno gibi 5 V ile çalışan kartta SCL, SDA, CS, DC ve RES hatlarına seviye çevirici koy. ESP32 ve Pico gibi 3,3 V kartlar doğrudan bağlanır.", "en": "On a 5 V board such as an Uno put a level shifter on SCL, SDA, CS, DC and RES. 3.3 V boards such as ESP32 and Pico connect directly."}, "pins": ["SCL", "SDA", "CS", "DC", "RES"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "1.69inch IPS Module MSP1691, LCD wiki (maker page)", "url": "https://www.lcdwiki.com/1.69inch_IPS_Module", "accessed": "2026-12-30"},
+    {"id": "size", "title": "MSP1691 size drawing, LCD wiki", "url": "https://www.lcdwiki.com/res/MSP1691/MSP1691_Size.pdf", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "MSP1691 circuit diagram, LCD wiki", "url": "https://www.lcdwiki.com/res/MSP1691/1.69IPS_MSP1691_Schematic.pdf", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "ST7789VW datasheet, Sitronix (copy at LCD wiki)", "url": "https://www.lcdwiki.com/res/MSP1691/ST7789VW_datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board, holes, pins, panel and lit area: size drawing of the maker. Colours: picture on the same page. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "This is the board MSP1691; other shops sell boards with another pin order or a CST816 touch layer. The picture is drawn with square corners; on the real glass their dots are cut off. The maker gives no current."}
+}

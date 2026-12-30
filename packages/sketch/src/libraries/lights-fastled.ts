@@ -1,12 +1,16 @@
 import { mode, takes } from '../core.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
+import { dots } from './glow-dotstar.ts';
 import { byte, colors, each, hsv, kept, mixed, NAMES, pack, part, scaled, type Color } from './lights-colors.ts';
 import { shine } from './lights-neopixel.ts';
+import { SPI_OBJECT, type Spi } from './spi.ts';
 import { NOISE, PALETTE_CODE, PALETTES, PRESETS } from './lights-palettes.ts';
 
 interface Strip {
   pin: number;
+  /** Second wire of lights that have one: a pin, or the wires of SPI. */
+  clock?: number | Spi;
   /** Which color comes first, second and third, a digit each. */
   order: number;
   leds: Ref;
@@ -35,13 +39,21 @@ class Show {
 const shows = new WeakMap<Machine, Show>();
 const the = (m: Machine): Show => shows.get(m) ?? shows.set(m, new Show()).get(m)!;
 
-function add(m: Machine, chip: number, pin: number, order: number, leds: Ref, from: number, count: number): Strip {
+function add(m: Machine, chip: number, pin: number, order: number, leds: Ref, from: number, count: number, clock?: number | Spi): Strip {
   const s = the(m);
-  mode(m, pin, 'out');
-  const strip: Strip = { pin, order: chip === NEOPIXEL ? ORDERS.GRB : order, leds: new Ref(leds.at, leds.i + from), count, correction: 0xffffff, temperature: 0xffffff };
+  if (typeof clock === 'number') mode(m, clock, 'out');
+  if (typeof clock === 'object') clock.begin(m);
+  else mode(m, pin, 'out');
+  const strip: Strip = { pin, order: chip === NEOPIXEL ? ORDERS.GRB : order, leds: new Ref(leds.at, leds.i + from), count, correction: 0xffffff, temperature: 0xffffff, ...(clock === undefined ? {} : { clock }) };
   s.strips = [...s.strips.filter((x) => x.pin !== pin), strip];
   return strip;
 }
+
+/** Lights with two wires. A program that names no pins sends over SPI. */
+const wired = (m: Machine, chip: number, leds: Ref, count: number, order: number = ORDERS.RGB, pins?: [data: number, clock: number]): Strip => {
+  if (chip < TWO_WIRES) m.world.note('fastled pin', 'addLeds içinde bu ışıkların pini eksik.', 'The pin of these lights is missing in addLeds.');
+  return pins ? add(m, chip, pins[0], order, leds, 0, count, pins[1]) : add(m, chip, -1, order, leds, 0, count, SPI_OBJECT);
+};
 
 function show(m: Machine, bright = the(m).bright): void {
   const s = the(m);
@@ -56,6 +68,11 @@ function show(m: Machine, bright = the(m).bright): void {
   for (const [i, strip] of s.strips.entries()) {
     const scale = [16, 8, 0].map((shift) => Math.round((level * ((strip.correction >> shift) & 255) * ((strip.temperature >> shift) & 255)) / 65025));
     const order = [6, 3, 0].map((shift) => (strip.order >> shift) & 7);
+    if (strip.clock !== undefined) {
+      dots(m, typeof strip.clock === 'number' ? { data: strip.pin, clock: strip.clock } : strip.clock, lists[i]!.map((c) => [255, ...order.map((k) => part(c[k]!, scale[k]!))]));
+      if (strip.order !== ORDERS.BGR && lists[i]!.some(([r, g, b]) => r !== g || g !== b)) m.world.note('fastled order', 'Renkler karışıyor, çünkü bu ışıklar önce maviyi bekler. addLeds içinde sıra olarak BGR yaz.', 'The colors are mixed up because these lights expect blue first. Write BGR as the order in addLeds.');
+      continue;
+    }
     const bytes = lists[i]!.flatMap((c) => order.map((k) => part(c[k]!, scale[k]!)));
     const there = shine(m, strip.pin, bytes);
     if (there && strip.order !== ORDERS.GRB && lists[i]!.some(([r, g, b]) => r !== g || g !== b)) m.world.note('fastled order', 'Renkler karışıyor, çünkü bu ışıklar önce yeşili bekler. addLeds içinde sıra olarak GRB yaz.', 'The colors are mixed up because these lights expect green first. Write GRB as the order in addLeds.');
@@ -139,7 +156,9 @@ const SUMS: Functions = {
 
 /** Lights that all listen in the same way. The numbers only tell them apart. */
 const NEOPIXEL = 1;
-const CHIPS = { NEOPIXEL, WS2811: 2, WS2812: 3, WS2812B: 4, WS2813: 5, WS2815: 6, WS2852: 7, SK6812: 8 };
+const CHIPS = { NEOPIXEL, WS2811: 2, WS2812: 3, WS2812B: 4, WS2813: 5, WS2815: 6, WS2852: 7, SK6812: 8, APA102: 9, SK9822: 10, DOTSTAR: 11 };
+/** From this number on the lights have a wire for the clock too. */
+const TWO_WIRES = 9;
 const ORDERS = { RGB: 0o012, RBG: 0o021, GRB: 0o102, GBR: 0o120, BRG: 0o201, BGR: 0o210 };
 
 export const FASTLED: Library = {
@@ -239,9 +258,11 @@ ${PALETTE_CODE}`,
     CFastLED: {
       make: {},
       methods: {
-        'CLEDController addLeds(int chip, uint8_t pin, CRGB* leds, int count)': (m: Machine, _: unknown, chip: number, pin: number, leds: Ref, count: number) => add(m, chip, pin, ORDERS.RGB, leds, 0, count),
+        'CLEDController addLeds(int chip, CRGB* leds, int count)': (m: Machine, _: unknown, chip: number, leds: Ref, count: number) => wired(m, chip, leds, count),
+        'CLEDController addLeds(int chip, uint8_t data, uint8_t clock, int order, CRGB* leds, int count)': (m: Machine, _: unknown, chip: number, data: number, clock: number, order: number, leds: Ref, count: number) => wired(m, chip, leds, count, order, [data, clock]),
+        'CLEDController addLeds(int chip, uint8_t pin, CRGB* leds, int count)': (m: Machine, _: unknown, chip: number, pin: number, leds: Ref, count: number) => chip >= TWO_WIRES ? wired(m, chip, leds, count, pin) : add(m, chip, pin, ORDERS.RGB, leds, 0, count),
         'CLEDController addLeds(int chip, uint8_t pin, CRGB* leds, int first, int count)': (m: Machine, _: unknown, chip: number, pin: number, leds: Ref, first: number, count: number) => add(m, chip, pin, ORDERS.RGB, leds, first, count),
-        'CLEDController addLeds(int chip, uint8_t pin, int order, CRGB* leds, int count)': (m: Machine, _: unknown, chip: number, pin: number, order: number, leds: Ref, count: number) => add(m, chip, pin, order, leds, 0, count),
+        'CLEDController addLeds(int chip, uint8_t pin, int order, CRGB* leds, int count)': (m: Machine, _: unknown, chip: number, pin: number, order: number, leds: Ref, count: number) => chip >= TWO_WIRES ? wired(m, chip, leds, count, ORDERS.RGB, [pin, order]) : add(m, chip, pin, order, leds, 0, count),
         'CLEDController addLeds(int chip, uint8_t pin, int order, CRGB* leds, int first, int count)': (m: Machine, _: unknown, chip: number, pin: number, order: number, leds: Ref, first: number, count: number) => add(m, chip, pin, order, leds, first, count),
         'void show()': (m: Machine) => show(m),
         'void show(uint8_t brightness)': (m: Machine, _: unknown, brightness: number) => show(m, brightness),

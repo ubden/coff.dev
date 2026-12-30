@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "generic/gy-lsm6ds3",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-LSM6DS3",
+  "title": {"tr": "İvme ve dönme sensörü (GY-LSM6DS3)", "en": "Acceleration and turning sensor (GY-LSM6DS3)"},
+  "category": "sensor",
+  "summary": {"tr": "İvmeyi ve dönme hızını birlikte ölçen küçük mor modül. Eğince yön değiştiren bir araba kumandası ya da bardağın devrildiğini anlayan bir alarm yapabilirsin. Pin adları arka yüzdedir; takmadan önce arkasına bak.", "en": "A small purple module that measures acceleration and turning speed together. Make a remote control that steers a car when you tilt it, or an alarm that notices when a cup falls over. The names of the pins are on the back; look there before you plug it in."},
+  "chip": "LSM6DS3",
+  "aliases": ["GY-LSM6DS3", "LSM6DS3", "LSM6DS3TR", "ivme", "ivmeölçer", "jiroskop", "eğim", "dönme", "sallanma", "6 eksen", "denge", "accelerometer", "gyroscope", "tilt", "IMU", "6DOF", "I2C", "SPI"],
+  "size": [13, 18],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.8}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.46, 1.45], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Modülün üstündeki regülatör gerilimi 3,3 V'a düşürür. Uno'da 5 V'a, ESP32'de 3,3 V'a bağla.", "en": "The regulator on the module lowers the voltage to 3.3 V. Connect it to 5 V on an Uno, to 3.3 V on an ESP32."}, "source": "shop"}]},
+    {"id": "3V3", "at": [1.46, 3.99], "kind": "rail", "side": "left", "volts": 3.3, "optional": true, "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Bu bir çıkıştır, buradan 3,3 V alırsın. Modülü beslemek için VIN pinini kullan.", "en": "This is an output, you take 3.3 V from it. Use VIN to supply the module."}, "source": "shop"}]},
+    {"id": "GND", "at": [1.46, 6.53], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SCL", "at": [1.46, 9.07], "kind": "input", "side": "left", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın direnci modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The resistor this line needs is already on the module, so you do not need to add one."}, "source": "shop"}]},
+    {"id": "SDA", "at": [1.46, 11.61], "kind": "io", "side": "left", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. Direnci modülün üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its resistor is already on the module."}, "source": "shop"}]},
+    {"id": "CS", "at": [1.46, 14.15], "kind": "input", "side": "left", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile bağlarken gerekir. I2C kullanıyorsan boş bırak.", "en": "Only needed when you connect it over SPI. Leave it open with I2C."}, "source": "shop"}]},
+    {"id": "SA0", "label": "SAO", "at": [1.46, 16.69], "kind": "io", "side": "left", "optional": true, "functions": ["I2C address", "SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Boşken adres 0x6A olur, 3,3 V'a bağlarsan 0x6B. Aynı karta iki tane bağlarken işe yarar.", "en": "Left open, the address is 0x6A; connected to 3.3 V it is 0x6B. That helps when two of them share one board."}, "source": "shop"}]},
+    {"id": "DCS", "at": [11.67, 3.99], "kind": "output", "side": "right", "optional": true, "functions": ["AUX CS"], "notes": [{"level": "info", "text": {"tr": "Bu, çipe ikinci bir sensör bağlamak içindir. Mağaza sayfasında SPI pini diye geçer ama kartına giden SPI pinleri sol sıradadır. Boş bırak.", "en": "This is for connecting a second sensor to the chip. The shop page calls it an SPI pin, but the SPI pins for your board are in the left row. Leave it open."}, "source": "datasheet"}]},
+    {"id": "INT2", "at": [11.67, 6.53], "kind": "output", "side": "right", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Haber pini 2. Yeni ölçüm hazır olunca ya da programın seçtiği olay olunca sinyal verir. Çoğu projede boş kalır.", "en": "Alarm pin 2. It gives a signal when a new measurement is ready or when the event chosen by the program happens. Most projects leave it open."}, "source": "shop"}]},
+    {"id": "INT1", "at": [11.67, 9.07], "kind": "output", "side": "right", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Haber pini 1. Yeni ölçüm hazır olunca ya da programın seçtiği olay olunca sinyal verir. Çoğu projede boş kalır.", "en": "Alarm pin 1. It gives a signal when a new measurement is ready or when the event chosen by the program happens. Most projects leave it open."}, "source": "shop"}]},
+    {"id": "SCX", "at": [11.67, 11.61], "kind": "output", "side": "right", "optional": true, "functions": ["AUX SCL"], "notes": [{"level": "info", "text": {"tr": "Bu, çipe ikinci bir sensör bağlamak içindir. Mağaza sayfasında SPI pini diye geçer ama kartına giden SPI pinleri sol sıradadır. Boş bırak.", "en": "This is for connecting a second sensor to the chip. The shop page calls it an SPI pin, but the SPI pins for your board are in the left row. Leave it open."}, "source": "datasheet"}]},
+    {"id": "SDX", "at": [11.67, 14.15], "kind": "io", "side": "right", "optional": true, "functions": ["AUX SDA"], "notes": [{"level": "info", "text": {"tr": "Bu, çipe ikinci bir sensör bağlamak içindir. Mağaza sayfasında SPI pini diye geçer ama kartına giden SPI pinleri sol sıradadır. Boş bırak.", "en": "This is for connecting a second sensor to the chip. The shop page calls it an SPI pin, but the SPI pins for your board are in the left row. Leave it open."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [9.15, 2.05], "d": 3},
+    {"use": "mounting-hole", "at": [9.15, 16.05], "d": 3},
+    {"use": "chip", "id": "sensor", "at": [6.58, 9.85], "w": 2.5, "h": 3, "sides": [4, 3, 4, 3], "pitch": 0.5, "lead": "flat", "height": 0.9, "title": {"tr": "LSM6DS3 çipi", "en": "LSM6DS3 chip"}, "info": {"tr": "İçinde yaylara asılı minik parçalar vardır. Bir kısmı ivmeyi anlatır; ötekiler sürekli titreşir ve modül dönünce yana kayar, çip bundan dönme hızını bulur.", "en": "Inside tiny pieces hang on springs. Some of them tell acceleration; the others vibrate all the time and are pushed aside when the module turns, which tells the chip how fast it turns."}},
+    {"use": "sot23", "id": "regulator", "pins": 5, "at": [5.2, 2.1], "rot": 180, "title": {"tr": "Regülatör", "en": "Regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.3, 4.3]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.3, 5.45]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.3, 6.65]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.45, 8.3], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.45, 11.1], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.3, 13.1]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.3, 14.4]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [8.95, 9.8], "rot": 90},
+    {"use": "silk-path", "at": [8.3, 12.5], "w": 3.4, "h": 2.6, "width": 0.2, "d": "M0.7 1.2V-1.2M0.4 -0.8L0.7 -1.2L1 -0.8M0.7 1.2H-1.6M-1.2 0.9L-1.6 1.2L-1.2 1.5"},
+    {"use": "silk-text", "at": [9.85, 11.5], "text": "X", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [6.75, 12.7], "text": "Y", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [9.75, 14], "text": "Z", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [4.9, 15.7], "text": "LSM", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [5, 17], "text": "6DS3", "size": 1.15, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "shop", "where": "I2C and Power Pins, VIN: Power Input (5V / 3.3V)", "when": {"tr": "Sayfanın verdiği düşük değer.", "en": "The lower value the page gives."}},
+    "supplyVoltsMax": {"value": 5, "source": "shop", "where": "I2C and Power Pins, VIN: Power Input (5V / 3.3V)", "when": {"tr": "Sayfanın verdiği yüksek değer. Çipin kendisi en çok 3,6 V ile çalışır.", "en": "The higher value the page gives. The chip itself runs on 3.6 V at most."}},
+    "supplyMilliamps": {"value": 1.25, "source": "datasheet", "where": "Table 4, IddHP, gyroscope and accelerometer supply current in high-performance mode, typical 1.25 mA", "when": {"tr": "Yalnız çip, iki sensör de en hızlı ölçerken.", "en": "The chip alone while both sensors measure at full speed."}},
+    "logicVolts": {"value": 3.3, "source": "shop", "where": "I2C and Power Pins: on-board LDO converts VIN to 3.3V for the sensor"}
+  },
+  "i2c": {"addresses": ["0x6a", "0x6b"], "legs": ["SA0"], "source": "shop"},
+  "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "celsius"}, {"id": "shaking"}, {"id": "falling"}],
+  "works": {"as": "lsm6ds3", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Table 16 registers address map and the register descriptions; Table 3 for sensitivities"},
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SparkFunLSM6DS3 kütüphanesini kur. O 0x6B adresini arar, bu modül ise 0x6A adresindedir: LSM6DS3 myIMU(I2C_MODE, 0x6A); yaz ya da SAO pinini 3V3'e bağla.", "en": "Install the SparkFunLSM6DS3 library. It looks for the address 0x6B, but this module is at 0x6A: write LSM6DS3 myIMU(I2C_MODE, 0x6A); or connect SAO to 3V3."}, "pins": ["SA0", "3V3"]},
+    {"text": {"tr": "setup içinde myIMU.begin() çağır; loop içinde myIMU.readFloatAccelX() ivmeyi g olarak, myIMU.readFloatGyroZ() dönme hızını saniyede derece olarak verir.", "en": "Call myIMU.begin() in setup; in loop myIMU.readFloatAccelX() gives the acceleration in g and myIMU.readFloatGyroZ() the turning speed in degrees a second."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "GY-LSM6DS3 6-Axis IMU, Easyelecmodule (shop page with pin table and photos of both sides)", "url": "https://easyelecmodule.com/product/gy-lsm6ds3-6-axis-imu/", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "LSM6DS3 data sheet, STMicroelectronics (copy at SparkFun)", "url": "https://cdn.sparkfun.com/assets/learn_tutorials/4/1/6/DM00133076.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outer size: shop page. Places of pins, holes, parts and prints: read from the straight photo of the front on the shop page, scaled with the 2.54 mm pin spacing. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The page lists DCS, SCX and SDX as SPI pins; by the data sheet they belong to the second bus. How much current the 3V3 pin may give, the type of regulator and signals of 5 V are not confirmed. Many boards of this kind carry the LSM6DS3TR-C."}
+}

@@ -45,8 +45,8 @@ export class Mpu extends Link {
 }
 
 const PARTS = {
-  accel: (d: Mpu) => new OneSensor('MPU6050_A', 'acceleration', 0x650a, [-156.9064, 156.9064, 0.061], (m) => d.motion(m).pull[0]! * GRAVITY),
-  gyro: (d: Mpu) => new OneSensor('MPU6050_G', 'gyro', 0x650b, [-34.906586, 34.906586, 1.332312e-4], (m) => d.motion(m).turn[0]! * RADIANS),
+  accel: (d: Mpu) => new OneSensor('MPU6050_A', 'acceleration', 0x650a, [-156.9064, 156.9064, 0.061], (m) => d.motion(m).pull.map((v) => v * GRAVITY)),
+  gyro: (d: Mpu) => new OneSensor('MPU6050_G', 'gyro', 0x650b, [-34.906586, 34.906586, 1.332312e-4], (m) => d.motion(m).turn.map((v) => v * RADIANS)),
   warm: (d: Mpu) => new OneSensor('MPU6050_T', 'temperature', 0x650c, [-40, 105, 0.00294], (m) => d.motion(m).warm),
 };
 

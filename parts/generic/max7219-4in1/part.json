@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "generic/max7219-4in1",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "MAX7219 4 in 1 LED matrix (FC-16)",
+  "title": {"tr": "Kayan yazı paneli (MAX7219, 32x8)", "en": "Scrolling text panel (MAX7219, 32x8)"},
+  "category": "display",
+  "summary": {"tr": "Yan yana dört ışık matrisi: 32 sütun ve 8 satırda 256 kırmızı ışık. Bir kelime sığar, daha uzun yazıyı kaydırarak gösterirsin; saat ve duyuru panosu için uygundur. Dikkat: veri sağ uçtan girer.", "en": "Four light matrices side by side: 256 red lights in 32 columns and 8 rows. One word fits, longer text scrolls; good for a clock or a notice board. Watch out: the data goes in at the right end."},
+  "chip": "MAX7219",
+  "aliases": ["MAX7219", "FC-16", "4 in 1", "4 lü matris", "dörtlü dot matrix", "dot matrix", "nokta matris", "LED matris", "LED matrix", "kayan yazı", "scrolling text", "32x8", "8x32", "led tabela", "LED sign"],
+  "size": [136, 32],
+  "pcb": {"outline": {"shape": "path", "d": "M4 0H132V32H4Z"}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "CLK", "at": [134.4, 10.92], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Saat hattı. Kart, verinin hızını bu hatla belirler.", "en": "The clock line. The board uses it to set the pace of the data."}, "source": "chip"}]},
+    {"id": "CS", "at": [134.4, 13.46], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Çip, bu pin 0'dan 1'e çıktığı anda gelen veriyi ekrana alır.", "en": "The chip takes the data over to the display at the moment this pin goes from 0 to 1."}, "source": "chip"}]},
+    {"id": "DIN", "at": [134.4, 16], "kind": "input", "style": "lead", "side": "right", "functions": ["SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Veri girişi. Panelin iki ucunda da pin vardır; veri DIN yazan sağ uçtan girer, sol uçtan çıkar.", "en": "Data input. There are pins at both ends of the panel; the data goes in at the right end, marked DIN, and leaves at the left end."}, "source": "fc16"}, {"level": "caution", "text": {"tr": "Çip 5 V ile çalışırken bir sinyali ancak 3,5 V'tan sonra kesin olarak 1 sayar. 3,3 V kartın sinyali bunun biraz altında kalır: çalışabilir ama garanti değildir. Güvenli yol seviye çeviricidir.", "en": "While the chip runs on 5 V it only counts a signal as 1 for certain from 3.5 V on. The signal of a 3.3 V board stays a little below that: it may work, but that is not guaranteed. The safe way is a level shifter."}, "source": "chip"}]},
+    {"id": "GND", "at": [134.4, 18.54], "kind": "ground", "style": "lead", "side": "right", "functions": ["GND"]},
+    {"id": "VCC", "at": [134.4, 21.08], "kind": "supply", "style": "lead", "side": "right", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Bütün ışıklar en parlak ayarda yanarsa dört çip birlikte 1,3 A kadar çekebilir; bu, bir kartın 5 V pini için çok fazladır. Parlaklığı düşük tut ya da 5 V'u ayrı bir adaptörden ver ve GND hatlarını birleştir.", "en": "With all lights on at the brightest setting the four chips together can draw about 1.3 A, far too much for the 5 V pin of a board. Keep the brightness low, or take the 5 V from a separate adapter and connect the grounds."}, "source": "chip"}]},
+    {"id": "CLK2", "label": "CLK", "optional": true, "at": [1.6, 10.92], "kind": "passive", "style": "lead", "side": "left", "functions": ["CLK out"], "notes": [{"level": "info", "text": {"tr": "Sağdaki CLK ile aynı hattır, sıradaki panelin CLK pinine gider.", "en": "The same line as CLK on the right; it goes to CLK of the next panel."}, "source": "fc16"}]},
+    {"id": "CS2", "label": "CS", "optional": true, "at": [1.6, 13.46], "kind": "passive", "style": "lead", "side": "left", "functions": ["CS out"], "notes": [{"level": "info", "text": {"tr": "Sağdaki CS ile aynı hattır, sıradaki panelin CS pinine gider.", "en": "The same line as CS on the right; it goes to CS of the next panel."}, "source": "fc16"}]},
+    {"id": "DOUT", "optional": true, "at": [1.6, 16], "kind": "output", "style": "lead", "side": "left", "functions": ["Data out"], "notes": [{"level": "info", "text": {"tr": "Veri çıkışı. Sıradaki panelin DIN pinine gider. Tek panelin varsa soldaki pinler boş kalır.", "en": "Data output. It goes to DIN of the next panel. With a single panel the pins on the left stay free."}, "source": "chip"}]},
+    {"id": "GND2", "label": "GND", "optional": true, "at": [1.6, 18.54], "kind": "ground", "style": "lead", "side": "left", "functions": ["GND"]},
+    {"id": "VCC2", "label": "VCC", "optional": true, "at": [1.6, 21.08], "kind": "passive", "style": "lead", "side": "left", "functions": ["VCC out"], "notes": [{"level": "info", "text": {"tr": "Sağdaki VCC ile aynı hattır, sıradaki panele besleme verir.", "en": "The same line as VCC on the right; it feeds the next panel."}, "source": "fc16"}]}
+  ],
+  "joined": [["VCC", "VCC2"], ["GND", "GND2"], ["CS", "CS2"], ["CLK", "CLK2"]],
+  "drawing": [
+    {"use": "leg", "at": [130.5, 10.92], "to": [4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [130.5, 13.46], "to": [4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [130.5, 16], "to": [4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [130.5, 18.54], "to": [4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [130.5, 21.08], "to": [4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [5.5, 10.92], "to": [-4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [5.5, 13.46], "to": [-4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [5.5, 16], "to": [-4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [5.5, 18.54], "to": [-4.8, 0], "width": 0.64},
+    {"use": "leg", "at": [5.5, 21.08], "to": [-4.8, 0], "width": 0.64},
+    {"use": "dots", "id": "matrix", "at": [68, 16], "cols": 32, "rows": 8, "w": 128, "h": 32, "pitch": 4, "d": 3, "tone": "#17191b", "off": "#8f8e88", "height": 13, "title": {"tr": "Dört ışık matrisi", "en": "Four light matrices"}, "info": {"tr": "Yan yana dört matris, her biri 8x8 ışık. Her matrisin altında bir MAX7219 çipi vardır; çipler veriyi birbirine aktarır. 0 numaralı matris sağda, veri girişinin yanındadır.", "en": "Four matrices side by side with 8x8 lights each. Under each of them sits a MAX7219 chip, and the chips hand the data on to each other. Matrix number 0 is the one on the right, next to the data input."}},
+    {"use": "silk-path", "at": [36, 16], "w": 0.3, "h": 32, "d": "M0 -16V16", "color": "#000000", "width": 0.35, "over": true},
+    {"use": "silk-path", "at": [68, 16], "w": 0.3, "h": 32, "d": "M0 -16V16", "color": "#000000", "width": 0.35, "over": true},
+    {"use": "silk-path", "at": [100, 16], "w": 0.3, "h": 32, "d": "M0 -16V16", "color": "#000000", "width": 0.35, "over": true}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "handson", "where": "Page 1, Brief Data, operating voltage 4.5 to 5 V", "when": {"tr": "Panel. Çipin kendisi 4 V'tan başlar.", "en": "The panel. The chip itself starts at 4 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "handson", "where": "Page 1, Brief Data, operating voltage 4.5 to 5 V", "when": {"tr": "Panel. Çip en çok 5,5 V ile çalışır, 6 V'un üstünde bozulabilir.", "en": "The panel. The chip works up to 5.5 V and may be damaged above 6 V."}},
+    "supplyMilliampsPeak": {"value": 1320, "source": "chip", "where": "Page 2, Electrical Characteristics, operating supply current, all segments on, typical 330 mA, times four chips", "when": {"tr": "256 ışığın hepsi en parlak ayarda yanarken yaklaşık. Yazı gösterirken bunun küçük bir kısmı yeter.", "en": "About this much with all 256 lights on at the brightest setting. Text needs only a small part of it."}},
+    "inputHighVoltsMin": {"value": 3.5, "source": "chip", "where": "Page 3, Electrical Characteristics, logic inputs, logic high voltage, min", "when": {"tr": "Çip 5 V ile çalışırken DIN, CS ve CLK pinleri.", "en": "The pins DIN, CS and CLK while the chip runs on 5 V."}},
+    "ioVoltsMax": {"value": 6, "source": "chip", "where": "Page 2, Absolute Maximum Ratings, DIN, CLK, LOAD", "when": {"tr": "Dayandığı en üst uç, çalışma değeri değil. Normalde 5 V sinyal ver.", "en": "The very edge it survives, not a working value. Normally give it 5 V signals."}}
+  },
+  "works": {"as": "max7219", "pins": {"data": "DIN", "clock": "CLK", "select": "CS", "next": "DOUT", "nextClock": "CLK2", "nextSelect": "CS2"}, "source": "chip", "where": "Serial-Addressing Modes, Tables 1 to 10, Cascading Drivers"},
+  "guide": [
+    {"text": {"tr": "Paneli DIN yazan ucu sağda kalacak şekilde koy. VCC pinini kartın 5 V pinine, GND pinini GND pinine bağla.", "en": "Lay the panel so that the end marked DIN is on the right. Connect VCC to 5 V of the board and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "DIN pinini kartın MOSI pinine, CLK pinini SCK pinine, CS pinini boş bir dijital pine bağla.", "en": "Connect DIN to MOSI of the board, CLK to SCK and CS to a free digital pin."}, "pins": ["DIN", "CLK", "CS"]},
+    {"text": {"tr": "3,3 V ile çalışan kartta (ESP32, Pico) bu üç hatta 3,3 V'tan 5 V'a seviye çevirici koymak en güvenli yoldur.", "en": "On a 3.3 V board (ESP32, Pico) a level shifter from 3.3 V to 5 V on these three lines is the safest way."}, "pins": ["DIN", "CLK", "CS"]},
+    {"text": {"tr": "Kayan yazı için MD_Parola ve MD_MAX72XX kütüphanelerini kullan. Matris türünü FC16_HW, matris sayısını 4 yaz; tür yanlışsa harfler yan yatar.", "en": "For scrolling text use the libraries MD_Parola and MD_MAX72XX. Set the kind of matrix to FC16_HW and the number of matrices to 4; with the wrong kind the letters lie on their side."}},
+    {"text": {"tr": "İkinci bir panel eklemek için soldaki beş pini onun sağdaki beş pinine bağla ve programdaki sayıyı 8 yap.", "en": "To add a second panel connect the five pins on the left to the five pins on its right, and change the number in the program to 8."}, "pins": ["VCC2", "GND2", "DOUT", "CS2", "CLK2"]}
+  ],
+  "sources": [
+    {"id": "chip", "title": "MAX7219/MAX7221 Serially Interfaced, 8-Digit LED Display Drivers, rev 6, Analog Devices (Maxim)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/max7219-max7221.pdf", "accessed": "2026-12-30"},
+    {"id": "handson", "title": "MAX7219 4 in 1 dot matrix display module user guide, Handson Technology", "url": "https://handsontec.com/dataspecs/module/MAX7219-4-In-1.pdf", "accessed": "2026-12-30"},
+    {"id": "fc16", "title": "MD_MAX72XX library documentation, FC-16 module (photo of the board, pins, orientation)", "url": "https://majicdesigns.github.io/MD_MAX72XX/page_f_c16.html", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Panel 128 x 32 mm with 32 x 8 lights: Handson user guide (it gives 33 mm for the short side) and shop pages that give 32 mm. Order and names of the pins at both ends and which end is the input: photo and text of the FC-16 page. The matrices cover the whole board, so the pins are drawn as legs that stick out at both ends; their distance from the edge is judged with the pin spacing of 2.54 mm. The item is entered 8 mm longer than the board because of these legs. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "Unbranded panel, versions differ: green or blue lights, a red board, older ones with turned letters. The names of the pins stand on the back. The 1.3 A hold for four chips at 40 mA per segment; the resistor on the module was not measured. The seller names M3 holes under the matrices; they are not drawn."}
+}

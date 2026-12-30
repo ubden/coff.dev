@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "seeed/grove-gesture",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Gesture (PAJ7620U2)",
+  "title": {"tr": "El hareketi sensörü (Grove PAJ7620U2)", "en": "Hand gesture sensor (Grove PAJ7620U2)"},
+  "category": "sensor",
+  "summary": {"tr": "Dokuz el hareketini tanır: dört yön, yaklaşma, uzaklaşma, iki yöne daire ve el sallama. Müziği dokunmadan değiştirmek için güzeldir. Kablo yuvası arka yüzdedir; kartı çevirirsen yönler de döner.", "en": "It knows nine movements of a hand: four directions, nearer, away, circles both ways and a wave. Nice for changing the music without touching anything. The cable socket is on the back, and when you turn the board the directions turn too."},
+  "chip": "PAJ7620U2",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Gesture", "101020083", "PAJ7620", "PAJ7620U2", "el hareketi", "jest", "hareket algılama", "dokunmadan", "gesture", "hand", "swipe", "touchless", "RevEng", "I2C", "0x73"],
+  "size": [23.84, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M2.72 0L9.5 0A2.42 2.42 0 0 0 14.34 0L21.12 0A0.8 0.8 0 0 1 21.92 0.8L21.92 8.08A1.92 1.92 0 0 1 21.92 11.92L21.92 19.2A0.8 0.8 0 0 1 21.12 20L14.34 20A2.42 2.42 0 0 0 9.5 20L2.72 20A0.8 0.8 0 0 1 1.92 19.2L1.92 11.92A1.92 1.92 0 0 1 1.92 8.08L1.92 0.8A0.8 0.8 0 0 1 2.72 0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SCL", "at": [8.92, 16.6], "kind": "input", "style": "socket", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [10.92, 16.6], "kind": "io", "style": "socket", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [12.92, 16.6], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Modüldeki iki regülatör buradan gelen gerilimi çipin istediği 3,3 V seviyesine düşürür.", "en": "Two regulators on the module lower this voltage to the 3.3 V that the chip wants."}, "source": "brd"}, {"level": "caution", "text": {"tr": "SCL ve SDA da buradaki gerilime kadar çıkar. ESP32 ve Pico gibi 3,3 V'luk kartlarda araya seviye çevirici koy.", "en": "SCL and SDA rise up to this voltage too. With boards for 3.3 V, such as an ESP32 or a Pico, put a level shifter in between."}, "source": "brd"}]},
+    {"id": "GND", "at": [14.92, 16.6], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "INT", "at": [3.41, 16.48], "kind": "output", "side": "left", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Haber pini. Bir hareket görünce 0 olur, program hareketi okuyunca 1 olur. Boş bırakabilirsin.", "en": "Alarm pin. It goes to 0 when a movement was seen and back to 1 when the program reads it. You can leave it open."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu, kabloda olmayan ayrı bir deliktir. Kullanacaksan içine bir tel lehimle.", "en": "This is a hole of its own that is not on the cable. Solder a wire into it if you want to use it."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [1.92, 10], "d": 2.2},
+    {"use": "mounting-hole", "at": [21.92, 10], "d": 2.2},
+    {"use": "chip", "id": "sensor", "at": [11.92, 10], "rot": 90, "w": 5.2, "h": 3, "sides": [0, 0], "lead": "none", "height": 2, "mark": "none", "title": {"tr": "PAJ7620U2 çipi", "en": "PAJ7620U2 chip"}, "info": {"tr": "Bir pencereden gözün görmediği ışık çıkar, elinden geri dönen ışığa küçük bir kamera bakar. Çip resimleri kendisi karşılaştırır ve elinin hangi yöne gittiğini bulur.", "en": "Light that your eyes cannot see leaves through one window, and a tiny camera looks at what comes back from your hand. The chip compares the pictures by itself and finds out which way your hand went."}},
+    {"use": "block", "at": [11.92, 8.5], "w": 2, "h": 1.5, "tone": "#5b4a34", "r": 0.15, "height": 2.02},
+    {"use": "disc", "at": [11.92, 11.1], "d": 0.6, "tone": "#8a6a2a", "height": 2.03},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.48, 9.11]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.48, 10.63]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.51, 12.21]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [17.51, 13.78]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.48, 7.59]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.48, 6.1]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [6.62, 14.98]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [11.18, 14.98]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [14.31, 14.98]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [6.61, 9.11]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.62, 7.55]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [9.06, 4.69], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [14.76, 4.69], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [12.91, 4.81], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [10.78, 4.82], "rot": 90},
+    {"use": "sot23", "id": "shifter", "pins": 3, "at": [6.71, 12.16], "rot": -90, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "Kartının sinyalini çipin gerilimine uydurur. SDA hattı için bir tane daha vardır.", "en": "Fits the signal of your board to the voltage of the chip. There is another one for the SDA line."}},
+    {"use": "sot23", "pins": 3, "at": [17.51, 16.43], "rot": 90},
+    {"use": "sot23", "id": "regulator", "pins": 3, "at": [6.56, 4.69], "rot": -90, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VCC pinine gelen gerilimi 3,3 V seviyesine düşürür. Çip ve ışığı için iki tane vardır.", "en": "Lowers the voltage at VCC to 3.3 V. There are two, one for the chip and one for its light."}},
+    {"use": "sot23", "pins": 3, "at": [17.48, 2.91], "rot": -90},
+    {"use": "silk-text", "at": [5.7, 17.9], "text": "INT", "size": 1, "weight": 700},
+    {"use": "block", "id": "socket", "at": [11.92, 18.65], "w": 3.6, "h": 1.1, "tone": "#f1eee3", "r": 0.1, "height": 0.1, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Yuva kartın arkasındadır, önden yalnız ucu görünür. Kablo aşağıdan girer; teller soldan sağa SCL, SDA, VCC ve GND olur.", "en": "The socket is on the back, from the front you only see its end. The cable goes in from below; from left to right its wires are SCL, SDA, VCC and GND."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, Power supply 5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 2.82, "source": "datasheet", "where": "Table of electrical specifications, operating current in normal mode, typical", "when": {"tr": "Yalnız çip, normal hızda.", "en": "The chip alone, at normal speed."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "brd", "where": "Schematic: SCL and SDA go through transistors and have their resistors at VCC", "when": {"tr": "SCL ve SDA için, VCC 5 V iken.", "en": "For SCL and SDA with VCC at 5 V."}}
+  },
+  "i2c": {"addresses": ["0x73"], "source": "wiki"},
+  "senses": [{"id": "gesture"}],
+  "works": {"as": "paj7620", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 7: bank select 0xEF, ID 0x00 and 0x01, interrupt masks 0x41 and 0x42, flags 0x43 and 0x44, idle time and enable in bank 1"},
+  "guide": [
+    {"text": {"tr": "Kablo yuvası kartın arkasındadır, çip senden yana bakar. Kırmızı teli 5V, siyah teli GND pinine bağla.", "en": "The cable socket is on the back, the chip looks at you. Connect the red wire to 5V and the black one to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL, beyaz tel SDA pinine gider: Arduino Uno'da bunlar A5 ve A4 pinleridir.", "en": "The yellow wire goes to SCL and the white one to SDA: on an Arduino Uno these are A5 and A4."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "RevEng PAJ7620 kütüphanesini kur. RevEng_PAJ7620 sensor; yaz, setup içinde sensor.begin() ile başlat. loop içinde sensor.readGesture() sana GES_UP, GES_LEFT ya da GES_WAVE gibi bir sonuç verir; hareket yoksa GES_NONE gelir.", "en": "Install the RevEng PAJ7620 library. Write RevEng_PAJ7620 sensor; and start it in setup with sensor.begin(). In loop sensor.readGesture() gives you a result such as GES_UP, GES_LEFT or GES_WAVE, or GES_NONE when nothing moved."}},
+    {"text": {"tr": "Elini çipin 5 ile 15 cm üstünden geçir. Çok yavaş ya da kolunla birlikte geçirirsen çip hareketi seçemeyebilir.", "en": "Move your hand 5 to 15 cm above the chip. If you move very slowly or with your whole arm, the chip may not make it out."}},
+    {"text": {"tr": "Yönler kartla birlikte döner. Kablo yuvası altta kalacak biçimde tutarsan RevEng kütüphanesinin yönleri tutar. Eski paj7620.h kütüphanesi yönleri başka adlandırır: orada yukarı yerine sağ ya da sol görürsen ya kartı çevir ya da adları programda değiştir.", "en": "The directions turn with the board. Hold it with the cable socket at the bottom and the directions of the RevEng library are right. The old library paj7620.h names them differently: if you see right or left instead of up there, turn the board or swap the names in your program."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Gesture v1.0, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Gesture_v1.0/", "accessed": "2026-12-30"},
+    {"id": "brd", "title": "Grove - Gesture v1.0, schematic and board files (Eagle), Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove_Gesture_V_1.0/res/Grove_-_Gesture_v1.0_sch_pcb.zip", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "PAJ7620U2 data sheet, version 1.5, PixArt Imaging (copy at Seeed Studio)", "url": "https://files.seeedstudio.com/wiki/Grove_Gesture_V_1.0/res/PAJ7620U2_DS_v1.5_05012022_Confidential.pdf", "accessed": "2026-12-30"},
+    {"id": "library", "title": "RevEng PAJ7620, Arduino library by Aaron Crandall (names of the commands and directions)", "url": "https://github.com/acrandal/RevEng_PAJ7620", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Places of the chip, the small parts, the socket and the INT hole: read from the open Eagle file, turned so that the socket is at the bottom, and compared with the photos of the wiki. The socket is on the other side; only the part that shows in the gap of the board is drawn. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The wiki names only 5 V as supply; whether 3.3 V is enough is not stated, so no lower end is given. The signals can take 5 V because of the level shifters in the schematic. Following a finger is not simulated."}
+}

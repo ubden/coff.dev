@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "microchip/mcp23008-e-p",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP23008-E/P",
+  "title": {"tr": "Pin çoğaltıcı, 8 pin (MCP23008)", "en": "Pin expander, 8 pins (MCP23008)"},
+  "category": "chip",
+  "summary": {"tr": "Kartına iki kabloyla (I2C) sekiz pin daha ekleyen çip. Pinler düğme okuyabilir ya da LED yakabilir. PCF8574'ten farkı, çıkışlarının yukarı yönde de akım vermesidir. RESET ve adres bacakları boşta kalırsa çip kararsız çalışır.", "en": "A chip that adds eight more pins to your board over two wires (I2C). The pins can read buttons or light LEDs. Unlike the PCF8574 its outputs also give current upwards. If RESET and the address legs are left open, the chip does not work reliably."},
+  "aliases": ["MCP23008", "I/O expander", "port expander", "pin çoğaltıcı", "port çoğaltıcı", "I2C", "GPIO", "8 bit", "DIP-18", "MCP23017"],
+  "size": [8.42, 22.86],
+  "pins": [
+    {"id": "SCL", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "caution", "text": {"tr": "I2C saat hattı. Bu hatla VDD arasında bir direnç olmalı. Bağlı başka modülde yoksa 10 kΩ ekle.", "en": "The I2C clock line. There must be a resistor between this line and VDD. If no other module on the line has one add 10 kΩ."}, "source": "bus"}]},
+    {"id": "SDA", "at": [0.4, 3.81], "kind": "io", "style": "lead", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "caution", "text": {"tr": "I2C veri hattı. Bu hatla VDD arasında bir direnç olmalı. Bağlı başka modülde yoksa 10 kΩ ekle.", "en": "The I2C data line. There must be a resistor between this line and VDD. If no other module on the line has one add 10 kΩ."}, "source": "bus"}]},
+    {"id": "A2", "at": [0.4, 6.35], "kind": "control", "style": "lead", "side": "left", "functions": ["I2C address"], "notes": [{"level": "caution", "text": {"tr": "Adres seçici. GND'de adres değişmez, VDD'de 4 artar. Boşta bırakma.", "en": "Address selector. At GND the address does not change, at VDD it adds 4. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "A1", "at": [0.4, 8.89], "kind": "control", "style": "lead", "side": "left", "functions": ["I2C address"], "notes": [{"level": "caution", "text": {"tr": "Adres seçici. GND'de adres değişmez, VDD'de 2 artar. Boşta bırakma.", "en": "Address selector. At GND the address does not change, at VDD it adds 2. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "A0", "at": [0.4, 11.43], "kind": "control", "style": "lead", "side": "left", "functions": ["I2C address"], "notes": [{"level": "caution", "text": {"tr": "Adres seçici. GND'de adres değişmez, VDD'de 1 artar. Boşta bırakma.", "en": "Address selector. At GND the address does not change, at VDD it adds 1. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "RESET", "at": [0.4, 13.97], "kind": "control", "style": "lead", "side": "left", "functions": ["RESET"], "notes": [{"level": "caution", "text": {"tr": "Çalışırken VDD'de olmalı. GND'ye değerse çip başa döner. Boşta bırakma.", "en": "It has to be at VDD while working. At GND the chip starts over. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [0.4, 16.51], "kind": "nc", "style": "lead", "side": "left"},
+    {"id": "INT", "at": [0.4, 19.05], "kind": "output", "style": "lead", "side": "left", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Bir giriş değişince haber verebilir. Çoğu projede boş kalır.", "en": "It can tell when an input changes. Most projects leave it open."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 21.59], "kind": "ground", "style": "lead", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "GP0", "at": [8.02, 21.59], "kind": "io", "style": "lead", "side": "right", "optional": true, "functions": ["Digital 0"], "notes": [{"level": "info", "text": {"tr": "GP0'dan GP7'ye kadar hepsi giriş ya da çıkış olabilir. LED için: pin → 1 kΩ → LED → GND.", "en": "All from GP0 to GP7 can be an input or an output. For an LED: pin → 1 kΩ → LED → GND."}, "source": "datasheet"}]},
+    {"id": "GP1", "at": [8.02, 19.05], "kind": "io", "style": "lead", "side": "right", "optional": true, "functions": ["Digital 1"]},
+    {"id": "GP2", "at": [8.02, 16.51], "kind": "io", "style": "lead", "side": "right", "optional": true, "functions": ["Digital 2"]},
+    {"id": "GP3", "at": [8.02, 13.97], "kind": "io", "style": "lead", "side": "right", "optional": true, "functions": ["Digital 3"]},
+    {"id": "GP4", "at": [8.02, 11.43], "kind": "io", "style": "lead", "side": "right", "optional": true, "functions": ["Digital 4"]},
+    {"id": "GP5", "at": [8.02, 8.89], "kind": "io", "style": "lead", "side": "right", "optional": true, "functions": ["Digital 5"]},
+    {"id": "GP6", "at": [8.02, 6.35], "kind": "io", "style": "lead", "side": "right", "optional": true, "functions": ["Digital 6"]},
+    {"id": "GP7", "at": [8.02, 3.81], "kind": "io", "style": "lead", "side": "right", "optional": true, "functions": ["Digital 7"]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 11.43], "pins": 18, "text": ["MCP23008"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Sağdaki sekiz bacak eklediği pinlerdir. Çip açılınca hepsi giriş olur; çıkış yapmak istediğini programda seçersin.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The eight legs on the right are the pins it adds. After power-on all of them are inputs; in the program you choose which ones become outputs."}}
+  ],
+  "limits": {
+    "ioMilliampsUp": {"value": 3, "source": "datasheet", "where": "page 24, DC characteristics, output high voltage, IOH = -3.0 mA at VDD = 4.5 V", "when": {"tr": "Üretici yukarı yönü bu akımla ölçer.", "en": "The maker tests the upward direction with this current."}},
+    "supplyVoltsMin": {"value": 1.8, "source": "datasheet", "where": "page 24, DC characteristics, supply voltage 1.8 to 5.5 V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 24, DC characteristics, supply voltage 1.8 to 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu; aynı zamanda çipin dayandığı en üst sınırdır.", "en": "The top end of the working range; it is also the most the chip survives."}},
+    "supplyMilliamps": {"value": 1, "source": "datasheet", "where": "page 24, DC characteristics, supply current IDD, max 1 mA", "when": {"tr": "Çalışırken en çok, LED'ler hariç.", "en": "At most while working, without the LEDs."}},
+    "inputHighVoltsMin": {"value": 4, "ofSupply": 0.8, "source": "datasheet", "where": "page 24, DC characteristics, input high voltage 0.8 VDD for all but the address legs", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise 2,64 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V 2.64 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "page 23, Absolute Maximum Ratings, voltage on all other pins up to VDD + 0.6 V", "when": {"tr": "VDD 5 V iken. Hiçbir bacağa VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give a leg more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}},
+    "ioMilliampsSafe": {"value": 8.5, "source": "datasheet", "where": "page 24, DC characteristics, output low voltage 0.6 V at IOL = 8.5 mA, VDD = 4.5 V", "when": {"tr": "Üreticinin GND yönünde ölçtüğü değer. Yukarı yönde 3 mA ile ölçer.", "en": "The value at which the maker tests towards GND. Upwards it tests with 3 mA."}},
+    "ioMilliampsMax": {"value": 25, "source": "datasheet", "where": "page 23, Absolute Maximum Ratings, output current sunk or sourced by any output pin 25 mA", "when": {"tr": "Tek pin için kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge for one pin, not a working value."}},
+    "ioMilliampsTotal": {"value": 125, "source": "datasheet", "where": "page 23, Absolute Maximum Ratings, maximum current into VDD pin 125 mA", "when": {"tr": "Sekiz pinin toplamı için kesin üst sınırdır.", "en": "The absolute upper edge for all eight pins together."}}
+  },
+  "i2c": {"addresses": ["0x20", "0x21", "0x22", "0x23", "0x24", "0x25", "0x26", "0x27"], "legs": ["A0", "A1", "A2"], "source": "datasheet"},
+  "works": {"as": "mcp23008", "pins": {"out": ["GP0", "GP1", "GP2", "GP3", "GP4", "GP5", "GP6", "GP7"], "reset": "RESET"}, "source": "datasheet", "where": "Section 1.6 Configuration and control registers, table 1-3"},
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine, VSS'yi GND'ye bağla. RESET'i de VDD'ye bağla.", "en": "Connect VDD to the signal voltage of the board and VSS to GND. Connect RESET to VDD too."}, "pins": ["VDD", "VSS", "RESET"]},
+    {"text": {"tr": "A0, A1 ve A2'yi GND'ye bağla; adres 0x20 olur.", "en": "Connect A0, A1 and A2 to GND; the address is 0x20."}, "pins": ["A0", "A1", "A2"]},
+    {"text": {"tr": "SDA ve SCL bacaklarını kartın aynı adlı pinlerine bağla. Hatta dirençli başka modül yoksa her biri ile VDD arasına 10 kΩ koy.", "en": "Connect SDA and SCL to the pins with the same names on the board. If no other module with resistors is on the lines put 10 kΩ between each of them and VDD."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit MCP23X08 kitaplığında mcp.begin_I2C(); yaz, sonra mcp.pinMode(0, OUTPUT); ve mcp.digitalWrite(0, HIGH); kullan. 0 numara GP0 bacağıdır.", "en": "With the library Adafruit MCP23X08 write mcp.begin_I2C(); and then mcp.pinMode(0, OUTPUT); and mcp.digitalWrite(0, HIGH);. Number 0 is the leg GP0."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP23008/MCP23S08 8-Bit I/O Expander with Serial Interface datasheet, Microchip (DS21919E)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21919e.pdf", "accessed": "2026-12-30"},
+    {"id": "bus", "title": "24AA256/24LC256/24FC256 I2C serial EEPROM datasheet, Microchip (DS20001203Y, page 7: pull-up resistor for the I2C line)", "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA256-24LC256-24FC256-256K-I2C-Serial-EEPROM-DS20001203.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Microchip datasheet DS21919E: page 5, table 1-1 (pin numbers of the PDIP case with 18 legs). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The address legs A0 and A1 read 1 at a lower voltage than the other inputs (0.25 VDD + 0.8 V). The sheet gives no value for the I2C resistors; 10 kΩ comes from another I2C sheet of Microchip."}
+}

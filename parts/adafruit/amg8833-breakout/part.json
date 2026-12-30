@@ -71,9 +71,12 @@
     "supplyMilliamps": {"value": 4.5, "source": "panasonic", "where": "page 3, current consumption, normal mode, typical 4.5 mA", "when": {"tr": "Yalnız sensör. Regülatör ve ışık eklenmemiştir.", "en": "The sensor alone. The regulator and the light are not included."}}
   },
   "i2c": {"addresses": ["0x69"], "source": "library"},
+  "senses": [{"id": "target"}, {"id": "celsius"}],
+  "works": {"as": "amg8833", "source": "panasonic", "where": "Section 4-10, registers and data formats, section 4-11, register map", "pins": {"out": "INT"}},
   "guide": [
     {"text": {"tr": "VIN'i kartın sinyal gerilimine, GND'yi GND'ye bağla. SCL ve SDA aynı adlı pinlere gider; bağlamadan önce kartın üstündeki yazıya bak.", "en": "Connect VIN to the signal voltage of the board and GND to GND. SCL and SDA go to the pins with the same names; look at the print on your board first."}, "pins": ["VIN", "GND", "SCL", "SDA"]},
     {"text": {"tr": "Programa Adafruit AMG88xx kütüphanesini ekle. Adresi 0x69'dur ve her okumada 64 sayı alırsın.", "en": "Add the Adafruit AMG88xx library to the program. The address is 0x69 and each reading gives you 64 numbers."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Simülatörde görüntünün ortasında yuvarlak, sıcak bir cisim durur: ortadaki dört nokta baktığı yerin sıcaklığını, kenarlar odanın sıcaklığını gösterir, aradakiler ikisi arasında kalır.", "en": "In the simulator something round and warm stands in the middle of the picture: the four points in the middle show the temperature it looks at, the edge shows the room, the points between lie between the two."}},
     {"text": {"tr": "Taret için en sıcak sütunu bul. Soldaysa servoyu biraz sola, sağdaysa biraz sağa çevir. Ortadaysa bekle.", "en": "For a turret find the warmest column. If it is on the left turn the servo a little to the left, if on the right a little to the right. Wait if it is in the middle."}},
     {"text": {"tr": "Uzaktaki insan tek bir noktaya sığar ve arka plandan az ayrılır. 2 ile 3 metreden denemeye başla.", "en": "A person far away fits into one point and hardly differs from the background. Start testing at 2 to 3 metres."}},
     {"text": {"tr": "Önüne cam ya da plastik kapak koyma, ısı ışınımı geçmez. Sıcak bir lamba, kalorifer ya da güneş alan duvar da hedef sanılır.", "en": "Do not put a window of glass or plastic in front of it, heat radiation does not pass. A hot lamp, a radiator or a sunny wall is taken for a target too."}}
@@ -86,5 +89,5 @@
     {"id": "design", "title": "Adafruit AMG8833 Breakout PCB, open design files (STEMMA QT version), GitHub", "url": "https://github.com/adafruit/Adafruit-AMG8833-Breakout-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 25.4 x 25.4 mm, pins, holes, print and all parts: read from the open Eagle file of the STEMMA QT version. Look of the sensor and the black board: photo on the product page. The star logo is left out. The row of holes at the top has no connection. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "Adafruit names 7 m for finding a person, Panasonic 5 m and only with 4 °C difference. The current is that of the sensor alone. No behaviour: the simulator has neither the registers of this chip nor a picture of temperatures that the user could change."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Adafruit names 7 m for finding a person, Panasonic 5 m and only with 4 °C difference. The current is that of the sensor alone. In the simulator the picture is always a round warm spot in the middle of the room; it cannot be moved. The stand-by modes are left out."}
 }

@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "generic/gy-bmi160",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-BMI160",
+  "title": {"tr": "İvme ve dönme sensörü (GY-BMI160)", "en": "Acceleration and turning sensor (GY-BMI160)"},
+  "category": "sensor",
+  "summary": {"tr": "İvmeyi ve dönme hızını birlikte ölçen küçük mor modül. Bileğine takıp elinle yönettiğin bir oyun kolu ya da vurunca yanan bir lamba yapabilirsin. Pin adları arka yüzdedir; takmadan önce arkasına bak.", "en": "A small purple module that measures acceleration and turning speed together. Make a game controller that you wear on your wrist or a lamp that lights when you knock on it. The names of the pins are on the back; look there before you plug it in."},
+  "chip": "BMI160",
+  "aliases": ["GY-BMI160", "BMI160", "HW-661", "Bosch", "ivme", "ivmeölçer", "jiroskop", "eğim", "dönme", "sallanma", "6 eksen", "denge", "accelerometer", "gyroscope", "tilt", "IMU", "6DOF", "I2C", "SPI"],
+  "size": [13, 18],
+  "pcb": {"outline": {"shape": "rect", "radius": 1}, "color": "purple", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.43, 1.39], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartın kaç voltla çalışıyorsa ona bağla: Uno'da 5 V, ESP32'de 3,3 V. SDA ve SCL hatları da bu gerilime çekilir.", "en": "Connect it to the voltage your board works with: 5 V on an Uno, 3.3 V on an ESP32. The lines SDA and SCL are pulled up to this voltage too."}, "source": "module"}]},
+    {"id": "3V3", "at": [1.43, 3.93], "kind": "rail", "side": "left", "volts": 3.3, "optional": true, "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Bu bir çıkıştır, buradan 3,3 V alırsın. Modülü beslemek için VIN pinini kullan.", "en": "This is an output, you take 3.3 V from it. Use VIN to supply the module."}, "source": "module"}]},
+    {"id": "GND", "at": [1.43, 6.47], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SCL", "at": [1.43, 9.01], "kind": "input", "side": "left", "functions": ["I2C SCL", "SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın direnci modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The resistor this line needs is already on the module, so you do not need to add one."}, "source": "module"}]},
+    {"id": "SDA", "at": [1.43, 11.55], "kind": "io", "side": "left", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. Direnci modülün üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its resistor is already on the module."}, "source": "module"}]},
+    {"id": "CS", "at": [1.43, 14.09], "kind": "input", "side": "left", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile bağlarken gerekir. I2C kullanıyorsan boş bırak.", "en": "Only needed when you connect it over SPI. Leave it open with I2C."}, "source": "module"}]},
+    {"id": "SA0", "label": "SAO", "at": [1.43, 16.63], "kind": "io", "side": "left", "optional": true, "functions": ["I2C address", "SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Boşken adres 0x69 olur, çünkü modül bu pini 1'de tutar. GND'ye bağlarsan 0x68 olur.", "en": "Left open the address is 0x69, because the module holds this pin at 1. Connected to GND it becomes 0x68."}, "source": "module"}]},
+    {"id": "OCS", "at": [11.59, 3.93], "kind": "output", "side": "right", "optional": true, "functions": ["AUX CS"], "notes": [{"level": "info", "text": {"tr": "Çipe ikinci bir sensör bağlamak için olan hatlardan biri. Boş bırak.", "en": "One of the lines for connecting a second sensor to the chip. Leave it open."}, "source": "module"}]},
+    {"id": "INT2", "at": [11.59, 6.47], "kind": "output", "side": "right", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Haber pini 2. Yeni ölçüm hazır olunca ya da programın seçtiği olay olunca sinyal verir. Çoğu projede boş kalır.", "en": "Alarm pin 2. It gives a signal when a new measurement is ready or when the event chosen by the program happens. Most projects leave it open."}, "source": "module"}]},
+    {"id": "INT1", "at": [11.59, 9.01], "kind": "output", "side": "right", "optional": true, "functions": ["INTERRUPT"], "notes": [{"level": "info", "text": {"tr": "Haber pini 1. Yeni ölçüm hazır olunca ya da programın seçtiği olay olunca sinyal verir. Çoğu projede boş kalır.", "en": "Alarm pin 1. It gives a signal when a new measurement is ready or when the event chosen by the program happens. Most projects leave it open."}, "source": "module"}]},
+    {"id": "SCX", "at": [11.59, 11.55], "kind": "output", "side": "right", "optional": true, "functions": ["AUX SCL"], "notes": [{"level": "info", "text": {"tr": "Çipe ikinci bir sensör bağlamak için olan hatlardan biri. Boş bırak.", "en": "One of the lines for connecting a second sensor to the chip. Leave it open."}, "source": "module"}]},
+    {"id": "SDX", "at": [11.59, 14.09], "kind": "io", "side": "right", "optional": true, "functions": ["AUX SDA"], "notes": [{"level": "info", "text": {"tr": "Çipe ikinci bir sensör bağlamak için olan hatlardan biri. Boş bırak.", "en": "One of the lines for connecting a second sensor to the chip. Leave it open."}, "source": "module"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [8.86, 2.25], "d": 3},
+    {"use": "mounting-hole", "at": [8.86, 15.75], "d": 3},
+    {"use": "chip", "id": "sensor", "at": [6.43, 9.73], "w": 2.5, "h": 3, "sides": [4, 3, 4, 3], "pitch": 0.5, "lead": "flat", "height": 0.8, "title": {"tr": "BMI160 çipi", "en": "BMI160 chip"}, "info": {"tr": "İçinde yaylara asılı minik parçalar vardır. Bir kısmı ivmeyi anlatır; ötekiler sürekli titreşir ve modül dönünce yana kayar, çip bundan dönme hızını bulur.", "en": "Inside tiny pieces hang on springs. Some of them tell acceleration; the others vibrate all the time and are pushed aside when the module turns, which tells the chip how fast it turns."}},
+    {"use": "sot23", "id": "regulator", "pins": 5, "at": [5.24, 1.85], "rot": 180, "title": {"tr": "Regülatör", "en": "Regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.17, 4.27]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.17, 5.48]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.17, 6.69]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.27, 8.36], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.27, 10.97], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.17, 13.08]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.17, 14.42]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [9.16, 6.4]},
+    {"use": "silk-path", "at": [3.39, 16.94], "w": 4, "h": 4, "width": 0.2, "d": "M0 0V-2.2M-0.35 -1.8L0 -2.2L0.35 -1.8M0 0H2.1M1.7 -0.35L2.1 0L1.7 0.35"},
+    {"use": "silk-text", "at": [5.6, 16.1], "text": "X", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [2.6, 15.1], "text": "Y", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [2.75, 17.2], "text": "Z", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [9.74, 10.2], "rot": -90, "text": "BMI160", "size": 1.05, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "tutorial", "where": "Pinout of BMI160: VIN accepts 3.3V to 5V", "when": {"tr": "Sayfanın verdiği düşük değer.", "en": "The lower value the page gives."}},
+    "supplyVoltsMax": {"value": 5, "source": "tutorial", "where": "Pinout of BMI160: VIN accepts 3.3V to 5V", "when": {"tr": "Sayfanın verdiği yüksek değer. Çipin kendisi en çok 3,6 V ile çalışır.", "en": "The higher value the page gives. The chip itself runs on 3.6 V at most."}},
+    "supplyMilliamps": {"value": 0.99, "source": "datasheet", "where": "Table 1, total supply current, gyroscope and accelerometer in full operation mode, max 990 uA", "when": {"tr": "En çok, iki sensör de çalışırken. Yalnız çip.", "en": "At most, while both sensors run. The chip alone."}},
+    "logicVolts": {"value": 3.3, "source": "module", "where": "Schematic: ME6211C33 regulator feeds VDD and VDDIO of the chip"}
+  },
+  "i2c": {"addresses": ["0x69", "0x68"], "source": "module"},
+  "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "celsius"}, {"id": "shaking"}, {"id": "falling"}],
+  "works": {"as": "bmi160", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Section 2.11 register map and register descriptions; Tables 2 and 3 for sensitivities; Section 2.2 for start-up times"},
+  "guide": [
+    {"text": {"tr": "VIN pinini Uno'da 5 V'a, ESP32'de 3,3 V'a bağla; GND pinini GND'ye.", "en": "Connect VIN to 5 V on an Uno, to 3.3 V on an ESP32, and GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SDA'yı kartının SDA pinine (Uno'da A4, ESP32'de 21), SCL'yi SCL pinine (Uno'da A5, ESP32'de 22) bağla.", "en": "Connect SDA to the SDA pin of your board (A4 on an Uno, 21 on an ESP32) and SCL to the SCL pin (A5 on an Uno, 22 on an ESP32)."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "DFRobot_BMI160 kütüphanesini kur. setup içinde bmi160.I2cInit(0x69) çağır; loop içinde bmi160.getAccelGyroData(veri) altı sayı getirir: önce üç dönme, sonra üç ivme.", "en": "Install the DFRobot_BMI160 library. Call bmi160.I2cInit(0x69) in setup; in loop bmi160.getAccelGyroData(data) fetches six numbers: first three for turning, then three for acceleration."}},
+    {"text": {"tr": "Yanıt gelmiyorsa adrese bak. Birçok örnek 0x68 yazar; o adres için SAO pinini GND'ye bağla.", "en": "If there is no answer look at the address. Many examples use 0x68; for that address connect SAO to GND."}, "pins": ["SA0", "GND"]}
+  ],
+  "sources": [
+    {"id": "module", "title": "BMI160 module, sheet with dimensions, pin table and circuit (copy at RCS Components)", "url": "https://www.rcscomponents.kiev.ua/datasheets/L06-05-inf.pdf", "accessed": "2026-12-30"},
+    {"id": "tutorial", "title": "Interfacing BMI160 Accelerometer & Gyroscope with Arduino (pin table, photo of both sides), How To Electronics", "url": "https://how2electronics.com/interfacing-bmi160-accelerometer-gyroscope-with-arduino/", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "BMI160 data sheet, BST-BMI160-DS000, Bosch Sensortec", "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi160-ds000.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outer size, holes and pin spacing: drawing in the module sheet. Places of parts: the same drawing. Colours, corners and prints: photo in the tutorial. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "There are several versions of this board. On some the lines are pulled to another voltage or the free address pin gives 0x68. How much current the 3V3 pin may give is not confirmed. Counting steps, noticing a fall and finding out which side is up are not simulated."}
+}

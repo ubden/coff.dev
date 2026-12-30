@@ -34,8 +34,9 @@ export class OneSensor {
   readonly step: number;
   /** Microseconds between two values. */
   readonly pause: number;
-  readonly read: (m: Machine) => number;
-  constructor(name: string, kind: KindName, id: number, [min, max, step, pause = 0]: readonly [min: number, max: number, step: number, pause?: number], read: (m: Machine) => number) {
+  /** The value, or the three along x, y and z. */
+  readonly read: (m: Machine) => number | readonly number[];
+  constructor(name: string, kind: KindName, id: number, [min, max, step, pause = 0]: readonly [min: number, max: number, step: number, pause?: number], read: (m: Machine) => number | readonly number[]) {
     this.name = name;
     this.kind = kind;
     this.id = id;
@@ -79,9 +80,9 @@ struct sensor_t { char name[12]; int32_t version; int32_t sensor_id; int32_t typ
       make: { '()': () => new OneSensor('', 'temperature', 0, [0, 0, 0], () => NaN) },
       methods: {
         'bool getEvent(sensors_event_t* event)': (m: Machine, s: OneSensor, to: Ref) => {
-          const value = s.read(m);
-          giveEvent(m, to, s.kind, [value], s.id);
-          return Number(!Number.isNaN(value));
+          const values = [s.read(m)].flat() as number[];
+          giveEvent(m, to, s.kind, values, s.id);
+          return Number(!Number.isNaN(values[0]));
         },
         'void getSensor(sensor_t* sensor)': (m: Machine, s: OneSensor, to: Ref) => {
           takes(m, 10);

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "generic/gy-21",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-21",
+  "title": {"tr": "GY-21 nem ve sıcaklık modülü", "en": "GY-21 humidity and temperature module"},
+  "category": "sensor",
+  "summary": {"tr": "Nemi ve sıcaklığı I2C ile veren, tırnak kadar küçük ve ucuz bir modül. Regülatörü ve seviye çeviricisi arkasındadır, bu yüzden Arduino Uno'ya doğrudan bağlanır. DHT11'den çok daha doğru ölçer.", "en": "A cheap module, small as a fingernail, that gives humidity and temperature over I2C. Its regulator and level shifter sit on the back, so it connects straight to an Arduino Uno. It measures much better than a DHT11."},
+  "chip": "Si7021",
+  "aliases": ["GY21", "SI7021", "SHT21", "SHT20", "HTU21", "HTU21D", "DHT11", "nem", "sıcaklık", "humidity", "temperature", "I2C", "0x40"],
+  "size": [10.2, 12.7],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.3}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.29, 11.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "mysensors"}]},
+    {"id": "GND", "at": [3.83, 11.4], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [6.37, 11.4], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci modülün arkasında hazırdır.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor of this line is on the back of the module."}, "source": "shop"}]},
+    {"id": "SDA", "at": [8.91, 11.4], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci modülün arkasında hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is on the back of the module."}, "source": "shop"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.45, 2.7], "d": 3.1, "ring": 0.45},
+    {"use": "chip", "id": "sensor", "at": [7.6, 2.7], "w": 3, "h": 3, "sides": [3, 0], "pitch": 1, "lead": "none", "height": 0.75, "mark": "none", "title": {"tr": "Nem ve sıcaklık çipi", "en": "Humidity and temperature chip"}, "info": {"tr": "Üstündeki beyaz kapak havayı geçirir, tozu tutar. Kapağı sökme ve üstüne bant yapıştırma.", "en": "The white cover on top lets air through and keeps dust out. Do not take it off and do not put tape on it."}},
+    {"use": "block", "at": [7.6, 2.7], "w": 2.2, "h": 2.2, "r": 0.25, "tone": "#f2f2f0", "height": 1},
+    {"use": "silk-text", "at": [2.45, 5.45], "text": "SI70", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [2.45, 6.5], "text": "21", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [7.6, 5.45], "text": "SHT21", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [7.6, 6.5], "text": "HTU21", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [1.29, 8.75], "rot": -90, "text": "VIN", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [3.83, 8.75], "rot": -90, "text": "GND", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [6.37, 8.75], "rot": -90, "text": "SCL", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [8.91, 8.75], "rot": -90, "text": "SDA", "size": 1.2, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "shop", "where": "Table of specifications: module power input (VIN) 3.3 V", "when": {"tr": "Modülün VIN pini için.", "en": "For the pin VIN of the module."}},
+    "supplyVoltsMax": {"value": 5, "source": "mysensors", "where": "Wiring: VIN to VCC or 5V, the 5V compatible modules are often marked GY-21", "when": {"tr": "Yalnız arkasında regülatör olan GY-21 için. Mor renkli GY-213V kartı 3,3 V ister.", "en": "Only for the GY-21 with a regulator on the back. The purple GY-213V board wants 3.3 V."}},
+    "supplyMilliamps": {"value": 0.15, "source": "datasheet", "where": "Table 2, current consumption, RH conversion in progress, typical 150 µA", "when": {"tr": "Yalnız çip, ölçtüğü anda. Isıtıcısı açılırsa 3 ile 94 mA arasında daha çeker.", "en": "The chip alone, at the moment it measures. Its heater adds 3 to 94 mA when switched on."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "mysensors", "where": "Wiring: contains its own voltage regulator and level conversion to make it compatible with 5V boards", "when": {"tr": "VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "With VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
+  },
+  "i2c": {"addresses": ["0x40"], "source": "datasheet"},
+  "senses": [{"id": "celsius"}, {"id": "humidity"}],
+  "works": {"as": "si7021", "source": "datasheet", "where": "Table 11 I2C command table, section 5.1 conversion formulas and checksum, section 6 control registers"},
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Aynı baskılı modüle Si7021, HTU21D ya da SHT21 takılmış olabilir. Buradaki Si7021 çiplidir ve Adafruit_Si7021 kütüphanesiyle okunur. Seninki HTU21D ise Adafruit_HTU21DF kütüphanesini kullan.", "en": "The same board is sold with a Si7021, a HTU21D or a SHT21. The one here has the Si7021 and is read with the Adafruit_Si7021 library. If yours has the HTU21D, use the Adafruit_HTU21DF library."}},
+    {"text": {"tr": "INA219 akım sensörü de 0x40 adresini kullanır. İkisini aynı hatta bağlayacaksan INA219 kartının adresini değiştir.", "en": "The current sensor INA219 uses 0x40 too. To have both on the same lines change the address of the INA219 board."}}
+  ],
+  "sources": [
+    {"id": "mysensors", "title": "Air Humidity Sensor - Si7021, MySensors (guide with photos of the GY-21 and the GY-213V)", "url": "https://www.mysensors.org/build/humidity_si7021", "accessed": "2026-12-30"},
+    {"id": "shop", "title": "GY-21 Si7021 Humidity and Temperature Sensor, epartners.co.nz (shop page with a photo of the back)", "url": "https://epartners.co.nz/products/sp0004", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "Si7021-A20 I2C humidity and temperature sensor data sheet, Silicon Labs, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/035/931/original/Support_Documents_TechnicalDocs_Si7021-A20.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Order of the pins, hole, chip and print: photos of the front (MySensors) and of the back (epartners). Size measured in both photos with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The board has no maker who publishes limits: 5 V at VIN comes from the MySensors guide, while one shop asks for 3.3 V only. Size is within about half a millimetre. The regulator, the level shifter and the resistors on the back are not drawn."}
+}

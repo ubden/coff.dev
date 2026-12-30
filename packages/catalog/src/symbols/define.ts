@@ -7,6 +7,8 @@ export interface Light {
   r: number;
   /** A bar of light that goes from `at` to here, `r` to both sides. */
   to?: [number, number];
+  /** A square with `r` to every side. */
+  square?: true;
   color: string;
   signal: LightSignal | undefined;
 }

@@ -51,6 +51,8 @@
     "supplyMilliampsPeak": {"value": 40, "source": "specs", "where": "Note 4: peak current can reach 40 mA"}
   },
   "i2c": {"addresses": ["0x29"], "source": "product"},
+  "senses": [{"id": "centimetres"}],
+  "works": {"as": "vl53l1x", "pins": {"off": "XSHUT", "out": "GPIO1"}, "source": "datasheet", "where": "Table 4 for the distance modes, section 2.5.2 for the timing budget and Table 11 for the reference registers; the other registers are not in it, they follow the libraries of Pololu and ST"},
   "guide": [
     {"text": {"tr": "Pin adları kartın arkasında yazar. Bu görünüşte yukarıdan aşağıya VDD, VIN, GND, SDA, SCL, XSHUT ve GPIO1 sırasıyla gelir.", "en": "The names of the pins are printed on the back. In this view they are, from top to bottom, VDD, VIN, GND, SDA, SCL, XSHUT and GPIO1."}, "pins": ["VDD", "VIN", "GND", "SDA", "SCL", "XSHUT", "GPIO1"]},
     {"text": {"tr": "VIN pinini kartın sinyal gerilimine, GND'yi GND'ye bağla. SDA ve SCL aynı adlı pinlere gider; Arduino Uno'da bunlar A4 ve A5'tir.", "en": "Connect VIN to the signal voltage of the board and GND to GND. SDA and SCL go to the pins with the same names; on an Arduino Uno these are A4 and A5."}, "pins": ["VIN", "GND", "SDA", "SCL"]},
@@ -66,5 +68,5 @@
     {"id": "dimensions", "title": "Dimension diagram of the VL53L0X, VL53L1X, VL53L3CX and VL53L4CD carriers, Pololu", "url": "https://www.pololu.com/file/0J1194/vl53l0x-vl53l1x-vl53l3cx-vl53l4cd-carrier-dimension-diagram.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 12.7 x 17.8 mm, pins 2.54 mm apart, holes and middle of the sensor: Pololu dimension diagram, which is the same for four sensors. Small parts as on the VL53L0X carrier, because Pololu says both use the same board (irs11a); only the windows of the VL53L1X are gold. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The page names a supply from 2.6 V in the specifications and from 2.8 V in the pin table; the higher value is entered. ST has published no register map, only a program library, so a simulation would have to follow the registers that the Pololu library uses."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The page names a supply from 2.6 V in the specifications and from 2.8 V in the pin table; the higher value is entered. ST has published no register map, only a program library, so the simulation follows the registers that the open libraries use."}
 }

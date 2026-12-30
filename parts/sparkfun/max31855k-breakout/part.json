@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "sparkfun/max31855k-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "Thermocouple Breakout MAX31855K",
+  "title": {"tr": "Yüksek sıcaklık sensörü (SparkFun MAX31855K)", "en": "High temperature sensor (SparkFun MAX31855K)"},
+  "category": "sensor",
+  "summary": {"tr": "K tipi termokupl okuyan sade bir kart. Adafruit'inkinden farkı: üstünde regülatör yoktur, yalnız 3,3 V ile çalışır; prob için vida yerine lehim delikleri vardır. ESP32 ya da Pico ile lehim istasyonunun sıcaklığını izleyebilirsin.", "en": "A plain board that reads a type K thermocouple. Unlike the one of Adafruit it has no regulator and runs on 3.3 V only, and it has solder holes for the probe instead of screws. Use it with an ESP32 or a Pico to watch a soldering station."},
+  "chip": "MAX31855K",
+  "aliases": ["SEN-13266", "termokupl", "thermocouple", "K tipi", "K-type", "yüksek sıcaklık", "SPI", "sıcaklık sensörü"],
+  "size": [29.97, 19.81],
+  "pcb": {"outline": {"shape": "path", "d": "M1.27 0H5.2A1.66 1.66 0 0 0 8.52 0H22.35L22.61 .25V1.27H25.91V.25L26.16 0H28.45A1.52 1.52 0 0 1 29.97 1.52V18.03A1.78 1.78 0 0 1 28.19 19.81H26.16L25.91 19.56V18.54H22.61V19.56L22.35 19.81H8.52A1.66 1.66 0 0 0 5.2 19.81H1.27A1.27 1.27 0 0 1 0 18.54V1.27A1.27 1.27 0 0 1 1.27 0z"}, "color": "red", "pinText": null},
+  "props": {
+    "probe": {"type": "choice", "label": {"tr": "Prob", "en": "Probe"}, "default": "in", "options": [{"value": "in", "label": {"tr": "Takılı", "en": "Plugged in"}}, {"value": "none", "label": {"tr": "Takılı değil", "en": "Not plugged in"}}]}
+  },
+  "pins": [
+    {"id": "GND", "at": [1.27, 3.56], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "VCC", "at": [1.27, 6.1], "kind": "supply", "side": "left", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. 5 V çipi bozar, kartta regülatör yok.", "en": "3.3 V only. 5 V destroys the chip, the board has no regulator."}, "source": "datasheet"}]},
+    {"id": "SCK", "at": [1.27, 8.64], "kind": "input", "side": "left", "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Saat hattı, kartın sürer. Arduino Uno'da SPI kitaplığıyla 13. pine gider; pinleri kitaplığa sen yazıyorsan herhangi bir dijital pin olur.", "en": "The clock line, driven by your board. With the SPI library of an Arduino Uno it goes to pin 13; if you name the pins to the library yourself, any digital pin will do."}, "source": "product"}]},
+    {"id": "SO", "at": [1.27, 11.18], "kind": "output", "side": "left", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Ölçüm bu pinden çıkar, kartının bir girişine bağlanır.", "en": "The reading comes out here and goes to an input of your board."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [1.27, 13.72], "kind": "nc", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Hiçbir yere bağlı değil, boş bırak.", "en": "Connected to nothing, leave it open."}, "source": "design"}]},
+    {"id": "CS", "at": [1.27, 16.26], "kind": "input", "side": "left", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Seçme pini. Aynı SPI hattında birkaç modül varsa her birinin CS pini kartının ayrı bir pinine gider.", "en": "The select pin. With several modules on the same SPI lines each CS goes to a pin of its own."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [12.7, 6.35], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [9.91, 5.59], "rot": 90, "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [15.24, 9.91], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [15.24, 13.21], "rot": 90, "kind": "l", "size": "0603"},
+    {"use": "passive", "at": [15.24, 6.6], "rot": 90, "kind": "l", "size": "0603"},
+    {"use": "chip", "id": "chip", "at": [9.9, 9.91], "rot": 180, "w": 4, "h": 5, "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "mark": "top-left", "title": {"tr": "MAX31855K çipi", "en": "MAX31855K chip"}, "info": {"tr": "Telin gerilimini ve kendi sıcaklığını ölçer, ikisini de tek seferde gönderir.", "en": "Measures the voltage of the wire and its own temperature and sends both at once."}},
+    {"use": "mounting-hole", "at": [27.94, 17.78], "d": 1.7, "ring": 0.45},
+    {"use": "mounting-hole", "at": [27.94, 2.03], "d": 1.7, "ring": 0.45},
+    {"use": "mounting-hole", "id": "probe-minus", "at": [14.48, 16.76], "d": 1.7, "ring": 0.45, "title": {"tr": "Probun - deliği", "en": "Hole for the - of the probe"}, "info": {"tr": "K tipi probun kırmızı ucu buraya lehimlenir.", "en": "The red end of a type K probe is soldered in here."}},
+    {"use": "mounting-hole", "id": "probe-plus", "at": [14.48, 3.05], "d": 1.7, "ring": 0.45, "title": {"tr": "Probun + deliği", "en": "Hole for the + of the probe"}, "info": {"tr": "K tipi probun sarı ucu ya da hazır soket buraya lehimlenir.", "en": "The yellow end of a type K probe or a ready made socket is soldered in here."}},
+    {"use": "silk-text", "at": [16.2, 2.6], "text": "+", "size": 1.7, "weight": 700},
+    {"use": "silk-text", "at": [16.2, 17.3], "text": "-", "size": 1.7, "weight": 700},
+    {"use": "silk-text", "at": [4.05, 3.56], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [4.05, 6.1], "text": "VCC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [4, 8.64], "text": "SCK", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.6, 11.18], "text": "SO", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.6, 13.72], "text": "NC", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [3.6, 16.26], "text": "CS", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [4.9, 4.83], "text": "3.0V-3.6V", "size": 0.75, "weight": 700},
+    {"use": "silk-text", "at": [9.6, 17.6], "text": "MAX31855K", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "product", "where": "Product Overview: requires a power source from +3.0V to +3.6V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "product", "where": "Product Overview: requires a power source from +3.0V to +3.6V", "when": {"tr": "Çalışma aralığının üst ucu. Kesin sınır 4 V, onun üstü çipi bozar.", "en": "Upper end of the working range. The absolute limit is 4 V, more destroys the chip."}},
+    "supplyMilliamps": {"value": 0.9, "source": "datasheet", "where": "DC Electrical Characteristics, Power-Supply Current ICC, typical 900 µA (max 1500 µA)", "when": {"tr": "Tipik değer, en çok 1,5 mA.", "en": "Typical value, 1.5 mA at most."}},
+    "ioVoltsMax": {"value": 3.6, "ofSupply": 1, "source": "datasheet", "where": "Absolute Maximum Ratings, All Other Pins: -0.3V to (VCC + 0.3V)", "when": {"tr": "Üst uç. Sinyal, VCC pinine verdiğin 3,3 V'u geçmemeli; Arduino Uno'nun 5 V'luk pini doğrudan bağlanmaz.", "en": "Upper edge. A signal must not be higher than the 3.3 V at VCC; do not connect a 5 V pin of an Arduino Uno directly."}}
+  },
+  "senses": [{"id": "tip", "min": -200, "max": 1350, "source": "datasheet"}, {"id": "celsius"}],
+  "works": {"as": "max31855", "pins": {"select": "CS"}, "source": "datasheet", "where": "Table 2 (memory map) and Table 3 (bits)"},
+  "guide": [
+    {"text": {"tr": "VCC pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect VCC to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCK, CS ve SO pinlerini kartının SPI pinlerine bağla: ESP32'de SCK 18, SO 19, CS için 5. Uno ile kullanacaksan SCK ve CS için seviye çevirici koy.", "en": "Connect SCK, CS and SO to the SPI pins of your board: on an ESP32 SCK to 18, SO to 19 and CS to 5. With an Uno put a level shifter on SCK and CS."}, "pins": ["SCK", "CS", "SO"]},
+    {"text": {"tr": "Probun iki ucunu + ve - deliklerine lehimle ya da K tipi termokupl soketi tak. Sarı uç +, kırmızı uç - tarafına gider.", "en": "Solder the two ends of the probe into the holes + and -, or fit a socket for type K thermocouples. Yellow goes to +, red to -."}},
+    {"text": {"tr": "Adafruit MAX31855 kitaplığıyla oku: readCelsius() ucun, readInternal() kartın sıcaklığını verir.", "en": "Read it with the Adafruit MAX31855 library: readCelsius() gives the tip, readInternal() the board."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Thermocouple Breakout, MAX31855K, SEN-13266, SparkFun", "url": "https://www.sparkfun.com/products/13266", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "MAX31855 data sheet, Maxim Integrated, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/MAX31855.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "MAX31855K Thermocouple Breakout (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/MAX31855K_Thermocouple_Breakout", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline with its notches, pins, holes and parts: read from the open Eagle file of the maker. Colour: picture of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The shop gives -200 to 700 °C as the range with an accuracy of 2 °C, the data sheet -200 to 1350 °C as the whole range. The colours of the probe wires are the American ones."}
+}

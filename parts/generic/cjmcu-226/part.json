@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "generic/cjmcu-226",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "INA226 current and power module (CJMCU-226)",
+  "title": {"tr": "Akım ve güç ölçer (INA226, CJMCU-226)", "en": "Current and power meter (INA226, CJMCU-226)"},
+  "category": "module",
+  "summary": {"tr": "Üstünden akan akımı ve gerilimi ölçer, gücü hesaplar. Bir pilin ne kadar dayanacağını ya da bir motorun ne kadar çektiğini görmek için kullanılır. Bu modüldeki 0,1 ohm dirençle en çok 0,8 A ölçer; programa da 0.1 yazmazsan akım yanlış çıkar.", "en": "Measures the current that flows through it and the voltage, and works out the power. It shows how long a battery will last or how much a motor takes. With the resistor of 0.1 ohm on this module it measures up to 0.8 A; the current comes out wrong unless your program says 0.1 as well."},
+  "chip": "INA226",
+  "aliases": ["INA226", "CJMCU-226", "WCMCU-226", "akım sensörü", "akım ölçer", "güç ölçer", "pil", "current sensor", "power monitor", "battery", "watt", "amper", "I2C"],
+  "size": [19, 20.6],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": {"size": 1.2, "gap": 1.75, "max": 4}},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki lehim noktaları", "en": "Solder pads on the back"}, "default": "0x40", "options": [{"value": "0x40", "label": {"tr": "Açık (0x40)", "en": "Open (0x40)"}}, {"value": "0x41", "label": {"tr": "A0 (0x41)", "en": "A0 (0x41)"}}, {"value": "0x44", "label": {"tr": "A1 (0x44)", "en": "A1 (0x44)"}}, {"value": "0x45", "label": {"tr": "A0 ve A1 (0x45)", "en": "A0 and A1 (0x45)"}}]}
+  },
+  "pins": [
+    {"id": "IN+", "at": [1.35, 1.4], "kind": "passive", "side": "left", "functions": ["Current in"], "limits": {"ioVoltsMax": {"value": 36, "source": "datasheet", "where": "Recommended operating conditions, common-mode input voltage max 36 V", "when": {"tr": "Ölçebildiği üst uç. GND ucuna göre.", "en": "The upper edge that it can measure, seen from GND."}}}, "notes": [{"level": "info", "text": {"tr": "Akım buradan girer: beslemenin artı ucu buraya gelir.", "en": "The current goes in here: this is for the plus of the supply."}, "source": "wolles"}]},
+    {"id": "IN-", "at": [1.35, 3.94], "kind": "passive", "side": "left", "functions": ["Current out"], "limits": {"ioVoltsMax": {"value": 36, "source": "datasheet", "where": "Recommended operating conditions, common-mode input voltage max 36 V"}}, "notes": [{"level": "info", "text": {"tr": "Akım buradan çıkar: ölçtüğün parçanın artı ucuna gider.", "en": "The current comes out here: it goes to the plus of the part that you measure."}, "source": "wolles"}]},
+    {"id": "VBS", "at": [1.35, 6.48], "kind": "input", "side": "left", "functions": ["Voltage input"], "limits": {"ioVoltsMax": {"value": 36, "source": "datasheet", "where": "Recommended operating conditions; bus voltage input range 0 V to 36 V"}}, "notes": [{"level": "caution", "text": {"tr": "Gerilimin ölçüldüğü pin. IN- pinine bağla. Boş bırakırsan gerilim ve güç 0 çıkar.", "en": "The voltage is measured here. Connect it to IN-. Left open, voltage and power come out as 0."}, "source": "wolles"}]},
+    {"id": "ALE", "at": [1.35, 9.02], "kind": "output", "side": "left", "optional": true, "functions": ["Alert"], "notes": [{"level": "info", "text": {"tr": "Program bir sınır koyarsa sınır aşılınca GND olur. Çoğu projede boş kalır.", "en": "When your program sets a limit, it goes to GND beyond that limit. Most projects leave it open."}, "source": "datasheet"}]},
+    {"id": "SCL", "at": [1.35, 11.56], "kind": "input", "side": "left", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Digital input/output, VIH high-level input voltage min 0.7 x VS", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 10 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VCC is already on the module, so you do not need to add one."}, "source": "board"}]},
+    {"id": "SDA", "at": [1.35, 14.1], "kind": "io", "side": "left", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Digital input/output, VIH high-level input voltage min 0.7 x VS", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 10 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VCC is already on the module, so you do not need to add one."}, "source": "board"}, {"level": "caution", "text": {"tr": "Bazı modüllerde SDA ile SCL yer değiştirir. Kendi kartının yazısına bak.", "en": "On some modules SDA and SCL have changed places. Look at the print on yours."}, "source": "probots"}]},
+    {"id": "GND", "at": [1.35, 16.64], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Ölçtüğün devrenin GND ucu da buraya bağlı olmalıdır.", "en": "GND of the circuit that you measure has to be connected here as well."}, "source": "wolles"}]},
+    {"id": "VCC", "at": [1.35, 19.18], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [16.6, 2.6], "d": 3.2, "ring": 0.4},
+    {"use": "mounting-hole", "at": [16.6, 18], "d": 3.2, "ring": 0.4},
+    {"use": "silk-frame", "at": [16.6, 10.3], "w": 4.6, "h": 10.2, "width": 0.2},
+    {"use": "disc", "at": [16.5, 7.8], "d": 3.9, "tone": "#c9ced3", "height": 0.1, "material": "metal"},
+    {"use": "disc", "at": [16.5, 12.8], "d": 3.9, "tone": "#c9ced3", "height": 0.1, "material": "metal"},
+    {"use": "disc", "id": "screw", "title": {"tr": "Vidalı klemens yeri", "en": "Place for a screw terminal"}, "info": {"tr": "Kalın kablo kullanmak için buraya vidalı klemens lehimlenir. IN+ ve IN- pinleriyle aynı iki hattır.", "en": "Solder a screw terminal in here to use thick wires. They are the same two lines as the pins IN+ and IN-."}, "at": [16.5, 7.8], "d": 2, "tone": "#22262a", "height": 0.12},
+    {"use": "disc", "at": [16.5, 12.8], "d": 2, "tone": "#22262a", "height": 0.12},
+    {"use": "chip", "id": "chip", "at": [7.4, 5], "w": 3, "h": 3, "sides": [5, 0], "pitch": 0.5, "height": 1.1, "rot": 90, "title": {"tr": "INA226 çipi", "en": "INA226 chip"}, "info": {"tr": "Dirençteki çok küçük gerilimi ve hattın gerilimini ölçer, ikisinden gücü hesaplar.", "en": "Measures the very small voltage across the resistor and the voltage of the line, and works out the power from both."}},
+    {"use": "silk-text", "at": [7.4, 5], "text": "226", "size": 0.9, "weight": 500, "color": "#aeb4bb"},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [10.8, 3.3], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [7, 10]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [7, 12.2]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [7, 14.3]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [7, 17.1], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [8.8, 17.1], "rot": 90},
+    {"use": "block", "at": [11.75, 10.35], "w": 3, "h": 8, "tone": "#c9ced3", "r": 0.2, "height": 0.5, "material": "metal"},
+    {"use": "block", "id": "shunt", "at": [11.75, 10.35], "w": 3, "h": 5.8, "tone": "#1d2023", "r": 0.2, "height": 0.7, "title": {"tr": "Ölçüm direnci (R100 = 0,1 Ω)", "en": "Measuring resistor (R100 = 0.1 Ω)"}, "info": {"tr": "Ölçülen akım bu dirençten geçer. Çip iki ucu arasındaki gerilimden akımı hesaplar.", "en": "The measured current flows through this resistor. The chip works out the current from the voltage between its two ends."}},
+    {"use": "silk-text", "at": [11.75, 10.35], "rot": 90, "text": "R100", "size": 1.4, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [11.8, 17.8], "text": "INA226", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "Recommended operating conditions, operating supply voltage VVS min 2.7 V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended operating conditions, operating supply voltage VVS max 5.5 V"},
+    "supplyMilliamps": {"value": 0.33, "source": "datasheet", "where": "Electrical characteristics, quiescent current typ 330 µA"}
+  },
+  "i2c": {"addresses": ["0x40", "0x41", "0x44", "0x45"], "source": "wolles"},
+  "works": {"as": "ina226", "pins": {"plus": "IN+", "minus": "IN-", "bus": "VBS", "alert": "ALE"}, "ohms": 0.1, "source": "datasheet", "where": "Register maps: configuration, shunt voltage, bus voltage, power, current, calibration, mask/enable, alert limit, ID registers; resistor R100 on the module"},
+  "guide": [
+    {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Akım yolunu kur: beslemenin artısı IN+ pinine, IN- pini ölçtüğün parçanın artı ucuna. Parçanın eksi ucu GND ile birleşir.", "en": "Build the path of the current: plus of the supply to IN+, IN- to the plus of the part that you measure. The minus of that part joins GND."}, "pins": ["IN+", "IN-"]},
+    {"text": {"tr": "VBS pinini IN- pinine bağla, gerilim buradan ölçülür.", "en": "Connect VBS to IN-; the voltage is measured there."}, "pins": ["VBS", "IN-"]},
+    {"text": {"tr": "INA226 kitaplığında (Rob Tillaart) ina.begin(); yaz ve hemen ardından ina.setMaxCurrentShunt(0.8, 0.1); ekle. Akımı ina.getCurrent_mA() verir.", "en": "With the library INA226 (Rob Tillaart) write ina.begin(); and right after it ina.setMaxCurrentShunt(0.8, 0.1);. ina.getCurrent_mA() gives the current."}}
+  ],
+  "sources": [
+    {"id": "board", "title": "How to use INA226 DC Current Sensor with Arduino, photo and pin list of the module, How2Electronics", "url": "https://how2electronics.com/how-to-use-ina226-dc-current-sensor-with-arduino/", "accessed": "2026-12-30"},
+    {"id": "wolles", "title": "INA226 Current and Power Sensor, Wolles Elektronikkiste", "url": "https://wolles-elektronikkiste.de/en/ina226-current-and-power-sensor", "accessed": "2026-12-30"},
+    {"id": "probots", "title": "INA226 Power Monitoring Sensor, Probots", "url": "https://probots.co.in/ina226-power-monitoring-sensor-dc-voltage-and-current-module.html", "accessed": "2026-12-30"},
+    {"id": "photo", "title": "CJMCU-226 INA226 current sensor module, photo of a shop", "url": "https://vishaworld.com/cdn/shop/files/CJMCU-226_INA226_Current_Sensor_Module_2.jpg", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "INA226 High-Side or Low-Side Measurement, Bi-Directional Current and Power Monitor, SBOS547, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Places of the pins and parts: photo of a shop, drawn over a millimetre grid; its scale comes from the pins, which are 2.54 mm apart. Drawn from scratch, without logos.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The board size of 19 x 20.6 mm is worked out from the photo. Which of the two big holes is IN+ was not seen, so they are drawn but have no names. Boards with a resistor of 0.01 or 0.002 ohm exist too."}
+}

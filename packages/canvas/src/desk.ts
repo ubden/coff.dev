@@ -888,7 +888,10 @@ export class Desk {
   private lightUp(light: Light, color: number, level: number, at: (p: Point) => Point, marks: Graphics, shine: (p: Point, r: number, color: number, alpha: number, to?: Point) => void): void {
     if (!light.to) {
       // First its own colour, or a light on a white body would only look pale.
-      marks.circle(...at(light.at), light.r * U).fill({ color, alpha: 0.2 + 0.6 * level });
+      const [x, y] = at(light.at);
+      if (light.square) marks.rect(x - light.r * U, y - light.r * U, 2 * light.r * U, 2 * light.r * U);
+      else marks.circle(x, y, light.r * U);
+      marks.fill({ color, alpha: 0.2 + 0.6 * level });
       shine(light.at, light.r * 3.6 * (0.6 + 0.4 * level), color, 0.85 * (0.25 + 0.75 * level));
       return shine(light.at, light.r * 1.1, 0xffffff, 0.5 * level);
     }

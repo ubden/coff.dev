@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "adafruit/max31855-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "MAX31855K Thermocouple Amplifier Breakout",
+  "title": {"tr": "Yüksek sıcaklık sensörü (Adafruit MAX31855)", "en": "High temperature sensor (Adafruit MAX31855)"},
+  "category": "sensor",
+  "summary": {"tr": "K tipi termokupl teliyle -200 ile 1350 °C arasını 0,25 derecelik adımlarla okur. MAX6675'ten farkı: sıfırın altını da ölçer, kendi sıcaklığını ayrıca verir ve kopuk probu bildirir. Seramik fırını ya da ızgara termometresi için uygundur. Yalnız K tipi prob ile çalışır.", "en": "Reads -200 to 1350 °C in steps of 0.25 degrees with a type K thermocouple wire. Unlike the MAX6675 it also reads below zero, gives its own temperature and reports a broken probe. Good for a kiln or a barbecue thermometer. It works with type K probes only."},
+  "chip": "MAX31855K",
+  "aliases": ["269", "termokupl", "thermocouple", "K tipi", "K-type", "yüksek sıcaklık", "fırın", "kiln", "SPI", "MAX31855KASA", "sıcaklık sensörü"],
+  "size": [20.33, 22.86],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "props": {
+    "probe": {"type": "choice", "label": {"tr": "Prob", "en": "Probe"}, "default": "in", "options": [{"value": "in", "label": {"tr": "Takılı", "en": "Plugged in"}}, {"value": "none", "label": {"tr": "Takılı değil", "en": "Not plugged in"}}]}
+  },
+  "pins": [
+    {"id": "Vin", "at": [3.81, 20.84], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "product"}]},
+    {"id": "3Vo", "at": [6.34, 20.84], "kind": "rail", "side": "bottom", "volts": 3.3, "functions": ["3.3 V"], "limits": {"railMilliampsMax": {"value": 100, "source": "photo", "where": "Print on the back of the board: 3Vo: 3.3Vout @100mA", "when": {"tr": "En çok. Bu pinden beslediğin parçaların toplamı.", "en": "At most. All parts you supply from this pin together."}}}, "optional": true, "notes": [{"level": "caution", "text": {"tr": "Bu bir çıkıştır, buradan 3,3 V alırsın. Kartı beslemek için VIN pinini kullan.", "en": "This is an output, you take 3.3 V from it. Use VIN to supply the board."}, "source": "photo"}]},
+    {"id": "GND", "at": [8.88, 20.84], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "DO", "at": [11.42, 20.84], "kind": "output", "side": "bottom", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Ölçüm bu pinden çıkar, kartının bir girişine bağlanır. 3,3 V ile konuşur; Arduino Uno bunu da okur.", "en": "The reading comes out here and goes to an input of your board. It talks with 3.3 V, which an Arduino Uno reads too."}, "source": "design"}]},
+    {"id": "CS", "at": [13.96, 20.84], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Seçme pini. Aynı SPI hattında birkaç modül varsa her birinin CS pini kartının ayrı bir pinine gider.", "en": "The select pin. With several modules on the same SPI lines each CS goes to a pin of its own."}, "source": "code"}]},
+    {"id": "CLK", "at": [16.5, 20.84], "kind": "input", "side": "bottom", "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Saat hattı, kartın sürer. Arduino Uno'da SPI kitaplığıyla 13. pine gider; pinleri kitaplığa sen yazıyorsan herhangi bir dijital pin olur.", "en": "The clock line, driven by your board. With the SPI library of an Arduino Uno it goes to pin 13; if you name the pins to the library yourself, any digital pin will do."}, "source": "code"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "at": [3.04, 9.41], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [3.04, 15.51], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [2.54, 6.87], "kind": "l", "size": "0805"},
+    {"use": "passive", "at": [17.77, 6.62], "kind": "l", "size": "0805"},
+    {"use": "passive", "at": [10.41, 8.65], "kind": "c", "size": "0805"},
+    {"use": "passive", "at": [16.76, 15.76], "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [17.52, 9.16], "kind": "r", "size": "0805"},
+    {"use": "sot23", "id": "regulator", "at": [3.04, 12.46], "rot": 90, "pins": 5, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "diode-smd", "at": [17.01, 13.47], "w": 1.7, "h": 1.25},
+    {"use": "diode-smd", "at": [17.01, 11.44], "w": 1.7, "h": 1.25},
+    {"use": "chip", "id": "chip", "at": [10.16, 12.71], "w": 4, "h": 5, "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "mark": "top-left", "title": {"tr": "MAX31855K çipi", "en": "MAX31855K chip"}, "info": {"tr": "Telin gerilimini ve kendi sıcaklığını ölçer, ikisini de tek seferde gönderir. Kopuk ya da kısa devre olmuş probu da haber verir.", "en": "Measures the voltage of the wire and its own temperature and sends both at once. It also reports a broken or shorted probe."}},
+    {"use": "mounting-hole", "at": [2.54, 2.55], "d": 2, "ring": 0.6},
+    {"use": "mounting-hole", "at": [17.78, 2.55], "d": 2, "ring": 0.6},
+    {"use": "terminal", "id": "terminal", "at": [10.21, 3.9], "rot": 180, "ways": 2, "pitch": 3.5, "tone": "#3f9d5a", "title": {"tr": "Prob vidaları", "en": "Screws for the probe"}, "info": {"tr": "K tipi probun iki ucu buraya sıkıştırılır: sarı uç + tarafına, kırmızı uç - tarafına. Uçlar ters takılırsa ısıtınca sayı düşer.", "en": "The two ends of the type K probe go under these screws: yellow to +, red to -. With the ends swapped the number falls when you heat the tip."}},
+    {"use": "silk-text", "at": [4.2, 8.05], "text": "Red -", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.1, 8], "text": "Yellow +", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [10.2, 16.5], "text": "MAX31855", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [3.81, 19], "text": "Vin", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [6.34, 19], "text": "3Vo", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [8.88, 19], "text": "GND", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [11.42, 19], "text": "DO", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [13.96, 19], "text": "CS", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [16.5, 19], "text": "CLK", "size": 1.05, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "photo", "where": "Print on the back of the board: Vin: 3~5VDC", "when": {"tr": "Vin pini için, çalışma aralığının alt ucu.", "en": "For the Vin pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "photo", "where": "Print on the back of the board: Vin: 3~5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu.", "en": "For the Vin pin, upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.9, "source": "datasheet", "where": "DC Electrical Characteristics, Power-Supply Current ICC, typical 900 µA (max 1500 µA)", "when": {"tr": "Yalnız çip, tipik değer.", "en": "The chip alone, typical value."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "photo", "where": "Print on the back of the board: Logic: 3-5V compat.", "when": {"tr": "CS ve CLK için.", "en": "For CS and CLK."}}
+  },
+  "senses": [{"id": "tip", "min": -200, "max": 1350, "source": "product"}, {"id": "celsius"}],
+  "works": {"as": "max31855", "pins": {"select": "CS"}, "source": "datasheet", "where": "Table 2 (memory map) and Table 3 (bits)"},
+  "guide": [
+    {"text": {"tr": "Vin pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect Vin to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["Vin", "GND"]},
+    {"text": {"tr": "CLK, CS ve DO pinlerini üç dijital pine bağla, örneğin Uno'da 3, 4 ve 5. Adafruit_MAX31855 nesnesine de bu sırayla yazılır.", "en": "Connect CLK, CS and DO to three digital pins, for example 3, 4 and 5 on an Uno. The Adafruit_MAX31855 object takes them in this order."}, "pins": ["CLK", "CS", "DO"]},
+    {"text": {"tr": "Adafruit MAX31855 kitaplığını kur. readCelsius() probun ucunu, readInternal() kartın kendi sıcaklığını verir.", "en": "Install the Adafruit MAX31855 library. readCelsius() gives the tip of the probe, readInternal() the temperature of the board itself."}},
+    {"text": {"tr": "Prob takılıyken sonuç nan ise readError() nedenini söyler: 1 kopuk tel, 2 GND'ye değiyor, 4 güce değiyor.", "en": "If the result is nan with a probe plugged in, readError() tells why: 1 broken wire, 2 touches GND, 4 touches the supply."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Thermocouple Amplifier MAX31855 breakout board, product 269, Adafruit", "url": "https://www.adafruit.com/product/269", "accessed": "2026-12-30"},
+    {"id": "photo", "title": "Picture of the back of the board (print), Adafruit", "url": "https://cdn-shop.adafruit.com/970x728/269-08.jpg", "accessed": "2026-12-30"},
+    {"id": "code", "title": "MAX31855 Thermocouple, Arduino Code, Adafruit Learning System", "url": "https://learn.adafruit.com/thermocouple/arduino-code", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "MAX31855 data sheet, Maxim Integrated, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/MAX31855.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit MAX31855 breakout board (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-MAX31855-breakout-board", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, terminal and parts: read from the open Eagle file of the maker (v2). Colour and print: pictures of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The board is sold in black and in blue with the same places; the black one is drawn. The colours of the probe wires follow the print on the board; probes from other countries use other colours."}
+}

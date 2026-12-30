@@ -1089,7 +1089,7 @@ class Compiler {
 
   /** The value could be a number or a text, and nobody but the person knows which one. */
   private open(t: Type): boolean {
-    return t.k === 'lib' && !!this.methods.get(t.name)?.has('as_text');
+    return t.k === 'lib' && ['as_text', 'as_number'].every((way) => this.methods.get(t.name)?.has(way));
   }
   private saySo(at: Spot): never {
     return fail(at, 'Bu değer sayı da olabilir metin de. Hangisi olduğunu yaz: .as<int>(), .as<float>() ya da .as<const char*>()', 'This value could be a number or a text. Say which one: .as<int>(), .as<float>() or .as<const char*>()');
@@ -1898,6 +1898,11 @@ class Compiler {
       if (isNum(from)) fail(e.at, `Bir sayı kendiliğinden metin olmaz. String(…) içine yaz.`, 'A number does not turn into a text by itself. Put it into String(…).');
     }
     if (to.k === 'ptr') {
+      // `&list` as void*: the same address as that of its first item.
+      if (to.to.k === 'void' && from.k === 'ptr' && from.to.k === 'array') {
+        this.emit(Op.OPEN, Op.GET);
+        return this.decay();
+      }
       if (from.k === 'array' && (sameType(from.of, to.to) || to.to.k === 'void' || alike(from.of, to.to))) return this.decay();
       if (from.k === 'ptr' && this.serving(from.to, to.to)) return this.face(from.to, to.to);
       if (from.k === 'ptr' && (sameType(from.to, to.to) || isA(from.to, to.to) || to.to.k === 'void' || from.to.k === 'void' || alike(from.to, to.to))) return;
@@ -1993,6 +1998,8 @@ class Compiler {
       return this.native(charsText, 1);
     }
     if (this.open(t)) this.saySo(at);
+    const words = this.turned(t, STRING);
+    if (words) return this.native(words.native, 1);
     if (!isNum(t)) fail(at, `${sentence(named(t).tr)} ve metne çevrilemez.`, `This is ${named(t).en} and cannot turn into a text.`);
     this.native(t.float ? floatText : t.name === 'char' ? charText : wholeText, 1);
   }
@@ -2917,7 +2924,15 @@ class Compiler {
       }
       if (as) this.into(a, as);
       else if (p.type.k === 'any') {
-        const t = this.anything(a);
+        // memcpy((void *)&data, ...): the step over void* would only hide what lies there.
+        let seen = a;
+        while (seen.k === 'cast' && seen.to.k === 'ptr' && seen.to.to.k === 'void' && seen.args[0] && this.decayed(this.typeOf(seen.args[0])).k === 'ptr') seen = seen.args[0];
+        let t = this.anything(seen);
+        const words = this.open(t) ? undefined : this.turned(t, STRING);
+        if (words) {
+          this.native(words.native, 1);
+          t = STRING;
+        }
         if (t.k === 'array') this.decay();
         if (t.k === 'void') fail(a.at, 'Bu fonksiyon değer vermiyor (void), burada değer gerekiyor.', 'This function gives nothing back (void), but a value is needed here.');
         this.push(this.shared(this.decayed(t)));

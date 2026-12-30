@@ -37,6 +37,8 @@
     "supplyMilliamps": {"value": 1.3, "source": "melexis", "where": "Table 6, page 9, electrical operating conditions of the 3 V version, supply current, typical 1.3 mA, max 2.5 mA", "when": {"tr": "Yalnız sensör. Regülatörün payı eklenmemiştir.", "en": "The sensor alone. The share of the regulator is not included."}}
   },
   "i2c": {"addresses": ["0x5a"], "source": "melexis"},
+  "senses": [{"id": "target"}, {"id": "celsius"}],
+  "works": {"as": "mlx90614", "source": "melexis", "where": "Tables 8, 14 and 15, memory addresses and commands; section 4.1.4, SMBus words with the check byte"},
   "guide": [
     {"text": {"tr": "VIN'i kartın sinyal gerilimine, GND'yi GND'ye bağla. SCL ve SDA aynı adlı pinlere gider; Arduino Uno'da SDA A4, SCL A5'tir.", "en": "Connect VIN to the signal voltage of the board and GND to GND. SCL and SDA go to the pins with the same names; on an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["VIN", "GND", "SCL", "SDA"]},
     {"text": {"tr": "Programa Adafruit MLX90614 kütüphanesini ekle. Sensörün adresi 0x5A'dır; bir sensör iki değer verir: baktığı yüzey ve kendi çevresi.", "en": "Add the Adafruit MLX90614 library to the program. The address is 0x5A; the sensor gives two values: the surface it looks at and its own surroundings."}, "pins": ["SCL", "SDA"]},
@@ -51,5 +53,5 @@
     {"id": "size", "title": "GY-906 Infrared Temperature Sensor Module, CEStore (size of the board)", "url": "https://cestore-mm.com/product/gy-906-infrared-temperature-sensor-module", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 17 x 11 mm: CEStore page. Order of the pins, the two holes and the place of the metal can: photos in the sheet at Micro-Planet. Diameter of the can: judged from the same photos. The small parts sit on the back. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The same board is sold with sensors that see a narrower cone (35, 10 or 5 degrees); this file describes the common one with 90 degrees. Whether SDA and SCL rest at VIN or at 3.3 V is not stated. No behaviour: the simulator has neither the registers of this chip nor a sense for the temperature of a surface."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The same board is sold with sensors that see a narrower cone (35, 10 or 5 degrees); this file describes the common one with 90 degrees. Whether SDA and SCL rest at VIN or at 3.3 V is not stated. In the simulator the sensor sees one even surface with the set temperature; distance and shiny metal are not counted. A new address and the PWM output are left out."}
 }

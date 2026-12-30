@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "adafruit/ina260-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "INA260 High or Low Side Voltage, Current, Power Sensor (4226)",
+  "title": {"tr": "Akım ve güç ölçer (Adafruit INA260)", "en": "Current and power meter (Adafruit INA260)"},
+  "category": "sensor",
+  "summary": {"tr": "Bir devrenin çektiği akımı, gerilimini ve gücünü ölçer; 36 V'a ve 15 A'e kadar. Bir motorun ya da pilin ne harcadığını görmek için uygundur. INA219'dan farkı, direncinin çipin içinde olması ve ayar istememesidir. Akım yolunu devreye seri bağla, yan yana değil.", "en": "Measures the current, the voltage and the power of a circuit, up to 36 V and 15 A. Good for seeing what a motor or a battery uses. Unlike the INA219 its resistor sits inside the chip and needs no settings. Put it into the line of the circuit, not across it."},
+  "chip": "INA260",
+  "aliases": ["4226", "akım ölçer", "akım sensörü", "güç ölçer", "ampermetre", "wattmetre", "current sensor", "ammeter", "power meter", "voltage", "INA219", "I2C"],
+  "size": [22.87, 22.86],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "A0 ve A1 lehim noktaları", "en": "Solder pads A0 and A1"}, "default": "0x40", "options": [{"value": "0x40", "label": {"tr": "İkisi açık (0x40)", "en": "Both open (0x40)"}}, {"value": "0x41", "label": {"tr": "A0 kapalı (0x41)", "en": "A0 closed (0x41)"}}, {"value": "0x44", "label": {"tr": "A1 kapalı (0x44)", "en": "A1 closed (0x44)"}}, {"value": "0x45", "label": {"tr": "İkisi kapalı (0x45)", "en": "Both closed (0x45)"}}]}
+  },
+  "pins": [
+    {"id": "VCC", "at": [2.54, 20.32], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}, {"level": "info", "text": {"tr": "Bu yalnız çipin gücüdür. Ölçeceğin akımı buradan geçirme.", "en": "This only feeds the chip. Do not send the current you measure through it."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [5.08, 20.32], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Ölçtüğün devrenin GND ucu da buraya bağlı olmalı.", "en": "The GND of the circuit you measure must be connected here too."}, "source": "pinouts"}]},
+    {"id": "SCL", "at": [7.62, 20.32], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Electrical characteristics, digital inputs, VIH min 0.7 x VS", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 10 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VCC is already on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "SDA", "at": [10.16, 20.32], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Electrical characteristics, digital inputs, VIH min 0.7 x VS", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 10 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VCC is already on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "ALERT", "at": [12.7, 20.32], "kind": "output", "side": "bottom", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Akım, gerilim ya da güç bir sınırı geçince GND'ye çekilir. Çoğu projede boş kalır.", "en": "Is pulled to GND when current, voltage or power passes a limit. Most projects leave it open."}, "source": "pinouts"}]},
+    {"id": "VBUS", "at": [15.24, 20.32], "kind": "passive", "side": "bottom", "optional": true, "functions": ["Bus voltage"], "notes": [{"level": "info", "text": {"tr": "Kartın üstünde Vin+ ile bağlıdır, boş bırak. Yalnız GND tarafında ölçerken yanındaki VB köprüsü kesilip hattın artısına bağlanır.", "en": "It is connected to Vin+ on the board, so leave it open. Only for measuring on the GND side you cut the bridge VB next to it and connect it to plus."}, "source": "pinouts"}]},
+    {"id": "Vin+", "at": [17.78, 20.32], "kind": "passive", "side": "bottom", "functions": ["CURRENT IN"], "limits": {"ioVoltsMax": {"value": 36, "source": "datasheet", "where": "Features: common-mode voltages from 0 V to 36 V", "when": {"tr": "GND ile bu pin arasında, en çok.", "en": "Between GND and this pin, at most."}}}, "notes": [{"level": "info", "text": {"tr": "Güç kaynağının artı ucu buraya gelir.", "en": "The plus side of the power source goes here."}, "source": "pinouts"}]},
+    {"id": "Vin-", "at": [20.32, 20.32], "kind": "passive", "side": "bottom", "functions": ["CURRENT OUT"], "limits": {"ioVoltsMax": {"value": 36, "source": "datasheet", "where": "Features: common-mode voltages from 0 V to 36 V", "when": {"tr": "GND ile bu pin arasında, en çok.", "en": "Between GND and this pin, at most."}}}, "notes": [{"level": "info", "text": {"tr": "Çalıştırdığın parçanın artı ucu buraya gelir.", "en": "The plus side of the part you supply goes here."}, "source": "pinouts"}]},
+    {"id": "T+", "label": "Vin+", "at": [8.89, 3.81], "kind": "passive", "side": "top", "optional": true, "functions": ["Same as Vin+"]},
+    {"id": "T-", "label": "Vin-", "at": [13.97, 3.81], "kind": "passive", "side": "top", "optional": true, "functions": ["Same as Vin-"]}
+  ],
+  "joined": [["Vin+", "T+", "VBUS"], ["Vin-", "T-"]],
+  "drawing": [
+    {"use": "passive", "kind": "c", "size": "0603", "at": [15.76, 16.21], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [8.23, 16.71]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.45, 16.33]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.51, 15.44]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.51, 13.92]},
+    {"use": "silk-frame", "at": [20.32, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [20.32, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "terminal", "id": "terminal", "at": [11.43, 3.95], "ways": 2, "pitch": 5.08, "rot": 180, "title": {"tr": "Akım terminali", "en": "Terminal for the current"}, "info": {"tr": "Ölçülecek akım bir vidadan girer, ötekinden çıkar. Aradaki direnç çok küçüktür, devre onu fark etmez.", "en": "The current you measure goes in at one screw and out at the other. The resistor in between is so small that your circuit does not notice it."}},
+    {"use": "chip", "id": "chip", "w": 4.4, "h": 5, "sides": [8, 0], "pitch": 0.65, "height": 1.1, "title": {"tr": "INA260 çipi", "en": "INA260 chip"}, "info": {"tr": "İçindeki 2 miliohm'luk dirençten geçen akımı ve hattın gerilimini ölçer, ikisini çarpıp gücü de bulur. Direnç çipin içinde olduğu için ayar gerekmez.", "en": "Measures the current through its inner resistor of 2 milliohm and the voltage of the line, and multiplies them to get the power. The resistor sits inside the chip, so nothing has to be set."}, "at": [11.43, 12.7]},
+    {"use": "silk-text", "at": [2.18, 18.66], "text": "Vcc", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [5.2, 21.92], "text": "GND", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [7.46, 18.66], "text": "SCL", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [10.41, 22.05], "text": "SDA", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [12.34, 18.66], "text": "Alert", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [1.18, 16.97], "rot": -90, "text": "A0", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [1.05, 12.2], "rot": -90, "text": "A1", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [3.56, 9.01], "text": "I2C", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [3.56, 10.59], "text": "Addr", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [21.88, 12.57], "rot": -90, "text": "INA260", "size": 1.65, "weight": 700},
+    {"use": "silk-text", "at": [19.52, 12.57], "rot": -90, "text": "Power Sensor", "size": 1.65, "weight": 700},
+    {"use": "silk-text", "at": [15.38, 21.96], "text": "VBus", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [17.53, 16.89], "text": "VB", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [17.8, 18.35], "text": "Vin+", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [20.3, 21.95], "text": "Vin-", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [5.55, 6.6], "rot": -90, "text": "Vin+", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [17.4, 6.6], "rot": -90, "text": "Vin-", "size": 1.15, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "pinouts", "where": "Power Pins: requires between a 2.7V and 5.5V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "pinouts", "where": "Power Pins: requires between a 2.7V and 5.5V"},
+    "supplyMilliamps": {"value": 0.31, "source": "datasheet", "where": "Electrical characteristics, quiescent current typ 310 µA"}
+  },
+  "i2c": {"addresses": ["0x40", "0x41", "0x44", "0x45"], "source": "pinouts"},
+  "works": {"as": "ina260", "pins": {"plus": "Vin+", "minus": "Vin-", "alert": "ALERT"}, "ohms": 0.002, "source": "datasheet", "where": "Features: current sense resistance 2 mOhm; section 8.6 Register maps"},
+  "guide": [
+    {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Ölçeceğin devrenin artı telini kes: kaynağın artısı Vin+ ucuna, çalışan parçanın artısı Vin- ucuna gelsin.", "en": "Cut into the plus wire of the circuit you measure: plus of the source goes to Vin+, plus of the part goes to Vin-."}, "pins": ["Vin+", "Vin-"]},
+    {"text": {"tr": "Kaynağın GND ucunu kartının GND pinine de bağla, yoksa gerilim yanlış çıkar.", "en": "Connect the GND of the source to the GND of your board too, or the voltage comes out wrong."}, "pins": ["GND"]},
+    {"text": {"tr": "Adafruit_INA260 kitaplığında ina260.begin(); yaz, sonra ina260.readCurrent() akımı miliamper olarak verir.", "en": "With the library Adafruit_INA260 write ina260.begin(); then ina260.readCurrent() gives the current in milliamperes."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit INA260 High or Low Side Voltage, Current, Power Sensor, product 4226, Adafruit", "url": "https://www.adafruit.com/product/4226", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit INA260 Current + Voltage + Power Sensor Breakout, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-ina260-current-voltage-power-sensor-breakout/pinouts", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "INA260 Digital Current, Voltage and Power Monitor, SBOS656C, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/ina260.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit INA260 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-INA260-PCB", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. The screw terminal is drawn fitted. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "Colours were not compared with a photo. The 15 A of the chip need thick copper and wires; the limit of the screw terminal is in no document that was read. The address is set by two solder pads and is a setting here."}
+}

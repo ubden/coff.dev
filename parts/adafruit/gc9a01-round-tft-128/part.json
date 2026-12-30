@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "adafruit/gc9a01-round-tft-128",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit 1.28\" 240x240 Round TFT LCD Display with MicroSD",
+  "title": {"tr": "Yuvarlak renkli ekran (Adafruit 6178)", "en": "Round colour display (Adafruit 6178)"},
+  "category": "display",
+  "summary": {"tr": "240 x 240 noktalı yuvarlak ekran. Seviye çeviricisi olduğu için 5 V'luk Uno ile de doğrudan çalışır; arkasındaki microSD yuvasında saat yüzü gibi hazır resimler durabilir.", "en": "A round screen with 240 x 240 dots. It has a level shifter, so it works directly with a 5 V Uno too; the microSD slot on its back can hold ready pictures such as watch faces."},
+  "chip": "GC9A01A",
+  "aliases": ["6178", "GC9A01A", "renkli ekran", "ekran", "display", "colour screen", "color screen", "EYESPI", "microSD", "GC9A01", "yuvarlak ekran", "round display", "round LCD", "TFT", "LCD", "1.28", "1,28", "240x240", "saat ekranı"],
+  "size": [36, 42.16],
+  "pcb": {"outline": {"shape": "path", "d": "M32.415 42.16V28.83A18 18 0 1 0 3.585 28.83V42.16z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "label": "V+", "at": [5.305, 40.26], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "3V", "at": [7.845, 40.26], "kind": "rail", "side": "bottom", "optional": true, "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Karttaki regülatörden çıkan 3,3 V'tur, besleme girişi değildir. Boş kalabilir.", "en": "The 3.3 V from the regulator on the board, not an input for the supply. It may stay open."}, "source": "pinouts"}]},
+    {"id": "GND", "label": "G", "at": [10.385, 40.26], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCK", "label": "CK", "at": [12.925, 40.26], "kind": "input", "side": "bottom", "functions": ["SPI SCK"]},
+    {"id": "MISO", "label": "SO", "at": [15.465, 40.26], "kind": "output", "side": "bottom", "optional": true, "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD karttan okumak içindir, ekran bu pini kullanmaz.", "en": "Only for reading the microSD card, the display does not use it."}, "source": "pinouts"}]},
+    {"id": "MOSI", "label": "SI", "at": [18.005, 40.26], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"]},
+    {"id": "TFT_CS", "label": "TC", "at": [20.545, 40.26], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer. Kart yuvasının CS pininden ayrı, kendi pini olmalı.", "en": "Selects the display. It needs a pin of its own, separate from the one of the card slot."}, "source": "pinouts"}]},
+    {"id": "RST", "label": "RT", "at": [23.085, 40.26], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "DC", "at": [25.625, 40.26], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "SD_CS", "label": "CC", "at": [28.165, 40.26], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS", "Card"], "notes": [{"level": "info", "text": {"tr": "Arkadaki microSD kart yuvası içindir. Kart kullanmayacaksan boş bırak.", "en": "For the microSD card slot on the back. Leave it open if you do not use a card."}, "source": "pinouts"}]},
+    {"id": "BL", "at": [30.705, 40.26], "kind": "input", "side": "bottom", "optional": true, "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Boşken arka ışık yanar. PWM verirsen parlaklığı ayarlarsın, 0 verince söner.", "en": "Left open the backlight is on. With PWM you set the brightness, with 0 it goes out."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [6.575, 35.81], "d": 2.5, "ring": 0.55},
+    {"use": "mounting-hole", "at": [29.435, 35.81], "d": 2.5, "ring": 0.55},
+    {"use": "silk-text", "at": [5.305, 38.55], "text": "V+", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [7.845, 38.55], "text": "3V", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [10.385, 38.55], "text": "G", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [12.925, 38.55], "text": "CK", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [15.465, 38.55], "text": "SO", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [18.005, 38.55], "text": "SI", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [20.545, 38.55], "text": "TC", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [23.085, 38.55], "text": "RT", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [25.625, 38.55], "text": "DC", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [28.165, 38.55], "text": "CC", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [30.705, 38.55], "text": "BL", "size": 0.9, "weight": 700},
+    {"use": "silk-path", "at": [18, 36.2], "w": 16, "h": 4.6, "fill": true, "color": "#202225", "d": "M-8 -2.3H8L6 1.6H-6z"},
+    {"use": "block", "at": [18, 36.4], "w": 9, "h": 0.7, "tone": "#3a3d42", "r": 0.1, "height": 0.4},
+    {"use": "screen", "id": "screen", "at": [18, 18.03], "w": 32.4, "h": 32.4, "frame": [1.4, 1.4, 1.4, 1.4], "kind": "tft", "pixels": [240, 240], "height": 1.8, "round": true, "title": {"tr": "Yuvarlak renkli ekran", "en": "Round colour screen"}, "info": {"tr": "Noktalar kendi ışığını vermez, arkalarındaki beyaz ışık yanmazsa görünmezler. Her nokta kırmızı, yeşil ve mavi üç parçadan oluşur.", "en": "The dots do not make light themselves; without the white light behind them you cannot see them. Each dot has a red, a green and a blue part."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Pinouts, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının alt ucu.", "en": "For the Vin pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu. Ekranın kendisi regülatörden 3,3 V alır.", "en": "For the Vin pin, upper end of the working range. The display itself gets 3.3 V from the regulator."}},
+    "logicVolts": {"value": 3.3, "source": "pinouts", "where": "MISO: 3.3V logic out", "when": {"tr": "SO pininin verdiği sinyal.", "en": "The signal that the SO pin gives."}},
+    "ioVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts: use 3-5V logic level", "when": {"tr": "Kartın giriş pinleri. Seviye çevirici ekran için gerilimi indirir.", "en": "The input pins of the board. The level shifter lowers the voltage for the display."}}
+  },
+  "works": {"as": "gc9a01", "pins": {"command": "DC", "select": "TFT_CS", "reset": "RST", "light": "BL"}, "open": ["BL"], "source": "pinouts", "where": "Display pins; Lite / BL: by default pulled high (backlight on)"},
+  "guide": [
+    {"text": {"tr": "Vin pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SCK ve MOSI pinlerini kartının SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23.", "en": "Connect SCK and MOSI to the SPI pins of your board: 13 and 11 on an Uno, 18 and 23 on an ESP32."}, "pins": ["SCK", "MOSI"]},
+    {"text": {"tr": "CS, RST ve DC pinlerini üç boş dijital pine bağla ve numaralarını programa yaz.", "en": "Connect CS, RST and DC to three free digital pins and write their numbers in the program."}, "pins": ["TFT_CS", "RST", "DC"]},
+    {"text": {"tr": "Programda Adafruit_GC9A01A kütüphanesini kullan ve tft.begin(); yaz. Orta nokta (120, 120), yarıçap 120 noktadır.", "en": "In the program use the library Adafruit_GC9A01A and write tft.begin(); The middle is at (120, 120) and the radius is 120 dots."}},
+    {"text": {"tr": "Köşelere bir şey yazma: orada cam yoktur. Yazıyı ekranın ortasındaki 170 x 170 noktalık karede tut.", "en": "Do not write into the corners, there is no glass. Keep text inside the square of 170 x 170 dots in the middle."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit 1.28\" 240x240 Round TFT LCD Display with MicroSD, product 6178, Adafruit", "url": "https://www.adafruit.com/product/6178", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit 1.28\" 240x240 Round TFT LCD, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-1-28-240x240-round-tft-lcd/pinouts", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit 1.28\" 240x240 Round Display PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-1.28-240x240-Round-Display-PCB", "accessed": "2026-12-30"},
+    {"id": "glass", "title": "1.28inch IPS Module MSP1281 dimension drawing, LCD wiki", "url": "https://www.lcdwiki.com/res/MSP1281/MSP1281_Size.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board, holes, pins and glass: read from the open Eagle file of the maker. Picture 32.4 mm across: the drawing of the same glass at another maker. Colours: photo in the same place. The card slot is on the back. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The pages give no supply current for the whole board. The card slot is not calculated. RST has a reset chip on the board, so it would also work unconnected."}
+}

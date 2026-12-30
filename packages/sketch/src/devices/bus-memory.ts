@@ -1,0 +1,245 @@
+import type { Text } from '@coff/catalog';
+import { BusChip } from './bus-chip.ts';
+import { Device, type Port } from './device.ts';
+
+const SECTOR = 4096;
+const PAGE = 256;
+
+/** Seconds that the chip is busy, as they usually are. */
+const TIMES = { page: 0.4e-3, sector: 45e-3, small: 120e-3, block: 150e-3, chip: 20, settings: 10e-3 };
+
+const WRITE_ON = 0x06;
+const WRITE_OFF = 0x04;
+const PROGRAM = 0x02;
+const READ = 0x03;
+const FAST = 0x0b;
+const STATUS = 0x05;
+const SLEEP = 0xb9;
+const WAKE = 0xab;
+const ERASE = new Map([
+  [0x20, SECTOR],
+  [0x52, 32768],
+  [0xd8, 65536],
+]);
+const ERASE_ALL = [0xc7, 0x60];
+
+const BUSY: Text = {
+  tr: 'Bellek çipi daha önceki işini bitirmedi, bu yüzden yeni emri dinlemedi. Önce bekle: 0x05 emriyle okunan durum baytının en alt biti 0 olunca hazırdır.',
+  en: 'The memory chip was still busy with the order before, so it did not listen to the new one. Wait first: it is ready when the lowest bit of the status byte, which order 0x05 reads, is 0.',
+};
+const FORBIDDEN: Text = {
+  tr: 'Bellek çipi yazmadı ve silmedi, çünkü izni yok. Her yazma ya da silme emrinden önce tek başına 0x06 gönder: CS alçak, 0x06, CS yüksek.',
+  en: 'The memory chip did not write or erase because it had no permission. Send 0x06 alone before each order to write or erase: CS low, 0x06, CS high.',
+};
+const FULL: Text = {
+  tr: 'Bellekte yanlış sayılar kaldı, çünkü dolu bir yerin üstüne yazdın. Flash bellek yalnız silinmiş yere doğru yazılır. Önce 0x20 emriyle o yerin 4096 baytını sil.',
+  en: 'Wrong numbers are in the memory now because you wrote over a place that was not empty. Flash memory is only written correctly where it was erased. Erase the 4096 bytes of that place with the order 0x20 first.',
+};
+
+/**
+ * The memories W25Q32, W25Q64 and W25Q128 of Winbond. They keep their contents without power. A page can only turn ones
+ * into zeros, so it has to be erased first, and each of these orders needs the permission to write just before.
+ * Left out: reading over two or four wires, protected blocks, and the registers with secrets.
+ */
+export class W25q extends BusChip {
+  /** The first sector, which people can look at. The others exist as soon as something is written there. */
+  readonly cells = new Uint8Array(SECTOR).fill(255);
+  private sectors = new Map<number, Uint8Array>([[0, this.cells]]);
+  private message: number[] = [];
+  private place = 0;
+  private allowed = false;
+  private asleep = false;
+  private readonly settings = [0, 0, 0x60];
+  private ready = 0;
+
+  /** Megabits, from its name. */
+  get megabits(): number {
+    const { chip, name } = this.site.item;
+    return Number(/W25Q(\d+)/.exec(`${[chip].flat().join()} ${name}`)?.[1] ?? 64);
+  }
+  get size(): number {
+    return this.megabits * 131072;
+  }
+  /** What the size is in the identity of the chip: a power of two. */
+  private get power(): number {
+    return Math.log2(this.size);
+  }
+
+  override resume(before: Device): void {
+    this.sectors = new Map((before as W25q).sectors);
+    this.sectors.set(0, this.cells);
+  }
+  override start(): void {
+    super.start();
+    this.message = [];
+    this.allowed = this.asleep = false;
+    this.ready = 0;
+    this.advice = undefined;
+  }
+
+  private get working(): boolean {
+    return this.site.now() < this.ready;
+  }
+  private work(seconds: number): void {
+    this.ready = this.site.now() + seconds;
+    this.allowed = false;
+    this.version++;
+  }
+  private get status(): number {
+    return (this.settings[0]! & 0xfc) | (this.allowed ? 2 : 0) | (this.working ? 1 : 0);
+  }
+  private get address(): number {
+    return (this.message[1]! * 65536 + this.message[2]! * 256 + this.message[3]!) % this.size;
+  }
+
+  private read(): number {
+    const byte = this.sectors.get(Math.floor(this.place / SECTOR))?.[this.place % SECTOR] ?? 255;
+    this.place = (this.place + 1) % this.size;
+    return byte;
+  }
+
+  /** Orders that change something count only when the select pin goes up behind them. */
+  override edge(pin: string, high: boolean): void {
+    if (pin !== this.ports[0]?.select) return;
+    if (high) this.finish();
+    this.message = [];
+  }
+  private finish(): void {
+    const { message } = this;
+    const [order = -1] = message;
+    if (this.asleep) {
+      if (order === WAKE) this.asleep = false;
+      return;
+    }
+    const changes = order === PROGRAM || ERASE.has(order) || ERASE_ALL.includes(order);
+    if (this.working) {
+      if (changes) this.advice = BUSY;
+      return;
+    }
+    if (order === WRITE_ON) this.allowed = true;
+    else if (order === WRITE_OFF) this.allowed = false;
+    else if (order === SLEEP) this.asleep = true;
+    else if (order === 0x99) this.start();
+    else if (!this.allowed) {
+      if (changes) this.advice = FORBIDDEN;
+    } else if (order === PROGRAM && message.length > 4) this.program(message.slice(4));
+    else if (ERASE.has(order) && message.length >= 4) this.erase(ERASE.get(order)!);
+    else if (ERASE_ALL.includes(order)) {
+      this.sectors = new Map([[0, this.cells.fill(255)]]);
+      this.advice = undefined;
+      this.work((TIMES.chip * this.megabits) / 64);
+    } else if (order === 1 && message.length > 1) {
+      message.slice(1, 3).forEach((value, i) => (this.settings[i] = value));
+      this.work(TIMES.settings);
+    }
+  }
+  private program(values: number[]): void {
+    const { address } = this;
+    const at = Math.floor(address / SECTOR);
+    let sector = this.sectors.get(at);
+    if (!sector) this.sectors.set(at, (sector = new Uint8Array(SECTOR).fill(255)));
+    const page = (address % SECTOR) - (address % PAGE);
+    const wrong = values.length <= PAGE && values.some((value, i) => (value & ~sector[page + ((address + i) % PAGE)]!) !== 0);
+    this.advice = wrong ? FULL : undefined;
+    // Behind the last byte of a page comes its first one again.
+    values.forEach((value, i) => (sector[page + ((address + i) % PAGE)]! &= value));
+    this.work(TIMES.page);
+  }
+  private erase(size: number): void {
+    this.advice = undefined;
+    const from = Math.floor(this.address / size) * (size / SECTOR);
+    for (let at = from; at < from + size / SECTOR; at++) {
+      if (at) this.sectors.delete(at);
+      else this.cells.fill(255);
+    }
+    this.work(size === SECTOR ? TIMES.sector : size === 32768 ? TIMES.small : TIMES.block);
+  }
+
+  override swap(byte: number, _port: Port): number | undefined {
+    // A low hold pin stops the talk. Without a wire the resistors of a module keep it high.
+    if (!this.high('hold', true)) return undefined;
+    const { message } = this;
+    const at = message.length;
+    // Longer than an address and a page nothing has to be kept.
+    if (at < 4 + 8 * PAGE) message.push(byte);
+    const order = message[0]!;
+    if (!at) return undefined;
+    if (this.asleep && order !== WAKE) return undefined;
+    if (order === STATUS) return this.status;
+    if (this.working) return undefined;
+    switch (order) {
+      case 0x35:
+        return this.settings[1];
+      case 0x15:
+        return this.settings[2];
+      case 0x9f:
+        return at < 4 ? [0xef, 0x40, this.power][at - 1] : undefined;
+      case WAKE:
+        return at < 4 ? undefined : this.power - 1;
+      case 0x90:
+        return at < 4 ? undefined : [0xef, this.power - 1][at % 2];
+      // Eight bytes that are different in every chip.
+      case 0x4b:
+        return at < 5 ? undefined : at < 13 ? (this.site.uid.charCodeAt((at - 5) % this.site.uid.length) * (at * 7 + 1)) & 255 : undefined;
+      case READ:
+      case FAST: {
+        const from = order === READ ? 4 : 5;
+        if (at === from) this.place = this.address;
+        return at < from ? undefined : this.read();
+      }
+      default:
+        return undefined;
+    }
+  }
+}
+
+/** The second address of the FRAM tells who made it. */
+class Identity extends Device {
+  override request(count: number): number[] {
+    // Maker 00A and product 510 share three bytes.
+    return Array.from({ length: count }, (_, i) => [0x00, 0xa5, 0x10][i % 3]!);
+  }
+}
+const IDENTITY = 0x7c;
+
+const LOCKED: Text = {
+  tr: "Bellek yazılanı saklamıyor, çünkü WP pini yüksek. Yazmak için WP'yi boş bırak ya da GND'ye bağla.",
+  en: 'The memory does not keep what is written, because its pin WP is high. Leave WP open or connect it to GND to write.',
+};
+
+/** The memory MB85RC256V: 32,768 bytes that need no pause after writing and do not forget. */
+export class Fram extends BusChip {
+  /** New ones hold zeros or anything else, the data sheet promises nothing. */
+  readonly cells = new Uint8Array(32768);
+  private place = 0;
+  private readonly identity = new Identity(this.site);
+
+  override beside(address: number): Device | undefined {
+    return address === IDENTITY ? this.identity : undefined;
+  }
+  override start(): void {
+    super.start();
+    this.place = 0;
+  }
+  override receive(bytes: readonly number[]): boolean {
+    if (bytes.length < 2) return true;
+    this.place = ((bytes[0]! & 0x7f) << 8) | bytes[1]!;
+    const values = bytes.slice(2);
+    if (!values.length) return true;
+    const locked = this.high('protect', false);
+    this.advice = locked ? LOCKED : undefined;
+    for (const value of values) {
+      if (!locked) this.cells[this.place] = value;
+      this.place = (this.place + 1) % this.cells.length;
+    }
+    this.version++;
+    return true;
+  }
+  override request(count: number): number[] {
+    return Array.from({ length: count }, () => {
+      const byte = this.cells[this.place]!;
+      this.place = (this.place + 1) % this.cells.length;
+      return byte;
+    });
+  }
+}

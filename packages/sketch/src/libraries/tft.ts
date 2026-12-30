@@ -1,6 +1,6 @@
 import type { Library } from '../library.ts';
 import { ILI9341, ST7735, ST7789, ST77XX } from './tft-adafruit.ts';
-import { GXEPD2 } from './tft-epd.ts';
+import { GXEPD2 } from './panels-epaper.ts';
 import { TFT_ESPI } from './tft-espi.ts';
 import { XPT2046 } from './tft-touch.ts';
 

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "generic/gy-273",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-273 (HMC5883L)",
+  "title": {"tr": "Pusula modülü (GY-273, HMC5883L)", "en": "Compass module (GY-273, HMC5883L)"},
+  "category": "sensor",
+  "summary": {"tr": "Eski derslerin çoğunda kullanılan HMC5883L pusulasını taşıyan modül. Dünya'nın manyetik alanını üç yönde ölçer, programın bundan kuzeyi bulur. Aynı baskıyla satılan birçok modülün üstünde başka bir çip vardır; örnek program çalışmazsa önce I2C adresine bak.", "en": "The module with the HMC5883L, the compass of most older tutorials. It measures the magnetic field of the Earth in three directions and your program finds north from that. Many modules with the same print carry another chip; if the example does not work, look at the I2C address first."},
+  "chip": "HMC5883L",
+  "aliases": ["GY273", "HMC5883L", "HMC5883", "HW-127", "pusula", "compass", "manyetometre", "magnetometer", "kuzey", "north", "yön", "heading", "manyetik alan"],
+  "size": [18.5, 13.5],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [16.95, 1.6], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "3,3 V da 5 V da verebilirsin, modülde regülatör vardır.", "en": "You can give it 3.3 V or 5 V, the module has a regulator."}, "source": "shop"}]},
+    {"id": "GND", "at": [16.95, 4.14], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "SCL", "at": [16.95, 6.68], "kind": "input", "side": "right", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır.", "en": "Goes to the SCL pin of your board."}, "source": "shop"}]},
+    {"id": "SDA", "at": [16.95, 9.22], "kind": "io", "side": "right", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. Üç yönün değeri bu hattan gelir.", "en": "Goes to the SDA pin of your board. The values of the three directions come through this line."}, "source": "shop"}]},
+    {"id": "DRDY", "at": [16.95, 11.76], "kind": "output", "side": "right", "optional": true, "functions": ["Data ready"], "notes": [{"level": "info", "text": {"tr": "Her yeni ölçümde çok kısa bir an 0 olur. Çoğu projede boş kalır.", "en": "Goes to 0 for a very short moment with each new measurement. Most projects leave it open."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.66, 2.4], "d": 3.2},
+    {"use": "mounting-hole", "at": [2.66, 11.05], "d": 3.2},
+    {"use": "silk-path", "at": [6.7, 0.7], "w": 2.6, "h": 2.6, "width": 0.2, "d": "M2.5 2.5V0M2 0.55L2.5 0L3 0.55M2.5 2.5H0M0.55 2L0 2.5L0.55 3"},
+    {"use": "silk-text", "at": [8, 1], "text": "X", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [6, 3.9], "text": "Y", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [10.1, 3.7], "text": "Z", "size": 1, "weight": 700},
+    {"use": "chip", "id": "sensor", "at": [8.6, 6.8], "w": 3, "h": 3, "sides": [4, 4], "pitch": 0.5, "lead": "flat", "height": 0.9, "mark": "bottom-right", "text": ["L883"], "textSize": 0.8, "title": {"tr": "Pusula çipi HMC5883L", "en": "Compass chip HMC5883L"}, "info": {"tr": "Üstünde L883 yazar. HP 5883 ya da DA 5883 yazıyorsa çip başkadır ve başka bir kütüphane ister.", "en": "It is marked L883. If it says HP 5883 or DA 5883, the chip is another one and needs another library."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [3.65, 6.7], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.1, 6.7], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.5, 1.55]},
+    {"use": "sot23", "id": "regulator", "pins": 3, "at": [13.5, 4.5], "rot": -90, "title": {"tr": "Regülatör", "en": "Regulator"}, "info": {"tr": "VCC pinine gelen gerilimi çipin çalıştığı 3,3 V seviyesine düşürür.", "en": "Lowers the voltage at VCC to the 3.3 V the chip runs on."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.5, 7.2]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.5, 8.7]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.5, 10.2]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.5, 11.75]},
+    {"use": "silk-text", "at": [8.3, 11.6], "text": "HMC5883L", "size": 1.45, "weight": 500}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "shop", "where": "Input Voltage: 3.0V to 5.0V (Onboard Regulator)", "when": {"tr": "Satıcının verdiği aralığın alt ucu.", "en": "Lower end of the range the shop gives."}},
+    "supplyVoltsMax": {"value": 5, "source": "shop", "where": "Input Voltage: 3.0V to 5.0V (Onboard Regulator)", "when": {"tr": "Satıcının verdiği aralığın üst ucu.", "en": "Upper end of the range the shop gives."}},
+    "supplyMilliamps": {"value": 0.1, "source": "datasheet", "where": "Specifications, page 2, average current, measurement mode, 7.5 Hz, 100 µA typical", "when": {"tr": "Yalnız çip, saniyede 7,5 ölçümde. Regülatör eklenmemiştir.", "en": "The chip alone at 7.5 measurements a second. The regulator is not included."}}
+  },
+  "i2c": {"addresses": ["0x1e"], "source": "shop"},
+  "senses": [{"id": "heading"}, {"id": "roll"}, {"id": "pitch"}],
+  "works": {"as": "hmc5883l", "pins": {"out": "DRDY"}, "source": "datasheet", "where": "Table 2 register list, Table 9 gain settings, Table 12 operating modes"},
+  "guide": [
+    {"text": {"tr": "VCC pinini Uno'da 5 V'a, ESP32'de 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect VCC to 5 V on an Uno or to 3.3 V on an ESP32, and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Önce I2C adresini tara. 0x1E çıkarsa çip HMC5883L olur ve Adafruit HMC5883 Unified kütüphanesi çalışır. 0x0D çıkarsa QMC5883LCompass kütüphanesini kur.", "en": "Scan for the I2C address first. 0x1E means the chip is an HMC5883L and the library Adafruit HMC5883 Unified works. If you find 0x0D, install the library QMC5883LCompass."}},
+    {"text": {"tr": "Modülü yatay tut ve motordan, hoparlörden ve mıknatıstan uzağa tak. Yön, atan2(y, x) ile bulunur.", "en": "Keep the module level and mount it away from motors, loudspeakers and magnets. The direction comes from atan2(y, x)."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "GY-273 HMC5883L Triple Axis Magnetometer Compass Module, Probots (shop page: HMC variant at address 0x1E, 18 x 14 mm, pins, supply)", "url": "https://probots.co.in/gy-273-hmc5883l-triple-axis-magnetometer-compass-module.html", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "HMC5883L 3-Axis Digital Compass IC datasheet, Honeywell (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/HMC5883L_3-Axis_Digital_Compass_IC.pdf", "accessed": "2026-12-30"},
+    {"id": "photo", "title": "GY-273 3-axis compass module, Bastelgarage (straight photo of the same board, 18.5 x 13.9 mm)", "url": "https://bastelgarage.ch/gy-273-qmc5883l-3-axis-compass-magnetometer-module", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outer size: shop pages. Holes, pins, chip, parts and print: read from straight photos of the board, scaled with the 2.54 mm pin spacing. Order of the pins: shop page. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "Honeywell no longer makes this chip, so most boards with this print carry another one today: QMC5883L at 0x0D or QMC5883P at 0x2C. The shop says that its board has the HMC5883L; no board was measured. The thickness and value of the parts are not known."}
+}

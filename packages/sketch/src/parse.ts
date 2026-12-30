@@ -77,6 +77,8 @@ export interface Taking {
   mutable: boolean;
 }
 export const takings = new WeakMap<Fn, Taking>();
+/** Names of types that nothing else can ever have. */
+const BUILT_IN = new Set(['void', 'bool', 'char', 'short', 'int', 'long', 'float', 'double', 'auto', 'wchar_t']);
 /** Classes made from one template. More of them mean that it makes itself again and again. */
 const MOST = 500;
 
@@ -292,6 +294,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         return { count: end - n + 1, shape };
       }
       const type = look(name);
+      // `uint8_t byte = 0;` hides the type with this name.
+      if (type && k === n && !/^[A-Z]/.test(name) && scopes.some((s) => s.has(name))) return undefined;
       if (type) found = { count: k - n + 1, type };
       if (!is('::', k + 1) || peek(k + 2).kind !== 'name') return found;
       name += '::';
@@ -716,9 +720,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     }
   };
 
-  const nameToken = (what: [string, string]): Token => {
+  /** `inside`: a name that only counts in the function that follows. */
+  const nameToken = (what: [string, string], inside = scopes.length > 1): Token => {
     const t = cur();
-    if (t.kind === 'name' && !WORDS.has(t.text) && !(types.has(t.text) && !/^[A-Z]/.test(t.text))) return take();
+    if (t.kind === 'name' && !WORDS.has(t.text) && !(BUILT_IN.has(t.text) || (types.has(t.text) && !inside && !/^[A-Z]/.test(t.text)))) return take();
     if (t.kind === 'name') return fail(t, `"${t.text}" dilin kendi sözcüğü, ${what[0]} adı olamaz.`, `"${t.text}" is a word of the language and cannot name a ${what[1]}.`);
     return fail(t, `Burada ${what[0]} adı gerekiyor, "${shown(t)}" yazıyor.`, `The name of a ${what[1]} is needed here, not "${shown(t)}".`);
   };
@@ -749,6 +754,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   };
 
   /** Fills in the length of `int a[] = {1, 2, 3}`. */
+  /** `char title[] = { "Hello" };` says the same as without the brackets. */
+  const plain = (type: Type, init: Expr | undefined): Expr | undefined => (type.k === 'array' && init?.k === 'list' && init.items.length === 1 && init.items[0]!.k === 'text' && isNum(type.of) && type.of.size === 1 ? init.items[0] : init);
+
   const sized = (type: Type, init: Expr | undefined, at: Token): Type => {
     if (type.k !== 'array' || type.n >= 0) return type;
     if (init?.k === 'list') return { ...type, n: init.items.length };
@@ -810,7 +818,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       want(')');
       return { name, type: { k: 'ref', to: dimension(type) }, at };
     }
-    const name = cur().kind === 'name' ? nameToken(['bir değişken', 'variable']).text : '';
+    const name = cur().kind === 'name' ? nameToken(['bir değişken', 'variable'], true).text : '';
     const t = dimension(type);
     return filledIn(name, t.k === 'array' ? { k: 'ptr', to: t.of } : t);
   };
@@ -1133,8 +1141,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   const functionHead = (name: string, at: Token, ret: Type, of?: Struct): Fn => ({ name, at, ret, params: paramList(), ...(of && { of }), ...space(of) });
   const functionTail = (fn: Fn): Fn => {
     const { at, of } = fn;
-    while (is('const') || is('&') || IGNORED.has(cur().text)) {
+    while (is('const') || is('&') || cur().text === '__attribute__' || IGNORED.has(cur().text)) {
       const word = take().text;
+      if (word === '__attribute__') skipBrackets();
       if (word === 'override') overrides.add(fn);
       if (word === 'const') fn.still = true;
     }
@@ -1631,7 +1640,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
           if (is('{', k + 1)) fail(at, `"${at.text}" bir fonksiyonun içinde başlıyor. Ondan önceki fonksiyonun sonunda "}" eksik olabilir.`, `"${at.text}" starts inside of another function. The function before it may lack its "}".`);
           if (is(')', 1)) fail(cur(), `"${at.text}" bir değişkense parantezleri sil.`, `If "${at.text}" is a variable, remove the brackets.`);
         }
-        const d: Decl = { name: at.text, type: t, at, args: callArgs(), isStatic, isConst };
+        const args = callArgs();
+        const d: Decl = { name: at.text, type: t, at, ...(t.k === 'ref' && args.length === 1 ? { init: args[0]! } : { args }), isStatic, isConst };
         note(d);
         out.push(d);
         continue;
@@ -1639,6 +1649,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       let init: Expr | undefined;
       if (eat('=')) init = value();
       else if (is('{')) init = list();
+      init = plain(t, init);
       const d: Decl = { name: at.text, type: sized(t, init, at), at, ...(init && { init }), isStatic, isConst };
       if (d.type.k === 'void') fail(first, `"${at.text}" değişkeninin türü "void" olamaz.`, `The variable "${at.text}" cannot have the type "void".`);
       note(d);
@@ -2035,6 +2046,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         let init: Expr | undefined;
         if (eat('=')) init = value();
         else if (is('{')) init = list();
+        init = plain(d.type, init);
         spaces = kept;
         if (isExtern && !init) continue;
         decl = { name, type: sized(d.type, init, d.at), at: d.at, ...(init && { init }), ...more };

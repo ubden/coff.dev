@@ -46,6 +46,8 @@
     "logicVolts": {"value": 3.3, "source": "sheet", "where": "page 2, Electrical parameters, communication level LVTTL (3.3 V)"}
   },
   "i2c": {"addresses": ["0x10"], "source": "sheet"},
+  "senses": [{"id": "centimetres"}],
+  "works": {"as": "tf-luna", "pins": {"mode": "MODE", "out": "READY"}, "source": "manual", "where": "Appendix I, 9-byte/cm, Appendix II for the orders on the serial line and Appendix III for the I2C register table; section 6.3 for pin 6"},
   "guide": [
     {"text": {"tr": "5V telini 5 V'a, GND telini GND'ye bağla. Telleri ters takma, sensörün koruması yoktur.", "en": "Connect the 5V wire to 5 V and the GND wire to GND. Do not swap them, the sensor has no protection."}, "pins": ["5V", "GND"]},
     {"text": {"tr": "I2C için 5 numaralı teli de GND'ye bağla, sonra 2'yi SDA, 3'ü SCL pinine tak. Adresi 0x10'dur.", "en": "For I2C also connect wire 5 to GND, then 2 to SDA and 3 to SCL. The address is 0x10."}, "pins": ["MODE", "SDA", "SCL"]},
@@ -58,5 +60,5 @@
     {"id": "manual", "title": "TF-Luna LiDAR module product manual A05, Benewake", "url": "https://en.benewake.com/uploadfiles/2024/04/20240426135946148.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Benewake manual, Figure 3: 35 mm over both ears, body 26.5 x 19 mm, 21.25 mm with the socket, holes 30.5 mm apart, two lenses of 10.5 mm. Figure 4: wires 1 to 6 from left to right. The contacts are drawn wider apart than they are, so that they can be clicked, and the socket stands out 1 mm more. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The manual does not say which lens sends the light, what the plug is called or how many volts the signal pins survive; 3.3 V is the working level. The measuring limits hold for a white board (90 %) indoors. No behaviour yet: neither the I2C registers nor the serial frames of this sensor exist in the simulator."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The manual does not say which lens sends the light, what the plug is called or how many volts the signal pins survive; 3.3 V is the working level. The measuring limits hold for a white board (90 %) indoors."}
 }

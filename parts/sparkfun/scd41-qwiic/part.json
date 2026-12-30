@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "sparkfun/scd41-qwiic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "CO2 Humidity and Temperature Sensor - SCD41 (Qwiic)",
+  "title": {"tr": "Karbondioksit sensörü, Qwiic kablolu (SparkFun SCD41)", "en": "Carbon dioxide sensor with Qwiic plugs (SparkFun SCD41)"},
+  "category": "sensor",
+  "summary": {"tr": "Havadaki karbondioksiti gerçekten ölçer, yanında sıcaklık ve nem de verir. İlk değer, ölçüm başladıktan 5 saniye sonra gelir. Sınıfın ya da odanın ne zaman havalandırılacağını gösteren bir proje için uygundur.", "en": "Really measures the carbon dioxide in the air and gives temperature and humidity too. The first value comes 5 seconds after the measurement has started. Good for a project that shows when a classroom or a room needs fresh air."},
+  "chip": "SCD41",
+  "aliases": ["SEN-22396", "SCD4x", "CO2", "karbondioksit", "nem", "sıcaklık", "carbon dioxide", "Sensirion", "0x62", "hava kalitesi", "air quality", "Qwiic", "I2C"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [8.89, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "at": [11.43, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Kart 2,4 ile 5,5 V arasında çalışır. Qwiic kablosu takılıysa 3,3 V ver, çünkü kablodaki öbür kartlar 5 V'a dayanmayabilir.", "en": "The board works from 2.4 to 5.5 V. With a Qwiic cable in place give it 3.3 V, as other boards on the cable may not stand 5 V."}, "source": "hookup"}]},
+    {"id": "SDA", "at": [13.97, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 2,2 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 2,2 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [16.51, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. 2,2 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SCL pin of your board. Its 2,2 kΩ resistor is already on the board."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 22.86], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 22.86], "d": 3.3},
+    {"use": "shield", "id": "sensor", "w": 10.1, "h": 10.1, "height": 6.5, "title": {"tr": "SCD41 çipi", "en": "SCD41 chip"}, "info": {"tr": "Hava, kapağın üstündeki beyaz zardan girer. İçinde küçük bir ışık kaynağı ve bir mikrofon vardır: karbondioksit ışığı yutunca ısınır, genleşir ve duyulan sesi çıkarır.", "en": "Air enters through the white membrane on top of the cap. Inside are a small light source and a microphone: carbon dioxide takes in the light, gets warm, expands and makes the sound that is heard."}, "at": [12.7, 12.7]},
+    {"use": "passive", "id": "pull-ups", "kind": "r", "size": "0603", "at": [22.35, 17.27], "title": {"tr": "Hazır dirençler", "en": "Resistors on board"}, "info": {"tr": "SDA ve SCL hatlarının 2,2 kΩ dirençleri. Bu yüzden ayrıca direnç takman gerekmez.", "en": "The 2,2 kΩ resistors of the lines SDA and SCL. That is why you need not add any."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [22.35, 19.05]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.67, 6.35]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [14.99, 6.35]},
+    {"use": "led-chip", "id": "power-led", "at": [2.79, 8.13], "rot": -90, "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [2.79, 6.35]},
+    {"use": "plug", "id": "qwiic-left", "at": [2.6, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, 3,3 V, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, 3.3 V, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
+    {"use": "plug", "id": "qwiic-right", "at": [22.8, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#17191c", "height": 2.9, "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second I2C part in here."}},
+    {"use": "disc", "at": [12.7, 12.7], "d": 4.6, "tone": "#f1f1ee", "height": 6.52},
+    {"use": "silk-text", "at": [12.7, 3.6], "text": "Qwiic CO2 Sensor", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 5], "text": "SCD41", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [5.1, 7.2], "rot": -90, "text": "PWR", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 21.3], "rot": -90, "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 21.3], "rot": -90, "text": "3V3", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 21.3], "rot": -90, "text": "SDA", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 21.3], "rot": -90, "text": "SCL", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.4, "source": "hookup", "where": "Hardware Overview, SCD4X: supply voltage between 2.4V to 5.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "hookup", "where": "Hardware Overview, SCD4X: supply voltage between 2.4V to 5.5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 18, "source": "hookup", "where": "Hardware Overview, SCD4X: average draw of 18mA@3.3V with periodic measurements", "when": {"tr": "Ölçüm sürerken ortalama, 3,3 V'ta. Güç ışığı bunun içinde değildir.", "en": "On average while it measures, at 3.3 V. The power light is not included."}},
+    "supplyMilliampsPeak": {"value": 205, "source": "hookup", "where": "Hardware Overview, SCD4X: max of 205mA@3.3V", "when": {"tr": "Işık kaynağı yandığı kısa anda en çok. Uno'nun 3,3 V pini bu kadarını veremez.", "en": "At most, for the short moment when the light source is on. The 3.3 V pin of an Uno cannot give that much."}}
+  },
+  "i2c": {"addresses": ["0x62"], "source": "hookup"},
+  "senses": [{"id": "co2", "min": 400, "max": 5000, "source": "datasheet"}, {"id": "celsius"}, {"id": "humidity"}],
+  "works": {"as": "scd4x", "source": "datasheet", "where": "Section 3: Table 9 overview of commands, sections 3.5 to 3.10, checksum in section 3.11"},
+  "guide": [
+    {"text": {"tr": "GND pinini GND'ye bağla. 3V3 pinini ESP32'de 3,3 V'a, Uno'da 5 V'a bağla; Uno'nun 3,3 V pini bu sensöre yetmez.", "en": "Connect GND to GND. Connect 3V3 to 3.3 V on an ESP32 and to 5 V on an Uno; the 3.3 V pin of the Uno is too weak for this sensor."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SparkFun SCD4x Arduino Library kütüphanesini kur. Önce Wire.begin(), sonra begin() yaz. readMeasurement() doğru verince getCO2() ile oku.", "en": "Install the SparkFun SCD4x Arduino Library. Write Wire.begin() first, then begin(). When readMeasurement() gives true, read with getCO2()."}},
+    {"text": {"tr": "Açık havada yaklaşık 400 ppm vardır. Kapalı ve kalabalık bir odada değer 1000 ppm'i geçince pencereyi aç.", "en": "Outdoor air has about 400 ppm. When a closed and crowded room passes 1000 ppm, open the window."}},
+    {"text": {"tr": "Bu sensör öğrenmek içindir. Gaz kaçağına, dumana ya da havasız kalmaya karşı can güvenliği için onaylı bir alarm cihazı kullan.", "en": "This sensor is for learning. To protect people from leaking gas, smoke or bad air use an approved alarm."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun CO2 Humidity and Temperature Sensor - SCD41 (Qwiic), SEN-22396, SparkFun", "url": "https://www.sparkfun.com/products/22396", "accessed": "2026-12-30"},
+    {"id": "hookup", "title": "SparkFun Qwiic CO2 Sensor - SCD4x Hookup Guide, Hardware Overview, SparkFun", "url": "https://docs.sparkfun.com/SparkFun_Qwiic_CO2_Sensor_SCD4X/hardware_overview/", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "SCD4x Breaking the size barrier in CO2 sensing, data sheet, Sensirion", "url": "https://sensirion.com/media/documents/48C4B7FB/64C134E7/Sensirion_SCD4x_Datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun Qwiic CO2 Sensor SCD4X (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/SparkFun_Qwiic_CO2_Sensor_SCD4X", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour of the plugs and print: picture of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The board prints 3V3 but takes up to 5.5 V. A real one needs about a minute to follow a change of the air; here the value follows at once. The automatic correction over a week is left out."}
+}

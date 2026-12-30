@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "waveshare/epaper-29-module",
+  "kind": "part",
+  "brand": "Waveshare",
+  "name": "2.9inch e-Paper Module",
+  "title": {"tr": "E-kâğıt ekran (2,9 inç)", "en": "E-paper display (2.9 inch)"},
+  "category": "display",
+  "summary": {"tr": "296 x 128 noktalı, siyah beyaz, kâğıt gibi bir ekran. Resim elektrik kesilince de kalır, bu yüzden pille çalışan takvim, hava durumu ve kapı isimliği için uygundur. Hızlı değişen görüntü gösteremez.", "en": "A black and white screen with 296 x 128 dots that looks like paper. The picture stays without power, so it suits calendars, weather stations and door signs on a battery. It cannot show anything that changes fast."},
+  "chip": "SSD1680",
+  "aliases": ["12956", "e-Paper", "E-Ink", "e-kağıt", "e-kâğıt", "elektronik kağıt", "epaper", "SSD1680", "GxEPD2", "SPI ekran", "2.9 inch", "2,9 inç", "296x128", "GxEPD2_290_T94_V2"],
+  "size": [92.4, 38],
+  "pcb": {"outline": {"shape": "path", "d": "M1.5 0H88A1.5 1.5 0 0 1 89.5 1.5V36.5A1.5 1.5 0 0 1 88 38H1.5A1.5 1.5 0 0 1 0 36.5V28.3A1.3 1.3 0 0 1 1.3 27V10.5A1.3 1.3 0 0 1 0 9.2V1.5A1.5 1.5 0 0 1 1.5 0z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "style": "flat", "at": [91.1, 27.4], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the same voltage as the signals of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Arka yüzde Rev2.1 yazmıyorsa kart eski olabilir ve seviye çeviricisi yoktur. Öyleyse yalnız 3,3 V ver.", "en": "If the back does not say Rev2.1 the board may be an old one without a level shifter. Then give it 3.3 V only."}, "source": "wiki"}]},
+    {"id": "GND", "style": "flat", "at": [91.1, 25.4], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "DIN", "style": "flat", "at": [91.1, 23.4], "kind": "input", "side": "right", "functions": ["SPI MOSI"]},
+    {"id": "CLK", "style": "flat", "at": [91.1, 21.4], "kind": "input", "side": "right", "functions": ["SPI SCK"]},
+    {"id": "CS", "style": "flat", "at": [91.1, 19.4], "kind": "input", "side": "right", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines each one gets a CS pin of its own."}, "source": "wiki"}]},
+    {"id": "DC", "style": "flat", "at": [91.1, 17.4], "kind": "input", "side": "right", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}]},
+    {"id": "RST", "style": "flat", "at": [91.1, 15.4], "kind": "input", "side": "right", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Uykudaki ekranı da yalnız bu pin uyandırır. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It is also the only pin that wakes a sleeping display. It goes to a free digital pin."}, "source": "panel"}]},
+    {"id": "BUSY", "style": "flat", "at": [91.1, 13.4], "kind": "output", "side": "right", "functions": ["Busy"], "notes": [{"level": "info", "text": {"tr": "1 iken ekran meşguldür, yani resmi değiştiriyordur. Program yeni komut göndermeden önce bunun 0 olmasını bekler.", "en": "While this is 1 the display is busy changing the picture. The program waits for a 0 before it sends the next command."}, "source": "panel"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.5, 2.5], "d": 2, "ring": 0.8},
+    {"use": "mounting-hole", "at": [2.5, 35.5], "d": 2, "ring": 0.8},
+    {"use": "mounting-hole", "at": [87, 2.5], "d": 2, "ring": 0.8},
+    {"use": "mounting-hole", "at": [87, 35.5], "d": 2, "ring": 0.8},
+    {"use": "screen", "id": "screen", "at": [47.55, 19], "w": 66.9, "h": 29.06, "frame": [2.8, 3.4, 2.8, 3.4], "kind": "epaper", "pixels": [296, 128], "height": 1.05, "title": {"tr": "E-kâğıt ekran", "en": "E-paper screen"}, "info": {"tr": "Her nokta içinde minik siyah ve beyaz taneler vardır; elektrik onları öne ya da arkaya iter ve orada kalırlar. Bu yüzden resim elektriksiz de durur. Kendi ışığı yoktur, karanlıkta okunmaz. Cam incedir, üstüne bastırma.", "en": "Every dot holds tiny black and white grains. Electricity pushes them to the front or the back and there they stay, so the picture remains without power. The screen makes no light, so you cannot read it in the dark. The glass is thin; do not press on it."}},
+    {"use": "block", "at": [8.3, 19], "w": 6.6, "h": 36, "tone": "#f6f7f5", "r": 0.2, "height": 1.1, "material": "plastic-white"},
+    {"use": "block", "at": [8.1, 19], "w": 1, "h": 13, "tone": "#b4b8b7", "r": 0.1, "height": 1.12},
+    {"use": "silk-path", "at": [11.6, 5.4], "w": 2.9, "h": 3.8, "fill": true, "color": "#5b6064", "d": "M-1.45 -1.9H1.45V1.9H-1.45z"},
+    {"use": "silk-path", "at": [11.6, 5.4], "w": 1.3, "h": 1.3, "fill": true, "color": "#e9eae6", "d": "M-0.65 0A0.65 0.65 0 1 1 0.65 0A0.65 0.65 0 1 1 -0.65 0z"},
+    {"use": "block", "at": [2.2, 17.9], "w": 5, "h": 14.7, "tone": "#b9812c", "r": 0.2, "height": 0.7},
+    {"use": "silk-path", "at": [2.2, 17.9], "w": 4.8, "h": 13.7, "width": 0.16, "color": "#8a5a17", "d": "M-2.3 -6.15H2.3M-2.3 -4.9H2.3M-2.3 -3.65H2.3M-2.3 -2.4H2.3M-2.3 -1.15H2.3M-2.3 0.1H2.3M-2.3 1.35H2.3M-2.3 2.6H2.3M-2.3 3.85H2.3M-2.3 5.1H2.3M-2.3 6.35H2.3"},
+    {"use": "silk-text", "at": [85.35, 8.7], "text": "2.9inch e-Paper", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [88.15, 27.4], "text": "VCC", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [88.15, 25.4], "text": "GND", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [88.15, 23.4], "text": "DIN", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [88.15, 21.4], "text": "CLK", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [88.15, 19.4], "text": "CS", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [88.15, 17.4], "text": "DC", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [88.15, 15.4], "text": "RST", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "silk-text", "at": [88.15, 13.4], "text": "BUSY", "size": 0.85, "weight": 700, "align": "right"},
+    {"use": "block", "at": [90, 20.4], "w": 3.2, "h": 20.6, "tone": "#ece7da", "r": 0.2, "height": 1.4, "material": "plastic-white"},
+    {"use": "plug", "id": "connector", "at": [90.15, 20.4], "rot": -90, "w": 18, "h": 3, "ways": 8, "tone": "#ece7da", "height": 1.45, "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Kartın arka yüzündedir. Kutudan çıkan 8 telli kablonun beyaz ucu buraya takılır, telleri kartının pinlerine gider.", "en": "It sits on the back of the board. The white end of the 8-wire cable from the box goes in here and the wires go to the pins of your board."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specifications, operating voltage 3.3V/5V", "when": {"tr": "Modülün VCC pini.", "en": "VCC pin of the module."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specifications, operating voltage 3.3V/5V", "when": {"tr": "Seviye çeviricisi olan yeni modül. Eski modüllerde en çok 3,3 V.", "en": "The newer module with the level shifter. Older modules take 3.3 V at most."}},
+    "supplyMilliamps": {"value": 8, "source": "wiki", "where": "Specifications, refresh power 26.4 mW (typ.); divided by 3.3 V", "when": {"tr": "Yalnız resim değişirken. 26,4 mW değerinden 3,3 V için hesaplandı; resim dururken neredeyse hiç akım çekmez.", "en": "Only while the picture changes. Worked out from 26.4 mW at 3.3 V; while the picture stays it draws almost nothing."}},
+    "inputHighVoltsMin": {"value": 4.6, "ofSupply": 0.92, "source": "shifter", "where": "Section 5.3, high-level input voltage of the B-port, min VCCI - 0.4 V; calculated for 5 V", "when": {"tr": "VCC 5 V iken. Bu yüzden VCC 5 V iken 3,3 V sinyal yetmez. 3,3 V ile beslersen 2,9 V yeter.", "en": "With VCC at 5 V, so a 3.3 V signal is not enough then. With a 3.3 V supply 2.9 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "wiki", "where": "Specifications: 5V is required for power supply and signal, both at the same voltage", "when": {"tr": "VCC 5 V iken. Sinyal, besleme gerilimini geçmemeli.", "en": "With VCC at 5 V. The signal must not exceed the supply voltage."}}
+  },
+  "works": {"as": "ssd1680", "pins": {"command": "DC", "select": "CS", "reset": "RST", "busy": "BUSY"}, "source": "panel", "where": "Input and output pins; driver SSD1680Z8 in the mechanical drawing; BUSY is high while the picture changes"},
+  "guide": [
+    {"text": {"tr": "VCC telini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND, GND'ye gider.", "en": "Connect the VCC wire to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "CLK ve DIN tellerini kartın SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23. CS, DC, RST ve BUSY için dört dijital pin seç.", "en": "Connect CLK and DIN to the SPI pins of the board: 13 and 11 on an Uno, 18 and 23 on an ESP32. Choose four digital pins for CS, DC, RST and BUSY."}, "pins": ["CLK", "DIN", "CS", "DC", "RST", "BUSY"]},
+    {"text": {"tr": "Programda GxEPD2 kütüphanesini ve GxEPD2_290_T94_V2 sınıfını kullan. Yatay yazmak için display.setRotation(1); ya da display.setRotation(3); ekle.", "en": "In the program use the library GxEPD2 with the class GxEPD2_290_T94_V2. To write along the long side add display.setRotation(1); or display.setRotation(3);"}},
+    {"text": {"tr": "Resim değişirken ekran birkaç kez yanıp söner ve bu 3 saniye kadar sürer. Bu normaldir, bozuk sanma.", "en": "While the picture changes, the screen flickers a few times and this takes about 3 seconds. That is normal, it is not broken."}},
+    {"text": {"tr": "İki tam yenileme arasında en az 180 saniye bırak ve ekranı en az günde bir kez yenile. Hep aynı resim durursa izi kalabilir.", "en": "Leave at least 180 seconds between two full refreshes and refresh the screen at least once a day. If one picture stays for long, a trace of it may remain."}},
+    {"text": {"tr": "Resim değişince display.hibernate(); ile ekranı uyut. Resim yine durur; uzun süre yüksek gerilimde bekleyen ekran zarar görür.", "en": "After a new picture put the display to sleep with display.hibernate(); The picture stays; a display that waits with its high voltage on for long gets damaged."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "2.9inch e-Paper Module Manual, Waveshare Wiki", "url": "https://www.waveshare.com/wiki/2.9inch_e-Paper_Module_Manual", "accessed": "2026-12-30"},
+    {"id": "product", "title": "2.9inch e-Paper Module, Waveshare product page with size drawing and photos", "url": "https://www.waveshare.com/2.9inch-e-paper-module.htm", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "2.9inch e-Paper Module schematic, Waveshare", "url": "https://files.waveshare.com/upload/8/85/2.9inch_e-Paper_Schematic.pdf", "accessed": "2026-12-30"},
+    {"id": "panel", "title": "2.9inch e-Paper V2 specification, Waveshare", "url": "https://files.waveshare.com/upload/7/79/2.9inch-e-paper-v2-specification.pdf", "accessed": "2026-12-30"},
+    {"id": "shifter", "title": "TXS0108E 8-bit bidirectional voltage-level translator datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/txs0108e.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 89.5 x 38 mm, notch, holes and picture: size drawing on the product page. Glass 79 x 36.7 mm: mechanical drawing in the V2 specification. The cable socket sits on the back; it is drawn a little further out so that its eight contacts can be reached, and their names, which are printed on the back, are drawn on the front. Order and spacing of the contacts: photo of the back. Drawn from scratch.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "Boards of the version V1 have another chip. The simulation takes the short refresh of 0.42 s from the sister panel of 2.13 inches. A reset longer than a few milliseconds also cuts the power of the panel in the circuit diagram; that is not simulated."}
+}

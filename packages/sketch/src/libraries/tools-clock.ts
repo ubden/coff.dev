@@ -2,6 +2,7 @@ import { charsText } from '../compile.ts';
 import { putChars, takes } from '../core.ts';
 import type { LibClass, Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
+import { CLOCK_NAMES, clocksOf } from './bus-clock.ts';
 import { usualWire } from './tools-help.ts';
 import type { TwoWire } from './wire.ts';
 
@@ -289,11 +290,12 @@ const MILLIS: LibClass = {
 };
 
 export const RTCLIB: Library = {
-  classes: { TimeSpan: TIME_SPAN, DateTime: DATE_TIME, RTC_DS3231: DS3231, RTC_DS1307: DS1307, RTC_Millis: MILLIS },
+  classes: { TimeSpan: TIME_SPAN, DateTime: DATE_TIME, RTC_DS3231: DS3231, RTC_DS1307: DS1307, ...clocksOf(moment), RTC_Millis: MILLIS },
   code: `enum timestampOpt { TIMESTAMP_FULL, TIMESTAMP_TIME, TIMESTAMP_DATE };
 enum Ds3231SqwPinMode { DS3231_OFF = 0x1C, DS3231_SquareWave1Hz = 0x00, DS3231_SquareWave1kHz = 0x08, DS3231_SquareWave4kHz = 0x10, DS3231_SquareWave8kHz = 0x18 };
 enum Ds3231Alarm1Mode { DS3231_A1_PerSecond = 0x0F, DS3231_A1_Second = 0x0E, DS3231_A1_Minute = 0x0C, DS3231_A1_Hour = 0x08, DS3231_A1_Date = 0x00, DS3231_A1_Day = 0x10 };
-enum Ds3231Alarm2Mode { DS3231_A2_PerMinute = 0x07, DS3231_A2_Minute = 0x06, DS3231_A2_Hour = 0x04, DS3231_A2_Date = 0x00, DS3231_A2_Day = 0x08 };`,
+enum Ds3231Alarm2Mode { DS3231_A2_PerMinute = 0x07, DS3231_A2_Minute = 0x06, DS3231_A2_Hour = 0x04, DS3231_A2_Date = 0x00, DS3231_A2_Day = 0x08 };
+${CLOCK_NAMES}`,
   constants: { SECONDS_FROM_1970_TO_2000: ['uint32_t', TO_2000] },
   needs: ['Wire.h'],
 };

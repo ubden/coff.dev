@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "seeed/grove-mcp9808",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - I2C High Accuracy Temperature Sensor (MCP9808)",
+  "title": {"tr": "Hassas sıcaklık sensörü (Grove MCP9808)", "en": "Precise temperature sensor (Grove MCP9808)"},
+  "category": "sensor",
+  "summary": {"tr": "Kabloyla takılan hassas termometre: -20 ile 100 °C arasında en çok yarım derece şaşar. 5 V'luk Arduino Uno'ya da 3,3 V'luk ESP32'ye de doğrudan bağlanır. Akvaryum odası ya da kuluçka kutusu gibi yarım derecenin önemli olduğu yerler için uygundur. Alarm çıkışı kabloda yoktur, arkadaki noktaya lehimlenir.", "en": "A precise thermometer that plugs in with a cable: at most half a degree off between -20 and 100 °C. It connects directly to a 5 V Arduino Uno and to a 3.3 V ESP32. Good where half a degree matters, such as an egg incubator. The alarm output is not in the cable, it is a solder pad on the back."},
+  "chip": "MCP9808",
+  "aliases": ["101020556", "Grove", "Seeed", "MCP9808", "sıcaklık sensörü", "termometre", "hassas", "temperature", "precision", "thermometer", "I2C", "0x18"],
+  "size": [41.92, 23.84],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92L8.08 1.92A1.92 1.92 0 0 1 11.92 1.92L27.58 1.92A2.42 2.42 0 0 0 32.42 1.92L39.2 1.92A0.8 0.8 0 0 1 40 2.72L40 10A1.92 1.92 0 0 1 40 13.84L40 21.12A0.8 0.8 0 0 1 39.2 21.92L32.42 21.92A2.42 2.42 0 0 0 27.58 21.92L11.92 21.92A1.92 1.92 0 0 1 8.08 21.92L0.8 21.92A0.8 0.8 0 0 1 0 21.12L0 2.72A0.8 0.8 0 0 1 0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki adres noktaları", "en": "Address pads on the back"}, "default": "0x18", "options": [{"value": "0x18", "label": {"tr": "Geldiği gibi (0x18)", "en": "As delivered (0x18)"}}, {"value": "0x19", "label": {"tr": "AD0 HIGH'a (0x19)", "en": "AD0 to HIGH (0x19)"}}, {"value": "0x1a", "label": {"tr": "AD1 HIGH'a (0x1A)", "en": "AD1 to HIGH (0x1A)"}}, {"value": "0x1b", "label": {"tr": "AD0, AD1 HIGH'a (0x1B)", "en": "AD0, AD1 to HIGH (0x1B)"}}, {"value": "0x1c", "label": {"tr": "AD2 HIGH'a (0x1C)", "en": "AD2 to HIGH (0x1C)"}}, {"value": "0x1d", "label": {"tr": "AD0, AD2 HIGH'a (0x1D)", "en": "AD0, AD2 to HIGH (0x1D)"}}, {"value": "0x1e", "label": {"tr": "AD1, AD2 HIGH'a (0x1E)", "en": "AD1, AD2 to HIGH (0x1E)"}}, {"value": "0x1f", "label": {"tr": "AD0, AD1, AD2 HIGH'a (0x1F)", "en": "AD0, AD1, AD2 to HIGH (0x1F)"}}]}
+  },
+  "pins": [
+    {"id": "SCL", "at": [2.9, 14.92], "kind": "input", "style": "socket", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}]},
+    {"id": "SDA", "at": [2.9, 12.92], "kind": "io", "style": "socket", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Kartta 3,3 V'a çeviren devre ve dirençler hazırdır; 5 V'luk karta da 3,3 V'luk karta da doğrudan bağlanır.", "en": "The circuit that converts to 3.3 V and the resistors are on the board; it connects directly to 5 V and to 3.3 V boards."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [2.9, 10.92], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "wiki"}]},
+    {"id": "GND", "at": [2.9, 8.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.92], "d": 2.2},
+    {"use": "passive", "at": [18.35, 9.76], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [24.45, 14.21], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [21.65, 14.21], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [24.45, 9.76], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [21.65, 9.76], "kind": "r", "size": "0603"},
+    {"use": "passive", "at": [15.55, 11.16], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [15.55, 9.76], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [15.55, 12.68], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [15.55, 14.08], "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [26.6, 10.01], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [28, 10.01], "rot": 90, "kind": "c", "size": "0603"},
+    {"use": "passive", "at": [27.24, 14.21], "kind": "r", "size": "0603"},
+    {"use": "sot23", "id": "regulator", "at": [18.48, 12.69], "pins": 3, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "sot23", "id": "shifter", "at": [24.45, 11.92], "pins": 3, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "5 V ile çalışan bir kartın sinyallerini çipin gerilimine indirir. Bu yüzden Arduino Uno'ya araya parça koymadan bağlanır.", "en": "Lowers the signals of a 5 V board to the voltage of the chip. That is why it connects to an Arduino Uno without a part in between."}},
+    {"use": "sot23", "at": [21.66, 11.92], "pins": 3},
+    {"use": "silk-path", "at": [32.9, 11.92], "d": "M2.6 3.2V4.6H-3.4V-4.6H2.6V-3.2", "w": 6, "h": 9.2, "width": 0.8, "color": "#dfe6ec"},
+    {"use": "chip", "id": "chip", "at": [33.98, 11.92], "rot": 90, "w": 3, "h": 3, "text": ["MCP", "9808"], "textSize": 0.65, "sides": [4, 0], "pitch": 0.65, "lead": "gull", "height": 1.1, "mark": "bottom-left", "title": {"tr": "MCP9808 sıcaklık çipi", "en": "MCP9808 temperature chip"}, "info": {"tr": "Çeyrek derece doğrulukla ölçer ve 0,0625 derecelik adımlarla verir. Yeni bir değer için çeyrek saniye ister.", "en": "Measures to within a quarter of a degree and gives steps of 0.0625 degrees. It needs a quarter of a second for a new value."}},
+    {"use": "silk-text", "at": [8.1, 14.92], "text": "SCL", "size": 0.95, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [8.1, 12.92], "text": "SDA", "size": 0.95, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [8.1, 10.92], "text": "VCC", "size": 0.95, "weight": 700, "align": "left"},
+    {"use": "silk-text", "at": [8.1, 8.92], "text": "GND", "size": 0.95, "weight": 700, "align": "left"},
+    {"use": "block", "at": [6, 8.92], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [6, 10.92], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [6, 12.92], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [6, 14.92], "w": 1.4, "h": 0.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [3.2, 11.92], "w": 5.2, "h": 11.9, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [1.05, 11.92], "w": 0.9, "h": 11.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.2, 6.42], "w": 5.2, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.2, 17.42], "w": 5.2, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [5.45, 8.2], "w": 0.7, "h": 4.45, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [5.45, 15.65], "w": 0.7, "h": 4.45, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [2.9, 8.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [2.9, 10.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [2.9, 12.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [2.9, 14.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, working voltage 3.3V/5V", "when": {"tr": "Seeed'in verdiği alt değer.", "en": "The lower value given by Seeed."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, working voltage 3.3V/5V", "when": {"tr": "Seeed'in verdiği üst değer.", "en": "The upper value given by Seeed."}},
+    "supplyMilliamps": {"value": 0.2, "source": "datasheet", "where": "Features: Operating Current 200 µA (typical)", "when": {"tr": "Yalnız çip, tipik değer.", "en": "The chip alone, typical value."}}
+  },
+  "i2c": {"addresses": ["0x18", "0x19", "0x1a", "0x1b", "0x1c", "0x1d", "0x1e", "0x1f"], "source": "wiki"},
+  "senses": [{"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}],
+  "works": {"as": "mcp9808", "source": "datasheet", "where": "Section 5.1 (registers)"},
+  "guide": [
+    {"text": {"tr": "Kabloyu yuvaya tak. Kırmızı tel VCC: Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a. Siyah tel GND.", "en": "Plug in the cable. The red wire is VCC: to 5 V on an Arduino Uno, to 3.3 V on an ESP32 or a Pico. The black wire is GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel SCL'ye, beyaz tel SDA'ya gider: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Adafruit MCP9808 kitaplığı bu kartla da çalışır: begin(0x18) ile başlat, readTempC() ile oku. İki okuma arasında en az 250 ms bekle.", "en": "The Adafruit MCP9808 library works with this board too: start with begin(0x18) and read with readTempC(). Wait at least 250 ms between two readings."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - I2C High Accuracy Temperature Sensor (MCP9808), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-I2C_High_Accuracy_Temperature_Sensor-MCP9808/", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "MCP9808 data sheet, Microchip Technology", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Grove - I2C High Accuracy Temperature Sensor (MCP9808) design files, Seeed Studio (zip)", "url": "https://files.seeedstudio.com/wiki/Grove-I2C_High_Accuracy_Temperature_Sensor-MCP9808/res/Grove-I2C_High_Accuracy_Temperature_Sensor-MCP9808.zip", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes and parts: read from the open Eagle file of the maker. Order of the wires, slot and colour: pictures on the wiki. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The alarm pad ALE on the back is not a pin here, so the alarm of the chip cannot be wired. The library of Seeed itself is not simulated, the one of Adafruit is. The socket is drawn upright although the cable goes in from the side."}
+}

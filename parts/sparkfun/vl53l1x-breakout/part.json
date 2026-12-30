@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "sparkfun/vl53l1x-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Distance Sensor Breakout - 4 Meter, VL53L1X (Qwiic)",
+  "title": {"tr": "Lazerli mesafe sensörü, 4 m (SparkFun VL53L1X)", "en": "Laser distance sensor, 4 m (SparkFun VL53L1X)"},
+  "category": "sensor",
+  "summary": {"tr": "Göze görünmeyen ışıkla 4 metreye kadar mesafe ölçen kırmızı kart. Robotun duvara çarpmadan durmasını sağlayabilirsin. Yalnız 3,3 V ile çalışır: üstünde regülatör yoktur, 5 V onu bozar.", "en": "A red board that measures up to 4 metres with invisible light. Let a robot stop before it hits a wall. It only runs on 3.3 V: there is no regulator on it and 5 V destroys it."},
+  "chip": "VL53L1X",
+  "aliases": ["SEN-14722", "14722", "VL53L1X", "VL53L1", "mesafe", "uzaklık", "lazer", "distance", "laser", "time of flight", "ToF", "lidar", "range finder", "I2C", "Qwiic"],
+  "size": [25.4, 25.4],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [6.35, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "3V3", "label": "3.3V", "at": [8.89, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V ver. Modülde regülatör yoktur, 5 V çipi bozar. Arduino Uno'da 3.3V yazan pine bağla.", "en": "Give it 3.3 V only. The module has no regulator, 5 V destroys the chip. On an Arduino Uno use the pin marked 3.3V."}, "source": "product"}]},
+    {"id": "SDA", "at": [11.43, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "caution", "text": {"tr": "Kartının SDA pinine bağlanır. Uno gibi 5 V'luk bir kartta araya seviye çevirici koy.", "en": "Goes to the SDA pin of your board. With a 5 V board such as the Uno put a level shifter in between."}, "source": "product"}]},
+    {"id": "SCL", "at": [13.97, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "caution", "text": {"tr": "Kartının SCL pinine bağlanır. Uno gibi 5 V'luk bir kartta araya seviye çevirici koy.", "en": "Goes to the SCL pin of your board. With a 5 V board such as the Uno put a level shifter in between."}, "source": "product"}]},
+    {"id": "INT", "at": [16.51, 24.13], "kind": "output", "side": "bottom", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Haber pini: yeni ölçüm hazır olunca sinyal verir. Kütüphaneler onsuz da çalışır, boş kalabilir.", "en": "Alarm pin: gives a signal when a new measurement is ready. The libraries also work without it, so it may stay open."}, "source": "design"}]},
+    {"id": "SHUT", "at": [19.05, 24.13], "kind": "control", "side": "bottom", "optional": true, "functions": ["Shutdown"], "notes": [{"level": "info", "text": {"tr": "Uyku pini. 0 olunca sensör uyur, boş kalırsa çalışır. Aynı adresteki sensörleri sırayla uyandırmaya yarar.", "en": "Sleep pin. At 0 the sensor sleeps, left open it works. Use it to wake sensors with the same address one after the other."}, "source": "design"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 3.3},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [10.16, 8.89]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [15.24, 8.89]},
+    {"use": "plug", "id": "qwiic-left", "at": [2.6, 12.7], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehim yapmadan bağlamak için kablo girişi. İki girişin hatları aynıdır.", "en": "Port for a cable, for connecting without soldering. Both ports have the same lines."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.78, 12.7], "rot": 90},
+    {"use": "plug", "id": "qwiic-right", "at": [22.78, 12.7], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "height": 2.9, "tone": "#17191c", "title": {"tr": "Qwiic girişi", "en": "Qwiic port"}, "info": {"tr": "Lehim yapmadan bağlamak için kablo girişi. İki girişin hatları aynıdır.", "en": "Port for a cable, for connecting without soldering. Both ports have the same lines."}},
+    {"use": "block", "id": "sensor", "w": 4.9, "h": 2.5, "tone": "#24262b", "r": 0.15, "height": 1.56, "title": {"tr": "VL53L1X lazer sensörü", "en": "VL53L1X laser sensor"}, "info": {"tr": "Bir penceresinden göze görünmeyen kısa ışık parıltıları gönderir, ötekinden geri geleni yakalar. Işığın gidip gelme süresinden mesafeyi bulur.", "en": "Sends short flashes of invisible light through one window and catches what comes back with the other. It finds the distance from the time the light needs."}, "at": [12.7, 12.7]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.62, 12.7], "rot": -90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [10.16, 16.51]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [15.24, 16.51]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.17, 20.7]},
+    {"use": "led-chip", "id": "power-led", "at": [3.17, 19.3], "rot": 90, "color": "red", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "disc", "at": [11.149999999999999, 12.7], "d": 0.7, "tone": "#7d5b2e", "height": 1.6},
+    {"use": "disc", "at": [13.95, 12.7], "d": 1, "tone": "#7d5b2e", "height": 1.6},
+    {"use": "silk-text", "at": [6.35, 21.2], "rot": -90, "text": "GND", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 21.2], "rot": -90, "text": "3.3V", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 21.2], "rot": -90, "text": "SDA", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 21.2], "rot": -90, "text": "SCL", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 21.2], "rot": -90, "text": "INT", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 21.2], "rot": -90, "text": "SHUT", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 4.6], "text": "Qwiic Distance", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [12.7, 6.4], "text": "VL53L1X", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [3.2, 17.6], "text": "PWR", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.6, "source": "product", "where": "Features & Specs, Operating Voltage: 2.6V-3.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.5, "source": "product", "where": "Features & Specs, Operating Voltage: 2.6V-3.5V", "when": {"tr": "Çalışma aralığının üst ucu. Kartta regülatör yoktur, 5 V verme.", "en": "Upper end of the working range. There is no regulator, never give it 5 V."}},
+    "supplyMilliamps": {"value": 18, "source": "datasheet", "where": "Table 16, ranging average, typical 16 mA, maximum 18 mA", "when": {"tr": "Yalnız sensör, sürekli ölçerken. Regülatör ve ışık bunun içinde değildir.", "en": "The sensor alone while it keeps measuring. The regulator and the light are not included."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Table 16, note 4: peak current (including VCSEL) can reach 40 mA"}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "product"},
+  "senses": [{"id": "centimetres"}],
+  "works": {"as": "vl53l1x", "pins": {"off": "SHUT", "out": "INT"}, "source": "datasheet", "where": "Table 4 for the distance modes, section 2.5.2 for the timing budget and Table 11 for the reference registers; the other registers are not in it, they follow the open libraries"},
+  "guide": [
+    {"text": {"tr": "3.3V pinini 3,3 V'a, GND pinini GND'ye bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect 3.3V to 3.3 V and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SparkFun VL53L1X 4m Laser Distance Sensor kütüphanesini kur. SFEVL53L1X sensor; yaz; setup içinde Wire.begin() ve sensor.begin() gelir. begin() bu kütüphanede her şey yolundaysa 0 verir, 1 değil.", "en": "Install the SparkFun VL53L1X 4m Laser Distance Sensor library. Write SFEVL53L1X sensor; in setup come Wire.begin() and sensor.begin(). In this library begin() gives 0 when all is well, not 1."}},
+    {"text": {"tr": "loop içinde sensor.startRanging() ile başlat, sensor.checkForDataReady() 1 olana kadar bekle, sensor.getDistance() ile milimetreyi al, sonra sensor.clearInterrupt() ve sensor.stopRanging() yaz.", "en": "In loop start with sensor.startRanging(), wait until sensor.checkForDataReady() is 1, take the millimetres with sensor.getDistance(), then write sensor.clearInterrupt() and sensor.stopRanging()."}},
+    {"text": {"tr": "Karanlıkta 4 metreye kadar görür; güçlü ışıkta uzun menzil ayarı 1 metreyi bile göremeyebilir. Aydınlık yerde kısa menzil ayarını seç, o yaklaşık 1,3 metreye ulaşır.", "en": "In the dark it sees up to 4 metres; in strong light the long range setting may not even reach 1 metre. In a bright place choose the short range setting, which gets to about 1.3 metres."}},
+    {"text": {"tr": "VL53L0X kütüphanesi bu sensörle çalışmaz. Adları benzer ama çipler birbirinden farklıdır.", "en": "The library for the VL53L0X does not work with this sensor. The names are alike but the chips are different."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Distance Sensor Breakout - 4 Meter, VL53L1X (Qwiic), SEN-14722, SparkFun", "url": "https://www.sparkfun.com/products/14722", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Qwiic Distance Sensor VL53L1X, open Eagle files, SparkFun", "url": "https://github.com/sparkfun/Qwiic_Distance_VL53L1X", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "VL53L1X datasheet, STMicroelectronics (copy at Pololu)", "url": "https://www.pololu.com/file/0J1506/vl53l1x.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Photo of the product page for the names beside the pins. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The current of the light is not in the documents. ST has published no register map, so the simulation follows the registers that the open libraries use. Offset and window corrections of the library are not simulated."}
+}

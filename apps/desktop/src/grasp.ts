@@ -83,8 +83,10 @@ export function grasp({ run, uid, item, grip, at, keep, hands, setHands }: Grasp
     case 'flip':
       setHands((all) => withContact(all, uid, grip.contact!, !mine?.closed?.includes(grip.contact!)));
       return NOTHING;
-    case 'feel':
-      return press(!!mine?.sense?.[grip.sense!], (down) => senses({ [grip.sense!]: down ? 1 : 0 }));
+    case 'feel': {
+      const level = grip.level ?? 1;
+      return press(mine?.sense?.[grip.sense!] === level, (down) => senses({ [grip.sense!]: down ? level : 0 }));
+    }
     case 'reset':
       run.reset(uid);
       return NOTHING;

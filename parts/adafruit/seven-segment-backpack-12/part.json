@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "adafruit/seven-segment-backpack-12",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "1.2\" 4-Digit 7-Segment Display w/I2C Backpack - Red",
+  "title": {"tr": "Büyük saat ekranı (Adafruit 1270)", "en": "Big clock display (Adafruit 1270)"},
+  "category": "display",
+  "summary": {"tr": "3 cm boyunda dört kırmızı rakam: odanın öbür ucundan okunur. Duvar saati ya da skor tabelası için uygundur. Küçük modelden farkı, soldaki iki nokta ve sağ üstteki derece noktasıdır; bunları ayrı ayrı yakarsın.", "en": "Four red digits, 3 cm tall, readable from across a room. Good for a wall clock or a score board. Unlike the small model it has two more dots on the left and a degree dot at the upper right, which you switch on one by one."},
+  "chip": "HT16K33",
+  "aliases": ["1270", "1269", "1268", "1264", "HT16K33", "7 segment", "seven segment", "yedi parçalı", "duvar saati", "wall clock", "skor tabelası", "scoreboard", "rakam ekranı", "LED backpack", "STEMMA QT", "Qwiic", "I2C", "1.2"],
+  "size": [119.63, 50.8],
+  "pcb": {"outline": {"shape": "path", "d": "M2.54 0H117.08999999999999A2.54 2.54 0 0 1 119.63 2.54V48.26A2.54 2.54 0 0 1 117.08999999999999 50.8H2.54A2.54 2.54 0 0 1 0 48.26V2.54A2.54 2.54 0 0 1 2.54 0Z"}, "color": "blue", "pinText": null},
+  "props": {
+    "address": {"type": "choice", "label": {"tr": "Arkadaki adres köprüleri", "en": "Address bridges on the back"}, "default": "0x70", "options": [{"value": "0x70", "label": {"tr": "Hepsi açık (0x70)", "en": "All open (0x70)"}}, {"value": "0x71", "label": {"tr": "A0 lehimli (0x71)", "en": "A0 soldered (0x71)"}}, {"value": "0x72", "label": {"tr": "A1 lehimli (0x72)", "en": "A1 soldered (0x72)"}}, {"value": "0x73", "label": {"tr": "A0 + A1 lehimli (0x73)", "en": "A0 + A1 soldered (0x73)"}}, {"value": "0x74", "label": {"tr": "A2 lehimli (0x74)", "en": "A2 soldered (0x74)"}}, {"value": "0x75", "label": {"tr": "A0 + A2 lehimli (0x75)", "en": "A0 + A2 soldered (0x75)"}}, {"value": "0x76", "label": {"tr": "A1 + A2 lehimli (0x76)", "en": "A1 + A2 soldered (0x76)"}}, {"value": "0x77", "label": {"tr": "A0 + A1 + A2 lehimli (0x77)", "en": "A0 + A1 + A2 soldered (0x77)"}}]}
+  },
+  "pins": [
+    {"id": "Vio", "at": [54.74, 2.54], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Sinyallerin gerilimi: Arduino Uno'da 5 V, ESP32 ve Pico'da 3,3 V. Boş bırakma. Ön yüzde IO yazar.", "en": "The voltage of the signals: 5 V on an Arduino Uno, 3.3 V on an ESP32 or a Pico. Do not leave it open. The front says IO."}, "source": "wiring"}]},
+    {"id": "Vin", "at": [57.28, 2.54], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Rakamların beslemesi. Bu sürümde 5 V'a yükselten bir devre vardır, bu yüzden 3,3 V da yeter. Ön yüzde + yazar.", "en": "Feeds the digits. This version has a circuit that raises it to 5 V, so 3.3 V is enough too. The front says +."}, "source": "product"}]},
+    {"id": "GND", "at": [59.82, 2.54], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "SDA", "at": [62.36, 2.54], "kind": "io", "side": "top", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. Ön yüzde D yazar.", "en": "Goes to the SDA pin of your board. The front says D."}, "source": "wiring"}]},
+    {"id": "SCL", "at": [64.9, 2.54], "kind": "input", "side": "top", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Ön yüzde C yazar.", "en": "Goes to the SCL pin of your board. The front says C."}, "source": "wiring"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.43, 2.54], "d": 2},
+    {"use": "mounting-hole", "at": [116.2, 2.54], "d": 2},
+    {"use": "mounting-hole", "at": [3.43, 48.26], "d": 2},
+    {"use": "mounting-hole", "at": [116.2, 48.26], "d": 2},
+    {"use": "silk-text", "at": [54.74, 0.8], "text": "IO", "size": 1},
+    {"use": "silk-text", "at": [57.28, 0.8], "text": "+", "size": 1},
+    {"use": "silk-text", "at": [59.82, 0.8], "text": "-", "size": 1},
+    {"use": "silk-text", "at": [62.36, 0.8], "text": "D", "size": 1},
+    {"use": "silk-text", "at": [64.9, 0.8], "text": "C", "size": 1},
+    {"use": "block", "id": "display", "at": [59.82, 25.4], "w": 121, "h": 41.8, "tone": "#17191b", "r": 0.4, "height": 11, "title": {"tr": "Rakamlar", "en": "Digits"}, "info": {"tr": "Soldan sağa 0, 1, 3 ve 4 numaralı yerler; 2 numara bütün noktaların ortak yeridir. Her çubuğun içinde art arda iki LED vardır, bu yüzden rakamlar 5 V ister.", "en": "From left to right the places 0, 1, 3 and 4; number 2 is the place that all dots share. Each bar holds two LEDs one after the other, so the digits need 5 V."}},
+    {"use": "digits", "name": "left", "at": [36.57, 25.4], "count": 2, "w": 0.2, "h": 0.2, "digit": [18.5, 31], "pitch": 25, "points": false, "by": "light", "tone": "#17191b", "off": "#55504d", "height": 11.02},
+    {"use": "digits", "name": "right", "at": [92.07, 25.4], "count": 2, "w": 0.2, "h": 0.2, "digit": [18.5, 31], "pitch": 25, "points": false, "by": "light", "tone": "#17191b", "off": "#55504d", "height": 11.02},
+    {"use": "block", "at": [9.82, 15.9], "w": 3.4, "h": 3.4, "r": 1.7, "tone": "#55504d", "height": 11.05, "light": "light:left-up", "shines": "red"},
+    {"use": "block", "at": [6.82, 34.4], "w": 3.4, "h": 3.4, "r": 1.7, "tone": "#55504d", "height": 11.05, "light": "light:left-down", "shines": "red"},
+    {"use": "block", "at": [65.82, 15.9], "w": 3.4, "h": 3.4, "r": 1.7, "tone": "#55504d", "height": 11.05, "light": "light:colon", "shines": "red"},
+    {"use": "block", "at": [63.32, 34.4], "w": 3.4, "h": 3.4, "r": 1.7, "tone": "#55504d", "height": 11.05, "light": "light:colon", "shines": "red"},
+    {"use": "block", "at": [94.82, 8.4], "w": 3.4, "h": 3.4, "r": 1.7, "tone": "#55504d", "height": 11.05, "light": "light:point", "shines": "red"},
+    {"use": "silk-text", "at": [59.82, 48.6], "text": "1.2\" 7-segment LED HT16K33 Backpack", "size": 1.27}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "photo", "where": "Print on the back: Vin/Vio/Vlogic: 3-5VDC", "when": {"tr": "Vin pini, çalışma aralığının alt ucu.", "en": "The Vin pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "photo", "where": "Print on the back: Vin/Vio/Vlogic: 3-5VDC", "when": {"tr": "Vin pini, çalışma aralığının üst ucu.", "en": "The Vin pin, upper end of the working range."}},
+    "supplyMilliampsPeak": {"value": 160, "source": "faq", "where": "What is the current draw: 7-segment backpacks, 8 x 20 mA = 160 mA max", "when": {"tr": "Bütün ışıklar en parlak ayarda yanarken, yaklaşık. Olağan bir yazı bunun onda biri ile yarısı kadar akım çeker.", "en": "With all lights on at the brightest setting, roughly. Usual contents take a tenth to a half of it."}},
+    "ioVoltsMax": {"value": 5, "source": "photo", "where": "Print on the back: Vin/Vio/Vlogic: 3-5VDC", "when": {"tr": "SDA ve SCL. Vio pinine sinyalinle aynı gerilimi ver.", "en": "SDA and SCL. Give Vio the same voltage as your signals."}}
+  },
+  "i2c": {"addresses": ["0x70", "0x71", "0x72", "0x73", "0x74", "0x75", "0x76", "0x77"], "source": "address"},
+  "works": {"as": "ht16k33", "source": "chip", "where": "Command summary, display memory and system oscillator, pages 9 to 15 and 30"},
+  "guide": [
+    {"text": {"tr": "Vin ve Vio pinlerini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect Vin and Vio to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["Vin", "Vio", "GND"]},
+    {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Adafruit_LEDBackpack ve Adafruit_GFX kütüphanelerini kur. Programda Adafruit_7segment kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit_LEDBackpack and Adafruit_GFX. Use Adafruit_7segment in the program and write begin(0x70) in setup."}},
+    {"text": {"tr": "Noktaları writeDigitRaw(2, sayı) ile yak: 2 ortadaki iki nokta, 4 sol alt, 8 sol üst, 16 sağ üstteki nokta. Birkaçı için sayıları topla.", "en": "Switch the dots on with writeDigitRaw(2, number): 2 is the colon in the middle, 4 the lower left, 8 the upper left, 16 the dot at the upper right. Add the numbers for several of them."}},
+    {"text": {"tr": "Yazdıkların writeDisplay() satırından önce görünmez. Kütüphane resmi önce kartın belleğinde hazırlar.", "en": "Nothing shows before the line writeDisplay(). The library first prepares the picture in the memory of your board."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit 1.2\" 4-Digit 7-Segment Display w/I2C Backpack - Red, product 1270, Adafruit", "url": "https://www.adafruit.com/product/1270", "accessed": "2026-12-30"},
+    {"id": "photo", "title": "Photo of the back of the board, product 1270, Adafruit", "url": "https://cdn-shop.adafruit.com/970x728/1270-06.jpg", "accessed": "2026-12-30"},
+    {"id": "wiring", "title": "Adafruit LED Backpacks, 1.2\" 7-segment Arduino Wiring and Setup, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/1-2-inch-7-segment-backpack-arduino-wiring-and-setup", "accessed": "2026-12-30"},
+    {"id": "address", "title": "Adafruit LED Backpacks, Changing I2C Address, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address", "accessed": "2026-12-30"},
+    {"id": "faq", "title": "Adafruit LED Backpacks, F.A.Q., Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/faq", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit LED Backpacks (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpacks", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins, the body of the display and the places of the digits and dots: read from the open Eagle file of the older version, which has the same five pins; the photo of the new board shows the same layout. Size of the digits: photo of the front. The display is a little wider than the board. Drawn from scratch, without the logo.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The guide still says that 5 V is needed; that is the version before June 2023 without the converter. The two STEMMA QT plugs on the back are not drawn. What the converter itself takes from the supply is not stated, the calculated current is that of the digits."}
+}

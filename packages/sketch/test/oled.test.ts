@@ -41,6 +41,25 @@ describe('OLED with SSD1306', () => {
     expect(t.dots('d').join('')).not.toContain('.');
   });
 
+  it('takes the short forms of old programs', () => {
+    const old = (make: string) => new Trial({ u: 'arduino/uno-r3', d: 'generic/ssd1306-128x64-i2c' }, wires, `
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#define OLED_RESET 4
+${make}
+void setup() { Serial.begin(9600); display.begin(SSD1306_SWITCHCAPVCC, 0x3C); display.clearDisplay(); display.drawPixel(5, 3, WHITE); display.display(); Serial.print(display.width()); Serial.print(' '); Serial.print(display.height()); }
+void loop() {}`).run(0.4);
+    const small = old('Adafruit_SSD1306 display(OLED_RESET);');
+    expect(small.text).toBe('128 32');
+    expect(small.notes.join(' ')).toContain('Adafruit_SSD1306 display(128, 64, &Wire, 4);');
+    expect(old('Adafruit_SSD1306 display = Adafruit_SSD1306();').text).toBe('128 32');
+    const right = old('Adafruit_SSD1306 display(128, 64);');
+    expect(right.text).toBe('128 64');
+    expect(right.notes).toEqual([]);
+    expect(right.dots('d', 4, 3, 3, 1)).toEqual(['.#.']);
+  });
+
   it('draws shapes', () => {
     const t = oled('display.drawRect(0, 0, 6, 5, 1); display.fillCircle(12, 4, 3, 1); display.drawLine(20, 0, 26, 3, 1); display.fillTriangle(30, 0, 36, 0, 33, 3, 2); display.drawCircle(43, 4, 3, 1); display.display();').run(0.3);
     expect(t.dots('d', 0, 0, 48, 8)).toEqual([

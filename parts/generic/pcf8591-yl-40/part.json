@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "generic/pcf8591-yl-40",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "PCF8591 A/D and D/A converter module (YL-40)",
+  "title": {"tr": "Analog giriş ve çıkış modülü (PCF8591, YL-40)", "en": "Analog input and output module (PCF8591, YL-40)"},
+  "category": "module",
+  "summary": {"tr": "Dört gerilim ölçer ve bir gerilim üretir; üstünde deneme için ışık sensörü, sıcaklık sensörü ve ayar düğmesi hazırdır. ESP8266 gibi az analog pini olan kartlarda işe yarar. Her okuma bir önceki ölçümü verir, bu yüzden ilk değeri atıp ikinciyi kullan.", "en": "Measures four voltages and makes one; a light sensor, a heat sensor and a knob are already on it for trying out. Useful for boards with few analog pins such as an ESP8266. Each reading gives the measurement from the time before, so throw the first value away and use the second."},
+  "chip": "PCF8591",
+  "aliases": ["YL-40", "PCF8591", "PCF8591T", "ADC", "DAC", "analog giriş", "analog çıkış", "analog input", "analog output", "gerilim ölçer", "ışık sensörü", "sıcaklık sensörü", "light sensor", "thermistor", "LDR", "potansiyometre", "I2C", "8 bit"],
+  "size": [35, 23],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": {"size": 1.15, "gap": 1.7, "max": 4}},
+  "props": {
+    "caps": {"type": "choice", "label": {"tr": "Üç kapak", "en": "The three caps"}, "default": "on", "options": [{"value": "on", "label": {"tr": "Takılı: AIN0 ışık, AIN1 sıcaklık, AIN3 düğme", "en": "On: AIN0 light, AIN1 heat, AIN3 knob"}}, {"value": "off", "label": {"tr": "Çıkarılmış: dört giriş de boşta", "en": "Off: all four inputs are free"}}]}
+  },
+  "pins": [
+    {"id": "AOUT", "at": [6, 3.8], "kind": "output", "side": "left", "optional": true, "functions": ["Analog output"], "notes": [{"level": "info", "text": {"tr": "Programın istediği gerilim buradan çıkar. Hatta bir ışık bağlı olduğundan 5 V beslemede en çok 4,2 V kadar olur. Yalnız sinyal içindir, motor sürmez.", "en": "The voltage that your program asks for comes out here. A light hangs on this line, so with a 5 V supply it reaches about 4.2 V at most. It is only a signal and cannot drive a motor."}, "source": "shop"}]},
+    {"id": "AIN0", "at": [6, 6.34], "kind": "input", "side": "left", "optional": true, "functions": ["Analog input"], "notes": [{"level": "info", "text": {"tr": "P5 kapağı takılıyken ışık sensörü buraya bağlıdır, karanlıkta değer büyür. Kendi sinyalini bağlamak için kapağı çıkar.", "en": "With the cap P5 the light sensor is joined with this pin; the value grows in the dark. Take the cap off to connect a signal of your own."}, "source": "shop"}]},
+    {"id": "AIN1", "at": [6, 8.88], "kind": "input", "side": "left", "optional": true, "functions": ["Analog input"], "notes": [{"level": "info", "text": {"tr": "P4 kapağı takılıyken sıcaklık sensörü buraya bağlıdır, soğukta değer büyür. Kendi sinyalini bağlamak için kapağı çıkar.", "en": "With the cap P4 the heat sensor is joined with this pin; the value grows in the cold. Take the cap off to connect a signal of your own."}, "source": "shop"}]},
+    {"id": "AIN2", "at": [6, 11.42], "kind": "input", "side": "left", "functions": ["Analog input"], "notes": [{"level": "info", "text": {"tr": "Boş giriş. 0 V ile VCC arasındaki kendi sinyalini buraya bağla.", "en": "The free input. Connect your own signal between 0 V and VCC here."}, "source": "shop"}]},
+    {"id": "AIN3", "at": [6, 13.96], "kind": "input", "side": "left", "optional": true, "functions": ["Analog input"], "notes": [{"level": "info", "text": {"tr": "P6 kapağıyla ayar düğmesine bağlıdır. Düğmeyi çevirdikçe 0 V ile VCC arasında değişir.", "en": "Joined with the knob through the cap P6. Turning the knob moves it between 0 V and VCC."}, "source": "shop"}]},
+    {"id": "SCL", "at": [31.5, 5.8], "kind": "input", "side": "right", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, inputs SCL, SDA, HIGH-level input voltage min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 10 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VCC is already on the module, so you do not need to add one."}, "source": "schematic"}]},
+    {"id": "SDA", "at": [31.5, 8.34], "kind": "io", "side": "right", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, inputs SCL, SDA, HIGH-level input voltage min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 10 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VCC is already on the module, so you do not need to add one."}, "source": "schematic"}]},
+    {"id": "GND", "at": [31.5, 10.88], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "VCC", "at": [31.5, 13.42], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Ölçtüğü en büyük gerilim de budur.", "en": "This is also the highest voltage that it measures."}, "source": "schematic"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [1.8, 2.2], "d": 3, "ring": 0.25},
+    {"use": "mounting-hole", "at": [32.9, 2.2], "d": 3, "ring": 0.25},
+    {"use": "mounting-hole", "at": [1.8, 20.6], "d": 3, "ring": 0.25},
+    {"use": "mounting-hole", "at": [32.9, 20.6], "d": 3, "ring": 0.25},
+    {"use": "silk-frame", "at": [6, 8.88], "w": 2.5, "h": 13, "width": 0.2},
+    {"use": "silk-frame", "at": [31.5, 9.61], "w": 2.5, "h": 10.4, "width": 0.2},
+    {"use": "chip", "id": "chip", "at": [16.3, 6.4], "w": 7.5, "h": 10.3, "sides": [8, 0], "pitch": 1.27, "height": 2.5, "rot": 90, "title": {"tr": "PCF8591 çipi", "en": "PCF8591 chip"}, "info": {"tr": "Gerilimi 0 ile 255 arasında bir sayıya, sayıyı da gerilime çevirir. Kart ile iki telle, I2C ile konuşur.", "en": "Turns a voltage into a number from 0 to 255 and a number into a voltage. It talks to the board over two wires, I2C."}},
+    {"use": "silk-text", "at": [16.3, 6.4], "text": "PCF8591T", "size": 1.2, "weight": 500, "color": "#aeb4bb"},
+    {"use": "trimmer", "at": [16, 15.6], "w": 9.5, "h": 9.5, "tone": "#2563b8"},
+    {"use": "knob", "id": "knob", "hand": "turn:notches", "at": [16, 15.6], "d": 6, "tone": "#e9ecee", "title": {"tr": "Ayar düğmesi (10 kΩ)", "en": "Knob (10 kΩ)"}, "info": {"tr": "AIN3 girişinin gerilimini değiştirir. Analog okumayı denemek için başka bir şey bağlaman gerekmez.", "en": "Changes the voltage at the input AIN3. You need nothing else to try out analog reading."}},
+    {"use": "ldr", "id": "light", "at": [24.6, 11.4], "d": 5, "title": {"tr": "Işık sensörü", "en": "Light sensor"}, "info": {"tr": "Işık arttıkça direnci düşer. Bu modülde karanlık büyük, aydınlık küçük sayı verir.", "en": "Its resistance falls with more light. On this module dark gives a big number and bright a small one."}},
+    {"use": "disc", "id": "heat", "at": [24.8, 7.3], "d": 2.2, "tone": "#22262a", "height": 2.6, "title": {"tr": "Sıcaklık sensörü", "en": "Heat sensor"}, "info": {"tr": "Isındıkça direnci düşer. Bu modülde sıcak küçük, soğuk büyük sayı verir.", "en": "Its resistance falls when it gets warm. On this module warm gives a small number and cold a big one."}},
+    {"use": "led-chip", "id": "power-led", "color": "red", "size": "0805", "at": [25.4, 1.8], "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Modüle güç gelince yanar.", "en": "Lit while the module has power."}},
+    {"use": "led-chip", "id": "out-led", "color": "green", "size": "0805", "at": [22.6, 1.8], "light": "light:out", "title": {"tr": "Çıkışın ışığı", "en": "Light of the output"}, "info": {"tr": "AOUT gerilimi yükseldikçe daha parlak yanar. Yaklaşık 2 V altında sönük kalır.", "en": "It gets brighter as the voltage at AOUT rises. Below about 2 V it stays dark."}},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [28.3, 1.8]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [24, 4.4], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [26.6, 4.4], "rot": 90},
+    {"use": "jumper", "id": "cap-heat", "at": [22.6, 17], "ways": 2, "rot": 90, "tone": "#1f2327", "title": {"tr": "Kapak P4", "en": "Cap P4"}, "info": {"tr": "Sıcaklık sensörünü AIN1 pinine bağlar.", "en": "Joins the heat sensor with AIN1."}},
+    {"use": "jumper", "id": "cap-light", "at": [25.6, 17], "ways": 2, "rot": 90, "tone": "#1f2327", "title": {"tr": "Kapak P5", "en": "Cap P5"}, "info": {"tr": "Işık sensörünü AIN0 pinine bağlar.", "en": "Joins the light sensor with AIN0."}},
+    {"use": "jumper", "id": "cap-knob", "at": [28.6, 17], "ways": 2, "rot": 90, "tone": "#1f2327", "title": {"tr": "Kapak P6", "en": "Cap P6"}, "info": {"tr": "Ayar düğmesini AIN3 pinine bağlar.", "en": "Joins the knob with AIN3."}},
+    {"use": "silk-text", "at": [22.6, 20.6], "text": "P4", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [25.6, 20.6], "text": "P5", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [28.6, 20.6], "text": "P6", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "datasheet", "where": "Static characteristics, supply voltage (operating) min 2.5 V"},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "Static characteristics, supply voltage (operating) max 6.0 V", "when": {"tr": "Üst sınırdır. Normalde 3,3 V ya da 5 V ver.", "en": "The upper edge. Normally give it 3.3 V or 5 V."}},
+    "supplyMilliamps": {"value": 1, "source": "datasheet", "where": "Static characteristics, supply current with the analog output on, max 1.0 mA", "when": {"tr": "Yalnız çip, en çok. İki ışık ve sensörler bunun üstüne akım çeker.", "en": "The chip alone, at most. The two lights and the sensors take more on top."}}
+  },
+  "i2c": {"addresses": ["0x48"], "source": "schematic"},
+  "senses": [{"id": "lux"}, {"id": "celsius"}, {"id": "notches", "min": -10, "max": 10, "source": "schematic"}],
+  "works": {"as": "pcf8591", "pins": {"in": ["AIN0", "AIN1", "AIN2", "AIN3"], "out": "AOUT"}, "source": "datasheet", "where": "Section 7: addressing, control byte, D/A conversion and A/D conversion"},
+  "guide": [
+    {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Üç kapak takılıyken hiçbir şey bağlamadan dene: 0 ışık, 1 sıcaklık, 3 düğmedir. Kendi sinyalini AIN2 pinine bağla.", "en": "Try it with the three caps on and nothing connected: 0 is the light, 1 the heat, 3 the knob. Connect your own signal to AIN2."}, "pins": ["AIN2"]},
+    {"text": {"tr": "Wire ile: Wire.beginTransmission(0x48); Wire.write(0x43); Wire.endTransmission(); yaz, sonra iki bayt iste ve ikincisini kullan. 0x40 çıkışı açar, son rakam girişi seçer.", "en": "With Wire: write Wire.beginTransmission(0x48); Wire.write(0x43); Wire.endTransmission(); then ask for two bytes and use the second. 0x40 switches the output on, the last digit picks the input."}},
+    {"text": {"tr": "Kitaplıkla: Adafruit_PCF8591 içindeki pcf.analogRead(3) bu işi kendisi yapar. pcf.enableDAC(true) ve pcf.analogWrite(128) çıkışa gerilimin yarısını verir.", "en": "With a library: pcf.analogRead(3) of Adafruit_PCF8591 does this by itself. pcf.enableDAC(true) and pcf.analogWrite(128) put half of the supply on the output."}, "pins": ["AOUT"]}
+  ],
+  "sources": [
+    {"id": "shop", "title": "PCF8591 A/D and D/A Converter Module, ProtoSupplies", "url": "https://protosupplies.com/product/pcf8591-a-d-and-d-a-converter-module/", "accessed": "2026-12-30"},
+    {"id": "schematic", "title": "Schematic of the PCF8591 module, picture on the page of ProtoSupplies", "url": "https://protosupplies.com/wp-content/uploads/2018/12/PCF8591-AD-and-DA-Converter-Module-Schematic.jpg", "accessed": "2026-12-30"},
+    {"id": "caps", "title": "PCF8591 module with its three caps, CB Electronics", "url": "https://cb-electronics.com/products/pcf8591-module", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "PCF8591 8-bit A/D and D/A converter, product data sheet, NXP", "url": "https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Size: shop page. Places of the pins and parts: photo on the same page, drawn over a millimetre grid; the pins are 2.54 mm apart. Drawn from scratch, without logos.",
+  "review": {"state": "draft", "date": "2026-12-30", "open": "The types of the light sensor and of the heat sensor are in no document; the app uses the values of a GL5528 and of a usual 10 kΩ heat sensor. Some boards were sold with P4 and P5 changed round."}
+}

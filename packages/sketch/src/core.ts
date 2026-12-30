@@ -87,12 +87,18 @@ export function format(m: Machine, pattern: string, values: unknown[]): string {
   });
 }
 
+/** Bytes that a text may go beyond its list before the program stops. */
+const SPILL = 8;
 /** Writes a text with the zero at its end into a list. */
 export function putChars(m: Machine, to: unknown, text: string, room = Infinity): void {
   if (!(to instanceof Ref)) return m.stop('Metnin yazılacağı yer yok (nullptr).', 'There is no place for the text (nullptr).');
   const cut = text.slice(0, Math.max(0, room - 1));
   if (room <= 0) return;
-  if (to.i + cut.length + 1 > to.at.length) m.stop(`Metin sığmıyor: ${cut.length} harf ve sonundaki sıfır için ${cut.length + 1} yer gerekir, listede ${to.at.length - to.i} yer var.`, `The text does not fit: ${cut.length} characters and the zero at the end need ${cut.length + 1} places, the list has ${to.at.length - to.i}.`);
+  const over = to.i + cut.length + 1 - to.at.length;
+  // A few bytes too many land on what lies behind the list. On a real board that often goes unnoticed for a long time.
+  if (over > 0 && over <= SPILL && to.at instanceof Array)
+    m.world.note('text spills', `Metin sığmıyor: ${cut.length} harf ve sonundaki sıfır için ${cut.length + 1} yer gerekir, listede ${to.at.length - to.i} yer var. Gerçek kartta arkasındaki değişkenler bozulabilir, listeyi büyüt.`, `The text does not fit: ${cut.length} characters and the zero at the end need ${cut.length + 1} places, the list has ${to.at.length - to.i}. On a real board this can spoil the variables behind it, so make the list larger.`);
+  else if (over > 0) m.stop(`Metin sığmıyor: ${cut.length} harf ve sonundaki sıfır için ${cut.length + 1} yer gerekir, listede ${to.at.length - to.i} yer var.`, `The text does not fit: ${cut.length} characters and the zero at the end need ${cut.length + 1} places, the list has ${to.at.length - to.i}.`);
   const signed = m.world.chip.kind === 'avr';
   for (let i = 0; i < cut.length; i++) to.at[to.i + i] = signed ? (cut.charCodeAt(i) << 24) >> 24 : cut.charCodeAt(i);
   to.at[to.i + cut.length] = 0;
