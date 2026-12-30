@@ -79,6 +79,8 @@ export interface DeskEvents {
   wiring?(from: End | null): void;
   /** While there are live values: a hand took hold of a button, a knob or a display. `keep`: it should stay when the hand is gone. */
   hold?(uid: string, grip: Grip, at: Point, keep: boolean): Held;
+  /** The graphics card let go of the drawing, for example after its driver was reset. A new desk has to take its place. */
+  lost?(): void;
 }
 
 /** A hand that holds something. Places are in millimetres from the top left corner of the item. */
@@ -188,10 +190,11 @@ export class Desk {
     this.events = events;
   }
 
-  static async create(host: HTMLElement, events: DeskEvents): Promise<Desk> {
+  /** `plain`: without the graphics card. Slower, but it cannot be lost. */
+  static async create(host: HTMLElement, events: DeskEvents, plain = false): Promise<Desk> {
     const desk = new Desk(host, events);
     await Promise.all([
-      desk.app.init({ backgroundAlpha: 0, antialias: true, autoStart: false, autoDensity: true, resolution: window.devicePixelRatio || 1, preference: 'webgl', width: host.clientWidth || 1, height: host.clientHeight || 1 }),
+      desk.app.init({ backgroundAlpha: 0, antialias: true, autoStart: false, autoDensity: true, resolution: window.devicePixelRatio || 1, preference: plain ? 'canvas' : 'webgl', width: host.clientWidth || 1, height: host.clientHeight || 1 }),
       // Names on boards are drawn once, so the letters have to be there before.
       ...['600 16px "Instrument Sans Variable"', '700 16px "Instrument Sans Variable"', '500 16px "JetBrains Mono"'].map((f) => document.fonts.load(f).catch(() => [])),
     ]);
@@ -218,6 +221,8 @@ export class Desk {
     c.addEventListener('pointerleave', () => this.setHover(null, 0, 0), { signal });
     c.addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
     c.addEventListener('wheel', (e) => this.wheel(e), { signal, passive: false });
+    c.addEventListener('webglcontextlost', () => this.events.lost?.(), { signal });
+    if ((app.renderer as { gl?: WebGL2RenderingContext }).gl?.isContextLost()) this.events.lost?.();
     const size = new ResizeObserver(() => this.resize());
     size.observe(this.host);
     signal.addEventListener('abort', () => size.disconnect());

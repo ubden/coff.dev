@@ -40,6 +40,7 @@ export function DeskView(props: Props) {
   latest.current = props;
   const [desk, setDesk] = useState<Desk | null>(null);
   const [failed, setFailed] = useState(false);
+  const [losses, setLosses] = useState(0);
   const lang = useApp((s) => s.lang);
   const look = useApp((s) => s.look);
   const text = useText();
@@ -47,13 +48,22 @@ export function DeskView(props: Props) {
   useEffect(() => {
     let gone = false;
     let made: Desk | null = null;
-    Desk.create(host.current!, {
-      pick: (t) => latest.current.onPick?.(t),
-      edit: (p) => latest.current.onEdit?.(p),
-      hover: (...what) => latest.current.onHover?.(...what),
-      wiring: (e) => latest.current.onWiring?.(e),
-      ...(props.onHold && { hold: (...what) => latest.current.onHold!(...what) }),
-    }).then(
+    Desk.create(
+      host.current!,
+      {
+        pick: (t) => latest.current.onPick?.(t),
+        edit: (p) => latest.current.onEdit?.(p),
+        hover: (...what) => latest.current.onHover?.(...what),
+        wiring: (e) => latest.current.onWiring?.(e),
+        ...(props.onHold && { hold: (...what) => latest.current.onHold!(...what) }),
+        lost: () => {
+          setDesk(null);
+          setLosses((n) => n + 1);
+        },
+      },
+      // A card that fails again and again is left alone.
+      losses > 1,
+    ).then(
       (d) => {
         if (gone) return d.destroy();
         made = d;
@@ -67,7 +77,7 @@ export function DeskView(props: Props) {
       made?.destroy();
       hand(latest.current.desk, null);
     };
-  }, []);
+  }, [losses]);
 
   useEffect(() => desk?.setLang(lang), [desk, lang]);
   useEffect(() => desk?.setLook(look), [desk, look]);
