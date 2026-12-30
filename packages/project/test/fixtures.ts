@@ -47,6 +47,7 @@ export const catalogue: Items = new Map(
     item('mosfet', { category: 'semiconductor', volts: { turnOnVolts: 4.5 }, pins: [pin('G', 'passive', [1, 9], { functions: ['GATE'] }), pin('D', 'passive', [3, 9], { functions: ['SINK'] }), pin('S', 'passive', [5, 9])] }),
     item('diode', { category: 'semiconductor', pins: [pin('A', 'passive', [1, 9]), pin('K', 'passive', [3, 9])] }),
     item('elko', { category: 'passive', volts: { voltsMax: 4 }, pins: [pin('+', 'passive', [1, 9]), pin('-', 'passive', [3, 9])] }),
+    item('gate', { category: 'chip', limits: { supplyVoltsMin: { value: 2, source: 's' }, supplyVoltsMax: { value: 6, source: 's' }, inputHighVoltsMin: { value: 3.5, source: 's', ofSupply: 0.7 }, ioVoltsMax: { value: 5, source: 's', ofSupply: 1 } }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('IN', 'input', [5, 9])] }),
     item('shift', { category: 'chip', volts: { supplyVoltsMin: 2, supplyVoltsMax: 6 }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('QA', 'output', [5, 9], { optional: true })] }),
     item('battery', { category: 'power', pins: [pin('PLUS', 'rail', [1, 9], { volts: 6 }), pin('MINUS', 'ground', [3, 9])] }),
     item('board', { category: 'breadboard', size: [30, 15], pins: holes, joined: Array.from({ length: 10 }, (_, c) => [...'abcde'].map((r) => `${r}${c + 1}`)) }),

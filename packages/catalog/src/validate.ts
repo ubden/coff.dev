@@ -75,6 +75,11 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (typeof limit.value !== 'number' || !Number.isFinite(limit.value)) bad(where, 'value must be a number');
     cites(where, limit.source);
     if (limit.when) text(`${where} condition`, limit.when);
+    if (limit.ofSupply !== undefined) {
+      if (!(limit.ofSupply > 0 && limit.ofSupply <= 1)) bad(where, '"ofSupply" is a share between 0 and 1');
+      if (limit.by) bad(where, 'use "ofSupply" or "by", not both');
+      if (item.kind === 'board') bad(where, '"ofSupply" is for parts; a board has a fixed voltage');
+    }
     if (!limit.by) return;
     const prop = item.props?.[limit.by.prop];
     if (prop?.type !== 'choice') return bad(where, `"by" needs a prop with choices, "${limit.by.prop}" is none`);

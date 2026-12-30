@@ -55,6 +55,13 @@ If a number depends on a setting, `by` names the setting and gives a value for e
 "forwardVolts": {"value": 1.9, "by": {"prop": "color", "values": {"blue": 3.3, "white": 3.3}}, "source": "datasheet"}
 ```
 
+Inputs of many chips follow their own supply: they read "1" from 0.7 x VCC on and take no more than VCC. `ofSupply` gives that share; `value` is the number for the usual supply and is what the page shows:
+
+```
+"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "when": {"tr": "VCC 5 V iken. ...", "en": "With VCC at 5 V. ..."}},
+"ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet"}
+```
+
 ## Drawing
 
 `drawing` is a list of symbols, first is lowest. `use` names the symbol, `at` is the middle of it, `rot` turns it clockwise in degrees. The symbols and their parameters are in [board.ts](../packages/catalog/src/symbols/board.ts) (things soldered on a board), [loose.ts](../packages/catalog/src/symbols/loose.ts) (loose parts and bigger bodies) and [through.ts](../packages/catalog/src/symbols/through.ts) (chips with two rows of legs, transistors, diodes, wires, number displays, keypads) and [sockets.ts](../packages/catalog/src/symbols/sockets.ts) (USB-A, HDMI, network, audio and card sockets, flat cable clamps, cameras, antennas, light fields); the JSON name of each is in [index.ts](../packages/catalog/src/symbols/index.ts).

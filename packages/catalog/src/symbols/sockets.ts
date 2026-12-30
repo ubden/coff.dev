@@ -189,16 +189,19 @@ export const lidChip = define<{ w: number; h: number; lid: [w: number, h: number
 });
 
 /** Lights in rows and columns that stand directly on a board, all dark until a program lights them. */
-export const lightField = define<{ cols: number; rows: number; pitch: [number, number]; led: [w: number, h: number]; off?: string }>({
-  size: (p) => [(p.cols - 1) * p.pitch[0] + p.led[0], (p.rows - 1) * p.pitch[1] + p.led[1]],
+export const lightField = define<{ cols: number; rows: number; pitch: [number, number]; led: [w: number, h: number]; turn?: number; off?: string }>({
+  size: (p) => [(p.cols - 1) * p.pitch[0] + Math.max(...p.led), (p.rows - 1) * p.pitch[1] + Math.max(...p.led)],
   draw: (pen, p) => {
     const off = p.off ?? '#6b3430';
     for (let c = 0; c < p.cols; c++)
       for (let r = 0; r < p.rows; r++) {
-        const [x, y] = [(c - (p.cols - 1) / 2) * p.pitch[0] - p.led[0] / 2, (r - (p.rows - 1) / 2) * p.pitch[1] - p.led[1] / 2];
-        pen.rect(x, y, p.led[0], p.led[1], { r: 0.08, fill: '#d8dadb', stroke: DARK, width: 0.06 });
-        const long = p.led[0] >= p.led[1];
-        pen.rect(x + (long ? p.led[0] * 0.24 : 0.05), y + (long ? 0.05 : p.led[1] * 0.24), long ? p.led[0] * 0.52 : p.led[0] - 0.1, long ? p.led[1] - 0.1 : p.led[1] * 0.52, { r: 0.06, fill: off });
+        const [w, h] = p.led;
+        const long = w >= h;
+        pen.group([(c - (p.cols - 1) / 2) * p.pitch[0], (r - (p.rows - 1) / 2) * p.pitch[1]], p.turn ?? 0, (g) => {
+          g.rect(-w / 2, -h / 2, w, h, { r: 0.08, fill: '#d8dadb', stroke: DARK, width: 0.06 });
+          const [a, b] = long ? [w * 0.52, h - 0.1] : [w - 0.1, h * 0.52];
+          g.rect(-a / 2, -b / 2, a, b, { r: 0.06, fill: off });
+        });
       }
   },
 });

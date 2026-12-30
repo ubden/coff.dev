@@ -25,7 +25,8 @@ const BUS = ['I2C SDA', 'I2C SCL', 'SPI MOSI', 'SPI MISO', 'SPI SCK', 'SPI CS'];
 /** Pins with these jobs are kept free for them. */
 const RESERVED: readonly string[] = BUS_FUNCTIONS.filter((f) => /^(I2C|SPI|UART)/.test(f));
 const measures = (p: Pin): boolean => p.functions?.some((f) => f.startsWith('ADC')) ?? false;
-const risky = (p: Pin): number => (p.notes ?? []).reduce((s, n) => s + { info: 0, caution: 1, danger: 100 }[n.level], 0);
+/** Pins with warnings, pins that can only read and pins that usually stay free are taken last. */
+const risky = (p: Pin): number => (p.notes ?? []).reduce((s, n) => s + { info: 0, caution: 1, danger: 100 }[n.level], (p.kind === 'input' ? 0.5 : 0) + (p.optional ? 20 : 0));
 
 /**
  * Can this part be used with this board, and what does it need? Never says "ok" when a value is missing.
@@ -76,8 +77,8 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const logic = board.limits.logicVolts?.value;
   const boardMax = board.limits.ioVoltsMax?.value;
   const boardHigh = board.limits.inputHighVoltsMin?.value;
-  const partMax = part.limits.ioVoltsMax?.value;
-  const partHigh = part.limits.inputHighVoltsMin?.value;
+  const partMax = limitOf(part, 'ioVoltsMax', { volts })?.value;
+  const partHigh = limitOf(part, 'inputHighVoltsMin', { volts })?.value;
   const signals = part.pins.filter((p) => !p.optional && ['io', 'input', 'output'].includes(p.kind));
   // Highest voltage the part puts on a wire, and the lowest "1" it sends.
   const levels = signals.filter((p) => p.kind !== 'input').map((p) => ({ analog: p.functions?.includes('ANALOG OUT') ?? false, volts: (limitOf(part, 'outputVoltsMax', { pin: p }) ?? limitOf(part, 'logicVolts', { pin: p }))?.value ?? volts }));

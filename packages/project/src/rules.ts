@@ -1,4 +1,4 @@
-import { limitOf, propOf, titleOf, type Item, type Pin, type Text } from '@coff/catalog';
+import { limitOf, propOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
 import { Circuit, givesPower, isDiode, isSignal, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
 import type { Contact } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
@@ -73,13 +73,18 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const k = netOf(p, pin);
     return k && circuit.near(k).find((s) => s.k.rails.length)?.k.rails[0];
   };
+  /** What the supply pin of a part gets. */
+  const fedWith = (c: Contact): number | undefined => {
+    const supply = c.item.pins.find((p) => p.kind === 'supply');
+    return supply && feed(c.placed, supply.id)?.volts;
+  };
+  /** Limit of a pin, for the supply the part really has. */
+  const limitAt = (c: Contact, which: LimitName): number | undefined => limitOf(c.item, which, { ...c, volts: fedWith(c) })?.value;
   /** Voltage at which an item drives its signals. */
   const level = (c: Contact): number | undefined => {
     const own = limitOf(c.item, 'outputVoltsMax', c) ?? limitOf(c.item, 'logicVolts', c);
     if (own) return own.value;
-    if (c.item.kind === 'board') return undefined;
-    const supply = c.item.pins.find((p) => p.kind === 'supply');
-    return supply && feed(c.placed, supply.id)?.volts;
+    return c.item.kind === 'board' ? undefined : fedWith(c);
   };
   /** Everything on a net that can put a voltage on the pin. A board cannot hurt itself with its own signals, but with its 5 V pin it can. */
   const driversOf = (k: Known, to: Contact): { c: Contact; volts: number }[] =>
@@ -167,7 +172,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const seen = new Set<string>();
     for (const to of k.real) {
       if (!isSignal(to) || to.pin.kind === 'output') continue;
-      const max = limitOf(to.item, 'ioVoltsMax', to)?.value;
+      const max = limitAt(to, 'ioVoltsMax');
       const drivers = driversOf(k, to);
       const worst = drivers[0];
       if (max !== undefined && !(worst && worst.volts > max + 0.001) && k.ways.length && !seen.has(to.placed.uid + to.pin.id)) hidden(k, to, max);
@@ -201,7 +206,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
         );
         continue;
       }
-      const high = limitOf(to.item, 'inputHighVoltsMin', to)?.value;
+      const high = limitAt(to, 'inputHighVoltsMin');
       // A voltage that is measured does not have to reach "1".
       const best = drivers.filter(({ c }) => isSignal(c) && !has(c, 'ANALOG OUT'))[0];
       if (high !== undefined && best && best.volts < high - 0.001) {

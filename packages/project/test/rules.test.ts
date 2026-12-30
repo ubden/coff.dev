@@ -8,6 +8,10 @@ describe('checkProject', () => {
   it('has nothing to say about a correct light', () => expect(rules({ u: 'uno', r: 'resistor', d: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1')).toEqual([]));
   it('has nothing to say about a correct sensor', () => expect(rules({ e: 'esp', b: 'bme' }, 'e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL')).toEqual([]));
   it('lets a sensor with a low output measure on a 3.3 V board', () => expect(rules({ e: 'esp', w: 'warm' }, 'e.5V-w.VCC e.GND-w.GND e.IO4-w.OUT')).toEqual([]));
+  it('measures the inputs of a chip by its own supply', () => {
+    expect(rules({ e: 'esp', g: 'gate' }, 'e.3V3-g.VCC e.GND-g.GND e.IO4-g.IN')).toEqual([]);
+    expect(rules({ u: 'uno', g: 'gate' }, 'u.5V-g.VCC u.GND1-g.GND u.D2-g.IN')).toEqual([]);
+  });
   it('lets a small part hang on a pin', () => expect(rules({ u: 'uno', b: 'bme' }, 'u.D2-b.VCC u.GND1-b.GND')).not.toContain('pin-current'));
   it('has nothing to say about an empty desk or loose parts', () => expect(rules({ u: 'uno', s: 'sonar', d: 'led' })).toEqual([]));
 
@@ -20,6 +24,8 @@ describe('checkProject', () => {
     ['too-many-volts', { u: 'uno', x: 'button3v' }, 'u.3V3-x.VCC u.GND1-x.GND u.D2-x.IN'],
     ['bus-volts', { u: 'uno', b: 'bme' }, 'u.3V3-b.VCC u.GND1-b.GND u.A4-b.SDA u.A5-b.SCL'],
     ['own-supply', { u: 'uno', l: 'driver' }, 'u.5V-l.VS u.GND1-l.GND u.D3-l.IN'],
+    ['weak-signal', { e: 'esp', g: 'gate' }, 'e.5V-g.VCC e.GND-g.GND e.IO4-g.IN'],
+    ['too-many-volts', { u: 'uno', g: 'gate' }, 'u.3V3-g.VCC u.GND1-g.GND u.D2-g.IN'],
     ['pin-current', { u: 'uno', a: 'beeper' }, 'u.D2-a.VCC u.GND1-a.GND'],
     ['power-peak', { u: 'uno', a: 'pump' }, 'u.5V-a.VCC u.GND1-a.GND'],
     ['supply-high', { u: 'uno', b: 'bme' }, 'u.5V-b.VCC u.GND1-b.GND'],

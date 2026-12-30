@@ -79,6 +79,8 @@ export interface Limit {
   when?: Text;
   /** Other values for other choices of a prop, for example the voltage of an LED by colour. */
   by?: { prop: string; values: Record<string, number> };
+  /** The limit follows the supply of the part: this share of it. `value` holds for the usual supply. */
+  ofSupply?: number;
 }
 
 export interface Source {

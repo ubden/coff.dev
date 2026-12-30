@@ -133,9 +133,10 @@ export function isLimitName(name: string): name is LimitName {
   return Object.hasOwn(LIMITS, name);
 }
 
-/** The limit that holds in one place: the pin comes before the item, and the chosen variant decides the value. */
-export function limitOf(item: Item, name: LimitName, at: { pin?: Pin; props?: PropValues | undefined } = {}): Limit | undefined {
+/** The limit that holds in one place: the pin comes before the item, and the chosen variant or the supply (`volts`) decides the value. */
+export function limitOf(item: Item, name: LimitName, at: { pin?: Pin; props?: PropValues | undefined; volts?: number | undefined } = {}): Limit | undefined {
   const limit = at.pin?.limits?.[name as PinLimitName] ?? item.limits[name];
+  if (limit?.ofSupply !== undefined && at.volts !== undefined) return { ...limit, value: limit.ofSupply * at.volts };
   if (!limit?.by) return limit;
   const value = limit.by.values[String(propOf(item, at.props, limit.by.prop))];
   return value === undefined ? limit : { ...limit, value };
