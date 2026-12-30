@@ -37,22 +37,25 @@ class Digits {
     m.time += (bytes * 28 + messages.length * 4) * this.wait;
     takes(m, bytes * 110, bytes * 4);
     if (!parts.length) explain(m, Tm1637, 'TM1637', ['CLK', 'DIO'], ...asked);
-    else if (this.level === undefined) m.world.note('tm1637 level', 'Ekran karanlık, çünkü programda setBrightness yok. setup içine display.setBrightness(5); ekle.', 'The display stays dark because setBrightness is missing. Add display.setBrightness(5); to setup.');
+    else if (this.level === undefined && bars.some((b) => b)) m.world.note('tm1637 level', 'Ekran karanlık, çünkü programda setBrightness yok. setup içine display.setBrightness(5); ekle.', 'The display stays dark because setBrightness is missing. Add display.setBrightness(5); to setup.');
   }
 
   /** `dots`: the highest bit is for the first digit that is shown. */
   number(m: Machine, value: number, base: number, dots: number, zeros: number, length: number, place: number): void {
     const minus = value < 0;
-    const text = Math.abs(value).toString(base).padStart(zeros ? length - (minus ? 1 : 0) : 0, '0');
-    const all = [...text].map((c) => DIGITS[Number.parseInt(c, 16)]!);
+    const all = [...Math.abs(value).toString(base)].map((c) => DIGITS[Number.parseInt(c, 16)]!);
+    // The library puts the minus right before the number and the zeros left of it: 00-5.
     if (minus) all.unshift(MINUS);
     // Only the end of a number that is too long is seen.
-    const bars = Array.from({ length }, (_, i) => (all[all.length - length + i] ?? 0) | ((dots << i) & 0x80));
+    const bars = Array.from({ length }, (_, i) => (all[all.length - length + i] ?? (zeros ? DIGITS[0]! : 0)) | ((dots << i) & 0x80));
     this.show(m, bars, place);
   }
 }
 
+const encode = (digit: number): number => DIGITS[digit & 15]!;
+
 export const TM1637: Library = {
+  functions: { 'uint8_t TM1637Display::encodeDigit(uint8_t digit)': (_m: Machine, digit: number) => encode(digit) },
   classes: {
     TM1637Display: {
       make: { '(uint8_t clock, uint8_t data, unsigned int wait = 100)': (m: Machine, clock: number, data: number, wait: number) => new Digits(m, clock, data, wait) },
@@ -63,7 +66,7 @@ export const TM1637: Library = {
         'void showNumberDec(int number, bool zeros = false, uint8_t length = 4, uint8_t place = 0)': (m: Machine, d: Digits, v: number, zeros: number, length: number, place: number) => d.number(m, v, 10, 0, zeros, length, place),
         'void showNumberDecEx(int number, uint8_t dots = 0, bool zeros = false, uint8_t length = 4, uint8_t place = 0)': (m: Machine, d: Digits, v: number, dots: number, zeros: number, length: number, place: number) => d.number(m, v, 10, dots, zeros, length, place),
         'void showNumberHexEx(uint16_t number, uint8_t dots = 0, bool zeros = false, uint8_t length = 4, uint8_t place = 0)': (m: Machine, d: Digits, v: number, dots: number, zeros: number, length: number, place: number) => d.number(m, v, 16, dots, zeros, length, place),
-        'uint8_t encodeDigit(uint8_t digit)': (_m: Machine, _d: Digits, digit: number) => DIGITS[digit & 15]!,
+        'uint8_t encodeDigit(uint8_t digit)': (_m: Machine, _d: Digits, digit: number) => encode(digit),
       },
     },
   },

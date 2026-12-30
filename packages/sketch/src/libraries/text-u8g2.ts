@@ -2,9 +2,9 @@ import { mode, printing, takes, write } from '../core.ts';
 import { fromBytes, toBytes } from '../lex.ts';
 import type { Functions, Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
-import { theWire } from './climate-sensor.ts';
 import { Gfx } from './gfx.ts';
 import { FONTS, glyph, has, type Letters } from './text-fonts.ts';
+import { theWire } from './wire.ts';
 
 /** No pin. */
 const NONE = 255;

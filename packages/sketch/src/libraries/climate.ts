@@ -1,11 +1,12 @@
-import { takes } from '../core.ts';
+import { after, takes } from '../core.ts';
 import type { Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 import { BME280, BMP280 } from './climate-bosch.ts';
 import { DHT, DHT_ESP, DHT_U, giveBoth } from './climate-dht.ts';
 import { DALLAS, ONE_WIRE } from './climate-onewire.ts';
-import { ADAFRUIT_SENSOR, after, OneSensor, theWire } from './climate-sensor.ts';
+import { ADAFRUIT_SENSOR, OneSensor } from './climate-sensor.ts';
 import type { TwoWire } from './wire.ts';
+import { theWire } from './wire.ts';
 
 /** The AHT20 as a program declares it. */
 class Aht {

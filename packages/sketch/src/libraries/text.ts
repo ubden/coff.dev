@@ -1,10 +1,10 @@
-import { listed, mode, printing, takes, write } from '../core.ts';
+import { after, listed, mode, printing, takes, write } from '../core.ts';
 import { Hd44780, TextDisplay } from '../devices/text.ts';
 import { fromBytes } from '../lex.ts';
 import type { Functions, Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
-import { after, theWire } from './climate-sensor.ts';
 import { U8G2 } from './text-u8g2.ts';
+import { theWire } from './wire.ts';
 
 /** Signs that the display has under another number than the keyboard. */
 const CODES: Record<string, number> = { '°': 223, ä: 225, ß: 226, µ: 228, μ: 228, ñ: 238, ö: 239, Ω: 244, ü: 245, '÷': 253, '¥': 92, '→': 126, '←': 127, '█': 255 };
@@ -127,6 +127,7 @@ class Pins extends Lcd {
   private readonly enable: number;
   private readonly data: number[];
   private begun = false;
+  private asked = false;
 
   /** `write`: the pin for RW, -1 when it is connected to GND. */
   constructor(select: number, write: number, enable: number, data: number[]) {
@@ -153,8 +154,9 @@ class Pins extends Lcd {
     this.put(m, byte);
   }
 
-  begin(m: Machine, columns: number, rows: number): void {
-    this.begun = true;
+  /** `asked`: the program calls it. The real library does it once by itself for a display with one row. */
+  begin(m: Machine, columns: number, rows: number, asked = true): void {
+    [this.begun, this.asked] = [true, asked];
     this.size(m, columns, rows);
     for (const n of [this.select, this.enable, ...(this.direction >= 0 ? [this.direction] : []), ...this.data]) {
       mode(m, n, 'out');
@@ -173,9 +175,7 @@ class Pins extends Lcd {
   }
 
   protected ready(m: Machine): boolean {
-    if (this.begun) return true;
-    m.world.note('lcd begin', 'setup içinde lcd.begin(16, 2); yok. Onsuz ekranın yalnız üst satırı çalışır.', 'lcd.begin(16, 2); is missing in setup. Without it only the upper row of the display works.');
-    this.begin(m, 16, 1);
+    if (!this.begun) this.begin(m, 16, 1, false);
     return true;
   }
 
@@ -213,7 +213,8 @@ class Pins extends Lcd {
   protected look(m: Machine): void {
     const d = this.find(m);
     if (!d) return;
-    this.fits(m, d);
+    if (this.asked) this.fits(m, d);
+    else m.world.note('lcd begin', 'setup içinde lcd.begin(16, 2); yok. Onsuz ekranın yalnız üst satırı çalışır.', 'lcd.begin(16, 2); is missing in setup. Without it only the upper row of the display works.');
     const { knob, knobVolts: volts } = d;
     if (knob !== undefined && !d.clear)
       m.world.note(

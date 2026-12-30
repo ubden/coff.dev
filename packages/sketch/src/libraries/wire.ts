@@ -1,4 +1,4 @@
-import { printing, takes } from '../core.ts';
+import { byName, printing, takes } from '../core.ts';
 import type { Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
 
@@ -14,7 +14,7 @@ interface State {
 
 /** One pair of I2C wires. What it does belongs to the running program, the object itself lives as long as its text. */
 export class TwoWire {
-  private readonly number: number;
+  readonly number: number;
   private readonly states = new WeakMap<Machine, State>();
   constructor(number = 0) {
     this.number = number;
@@ -91,6 +91,14 @@ const ask = (m: Machine, w: TwoWire, address: number, count: number): number => 
   s.inbox = w.ask(m, address, Math.min(count, TwoWire.room(m)));
   return s.inbox.length;
 };
+
+const wires = new WeakMap<Machine, TwoWire>();
+/** The I2C wires that a library takes when the program names none: those of the object Wire. */
+export function theWire(m: Machine): TwoWire {
+  let wire = wires.get(m);
+  if (!wire) wires.set(m, (wire = byName(m, TwoWire, (w) => w.number === 0) ?? new TwoWire(0)));
+  return wire;
+}
 
 export const WIRE: Library = {
   classes: {

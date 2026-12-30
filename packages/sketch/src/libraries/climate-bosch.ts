@@ -1,10 +1,11 @@
-import { takes } from '../core.ts';
+import { after, takes } from '../core.ts';
 import { celsiusOf, fineOf, pascalsOf, percentOf, trimOf, type Trim } from '../devices/climate-bosch.ts';
 import type { Functions, Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
-import { after, OneSensor, theWire } from './climate-sensor.ts';
+import { OneSensor } from './climate-sensor.ts';
 import { outputs, shift, SPI_OBJECT, type Spi } from './spi.ts';
 import type { TwoWire } from './wire.ts';
+import { theWire } from './wire.ts';
 
 /** How a program reaches the chip: two wires, or four with the pins it names. */
 interface Way {

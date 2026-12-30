@@ -1,6 +1,5 @@
 import { Ref, type Machine } from '../machine.ts';
-import { theWire } from './climate-sensor.ts';
-import { TwoWire } from './wire.ts';
+import { theWire, TwoWire } from './wire.ts';
 
 /** Writes a value to where the program wants it: `&x`. */
 export const put = (to: unknown, value: unknown): void => {

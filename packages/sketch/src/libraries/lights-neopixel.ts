@@ -1,6 +1,6 @@
 import { mode, takes } from '../core.ts';
 import { Ws2812 } from '../devices/lights.ts';
-import type { Library } from '../library.ts';
+import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { explain, partsAt, type Asked } from './lights-find.ts';
 
@@ -43,6 +43,8 @@ class Strip {
   /** 256: as bright as asked for. */
   scale = 256;
   private begun = false;
+  /** Microsecond at which the first color was set, until something is shown. */
+  private waiting: number | undefined;
   /** Microsecond at which the last byte was out. */
   private done = -300;
 
@@ -67,13 +69,29 @@ class Strip {
   }
 
   show(m: Machine): void {
+    this.waiting = Infinity;
     if (!this.count) return;
     if (!this.begun) return m.world.note('neopixel begin', 'Işıklar yanmıyor, çünkü setup içinde begin() yok.', 'The lights stay dark because begin() is missing in setup.');
     // The strip takes a break of 300 µs as the end of the data.
     m.time = Math.max(m.time, this.done + 300);
-    if (this.pin >= 0) shine(m, this.pin, this.bytes);
+    if (this.pin >= 0 && shine(m, this.pin, this.bytes)) this.compare(m);
     m.time += this.bytes.length * 8 * (this.type & 0x100 ? 2.5 : 1.25);
     this.done = m.time;
+  }
+
+  /** The lights here all want green, red and blue, in this order. */
+  private compare(m: Machine): void {
+    const { type, each, bytes } = this;
+    if ((type & 0xff) === typeOf('GRB') || !bytes.some((v, i) => v !== bytes[i - (i % each)])) return;
+    if (each === 4) m.world.note('neopixel white', 'Renkler yanlış ışıklara gidiyor: program her ışık için dört değer gönderiyor, ama bu ışıkların beyazı yok ve üç değer bekliyor. NEO_GRBW yerine NEO_GRB yaz.', 'The colors go to the wrong lights: the program sends four values for each light, but these have no white of their own and expect three. Write NEO_GRB in place of NEO_GRBW.');
+    else m.world.note('neopixel order', 'Renkler karışıyor, çünkü bu ışıklar önce yeşili bekler. Şeridi NEO_GRB + NEO_KHZ800 ile kur.', 'The colors are mixed up because these lights expect green first. Make the strip with NEO_GRB + NEO_KHZ800.');
+  }
+
+  /** A color is set, which takes some microseconds. Without show() it only stands in the memory of the board. */
+  wait(m: Machine, micros: number): void {
+    takes(m, micros);
+    this.waiting ??= m.time;
+    if (m.time - this.waiting > 1e6) m.world.note('neopixel show', 'Renkler ayarlandı ama ışıklara gönderilmedi. setPixelColor satırlarından sonra show() yaz.', 'The colors were set but not sent to the lights. Write show() behind the lines with setPixelColor.');
   }
 
   set(n: number, r: number, g: number, b: number, w = 0): void {
@@ -108,7 +126,7 @@ class Strip {
   fill(m: Machine, color: number, first: number, count: number): void {
     const end = count ? Math.min(this.count, first + count) : this.count;
     for (let n = first; n < end; n++) this.paint(n, color);
-    takes(m, Math.max(0, end - first) * 5);
+    this.wait(m, Math.max(0, end - first) * 5);
   }
 
   rainbow(m: Machine, first: number, rounds: number, saturation: number, value: number, soft: number): void {
@@ -124,7 +142,19 @@ class Strip {
 
 const words = (c: number, f: (v: number) => number): number => pack(f((c >>> 16) & 255), f((c >>> 8) & 255), f(c & 255), f(c >>> 24));
 
+/** What needs no strip. Programs write `strip.Color(…)` or `Adafruit_NeoPixel::Color(…)`. */
+const FREE: Record<string, (m: Machine, ...values: number[]) => number> = {
+  'uint32_t Color(uint8_t r, uint8_t g, uint8_t b)': (_m, r, g, b) => pack(r!, g!, b!),
+  'uint32_t Color(uint8_t r, uint8_t g, uint8_t b, uint8_t w)': (_m, r, g, b, w) => pack(r!, g!, b!, w),
+  'uint32_t ColorHSV(uint16_t hue, uint8_t saturation = 255, uint8_t value = 255)': (m, hue, saturation, value) => (takes(m, 20), pack(...wheel(hue! / 65536, saturation!, value!))),
+  'uint8_t sine8(uint8_t x)': (_m, x) => Math.floor((Math.sin((x! / 128) * Math.PI) + 1) * 127.5 + 0.5),
+  'uint8_t gamma8(uint8_t x)': (_m, x) => gamma(x!),
+  'uint32_t gamma32(uint32_t color)': (_m, color) => words(color!, gamma),
+};
+const free = (as: (text: string, f: (m: Machine, ...values: number[]) => number) => [string, Functions[string]]): Functions => Object.fromEntries(Object.entries(FREE).map(([text, f]) => as(text, f)));
+
 export const NEOPIXEL: Library = {
+  functions: free((text, f) => [text.replace(' ', ' Adafruit_NeoPixel::'), f]),
   classes: {
     Adafruit_NeoPixel: {
       make: {
@@ -136,9 +166,9 @@ export const NEOPIXEL: Library = {
         'void show()': (m: Machine, s: Strip) => s.show(m),
         'bool canShow()': () => 1,
         'void clear()': (_m: Machine, s: Strip) => void s.bytes.fill(0),
-        'void setPixelColor(uint16_t n, uint32_t color)': (m: Machine, s: Strip, n: number, color: number) => (takes(m, 5), s.paint(n, color)),
-        'void setPixelColor(uint16_t n, uint8_t r, uint8_t g, uint8_t b)': (m: Machine, s: Strip, n: number, r: number, g: number, b: number) => (takes(m, 5), s.set(n, r, g, b)),
-        'void setPixelColor(uint16_t n, uint8_t r, uint8_t g, uint8_t b, uint8_t w)': (m: Machine, s: Strip, n: number, r: number, g: number, b: number, w: number) => (takes(m, 6), s.set(n, r, g, b, w)),
+        'void setPixelColor(uint16_t n, uint32_t color)': (m: Machine, s: Strip, n: number, color: number) => (s.wait(m, 5), s.paint(n, color)),
+        'void setPixelColor(uint16_t n, uint8_t r, uint8_t g, uint8_t b)': (m: Machine, s: Strip, n: number, r: number, g: number, b: number) => (s.wait(m, 5), s.set(n, r, g, b)),
+        'void setPixelColor(uint16_t n, uint8_t r, uint8_t g, uint8_t b, uint8_t w)': (m: Machine, s: Strip, n: number, r: number, g: number, b: number, w: number) => (s.wait(m, 6), s.set(n, r, g, b, w)),
         'uint32_t getPixelColor(uint16_t n)': (_m: Machine, s: Strip, n: number) => s.get(n),
         'void fill(uint32_t color = 0, uint16_t first = 0, uint16_t count = 0)': (m: Machine, s: Strip, color: number, first: number, count: number) => s.fill(m, color, first, count),
         'void setBrightness(uint8_t level)': (m: Machine, s: Strip, level: number) => s.bright(m, level),
@@ -155,12 +185,7 @@ export const NEOPIXEL: Library = {
         },
         'int16_t getPin()': (_m: Machine, s: Strip) => s.pin,
         'uint8_t* getPixels()': (_m: Machine, s: Strip) => new Ref(s.bytes, 0),
-        'uint32_t Color(uint8_t r, uint8_t g, uint8_t b)': (_m: Machine, _s: Strip, r: number, g: number, b: number) => pack(r, g, b),
-        'uint32_t Color(uint8_t r, uint8_t g, uint8_t b, uint8_t w)': (_m: Machine, _s: Strip, r: number, g: number, b: number, w: number) => pack(r, g, b, w),
-        'uint32_t ColorHSV(uint16_t hue, uint8_t saturation = 255, uint8_t value = 255)': (m: Machine, _s: Strip, hue: number, saturation: number, value: number) => (takes(m, 20), pack(...wheel(hue / 65536, saturation, value))),
-        'uint8_t sine8(uint8_t x)': (_m: Machine, _s: Strip, x: number) => Math.floor((Math.sin((x / 128) * Math.PI) + 1) * 127.5 + 0.5),
-        'uint8_t gamma8(uint8_t x)': (_m: Machine, _s: Strip, x: number) => gamma(x),
-        'uint32_t gamma32(uint32_t color)': (_m: Machine, _s: Strip, color: number) => words(color, gamma),
+        ...free((text, f) => [text, (m: Machine, _s: Strip, ...values: number[]) => f(m, ...values)]),
         'void rainbow(uint16_t first = 0, int8_t rounds = 1, uint8_t saturation = 255, uint8_t value = 255, bool soft = true)': (m: Machine, s: Strip, first: number, rounds: number, saturation: number, value: number, soft: number) => s.rainbow(m, first, rounds, saturation, value, soft),
       },
     },

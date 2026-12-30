@@ -1,8 +1,7 @@
-import { mode, write } from '../core.ts';
+import { after, mode, write } from '../core.ts';
 import type { Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
 import { RANGE_BEAT } from '../devices/measure-light.ts';
-import { after } from './climate-sensor.ts';
 import { enumOf, Link, pairOf, put, until } from './measure-link.ts';
 import type { TwoWire } from './wire.ts';
 

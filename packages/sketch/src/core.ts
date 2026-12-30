@@ -3,6 +3,16 @@ import type { Functions, Library } from './library.ts';
 import { FnRef, Ref, type Machine } from './machine.ts';
 import { isChars, isNum, type Type } from './types.ts';
 
+/** Lets the circuit go on for a while. The program goes on with what `then` gives. */
+export function after(m: Machine, us: number, then: () => unknown): number {
+  const until = m.time + us;
+  m.wait = { until, test: () => (m.time >= until ? then() : undefined) };
+  return 0;
+}
+
+/** An object that the program uses by its name, such as Serial. Undefined when it never does. */
+export const byName = <T>(m: Machine, kind: abstract new (...values: never[]) => T, fits: (one: T) => boolean = () => true): T | undefined => m.code.consts.find((c): c is T => c instanceof kind && fits(c as T));
+
 /** Microseconds for one call: on the small chips, on the fast ones. */
 export const takes = (m: Machine, avr: number, fast = avr / 25): void => {
   m.time += m.world.chip.kind === 'avr' ? avr : fast;

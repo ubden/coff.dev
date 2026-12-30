@@ -1,7 +1,6 @@
-import { SerialLine, takes } from '../core.ts';
+import { byName, SerialLine, takes } from '../core.ts';
 import type { Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
-import { TwoWire } from './wire.ts';
 
 /** What a sensor of the Adafruit libraries measures, by the numbers of `sensors_type_t`. */
 export const KIND = { acceleration: 1, magnetic: 2, orientation: 3, gyro: 4, light: 5, pressure: 6, proximity: 8, humidity: 12, temperature: 13, voltage: 15, current: 16, color: 17 } as const;
@@ -55,24 +54,6 @@ export class OneSensor {
   get address(): Ref {
     return new Ref([this], 0);
   }
-}
-
-/** An object that the program uses by its name, such as Serial. Undefined when it never does. */
-const byName = <T>(m: Machine, kind: abstract new (...values: never[]) => T, fits: (one: T) => boolean = () => true): T | undefined => m.code.consts.find((c): c is T => c instanceof kind && fits(c as T));
-
-const wires = new WeakMap<Machine, TwoWire>();
-/** The I2C wires that a library takes when the program names none: those of the object Wire. */
-export function theWire(m: Machine): TwoWire {
-  let wire = wires.get(m);
-  if (!wire) wires.set(m, (wire = byName(m, TwoWire, (w) => (w as unknown as { number: number }).number === 0) ?? new TwoWire(0)));
-  return wire;
-}
-
-/** Lets the circuit go on for a while. The program goes on with what `then` gives. */
-export function after(m: Machine, us: number, then: () => unknown): number {
-  const until = m.time + us;
-  m.wait = { until, test: () => (m.time >= until ? then() : undefined) };
-  return 0;
 }
 
 const details = (m: Machine, s: OneSensor): void => {
