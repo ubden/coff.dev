@@ -1,9 +1,12 @@
 import type { Text } from '@coff/catalog';
 import { fromBytes, lex, toBytes } from './lex.ts';
+import { seenAs } from './libraries/radio-bytes.ts';
 import { signature, typeOf, type LibClass, type Library, type Signature } from './library.ts';
 import { copy, FnRef, Op, Ref, wrap, type Chip, type Code, type FnInfo, type Machine, type Native } from './machine.ts';
-import { parse, type Program } from './parse.ts';
+import { parse, takings, type Program, type Taking } from './parse.ts';
 import { closest, fail, type Problem, type Spot } from './problem.ts';
+import { stay } from './sleep.ts';
+import { facing, serves } from './stream.ts';
 import { ANY, BOOL, isChars, isNum, isText, isWhole, sameType, sizeOf, STRING, typeName, VOID, type Decl, type Expr, type Fn, type Num, type Sizes, type Stmt, type Struct, type Type } from './types.ts';
 
 export interface Setting {
@@ -38,12 +41,32 @@ export interface Variable {
 }
 
 interface Var {
-  where: 'local' | 'global';
+  /** `taken`: a lambda took it along from the function around it. */
+  where: 'local' | 'global' | 'taken';
   slot: number;
   type: Type;
   isConst?: boolean | undefined;
   /** Known before the program runs. */
   value?: number;
+  /** Only its value is known here, not where it lies. */
+  bare?: boolean;
+}
+
+/** What the function that is being written can see around itself. */
+interface Around {
+  fn: Fn | undefined;
+  scopes: Map<string, Var>[];
+  /** For a lambda: the function it stands in. */
+  around: Around | undefined;
+  taken: Taken | undefined;
+}
+
+/** What a lambda takes along. It lies in one list, which waits in the first free place of the lambda. */
+interface Taken {
+  how: Taking;
+  slot: number;
+  /** In the order of the list. The object of the class is called `this`. */
+  list: { name: string; ref: boolean; v: Var }[];
 }
 
 /** Where a value lies. `at`: its list and its index are on the stack. */
@@ -56,6 +79,8 @@ const kindOf = (t: Num): number => (t.size === 1 ? 0 : t.size === 2 ? 2 : 4) + (
 const wholeText: Native = (_m, v: number) => String(v);
 const charText: Native = (_m, v: number) => String.fromCharCode(v & 255);
 const floatText: Native = (_m, v: number) => decimals(v, 2);
+const lettersIn: Native = (_m, text: string) => text.length;
+const letterAt: Native = (m, text: string, i: number) => (m.world.chip.kind === 'avr' ? (text.charCodeAt(i) << 24) >> 24 : text.charCodeAt(i));
 /** Text up to the zero at its end. */
 export function charsText(m: Machine, r: unknown): string {
   if (!(r instanceof Ref)) {
@@ -73,19 +98,93 @@ export function charsText(m: Machine, r: unknown): string {
 /** What the board does between two rounds of loop(). */
 const between: Native = (m) => void (m.time += m.world.chip.kind === 'avr' ? 0.4 : 2);
 const boxed: Native = (_m, v: unknown) => new Ref([v], 0);
+/** `Print` and `Stream` stand for everything that takes and gives text: a screen, a line, a connection. */
+/** Print and Stream: a function that asks for one of them takes everything that text goes into, or that bytes come out of. */
+const takesAll = (t: Type): boolean => t.k === 'lib' && (t.name === 'Print' || t.name === 'Stream');
 const toFlag: Native = (_m, v: { truth?: () => boolean }) => (v?.truth ? Number(v.truth()) : 1);
 const stringAt: Native = (_m, s: string, i: number) => (i >= 0 && i < s.length ? signedChar(s.charCodeAt(i)) : 0);
+/** The machine works with 32 bits here. Numbers of 64 bits take the long way: as whole numbers without a limit. */
+const big = (v: number): bigint => BigInt(Number.isFinite(v) ? Math.trunc(v) : 0);
+const wide = (fit: typeof BigInt.asIntN): Record<string, Native> => {
+  const both = (of: (a: bigint, b: bigint) => bigint): Native => (_m, a: number, b: number) => Number(fit(64, of(fit(64, big(a)), big(b))));
+  return { '&': both((a, b) => a & b), '|': both((a, b) => a | b), '^': both((a, b) => a ^ b), '<<': both((a, b) => a << (b & 63n)), '>>': both((a, b) => a >> (b & 63n)) };
+};
+const WIDE = { signed: wide(BigInt.asIntN), whole: wide(BigInt.asUintN) };
 const stringPut: Native = (_m, r: Ref, i: number, c: number) => {
   const s = r.at[r.i] as string;
   if (i >= 0 && i < s.length) r.at[r.i] = s.slice(0, i) + String.fromCharCode(c & 255) + s.slice(i + 1);
 };
 const signedChar = (c: number) => (c << 24) >> 24;
 
+/** The types of what a function takes, for libraries that call it back. */
+export const paramsOf = new WeakMap<FnInfo, Type[]>();
+
+/** Lambdas that took something along. Each one is a function of its own, with the same code as the others from its place. */
+interface Bundle {
+  held: unknown[];
+  /** The function that made it, while variables of this function are in use. */
+  maker?: unknown;
+}
+const bundles = new WeakMap<Machine, { of: Map<number, Bundle>; used: Map<number, number[]> }>();
+/** Numbers of the copies of a lambda. Every start of the program takes the same ones again. */
+const copies = new WeakMap<FnInfo[], Map<number, number[]>>();
+/** So many different ones of a lambda can be in use. Then the oldest one makes room. */
+const BUNDLES = 500;
+const inner = (m: Machine) => m as unknown as { fn: number; fp: number; stack: unknown[]; frames: { fp: number }[] };
+/** The call in which the function runs whose variable lies here. */
+const ownerOf = (m: Machine, place: number): unknown => {
+  const { frames } = inner(m);
+  let [depth, { fp }] = [frames.length, inner(m)];
+  while (depth > 0 && place < fp) fp = frames[--depth]!.fp;
+  return frames[depth - 1];
+};
+
+/** Ties what a lambda takes along to it. */
+const bundle: Native = (m: Machine, f: FnRef, ...held: unknown[]) => {
+  let all = bundles.get(m);
+  if (!all) bundles.set(m, (all = { of: new Map(), used: new Map() }));
+  let used = all.used.get(f.fn);
+  if (!used) all.used.set(f.fn, (used = []));
+  const same = (a: unknown, b: unknown) => a === b || (a instanceof Ref && b instanceof Ref && a.at === b.at && a.i === b.i);
+  const { stack } = inner(m);
+  const highest = Math.max(-1, ...held.map((h) => (h instanceof Ref && h.at === stack ? h.i : -1)));
+  const maker = highest < 0 ? undefined : ownerOf(m, highest);
+  for (const id of used) {
+    const one = all.of.get(id)!;
+    if (one.maker === maker && held.every((h, i) => same(h, one.held[i]))) return new FnRef(id);
+  }
+  const { functions } = m.code;
+  let pool = copies.get(functions);
+  if (!pool) copies.set(functions, (pool = new Map()));
+  let mine = pool.get(f.fn);
+  if (!mine) pool.set(f.fn, (mine = []));
+  let id = used.length < BUNDLES ? mine[used.length] : used.shift();
+  if (id === undefined) {
+    const info = functions[f.fn]!;
+    const twin = { ...info };
+    paramsOf.set(twin, paramsOf.get(info)!);
+    mine.push((id = functions.push(twin) - 1));
+  }
+  used.push(id);
+  all.of.set(id, { held, maker });
+  return new FnRef(id);
+};
+/** What the lambda that starts here has taken along. */
+const unbundle: Native = (m: Machine) => {
+  const { fn, frames } = inner(m);
+  const one = bundles.get(m)?.of.get(fn);
+  if (one?.maker && !frames.includes(one.maker as { fp: number })) m.stop('Bu işlev [&] ile bir fonksiyonun değişkenini kullanıyor, ama o fonksiyon çoktan bitti ve değişkeni artık yok. Değişkeni en üste, fonksiyonların dışına taşı ya da [=] ile kopyasını al.', 'This function uses a variable of another function through [&], but that function has ended and its variable is gone. Move the variable to the top, outside of all functions, or take a copy with [=].');
+  return one?.held ?? [];
+};
+
 export function decimals(v: number, digits: number): string {
   if (Number.isNaN(v)) return 'nan';
   if (!Number.isFinite(v)) return v < 0 ? '-inf' : 'inf';
   return v.toFixed(Math.max(0, Math.min(20, digits)));
 }
+
+/** Real libraries that are not here yet and are called almost like one that is. Nobody who writes them has made a mistake. */
+const OTHERS = new Set(['Adafruit_GPS.h', 'ESPUI.h', 'MQTT.h', 'WebSocketServer.h']);
 
 export function compile(source: string, setting: Setting): Compiled {
   const { sizes, libraries } = setting;
@@ -100,11 +199,19 @@ export function compile(source: string, setting: Setting): Compiled {
     const lib = libraries[name];
     if (!lib) {
       if (!at) throw new Error(`a library needs the unknown "${name}"`);
-      const near = closest(name, Object.keys(libraries));
+      const near = OTHERS.has(name) ? undefined : closest(name, Object.keys(libraries));
       if (near) fail(at, `"${name}" bulunamadı. "${near}" mi demek istedin?`, `"${name}" was not found. Did you mean "${near}"?`);
       return fail(at, `"${name}" kütüphanesi burada henüz yok. Program gerçek kartta çalışır.`, `The library "${name}" is not here yet. The program works on a real board.`);
     }
     const other = setting.family && lib.instead?.[setting.family];
+    // An empty name: this board has no radio, and no other library helps.
+    if (other === '' && at) {
+      // Some of the other boards do have WiFi, but the library was made for the chips of Espressif.
+      const why = setting.family === 'avr' ? { tr: ": kartın WiFi'si yok", en: ': it has no WiFi' } : { tr: '', en: '' };
+      fail(at, `"${name}" bu kartta çalışmaz${why.tr}. ESP32 ya da ESP8266 taşıyan bir kart seç.`, `"${name}" does not work on this board${why.en}. Choose a board with an ESP32 or ESP8266.`);
+    }
+    // A library that needs WiFi gets the one of this board.
+    if (other && !at && !libraries[other]?.needs?.includes(name)) return include(other, undefined);
     if (other && at) fail(at, `Bu kartta "${name}" kütüphanesi yok. Yerine "${other}" yaz.`, `This board has no library "${name}". Write "${other}" instead.`);
     for (const n of lib.needs ?? []) include(n, undefined);
     used.push(lib);
@@ -182,6 +289,8 @@ class Compiler {
   private locals = 0;
   private most = 0;
   private fn: Fn | undefined;
+  private around: Around | undefined;
+  private taken: Taken | undefined;
   private breaks: number[][] = [];
   private continues: number[][] = [];
   private at: Spot = { line: 1, col: 1, length: 1 };
@@ -230,6 +339,10 @@ class Compiler {
     for (const [d, v] of later) {
       this.at = d.at;
       this.begin(d, v);
+      if (d.stays) {
+        this.push(v.slot);
+        this.native(stay, 1, true);
+      }
     }
     for (const name of ['setup', 'loop']) {
       const again = this.ops.length;
@@ -238,6 +351,17 @@ class Compiler {
       if (this.functions[id]!.gives) this.emit(Op.POP);
       if (name !== 'loop') continue;
       this.native(between, 0, true);
+      // A function with this name runs after each loop when something came over the serial line.
+      const heard = program.functions.find((f) => f.name === 'serialEvent' && !f.params.length);
+      const [line, there] = [this.libNames.get('Serial'), this.methods.get('HardwareSerial')?.get('available')?.[0]];
+      if (heard && line && there) {
+        this.push(line.value);
+        this.native(there.native, 1);
+        const nothing = this.jump(Op.JZ);
+        this.emit(Op.CALL, this.number(heard));
+        if (this.functions[this.number(heard)]!.gives) this.emit(Op.POP);
+        this.land(nothing);
+      }
       this.emit(Op.JMP, again);
     }
     const locals = this.most;
@@ -311,18 +435,70 @@ class Compiler {
   // Names
 
   private find(name: string): Var | undefined {
-    for (let i = this.scopes.length - 1; i >= 0; i--) {
+    const near = this.near(name) ?? this.scopes[0]!.get(name);
+    if (near) return near;
+    // What belongs to the class as a whole
+    const cls = this.kin;
+    return cls && !name.includes('::') ? this.scopes[0]!.get(`${cls.name}::${name}`) : undefined;
+  }
+
+  /** A variable of the function that is being written, or one of the function around a lambda. */
+  private near(name: string): Var | undefined {
+    for (let i = this.scopes.length - 1; i > 0; i--) {
       const v = this.scopes[i]!.get(name);
       if (v) return v;
     }
-    // What belongs to the class as a whole
-    const cls = this.fn?.of ?? this.fn?.within;
-    return cls && !name.includes('::') ? this.scopes[0]!.get(`${cls.name}::${name}`) : undefined;
+    const { around, taken } = this;
+    if (!around || !taken) return undefined;
+    const old = taken.list.find((t) => t.name === name);
+    if (old) return old.v;
+    const v = this.from(around, () => this.near(name));
+    // Static variables lie with the global ones and need no brackets.
+    if (!v || v.where === 'global') return v;
+    const itself = taken.how.names.get(name) ?? (taken.how.all && taken.how.all === '&');
+    if (itself === undefined) {
+      if (v.value !== undefined) return { ...v, bare: true };
+      return fail(this.at, `"${name}" dıştaki fonksiyonun değişkeni. İşlevin köşeli parantezine yaz: [&${name}] ya da kopyası için [${name}]`, `"${name}" belongs to the function around this one. Write it into the square brackets: [&${name}], or [${name}] for a copy.`);
+    }
+    const type = v.type.k === 'ref' ? v.type.to : v.type;
+    const mine: Var = { where: 'taken', slot: taken.list.length, type: itself ? { k: 'ref', to: type } : type, isConst: v.isConst, ...(v.value !== undefined && { value: v.value }) };
+    taken.list.push({ name, ref: itself, v: mine });
+    return mine;
+  }
+
+  /** Works something out with the eyes of the function around a lambda. */
+  private from<T>(there: Around, work: () => T): T {
+    const here: Around = { fn: this.fn, scopes: this.scopes, around: this.around, taken: this.taken };
+    Object.assign(this, there);
+    const out = work();
+    Object.assign(this, here);
+    return out;
+  }
+
+  /** The class whose names count here. */
+  private get kin(): Struct | undefined {
+    return this.fn?.of ?? this.fn?.within ?? (this.around && this.from(this.around, () => this.kin));
+  }
+
+  /** The class whose object is at hand: that of a method, or what a lambda in a method took along. */
+  private get home(): Struct | undefined {
+    if (this.fn?.of || !this.around || !this.taken) return this.fn?.of;
+    const { self, all } = this.taken.how;
+    return self || all ? this.from(this.around, () => this.home) : undefined;
+  }
+
+  /** Puts the object of the class on the stack. */
+  private self(): void {
+    if (this.fn!.of) return this.emit(Op.LOAD, 0);
+    const { list, slot } = this.taken!;
+    let i = list.findIndex((t) => t.name === 'this');
+    if (i < 0) i = list.push({ name: 'this', ref: false, v: { where: 'taken', slot: list.length, type: VOID } }) - 1;
+    this.emit(Op.LOAD, slot, Op.FIELD, i);
   }
 
   /** Functions of the program with this name. */
   private mine(name: string): Fn[] {
-    const cls = this.fn?.of ?? this.fn?.within;
+    const cls = this.kin;
     const inner = cls ? this.program.functions.filter((f) => f.name === `${cls.name}::${name}`) : [];
     return inner.length ? inner : this.program.functions.filter((f) => f.name === name);
   }
@@ -334,11 +510,14 @@ class Compiler {
   }
 
   private field(name: string): number {
-    return this.fn?.of ? this.fn.of.fields.findIndex((f) => f.name === name) : -1;
+    return this.home?.fields.findIndex((f) => f.name === name) ?? -1;
   }
 
   private unknown(name: string, at: Spot, isCall: boolean): never {
-    const lib = Object.entries(this.setting.libraries).find(([header, l]) => header && !this.used.includes(l) && (l.functions && Object.keys(l.functions).some((s) => s.includes(` ${name}(`)) || (l.classes && name in l.classes) || (l.objects && name in l.objects) || (l.constants && name in l.constants)));
+    const cls = this.home ? undefined : this.kin;
+    if (this.around && cls && [...cls.fields, ...cls.methods].some((f) => f.name === name)) fail(at, `"${name}" bu sınıfa ait. İşlevin köşeli parantezine this yaz: [this]`, `"${name}" belongs to this class. Write this into the square brackets: [this]`);
+    const { family } = this.setting;
+    const lib = Object.entries(this.setting.libraries).find(([header, l]) => header && !this.used.includes(l) && !(family && l.instead?.[family] !== undefined) && (l.functions && Object.keys(l.functions).some((s) => s.includes(` ${name}(`)) || (l.classes && name in l.classes) || (l.objects && name in l.objects) || (l.constants && name in l.constants)));
     if (lib) fail(at, `"${name}" için programın en üstüne #include <${lib[0]}> yaz.`, `Write #include <${lib[0]}> at the top of the program to use "${name}".`);
     const names = function* (this: Compiler) {
       for (const s of this.scopes) yield* s.keys();
@@ -346,10 +525,11 @@ class Compiler {
       yield* this.libFunctions.keys();
       yield* this.libNames.keys();
       yield* this.program.names.keys();
-      yield* this.fn?.of?.fields.map((f) => f.name) ?? [];
-      yield* this.fn?.of?.methods.map((f) => f.name) ?? [];
+      yield* this.home?.fields.map((f) => f.name) ?? [];
+      yield* this.home?.methods.map((f) => f.name) ?? [];
       yield* ['if', 'while', 'for', 'true', 'false', 'return'];
     }.call(this);
+    if (name === 'LED_BUILTIN') fail(at, 'Bu kartta LED_BUILTIN adı yok. Yakmak istediğin LED hangi pindeyse onun numarasını yaz, örneğin 2.', 'This board has no name LED_BUILTIN. Write the number of the pin your LED is on, for example 2.');
     const near = closest(name, names);
     if (near) fail(at, `"${name}" bilinmiyor. "${near}" mi demek istedin?${near.toLowerCase() === name.toLowerCase() ? ' Büyük ve küçük harf fark eder.' : ''}`, `"${name}" is unknown. Did you mean "${near}"?${near.toLowerCase() === name.toLowerCase() ? ' Upper and lower case matter.' : ''}`);
     if (isCall) fail(at, `"${name}" adında bir fonksiyon yok.`, `There is no function named "${name}".`);
@@ -405,13 +585,13 @@ class Compiler {
       case 'null':
         return { k: 'ptr', to: VOID };
       case 'this':
-        if (!this.fn?.of) fail(e.at, '"this" yalnız bir sınıfın içinde olur.', '"this" only works inside of a class.');
-        return { k: 'ptr', to: this.fn.of };
+        if (!this.home) return fail(e.at, this.around && this.kin ? 'İşlevin köşeli parantezine this yaz: [this]' : '"this" yalnız bir sınıfın içinde olur.', this.around && this.kin ? 'Write this into the square brackets: [this]' : '"this" only works inside of a class.');
+        return { k: 'ptr', to: this.home };
       case 'name': {
         const v = this.find(e.name);
         if (v) return v.type;
         const f = this.field(e.name);
-        if (f >= 0) return this.fn!.of!.fields[f]!.type;
+        if (f >= 0) return this.home!.fields[f]!.type;
         const own = this.named(e.name);
         if (own) return own.type;
         const fn = this.mine(e.name)[0];
@@ -478,7 +658,8 @@ class Compiler {
       case 'list':
         return fail(e.at, '{ } ile verilen değerler burada olmaz.', 'Values in { } cannot stand here.');
       case 'lambda':
-        this.settle(e.fn);
+        // Written right here, while the variables around it are known. The rest jumps over it.
+        this.aside(e.fn);
         return { k: 'fn', ret: e.fn.ret, params: e.fn.params.map((p) => p.type) };
       case 'make':
         return { k: 'ptr', to: e.type };
@@ -489,7 +670,8 @@ class Compiler {
     if (e.op === ',') return this.typeOf(e.b);
     const [a, b] = [this.typeOf(e.a), this.typeOf(e.b)];
     const own = this.operator(e, a);
-    if (own) return own.ret;
+    // `doc["name"] | "nobody"` gives a text.
+    if (own) return own.ret.k === 'any' ? this.decayed(b) : own.ret;
     if (['==', '!=', '<', '>', '<=', '>=', '&&', '||'].includes(e.op)) return BOOL;
     if (isNum(a) && isNum(b)) {
       if (e.op === '<<' || e.op === '>>') return this.grown(a);
@@ -502,6 +684,7 @@ class Compiler {
     if (e.op === '+' && y.k === 'ptr' && isWhole(x)) return y;
     if (e.op === '-' && x.k === 'ptr' && y.k === 'ptr') return this.int;
     const wrong = isNum(a) ? b : a;
+    if (this.open(a) || this.open(b)) this.saySo(e.at);
     return fail(e.at, `"${e.op}" ${named(a).tr} ile ${named(b).tr} arasında çalışmaz.${wrong.k === 'string' ? ' Sayıya çevirmek için .toInt() yaz.' : ''}`, `"${e.op}" does not work between ${named(a).en} and ${named(b).en}.${wrong.k === 'string' ? ' Write .toInt() to get a number.' : ''}`);
   }
 
@@ -510,6 +693,21 @@ class Compiler {
     if (a.k === 'struct') return this.pick(this.libFunctions.get(`operator${e.op}`) ?? [], [e.a, e.b]);
     const list = a.k === 'lib' ? this.methods.get(a.name)?.get(`operator${e.op}`) : undefined;
     return list && this.pick(list, [e.b]);
+  }
+
+  /** What turns an object of a library into this type: `int x = doc["x"];`. The class has a method with a name of ours for it. */
+  private turned(from: Type, to: Type): Signature | undefined {
+    if (from.k !== 'lib') return undefined;
+    const way = isNum(to) ? (to.name === 'bool' ? 'as_bool' : 'as_number') : to.k === 'string' ? 'as_text' : isChars(to) ? 'as_chars' : to.k === 'lib' && to.name !== from.name ? `as_${to.name}` : '';
+    return this.methods.get(from.name)?.get(way)?.[0];
+  }
+
+  /** The value could be a number or a text, and nobody but the person knows which one. */
+  private open(t: Type): boolean {
+    return t.k === 'lib' && !!this.methods.get(t.name)?.has('as_text');
+  }
+  private saySo(at: Spot): never {
+    return fail(at, 'Bu değer sayı da olabilir metin de. Hangisi olduğunu yaz: .as<int>(), .as<float>() ya da .as<const char*>()', 'This value could be a number or a text. Say which one: .as<int>(), .as<float>() or .as<const char*>()');
   }
 
   /** `lamp.count` where the count belongs to the class as a whole. */
@@ -604,7 +802,7 @@ class Compiler {
         return type;
       case 'this':
         // The struct itself lies in the first place. Its address has to outlive the function.
-        this.emit(Op.LOAD, 0);
+        this.self();
         this.native(boxed, 1);
         return type;
       case 'name': {
@@ -658,12 +856,19 @@ class Compiler {
         this.cast(e, type);
         return type;
       case 'lambda':
-        this.push(this.fnRef(e.fn));
+        this.lambda(e);
         return type;
       case 'make': {
         if (e.n) {
           const n = this.known(e.n);
-          if (n === undefined) fail(e.n.at, 'Burada yalnız sabit bir sayı olur.', 'Only a fixed number works here.');
+          if (n === undefined) {
+            if (this.lively(e.type)) fail(e.n.at, 'Bu türden kaç tane yapılacağı önceden belli olmalı: sabit bir sayı yaz.', 'The number of objects of this kind has to be known in advance: write a fixed number.');
+            const one = this.factory(e.type, e.at);
+            const most = Math.floor((this.sizes.int === 2 ? 8_192 : 300_000) / sizeOf(e.type, this.sizes));
+            this.whole(e.n);
+            this.native((m: Machine, count: number) => (count < 0 || count > most ? m.stop(`Bu liste için yer yok: ${count} öğe isteniyor.`, `There is no room for this list: ${count} items are asked for.`) : new Ref(Array.from({ length: count }, () => one(m)), 0)), 1);
+            return type;
+          }
           this.fresh({ k: 'array', of: e.type, n }, e.at);
           this.push(0);
           this.emit(Op.MAKEREF);
@@ -719,17 +924,25 @@ class Compiler {
   private tryPlace(e: Expr): Place | undefined {
     if (e.k === 'name') {
       const v = this.find(e.name);
+      if (v?.bare) return undefined;
+      if (v?.where === 'taken') {
+        this.emit(Op.LOAD, this.taken!.slot);
+        this.push(v.slot);
+        if (v.type.k !== 'ref') return { k: 'at', type: v.type };
+        this.emit(Op.GET, Op.OPEN);
+        return { k: 'at', type: v.type.to };
+      }
       if (v) {
-        if (v.type.k !== 'ref') return { k: v.where, slot: v.slot, type: v.type };
+        if (v.type.k !== 'ref') return { k: v.where as 'local' | 'global', slot: v.slot, type: v.type };
         this.emit(v.where === 'local' ? Op.LOAD : Op.GLOAD, v.slot);
         this.emit(Op.OPEN);
         return { k: 'at', type: v.type.to };
       }
       const f = this.field(e.name);
       if (f < 0) return undefined;
-      this.emit(Op.LOAD, 0);
+      this.self();
       this.push(f);
-      return { k: 'at', type: this.fn!.of!.fields[f]!.type };
+      return { k: 'at', type: this.home!.fields[f]!.type };
     }
     if (e.k === 'member') {
       const shared = this.shared_(e);
@@ -775,7 +988,10 @@ class Compiler {
   }
 
   private hasPlace(e: Expr): boolean {
-    if (e.k === 'name') return !!this.find(e.name) || this.field(e.name) >= 0;
+    if (e.k === 'name') {
+      const v = this.find(e.name);
+      return v ? !v.bare : this.field(e.name) >= 0;
+    }
     if (e.k === 'member') return !this.libField(e);
     if (e.k === 'index') return this.indexed(e) ? this.hasPlace(this.indexed(e)!) : this.typeOf(e.of).k !== 'string';
     if (e.k === 'unary') return e.op === '*' ? this.typeOf(e.of).k !== 'fn' : e.op === '++' || e.op === '--';
@@ -792,6 +1008,7 @@ class Compiler {
   private writable(e: Expr): void {
     if (e.k === 'name') {
       const v = this.find(e.name);
+      if (v?.where === 'taken' && v.type.k !== 'ref' && !v.isConst && !this.taken!.how.mutable) fail(e.at, `İşlev "${e.name}" değişkeninin yalnız kopyasını aldı, o değişmez. Kendisini almak için köşeli paranteze [&${e.name}] yaz.`, `This function took only a copy of "${e.name}", which cannot change. Write [&${e.name}] into the square brackets to take the variable itself.`);
       if (v?.isConst && v.type.k !== 'ptr') fail(e.at, `"${e.name}" bir sabit (const), değeri değiştirilemez.`, `"${e.name}" is a constant (const), its value cannot change.`);
       if (!v && this.field(e.name) < 0 && (this.program.names.has(e.name) || this.libNames.has(e.name))) fail(e.at, `"${e.name}" bir sabit, değeri değiştirilemez.`, `"${e.name}" is a constant, its value cannot change.`);
     } else if (e.k === 'index' && e.of.k === 'name' && this.find(e.of.name)?.isConst && this.find(e.of.name)!.type.k === 'array') this.writable(e.of);
@@ -825,10 +1042,16 @@ class Compiler {
   /** Yes or no. */
   private truth(e: Expr): void {
     const t = this.value(e);
-    if (t.k === 'lib') return this.native(toFlag, 1);
+    if (t.k === 'lib') return this.flag(t.name);
     if (isNum(t) || t.k === 'ptr' || t.k === 'fn') return;
     if (t.k === 'array') return;
     fail(e.at, `Koşul için sayı ya da true/false gerekir, bu ${named(t).tr}.${t.k === 'string' ? ' Uzunluğuna bakmak için .length() yaz.' : ''}`, `A condition needs a number or true/false, but this is ${named(t).en}.${t.k === 'string' ? ' Write .length() to look at its length.' : ''}`);
+  }
+
+  /** Whether an object of a library stands for yes: `if (client)`. The object says so, or its class has a method for it. */
+  private flag(name: string): void {
+    const own = this.methods.get(name)?.get('truth')?.[0]?.native;
+    this.native(own ? (m, v: { truth?: () => boolean }) => Number(v?.truth ? v.truth() : own(m, v as never)) : toFlag, 1);
   }
 
   /** Puts a value on the stack as the given type. */
@@ -857,29 +1080,52 @@ class Compiler {
     this.emit(Op.REF, slot);
   }
 
+  private serving(from: Type, to: Type): boolean {
+    return from.k === 'lib' && to.k === 'lib' && from.name !== to.name && takesAll(to) && serves(this.methods.get(from.name), to.name);
+  }
+  /** Makes what lies on the stack fit for a function that wants a Print or a Stream. */
+  private face(from: Type, to: Type): void {
+    const native = this.serving(from, to) && from.k === 'lib' ? facing(this.methods.get(from.name)!) : undefined;
+    if (native) this.native(native, 1);
+  }
+
   private convert(from: Type, to: Type, e: Expr): void {
     if (isNum(from) && isNum(to)) return this.number_(from, to);
+    const way = this.turned(from, to);
+    if (way) {
+      this.native(way.native, 1);
+      if (isNum(to) && isNum(way.ret)) this.number_(way.ret, to);
+      return;
+    }
     if (to.k === 'string') {
       if (from.k === 'string') return;
       if (isChars(from)) {
         if (from.k === 'array') this.decay();
         return this.native(charsText, 1);
       }
+      if (isNum(from) && from.name === 'char') fail(e.at, `Tek tırnak içindeki bir harf (char) kendiliğinden String olmaz. Çift tırnak kullan: "a". Değişkeni String(…) içine yaz.`, 'A single character (char) does not turn into a String by itself. Use double quotes: "a". Put a variable into String(…).');
       if (isNum(from)) fail(e.at, `Bir sayı kendiliğinden metin olmaz. String(…) içine yaz.`, 'A number does not turn into a text by itself. Put it into String(…).');
     }
     if (to.k === 'ptr') {
       if (from.k === 'array' && (sameType(from.of, to.to) || to.to.k === 'void' || alike(from.of, to.to))) return this.decay();
+      if (from.k === 'ptr' && this.serving(from.to, to.to)) return this.face(from.to, to.to);
       if (from.k === 'ptr' && (sameType(from.to, to.to) || to.to.k === 'void' || from.to.k === 'void' || alike(from.to, to.to))) return;
       if (from.k === 'string' && isChars(to)) fail(e.at, 'Burada char* gerekiyor. String için sonuna .c_str() yaz.', 'A char* is needed here. Write .c_str() behind the String.');
       if (isNum(from) && this.known(e) === 0) return;
     }
     if (to.k === 'struct' && from.k === 'struct' && from.name === to.name) return this.emit(Op.COPY);
-    if (to.k === 'lib' && from.k === 'lib' && from.name === to.name) return;
+    if (to.k === 'lib' && from.k === 'lib' && (from.name === to.name || this.serving(from, to))) {
+      if (from.name !== to.name) return this.face(from, to);
+      // Two variables share one object, unless the class says how to make a second one: an address is a value.
+      const second = this.methods.get(to.name)?.get(`as_${to.name}`)?.[0];
+      if (second && this.hasPlace(e)) this.native(second.native, 1);
+      return;
+    }
     if (to.k === 'fn' && from.k === 'fn') return;
     if (to.k === 'fn' && from.k === 'ptr' && e.k === 'null') return;
     if (to.k === 'array' && from.k === 'array' && sameType(from.of, to.of)) fail(e.at, 'Bir liste "=" ile kopyalanmaz. Öğeleri bir döngüyle tek tek kopyala.', 'A list is not copied with "=". Copy its items one by one in a loop.');
     if (isNum(to) && to.name === 'bool' && (from.k === 'ptr' || from.k === 'fn')) return this.emit(Op.BOOL);
-    if (isNum(to) && to.name === 'bool' && from.k === 'lib') return this.native(toFlag, 1);
+    if (isNum(to) && to.name === 'bool' && from.k === 'lib') return this.flag(from.name);
     if (to.k === 'struct') {
       const maker = to.makers.find((m) => m.params.length === 1);
       if (maker) return this.makeFrom(to, maker, from, e);
@@ -933,6 +1179,7 @@ class Compiler {
       if (t.k === 'array') this.decay();
       return this.native(charsText, 1);
     }
+    if (this.open(t)) this.saySo(at);
     if (!isNum(t)) fail(at, `${sentence(named(t).tr)} ve metne çevrilemez.`, `This is ${named(t).en} and cannot turn into a text.`);
     this.native(t.float ? floatText : t.name === 'char' ? charText : wholeText, 1);
   }
@@ -964,6 +1211,11 @@ class Compiler {
     if (e.op === '-') this.emit(Op.NEG);
     if (e.op === '~') {
       if ((type as Num).float) fail(e.at, '"~" yalnız tam sayılarla çalışır.', '"~" only works with whole numbers.');
+      if ((type as Num).size === 8) {
+        this.push(-1);
+        this.native(WIDE[(type as Num).signed ? 'signed' : 'whole']['^']!, 2);
+        return type;
+      }
       this.emit(Op.INV);
     }
     if (e.op !== '+') this.wrap(type as Num);
@@ -1006,7 +1258,7 @@ class Compiler {
       const both = own.params.length > 1;
       if (!both) this.value(e.a);
       this.callNative(own, both ? [e.a, e.b] : [e.b], false, both ? 0 : 1);
-      return own.ret;
+      return type;
     }
     if (op === '&&' || op === '||') {
       this.truth(e.a);
@@ -1084,6 +1336,7 @@ class Compiler {
       if (a.float || b.float) fail(at, `"${op}" yalnız tam sayılarla çalışır.`, `"${op}" only works with whole numbers.`);
       left();
       right();
+      if (to.size === 8) return this.native(WIDE[to.signed ? 'signed' : 'whole'][op]!, 2);
       this.emit(op === '<<' ? Op.SHL : to.signed ? Op.SHR : Op.USHR);
       return this.wrap(to);
     }
@@ -1091,6 +1344,7 @@ class Compiler {
     this.number_(a, to);
     right();
     this.number_(b, to);
+    if (to.size === 8 && '&|^'.includes(op)) return this.native(WIDE[to.signed ? 'signed' : 'whole'][op]!, 2);
     if (op === '/') {
       this.emit(to.float ? Op.DIV : Op.IDIV);
     } else if (op === '%') this.emit(Op.MOD);
@@ -1133,6 +1387,16 @@ class Compiler {
         this.emit(Op.INTO);
         return;
       }
+      // `doc["count"] = 5`: the class does it. A variable only gets to know another object.
+      if (to.k === 'lib' && !(this.hasPlace(e.to) && sameType(this.typeOf(e.from), to))) {
+        const own = this.pick(this.methods.get(to.name)?.get(`operator${e.op}=`) ?? [], [e.from]);
+        if (own) {
+          this.value(e.to);
+          this.callNative(own, [e.from], true, 1);
+          if (keep) this.value(e.to);
+          return;
+        }
+      }
       // `sum += next()`: what the right side changes comes first.
       let ready: number | undefined;
       if (e.op && isNum(to) && stirs(e.from)) {
@@ -1141,7 +1405,9 @@ class Compiler {
       }
       const p = this.place(e.to);
       if (!e.op) {
-        this.into(e.from, to);
+        // The String of the ESP8266 takes numbers and single letters too. The ones of the other boards do not.
+        if (to.k === 'string' && this.setting.family === 'esp8266' && isNum(this.typeOf(e.from))) this.value({ k: 'cast', to, args: [e.from], at: e.from.at });
+        else this.into(e.from, to);
         return this.store(p, keep);
       }
       if (p.k === 'at') this.emit(Op.DUP2);
@@ -1172,9 +1438,12 @@ class Compiler {
     if (to.k === 'struct' || to.k === 'lib') {
       const from = e.args.length === 1 && e.args[0]!.k !== 'list' ? this.typeOf(e.args[0]!) : undefined;
       if (from && sameType(from, to)) return void this.value(e.args[0]!);
+      if (from && this.turned(from, to)) return this.into(e.args[0]!, to);
       return this.create(to, e.args, e.at);
     }
-    const [a, ...rest] = e.args;
+    let [a, ...rest] = e.args;
+    // `(byte *)(void *)&value`: the step in the middle would only hide what lies there.
+    if (to.k === 'ptr' && to.to.k !== 'void') while (a?.k === 'cast' && a.to.k === 'ptr' && a.to.to.k === 'void' && a.args[0] && this.decayed(this.typeOf(a.args[0])).k === 'ptr') a = a.args[0];
     if (to.k === 'string') {
       if (!a) return this.push('');
       const t = this.typeOf(a);
@@ -1190,9 +1459,12 @@ class Compiler {
     if (isNum(to) && isNum(t)) return this.into(a, to);
     if (to.k === 'void') return this.drop(a);
     if (to.k === 'ptr' && (t.k === 'ptr' || t.k === 'array')) {
-      // Lists hold whole items here, so that bytes of a longer number cannot be taken apart.
       const inner = this.decayed(t) as { to: Type };
-      if (!sameType(inner.to, to.to) && inner.to.k !== 'void' && to.to.k !== 'void' && !alike(inner.to, to.to)) fail(e.at, 'Bir sayının baytlarına adresle ulaşmak burada henüz çalışmıyor.', 'Reaching the bytes of a number through an address does not work here yet.');
+      if (!sameType(inner.to, to.to) && inner.to.k !== 'void' && to.to.k !== 'void' && !alike(inner.to, to.to) && !this.serving(inner.to, to.to)) {
+        this.into(a, inner as Type);
+        // Lists hold whole items here, so the bytes of a longer number are taken apart when somebody looks at them.
+        return this.native((m: Machine, ref: unknown) => (ref instanceof Ref ? seenAs(m, ref, inner.to, to.to) : ref), 1);
+      }
       return this.into(a, this.decayed(t));
     }
     if (isNum(to) && t.k === 'ptr') fail(e.at, 'Adresler burada sayı olarak kullanılamaz.', 'Addresses cannot be used as numbers here.');
@@ -1414,13 +1686,14 @@ class Compiler {
 
   /** How well a value fits a parameter. 0 is perfect, undefined not at all. */
   private fits(e: Expr, to: Type): number | undefined {
-    if (to.k === 'any') return 6;
+    if (to.k === 'any') return e.k !== 'list' && this.open(this.typeOf(e)) ? undefined : 6;
     if (to.k === 'ref') {
       const inner = this.fits(e, to.to);
       return inner === undefined ? undefined : inner + (this.hasPlace(e) ? 0 : 0.5);
     }
     if (e.k === 'list') return to.k === 'array' || to.k === 'struct' || to.k === 'lib' || to.k === 'ptr' ? 1 : e.items.length === 1 ? 2 : undefined;
     const from = this.typeOf(e);
+    if (this.turned(from, to)) return 5;
     if (isNum(to)) {
       if (from.k === 'lib' && to.name === 'bool') return 5;
       if ((from.k === 'ptr' || from.k === 'fn') && to.name === 'bool') return 5;
@@ -1436,12 +1709,12 @@ class Compiler {
       if (e.k === 'null') return 1;
       const x = this.decayed(from);
       if (x.k !== 'ptr') return isNum(from) && this.known(e) === 0 ? 5 : undefined;
-      return sameType(x.to, to.to) ? 0 : to.to.k === 'void' || x.to.k === 'void' ? 3 : alike(x.to, to.to) ? 2 : undefined;
+      return sameType(x.to, to.to) ? 0 : to.to.k === 'void' || x.to.k === 'void' ? 3 : alike(x.to, to.to) || this.serving(x.to, to.to) ? 2 : undefined;
     }
     if (to.k === 'fn') return from.k === 'fn' ? 0 : e.k === 'null' ? 1 : undefined;
     if (to.k === 'lib') {
       const x = from.k === 'ptr' ? from.to : from;
-      return x.k === 'lib' && (x.name === to.name || to.name === 'Print' || to.name === 'Stream') ? 0 : undefined;
+      return x.k !== 'lib' ? undefined : x.name === to.name ? 0 : this.serving(x, to) ? 1 : undefined;
     }
     if (sameType(from, to)) return 0;
     return to.k === 'struct' && to.makers.some((m) => m.params.length === 1 && this.fits(e, m.params[0]!.type) === 0) ? 4 : undefined;
@@ -1520,7 +1793,7 @@ class Compiler {
     const v = this.find(of.name);
     const vt = v && (v.type.k === 'ref' ? v.type.to : v.type);
     if (vt) return vt.k === 'fn' ? { k: 'value', type: vt } : fail(of.at, `"${of.name}" bir değişken, fonksiyon gibi çağrılamaz.`, `"${of.name}" is a variable and cannot be called like a function.`);
-    const mine = this.fn?.of?.methods.filter((f) => f.name === of.name) ?? [];
+    const mine = this.home?.methods.filter((f) => f.name === of.name) ?? [];
     if (mine.length) {
       const fn = own(mine);
       return fn ? { k: 'own', fn, self: 'this' } : this.wrongArgs(of.at, of.name, mine.map((f) => f.params.map((p) => `${typeName(p.type)} ${p.name}`)), args);
@@ -1538,7 +1811,7 @@ class Compiler {
 
   private wrongArgs(at: Spot, name: string, lists: string[][], args: Expr[]): never {
     // A mistake inside of a value is the better message.
-    for (const a of args) if (a.k !== 'list') this.typeOf(a);
+    for (const a of args) if (a.k !== 'list' && this.open(this.typeOf(a))) this.saySo(a.at);
     const ways = [...new Set(lists.map((l) => `${name}(${l.join(', ')})`))].slice(0, 3);
     const count = lists.every((l) => l.length !== args.length);
     const tr = `${ways.length > 1 ? 'Şöyle yazılır' : 'Doğrusu'}: ${ways.join(' ya da ')}`;
@@ -1576,7 +1849,7 @@ class Compiler {
     this.at_(e.at, () => {
       const c = this.callee(e);
       if (c.k === 'own') {
-        if (c.self === 'this') this.emit(Op.LOAD, 0);
+        if (c.self === 'this') this.self();
         else if (c.self) {
           const t = this.value(c.self);
           if (t.k === 'ptr') this.emit(Op.OPEN, Op.GET);
@@ -1633,14 +1906,18 @@ class Compiler {
       } else if (p.type.k === 'lib') {
         const t = this.value(a);
         if (t.k === 'ptr') this.emit(Op.OPEN, Op.GET);
+        this.face(t.k === 'ptr' || t.k === 'ref' ? t.to : t, p.type);
       } else this.into(a, p.type);
       n++;
     });
     // `Serial.printf("%d", x)`: each value travels with its type.
     for (const a of args.slice(s.params.length)) {
       const t = this.value(a);
+      if (this.open(t)) this.saySo(a.at);
       if (t.k === 'array') this.decay();
-      this.push(this.shared(this.decayed(t)));
+      const d = this.decayed(t);
+      // printf cannot see what kind of bytes an address leads to: "%s" takes a `uint8_t*` as well.
+      this.push(this.shared(d.k === 'ptr' && isNum(d.to) && d.to.size === 1 ? { k: 'ptr', to: this.basic('char') } : d));
       n += 2;
     }
     if (as && isNum(as)) {
@@ -1669,6 +1946,7 @@ class Compiler {
       if (!fn.body) return fail(fn.at, `"${fn.name}" fonksiyonunun içi yazılmamış.`, `The function "${fn.name}" has no body.`);
       id = this.functions.push({ name: fn.name.startsWith('[') ? 'işlev' : fn.name, start: 0, params: fn.params.length + (fn.of ? 1 : 0), locals: 0, gives: fn.ret.k !== 'void' && fn.ret.k !== 'auto' }) - 1;
       this.numbers.set(fn, id);
+      paramsOf.set(this.functions[id]!, fn.params.map((p) => p.type));
       this.waiting.push(fn);
     }
     return id;
@@ -1676,16 +1954,39 @@ class Compiler {
 
   /** The type of what a function gives back can be left to its `return`. Then it is written right here, and the rest jumps over it. */
   private settle(fn: Fn): void {
-    if (fn.ret.k !== 'auto' || !fn.body || this.written.has(fn)) return;
+    if (fn.ret.k === 'auto' && fn.body) this.aside(fn);
+  }
+
+  /** Writes a function in the middle of another one. */
+  private aside(fn: Fn): void {
+    if (this.written.has(fn)) return;
     this.number(fn);
-    const { scopes, locals, most, breaks, continues, at, fn: outer } = this;
+    const { scopes, locals, most, breaks, continues, at, fn: outer, around, taken } = this;
     this.breaks = [];
     this.continues = [];
     const past = this.jump(Op.JMP);
     this.write(fn);
     this.land(past);
-    Object.assign(this, { scopes, locals, most, breaks, continues, at, fn: outer });
+    Object.assign(this, { scopes, locals, most, breaks, continues, at, fn: outer, around, taken });
   }
+
+  /** The value of a lambda. What it takes along is tied to it now. */
+  private lambda(e: Extract<Expr, { k: 'lambda' }>): void {
+    this.push(this.fnRef(e.fn));
+    const list = this.takes.get(e.fn)?.list ?? [];
+    if (!list.length) return;
+    for (const t of list) {
+      const name: Expr = { k: 'name', name: t.name, at: e.at };
+      if (t.name === 'this') this.self();
+      else if (t.ref) this.reference(name, this.typeOf(name));
+      else {
+        const type = this.value(name);
+        if (type.k === 'struct' || type.k === 'array') this.emit(Op.COPY);
+      }
+    }
+    this.native(bundle, list.length + 1);
+  }
+  private readonly takes = new Map<Fn, Taken>();
   private readonly written = new Set<Fn>();
 
   private write(fn: Fn): void {
@@ -1694,6 +1995,9 @@ class Compiler {
     const info = this.functions[this.numbers.get(fn)!]!;
     info.start = this.ops.length;
     this.at = fn.at;
+    const how = takings.get(fn);
+    this.around = how && { fn: this.fn, scopes: this.scopes, around: this.around, taken: this.taken };
+    this.taken = undefined;
     this.fn = fn;
     this.locals = this.most = 0;
     const scope = new Map<string, Var>();
@@ -1703,6 +2007,14 @@ class Compiler {
       const twin = scope.has(p.name) && p.name;
       if (twin) fail(p.at, `"${p.name}" adı iki kez kullanılmış.`, `The name "${p.name}" is used twice.`);
       scope.set(p.name, { where: 'local', slot: this.slot(), type: p.type });
+    }
+    if (how) {
+      const slot = this.slot();
+      this.takes.set(fn, (this.taken = { how, slot, list: [] }));
+      if (how.all || how.self || how.names.size) {
+        this.native(unbundle, 0);
+        this.emit(Op.STORE, slot);
+      }
     }
     if (fn.of && (fn.of.makers.includes(fn) || this.quiet.get(fn.of) === fn)) this.startFields(fn);
     this.statement(fn.body!);
@@ -1715,7 +2027,7 @@ class Compiler {
       }
     } else this.emit(Op.RET);
     info.locals = this.most;
-    this.fn = undefined;
+    this.fn = this.around = this.taken = undefined;
     this.scopes = [this.scopes[0]!];
   }
 
@@ -1787,6 +2099,7 @@ class Compiler {
       }
       case 'while': {
         const again = this.ops.length;
+        if (this.known(s.test) && nothing(s.body)) this.native(rest, 0, true);
         this.truth(s.test);
         const end = this.jump(Op.JZ);
         this.loop(s.body, () => this.emit(Op.JMP, again), () => again);
@@ -1810,6 +2123,7 @@ class Compiler {
         if (s.first?.k === 'decl') for (const d of s.first.list) this.declareLocal(d);
         else if (s.first?.k === 'expr') this.drop(s.first.e);
         const again = this.ops.length;
+        if ((!s.test || this.known(s.test)) && !s.step && nothing(s.body)) this.native(rest, 0, true);
         const end = s.test && (this.truth(s.test), this.jump(Op.JZ));
         this.loop(s.body, () => {
           this.at = s.at;
@@ -1902,7 +2216,12 @@ class Compiler {
 
   private each(s: Extract<Stmt, { k: 'each' }>): void {
     const t = this.typeOf(s.list);
-    if (t.k !== 'array') fail(s.list.at, `Böyle bir döngü yalnız listelerle çalışır, bu ${named(t).tr}.`, `Such a loop only works with lists, but this is ${named(t).en}.`);
+    // `for (JsonObject one : list)`: the class says how many there are and gives each one.
+    const own = t.k === 'lib' ? this.methods.get(t.name) : undefined;
+    // `for (char c : text)`: a String gives its letters, one after the other.
+    const [size, item] = t.k === 'string' ? [lettersIn, { native: letterAt, ret: this.basic('char') }] : [own?.get('size')?.[0]?.native, own?.get('item_')?.[0]];
+    const of = t.k === 'array' ? t.of : size && item ? item.ret : undefined;
+    if (!of) return fail(s.list.at, `Böyle bir döngü yalnız listelerle çalışır, bu ${named(t).tr}.`, `Such a loop only works with lists, but this is ${named(t).en}.`);
     this.scopes.push(new Map());
     const before = this.locals;
     const [list, i] = [this.slot(), this.slot()];
@@ -1912,18 +2231,23 @@ class Compiler {
     this.emit(Op.STORE, i);
     const again = this.ops.length;
     this.emit(Op.LOAD, i);
-    this.push(t.n);
+    if (t.k === 'array') this.push(t.n);
+    else {
+      this.emit(Op.LOAD, list);
+      this.native(size!, 1);
+    }
     this.emit(Op.LT);
     const end = this.jump(Op.JZ);
-    const isRef = s.item.type.k === 'ref';
-    const given = isRef ? (s.item.type as { to: Type }).to : s.item.type;
-    const type = given.k === 'auto' ? t.of : given;
+    const isRef = s.item.type.k === 'ref' && t.k === 'array';
+    const given = s.item.type.k === 'ref' ? s.item.type.to : s.item.type;
+    const type = given.k === 'auto' ? of : given;
     const v: Var = { where: 'local', slot: this.slot(), type: isRef ? { k: 'ref', to: type } : type };
     this.emit(Op.LOAD, list, Op.LOAD, i);
     if (isRef) this.emit(Op.MAKEREF);
     else {
-      this.emit(Op.GET);
-      this.convert(t.of, type, s.list);
+      if (t.k === 'array') this.emit(Op.GET);
+      else this.native(item!.native, 2);
+      this.convert(of, type, s.list);
     }
     this.emit(Op.STORE, v.slot);
     this.scopes.at(-1)!.set(s.item.name, v);
@@ -2002,7 +2326,7 @@ function stirs(e: Expr): boolean {
 const zeros = (t: Type): unknown => (t.k === 'array' ? Array.from({ length: t.n }, () => zeros(t.of)) : 0);
 
 /** char, signed char and byte may stand for each other behind an address. */
-const alike = (a: Type, b: Type): boolean => isNum(a) && isNum(b) && a.size === b.size && !!a.float === !!b.float;
+const alike = (a: Type, b: Type): boolean => (isNum(a) && isNum(b) && a.size === b.size && !!a.float === !!b.float);
 
 const baseText = (t: Num): Native => (_m: Machine, v: number, base: number) => (v < 0 && base !== 10 ? v + 2 ** (Math.max(4, t.size) * 8) : v).toString(Math.max(2, Math.min(36, base)));
 
@@ -2018,6 +2342,10 @@ function ends(s: Stmt): boolean {
   }
   return false;
 }
+
+const nothing = (s: Stmt): boolean => s.k === 'empty' || (s.k === 'block' && s.list.every(nothing));
+/** `while (1);` stays here for ever. Going round and round would only cost computing time. */
+const rest = (m: Machine): number => (m.rest(), 0);
 
 const sentence = (s: string) => s.charAt(0).toLocaleUpperCase('tr') + s.slice(1);
 

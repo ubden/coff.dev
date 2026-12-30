@@ -31,6 +31,7 @@
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, all inputs and outputs: up to VCC + 1.0 V", "when": {"tr": "VCC 5 V iken. Pinlere VCC'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VCC at 5 V. Never give a pin more than VCC; when it is fed with 3.3 V the limit is 3.3 V."}}
   },
   "i2c": {"addresses": ["0x50", "0x51", "0x52", "0x53", "0x54", "0x55", "0x56", "0x57"], "legs": ["A0", "A1", "A2"], "source": "datasheet"},
+  "works": {"as": "24lc256", "pins": {"protect": "WP"}, "source": "datasheet", "where": "Page Write, Write Protection, Acknowledge Polling and Read Operation chapters; write cycle time 5 ms and pages of 64 bytes on page 1"},
   "guide": [
     {"text": {"tr": "VCC'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VCC to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VCC", "VSS"]},
     {"text": {"tr": "A0, A1, A2 ve WP bacaklarını GND'ye bağla. Adres 0x50 olur ve yazma açık kalır.", "en": "Connect A0, A1, A2 and WP to GND. The address is 0x50 and writing is allowed."}, "pins": ["A0", "A1", "A2", "WP"]},

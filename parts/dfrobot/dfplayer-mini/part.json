@@ -36,7 +36,7 @@
     {"use": "passive", "kind": "r", "size": "0603", "at": [12.9, 1.2], "rot": 90},
     {"use": "passive", "kind": "r", "size": "0603", "at": [15, 1.2], "rot": 90},
     {"use": "passive", "kind": "c", "size": "0603", "at": [17, 1.2], "rot": 90},
-    {"use": "led-chip", "at": [10.28, 2.15], "color": "white", "size": "0603"},
+    {"use": "led-chip", "id": "led", "at": [10.28, 2.15], "color": "white", "size": "0603", "light": "light:led", "title": {"tr": "Çalma ışığı", "en": "Playing light"}, "info": {"tr": "Modül bir dosya çalarken yanar.", "en": "It is on while the module plays a file."}},
     {"use": "silk-text", "at": [10.2, 3.5], "text": "DFPlayer Mini", "size": 1.5, "weight": 500},
     {"use": "pads", "at": [8, 5.3], "cols": 8, "rows": 1, "pitch": [1.1, 1.1], "size": [0.65, 0.9], "tone": "tin"},
     {"use": "block", "at": [2.7, 16.1], "w": 0.9, "h": 1.5, "tone": "#c3c7ca", "r": 0.1, "height": 0.5, "material": "metal"},
@@ -58,6 +58,7 @@
   "features": [
     {"what": "sd-card", "source": "wiki", "where": "File system support: FAT16 and FAT32, TF card up to 32 GB"}
   ],
+  "works": {"as": "dfplayer", "pins": {"out": "BUSY", "speaker": ["SPK_1", "SPK_2"], "previous": "IO_1", "next": "IO_2", "first": "ADKEY_1", "fifth": "ADKEY_2"}, "source": "fnm16p", "where": "Section 3, Serial Communication Protocol, and the table of the pins"},
   "guide": [
     {"text": {"tr": "Hafıza kartını FAT32 olarak biçimlendir ve içine mp3 adlı bir klasör aç. Dosyalarına 0001.mp3, 0002.mp3 gibi adlar ver ve kartı yuvaya tak.", "en": "Format the memory card as FAT32 and make a folder named mp3 on it. Name your files 0001.mp3, 0002.mp3 and so on, then put the card into the slot."}},
     {"text": {"tr": "Modülü yarım ay çentiği yukarıda olacak şekilde tut. Sol üstteki pin VCC'dir. VCC'yi 5 V'a, GND'yi GND'ye bağla.", "en": "Hold the module with the half moon notch at the top. The pin at the top left is VCC. Connect VCC to 5 V and GND to GND."}, "pins": ["VCC", "GND"]},

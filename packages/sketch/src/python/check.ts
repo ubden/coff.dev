@@ -1,0 +1,143 @@
+import type { Problem, Spot } from '../problem.ts';
+import { Op, type Code } from './code.ts';
+import { meant, unknown } from './explain.ts';
+import { missing } from './known.ts';
+import { LIBRARY } from './native.ts';
+import type { Expr, Stat } from './tree.ts';
+import { BUILTINS } from './value.ts';
+
+/**
+ * Looks for things that are surely wrong but that Python only notices when it gets there, perhaps after an hour.
+ * The program starts all the same.
+ */
+export function check(body: readonly Stat[], code: Code, family: string): Problem[] {
+  const out: Problem[] = [];
+  const warn = (at: Spot, tr: string, en: string) => out.push({ line: at.line, col: at.col, length: at.length, text: { tr, en } });
+
+  const later = new Set<string>();
+  /** Functions for the small processors for pins of the Pico. They have words of their own: `set`, `nop`, `wrap`. */
+  const small = new Set<string>();
+  /** Functions that give something back, perhaps another function. */
+  const giving = new Set<string>();
+  let hidden = false;
+  every(body, (n) => {
+    if (n.k === 'def') every(n.body, (s) => s.k === 'return' && s.value && giving.add(n.name));
+    if (n.k === 'def' && n.async) later.add(n.name);
+    if (n.k === 'def' && n.marks.some((e) => e.k === 'call' && (e.fn.k === 'attr' || e.fn.k === 'name') && e.fn.name === 'asm_pio')) small.add(n.name);
+    // Names may come from somewhere we cannot see.
+    if ((n.k === 'from' && n.names === '*') || (n.k === 'name' && ['exec', 'globals', 'execfile', 'locals'].includes(n.name))) hidden = true;
+  });
+
+  every(body, (n) => {
+    if (n.k === 'expr') alone(n.value, later, warn);
+    // `button.when_pressed = led.on()` and `pin.irq(handler=pressed())`: the name of the function is wanted.
+    const now = (v: Expr, way: (what: string) => string): void => {
+      const what = v.k === 'call' ? called(v) : undefined;
+      if (what && !giving.has(what)) warn(v.at, `Parantezle yazınca ${what} hemen, bir kez çalışır. Parantezsiz yaz: ${way(what)}`, `With brackets ${what} runs right now and only once. Write it without them: ${way(what)}`);
+    };
+    if (n.k === 'assign') for (const to of n.targets) if (to.k === 'attr' && to.name.startsWith('when_')) now(n.value, (what) => `${to.name} = ${what}`);
+    if (n.k === 'call') {
+      const irq = n.fn.k === 'attr' && n.fn.name === 'irq';
+      n.args.forEach((arg, i) => {
+        if (arg.name === 'handler' || arg.name === 'callback') now(arg.value, (what) => `${arg.name}=${what}`);
+        else if (irq && i === 0 && !arg.name && !arg.star) now(arg.value, (what) => `irq(${what}, ...)`);
+      });
+    }
+    const paths = n.k === 'import' ? n.names : n.k === 'from' ? [{ path: n.path, at: n.at }] : [];
+    for (const { path, at } of paths) {
+      const [name] = path.split('.') as [string];
+      const why = missing(name, family);
+      if (why) warn(at, why.tr, why.en);
+      else if (!LIBRARY.has(name)) {
+        const near = meant(name, LIBRARY.keys());
+        warn(at, `${name} adında bir modül bilinmiyor.${near.tr} Kartta ${name}.py adında bir dosya varsa sorun yok.`, `No module called ${name} is known.${near.en} That is fine if there is a file ${name}.py on the board.`);
+      }
+    }
+  });
+
+  if (!hidden) {
+    const all = [...codes(code)];
+    const known = new Set([...BUILTINS.keys(), '__name__', '__file__']);
+    for (const c of all) for (let i = 0; i < c.ops.length; i += 2) if (c.ops[i] === Op.GSTORE) known.add(c.globals[c.ops[i + 1]!]!);
+    const told = new Set<string>();
+    for (const c of all) {
+      if (small.has(c.name)) continue;
+      const own = new Set<string>();
+      for (let i = 0; i < c.ops.length; i += 2) {
+        const arg = c.ops[i + 1]!;
+        if (c.ops[i] === Op.NSTORE) own.add(c.names[arg]!);
+        if (c.ops[i] !== Op.GLOAD) continue;
+        const name = c.globals[arg]!;
+        if (known.has(name) || own.has(name) || told.has(name)) continue;
+        told.add(name);
+        const { tr, en } = unknown(name, known);
+        warn(c.spots[i / 2]!, tr, en);
+      }
+    }
+  }
+  return out.sort((a, b) => a.line - b.line || a.col - b.col);
+}
+
+/** What a call without values calls: `led.on` for `led.on()`. */
+function called(v: Extract<Expr, { k: 'call' }>): string | undefined {
+  const { fn } = v;
+  if (v.args.length) return undefined;
+  return fn.k === 'name' ? fn.name : fn.k === 'attr' && fn.of.k === 'name' ? `${fn.of.name}.${fn.name}` : undefined;
+}
+
+/** A value that stands on a line of its own and does nothing. */
+function alone(v: Expr, later: ReadonlySet<string>, warn: (at: Spot, tr: string, en: string) => void): void {
+  if (v.k === 'compare' && v.rest.length === 1 && v.rest[0]!.op === '==' && (v.first.k === 'name' || v.first.k === 'attr' || v.first.k === 'index')) {
+    warn(v.rest[0]!.at, '== iki değeri karşılaştırır ve burada hiçbir şey yapmaz. Değer vermek için tek = yazılır.', '== compares two values and does nothing here. A single = gives a value.');
+  } else if (v.k === 'attr') {
+    const name = v.of.k === 'name' ? `${v.of.name}.${v.name}` : v.name;
+    warn(v.at, `${name} tek başına hiçbir şey yapmaz. Çağırmak için sonuna parantez gerekir: ${name}()`, `${name} does nothing on its own. It needs brackets to be called: ${name}()`);
+  } else if (v.k === 'call') {
+    const { fn } = v;
+    const own = fn.k === 'name' && later.has(fn.name) ? fn.name : fn.k === 'attr' && fn.of.k === 'name' && /^u?asyncio$/.test(fn.of.name) && /^(sleep|sleep_ms|gather|wait_for|wait_for_ms)$/.test(fn.name) ? `${fn.of.name}.${fn.name}` : undefined;
+    if (own) warn(v.at, `${own}(...) tek başına çalışmaz. Önüne await yaz: await ${own}(...)`, `${own}(...) does not run on its own. Write await in front of it: await ${own}(...)`);
+  }
+}
+
+/** The names that a program gives values to outside of its functions, in their order. */
+export function variables(body: readonly Stat[]): string[] {
+  const out = new Set<string>();
+  const target = (e: Expr): void => {
+    if (e.k === 'name') out.add(e.name);
+    else if (e.k === 'tuple' || e.k === 'list') e.items.forEach(target);
+    else if (e.k === 'star') target(e.value);
+  };
+  const go = (list: readonly Stat[]): void => {
+    for (const s of list) {
+      if (s.k === 'assign') s.targets.forEach(target);
+      else if (s.k === 'change') target(s.target);
+      else if (s.k === 'for') target(s.target);
+      else if (s.k === 'with') s.items.forEach((i) => i.target && target(i.target));
+      if (s.k === 'if') go([...s.yes, ...s.no]);
+      else if (s.k === 'while' || s.k === 'for') go([...s.body, ...s.otherwise]);
+      else if (s.k === 'with') go(s.body);
+      else if (s.k === 'try') go([...s.body, ...s.catches.flatMap((c) => c.body), ...s.otherwise, ...s.last]);
+    }
+  };
+  go(body);
+  return [...out];
+}
+
+/** Everything in a program, from the outside in. */
+function every(node: unknown, see: (n: Stat | Expr) => void): void {
+  if (Array.isArray(node)) {
+    for (const n of node) every(n, see);
+    return;
+  }
+  if (typeof node !== 'object' || node === null) return;
+  if ('k' in node) {
+    see(node as Stat | Expr);
+    if (node.k === 'const') return;
+  }
+  for (const v of Object.values(node)) if (typeof v === 'object') every(v, see);
+}
+
+function* codes(code: Code): Iterable<Code> {
+  yield code;
+  for (const c of code.consts) if (typeof c === 'object' && c !== null && 'ops' in c) yield* codes(c as Code);
+}

@@ -1,0 +1,293 @@
+import type { Text } from '@coff/catalog';
+import type { Items, PinSource, Project } from '@coff/project';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { entries, type Entry } from 'virtual:catalogue';
+import { handOver } from '../files.ts';
+import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, sureMatch, UsbTransport, zip, type Match } from '../link.ts';
+import { app, say, useText } from '../store.ts';
+import '../style-link.css';
+import { LINK } from '../texts-link.ts';
+import { T } from '../texts.ts';
+import { Button, CopyButton } from './Button.tsx';
+import { Icon, type IconName } from './Icon.tsx';
+
+/** The real board as the desk sees it. */
+export interface Linked {
+  /** A line is open. The simulation rests as long as it is. */
+  open: boolean;
+  /** Feeds the drawing. Null until it is clear which board on the desk is meant. */
+  source: PinSource | null;
+  boards: Match[];
+  match: Match | undefined;
+}
+
+const fill = (text: Text, word: string): Text => ({ tr: text.tr.replace('{}', word), en: text.en.replace('{}', word) });
+
+/** Follows the board on the line. `id`: the project on the desk. `again`: opens the steps. */
+export function useLink(id: string, project: Project, items: Items, again: () => void): Linked {
+  // The panel looks at every change. The desk only has to know who is there.
+  const { phase, board, trouble, chosen } = link;
+  useSyncExternalStore(link.subscribe, () => [link.phase, link.trouble, link.chosen, link.silent, link.board.hello?.board, link.board.hello?.chip].join());
+  const open = phase === 'waiting' || phase === 'on';
+  const boards = phase === 'on' && board.hello ? matches(board.hello, project, items) : [];
+  const match = boards.find((m) => chosen === chosenAs(id, m.uid)) ?? sureMatch(boards);
+  const uid = match?.uid;
+
+  const source = useMemo(() => (uid === undefined ? null : new LinkSource(board, project, items, uid)), [board, uid, id]);
+  useEffect(() => source?.follow(project, items, uid!), [source, project, items, uid]);
+  useEffect(() => (source ? link.listen(() => source.changed()) : undefined), [source]);
+  // What the desk said about it is not true any more.
+  useEffect(() => {
+    if (!open && app().notice?.text === LINK.noSimulation) say(null);
+  }, [open]);
+  useEffect(() => {
+    if (trouble !== 'gone' || told.has(board)) return;
+    told.add(board);
+    say(LINK.gone, { label: LINK.again, run: () => (say(null), again()) });
+  }, [trouble, board]);
+  return { open, source, boards, match };
+}
+
+/** Boards whose end was told, so that it is not said again on the next visit to the desk. */
+const told = new WeakSet<object>();
+
+/** Two projects may give their boards the same name. */
+const chosenAs = (id: string, uid: string): string => `${id} ${uid}`;
+
+/** The button in the bar of the desk. */
+export function LinkToggle({ open, onOpen }: { open: boolean; onOpen: () => void }) {
+  const text = useText();
+  const known = link.phase === 'on';
+  return (
+    <button type="button" className="toggle link-toggle" aria-pressed={open} title={text(open ? LINK.leave : LINK.hint)} onClick={() => (open ? void link.disconnect() : onOpen())}>
+      <Icon name="plug" />
+      {text(!open ? LINK.title : known ? LINK.linked : LINK.waitingShort)}
+    </button>
+  );
+}
+
+/** Says over the drawing that nothing in it is simulated. */
+export function LinkRibbon({ match }: { match: Match | undefined }) {
+  const text = useText();
+  if (!match) return null;
+  if (link.silent) return <p className="ribbon">{text(LINK.silent)}</p>;
+  return <p className="ribbon real">{text(fill(LINK.real, match.item.name))}</p>;
+}
+
+/** The lines for a program. True: these belong to the library. */
+const LINES: readonly (readonly [words: string, ours: boolean])[] = [
+  ['#include <CoffLink.h>', true],
+  ['', false],
+  ['void setup() {', false],
+  ['  Serial.begin(115200);', true],
+  ['  CoffLink.begin();', true],
+  ['}', false],
+  ['', false],
+  ['void loop() {', false],
+  ['  CoffLink.update();', true],
+  ['  {}', false],
+  ['}', false],
+];
+
+/** Three steps from a board in a box to a board in the drawing. */
+export function LinkDialog({ onClose }: { onClose: () => void }) {
+  const text = useText();
+  const box = useRef<HTMLDialogElement>(null);
+  useSyncExternalStore(link.subscribe, () => `${link.phase} ${link.trouble}`);
+  const { phase, trouble } = link;
+  const serial = browserSerial();
+  const open = phase === 'waiting' || phase === 'on';
+  const wasOpen = useRef(open);
+
+  useEffect(() => box.current?.showModal(), []);
+  // The panel under the drawing goes on from here.
+  useEffect(() => {
+    if (open && !wasOpen.current) box.current?.close();
+    wasOpen.current = open;
+  }, [open]);
+
+  const lines = LINES.map(([words, ours]) => [words.replace('{}', text(LINK.codeOwn)), ours] as const);
+  const save = () => handOver(new Blob([zip(libraryFiles())], { type: 'application/zip' }), 'CoffLink.zip');
+  return (
+    <dialog ref={box} className="sheet link-dialog" aria-label={text(LINK.title)} onClose={onClose} onClick={(e) => e.target === box.current && box.current.close()}>
+      <div className="sheet-body">
+        <header>
+          <h2>{text(LINK.title)}</h2>
+          <Button look="plain" icon="close" label={text(T.close)} onClick={() => box.current?.close()} />
+        </header>
+        <p className="link-intro">{text(LINK.intro)}</p>
+        <p className="note">
+          <Icon name="info" />
+          <span>{text(LINK.untried)}</span>
+        </p>
+        <ol className="link-steps">
+          <li>
+            <div>
+              <h3>{text(LINK.fileTitle)}</h3>
+              <Button icon="save" label={text(LINK.fileSave)} onClick={save} />
+              <p>{text(LINK.fileText)}</p>
+              <kbd>{text(LINK.fileMenu)}</kbd>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>{text(LINK.codeTitle)}</h3>
+              <p>{text(LINK.codeText)}</p>
+              <div className="link-code">
+                <pre tabIndex={0}>
+                  {lines.map(([words, ours], i) => (
+                    <span key={i} className={ours ? 'new' : ''}>
+                      {words || ' '}
+                    </span>
+                  ))}
+                </pre>
+                <CopyButton plain label={text(LINK.codeCopy)} words={() => `${lines.map(([words]) => words).join('\n')}\n`} />
+              </div>
+              <p className="quiet">{text(LINK.codeWait)}</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>{text(LINK.portTitle)}</h3>
+              <p>{text(LINK.portText)}</p>
+              <Remark look="caution" icon="warn" words={LINK.portStart} />
+            </div>
+          </li>
+        </ol>
+        {/* Always in sight: whoever comes back only needs this. */}
+        <footer className="link-go">
+          {!serial ? (
+            <Remark look="caution" icon="warn" words={LINK.noSerial} />
+          ) : open ? (
+            <Remark look="good" icon="good" words={LINK.already} />
+          ) : (
+            <>
+              {trouble && <Remark look="danger" icon="danger" words={LINK[trouble]} alert />}
+              <Button look="main" icon="plug" label={text(phase === 'opening' ? LINK.choosing : LINK.connect)} disabled={phase === 'opening'} onClick={() => void link.connect(new UsbTransport(serial))} />
+            </>
+          )}
+        </footer>
+      </div>
+    </dialog>
+  );
+}
+
+function Remark({ look, icon, words, alert }: { look: 'caution' | 'danger' | 'good'; icon: IconName; words: Text; alert?: boolean }) {
+  const text = useText();
+  return (
+    <p className={`note ${look}`} {...(alert && { role: 'alert' })}>
+      <Icon name={icon} />
+      <span>{text(words)}</span>
+    </p>
+  );
+}
+
+/** What the real board does and says, under the drawing. `onSteps`: shows the three steps again. */
+export function LinkPane({ id, linked, onSteps, onTake }: { id: string; linked: Linked; onSteps: () => void; onTake: (entry: Entry) => void }) {
+  const text = useText();
+  useSyncExternalStore(link.subscribe, () => link.version);
+  const { boards, match } = linked;
+  const { phase, reason, silent, board } = link;
+  const waiting = phase === 'waiting';
+  return (
+    <section className="link-pane" aria-label={text(LINK.linked)}>
+      <header className={match && !silent ? 'live' : ''}>
+        <Icon name="plug" />
+        <strong role="status">{waiting ? text(LINK.waiting) : match ? match.item.name : text(LINK.linked)}</strong>
+        <Button icon="close" label={text(LINK.leave)} onClick={() => void link.disconnect()} />
+      </header>
+      <div className="link-state">
+        {waiting ? (
+          reason ? (
+            <>
+              <Remark look="caution" icon="warn" words={LINK[reason]} alert />
+              <Button icon="book" label={text(LINK.steps)} onClick={onSteps} />
+            </>
+          ) : (
+            <p>{text(LINK.waitingText)}</p>
+          )
+        ) : (
+          <>
+            {silent && <Remark look="caution" icon="warn" words={LINK.silentText} />}
+            <Which id={id} boards={boards} match={match} onTake={onTake} />
+            {match && <p className="measured">{text(LINK.measured)}</p>}
+          </>
+        )}
+        <p className="quiet">{text(LINK.untried)}</p>
+      </div>
+      <Written words={board.text} />
+    </section>
+  );
+}
+
+/** Lets the person say which board on the desk is meant, or puts it there. Nothing where it is clear. */
+function Which({ id, boards, match, onTake }: { id: string; boards: Match[]; match: Match | undefined; onTake: (entry: Entry) => void }) {
+  const text = useText();
+  const said = link.board.hello?.board ?? '';
+  const usual = boardsNamed(said).flatMap((b) => entries.find((e) => e.id === b) ?? [])[0];
+  const missing = usual && !boards.some((m) => m.by === 'name');
+  if (match && boards.length < 2) return null;
+  return (
+    <>
+      {boards.length > 0 && (
+        <>
+          <p>
+            {match ? text(LINK.which) : text(LINK.whichText)} {!match && <span className="quiet">{said ? text(fill(LINK.says, said)) : text(LINK.unnamed)}</span>}
+          </p>
+          <div className="link-boards" role="group" aria-label={text(LINK.which)}>
+            {boards.map((m, i) => (
+              <Button key={m.uid} icon="chip" label={boards.some((o) => o !== m && o.item === m.item) ? `${m.item.name} (${i + 1})` : m.item.name} aria-pressed={m === match} onClick={() => link.choose(chosenAs(id, m.uid))} />
+            ))}
+          </div>
+        </>
+      )}
+      {!match && missing && (
+        <>
+          <p>{text(LINK.noBoard)}</p>
+          <Button look="main" icon="plus" label={text(fill(LINK.put, usual.name))} onClick={() => onTake(usual)} />
+        </>
+      )}
+      {!match && !usual && !boards.length && <p>{text(LINK.noBoardOther)}</p>}
+    </>
+  );
+}
+
+/** The text of the program on the real board. It comes from outside, so it is only ever shown as text. */
+function Written({ words }: { words: string }) {
+  const text = useText();
+  const [line, setLine] = useState('');
+  const paper = useRef<HTMLPreElement>(null);
+  const low = useRef(true);
+  useEffect(() => {
+    const p = paper.current;
+    if (p && low.current) p.scrollTop = p.scrollHeight;
+  }, [words]);
+  return (
+    <div className="monitor">
+      <header>
+        <strong>{text(LINK.monitor)}</strong>
+        {words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => link.clear()} />}
+      </header>
+      <pre
+        ref={paper}
+        tabIndex={0}
+        aria-label={text(LINK.monitor)}
+        onScroll={(e) => {
+          const p = e.currentTarget;
+          low.current = p.scrollTop + p.clientHeight > p.scrollHeight - 24;
+        }}
+      >
+        {words || <em>{text(LINK.monitorEmpty)}</em>}
+      </pre>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          link.send(line);
+          setLine('');
+        }}
+      >
+        <input value={line} aria-label={text(T.monitorSend)} placeholder={text(T.monitorSend)} onChange={(e) => setLine(e.target.value)} />
+      </form>
+    </div>
+  );
+}

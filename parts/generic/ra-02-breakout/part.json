@@ -51,6 +51,7 @@
     "ioVoltsMax": {"value": 3.6, "source": "manual", "where": "Electrical characteristics table, IO, VIO: 1.8 V min, 3.3 V typical, 3.6 V max", "when": {"tr": "Bütün sinyal pinleri için üst uç. Kart sinyali kendisi düşürmez.", "en": "Upper end for all signal pins. The board does not lower the signal by itself."}},
     "inputHighVoltsMin": {"value": 2.64, "ofSupply": 0.8, "source": "semtech", "where": "Table 11, Digital Specification, VIH: min 0.8 x VDD (page 22)", "when": {"tr": "Besleme 3,3 V iken.", "en": "With a 3.3 V supply."}}
   },
+  "works": {"as": "sx1278", "pins": {"reset": "RST", "out": "DIO0"}, "source": "semtech", "where": "Chapter 4.1 LoRa Modem, chapter 6.4 LoRa Mode Register Map, table 18 DIO Mapping LoRa Mode"},
   "guide": [
     {"text": {"tr": "Önce 433 MHz anteni küçük sokete bastırarak tak. Antensiz gönderme yapma, radyo zarar görebilir.", "en": "First press a 433 MHz antenna onto the small socket. Do not send without an antenna, the radio may be damaged."}},
     {"text": {"tr": "3.3V'u kartının 3,3 V pinine, GND'yi GND pinine bağla. Dört GND kartın içinde birbirine bağlıdır, biri yeter.", "en": "Connect 3.3V to the 3.3 V pin of your board and GND to GND. The four GNDs are joined on the board, one is enough."}, "pins": ["3V3", "GND"]},

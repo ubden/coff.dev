@@ -10,6 +10,7 @@ import { CodePane } from '../parts/CodePane.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
+import { LinkDialog, LinkPane, LinkRibbon, LinkToggle, useLink } from '../parts/Link.tsx';
 import { LEADS, Meter } from '../parts/Meter.tsx';
 import { RobotPanel } from '../parts/RobotPanel.tsx';
 import { changed, RobotView, type RobotState } from '../parts/RobotView.tsx';
@@ -20,7 +21,9 @@ import { SwapDialog } from '../parts/SwapDialog.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
 import { endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
 import { holdWith } from '../grasp.ts';
-import { app, circuitIn, edit, loadItem, redoStep, takeSwap, undoStep, useApp, useProjectReady, useText } from '../store.ts';
+import { link } from '../link.ts';
+import { app, circuitIn, edit, loadItem, redoStep, say, takeSwap, undoStep, useApp, useProjectReady, useText } from '../store.ts';
+import { LINK } from '../texts-link.ts';
 import { R } from '../texts-robot.ts';
 import { GRIPS, T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
@@ -55,6 +58,8 @@ export function DeskScreen() {
   const [sheet, setSheet] = useState(false);
   /** Board that gets another one in its place. */
   const [swapping, setSwapping] = useState<string | null>(null);
+  /** The steps to connect a real board. */
+  const [linking, setLinking] = useState(false);
   /** The left column holds the parts or the program. */
   const [side, setSide] = useState<'parts' | 'program' | null>(() => (window.innerWidth <= 820 ? null : project.items.some((i) => i.code) ? 'program' : 'parts'));
   const shelf = side === 'parts';
@@ -76,9 +81,15 @@ export function DeskScreen() {
     if (window.innerWidth > 820 && project.items.some((i) => i.code)) setSide('program');
   }, [id]);
 
-  const run = useRun(on, project, items, hands);
+  const linked = useLink(id, project, items, () => setLinking(true));
+  // A real board and a simulated one never feed the drawing at the same time.
+  const run = useRun(on && !linked.open, project, items, hands);
+  const live = linked.open ? linked.source : (run?.source ?? null);
+  useEffect(() => {
+    if (linked.open) (setOn(false), setMetering(false));
+  }, [linked.open]);
   const fit = useMemo(() => fitRobot(project, items), [project.items, project.drive, items]);
-  const driving = view === 'robot' && !!fit;
+  const driving = view === 'robot' && !!fit && !linked.open;
   const solid = view === 'solid';
   const setDrive: RobotState['setDrive'] = (change, name) => {
     const now = app().history.now;
@@ -116,11 +127,18 @@ export function DeskScreen() {
   const alone = !run?.programs.size && project.items.some((i) => items.get(i.item)?.kind === 'board');
   const ribbon = run && (run.paused ? T.timeStopped : run.speed < 0.85 ? T.tooFast : alone ? T.powerNote : null);
 
+  /** True while a real board is connected. Says how to get the simulation back. */
+  const taken = () => {
+    if (linked.open) say(LINK.noSimulation, { label: LINK.leave, run: () => (say(null), void link.disconnect()) });
+    return linked.open;
+  };
   const switchOn = (to: boolean) => {
+    if (to && taken()) return;
     setOn(to);
     if (!to) setMetering(false);
   };
   const switchMeter = (to: boolean) => {
+    if (to && taken()) return;
     setMetering(to);
     setBlackNext(false);
     if (to) {
@@ -299,6 +317,7 @@ export function DeskScreen() {
           <Icon name="probe" />
           {text(T.meter)}
         </button>
+        <LinkToggle open={linked.open} onOpen={() => setLinking(true)} />
       </div>
       {shelf && <Shelf onTake={(e, at) => void take(e, at)} />}
       {coding && (
@@ -314,13 +333,13 @@ export function DeskScreen() {
           onClose={() => setCoding(false)}
         />
       )}
-      <div className={`stage ${metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
+      <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
         {driving && robot ? (
           <RobotView {...robot} floor={floor} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
         ) : solid ? (
-          <WorldView world={world} project={project} items={items} picked={current} live={run?.source ?? null} onPick={click} onHold={hold} />
+          <WorldView world={world} project={project} items={items} picked={current} live={live} onPick={click} onHold={hold} />
         ) : (
-          <DeskView desk={desk} project={project} items={items} picked={current} pointed={pointed} live={run?.source ?? null} probes={probes} fitKey={`${id}${ready}`} onPick={click} onHold={hold} onEdit={(p) => edit(p)} onHover={show} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
+          <DeskView desk={desk} project={project} items={items} picked={current} pointed={pointed} live={live} probes={probes} fitKey={`${id}${ready}`} onPick={click} onHold={hold} onEdit={(p) => edit(p)} onHover={(t, x, y, grip) => show(t, x, y, linked.open ? undefined : grip)} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
         )}
         {!project.items.length && (
           <div className="empty">
@@ -329,6 +348,7 @@ export function DeskScreen() {
           </div>
         )}
         {solved && (solved.short ? <p className="ribbon short">{text(T.powerShort).replace('{}', solved.short.pin)}</p> : ribbon && <p className="ribbon">{text(ribbon).replace('{}', String(Math.max(1, Math.round(run!.speed * 100))))}</p>)}
+        {linked.open && <LinkRibbon match={linked.match} />}
         {wiring && <p className="ribbon low">{text(T.wiringHint)}</p>}
         <div className="zoom">
           <Button look="plain" icon="plus" label={text(T.zoomIn)} onClick={() => stage()?.zoomBy(1.4)} />
@@ -336,6 +356,7 @@ export function DeskScreen() {
           <Button look="plain" icon="fit" label={`${text(T.fit)} (F)`} onClick={() => stage()?.fit()} />
         </div>
         {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} onClose={() => switchMeter(false)} />}
+        {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
         {tip && view === 'flat' && !wiring && (
           <div className="tip" style={{ left: tip.x, top: tip.y }}>
             <strong>{tip.title}</strong>
@@ -357,7 +378,8 @@ export function DeskScreen() {
           }}
         />
       )}
-      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} power={power}>
+      {linking && <LinkDialog onClose={() => setLinking(false)} />}
+      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} power={power} linked={linked.open}>
         {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
       </Inspector>
     </div>

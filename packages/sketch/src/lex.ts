@@ -39,6 +39,9 @@ export const toBytes = (text: string): string => (/^[\x00-\x7f]*$/.test(text) ? 
 
 export const fromBytes = (bytes: string): string => (/^[\x00-\x7f]*$/.test(bytes) ? bytes : new TextDecoder().decode(Uint8Array.from(bytes, (c) => c.charCodeAt(0))));
 
+/** The same for a sentence of ours that has words of a program in it. Its own letters stay as they are. */
+export const readable = (words: string): string => words.replace(/(?:[\xc2-\xdf][\x80-\xbf]|[\xe0-\xef][\x80-\xbf]{2}|[\xf0-\xf4][\x80-\xbf]{3})+/g, fromBytes);
+
 /** Splits one line of code, or a whole program without directives. `line` counts on from the given number. */
 function scan(code: string, line: number, out: Token[], col0 = 1): void {
   let i = 0;

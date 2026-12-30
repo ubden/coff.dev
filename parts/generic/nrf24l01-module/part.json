@@ -49,6 +49,7 @@
     "ioVoltsMax": {"value": 5.25, "source": "nordic", "where": "Table 12, Digital input pin, VIH max 5.25 V; note a: above 3.6 V the supply must be between 2.7 V and 3.3 V", "when": {"tr": "Giriş pinleri için üst uç, besleme 2,7 V ile 3,3 V arasındayken. Arduino Uno'nun 5 V sinyali doğrudan bağlanabilir.", "en": "Upper end for the input pins, with a supply between 2.7 V and 3.3 V. The 5 V signals of an Arduino Uno can be connected directly."}},
     "inputHighVoltsMin": {"value": 2.31, "ofSupply": 0.7, "source": "nordic", "where": "Table 12, Digital input pin, VIH min 0.7 x VDD", "when": {"tr": "Besleme 3,3 V iken.", "en": "With a 3.3 V supply."}}
   },
+  "works": {"as": "nrf24l01", "pins": {"enable": "CE", "out": "IRQ"}, "source": "nordic", "where": "Chapter 6 Radio Control, chapter 7 Enhanced ShockBurst, chapter 8 Data and Control Interface, chapter 9 Register Map"},
   "guide": [
     {"text": {"tr": "Modülün üstünde pin adı yazmayabilir. Antene en uzak köşede, çevresi ayrı çizilmiş pin GND'dir. Ondan antene doğru bir sonraki pin VCC'dir.", "en": "The pin names may be missing on the module. The pin with its own printed corner, farthest from the antenna, is GND. The next pin from there towards the antenna is VCC."}, "pins": ["GND", "VCC"]},
     {"text": {"tr": "VCC'yi kartın 3,3 V pinine, GND'yi GND pinine bağla. 5 V'a bağlama.", "en": "Connect VCC to 3.3 V of your board and GND to GND. Do not connect it to 5 V."}, "pins": ["VCC", "GND"]},

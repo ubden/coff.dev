@@ -101,6 +101,8 @@ export interface Decl {
   args?: Expr[];
   isStatic?: boolean;
   isConst?: boolean;
+  /** It lies in the memory that stays awake while the chip sleeps: `RTC_DATA_ATTR int starts;`. */
+  stays?: boolean;
 }
 
 export type Stmt = { at: Token } & (

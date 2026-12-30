@@ -1,4 +1,4 @@
-import type { Controller } from '@coff/sketch';
+import type { Controller, Language } from '@coff/sketch';
 import { useEffect, useRef, useState } from 'react';
 import { CURVES, readPlot, type Plot } from '../plot.ts';
 import { sheetOf, spanOf, stepOf, type Span } from '../scale.ts';
@@ -13,7 +13,7 @@ const COLORS = [...LEADS, { dark: '#d28e05', light: '#f2a600' }, { dark: '#e24d8
 const STEP = 4;
 
 /** Draws the numbers that a program prints as curves, as the plotter of the Arduino IDE does. */
-export function Plotter({ controller }: { controller: Controller }) {
+export function Plotter({ controller, language = 'arduino' }: { controller: Controller; language?: Language }) {
   const text = useText();
   const number = useNumber();
   const look = useApp((s) => s.look);
@@ -69,7 +69,7 @@ export function Plotter({ controller }: { controller: Controller }) {
         ))}
       </div>
       <canvas ref={canvas} role="img" aria-label={text(T.plotter)} onPointerMove={(e) => point(e.nativeEvent.offsetX)} onPointerLeave={() => point(null)} />
-      {!heads.length && <p>{text(T.plotterEmpty)}</p>}
+      {!heads.length && <p>{text(language === 'python' ? T.plotterEmptyPython : T.plotterEmpty)}</p>}
     </div>
   );
 }

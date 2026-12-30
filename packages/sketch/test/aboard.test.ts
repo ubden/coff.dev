@@ -51,3 +51,23 @@ describe('the colour light on a board', () => {
     expect([t.rig.wiring.device('s')!.light('3')!.color, t.rig.wiring.device('u')!.light('0')!.color]).toEqual([0x00ff00, 0xff0000]);
   });
 });
+
+describe('the simple light on a board', () => {
+  const said = (board: string, source: string) => new Trial({ u: board }, [], source).run(0.2).board.text.trim();
+  const print = 'void setup() { Serial.begin(115200); Serial.print(LED_BUILTIN); }\nvoid loop() {}';
+
+  it('is known to programs that ask for it with #ifndef', () => {
+    const ask = `#ifndef LED_BUILTIN\n#define LED_BUILTIN 4\n#endif\n${print}`;
+    expect([said('arduino/uno-r3', ask), said('wemos/d1-mini', ask), said('raspberry-pi/pico', ask)]).toEqual(['13', '2', '25']);
+    // This one has no light that a program can switch.
+    expect(said('espressif/esp32-devkitc-v4', ask)).toBe('4');
+    expect(() => said('espressif/esp32-devkitc-v4', print)).toThrow(/LED_BUILTIN/);
+  });
+
+  it('can get another pin from the program', () => {
+    expect(said('arduino/uno-r3', `#define LED_BUILTIN 7\n${print}`)).toBe('7');
+    expect(said('espressif/esp32-devkitc-v4', `const int LED_BUILTIN = 5;\n${print}`)).toBe('5');
+  });
+
+  it('has an older name on boards with an ESP8266', () => expect(said('wemos/d1-mini', print.replace('LED_BUILTIN', 'BUILTIN_LED'))).toBe('2'));
+});

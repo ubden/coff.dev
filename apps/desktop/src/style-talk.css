@@ -1,0 +1,22 @@
+/* The Bluetooth terminal of the phone */
+.talk { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 12px; }
+.talk:first-of-type { margin-top: 0; }
+.talk > header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.talk > header strong { font-weight: 600; overflow-wrap: anywhere; }
+.talk-paper { height: 170px; padding: 10px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--deep); }
+.talk-paper > p { color: var(--hint); font-size: 14px; }
+.talk-paper ol { display: grid; gap: 6px; justify-items: start; margin: 0; padding: 0; list-style: none; }
+.talk-paper li { max-width: 90%; padding: 4px 10px; border-radius: 4px 12px 12px; background: var(--raised); font: 400 13px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.talk-paper li.mine { justify-self: end; border-radius: 12px 4px 12px 12px; background: var(--press); }
+.talk form { display: flex; gap: 6px; }
+.talk input { min-width: 0; height: 36px; padding: 0 10px; border: 1px solid var(--edge); border-radius: 8px; background: var(--deep); font: 400 14px var(--mono); }
+.talk form input { flex: 1; }
+.talk-end { display: grid; gap: 4px; color: var(--soft); font-size: 14px; }
+.talk-end select { width: 100%; color: var(--text); }
+.talk-quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.talk-quick .press { min-height: 40px; padding: 5px 6px; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.talk-quick .press:active { background: var(--warm); border-color: var(--warm); color: var(--on-warm); }
+.talk-quick input { width: 100%; text-align: center; }
+.talk .quiet { font-size: 14px; }
+.talk > .button { justify-self: start; }
+.talk-unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

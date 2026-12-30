@@ -2,8 +2,216 @@ import type { Text } from '@coff/catalog';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
 
-/** What the commands of a program do, in one sentence. */
-export const COMMANDS: Record<string, Text> = {
+/**
+ * The same for MicroPython. `for` or `map` mean something else there, so its words have `py ` in front.
+ * `Pin.value` is what an object made with `Pin(...)` can do, `time.sleep` is from the module time.
+ */
+const PYTHON = {
+  if: t('Koşul doğruysa altındaki içeri kaydırılmış satırlar çalışır.', 'Runs the indented lines below it when the condition is true.'),
+  elif: t('Yukarıdaki koşul doğru değilse bir de buna bakılır.', 'Looked at when the condition above is not true.'),
+  else: t('Yukarıdaki koşul doğru değilse çalışan bölüm.', 'The part that runs when the condition above is not true.'),
+  for: t('Altındaki satırları her öğe için bir kez çalıştırır: for i in range(5):', 'Runs the lines below once for each item: for i in range(5):'),
+  while: t('Koşul doğru olduğu sürece altındaki satırları tekrarlar. while True: durmadan tekrarlar.', 'Repeats the lines below as long as the condition is true. while True: repeats for ever.'),
+  in: t('Bir şey listede ya da metinde var mı bakar. for ile listeyi baştan sona gezer.', 'Looks whether something is in a list or a text. With for it goes through the list.'),
+  def: t('Kendi fonksiyonunu yazarsın. Satırları, adını çağırınca çalışır.', 'Makes a function of your own. Its lines run when you call its name.'),
+  return: t('Fonksiyonu bitirir ve bu değeri geri verir.', 'Ends the function and gives this value back.'),
+  class: t('Kendi nesne türünü yazarsın: değerleri ve işleri bir arada tutar.', 'Makes a kind of object of your own: it keeps values and what can be done with them together.'),
+  import: t('Bir modülü programa alır, örneğin import time.', 'Brings a module into the program, for example import time.'),
+  from: t('Modülden yalnız istediğin adları alır: from machine import Pin', 'Takes only the names you want out of a module: from machine import Pin'),
+  with: t('Dosyayı iş bitince kendiliğinden kapatır: with open("a.txt") as f:', 'Closes a file by itself when the work is done: with open("a.txt") as f:'),
+  try: t('Altındaki satırlarda hata olursa program durmaz, except bölümüne geçer.', 'When a line below fails, the program does not stop but goes on at except.'),
+  except: t('try bölümünde hata olunca çalışır.', 'Runs when something in the try part fails.'),
+  finally: t('try bölümünden sonra, hata olsa da olmasa da çalışır.', 'Runs after the try part, whether it failed or not.'),
+  raise: t('Bir hata bildirir. Onu yakalayan except yoksa program durur.', 'Reports a mistake. The program stops unless an except catches it.'),
+  pass: t('Hiçbir şey yapmaz. Boş kalması gereken yere yazılır.', 'Does nothing. It stands where a line is needed but there is nothing to do.'),
+  break: t('İçinde durduğu döngüden çıkar.', 'Leaves the loop it stands in.'),
+  continue: t('Bu turun kalanını atlar, döngü sonraki turla sürer.', 'Skips the rest of this round, and the loop goes on with the next one.'),
+  global: t('Fonksiyonun içinden, dışarıdaki değişkeni değiştirmeni sağlar.', 'Lets a function change a variable that was made outside of it.'),
+  and: t('İki koşul da doğruysa doğru olur.', 'True when both conditions are true.'),
+  or: t('Koşullardan biri doğruysa doğru olur.', 'True when one of the conditions is true.'),
+  not: t('Doğruyu yanlış, yanlışı doğru yapar.', 'Turns true into false and false into true.'),
+  True: t('Doğru. 1 gibi de sayılır.', 'True. It also counts as 1.'),
+  False: t('Yanlış. 0 gibi de sayılır.', 'False. It also counts as 0.'),
+  None: t('“Değer yok” demektir.', 'Means that there is no value.'),
+  lambda: t('Tek satırlık adsız bir fonksiyon: lambda t: led.toggle()', 'A function without a name on one line: lambda t: led.toggle()'),
+  async: t('Beklerken başka işlere sıra veren bir fonksiyon yazar. asyncio.run ile başlar.', 'Makes a function that lets others work while it waits. asyncio.run starts it.'),
+  await: t('Bu iş bitene kadar bekler, o sırada öteki işler sürer.', 'Waits until this is done, while other work goes on.'),
+
+  print: t('Seri ekrana yazar ve alt satıra geçer. Aralarına virgül koyarak birden çok değer yazılır.', 'Writes to the serial monitor and ends the line. Several values go in with commas between them.'),
+  input: t('Seri ekrandan bir satır yazılmasını bekler ve onu metin olarak verir.', 'Waits for a line from the serial monitor and gives it as a text.'),
+  range: t('Sırayla sayılar verir. range(5) şunlardır: 0, 1, 2, 3, 4. Üst sınırın kendisi yoktur.', 'Gives numbers one after the other. range(5) is 0, 1, 2, 3, 4. The upper limit itself is not among them.'),
+  len: t('Listede kaç öğe, metinde kaç harf olduğunu verir.', 'Gives how many items a list or how many letters a text has.'),
+  int: t('Tam sayıya çevirir: int("12") 12, int(3.9) 3 eder.', 'Turns something into a whole number: int("12") is 12, int(3.9) is 3.'),
+  float: t('Virgüllü sayıya çevirir. Programda nokta ile yazılır: 3.14', 'Turns something into a number with a decimal point: 3.14'),
+  str: t('Metne çevirir. Sayıyı bir metne eklemek için gerekir: "T: " + str(21)', 'Turns something into a text. Needed to add a number to a text: "T: " + str(21)'),
+  bool: t('True ya da False verir.', 'Gives True or False.'),
+  list: t('Sıralı öğeler. Köşeli ayraçla yazılır: [1, 2, 3]', 'Items in an order. Written in square brackets: [1, 2, 3]'),
+  dict: t('Her adın altında bir değer tutar: {"ad": 5}', 'Keeps a value under each name: {"name": 5}'),
+  bytes: t('0 ile 255 arası sayılardan oluşan, değişmeyen bir dizi. Parçalara bu biçimde veri gider.', 'A row of numbers from 0 to 255 that does not change. Data goes to parts in this form.'),
+  bytearray: t('bytes gibi, ama içindeki sayılar değiştirilebilir.', 'Like bytes, but the numbers in it can be changed.'),
+  min: t('En küçük değeri verir.', 'Gives the smallest value.'),
+  max: t('En büyük değeri verir.', 'Gives the largest value.'),
+  sum: t('Listedeki sayıları toplar.', 'Adds up the numbers of a list.'),
+  abs: t('Sayının eksisini atar: abs(-3) 3 eder.', 'Drops the minus of a number: abs(-3) is 3.'),
+  round: t('Sayıyı yuvarlar: round(3.456, 1) 3.5 eder.', 'Rounds a number: round(3.456, 1) is 3.5.'),
+  sorted: t('Öğeleri küçükten büyüğe sıralanmış yeni bir liste verir.', 'Gives a new list with the items from small to large.'),
+  enumerate: t('Öğeleri sıra numaralarıyla birlikte verir: for i, x in enumerate(liste):', 'Gives the items together with their numbers: for i, x in enumerate(items):'),
+  open: t('Karttaki bir dosyayı açar. "r" okur, "w" baştan yazar, "a" sonuna ekler.', 'Opens a file on the board. "r" reads, "w" writes it anew, "a" adds to its end.'),
+  chr: t('Numarası bu olan harfi verir: chr(65) A harfidir.', 'Gives the letter with this number: chr(65) is A.'),
+  ord: t('Harfin numarasını verir: ord("A") 65 eder.', 'Gives the number of a letter: ord("A") is 65.'),
+  'str.format': t('Süslü parantezlerin yerine değerleri koyar: "{} C".format(21)', 'Puts values where the braces are: "{} C".format(21)'),
+  'str.split': t('Metni parçalara ayırır ve liste verir.', 'Cuts a text into pieces and gives a list.'),
+  'str.strip': t('Metnin başındaki ve sonundaki boşlukları atar.', 'Drops the spaces at both ends of a text.'),
+  'list.append': t('Listenin sonuna bir öğe ekler.', 'Adds an item at the end of a list.'),
+  'list.pop': t('Bir öğeyi listeden çıkarır ve onu verir. Sayı yazmazsan sonuncusu çıkar.', 'Takes an item out of a list and gives it. Without a number it is the last one.'),
+  'file.write': t('Dosyaya metin yazar. Alt satıra geçmek için sonuna \\n eklenir.', 'Writes a text into the file. To end the line, add \\n.'),
+  'file.read': t('Dosyanın hepsini okur.', 'Reads the whole file.'),
+  'file.readline': t('Dosyadan bir satır okur.', 'Reads one line of the file.'),
+  'file.close': t('Dosyayı kapatır. Yazılanlar ancak o zaman kesin olarak saklanır.', 'Closes the file. Only then is it certain that everything is kept.'),
+
+  time: t('Bekleme ve saat için modül.', 'The module for waiting and for the time.'),
+  'time.sleep': t('Bu kadar saniye bekler. Yarım saniye için sleep(0.5).', 'Waits this many seconds. Half a second is sleep(0.5).'),
+  'time.sleep_ms': t('Bu kadar milisaniye bekler. 1000 bir saniyedir.', 'Waits this many milliseconds. 1000 is one second.'),
+  'time.sleep_us': t('Bu kadar mikrosaniye bekler. 1000 mikrosaniye 1 milisaniyedir.', 'Waits this many microseconds. 1000 microseconds are 1 millisecond.'),
+  'time.ticks_ms': t('Milisaniye sayan bir sayaç. İki okumanın farkını ticks_diff ile al.', 'A counter of milliseconds. Take the difference of two readings with ticks_diff.'),
+  'time.ticks_us': t('Mikrosaniye sayan bir sayaç. İki okumanın farkını ticks_diff ile al.', 'A counter of microseconds. Take the difference of two readings with ticks_diff.'),
+  'time.ticks_diff': t('İki sayaç okuması arasındaki süre: önce yeni, sonra eski değer yazılır.', 'The time between two readings of the counter: first the new one, then the old one.'),
+  'time.localtime': t('Tarihi ve saati verir: yıl, ay, gün, saat, dakika, saniye, haftanın günü, yılın günü.', 'Gives the date and the time: year, month, day, hour, minute, second, day of the week, day of the year.'),
+  'random.randint': t('Rastgele bir tam sayı verir. İki sınır da çıkabilir: randint(1, 6) zar gibidir.', 'Gives a random whole number. Both limits can come: randint(1, 6) is like dice.'),
+  'random.random': t('0 ile 1 arasında rastgele bir sayı verir.', 'Gives a random number between 0 and 1.'),
+  'random.choice': t('Listeden rastgele bir öğe seçer.', 'Picks a random item of a list.'),
+  'random.uniform': t('İki sınır arasında rastgele bir virgüllü sayı verir.', 'Gives a random number with decimals between two limits.'),
+
+  machine: t('Kartın pinleri ve donanımı için modül.', 'The module for the pins and the hardware of the board.'),
+  Pin: t('Kartın bir pini. Pin(15, Pin.OUT) çıkış, Pin(14, Pin.IN, Pin.PULL_UP) düğme için giriştir.', 'A pin of the board. Pin(15, Pin.OUT) is an output, Pin(14, Pin.IN, Pin.PULL_UP) an input for a button.'),
+  'Pin.OUT': t('Çıkış: program pini açar ya da kapatır.', 'Output: the program switches the pin on or off.'),
+  'Pin.IN': t('Giriş: program pinde gerilim var mı okur.', 'Input: the program reads whether there is voltage on the pin.'),
+  'Pin.PULL_UP': t('İçeride artıya bağlı bir direnç. Düğmeye basılmazken 1, basılınca 0 okunur.', 'A resistor to plus inside the chip. Reads 1 while the button is open and 0 when it is pressed.'),
+  'Pin.PULL_DOWN': t('İçeride GND’ye bağlı bir direnç. Düğmeye basılmazken 0, basılınca 1 okunur.', 'A resistor to GND inside the chip. Reads 0 while the button is open and 1 when it is pressed.'),
+  'Pin.IRQ_FALLING': t('Pin 1’den 0’a düşünce.', 'When the pin falls from 1 to 0.'),
+  'Pin.IRQ_RISING': t('Pin 0’dan 1’e çıkınca.', 'When the pin rises from 0 to 1.'),
+  'Pin.value': t('Boş parantezle pini okur: 0 ya da 1. value(1) pini açar, value(0) kapatır.', 'With empty brackets it reads the pin: 0 or 1. value(1) switches it on, value(0) off.'),
+  'Pin.on': t('Pini açar.', 'Switches the pin on.'),
+  'Pin.off': t('Pini kapatır.', 'Switches the pin off.'),
+  'Pin.high': t('Pini açar. Yalnız Pico’da vardır.', 'Switches the pin on. Only the Pico has it.'),
+  'Pin.low': t('Pini kapatır. Yalnız Pico’da vardır.', 'Switches the pin off. Only the Pico has it.'),
+  'Pin.toggle': t('Pin açıksa kapatır, kapalıysa açar.', 'Switches the pin off when it is on, and on when it is off.'),
+  'Pin.irq': t('Pin değişince verdiğin fonksiyonu hemen çalıştırır.', 'Runs your function at once when the pin changes.'),
+  PWM: t('Pini çok hızlı açıp kapatır: ışığı kısmak, motoru yavaşlatmak ve ses çıkarmak için.', 'Switches a pin on and off very fast: to dim a light, to slow down a motor or to make a sound.'),
+  'PWM.freq': t('Saniyede kaç kez açılıp kapanacağını ayarlar. Servo için 50, ses için notanın sıklığı.', 'Sets how often a second it switches. 50 for a servo, for a sound the frequency of the note.'),
+  'PWM.duty_u16': t('Ne kadar süre açık kalacağını ayarlar: 0 hep kapalı, 65535 hep açık.', 'Sets how long it stays on: 0 is always off, 65535 always on.'),
+  'PWM.duty': t('Ne kadar süre açık kalacağını ayarlar: 0 hep kapalı, 1023 hep açık.', 'Sets how long it stays on: 0 is always off, 1023 always on.'),
+  'PWM.duty_ns': t('Her seferinde kaç nanosaniye açık kalacağını ayarlar.', 'Sets how many nanoseconds it stays on each time.'),
+  'PWM.deinit': t('Açıp kapatmayı bitirir.', 'Ends the switching.'),
+  ADC: t('Bir pindeki gerilimi ölçer. Pico’da yalnız GP26, GP27 ve GP28 ölçebilir.', 'Measures the voltage on a pin. On a Pico only GP26, GP27 and GP28 can.'),
+  'ADC.read_u16': t('Gerilimi sayı olarak verir: 0 V için 0, en yüksek gerilim için 65535.', 'Gives the voltage as a number: 0 for 0 V, 65535 for the highest voltage.'),
+  'ADC.read': t('Gerilimi sayı olarak verir. ESP32’de en büyük değer 4095, ESP8266’da 1024’tür.', 'Gives the voltage as a number. The largest value is 4095 on an ESP32 and 1024 on an ESP8266.'),
+  'ADC.atten': t('Ölçülebilen en yüksek gerilimi ayarlar. ADC.ATTN_11DB ile yaklaşık 3,3 V’a kadar ölçer.', 'Sets the highest voltage that can be measured. With ADC.ATTN_11DB it goes up to about 3.3 V.'),
+  I2C: t('İki kabloyla (SDA ve SCL) ekran ve sensörlerle konuşur.', 'Talks to displays and sensors over two wires, SDA and SCL.'),
+  'I2C.scan': t('Bağlı parçaların adreslerini liste olarak verir. Boş liste, kabloda bir sorun var demektir.', 'Gives the addresses of the connected parts as a list. An empty list means that something is wrong with the wires.'),
+  'I2C.writeto': t('Bir adrese bayt gönderir.', 'Sends bytes to an address.'),
+  'I2C.readfrom': t('Bir adresten bayt okur.', 'Reads bytes from an address.'),
+  'I2C.readfrom_mem': t('Parçanın bu numaralı kaydından bayt okur.', 'Reads bytes from the register of a part with this number.'),
+  'I2C.writeto_mem': t('Parçanın bu numaralı kaydına bayt yazar.', 'Writes bytes into the register of a part with this number.'),
+  SPI: t('Üç kabloyla (SCK, MOSI, MISO) hızlı parçalarla konuşur. Her parçanın ayrıca bir seçme pini vardır.', 'Talks to fast parts over three wires, SCK, MOSI and MISO. Each part has a pin of its own to select it.'),
+  UART: t('İki kabloyla (TX ve RX) başka bir kartla ya da modülle yazışır.', 'Exchanges text with another board or a module over two wires, TX and RX.'),
+  'UART.write': t('Metin ya da bayt gönderir.', 'Sends a text or bytes.'),
+  'UART.read': t('Gelen baytları okur. Gelen yoksa None verir.', 'Reads the bytes that came. Gives None when there are none.'),
+  'UART.readline': t('Gelen bir satırı okur.', 'Reads one line that came.'),
+  'UART.any': t('Kaç baytın beklediğini verir.', 'Gives how many bytes are waiting.'),
+  Timer: t('Bir fonksiyonu belli aralıklarla çalıştırır, program o sırada başka iş yapabilir.', 'Runs a function again and again at fixed intervals, while the program does something else.'),
+  'Timer.init': t('Zamanlayıcıyı kurar: period milisaniyedir, callback çalışacak fonksiyondur.', 'Sets the timer: period is in milliseconds, callback is the function to run.'),
+  'Timer.deinit': t('Zamanlayıcıyı durdurur.', 'Stops the timer.'),
+  RTC: t('Kartın içindeki saat.', 'The clock inside the board.'),
+  'RTC.datetime': t('Tarihi ve saati okur ya da ayarlar: yıl, ay, gün, haftanın günü, saat, dakika, saniye.', 'Reads or sets the date and the time: year, month, day, day of the week, hour, minute, second.'),
+  WDT: t('Bekçi: program takılır ve feed() çağrılmazsa kartı yeniden başlatır.', 'A watchdog: restarts the board when the program hangs and does not call feed().'),
+  TouchPad: t('ESP32’de pine parmak değiyor mu ölçer.', 'Measures whether a finger touches a pin of an ESP32.'),
+  'machine.time_pulse_us': t('Pine gelen sinyalin kaç mikrosaniye sürdüğünü ölçer. Sinyal gelmezse eksi bir sayı verir.', 'Measures how many microseconds a signal on a pin lasts. Gives a number below 0 when none comes.'),
+  'machine.reset': t('Kartı yeniden başlatır.', 'Restarts the board.'),
+  'machine.deepsleep': t('Kartı bu kadar milisaniye uyutur. Uyanınca program baştan başlar.', 'Puts the board to sleep for this many milliseconds. Afterwards the program starts from the top.'),
+  'machine.wake_reason': t('Kartı neyin uyandırdığını söyler: 2 ve 3 bir pin, 4 süre, 5 dokunma. İlk açılışta 0.', 'Tells what woke the board: 2 and 3 a pin, 4 the time, 5 a touch. 0 after the first start.'),
+  'esp32.wake_on_ext0': t('Uyuyan kartı bu pin uyandırsın der. level: True ise pine gerilim gelince, False ise pin GND olunca.', 'Lets this pin wake the sleeping board. level: True when voltage arrives at the pin, False when it goes to GND.'),
+  'esp32.NVS': t('Sayıları kartın kalıcı belleğinde bu ad altında saklar. set_i32 ile yazılır, commit() ile kaydedilir.', 'Keeps numbers in the lasting memory of the board under this name. Written with set_i32 and saved with commit().'),
+  '_thread.start_new_thread': t('Bir fonksiyonu ikinci bir iş olarak başlatır; program o sırada sürer. Pico’da ikinci çekirdekte çalışır, yalnız bir tane olur.', 'Starts a function as a second piece of work while the program goes on. On a Pico it runs on the second core, and there can be only one.'),
+  '_thread.allocate_lock': t('Bir kilit verir. with kilit: satırının altını aynı anda yalnız bir iş çalıştırır.', 'Gives a lock. Only one piece of work at a time runs the lines below with lock:'),
+
+  NeoPixel: t('Tek kabloyla bağlanan renkli ışıklar: NeoPixel(Pin(0), 8). Renkler write() ile görünür.', 'Coloured lights on a single wire: NeoPixel(Pin(0), 8). The colours show with write().'),
+  'NeoPixel.write': t('Ayarlanan renkleri ışıklara gönderir.', 'Sends the colours to the lights.'),
+  'NeoPixel.fill': t('Bütün ışıklara aynı rengi verir. write() ile görünür.', 'Gives all the lights the same colour. It shows with write().'),
+  DHT11: t('DHT11 sıcaklık ve nem sensörü.', 'The sensor DHT11 for temperature and humidity.'),
+  DHT22: t('DHT22 sıcaklık ve nem sensörü.', 'The sensor DHT22 for temperature and humidity.'),
+  'DHT.measure': t('Ölçüm yapar. Sonra temperature() ve humidity() okunur.', 'Measures. Read temperature() and humidity() after it.'),
+  'DHT.temperature': t('Son ölçülen sıcaklık, santigrat derece.', 'The temperature of the last measurement in degrees Celsius.'),
+  'DHT.humidity': t('Son ölçülen nem, yüzde.', 'The humidity of the last measurement in percent.'),
+  OneWire: t('Tek veri kablosuyla konuşan parçaların hattı. Kablo ile 3V3 arasına 4,7 kΩ direnç gerekir: OneWire(Pin(15))', 'The line of parts that talk over one data wire. It needs a 4.7 kΩ resistor between the wire and 3V3: OneWire(Pin(15))'),
+  DS18X20: t('DS18B20 sıcaklık sensörleri. Önce scan() ile hattakileri bulur, sonra ölçtürüp okursun.', 'DS18B20 temperature sensors. First find them with scan(), then make them measure and read them.'),
+  'DS18X20.scan': t('Kablodaki sensörleri bulur ve liste verir.', 'Finds the sensors on the wire and gives a list.'),
+  'DS18X20.convert_temp': t('Ölçümü başlatır. Sonucu okumadan önce 750 ms bekle.', 'Starts the measurement. Wait 750 ms before you read the result.'),
+  'DS18X20.read_temp': t('Sensörün ölçtüğü sıcaklığı verir.', 'Gives the temperature that a sensor measured.'),
+  SSD1306_I2C: t('Küçük OLED ekran: genişlik, yükseklik ve I2C. Çizilenler show() ile görünür.', 'A small OLED display: width, height and the I2C. What you draw shows with show().'),
+  SH1106_I2C: t('SH1106 çipli OLED ekran. Çizilenler show() ile görünür.', 'An OLED display with the chip SH1106. What you draw shows with show().'),
+  'Screen.show': t('Çizilenleri ekrana gönderir.', 'Sends what you have drawn to the display.'),
+  'Screen.fill': t('Bütün ekranı boyar: 0 karanlık, 1 aydınlık.', 'Paints the whole display: 0 is dark, 1 is bright.'),
+  'Screen.text': t('Metin yazar: metin, soldan uzaklık, yukarıdan uzaklık. Bir harf 8 nokta genişliğindedir.', 'Writes a text: the text, how far from the left, how far from the top. A letter is 8 dots wide.'),
+  'Screen.pixel': t('Tek bir noktayı yakar ya da söndürür.', 'Switches a single dot on or off.'),
+  'Screen.line': t('İki nokta arasına çizgi çizer.', 'Draws a line between two dots.'),
+  'Screen.hline': t('Yatay çizgi çizer.', 'Draws a line from left to right.'),
+  'Screen.vline': t('Dikey çizgi çizer.', 'Draws a line from top to bottom.'),
+  'Screen.rect': t('Dikdörtgen çizer: sol, üst, genişlik, yükseklik, renk.', 'Draws a rectangle: left, top, width, height, colour.'),
+  'Screen.fill_rect': t('İçi dolu dikdörtgen çizer.', 'Draws a filled rectangle.'),
+  'Screen.blit': t('Başka bir resmi buraya kopyalar.', 'Copies another picture to this place.'),
+  I2cLcd: t('İki kabloyla bağlanan harf ekranı: I2C, adres, satır sayısı, sütun sayısı.', 'A display for letters on two wires: the I2C, the address, the number of lines and of columns.'),
+  'Lcd.putstr': t('Metni imlecin olduğu yerden başlayarak yazar.', 'Writes a text from the place of the cursor on.'),
+  'Lcd.clear': t('Ekranı temizler ve başa döner.', 'Clears the display and goes back to the start.'),
+  'Lcd.move_to': t('İmleci taşır: önce sütun, sonra satır. İkisi de 0’dan başlar.', 'Moves the cursor: first the column, then the line. Both start at 0.'),
+  HCSR04: t('Uzaklık sensörü: önce Trig, sonra Echo pini yazılır.', 'The distance sensor: first the pin of Trig, then the one of Echo.'),
+  'HCSR04.distance_cm': t('Önündeki şeye uzaklığı santimetre olarak verir.', 'Gives the distance to what is in front of it in centimetres.'),
+  Servo: t('Bir servoyu istediğin açıya döndürür.', 'Turns a servo to the angle you want.'),
+  'Servo.write': t('Servoyu bu açıya döndürür: 0 ile 180 derece arası.', 'Turns the servo to this angle, from 0 to 180 degrees.'),
+
+  pico_led: t('Pico’nun üstündeki ışık.', 'The light on the Pico itself.'),
+  LED: t('Bir pindeki LED. on() yakar, off() söndürür.', 'An LED on a pin. on() lights it, off() turns it off.'),
+  'LED.on': t('Yakar. on(t=2) iki saniye sonra kendiliğinden söndürür.', 'Lights it. on(t=2) turns it off again after two seconds.'),
+  'LED.off': t('Söndürür.', 'Turns it off.'),
+  'LED.toggle': t('Yanıyorsa söndürür, sönükse yakar.', 'Turns it off when it is on, and on when it is off.'),
+  'LED.blink': t('Yakıp söndürür, program bu sırada devam eder: kaç saniye yansın, kaç saniye sönük kalsın.', 'Blinks while the program goes on: how many seconds on, how many seconds off.'),
+  'LED.pulse': t('Yavaşça parlatır ve yavaşça söndürür, program bu sırada devam eder.', 'Gets brighter and darker again slowly while the program goes on.'),
+  'LED.brightness': t('Parlaklık: 0 sönük, 0.5 yarım, 1 en parlak.', 'The brightness: 0 is off, 0.5 is half, 1 is brightest.'),
+  Button: t('Bir pindeki düğme. Öteki ucu GND’ye bağlanır.', 'A button on a pin. Its other end goes to GND.'),
+  'Button.is_pressed': t('Düğme basılıyken True olur. Sonuna parantez yazılmaz.', 'Is True while the button is pressed. It has no brackets.'),
+  'Button.when_pressed': t('Düğmeye basılınca çalışacak fonksiyon. Adı parantezsiz yazılır: button.when_pressed = led.on', 'The function that runs when the button is pressed. Its name goes without brackets: button.when_pressed = led.on'),
+  'Button.when_released': t('Düğme bırakılınca çalışacak fonksiyon. Adı parantezsiz yazılır.', 'The function that runs when the button is let go. Its name goes without brackets.'),
+  RGBLED: t('Üç renkli LED: kırmızı, yeşil ve mavi bacağın pinleri.', 'An LED of three colours: the pins of red, green and blue.'),
+  'RGBLED.color': t('Rengi üç sayıyla ayarlar: kırmızı, yeşil, mavi. Her biri 0 ile 255 arasında.', 'Sets the colour with three numbers: red, green, blue. Each goes from 0 to 255.'),
+  'RGBLED.value': t('Rengi üç sayıyla ayarlar: kırmızı, yeşil, mavi. Her biri 0 ile 1 arasında.', 'Sets the colour with three numbers: red, green, blue. Each goes from 0 to 1.'),
+  Speaker: t('Bir pindeki hoparlör ya da pasif buzzer.', 'A speaker or a passive buzzer on a pin.'),
+  'Speaker.play': t('Bir nota ya da bir ezgi çalar: play("c4", 0.5) yarım saniye do çalar.', 'Plays a note or a tune: play("c4", 0.5) plays a C for half a second.'),
+  Robot: t('İki motorlu bir robot. Her motor için iki pin yazılır: Robot(left=(14, 15), right=(12, 13)).', 'A robot with two motors. Each motor has two pins: Robot(left=(14, 15), right=(12, 13)).'),
+  'Robot.forward': t('İleri gider. İlk değer hızdır: 0 ile 1 arasında. t kaç saniye gideceğidir.', 'Goes forward. The first value is the speed from 0 to 1, t is for how many seconds.'),
+  'Robot.left': t('Olduğu yerde sola döner.', 'Turns left on the spot.'),
+  'Robot.right': t('Olduğu yerde sağa döner.', 'Turns right on the spot.'),
+  'Robot.stop': t('İki motoru da durdurur.', 'Stops both motors.'),
+  Pot: t('Bir pindeki potansiyometre. Pini ADC olmalı: 26, 27 ya da 28.', 'A potentiometer on a pin. The pin must have ADC: 26, 27 or 28.'),
+  'Pot.value': t('Kolun yeri: 0 ile 1 arasında bir sayı.', 'Where the knob stands: a number from 0 to 1.'),
+  'DistanceSensor.distance': t('Önündeki şeye uzaklığı metre olarak verir. Bir şey yoksa None olur.', 'Gives the distance to what is in front of it in metres. It is None when there is nothing.'),
+
+  WLAN: t('Kartın WiFi’si. network.STA_IF bir ağa girer, network.AP_IF kendi ağını açar.', 'The WiFi of the board. network.STA_IF joins a network, network.AP_IF opens one of its own.'),
+  'WLAN.active': t('WiFi’yi açar ya da kapatır. Bağlanmadan önce active(True) gerekir.', 'Switches the WiFi on or off. active(True) is needed before you connect.'),
+  'WLAN.connect': t('Ağa bağlanmaya başlar: ağın adı ve şifresi. isconnected() True olana kadar bekle.', 'Starts to join a network: its name and password. Wait until isconnected() is True.'),
+  'WLAN.isconnected': t('Kart ağa bağlandıysa True verir.', 'Gives True when the board is in the network.'),
+  'WLAN.ifconfig': t('Kartın adresini verir. İlk değer, telefonun tarayıcısına yazılacak adrestir.', 'Gives the address of the board. The first value is the one to type into the browser of a phone.'),
+  'WLAN.scan': t('Çevredeki WiFi ağlarını listeler.', 'Lists the WiFi networks around.'),
+  'requests.get': t('Bir adresteki sayfayı ister. Cevap .text ya da .json() ile okunur.', 'Asks for the page at an address. Read the answer with .text or .json().'),
+  MQTTClient: t('Kartların birbirine haber yollaması için: ad ve aracı sunucunun adresi.', 'Lets boards send messages to each other: a name and the address of the broker.'),
+  'MQTTClient.publish': t('Bir konuya mesaj yollar.', 'Sends a message to a topic.'),
+  'MQTTClient.subscribe': t('Bir konunun mesajlarını almaya başlar.', 'Starts to receive the messages of a topic.'),
+} satisfies Record<string, Text>;
+
+/** Its words in the order in which they stand above: the useful ones of each kind come first. */
+export const PYTHON_ORDER: readonly string[] = Object.keys(PYTHON).map((name) => `py ${name}`);
+
+/** What the commands of a program do, in one sentence. The words of Python are found too, but are not in the list of those of Arduino. */
+export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object.fromEntries(Object.entries(PYTHON).map(([name, words]) => [`py ${name}`, words]))) as Record<string, Text>, {
   setup: t('Kart açılınca bir kez çalışır.', 'Runs once when the board starts.'),
   loop: t('setup bitince durmadan yeniden çalışır.', 'Runs again and again after setup.'),
   pinMode: t('Pinin çıkış mı giriş mi olacağını söyler: OUTPUT, INPUT ya da INPUT_PULLUP.', 'Says whether a pin is an output or an input: OUTPUT, INPUT or INPUT_PULLUP.'),
@@ -64,4 +272,29 @@ export const COMMANDS: Record<string, Text> = {
   String: t('Metin.', 'Text.'),
   const: t('Sabit: program çalışırken değişmez.', 'A constant: it does not change while the program runs.'),
   void: t('Bu fonksiyon geriye değer vermez.', 'This function gives nothing back.'),
-};
+});
+
+/** Classes that share their help: `oled = SSD1306_I2C(...)` draws like every screen. */
+const KIN: Record<string, string> = { SSD1306_I2C: 'Screen', SSD1306_SPI: 'Screen', SH1106_I2C: 'Screen', SH1106_SPI: 'Screen', FrameBuffer: 'Screen', Matrix8x8: 'Screen', DHT11: 'DHT', DHT22: 'DHT', PWMLED: 'LED', DigitalLED: 'LED', Potentiometer: 'Pot', Rover: 'Robot', SoftI2C: 'I2C', SoftSPI: 'SPI', I2cLcd: 'Lcd', GpioLcd: 'Lcd' };
+
+/** The entry in COMMANDS for a word of a Python program. `owner` is what stands before its dot. */
+export function pythonCommand(source: string, name: string, owner?: string): string | undefined {
+  const tries: string[] = [];
+  if (owner) {
+    // `led = Pin(15)`, `led = machine.Pin(15)`, `with open(...) as f`
+    const it = `(?<![\\p{L}\\p{N}_])${owner}`;
+    const made = new RegExp(`${it}\\s*=\\s*(?:[\\p{L}\\p{N}_]+\\.)*([\\p{L}\\p{N}_]+)\\(|${it}\\s*=\\s*(["'[])|\\b(open)\\([^\\n]*\\bas\\s+${owner}\\b`, 'u').exec(source);
+    const cls = made?.[1] ?? made?.[3] ?? (made?.[2] === '[' ? 'list' : made?.[2] ? 'str' : undefined);
+    if (owner === 'pico_led') tries.push(`LED.${name}`);
+    if (cls) tries.push(`${KIN[cls] ?? (cls === 'open' ? 'file' : cls)}.${name}`);
+    // utime is an old name of time.
+    tries.push(`${owner}.${name}`, `${owner.replace(/^u/, '')}.${name}`);
+    // `machine.Pin`
+    if (/^[A-Z]/.test(name)) tries.push(name);
+  } else {
+    const from = new RegExp(`^[ \\t]*from\\s+u?(\\w+)\\s+import\\b[^\\n#]*\\b${name}\\b`, 'mu').exec(source)?.[1];
+    if (from) tries.push(`${from}.${name}`);
+    tries.push(name);
+  }
+  return tries.map((n) => `py ${n}`).find((n) => COMMANDS[n]);
+}

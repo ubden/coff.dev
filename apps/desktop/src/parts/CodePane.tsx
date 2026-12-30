@@ -178,7 +178,7 @@ function BoardCode({ placed, item, run, onCode, onLanguage, onSwap, onPower, onC
           <p className="code-help">{text(T.programHint)}</p>
         )}
       </div>
-      <Monitor controller={controller} variables={fresh ? loaded : undefined} />
+      <Monitor controller={controller} variables={fresh ? loaded : undefined} language={language} />
     </>
   );
 }
@@ -212,7 +212,7 @@ function useCheck(source: string, item: Item, language: Language, loaded: Loaded
 }
 
 /** What the program writes, what it is told, and the values of its variables. */
-export function Monitor({ controller, variables }: { controller: Controller | undefined; variables?: Loaded | undefined }) {
+export function Monitor({ controller, variables, language = 'arduino' }: { controller: Controller | undefined; variables?: Loaded | undefined; language?: Language }) {
   const text = useText();
   const [side, setSide] = useState<'serial' | 'plot' | 'values'>('serial');
   const [line, setLine] = useState('');
@@ -254,7 +254,7 @@ export function Monitor({ controller, variables }: { controller: Controller | un
           ))}
         </dl>
       ) : showing === 'plot' ? (
-        <Plotter controller={controller!} />
+        <Plotter controller={controller!} language={language} />
       ) : (
         <>
           <pre
@@ -265,7 +265,7 @@ export function Monitor({ controller, variables }: { controller: Controller | un
               low.current = p.scrollTop + p.clientHeight > p.scrollHeight - 24;
             }}
           >
-            {words || <em>{text(T.monitorEmpty)}</em>}
+            {words || <em>{text(language === 'python' ? T.monitorEmptyPython : T.monitorEmpty)}</em>}
           </pre>
           {controller && (
             <form

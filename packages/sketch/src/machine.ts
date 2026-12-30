@@ -2,6 +2,7 @@ import type { PinHand } from '@coff/project';
 import type { Net } from './net.ts';
 import type { Talk } from './talk.ts';
 import type { Bus } from './wiring.ts';
+import { readable } from './lex.ts';
 import { fail, SketchError, type Problem } from './problem.ts';
 
 /** A place that holds a value: what `&x` gives. */
@@ -303,7 +304,7 @@ export class Machine {
 
   /** Stops the program with a message. */
   stop(tr: string, en: string): never {
-    return fail(this.spot(), tr, en);
+    return fail(this.spot(), readable(tr), readable(en));
   }
 
   /** Runs until this moment, at most for `work` milliseconds of computing. */

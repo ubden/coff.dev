@@ -18,6 +18,9 @@ npm run dev
 - **Desk.** Place boards and parts, plug legs into a breadboard, pull wires, undo, save to a file. The same circuit as a drawing or in 3D, on a dark or a light page.
 - **Wiring check.** Short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current: found from the values in the datasheets, while you wire.
 - **Programs run.** Write an Arduino sketch next to the drawing, with colours, suggestions and a line of help for each command, and run it in the circuit: pins drive real voltages, `analogRead` reads them, the serial monitor talks to you. Go through it line by line, stop it at a line and watch its variables. Mistakes are explained in plain words.
+- **MicroPython runs as well.** On boards with an ESP32, an ESP8266 or an RP2040: pins, PWM, I2C, timers, threads, `asyncio`, files, and the usual modules for displays, sensors and servos, `picozero` among them. The error message of the board comes with a sentence in plain words.
+- **WiFi inside of the lab.** A board joins a network that exists only in Coff.dev. Open its page on a phone on the screen, or let two boards send each other messages. The program does not reach the internet.
+- **Your own board, live.** Add two lines to an Arduino program and plug the board in: its pins light up on the drawing. The library is in [firmware/coff-link](firmware/coff-link). We have not tried it with a real board yet; if you do, please tell us.
 - **Displays, sensors and motors work with their usual libraries.** Text and colour displays, touch, electronic paper, colour lights, number displays, climate, motion, distance, light, weight and current sensors, clocks, keypads, card readers, infrared remotes, servos, steppers and small motors. Move a slider to warm a sensor up, point the remote, press on the display, and the program notices.
 - **Power on.** Voltages and currents of the whole circuit are worked out. Without a program you set the pins of the board yourself. Press the buttons, turn the knobs, and watch LEDs shine and the current move through the wires. An LED without a resistor or a short circuit shows up in numbers.
 - **Time passes.** Capacitors fill, a pin can switch as with `analogWrite`, a 555 blinks, a 4017 counts, motor drivers turn the motor both ways. Slow the time down a thousand times or stop it.
@@ -33,13 +36,12 @@ npm run dev
 - **Ask somebody.** Copy a circuit as text with its limits and warnings and paste it into a chat with a friend or an assistant.
 - **Fault dictionary.** Paste the message you got and read what to do.
 
-Sketches are run by an interpreter: results are those of a real board (samples are compared with the output of g++), the time commands take is about right. MicroPython, WiFi and Bluetooth are not there yet. Of the 144 parts in the catalogue 78 have a chip, sensor or motor that does its work; the screen names the parts that do not yet. The libraries are written by us after the public functions of the originals, so rarely used functions can be missing.
+Sketches are run by an interpreter: results are those of a real board (samples are compared with the output of g++), the time commands take is about right. MicroPython behaves like version 1.25. Bluetooth Low Energy is not there yet. Of the 144 parts in the catalogue 78 have a chip, sensor or motor that does its work; the screen names the parts that do not yet. The libraries are written by us after the public functions of the originals, so rarely used functions can be missing.
 
 ## What we are building
 
 - **Real boards and parts.** Drawings of actual products. Every pin and chip can be clicked and explains itself, with its limits and the source of each value.
 - **A real circuit.** Pins are voltage sources with resistance, so current, short circuits and 5 V / 3.3 V mistakes show up.
-- **Your own board, live.** Plug a board in over USB and see its pins light up on the drawing.
 - **Works offline.** Compiling and simulating happen on your computer, without an account.
 - **2D and 3D.** The same project as a bench drawing or as a moving robot.
 - **Fault finding.** Rules that point at the wiring or code mistake, with an optional AI explanation.
@@ -56,9 +58,10 @@ The interface uses React and TypeScript, PixiJS for the drawing and three.js for
 | `apps/desktop/` | The interface |
 | `packages/catalog/` | Item format, drawing, checks for items, fault search |
 | `packages/project/` | Circuits: nets, wiring rules, power budget, lessons, kits |
-| `packages/sketch/` | Arduino programs: reads the C++, runs it in the circuit |
+| `packages/sketch/` | Arduino and MicroPython programs: reads them, runs them in the circuit |
 | `packages/robot/` | Robots on wheels, tracks and legs, an arm, a conveyor and a turret: how they move and what their sensors notice |
 | `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
+| `firmware/` | The Arduino library that shows the pins of a real board |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Lessons, kits, fault dictionary |
 | `docs/` | [How an item file is written](docs/item-format.md) |

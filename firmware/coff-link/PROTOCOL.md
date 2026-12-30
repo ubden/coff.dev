@@ -1,0 +1,107 @@
+# The language of CoffLink
+
+A board and Coff.dev talk over the same serial line that the program uses for its own `Serial.print`. The board mixes short lines of its own into that text. This page says what they look like, so that you can write another board side or another program that reads them.
+
+This part has not been tried with a real board yet. It was compiled and run on a computer that plays the board.
+
+- Version of the language: `1`
+- Speed: 115200 baud, 8 data bits, no parity, 1 stop bit
+
+## A frame
+
+```
+STX 1 kind count payload * check LF
+```
+
+| Piece | Length | Meaning |
+|---|---|---|
+| `STX` | 1 | The byte 0x02. No text that people write has it. |
+| `1` | 1 | Version of the language. |
+| kind | 1 | `h` hello, `s` state of the pins, `v` values that were measured |
+| count | 2 | Number of the frame, `00` to `FF` in hexadecimal, then `00` again. A jump means that frames were lost. |
+| payload | 0 to 51 | Only signs from 0x20 to 0x7E, no `*`. |
+| `*` | 1 | End of the payload. |
+| check | 4 | Checksum in hexadecimal, large letters. |
+| `LF` | 1 | The byte 0x0A. |
+
+A frame is never longer than 62 bytes. That is what fits into the output buffer of an Uno, so that the program does not have to wait.
+
+The checksum is CRC-16/CCITT-FALSE (polynomial 0x1021, start 0xFFFF, nothing mirrored, nothing added at the end) over everything from the version to the last sign of the payload. The text `123456789` gives `29B1`.
+
+Example, an Uno with a light on pin 13: `STX 1s0A13O*94E0 LF`
+
+## How to tell frames and text apart
+
+- Everything outside of a frame is text of the program. A frame may stand in the middle of a line, because a program can print half a line first. Take the frame out, and the two halves belong together.
+- After `STX` comes a digit from 1 to 9. Anything else is text that happens to have the byte 0x02 in it.
+- Collect signs up to the star and the four digits of the checksum. When the checksum fits, it is a frame, and an `LF` after it belongs to it.
+- When another `STX` comes, a sign that is not allowed, or more than 62 bytes, the frame is broken. Throw it away. Do not show it as text.
+- A frame of a later version starts with another digit. Read it over and tell the person to get a newer program.
+- Broken and lost frames are not sent again. The full picture repairs what is missing.
+
+## `h`: hello
+
+Sent when the program starts, about every 10 seconds, and when the computer asks. A hello has several frames right after each other. The payload has pairs like `key=value` with `;` between them.
+
+| Key | Meaning |
+|---|---|
+| `l` | Version of the library. It is in the first frame of a hello. |
+| `n` | How pins are numbered in all frames, see below. |
+| `v` | Volts of a 1 in thousandths, for example `5000`. Left out when the library does not know. |
+| `b` | Name of the board in its Arduino core, for example `AVR_UNO`. |
+| `c` | Name of the chip. |
+| `p` | Pins that are looked at: numbers and ranges such as `2-13,18`. May come in several frames. |
+| `e` | Without a value. This was the last frame of the hello. |
+
+Read over keys that you do not know.
+
+Numbers of the pins, key `n`:
+
+| Value | Meaning |
+|---|---|
+| `d` | As the program writes them in `digitalWrite`. `A0` of an Uno is 14. |
+| `g` | Numbers of the chip: GPIO 5 is 5. ESP32, ESP8266, RP2040. |
+| `p` | Port and pin in one number: 16 for each port. PA5 is 5, PC13 is 45. STM32. |
+
+## `s`: state of the pins
+
+The payload is a list without any signs in between. Each item is the number of the pin and one letter, for example `2u13O`.
+
+| Letter | Meaning |
+|---|---|
+| `O` `o` | Output, 1 or 0 |
+| `I` `i` | Input, 1 or 0 |
+| `U` `u` | Input with the resistor to plus inside the chip, 1 or 0 |
+| `X` `x` | 1 or 0, nobody knows whether it is an output |
+| `P` | Output that switches quickly (PWM). Two hexadecimal digits follow: `00` never on, `FF` always on. |
+| `N` | The program does not use this pin any more. |
+
+Large letters mean 1, small ones 0.
+
+## `v`: values that were measured
+
+The same kind of list with letters for voltages. Each one is followed by hexadecimal digits.
+
+| Letter | Digits | Meaning |
+|---|---|---|
+| `A` | 3 | Share of the supply of the measuring pins, `000` to `FFF`. On an Uno `FFF` is about 5 V. |
+| `E` | 3 | Share of a voltage that only the person knows, on the pin AREF. |
+| `V` | 4 | Thousandths of a volt. |
+
+## When frames are sent
+
+- A picture of the pins at most 20 times a second and values at most 20 times a second, and only pins that changed. When a picture does not fit into one frame, the next one follows as soon as there is room. Small changes of a voltage do not count: noise would fill the line.
+- About every 2 seconds each pin is sent again, changed or not. A pin that was not heard of for 6 seconds is not in use.
+- The library sends only when the output buffer has room for a whole frame. A program that prints without a pause gets a frame in between after a quarter of a second.
+
+## Asking the board
+
+The computer sends the three bytes `STX ? LF`. The board answers with a hello and with all pins.
+
+The library only looks at the first byte that waits. When it is not `STX`, it belongs to the program and stays there. A question can therefore get stuck behind a text that the program never reads. For this reason the hello also comes without asking.
+
+A program that reads everything itself can catch the question before the library does. Send it only when no hello came on its own.
+
+## Boards that Coff.dev plays
+
+A program with this library also runs on the simulated boards of Coff.dev. There it says nothing until somebody asks, because the drawing knows the pins already. As the name of the board it sends the one of the catalogue, for example `b=arduino/uno-r3`.

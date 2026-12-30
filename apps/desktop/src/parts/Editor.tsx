@@ -1,15 +1,18 @@
 import type { Item } from '@coff/catalog';
-import { wordsFor, type Language, type Problem, type Word, type Words } from '@coff/sketch';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from 'react';
-import { COMMANDS } from '../commands.ts';
+import { wordsFor, wordsForPython, type Language, type Problem, type Word } from '@coff/sketch';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { highlight, plainWay } from '../highlight.ts';
 import { useText } from '../store.ts';
 import { T } from '../texts.ts';
+import { helpAt, IMPORTS, indentAfter, indentOfPartner, suggest, wordStart, type Help } from '../writing.ts';
+
+export type { Help };
 
 /** Height of a line in the editor, in pixels. The style sheet uses the same. */
 const LINE = 22;
-const KEYWORDS = ['if', 'else', 'for', 'while', 'switch', 'case', 'break', 'return', 'int', 'long', 'float', 'bool', 'byte', 'String', 'const', 'void', 'unsigned', 'true', 'false'];
-const PAIRS: Record<string, string> = { '(': ')', '[': ']', '{': '}', '"': '"' };
+/** The same for a line in the list of suggestions. */
+const OFFER = 26;
+const PAIRS: Record<string, string> = { '(': ')', '[': ']', '{': '}', '"': '"', "'": "'" };
 
 export interface EditorHandle {
   /** Puts the cursor there and shows the place. */
@@ -32,12 +35,6 @@ interface Props {
   handle?: Ref<EditorHandle>;
 }
 
-/** What the word at the cursor means. */
-export interface Help {
-  name: string;
-  way?: string | undefined;
-}
-
 /** A text field that colours the program, counts the lines and knows the commands. */
 export function Editor({ value, onChange, item, language, problem, warnings = [], here, stops, onStop, onHelp, handle }: Props) {
   const text = useText();
@@ -46,14 +43,23 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
   const [caret, setCaret] = useState(0);
   /** Which suggestion is marked. Null while the list is closed. */
   const [choice, setChoice] = useState<number | null>(null);
-  const pieces = useMemo(() => highlight(value, language === 'python'), [value, language]);
+  const python = language === 'python';
+  const pieces = useMemo(() => highlight(value, python), [value, python]);
   const lines = useMemo(() => value.split('\n'), [value]);
-  const words = useMemo(() => wordsFor(item, value), [item, value]);
+  const words = useMemo(() => (python ? wordsForPython(value, item) : wordsFor(item, value)), [python, item, value]);
   const start = useMemo(() => wordStart(value, caret), [value, caret]);
-  const offers = useMemo(() => (choice === null ? [] : suggest(words, value, start, caret)), [choice, words, value, start, caret]);
+  const fitting = useMemo(() => (choice === null ? [] : suggest(words, value, start, caret, python, item)), [choice, words, value, start, caret, python, item]);
+  const [row, column] = placeOf(value, start);
+  /** Where the list has no room below the line it goes above it, and it is no longer than the room. */
+  const view = frame.current;
+  const over = view ? row * LINE - view.scrollTop : 0;
+  const under = view ? view.scrollTop + view.clientHeight - (row + 1) * LINE : Infinity;
+  const above = under < fitting.length * OFFER + 22 && over > under;
+  const offers = fitting.slice(0, Math.max(3, Math.floor((Math.max(over, under) - 22) / OFFER)));
   const open = offers.length > 0;
+  const list = useId();
 
-  useEffect(() => onHelp(helpAt(words, value, caret)), [words, value, caret]);
+  useEffect(() => onHelp(helpAt(words, value, caret, python)), [words, value, caret, python]);
   useLayoutEffect(() => {
     const h: EditorHandle = {
       go: (line, col) => {
@@ -92,11 +98,14 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
     setCaret(select);
   };
 
+  // `from time import sleep` only names it.
+  const isCalled = (word: Word) => word.kind === 'function' && value[caret] !== '(' && !(python && IMPORTS.test(value.slice(0, start)));
   const accept = (word: Word) => {
-    setChoice(null);
-    const called = word.kind === 'function' && value[caret] !== '(';
+    const called = isCalled(word);
     const empty = called && word.ways.length > 0 && word.ways.every((w) => /\(\)$/.test(w));
     type(word.name + (called ? '()' : ''), start, caret, start + word.name.length + (called ? (empty ? 2 : 1) : 0));
+    // After the typing, which would open the list again.
+    setChoice(null);
   };
 
   const key = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -106,10 +115,14 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
       e.preventDefault();
       what();
     };
-    if (open && choice !== null) {
+    const marked = open && choice !== null ? offers[choice % offers.length]! : undefined;
+    // The word is complete already, so Enter means a new line.
+    const complete = e.key === 'Enter' && marked?.name === value.slice(start, caret) && !isCalled(marked);
+    if (complete) setChoice(null);
+    else if (marked && choice !== null) {
       if (e.key === 'ArrowDown') return act(() => setChoice((choice + 1) % offers.length));
       if (e.key === 'ArrowUp') return act(() => setChoice((choice + offers.length - 1) % offers.length));
-      if (e.key === 'Tab' || (e.key === 'Enter' && !e.ctrlKey && !e.metaKey)) return act(() => accept(offers[choice % offers.length]!));
+      if (e.key === 'Tab' || (e.key === 'Enter' && !e.ctrlKey && !e.metaKey)) return act(() => accept(marked));
       if (e.key === 'Escape') return act(() => setChoice(null));
     }
     if (e.ctrlKey || e.metaKey) {
@@ -119,11 +132,13 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
     }
     if (e.key === 'Escape') return act(() => f.blur());
     if (e.key === 'Tab') {
-      if (a === b && !e.shiftKey) return act(() => type('  ', a, b));
+      const column = a - (value.lastIndexOf('\n', a - 1) + 1);
+      if (a === b && !e.shiftKey) return act(() => type(python ? ' '.repeat(4 - (column % 4)) : '  ', a, b));
       return act(() => shift(a, b, e.shiftKey));
     }
     if (e.key === 'Enter') {
       const line = value.slice(value.lastIndexOf('\n', a - 1) + 1, a);
+      if (python) return act(() => type(`\n${indentAfter(line)}`, a, b));
       const indent = /^[ \t]*/.exec(line)![0];
       const opens = /\{\s*$/.test(line);
       const closes = opens && value[b] === '}';
@@ -132,12 +147,26 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
     if (e.key === '}' && a === b) {
       const from = value.lastIndexOf('\n', a - 1) + 1;
       if (value[a] === '}') return act(() => (f.setSelectionRange(a + 1, a + 1), setCaret(a + 1)));
-      if (a - from >= 2 && /^\s+$/.test(value.slice(from, a))) return act(() => type('}', a - 2, a));
+      if (!python && a - from >= 2 && /^\s+$/.test(value.slice(from, a))) return act(() => type('}', a - 2, a));
     }
-    if ((e.key === ')' || e.key === ']' || e.key === '"') && a === b && value[a] === e.key) return act(() => (f.setSelectionRange(a + 1, a + 1), setCaret(a + 1)));
-    const partner = PAIRS[e.key];
+    if (python && e.key === ':' && a === b) {
+      const from = value.lastIndexOf('\n', a - 1) + 1;
+      const line = value.slice(from, a);
+      const indent = indentOfPartner(value.slice(0, from), line);
+      if (indent !== undefined) return act(() => type(`${indent}${line.trimStart()}:`, from, a));
+    }
+    const quote = e.key === '"' || (python && e.key === "'");
+    if ((e.key === ')' || e.key === ']' || quote) && a === b && value[a] === e.key) return act(() => (f.setSelectionRange(a + 1, a + 1), setCaret(a + 1)));
+    const partner = quote || !/["']/.test(e.key) ? PAIRS[e.key] : undefined;
+    // After a letter it is the end of a text or an apostrophe. But f"..." begins one.
+    const ends = quote && /["'\p{L}\p{N}_]$/u.test(value.slice(0, a)) && !(python && /(?:^|[^\p{L}\p{N}_])[bfrBFR]{1,2}$/u.test(value.slice(0, a)));
     if (partner && a !== b) return act(() => type(e.key + value.slice(a, b) + partner, a, b));
-    if (partner && /^[\s;,)\]}]?$/.test(value[a] ?? '') && !(e.key === '"' && /[\w"]$/.test(value.slice(0, a)))) return act(() => type(e.key + partner, a, b, a + 1));
+    if (partner && /^[\s;:,)\]}]?$/.test(value[a] ?? '') && !ends) return act(() => type(e.key + partner, a, b, a + 1));
+    // In front of a line it goes back by one step.
+    if (python && e.key === 'Backspace' && a === b) {
+      const spaces = /(?:^|\n)( +)$/.exec(value.slice(0, a))?.[1]?.length;
+      if (spaces) return act(() => type('', a - (spaces % 4 || 4), a));
+    }
     // Between an empty pair both go at once.
     if (e.key === 'Backspace' && a === b && a > 0 && PAIRS[value[a - 1]!] === value[a] && value[a] !== undefined) return act(() => type('', a - 1, a + 1));
   };
@@ -157,17 +186,17 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
     if (single) f.setSelectionRange(Math.max(from, a + next.length - (to - from)), Math.max(from, a + next.length - (to - from)));
     else f.setSelectionRange(from, from + next.length);
   };
-  const shift = (a: number, b: number, back: boolean) => swap(a, b, (l) => (back ? l.replace(/^ {1,2}|^\t/, '') : l && `  ${l}`));
+  const shift = (a: number, b: number, back: boolean) => swap(a, b, (l) => (back ? l.replace(python ? /^ {1,4}|^\t/ : /^ {1,2}|^\t/, '') : l && `${python ? '    ' : '  '}${l}`));
   const note = (a: number, b: number) => {
     const [from, to] = block(a, b);
-    const all = value.slice(from, to).split('\n').every((l) => !l.trim() || /^\s*\/\//.test(l));
-    swap(a, b, (l) => (all ? l.replace(/^(\s*)\/\/ ?/, '$1') : l.trim() ? l.replace(/^(\s*)/, '$1// ') : l));
+    const lines = value.slice(from, to).split('\n');
+    const all = lines.every((l) => !l.trim() || (python ? /^\s*#/ : /^\s*\/\//).test(l));
+    if (!python) return swap(a, b, (l) => (all ? l.replace(/^(\s*)\/\/ ?/, '$1') : l.trim() ? l.replace(/^(\s*)/, '$1// ') : l));
+    // All in one column, so that the lines keep their places in the blocks when the sign goes away again.
+    const column = Math.min(...lines.filter((l) => l.trim()).map((l) => l.length - l.trimStart().length));
+    swap(a, b, (l) => (all ? l.replace(/^(\s*)# ?/, '$1') : l.trim() ? `${l.slice(0, column)}# ${l.slice(column)}` : l));
   };
 
-  const [row, column] = placeOf(value, start);
-  /** Where the list has no room below the line it goes above it. */
-  const view = frame.current;
-  const above = !!view && (row + 1) * LINE + 10 + offers.length * 26 > view.scrollTop + view.clientHeight && row * LINE - view.scrollTop > offers.length * 26;
   const marks = [...(problem ? [{ ...problem, kind: 'wrong' }] : []), ...warnings.map((w) => ({ ...w, kind: 'odd' }))].filter((m) => m.line >= 1 && m.line <= lines.length);
   return (
     <div className="editor" ref={frame}>
@@ -193,6 +222,8 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
           ref={field}
           value={value}
           aria-label={text(T.program)}
+          aria-autocomplete="list"
+          {...(open && { 'aria-controls': list, 'aria-activedescendant': `${list}${choice! % offers.length}` })}
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
@@ -202,7 +233,7 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
             const at = e.target.selectionStart;
             const typed = (e.nativeEvent as InputEvent).inputType === 'insertText';
             setCaret(at);
-            setChoice(typed && /[A-Za-z_]\w$|\.$/.test(e.target.value.slice(0, at)) ? 0 : null);
+            setChoice(typed && /[\p{L}_][\p{L}\p{N}_]$|\.$/u.test(e.target.value.slice(0, at)) ? 0 : null);
             onChange(e.target.value);
           }}
           onSelect={(e) => {
@@ -213,11 +244,11 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
           onKeyDown={key}
         />
         {open && (
-          <ul className="offers" role="listbox" style={{ top: above ? row * LINE - 14 : (row + 1) * LINE + 2, left: `clamp(0px, ${column}ch, ${Math.max(0, (view ? view.scrollLeft + view.clientWidth : 400) - 312)}px)`, translate: above ? '0 -100%' : undefined }}>
+          <ul id={list} className="offers" role="listbox" aria-label={text(T.programOffers)} style={{ top: above ? row * LINE - 14 : (row + 1) * LINE + 2, left: `clamp(0px, ${column}ch, ${Math.max(0, (view ? view.scrollLeft + view.clientWidth : 400) - 312)}px)`, translate: above ? '0 -100%' : undefined }}>
             {offers.map((w, i) => (
-              <li key={w.name} role="option" aria-selected={i === choice! % offers.length} onPointerDown={(e) => (e.preventDefault(), accept(w))}>
+              <li key={w.name} id={`${list}${i}`} role="option" aria-selected={i === choice! % offers.length} onPointerDown={(e) => (e.preventDefault(), accept(w))}>
                 <code>{w.name}</code>
-                <em>{w.kind === 'own' ? text(T.yourName) : shortWay(w)}</em>
+                <em>{w.kind === 'own' ? text(T.yourName) : shortWay(w, python)}</em>
               </li>
             ))}
           </ul>
@@ -229,7 +260,13 @@ export function Editor({ value, onChange, item, language, problem, warnings = []
 
 export const Ink = ({ pieces }: { pieces: ReturnType<typeof highlight> }) => pieces.map(([words, ink], i) => (ink ? <span key={i} className={`ink-${ink}`}>{words}</span> : words));
 
-const shortWay = (w: Word): string => (w.ways[0] ? plainWay(w.ways[0]).slice(w.name.length) : '');
+const shortWay = (w: Word, python: boolean): string => {
+  const way = w.ways[0];
+  if (!way) return '';
+  // A module that the program does not have yet: `import time`.
+  if (way.startsWith('import ')) return way;
+  return (python ? way.replace(/=[^,)]+/g, '').replace(/([(,] ?)\*, /g, '$1') : plainWay(way)).slice(w.name.length);
+};
 
 const widthOf = (words: string): number => [...words].reduce((n, c) => (c === '\t' ? n + 2 - (n % 2) : n + 1), 0);
 
@@ -237,62 +274,3 @@ const placeOf = (value: string, at: number): [row: number, column: number] => {
   const before = value.slice(0, at);
   return [before.split('\n').length - 1, widthOf(before.slice(before.lastIndexOf('\n') + 1))];
 };
-
-const wordStart = (value: string, at: number): number => at - /\w*$/.exec(value.slice(0, at))![0].length;
-
-/** Inside a comment or a text nothing is suggested. */
-function isPlain(value: string, at: number): boolean {
-  let done = 0;
-  for (const [words, ink] of highlight(value.slice(0, at))) {
-    done += words.length;
-    if (done === at) return ink !== 'note' && ink !== 'text' && ink !== 'head';
-  }
-  return true;
-}
-
-function suggest(words: Words, value: string, start: number, at: number): Word[] {
-  if (!isPlain(value, at)) return [];
-  const typed = value.slice(start, at);
-  const owner = value[start - 1] === '.' ? /(\w+)\.$/.exec(value.slice(0, start))?.[1] : undefined;
-  if (value[start - 1] === '.' && !owner) return [];
-  const from = owner ? words.members.get(owner)?.values() : words.all.values();
-  if (!from || (!owner && !typed)) return [];
-  const low = typed.toLowerCase();
-  // The word that is being typed is no suggestion, unless it stands somewhere else too.
-  const whole = typed + /^\w*/.exec(value.slice(at))![0];
-  const alone = value.split(new RegExp(`\\b${whole}\\b`)).length <= 2;
-  const list = [...from, ...(owner ? [] : KEYWORDS.map((name): Word => ({ name, kind: 'constant', ways: [] })))];
-  const seen = new Set<string>();
-  return list
-    .filter((w) => w.name.toLowerCase().startsWith(low) && !(w.kind === 'own' && (w.name === typed || (w.name === whole && alone))) && !seen.has(w.name) && seen.add(w.name))
-    .sort((a, b) => rank(a, typed) - rank(b, typed) || a.name.length - b.name.length || a.name.localeCompare(b.name))
-    .slice(0, 8);
-}
-
-/** The program's own names first, then commands that are explained, then the rest. */
-const rank = (w: Word, typed: string): number => (w.name.startsWith(typed) ? 0 : 4) + (w.kind === 'own' ? 0 : w.name in COMMANDS ? 1 : 2);
-
-/** The command at the cursor, or the one whose brackets it stands in. */
-function helpAt(words: Words, value: string, caret: number): Help | null {
-  const named = (name: string, end: number): Help | null => {
-    const owner = /(\w+)\.\w*$/.exec(value.slice(0, end))?.[1];
-    const word = owner ? words.members.get(owner)?.get(name) : words.all.get(name);
-    const full = owner ? `${owner}.${name}` : name;
-    if (!word || (word.kind === 'own' && !(name in COMMANDS))) return !owner && Object.hasOwn(COMMANDS, name) ? { name } : null;
-    return { name: owner && !Object.hasOwn(COMMANDS, full) ? name : full, way: word.ways[0] && plainWay(word.ways[0]) };
-  };
-  if (!isPlain(value, caret)) return null;
-  const end = caret + /^\w*/.exec(value.slice(caret))![0].length;
-  const here = /[A-Za-z_]\w*$/.exec(value.slice(0, end));
-  const found = here && named(here[0], end);
-  if (found) return found;
-  let depth = 0;
-  for (let i = caret - 1; i >= 0 && !/[;{}]/.test(value[i]!); i--) {
-    if (value[i] === ')') depth++;
-    else if (value[i] === '(' && depth-- === 0) {
-      const name = /([A-Za-z_]\w*)\s*$/.exec(value.slice(0, i));
-      return name && named(name[1]!, name.index + name[1]!.length);
-    }
-  }
-  return null;
-}

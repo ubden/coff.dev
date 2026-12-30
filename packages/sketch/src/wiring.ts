@@ -31,6 +31,8 @@ export interface Bus {
   wired(pin: number): boolean;
   /** Serial line: the pin listens from now on. `room`: bytes that wait for the program at most. */
   listen(pin: number, baud: number, room: number): Ear;
+  /** Serial line: says so when a part hangs on these two pins the wrong way round. */
+  crossed?(receive: number, send: number): void;
   /** Serial line: the pin does not listen any more. */
   leave(pin: number): void;
   /** Serial line: sends bytes over a pin, one after the other. The first one starts in `later` seconds. */
@@ -342,6 +344,17 @@ export class Lines implements Bus {
     return ear;
   }
 
+  crossed(receive: number, send: number): void {
+    const [here, there] = [receive, send].map((n) => this.board.ids.get(n)?.[0] ?? String(n));
+    for (const { device, pin } of this.reach(send)) {
+      const { item, uid } = device.site;
+      const [out, into] = [pinWith(item, 'UART TX')?.id, pinWith(item, 'UART RX')?.id];
+      if (pin !== out) continue;
+      const { tr, en } = titleOf(item);
+      this.note(`uart ${uid}`, `${tr} ters bağlı. Program ${here} pininden dinliyor: ${out} ucunu oraya tak.${into ? ` Program ${there} pininden gönderiyor: ${into} ucunu da oraya tak.` : ''}`, `${en} is connected the wrong way round. The program listens at ${here}: ${out} belongs there.${into ? ` The program sends from ${there}: ${into} belongs there.` : ''}`);
+    }
+  }
+
   leave(pin: number): void {
     for (const id of this.board.ids.get(pin) ?? []) this.wiring.listen(this.uid, id, undefined);
   }
@@ -369,7 +382,21 @@ export class Lines implements Bus {
   private find(data: number, clock: number, address: number): Device | undefined {
     this.wiring.now = this.now();
     this.carries.set(data, 'I2C SDA').set(clock, 'I2C SCL');
-    return this.i2c(data, clock).find((d) => this.wiring.device(d.site.uid) && addressOf(d) === address);
+    const on = this.i2c(data, clock).filter((d) => this.wiring.device(d.site.uid));
+    const same = on.filter((d) => addressOf(d) === address);
+    if (same.length > 1) this.twins(same, address);
+    return same[0] ?? on.map((d) => d.beside(address)).find((d) => d !== undefined);
+  }
+
+  /** On real wires both answer at the same moment, and what arrives is mixed up. */
+  private twins([a, b]: readonly Device[], address: number): void {
+    const one = titleOf(a!.site.item);
+    const two = titleOf(b!.site.item);
+    this.note(
+      `i2c twins ${address}`,
+      `${one.tr} ile ${two.tr} aynı I2C adresinde: ${hex(address)}. Gerçek devrede ikisi birden cevap verir ve veriler karışır. Birinin adresini değiştir ya da onu kartın başka bir I2C hattına bağla.`,
+      `${one.en} and ${two.en} have the same I2C address: ${hex(address)}. In a real circuit both answer at once and the data gets mixed up. Change the address of one of them or connect it to another I2C bus of the board.`,
+    );
   }
 
   send(data: number, clock: number, address: number, bytes: readonly number[], hertz?: number): 0 | 2 | 3 {
@@ -377,6 +404,7 @@ export class Lines implements Bus {
     // A program that only looks who is there gets no advice.
     if (!device && bytes.length) this.explain(data, clock, address);
     const answer = !device ? 2 : !bytes.length || device.receive(bytes) ? 0 : 3;
+    if (device) this.advise(device);
     this.wiring.tap?.note({ ...this.head('i2c', { SDA: data, SCL: clock }, device ? [device] : [], hertz), address, asks: false, answer }, bytes);
     return answer;
   }
@@ -393,6 +421,11 @@ export class Lines implements Bus {
     const back = device?.request(count);
     this.wiring.tap?.note({ ...this.head('i2c', { SDA: data, SCL: clock }, device ? [device] : [], hertz), address, asks: true, answer: back ? 0 : 2 }, [], back);
     return back;
+  }
+
+  /** A part knows best why it does not do what the program wants. */
+  private advise({ advice, site }: Device): void {
+    if (advice) this.note(`advice ${site.uid} ${advice.en}`, advice.tr, advice.en);
   }
 
   pass(lines: SpiLines, to: readonly Device[], count: number, hertz: number): void {
@@ -432,6 +465,7 @@ export class Lines implements Bus {
       }
       return back;
     });
+    for (const { device } of listeners) this.advise(device);
     if (asked) for (const { device, port } of listeners) if (port.select !== undefined) device.edge(port.select, true);
     if (this.wiring.tap) {
       if (asked) this.wiring.tap.cut();
@@ -471,7 +505,10 @@ export class Lines implements Bus {
     const pinName = (n: number) => this.board.ids.get(n)?.[0] ?? String(n);
     const here = this.i2c(data, clock);
     const dark = here.find((d) => !this.wiring.device(d.site.uid));
-    const others = here.filter((d) => this.wiring.device(d.site.uid)).map((d) => ({ at: hex(addressOf(d)), name: name(d) }));
+    const on = here.filter((d) => this.wiring.device(d.site.uid));
+    const quiet = on.find((d) => d.advice);
+    if (quiet) return this.advise(quiet);
+    const others = on.filter((d) => addressOf(d) >= 0).map((d) => ({ at: hex(addressOf(d)), name: name(d) }));
     if (others.length)
       return this.note(key, `${hex(address)} adresinde kimse cevap vermiyor. Bu hatta şunlar var: ${others.map((o) => `${o.at} (${o.name.tr})`).join(', ')}.`, `Nobody answers at ${hex(address)}. On these wires there are: ${others.map((o) => `${o.at} (${o.name.en})`).join(', ')}.`);
     if (dark) return this.note(key, `${name(dark).tr} cevap vermiyor, çünkü elektriği yok. + ve GND kablolarına bak.`, `${name(dark).en} does not answer because it has no power. Look at its wires to plus and GND.`);

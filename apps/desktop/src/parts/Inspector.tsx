@@ -22,6 +22,8 @@ interface Props {
   onSwap: (uid: string) => void;
   /** Only while the power is on. */
   power?: PowerState | null;
+  /** A real board gives the values, so there is no power to switch on. */
+  linked?: boolean;
   /** Stands here while nothing is picked, in place of the circuit. */
   children?: ReactNode;
 }
@@ -66,7 +68,7 @@ function Head({ over, title, onClose }: { over?: string | undefined; title: stri
   );
 }
 
-function CircuitCard({ project, items, onPoint, onPick, power }: Props) {
+function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) {
   const text = useText();
   const number = useNumber();
   const findings = useMemo(() => checkProject(project, items), [project, items]);
@@ -151,7 +153,7 @@ function CircuitCard({ project, items, onPoint, onPick, power }: Props) {
           ))}
         </dl>
       </details>
-      <p className="quiet foot">{power ? `${text(T.powerAssumed)}${power.run.programs.size ? ` ${text(T.programAssumed)}` : ''}` : text(T.powerIsOff)}</p>
+      {!linked && <p className="quiet foot">{power ? `${text(T.powerAssumed)}${power.run.programs.size ? ` ${text(T.programAssumed)}` : ''}` : text(T.powerIsOff)}</p>}
     </>
   );
 }

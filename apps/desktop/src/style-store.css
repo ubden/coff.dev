@@ -1,0 +1,28 @@
+/* Files on a card or a board, and the bytes of a memory chip */
+.stored { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+.stored:first-of-type { margin-top: 0; }
+.stored > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; }
+.stored > header strong { font-weight: 600; }
+.stored > header span, .stored .quiet { color: var(--soft); font-size: 14px; }
+.stored > .button { justify-self: start; }
+.stored-files { display: grid; gap: 4px; }
+.stored-files > li { border: 1px solid var(--edge); border-radius: var(--radius); background: var(--raised); }
+.stored-file { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 40px; padding: 6px 12px; border-radius: var(--radius); }
+.stored-file:hover { box-shadow: inset 0 0 0 1px var(--edge-strong); }
+.stored-file .icon { color: var(--soft); }
+.stored-file b { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.stored-file span { color: var(--soft); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stored-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 2px 8px 8px; }
+.stored-open > .button { justify-self: start; }
+.stored-open .actions { margin: 0; }
+.stored-open .button { min-height: 34px; padding: 0 11px; font-size: 14px; }
+.stored pre { max-height: 220px; margin: 0; padding: 8px 10px; overflow: auto; border: 1px solid var(--edge); border-radius: 8px; background: var(--deep); font: 400 13px/1.55 var(--mono); }
+.stored-bytes { padding: 8px 10px; overflow-x: auto; border: 1px solid var(--edge); border-radius: 8px; background: var(--deep); font: 400 11.5px/1.7 var(--mono); }
+.stored-open .stored-bytes { padding: 8px; font-size: 11px; }
+.stored-bytes > div { display: flex; justify-content: space-between; gap: 6px; white-space: pre; }
+.stored-bytes i { color: var(--soft); font-style: normal; }
+.stored-bytes .free { color: var(--hint); }
+.stored > .note { align-items: center; margin-top: 0; }
+.stored > .note .button { margin-left: auto; }
+.now .stored dl { margin-top: 0; }
+.stored dd { min-width: 0; overflow-wrap: anywhere; }

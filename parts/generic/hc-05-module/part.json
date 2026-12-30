@@ -20,7 +20,7 @@
     {"id": "EN", "at": [1.45, 14.35], "kind": "input", "side": "left", "optional": true, "functions": ["AT mode"], "notes": [{"level": "info", "text": {"tr": "Normalde boş kalır. 3,3 V'a bağlarsan modül ayar (AT) modunda çalışır; üstündeki düğmeye basmakla aynı işi görür.", "en": "Normally left open. Connected to 3.3 V, it puts the module into setting (AT) mode, just like the button on the board."}, "source": "proto"}, {"level": "info", "text": {"tr": "Kartlar arasında fark olabilir. Bazılarında EN modülü kapatmaya yarar, bazılarında bu pinin adı KEY'dir.", "en": "Boards can differ. On some of them EN switches the module off, and on others this pin is named KEY."}, "source": "martyn"}]}
   ],
   "drawing": [
-    {"use": "led-chip", "id": "led", "at": [7.6, 1.35], "color": "red", "size": "0805", "light": "power", "title": {"tr": "Durum ışığı", "en": "Status light"}, "info": {"tr": "Eşleşme beklerken hızlı yanıp söner. Bağlanınca iki kısa yanış ve bir ara görürsün. Yavaş yanıp sönüyorsa modül ayar modundadır.", "en": "It blinks fast while it waits for pairing. Once connected you see two short flashes and a pause. Slow blinking means setting mode."}},
+    {"use": "led-chip", "id": "led", "at": [7.6, 1.35], "color": "red", "size": "0805", "light": "light:led", "title": {"tr": "Durum ışığı", "en": "Status light"}, "info": {"tr": "Eşleşme beklerken hızlı yanıp söner. Bağlanınca iki kısa yanış ve bir ara görürsün. Yavaş yanıp sönüyorsa modül ayar modundadır.", "en": "It blinks fast while it waits for pairing. Once connected you see two short flashes and a pause. Slow blinking means setting mode."}},
     {"use": "passive", "kind": "r", "size": "0603", "at": [4.3, 1.5], "rot": 90},
     {"use": "passive", "kind": "r", "size": "0603", "at": [5.5, 1.5], "rot": 90},
     {"use": "passive", "kind": "c", "size": "0603", "at": [7.5, 3]},
@@ -74,6 +74,7 @@
   "features": [
     {"what": "bluetooth-classic", "source": "studio", "where": "Classic Bluetooth V2.0+EDR with the serial port profile, no Bluetooth Low Energy"}
   ],
+  "works": {"as": "hc-05", "pins": {"out": "STATE", "key": "EN"}, "source": "martyn", "where": "AT mode at 38400 baud when the key pin is high while the power comes, the AT commands and the blinking of the light"},
   "guide": [
     {"text": {"tr": "Pin adları kartın arkasında yazar. VCC'yi kartının 5 V pinine, GND'yi GND pinine bağla.", "en": "The pin names are printed on the back. Connect VCC to the 5 V pin of your board and GND to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "TXD kartının RX pinine gider. Uno'da SoftwareSerial için 10 numaralı pini kullanabilirsin.", "en": "TXD goes to the RX pin of your board. On an Uno you can use pin 10 with SoftwareSerial."}, "pins": ["TXD"]},

@@ -68,6 +68,7 @@
     "logicVolts": {"value": 3.3, "source": "proto", "where": "Description: 3.3 V regulator and 74LVC125A, connects directly to a 3.3 V or 5 V board", "when": {"tr": "Modülün MISO pininden verdiği sinyal.", "en": "The signal the module gives at MISO."}},
     "ioVoltsMax": {"value": 5, "source": "proto", "where": "Description: can be connected directly to a 3.3 V or 5 V MCU without damage to the SD card", "when": {"tr": "Yalnız seviye çeviricisi olan bu modül için.", "en": "Only for this module with a level shifter."}}
   },
+  "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "library", "where": "Library description: files on SD cards over SPI, with short 8.3 names"},
   "guide": [
     {"text": {"tr": "VCC pinini kontrol kartının 5 V pinine, GND pinini GND pinine bağla. ESP32 ve Pico'da da USB'den gelen 5 V'un pinini kullan (5V, VIN ya da VBUS yazar).", "en": "Connect VCC to the 5 V pin of the control board and GND to GND. On an ESP32 or Pico also use the pin that carries the 5 V from USB (marked 5V, VIN or VBUS)."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCK, MOSI ve MISO pinlerini kontrol kartının aynı adlı SPI pinlerine bağla. Uno'da bunlar 13, 11 ve 12 numaralı pinlerdir.", "en": "Connect SCK, MOSI and MISO to the SPI pins with the same names on the board. On an Uno these are pins 13, 11 and 12."}, "pins": ["SCK", "MOSI", "MISO"]},

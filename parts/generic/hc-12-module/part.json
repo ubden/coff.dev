@@ -83,6 +83,7 @@
     "supplyMilliampsPeak": {"value": 100, "source": "manual", "where": "Page 2, Product Introduction: maximum operating current 100 mA in transmitting state", "when": {"tr": "En güçlü ayarda gönderirken.", "en": "While sending at the strongest setting."}},
     "ioVoltsMax": {"value": 5, "source": "manual26", "where": "Pin definition table, pin 3 RXD: UART input, 3.3V to 5V TTL level", "when": {"tr": "RXD pininin sinyali için üst uç.", "en": "Upper end for the signal at the RXD pin."}}
   },
+  "works": {"as": "hc-12", "pins": {"set": "SET"}, "source": "manual", "where": "Module parameter setting AT commands, and the table of the modes FU1 to FU4"},
   "guide": [
     {"text": {"tr": "Pin adları modülün üstünde yazmaz. Modülü beş delikli kenar solda, anten soketi sağ üstte olacak şekilde tut. Delikler yukarıdan aşağı VCC, GND, RXD, TXD ve SET'tir.", "en": "The pin names are not printed on the top. Hold the module with the five holes on the left and the antenna socket at the top right. From top to bottom the holes are VCC, GND, RXD, TXD and SET."}, "pins": ["VCC", "GND", "RXD", "TXD", "SET"]},
     {"text": {"tr": "Beş deliğe bir pin sırası lehimle. Sonra yay anteni ANT deliğine lehimle ya da sokete kablolu bir 433 MHz anten tak.", "en": "Solder a row of pins into the five holes. Then solder the spring antenna into the ANT hole, or plug a 433 MHz antenna with a cable into the socket."}, "pins": ["ANT"]},

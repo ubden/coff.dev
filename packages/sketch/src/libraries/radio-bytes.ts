@@ -1,0 +1,182 @@
+import { Ref, type Machine } from '../machine.ts';
+import { AVR, isNum, sizeOf, typeName, WIDE, type Num, type Struct, type Type } from '../types.ts';
+
+const wideOf = (m: Machine): boolean => m.world.chip.kind !== 'avr';
+
+/** Where a type may begin in memory: the large chips want a number at an address that its size divides. */
+function step(t: Type, wide: boolean): number {
+  if (!wide) return 1;
+  if (t.k === 'array') return step(t.of, wide);
+  if (t.k === 'struct') return Math.max(1, ...t.fields.map((f) => step(f.type, wide)));
+  return isNum(t) ? t.size : 4;
+}
+
+/** The fields of a struct with their places in memory. */
+function layout(t: Struct, wide: boolean): { at: number; type: Type }[] {
+  let at = 0;
+  return t.fields.map(({ type }) => {
+    const each = step(type, wide);
+    const place = Math.ceil(at / each) * each;
+    at = place + sizeOf(type, wide ? WIDE : AVR);
+    return { at: place, type };
+  });
+}
+
+function putNumber(bytes: DataView, at: number, v: number, t: Num): void {
+  if (t.float) return t.size === 8 ? bytes.setFloat64(at, v, true) : bytes.setFloat32(at, v, true);
+  if (t.size === 8) return bytes.setBigInt64(at, BigInt(Math.trunc(v)), true);
+  for (let i = 0; i < t.size; i++) bytes.setUint8(at + i, (v >> (8 * i)) & 255);
+}
+function getNumber(bytes: DataView, at: number, t: Num): number {
+  if (t.float) return t.size === 8 ? bytes.getFloat64(at, true) : bytes.getFloat32(at, true);
+  if (t.size === 8) return Number(t.signed ? bytes.getBigInt64(at, true) : bytes.getBigUint64(at, true));
+  if (t.size === 4) return t.signed ? bytes.getInt32(at, true) : bytes.getUint32(at, true);
+  if (t.size === 2) return t.signed ? bytes.getInt16(at, true) : bytes.getUint16(at, true);
+  if (t.name === 'bool') return Number(bytes.getUint8(at) > 0);
+  return t.signed ? bytes.getInt8(at) : bytes.getUint8(at);
+}
+
+/** A value of the program as the bytes that lie in the memory of its chip. */
+function pack(m: Machine, bytes: DataView, at: number, v: unknown, t: Type): void {
+  const wide = wideOf(m);
+  if (isNum(t)) putNumber(bytes, at, v as number, t);
+  else if (t.k === 'array') (v as unknown[]).forEach((x, i) => pack(m, bytes, at + i * sizeOf(t.of, wide ? WIDE : AVR), x, t.of));
+  else if (t.k === 'struct') layout(t, wide).forEach((f, i) => pack(m, bytes, at + f.at, (v as unknown[])[i], f.type));
+  else unfit(m, t);
+}
+/** The other way round. Lists and structs are filled in where they are. */
+function unpack(m: Machine, bytes: DataView, at: number, t: Type, into: unknown): unknown {
+  const wide = wideOf(m);
+  if (isNum(t)) return getNumber(bytes, at, t);
+  const list = into as unknown[];
+  if (t.k === 'array') list.forEach((x, i) => (list[i] = unpack(m, bytes, at + i * sizeOf(t.of, wide ? WIDE : AVR), t.of, x)));
+  else if (t.k === 'struct') layout(t, wide).forEach((f, i) => (list[i] = unpack(m, bytes, at + f.at, f.type, list[i])));
+  else unfit(m, t);
+  return into;
+}
+function unfit(m: Machine, t: Type): never {
+  if (t.k === 'string') return m.stop('Bir String böyle gönderilemez: harfleri başka bir yerde durur ve karşı tarafa yalnız onların adresi gider. char dizisi kullan: char yazi[20];', 'A String cannot be sent like this: its letters lie somewhere else, and only their address would reach the other side. Use a list of char: char words[20];');
+  return m.stop(`"${typeName(t)}" türü böyle gönderilemez: karşı tarafa yalnız bir adres gider.`, `The type "${typeName(t)}" cannot be sent like this: only an address would reach the other side.`);
+}
+
+/** The items that lie one after the other from an address on, each with its place in bytes. */
+function* items(m: Machine, v: Ref, t: Type, count: number): Iterable<{ i: number; at: number; size: number }> {
+  const size = sizeOf(t, wideOf(m) ? WIDE : AVR);
+  // A variable stands alone. What lies behind it in the list belongs to somebody else.
+  const alone = v.at === m.globals || v.at === m['stack'];
+  for (let i = 0, at = 0; at < count && v.i + i < v.at.length && (!i || !alone); i++, at += size) yield { i: v.i + i, at, size };
+}
+
+/** What lies at the address that a program gives a library. `t`: its type. */
+function target(m: Machine, v: unknown, t: Type): Type {
+  if (t.k === 'ptr' && v instanceof Ref) return t.to.k === 'void' ? { k: 'num', name: 'uint8_t', size: 1, signed: false } : t.to;
+  if (t.k === 'ptr') return m.stop('Bu adres hiçbir yeri göstermiyor (nullptr).', 'This address points at nothing (nullptr).');
+  return m.stop('Burada bir adres gerekiyor: değişkenin önüne & koy, örneğin &veri.', 'An address is needed here: put & in front of the variable, for example &data.');
+}
+
+/** The first bytes at an address, as they lie in the memory of this chip. */
+export function bytesOf(m: Machine, v: unknown, t: Type, count: number): number[] {
+  const seen = v instanceof Ref ? views.get(v.at) : undefined;
+  if (seen) {
+    const from = (v as Ref).i * seen.size;
+    return bytesOf(m, seen.ref, { k: 'ptr', to: seen.of }, from + count).slice(from);
+  }
+  if (typeof v === 'string') return Array.from({ length: count }, (_, i) => (i < v.length ? v.charCodeAt(i) & 255 : 0));
+  const type = target(m, v, t);
+  const all = new Uint8Array(count);
+  for (const { i, at, size } of items(m, v as Ref, type, count)) {
+    const one = new Uint8Array(size);
+    pack(m, new DataView(one.buffer), 0, (v as Ref).at[i], type);
+    all.set(one.subarray(0, count - at), at);
+  }
+  return Array.from(all);
+}
+
+/** Puts bytes into the memory at an address. */
+export function bytesInto(m: Machine, v: unknown, t: Type, bytes: readonly number[]): void {
+  const seen = v instanceof Ref ? views.get(v.at) : undefined;
+  if (seen) {
+    const to: Type = { k: 'ptr', to: seen.of };
+    return bytesInto(m, seen.ref, to, [...bytesOf(m, seen.ref, to, (v as Ref).i * seen.size), ...bytes]);
+  }
+  const type = target(m, v, t);
+  const list = (v as Ref).at;
+  for (const { i, at, size } of items(m, v as Ref, type, bytes.length)) {
+    const one = new Uint8Array(size);
+    const some = bytes.slice(at, at + size);
+    // The rest of a number or struct keeps its old bytes when fewer come in.
+    if (some.length < size) pack(m, new DataView(one.buffer), 0, list[i], type);
+    one.set(some);
+    list[i] = unpack(m, new DataView(one.buffer), 0, type, list[i]);
+  }
+}
+
+/** Lists made by `seenAs`, with the memory behind them. */
+const views = new WeakMap<object, { ref: Ref; of: Type; size: number }>();
+
+/**
+ * The memory at an address as items of another type: what `(uint8_t *)&data` gives. Whatever is read or
+ * written there reads or changes the original. `of` and `as`: the types to which the addresses point.
+ */
+export function seenAs(m: Machine, ref: Ref, of: Type, as: Type): Ref {
+  const size = (t: Type) => sizeOf(t, wideOf(m) ? WIDE : AVR);
+  const known = views.get(ref.at);
+  // Back again to what it was, or on to a third type.
+  if (known) return sameKind(known.of, as) && !(ref.i * known.size % size(as)) ? new Ref(known.ref.at, known.ref.i + (ref.i * known.size) / size(as)) : seenAs(m, known.ref, known.of, as);
+  const alone = ref.at === m.globals || ref.at === m['stack'];
+  const all = size(of) * (alone ? 1 : ref.at.length - ref.i);
+  const [each, from, to] = [size(as), { k: 'ptr', to: of } as Type, { k: 'ptr', to: as } as Type];
+  const place = (key: string | symbol): number => (typeof key === 'string' && /^\d+$/.test(key) ? Number(key) : -1);
+  const list = new Proxy(new Array<unknown>(Math.floor(all / each)).fill(0), {
+    get(own, key) {
+      const n = place(key);
+      if (n < 0 || n >= own.length) return Reflect.get(own, key) as unknown;
+      // The old item has the right form for a struct.
+      const one = [isNum(as) ? 0 : fresh(as)];
+      bytesInto(m, new Ref(one, 0), to, bytesOf(m, ref, from, (n + 1) * each).slice(n * each));
+      return written(one[0], () => bytesInto(m, ref, from, [...bytesOf(m, ref, from, n * each), ...bytesOf(m, new Ref(one, 0), to, each)]));
+    },
+    set(own, key, value) {
+      const n = place(key);
+      if (n < 0 || n >= own.length) return Reflect.set(own, key, value);
+      bytesInto(m, ref, from, [...bytesOf(m, ref, from, n * each), ...bytesOf(m, new Ref([value], 0), to, each)]);
+      return true;
+    },
+  });
+  views.set(list, { ref, of, size: each });
+  return new Ref(list, 0);
+}
+/** A struct or list that calls `save` whenever something in it changes. Numbers stay as they are. */
+function written(v: unknown, save: () => void): unknown {
+  if (!Array.isArray(v)) return v;
+  return new Proxy(v, {
+    get: (own, key) => written(Reflect.get(own, key), save),
+    set: (own, key, value) => (Reflect.set(own, key, value), save(), true),
+  });
+}
+
+/** What memcpy does: the first bytes at one address go to another one. */
+export function copyBytes(m: Machine, to: unknown, toType: Type, from: unknown, fromType: Type, count: number): void {
+  bytesInto(m, to, toType, bytesOf(m, from, fromType, count));
+}
+/** What memset does: so many bytes at an address all get the same value. */
+export function fillBytes(m: Machine, to: unknown, type: Type, value: number, count: number): void {
+  if (!value && to instanceof Ref && type.k === 'ptr' && !views.has(to.at)) {
+    // Emptying also has to work for a struct with an address or a function in it, which has no bytes here.
+    const size = sizeOf(type.to, wideOf(m) ? WIDE : AVR);
+    if (type.to.k !== 'void' && !(count % size)) {
+      for (const { i } of items(m, to, type.to, count)) to.at[i] = emptied(to.at[i], type.to);
+      return;
+    }
+  }
+  bytesInto(m, to, type, new Array<number>(count).fill(value & 255));
+}
+function emptied(v: unknown, t: Type): unknown {
+  if (t.k === 'array') return (v as unknown[]).forEach((x, i, list) => (list[i] = emptied(x, t.of))), v;
+  if (t.k === 'struct') return t.fields.forEach((f, i) => ((v as unknown[])[i] = emptied((v as unknown[])[i], f.type))), v;
+  return t.k === 'string' ? '' : 0;
+}
+
+const sameKind = (a: Type, b: Type): boolean => a === b || (isNum(a) && isNum(b) && a.size === b.size && a.signed === b.signed && !a.float === !b.float);
+/** An empty value of a type that consists of others. */
+const fresh = (t: Type): unknown => (t.k === 'array' ? Array.from({ length: t.n }, () => fresh(t.of)) : t.k === 'struct' ? t.fields.map((f) => fresh(f.type)) : 0);

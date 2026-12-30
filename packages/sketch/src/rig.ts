@@ -4,7 +4,7 @@ import { boardOf, type Board } from './board.ts';
 import { compile, showVariable } from './compile.ts';
 import { CORE, watch } from './core.ts';
 import type { Engine, Language, Program } from './engine.ts';
-import { fromBytes, toBytes } from './lex.ts';
+import { fromBytes, readable, toBytes } from './lex.ts';
 import { HEADERS } from './libraries/index.ts';
 import type { Library } from './library.ts';
 import { Machine, type Chip, type World } from './machine.ts';
@@ -15,7 +15,7 @@ import type { Talk } from './talk.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
-export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {} };
+export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp_system.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'soc/soc.h': {}, 'soc/rtc_cntl_reg.h': {} };
 
 export type Built = { program: Program; problem?: undefined } | { program?: undefined; problem: Problem };
 
@@ -133,7 +133,7 @@ export class Controller implements World {
 
   /** The text in the serial monitor. */
   get text(): string {
-    return fromBytes(this.bytes).replace(/\r\n?/g, '\n');
+    return fromBytes(this.bytes).replace(/\r+\n|\r/g, '\n');
   }
 
   clear(): void {
@@ -236,7 +236,7 @@ export class Controller implements World {
   }
 
   note(key: string, tr: string, en: string): void {
-    if (!this.notes.has(key)) this.notes.set(key, { ...this.machine.spot(), text: { tr, en } });
+    if (!this.notes.has(key)) this.notes.set(key, { ...this.machine.spot(), text: { tr: readable(tr), en: readable(en) } });
   }
 }
 

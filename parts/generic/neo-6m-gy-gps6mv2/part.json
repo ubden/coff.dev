@@ -42,7 +42,7 @@
     {"use": "silk-path", "at": [1.4, 12.35], "w": 1.7, "h": 0.3, "width": 0.3, "color": "#8a5a18", "d": "M-0.8 0H0.8"},
     {"use": "passive", "kind": "c", "size": "0603", "at": [3.4, 13.6], "rot": 90},
     {"use": "chip", "id": "memory", "at": [2.35, 20.1], "w": 3, "h": 4.4, "sides": [0, 4], "pitch": 0.65, "height": 1, "mark": "bottom-left", "title": {"tr": "Bellek çipi (EEPROM)", "en": "Memory chip (EEPROM)"}, "info": {"tr": "Modülün ayarlarını saklayan küçük bellek.", "en": "A small memory that keeps the settings of the module."}},
-    {"use": "led-chip", "id": "led", "at": [1.15, 27.2], "rot": 90, "color": "red", "size": "0603", "title": {"tr": "Konum ışığı", "en": "Position light"}, "info": {"tr": "Modül konumunu bulunca saniyede bir yanıp söner. Yanmıyorsa daha uydu arıyordur.", "en": "It blinks once a second when the module has found its position. While it stays dark the module is still looking for satellites."}},
+    {"use": "led-chip", "id": "led", "at": [1.15, 27.2], "rot": 90, "color": "red", "size": "0603", "light": "light:led", "title": {"tr": "Konum ışığı", "en": "Position light"}, "info": {"tr": "Modül konumunu bulunca saniyede bir yanıp söner. Yanmıyorsa daha uydu arıyordur.", "en": "It blinks once a second when the module has found its position. While it stays dark the module is still looking for satellites."}},
     {"use": "passive", "kind": "r", "size": "0603", "at": [3.2, 27.2], "rot": 90},
     {"use": "pads", "at": [9, 12.7], "cols": 7, "rows": 1, "pitch": [1.1, 1.1], "size": [0.75, 1.4], "tone": "tin"},
     {"use": "pads", "at": [18, 12.7], "cols": 5, "rows": 1, "pitch": [1.1, 1.1], "size": [0.75, 1.4], "tone": "tin"},
@@ -70,6 +70,8 @@
     "ioVoltsMax": {"value": 3.6, "source": "ublox", "where": "Page 14, table 9, Absolute maximum ratings, input pin voltage Vin: max 3.6 V", "when": {"tr": "RX pininin dayandığı son sınır, bunun üstü çipi bozabilir. Normalde 3,3 V sinyal ver.", "en": "The last limit RX survives, more can damage the chip. Normally give it a 3.3 V signal."}},
     "inputHighVoltsMin": {"value": 2.31, "source": "ublox", "where": "Page 15, table 10, Vih min 0.7 x VCC; calculated for 3.3 V from the regulator", "when": {"tr": "Regülatör 3,3 V verirken. Hesapla bulundu.", "en": "While the regulator gives 3.3 V. Found by calculation."}}
   },
+  "senses": [{"id": "sky"}, {"id": "latitude"}, {"id": "longitude"}, {"id": "altitude"}, {"id": "speed"}, {"id": "course"}],
+  "works": {"as": "gps", "source": "ublox", "where": "Section 7, Default settings: 9600 baud, the messages GGA, GLL, GSA, GSV, RMC, VTG and TXT, and a time pulse of 1 Hz; Table 2 for the time to the first position"},
   "guide": [
     {"text": {"tr": "Antenin kablosunu karttaki küçük yuvarlak sokete bastırarak tak. Antenin, ortasında küçük yuvarlak nokta olan seramik yüzü yukarı baksın.", "en": "Press the cable of the antenna onto the small round socket on the board. The ceramic face with the small round dot in the middle has to face up."}},
     {"text": {"tr": "VCC'yi kartının 5 V pinine, ESP32 ya da Pico'da 3,3 V pinine bağla. GND'yi GND'ye bağla.", "en": "Connect VCC to 5 V of your board, or to 3.3 V on an ESP32 or Pico. Connect GND to GND."}, "pins": ["VCC", "GND"]},

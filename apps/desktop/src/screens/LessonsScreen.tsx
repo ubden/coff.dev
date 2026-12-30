@@ -109,7 +109,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
         {run && (
           <div className="lesson-power">
             <PowerPanel hands={hands} setHands={setHands} solved={run.solved} run={run} metering={false} project={project} items={items} onPick={setPicked} />
-            {controller && board && run && (/Serial\.|print\(/.test(run.programs.get(board)!.source) || !!run.programs.get(board)?.program?.values().length) && <Monitor controller={controller} variables={run.programs.get(board)} />}
+            {controller && board && run && (/Serial\.|print\(/.test(run.programs.get(board)!.source) || !!run.programs.get(board)?.program?.values().length) && <Monitor controller={controller} variables={run.programs.get(board)} language={run.programs.get(board)!.language} />}
             {hints.length > 0 && <p className="quiet">{hints.join(' ')}</p>}
           </div>
         )}

@@ -1,0 +1,75 @@
+/* A real board on the USB cable */
+.sheet.link-dialog { width: min(720px, 100% - 32px); }
+.link-dialog h2 { margin: 0; }
+.link-dialog .link-intro { margin: 6px 0 0; }
+.link-steps { counter-reset: n; display: grid; gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+.link-steps > li { counter-increment: n; display: grid; grid-template-columns: 34px minmax(0, 1fr); }
+.link-steps > li::before { content: counter(n); width: 24px; height: 24px; border-radius: 50%; background: var(--warm); color: var(--on-warm); font-weight: 600; line-height: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+.link-steps > li > div { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; }
+.link-steps h3 { margin: 0; font-size: 16px; line-height: 24px; }
+.link-steps p { margin: 0; }
+.link-steps .note { margin-top: 0; }
+.link-steps kbd { padding: 3px 8px; border: 1px solid var(--edge); border-radius: 7px; background: var(--deep); font: 500 14px/1.5 var(--sans); white-space: normal; }
+.link-steps .quiet { font-size: 14px; }
+.link-code { position: relative; width: 100%; }
+.link-code pre { margin: 0; padding: 10px 0; overflow-x: auto; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--deep); font: 400 13px/1.6 var(--mono); }
+.link-code pre span { display: block; width: max-content; min-width: 100%; padding: 0 14px; color: var(--soft); white-space: pre; }
+.link-code pre span.new { background: color-mix(in srgb, var(--live) 16%, transparent); box-shadow: inset 3px 0 var(--live); color: var(--text); }
+.link-code .button { position: absolute; top: 6px; right: 6px; background: var(--edge); }
+.link-code .button:hover { background: var(--press); }
+
+.link-dialog .sheet-body { padding-bottom: 0; }
+.link-go { position: sticky; bottom: 0; display: grid; justify-items: start; gap: 10px; margin: 18px -22px 0; padding: 12px 22px 16px; background: var(--panel); border-top: 1px solid var(--edge); }
+.link-go .note { margin-top: 0; }
+
+.toggle.link-toggle[aria-pressed='true'] { background: var(--live); color: #04210f; }
+.ribbon.real { display: flex; align-items: center; gap: 8px; background: var(--live); color: #04210f; font-weight: 600; }
+.ribbon.real::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: link-beat 1.6s ease-in-out infinite; }
+@keyframes link-beat { 50% { opacity: .25; } }
+
+/* The panel takes the place of the meter */
+.stage.linked { display: grid; grid-template-rows: minmax(0, 1fr) 232px; }
+.stage.linked .drawing { position: relative; inset: auto; }
+.stage.linked .zoom, .stage.linked .ribbon.low { bottom: 244px; }
+.stage.linked .empty { bottom: 232px; }
+.link-pane { grid-row: 2; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 5fr) minmax(0, 4fr); min-height: 0; background: var(--panel); border-top: 1px solid var(--edge); }
+.link-pane > header { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 5px 8px 5px 14px; }
+.link-pane > header > .icon { flex: none; color: var(--soft); }
+.link-pane > header.live > .icon { color: var(--ok); }
+.link-pane > header strong { min-width: 0; margin-right: auto; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.link-pane > header .button { flex: none; }
+.link-state { display: grid; align-content: start; justify-items: start; gap: 10px; padding: 0 14px 12px; overflow: auto; font-size: 14.5px; line-height: 1.45; }
+.link-state p { margin: 0; }
+.link-state .note { margin-top: 0; }
+.link-state .quiet { font-size: 14px; }
+.link-boards { display: flex; flex-wrap: wrap; gap: 6px; }
+.link-boards .button[aria-pressed='true'] { background: var(--live); color: #04210f; font-weight: 600; }
+.link-pane .monitor { grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; border-top: 0; border-left: 1px solid var(--edge); }
+.link-pane .monitor header strong { padding: 0 8px; color: var(--soft); font-size: 14px; font-weight: 500; }
+
+@container (max-width: 560px) {
+  .link-pane { grid-template: auto fit-content(50%) minmax(0, 1fr) / minmax(0, 1fr); }
+  /* The green band says the same. What the board writes needs the room. */
+  .link-state .measured, .link-state .measured ~ .quiet { display: none; }
+  .link-state { padding-bottom: 6px; }
+  .link-pane .monitor { position: relative; grid-template-rows: minmax(0, 1fr) auto; border-left: 0; border-top: 1px solid var(--edge); }
+  .link-pane .monitor header { position: absolute; z-index: 1; top: 2px; right: 2px; min-height: 0; padding: 0; }
+  .link-pane .monitor header strong { display: none; }
+  .link-pane .monitor pre { padding-top: 6px; }
+  .link-pane > header { min-height: 42px; }
+  .stage .ribbon.real { font-size: 13px; }
+}
+@media (max-width: 1080px) { .toggle.link-toggle { font-size: 0; gap: 0; } }
+@media (max-width: 820px) {
+  .stage.linked { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .stage.linked .zoom, .stage.linked .ribbon.low { bottom: calc(50% + 12px); }
+  .stage.linked .empty { bottom: 50%; }
+}
+@media (max-width: 560px) {
+  /* Room for one more button in the bar */
+  .toolbar { overflow-x: auto; scrollbar-width: none; }
+  .toolbar .toggle { flex: none; margin-left: 0; padding: 0 6px; }
+  .link-dialog .sheet-body { padding: 14px 16px 0; }
+  .link-go { margin-inline: -16px; padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ribbon.real::before { animation: none; } }

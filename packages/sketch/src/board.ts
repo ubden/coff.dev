@@ -94,6 +94,15 @@ const NEOPIXEL: Record<string, Record<string, string>> = {
 /** Boards whose Arduino core knows the names D0, D1 and so on. */
 const NAMED = /^(seeed|wemos\/d1-mini|nodemcu|deneyap|dfrobot|stmicroelectronics|arduino\/nano-esp32)/;
 
+/** The boards of Arduino by the names that programs ask for: `#if defined(ARDUINO_AVR_UNO)`. */
+const BOARDS: Record<string, string> = {
+  'arduino/uno-r3': 'ARDUINO_AVR_UNO',
+  'arduino/nano': 'ARDUINO_AVR_NANO',
+  'arduino/mega-2560-rev3': 'ARDUINO_AVR_MEGA2560',
+  'arduino/leonardo': 'ARDUINO_AVR_LEONARDO',
+  'arduino/micro': 'ARDUINO_AVR_MICRO',
+};
+
 const familyOf = (chip: string): Chip['family'] | undefined => {
   if (/^AT(mega|tiny)/.test(chip)) return 'avr';
   if (/ESP8266/.test(chip)) return 'esp8266';
@@ -220,9 +229,17 @@ function read(item: Item): Board | undefined {
   const [date, year, time] = [now.toLocaleDateString('en-US', { month: 'short' }), now.getFullYear(), now.toTimeString().slice(0, 8)];
   // As every compiler writes them: a day below 10 has a space in front.
   const macros: Record<string, string> = { ...MACROS, __DATE__: `"${date} ${String(now.getDate()).padStart(2)} ${year}"`, __TIME__: `"${time}"`, __FILE__: '"sketch.ino"' };
-  if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1' });
+  // The macro of the small boards gives a whole number, the function of the others does not.
+  if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1', 'round(x)': 'lround(x)' });
+  if (BOARDS[item.id]) macros[BOARDS[item.id]!] = '1';
   if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' });
+  // Only the first ESP32 has the Bluetooth of phones and headsets. Programs ask for it before they start.
+  if (modelOf(item.chip!) === 'esp32') Object.assign(macros, { CONFIG_BT_ENABLED: '1', CONFIG_BLUEDROID_ENABLED: '1', CONFIG_BT_SPP_ENABLED: '1', CONFIG_IDF_TARGET_ESP32: '1' });
   if (rgb) Object.assign(macros, { RGB_BUILTIN: String(rgb.alias), RGB_BRIGHTNESS: '64' });
+  // Programs for many boards ask `#ifndef LED_BUILTIN` before they take a pin of their own. The name stands for itself, so messages keep it.
+  if (names['LED_BUILTIN'] !== undefined) macros['LED_BUILTIN'] = 'LED_BUILTIN';
+  // The older name on boards with an ESP8266 or ESP32. Many programs still use it.
+  if (names['LED_BUILTIN'] !== undefined && /^esp/.test(family)) macros['BUILTIN_LED'] = 'LED_BUILTIN';
   Object.assign(macros, NEOPIXEL[item.id]);
   if (family === 'esp8266') Object.assign(macros, { ESP8266: '1', ARDUINO_ARCH_ESP8266: '1' });
   if (family === 'rp2040') Object.assign(macros, { ARDUINO_ARCH_RP2040: '1' });

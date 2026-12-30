@@ -1,4 +1,4 @@
-import type { DeviceName, Item, Pin, PropValues, SenseName } from '@coff/catalog';
+import type { DeviceName, Item, Pin, PropValues, SenseName, Text } from '@coff/catalog';
 import { jobOf } from '@coff/catalog';
 import type { Picture, PinHand } from '@coff/project';
 import type { Talk } from '../talk.ts';
@@ -72,6 +72,13 @@ export abstract class Device {
   get ownAddress(): number | undefined {
     return undefined;
   }
+
+  /** Another chip on the same part that answers at this address, such as the memory next to a clock. */
+  beside(_address: number): Device | undefined {
+    return undefined;
+  }
+  /** Why it did not do what a program asked for, in words for the person. */
+  advice: Text | undefined;
 
   /** What people still see on it when the power is gone. */
   remains(): Picture | undefined {
