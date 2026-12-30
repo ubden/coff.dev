@@ -252,8 +252,8 @@ export const cable = define<{ points: [number, number][]; color: string; width?:
   solids: (p) => rods(p.points.map(([x, y]): [number, number, number] => [x, y, p.z ?? 1.4]), (p.width ?? 1.4) / 2, paint(p.color)),
 });
 
-/** Digits made of seven bars. All bars are dark until a program lights them. */
-export const digits = define<{ count: number; w: number; h: number; digit: [w: number, h: number]; pitch: number; colon?: boolean; tone?: string; off?: string; height?: number }>({
+/** Digits made of seven bars. All bars are dark until a program lights them. `points: false` leaves out the dot behind each digit. */
+export const digits = define<{ count: number; w: number; h: number; digit: [w: number, h: number]; pitch: number; colon?: boolean; points?: boolean; tone?: string; off?: string; height?: number }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 0.3, p.height ?? 7);
@@ -270,7 +270,7 @@ export const digits = define<{ count: number; w: number; h: number; digit: [w: n
         const [x, y, k] = [w / 2 - t / 2, h / 2 - t / 2, t * 0.62];
         for (const row of [-y, 0, y]) line(at(-x + k, row), at(x - k, row));
         for (const side of [-x, x]) for (const [from, to] of [[-y + k, -k], [k, y - k]] as const) line(at(side, from), at(side, to));
-        g.circle(x + t * 1.1, y, t * 0.5, { fill: off });
+        if (p.points !== false) g.circle(x + t * 1.1, y, t * 0.5, { fill: off });
       });
     if (p.colon) for (const s of [-1, 1]) bar(-s * h * 0.024, s * h * 0.2, -s * h * 0.024, s * h * 0.2 + 0.01);
   },

@@ -248,7 +248,10 @@ export const screen = define<{
     pen.block(x - l, y - t, p.w + l + r, p.h + t + b, metal ? '#1d2022' : p.kind === 'epaper' ? '#dfe1de' : '#0f1214', { r: 0.4, depth: metal ? 0.12 : 0.04 });
     const glass = { oled: '#04070a', 'lcd-green': '#9fbf2f', 'lcd-blue': '#1f46d8', tft: '#0a0f14', epaper: '#eceee9' }[p.kind];
     pen.rect(x, y, p.w, p.h, { r: 0.15, fill: { linear: [x, y, x + p.w, y + p.h], stops: [[0, lighter(glass, 0.08)], [1, glass]] }, stroke: '#050607', width: 0.12 });
-    pen.path(`M${x} ${y}h${p.w * 0.34}l${-p.h * 0.5} ${p.h}h${-Math.max(0, p.w * 0.34 - p.h * 0.5)}z`, { fill: '#ffffff', opacity: metal ? 0.07 : 0.035 });
+    // Reflection in the upper left; on an upright glass it ends at the edge before it reaches the bottom.
+    const shine = p.w * 0.34;
+    const lean = p.h * 0.5;
+    pen.path(shine > lean ? `M${x} ${y}h${shine}l${-lean} ${p.h}h${lean - shine}z` : `M${x} ${y}h${shine}L${x} ${y + 2 * shine}z`, { fill: '#ffffff', opacity: metal ? 0.07 : 0.035 });
   },
   solids: (p) => {
     const [l, t, r, b] = p.frame ?? [1.5, 1.5, 1.5, 1.5];
