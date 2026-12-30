@@ -1,5 +1,5 @@
 import type { Chip, Native } from './machine.ts';
-import { STRING, type Type } from './types.ts';
+import { ANY, STRING, type Type } from './types.ts';
 
 /** Functions by how they are written: `int analogRead(uint8_t pin)`. */
 export type Functions = Record<string, Native>;
@@ -67,6 +67,7 @@ export function typeOf(text: string, types: ReadonlyMap<string, Type>): Type {
   const m = /^(?:const\s+)?([\w ]+?)\s*([*&]*)$/.exec(text)!;
   if (m[1] === 'text') return STRING;
   if (m[1] === 'function') return { k: 'fn', ret: { k: 'auto' }, params: [] };
+  if (m[1] === 'any') return ANY;
   let type = types.get(m[1]!);
   if (!type) throw new Error(`a library uses the unknown type "${text}"`);
   for (const s of m[2]!) type = s === '*' ? { k: 'ptr', to: type } : { k: 'ref', to: type };

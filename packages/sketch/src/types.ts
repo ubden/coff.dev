@@ -63,12 +63,12 @@ export type Arg = Type | number;
 /** A function that is made anew for every type: `template <typename T> T larger(T a, T b)`. */
 export interface Template {
   name: string;
-  /** `value`: a number, not a type. */
-  params: { name: string; value: boolean }[];
-  /** The types of what it takes, with holes where its own types belong. */
-  shape(): { types: Type[]; least: number };
-  /** The function for these types. Undefined when one of them is still missing. */
-  make(args: ReadonlyMap<string, Arg>): Fn | undefined;
+  /** `value`: a number, not a type. `pack`: any number of them. */
+  params: { name: string; value: boolean; pack?: boolean }[];
+  /** The types of what it takes, with holes where its own types belong. `pack`: the last one stands for any number of values. */
+  shape(): { types: Type[]; least: number; pack: boolean };
+  /** The function for these types. `rest`: those of its pack. Undefined when one of them is still missing. */
+  make(args: ReadonlyMap<string, Arg>, rest?: readonly Arg[]): Fn | undefined;
 }
 
 /** A class and all it is built on, the nearest first. */
@@ -292,7 +292,6 @@ export function basicTypes(s: Sizes): Map<string, Type> {
     ['float', FLOAT],
     ['double', double],
     ['String', STRING],
-    ['any', ANY],
     ['auto', { k: 'auto' }],
   ]);
 }

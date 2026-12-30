@@ -1,4 +1,5 @@
 import type { Lexed, Token } from './lex.ts';
+import { spread, type Pack } from './packs.ts';
 import { fail, type Problem } from './problem.ts';
 import { BOOL, basicTypes, isChars, isNum, isWhole, line, methodsOf, ownName, sizeOf, spaceOf, spacesOf, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Lib, type Num, type Param, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
 
@@ -41,6 +42,8 @@ interface Hole {
   /** The type of a number. Undefined: it stands for a type. */
   value?: Num;
   init?: Token[];
+  /** `typename... Args`: any number of them. It is the last one. */
+  pack?: boolean;
 }
 /** The names that count at a place because of what stands around it. */
 interface There {
@@ -60,7 +63,7 @@ const POINTED = new Set(['addLeds']);
 /** Functions of libraries that take a type between < and >: `doc["a"].is<int>()` is `is_int()` here, `as<int>()` a change of type. */
 const TYPED = new Set(['as', 'is', 'to', 'add', 'createNestedArray']);
 /** What `std::` only puts another name on. */
-const STANDARD = new Set(['min', 'max', 'abs', 'fabs', 'round', 'floor', 'ceil', 'trunc', 'pow', 'sqrt', 'exp', 'log', 'log10', 'sin', 'cos', 'tan', 'atan', 'atan2', 'fmod', 'isnan', 'isinf', 'move', 'strlen', 'strcmp', 'memcpy', 'memset']);
+const STANDARD = new Set(['min', 'max', 'abs', 'fabs', 'round', 'floor', 'ceil', 'trunc', 'pow', 'sqrt', 'exp', 'log', 'log10', 'sin', 'cos', 'tan', 'atan', 'atan2', 'fmod', 'isnan', 'isinf', 'move', 'strlen', 'strcmp', 'memcpy', 'memset', 'forward']);
 
 /** The square brackets of a lambda: what it takes along from the function around it. */
 export interface Taking {
@@ -343,14 +346,22 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   };
   const here = (): There => ({ spaces: [...spaces], bound, given });
   /** The same place with the holes of a template filled in. */
-  const filled = (there: There, params: readonly { name: string; value?: Num }[], args: readonly Arg[]): There => {
+  const filled = (there: There, params: readonly Hole[], args: readonly Arg[]): There => {
     const [types_, numbers] = [new Map(there.bound), new Map(there.given)];
+    const fill = (name: string, a: Arg, value: Num | undefined) => {
+      if (typeof a !== 'number') types_.set(name, a);
+      else numbers.set(name, { value: a, type: value! });
+    };
     params.forEach((p, n) => {
-      const a = args[n]!;
-      if (typeof a !== 'number') types_.set(p.name, a);
-      else numbers.set(p.name, { value: a, type: p.value! });
+      if (p.pack) args.slice(n).forEach((a, k) => fill(`${p.name}#${k + 1}`, a, p.value));
+      else fill(p.name, args[n]!, p.value);
     });
     return { spaces: there.spaces, bound: types_, given: numbers };
+  };
+  /** The words of a template with its pack written out for so many types or numbers. */
+  const unpacked = (words: Token[], params: readonly Hole[], count: number): Token[] => {
+    const last = params.at(-1);
+    return last?.pack ? spread(words, new Map<string, Pack>([[last.name, { size: count - params.length + 1, types: !last.value }]])) : words;
   };
   /** The words from one place to another, as a program of their own. */
   const cut = (from: number, to: number): Token[] => {
@@ -370,7 +381,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     const args: Arg[] = [];
     while (!is('>') && !is('>>')) {
       if (args.length) want(',');
-      const p = params[args.length];
+      const p = params[args.length] ?? (params.at(-1)?.pack ? params.at(-1) : undefined);
       if (!p) return fail(at, `Burada en çok ${params.length} değer olur.`, `No more than ${params.length} value${params.length === 1 ? '' : 's'} fit${params.length === 1 ? 's' : ''} here.`);
       if (!p.value) {
         const type = stars(base().type);
@@ -390,6 +401,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   const complete = (params: readonly Hole[], args: readonly (Arg | undefined)[], there: There): Arg[] | undefined => {
     const out: Arg[] = [];
     for (const [n, p] of params.entries()) {
+      if (p.pack) return [...out, ...args.slice(n).filter((a) => a !== undefined)];
       const a = args[n];
       if (a !== undefined) out.push(a);
       else if (!p.init) return undefined;
@@ -404,7 +416,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     const at = tokens[i - 1]!;
     const args = complete(shape.params, some, shape.there);
     if (!args) return fail(at, `"${shape.own}" ${shape.params.length} değer ister: ${shape.own}<${shape.params.map((p) => p.name).join(', ')}>`, `"${shape.own}" needs ${shape.params.length} values: ${shape.own}<${shape.params.map((p) => p.name).join(', ')}>`);
-    if (shape.alias) return elsewhere(shape.words, filled(shape.there, shape.params, args), () => stars(base().type));
+    if (shape.alias) return elsewhere(unpacked(shape.words, shape.params, args.length), filled(shape.there, shape.params, args), () => stars(base().type));
     const key = args.map(argName).join(', ');
     const old = shape.made.get(key);
     if (old) return old;
@@ -413,13 +425,13 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     const me: Struct = { k: 'struct', name: `${shape.name}<${key}>`, fields: [], methods: [], makers: [], made: { from: shape, args } };
     shape.made.set(key, me);
     const there = filled(shape.there, shape.params, args);
-    elsewhere(shape.words, { ...there, bound: new Map([...there.bound, [shape.own, me]]) }, () => struct(me));
+    elsewhere(unpacked(shape.words, shape.params, args.length), { ...there, bound: new Map([...there.bound, [shape.own, me]]) }, () => struct(me));
     for (const l of shape.later) bring(shape, me, l);
     return me;
   };
   /** A function of the class that stands outside of it, for one of the classes that were made. */
   const bring = (shape: Shape, me: Struct, { params, words }: Shape['later'][number]): void => {
-    elsewhere(words, filled(shape.there, params, me.made!.args), outside);
+    elsewhere(unpacked(words, params, me.made!.args.length), filled(shape.there, params, me.made!.args), outside);
   };
 
   /** From behind the word `template` on. `of`: it stands in a class. */
@@ -436,8 +448,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         if (!isNum(type)) return fail(start, 'Bir şablonun değeri tam sayı ya da tür olur.', 'What a template takes is a type or a whole number.');
         value = type;
       }
-      if (is('...')) notYet(cur());
+      const pack = eat('...');
       const name = cur().kind === 'name' ? take().text : ` ${params.length}`;
+      if (pack && !is('>')) return fail(cur(), `"${name}" burada en sonda durmalı.`, `"${name}" has to be the last one here.`);
       let init: Token[] | undefined;
       if (eat('=')) {
         const from = i;
@@ -449,7 +462,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         }
         init = cut(from, i);
       }
-      params.push({ name, ...(value && { value }), ...(init && { init }) });
+      params.push({ name, ...(value && { value }), ...(init && { init }), ...(pack && { pack }) });
     }
     take();
     while (IGNORED.has(cur().text)) take();
@@ -487,6 +500,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       bound = kept;
       return void semicolon();
     }
+    if (is('<')) return fail(cur(), 'Bir şablonun yalnız bazı türler için başka yazılması burada henüz çalışmıyor.', 'Writing a template anew for some of its types only does not work here yet.');
     if (!shape) shapes.set(name, (shape = { own, name, params, words: [], there: here(), made: new Map(), later: [] }));
     if (eat(';')) return;
     shape.params = params.map((p, n) => (p.init || !shape.params[n]?.init ? p : { ...p, init: shape.params[n].init }));
@@ -549,27 +563,35 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     if (isOperator) program.operators.add(own.slice(8));
     const made = new Map<string, Fn>();
     let types_: ReturnType<Template['shape']> | undefined;
+    const rest = params.at(-1)?.pack ? params.at(-1)! : undefined;
+    /** Its last value stands for any number: `Args... args)`. */
+    const many = (): boolean => {
+      let k = bracket;
+      for (let depth = 0; ; k++) if (words[k]!.kind === 'op' && '()'.includes(words[k]!.text) && (depth += words[k]!.text === '(' ? 1 : -1) === 0) break;
+      const dots = words[k - 1]!.kind === 'name' ? k - 2 : k - 1;
+      return !!rest && words[dots]!.text === '...' && !['(', ','].includes(words[dots - 1]!.text);
+    };
     const one: Template = {
       name: of ? own : full(own),
-      params: params.map((p) => ({ name: p.name, value: !!p.value })),
+      params: params.map((p) => ({ name: p.name, value: !!p.value, ...(p.pack && { pack: true }) })),
       shape: () =>
-        (types_ ??= elsewhere(words, { ...there, bound: new Map([...there.bound, ...params.filter((p) => !p.value).map((p): [string, Type] => [p.name, { k: 'hole', name: p.name }])]) }, () => {
+        (types_ ??= elsewhere(rest ? spread(words, new Map([[rest.name, { size: 1, types: !rest.value }]]), true) : words, { ...there, bound: new Map([...there.bound, ...params.filter((p) => !p.value).map((p): [string, Type] => [p.name, { k: 'hole', name: p.name }])]) }, () => {
           gaps = new Set(params.filter((p) => p.value).map((p) => p.name));
-          i = bracket;
+          i = tokens.indexOf(words[bracket]!);
           const list = paramList();
-          return { types: list.map((p) => p.type), least: list.findIndex((p) => p.init) };
+          return { types: list.map((p) => p.type), least: list.findIndex((p) => p.init), pack: many() };
         })),
-      make: (args) => {
-        const all = complete(params, params.map((p) => args.get(p.name)), there);
+      make: (args, more = []) => {
+        const all = complete(params, [...params.filter((p) => !p.pack).map((p) => args.get(p.name)), ...more], there);
         if (!all) return undefined;
         const key = all.map(argName).join(', ');
         let fn = made.get(key);
         if (fn) return fn;
         if (made.size > MOST) return fail(words[at]!, `"${own}" kendini durmadan yeniden kuruyor.`, `"${own}" makes itself again and again.`);
-        return elsewhere(words, filled(there, params, all), () => {
+        return elsewhere(unpacked(words, params, all.length), filled(there, params, all), () => {
           const { type, isStatic } = base();
           const ret = stars(type);
-          i = bracket;
+          i = tokens.indexOf(words[bracket]!);
           const place = words[at]!;
           fn = functionHead(`${own}<${key}>`, place, ret, isStatic ? undefined : of);
           if (of && isStatic) fn.within = of;
@@ -1331,7 +1353,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
           e = { k: 'call', of: e, args: [...extra, ...callArgs()], at: name };
         } else if (is('<') && is('(', closing(0) + 1) && closing(0) && program.structs.some((c) => c.templates?.some((x) => x.name === name.text))) {
           const { params } = program.structs.flatMap((c) => c.templates ?? []).find((x) => x.name === name.text)!;
-          e = { ...e, given: angles(params.map((p) => ({ name: p.name, ...(p.value && { value: INT }) }))) } as Expr;
+          e = { ...e, given: angles(params.map((p) => ({ name: p.name, ...(p.value && { value: INT }), ...(p.pack && { pack: true }) }))) } as Expr;
         } else if (TYPED.has(name.text) && is('<') && typeStart(1)) {
           take();
           const type = stars(base().type);
@@ -1438,6 +1460,11 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
           take();
           return { k: 'cast', to: { k: 'auto' }, args: [primary()], gone: true, at: t };
         }
+        // `std::forward<Args>(args)` hands on what came as it came.
+        if (is('forward')) {
+          take();
+          if (is('<')) i += closing(0) + 1;
+        }
         return primary();
       }
       // `Ring<int, 8>::size`
@@ -1450,7 +1477,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       if (name.startsWith('std::') && ![program.functions, program.globals].some((l) => l.some((x) => x.name === name)) && !program.templates.has(name) && !program.names.has(name)) notYet(t);
       if (is('<') && program.templates.size && closing(0) && ['(', ')', ',', ';', '}'].includes(peek(closing(0) + 1).text)) {
         const drawn = seek(program.templates, name)?.[0];
-        if (drawn) return { k: 'name', name, given: angles(drawn.params.map((p) => ({ name: p.name, ...(p.value && { value: INT }) }))), at: t };
+        if (drawn) return { k: 'name', name, given: angles(drawn.params.map((p) => ({ name: p.name, ...(p.value && { value: INT }), ...(p.pack && { pack: true }) }))), at: t };
       }
       return { k: 'name', name, at: t };
     }

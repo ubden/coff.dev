@@ -21,7 +21,9 @@ export class SketchError extends Error {
 }
 
 export function fail(at: Spot, tr: string, en: string): never {
-  throw new SketchError(at, tr, en);
+  // What a template makes for the second of many values is `args#2`.
+  const written = (text: string) => text.replace(/(\w)#\d+/g, '$1');
+  throw new SketchError(at, written(tr), written(en));
 }
 
 /** The known name that is closest to a misspelled one. */

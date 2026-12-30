@@ -662,19 +662,34 @@ class Compiler {
   /** The function that a template gives for these values. `given`: types that the program names itself. */
   private draw(t: Template, args: Expr[] | undefined, given: Arg[] = []): Fn | undefined {
     const found = new Map<string, Arg>();
-    given.forEach((a, i) => t.params[i] && found.set(t.params[i].name, a));
+    const many = t.params.at(-1)?.pack ? t.params.at(-1)!.name : undefined;
+    const rest: Arg[] = many === undefined ? [] : given.slice(t.params.length - 1);
+    given.forEach((a, i) => t.params[i] && t.params[i].name !== many && found.set(t.params[i].name, a));
     if (args) {
-      const { types, least } = t.shape();
-      if (args.length > types.length || args.length < (least < 0 ? types.length : least)) return undefined;
+      const { types, least, pack } = t.shape();
+      const count = pack ? types.length - 1 : types.length;
+      if ((args.length > count && !pack) || args.length < (least < 0 ? count : least)) return undefined;
       const fixed = new Set(found.keys());
-      for (const [i, a] of args.entries()) if (!this.match(types[i]!, a, found, fixed)) return undefined;
+      for (const [i, a] of args.entries()) {
+        if (i < count) {
+          if (!this.match(types[i]!, a, found, fixed)) return undefined;
+          continue;
+        }
+        const own = rest[i - count];
+        const one = new Map(own === undefined ? found : [...found, [many!, own] as const]);
+        if (!this.match(types[count]!, a, one, own === undefined ? fixed : new Set([...fixed, many!]))) return undefined;
+        const got = one.get(many!);
+        if (got === undefined) return undefined;
+        rest[i - count] = got;
+      }
     }
-    const fn = t.make(found);
+    const fn = t.make(found, rest);
     this.late();
     if (!fn || !args) return fn;
     // `T&&` takes everything in a template.
-    t.shape().types.forEach((s, i) => {
-      const p = fn.params[i]!;
+    const { types } = t.shape();
+    fn.params.forEach((p, i) => {
+      const s = types[Math.min(i, types.length - 1)]!;
       if (s.k === 'ref' && s.gone && s.to.k === 'hole' && !s.to.of && p.type.k === 'ref') p.type = { k: 'ref', to: p.type.to };
     });
     return fn;
@@ -710,12 +725,13 @@ class Compiler {
 
   /** The best of these functions for the values. */
   private chosen(list: Fn[], drawn: Template[], args: Expr[], given?: Arg[]): Fn | undefined {
-    const all = given ? [] : [...list];
+    // One that takes any number of values only comes when no other one fits as well.
+    const all = given ? [] : list.map((fn) => ({ fn, many: false }));
     for (const t of drawn) {
       const fn = this.draw(t, args, given);
-      if (fn) all.push(fn);
+      if (fn) all.push({ fn, many: t.shape().pack });
     }
-    return this.choose(all.map((f) => ({ item: f, params: f.params.map((p) => p.type), least: f.params.findIndex((p) => p.init) })), args);
+    return this.choose(all.sort((a, b) => Number(a.many) - Number(b.many)).map(({ fn: f }) => ({ item: f, params: f.params.map((p) => p.type), least: f.params.findIndex((p) => p.init) })), args);
   }
   private suits(list: Fn[], drawn: Template[], args: Expr[]): boolean {
     return (list.length > 0 || drawn.length > 0) && !!this.chosen(list, drawn, args);
