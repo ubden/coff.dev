@@ -44,7 +44,14 @@ jobs:
         with:
           node-version: 24
       - if: steps.wanted.outputs.yes && runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libudev-dev xdg-utils webkit2gtk-driver xvfb rpm
+        # A slow mirror once held this for half an hour.
+        timeout-minutes: 12
+        run: |
+          for try in 1 2 3; do
+            sudo timeout 200 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=15 update &&
+              sudo timeout 400 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=15 install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libudev-dev xdg-utils webkit2gtk-driver xvfb rpm && exit 0
+          done
+          exit 1
       - if: steps.wanted.outputs.yes && matrix.target
         working-directory: apps/desktop/src-tauri
         env:
