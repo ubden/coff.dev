@@ -62,16 +62,16 @@ describe('a running circuit', () => {
     };
     const both: AllHands = new Map([['u', { pins: { D8: 'high', D9: 'high' } }]]);
     const run = new Run(car, cars, both, () => undefined);
-    const { x } = run.life!.rover.pose;
+    const { x } = run.life!.robot.pose;
     const far = run.noticed('s')!.sense!.centimetres!;
     frames(120);
-    expect(run.life!.rover.pose.x).toBeGreaterThan(x + 20);
+    expect(run.life!.robot.pose.x).toBeGreaterThan(x + 20);
     expect(run.noticed('s')!.sense!.centimetres).toBeLessThan(far);
     run.carry({ x: 1500 });
-    expect(run.life!.rover.pose.x).toBe(1500);
+    expect(run.life!.robot.pose.x).toBe(1500);
     expect(run.noticed('s')!.sense!.centimetres).toBeLessThan(50);
     run.goHome();
-    expect(run.life!.rover.pose.x).toBe(x);
+    expect(run.life!.robot.pose.x).toBe(x);
     // Without a floor it is only a circuit, and the person says what the sensor sees.
     const { drive: _, ...plain } = car;
     run.follow(plain, cars, both);

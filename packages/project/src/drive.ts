@@ -33,11 +33,35 @@ export interface Lamp {
   flame?: true;
 }
 
+/** Something small and light that a robot can push, take and carry. */
+export interface Cube {
+  at: Point;
+  size: number;
+  turned?: number;
+  look: (typeof WALL_LOOKS)[number];
+}
+
+/** A square on the floor where something belongs. */
+export interface Goal {
+  at: Point;
+  size: number;
+}
+
+/** A round hill, or a hollow when `tall` is below zero. */
+export interface Hill {
+  at: Point;
+  radius: number;
+  tall: number;
+}
+
 /** What stands on the floor. */
 export interface Things {
   walls: readonly Wall[];
   stripes: readonly Stripe[];
   lamps: readonly Lamp[];
+  cubes?: readonly Cube[];
+  goals?: readonly Goal[];
+  hills?: readonly Hill[];
 }
 
 /** Where a motor or a sensor sits, seen from the middle between the wheels: forward, to the left, degrees to the left. */
@@ -57,6 +81,8 @@ export interface Drive {
   /** What the person put on the floor in place of what was there. */
   things?: Things;
   seats?: Record<string, Seat>;
+  /** Rolls on tracks instead of wheels. */
+  tracks?: true;
 }
 
 /** Reads what somebody else may have written. Throws when it is something else. */
@@ -71,7 +97,7 @@ export function readDrive(data: unknown): Drive {
     const l = list(v);
     return l.length === 2 ? [number(l[0]), number(l[1])] : fail();
   };
-  const { place, start, things, seats } = record(data);
+  const { place, start, things, seats, tracks } = record(data);
   const drive: Drive = { place: typeof place === 'string' ? place : fail() };
   if (start !== undefined) {
     const l = list(start);
@@ -92,8 +118,17 @@ export function readDrive(data: unknown): Drive {
         const { at, candela, flame } = record(l);
         return { at: point(at), candela: number(candela), ...(flame === true && { flame }) };
       }),
+      ...(t.cubes !== undefined && {
+        cubes: list(t.cubes).map((c) => {
+          const { at, size, turned, look } = record(c);
+          return { at: point(at), size: number(size), look: WALL_LOOKS.find((l) => l === look) ?? 'red', ...(turned !== undefined && { turned: number(turned) }) };
+        }),
+      }),
+      ...(t.goals !== undefined && { goals: list(t.goals).map((g) => ({ at: point(record(g).at), size: number(record(g).size) })) }),
+      ...(t.hills !== undefined && { hills: list(t.hills).map((h) => ({ at: point(record(h).at), radius: number(record(h).radius), tall: number(record(h).tall) })) }),
     };
   }
+  if (tracks === true) drive.tracks = true;
   if (seats !== undefined)
     drive.seats = Object.fromEntries(
       Object.entries(record(seats)).map(([uid, seat]) => {

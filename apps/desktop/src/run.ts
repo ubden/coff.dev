@@ -1,4 +1,4 @@
-import { KNOB_DEGREES, type Item, type SenseName } from '@coff/catalog';
+import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
 import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
@@ -214,16 +214,22 @@ export class Run {
   /** A hand puts the robot somewhere else. */
   carry(to: Partial<Pose>): void {
     if (!this.life) return;
-    const { x, y, a } = { ...this.life.rover.pose, ...to };
-    this.life.rover.put(x, y, a);
+    const { x, y, a } = { ...this.life.robot.pose, ...to };
+    this.life.robot.put(x, y, a);
     this.life.feel();
     this.bench.setHands(this.held);
     this.jolt();
   }
 
+  /** A hand puts a cube somewhere else. */
+  putCube(index: number, at: Point): void {
+    this.life?.robot.putCube(index, at);
+    this.carry({});
+  }
+
   /** The robot goes back to where it started. */
   goHome(): void {
-    this.life?.rover.reset();
+    this.life?.robot.reset();
     this.carry({});
   }
 

@@ -13,6 +13,8 @@ export interface Place extends Things {
   start: readonly [x: number, y: number, turned: number];
   /** Light everywhere in the room, in lux. */
   lux: number;
+  /** Without a fence around it. */
+  open?: true;
 }
 
 export const THICK = 20;
@@ -86,9 +88,40 @@ export const PLACES: readonly Place[] = [
     lamps: [{ at: [1600, 1100], candela: 1, flame: true }],
     walls: [box(900, 700, 200, 200, 'red', 30)],
   },
+  {
+    ...base,
+    id: 'corridor',
+    title: { tr: 'Engebeli koridor', en: 'Bumpy corridor' },
+    tip: { tr: 'Duvarlar arasında kalan robotlar için: yolda bir tepe ve bir çukur var.', en: 'For robots that stay between walls: there is a hill and a hollow on the way.' },
+    size: [800, 2400],
+    start: [300, 260, 90],
+    hills: [{ at: [400, 1000], radius: 330, tall: 45 }, { at: [400, 1700], radius: 300, tall: -28 }],
+  },
+  {
+    ...base,
+    id: 'table',
+    title: { tr: 'Masa', en: 'Table' },
+    tip: { tr: 'Robot kolu için: kırmızı küpü yeşil kareye taşı.', en: 'For a robot arm: carry the red cube to the green square.' },
+    size: [800, 560],
+    start: [330, 280, 0],
+    open: true,
+    cubes: [{ at: [490, 280], size: 30, look: 'red' }],
+    goals: [{ at: [330, 440], size: 60 }],
+  },
+  {
+    ...base,
+    id: 'walk',
+    title: { tr: 'Yürüyüş parkuru', en: 'Walking course' },
+    tip: { tr: 'Bacaklı robotlar için düz bir yer. Çizgilerin arası 10 cm.', en: 'A flat place for robots with legs. The lines are 10 cm apart.' },
+    size: [1400, 800],
+    start: [260, 400, 0],
+  },
 ];
 
 export const placeOf = (id: string | undefined): Place => PLACES.find((p) => p.id === id) ?? PLACES[0]!;
+
+/** What stands on this floor, without what belongs to the room itself. */
+export const thingsOf = ({ walls, stripes, lamps, cubes, goals, hills }: Place): Things => ({ walls, stripes, lamps, ...(cubes && { cubes }), ...(goals && { goals }), ...(hills && { hills }) });
 
 /** The place as the person left it. */
 export const placeFor = (drive: Drive | undefined): Place => {

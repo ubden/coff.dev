@@ -1,12 +1,23 @@
-.sights { position: absolute; left: 16px; bottom: 16px; z-index: 2; margin: 0; border: 1px solid var(--edge); }
+.sights { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.sights > * { pointer-events: auto; }
+.sights .switch { margin: 0; border: 1px solid var(--edge); }
+.sights .apart { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--panel); font-size: 14px; }
+.sights .apart input { width: 110px; }
 .robot-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
 .robot-panel p, .robot-panel dl, .robot-panel ul { margin: 0; padding: 0; list-style: none; }
 .robot-panel h3 { margin: 8px 0 0; }
 .robot-panel select { width: 100%; }
-.robot-panel .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.robot-panel .facts div { padding: 8px 12px; border-radius: var(--radius); background: var(--raised); }
-.robot-panel .facts dt { color: var(--soft); font-size: 13.5px; }
-.robot-panel .facts dd { margin: 0; font-size: 19px; font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.facts div { padding: 8px 12px; border-radius: var(--radius); background: var(--raised); }
+.facts dt { color: var(--soft); font-size: 13.5px; }
+.facts dd { margin: 0; font-size: 19px; font-variant-numeric: tabular-nums; }
+.ride > .facts { position: absolute; left: 16px; top: 16px; z-index: 2; pointer-events: none; }
+.ride > .facts div { border: 1px solid var(--edge); background: var(--panel); }
+.robot-panel table { width: 100%; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.robot-panel table th { font-weight: 400; text-align: left; color: var(--soft); font-size: 13.5px; }
+.robot-panel table td, .robot-panel thead th:not(:first-child) { text-align: right; padding: 4px 0; }
+.robot-panel table td button:hover { color: var(--pick); }
+.robot-panel .switch { margin: 0; }
 .robot-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
 .robot-rows li { display: flex; align-items: center; gap: 10px; min-height: 34px; }
 .robot-rows li > button:first-child { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

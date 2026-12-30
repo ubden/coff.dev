@@ -1,6 +1,6 @@
 import type { Item, Point } from '@coff/catalog';
 import { pluggedHoles, toDesk, type Items, type Placed, type Project } from '@coff/project';
-import { PLATE, type Fit } from './fit.ts';
+import { PLATES, type Fit, type Plate } from './fit.ts';
 
 /** Something that lies on a plate of the robot. */
 export interface Load {
@@ -15,12 +15,13 @@ export interface Load {
 }
 
 const GAP = 4;
-const LENGTH = PLATE.front - PLATE.back - 2 * GAP;
-const WIDTH = PLATE.wide - 2 * GAP;
 
 /** Lays everything that is no wheel and no eye on plates, the heavy batteries on the lowest one. */
 export function loadRobot(project: Project, items: Items, fit: Fit): Load[][] {
-  const seated = new Set([...fit.wheels.map((w) => w.uid), ...fit.eyes.filter((e) => e.kind !== 'gyro').map((e) => e.uid), fit.neck]);
+  const whole = PLATES[fit.body];
+  /** Room on it, to the front and across. */
+  const most = [whole.front - whole.back - 2 * GAP, whole.wide - 2 * GAP] as const;
+  const seated = new Set([...fit.wheels.map((w) => w.uid), ...fit.joints.map((j) => j.uid), ...fit.eyes.filter((e) => e.kind !== 'gyro').map((e) => e.uid), fit.neck]);
   const parts = project.items.flatMap((placed) => {
     const item = items.get(placed.item);
     return item && !seated.has(placed.uid) ? [{ placed, item }] : [];
@@ -36,21 +37,21 @@ export function loadRobot(project: Project, items: Items, fit: Fit): Load[][] {
   for (const { placed, item } of loose) {
     // The long side lies across, unless it is too long for that.
     const long = Math.max(...item.size);
-    const across = long <= WIDTH;
+    const across = long <= most[1];
     const wide = item.size[0] >= item.size[1] === across;
     const [length, width] = wide ? [item.size[1], item.size[0]] : [item.size[0], item.size[1]];
-    if (length > LENGTH || width > WIDTH) continue;
-    if (side + width > WIDTH) [front, deep, side] = [front + deep + GAP, 0, 0];
-    if (front + length > LENGTH) {
+    if (length > most[0] || width > most[1]) continue;
+    if (side + width > most[1]) [front, deep, side] = [front + deep + GAP, 0, 0];
+    if (front + length > most[0]) {
       plates.push(plate);
       [plate, front, deep, side] = [[], 0, 0, 0];
     }
-    plate.push({ placed, item, at: [PLATE.front - GAP - front - length / 2, PLATE.wide / 2 - GAP - side - width / 2], turned: wide ? 0 : 90 });
+    plate.push({ placed, item, at: [whole.front - GAP - front - length / 2, whole.wide / 2 - GAP - side - width / 2], turned: wide ? 0 : 90 });
     side += width + GAP;
     deep = Math.max(deep, length);
   }
   if (plate.length) plates.push(plate);
-  for (const row of plates) centre(row);
+  for (const row of plates) centre(row, whole);
 
   // What is plugged into a breadboard keeps its place on it.
   for (const { placed, item } of parts) {
@@ -76,17 +77,17 @@ function turn([x, y]: Point, degrees: number): Point {
 }
 
 /** Rows are filled from the left; this puts them into the middle. */
-function centre(loads: Load[]): void {
+function centre(loads: Load[], plate: Plate): void {
   const half = ({ item: { size }, turned }: Load, along: 0 | 1) => size[turned ? along : along ? 0 : 1] / 2;
   const back = Math.min(...loads.map((l) => l.at[0] - half(l, 0)));
-  const slack = (back - PLATE.back - GAP) / 2;
+  const slack = (back - plate.back - GAP) / 2;
   const rows = new Map<number, Load[]>();
   for (const load of loads) {
     const front = Math.round((load.at[0] + half(load, 0)) * 10);
     rows.set(front, [...(rows.get(front) ?? []), load]);
   }
   for (const row of rows.values()) {
-    const free = Math.min(...row.map((l) => l.at[1] - half(l, 1))) + PLATE.wide / 2 - GAP;
+    const free = Math.min(...row.map((l) => l.at[1] - half(l, 1))) + plate.wide / 2 - GAP;
     for (const load of row) load.at = [load.at[0] - Math.max(0, slack), load.at[1] - free / 2];
   }
 }

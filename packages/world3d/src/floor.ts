@@ -1,15 +1,21 @@
 import { itemTurning, type Item, type Point } from '@coff/catalog';
 import type { Look } from '@coff/canvas';
 import type { Items, PinSource, Project } from '@coff/project';
-import { CONE, fenceOf, loadRobot, PLATE, radians, TRACK, WHEEL, type Eye, type Fit, type Life, type Place } from '@coff/robot';
+import { CONE, fenceOf, Legs, loadRobot, PLATES, degrees, radians, type Body, type Eye, type Fit, type Life, type Loose, type Place, type Plate } from '@coff/robot';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { itemHeight } from './body.ts';
 import { Cast, type Role } from './cast.ts';
+import { armFrame } from './frame-arm.ts';
+import { legFrame } from './frame-legs.ts';
+import { trackFrame, wheelFrame } from './frame-wheels.ts';
+import { block, bulb, candle, canvasPlane, cubeOf, finenessOf, INK, lay, LOOKS, paintFloor, tableTop } from './ground.ts';
 import { Stage } from './stage.ts';
+import { Stance } from './stance.ts';
+import { BRASS, METAL, type Frame, type ItemOf } from './workshop.ts';
 
 /** Something on the floor that a hand can take. */
-export type Taken = { what: 'robot' } | { what: 'wall' | 'lamp'; index: number };
+export type Taken = { what: 'robot' } | { what: 'wall' | 'lamp' | 'cube'; index: number };
 
 export interface FloorEvents {
   /** An item of the circuit, something on the floor, or nothing. */
@@ -22,9 +28,6 @@ export interface FloorEvents {
 
 export type Eyesight = 'free' | 'follow' | 'top';
 
-const WALLS = { wall: '#e4e2da', wood: '#c39a63', red: '#d9534a', blue: '#3f7fd0', green: '#4fa565' } as const;
-const FLOOR = '#d6d3c9';
-const INK = '#17181a';
 const ACCENT = '#35b8ee';
 /** Millimetres of the trail that one dot shows. */
 const DOT = 2;
@@ -34,6 +37,17 @@ const SENSOR = 9;
 /** A room this bright, in lux, is lit as the desk is. */
 const BRIGHT = 300;
 const RAYS = 15;
+/** Millimetres that the upper plates go up when a robot is taken apart. */
+const APART = 70;
+
+const FRAMES: Record<Body, (fit: Fit, itemOf: ItemOf) => Frame> = { wheels: wheelFrame, tracks: trackFrame, arm: armFrame, legs: legFrame };
+/** What the plates are made of. */
+const PLATES_OF: Record<Body, THREE.MeshStandardMaterialParameters> = {
+  wheels: { color: '#2f8fa8', transparent: true, opacity: 0.82, roughness: 0.25 },
+  tracks: { color: '#5d6d55', roughness: 0.6 },
+  arm: { color: '#d8b27d', roughness: 0.75 },
+  legs: { color: '#eceef0', roughness: 0.5 },
+};
 
 const up = new THREE.Vector3(0, 1, 0);
 
@@ -42,15 +56,23 @@ export class Floor extends Stage {
   private readonly events: FloorEvents;
   private readonly things = new THREE.Group();
   private readonly robot = new THREE.Group();
+  /** Leans as the robot does; everything of it is inside. */
+  private readonly lean = new THREE.Group();
   private readonly chassis = new THREE.Group();
   private readonly head = new THREE.Group();
+  private readonly loose = new THREE.Group();
   private readonly deck = new Cast(this.materials);
   private readonly eyes = new Cast(this.materials);
   private readonly fans = new THREE.Group();
   private readonly marks = new THREE.Group();
   private readonly paint = canvasPlane();
   private readonly path = canvasPlane();
-  private wheels: { uid: string; node: THREE.Group }[] = [];
+  private readonly stance = new Stance();
+  private mechanics: Frame | undefined;
+  /** How far the robot is taken apart, 0 to 1. */
+  private apart = 0;
+  private cubes: readonly Loose[] = [];
+  private plate: Plate = PLATES.wheels;
   private built?: Fit;
   private place?: Place;
   private life: Life | null = null;
@@ -71,11 +93,11 @@ export class Floor extends Stage {
     this.camera.far = 14_000;
     this.controls.minDistance = 250;
     this.controls.maxDistance = 8000;
-    this.path.mesh.position.y = 0.6;
     this.path.mesh.material.transparent = true;
     this.path.mesh.receiveShadow = false;
-    this.robot.add(this.chassis, this.deck.group, this.eyes.group, this.head);
-    this.scene.add(this.paint.mesh, this.path.mesh, this.things, this.robot, this.fans, this.marks);
+    this.lean.add(this.chassis, this.deck.group, this.eyes.group, this.head);
+    this.robot.add(this.lean);
+    this.scene.add(this.paint.mesh, this.path.mesh, this.things, this.loose, this.robot, this.stance.node, this.fans, this.marks);
     this.listen();
     this.open();
   }
@@ -89,7 +111,9 @@ export class Floor extends Stage {
     this.stop?.();
     this.deck.dispose();
     this.eyes.dispose();
-    for (const group of [this.things, this.fans, this.marks, this.chassis]) this.empty(group);
+    this.mechanics?.shop.dispose();
+    this.stance.dispose();
+    for (const group of [this.things, this.loose, this.fans, this.marks, this.chassis]) this.empty(group);
     for (const p of [this.paint, this.path]) {
       p.mesh.geometry.dispose();
       p.mesh.material.map!.dispose();
@@ -101,7 +125,7 @@ export class Floor extends Stage {
   /** Builds the robot of this circuit and its floor. */
   show(project: Project, items: Items, fit: Fit, place: Place, picked: Taken | null): void {
     const other = this.place?.id !== place.id;
-    if (place !== this.place) this.layFloor(place);
+    if (place !== this.place || fit.body !== this.built?.body) this.layFloor(place, fit.body);
     if (fit !== this.built) this.assemble(project, items, fit);
     [this.built, this.place] = [fit, place];
     this.mark(picked);
@@ -125,6 +149,14 @@ export class Floor extends Stage {
     this.renderer.domElement.style.cursor = on ? 'crosshair' : '';
   }
 
+  /** Takes the robot apart, 0 to 1. */
+  setApart(share: number): void {
+    this.apart = share;
+    this.spreadOut();
+    this.renderer.shadowMap.needsUpdate = true;
+    this.invalidate();
+  }
+
   // The camera
 
   setSight(sight: Eyesight): void {
@@ -140,32 +172,23 @@ export class Floor extends Stage {
     const middle = new THREE.Vector3(w / 2, 0, -h / 2);
     const radius = Math.hypot(w, h) / 2;
     if (this.sight === 'follow') {
-      const { a } = this.life?.rover.pose ?? { a: 0 };
+      const { a } = this.life?.robot.pose ?? { a: 0 };
       // From behind and above, as somebody who walks after it.
-      this.frameBall(this.robot.position.clone().setY(40), 260, new THREE.Vector3(-Math.cos(a) * 0.9, 0.75, Math.sin(a) * 0.9));
+      this.frameBall(this.robot.position.clone().setY(this.built?.body === 'arm' ? 90 : 40), 260, new THREE.Vector3(-Math.cos(a) * 0.9, 0.75, Math.sin(a) * 0.9));
     } else if (this.sight === 'top') this.frameBall(middle, Math.max(w / Math.max(1, this.camera.aspect), h) / 2, new THREE.Vector3(0, 1, 0.0001));
     else this.frameBall(middle, radius * 0.98, new THREE.Vector3(0, 0.95, 0.75));
   }
 
   // The floor
 
-  private layFloor(place: Place): void {
+  private layFloor(place: Place, body: Body): void {
     const [w, h] = place.size;
-    for (const [p, scale] of [[this.paint, 1], [this.path, 1 / DOT]] as const) {
-      p.canvas.width = w * scale;
-      p.canvas.height = h * scale;
-      p.mesh.geometry.dispose();
-      p.mesh.geometry = new THREE.PlaneGeometry(w, h);
-      p.mesh.position.set(w / 2, p.mesh.position.y, -h / 2);
-      p.mesh.material.map?.dispose();
-      const map = new THREE.CanvasTexture(p.canvas);
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.anisotropy = 8;
-      p.mesh.material.map = map;
-      p.mesh.material.needsUpdate = true;
-    }
+    const ground = (x: number, y: number) => this.life?.robot.ground(x, y) ?? 0;
+    const fine = finenessOf(place);
+    lay(this.paint, place, ground, fine, 0);
+    lay(this.path, place, ground, 1 / DOT, 0.7);
     this.seen = { marks: -1, count: 0 };
-    this.paintFloor(place);
+    paintFloor(this.paint, place, body, fine);
 
     this.empty(this.things);
     const bright = Math.min(1, Math.log10(place.lux + 1) / Math.log10(BRIGHT + 1)) ** 1.5;
@@ -181,8 +204,9 @@ export class Floor extends Stage {
       if (data) mesh.userData.taken = data;
       this.things.add(mesh);
     };
-    for (const wall of fenceOf(place)) add(block(wall.at, [wall.size[0], FENCE, wall.size[1]], 0, WALLS.wall, 3));
-    place.walls.forEach((wall, index) => add(block(wall.at, [wall.size[0], wall.tall, wall.size[1]], wall.turned ?? 0, WALLS[wall.look], wall.look === 'wall' ? 2 : 6), { what: 'wall', index }));
+    if (place.open) add(tableTop(place.size));
+    else for (const wall of fenceOf(place)) add(block(wall.at, [wall.size[0], FENCE, wall.size[1]], 0, LOOKS.wall, 3));
+    place.walls.forEach((wall, index) => add(block(wall.at, [wall.size[0], wall.tall, wall.size[1]], wall.turned ?? 0, LOOKS[wall.look], wall.look === 'wall' ? 2 : 6), { what: 'wall', index }));
     place.lamps.forEach((lamp, index) => {
       const node = lamp.flame ? candle() : bulb();
       node.position.set(lamp.at[0], 0, -lamp.at[1]);
@@ -195,50 +219,13 @@ export class Floor extends Stage {
     this.shine(new THREE.Vector3(w / 2, 0, -h / 2), Math.hypot(w, h) / 2 + 40);
   }
 
-  private paintFloor({ size: [w, h], stripes, start }: Place): void {
-    const ctx = this.paint.canvas.getContext('2d')!;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = FLOOR;
-    ctx.fillRect(0, 0, w, h);
-    // A line every ten centimetres, so that a distance can be read.
-    ctx.strokeStyle = 'rgba(40,46,50,.07)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    for (let x = 100; x < w; x += 100) (ctx.moveTo(x, 0), ctx.lineTo(x, h));
-    for (let y = 100; y < h; y += 100) (ctx.moveTo(0, h - y), ctx.lineTo(w, h - y));
-    ctx.stroke();
-    ctx.lineCap = ctx.lineJoin = 'round';
-    ctx.strokeStyle = INK;
-    for (const { points, closed, width } of stripes) {
-      ctx.lineWidth = width;
-      ctx.beginPath();
-      points.forEach(([x, y], i) => (i ? ctx.lineTo(x, h - y) : ctx.moveTo(x, h - y)));
-      if (closed) ctx.closePath();
-      ctx.stroke();
-    }
-    // Where it starts and where it looks.
-    ctx.setTransform(1, 0, 0, 1, start[0], h - start[1]);
-    ctx.rotate(-radians(start[2]));
-    ctx.strokeStyle = ctx.fillStyle = 'rgba(24,120,170,.45)';
-    ctx.lineWidth = 3;
-    ctx.setLineDash([14, 10]);
-    ctx.strokeRect(PLATE.back - 12, -PLATE.wide / 2 - 16, PLATE.front - PLATE.back + 30, PLATE.wide + 32);
-    ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.moveTo(PLATE.front + 52, 0);
-    ctx.lineTo(PLATE.front + 28, -14);
-    ctx.lineTo(PLATE.front + 28, 14);
-    ctx.fill();
-    this.paint.mesh.material.map!.needsUpdate = true;
-  }
-
   /** The way the robot has taken. */
   private drawPath(): void {
-    const { rover } = this.life!;
-    if (rover.marks === this.seen.marks) return;
+    const { robot } = this.life!;
+    if (robot.marks === this.seen.marks) return;
     const ctx = this.path.canvas.getContext('2d')!;
-    const { trail } = rover;
-    const more = trail.length > this.seen.count && rover.marks - this.seen.marks === trail.length - this.seen.count;
+    const { trail } = robot;
+    const more = trail.length > this.seen.count && robot.marks - this.seen.marks === trail.length - this.seen.count;
     if (!more) ctx.clearRect(0, 0, this.path.canvas.width, this.path.canvas.height);
     const first = more ? Math.max(0, this.seen.count - 1) : 0;
     ctx.strokeStyle = ACCENT;
@@ -253,27 +240,35 @@ export class Floor extends Stage {
     }
     ctx.stroke();
     this.path.mesh.material.map!.needsUpdate = true;
-    this.seen = { marks: rover.marks, count: trail.length };
+    this.seen = { marks: robot.marks, count: trail.length };
   }
 
   // The robot
 
   private assemble(project: Project, items: Items, fit: Fit): void {
     this.empty(this.chassis);
-    const part = (geometry: THREE.BufferGeometry, color: string, x: number, y: number, z: number, to: THREE.Object3D = this.chassis, more: THREE.MeshStandardMaterialParameters = {}) => {
-      const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color, roughness: 0.55, ...more }));
+    this.mechanics?.shop.dispose();
+    const item = (uid: string): Item | undefined => items.get(project.items.find((p) => p.uid === uid)?.item ?? '');
+    this.mechanics = FRAMES[fit.body](fit, item);
+    this.lean.add(this.mechanics.shop.node);
+    const whole = (this.plate = PLATES[fit.body]);
+    const part = (geometry: THREE.BufferGeometry, look: THREE.MeshStandardMaterialParameters, x: number, y: number, z: number) => {
+      const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial(look));
       mesh.position.set(x, y, z);
       mesh.castShadow = mesh.receiveShadow = true;
-      to.add(mesh);
-      return mesh;
+      this.chassis.add(mesh);
     };
-    const item = (uid: string): Item | undefined => items.get(project.items.find((p) => p.uid === uid)?.item ?? '');
     const seats: Role[] = [];
-    const length = PLATE.front - PLATE.back;
-    const plate = (y: number) => part(plateShape(length, PLATE.wide), '#2f8fa8', (PLATE.front + PLATE.back) / 2, y - 3, 0, this.chassis, { transparent: true, opacity: 0.82, roughness: 0.25 });
+    const [length, middle] = [whole.front - whole.back, (whole.front + whole.back) / 2];
+    const plate = (y: number) => part(plateShape(length, whole.wide), PLATES_OF[fit.body], middle, y - 3, 0);
+    const posts = (from: number, to: number) => {
+      for (const x of [whole.front - 8, whole.back + 8]) for (const z of [-1, 1]) part(new THREE.CylinderGeometry(2.5, 2.5, to - from, 6), { color: BRASS, ...METAL }, x, (from + to) / 2, z * (whole.wide / 2 - 6));
+    };
 
-    let height: number = PLATE.up;
+    let height: number = whole.up;
     plate(height);
+    // That of an arm stands on feet beside it, all others are carried by the frame.
+    if (fit.body === 'arm') posts(0, height - 3);
     const loads = loadRobot(project, items, fit);
     loads.forEach((row, i) => {
       if (i) plate(height);
@@ -287,40 +282,9 @@ export class Floor extends Stage {
       }
       if (i === loads.length - 1) return;
       const next = height + tallest + 12;
-      for (const x of [PLATE.front - 8, PLATE.back + 8]) for (const z of [-1, 1]) part(new THREE.CylinderGeometry(2.5, 2.5, next - height, 6), '#dcb04a', x, (height + next) / 2 - 1, z * (PLATE.wide / 2 - 6), this.chassis, { metalness: 0.8, roughness: 0.35 });
+      posts(height, next - 3);
       height = next;
     });
-
-    // Motors below the plate, each with its wheel.
-    this.wheels = fit.wheels.map(({ uid, side, x }) => {
-      const out = side === 'left' ? -1 : 1;
-      const inner = TRACK / 2 - WHEEL.wide / 2;
-      const r = WHEEL.across / 2;
-      if (item(uid)?.works?.as === 'stepper') part(new THREE.CylinderGeometry(14, 14, 24, 32).rotateX(Math.PI / 2), '#b9bfc4', x, r, out * (inner - 15), this.chassis, { metalness: 0.7, roughness: 0.4 });
-      else {
-        part(new RoundedBoxGeometry(64, 18, 22, 3, 3), '#f0b62c', x - 20, r, out * (inner - 13));
-        part(new THREE.CylinderGeometry(9.5, 9.5, 22, 24).rotateZ(Math.PI / 2), '#c3c8cc', x - 62, r, out * (inner - 13), this.chassis, { metalness: 0.8, roughness: 0.35 });
-      }
-      const node = new THREE.Group();
-      node.position.set(x, r, (out * TRACK) / 2);
-      part(new THREE.CylinderGeometry(r, r, WHEEL.wide, 48).rotateX(Math.PI / 2), '#1b1d1f', 0, 0, 0, node, { roughness: 0.9 });
-      for (const face of [-1, 1]) {
-        const z = face * (WHEEL.wide / 2 + 0.3);
-        part(new THREE.CylinderGeometry(r - 7, r - 7, 0.8, 40).rotateX(Math.PI / 2), '#f0b62c', 0, 0, z, node);
-        for (let i = 0; i < 5; i++) {
-          const a = (i * Math.PI * 2) / 5;
-          part(new THREE.CylinderGeometry(5.2, 5.2, 1, 20).rotateX(Math.PI / 2), '#2a2c2e', Math.cos(a) * 14.5, Math.sin(a) * 14.5, z + face * 0.3, node);
-        }
-        part(new THREE.CylinderGeometry(4, 4, 2, 20).rotateX(Math.PI / 2), '#8f969b', 0, 0, z + face * 0.6, node, { metalness: 0.8 });
-      }
-      this.chassis.add(node);
-      return { uid, node };
-    });
-    if (fit.wheels.length === 2) {
-      // The third point it stands on rolls to all sides.
-      part(new THREE.SphereGeometry(11, 24, 16), '#c9ced3', PLATE.back + 26, 11, 0, this.chassis, { metalness: 0.9, roughness: 0.25 });
-      part(new THREE.CylinderGeometry(13, 13, 24, 24), '#26292c', PLATE.back + 26, 28, 0);
-    }
 
     const heads: Role[] = [];
     const servo = fit.neck ? { placed: project.items.find((p) => p.uid === fit.neck)!, item: item(fit.neck)! } : undefined;
@@ -330,7 +294,7 @@ export class Floor extends Stage {
       if (eye.neck && servo) {
         const [turning] = itemTurning(servo.item);
         const [hx, hy] = turning?.at ?? [servo.item.size[0] / 2, servo.item.size[1] / 2];
-        const base = PLATE.up - 12;
+        const base = whole.up - 12;
         // Its axis stands where the eye is.
         const matrix = new THREE.Matrix4().makeTranslation(eye.at[0], base, -eye.at[1]).multiply(new THREE.Matrix4().makeRotationY(-Math.PI / 2)).multiply(new THREE.Matrix4().makeTranslation(-hx, 0, -hy));
         seats.push({ ...servo, matrix });
@@ -338,11 +302,12 @@ export class Floor extends Stage {
         heads.push({ placed, item: eye.item, matrix: lookAhead(eye.item, [0, 0], eye.item.size[1] / 2, 0) });
       } else if (eye.kind === 'floor') seats.push({ placed, item: eye.item, matrix: lookDown(eye.item, eye.at, eye.turned) });
       else if (eye.kind === 'flame') seats.push({ placed, item: eye.item, matrix: standOn(eye.item, [eye.at[0] - eye.item.size[0] / 2 + 8, eye.at[1]], height, radians(eye.turned)) });
-      else seats.push({ placed, item: eye.item, matrix: lookAhead(eye.item, [eye.at[0] + 2, eye.at[1]], PLATE.up + eye.item.size[1] / 2 + 1, eye.turned) });
+      else seats.push({ placed, item: eye.item, matrix: lookAhead(eye.item, [eye.at[0] + 2, eye.at[1]], whole.up + eye.item.size[1] / 2 + 1, eye.turned) });
     }
     this.deck.show(seats);
     this.eyes.show(heads);
     this.head.add(this.eyes.group);
+    this.spreadOut();
 
     this.empty(this.fans);
     for (const eye of fit.eyes) {
@@ -357,17 +322,32 @@ export class Floor extends Stage {
     }
   }
 
-  /** Everything that changes while the robot drives. */
+  private spreadOut(): void {
+    this.mechanics?.shop.apart(this.apart);
+    this.chassis.position.y = this.deck.group.position.y = this.apart * (this.built?.body === 'arm' ? 0 : APART);
+  }
+
+  /** Everything that changes while the robot moves. */
   private update(): void {
-    const { life, robot } = this;
-    if (!life || !this.built) return;
-    const { rover } = life;
-    const { x, y, a } = rover.pose;
-    const at = new THREE.Vector3(x, 0, -y);
-    let moved = !at.equals(robot.position) || robot.rotation.y !== a;
-    robot.position.copy(at);
-    robot.rotation.y = a;
-    for (const { uid, node } of this.wheels) node.rotation.z = -((rover.rolled.get(uid) ?? 0) % 1) * 2 * Math.PI;
+    const { life } = this;
+    // A new circuit has a new life before it has a new body.
+    if (!life || life.robot.fit.body !== this.built?.body || life.robot.fit.joints.length !== this.built.joints.length) return;
+    const { x, y, a } = life.robot.pose;
+    const { up: sky, z } = life.robot;
+    const legs = life.robot instanceof Legs ? life.robot : undefined;
+    const at = new THREE.Vector3(x, z + (legs?.high ?? 0), -y);
+    const stands = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(sky[0], sky[2], -sky[1]), up);
+    let moved = !at.equals(this.robot.position) || this.robot.rotation.y !== a || !stands.equals(this.lean.quaternion);
+    this.robot.position.copy(at);
+    this.robot.rotation.y = a;
+    this.lean.quaternion.copy(stands);
+    if (this.mechanics?.show(life.robot)) {
+      moved = true;
+      if (this.apart || this.built.body === 'arm') this.mechanics.shop.apart(this.apart);
+    }
+    if (this.moveCubes(life.robot.cubes)) moved = true;
+    this.stance.node.visible = !!legs;
+    if (legs) this.stance.show(legs);
     if (this.built.neck) {
       const turn = radians(life.bearing(this.built.neck) - 90);
       moved ||= turn !== this.head.rotation.y;
@@ -387,15 +367,38 @@ export class Floor extends Stage {
     this.invalidate();
   }
 
+  /** Cubes lie where the robot has left them. True when one has moved. */
+  private moveCubes(cubes: readonly Loose[]): boolean {
+    if (cubes.length !== this.cubes.length || cubes.some((c, i) => c.cube !== this.cubes[i]!.cube)) {
+      this.empty(this.loose);
+      cubes.forEach(({ cube }, index) => {
+        const mesh = cubeOf(cube);
+        mesh.userData.taken = { what: 'cube', index } satisfies Taken;
+        this.loose.add(mesh);
+      });
+    }
+    this.cubes = cubes;
+    let moved = false;
+    cubes.forEach(({ cube, x, y, z, a }, i) => {
+      const mesh = this.loose.children[i]!;
+      if (this.hold?.moved && this.hold.taken.what === 'cube' && this.hold.taken.index === i) return;
+      const at = new THREE.Vector3(x, z + cube.size / 2, -y);
+      moved ||= !at.equals(mesh.position) || mesh.rotation.y !== a;
+      mesh.position.copy(at);
+      mesh.rotation.y = a;
+    });
+    return moved;
+  }
+
   /** What a distance sensor sees, up to the first thing in its way. */
   private spread(fan: THREE.Mesh, eye: Eye): void {
-    const { rover, bearing } = this.life!;
+    const { robot, bearing } = this.life!;
     const kind = eye.kind as 'sonar' | 'beam';
-    const from = rover.eye(eye, bearing);
+    const from = robot.eye(eye, bearing);
     const spots = fan.geometry.getAttribute('position') as THREE.BufferAttribute;
-    const height = PLATE.up + (eye.neck ? 32 : 10);
+    const height = this.robot.position.y + this.plate.up + (eye.neck ? 32 : 10);
     spots.setXYZ(0, from.x, height, -from.y);
-    rover.fan(from, kind, RAYS).forEach((hit, i) => {
+    robot.fan(from, kind, RAYS).forEach((hit, i) => {
       const at = from.a + radians(CONE[kind]) * ((2 * i) / (RAYS - 1) - 1);
       const far = Math.min(hit?.distance ?? Infinity, 4000);
       spots.setXYZ(i + 1, from.x + Math.cos(at) * far, height, -(from.y + Math.sin(at) * far));
@@ -410,12 +413,13 @@ export class Floor extends Stage {
     const color = new THREE.MeshBasicMaterial({ color: ACCENT });
     const wall = picked.what === 'wall' ? this.place.walls[picked.index] : undefined;
     const lamp = picked.what === 'lamp' ? this.place.lamps[picked.index] : undefined;
-    const [at, size, turned] = wall ? [wall.at, wall.size, wall.turned ?? 0] : lamp ? [lamp.at, [70, 70] as Point, 0] : [undefined];
+    const cube = picked.what === 'cube' ? this.life?.robot.cubes[picked.index] : undefined;
+    const [at, size, turned] = wall ? [wall.at, wall.size, wall.turned ?? 0] : lamp ? [lamp.at, [70, 70] as Point, 0] : cube ? [[cube.x, cube.y] as Point, [cube.cube.size, cube.cube.size] as Point, degrees(cube.a)] : [undefined];
     if (!at || !size) return;
     const node = new THREE.Group();
     node.position.set(at[0], 2, -at[1]);
     node.rotation.y = radians(turned ?? 0);
-    const [w, d] = [size[0] + 24, size[1] + 24];
+    const [w, d] = cube ? [size[0] + 12, size[1] + 12] : [size[0] + 24, size[1] + 24];
     for (const s of [-1, 1]) {
       node.add(new THREE.Mesh(new THREE.BoxGeometry(w, 3, 5), color).translateZ((s * d) / 2));
       node.add(new THREE.Mesh(new THREE.BoxGeometry(5, 3, d), color).translateX((s * w) / 2));
@@ -466,7 +470,7 @@ export class Floor extends Stage {
         const to: Point = [at[0] + hold.off[0], at[1] + hold.off[1]];
         if (hold.taken.what !== 'robot') {
           const { what, index } = hold.taken;
-          const node = this.things.children.find((c) => c.userData.taken?.what === what && c.userData.taken?.index === index);
+          const node = (what === 'cube' ? this.loose : this.things).children.find((c) => c.userData.taken?.what === what && c.userData.taken?.index === index);
           node?.position.set(to[0], node.position.y, -to[1]);
           this.empty(this.marks);
           this.renderer.shadowMap.needsUpdate = true;
@@ -494,8 +498,8 @@ export class Floor extends Stage {
             return;
           }
           if (press && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 5) {
-            const role = this.roleAt(e);
-            this.events.pick(role ? { what: 'item', uid: role.placed.uid } : (this.takenAt(e) ?? null));
+            const uid = this.itemAt(e);
+            this.events.pick(uid ? { what: 'item', uid } : (this.takenAt(e) ?? null));
           }
           press = null;
         },
@@ -505,6 +509,10 @@ export class Floor extends Stage {
 
   private placeOf(taken: Taken): Point {
     if (taken.what === 'robot') return [this.robot.position.x, -this.robot.position.z];
+    if (taken.what === 'cube') {
+      const { x, y } = this.life!.robot.cubes[taken.index]!;
+      return [x, y];
+    }
     return (taken.what === 'wall' ? this.place!.walls : this.place!.lamps)[taken.index]!.at as Point;
   }
 
@@ -514,7 +522,7 @@ export class Floor extends Stage {
   }
 
   private takenAt(e: PointerEvent): Taken | undefined {
-    const [hit] = this.rayAt(e.clientX, e.clientY).intersectObjects([this.things, this.robot], true);
+    const [hit] = this.rayAt(e.clientX, e.clientY).intersectObjects([this.things, this.loose, this.robot], true);
     for (let o: THREE.Object3D | null = hit?.object ?? null; o; o = o.parent) {
       if (o === this.robot) return { what: 'robot' };
       if (o.userData.taken) return o.userData.taken as Taken;
@@ -522,9 +530,11 @@ export class Floor extends Stage {
     return undefined;
   }
 
-  private roleAt(e: PointerEvent): Role | undefined {
-    const [hit] = this.rayAt(e.clientX, e.clientY).intersectObjects([this.things, this.robot], true);
-    return hit && (this.deck.roleAt(hit) ?? this.eyes.roleAt(hit));
+  /** The item of the circuit that a hand points at. Motors belong to the frame. */
+  private itemAt(e: PointerEvent): string | undefined {
+    const [hit] = this.rayAt(e.clientX, e.clientY).intersectObjects([this.things, this.loose, this.robot], true);
+    for (let o: THREE.Object3D | null = hit?.object ?? null; o; o = o.parent) if (typeof o.userData.uid === 'string') return o.userData.uid;
+    return hit && (this.deck.roleAt(hit) ?? this.eyes.roleAt(hit))?.placed.uid;
   }
 
   private showStroke(): void {
@@ -552,47 +562,9 @@ export class Floor extends Stage {
   }
 }
 
-function canvasPlane(): { canvas: HTMLCanvasElement; mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshStandardMaterial> } {
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ roughness: 0.85 }));
-  mesh.rotation.x = -Math.PI / 2;
-  mesh.receiveShadow = true;
-  return { canvas: document.createElement('canvas'), mesh };
-}
-
 /** A plate with round corners, its middle in the origin and 3 mm thick. */
 function plateShape(length: number, width: number): THREE.BufferGeometry {
   return new RoundedBoxGeometry(length, 3, width, 3, 1.4).translate(0, 1.5, 0);
-}
-
-function block([x, y]: Point, [w, h, d]: [number, number, number], turned: number, color: string, round: number): THREE.Object3D {
-  const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(round, h / 2)), new THREE.MeshStandardMaterial({ color, roughness: 0.7 }));
-  mesh.position.set(x, h / 2, -y);
-  mesh.rotation.y = radians(turned);
-  return mesh;
-}
-
-function bulb(): THREE.Object3D {
-  const node = new THREE.Group();
-  const foot = new THREE.Mesh(new THREE.CylinderGeometry(24, 30, 12, 32), new THREE.MeshStandardMaterial({ color: '#3b4248', roughness: 0.4 }));
-  foot.position.y = 6;
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(5, 5, 50, 16), foot.material.clone());
-  neck.position.y = 36;
-  const glass = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 24), new THREE.MeshBasicMaterial({ color: '#fff1cf', toneMapped: false }));
-  glass.position.y = 84;
-  glass.userData.shines = true;
-  node.add(foot, neck, glass);
-  return node;
-}
-
-function candle(): THREE.Object3D {
-  const node = new THREE.Group();
-  const wax = new THREE.Mesh(new THREE.CylinderGeometry(18, 18, 60, 32), new THREE.MeshStandardMaterial({ color: '#f3ead6', roughness: 0.6 }));
-  wax.position.y = 30;
-  const flame = new THREE.Mesh(new THREE.SphereGeometry(8, 20, 16).scale(1, 2.1, 1), new THREE.MeshBasicMaterial({ color: '#ffb640', toneMapped: false }));
-  flame.position.y = 80;
-  flame.userData.shines = true;
-  node.add(wax, flame);
-  return node;
 }
 
 /** Lies on a plate. `angle` turns it to the left; at 0 the right side of its drawing is in front. */

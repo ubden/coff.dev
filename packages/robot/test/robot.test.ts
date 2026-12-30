@@ -3,9 +3,10 @@ import { Bench, type AllHands, type Drive, type End, type Hands, type Placed, ty
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { awayFrom, blockOf, degrees, fitRobot, Life, loadRobot, overlap, placeFor, placeOf, PLACES, placeSuiting, PLATE, radians, rayAt, Rover, shareAt, smooth, type Fit, type Place } from '../src/index.ts';
+import { awayFrom, blockOf, degrees, fitRobot, Life, loadRobot, overlap, placeFor, placeOf, PLACES, placeSuiting, PLATES, radians, rayAt, Rover, shareAt, smooth, type Fit, type Place } from '../src/index.ts';
 
 const items = new Map<string, Item>();
+const PLATE = PLATES.wheels;
 const load = (path: string): string => {
   const item = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../..', path), 'utf8')) as Item;
   items.set(item.id, item);
@@ -115,7 +116,7 @@ describe('loadRobot', () => {
 
 describe('Rover', () => {
   const drive = (rover: Rover, seconds: number, left: number, right: number) => {
-    for (let t = 0; t < seconds - 1e-9; t += 0.005) rover.run(0.005, (uid) => (uid === 'l' ? left : right));
+    for (let t = 0; t < seconds - 1e-9; t += 0.005) rover.run(0.005, { perMinute: (uid) => (uid === 'l' ? left : right), degrees: () => 90 });
   };
 
   it('goes as far as its wheels roll', () => {
@@ -228,8 +229,8 @@ describe('Life', () => {
       bench.run(0.005);
       if (life.follow(bench, 0.005)) (news++, bench.setHands(life.hands(hands)));
     }
-    expect(life.rover.pace).toBeGreaterThan(50);
-    expect(Math.abs(degrees(life.rover.pose.a))).toBeLessThan(1);
+    expect(life.robot.pace).toBeGreaterThan(50);
+    expect(Math.abs(degrees(life.robot.pose.a))).toBeLessThan(1);
     expect(news).toBeGreaterThan(10);
     expect(bench.sense('s', 'centimetres')).toBeLessThan(before - 5);
   });

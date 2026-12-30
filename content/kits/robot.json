@@ -2,6 +2,6 @@
   "id": "robot",
   "order": 6,
   "title": { "tr": "Robot kiti", "en": "Robot kit" },
-  "summary": { "tr": "Bir Uno, iki dişli motor ve bir motor sürücü: önce kare çizen, sonra çizgi izleyen, çarpmayan ve ışığa giden bir robot araba. Dördünü de burada sürebilirsin.", "en": "An Uno, two gear motors and a motor driver: a robot car that drives a square, then one that follows a line, hits nothing and goes to the light. You can drive all four right here." },
-  "lessons": ["robot-drive", "robot-line", "robot-avoid", "robot-light"]
+  "summary": { "tr": "Bir Uno, iki dişli motor ve bir motor sürücü: önce kare çizen, sonra çizgi izleyen, çarpmayan ve ışığa giden bir robot araba. En sonda paletlere geçip engebeli bir koridoru aşar. Beşini de burada sürebilirsin.", "en": "An Uno, two gear motors and a motor driver: a robot car that drives a square, then one that follows a line, hits nothing and goes to the light. At the end it changes to tracks and crosses a bumpy corridor. You can drive all five right here." },
+  "lessons": ["robot-drive", "robot-line", "robot-avoid", "robot-light", "robot-tank"]
 }

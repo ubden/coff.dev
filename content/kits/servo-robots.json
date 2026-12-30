@@ -1,0 +1,7 @@
+{
+  "id": "servo-robots",
+  "order": 7,
+  "title": { "tr": "Servo robotları kiti", "en": "Servo robot kit" },
+  "summary": { "tr": "Küçük servolarla iki robot: küpü alıp taşıyan bir masa kolu ve on iki servoyla yürüyen dört ayaklı. İkisini de burada çalıştırıp parçalarına ayırabilirsin.", "en": "Two robots made of small servos: a table arm that takes a cube and carries it, and one that walks on four legs with twelve servos. You can run both here and take them apart." },
+  "lessons": ["robot-arm", "robot-walk"]
+}

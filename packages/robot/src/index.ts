@@ -1,6 +1,10 @@
 export * from './shapes.ts';
 export * from './places.ts';
 export * from './fit.ts';
+export type { Loose } from './cubes.ts';
+export * from './robot.ts';
 export * from './rover.ts';
+export * from './arm.ts';
+export * from './legs.ts';
 export * from './life.ts';
 export * from './deck.ts';

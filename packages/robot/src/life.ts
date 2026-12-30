@@ -1,48 +1,61 @@
 import type { AllHands, Bench } from '@coff/project';
+import { Arm } from './arm.ts';
 import type { Fit } from './fit.ts';
+import { Legs } from './legs.ts';
 import type { Place } from './places.ts';
-import { Rover, type Reading } from './rover.ts';
+import type { Motors, Reading, Robot } from './robot.ts';
+import { Rover } from './rover.ts';
 
 /** Seconds between two looks of the sensors. */
 export const LOOK = 5e-3;
 
 /** Ties the motors and sensors of a running circuit to a robot on its floor. */
 export class Life {
-  readonly rover: Rover;
+  readonly robot: Robot;
   readings: Map<string, Reading>;
   /** Degrees at which motors without a speed of their own stood. */
   private readonly stood = new Map<string, number>();
-  private necks = new Map<string, number>();
+  /** Where the servos stand. Without power they stay where they were. */
+  private readonly servos = new Map<string, number>();
   private told = '';
 
   constructor(fit: Fit, place: Place, earlier?: Life) {
-    this.rover = new Rover(fit, place, earlier?.rover);
-    if (earlier) for (const [uid, at] of earlier.stood) this.stood.set(uid, at);
-    if (earlier) this.necks = earlier.necks;
-    this.readings = this.rover.feel(this.bearing);
+    const Made = fit.body === 'arm' ? Arm : fit.body === 'legs' ? Legs : Rover;
+    this.robot = new Made(fit, place, earlier?.robot);
+    if (earlier) {
+      for (const [uid, at] of earlier.stood) this.stood.set(uid, at);
+      for (const [uid, at] of earlier.servos) this.servos.set(uid, at);
+    }
+    this.readings = this.robot.feel(this.bearing);
   }
 
-  /** Degrees of a servo, 90 is straight ahead. */
-  bearing = (uid: string): number => this.necks.get(uid) ?? 90;
+  /** Degrees of a servo, 90 is the middle. */
+  bearing = (uid: string): number => this.servos.get(uid) ?? 90;
 
   /** The circuit has run for so many seconds, and the robot does the same. Tells whether its sensors notice something new. */
   follow(bench: Bench, seconds: number): boolean {
-    this.rover.run(seconds, (uid) => {
-      const turn = bench.turn(uid);
-      if (turn?.perMinute !== undefined) return turn.perMinute;
-      const [now, was] = [turn?.turn ?? 0, this.stood.get(uid)];
-      this.stood.set(uid, now);
-      return was === undefined || !seconds ? 0 : ((now - was) / 360 / seconds) * 60;
-    });
-    const { neck } = this.rover.fit;
-    const shown = neck && bench.turn(neck)?.shows;
-    if (neck && typeof shown === 'number') this.necks.set(neck, shown);
+    const { joints, neck } = this.robot.fit;
+    for (const uid of neck ? [...joints.map((j) => j.uid), neck] : joints.map((j) => j.uid)) {
+      const shown = bench.turn(uid)?.shows;
+      if (typeof shown === 'number') this.servos.set(uid, shown);
+    }
+    const motors: Motors = {
+      degrees: this.bearing,
+      perMinute: (uid) => {
+        const turn = bench.turn(uid);
+        if (turn?.perMinute !== undefined) return turn.perMinute;
+        const [now, was] = [turn?.turn ?? 0, this.stood.get(uid)];
+        this.stood.set(uid, now);
+        return was === undefined || !seconds ? 0 : ((now - was) / 360 / seconds) * 60;
+      },
+    };
+    this.robot.run(seconds, motors);
     return this.feel();
   }
 
   /** Looks again, for example after the robot was moved. */
   feel(): boolean {
-    this.readings = this.rover.feel(this.bearing);
+    this.readings = this.robot.feel(this.bearing);
     const now = JSON.stringify([...this.readings]);
     if (now === this.told) return false;
     this.told = now;

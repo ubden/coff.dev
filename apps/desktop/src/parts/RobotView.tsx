@@ -1,13 +1,14 @@
 import '../style-robot.css';
 import type { Point } from '@coff/catalog';
 import type { Drive, Items, Project } from '@coff/project';
-import { degrees, Life, placeFor, type Fit, type Pose } from '@coff/robot';
+import { degrees, Life, placeFor, thingsOf, type Fit, type Pose } from '@coff/robot';
 import type { Eyesight, Floor, Taken } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { Run } from '../run.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { R } from '../texts-robot.ts';
+import { RobotFacts } from './RobotFacts.tsx';
 
 export interface RobotState {
   project: Project;
@@ -42,7 +43,7 @@ export function carry({ run, setDrive }: Pick<RobotState, 'run' | 'setDrive'>, f
   setDrive({ start: [tidy(x), tidy(y), tidy(degrees(a))] }, 'robot.start');
 }
 
-export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; onPick: (uid: string | null) => void }) {
+export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; onPick: (uid: string | null) => void; /** Shows its numbers in the scene. */ facts?: boolean }) {
   const { project, items, fit, run, taken, inking } = props;
   const text = useText();
   const look = useApp((s) => s.look);
@@ -50,6 +51,7 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
   const [scene, setScene] = useState<Floor | null>(null);
   const [failed, setFailed] = useState(false);
   const [sight, setSight] = useState<Eyesight>('free');
+  const [apart, setApart] = useState(0);
   const place = useMemo(() => placeFor(project.drive), [project.drive]);
   // Without power it only stands there.
   const waiting = useMemo(() => new Life(fit, place), [fit, place]);
@@ -74,23 +76,26 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
             if (what.what === 'robot') {
               if (run?.life) run.carry({ x: at[0], y: at[1] });
               else {
-                life.rover.put(at[0], at[1]);
+                life.robot.put(at[0], at[1]);
                 made?.setLife(life, null);
-                if (done) carry({ run, setDrive }, life.rover.pose, {});
+                if (done) carry({ run, setDrive }, life.robot.pose, {});
               }
               return;
             }
+            if (what.what === 'cube' && run?.life) return run.putCube(what.index, at);
             if (!done) return;
             const moved = <P extends { at: Point }>(list: readonly P[]) => list.map((o, i): P => (i === what.index ? { ...o, at: [tidy(at[0]), tidy(at[1])] } : o));
-            const { walls, lamps, stripes } = place;
-            setDrive({ things: { walls: what.what === 'wall' ? moved(walls) : walls, lamps: what.what === 'lamp' ? moved(lamps) : lamps, stripes } });
+            const things = thingsOf(place);
+            if (what.what === 'cube') setDrive({ things: { ...things, cubes: moved(things.cubes ?? []) } });
+            else if (what.what === 'wall') setDrive({ things: { ...things, walls: moved(things.walls) } });
+            else setDrive({ things: { ...things, lamps: moved(things.lamps) } });
           },
           draw(points) {
             const { place, setDrive, setInking } = latest.current;
             const [first, last] = [points[0]!, points.at(-1)!];
             const closed = points.length > 8 && Math.hypot(first[0] - last[0], first[1] - last[1]) < CLOSES;
-            const { walls, lamps, stripes } = place;
-            setDrive({ things: { walls, lamps, stripes: [...stripes, { points: points.map(([x, y]): Point => [tidy(x), tidy(y)]), width: 20, ...(closed && { closed: true as const }) }] } });
+            const things = thingsOf(place);
+            setDrive({ things: { ...things, stripes: [...things.stripes, { points: points.map(([x, y]): Point => [tidy(x), tidy(y)]), width: 20, ...(closed && { closed: true as const }) }] } });
             setInking(false);
           },
         });
@@ -112,6 +117,7 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
   }, [scene, project, items, fit, place, taken, life, run]);
   useEffect(() => scene?.setSight(sight), [scene, sight]);
   useEffect(() => scene?.setInking(inking), [scene, inking]);
+  useEffect(() => scene?.setApart(apart), [scene, apart]);
 
   const sights: [Eyesight, string][] = [
     ['free', text(R.free)],
@@ -123,13 +129,20 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
       <div className="drawing" ref={host}>
         {!scene && <p className="empty">{text(failed ? T.noGraphics : T.loading)}</p>}
       </div>
-      <div className="switch sights" role="group">
-        {sights.map(([id, label]) => (
-          <button key={id} type="button" aria-pressed={sight === id} onClick={() => setSight(id)}>
-            {label}
-          </button>
-        ))}
+      <div className="sights">
+        <div className="switch" role="group">
+          {sights.map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={sight === id} onClick={() => setSight(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <label className="apart">
+          {text(R.apart)}
+          <input type="range" min={0} max={1} step={0.01} value={apart} onChange={(e) => setApart(+e.target.value)} />
+        </label>
       </div>
+      {props.facts && run?.life && <RobotFacts robot={run.life.robot} />}
       {inking && <p className="ribbon">{text(R.lineHint)}</p>}
     </>
   );

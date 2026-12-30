@@ -1,0 +1,609 @@
+{
+  "id": "robot-tank",
+  "order": 39,
+  "minutes": 50,
+  "title": {
+    "tr": "Paletli tank koridorda",
+    "en": "A tank in a corridor"
+  },
+  "summary": {
+    "tr": "Üç mesafe sensörüyle iki duvarın ortasından giden, tepeyi ve çukuru aşan paletli robot. Yolun sonunda döner ve geri gelir.",
+    "en": "A robot on tracks that uses three distance sensors to stay in the middle between two walls and crosses a hill and a hollow. At the end it turns and comes back."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          0,
+          25
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "block",
+        "item": "generic/battery-9v",
+        "at": [
+          -80,
+          62
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          4,
+          100
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "sl",
+        "item": "generic/hc-sr04",
+        "at": [
+          -26,
+          176
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "sf",
+        "item": "generic/hc-sr04",
+        "at": [
+          24,
+          176
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "sr",
+        "item": "generic/hc-sr04",
+        "at": [
+          74,
+          176
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "uno",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "block",
+          "+"
+        ],
+        "to": [
+          "uno",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "block",
+          "-"
+        ],
+        "to": [
+          "uno",
+          "GND3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "uno",
+          "D10"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "uno",
+          "D8"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "uno",
+          "D7"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "uno",
+          "5V"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "uno",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "sl",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "sl",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-7"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "sl",
+          "Trig"
+        ],
+        "to": [
+          "uno",
+          "D2"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "sl",
+          "Echo"
+        ],
+        "to": [
+          "uno",
+          "D3"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "sf",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+12"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "sf",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-15"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "sf",
+          "Trig"
+        ],
+        "to": [
+          "uno",
+          "D4"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "sf",
+          "Echo"
+        ],
+        "to": [
+          "uno",
+          "D11"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "sr",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+20"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "sr",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-23"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "sr",
+          "Trig"
+        ],
+        "to": [
+          "uno",
+          "D12"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "sr",
+          "Echo"
+        ],
+        "to": [
+          "uno",
+          "D13"
+        ],
+        "color": "white"
+      }
+    ],
+    "drive": {
+      "place": "corridor",
+      "tracks": true
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Tekerlek yerine palet",
+        "en": "Tracks in place of wheels"
+      },
+      "text": {
+        "tr": "Motorlar ve sürücü önceki robotlardaki gibi bağlıdır, yalnız altta paletler vardır. Palet yere uzun bir çizgi boyunca basar: çukurda takılmaz, yumuşak yerde batmaz. Dönerken ise yana doğru sürtünür, bu yüzden tekerlekli robottan yavaş döner. Sağdaki panelden \"Tekerlekli\" seçip farkı görebilirsin.",
+        "en": "The motors and the driver are connected as in the robots before; only the tracks are new. A track stands on a long strip of the floor: it does not get stuck in a hollow or sink into soft ground. But in a turn it scrapes sideways, so this robot turns more slowly than one on wheels. Choose \"Wheels\" in the panel on the right to see the difference."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Üç kulak",
+        "en": "Three ears"
+      },
+      "text": {
+        "tr": "Soldan sağa üç HC-SR04: biri sola, biri öne, biri sağa bakar. Trig pinleri D2, D4 ve D12'ye, Echo pinleri D3, D11 ve D13'e gider. Üçü de 5 V ister.",
+        "en": "Three HC-SR04 from left to right: one looks to the left, one ahead, one to the right. Their Trig pins go to D2, D4 and D12, their Echo pins to D3, D11 and D13. All three need 5 V."
+      },
+      "pins": [
+        [
+          "sl",
+          "Trig"
+        ],
+        [
+          "sl",
+          "Echo"
+        ],
+        [
+          "sf",
+          "Trig"
+        ],
+        [
+          "sf",
+          "Echo"
+        ],
+        [
+          "sr",
+          "Trig"
+        ],
+        [
+          "sr",
+          "Echo"
+        ],
+        [
+          "uno",
+          "D2"
+        ],
+        [
+          "uno",
+          "D3"
+        ],
+        [
+          "uno",
+          "D4"
+        ],
+        [
+          "uno",
+          "D11"
+        ],
+        [
+          "uno",
+          "D12"
+        ],
+        [
+          "uno",
+          "D13"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Ortada kalmak",
+        "en": "Staying in the middle"
+      },
+      "text": {
+        "tr": "Program sağdaki boşluktan soldakini çıkarır. Sonuç sıfırsa robot ortadadır ve düz gider. Sıfırdan büyükse sağda daha çok yer vardır: sol palet hızlanır, sağ palet yavaşlar ve robot sağa kayar. Fark büyüdükçe daha çok döner.",
+        "en": "The program takes the room on the left away from the room on the right. If the result is zero, the robot is in the middle and goes straight. If it is above zero, there is more room on the right: the left track speeds up, the right one slows down and the robot moves to the right. The larger the difference, the more it turns."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yolun sonu",
+        "en": "The end of the way"
+      },
+      "text": {
+        "tr": "Öndeki duvar 30 cm'den yakınsa robot olduğu yerde döner. Önünde 80 cm'den çok boşluk görünce dönmeyi bırakır ve geri yola çıkar. Süreyle değil, gördüğüyle durur; bu yüzden pil zayıflasa da doğru yöne bakar.",
+        "en": "When the wall ahead is nearer than 30 cm the robot turns on the spot. It stops turning when it sees more than 80 cm of free room and starts on the way back. It stops because of what it sees and not after a fixed time, so it faces the right way even with a weak battery."
+      }
+    },
+    {
+      "title": {
+        "tr": "Tepeyi aş",
+        "en": "Over the hill"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Robotu izle\" düğmesine bas. Yerdeki halkaların her biri 1 cm yükseklik demektir. Sağda eğimi ve yerin yüksekliğini görürsün. Fareyle robotun önüne bir kutu koy: ne yapacak?",
+        "en": "Turn the power on and press \"Follow\". Every ring on the floor means 1 cm of height. On the right you see the slope and the level of the floor. Put a box in front of the robot: what will it do?"
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int TRIG[3] = {2, 4, 12};  // sol, ön, sağ\nconst int ECHO[3] = {3, 11, 13};\n\n// Her palet için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\n// Duvara uzaklık, santimetre. Yankı gelmezse 200 sayılır.\nint distance(int i) {\n  digitalWrite(TRIG[i], HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG[i], LOW);\n  long time = pulseIn(ECHO[i], HIGH, 12000);\n  if (time == 0) return 200;\n  return time / 58;\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  for (int i = 0; i < 3; i++) {\n    pinMode(TRIG[i], OUTPUT);\n    pinMode(ECHO[i], INPUT);\n  }\n}\n\nvoid loop() {\n  if (distance(1) < 30) {\n    drive(180, -180);  // yolun sonu: dön\n    while (distance(1) < 80) delay(30);\n  }\n  int left = distance(0);\n  int right = distance(2);\n  int turn = constrain((right - left) * 2, -40, 40);\n  drive(170 + turn, 170 - turn);\n  delay(30);\n}\n",
+    "en": "const int TRIG[3] = {2, 4, 12};  // left, front, right\nconst int ECHO[3] = {3, 11, 13};\n\n// One speed for each track: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(9, left > 0);\n  digitalWrite(8, left < 0);\n  analogWrite(10, abs(left));\n  digitalWrite(7, right > 0);\n  digitalWrite(6, right < 0);\n  analogWrite(5, abs(right));\n}\n\n// Way to the wall in centimetres. Without an echo it counts as 200.\nint distance(int i) {\n  digitalWrite(TRIG[i], HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG[i], LOW);\n  long time = pulseIn(ECHO[i], HIGH, 12000);\n  if (time == 0) return 200;\n  return time / 58;\n}\n\nvoid setup() {\n  for (int pin = 5; pin <= 10; pin++) pinMode(pin, OUTPUT);\n  for (int i = 0; i < 3; i++) {\n    pinMode(TRIG[i], OUTPUT);\n    pinMode(ECHO[i], INPUT);\n  }\n}\n\nvoid loop() {\n  if (distance(1) < 30) {\n    drive(180, -180);  // end of the way: turn\n    while (distance(1) < 80) delay(30);\n  }\n  int left = distance(0);\n  int right = distance(2);\n  int turn = constrain((right - left) * 2, -40, 40);\n  drive(170 + turn, 170 - turn);\n  delay(30);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Fark 2 yerine 10 ile çarpılırsa ne olur?",
+        "en": "What happens when the difference is multiplied by 10 in place of 2?"
+      },
+      "answer": {
+        "tr": "Robot ortayı her geçişinde öbür yana sertçe döner ve yılan gibi kıvrılarak gider. Çok küçük bir sayıyla ise duvara yaklaştığını geç düzeltir.",
+        "en": "Each time it crosses the middle the robot turns back hard, so it snakes along. With a very small number it corrects too late when it comes near a wall."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Koridor yerine açık bir odada bu program neden şaşırır?",
+        "en": "Why does this program get confused in an open room?"
+      },
+      "answer": {
+        "tr": "Yanlarda duvar olmayınca iki sensör de 200 verir ya da yalnız biri duvar görür. Robot o zaman boş yana döner durur.",
+        "en": "Without walls at its sides both sensors give 200, or only one of them sees a wall. Then the robot keeps turning to the empty side."
+      }
+    }
+  ]
+}

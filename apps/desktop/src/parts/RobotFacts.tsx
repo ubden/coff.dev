@@ -1,0 +1,37 @@
+import { degrees, Arm, Legs, type Robot } from '@coff/robot';
+import { useText } from '../store.ts';
+import { R } from '../texts-robot.ts';
+import { useNumber } from './Pins.tsx';
+
+/** What a running robot does right now, in the numbers that matter for its kind. */
+export function RobotFacts({ robot }: { robot: Robot }) {
+  const text = useText();
+  const number = useNumber();
+  /** `|| 0` turns -0 into 0. */
+  const round = (v: number, digits: number) => number(Math.round(v * 10 ** digits) / 10 ** digits || 0);
+  const cm = (mm: number) => `${round(mm / 10, 1)} cm`;
+  const way: [string, string] = [text(R.way), `${round(robot.way / 1000, 2)} m`];
+  const goals = robot.place.goals?.length ?? 0;
+  const facts: [name: string, value: string][] = [];
+  if (robot instanceof Arm) {
+    facts.push([text(R.ahead), cm(robot.reach.ahead)], [text(R.height), cm(robot.reach.z)], [text(R.holds), text(robot.holds ? R[`${robot.holds.cube.look}Cube`] : R.nothing)]);
+  } else if (robot instanceof Legs) {
+    // To the left is above zero, as on the floor.
+    const turned = ((((degrees(robot.pose.a - robot.start.a) + 180) % 360) + 360) % 360) - 180;
+    facts.push([text(R.feet), `${number(robot.feet)} / ${number(robot.legs.length)}`], [text(R.balance), robot.lies ? text(R.lies) : `${round(Math.max(0, robot.balance), 0)} mm`], way, [text(R.heading), `${round(turned, 0)}°`]);
+  } else {
+    facts.push([text(R.speed), `${round(Math.abs(robot.pace) / 10, 0)} cm/s`], way);
+    if (robot.place.hills?.length) facts.push([text(R.slope), `${round(degrees(Math.acos(Math.min(1, robot.up[2]))), 0)}°`], [text(R.level), `${round(robot.z, 0)} mm`]);
+  }
+  if (goals) facts.push([text(R.done), `${number(robot.done)} / ${number(goals)}`]);
+  return (
+    <dl className="facts">
+      {facts.map(([name, value]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

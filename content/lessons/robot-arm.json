@@ -1,0 +1,405 @@
+{
+  "id": "robot-arm",
+  "order": 38,
+  "minutes": 60,
+  "title": {
+    "tr": "Robot kolu küpü taşır",
+    "en": "A robot arm carries a cube"
+  },
+  "summary": {
+    "tr": "Dört servolu bir masa kolu: kırmızı küpü yerden alır, sola döner ve yeşil karenin üstüne bırakır.",
+    "en": "A table arm with four servos: it takes the red cube, turns to the left and puts it down on the green square."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "uno",
+        "item": "arduino/uno-r3",
+        "at": [
+          6,
+          34
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          0,
+          -42
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "base",
+        "item": "towerpro/sg90",
+        "at": [
+          -26,
+          -124
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "shoulder",
+        "item": "towerpro/sg90",
+        "at": [
+          10,
+          -124
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "elbow",
+        "item": "towerpro/sg90",
+        "at": [
+          46,
+          -124
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "claw",
+        "item": "towerpro/sg90",
+        "at": [
+          82,
+          -124
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -106,
+          -26
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "R+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "R-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "uno",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "base",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "base",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "base",
+          "Signal"
+        ],
+        "to": [
+          "uno",
+          "D9"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "shoulder",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "shoulder",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "shoulder",
+          "Signal"
+        ],
+        "to": [
+          "uno",
+          "D6"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "elbow",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-15"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "elbow",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "elbow",
+          "Signal"
+        ],
+        "to": [
+          "uno",
+          "D5"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "claw",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-21"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "claw",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+22"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "claw",
+          "Signal"
+        ],
+        "to": [
+          "uno",
+          "D3"
+        ],
+        "color": "orange"
+      }
+    ],
+    "drive": {
+      "place": "table"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Dört eklem, dört servo",
+        "en": "Four joints, four servos"
+      },
+      "text": {
+        "tr": "Servoları soldan sağa bu sırayla koy: taban, omuz, dirsek, kıskaç. Taban kolu sağa ve sola çevirir, omuz kolu öne yatırır, dirsek indirip kaldırır, kıskaç tutar. Sinyal kabloları D9, D6, D5 ve D3'e gider.",
+        "en": "Put the servos on the desk in this order from left to right: base, shoulder, elbow, claw. The base turns the arm to both sides, the shoulder leans it forward, the elbow lowers and lifts it, the claw takes hold. The signal wires go to D9, D6, D5 and D3."
+      },
+      "pins": [
+        [
+          "base",
+          "Signal"
+        ],
+        [
+          "shoulder",
+          "Signal"
+        ],
+        [
+          "elbow",
+          "Signal"
+        ],
+        [
+          "claw",
+          "Signal"
+        ],
+        [
+          "uno",
+          "D9"
+        ],
+        [
+          "uno",
+          "D6"
+        ],
+        [
+          "uno",
+          "D5"
+        ],
+        [
+          "uno",
+          "D3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Servolara ayrı pil",
+        "en": "A battery for the servos"
+      },
+      "text": {
+        "tr": "SG90'ın üreticisi bir servo için 0,5 ile 2 amper arası akım yazar; kartın 5V pini dördünü birden besleyemez. Bu yüzden servolar dört AA pille çalışır. Pilin eksisi kartın GND'sine de bağlı olmalı, yoksa servo sinyali anlayamaz.",
+        "en": "The maker of the SG90 names 0.5 to 2 amperes for one servo; the 5V pin of the board cannot feed four of them. So the servos run on four AA cells. The minus of the battery must also be joined to GND of the board, or the servos cannot read the signal."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "R+1"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "R-25"
+        ],
+        [
+          "uno",
+          "GND1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kolun içindeki çubuklar",
+        "en": "The rods in the arm"
+      },
+      "text": {
+        "tr": "\"Robot\" düğmesine bas ve \"Parçalarına ayır\" sürgüsünü çek. Dirseğin servosu dirsekte değil, aşağıda durur ve ön kolu bir çubukla iter: böylece kol hafif kalır. Öbür ince çubuklar elin hep yatay durmasını sağlar, küp hiç eğilmez.",
+        "en": "Press \"Robot\" and pull the slider \"Take apart\". The servo of the elbow is not at the elbow: it sits further down and pushes the forearm with a rod, which keeps the arm light. The other thin rods always keep the hand level, so the cube never tilts."
+      }
+    },
+    {
+      "title": {
+        "tr": "Açıları bulmak",
+        "en": "Finding the angles"
+      },
+      "text": {
+        "tr": "90 derece ortadır: kol tam öne bakar, üst kol dik, ön kol yataydır. Omuzda sayı büyüdükçe kol öne yatar, dirsekte küçüldükçe aşağı iner. go() satırındaki sayıları değiştir ve sağdaki \"Uzaklık\" ile \"Yükseklik\" değerlerine bak. Yerdeki küçük halka parmakların tam altını gösterir.",
+        "en": "90 degrees is the middle: the arm looks straight ahead, its upper part stands upright and its forearm is level. A larger number leans the shoulder forward, a smaller one lowers the elbow. Change the numbers in a go() line and watch \"Reach\" and \"Height\" on the right. The small ring on the table shows the place right below the fingers."
+      }
+    },
+    {
+      "title": {
+        "tr": "Al, taşı, bırak",
+        "en": "Take it, carry it, put it down"
+      },
+      "text": {
+        "tr": "Elektrik ver. Kol önce küpün üstüne gelir, sonra iner, kıskacı kapatır, kaldırır, döner, indirir ve bırakır. Küpü fareyle biraz yana çekip \"Baştan başlat\" dersen kol onu bulamaz: bu kol görmez, yalnız ezberlediği yere gider.",
+        "en": "Turn the power on. The arm first goes above the cube, then down, shuts the claw, lifts, turns, lowers and lets go. Pull the cube a little to the side with the mouse and restart the program: the arm misses it. This arm sees nothing, it only goes to the places it knows by heart."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Servo.h>\n\nServo joints[4];  // taban, omuz, dirsek, kıskaç\nconst int PINS[4] = {9, 6, 5, 3};\nint now[4] = {90, 90, 90, 80};  // servoların şimdi durduğu açılar\n\n// Dört eklemi birlikte götürür. Her adım bir derece, kol sarsılmaz.\nvoid go(int base, int shoulder, int elbow, int claw) {\n  int target[4] = {base, shoulder, elbow, claw};\n  bool moving = true;\n  while (moving) {\n    moving = false;\n    for (int i = 0; i < 4; i++) {\n      if (now[i] < target[i]) now[i]++;\n      if (now[i] > target[i]) now[i]--;\n      if (now[i] != target[i]) moving = true;\n      joints[i].write(now[i]);\n    }\n    delay(15);\n  }\n}\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);  // SG90: 0,5 ile 2,4 ms arası\n    joints[i].write(now[i]);\n  }\n  delay(500);\n\n  go(90, 96, 54, 80);    // küpün üstüne gel\n  go(90, 136, 19, 80);   // in\n  go(90, 136, 19, 55);   // tut\n  go(90, 96, 54, 55);    // kaldır\n  go(180, 96, 54, 55);   // sola dön\n  go(180, 136, 19, 55);  // kareye indir\n  go(180, 136, 19, 80);  // bırak\n  go(180, 96, 54, 80);   // geri çekil\n}\n\nvoid loop() {\n}\n",
+    "en": "#include <Servo.h>\n\nServo joints[4];  // base, shoulder, elbow, claw\nconst int PINS[4] = {9, 6, 5, 3};\nint now[4] = {90, 90, 90, 80};  // where the servos stand now\n\n// Moves all four joints together. One degree a step, so the arm does not shake.\nvoid go(int base, int shoulder, int elbow, int claw) {\n  int target[4] = {base, shoulder, elbow, claw};\n  bool moving = true;\n  while (moving) {\n    moving = false;\n    for (int i = 0; i < 4; i++) {\n      if (now[i] < target[i]) now[i]++;\n      if (now[i] > target[i]) now[i]--;\n      if (now[i] != target[i]) moving = true;\n      joints[i].write(now[i]);\n    }\n    delay(15);\n  }\n}\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);  // SG90: from 0.5 to 2.4 ms\n    joints[i].write(now[i]);\n  }\n  delay(500);\n\n  go(90, 96, 54, 80);    // above the cube\n  go(90, 136, 19, 80);   // down\n  go(90, 136, 19, 55);   // take hold\n  go(90, 96, 54, 55);    // lift\n  go(180, 96, 54, 55);   // turn to the left\n  go(180, 136, 19, 55);  // lower it onto the square\n  go(180, 136, 19, 80);  // let go\n  go(180, 96, 54, 80);   // move away\n}\n\nvoid loop() {\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "go() neden doğrudan son açıyı yazmaz?",
+        "en": "Why does go() not write the last angle at once?"
+      },
+      "answer": {
+        "tr": "Servo tam hızla dönerdi: kol sarsılır, küp savrulur, dört servo birden çok akım çeker. Birer derece giderek dört eklem de yavaşça hareket eder.",
+        "en": "The servo would turn at full speed: the arm would shake, the cube would fly off and four servos would draw a lot of current together. One degree at a time, all four joints move gently."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Küpü sağa bırakmak için hangi sayıyı değiştirirsin?",
+        "en": "Which number do you change to put the cube on the right?"
+      },
+      "answer": {
+        "tr": "Tabanın 180 olan açısını 0 yaparsın. \"Hedef kare\" düğmesiyle oraya da bir kare koyabilirsin.",
+        "en": "The 180 of the base becomes 0. With \"Target square\" you can put a square there too."
+      }
+    }
+  ]
+}

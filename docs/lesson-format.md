@@ -18,7 +18,7 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 
 The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
 
-A circuit with two gear motors can also have a `drive`, the floor its robot moves on: `{ "place": "line" }`. The places are in [places.ts](../packages/robot/src/places.ts). The lesson page then shows the robot next to the drawing.
+A circuit with two gear motors, four servos (an arm) or eight and more servos (legs) can also have a `drive`, the floor its robot moves on: `{ "place": "line" }`. With `"tracks": true` it gets tracks in place of wheels. The places are in [places.ts](../packages/robot/src/places.ts). The servos are read in the order they lie on the desk, row by row from left to right: base, shoulder, elbow and claw of an arm; hip, thigh and knee of each leg, front left, front right, back left, back right. The lesson page then shows the robot next to the drawing.
 
 ### What the tests check
 
