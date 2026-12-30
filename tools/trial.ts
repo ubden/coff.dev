@@ -8,7 +8,7 @@
  *   node tools/trial.ts safari <folder>            looks at the drawings in Safari, which draws like the window on a Mac
  */
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
-import { createReadStream, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { createReadStream, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { homedir, platform } from 'node:os';
 import { basename, join, resolve } from 'node:path';
@@ -27,7 +27,7 @@ const out = resolve(folder);
 const shots = join(out, 'shots');
 mkdirSync(shots, { recursive: true });
 const say = (words: string) => console.log(`${new Date().toISOString().slice(11, 19)}  ${words}`);
-const sh = (program: string, words: string[], more: { cwd?: string; env?: NodeJS.ProcessEnv } = {}) => execFileSync(program, words, { stdio: 'inherit', ...more });
+const sh = (program: string, words: string[], more: { cwd?: string; env?: NodeJS.ProcessEnv; stdio?: 'ignore' } = {}) => execFileSync(program, words, { stdio: 'inherit', ...more });
 const read = (program: string, words: string[]) => execFileSync(program, words, { encoding: 'utf8' }).trim();
 const powershell = (command: string) => read('powershell', ['-NoProfile', '-Command', command]);
 
@@ -322,9 +322,13 @@ async function safari(): Promise<void> {
     const page = await until('Safari', 60, () => webkit({ browserName: 'safari' }, `http://127.0.0.1:${PORT}/`));
     for (const [name, hash] of [['home', '#/'], ['circuit', '#/live/first-light'], ['robot', '#/live/robot-hexapod']] as const) {
       await page.js(`location.hash = '${hash}'`);
-      if (name !== 'robot') say(`${name}: ${await until(`colours in the drawing of ${name}`, 40, () => page.js(COLOURS))} colours`);
-      else await sleep(5000);
-      sh('screencapture', ['-x', join(shots, `safari-${name}.png`)]);
+      await sleep(8000);
+      const picture = join(shots, `safari-${name}.png`);
+      sh('screencapture', ['-x', picture]);
+      const [box, state] = (await page.js(WHERE)) as [number[] | null, string];
+      const count = box ? colours(picture, box) : 0;
+      say(`${name}: ${count} colours in the drawing, ${state}`);
+      if (name !== 'robot' && count < 1000) throw new Error('That drawing is empty.');
     }
     await page.close();
   } finally {
@@ -332,15 +336,28 @@ async function safari(): Promise<void> {
   }
 }
 
-/** A board has thousands of colours, an empty drawing has one. */
-const COLOURS = `
-  const from = document.querySelector('.drawing canvas');
-  if (!from) return 0;
-  const to = Object.assign(document.createElement('canvas'), { width: from.width, height: from.height }).getContext('2d');
-  await new Promise(requestAnimationFrame);
-  to.drawImage(from, 0, 0);
-  const { size } = new Set(new Uint32Array(to.getImageData(0, 0, from.width, from.height).data.buffer));
-  return size > 1000 && size`;
+/** Where the drawing is on the screen, and how it is painted. */
+const WHERE = `
+  const c = document.querySelector('.drawing canvas');
+  if (!c) return [null, 'no drawing'];
+  const { left, top, width, height } = c.getBoundingClientRect();
+  const gl = c.getContext('webgl2');
+  return [[screenX + left, screenY + outerHeight - innerHeight + top, width, Math.min(height, innerHeight - top - 90)], gl ? 'WebGL, lost: ' + gl.isContextLost() : 'without the graphics card'];`;
+
+/** A board has thousands of colours, an empty drawing only those of the ground behind it. */
+function colours(picture: string, box: readonly number[]): number {
+  const plain = `${picture}.bmp`;
+  sh('sips', ['-s', 'format', 'bmp', picture, '--out', plain], { stdio: 'ignore' });
+  const data = readFileSync(plain);
+  rmSync(plain);
+  const [start, wide, tall, bytes] = [data.readUInt32LE(10), data.readInt32LE(18), data.readInt32LE(22), data.readUInt16LE(28) / 8];
+  const line = Math.ceil((wide * bytes) / 4) * 4;
+  const [left, top, w, h] = box.map(Math.round) as [number, number, number, number];
+  const seen = new Set<number>();
+  // The lowest line comes first.
+  for (let y = top; y < top + h; y++) for (let x = left; x < left + w; x++) seen.add(data.readUIntLE(start + (tall > 0 ? tall - 1 - y : y) * line + x * bytes, 3));
+  return seen.size;
+}
 
 if (task === 'build') build();
 else if (task === 'safari') {

@@ -22,7 +22,7 @@ import {
   type Wire,
   type WireColor,
 } from '@coff/project';
-import { Application, CanvasSource, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
+import { Application, CanvasSource, Container, getMaxFragmentPrecision, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import { Pictures, ScreenPicture } from './raster.ts';
 import { along, distanceTo, WIRE_TONES, wirePoints } from './wire.ts';
 
@@ -190,11 +190,17 @@ export class Desk {
     this.events = events;
   }
 
-  /** `plain`: without the graphics card. Slower, but it cannot be lost. */
+  /** `plain`: without the graphics card. Slower, but it cannot be lost. A list, because a single name would let WebGPU step in, which leaves the drawing empty. */
   static async create(host: HTMLElement, events: DeskEvents, plain = false): Promise<Desk> {
+    // A computer without a graphics driver can have a WebGL that answers nothing. The library stumbles over that once, and that would cost the first picture.
+    try {
+      getMaxFragmentPrecision();
+    } catch {
+      // From now on it takes the lower precision.
+    }
     const desk = new Desk(host, events);
     await Promise.all([
-      desk.app.init({ backgroundAlpha: 0, antialias: true, autoStart: false, autoDensity: true, resolution: window.devicePixelRatio || 1, preference: plain ? 'canvas' : 'webgl', width: host.clientWidth || 1, height: host.clientHeight || 1 }),
+      desk.app.init({ backgroundAlpha: 0, antialias: true, autoStart: false, autoDensity: true, resolution: window.devicePixelRatio || 1, preference: plain ? ['canvas'] : ['webgl', 'canvas'], width: host.clientWidth || 1, height: host.clientHeight || 1 }),
       // Names on boards are drawn once, so the letters have to be there before.
       ...['600 16px "Instrument Sans Variable"', '700 16px "Instrument Sans Variable"', '500 16px "JetBrains Mono"'].map((f) => document.fonts.load(f).catch(() => [])),
     ]);
