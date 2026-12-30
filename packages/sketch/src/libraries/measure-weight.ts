@@ -119,3 +119,9 @@ export const HX711: Library = {
     },
   },
 };
+
+/** A header of the ESP32 for the speed of its clock. Here the speed stays as it is. */
+export const SLOWER: Library = {
+  code: 'typedef enum { RTC_CPU_FREQ_XTAL, RTC_CPU_FREQ_80M, RTC_CPU_FREQ_160M, RTC_CPU_FREQ_240M, RTC_CPU_FREQ_2M } rtc_cpu_freq_t;',
+  functions: { 'void rtc_clk_cpu_freq_set(rtc_cpu_freq_t speed)': () => undefined },
+};

@@ -3,17 +3,38 @@ import { Registers, word } from './measure-registers.ts';
 const DEGREE = Math.PI / 180;
 /** Counts for one degree per second in its four ranges. */
 const TURNS = [131, 65.5, 32.8, 16.4];
+/** One step of the threshold for movements, in g. */
+const JOLT = 0.032;
 
 /** The MPU-6050: feels where down is and how fast it turns. */
 export class Mpu6050 extends Registers {
   private seen = 0;
   private began = 0;
+  /** What it felt the last time, and whether it has moved since a program asked. */
+  private rest: readonly number[] = [];
+  private moved = false;
 
   override start(): void {
     // It sleeps until a program wakes it up.
     this.fresh({ 0x6b: 0x40, 0x75: 0x68 });
     this.began = this.site.now();
     this.seen = 0;
+    this.rest = this.pull;
+    this.moved = false;
+  }
+
+  /** Lying still it only feels what keeps it from falling: one g upwards. */
+  private get pull(): number[] {
+    const roll = this.site.sense('roll') * DEGREE;
+    const pitch = this.site.sense('pitch') * DEGREE;
+    return [-Math.sin(pitch), Math.sin(roll) * Math.cos(pitch), Math.cos(roll) * Math.cos(pitch)];
+  }
+
+  /** Somebody tilts it. */
+  override feel(): void {
+    const { pull, rest, memory } = this;
+    this.rest = pull;
+    if (!this.asleep && memory[0x38]! & 0x40 && pull.some((g, i) => Math.abs(g - rest[i]!) > memory[0x1f]! * JOLT)) this.moved = true;
   }
 
   private get asleep(): boolean {
@@ -30,13 +51,9 @@ export class Mpu6050 extends Registers {
   private measure(): void {
     if (this.asleep) return;
     const { site, memory } = this;
-    const roll = site.sense('roll') * DEGREE;
-    const pitch = site.sense('pitch') * DEGREE;
     const perG = 16384 >> ((memory[0x1c]! >> 3) & 3);
     const perDegree = TURNS[(memory[0x1b]! >> 3) & 3]!;
-    // Lying still it only feels what keeps it from falling: one g upwards.
-    const pull = [-Math.sin(pitch), Math.sin(roll) * Math.cos(pitch), Math.cos(roll) * Math.cos(pitch)];
-    pull.forEach((g, i) => this.pair(0x3b + 2 * i, word(g * perG)));
+    this.pull.forEach((g, i) => this.pair(0x3b + 2 * i, word(g * perG)));
     this.pair(0x41, word((site.sense('celsius') - 36.53) * 340));
     [0, 0, site.sense('spin')].forEach((speed, i) => this.pair(0x43 + 2 * i, word(speed * perDegree)));
   }
@@ -62,7 +79,10 @@ export class Mpu6050 extends Registers {
       const { count } = this;
       const fresh = count > this.seen;
       this.seen = count;
-      return fresh ? 1 : 0;
+      const moved = this.moved ? 0x40 : 0;
+      // Reading clears it.
+      this.moved = false;
+      return moved | (fresh ? 1 : 0);
     }
     if (at >= 0x3b && at <= 0x48) this.measure();
     return this.memory[at]!;

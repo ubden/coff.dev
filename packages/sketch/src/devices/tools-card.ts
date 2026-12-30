@@ -137,7 +137,7 @@ export class Mfrc522 extends Device {
   private queue: number[] = [];
   private readonly card = new Card();
   /** Address of the exchange that runs, or undefined before its first byte. */
-  private talk: number | undefined;
+  private order: number | undefined;
   /** What will have happened at a moment that is still to come. */
   private due: { at: number; does: () => void } | undefined;
 
@@ -149,7 +149,7 @@ export class Mfrc522 extends Device {
     this.memory.fill(0);
     for (const [at, value] of Object.entries(RESET)) this.memory[Number(at)] = value;
     this.queue = [];
-    this.talk = undefined;
+    this.order = undefined;
     this.due = undefined;
     this.card.sleep();
   }
@@ -160,21 +160,21 @@ export class Mfrc522 extends Device {
 
   override edge(pin: string, high: boolean): void {
     if (pin === this.job('reset')) this.reset();
-    else if (pin === this.job('select') && !high) this.talk = undefined;
+    else if (pin === this.job('select') && !high) this.order = undefined;
   }
 
   /** The first byte says which register and which way. When reading, each byte asks for the next one. */
   override swap(byte: number, _port: Port): number | undefined {
     if (!this.high('reset', true)) return undefined;
     this.settle();
-    const { talk } = this;
-    if (talk === undefined) {
-      this.talk = byte;
+    const { order } = this;
+    if (order === undefined) {
+      this.order = byte;
       return 0;
     }
-    const place = (talk >> 1) & 63;
-    if (talk & 0x80) {
-      this.talk = byte | 0x80;
+    const place = (order >> 1) & 63;
+    if (order & 0x80) {
+      this.order = byte | 0x80;
       return this.read(place);
     }
     this.write(place, byte);

@@ -164,6 +164,19 @@ const typeFor = (m: Machine, [name, size, signed, float]: (typeof NUMBERS)[numbe
   return num(name, size || (float ? (wide ? 8 : 4) : wide ? 4 : 2), signed, float);
 };
 
+/** Some functions belong to the library of the ESP32 alone, or to the chips that keep a copy. */
+function only(m: Machine, name: string, here: boolean, hint: readonly [tr: string, en: string]): void {
+  if (!here) m.stop(`Bu kartta EEPROM.${name}() yok. ${hint[0]}`, `This board has no EEPROM.${name}(). ${hint[1]}`);
+}
+const PUT = ['Sayılar için EEPROM.put(adres, değer); ve EEPROM.get(adres, değişken); yaz.', 'For numbers write EEPROM.put(address, value); and EEPROM.get(address, variable);'] as const;
+const DIRECT = ['Burada her şey hemen saklanır, bu satırı sil.', 'Everything is stored at once here, so delete this line.'] as const;
+const onEsp32 = (m: Machine, name: string): void => only(m, name, m.world.chip.family === 'esp32', PUT);
+/** `EEPROM.writeInt(address, value)` and its brothers, by the kind of number. */
+const NAMED: [name: string, type: string][] = [
+  ['Byte', 'uint8_t'], ['Char', 'int8_t'], ['UChar', 'uint8_t'], ['Short', 'int16_t'], ['UShort', 'uint16_t'], ['Int', 'int32_t'], ['UInt', 'uint32_t'], ['Long', 'int32_t'], ['ULong', 'uint32_t'],
+  ['Long64', 'int64_t'], ['ULong64', 'uint64_t'], ['Float', 'float'], ['Double', 'double'], ['Bool', 'bool'],
+];
+
 const methods: LibClass['methods'] = {
   'uint8_t read(int address)': (m: Machine, e: Eeprom, at: number) => e.read(m, at, 1)[0],
   'void write(int address, uint8_t value)': (m: Machine, e: Eeprom, at: number, v: number) => e.write(m, at, [v], true),
@@ -181,13 +194,31 @@ const methods: LibClass['methods'] = {
   'void get(int address, any value)': get,
   'void put(int address, any value)': put,
   'bool begin(int size = 4096)': (m: Machine, e: Eeprom, size: number) => e.begin(m, size),
-  'bool commit()': (m: Machine, e: Eeprom) => e.commit(m),
-  'bool end()': (m: Machine, e: Eeprom) => e.commit(m),
+  'bool commit()': (m: Machine, e: Eeprom) => (only(m, 'commit', copies(m), DIRECT), e.commit(m)),
+  'bool end()': (m: Machine, e: Eeprom) => (only(m, 'end', copies(m), DIRECT), e.commit(m)),
+  ...Object.fromEntries(NAMED.flatMap(([name, type]) => {
+    const kind = NUMBERS.find(([word]) => word === type)!;
+    return [
+      [`${type} read${name}(int address)`, (m: Machine, e: Eeprom, at: number) => {
+        onEsp32(m, `read${name}`);
+        const t = typeFor(m, kind);
+        return getNumber(fetch(m, e, at, t), 0, t);
+      }],
+      [`size_t write${name}(int address, ${type} value)`, (m: Machine, e: Eeprom, at: number, value: number) => {
+        onEsp32(m, `write${name}`);
+        const t = typeFor(m, kind);
+        put(m, e, at, value, t);
+        return t.size;
+      }],
+    ];
+  })),
   'size_t writeString(int address, text value)': (m: Machine, e: Eeprom, at: number, text: string) => {
+    onEsp32(m, 'writeString');
     e.write(m, at, [...Array.from(text, (c) => c.charCodeAt(0) & 255), 0]);
     return text.length;
   },
   'String readString(int address)': (m: Machine, e: Eeprom, at: number) => {
+    onEsp32(m, 'readString');
     const bytes = e.bytes(m).slice(at);
     const end = bytes.indexOf(0);
     takes(m, 20, 1);

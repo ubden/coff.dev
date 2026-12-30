@@ -1,8 +1,9 @@
 import { after, mode, write } from '../core.ts';
 import type { Library } from '../library.ts';
-import type { Machine, Ref } from '../machine.ts';
+import { FnRef, type Machine, type Ref } from '../machine.ts';
 import { RANGE_BEAT } from '../devices/measure-light.ts';
 import { enumOf, Link, pairOf, put, until } from './measure-link.ts';
+import { background, forget } from './tools-help.ts';
 import type { TwoWire } from './wire.ts';
 
 /** Microseconds that the chip needs to get ready: it sets itself up and finds its best light cells and its temperature. */
@@ -270,8 +271,54 @@ const median = (m: Machine, trigger: number, echo: number, max: number, count: n
   return 0;
 };
 
+/** The timer of the board. The library has one for all sensors, so a new start ends the last one. */
+const timers = new WeakMap<Machine, { place?: number; us: number }>();
+const timer = (m: Machine) => {
+  let t = timers.get(m);
+  if (!t) timers.set(m, (t = { us: 0 }));
+  return t;
+};
+const stopTimer = (m: Machine): void => {
+  const t = timer(m);
+  forget(m, t.place);
+  delete t.place;
+};
+const startTimer = (m: Machine, us: number, run: unknown): void => {
+  stopTimer(m);
+  if (!(run instanceof FnRef) || !(us > 0)) return;
+  let due = m.time + us;
+  timer(m).place = background(m, () => {
+    if (m.time < due) return;
+    due = Math.max(due + us, m.time);
+    m.call(run);
+  });
+};
+/** Measures while the program goes on. The board really calls `run` every 24 microseconds. Here once is enough: when the answer is there. */
+const listen = (m: Machine, trigger: number, echo: number, max: number, run: unknown): void => {
+  stopTimer(m);
+  const look = sound(m, trigger, echo, max);
+  const t = timer(m);
+  t.us = 0;
+  t.place = background(m, () => {
+    const us = look();
+    if (us === undefined) return;
+    stopTimer(m);
+    t.us = us;
+    if (run instanceof FnRef) m.call(run);
+  });
+};
+
 export const NEWPING: Library = {
   functions: {
+    'void NewPing_listen(uint8_t trigger, uint8_t echo, unsigned int max, function run)': listen,
+    'unsigned int NewPing_heard()': (m: Machine) => {
+      const t = timer(m);
+      const { us } = t;
+      t.us = 0;
+      return us;
+    },
+    'void NewPing_timer(unsigned long us, function run)': startTimer,
+    'void NewPing_stop()': stopTimer,
     'unsigned int NewPing_ping(uint8_t trigger, uint8_t echo, unsigned int max)': ping,
     'unsigned long NewPing_median(uint8_t trigger, uint8_t echo, unsigned int max, uint8_t count)': median,
   },
@@ -280,11 +327,17 @@ export const NEWPING: Library = {
 class NewPing {
   uint8_t trigger; uint8_t echo; unsigned int most;
  public:
-  NewPing(uint8_t triggerPin, uint8_t echoPin, unsigned int max = 500) { trigger = triggerPin; echo = echoPin; most = max; }
+  unsigned long ping_result;
+  NewPing(uint8_t triggerPin, uint8_t echoPin, unsigned int max = 500) { trigger = triggerPin; echo = echoPin; most = max; ping_result = 0; }
   unsigned int ping(unsigned int max = 0) { if (max > 0) most = max; return NewPing_ping(trigger, echo, most); }
   unsigned long ping_cm(unsigned int max = 0) { return ping(max) / ${PER_CM}; }
   unsigned long ping_in(unsigned int max = 0) { return ping(max) / ${PER_INCH}; }
   unsigned long ping_median(uint8_t count = 5, unsigned int max = 0) { if (max > 0) most = max; return NewPing_median(trigger, echo, most, count); }
+  void ping_timer(void (*run)(), unsigned int max = 0) { if (max > 0) most = max; NewPing_listen(trigger, echo, most, run); }
+  bool check_timer() { unsigned int us = NewPing_heard(); if (us > 0) ping_result = us; return us > 0; }
+  static void timer_us(unsigned int us, void (*run)()) { NewPing_timer(us, run); }
+  static void timer_ms(unsigned long ms, void (*run)()) { NewPing_timer(ms * 1000, run); }
+  static void timer_stop() { NewPing_stop(); }
   static unsigned int convert_cm(unsigned int us) { return us / ${PER_CM}; }
   static unsigned int convert_in(unsigned int us) { return us / ${PER_INCH}; }
 };`,

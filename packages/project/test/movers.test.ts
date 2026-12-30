@@ -173,6 +173,26 @@ describe('small stepper 28BYJ-48', () => {
     expect(turned(64, 0, 0.002)).toBeCloseTo((-64 * 360) / 4096, 2);
   });
   it('cannot follow when the steps come too fast', () => expect(Math.abs(turned(0, 256, 0.0002))).toBeLessThan(((256 * 360) / 4096) * 0.6));
+
+  it('says when it does not keep up', () => {
+    const lost = (places: number[], seconds: number) => {
+      const b = new Bench(project, items);
+      let ever = false;
+      for (const place of places) {
+        step(b, place, seconds);
+        ever ||= b.turn('m')!.lost === true;
+      }
+      return ever;
+    };
+    const count = (n: number, of: (i: number) => number) => Array.from({ length: n }, (_, i) => of(i));
+    // Half steps and full steps at a usual speed, also there and back again.
+    expect(lost(count(64, (i) => i), 0.002)).toBe(false);
+    expect(lost(count(64, (i) => 2 * i), 0.003)).toBe(false);
+    expect(lost(count(64, (i) => 2 * (i < 32 ? i : 64 - i)), 0.003)).toBe(false);
+    // Too fast, and two wires changed over.
+    expect(lost(count(400, (i) => i), 0.0002)).toBe(true);
+    expect(lost(count(64, (i) => [0, 4, 2, 6][i % 4]!), 0.004)).toBe(true);
+  });
 });
 
 describe('big servo MG996R', () => {

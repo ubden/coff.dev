@@ -1,9 +1,10 @@
-import { takes } from '../core.ts';
+import { memory, takes } from '../core.ts';
 import { Ads1115, Ina219 } from '../devices/measure-volts.ts';
 import type { Library } from '../library.ts';
 import type { Machine } from '../machine.ts';
 import { Link, signedOf, until } from './measure-link.ts';
 import { outputs, shift, type Spi, SPI_OBJECT } from './spi.ts';
+import { background, forget, hush, signal } from './tools-help.ts';
 import type { TwoWire } from './wire.ts';
 
 /** The part of this kind on the wires of a library, if there is one. */
@@ -14,6 +15,8 @@ function partOf<T>(m: Machine, link: Link, kind: abstract new (...values: never[
 
 /** Volts at the end of the range, for the settings of the gain. */
 const SPANS = [6.144, 4.096, 2.048, 1.024, 0.512, 0.256];
+/** Measurements in a second, of the ADS1115 and of the ADS1015. */
+const RATES = [[8, 16, 32, 64, 128, 250, 475, 860], [128, 250, 490, 920, 1600, 2400, 3300, 3300]];
 
 /** The ADS1115 with 16 bits, or its small brother with 12. */
 class Volts extends Link {
@@ -21,6 +24,7 @@ class Volts extends Link {
   rate: number;
   /** The small one has empty bits at the end. */
   readonly shift: number;
+  private teller: number | undefined;
   constructor(shift: number, rate: number) {
     super(0x48);
     this.shift = shift;
@@ -35,12 +39,50 @@ class Volts extends Link {
 
   /** Starts to measure. `way`: which pins, as it stands in the settings of the chip. */
   measure(m: Machine, way: number, on: boolean): void {
-    const setting = 0x8003 | way | this.gain | this.rate | (on ? 0 : 0x100);
-    this.write(m, 1, setting >> 8, setting & 255);
+    this.begins(m, way | (on ? 0 : 0x100));
     // The alarm pin tells when a result is ready.
     this.write(m, 3, 0x80, 0);
     this.write(m, 2, 0, 0);
-    const input = (way >> 12) - 4;
+    this.tell(m, on, () => true);
+  }
+  /** Measures on and on. The alarm pin tells when a result is above the limit. */
+  guard(m: Machine, input: number, limit: number): void {
+    this.write(m, 3, (limit >> 8) & 255, limit & 255);
+    this.begins(m, 0x4000 + 0x1000 * input);
+    let told = false;
+    this.tell(m, true, () => {
+      // Once it has given alarm, the pin stays as it is until the program fetches the result.
+      const above = !told && (partOf(m, this, Ads1115)?.result ?? 0) >= limit;
+      told ||= above;
+      return above;
+    });
+    this.heard = () => (told = false);
+  }
+  private heard = (): unknown => undefined;
+  /** Calls what the program has attached to the alarm pin, after every measurement for which `when` says so. */
+  private tell(m: Machine, on: boolean, when: () => boolean): void {
+    this.heard = () => undefined;
+    forget(m, this.teller);
+    this.teller = undefined;
+    if (this.lost || !this.begun) return;
+    // Looking all the time makes the program slower to compute, so not for a single result that nobody waits for.
+    if (!on && ![...memory(m).interrupts.keys()].some((pin) => pin >= 0)) return;
+    const period = 1e6 / RATES[this.shift ? 1 : 0]![this.rate >> 5]!;
+    let due = m.time + period;
+    hush(m, Ads1115, 'ALRT');
+    const place = (this.teller = background(m, () => {
+      hush(m, Ads1115, 'ALRT');
+      if (m.time < due) return;
+      due += Math.ceil((m.time - due + 1) / period) * period;
+      if (when()) signal(m, Ads1115, 'ALRT');
+      if (!on) forget(m, place);
+    }));
+  }
+
+  private begins(m: Machine, way: number): void {
+    const setting = 0x8003 | way | this.gain | this.rate;
+    this.write(m, 1, setting >> 8, setting & 255);
+    const input = ((way >> 12) & 7) - 4;
     const chip = input >= 0 ? partOf(m, this, Ads1115) : undefined;
     if (chip?.open(input)) m.world.note(`ads ${input}`, `ADS1115 modülünün A${input} girişine bir şey bağlı değil. Boş bir girişin sayısı bir şey anlatmaz.`, `Nothing is connected to A${input} of the ADS1115. The number of an open input means nothing.`);
   }
@@ -48,11 +90,13 @@ class Volts extends Link {
     return (this.byte(m, 1) & 0x80) !== 0;
   }
   last(m: Machine): number {
+    this.heard();
     return signedOf(this.read(m, 0, 2)) >> this.shift;
   }
   /** Measures once and waits for it. */
   once(m: Machine, way: number): unknown {
     this.measure(m, way, false);
+    m.wait = undefined;
     if (this.lost || !this.begun) return 0;
     // The program asks again and again. Each look here stands for several of them.
     return until(m, 1e6, 200, () => (this.done(m) ? this.last(m) : undefined), 0);
@@ -78,6 +122,9 @@ const converter = (shift: number, usual: number) => ({
     'int16_t readADC_Differential_1_3()': difference(0x2000),
     'int16_t readADC_Differential_2_3()': difference(0x3000),
     'void startADCReading(uint16_t way, bool continuous)': (m: Machine, d: Volts, way: number, on: number) => d.measure(m, way & 0x7000, !!on),
+    'void startComparator_SingleEnded(uint8_t channel, int16_t threshold)': (m: Machine, d: Volts, input: number, limit: number) => {
+      if (input <= 3) d.guard(m, input, limit << d.shift);
+    },
     'bool conversionComplete()': (m: Machine, d: Volts) => Number(d.done(m)),
     'int16_t getLastConversionResults()': (m: Machine, d: Volts) => d.last(m),
     'float computeVolts(int16_t counts)': (m: Machine, d: Volts, counts: number) => (takes(m, 25), Math.fround(counts * (d.span / (32768 >> d.shift)))),
@@ -89,16 +136,16 @@ const converter = (shift: number, usual: number) => ({
   },
 });
 
-const rates = (chip: string, list: number[]) => Object.fromEntries(list.map((n, i) => [`RATE_${chip}_${n}SPS`, i * 0x20]));
+const rates = (chip: string, list: number[]) => Object.fromEntries(list.map((n, i) => [`RATE_${chip}_${n}SPS`, Math.min(i, list.indexOf(n)) * 0x20]));
 const WAYS = ['DIFF_0_1', 'DIFF_0_3', 'DIFF_1_3', 'DIFF_2_3', 'SINGLE_0', 'SINGLE_1', 'SINGLE_2', 'SINGLE_3'];
 
 export const ADS1X15: Library = {
-  code: 'typedef enum { GAIN_TWOTHIRDS = 0x0000, GAIN_ONE = 0x0200, GAIN_TWO = 0x0400, GAIN_FOUR = 0x0600, GAIN_EIGHT = 0x0800, GAIN_SIXTEEN = 0x0A00 } adsGain_t;',
+  code: 'typedef enum { GAIN_TWOTHIRDS = 0x0000, GAIN_ONE = 0x0200, GAIN_TWO = 0x0400, GAIN_FOUR = 0x0600, GAIN_EIGHT = 0x0800, GAIN_SIXTEEN = 0x0A00 } adsGain_t;\nconst uint16_t MUX_BY_CHANNEL[] = { 0x4000, 0x5000, 0x6000, 0x7000 };',
   classes: { Adafruit_ADS1115: converter(0, 0x80), Adafruit_ADS1015: converter(4, 0x80) },
   constants: {
     ADS1X15_ADDRESS: 0x48,
-    ...rates('ADS1115', [8, 16, 32, 64, 128, 250, 475, 860]),
-    ...rates('ADS1015', [128, 250, 490, 920, 1600, 2400, 3300]),
+    ...rates('ADS1115', RATES[0]!),
+    ...rates('ADS1015', RATES[1]!),
     ...Object.fromEntries(WAYS.map((way, i) => [`ADS1X15_REG_CONFIG_MUX_${way}`, i * 0x1000])),
   },
   needs: ['Wire.h'],

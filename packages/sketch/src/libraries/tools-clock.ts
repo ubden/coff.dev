@@ -207,6 +207,19 @@ class Clock {
   }
 }
 
+/** The time of an alarm. An alarm has no month, so the library takes the May of 2000: there the 1st is a Monday, day 1 of the week. */
+const alarmTime = (m: Machine, c: Clock, second: boolean): DateTime => {
+  const bytes = c.read(m, second ? 0x0b : 0x07, second ? 3 : 4);
+  const [seconds, minute, hour, day] = (second ? [0, ...bytes] : bytes) as [number, number, number, number];
+  return new DateTime(2000, 5, fromBcd(day & (day & 0x40 ? 0x0f : 0x3f)), fromBcd(hour & 0x3f), fromBcd(minute & 0x7f), fromBcd(seconds & 0x7f));
+};
+/** Which parts of an alarm do not matter, in the numbers of its enum. */
+const alarmForm = (m: Machine, c: Clock, second: boolean): number => {
+  const bytes = c.read(m, second ? 0x0b : 0x07, second ? 3 : 4);
+  const form = bytes.reduce((sum, byte, i) => sum | ((byte >> 7) << i), 0);
+  return form | ((bytes.at(-1)! >> 6) & 1 ? (second ? 8 : 0x10) : 0);
+};
+
 const change = (m: Machine, c: Clock, place: number, mask: number, bits: number): void => c.write(m, place, (c.one(m, place) & ~mask) | bits);
 
 const common: LibClass['methods'] = {
@@ -234,6 +247,10 @@ const DS3231: LibClass = {
     'void writeSqwPinMode(int mode)': (m: Machine, c: Clock, mode: number) => change(m, c, CONTROL, 0x1c, mode & 0x1c),
     'bool setAlarm1(DateTime time, int form)': (m: Machine, c: Clock, d: DateTime, form: number) => c.alarm(m, false, d, form),
     'bool setAlarm2(DateTime time, int form)': (m: Machine, c: Clock, d: DateTime, form: number) => c.alarm(m, true, d, form),
+    'DateTime getAlarm1()': (m: Machine, c: Clock) => alarmTime(m, c, false),
+    'DateTime getAlarm2()': (m: Machine, c: Clock) => alarmTime(m, c, true),
+    'int getAlarm1Mode()': (m: Machine, c: Clock) => alarmForm(m, c, false),
+    'int getAlarm2Mode()': (m: Machine, c: Clock) => alarmForm(m, c, true),
     'void disableAlarm(uint8_t number)': (m: Machine, c: Clock, n: number) => change(m, c, CONTROL, n & 3, 0),
     'void clearAlarm(uint8_t number)': (m: Machine, c: Clock, n: number) => change(m, c, STATUS, n & 3, 0),
     'bool alarmFired(uint8_t number)': (m: Machine, c: Clock, n: number) => (c.one(m, STATUS) >> (n - 1)) & 1,

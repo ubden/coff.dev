@@ -1,46 +1,32 @@
 import { memory, takes } from '../core.ts';
 import type { LibClass, Library } from '../library.ts';
 import { FnRef, type Machine } from '../machine.ts';
+import { background, forget } from './tools-help.ts';
 
 /** Calls a function again and again while the program does something else. For ESP32 and ESP8266. */
 class Ticker {
-  private readonly slots = new WeakMap<Machine, number>();
+  private readonly places = new WeakMap<Machine, number>();
 
   start(m: Machine, ms: number, again: boolean, run: unknown, values: unknown[]): void {
     this.stop(m);
     if (!(run instanceof FnRef)) return;
     takes(m, 0, 10);
-    const { interrupts } = memory(m);
     const period = Math.max(1, ms) * 1000;
     let due = m.time + period;
-    // It takes a place among the pins that can interrupt the program, with a number that no pin has.
-    // Whoever looks at the "level" of this place looks at the clock.
-    let slot = -1;
-    while (interrupts.has(slot)) slot--;
-    interrupts.set(slot, {
-      fn: run,
-      mode: 0,
-      get last() {
-        if (m.time >= due) {
-          m.call(run, ...values);
-          due = again ? Math.max(due + period, m.time) : Infinity;
-          if (!again) interrupts.delete(slot);
-        }
-        return 0 as const;
-      },
-      set last(_) {},
+    const place = background(m, () => {
+      if (m.time < due) return;
+      m.call(run, ...values);
+      due = again ? Math.max(due + period, m.time) : Infinity;
+      if (!again) forget(m, place);
     });
-    this.slots.set(m, slot);
-    m.world.watching = true;
+    this.places.set(m, place);
   }
 
   stop(m: Machine): void {
-    const slot = this.slots.get(m);
-    if (slot === undefined) return;
-    memory(m).interrupts.delete(slot);
-    this.slots.delete(m);
+    forget(m, this.places.get(m));
+    this.places.delete(m);
   }
-  active = (m: Machine): boolean => memory(m).interrupts.has(this.slots.get(m) ?? 0);
+  active = (m: Machine): boolean => this.places.has(m) && memory(m).interrupts.has(this.places.get(m)!);
 }
 
 const ways: [name: string, unit: string, ms: number, again: boolean][] = [

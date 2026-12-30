@@ -743,3 +743,183 @@ describe('MCP3008', () => {
     expect([1, 0].map(read)).toEqual([768, 0]);
   });
 });
+
+describe('MPU-6050 with its own processor (DMP)', () => {
+  const wires = [...five('VCC'), 'u:D2 d:INT'];
+  const program = (begin: string, header = 'MPU6050_6Axis_MotionApps20.h') => `
+#include "I2Cdev.h"
+#include "${header}"
+#include "Wire.h"
+MPU6050 mpu;
+uint8_t buffer[64];
+Quaternion q; VectorInt16 aa, aaReal; VectorFloat gravity;
+float ypr[3];
+volatile bool ready = false;
+volatile int calls = 0;
+void dmpDataReady() { ready = true; calls++; }
+void setup() {
+  Wire.begin();
+  Wire.setClock(400000);
+  Serial.begin(115200);
+  mpu.initialize();
+  pinMode(2, INPUT);
+  Serial.println(mpu.testConnection() ? F("MPU6050 connection successful") : F("MPU6050 connection failed"));
+  ${begin}
+  attachInterrupt(digitalPinToInterrupt(2), dmpDataReady, RISING);
+}
+void loop() {
+  if (!mpu.dmpGetCurrentFIFOPacket(buffer)) return;
+  mpu.dmpGetQuaternion(&q, buffer);
+  mpu.dmpGetGravity(&gravity, &q);
+  mpu.dmpGetYawPitchRoll(ypr, &q, &gravity);
+  Serial.print(ypr[1] * 180 / M_PI); Serial.print(" "); Serial.print(ypr[2] * 180 / M_PI); Serial.print(" "); Serial.print(q.getMagnitude()); Serial.print(" "); Serial.println(calls);
+}`;
+
+  it('gives the angles of the example that comes with the library', () => {
+    const t = new Trial({ u: UNO, d: 'generic/gy-521' }, wires, program('if (mpu.dmpInitialize() == 0) { mpu.CalibrateGyro(6); mpu.setDMPEnabled(true); }'));
+    t.sense('d', { roll: 30, pitch: 0, spin: 0 }).run(1.2);
+    expect(t.text).toContain('MPU6050 connection successful');
+    const [pitch, roll, long, calls] = last(t).split(' ').map(Number) as [number, number, number, number];
+    expect(Math.abs(pitch)).toBeLessThan(1);
+    expect(Math.abs(roll - 30)).toBeLessThan(1);
+    expect(long).toBeCloseTo(1, 1);
+    // The pin INT has called the program for the packets.
+    expect(calls).toBeGreaterThan(20);
+    expect(t.notes).toEqual([]);
+  });
+
+  it('says what is missing when no packet comes', () => {
+    const off = new Trial({ u: UNO, d: 'generic/gy-521' }, wires, program('mpu.dmpInitialize();')).run(0.8);
+    expect(off.notes).toEqual([expect.stringContaining('mpu.setDMPEnabled(true); is missing')]);
+    const never = new Trial({ u: UNO, d: 'generic/gy-521' }, wires, program('mpu.setDMPEnabled(true);', 'MPU6050_6Axis_MotionApps612.h')).run(0.3);
+    expect(never.notes).toEqual([expect.stringContaining('mpu.dmpInitialize(); is missing')]);
+  });
+
+  it('notices a movement with the motion interrupt', () => {
+    const t = new Trial({ u: UNO, d: 'generic/gy-521' }, five('VCC'), `
+#include <Adafruit_MPU6050.h>
+Adafruit_MPU6050 mpu;
+void setup(void) {
+  Serial.begin(115200);
+  if (!mpu.begin()) Serial.println("Failed to find MPU6050 chip");
+  mpu.setHighPassFilter(MPU6050_HIGHPASS_0_63_HZ);
+  mpu.setMotionDetectionThreshold(1);
+  mpu.setMotionDetectionDuration(20);
+  mpu.setInterruptPinLatch(true);
+  mpu.setInterruptPinPolarity(true);
+  mpu.setMotionInterrupt(true);
+}
+void loop() {
+  if (mpu.getMotionInterruptStatus()) {
+    sensors_event_t a, g, temp;
+    mpu.getEvent(&a, &g, &temp);
+    Serial.println(a.acceleration.z);
+  }
+  delay(10);
+}`).sense('d', { roll: 0, pitch: 0 }).run(0.5);
+    expect(t.text).toBe('');
+    t.sense('d', { roll: 60 }).run(0.3);
+    expect(lines(t)).toHaveLength(1);
+    expect(Number(t.text)).toBeCloseTo(9.81 / 2, 0);
+  });
+});
+
+describe('sensors that work beside the program', () => {
+  it('takes turns with two distance sensors through ping_timer()', () => {
+    const t = new Trial({ u: 'arduino/mega-2560-rev3', a: 'generic/hc-sr04', b: 'generic/hc-sr04' }, ['u:5V1 a:VCC', 'u:GND1 a:GND', 'u:5V1 b:VCC', 'u:GND1 b:GND', 'u:D41 a:Trig', 'u:D42 a:Echo', 'u:D43 b:Trig', 'u:D44 b:Echo'], `
+#include <NewPing.h>
+#define SONAR_NUM 2
+#define PING_INTERVAL 33
+unsigned long pingTimer[SONAR_NUM], loops = 0;
+unsigned int cm[SONAR_NUM];
+uint8_t currentSensor = 0;
+NewPing sonar[SONAR_NUM] = { NewPing(41, 42, 200), NewPing(43, 44, 200) };
+void setup() {
+  Serial.begin(115200);
+  pingTimer[0] = millis() + 75;
+  for (uint8_t i = 1; i < SONAR_NUM; i++) pingTimer[i] = pingTimer[i - 1] + PING_INTERVAL;
+}
+void loop() {
+  loops++;
+  for (uint8_t i = 0; i < SONAR_NUM; i++) {
+    if (millis() >= pingTimer[i]) {
+      pingTimer[i] += PING_INTERVAL * SONAR_NUM;
+      if (i == 0 && currentSensor == SONAR_NUM - 1) oneSensorCycle();
+      sonar[currentSensor].timer_stop();
+      currentSensor = i;
+      cm[currentSensor] = 0;
+      sonar[currentSensor].ping_timer(echoCheck);
+    }
+  }
+}
+void echoCheck() {
+  if (sonar[currentSensor].check_timer()) cm[currentSensor] = sonar[currentSensor].ping_result / US_ROUNDTRIP_CM;
+}
+void oneSensorCycle() {
+  Serial.print(cm[0]); Serial.print(" "); Serial.print(cm[1]); Serial.print(" "); Serial.println(loops > 200);
+  loops = 0;
+}`);
+    t.sense('a', { centimetres: 25 }).sense('b', { centimetres: 300 }).run(0.4);
+    // The second one sees nothing within 200 cm, and the program has not waited for either.
+    expect(last(t)).toBe('25 0 1');
+    t.sense('b', { centimetres: 60 }).run(0.3);
+    const [near, far] = last(t).split(' ').map(Number) as [number, number];
+    expect(near).toBe(25);
+    expect(Math.abs(far - 60)).toBeLessThanOrEqual(1);
+  });
+
+  it('calls a function when an ADS1115 has a result, and when it is too high', () => {
+    const board = { u: UNO, d: 'adafruit/ads1115-breakout', p: 'generic/potentiometer' };
+    const wires = [...five('VIN'), 'u:D3 d:ALRT', 'u:3V3 d:A0'];
+    const source = (start: string) => `
+#include <Adafruit_ADS1X15.h>
+Adafruit_ADS1115 ads;
+volatile bool new_data = false;
+int count = 0;
+void onAlert() { new_data = true; }
+void setup() {
+  Serial.begin(115200);
+  ads.begin();
+  pinMode(3, INPUT);
+  attachInterrupt(digitalPinToInterrupt(3), onAlert, FALLING);
+  ${start}
+}
+void loop() {
+  if (!new_data) return;
+  new_data = false;
+  count++;
+  Serial.print(count); Serial.print(" "); Serial.println(ads.computeVolts(ads.getLastConversionResults()), 2);
+}`;
+    const on = new Trial(board, wires, source('ads.startADCReading(MUX_BY_CHANNEL[0], /*continuous=*/true);')).run(0.51);
+    // 128 results in a second.
+    expect(lines(on).length).toBeGreaterThan(58);
+    expect(lines(on).length).toBeLessThan(66);
+    expect(last(on)).toMatch(/ 3\.30$/);
+    expect(new Trial(board, wires, source('ads.startComparator_SingleEnded(0, 10000);')).run(0.1).text).toContain('1 3.30');
+    // 20000 counts are 3.75 V.
+    expect(new Trial(board, wires, source('ads.startComparator_SingleEnded(0, 20000);')).run(0.1).text).toBe('');
+  });
+
+  it('says why the pulse is wrong when samples get lost', () => {
+    const t = new Trial({ u: ESP, d: 'generic/max30102-module' }, ['u:3V3 d:VIN', 'u:GND1 d:GND1', 'u:GPIO21 d:SDA', 'u:GPIO22 d:SCL'], `
+#include "MAX30105.h"
+MAX30105 particleSensor;
+void setup() { Serial.begin(115200); particleSensor.begin(Wire, I2C_SPEED_FAST); particleSensor.setup(60, 4, 2, 100, 411, 4096); }
+void loop() {
+  while (particleSensor.available() == false) particleSensor.check();
+  long red = particleSensor.getRed(), infrared = particleSensor.getIR();
+  particleSensor.nextSample();
+}`).sense('d', { touch: 1 }).run(0.5);
+    expect(t.notes).toEqual([expect.stringContaining('getFIFORed()')]);
+  });
+
+  it('knows the line that slows an ESP32 down for the HX711', () => {
+    const t = new Trial({ u: ESP }, [], `
+#include "HX711.h"
+#include "soc/rtc.h"
+HX711 scale;
+void setup() { Serial.begin(115200); rtc_clk_cpu_freq_set(RTC_CPU_FREQ_80M); scale.begin(16, 4); Serial.println("HX711 Demo"); }
+void loop() { delay(100); }`).run(0.1);
+    expect(t.text).toBe('HX711 Demo');
+  });
+});

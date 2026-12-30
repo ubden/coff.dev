@@ -46,6 +46,8 @@ export interface Turn {
   shows: number;
   /** Real turns in a minute of a motor that runs on, below zero when it runs the other way. */
   perMinute?: number;
+  /** A step motor that cannot follow its coils: they turn too fast or in the wrong order. */
+  lost?: boolean;
 }
 
 export type Level = boolean | undefined;

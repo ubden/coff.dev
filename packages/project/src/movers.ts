@@ -239,7 +239,7 @@ export function buildMover(kit: Kit): boolean {
       for (const [a, b] of pairs) add(new Line(uid, [a, b], [node(a), node(b)], 1 / ohms));
       // One turn of the magnet is four full steps. How far it has turned, since when, and where it is pulled.
       const quick = (speed / degrees) * 90;
-      memory.push(0, 0, 0, 0);
+      memory.push(0, 0, 0, 0, 0);
       const place = (): number => {
         const [was, since, goal, pulled] = memory as [number, number, number, number];
         if (!pulled) return was;
@@ -252,7 +252,11 @@ export function buildMover(kit: Kit): boolean {
       const pull = (x: number, y: number, least: number) => {
         const pulled = Math.hypot(x, y) > least ? 1 : 0;
         const goal = pulled ? (Math.atan2(y, x) * 180) / Math.PI : 0;
-        if (pulled !== memory[3] || Math.abs(way(goal - memory[2]!)) > 0.01) memory.splice(0, 4, place(), socket.now(), goal, pulled);
+        if (pulled === memory[3] && Math.abs(way(goal - memory[2]!)) <= 0.01) return;
+        const here = place();
+        // A full step pulls a quarter turn ahead. Further than that, the magnet has not kept up with the step before.
+        const late = pulled ? (Math.abs(way(goal - here)) > 100 ? 1 : -0.5) : 0;
+        memory.splice(0, 5, here, socket.now(), goal, pulled, Math.min(9, Math.max(0, memory[4]! + late)));
       };
       if (common) {
         // Each coil pulls the magnet to its side, with all its force or not at all.
@@ -274,7 +278,7 @@ export function buildMover(kit: Kit): boolean {
       }
       chip.turn = () => {
         const turn = (place() / 90) * degrees;
-        return { turn, shows: turn };
+        return { turn, shows: turn, lost: memory[4]! > 5 };
       };
       return true;
     }

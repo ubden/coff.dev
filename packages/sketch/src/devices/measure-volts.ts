@@ -26,6 +26,12 @@ export class Ads1115 extends Device {
     return 1 / SPEEDS[(this.setting >> 5) & 7]!;
   }
 
+  /** The last result, as a program would fetch it. */
+  get result(): number {
+    this.settle();
+    return (this.words[0]! << 16) >> 16;
+  }
+
   /** Nothing holds this input. */
   open(input: number): boolean {
     const pin = this.jobs('in')[input];

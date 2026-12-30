@@ -33,6 +33,10 @@ const ENDINGS: Record<number, string> = {
   5: 'Internal error in the code. Should not happen.', 6: 'Invalid argument.', 7: 'The CRC_A does not match.', 255: 'A MIFARE PICC responded with NAK.',
 };
 
+/** Versions of the chip by the number that it gives. */
+const VERSIONS: Record<number, string> = { 0x88: '(clone)', 0x90: 'v0.0', 0x91: 'v1.0', 0x92: 'v2.0', 0x12: 'counterfeit chip' };
+const FAKE = 0x12;
+
 /** Kinds of cards by the byte that a card gives back when it is chosen. */
 const KINDS: Record<number, number> = { 0x04: 255, 0x09: 3, 0x08: 4, 0x18: 5, 0x00: 6, 0x10: 7, 0x11: 7, 0x01: 9, 0x20: 1, 0x40: 2 };
 const KIND_NAMES: Record<number, string> = {
@@ -59,8 +63,8 @@ interface Reply {
 
 /** The library talks to the chip over SPI, and the chip talks to the card. */
 class Reader {
-  private readonly select: number;
-  private readonly resetPin: number;
+  select: number;
+  resetPin: number;
   private begun = false;
   readonly uid = new Uid();
 
@@ -244,6 +248,25 @@ function dump(m: Machine, r: Reader, uid: Uid): void {
   say(m, '\r\n');
 }
 
+/** Registers with the names of the library, from address 1 on. A dot stands for one that nobody uses. */
+const PLACES = `CommandReg ComIEnReg DivIEnReg ComIrqReg DivIrqReg ErrorReg Status1Reg Status2Reg FIFODataReg FIFOLevelReg WaterLevelReg ControlReg BitFramingReg CollReg . .
+ModeReg TxModeReg RxModeReg TxControlReg TxASKReg TxSelReg RxSelReg RxThresholdReg DemodReg . . MfTxReg MfRxReg . SerialSpeedReg . CRCResultRegH CRCResultRegL . ModWidthReg . RFCfgReg
+GsNReg CWGsPReg ModGsPReg TModeReg TPrescalerReg TReloadRegH TReloadRegL TCounterValueRegH TCounterValueRegL . TestSel1Reg TestSel2Reg TestPinEnReg TestPinValueReg TestBusReg AutoTestReg
+VersionReg AnalogTestReg TestDAC1Reg TestDAC2Reg TestADCReg`.split(/\s+/);
+/** What the library calls its numbers. */
+const NAMES: Record<string, Record<string, number>> = {
+  StatusCode: { STATUS_OK: 0, STATUS_ERROR: 1, STATUS_COLLISION: 2, STATUS_TIMEOUT: 3, STATUS_NO_ROOM: 4, STATUS_INTERNAL_ERROR: 5, STATUS_INVALID: 6, STATUS_CRC_WRONG: 7, STATUS_MIFARE_NACK: REFUSED },
+  PICC_Type: {
+    PICC_TYPE_UNKNOWN: 0, PICC_TYPE_ISO_14443_4: 1, PICC_TYPE_ISO_18092: 2, PICC_TYPE_MIFARE_MINI: 3, PICC_TYPE_MIFARE_1K: 4, PICC_TYPE_MIFARE_4K: 5, PICC_TYPE_MIFARE_UL: 6,
+    PICC_TYPE_MIFARE_PLUS: 7, PICC_TYPE_MIFARE_DESFIRE: 8, PICC_TYPE_TNP3XXX: 9, PICC_TYPE_NOT_COMPLETE: 255,
+  },
+  PICC_Command: { PICC_CMD_REQA: 0x26, PICC_CMD_WUPA: 0x52, PICC_CMD_HLTA: 0x50, PICC_CMD_MF_AUTH_KEY_A: 0x60, PICC_CMD_MF_AUTH_KEY_B: 0x61, PICC_CMD_MF_READ: 0x30, PICC_CMD_MF_WRITE: 0xa0 },
+  MIFARE_Misc: { MF_ACK: 0xa, MF_KEY_SIZE: 6 },
+  PCD_RxGain: { RxGain_18dB: 0, RxGain_23dB: 0x10, RxGain_33dB: 0x40, RxGain_38dB: 0x50, RxGain_43dB: 0x60, RxGain_48dB: 0x70, RxGain_min: 0, RxGain_avg: 0x40, RxGain_max: 0x70 },
+  // An address stands one place higher, as it goes over the wires.
+  PCD_Register: Object.fromEntries(PLACES.flatMap((word, i) => (word === '.' ? [] : [[word, (i + 1) << 1]]))),
+};
+
 const bytesAt = (r: Ref, count: number): number[] => (r.at.slice(r.i, r.i + count) as number[]).map((b) => b & 255);
 
 export const MFRC522: Library = {
@@ -260,6 +283,15 @@ export const MFRC522: Library = {
       },
       methods: {
         'void PCD_Init()': (m: Machine, r: Reader) => r.init(m),
+        'void PCD_Init(uint8_t select, uint8_t resetPin)': (m: Machine, r: Reader, select: number, resetPin: number) => {
+          Object.assign(r, { select, resetPin });
+          return r.init(m);
+        },
+        // The real chip sends 64 known bytes. The one here is never broken, so it only has to answer.
+        'bool PCD_PerformSelfTest()': (m: Machine, r: Reader) => {
+          const version = r.get(m, VERSION);
+          return r.reset(m, () => Number(version in VERSIONS && version !== FAKE));
+        },
         'void PCD_Reset()': (m: Machine, r: Reader) => r.reset(m),
         'void PCD_AntennaOn()': (m: Machine, r: Reader) => r.antenna(m, true),
         'void PCD_AntennaOff()': (m: Machine, r: Reader) => r.antenna(m, false),
@@ -269,8 +301,7 @@ export const MFRC522: Library = {
         'void PCD_WriteRegister(uint8_t place, uint8_t value)': (m: Machine, r: Reader, place: number, value: number) => r.set(m, place >> 1, value),
         'void PCD_DumpVersionToSerial()': (m: Machine, r: Reader) => {
           const version = r.get(m, VERSION);
-          const names: Record<number, string> = { 0x88: '(clone)', 0x90: 'v0.0', 0x91: 'v1.0', 0x92: 'v2.0', 0x12: 'counterfeit chip' };
-          say(m, `Firmware Version: 0x${hex(version)} = ${names[version] ?? '(unknown)'}\r\n`);
+          say(m, `Firmware Version: 0x${hex(version)} = ${VERSIONS[version] ?? '(unknown)'}\r\n`);
           if (version === 0 || version === 255) say(m, 'WARNING: Communication failure, is the MFRC522 properly connected?\r\n');
         },
         'bool PICC_IsNewCardPresent()': (m: Machine, r: Reader) => (takes(m, 60, 4), Number(r.present(m))),
@@ -311,15 +342,14 @@ export const MFRC522: Library = {
         'void PICC_DumpDetailsToSerial(Uid uid)': (m: Machine, _r: Reader, uid: Uid) => describe(m, uid),
         'void PICC_DumpToSerial(Uid uid)': (m: Machine, r: Reader, uid: Uid) => dump(m, r, uid),
       },
-      fields: { 'Uid uid': (r: Reader) => r.uid },
+      fields: {
+        'Uid uid': (r: Reader) => r.uid,
+        // Many programs write mfrc522.STATUS_OK instead of MFRC522::STATUS_OK.
+        ...Object.fromEntries(Object.entries(NAMES).flatMap(([name, values]) => Object.entries(values).map(([word, value]) => [`${name} ${word}`, () => value]))),
+      },
     },
   },
   code: `struct MIFARE_Key { byte keyByte[6]; };
-enum StatusCode { STATUS_OK, STATUS_ERROR, STATUS_COLLISION, STATUS_TIMEOUT, STATUS_NO_ROOM, STATUS_INTERNAL_ERROR, STATUS_INVALID, STATUS_CRC_WRONG, STATUS_MIFARE_NACK = 0xff };
-enum PICC_Type { PICC_TYPE_UNKNOWN, PICC_TYPE_ISO_14443_4, PICC_TYPE_ISO_18092, PICC_TYPE_MIFARE_MINI, PICC_TYPE_MIFARE_1K, PICC_TYPE_MIFARE_4K, PICC_TYPE_MIFARE_UL, PICC_TYPE_MIFARE_PLUS, PICC_TYPE_MIFARE_DESFIRE, PICC_TYPE_TNP3XXX, PICC_TYPE_NOT_COMPLETE = 0xff };
-enum PICC_Command { PICC_CMD_REQA = 0x26, PICC_CMD_WUPA = 0x52, PICC_CMD_HLTA = 0x50, PICC_CMD_MF_AUTH_KEY_A = 0x60, PICC_CMD_MF_AUTH_KEY_B = 0x61, PICC_CMD_MF_READ = 0x30, PICC_CMD_MF_WRITE = 0xA0 };
-enum MIFARE_Misc { MF_ACK = 0xA, MF_KEY_SIZE = 6 };
-enum PCD_RxGain { RxGain_18dB = 0x00, RxGain_23dB = 0x10, RxGain_33dB = 0x40, RxGain_38dB = 0x50, RxGain_43dB = 0x60, RxGain_48dB = 0x70, RxGain_min = 0x00, RxGain_avg = 0x40, RxGain_max = 0x70 };`,
-  constants: { VersionReg: ['uint8_t', VERSION << 1] },
+${Object.entries(NAMES).map(([name, values]) => `enum ${name} { ${Object.entries(values).map(([word, value]) => `${word} = ${value}`).join(', ')} };`).join('\n')}`,
   needs: ['SPI.h'],
 };

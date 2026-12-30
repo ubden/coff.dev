@@ -674,3 +674,95 @@ describe('IRremote', () => {
     expect(remote(today.replace('IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK);', '')).notes[0]).toContain('never started');
   });
 });
+
+describe('programs as the examples of the libraries write them', () => {
+  it('reads an alarm back from a DS3231', () => {
+    const t = new Trial({ u: UNO, c: 'generic/ds3231-zs-042' }, ['u:5V c:VCC', 'u:GND1 c:GND', 'u:A4 c:SDA', 'u:A5 c:SCL'], once('#include <RTClib.h>\nRTC_DS3231 rtc;', `
+  rtc.begin();
+  rtc.setAlarm1(DateTime(2026, 12, 30, 18, 5, 9), DS3231_A1_Hour);
+  DateTime alarm1 = rtc.getAlarm1();
+  Ds3231Alarm1Mode mode1 = rtc.getAlarm1Mode();
+  char date[12] = "DD hh:mm:ss";
+  alarm1.toString(date);
+  Serial.println(date);
+  Serial.println(mode1 == DS3231_A1_Hour);
+  rtc.setAlarm2(DateTime(2026, 12, 30, 7, 45, 0), DS3231_A2_Day);
+  Serial.println(rtc.getAlarm2().dayOfTheWeek()); Serial.println(rtc.getAlarm2().minute());
+  Serial.println(rtc.getAlarm2Mode() == DS3231_A2_Day);`)).run(0.2);
+    // The 30th of December 2026 is a Wednesday, day 3.
+    expect(t.text.split(/\r?\n/)).toEqual(['30 18:05:09', '1', '3', '45', '1']);
+  });
+
+  it('takes the names of the MFRC522 through the object and tests the chip', () => {
+    const t = new Trial({ u: UNO, r: 'generic/rfid-rc522' }, ['u:3V3 r:3.3V', 'u:GND1 r:GND', 'u:D9 r:RST', 'u:D10 r:SDA', 'u:D11 r:MOSI', 'u:D12 r:MISO', 'u:D13 r:SCK'], `
+#include <SPI.h>
+#include <MFRC522.h>
+MFRC522 mfrc522(10, 9);
+void setup() {
+  Serial.begin(9600);
+  SPI.begin();
+  mfrc522.PCD_Init();
+  Serial.println(mfrc522.PCD_PerformSelfTest() ? F("OK") : F("DEFECT or UNKNOWN"));
+  mfrc522.PCD_Init();
+  mfrc522.PCD_SetAntennaGain(mfrc522.RxGain_max);
+  Serial.println(mfrc522.PCD_GetAntennaGain() == MFRC522::RxGain_48dB);
+  Serial.println(mfrc522.PCD_ReadRegister(mfrc522.VersionReg), HEX);
+}
+void loop() {
+  if (!mfrc522.PICC_IsNewCardPresent() || !mfrc522.PICC_ReadCardSerial()) return;
+  MFRC522::PICC_Type type = mfrc522.PICC_GetType(mfrc522.uid.sak);
+  if (type == mfrc522.PICC_TYPE_MIFARE_1K) Serial.println("1K");
+  mfrc522.PICC_HaltA();
+}`).run(0.3).sense('r', { card: 1 }).run(0.2);
+    expect(t.text.split(/\r?\n/)).toEqual(['OK', '1', '92', '1K']);
+  });
+
+  it('keeps numbers with the functions of the ESP32, which an Uno does not have', () => {
+    const t = new Trial({ u: ESP }, [], once('#include "EEPROM.h"', `
+  if (!EEPROM.begin(64)) Serial.println("failed to initialise EEPROM");
+  EEPROM.writeByte(0, 200);
+  EEPROM.writeInt(1, -2147483647);
+  EEPROM.writeFloat(5, 3.25);
+  EEPROM.writeULong(9, 4294967295);
+  EEPROM.writeBool(13, true);
+  EEPROM.writeString(14, "I love ESP32.");
+  EEPROM.commit();
+  Serial.println(EEPROM.readByte(0)); Serial.println(EEPROM.readInt(1)); Serial.println(EEPROM.readFloat(5)); Serial.println(EEPROM.readULong(9)); Serial.println(EEPROM.readBool(13)); Serial.println(EEPROM.readString(14));`)).run(0.2);
+    expect(t.text.split(/\r?\n/)).toEqual(['200', '-2147483647', '3.25', '4294967295', '1', 'I love ESP32.']);
+    expect(() => alone('#include <EEPROM.h>', 'EEPROM.write(0, 5); EEPROM.commit();').run(0.1)).toThrow('Everything is stored at once here');
+    expect(() => alone('#include <EEPROM.h>', 'EEPROM.writeInt(0, 5);').run(0.1)).toThrow('EEPROM.put(address, value)');
+  });
+
+  it('knows how long a button was held when it is let go', () => {
+    const t = new Trial({ u: UNO, b: 'generic/push-button-6mm' }, ['u:D2 b:1', 'b:3 u:GND1'], `
+#include <OneButton.h>
+OneButton button(2, true);
+void onStop() { Serial.println(button.getPressedMs()); }
+void onClick(OneButton *b) { Serial.println(b->getNumberClicks()); }
+void setup() { Serial.begin(115200); button.attachLongPressStop(onStop); button.attachClick(onClick, &button); }
+void loop() { button.tick(); delay(1); }`).run(0.1);
+    t.hold('b', { closed: [0] }).run(1.5).hold('b', { closed: [] }).run(0.7);
+    t.hold('b', { closed: [0] }).run(0.1).hold('b', { closed: [] }).run(0.7);
+    const [held, clicks] = t.text.split('\n').map(Number) as [number, number];
+    expect(held).toBeGreaterThan(1450);
+    expect(held).toBeLessThan(1600);
+    expect(clicks).toBe(1);
+  });
+
+  it('sends infrared light for as long as each language needs', () => {
+    const t = alone('#include <IRremote.hpp>\nconst uint16_t rawData[] = {9000, 4500, 560, 560, 560, 1690, 560};\nunsigned long begun;\nvoid took() { Serial.println((micros() - begun) / 100); }', `
+  begun = micros(); IrSender.sendNEC(0x00FFA25D, 32); took();
+  IrSender.begin(4);
+  begun = micros(); IrSender.sendNEC(0x00, 0x34, 1); took();
+  begun = micros(); IrSender.sendSony(0xA90, 12); took();
+  begun = micros(); IrSender.sendRaw(rawData, sizeof(rawData) / sizeof(rawData[0]), 38); took();`).run(0.6);
+    const [old, again, sony, raw] = t.text.split('\n').map(Number) as [number, number, number, number];
+    // 121 steps of 560 microseconds. The repetition starts after 110 ms and takes 21 steps.
+    expect(Math.abs(old - 677)).toBeLessThanOrEqual(2);
+    expect(Math.abs(again - 1217)).toBeLessThanOrEqual(2);
+    // 0xA90 has four bits that are 1: 5 + 12 * 2 + 4 steps of 600.
+    expect(Math.abs(sony - 198)).toBeLessThanOrEqual(2);
+    expect(Math.abs(raw - 174)).toBeLessThanOrEqual(2);
+    expect(t.notes).toEqual([]);
+  });
+});

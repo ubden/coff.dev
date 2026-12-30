@@ -312,6 +312,18 @@ function Contacts({ hands, setHands, placed, item }: Handed) {
 /** A contact without a name of its own: its pins, or the one that is not ground. */
 const byPins = (item: Item, pair: readonly string[]): string => (item.category === 'switch' && item.pins.some((p) => p.id === pair[1] && p.kind === 'ground') ? pair[0]! : pair.join(' – '));
 
+/** A step motor that stands or trembles, because it cannot keep up with its coils. */
+function Lost({ run, uid, onPick }: { run: Run; uid: string; onPick?: () => void }) {
+  const text = useText();
+  if (!run.stands(uid)?.lost) return null;
+  return (
+    <button type="button" className="finding caution" onClick={onPick} disabled={!onPick}>
+      <Icon name="warn" />
+      <span>{text(T.stepsLost)}</span>
+    </button>
+  );
+}
+
 /** What flows through a part right now. */
 export function ItemNow(props: Place) {
   const { placed, item, solved, run } = props;
@@ -334,6 +346,7 @@ export function ItemNow(props: Place) {
       <Phone run={props.run} uid={placed.uid} />
       <Files run={props.run} uid={placed.uid} />
       <Overloads {...props} uid={placed.uid} />
+      <Lost run={run} uid={placed.uid} />
       {facts.length > 0 && (
         <dl>
           {facts.map(([name, value]) => (
@@ -443,6 +456,7 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
         </button>
       )}
       <Overloads {...props} />
+      {present.map(({ placed }) => <Lost key={placed.uid} run={props.run} uid={placed.uid} onPick={() => onPick({ type: 'item', uid: placed.uid })} />)}
       {!props.metering && (
         <section className="now">
           <h3>{text(T.pace)}</h3>

@@ -19,6 +19,8 @@ class Pulse extends Link {
   tail = 0;
   /** Lights that take turns. */
   lights = 1;
+  /** Values of new samples that the program has asked for since the last nextSample(). */
+  private asked = 0;
 
   constructor() {
     super(0x57);
@@ -81,7 +83,15 @@ class Pulse extends Link {
   }
   /** The newest value of a light. It waits up to a quarter of a second for one. */
   newest(m: Machine, light: number): unknown {
+    this.asked++;
     return until(m, 250_000, 1000, () => (this.check(m) ? this.kept[this.head]![light] : undefined), 0);
+  }
+  /** The program is done with the oldest sample. */
+  next(m: Machine): void {
+    if (this.waiting) this.tail = (this.tail + 1) % KEEP;
+    if (this.asked > 1)
+      m.world.note('max30102 pace', 'getRed() ve getIR() her seferinde yeni bir ölçüm bekler, aradaki ölçümler kaybolur ve nabız yanlış çıkar. nextSample() ile birlikte getFIFORed() ve getFIFOIR() yaz.', 'getRed() and getIR() each wait for a new sample, so the ones between are lost and the pulse comes out wrong. Together with nextSample() write getFIFORed() and getFIFOIR().');
+    this.asked = 0;
   }
   warmth(m: Machine, then: (celsius: number) => number): unknown {
     this.write(m, 0x21, 1);
@@ -163,7 +173,7 @@ export const MAX30105: Library = {
         'bool safeCheck(uint8_t ms)': (m: Machine, d: Pulse, ms: number) => until(m, ms * 1000, 1000, () => (d.check(m) ? 1 : undefined), 0),
         'uint16_t check()': (m: Machine, d: Pulse) => d.check(m),
         'uint8_t available()': (m: Machine, d: Pulse) => (takes(m, 2), d.waiting),
-        'void nextSample()': (_m: Machine, d: Pulse) => void (d.waiting && (d.tail = (d.tail + 1) % KEEP)),
+        'void nextSample()': (m: Machine, d: Pulse) => d.next(m),
         'uint32_t getFIFORed()': (_m: Machine, d: Pulse) => d.kept[d.tail]![0],
         'uint32_t getFIFOIR()': (_m: Machine, d: Pulse) => d.kept[d.tail]![1],
         'uint32_t getFIFOGreen()': (_m: Machine, d: Pulse) => d.kept[d.tail]![2],

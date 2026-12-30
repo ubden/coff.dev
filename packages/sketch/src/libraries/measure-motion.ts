@@ -1,8 +1,9 @@
-import { after, mode, takes, write } from '../core.ts';
+import { after, byName, mode, SerialLine, takes, write } from '../core.ts';
 import type { Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
 import { giveEvent, OneSensor } from './climate-sensor.ts';
 import { enumOf, Link, pairOf, put, signedOf } from './measure-link.ts';
+import { repeat } from './tools-help.ts';
 import type { TwoWire } from './wire.ts';
 
 const RADIANS = Math.PI / 180;
@@ -18,7 +19,7 @@ interface Motion {
 }
 
 /** What all libraries for the MPU-6050 do with it. */
-class Mpu extends Link {
+export class Mpu extends Link {
   accel = 0;
   gyro = 0;
 
@@ -136,6 +137,29 @@ const correct = Object.fromEntries(
   }),
 );
 
+const say = (m: Machine, text: string): void => void byName(m, SerialLine)?.write(m, text);
+/** Searches the offsets of three axes and shows a dot for each round. The chip here has no error, so it finds the ones that are there. */
+const calibrate = (m: Machine, d: Mpu, rounds: number): void => {
+  d.motion(m);
+  if (d.lost) return;
+  let left = rounds;
+  say(m, '>');
+  repeat(m, () => {
+    if (left-- <= 0) return undefined;
+    say(m, '.');
+    // A round is about a dozen measurements, a little more than a millisecond each.
+    return m.time + 25_000;
+  });
+};
+/** Bits of the interrupt registers: which events count, and which ones have happened. */
+const events = Object.fromEntries(
+  [['Freefall', 7], ['Motion', 6], ['ZeroMotion', 5], ['FIFOBufferOverflow', 4], ['DataReady', 0]].flatMap(([name, bit]) => [
+    [`void setInt${name}Enabled(bool on)`, (m: Machine, d: Mpu, on: number) => void d.change(m, 0x38, 1 << (bit as number), on ? 255 : 0)],
+    [`bool getInt${name}Enabled()`, (m: Machine, d: Mpu) => (d.byte(m, 0x38) >> (bit as number)) & 1],
+    [`bool getInt${name}Status()`, (m: Machine, d: Mpu) => (d.byte(m, 0x3a) >> (bit as number)) & 1],
+  ]),
+);
+
 /** The library "MPU6050" by Electronic Cats, which most other ones come from. It gives the plain counts of the chip. */
 export const MPU6050: Library = {
   classes: {
@@ -174,7 +198,23 @@ export const MPU6050: Library = {
         'void setClockSource(uint8_t source)': (m: Machine, d: Mpu, clock: number) => void d.change(m, 0x6b, 7, clock),
         'void setSleepEnabled(bool on)': (m: Machine, d: Mpu, on: number) => void d.change(m, 0x6b, 0x40, on ? 0x40 : 0),
         'bool getSleepEnabled()': (m: Machine, d: Mpu) => (d.byte(m, 0x6b) >> 6) & 1,
-        'bool getIntDataReadyStatus()': (m: Machine, d: Mpu) => d.byte(m, 0x3a) & 1,
+        'void setIntEnabled(uint8_t events)': (m: Machine, d: Mpu, bits: number) => void d.write(m, 0x38, bits),
+        'uint8_t getIntEnabled()': (m: Machine, d: Mpu) => d.byte(m, 0x38),
+        'uint8_t getIntStatus()': (m: Machine, d: Mpu) => d.byte(m, 0x3a),
+        ...events,
+        'void setMotionDetectionThreshold(uint8_t threshold)': (m: Machine, d: Mpu, n: number) => void d.write(m, 0x1f, n),
+        'uint8_t getMotionDetectionThreshold()': (m: Machine, d: Mpu) => d.byte(m, 0x1f),
+        'void setMotionDetectionDuration(uint8_t duration)': (m: Machine, d: Mpu, n: number) => void d.write(m, 0x20, n),
+        'uint8_t getMotionDetectionDuration()': (m: Machine, d: Mpu) => d.byte(m, 0x20),
+        'void setDHPFMode(uint8_t mode)': (m: Machine, d: Mpu, filter: number) => void d.change(m, 0x1c, 7, filter),
+        'uint8_t getDHPFMode()': (m: Machine, d: Mpu) => d.byte(m, 0x1c) & 7,
+        'void CalibrateAccel(uint8_t rounds = 15)': calibrate,
+        'void CalibrateGyro(uint8_t rounds = 15)': calibrate,
+        'void PrintActiveOffsets()': (m: Machine, d: Mpu) => {
+          const bytes = [...d.read(m, 0x06, 6), ...d.read(m, 0x13, 6)];
+          say(m, '\r\n//           X Accel  Y Accel  Z Accel   X Gyro   Y Gyro   Z Gyro\r\n//OFFSETS  ');
+          say(m, `${[0, 2, 4, 6, 8, 10].map((i) => String(signedOf(bytes, i)).padStart(8)).join(',')}\r\n`);
+        },
         'void reset()': (m: Machine, d: Mpu) => void d.write(m, 0x6b, 0x80),
         ...correct,
       },
@@ -185,6 +225,8 @@ export const MPU6050: Library = {
     ...Object.fromEntries([2, 4, 8, 16].map((g, i) => [`MPU6050_ACCEL_FS_${g}`, i])),
     ...Object.fromEntries([250, 500, 1000, 2000].map((v, i) => [`MPU6050_GYRO_FS_${v}`, i])),
     ...Object.fromEntries([256, 188, 98, 42, 20, 10, 5].map((v, i) => [`MPU6050_DLPF_BW_${v}`, i])),
+    ...Object.fromEntries([['RESET', 0], ['5', 1], ['2P5', 2], ['1P25', 3], ['0P63', 4], ['HOLD', 7]].map(([name, i]) => [`MPU6050_DHPF_${name}`, i as number])),
+    ...Object.fromEntries([['FF', 7], ['MOT', 6], ['ZMOT', 5], ['FIFO_OFLOW', 4], ['DMP_INT', 1], ['DATA_RDY', 0]].map(([name, bit]) => [`MPU6050_INTERRUPT_${name}_BIT`, bit as number])),
   },
   needs: ['Wire.h'],
 };
@@ -354,6 +396,7 @@ const bitsOf = (name: string, at: number, mask: number, shift: number) => ({
 const status = (bit: number) => (m: Machine, d: Angle) => Number((d.byte(m, 0x0b) & bit) !== 0);
 
 export const AS5600: Library = {
+  code: 'const char AS5600_LIB_VERSION[] = "0.6.7";',
   classes: {
     AS5600: {
       make: {

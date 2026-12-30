@@ -543,3 +543,33 @@ void loop() { ${loop} }`;
     expect(lamp(source('Wire.begin();')).run(0.1).notes[0]).toContain('begin(); is missing in setup');
   });
 });
+
+describe('two pairs of I2C wires', () => {
+  it('reads a BME280 on pins of its own beside an OLED on an ESP32', () => {
+    const t = new Trial({ u: ESP, d: 'generic/bme280-module', o: 'generic/ssd1306-128x64-i2c' }, ['u:3V3 d:VIN', 'u:GND1 d:GND', 'u:GPIO33 d:SDA', 'u:GPIO32 d:SCL', 'u:3V3 o:VCC', 'u:GND1 o:GND', 'u:GPIO21 o:SDA', 'u:GPIO22 o:SCL'], `
+#include <Wire.h>
+#include <Adafruit_Sensor.h>
+#include <Adafruit_BME280.h>
+#include <Adafruit_SSD1306.h>
+TwoWire I2CBME = TwoWire(0);
+TwoWire I2COled = TwoWire(1);
+Adafruit_BME280 bme;
+Adafruit_SSD1306 display(128, 64, &I2COled, -1);
+void setup() {
+  Serial.begin(115200);
+  I2CBME.begin(33, 32, 100000);
+  I2COled.begin(21, 22, 400000);
+  if (!bme.begin(0x76, &I2CBME)) { Serial.println("Could not find a valid BME280 sensor, check wiring!"); while (1); }
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { Serial.println("SSD1306 allocation failed"); while (1); }
+}
+void loop() {
+  Serial.print(bme.readTemperature()); Serial.print(" "); Serial.print(bme.readPressure() / 100.0F); Serial.print(" "); Serial.println(bme.readHumidity());
+  delay(1000);
+}`).sense('d', { celsius: 21, hectopascal: 1003, humidity: 44 }).run(0.5);
+    const [celsius, pressure, humidity] = t.text.split(' ').map(Number) as [number, number, number];
+    expect(celsius).toBeCloseTo(21, 1);
+    expect(pressure).toBeCloseTo(1003, 0);
+    expect(humidity).toBeCloseTo(44, 0);
+    expect(t.notes).toEqual([]);
+  });
+});

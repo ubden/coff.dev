@@ -178,6 +178,7 @@ class OneButton {
   private seenAt = 0;
   private steady = false;
   private called = 0;
+  private lasted = 0;
 
   setup(m: Machine, pin: number, way: number, low: boolean): void {
     this.pin = pin;
@@ -218,6 +219,7 @@ class OneButton {
     } else if (this.state === 'down') {
       if (!down) {
         this.clicks++;
+        this.lasted = passed;
         go('up');
       } else if (passed > this.press) {
         this.tell(m, 'longStart');
@@ -227,6 +229,8 @@ class OneButton {
     } else if (this.state === 'long') {
       if (!down) {
         this.tell(m, 'longStop');
+        // The function that is called now may still ask how long it was.
+        this.lasted = passed;
         this.state = 'wait';
       } else if (now - this.called >= this.every) {
         this.called = now;
@@ -257,8 +261,8 @@ class OneButton {
   get long(): boolean {
     return this.state === 'long';
   }
-  /** Milliseconds since it was pressed. */
-  held = (m: Machine): number => (this.state === 'down' || this.state === 'long' ? millis(m) - this.since : 0);
+  /** How long it has been down by now, or was the last time. */
+  held = (m: Machine): number => (this.state === 'down' || this.state === 'long' ? millis(m) - this.since : this.lasted);
 }
 
 const attach = (event: Event) => (_m: Machine, b: OneButton, ...call: unknown[]): void => {

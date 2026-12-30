@@ -2,6 +2,7 @@ import { SerialLine, digital, mode, pulse, takes } from '../core.ts';
 import { IrReceiver } from '../devices/tools-remote.ts';
 import type { LibClass, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
+import { repeat } from './tools-help.ts';
 
 /** Names of the languages that remote controls speak, by their numbers. */
 const LANGUAGES = ['UNKNOWN', 'PULSE_WIDTH', 'PULSE_DISTANCE', 'APPLE', 'DENON', 'JVC', 'LG', 'NEC', 'NEC2', 'ONKYO', 'PANASONIC', 'KASEIKYO', 'KASEIKYO_DENON', 'KASEIKYO_SHARP', 'KASEIKYO_JVC', 'KASEIKYO_MITSUBISHI', 'RC5', 'RC6', 'RC6A', 'SAMSUNG', 'SAMSUNGLG', 'SAMSUNG48', 'SHARP', 'SONY', 'BANG_OLUFSEN', 'BOSEWAVE', 'LEGO_PF', 'MAGIQUEST', 'WHYNTER', 'MARANTZ', 'FAST', 'OPENLASIR', 'OTHER'];
@@ -177,57 +178,97 @@ const RECEIVER: LibClass = {
   fields: { 'IRData decodedIRData': (r: Receiver) => r.data },
 };
 
-/** Sends light that nobody sees here. The pin flickers as long as the real one would. */
+/** Light on, light off, light on and so on, in microseconds. Each language counts in steps of its own. */
+type Flashes = readonly number[];
+const steps = (step: number, ...list: number[]): number[] => list.map((n) => n * step);
+/** One bit after the other: how many steps the light is on and off for a 0 and for a 1. */
+const bits = (code: number, count: number, highFirst: boolean, zero: readonly [on: number, off: number], one: readonly [on: number, off: number]): number[] =>
+  Array.from({ length: count }, (_, i) => (Math.floor(code / 2 ** (highFirst ? count - 1 - i : i)) % 2 ? one : zero)).flat();
+const nec = (code: number, highFirst = false, count = 32): Flashes => steps(560, 16, 8, ...bits(code, count, highFirst, [1, 1], [1, 3]), 1);
+/** While a button is held, this language only says "the same again". */
+const NEC_AGAIN: Flashes = steps(560, 16, 4, 1);
+const samsung = (code: number): Flashes => steps(560, 8, 8, ...bits(code, 32, false, [1, 1], [1, 3]), 1);
+const sony = (code: number, count: number, highFirst = false): Flashes => steps(600, 4, 1, ...bits(code, count, highFirst, [1, 1], [2, 1]));
+/** A command goes out twice, the second time with all bits turned around. */
+const safe = (command: number): number => (command & 255) + (~command & 255) * 256;
+
+/** The pin that the examples of the library send with. */
+function usualPin(m: Machine): number {
+  const { family, model } = m.world.chip;
+  if (model === 'esp32-s3') return 16;
+  if (model === 'esp32-c3') return 7;
+  return ({ esp32: 4, esp8266: 12, rp2040: 16 } as Partial<Record<string, number>>)[family] ?? 3;
+}
+
+/** Sends light that nobody sees here. The pin flickers just as the real one would. */
 class Sender {
   private readonly pins = new WeakMap<Machine, number>();
   private readonly first: number | undefined;
   constructor(pin?: number) {
     this.first = pin;
   }
-  begin(m: Machine, pin: number): void {
+  /** Without a pin it is the one from the examples of the library. */
+  begin(m: Machine, pin = usualPin(m)): void {
     this.pins.set(m, pin);
     mode(m, pin, 'out');
   }
-  send(m: Machine, repeats: number): number {
+  /** Sends a message, and then another one for each repetition. `period`: from one start to the next. */
+  send(m: Machine, first: Flashes, repeats = 0, again: Flashes = first, period = 110_000, kilohertz = 38): number {
     const pin = this.pins.get(m) ?? this.first;
     if (pin === undefined) {
       m.world.note('ir send', 'IrSender.begin(pin); yazılmadığı için hiçbir şey gönderilmiyor.', 'Nothing is sent because IrSender.begin(pin); is missing.');
       return 0;
     }
-    // Light and dark for 67.5 ms, then the short form each 110 ms.
-    const parts = Array.from({ length: Math.max(0, repeats) + 1 }, (_, i) => [i * 110_000, i ? 11_800 : 67_500] as const);
-    const start = m.time;
-    const end = start + parts.at(-1)![0] + parts.at(-1)![1];
-    const lit = (): boolean => parts.some(([from, long]) => m.time - start >= from && m.time - start < from + long);
-    let now = true;
-    pulse(m, pin, 0.33, 38_000);
-    m.wait = {
-      until: Infinity,
-      each: 500,
-      test: () => {
-        if (m.time >= end) {
-          pulse(m, pin, 0);
-          return 0;
-        }
-        const next = lit();
-        if (next !== now) pulse(m, pin, next ? 0.33 : 0, 38_000);
-        now = next;
-        return undefined;
-      },
-    };
-    return 0;
+    const all = [...first];
+    for (let i = 0; i < repeats; i++) {
+      const before = i ? again : first;
+      const rest = Math.max(0, period - before.reduce((a, b) => a + b, 0));
+      // A message ends with the light on, or with the pause after its last bit.
+      if (before.length % 2) all.push(rest);
+      else all[all.length - 1]! += rest;
+      all.push(...again);
+    }
+    let [place, due] = [0, m.time];
+    return repeat(m, () => {
+      const lit = place < all.length && place % 2 === 0;
+      pulse(m, pin, lit ? 0.33 : 0, kilohertz * 1000);
+      if (place >= all.length) return undefined;
+      due += all[place++]!;
+      return due;
+    });
+  }
+  /** Programs for the first versions name no pin, because the light always sat on pin 3 of the Uno. */
+  old(m: Machine, message: Flashes, kilohertz?: number): number {
+    if (this.first === undefined && !this.pins.has(m) && m.world.chip.family === 'avr') this.begin(m);
+    return this.send(m, message, 0, message, 0, kilohertz);
   }
 }
 
 export const IR_REMOTE: Library = {
-  functions: { 'void printActiveIRProtocols(HardwareSerial line)': (m: Machine, line: unknown) => print(m, line, 'NEC/NEC2/Onkyo/Apple, ') },
+  functions: {
+    'void printActiveIRProtocols(HardwareSerial line)': (m: Machine, line: unknown) => print(m, line, 'NEC/NEC2/Onkyo/Apple, '),
+    // The small light on the board does not flicker along here.
+    'void enableLEDFeedback()': () => undefined,
+    'void disableLEDFeedback()': () => undefined,
+  },
   classes: {
     IRrecv: RECEIVER,
     IRsend: {
       make: { '()': () => new Sender(), '(int pin)': (_m: Machine, pin: number) => new Sender(pin) },
       methods: {
+        'void begin()': (m: Machine, s: Sender) => s.begin(m),
         'void begin(int pin, bool light = false, int lightPin = 0)': (m: Machine, s: Sender, pin: number) => s.begin(m, pin),
-        'void sendNEC(uint16_t address, uint8_t command, int repeats)': (m: Machine, s: Sender, _address: number, _command: number, repeats: number) => s.send(m, repeats),
+        'void sendNEC(uint16_t address, uint8_t command, int repeats)': (m: Machine, s: Sender, address: number, command: number, repeats: number) => s.send(m, nec((address > 255 ? address : safe(address)) + safe(command) * 65536), repeats, NEC_AGAIN),
+        'void sendNEC(unsigned long data, int bits)': (m: Machine, s: Sender, data: number, count: number) => s.old(m, data === 0xffffffff ? NEC_AGAIN : nec(data, true, count)),
+        'void sendNECRaw(uint32_t data, int repeats = 0)': (m: Machine, s: Sender, data: number, repeats: number) => s.send(m, nec(data), repeats, NEC_AGAIN),
+        'void sendNECMSB(uint32_t data, uint8_t bits, bool repeat = false)': (m: Machine, s: Sender, data: number, count: number, again: number) => s.old(m, again ? NEC_AGAIN : nec(data, true, count)),
+        'void sendSamsung(uint16_t address, uint16_t command, int repeats)': (m: Machine, s: Sender, address: number, command: number, repeats: number) => s.send(m, samsung((address > 255 ? address : address * 257) + (command > 255 ? command : safe(command)) * 65536), repeats),
+        'void sendSony(uint16_t address, uint8_t command, int repeats, uint8_t bits = 12)': (m: Machine, s: Sender, address: number, command: number, repeats: number, count: number) => {
+          const message = sony((command & 127) + address * 128, count);
+          return s.send(m, message, repeats, message, 45_000, 40);
+        },
+        'void sendSony(unsigned long data, int bits)': (m: Machine, s: Sender, data: number, count: number) => s.old(m, sony(data, count, true), 40),
+        'void sendRaw(uint16_t* times, uint16_t count, uint8_t kilohertz)': (m: Machine, s: Sender, times: Ref, count: number, kilohertz: number) => s.old(m, times.at.slice(times.i, times.i + count).map(Number), kilohertz),
       },
     },
   },
