@@ -176,7 +176,7 @@ export function memory(m: Machine): PinMemory {
 export function sendColor(m: Machine, n: number, r: number, g: number, b: number): boolean {
   takes(m, 60, 32);
   const lights = m.world.bus.at(n).flatMap(({ device, pin }) => (device instanceof Ws2812 && device.data === pin ? [device] : []));
-  for (const light of new Set(lights)) light.receive([g, r, b]);
+  for (const light of new Set(lights)) light.receive(m.world.chip.rgb?.order === 'RGB' ? [r, g, b] : [g, r, b]);
   return lights.length > 0;
 }
 

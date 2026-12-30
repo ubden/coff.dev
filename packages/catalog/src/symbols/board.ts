@@ -271,9 +271,10 @@ export const chipAntenna = define<{ w: number; h: number; tone?: string; height?
 
 /**
  * Addressable colour light (WS2812 and similar). `data`: the pin of the board that sends the colour, and
- * `feeds`: the pin that has to be high first because it gives the light its power.
+ * `feeds`: the pin that has to be high first because it gives the light its power. `order`: RGB for a light that
+ * wants red first; most want green first.
  */
-export const rgbLed = define<{ size?: number; light?: LightSignal; data?: string; feeds?: string }>({
+export const rgbLed = define<{ size?: number; light?: LightSignal; data?: string; feeds?: string; order?: 'RGB' }>({
   size: (p) => [p.size ?? 5, p.size ?? 5],
   draw: (pen, p) => {
     const s = p.size ?? 5;

@@ -89,7 +89,7 @@
     {"use": "passive", "kind": "c", "size": "0603", "at": [13.64, 47.55]},
     {"use": "passive", "kind": "r", "size": "0402", "at": [15.41, 38.59], "rot": 90},
     {"use": "passive", "kind": "c", "size": "0402", "at": [15.41, 44.41], "rot": 90},
-    {"use": "rgb-led", "id": "rgb", "at": [18.8, 41.5], "rot": 90, "title": {"tr": "Renkli ışık (RGB LED)", "en": "Colour light (RGB LED)"}, "info": {"tr": "D12'ye bağlı. Kırmızı, yeşil ve maviyi karıştırıp istediğin rengi yapar. Programda adı LED_BUILTIN ya da RGBLED'dir.", "en": "Wired to D12. It mixes red, green and blue into any colour. Its names in the program are LED_BUILTIN and RGBLED."}},
+    {"use": "rgb-led", "id": "rgb", "at": [18.8, 41.5], "rot": 90, "data": "D12", "title": {"tr": "Renkli ışık (RGB LED)", "en": "Colour light (RGB LED)"}, "info": {"tr": "D12'ye bağlı. Kırmızı, yeşil ve maviyi karıştırıp istediğin rengi yapar. Programda adı LED_BUILTIN ya da RGBLED'dir.", "en": "Wired to D12. It mixes red, green and blue into any colour. Its names in the program are LED_BUILTIN and RGBLED."}},
     {"use": "silk-text", "at": [18.8, 45.59], "text": "RGB", "size": 0.95, "weight": 700},
     {"use": "passive", "kind": "r", "size": "0402", "at": [21.22, 32.46]},
     {"use": "passive", "kind": "r", "size": "0402", "at": [21.22, 33.47]},

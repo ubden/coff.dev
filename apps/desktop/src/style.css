@@ -205,7 +205,7 @@ select { height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid va
 .empty strong { color: var(--text); font-size: 20px; font-weight: 600; }
 /* The program of a board, in the column of the parts */
 .screen > .desk.coding { grid-template-columns: 440px minmax(0, 1fr) 324px; }
-.code-pane { grid-row: 2; grid-column: 1; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto minmax(120px, 30%); min-height: 0; min-width: 0; background: var(--panel); border-right: 1px solid var(--edge); }
+.code-pane { grid-row: 2; grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto minmax(120px, 30%); min-height: 0; min-width: 0; background: var(--panel); border-right: 1px solid var(--edge); }
 .code-pane > header { display: flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 6px 0 14px; }
 .code-pane > header strong, .code-pane > header select { flex: 1; min-width: 0; margin-right: 8px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .code-none { padding: 4px 16px; }

@@ -1,4 +1,4 @@
-import { limitOf, type Item, type Pin } from '@coff/catalog';
+import { colorLight, limitOf, type Item, type Pin } from '@coff/catalog';
 import { buttonsOf } from '@coff/project';
 import { ESP32, ESP8266 } from './esp.ts';
 import type { Library } from './library.ts';
@@ -62,6 +62,7 @@ const LIGHT: Record<string, number> = {
 /** Pin of the colour light as the Arduino core has it, and the number of pins of the chip. RGB_BUILTIN is the sum. */
 const RGB: Record<string, readonly [pin: number, count: number]> = {
   'adafruit/feather-esp32-s3': [33, 49],
+  'deneyap/deneyap-kart-1a': [13, 40],
   'espressif/esp32-c3-devkitm-1': [8, 22],
   'espressif/esp32-c6-devkitc-1': [8, 31],
   'espressif/esp32-s2-saola-1': [18, 47],
@@ -73,7 +74,7 @@ const RGB: Record<string, readonly [pin: number, count: number]> = {
 /** Names of the same thing in the cores of other boards. */
 const NEOPIXEL: Record<string, Record<string, string>> = {
   'dfrobot/firebeetle-2-esp32-e': { D8: '5' },
-  'adafruit/feather-esp32-s3': { PIN_NEOPIXEL: '33', NEOPIXEL_POWER: '21', NUM_NEOPIXELS: '1' },
+  'adafruit/feather-esp32-s3': { PIN_NEOPIXEL: '33', NEOPIXEL_POWER: '21', NEOPIXEL_NUM: '1' },
   'seeed/xiao-rp2040': { PIN_NEOPIXEL: '12', NEOPIXEL_POWER: '11' },
   'seeed/xiao-rp2350': { PIN_NEOPIXEL: '22', NEOPIXEL_POWER: '23' },
 };
@@ -184,8 +185,9 @@ function read(item: Item): Board | undefined {
   }
   for (const id of Object.keys(INSIDE[item.id] ?? {})) if (/^LED/.test(id)) name(id, numbers.get(id));
   const [rgbPin, count] = RGB[item.id] ?? [];
-  const rgb = rgbPin === undefined ? undefined : { alias: rgbPin + count!, pin: rgbPin };
+  const rgb = rgbPin === undefined ? undefined : { alias: rgbPin + count!, pin: rgbPin, order: colorLight(item)?.order };
   if (rgb) names['RGB_BUILTIN'] = rgb.alias;
+  if (rgb && item.id === 'deneyap/deneyap-kart-1a') names['LED_BUILTIN'] = names['RGBLED'] = rgb.alias;
   const light = LIGHT[item.id] ?? names['LED_BUILTIN'] ?? (/^arduino\//.test(item.id) ? numbers.get('D13') : undefined);
   if (light !== undefined && pins.has(light)) names['LED_BUILTIN'] = light;
   else if (rgb) names['LED_BUILTIN'] = rgb.alias;

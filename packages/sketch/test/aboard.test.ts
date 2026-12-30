@@ -13,6 +13,7 @@ describe('the colour light on a board', () => {
       const { t, color } = light(board, 'rgbLedWrite(RGB_BUILTIN, RGB_BRIGHTNESS, 0, 0);');
       expect([board, color, t.notes]).toEqual([board, 0xff0000, []]);
     }
+    expect(light('deneyap/deneyap-kart-1a', 'digitalWrite(RGBLED, HIGH); delay(20); rgbLedWrite(LED_BUILTIN, 0, 0, 9);').color).toBe(0x0000ff);
     expect(light('dfrobot/firebeetle-2-esp32-e', 'neopixelWrite(D8, 0, 0, 40);').color).toBe(0x0000ff);
   });
 
@@ -36,6 +37,13 @@ describe('the colour light on a board', () => {
     expect(light('seeed/xiao-rp2040', `pinMode(NEOPIXEL_POWER, OUTPUT); digitalWrite(NEOPIXEL_POWER, HIGH); delay(10); ${show}`, 0.2, head).color).toBe(0x0000ff);
     expect(light('seeed/xiao-rp2040', show, 0.2, head).color).toBeUndefined();
     expect(light('adafruit/feather-esp32-s3', show, 0.2, head).color).toBe(0x0000ff);
+  });
+
+  it('mixes up red and green when the library is told the wrong order', () => {
+    const head = (order: string) => `#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel pixels(1, 47, ${order} + NEO_KHZ800);`;
+    const show = 'pixels.begin(); pixels.setPixelColor(0, 255, 0, 0); pixels.show();';
+    expect(light('wemos/s3-mini', show, 0.2, head('NEO_RGB')).color).toBe(0xff0000);
+    expect(light('wemos/s3-mini', show, 0.2, head('NEO_GRB')).color).toBe(0x00ff00);
   });
 
   it('leaves other things on the desk alone', () => {

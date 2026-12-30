@@ -1,4 +1,4 @@
-import { itemLights, limitOf } from '@coff/catalog';
+import { colorLight, itemLights, limitOf } from '@coff/catalog';
 import { Device, type Glow, type Kinds, type Port } from './device.ts';
 
 /** The eye sees a light that is on for a quarter of the time about half as bright as one that is always on. */
@@ -223,7 +223,8 @@ export class Ws2812 extends Device {
   readonly data = this.job('data')!;
   readonly next = this.job('next');
   readonly count = itemLights(this.site.item, this.site.props).length;
-  /** Green, red, blue. */
+  /** Green, red, blue. A few want red first. */
+  private readonly redFirst = colorLight(this.site.item)?.order === 'RGB';
   private readonly memory = new Uint8Array(this.count * 3);
 
   override start(): void {
@@ -249,7 +250,8 @@ export class Ws2812 extends Device {
   override light(name: string): Glow | undefined {
     const at = Number(name) * 3;
     if (!(at < this.memory.length)) return undefined;
-    const [g, r, b] = this.memory.subarray(at, at + 3) as unknown as [number, number, number];
+    const [x, y, b] = this.memory.subarray(at, at + 3) as unknown as [number, number, number];
+    const [r, g] = this.redFirst ? [x, y] : [y, x];
     const top = Math.max(r, g, b);
     if (!top) return { level: 0, color: 0 };
     // The color at its brightest, and how bright it is.
