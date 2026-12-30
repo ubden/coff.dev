@@ -56,7 +56,7 @@
     "supplyMilliamps": {"value": 0.714, "source": "datasheet", "where": "Table 1, current during pressure measurement IDDP, typical 714 µA", "when": {"tr": "Yalnız çip, basınç ölçtüğü anda. Güç ışığı bunun içinde değildir.", "en": "The chip alone while it measures pressure. The power light is not included."}},
     "ioVoltsMax": {"value": 5, "source": "product", "where": "Product overview: 5V tolerant I2C interface (with pull-up resistors to 3.3V)", "when": {"tr": "Yalnız I2C ile bağlanan SDA ve SCL için. SPI ile bağlarken pinlere en çok 3,6 V ver.", "en": "Only for SDA and SCL used as I2C. When you connect it over SPI give the pins 3.6 V at most."}}
   },
-  "i2c": {"addresses": ["0x77", "0x76"], "source": "product"},
+  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "ADR", "ground": "0x76", "plus": "0x77"}, "source": "product"},
   "senses": [{"id": "celsius"}, {"id": "humidity"}, {"id": "hectopascal"}],
   "works": {"as": "bme280", "source": "datasheet", "where": "Section 5 Global memory map and register description, section 4.2.3 Compensation formulas"},
   "guide": [

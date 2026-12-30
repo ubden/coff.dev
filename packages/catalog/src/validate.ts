@@ -65,6 +65,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
       const s = t[lang];
       if (typeof s !== 'string' || !s.trim()) bad(where, `"${lang}" text is missing`);
       else if (s !== s.trim()) bad(where, `"${lang}" text has spaces at the ends`);
+      else if (lang === 'en' && /\d,\d{1,2} ?(m|k|M|µ|n)?(V|A|Ω|W|Hz|F|m|s|°C|g)\b/.test(s)) bad(where, '"en" text writes a number with a comma, English has a point');
     }
   };
   const point = (where: string, p: unknown) => {
@@ -214,6 +215,16 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (item.i2c.legs) {
       for (const id of item.i2c.legs) if (!pins.has(id)) bad('i2c', `pin "${id}" does not exist`);
       if (item.i2c.addresses.length !== 2 ** item.i2c.legs.length) bad('i2c', 'needs one address for each way the legs can be connected');
+      if (item.i2c.leg) bad('i2c', 'has either "legs" or "leg"');
+    }
+    if (item.i2c.leg) {
+      const { pin, ...to } = item.i2c.leg;
+      if (!pins.has(pin)) bad('i2c', `pin "${pin}" does not exist`);
+      if (!Object.keys(to).length) bad('i2c', '"leg" needs an address for something it can be joined to');
+      for (const [what, address] of Object.entries(to)) {
+        if (!['ground', 'plus', 'sda', 'scl'].includes(what)) bad('i2c', `"leg" cannot be joined to "${what}"`);
+        if (!item.i2c.addresses?.includes(address)) bad('i2c', `"${address}" is not in the list of addresses`);
+      }
     }
     cites('i2c', item.i2c.source);
     for (const f of ['I2C SDA', 'I2C SCL']) if (!item.pins.some((p) => p.functions?.includes(f))) bad('i2c', `no pin has the function "${f}"`);

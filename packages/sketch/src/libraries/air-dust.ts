@@ -187,7 +187,7 @@ class Dioxide {
     const at = open ? 4 : 2;
     return this.get(m, open ? 0x85 : 0x86, fresh, (b) => {
       const early = m.time < 60e6;
-      if (early) m.world.note('dioxide early', 'MH-Z19 açıldıktan sonra yaklaşık bir dakika ısınır. Bu sürede hep aynı sayıyı söyler, gerçek değer sonra gelir.', 'The MH-Z19 warms up for about a minute after the start. It tells the same number all that time, the real value comes later.');
+      if (early) m.world.note('dioxide early', 'MH-Z19 açıldıktan sonra ısınır: C modeli bir dakika, B modeli üç dakika. Bu sürede hep aynı sayıyı söyler, gerçek değer sonra gelir. Burada bir dakika yeter.', 'The MH-Z19 warms up after the start: model C for one minute, model B for three. It tells the same number all that time, the real value comes later. Here one minute is enough.');
       const found = pairOf(b, at);
       if (!this.filters || !early) return found;
       this.errorCode = FILTER;

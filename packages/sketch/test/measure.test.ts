@@ -561,9 +561,10 @@ void loop(void) { ${body} delay(1000); }`;
   });
 
   it('listens at the address that its ADDR pin chooses', () => {
-    const begin = (address: string) => new Trial({ u: UNO, d: ['adafruit/ads1115-breakout', { address: '0x49' }] }, five('VIN'), source('').replace('begin()', `begin(${address})`)).run(0.1);
-    expect(begin('0x49').text).toBe('');
-    const wrong = begin('');
+    const begin = (address: string, ...to: string[]) => new Trial({ u: UNO, d: 'adafruit/ads1115-breakout' }, [...five('VIN'), ...to.map((pin) => `d:ADDR d:${pin}`)], source('').replace('begin()', `begin(${address})`)).run(0.1);
+    for (const [pin, address] of [['VIN', '0x49'], ['SDA', '0x4A'], ['SCL', '0x4B'], ['GND', '0x48']] as const) expect(begin(address, pin).text).toBe('');
+    expect(begin('').text).toBe('');
+    const wrong = begin('', 'VIN');
     expect(wrong.text).toBe('Failed to initialize ADS.');
     expect(wrong.notes.join()).toContain('0x49');
   });

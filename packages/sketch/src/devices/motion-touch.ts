@@ -37,16 +37,6 @@ export class Mpr121 extends Registers {
     this.tell(false);
   }
 
-  /** Its address pin can also be connected to one of the two wires; that gives two more addresses. */
-  override get ownAddress(): number | undefined {
-    const { i2c, pins } = this.site.item;
-    const leg = i2c?.legs?.[0];
-    if (leg === undefined) return undefined;
-    const near = this.site.others(leg);
-    const on = (wire: string) => near.some((c) => c.device === this && pins.find((p) => p.id === c.pin)?.functions?.includes(wire));
-    return on('I2C SDA') ? 0x5c : on('I2C SCL') ? 0x5d : undefined;
-  }
-
   /** How many pads it looks at. 0: it rests. */
   private get many(): number {
     return Math.min(PADS, this.memory[0x5e]! & 15);

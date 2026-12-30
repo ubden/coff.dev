@@ -340,20 +340,34 @@ export function checkProject(project: Project, items: Items): Finding[] {
       const address = addressOf(c);
       const first = byAddress.get(address);
       const free = c.item.i2c!.addresses.find((a) => !taken.has(a));
-      const legs = c.item.i2c!.legs?.join(', ');
+      const { legs: several, leg } = c.item.i2c!;
+      const legs = several?.join(', ') ?? leg?.pin;
       if (first)
         add(
           'same-address',
           'caution',
           t('İki parçanın adresi aynı', 'Two parts have the same address'),
           t(
-            `${name(first).tr} ile ${name(c).tr} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${free ? ` ${legs ? `${legs} bacaklarını başka türlü bağlayarak birinin` : 'Birinin'} adresini ${free} yap.` : ''}`,
-            `${name(first).en} and ${name(c).en} both use the address ${address} on this bus, so the board cannot tell them apart.${free ? ` Set one of them to ${free}${legs ? ` by connecting its legs ${legs} in another way` : ''}.` : ''}`,
+            `${name(first).tr} ile ${name(c).tr} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${free ? ` ${legs ? `${legs} ${several && several.length > 1 ? 'bacaklarını' : 'bacağını'} başka türlü bağlayarak birinin` : 'Birinin'} adresini ${free} yap.` : ''}`,
+            `${name(first).en} and ${name(c).en} both use the address ${address} on this bus, so the board cannot tell them apart.${free ? ` Set one of them to ${free}${legs ? ` by connecting its ${several && several.length > 1 ? 'legs' : 'leg'} ${legs} in another way` : ''}.` : ''}`,
           ),
           [end(first), end(c)],
         );
       else byAddress.set(address, c);
     }
+    // Nobody on an I2C line makes it 1 by itself: a resistor has to do that.
+    const [bare] = bus;
+    if (bare && boards.length && bus.every((c) => c.item.i2c!.bare) && parts.every((c) => c.item.i2c || c.item.kind === 'board' || c.item.category === 'passive') && !k.ways.some((w) => w.kind === 'resistor' && w.to.rails.length))
+      add(
+        'no-pull-up',
+        'caution',
+        t('I2C hattında direnç yok', 'The I2C lines have no resistors'),
+        t(
+          `SDA ve SCL hatlarını 1'e birer direnç çeker. ${name(bare).tr} bu dirençleri yanında getirmez, kartların çoğunda da yoktur. SDA ile besleme ve SCL ile besleme arasına birer 4,7 kΩ koy; yoksa bağlantı bazen çalışır, bazen çalışmaz.`,
+          `A resistor pulls each of the lines SDA and SCL up to 1. ${name(bare).en} does not bring these resistors along, and most boards do not either. Put 4.7 kΩ between SDA and the supply and 4.7 kΩ between SCL and the supply; without them it may work one day and fail the next.`,
+        ),
+        [end(bare), end(boards[0]!)],
+      );
     // What the maker says about the pins in use
     if (k.real.length > 1 && !k.rails.length && !k.grounds.length)
       for (const c of boards)

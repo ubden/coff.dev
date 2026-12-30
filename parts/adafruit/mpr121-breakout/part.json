@@ -86,7 +86,7 @@
     "supplyMilliamps": {"value": 0.393, "source": "datasheet", "where": "Table 5, Average Supply Current, Run Mode @ 1 ms sample period, typical 393 µA", "when": {"tr": "Yalnız çip, on iki uca bakarken.", "en": "The chip alone while it looks at the twelve pads."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "Power Pins, Vin: give it the same power as the logic level of your microcontroller", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN pinine 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
-  "i2c": {"addresses": ["0x5a", "0x5b"], "legs": ["ADDR"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x5a", "0x5b", "0x5c", "0x5d"], "leg": {"pin": "ADDR", "ground": "0x5a", "plus": "0x5b", "sda": "0x5c", "scl": "0x5d"}, "source": "pinouts"},
   "senses": [{"id": "pads"}],
   "works": {"as": "mpr121", "pins": {"in": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], "out": "INT"}, "source": "datasheet", "where": "Table 2, Register Map, and sections 5.1 to 5.11"},
   "guide": [

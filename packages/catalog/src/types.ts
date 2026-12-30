@@ -171,6 +171,9 @@ export const BUS_FUNCTIONS = [
 ] as const;
 
 /** Contents of a board.json or part.json. One file feeds the 2D drawing, the 3D body and the rules. */
+/** What the address pin of a part can be joined to. */
+export type Joined = 'ground' | 'plus' | 'sda' | 'scl';
+
 export interface Item {
   format: 1;
   /** "<brand>/<model>", equal to the folder. */
@@ -218,9 +221,11 @@ export interface Item {
   features?: Feature[];
   /**
    * Addresses a part can have on the I2C bus, the one it is delivered with first: ["0x76", "0x77"].
-   * `legs`: pins that choose one of them by being on plus or on ground, the one that counts 1 first.
+   * `legs`: pins that choose one of them by being on plus or on ground, the one that counts 1 first. A loose one is on ground.
+   * `leg`: a pin with an address for each thing it can be joined to. While it is loose the setting `address` counts, or the first address.
+   * `bare`: it brings no resistors from SDA and SCL to plus along.
    */
-  i2c?: { addresses: string[]; legs?: string[]; source: string };
+  i2c?: { addresses: string[]; legs?: string[]; leg?: { pin: string } & Partial<Record<Joined, string>>; bare?: true; source: string };
   /** How the chip works while it has power. Missing: the desk only counts the current it needs. */
   works?: Works;
   /** Short wiring instructions. */

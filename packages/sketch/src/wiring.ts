@@ -311,9 +311,17 @@ export class Wiring {
 }
 
 /** The address of a part: the first one unless pins on it choose another. */
-export function addressOf({ site, ownAddress }: Device): number {
+export function addressOf(device: Device): number {
+  const { site, ownAddress } = device;
   if (ownAddress !== undefined) return ownAddress;
-  const { addresses, legs } = site.item.i2c!;
+  const { addresses, legs, leg } = site.item.i2c!;
+  if (leg) {
+    const near = site.others(leg.pin);
+    const on = (name: string) => near.some((c) => c.device === device && site.item.pins.find((p) => p.id === c.pin)?.functions?.includes(name));
+    const level = site.level(leg.pin);
+    const joined = on('I2C SDA') ? leg.sda : on('I2C SCL') ? leg.scl : level === undefined ? undefined : level > 0.5 ? leg.plus : leg.ground;
+    if (joined) return Number(joined);
+  }
   const chosen = propOf(site.item, site.props, 'address');
   if (!legs && chosen !== undefined) return Number(chosen);
   const place = (legs ?? []).reduce((sum, leg, i) => sum + ((site.level(leg) ?? 0) > 0.5 ? 2 ** i : 0), 0);

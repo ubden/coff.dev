@@ -166,14 +166,19 @@ export const sot23 = define<{ pins?: 3 | 5 | 6 }>({
 const PASSIVE = { '0201': [0.6, 0.3], '0402': [1, 0.5], '0603': [1.6, 0.8], '0805': [2, 1.25], '1206': [3.2, 1.6], '1812': [4.5, 3.2], tantalum: [3.5, 2.8] } as const;
 
 /** Small two-terminal part, lying left to right. */
-export const passive = define<{ kind: 'c' | 'r' | 'l' | 'd' | 'fuse'; size?: keyof typeof PASSIVE }>({
+export const passive = define<{
+  kind: 'c' | 'r' | 'l' | 'd' | 'fuse';
+  size?: keyof typeof PASSIVE;
+  /** A capacitor of the size `tantalum` in a black body. Most are yellow. */
+  black?: true;
+}>({
   size: (p) => [...PASSIVE[p.size ?? '0603']],
   draw: (pen, p) => {
     const [w, h] = PASSIVE[p.size ?? '0603'];
     const tone = { c: '#b08a5c', r: '#1c1e21', l: '#4a4d52', d: '#1c1e21', fuse: '#2f6b46' }[p.kind];
     pen.shadow(-w / 2, -h / 2, w, h, 0.05, 0.6);
     tin(pen, -w / 2, -h / 2, w, h);
-    pen.block(-w * 0.28, -h / 2, w * 0.56, h, p.size === 'tantalum' ? '#c79a3a' : tone, { r: 0.04 });
+    pen.block(-w * 0.28, -h / 2, w * 0.56, h, p.size === 'tantalum' && !p.black ? '#c79a3a' : p.black ? '#1c1e21' : tone, { r: 0.04 });
     if (p.kind === 'd') pen.rect(-w * 0.24, -h / 2, w * 0.09, h, { fill: '#d7dade' });
   },
   solids: (p) => {
@@ -181,7 +186,7 @@ export const passive = define<{ kind: 'c' | 'r' | 'l' | 'd' | 'fuse'; size?: key
     const z = p.size === 'tantalum' ? 1.9 : h * 0.6;
     return [
       { body: 'box', at: [0, 0], size: [w, h], z: [0, z * 0.96], material: 'metal' },
-      { body: 'box', at: [0, 0], size: [w * 0.56, h * 1.02], z: [0, z], material: p.kind === 'c' ? 'ceramic' : 'chip' },
+      { body: 'box', at: [0, 0], size: [w * 0.56, h * 1.02], z: [0, z], material: p.kind === 'c' && !p.black ? 'ceramic' : 'chip' },
     ];
   },
 });

@@ -279,6 +279,13 @@ describe('checkProject', () => {
     // Legs choose the address
     ['two memories with the same address legs', ['same-address'], { e: 'esp', a: 'memory', b: 'memory' }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL b.A1-e.GND'],
     ['two memories with different address legs', [], { e: 'esp', a: 'memory', b: 'memory' }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL b.A1-e.3V3'],
+    // One leg with an address for each thing it is joined to
+    ['two chips with the same address leg', ['same-address'], { e: 'esp', a: 'thermo', b: 'thermo', r: ohm(4700), s: ohm(4700) }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL e.3V3-r.1 r.2-e.SDA e.3V3-s.1 s.2-e.SCL b.A0-e.GND'],
+    ['two chips, one with its address leg at plus', [], { e: 'esp', a: 'thermo', b: 'thermo', r: ohm(4700), s: ohm(4700) }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL e.3V3-r.1 r.2-e.SDA e.3V3-s.1 s.2-e.SCL b.A0-e.3V3'],
+    ['two chips, one with its address leg at SDA', [], { e: 'esp', a: 'thermo', b: 'thermo', r: ohm(4700), s: ohm(4700) }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL e.3V3-r.1 r.2-e.SDA e.3V3-s.1 s.2-e.SCL b.A0-b.SDA'],
+    ['two chips, one with its address leg at SCL', [], { e: 'esp', a: 'thermo', b: 'thermo', r: ohm(4700), s: ohm(4700) }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL e.3V3-r.1 r.2-e.SDA e.3V3-s.1 s.2-e.SCL a.A0-a.SCL'],
+    ['a chip without resistors on its I2C lines', ['no-pull-up'], { e: 'esp', a: 'thermo' }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL'],
+    ['such a chip beside a module that brings them', [], { e: 'esp', a: 'thermo', b: 'bme' }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL'],
     ['two circuits that do not touch', [], { u: 'uno', r: 'resistor', d: 'led', b: 'battery', q: ohm(330), e: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1 b.PLUS-q.1 q.2-e.A e.K-b.MINUS'],
   ];
   for (const [what, want, parts, wires] of more) it(`says ${want.join(', ') || 'nothing'} about ${what}`, () => expect(rules(parts, wires)).toEqual(want));

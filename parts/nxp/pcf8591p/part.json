@@ -37,7 +37,7 @@
     "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, HIGH-level input voltage VIH min 0.7 x VDD", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise 2,31 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V 2.31 V is enough."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Limiting values, input voltage up to VDD + 0.5 V, taken without the 0.5 V", "when": {"tr": "VDD 5 V iken. Hiçbir bacağa VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give a leg more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "legs": ["A0", "A1", "A2"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "legs": ["A0", "A1", "A2"], "bare": true, "source": "datasheet"},
   "works": {"as": "pcf8591", "pins": {"in": ["AIN0", "AIN1", "AIN2", "AIN3"], "out": "AOUT", "reference": "VREF"}, "source": "datasheet", "where": "Section 7: addressing, control byte, D/A conversion and A/D conversion"},
   "guide": [
     {"text": {"tr": "VDD ve VREF bacaklarını kartın sinyal gerilimine, VSS, AGND ve EXT bacaklarını GND'ye bağla.", "en": "Connect VDD and VREF to the signal voltage of the board, and VSS, AGND and EXT to GND."}, "pins": ["VDD", "VREF", "VSS", "AGND", "EXT"]},

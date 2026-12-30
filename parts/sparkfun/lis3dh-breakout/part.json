@@ -66,7 +66,7 @@
     "inputHighVoltsMin": {"value": 2.64, "ofSupply": 0.8, "source": "datasheet", "where": "Table 6, VIH min 0.8*Vdd_IO", "when": {"tr": "Besleme 3,3 V iken.", "en": "With a 3.3 V supply."}},
     "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 9, input voltage on any control pin at most Vdd_IO + 0.3 V", "when": {"tr": "Besleme 3,3 V iken kesin sınır. Aşınca çip bozulabilir.", "en": "Absolute limit with a 3.3 V supply. Beyond it the chip can be damaged."}}
   },
-  "i2c": {"addresses": ["0x19", "0x18"], "source": "hookup"},
+  "i2c": {"addresses": ["0x19", "0x18"], "leg": {"pin": "SDO", "ground": "0x18", "plus": "0x19"}, "source": "hookup"},
   "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "shaking"}, {"id": "falling"}],
   "works": {"as": "lis3dh", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Table 21 Register address map and the register descriptions; Table 4 and Table 10 to 14 for sensitivity and output data rates"},
   "guide": [

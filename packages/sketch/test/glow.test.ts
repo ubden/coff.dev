@@ -553,8 +553,8 @@ void loop() { ${loop} }`);
       expect([t.notes, t.text]).toEqual([[], 'FF80\n8']);
       expect([color(t, 0), color(t, 1), color(t, 2), color(t, 7)]).toEqual(['ff0000', '00ff80', '000000', '0000ff']);
       expect(light(t, '7')!.level).toBeCloseTo(Math.sqrt(0.2), 2);
-      // Eight chips and the three colors that are on.
-      expect(draws(t, '5V')).toBeCloseTo(8 + 20 * (1 + 1 + 128 / 255 + 0.2), 0);
+      // Eight chips and the colors that are on. The shop names 53 mA for a white light: 1 mA for the chip, a third of the rest for each color.
+      expect(draws(t, '5V')).toBeCloseTo(8 + (52 / 3) * (1 + 1 + 128 / 255 + 0.2), 0);
     }
   });
 

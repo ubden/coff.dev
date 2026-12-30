@@ -51,7 +51,7 @@
     "logicVolts": {"value": 3.3, "source": "module", "where": "Schematic: ME6211C33 regulator feeds VDD and VDDIO of the chip"},
     "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 5, absolute maximum ratings, voltage at any logic pin at most VDDIO + 0.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken kesin sınır. Hatlarda seviye çevirici yoktur.", "en": "Absolute limit while the chip runs on 3.3 V. The lines have no level shifter."}}
   },
-  "i2c": {"addresses": ["0x69", "0x68"], "source": "module"},
+  "i2c": {"addresses": ["0x69", "0x68"], "leg": {"pin": "SA0", "ground": "0x68", "plus": "0x69"}, "source": "module"},
   "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "celsius"}, {"id": "shaking"}, {"id": "falling"}],
   "works": {"as": "bmi160", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Section 2.11 register map and register descriptions; Tables 2 and 3 for sensitivities; Section 2.2 for start-up times"},
   "guide": [

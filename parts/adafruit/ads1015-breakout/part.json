@@ -11,9 +11,6 @@
   "aliases": ["1083", "ADC", "analog giriş", "gerilim ölçme", "voltmetre", "analog input", "voltage", "analogRead", "Raspberry Pi analog", "12 bit", "STEMMA QT", "Qwiic", "I2C"],
   "size": [25.4, 17.78],
   "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
-  "props": {
-    "address": {"type": "choice", "label": {"tr": "ADDR nereye bağlı", "en": "ADDR is connected to"}, "default": "0x48", "options": [{"value": "0x48", "label": {"tr": "Boş ya da GND (0x48)", "en": "Open or GND (0x48)"}}, {"value": "0x49", "label": {"tr": "VIN (0x49)", "en": "VIN (0x49)"}}, {"value": "0x4a", "label": {"tr": "SDA (0x4A)", "en": "SDA (0x4A)"}}, {"value": "0x4b", "label": {"tr": "SCL (0x4B)", "en": "SCL (0x4B)"}}]}
-  },
   "pins": [
     {"id": "A+", "at": [6.35, 2.54], "kind": "rail", "side": "top", "optional": true, "functions": ["Filtered supply out"], "notes": [{"level": "caution", "text": {"tr": "Bu bir çıkıştır: VIN geriliminin süzülmüş hâli. Kartın gücünü buraya değil VIN pinine bağla.", "en": "This is an output, a filtered copy of VIN. Connect the power of the board to VIN, not here."}, "source": "pinouts"}]},
     {"id": "A3", "at": [8.89, 2.54], "kind": "input", "side": "top", "optional": true, "functions": ["Analog input 3"], "notes": [{"level": "danger", "text": {"tr": "Ölçtüğün gerilim VIN'i geçmesin ve GND'nin altına inmesin. Fazlası çipi bozabilir.", "en": "The voltage you measure must not go above VIN or below GND. More can damage the chip."}, "source": "datasheet"}]},
@@ -71,7 +68,7 @@
     "supplyMilliamps": {"value": 0.15, "source": "datasheet", "where": "Section 6.5, supply current while operating at 25 °C, typical 150 µA", "when": {"tr": "Yalnız çip. Güç ışığı bunun içinde değildir.", "en": "The chip alone. The power light is not included."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 6.3, recommended operating conditions, absolute input voltage GND to VDD", "when": {"tr": "Analog girişler için, VIN 5 V iken.", "en": "For the analog inputs, with VIN at 5 V."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "leg": {"pin": "ADDR", "ground": "0x48", "plus": "0x49", "sda": "0x4a", "scl": "0x4b"}, "source": "datasheet"},
   "works": {"as": "ads1015", "pins": {"in": ["A0", "A1", "A2", "A3"], "alert": "ALRT"}, "source": "datasheet", "where": "Register map: conversion, config, Lo_thresh and Hi_thresh registers"},
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},

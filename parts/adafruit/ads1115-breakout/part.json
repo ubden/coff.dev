@@ -11,9 +11,6 @@
   "aliases": ["1085", "ADS1115", "ADC", "analog input", "analog giriş", "analogRead", "Raspberry Pi analog", "16 bit", "gerilim ölçme", "voltage", "voltmetre", "STEMMA QT", "Qwiic"],
   "size": [25.4, 17.78],
   "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
-  "props": {
-    "address": {"type": "choice", "label": {"tr": "ADDR nereye bağlı", "en": "ADDR is connected to"}, "default": "0x48", "options": [{"value": "0x48", "label": {"tr": "Boş ya da GND (0x48)", "en": "Open or GND (0x48)"}}, {"value": "0x49", "label": {"tr": "VIN (0x49)", "en": "VIN (0x49)"}}, {"value": "0x4a", "label": {"tr": "SDA (0x4A)", "en": "SDA (0x4A)"}}, {"value": "0x4b", "label": {"tr": "SCL (0x4B)", "en": "SCL (0x4B)"}}]}
-  },
   "pins": [
     {"id": "A+", "at": [6.35, 2.54], "kind": "rail", "optional": true, "side": "top", "functions": ["Filtered supply out"], "notes": [{"level": "info", "text": {"tr": "VIN geriliminin süzülmüş hâli buradan çıkar. Bir potansiyometreyi ya da analog sensörü buradan besleyebilirsin.", "en": "A filtered copy of the VIN voltage comes out here. You can feed a potentiometer or an analog sensor from it."}, "source": "pinouts"}, {"level": "caution", "text": {"tr": "Bu bir çıkıştır. Kartın gücünü buraya değil VIN pinine bağla.", "en": "This is an output. Connect the power of the board to VIN, not here."}, "source": "pinouts"}]},
     {"id": "A3", "at": [8.89, 2.54], "kind": "input", "optional": true, "side": "top", "functions": ["Analog input 3"], "notes": [{"level": "danger", "text": {"tr": "Ölçtüğün gerilim VIN'i geçmesin ve GND'nin altına inmesin. Fazlası çipi bozabilir.", "en": "The voltage you measure must not go above VIN or below GND. More can damage the chip."}, "source": "signals"}]},
@@ -72,7 +69,7 @@
     "supplyMilliamps": {"value": 0.15, "source": "datasheet", "where": "Section 5.5, supply current while operating at 25 °C, typical 150 µA (max 200 µA)", "when": {"tr": "Yalnız çip. Güç ışığı bunun içinde değildir.", "en": "The chip alone. The power light is not included."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Section 5.3, Recommended Operating Conditions, absolute input voltage GND to VDD", "when": {"tr": "Analog girişler için, VIN 5 V iken. Ölçülen gerilim VIN'i geçmemeli; kesin sınır 0,3 V üstüdür.", "en": "For the analog inputs, with VIN at 5 V. The measured voltage must not exceed VIN; the absolute limit is 0.3 V above it."}}
   },
-  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b"], "leg": {"pin": "ADDR", "ground": "0x48", "plus": "0x49", "sda": "0x4a", "scl": "0x4b"}, "source": "datasheet"},
   "works": {"as": "ads1115", "pins": {"in": ["A0", "A1", "A2", "A3"]}, "source": "datasheet", "where": "Register map"},
   "guide": [
     {"text": {"tr": "VIN pinini 3,3 V ile çalışan kartta (Raspberry Pi, ESP32, Pico) 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla. GND, GND'ye gider.", "en": "Connect VIN to 3.3 V on a 3.3 V board (Raspberry Pi, ESP32, Pico) and to 5 V on a 5 V board. GND goes to GND."}, "pins": ["VIN", "GND"]},

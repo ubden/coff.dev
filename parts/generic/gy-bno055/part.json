@@ -51,7 +51,7 @@
     "supplyMilliamps": {"value": 12.3, "source": "datasheet", "where": "Table 0-1, total supply current, normal mode at 9DOF, 100 Hz, max 12.3 mA", "when": {"tr": "En çok, bütün sensörler çalışırken. Yalnız çip.", "en": "At most, with all sensors running. The chip alone."}},
     "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 2-1, voltage at any logic pin at most VDDIO + 0.3 V", "when": {"tr": "Çip 3,3 V ile çalışırken kesin sınır. Modülün fotoğrafında seviye çevirici görünmez.", "en": "Absolute limit while the chip runs on 3.3 V. The photo of the module shows no level shifter."}}
   },
-  "i2c": {"addresses": ["0x29", "0x28"], "source": "tutorial"},
+  "i2c": {"addresses": ["0x29", "0x28"], "leg": {"pin": "ADD", "ground": "0x28", "plus": "0x29"}, "source": "tutorial"},
   "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "heading"}, {"id": "spin"}, {"id": "celsius"}, {"id": "shaking"}],
   "works": {"as": "bno055", "pins": {"reset": "REST", "out": "INT"}, "source": "datasheet", "where": "Table 4-2 Register Map Page 0, Table 3-3 Operating modes, Tables 3-11 to 3-37 data formats"},
   "guide": [

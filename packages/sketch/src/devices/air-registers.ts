@@ -1,4 +1,4 @@
-import { pinWith, type Port } from './device.ts';
+import type { Port } from './device.ts';
 import { Registers } from './measure-registers.ts';
 
 /**
@@ -12,16 +12,6 @@ export abstract class Cabled extends Registers {
   protected readonly paired: boolean = false;
   /** Undefined: the next byte names a register. */
   private asked: { read: boolean; blanks: number } | undefined;
-
-  /** The leg that answers over SPI chooses between two addresses over I2C. Open: the board itself decides. */
-  override get ownAddress(): number | undefined {
-    const { item } = this.site;
-    const leg = pinWith(item, 'SPI MISO')?.id;
-    const level = leg === undefined ? undefined : this.site.level(leg);
-    const two = item.i2c?.addresses.map(Number);
-    if (level === undefined || two?.length !== 2) return undefined;
-    return level > 0.5 ? Math.max(...two) : Math.min(...two);
-  }
 
   override receive(bytes: readonly number[]): boolean {
     if (!this.paired) return super.receive(bytes);

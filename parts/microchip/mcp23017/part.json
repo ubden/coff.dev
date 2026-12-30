@@ -53,7 +53,7 @@
     "ioMilliampsMax": {"value": 25, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, output current sunk or sourced by any output pin 25 mA", "when": {"tr": "Tek pin için kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge for one pin, not a working value."}},
     "ioMilliampsTotal": {"value": 125, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, maximum current into VDD pin 125 mA (out of VSS pin 150 mA)", "when": {"tr": "On altı pinin toplamı için kesin üst sınırdır. LED başına 3 mA ile 48 mA eder.", "en": "The absolute upper edge for all sixteen pins together. With 3 mA per LED it is 48 mA."}}
   },
-  "i2c": {"addresses": ["0x20", "0x21", "0x22", "0x23", "0x24", "0x25", "0x26", "0x27"], "legs": ["A0", "A1", "A2"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x20", "0x21", "0x22", "0x23", "0x24", "0x25", "0x26", "0x27"], "legs": ["A0", "A1", "A2"], "bare": true, "source": "datasheet"},
   "works": {"as": "mcp23017", "pins": {"out": ["GPA0", "GPA1", "GPA2", "GPA3", "GPA4", "GPA5", "GPA6", "GPA7", "GPB0", "GPB1", "GPB2", "GPB3", "GPB4", "GPB5", "GPB6", "GPB7"], "reset": "RESET"}, "source": "datasheet", "where": "Register Description chapter: control register addresses, IOCON, and the registers for interrupts"},
   "guide": [
     {"text": {"tr": "VDD'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND'ye bağla. İkisinin arasına, çipe yakın 100 nF koy. RESET'i de VDD'ye bağla.", "en": "Connect VDD to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip. Connect RESET to VDD too."}, "pins": ["VDD", "VSS", "RESET"]},

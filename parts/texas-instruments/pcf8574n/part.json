@@ -41,7 +41,7 @@
     "ioMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, continuous output low current 50 mA", "when": {"tr": "Tek pin için kesin üst sınırdır, çalışma değeri değildir. Önerilen üst uç 25 mA.", "en": "The absolute upper edge for one pin, not a working value. The recommended top end is 25 mA."}},
     "ioMilliampsTotal": {"value": 100, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, continuous current through VCC or GND ±100 mA", "when": {"tr": "Sekiz pinin toplamı için kesin üst sınırdır. LED başına 9 mA ile 72 mA eder.", "en": "The absolute upper edge for all eight pins together. With 9 mA per LED it is 72 mA."}}
   },
-  "i2c": {"addresses": ["0x20", "0x21", "0x22", "0x23", "0x24", "0x25", "0x26", "0x27"], "legs": ["A0", "A1", "A2"], "source": "datasheet"},
+  "i2c": {"addresses": ["0x20", "0x21", "0x22", "0x23", "0x24", "0x25", "0x26", "0x27"], "legs": ["A0", "A1", "A2"], "bare": true, "source": "datasheet"},
   "works": {"as": "pcf8574", "pins": {"out": ["P0", "P1", "P2", "P3", "P4", "P5", "P6", "P7"]}, "source": "datasheet", "where": "Detailed Description: quasi-bidirectional I/Os, Interrupt Output, Write mode and Read mode"},
   "guide": [
     {"text": {"tr": "VCC'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), GND'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VCC to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and GND to GND. Put 100 nF between them close to the chip."}, "pins": ["VCC", "GND"]},

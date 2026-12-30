@@ -1,10 +1,11 @@
-import { itemLights } from '@coff/catalog';
+import { itemLights, limitOf } from '@coff/catalog';
 import { Device, type Glow, type Port } from './device.ts';
 import { awake, seen } from './glow-lights.ts';
 
-/** Amperes of the chip in each light, and of one color at full. */
+/** Amperes of the chip in each light. */
 const CHIP = 0.001;
-const COLOR = 0.02;
+/** Amperes of one light that is white, where the maker does not say it: the chip and 20 mA for each color. */
+const WHITE = 0.061;
 
 /**
  * Lights in a row with an APA102 or SK9822 in each, which Adafruit calls DotStar. A message begins with
@@ -17,6 +18,8 @@ export class Apa102 extends Device {
   private readonly next = this.job('next');
   private readonly nextClock = this.job('nextClock');
   readonly count = itemLights(this.site.item, this.site.props).filter((l) => /^light:\d+$/.test(l.signal ?? '')).length;
+  /** Amperes of one color at full. */
+  private readonly color = ((limitOf(this.site.item, 'supplyMilliampsPeak', { props: this.site.props })?.value ?? WHITE * 1000 * this.count) / 1000 / this.count - CHIP) / 3;
   /** What each light shows: current, blue, green, red. */
   private readonly shown = new Uint8Array(this.count * 4);
   private readonly coming = new Uint8Array(this.count * 4);
@@ -85,7 +88,7 @@ export class Apa102 extends Device {
     this.version++;
     let sum = 0;
     for (let i = 0; i < this.shown.length; i += 4) sum += ((this.shown[i]! & 31) / 31) * (this.shown[i + 1]! + this.shown[i + 2]! + this.shown[i + 3]!);
-    this.site.load(this.count * CHIP + (sum / 255) * COLOR);
+    this.site.load(this.count * CHIP + (sum / 255) * this.color);
   }
 
   override light(name: string): Glow | undefined {

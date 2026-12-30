@@ -1,4 +1,4 @@
-import { Device, pinWith } from './device.ts';
+import { Device } from './device.ts';
 import { word } from './measure-registers.ts';
 
 /**
@@ -44,19 +44,6 @@ abstract class Thermometer extends Device {
     const bare = this.site.item.pins.find((p) => p.id === id)?.functions?.includes('SINK');
     this.site.drive(id, low ? 'low' : bare ? undefined : 'up');
   }
-}
-
-/**
- * The TMP102 and the TMP117 tell four addresses apart with one leg: on GND, on plus, on SDA or on SCL.
- * Undefined: the board does not bring this leg out, so solder pads on it choose the address.
- */
-function byLeg(chip: Device): number | undefined {
-  const { item } = chip.site;
-  const leg = item.pins.find((p) => p.functions?.includes('I2C address'))?.id;
-  if (leg === undefined) return undefined;
-  const joined = chip.site.others(leg).flatMap((c) => (c.device === chip ? [c.pin] : []));
-  const line = (['I2C SDA', 'I2C SCL'] as const).findIndex((name) => joined.includes(pinWith(item, name)?.id ?? ''));
-  return 0x48 + (line < 0 ? Number((chip.site.level(leg) ?? 0) > 0.5) : 2 + line);
 }
 
 /** Seconds that an LM75 or a TMP102 needs for one measurement. */
@@ -146,9 +133,6 @@ export class Tmp102 extends Thermometer {
   private upper = 0;
   private guard = new Guard();
 
-  override get ownAddress(): number | undefined {
-    return byLeg(this);
-  }
   override start(): void {
     this.celsius = this.place = 0;
     this.config = 0x60a0;
@@ -217,9 +201,6 @@ export class Tmp117 extends Thermometer {
   private hot = false;
   private cold = false;
 
-  override get ownAddress(): number | undefined {
-    return byLeg(this);
-  }
   override start(): void {
     this.place = 0;
     this.reset(0.0015);

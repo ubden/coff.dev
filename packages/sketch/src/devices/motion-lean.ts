@@ -38,13 +38,6 @@ export abstract class Lean extends Registers {
     this.knocks = 0;
   }
 
-  /** Some boards hold the address pin high themselves. There ground at this pin chooses the other address. */
-  override get ownAddress(): number | undefined {
-    const { item } = this.site;
-    const pin = item.i2c && !item.i2c.legs && pinWith(item, 'I2C address');
-    return pin && (this.site.level(pin.id) ?? 1) < 0.5 ? Math.min(...item.i2c!.addresses.map(Number)) : undefined;
-  }
-
   private get leans(): number[] {
     return [this.site.sense('roll'), this.site.sense('pitch')];
   }

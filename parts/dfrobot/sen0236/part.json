@@ -11,9 +11,6 @@
   "aliases": ["SEN0236", "Gravity", "nem", "sıcaklık", "basınç", "hava durumu", "rakım", "barometre", "humidity", "temperature", "pressure", "weather", "altitude", "Bosch", "I2C"],
   "size": [22, 25],
   "pcb": {"outline": {"shape": "rect", "radius": 3}, "color": "black", "pinText": null},
-  "props": {
-    "address": {"type": "choice", "label": {"tr": "MISO deliği", "en": "MISO hole"}, "default": "0x77", "options": [{"value": "0x77", "label": {"tr": "Boşta (0x77)", "en": "Open (0x77)"}}, {"value": "0x76", "label": {"tr": "GND'ye bağlı (0x76)", "en": "Connected to GND (0x76)"}}]}
-  },
   "pins": [
     {"id": "GND", "label": "−", "at": [12, 23.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda siyah tel.", "en": "The black wire of a Gravity cable."}, "source": "cable"}]},
     {"id": "VCC", "label": "+", "at": [14, 23.4], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Gravity kablosunda kırmızı tel.", "en": "The red wire of a Gravity cable."}, "source": "cable"}, {"level": "info", "text": {"tr": "3,3 V da 5 V da olur. Karttaki regülatör sensöre 3,3 V verir; sinyaller senin verdiğin gerilimde kalır.", "en": "Both 3.3 V and 5 V work. The regulator on the board gives the sensor 3.3 V; the signals stay at the voltage you supply."}, "source": "sch"}]},
@@ -73,7 +70,7 @@
     "supplyMilliamps": {"value": 2, "source": "wiki", "where": "Specification, working current 2mA", "when": {"tr": "Bütün kart, güç ışığı ile birlikte.", "en": "The whole board with its power light."}},
     "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "sch", "where": "74HC125 and a transistor between the plug and the sensor, 10 kΩ resistors to VCC", "when": {"tr": "C ve D için, besleme 5 V iken. Beslemeden yüksek sinyal verme.", "en": "For C and D with a 5 V supply. Do not give a signal above the supply."}}
   },
-  "i2c": {"addresses": ["0x77", "0x76"], "source": "sch"},
+  "i2c": {"addresses": ["0x77", "0x76"], "leg": {"pin": "MISO", "ground": "0x76", "plus": "0x77"}, "source": "sch"},
   "senses": [{"id": "celsius"}, {"id": "humidity"}, {"id": "hectopascal"}],
   "works": {"as": "bme280", "source": "datasheet", "where": "Section 5 Global memory map and register description, section 4.2.3 Compensation formulas"},
   "guide": [

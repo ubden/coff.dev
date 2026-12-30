@@ -915,7 +915,7 @@ void loop() {
   delay(20000);
 }`).sense('d', { co2: 1234, celsius: 21.4 }).run(65);
     expect(t.text.trim().split('\n')).toEqual(['0', '0443', '5000', 'CO2 (ppm): 410 21 1', 'CO2 (ppm): 410 21 1', 'CO2 (ppm): 410 21 1', 'CO2 (ppm): 1234 21 1']);
-    expect(t.notes).toEqual([expect.stringContaining('warms up for about a minute')]);
+    expect(t.notes).toEqual([expect.stringContaining('warms up after the start')]);
   });
 
   it('answers the nine bytes of the manual and says the same with its pulse', () => {

@@ -144,9 +144,15 @@ export class Circuit {
 
   /** Address of a part on the I2C bus: chosen by its legs, by its setting, or the one it comes with. */
   addressOf(p: Placed, item: Item): string | undefined {
-    const { addresses, legs } = item.i2c ?? {};
+    const { addresses, legs, leg } = item.i2c ?? {};
     // A leg that hangs loose counts as ground; most chips pull it down.
     if (addresses && legs) return addresses[legs.reduce((sum, id, i) => sum + (this.at(p, id)?.rails.length ? 2 ** i : 0), 0)];
+    const joined = leg && this.at(p, leg.pin);
+    if (joined) {
+      const on = (name: string) => item.pins.some((o) => o.functions?.includes(name) && this.at(p, o.id) === joined);
+      const chosen = joined.rails.length ? leg.plus : joined.grounds.length ? leg.ground : on('I2C SDA') ? leg.sda : on('I2C SCL') ? leg.scl : undefined;
+      if (chosen) return chosen;
+    }
     return addresses && String(propOf(item, p.props, 'address') ?? addresses[0]);
   }
 

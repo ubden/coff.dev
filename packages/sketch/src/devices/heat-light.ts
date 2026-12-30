@@ -156,14 +156,6 @@ export class Tsl2561 extends Registers {
     pull(this, this.job('out'), false);
   }
 
-  /** The leg Addr tells three addresses apart: on GND, open, on plus. */
-  override get ownAddress(): number | undefined {
-    const leg = this.site.item.pins.find((p) => p.functions?.includes('I2C address'))?.id;
-    if (leg === undefined) return undefined;
-    const level = this.site.level(leg);
-    return level === undefined ? 0x39 : level > 0.5 ? 0x49 : 0x29;
-  }
-
   override receive(bytes: readonly number[]): boolean {
     const [order = 0, ...rest] = bytes;
     // Each message starts with an order. Its top bit is always 1.

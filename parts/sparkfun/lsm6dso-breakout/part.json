@@ -70,7 +70,7 @@
     "logicVolts": {"value": 3.3, "source": "hookup", "where": "Warning: The LSM6DSO is a 3.3V device"},
     "ioVoltsMax": {"value": 3.6, "source": "hookup", "where": "Warning: voltages greater than ~3.6V can permanently damage the IC", "when": {"tr": "Kesin sınır. Aşınca çip bozulabilir.", "en": "Absolute limit. Beyond it the chip can be damaged."}}
   },
-  "i2c": {"addresses": ["0x6b", "0x6a"], "source": "hookup"},
+  "i2c": {"addresses": ["0x6b", "0x6a"], "leg": {"pin": "SDO", "ground": "0x6a", "plus": "0x6b"}, "source": "hookup"},
   "senses": [{"id": "roll"}, {"id": "pitch"}, {"id": "spin"}, {"id": "celsius"}, {"id": "shaking"}, {"id": "falling"}],
   "works": {"as": "lsm6ds3", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Table 21 registers address map and the register descriptions; Table 2 for sensitivities; the LSM6DSO shares them"},
   "guide": [

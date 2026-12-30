@@ -82,9 +82,10 @@ describe('Adafruit_GC9A01A', () => {
 
   it('explains what is missing', () => {
     expect(gc9a01('tft.fillScreen(0);', { begin: '' }).run(1).notes.join()).toContain('tft.begin(); is missing');
-    const dark = gc9a01('tft.fillScreen(0xF800);', { wires: unoWires.filter((w) => !w.includes('BLK')) }).run(2);
-    expect(dark.screen('d')).toBeUndefined();
-    expect(dark.notes.join()).toContain('Connect it to 3.3 V');
+    // The light of this one is on by itself; ground at BLK puts it out.
+    const light = (more: string[]) => gc9a01('tft.fillScreen(0xF800);', { wires: [...unoWires.filter((w) => !w.includes('BLK')), ...more] }).run(2);
+    expect(light([]).screen('d')).toBeDefined();
+    expect(light(['u:GND2 d:BLK']).screen('d')).toBeUndefined();
     expect(gc9a01('', { wires: unoWires.map((w) => w.replace('u:D7', 'u:D6')) }).run(2).notes.join()).toContain('its DC is connected to D6, but the program uses pin D7');
   });
 

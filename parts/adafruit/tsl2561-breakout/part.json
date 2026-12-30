@@ -58,7 +58,7 @@
     "supplyVoltsMax": {"value": 5, "source": "product", "where": "Description: can be used with any 3-5V power/logic microcontroller", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu.", "en": "For the Vin pin, upper end of the working range."}},
     "supplyMilliamps": {"value": 0.24, "source": "datasheet", "where": "Electrical Characteristics, IDD supply current, active, typical 0.24 mA (max 0.6 mA)", "when": {"tr": "Yalnız çip ölçüm yaparken.", "en": "The chip alone while it measures."}}
   },
-  "i2c": {"addresses": ["0x39", "0x29", "0x49"], "source": "wiring"},
+  "i2c": {"addresses": ["0x39", "0x29", "0x49"], "leg": {"pin": "Addr", "ground": "0x29", "plus": "0x49"}, "source": "wiring"},
   "senses": [{"id": "lux", "min": 0.1, "max": 40000, "source": "product"}],
   "works": {"as": "tsl2561", "pins": {"out": "Int"}, "source": "datasheet", "where": "Register Set, Tables 2 to 12, and Calculating Lux"},
   "guide": [
