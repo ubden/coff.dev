@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "generic/traffic-light-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Traffic light LED module, 5 V",
+  "title": {"tr": "Trafik ışığı modülü (kırmızı, sarı, yeşil)", "en": "Traffic light module (red, yellow, green)"},
+  "category": "module",
+  "summary": {"tr": "Bir makinenin durumunu uzaktan gösteren üç lamba: yeşil çalışıyor, sarı dikkat, kırmızı durdu. Dirençleri üstünde olduğu için üç pine doğrudan takılır. Işıklar ortak eksilidir, yani pin 1 olunca yanar.", "en": "Three lamps that show the state of a machine from afar: green for running, yellow for take care, red for stopped. The resistors are on the module, so it goes straight to three pins. The lamps share their minus, so they are on while the pin is 1."},
+  "aliases": ["traffic light", "trafik ışığı", "trafik lambası", "LED module", "LED modülü", "ikaz lambası", "tower light", "signal light", "uyarı ışığı", "durum lambası", "status light", "andon", "kırmızı sarı yeşil", "red yellow green"],
+  "size": [21.1, 56],
+  "pcb": {"outline": {"shape": "path", "d": "M5.05 0H16.05L17.05 1V34.4L16.05 35.4H13.05V47.7H20.1L21.1 48.7V55L20.1 56H1L0 55V48.7L1 47.7H8.05V35.4H5.05L4.05 34.4V1Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "G", "at": [6.74, 54.5], "kind": "input", "side": "bottom", "functions": ["Green"], "notes": [{"level": "info", "text": {"tr": "Yeşil lamba.", "en": "The green lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}]},
+    {"id": "Y", "at": [9.28, 54.5], "kind": "input", "side": "bottom", "functions": ["Yellow"], "notes": [{"level": "info", "text": {"tr": "Sarı lamba.", "en": "The yellow lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}]},
+    {"id": "R", "at": [11.82, 54.5], "kind": "input", "side": "bottom", "functions": ["Red"], "notes": [{"level": "info", "text": {"tr": "Kırmızı lamba.", "en": "The red lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}]},
+    {"id": "GND", "at": [14.36, 54.5], "kind": "ground", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Üç lambanın ortak eksisi.", "en": "The common minus of the three lamps."}, "source": "anu"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [6.74, 55], "to": [0, 4.7], "width": 0.64},
+    {"use": "leg", "at": [9.28, 55], "to": [0, 4.7], "width": 0.64},
+    {"use": "leg", "at": [11.82, 55], "to": [0, 4.7], "width": 0.64},
+    {"use": "leg", "at": [14.36, 55], "to": [0, 4.7], "width": 0.64},
+    {"use": "led", "id": "lamp-red", "at": [10.55, 6.5], "color": "red", "d": 8, "light": "pin:R", "title": {"tr": "Kırmızı lamba", "en": "Red lamp"}, "info": {"tr": "8 mm'lik LED. R pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin R gets the signal voltage of the board."}},
+    {"use": "led", "id": "lamp-yellow", "at": [10.55, 17.9], "color": "yellow", "d": 8, "light": "pin:Y", "title": {"tr": "Sarı lamba", "en": "Yellow lamp"}, "info": {"tr": "8 mm'lik LED. Y pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin Y gets the signal voltage of the board."}},
+    {"use": "led", "id": "lamp-green", "at": [10.55, 29.3], "color": "green", "d": 8, "light": "pin:G", "title": {"tr": "Yeşil lamba", "en": "Green lamp"}, "info": {"tr": "8 mm'lik LED. G pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin G gets the signal voltage of the board."}},
+    {"use": "passive", "at": [10.55, 12.2], "rot": 0, "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [10.55, 23.6], "rot": 0, "kind": "r", "size": "0805"},
+    {"use": "passive", "at": [10.55, 34.45], "rot": 0, "kind": "r", "size": "0805"},
+    {"use": "mounting-hole", "at": [2.85, 50.6], "d": 3.6},
+    {"use": "mounting-hole", "at": [18.25, 50.6], "d": 3.6},
+    {"use": "silk-text", "at": [6.74, 51.7], "text": "G", "size": 1.15, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [9.28, 51.7], "text": "Y", "size": 1.15, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [11.82, 51.7], "text": "R", "size": 1.15, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [14.36, 51.7], "text": "GND", "size": 1.15, "weight": 700, "color": "#e6e9eb"}
+  ],
+  "limits": {
+    "ioVoltsMax": {"value": 5, "source": "anu", "where": "Specifications, operating voltage 5 V; the HIT page writes 3.3 to 5 V", "when": {"tr": "G, Y ve R için çalışma aralığının üst ucu. 12 V'luk kule lambası değildir.", "en": "Upper end of the working range for G, Y and R. It is not a 12 V tower light."}}
+  },
+  "guide": [
+    {"text": {"tr": "GND'yi kartın GND pinine, G, Y ve R pinlerini üç dijital pine bağla.", "en": "Connect GND to GND of the board and G, Y and R to three digital pins."}, "pins": ["GND", "G", "Y", "R"]},
+    {"text": {"tr": "Pini HIGH yapınca lamba yanar, LOW yapınca söner.", "en": "HIGH on a pin switches its lamp on, LOW switches it off."}, "pins": ["G", "Y", "R"]},
+    {"text": {"tr": "5 V'ta her lambadan 10-15 mA geçer. 3,3 V'luk kartta lambalar daha soluk yanar ve hepsi aynı ölçüde solmaz.", "en": "At 5 V each lamp takes 10 to 15 mA. On a 3.3 V board they are dimmer, and not all of them by the same amount."}, "pins": ["G", "Y", "R"]},
+    {"text": {"tr": "Program takılırsa lamba son durumunda kalır. Çalışırken yeşili sürekli yakmak yerine saniyede bir kısa söndür; yanıp sönmüyorsa program durmuştur.", "en": "If the program hangs a lamp stays as it was. Instead of keeping green on all the time let it blink off once a second; when it stops blinking the program has stopped."}, "pins": ["G"]}
+  ],
+  "sources": [
+    {"id": "anu", "title": "Traffic Light LED Module 5V, Anu Electronics (shop page with data)", "url": "https://anuelectronics.com/products/traffic-light-led-module-5v", "accessed": "2026-12-30"},
+    {"id": "hit", "title": "Traffic light LED module, 8 mm, red yellow green, HIT (shop page with currents)", "url": "https://hit.ps/product/traffic-light-led-module-8mm-red-yellow-green", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 56 x 21 mm with LEDs of 8 mm: shop pages. Outline, places of the lamps, the holes, the resistors and the order G, Y, R, GND: measured in the shop photos, not given in numbers. The pins stick out a little less than on the real module. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The current of the lamps is not calculated; a shop gives 10 to 15 mA each at 5 V and another 330 Ω in front of each lamp. Some versions have other resistors or the pins in the other order, so read the print on yours."}
+}

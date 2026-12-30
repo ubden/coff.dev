@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "generic/mp1584-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "MP1584EN mini step-down module",
+  "title": {"tr": "Mini gerilim düşürücü (MP1584)", "en": "Mini step-down converter (MP1584)"},
+  "category": "power",
+  "summary": {"tr": "Tırnak büyüklüğünde bir gerilim düşürücü. Küçük robotun içine sığar ve 7,4 V pilden kart için 5 V yapar. LM2596 modülünün işini çok daha az yer kaplayarak görür, ama daha az akım verir.", "en": "A step-down converter the size of a fingernail. It fits inside a small robot and makes 5 V for the board from a 7.4 V battery. It does the job of an LM2596 module in far less space, but gives less current."},
+  "chip": "MP1584EN",
+  "aliases": ["MP1584", "MP1584EN", "gerilim düşürücü", "voltaj düşürücü", "step down", "buck converter", "DC-DC", "regülatör", "voltage regulator", "7.4V 5V", "mini buck"],
+  "size": [23, 17],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "props": {
+    "volts": {"type": "number", "label": {"tr": "Vidayla ayarladığın çıkış", "en": "Output you set with the screw"}, "unit": "V", "default": 5, "min": 0.8, "max": 20}
+  },
+  "pins": [
+    {"id": "IN+", "at": [21.4, 1.7], "kind": "supply", "style": "hole", "side": "right", "volts": 7.4, "ownSupply": true, "functions": ["Input 4.5-28 V"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısı buraya gelir. Artı ile eksiyi ters bağlarsan modül yanabilir; güç vermeden önce iki kez bak.", "en": "The plus of the supply goes here. If plus and minus are swapped the module can burn out; look twice before you switch on."}, "source": "chip"}, {"level": "info", "text": {"tr": "Giriş, istediğin çıkıştan en az 1,6 V yüksek olmalı: 5 V için en az 6,6 V. Dört AA pil (6 V) yetmez.", "en": "The input must be at least 1.6 V above the output that you want: at least 6.6 V for 5 V. Four AA cells (6 V) are not enough."}, "source": "module"}]},
+    {"id": "IN-", "label": "IN−", "at": [21.4, 15.3], "kind": "ground", "style": "hole", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi. OUT− ile modülün içinde birleşiktir.", "en": "The minus of the supply. It is joined with OUT− on the module."}, "source": "module"}]},
+    {"id": "OUT+", "at": [1.6, 1.7], "kind": "rail", "style": "hole", "side": "left", "adjustable": {"prop": "volts"}, "optional": true, "functions": ["Output 0.8-20 V"], "notes": [{"level": "danger", "text": {"tr": "Önce hiçbir şey bağlamadan buradaki gerilimi multimetreyle ölç ve küçük vidayla ayarla. Vida 20 V'a kadar çıkabilir ve yeni modülün kaça ayarlı olduğu bilinmez; yüksek gerilim kartını bozar.", "en": "First measure the voltage here with a multimeter while nothing is connected, and set it with the small screw. The screw goes up to 20 V and nobody knows what a new module is set to; a high voltage destroys your board."}, "source": "module"}]},
+    {"id": "OUT-", "label": "OUT−", "at": [1.6, 15.3], "kind": "ground", "style": "hole", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Çıkışın eksisi. Kartının GND pinine bağlanır.", "en": "The minus of the output. It goes to GND of your board."}, "source": "module"}]}
+  ],
+  "joined": [["IN-", "OUT-"]],
+  "drawing": [
+    {"use": "pads", "at": [1.6, 3], "cols": 1, "rows": 2, "pitch": [2.54, 2.6], "size": [2.2, 2.2], "tone": "tin"},
+    {"use": "pads", "at": [1.6, 14], "cols": 1, "rows": 2, "pitch": [2.54, 2.6], "size": [2.2, 2.2], "tone": "tin"},
+    {"use": "pads", "at": [21.4, 3], "cols": 1, "rows": 2, "pitch": [2.54, 2.6], "size": [2.2, 2.2], "tone": "tin"},
+    {"use": "pads", "at": [21.4, 14], "cols": 1, "rows": 2, "pitch": [2.54, 2.6], "size": [2.2, 2.2], "tone": "tin"},
+    {"use": "mounting-hole", "at": [1.6, 4.3], "d": 1},
+    {"use": "mounting-hole", "at": [1.6, 12.7], "d": 1},
+    {"use": "mounting-hole", "at": [21.4, 4.3], "d": 1},
+    {"use": "mounting-hole", "at": [21.4, 12.7], "d": 1},
+    {"use": "silk-text", "at": [3.6, 6.4], "text": "+", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [3.6, 11.2], "text": "−", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [19.4, 6.4], "text": "+", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [19.4, 11.2], "text": "−", "size": 1.6, "weight": 700},
+    {"use": "trimmer", "id": "adjuster", "at": [7, 2.6], "w": 3.4, "h": 3.6, "tone": "#d9dcde", "turn": 0.4, "title": {"tr": "Gerilim ayarı", "en": "Voltage adjuster"}, "info": {"tr": "Tek turluk küçük vida. Saat yönünde çevirince gerilim düşer. Çok hassastır: ince bir tornavidayla azar azar çevir ve multimetreye bak.", "en": "A small screw with a single turn. Clockwise lowers the voltage. It is very sensitive: turn it a little at a time with a fine screwdriver and watch the multimeter."}},
+    {"use": "block", "id": "coil", "at": [8.3, 10.6], "w": 6.5, "h": 6.5, "tone": "#3b3e42", "r": 0.8, "text": ["4R7"], "textColor": "#c9ced2", "textSize": 1.9, "height": 3.5, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Çip açıkken enerji depolar, kapalıyken geri verir. Böylece çıkışa düzgün bir akım gider.", "en": "It stores energy while the chip is switched on and gives it back while it is off, so a steady current flows to the output."}},
+    {"use": "chip", "id": "chip", "at": [14.7, 8.4], "w": 5, "h": 6, "text": ["MP1584"], "sides": [0, 4], "pitch": 1.27, "lead": "gull", "height": 1.6, "dot": true, "title": {"tr": "MP1584EN çipi", "en": "MP1584EN chip"}, "info": {"tr": "Gerilimi çok hızlı açıp kapatarak düşürür, bu yüzden az ısınır. Aşırı ısınınca ve kısa devrede kendini korur.", "en": "It lowers the voltage by switching it on and off very quickly, so it wastes little as heat. It protects itself when it is too hot or shorted."}},
+    {"use": "diode-smd", "id": "diode", "at": [14.9, 14.7], "w": 4.6, "h": 2.7, "text": "SS34", "title": {"tr": "Diyot", "en": "Diode"}, "info": {"tr": "Çip kapalıyken bobinin akımı bunun içinden geçmeye devam eder.", "en": "While the chip is switched off, the current of the coil keeps flowing through it."}},
+    {"use": "passive", "at": [11.2, 1.7], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [13.2, 1.7], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [15.2, 1.7], "kind": "c", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [17.2, 1.9], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "passive", "at": [3, 8.8], "kind": "c", "size": "1206", "rot": 90},
+    {"use": "passive", "at": [19.4, 8.8], "kind": "c", "size": "1206", "rot": 90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "module", "where": "Key features, input voltage 4.5 to 28 V", "when": {"tr": "Ayrıca giriş, çıkıştan en az 1,6 V yüksek olmalı.", "en": "The input must also be at least 1.6 V above the output."}},
+    "supplyVoltsMax": {"value": 28, "source": "module", "where": "Key features, input voltage 4.5 to 28 V", "when": {"tr": "Üst sınır. Çip 30 V'ta bozulabilir; 24 V'luk kaynakta motorlar da varsa bu modülü seçme.", "en": "The upper edge. At 30 V the chip can break; do not choose this module for a 24 V supply that also feeds motors."}},
+    "dropoutVolts": {"value": 1.6, "source": "module", "where": "Product description, typical voltage drop-out of 1.6 V"},
+    "railMilliampsMax": {"value": 1500, "source": "module", "where": "Product description, continuous current of up to 1.5 A, short-term up to 2 A", "when": {"tr": "Sürekli kullanım için. Satıcıların yazdığı 3 A yalnız çipin sınırıdır, bu küçük kart o ısıyı atamaz.", "en": "For continuous use. The 3 A of the shops is only the limit of the chip; this small board cannot get rid of that heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kaynağın artısını IN+, eksisini IN− deliğine lehimle. OUT tarafına henüz bir şey bağlama. IN ve OUT yazıları kartın arkasındadır.", "en": "Solder the plus of the supply to IN+ and its minus to IN−. Do not connect anything to the OUT side yet. IN and OUT are printed on the back of the board."}, "pins": ["IN+", "IN-"]},
+    {"text": {"tr": "Multimetreyi DC gerilim konumuna al, kırmızı ucu OUT+, siyah ucu OUT− deliğine değdir.", "en": "Set the multimeter to DC voltage and hold the red tip to OUT+ and the black tip to OUT−."}, "pins": ["OUT+", "OUT-"]},
+    {"text": {"tr": "Küçük vidayı çok az çevir ve ekrana bak. İstediğin değeri, örneğin 5,0 V, görünce dur.", "en": "Turn the small screw very slightly and watch the display. Stop when it shows the value you want, for example 5.0 V."}, "pins": ["OUT+"]},
+    {"text": {"tr": "Gücü kes, kartın USB kablosunu çıkar. OUT+ ucunu kartın 5 V pinine, OUT− ucunu GND pinine bağla ve gücü yeniden ver.", "en": "Switch the power off and unplug the USB cable of the board. Connect OUT+ to the 5 V pin of the board and OUT− to GND, and switch the power on again."}, "pins": ["OUT+", "OUT-"]},
+    {"text": {"tr": "Servo besleyeceksen önce akımı topla: iki üç küçük servo aynı anda zorlanınca 1,5 A aşılır. O zaman XL4015 gibi daha güçlü bir modül kullan.", "en": "If you want to feed servos add up the current first: two or three small servos under load together go beyond 1.5 A. Then use a stronger module such as the XL4015."}, "pins": ["OUT+"]}
+  ],
+  "sources": [
+    {"id": "module", "title": "MP1584 Mini Adjustable DC-DC Step-Down Module, product page with measurements, ProtoSupplies", "url": "https://protosupplies.com/product/mp1584-mini-adjustable-dc-dc-step-down-module/", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "MP1584 3A, 1.5MHz, 28V Step-Down Converter, data sheet, Rev. 1.0, Monolithic Power Systems (copy at ChipDip)", "url": "https://static.chipdip.ru/lib/807/DOC005807061.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 23 x 17 mm, two holes for each connection, places of the coil, the chip, the diode and the screw: page and photos of ProtoSupplies. The real board prints + and − only on the OUT side; the signs on the IN side are added. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The board prints IN and OUT only on its back, so check the sides with a multimeter. The current for long use comes from the test of one shop. The chip maker advises newer chips for new designs. The 5 V of the setting is only a starting value."}
+}

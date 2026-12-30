@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "pololu/vl53l1x-carrier",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "VL53L1X carrier (item 3415)",
+  "title": {"tr": "Lazerli mesafe sensörü, 4 m (VL53L1X)", "en": "Laser distance sensor, 4 m (VL53L1X)"},
+  "category": "sensor",
+  "summary": {"tr": "Gözle görülmeyen ışıkla 4 cm'den 4 metreye kadar mesafe ölçen küçük kart. Karanlıkta en uzağı görür; aydınlık yerde kısa menzil ayarı daha güvenilirdir ve yaklaşık 1,3 metreye ulaşır.", "en": "A small board that measures from 4 cm up to 4 metres with light you cannot see. It sees furthest in the dark; in bright places the short range setting is more reliable and reaches about 1.3 metres."},
+  "chip": "VL53L1X",
+  "aliases": ["3415", "VL53L1X", "VL53L1", "time of flight", "ToF", "lidar", "lazer", "laser", "mesafe", "distance", "uzaklık", "range finder", "taret", "turret"],
+  "size": [12.7, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "VDD", "at": [1.27, 1.27], "kind": "rail", "optional": true, "side": "left", "volts": 2.8, "functions": ["2.8 V"], "limits": {"railMilliampsMax": {"value": 100, "source": "product", "where": "Section Connections, table, VDD: up to around 100 mA is available", "when": {"tr": "Yaklaşık değer. Bu akım VIN pininden gelir.", "en": "About this much. This current comes from the VIN pin."}}}, "notes": [{"level": "info", "text": {"tr": "Buradan 2,8 V çıkar. Sensörü çalıştırmak için gerekmez, boş bırak.", "en": "2.8 V comes out here. It is not needed to run the sensor, so leave it open."}, "source": "product"}, {"level": "danger", "text": {"tr": "Gücü bu pine değil VIN pinine ver. VDD doğrudan çipe gider; çip en çok 3,6 V'a dayanır.", "en": "Give power to VIN, not to this pin. VDD goes straight to the chip, and the chip survives 3.6 V at most."}, "source": "datasheet"}]},
+    {"id": "VIN", "at": [1.27, 3.81], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V. SDA ve SCL boştayken bu gerilimde durur.", "en": "Give it the same voltage as the signals of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico. SDA and SCL rest at this voltage when nothing is sent."}, "source": "product"}]},
+    {"id": "GND", "at": [1.27, 6.35], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SDA", "at": [1.27, 8.89], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Bu hattın direnci ve seviye çevirici kartın üstünde hazır. Ayrıca bir şey takman gerekmez.", "en": "The resistor this line needs and a level shifter are already on the board. You do not need to add anything."}, "source": "product"}]},
+    {"id": "SCL", "at": [1.27, 11.43], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Bu hattın direnci ve seviye çevirici kartın üstünde hazır. Ayrıca bir şey takman gerekmez.", "en": "The resistor this line needs and a level shifter are already on the board. You do not need to add anything."}, "source": "product"}]},
+    {"id": "XSHUT", "at": [1.27, 13.97], "kind": "control", "optional": true, "side": "left", "functions": ["Shutdown"], "limits": {"ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Section 5.1, Table 13, SCL, SDA, XSHUT and GPIO1 max 3.6 V", "when": {"tr": "Çipin kesin üst sınırı. Bu pin normalde 2,8 V'ta durur.", "en": "The absolute upper limit of the chip. This pin normally rests at 2.8 V."}}}, "notes": [{"level": "info", "text": {"tr": "Boş kalırsa sensör açıktır. GND'ye bağlarsan sensör uyur. İki sensör kullanırken onları sırayla uyandırıp adreslerini değiştirmeye yarar.", "en": "Left open, the sensor is on. Connected to GND, it sleeps. With two sensors this lets you wake them one by one and change their addresses."}, "source": "product"}, {"level": "danger", "text": {"tr": "Bu pine 5 V verme. Seviye çevirici yalnız SDA ve SCL'de var.", "en": "Do not give this pin 5 V. Only SDA and SCL have a level shifter."}, "source": "product"}]},
+    {"id": "GPIO1", "at": [1.27, 16.51], "kind": "output", "optional": true, "side": "left", "functions": ["Interrupt"], "limits": {"logicVolts": {"value": 2.8, "source": "product", "where": "Section Connections, table, GPIO1: VDD logic level"}}, "notes": [{"level": "info", "text": {"tr": "Yeni ölçüm hazır olunca haber verebilir. Çoğu projede boş kalır. En çok 2,8 V verir; 5 V ile çalışan bir kart bunu 1 saymayabilir.", "en": "It can signal that a new measurement is ready. Most projects leave it open. It gives 2.8 V at most, and a 5 V board may not read that as 1."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "disc", "at": [10.16, 2.54], "d": 3.3, "tone": "#c3c8cc", "height": 0.05, "material": "metal"},
+    {"use": "mounting-hole", "at": [10.16, 2.54], "d": 2.18},
+    {"use": "disc", "at": [10.16, 15.24], "d": 3.3, "tone": "#c3c8cc", "height": 0.05, "material": "metal"},
+    {"use": "mounting-hole", "at": [10.16, 15.24], "d": 2.18},
+    {"use": "sot23", "id": "regulator", "pins": 5, "at": [4.35, 2.5], "rot": -90, "title": {"tr": "2,8 V regülatörü", "en": "2.8 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi, sensörün çalıştığı 2,8 V'a düşürür.", "en": "Lowers the voltage at VIN to the 2.8 V the sensor runs on."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.75, 1.65], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.75, 4.85], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [4.1, 5.2]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [3.4, 7.95], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [9.3, 5.8]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [11.6, 6.2], "rot": 90},
+    {"use": "block", "id": "sensor", "at": [6.9, 8.8], "w": 4.4, "h": 2.4, "tone": "#1c1e22", "r": 0.15, "height": 1, "title": {"tr": "VL53L1X lazer sensörü", "en": "VL53L1X laser sensor"}, "info": {"tr": "Bir penceresinden kısa kızılötesi lazer ışıkları gönderir, ötekinden geri dönen ışığı bekler. Lazer göze zarar vermeyen Sınıf 1'dir. Üstünde koruyucu bir film varsa kullanmadan önce sök.", "en": "It sends short flashes of infrared laser light out of one window and waits at the other for the light to return. The laser is Class 1, which is safe for the eyes. If there is a protective film on it, peel it off before use."}},
+    {"use": "disc", "at": [5.4, 8.8], "d": 0.6, "tone": "#c79a45", "height": 1.02},
+    {"use": "disc", "at": [8.45, 8.8], "d": 0.42, "tone": "#c79a45", "height": 1.02},
+    {"use": "chip", "id": "level-shifter", "at": [11.15, 9.5], "rot": -90, "w": 1.25, "h": 2, "sides": [3, 0], "pitch": 0.65, "height": 0.95, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "SDA ve SCL sinyallerini VIN gerilimi ile çipin 2,8 V'u arasında çevirir. Kart bu yüzden 5 V'luk kartlara da doğrudan bağlanır.", "en": "Translates SDA and SCL between the voltage at VIN and the 2.8 V of the chip. That is why the board also connects directly to 5 V boards."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.5, 11.75], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.05, 12.25], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.15, 12.8], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [9.45, 11.65]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [4.2, 15.15]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [4.2, 16.6]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.15, 15.85], "rot": 90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.8, "source": "product", "where": "Section Connections, table, VIN: main 2.8 V to 5.5 V power supply connection"},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Section Connections, table, VIN: main 2.8 V to 5.5 V power supply connection", "when": {"tr": "VIN pini için çalışma aralığının üst ucu.", "en": "Upper end of the working range for the VIN pin."}},
+    "supplyMilliamps": {"value": 20, "source": "specs", "where": "Supply current: 20 mA, note 4", "when": {"tr": "Sürekli ölçerken, ortalama.", "en": "While it keeps measuring, on average."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "specs", "where": "Note 4: peak current can reach 40 mA"}
+  },
+  "i2c": {"addresses": ["0x29"], "source": "product"},
+  "guide": [
+    {"text": {"tr": "Pin adları kartın arkasında yazar. Bu görünüşte yukarıdan aşağıya VDD, VIN, GND, SDA, SCL, XSHUT ve GPIO1 sırasıyla gelir.", "en": "The names of the pins are printed on the back. In this view they are, from top to bottom, VDD, VIN, GND, SDA, SCL, XSHUT and GPIO1."}, "pins": ["VDD", "VIN", "GND", "SDA", "SCL", "XSHUT", "GPIO1"]},
+    {"text": {"tr": "VIN pinini kartın sinyal gerilimine, GND'yi GND'ye bağla. SDA ve SCL aynı adlı pinlere gider; Arduino Uno'da bunlar A4 ve A5'tir.", "en": "Connect VIN to the signal voltage of the board and GND to GND. SDA and SCL go to the pins with the same names; on an Arduino Uno these are A4 and A5."}, "pins": ["VIN", "GND", "SDA", "SCL"]},
+    {"text": {"tr": "VL53L0X kütüphanesi bu sensörle çalışmaz. Programa VL53L1X için yazılmış kütüphaneyi ekle.", "en": "The library for the VL53L0X does not work with this sensor. Add one written for the VL53L1X to your program."}},
+    {"text": {"tr": "Güneşte ya da güçlü ışıkta kısa menzil ayarını seç. Uzun menzil ayarı 4 metreye yalnız karanlıkta ulaşır.", "en": "Choose the short range setting in sunlight or strong light. The long range setting reaches 4 metres only in the dark."}},
+    {"text": {"tr": "Görüşü 27 derecelik bir konidir; uzakta geniş bir alanı görür. Dar bir noktayı arayan tarette menzili kısa tut.", "en": "Its view is a cone of 27 degrees, so far away it sees a wide area. In a turret that looks for a small spot keep the distance short."}},
+    {"text": {"tr": "İki sensörün ikisi de 0x29 adresiyle açılır. XSHUT pinleriyle sırayla uyandır ve birine yeni adres ver. Güç kesilince adres yine 0x29 olur.", "en": "Two sensors both start with the address 0x29. Wake them one after the other with their XSHUT pins and give one a new address. After a power cut the address is 0x29 again."}, "pins": ["XSHUT"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "VL53L1X Time-of-Flight Distance Sensor Carrier with Voltage Regulator, item 3415, Pololu", "url": "https://www.pololu.com/product/3415", "accessed": "2026-12-30"},
+    {"id": "specs", "title": "VL53L1X carrier, item 3415, page Specifications, Pololu", "url": "https://www.pololu.com/product/3415/specs", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "VL53L1X datasheet, STMicroelectronics (copy at Pololu)", "url": "https://www.pololu.com/file/0J1506/vl53l1x.pdf", "accessed": "2026-12-30"},
+    {"id": "dimensions", "title": "Dimension diagram of the VL53L0X, VL53L1X, VL53L3CX and VL53L4CD carriers, Pololu", "url": "https://www.pololu.com/file/0J1194/vl53l0x-vl53l1x-vl53l3cx-vl53l4cd-carrier-dimension-diagram.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 12.7 x 17.8 mm, pins 2.54 mm apart, holes and middle of the sensor: Pololu dimension diagram, which is the same for four sensors. Small parts as on the VL53L0X carrier, because Pololu says both use the same board (irs11a); only the windows of the VL53L1X are gold. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The page names a supply from 2.6 V in the specifications and from 2.8 V in the pin table; the higher value is entered. ST has published no register map, only a program library, so a simulation would have to follow the registers that the Pololu library uses."}
+}

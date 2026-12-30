@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "towerpro/mg90s",
+  "kind": "part",
+  "brand": "Tower Pro",
+  "name": "MG90S",
+  "title": {"tr": "Metal dişlili küçük servo (MG90S)", "en": "Small servo with metal gears (MG90S)"},
+  "category": "motor",
+  "summary": {"tr": "SG90 boyunda ama dişlileri metal olan servo. Taretin başını ya da robot kolunun bileğini taşır; kol bir yere çarpınca plastik dişli gibi kolay kırılmaz. Zorlanınca akımı çok artar.", "en": "A servo as small as the SG90 but with metal gears. It carries the head of a turret or the wrist of a robot arm; when the arm hits something the gears do not break as easily as plastic ones. Its current rises a lot when it is blocked."},
+  "aliases": ["MG90", "MG90S", "micro servo", "mikro servo", "servo", "metal gear", "metal dişli", "servo motor", "9g", "taret", "turret", "pan tilt", "robot kol", "robot arm"],
+  "size": [30, 60],
+  "pins": [
+    {"id": "GND", "at": [12.46, 58.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi kablo.", "en": "The brown wire."}, "source": "guide"}]},
+    {"id": "VCC", "at": [15, 58.3], "kind": "supply", "style": "lead", "side": "bottom", "volts": 5, "functions": ["4.8-6 V"], "notes": [{"level": "caution", "text": {"tr": "Kırmızı kablo. Servo zorlanıp dönemeyince 0,7 ile 1 A arası çeker. Kartın 5 V pinine yalnız tek servoyu denerken, kolunda yük yokken bağla.", "en": "The red wire. When the servo is blocked it draws 0.7 to 1 A. Use the 5 V pin of the board only to try a single servo without a load on its arm."}, "source": "guide"}]},
+    {"id": "Signal", "at": [17.54, 58.3], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Turuncu kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler.", "en": "The orange wire. The board sends short pulses here, and the length of the pulse sets the angle."}, "source": "guide"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "at": [13.7, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#7b4a2b", "d": "M0 -5.5V5.5"},
+    {"use": "silk-path", "at": [15, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#d5382c", "d": "M0 -5.5V5.5"},
+    {"use": "silk-path", "at": [16.3, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#f08a24", "d": "M0 -5.5V5.5"},
+    {"use": "block", "id": "plug", "at": [15, 51.6], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [15, 58.3], "cols": 3, "rows": 1, "kind": "female", "height": 2.5},
+    {"use": "servo", "id": "servo", "at": [15, 20.45], "w": 12.2, "h": 22.7, "tone": "#34353a", "angle": 90, "label": "MG90S", "title": {"tr": "Servo gövdesi ve kolu", "en": "Servo body and arm"}, "info": {"tr": "İçinde küçük bir motor, metal dişliler ve açıyı ölçen bir parça vardır. 4,8 V ile 60 dereceyi 0,10 saniyede döner.", "en": "Inside are a small motor, metal gears and a part that measures the angle. At 4.8 V it turns 60 degrees in 0.10 seconds."}},
+    {"use": "disc", "at": [15, 21.6], "d": 5.4, "tone": "#3e3f45", "height": 27},
+    {"use": "disc", "at": [15, 15.1], "d": 4.8, "tone": "#c9ced2", "height": 27, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "sheet", "where": "Specifications, operating voltage 4.8 V to 6.0 V"},
+    "supplyVoltsMax": {"value": 6, "source": "sheet", "where": "Specifications, operating voltage 4.8 V to 6.0 V", "when": {"tr": "Üst sınır. 7,4 V pil paketi fazladır, içindeki devreyi yakabilir.", "en": "The upper edge. A 7.4 V battery pack is too much and can burn the circuit inside."}},
+    "supplyMilliamps": {"value": 250, "source": "guide", "where": "Table of data, running current about 120 to 250 mA without a load", "when": {"tr": "Yük olmadan dönerken, aralığın üst ucu. Kıpırdamadan dururken 5 ile 10 mA.", "en": "While it turns without a load, upper end of the range. Standing still it is 5 to 10 mA."}},
+    "supplyMilliampsPeak": {"value": 1000, "source": "guide", "where": "Table of data, stall current about 0.7 to 1 A", "when": {"tr": "Zorlanıp dönemediğinde, aralığın üst ucu. Kaynağını buna göre seç.", "en": "When it is blocked and cannot turn, upper end of the range. Choose your supply for it."}}
+  },
+  "works": {"as": "servo", "pins": {"signal": "Signal"}, "levels": {"up": 2, "down": 1, "of": "volts"}, "turns": {"pulse": [500, 2400], "degrees": 180, "speed": 600}, "source": "guide", "where": "Table of data: about 180° with 500 to 2400 µs; 0.10 s for 60° at 4.8 V as on the Tower Pro page. The guide says that 3.3 V signals work; the exact switching levels are not stated and are set as for the SG90"},
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu ayrı bir 5 V kaynağın artısına, kahverengi kabloyu eksisine bağla. İki servolu bir taret için en az 2 A verebilen bir kaynak seç.", "en": "Connect the red wire to the plus of a separate 5 V supply and the brown wire to its minus. For a turret with two servos choose a supply that can give at least 2 A."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Turuncu kabloyu kartın PWM verebilen bir pinine bağla. ESP32 ve Pico kartlarının 3,3 V sinyali çoğu zaman yeter; servo titriyorsa araya seviye çevirici koy.", "en": "Connect the orange wire to a pin that can give PWM. The 3.3 V signal of an ESP32 or a Pico is mostly enough; if the servo jitters, put a level shifter in between."}, "pins": ["Signal"]},
+    {"text": {"tr": "Önce 90 derece ver, sonra kolu tak. Kütüphanede vuruş sınırını 500 ve 2400 olarak yaz; yalnız 1000 ile 2000 arasında kalırsan kol yarım döner.", "en": "Set 90 degrees first and then put the arm on. Give the library the pulse limits 500 and 2400; between 1000 and 2000 alone the arm turns only half as far."}, "pins": ["Signal"]},
+    {"text": {"tr": "Uçlarda vızıldıyorsa sınıra dayanmıştır, açıyı birkaç derece azalt. Dişliler metal olsa da dayanıp kalan servo ısınır ve yanabilir.", "en": "If it buzzes near the ends it has hit its limit; take a few degrees less. Even with metal gears a servo that stays blocked gets hot and can burn out."}}
+  ],
+  "sources": [
+    {"id": "maker", "title": "MG90S, Tower Pro (product page with data and dimension table)", "url": "https://towerpro.com.tw/product/mg90s-3/", "accessed": "2026-12-30"},
+    {"id": "sheet", "title": "MG90S Metal Gear Servo data sheet, copy at Electrónicos Caldas", "url": "https://www.electronicoscaldas.com/datasheet/MG90S_Tower-Pro.pdf", "accessed": "2026-12-30"},
+    {"id": "guide", "title": "MG90S servo with Arduino, Bluegrays (current, pulses, wiring, comparison with SG90)", "url": "https://bluegrays.com/en/blog/mg90s-servo-arduino", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 22.8 x 12.2 mm and 32.1 mm over both ears: figure and table on the Tower Pro page (the 32.5 mm there are the height); drawn with the servo symbol of the SG90, which is 0.1 mm smaller. Dark clear case, silver shaft and wire colours: photo there. The wire is 25 cm long and is drawn short and at the other end so that the arm does not cover it. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Tower Pro gives neither current nor pulses; both come from the Bluegrays guide and can differ between copies, of which the maker warns. Tower Pro names a dead band of 1 µs, the sheet 5 µs. At how many volts the signal counts as 1 is not stated, only that 3.3 V works."}
+}

@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "generic/laser-receiver-iso203",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Laser receiver module (ISO203)",
+  "title": {"tr": "Lazer alıcı modülü (ISO203)", "en": "Laser receiver module (ISO203)"},
+  "category": "sensor",
+  "summary": {"tr": "Üstüne güçlü bir ışık düşünce çıkışını 1 yapan küçük kart. Karşıdan gelen lazer kesilince çıkış 0 olur; lazer alarmı ve geçen nesneleri sayan kapı böyle yapılır. Güneşi ve lambayı da lazer sanabilir.", "en": "A small board that sets its output to 1 when strong light falls on it. When the laser from the other side is broken, the output goes to 0; that is how a laser alarm or a gate that counts things is made. It can also take the sun or a lamp for a laser."},
+  "chip": "ISO203",
+  "aliases": ["ISO203", "IS0203", "lazer alıcı", "laser receiver", "non-modulator tube", "lazer sensörü", "laser sensor", "ışık bariyeri", "light barrier", "alarm", "tripwire", "sayaç", "counter"],
+  "size": [15.2, 22.2],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "white", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [5.06, 20.6], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "OUT", "at": [7.6, 20.6], "kind": "output", "side": "bottom", "functions": ["Light seen"], "notes": [{"level": "info", "text": {"tr": "Üstüne lazer düşünce 1, düşmeyince 0 olur. Kendi modülünü önce ışıkta ve karanlıkta dene.", "en": "It is 1 while the laser falls on it and 0 without it. Try your own module in light and in the dark first."}, "source": "codrey"}, {"level": "caution", "text": {"tr": "Karttaki 10 kΩ direnç bu hattı VCC'ye çeker. VCC 5 V olduğu için çıkış da 5 V'a çıkar. ESP32 ya da Pico kullanıyorsan araya seviye çevirici koy.", "en": "A 10 kΩ resistor on the board pulls this line up to VCC. VCC is 5 V, so the output rises to 5 V too. With an ESP32 or a Pico put a level shifter in between."}, "source": "codrey"}]},
+    {"id": "VCC", "at": [10.14, 20.6], "kind": "supply", "side": "bottom", "volts": 5, "functions": ["5 V"]}
+  ],
+  "drawing": [
+    {"use": "silk-text", "at": [5.06, 17.4], "text": "GND", "size": 1.1, "weight": 700, "rot": -90, "color": "#22262a"},
+    {"use": "silk-text", "at": [7.6, 17.4], "text": "OUT", "size": 1.1, "weight": 700, "rot": -90, "color": "#22262a"},
+    {"use": "silk-text", "at": [10.14, 17.4], "text": "VCC", "size": 1.1, "weight": 700, "rot": -90, "color": "#22262a"},
+    {"use": "silk-frame", "at": [2.2, 14.3], "w": 2.7, "h": 7.6, "width": 0.16, "color": "#5b646b"},
+    {"use": "silk-frame", "at": [13, 14.3], "w": 2.7, "h": 7.6, "width": 0.16, "color": "#5b646b"},
+    {"use": "leg", "at": [2.2, 10.9], "to": [0, 6.8], "width": 0.5},
+    {"use": "block", "at": [2.2, 14.3], "w": 2.1, "h": 5.2, "tone": "#d9c08c", "r": 0.8, "height": 2.3},
+    {"use": "block", "at": [2.2, 12.6], "w": 2.1, "h": 0.55, "tone": "#7a4a22", "r": 0, "height": 2.32},
+    {"use": "block", "at": [2.2, 13.8], "w": 2.0, "h": 0.55, "tone": "#1b1b1b", "r": 0, "height": 2.32},
+    {"use": "block", "at": [2.2, 14.9], "w": 2.0, "h": 0.55, "tone": "#d9742a", "r": 0, "height": 2.32},
+    {"use": "block", "at": [2.2, 16.2], "w": 2.1, "h": 0.4, "tone": "#c9a24a", "r": 0, "height": 2.32},
+    {"use": "leg", "at": [13, 10.9], "to": [0, 6.8], "width": 0.5},
+    {"use": "block", "at": [13, 14.3], "w": 2.1, "h": 5.2, "tone": "#d9c08c", "r": 0.8, "height": 2.3},
+    {"use": "block", "at": [13, 12.6], "w": 2.1, "h": 0.55, "tone": "#7a4a22", "r": 0, "height": 2.32},
+    {"use": "block", "at": [13, 13.8], "w": 2.0, "h": 0.55, "tone": "#1b1b1b", "r": 0, "height": 2.32},
+    {"use": "block", "at": [13, 14.9], "w": 2.0, "h": 0.55, "tone": "#d9742a", "r": 0, "height": 2.32},
+    {"use": "block", "at": [13, 16.2], "w": 2.1, "h": 0.4, "tone": "#c9a24a", "r": 0, "height": 2.32},
+    {"use": "block", "id": "capacitor", "at": [7.6, 11.4], "w": 5, "h": 2.4, "tone": "#d0672c", "r": 1.2, "height": 6, "title": {"tr": "Kondansatör (100 nF)", "en": "Capacitor (100 nF)"}, "info": {"tr": "Besleme gerilimini düzgün tutar. 104 yazısı 100 nF demektir.", "en": "Keeps the supply voltage steady. The print 104 means 100 nF."}},
+    {"use": "silk-text", "at": [12.3, 9.3], "text": "104", "size": 1.1, "weight": 700, "color": "#22262a"},
+    {"use": "silk-frame", "at": [2.95, 4.4], "w": 5.6, "h": 5.6, "r": 2.8, "width": 0.16, "color": "#5b646b"},
+    {"use": "led", "id": "power-led", "at": [2.95, 4.4], "d": 4.9, "color": "red", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar. Lazeri görüp görmediğini göstermez.", "en": "Lit while the board has power. It does not show whether the laser is seen."}},
+    {"use": "silk-frame", "at": [10.4, 4.4], "w": 8.6, "h": 3.6, "width": 0.16, "color": "#5b646b"},
+    {"use": "block", "id": "socket", "at": [10.4, 4.4], "w": 7.6, "h": 2.5, "tone": "#17191b", "r": 0.2, "height": 7, "title": {"tr": "Sensör yuvası", "en": "Sensor socket"}, "info": {"tr": "Sensör bu üç deliğe takılır. Bacakları soldan sağa GND, OUT ve VCC olur.", "en": "The sensor plugs into these three holes. Its legs are GND, OUT and VCC from left to right."}},
+    {"use": "disc", "at": [7.86, 4.4], "d": 1.4, "tone": "#c3c8cc", "height": 7.1, "material": "metal"},
+    {"use": "disc", "at": [10.4, 4.4], "d": 1.4, "tone": "#c3c8cc", "height": 7.1, "material": "metal"},
+    {"use": "disc", "at": [12.94, 4.4], "d": 1.4, "tone": "#c3c8cc", "height": 7.1, "material": "metal"},
+    {"use": "block", "id": "sensor", "at": [10.4, 2.6], "w": 4.6, "h": 2.6, "tone": "#dfe6e2", "r": 0.3, "height": 12, "material": "glass", "title": {"tr": "Işık algılayıcı (ISO203)", "en": "Light sensor (ISO203)"}, "info": {"tr": "Saydam gövdenin içinde bir ışık algılayıcı ve bir yükselteç vardır. Yuvarlak çıkıntılı yüzü ışığı görür. Gerçekte üç uzun bacağın ucunda durur.", "en": "A light sensor and an amplifier sit in the clear body. The side with the round bump sees the light. In reality it stands at the end of three long legs."}},
+    {"use": "disc", "at": [10.4, 2.6], "d": 1.5, "tone": "#8f9a72", "height": 12.3, "material": "glass"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "auscom", "where": "Product Highlights, operating voltage: 5 V", "when": {"tr": "Satıcı yalnız 5 V yazar.", "en": "The seller only names 5 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "auscom", "where": "Product Highlights, operating voltage: 5 V"},
+    "ioMilliampsMax": {"value": 20, "source": "codrey", "where": "Text above the pinout: the open-collector transistor can sink about 20 mA", "when": {"tr": "OUT pininin 0 iken içine alabileceği akım, yaklaşık. 1 iken yalnız 10 kΩ dirençten akım verir.", "en": "About what OUT can take in while it is 0. At 1 it only gives current through the 10 kΩ resistor."}}
+  },
+  "guide": [
+    {"text": {"tr": "Sensör kutudan ayrı çıkar. Yuvarlak çıkıntılı yüzü ve kartın pinleri sana bakarken üç deliğe tak: sol bacak GND, orta OUT, sağ bacak VCC. Karttaki DS18B20 çizimi başka bir modül içindir, ona uyma.", "en": "The sensor comes loose in the bag. Plug it into the three holes with its round bump and the pins of the board facing you: left leg GND, middle OUT, right leg VCC. The DS18B20 print on the board belongs to another module, do not follow it."}},
+    {"text": {"tr": "VCC'yi 5 V'a, GND'yi GND'ye, OUT'u Arduino Uno'nun bir dijital pinine bağla. 3,3 V'luk kartta OUT için araya seviye çevirici koy.", "en": "Connect VCC to 5 V, GND to GND and OUT to a digital pin of an Arduino Uno. On a 3.3 V board put a level shifter into the OUT line."}, "pins": ["VCC", "GND", "OUT"]},
+    {"text": {"tr": "Lazeri sabitle ve ışığı algılayıcının ortasına düşür. Programda pini oku: 1 ışın geliyor, 0 ışın kesildi demektir.", "en": "Fix the laser and let the light fall on the middle of the sensor. Read the pin in the program: 1 means the beam arrives, 0 means it is broken."}, "pins": ["OUT"]},
+    {"text": {"tr": "Sensörün çevresine siyah bir tüp geçir ve onu içeride kullan. Güneş ya da güçlü bir lamba da çıkışı 1 yapabilir.", "en": "Put a black tube around the sensor and use it indoors. The sun or a strong lamp can also set the output to 1."}},
+    {"text": {"tr": "Lazeri ayarlarken sensöre lazerin tarafından bakma, ışın gözüne gelebilir.", "en": "While you line up the laser do not look at it from the side of the sensor, the beam could hit your eye."}}
+  ],
+  "sources": [
+    {"id": "codrey", "title": "The Mysterious Laser Receiver Sensor Module, Codrey Electronics (traced circuit, pinout and photos)", "url": "https://codrey.com/electronic-circuits/the-mysterious-laser-receiver-sensor-module", "accessed": "2026-12-30"},
+    {"id": "auscom", "title": "Laser Receiver Sensor Module Non-Modulator Tube 5V, Auscomtech (seller, size of the board)", "url": "https://auscomtech.com.au/product/laser-receiver-sensor-module-non-modulator-tube-5v-arduino", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 15.2 x 22.2 mm: Auscomtech page. Place of the pins, resistors, capacitor, light and socket: judged from the photos on the Codrey page. Order of the legs and values of the parts: traced circuit on the same page. The sensor stands on 10 mm long legs and is drawn right behind its socket. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "No maker publishes a data sheet of this module; all values come from one traced board and one seller. Unknown: how many lux switch it, how fast it is, whether 3.3 V is enough. The print on other versions may differ. It has no behaviour, because the catalogue has no sense for a laser beam."}
+}

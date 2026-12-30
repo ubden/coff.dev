@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "mean-well/gst25a12-p1j",
+  "kind": "part",
+  "brand": "MEAN WELL",
+  "name": "GST25A12-P1J 12 V 2.08 A desk adapter with screw terminal plug",
+  "title": {"tr": "12 V 2 A adaptör, vidalı uçla (GST25A12)", "en": "12 V 2 A adapter with screw ends (GST25A12)"},
+  "category": "power",
+  "summary": {"tr": "Hazır, kapalı bir güç kaynağı: yuvarlak fişinden 12 V doğru akım çıkar. Fişe takılan küçük vidalı uç sayesinde taşıyıcı bant motorunu, step motor sürücüsünü ya da şerit LED'i kabloyla bağlarsın.", "en": "A ready-made, closed power supply that gives 12 V DC at its round plug. With the small screw adapter on the plug you can wire up a conveyor motor, a stepper driver or an LED strip."},
+  "aliases": ["12V", "12 V 2 A", "adaptör", "adapter", "güç kaynağı", "power supply", "DC jack", "DC jak", "barrel jack", "5.5x2.1", "GST25A12", "GST25A12-P1J", "vidalı DC fiş", "screw terminal adapter", "368"],
+  "size": [158, 54],
+  "pins": [
+    {"id": "+", "at": [156.4, 22.6], "kind": "rail", "style": "socket", "side": "right", "volts": 12, "functions": ["Plus 12 V"], "notes": [{"level": "danger", "text": {"tr": "Burada 12 V vardır. Kartın 5 V ya da 3,3 V pinine ve servolara bağlama, bozulurlar. Araya gerilim düşürücü koy.", "en": "There are 12 V here. Do not connect it to the 5 V or 3.3 V pin of a board or to servos; that destroys them. Put a step-down converter in between."}, "source": "psu"}, {"level": "caution", "text": {"tr": "Yuvarlak fişin ortası artıdır. Başka bir adaptör kullanacaksan etiketteki işarete bak ve multimetreyle ölç.", "en": "The middle of the round plug is plus. With another adapter check the sign on its label and measure with a multimeter."}, "source": "psu"}]},
+    {"id": "-", "label": "−", "at": [156.4, 27.6], "kind": "ground", "style": "socket", "side": "right", "functions": ["Minus"], "notes": [{"level": "info", "text": {"tr": "12 V'un eksisi. Motor sürücünün GND'sine ve kartın GND pinine gider.", "en": "The minus of the 12 V. It goes to GND of the motor driver and to GND of the board."}, "source": "plug"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [106.0, 30.55], "color": "#2b2e33", "width": 3.6, "z": 2, "points": [[-16.0, -3.55], [-11.5, -3.55], [-10.42, -3.49], [-9.42, -3.29], [-8.5, -2.97], [-7.67, -2.52], [-6.92, -1.94], [-6.25, -1.24], [-5.67, -0.4], [-5.17, 0.56], [-4.62, 1.79], [-4.18, 2.65], [-3.66, 3.39], [-3.07, 4.02], [-2.41, 4.54], [-1.67, 4.94], [-0.85, 5.22], [0.04, 5.39], [1.0, 5.45], [1.0, 5.45], [1.95, 5.39], [2.82, 5.21], [3.59, 4.91], [4.27, 4.49], [4.85, 3.94], [5.35, 3.28], [5.75, 2.5], [6.06, 1.59], [6.94, -1.59], [7.25, -2.5], [7.65, -3.28], [8.15, -3.94], [8.73, -4.49], [9.41, -4.91], [10.18, -5.21], [11.05, -5.39], [12.0, -5.45], [16.0, -5.45]]},
+    {"use": "block", "id": "box", "at": [46.5, 27], "w": 93, "h": 54, "tone": "#1e2124", "r": 5, "height": 36, "title": {"tr": "Güç kaynağı", "en": "Power supply"}, "info": {"tr": "Kapalı kutu. Yük 25 W'ı belirgin biçimde aşarsa (yüzde 10 ile 50 arası) kendini keser, yük kalkınca yeniden çalışır. Kutuyu hiçbir zaman açma.", "en": "A closed box. If the load goes clearly above 25 W (by 10 to 50 percent) it cuts off and works again once the load is gone. Never open the box."}},
+    {"use": "silk-frame", "at": [46.5, 27], "w": 66, "h": 34, "r": 1.5, "width": 0.3, "color": "#8b9299"},
+    {"use": "silk-text", "at": [46.5, 17], "text": "AC/DC ADAPTOR", "size": 3.6, "weight": 700},
+    {"use": "silk-text", "at": [46.5, 24], "text": "GST25A12-P1J", "size": 4.4, "weight": 700},
+    {"use": "silk-text", "at": [46.5, 31], "text": "OUTPUT 12 V DC  2.08 A", "size": 3.2, "weight": 700},
+    {"use": "silk-text", "at": [46.5, 37], "text": "25 W", "size": 3.2, "weight": 700},
+    {"use": "silk-path", "at": [69, 37], "w": 11, "h": 4, "width": 0.45, "color": "#ffffff", "d": "M-3.6 0H-1.7M1.2 -1.2A1.7 1.7 0 1 0 1.2 1.2M0 0H3.6M-0.35 0A0.35 0.35 0 1 0 0.35 0A0.35 0.35 0 1 0 -0.35 0"},
+    {"use": "silk-text", "at": [64, 37], "text": "−", "size": 2.6, "weight": 700},
+    {"use": "silk-text", "at": [74.2, 37], "text": "+", "size": 2.6, "weight": 700},
+    {"use": "led-chip", "id": "power-led", "at": [86, 27], "color": "green", "size": "1206", "rot": 90, "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Çıkışta 12 V varken yanar.", "en": "Lit while there are 12 V at the output."}},
+    {"use": "block", "id": "plug", "at": [127, 25.1], "w": 16, "h": 10, "tone": "#1b1d20", "r": 2, "height": 11, "title": {"tr": "Yuvarlak fiş", "en": "Round plug"}, "info": {"tr": "Dış çapı 5,5 mm, içindeki delik 2,1 mm. Ortası artı, dışı eksidir.", "en": "5.5 mm outside with a hole of 2.1 mm. The middle is plus, the outside minus."}},
+    {"use": "block", "at": [138.4, 25.1], "w": 9, "h": 5.5, "tone": "#c5cad0", "height": 8, "material": "metal"},
+    {"use": "block", "id": "adapter", "at": [145.5, 25.1], "w": 12, "h": 14, "tone": "#23262a", "r": 1, "height": 12, "title": {"tr": "Vidalı uç", "en": "Screw adapter"}, "info": {"tr": "Fişi iki vidaya çevirir. Artı ve eksi işareti üstündedir. Telleri vidanın altına iyice sık.", "en": "It turns the plug into two screws. Plus and minus are marked on it. Tighten the wires well under the screws."}},
+    {"use": "terminal", "at": [153.9, 25.1], "ways": 2, "pitch": 5, "rot": -90, "tone": "#3f9b46"},
+    {"use": "silk-text", "at": [147.6, 22.6], "text": "+", "size": 3.4, "weight": 700},
+    {"use": "silk-text", "at": [147.6, 27.6], "text": "−", "size": 3.4, "weight": 700}
+  ],
+  "limits": {
+    "railMilliampsMax": {"value": 2080, "source": "psu", "where": "page 2, specification GST25A12: rated current 2.08 A", "when": {"tr": "Bütün yüklerin toplamı. Motor kalkarken daha çok çeker; güç yetmezse kaynak kendini kesip yeniden dener.", "en": "All loads together. A starting motor draws more; if it is too much the supply cuts off and tries again."}}
+  },
+  "guide": [
+    {"text": {"tr": "Önce telleri vidalı uca bağla ve bağlantıyı denetle. Adaptörün yuvarlak fişini vidalı uca en son tak.", "en": "First connect the wires to the screw adapter and check the wiring. Push the round plug of the adapter in last."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Yükü bağlamadan önce multimetreyle ölç: + vidasında 11,6 V ile 12,4 V arası görmelisin. Eksi değer çıkarsa uçlar terstir.", "en": "Before you connect the load measure with a multimeter: the + screw must show between 11.6 V and 12.4 V. A minus sign means that the ends are swapped."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Artıyı motor sürücünün motor beslemesine, eksiyi onun GND'sine bağla. Kartın GND pini de aynı eksiye gelir.", "en": "Connect plus to the motor supply of the driver and minus to its GND. GND of the board goes to the same minus."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Kart ve servolar için 12 V'tan 5 V yapan bir modül kullan, örneğin LM2596 ya da XL4015.", "en": "For the board and the servos use a module that makes 5 V from the 12 V, for example an LM2596 or an XL4015."}, "pins": ["+"]},
+    {"text": {"tr": "Bağlantıyı değiştirmeden önce yuvarlak fişi vidalı uçtan çek. Adaptörün açma kapama düğmesi yoktur.", "en": "Before you change the wiring pull the round plug out of the screw adapter. The power supply has no switch of its own."}}
+  ],
+  "sources": [
+    {"id": "psu", "title": "GST25A series, 25W AC-DC Reliable Green Industrial Adaptor, specification, MEAN WELL", "url": "https://www.meanwell.com/Upload/PDF/GST25A/GST25A-SPEC.PDF", "accessed": "2026-12-30"},
+    {"id": "plug", "title": "Female DC Power adapter, 2.1mm jack to screw terminal block, product 368, Adafruit", "url": "https://www.adafruit.com/product/368", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Box 93 x 54 x 36 mm, light, plug 5.5 x 2.1 mm with plus in the middle: pages 3 and 4 of the MEAN WELL specification. Screw adapter: photo at Adafruit, size judged. The cable is drawn much shorter than it is. The label is simplified and carries no logo. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Only the 12 V side is described. The size of the screw adapter is not on its page and is judged. The cable is 1 m long in reality. Another adapter can have its minus at the middle of the plug, so measure before use."}
+}

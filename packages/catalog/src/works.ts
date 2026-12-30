@@ -189,6 +189,8 @@ export const WORKS = {
   stepper: { coils: 'many', common: 'maybe' },
   /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. */
   motor: { plus: 'one', minus: 'one' },
+  /** Sends a beam of light straight ahead as long as it has its voltage. */
+  laser: { plus: 'one', minus: 'one' },
   /** Lets a current through from its cathode to its anode that grows with the light, see `light`. */
   photodiode: { anode: 'one', cathode: 'one' },
   /**

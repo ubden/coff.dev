@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "adafruit/1201-vibration-motor",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Vibrating mini motor disc, 10 mm (1201)",
+  "title": {"tr": "Titreşim motoru, 10 mm (Adafruit 1201)", "en": "Vibration motor, 10 mm (Adafruit 1201)"},
+  "category": "motor",
+  "summary": {"tr": "Telefonu titreten düğme kadar motor. Sese gerek kalmadan uyarı verir; bir bantta sıkışan küçük parçaları hafifçe sarsıp çözmeye de yarar. Kabloları çok incedir; motoru yapıştırırken kablolarını da sabitle.", "en": "The button-sized motor that makes a phone shake. It warns without a sound, and it can gently shake loose small parts that are stuck on a conveyor. Its wires are very thin; when you stick the motor down, fix the wires too."},
+  "aliases": ["1201", "1027", "titreşim motoru", "vibration motor", "vibrating motor", "titreşim", "haptic", "coin motor", "pancake motor", "disk motor", "ERM", "telefon motoru"],
+  "size": [10, 31.6],
+  "pins": [
+    {"id": "+", "at": [3.73, 31.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo. Kabloların yeri değişirse motor öteki yöne döner ve yine titrer.", "en": "The red wire. If the wires are swapped the motor turns the other way and shakes all the same."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. 3 V'ta yaklaşık 60 mA, kalkışta daha da çok çeker. Araya transistör koy.", "en": "Do not connect it straight to a pin of the board. It draws about 60 mA at 3 V and even more when it starts. Put a transistor in between."}, "source": "product"}]},
+    {"id": "-", "label": "−", "at": [6.27, 31.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "info", "text": {"tr": "Mavi kablo.", "en": "The blue wire."}, "source": "product"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. 3 V'ta yaklaşık 60 mA, kalkışta daha da çok çeker. Araya transistör koy.", "en": "Do not connect it straight to a pin of the board. It draws about 60 mA at 3 V and even more when it starts. Put a transistor in between."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [3.73, 26.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [4.01, 18.5], "color": "#d0332a", "width": 0.9, "z": 1, "points": [[0.29, -8.5], [0.26, -6.38], [0.2, -4.25], [0.1, -2.12], [0, 0], [-0.1, 2.12], [-0.2, 4.25], [-0.26, 6.38], [-0.28, 8.5]]},
+    {"use": "leg", "at": [6.27, 26.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [5.98, 18.5], "color": "#2f5fd0", "width": 0.9, "z": 1, "points": [[-0.28, -8.5], [-0.26, -6.38], [-0.2, -4.25], [-0.1, -2.12], [0, 0], [0.1, 2.12], [0.2, 4.25], [0.26, 6.38], [0.29, 8.5]]},
+    {"use": "block", "at": [5, 10.2], "w": 3.6, "h": 2.4, "tone": "#e9e6dc", "r": 0.3, "height": 0.6},
+    {"use": "disc", "id": "motor", "at": [5, 5], "d": 10, "tone": "#c6cbcf", "height": 2.7, "material": "metal", "title": {"tr": "Motor", "en": "Motor"}, "info": {"tr": "Yassı kutunun içinde bir yanı ağır, küçük bir ağırlık döner. Ağırlık dengesiz olduğu için motor titrer.", "en": "Inside the flat case turns a small weight that is heavy on one side. Because it is out of balance the motor shakes."}},
+    {"use": "disc", "at": [5, 5], "d": 9, "tone": "#26292d", "height": 2.8},
+    {"use": "shaft", "id": "turning", "at": [5, 5], "d": 5.4, "tone": "#ffffff", "from": 2.8, "height": 3.4, "cross": true, "title": {"tr": "Ağırlığın dönüşü", "en": "How the weight turns"}, "info": {"tr": "Bu küçük çark içerideki ağırlığı gösterir, gerçek motorda dışarıdan bir şey görünmez. Ağırlık dakikada binlerce tur atar; göz izleyebilsin diye çark burada çok yavaş döner.", "en": "This small wheel stands for the weight inside; on the real motor you see nothing turn. The weight makes thousands of turns a minute, so the wheel turns far slower here for your eye to follow."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "product", "where": "Technical details, voltage 2V - 5V", "when": {"tr": "Dönerken. Üretici, duran motorun en geç 2,3 V'ta kalktığını yazar.", "en": "While it turns. The maker writes that a standing motor starts at 2.3 V at the latest."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Technical details, voltage 2V - 5V", "when": {"tr": "Satıcının verdiği üst sınır. Üretici motoru 3 V için yapar ve en çok 3,8 V ile çalıştırılmasını ister.", "en": "The upper edge given by the shop. The maker builds the motor for 3 V and wants no more than 3.8 V."}},
+    "supplyMilliamps": {"value": 100, "source": "product", "where": "Technical details, 5V current draw 100mA, 3V 60mA, 2V 40mA", "when": {"tr": "5 V ile. 3 V ile yaklaşık 60 mA.", "en": "At 5 V. At 3 V it is about 60 mA."}},
+    "supplyMilliampsPeak": {"value": 120, "source": "datasheet", "where": "page 6, 3-7 starting current 120 mA or less", "when": {"tr": "Kalkarken, 3 V ile, en çok.", "en": "While it starts, at 3 V, at most."}}
+  },
+  "works": {"as": "motor", "pins": {"plus": "+", "minus": "-"}, "spins": [[0, 0], [3, 11000]], "source": "datasheet", "where": "Pages 4 and 5: rated speed 11000 ±3000 rpm at the rated voltage of 3.0 V; other voltages are counted in proportion"},
+  "guide": [
+    {"text": {"tr": "Mavi kabloyu bir NPN transistörün (örneğin 2N2222) C'sine, kırmızı kabloyu 3,3 V'a bağla. UNO'nun 3,3 V pini bunun için zayıftır, orada 5 V kullan. E, GND'ye gider.", "en": "Connect the blue wire to C of an NPN transistor (for example a 2N2222) and the red wire to 3.3 V. The 3.3 V pin of an UNO is too weak for it, use 5 V there. E goes to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Kartın pini ile transistörün B'si arasına 1 kΩ koy.", "en": "Put 1 kΩ between the pin of the board and B of the transistor."}},
+    {"text": {"tr": "Motorun iki ucu arasına bir diyot koy; çizgili ucu + tarafına gelsin.", "en": "Put a diode across the two ends of the motor, with its ring on the + side."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Kısa vuruşlar uzun titreşimden daha iyi fark edilir: 200 ms aç, 200 ms kapat, üç kez yinele. 5 V ile çalıştırıyorsan vuruşlar kısa kalsın.", "en": "Short pulses are noticed better than one long shake: 200 ms on, 200 ms off, three times. With 5 V keep the pulses short."}},
+    {"text": {"tr": "Arkasındaki yapışkanla sert bir yüzeye tak. Havada asılı kalan motorun titreşimi neredeyse hiç hissedilmez.", "en": "Stick it to something hard with the glue on its back. If it hangs in the air you hardly feel it."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Vibrating Mini Motor Disc, product 1201, Adafruit", "url": "https://www.adafruit.com/product/1201", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "Specification of the coin vibration motor P1012 (model 10B27.3018), copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/1201/P1012_datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Disc 10 mm wide and 2.7 mm thick, red and blue wire: product page and specification. The sticker, the tab for the wires and the wire ends: judged by eye from the product photo. The small wheel on top is only in this drawing. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The shop allows 2 to 5 V, the maker 2.5 to 3.8 V; for long use stay near 3 V. The maker gives 11000 turns a minute at 3 V, 3000 more or less; the shop writes the same number for 5 V. The laboratory does not show that a standing motor needs more voltage to start than to keep turning."}
+}

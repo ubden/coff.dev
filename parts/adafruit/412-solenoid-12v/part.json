@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "adafruit/412-solenoid-12v",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Small push-pull solenoid, 12 VDC (412)",
+  "title": {"tr": "İtme bobini, 12 V (Adafruit 412)", "en": "Push solenoid, 12 V (Adafruit 412)"},
+  "category": "motor",
+  "summary": {"tr": "Akım verince içindeki çubuğu bir anda dışarı iten elektromıknatıs. Kusurlu parçayı banttan itmek ya da köpük topu namluya sürmek için uygundur. Yolu kısadır, yaklaşık 5,5 mm; akım kesilince yay çubuğu geri çeker.", "en": "An electromagnet that pushes its rod out at once when current flows. It suits pushing a faulty part off a conveyor or a foam ball into the barrel. Its way is short, about 5.5 mm; when the current stops a spring pulls the rod back."},
+  "aliases": ["412", "TAU0730TM-14", "solenoid", "selenoid", "itme bobini", "push solenoid", "push-pull", "elektromıknatıs", "electromagnet", "JF-0530B", "12 V", "itici", "actuator", "konveyör", "conveyor", "turret"],
+  "size": [27, 73.6],
+  "pins": [
+    {"id": "+", "at": [10.96, 73.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo, 12 V kaynağın artısına. Bobin iki yönde de iter; buradaki + yalnız diyodu doğru koyman içindir.", "en": "The red wire, to the plus of a 12 V supply. The coil pushes either way round; the + here only helps you to place the diode."}, "source": "product"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Bobin 12 V'ta 300 mA çeker; pin bunu veremez. Araya transistör ya da MOSFET koy.", "en": "Do not connect it straight to a pin of the board. The coil draws 300 mA at 12 V; a pin cannot give that. Put a transistor or a MOSFET in between."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [16.04, 73.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo, transistörün C'sine ya da MOSFET'in D'sine.", "en": "The black wire, to C of the transistor or D of the MOSFET."}, "source": "product"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Bobin 12 V'ta 300 mA çeker; pin bunu veremez. Araya transistör ya da MOSFET koy.", "en": "Do not connect it straight to a pin of the board. The coil draws 300 mA at 12 V; a pin cannot give that. Put a transistor or a MOSFET in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [10.96, 68.2], "to": [0, 5], "width": 0.7},
+    {"use": "leg", "at": [16.04, 68.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [10.87, 48], "color": "#23272b", "width": 1.5, "z": 8, "points": [[-5.17, -21], [-5.17, -8], [-4.97, -2], [-4.07, 3], [-2.07, 7], [1.53, 10.6], [4.33, 14], [5.13, 17.6], [5.17, 21]]},
+    {"use": "cable", "at": [7.53, 48], "color": "#d0332a", "width": 1.5, "z": 9.4, "points": [[-3.43, -21], [-3.43, -6], [-3.13, 1], [-1.93, 7], [0.47, 12], [2.77, 16], [3.37, 18.6], [3.43, 21]]},
+    {"use": "disc", "at": [4.4, 23.1], "d": 8.8, "tone": "#b7bdc2", "height": 1.5, "material": "metal"},
+    {"use": "block", "at": [6, 23.1], "w": 3.4, "h": 8.8, "tone": "#b7bdc2", "r": 0.1, "height": 1.5, "material": "metal"},
+    {"use": "disc", "at": [22.6, 38.7], "d": 8.8, "tone": "#b7bdc2", "height": 1.5, "material": "metal"},
+    {"use": "block", "at": [21, 38.7], "w": 3.4, "h": 8.8, "tone": "#b7bdc2", "r": 0.1, "height": 1.5, "material": "metal"},
+    {"use": "mounting-hole", "at": [4.4, 23.1], "d": 3.4},
+    {"use": "mounting-hole", "at": [22.6, 38.7], "d": 3.4},
+    {"use": "block", "id": "plunger", "at": [13.5, 48.25], "w": 6.9, "h": 7.3, "tone": "#c9ced2", "r": 0.2, "height": 9.6, "material": "metal", "title": {"tr": "Demir çubuk ve yay", "en": "Iron rod and spring"}, "info": {"tr": "Bobinin içindeki demir çubuğun arka ucu. Akım kesilince yay çubuğu geri çeker.", "en": "The back end of the iron rod inside the coil. When the current stops the spring pulls the rod back."}},
+    {"use": "block", "at": [13.5, 48.25], "w": 6.21, "h": 7.3, "tone": "#c9ced2", "r": 0.2, "height": 10.64, "material": "metal"},
+    {"use": "block", "at": [13.5, 48.25], "w": 4.83, "h": 7.3, "tone": "#c9ced2", "r": 0.2, "height": 11.43, "material": "metal"},
+    {"use": "block", "at": [13.5, 48.25], "w": 2.62, "h": 7.3, "tone": "#c9ced2", "r": 0.2, "height": 11.95, "material": "metal"},
+    {"use": "silk-path", "at": [13.5, 48.25], "w": 6.7, "h": 7.1, "fill": true, "color": "#75777a", "d": "M-3.35 -3.55H3.35V3.55H-3.35Z"},
+    {"use": "silk-path", "at": [13.34, 48.25], "w": 6.11, "h": 7.1, "fill": true, "color": "#9da1a4", "d": "M-3.05 -3.55H3.05V3.55H-3.05Z"},
+    {"use": "silk-path", "at": [13.15, 48.25], "w": 4.83, "h": 7.1, "fill": true, "color": "#c1c6ca", "d": "M-2.42 -3.55H2.42V3.55H-2.42Z"},
+    {"use": "silk-path", "at": [12.78, 48.25], "w": 3.11, "h": 7.1, "fill": true, "color": "#d2d6d9", "d": "M-1.55 -3.55H1.55V3.55H-1.55Z"},
+    {"use": "silk-path", "at": [12.43, 48.25], "w": 1.31, "h": 7.1, "fill": true, "color": "#dce0e2", "d": "M-0.66 -3.55H0.66V3.55H-0.66Z"},
+    {"use": "silk-path", "at": [13.5, 47.4], "w": 9.4, "h": 4.4, "width": 0.8, "color": "#767d83", "d": "M-4.7 -1.65H4.7M-4.7 -0.55H4.7M-4.7 0.55H4.7M-4.7 1.65H4.7"},
+    {"use": "block", "at": [13.5, 50.4], "w": 9.6, "h": 0.9, "tone": "#8d949a", "r": 0.3, "height": 13.4, "material": "metal"},
+    {"use": "cable", "at": [13.5, 12.8], "color": "#d5d9dc", "width": 3.6, "z": 8.5, "points": [[0, -3.2], [0, 3.2]]},
+    {"use": "block", "id": "tip", "at": [13.5, 5.3], "w": 5, "h": 10.2, "tone": "#c39a3e", "r": 0.2, "height": 9.3, "material": "gold", "title": {"tr": "İten pirinç uç", "en": "Brass tip that pushes"}, "info": {"tr": "Akım gelince dışarı fırlar. Yolu en çok 5,5 mm'dir. Parmağını önünde tutma.", "en": "It jumps out when current flows. Its way is 5.5 mm at most. Keep your finger away from its front."}},
+    {"use": "block", "at": [13.5, 5.3], "w": 4.5, "h": 10.2, "tone": "#c39a3e", "r": 0.2, "height": 10.05, "material": "gold"},
+    {"use": "block", "at": [13.5, 5.3], "w": 3.5, "h": 10.2, "tone": "#c39a3e", "r": 0.2, "height": 10.62, "material": "gold"},
+    {"use": "block", "at": [13.5, 5.3], "w": 1.9, "h": 10.2, "tone": "#c39a3e", "r": 0.2, "height": 11, "material": "gold"},
+    {"use": "silk-path", "at": [13.5, 5.3], "w": 4.8, "h": 10, "fill": true, "color": "#715924", "d": "M-2.4 -5H2.4V5H-2.4Z"},
+    {"use": "silk-path", "at": [13.39, 5.3], "w": 4.42, "h": 10, "fill": true, "color": "#987830", "d": "M-2.21 -5H2.21V5H-2.21Z"},
+    {"use": "silk-path", "at": [13.25, 5.3], "w": 3.5, "h": 10, "fill": true, "color": "#bb943c", "d": "M-1.75 -5H1.75V5H-1.75Z"},
+    {"use": "silk-path", "at": [12.97, 5.3], "w": 2.25, "h": 10, "fill": true, "color": "#cdaa5d", "d": "M-1.12 -5H1.12V5H-1.12Z"},
+    {"use": "silk-path", "at": [12.72, 5.3], "w": 0.95, "h": 10, "fill": true, "color": "#d9be83", "d": "M-0.47 -5H0.47V5H-0.47Z"},
+    {"use": "block", "at": [13.5, 30.2], "w": 14.8, "h": 25.6, "tone": "#2f63c4", "r": 1, "height": 15.6},
+    {"use": "block", "id": "frame", "at": [13.5, 30.25], "w": 14, "h": 29.7, "tone": "#c3c8cc", "r": 0.8, "height": 17, "material": "metal", "title": {"tr": "Demir çerçeve", "en": "Iron frame"}, "info": {"tr": "İçinde mavi bantla sarılı bobin vardır. Uzun süre açık kalırsa el yakacak kadar ısınır.", "en": "Inside is the coil, wrapped in blue tape. It gets hot enough to burn your hand when it stays on for long."}},
+    {"use": "block", "at": [13.5, 30.4], "w": 11.4, "h": 17, "tone": "#eceeec", "r": 0.2, "height": 17.05},
+    {"use": "silk-text", "at": [16.4, 30.4], "text": "TAU0730TM-14", "size": 1.7, "weight": 700, "color": "#23282d", "rot": 90},
+    {"use": "silk-text", "at": [13.6, 30.4], "text": "DC:12V", "size": 1.6, "weight": 500, "color": "#23282d", "rot": 90},
+    {"use": "silk-text", "at": [10.8, 30.4], "text": "R:40Ω", "size": 1.6, "weight": 500, "color": "#23282d", "rot": 90}
+  ],
+  "limits": {
+    "coilOhms": {"value": 40, "source": "datasheet", "where": "page 1, 4-2 resistance at 20 °C 40 Ω"},
+    "supplyVoltsMax": {"value": 12, "source": "datasheet", "where": "page 1, 4-1 voltage DC 12 V", "when": {"tr": "En çok yarı süre açık kaldığında.", "en": "When it is on for at most half of the time."}},
+    "supplyMilliamps": {"value": 300, "source": "datasheet", "where": "page 1, 4-3 current 0.3 A ±5 %", "when": {"tr": "12 V ile, çubuk itilmişken de çeker.", "en": "At 12 V, also while the rod is held out."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu 12 V'a, siyah kabloyu bir MOSFET'in D bacağına (örneğin IRLZ44N) bağla. S bacağı GND'ye gider.", "en": "Connect the red wire to 12 V and the black wire to D of a MOSFET (for example an IRLZ44N). S goes to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Bobinin iki ucu arasına bir 1N4007 koy; çizgili ucu + tarafına gelsin. Bu diyot olmazsa kapanırken oluşan gerilim vuruşu MOSFET'i bozabilir.", "en": "Put a 1N4007 across the two ends of the coil, with its ring on the + side. Without this diode the voltage spike at switching off can destroy the MOSFET."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Çubuğu itmek için 100 ms yeter. En çok yarı süre açık tut: 1 saniye açıksa en az 1 saniye kapalı kalsın.", "en": "100 ms are enough to push the rod. Keep it on for no more than half of the time: after 1 second on give it at least 1 second off."}},
+    {"text": {"tr": "Kuvveti azdır: 4 mm açıkken 0,5 N, yani yaklaşık 50 gramlık bir ağırlık kadar iter. Tam itilmişken 5 N ile tutar.", "en": "It is not strong: with 4 mm to go it pushes with 0.5 N, about the weight of 50 grams. Fully out it holds with 5 N."}},
+    {"text": {"tr": "Bandı, kutu sensöründen gelen sinyalden kaç milisaniye sonra iteceğini deneyerek bul; bu süre bandın hızına bağlıdır.", "en": "Find out by trying how many milliseconds after the signal of the box sensor it has to push; that time depends on the speed of the belt."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Small push-pull solenoid - 12VDC, product 412, Adafruit", "url": "https://www.adafruit.com/product/412", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "Technical specification of the solenoid TAU0730TM-14, Chaocheng Technology, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/412/C514-datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Drawing in the specification, page 3: frame 29.7 x 14 x 17 mm, brass tip 5 mm wide and 10 mm long, 15.4 mm in front of the frame, 51.9 mm in all, two ears on opposite sides with holes 18.2 mm apart. Colours, tape, spring and label: judged by eye from the product photos. The wires are longer in reality and end 5.08 mm apart here; the rod does not move in the drawing. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The rod stands still in the laboratory; only the current of the coil is calculated. The specification allows the coil to be on half of the time and tests it with 1 second on and 1 second off, but names no longest push. 100 ms is only a value to start with. The wire colours are read from shop photos."}
+}

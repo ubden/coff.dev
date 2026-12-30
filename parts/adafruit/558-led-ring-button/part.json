@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "adafruit/558-led-ring-button",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Rugged metal pushbutton with white LED ring, 16 mm, momentary (558)",
+  "title": {"tr": "Işık halkalı metal buton, 16 mm (Adafruit 558)", "en": "Metal push button with a light ring, 16 mm (Adafruit 558)"},
+  "category": "switch",
+  "summary": {"tr": "Panele takılan sağlam bir buton; çevresindeki beyaz halka ayrı bir ışıktır. Makine çalışırken halkayı yakıp dururken söndürerek butona durumu da söyletebilirsin. Basılı kalmaz, bırakınca geri döner.", "en": "A solid button for a panel; the white ring around it is a separate light. Switch the ring on while the machine runs and off while it stands, and the button tells its state as well. It does not stay pressed, it comes back when you let go."},
+  "aliases": ["558", "ışıklı buton", "illuminated button", "LED buton", "LED ring button", "panel butonu", "metal button", "metal buton", "başlat düğmesi", "start button", "16 mm", "vandal", "push button", "pushbutton", "SPDT"],
+  "size": [22, 26.6],
+  "pins": [
+    {"id": "NC1", "at": [5.92, 26.2], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Bırakılmışken C1'e bağlıdır, basınca ayrılır.", "en": "Joined with C1 while nobody presses; it comes off when you press."}, "source": "product"}]},
+    {"id": "NO1", "at": [8.46, 26.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Basınca C1'e bağlanır.", "en": "Joins C1 when you press."}, "source": "product"}]},
+    {"id": "C1", "at": [11, 26.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Butonun ortak bacağı.", "en": "The common leg of the button."}, "source": "product"}]},
+    {"id": "LED+", "label": "+", "at": [13.54, 26.2], "kind": "supply", "style": "lead", "side": "bottom", "optional": true, "functions": ["3-6 V"], "notes": [{"level": "info", "text": {"tr": "Işık halkasının artısı. 3 V ile 6 V arası ver; direnci içindedir.", "en": "Plus of the light ring. Give it 3 V to 6 V; its resistor is inside."}, "source": "product"}, {"level": "caution", "text": {"tr": "12 V ya da 24 V'a doğrudan bağlama. Araya 470 Ω koy; o zaman halkadan yaklaşık 20 mA geçer.", "en": "Do not connect it straight to 12 V or 24 V. Put 470 Ω in between; then about 20 mA flow through the ring."}, "source": "product"}]},
+    {"id": "LED-", "label": "−", "at": [16.08, 26.2], "kind": "ground", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Işık halkasının eksisi. Butonun bacaklarıyla bağlantısı yoktur.", "en": "Minus of the light ring. It has no connection with the legs of the button."}, "source": "product"}]}
+  ],
+  "contacts": [["C1", "NC1"], ["C1", "NO1"]],
+  "drawing": [
+    {"use": "leg", "at": [5.92, 18], "to": [0, 8.4], "width": 1.1},
+    {"use": "leg", "at": [8.46, 18], "to": [0, 8.4], "width": 1.1},
+    {"use": "leg", "at": [11, 18], "to": [0, 8.4], "width": 1.1},
+    {"use": "leg", "at": [13.54, 18], "to": [0, 8.4], "width": 1.1},
+    {"use": "leg", "at": [16.08, 18], "to": [0, 8.4], "width": 1.1},
+    {"use": "disc", "at": [11, 11], "d": 19, "tone": "#aab0b5", "height": 26, "material": "metal"},
+    {"use": "silk-path", "at": [11, 11], "w": 22, "h": 19, "fill": true, "color": "#a3a9ae", "d": "M10.97 0L5.49 9.5L-5.48 9.5L-10.97 0L-5.49 -9.5L5.49 -9.5Z"},
+    {"use": "silk-path", "at": [11, 11], "w": 22, "h": 19, "width": 0.25, "color": "#5c6369", "d": "M10.97 0L5.49 9.5L-5.48 9.5L-10.97 0L-5.49 -9.5L5.49 -9.5Z"},
+    {"use": "disc", "at": [11, 11], "d": 18, "tone": "#d3d7da", "height": 31.2, "material": "metal"},
+    {"use": "silk-path", "at": [11, 11], "w": 16.4, "h": 16.4, "width": 0.3, "color": "#a7adb2", "d": "M-8.2 0A8.2 8.2 0 1 1 8.2 0A8.2 8.2 0 1 1 -8.2 0Z"},
+    {"use": "disc", "at": [11, 11], "d": 13.6, "tone": "#eef0ee", "height": 31.4},
+    {"use": "block", "at": [11, 4.9], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white"},
+    {"use": "block", "at": [14.05, 5.72], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 30},
+    {"use": "block", "at": [16.28, 7.95], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 60},
+    {"use": "block", "at": [17.1, 11], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 90},
+    {"use": "block", "at": [16.28, 14.05], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 120},
+    {"use": "block", "at": [14.05, 16.28], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 150},
+    {"use": "block", "at": [11, 17.1], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 180},
+    {"use": "block", "at": [7.95, 16.28], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 210},
+    {"use": "block", "at": [5.72, 14.05], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 240},
+    {"use": "block", "at": [4.9, 11], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 270},
+    {"use": "block", "at": [5.72, 7.95], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 300},
+    {"use": "block", "at": [7.95, 5.72], "w": 3.3, "h": 1.1, "tone": "#f4f6f4", "r": 0.5, "height": 31.5, "light": "power", "shines": "white", "rot": 330},
+    {"use": "disc", "id": "press", "at": [11, 11], "d": 10.9, "tone": "#c6cbcf", "height": 31.9, "material": "metal", "hand": "press:1", "title": {"tr": "Metal düğme", "en": "Metal button"}, "info": {"tr": "Basınca ortak bacak C1, NC1'den ayrılıp NO1'e geçer. Bırakınca geri döner. Çevresindeki halka ışığın kendisidir ve ayrı kablolarla yanar.", "en": "While you press it the common leg C1 leaves NC1 and goes over to NO1. It goes back when you let go. The ring around it is the light, which has wires of its own."}},
+    {"use": "silk-path", "at": [11, 11], "w": 10, "h": 10, "width": 0.25, "color": "#e9ecee", "d": "M-5 0A5 5 0 1 1 5 0A5 5 0 1 1 -5 0Z"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "product", "where": "Product text, connect 3 to 6V to the LED", "when": {"tr": "Işık halkası için.", "en": "For the light ring."}},
+    "supplyVoltsMax": {"value": 6, "source": "product", "where": "Product text, connect 3 to 6V to the LED", "when": {"tr": "Işık halkası için, ek direnç olmadan.", "en": "For the light ring, without an extra resistor."}},
+    "switchMilliampsMax": {"value": 3000, "source": "product", "where": "Technical details, switch rating 3A", "when": {"tr": "Butonun kontakları için üst sınır.", "en": "The upper edge for the contacts of the button."}}
+  },
+  "guide": [
+    {"text": {"tr": "C1'i GND'ye, NO1'i kartın bir dijital pinine bağla ve pini INPUT_PULLUP yap. Basınca 0 okursun.", "en": "Connect C1 to GND and NO1 to a digital pin and set the pin to INPUT_PULLUP. You read a 0 while it is pressed."}, "pins": ["C1", "NO1"]},
+    {"text": {"tr": "Işığın sürekli yanması için + bacağını 5 V'a, − bacağını GND'ye bağla.", "en": "To keep the light on all the time connect + to 5 V and − to GND."}, "pins": ["LED+", "LED-"]},
+    {"text": {"tr": "Işığı programla yakmak istersen − bacağını bir NPN transistörün C'sine bağla. Halkanın 5 V'ta ne kadar akım çektiği yazmadığı için kartın pinine doğrudan bağlama.", "en": "To light it from the program connect − to C of an NPN transistor. How much the ring draws at 5 V is not written anywhere, so do not connect it straight to a pin of the board."}, "pins": ["LED-"]},
+    {"text": {"tr": "Bacaklarına kablo lehimle ya da küçük geçme uç tak. Bacaklar arkadadır; burada görünsün diye aşağı doğru çizildi.", "en": "Solder wires to its legs or use small push-on terminals. The legs are on the back; here they are drawn pointing down so that you can see them."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Rugged Metal Pushbutton with White LED Ring - 16mm White Momentary, product 558, Adafruit", "url": "https://www.adafruit.com/product/558", "accessed": "2026-12-30"},
+    {"id": "drawing", "title": "Dimension drawing of the 16 mm metal buttons, Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/metal16mmbuttons.jpg", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Adafruit dimension drawing: front ring 18 mm, nut 19 mm across its flat sides, thread M16, legs 1.7 mm wide and 5.6 mm long. White ring, metal button and their proportions: judged by eye from the product photo. The five legs stand on the back in two groups; here they are drawn in one row, 2.54 mm apart and pointing down. The nut sits behind the panel in reality. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The shop prints 3 A at 250 V direct voltage, which is unusual; only the current is used here. The drawing covers a whole family and names 12 V for the lamp; the page of this one says 3 to 6 V. The current of the ring is not given and not counted. Follow the letters next to the legs of yours."}
+}

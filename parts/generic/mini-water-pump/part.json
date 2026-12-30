@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "generic/mini-water-pump",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Mini submersible water pump, 3-6 V",
+  "title": {"tr": "Küçük su pompası, dalgıç (3-6 V)", "en": "Small water pump, submersible (3-6 V)"},
+  "category": "motor",
+  "summary": {"tr": "Suyun içine konan küçük pompa; suyu hortumla 40 ile 110 cm yukarı basar. Saksı sulayan bir düzenek ya da soğutma suyu dolaştıran bir makine için yeter. Yalnız su altında çalıştır; havadayken suyu kendisi çekemez.", "en": "A small pump that is put into the water; it pushes water 40 to 110 cm up through a hose. That is enough for watering a flower pot or for moving cooling water around a machine. Run it only under water; in the air it cannot draw the water in by itself."},
+  "aliases": ["su pompası", "water pump", "dalgıç pompa", "submersible pump", "mini pompa", "mini pump", "sulama", "watering", "irrigation", "akvaryum", "3 V pompa", "5 V pompa", "120 L/h", "pompa motoru"],
+  "size": [33.2, 72.6],
+  "pins": [
+    {"id": "+", "at": [18.46, 72.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["3-6 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo.", "en": "The red wire."}, "source": "aaenics"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Pompa 220 mA'e kadar akım çeker. Araya transistör, MOSFET ya da röle koy.", "en": "Do not connect it straight to a pin of the board. The pump draws up to 220 mA. Put a transistor, a MOSFET or a relay in between."}, "source": "aaenics"}]},
+    {"id": "-", "label": "−", "at": [23.54, 72.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Siyah ya da beyaz kablo.", "en": "The black or white wire."}, "source": "aaenics"}, {"level": "info", "text": {"tr": "Kabloların yerini değiştirmek suyu geri çektirmez, pompa yalnız basar.", "en": "Swapping the wires does not make it suck the water back, it only pushes."}, "source": "adafruit"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Pompa 220 mA'e kadar akım çeker. Araya transistör, MOSFET ya da röle koy.", "en": "Do not connect it straight to a pin of the board. The pump draws up to 220 mA. Put a transistor, a MOSFET or a relay in between."}, "source": "aaenics"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [18.46, 67.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [19.33, 62.5], "color": "#d0332a", "width": 1.2, "z": 4, "points": [[0.87, -5.5], [0.8, -4.12], [0.6, -2.75], [0.32, -1.38], [0, 0], [-0.32, 1.38], [-0.6, 2.75], [-0.8, 4.12], [-0.87, 5.5]]},
+    {"use": "leg", "at": [23.54, 67.2], "to": [0, 5], "width": 0.7},
+    {"use": "cable", "at": [22.67, 62.5], "color": "#23272b", "width": 1.2, "z": 4, "points": [[-0.87, -5.5], [-0.8, -4.12], [-0.6, -2.75], [-0.32, -1.38], [0, 0], [0.32, 1.38], [0.6, 2.75], [0.8, 4.12], [0.87, 5.5]]},
+    {"use": "cable", "at": [21, 51], "color": "#23272b", "width": 3.4, "z": 9, "points": [[0, -7], [0, 7]]},
+    {"use": "block", "at": [21, 27], "w": 25.4, "h": 34, "tone": "#cfc7a5", "r": 0.4, "height": 2},
+    {"use": "block", "id": "outlet", "at": [5.4, 4.7], "w": 10.4, "h": 7.5, "tone": "#e6dfc0", "r": 0.4, "height": 14.6, "title": {"tr": "Su çıkışı", "en": "Water outlet"}, "info": {"tr": "Bu borunun üstüne yumuşak bir hortum geçirilir. Borunun dışı 7,5 mm, içi 4,7 mm'dir.", "en": "A soft hose goes over this tube. The tube is 7.5 mm wide outside and 4.7 mm inside."}},
+    {"use": "block", "at": [5.4, 4.7], "w": 10.4, "h": 5, "tone": "#e6dfc0", "r": 0.4, "height": 16},
+    {"use": "silk-path", "at": [5.4, 1.5], "w": 10, "h": 0.9, "fill": true, "color": "#b8b29a", "d": "M-5 -0.45H5V0.45H-5Z"},
+    {"use": "silk-path", "at": [5.4, 3.4], "w": 10, "h": 1.4, "fill": true, "color": "#f4f1e3", "d": "M-5 -0.7H5V0.7H-5Z"},
+    {"use": "silk-path", "at": [5.4, 7.6], "w": 10, "h": 1.4, "fill": true, "color": "#b3ae96", "d": "M-5 -0.7H5V0.7H-5Z"},
+    {"use": "silk-path", "at": [0.7, 4.7], "w": 0.9, "h": 4.7, "fill": true, "color": "#5d573f", "d": "M-0.45 -2.35H0.45V2.35H-0.45Z"},
+    {"use": "block", "id": "inlet", "at": [21, 4.6], "w": 24, "h": 8.8, "tone": "#d4c394", "r": 0.2, "height": 15.84, "title": {"tr": "Ön kapak ve su girişi", "en": "Front cap and water inlet"}, "info": {"tr": "Su, ön yüzün ortasındaki delikten girer ve yandaki borudan çıkar. Delik kirle tıkanırsa daha az su akar.", "en": "Water goes in through the hole in the middle of the front face and out through the tube at the side. If the hole is blocked by dirt less water flows."}},
+    {"use": "block", "at": [21, 4.6], "w": 21.6, "h": 8.8, "tone": "#d4c394", "r": 0.2, "height": 19.44},
+    {"use": "block", "at": [21, 4.6], "w": 16.8, "h": 8.8, "tone": "#d4c394", "r": 0.2, "height": 22.2},
+    {"use": "block", "at": [21, 4.6], "w": 9.12, "h": 8.8, "tone": "#d4c394", "r": 0.2, "height": 24},
+    {"use": "silk-path", "at": [21, 4.6], "w": 23.8, "h": 8.6, "fill": true, "color": "#7b7156", "d": "M-11.9 -4.3H11.9V4.3H-11.9Z"},
+    {"use": "silk-path", "at": [20.46, 4.6], "w": 21.24, "h": 8.6, "fill": true, "color": "#a59873", "d": "M-10.62 -4.3H10.62V4.3H-10.62Z"},
+    {"use": "silk-path", "at": [19.8, 4.6], "w": 16.8, "h": 8.6, "fill": true, "color": "#ccbb8e", "d": "M-8.4 -4.3H8.4V4.3H-8.4Z"},
+    {"use": "silk-path", "at": [18.48, 4.6], "w": 10.8, "h": 8.6, "fill": true, "color": "#dbcda5", "d": "M-5.4 -4.3H5.4V4.3H-5.4Z"},
+    {"use": "silk-path", "at": [17.28, 4.6], "w": 4.56, "h": 8.6, "fill": true, "color": "#e3d9bb", "d": "M-2.28 -4.3H2.28V4.3H-2.28Z"},
+    {"use": "block", "id": "body", "at": [21, 27], "w": 23, "h": 36, "tone": "#e6dfc0", "r": 0.2, "height": 15.68, "title": {"tr": "Motor bölmesi", "en": "Motor part"}, "info": {"tr": "Motor suya karşı kapalıdır, bu yüzden pompanın tamamı suya girebilir.", "en": "The motor is sealed against water, so the whole pump can go into it."}},
+    {"use": "block", "at": [21, 27], "w": 20.7, "h": 36, "tone": "#e6dfc0", "r": 0.2, "height": 19.13},
+    {"use": "block", "at": [21, 27], "w": 16.1, "h": 36, "tone": "#e6dfc0", "r": 0.2, "height": 21.77},
+    {"use": "block", "at": [21, 27], "w": 8.74, "h": 36, "tone": "#e6dfc0", "r": 0.2, "height": 23.5},
+    {"use": "silk-path", "at": [21, 27], "w": 22.8, "h": 35.8, "fill": true, "color": "#85816f", "d": "M-11.4 -17.9H11.4V17.9H-11.4Z"},
+    {"use": "silk-path", "at": [20.48, 27], "w": 20.36, "h": 35.8, "fill": true, "color": "#b3ae96", "d": "M-10.18 -17.9H10.18V17.9H-10.18Z"},
+    {"use": "silk-path", "at": [19.85, 27], "w": 16.1, "h": 35.8, "fill": true, "color": "#ddd6b8", "d": "M-8.05 -17.9H8.05V17.9H-8.05Z"},
+    {"use": "silk-path", "at": [18.59, 27], "w": 10.35, "h": 35.8, "fill": true, "color": "#eae4ca", "d": "M-5.17 -17.9H5.17V17.9H-5.17Z"},
+    {"use": "silk-path", "at": [17.43, 27], "w": 4.37, "h": 35.8, "fill": true, "color": "#efebd7", "d": "M-2.19 -17.9H2.19V17.9H-2.19Z"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "soldered", "where": "Description, voltage 3V - 6V"},
+    "supplyVoltsMax": {"value": 6, "source": "soldered", "where": "Description, voltage 3V - 6V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 220, "source": "aaenics", "where": "Description, working current 130-220 mA at 2.5-6 V", "when": {"tr": "Aralığın üst ucu; gerilim arttıkça akım da artar.", "en": "Upper end of the range; the current rises with the voltage."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu 5 V'luk ayrı bir kaynağa, siyah kabloyu bir MOSFET'in D bacağına (örneğin IRLZ44N) bağla. Kaynağın eksisi kartın GND pinine de gitsin.", "en": "Connect the red wire to a separate 5 V supply and the black wire to D of a MOSFET (for example an IRLZ44N). The minus of the supply also goes to GND of the board."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Pompanın iki ucu arasına bir 1N4007 koy; çizgili ucu + tarafına gelsin.", "en": "Put a 1N4007 across the two ends of the pump, with its ring on the + side."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Pompayı suya tamamen batır, sonra çalıştır. Su seviyesini bir sensörle izle ve su azalınca programda pompayı durdur.", "en": "Put the pump completely under water, then switch it on. Watch the water level with a sensor and stop the pump in the program when it gets low."}},
+    {"text": {"tr": "Hortumun ucu su yüzeyinden aşağıda kalırsa pompa durduktan sonra da su akmaya devam eder. Ucu kabın su seviyesinden yukarıda tut.", "en": "If the end of the hose is lower than the water, it keeps flowing after the pump has stopped. Keep the end above the water level of the tank."}},
+    {"text": {"tr": "Kart ve bağlantılar su kabından yüksekte ve uzakta dursun. Suya yalnız pil ya da düşük gerilimle çalışan pompa girer.", "en": "Keep the board and the connections higher than the water and away from it. Only a pump that runs from a battery or low voltage goes into the water."}}
+  ],
+  "sources": [
+    {"id": "aaenics", "title": "Mini submersible water pump, Aaenics Store (shop page with data)", "url": "https://warehouse.aaenics.com/product/mini-submersible-water-pump/", "accessed": "2026-12-30"},
+    {"id": "soldered", "title": "Water pump data sheet, Soldered, copy at DigiKey", "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8913/101844.pdf", "accessed": "2026-12-30"},
+    {"id": "adafruit", "title": "Submersible 3V DC Water Pump, product 4547, Adafruit, copy at DigiKey", "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6152/4547.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Aaenics Store page: 24 mm wide, 45 mm long, 33 mm high with the outlet, outlet 7.5 mm outside and 4.7 mm inside. Shape of the caps, the flat strip, colours and the cable: judged by eye from shop photos. The cable is 15 to 20 cm long in reality and drawn short, its wires end 5.08 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Sold by many makers with small differences; one gives 3 V and 100 mA. No source names a speed, so nothing turns in the drawing. Not for drinking water. How long it survives running dry is not in the sources."}
+}

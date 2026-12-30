@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "feetech/fs90r",
+  "kind": "part",
+  "brand": "FEETECH",
+  "name": "FS90R",
+  "title": {"tr": "Sürekli dönen küçük servo (FS90R)", "en": "Small servo that keeps turning (FS90R)"},
+  "category": "motor",
+  "summary": {"tr": "Durmadan dönebilen servo. Ona açı değil hız verirsin; motor sürücüsü olmadan küçük bir robotun tekerini ya da taretin tabanını çevirir. Kaç derece döndüğünü bilmez, belli bir açıda duramaz.", "en": "A servo that can turn without end. You give it a speed, not an angle; without a motor driver it turns the wheel of a small robot or the base of a turret. It does not know how far it has turned and cannot stop at a certain angle."},
+  "aliases": ["FS90R", "Fitec", "Feetech", "2442", "2820", "360 servo", "360 derece", "continuous rotation", "sürekli dönüş", "servo", "teker", "wheel", "robot", "taret", "turret"],
+  "size": [30, 60],
+  "pins": [
+    {"id": "GND", "at": [12.46, 58.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Üç kablonun bir kenardakidir, kahverengi ya da siyah olur. Turuncu ya da beyaz olan sinyal kablosudur.", "en": "The wire at one edge, brown or black. The orange or white one is the signal wire."}, "source": "pololu"}]},
+    {"id": "VCC", "at": [15, 58.3], "kind": "supply", "style": "lead", "side": "bottom", "volts": 5, "functions": ["4.8-6 V"], "notes": [{"level": "caution", "text": {"tr": "Ortadaki kırmızı kablo. Teker takılıp dönemezse 700 ile 800 mA arası çeker. Kartın pininden değil, ayrı bir 5 V kaynaktan besle.", "en": "The red wire in the middle. If the wheel is stuck it draws 700 to 800 mA. Feed it from a separate 5 V supply, not from the board."}, "source": "datasheet"}]},
+    {"id": "Signal", "at": [17.54, 58.3], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Vuruşun uzunluğu hızı belirler: 1500 µs durdurur, daha uzunu saat yönünün tersine, daha kısası saat yönünde döndürür. 3,3 V ve 5 V sinyalle çalışır.", "en": "The length of the pulse sets the speed: 1500 µs stops it, longer pulses turn it counterclockwise, shorter ones clockwise. It works with signals of 3.3 V and 5 V."}, "source": "pololu"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "at": [13.7, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#26282b", "d": "M0 -5.5V5.5"},
+    {"use": "silk-path", "at": [15, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#d5382c", "d": "M0 -5.5V5.5"},
+    {"use": "silk-path", "at": [16.3, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#e8e8e4", "d": "M0 -5.5V5.5"},
+    {"use": "block", "id": "plug", "at": [15, 51.6], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [15, 58.3], "cols": 3, "rows": 1, "kind": "female", "height": 2.5},
+    {"use": "servo", "id": "servo", "at": [15, 20.45], "w": 12.2, "h": 22.7, "tone": "#2350cf", "angle": 90, "label": "FS90R", "title": {"tr": "Servo gövdesi ve kolu", "en": "Servo body and arm"}, "info": {"tr": "İçinde küçük bir motor ve plastik dişliler vardır. Kolun yerine bir teker takabilirsin. Altındaki küçük vida duruş noktasını ayarlar.", "en": "Inside are a small motor and plastic gears. You can put a wheel on it instead of the arm. The small screw at the bottom sets the point where it stops."}},
+    {"use": "disc", "at": [15, 21.6], "d": 5.4, "tone": "#355fd8", "height": 27}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "datasheet", "where": "page 1, table 4, columns for 4.8 V and 6 V"},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 1, table 4, columns for 4.8 V and 6 V", "when": {"tr": "Verilerin yazıldığı en yüksek gerilim.", "en": "The highest voltage the maker gives data for."}},
+    "supplyMilliamps": {"value": 110, "source": "datasheet", "where": "page 1, row 4-3, running current without a load 110 mA at 4.8 V, 130 mA at 6 V", "when": {"tr": "Yük olmadan dönerken, 4,8 V ile. Dururken 5 mA.", "en": "While it turns without a load, at 4.8 V. Stopped it is 5 mA."}},
+    "supplyMilliampsPeak": {"value": 800, "source": "datasheet", "where": "page 1, row 4-5, stall current 700 mA at 4.8 V, 800 mA at 6 V", "when": {"tr": "Zorlanıp dönemediğinde, 6 V ile.", "en": "When it is blocked and cannot turn, at 6 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu ayrı bir 5 V kaynağın artısına, kahverengi ya da siyah kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V supply and the brown or black wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Sinyal kablosunu bir dijital pine bağla ve servo kütüphanesini kullan. write(90) durdurur, write(180) saat yönünün tersine, write(0) saat yönünde tam hızda döndürür.", "en": "Connect the signal wire to a digital pin and use the servo library. write(90) stops it, write(180) turns it counterclockwise at full speed and write(0) clockwise."}, "pins": ["Signal"]},
+    {"text": {"tr": "90 verdiğinde yavaşça dönmeye devam ediyorsa altındaki küçük vidayı ince bir tornavidayla durana kadar çevir.", "en": "If it still creeps at 90, turn the small screw at the bottom with a thin screwdriver until it stops."}, "pins": ["Signal"]},
+    {"text": {"tr": "Tarette belli bir açıya gitmek için bunu seçme, SG90 ya da MG90S kullan. Bununla açı bulmak istersen ayrı bir açı sensörü gerekir.", "en": "Do not choose it for a turret that has to go to a certain angle, use an SG90 or MG90S. To find an angle with this one you need a separate angle sensor."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "FS90R specification V1.0, FEETECH RC Model, copy at Pololu", "url": "https://www.pololu.com/file/0J1867/FS90R.pdf", "accessed": "2026-12-30"},
+    {"id": "pololu", "title": "FEETECH FS90R Micro Continuous Rotation Servo, item 2820, Pololu", "url": "https://www.pololu.com/product/2820", "accessed": "2026-12-30"},
+    {"id": "adafruit", "title": "Continuous Rotation Micro Servo FS90R, product 2442, Adafruit", "url": "https://www.adafruit.com/product/2442", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 22.5 x 12.1 mm and 32.3 mm over both ears: drawing in the specification; drawn with the servo symbol of the SG90, which is 0.2 mm larger. Blue clear case and wire colours: photos on the Pololu page. The label with the logo is left out. The cable is 25 cm long and is drawn short and at the other end. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The specification gives 80 turns a minute at 4.8 V and 100 at 6 V, Pololu 100 and 130, Adafruit 110 and 130. The colours of the wires differ between sellers. No behaviour: the servo of the simulator goes to an angle and stops there, it cannot keep turning."}
+}

@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "generic/gy-906",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-906 (MLX90614)",
+  "title": {"tr": "Temassız termometre (GY-906, MLX90614)", "en": "Contactless thermometer (GY-906, MLX90614)"},
+  "category": "sensor",
+  "summary": {"tr": "Bir şeye dokunmadan yüzeyinin sıcaklığını ölçen kart. Elini ya da bandın üstünden geçen sıcak bir parçayı fark edebilir. Dar bir noktaya değil geniş bir koniye bakar, bu yüzden cisme yaklaştırman gerekir.", "en": "A board that measures how warm a surface is without touching it. It can notice your hand or a hot piece on a conveyor. It does not look at a small spot but at a wide cone, so you have to bring it close."},
+  "chip": "MLX90614",
+  "aliases": ["GY906", "MLX90614", "MLX90614ESF", "termometre", "thermometer", "temassız", "contactless", "non-contact", "kızılötesi", "infrared", "IR", "sıcaklık", "temperature", "ateş ölçer"],
+  "size": [17, 11],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [1.46, 1.69], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V. Karttaki regülatör sensöre 3,3 V verir.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico. The regulator on the board gives the sensor 3.3 V."}, "source": "proto"}]},
+    {"id": "GND", "at": [1.46, 4.23], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SCL", "at": [1.46, 6.77], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 4,7 kΩ direnci kartın üstünde hazır. Ayrıca direnç takman gerekmez.", "en": "The 4.7 kΩ resistor this line needs is already on the board. You do not need to add one."}, "source": "proto"}]},
+    {"id": "SDA", "at": [1.46, 9.31], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Ölçülen sıcaklık bu hattan sayı olarak gelir. 4,7 kΩ direnci kartın üstünde hazır.", "en": "The measured temperature arrives here as a number. Its 4.7 kΩ resistor is already on the board."}, "source": "proto"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [14.6, 2.45], "d": 3.2, "ring": 0.45},
+    {"use": "mounting-hole", "at": [14.6, 8.55], "d": 3.2, "ring": 0.45},
+    {"use": "silk-text", "at": [3.3, 1.75], "text": "VIN", "size": 0.95, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.3, 4.23], "text": "GND", "size": 0.95, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.3, 6.77], "text": "SCL", "size": 0.95, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.3, 9.31], "text": "SDA", "size": 0.95, "weight": 700, "rot": 90},
+    {"use": "disc", "at": [8.6, 5.5], "d": 9.1, "tone": "#aeb4ba", "height": 0.6, "material": "metal"},
+    {"use": "block", "at": [13.5, 5.5], "w": 1.1, "h": 0.9, "tone": "#aeb4ba", "r": 0.1, "height": 0.6, "material": "metal"},
+    {"use": "disc", "id": "sensor", "at": [8.6, 5.5], "d": 8.2, "tone": "#cfd4d8", "height": 4.2, "material": "metal", "title": {"tr": "MLX90614 sensörü", "en": "MLX90614 sensor"}, "info": {"tr": "Metal kutunun penceresinden giren ısı ışınımını ölçer. Hem baktığı yüzeyin hem de kendisinin sıcaklığını verir.", "en": "It measures the heat radiation that enters through the window of the metal can. It gives the temperature of the surface it looks at and also its own."}},
+    {"use": "disc", "at": [8.6, 5.5], "d": 4.2, "tone": "#8d949a", "height": 4.22, "material": "metal"},
+    {"use": "disc", "at": [8.6, 5.5], "d": 3.4, "tone": "#3a3440", "height": 4.24, "material": "glass"},
+    {"use": "disc", "at": [8.1, 5], "d": 0.6, "tone": "#8a8298", "height": 4.25, "material": "glass"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "proto", "where": "Text on the interface: VIN = 3.3 or 5 V to match the MCU"},
+    "supplyVoltsMax": {"value": 5, "source": "proto", "where": "Text on the regulator: up to 6 V max on the VIN pin though 5 V is typical", "when": {"tr": "Kullanılacak gerilim. Regülatörün kesin üst sınırı 6 V.", "en": "The voltage to use. The absolute limit of the regulator is 6 V."}},
+    "supplyMilliamps": {"value": 1.3, "source": "melexis", "where": "Table 6, page 9, electrical operating conditions of the 3 V version, supply current, typical 1.3 mA, max 2.5 mA", "when": {"tr": "Yalnız sensör. Regülatörün payı eklenmemiştir.", "en": "The sensor alone. The share of the regulator is not included."}}
+  },
+  "i2c": {"addresses": ["0x5a"], "source": "melexis"},
+  "guide": [
+    {"text": {"tr": "VIN'i kartın sinyal gerilimine, GND'yi GND'ye bağla. SCL ve SDA aynı adlı pinlere gider; Arduino Uno'da SDA A4, SCL A5'tir.", "en": "Connect VIN to the signal voltage of the board and GND to GND. SCL and SDA go to the pins with the same names; on an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["VIN", "GND", "SCL", "SDA"]},
+    {"text": {"tr": "Programa Adafruit MLX90614 kütüphanesini ekle. Sensörün adresi 0x5A'dır; bir sensör iki değer verir: baktığı yüzey ve kendi çevresi.", "en": "Add the Adafruit MLX90614 library to the program. The address is 0x5A; the sensor gives two values: the surface it looks at and its own surroundings."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Cisme yaklaş. Görüşü 90 derecelik bir konidir ve içindeki her şeyin ortalamasını verir; küçük bir parça için 1 cm uzaklık uygundur.", "en": "Go close. It sees a cone of 90 degrees and gives the average of everything inside; for a small piece 1 cm is a good distance."}},
+    {"text": {"tr": "Parlak metali yanlış ölçer. Üstüne biraz yağlı boya sür, kuruyunca boyalı yeri ölç. Camın arkasını da göremez, camın kendisini ölçer.", "en": "It measures shiny metal wrongly. Put some oil paint on it, let it dry and measure the painted spot. It cannot see through glass either, it measures the glass."}},
+    {"text": {"tr": "Bu bir tıbbi ateş ölçer değildir. Hastalık için ona güvenme.", "en": "This is not a medical thermometer. Do not rely on it when someone is ill."}}
+  ],
+  "sources": [
+    {"id": "proto", "title": "GY-906 MLX90614 Non-Contact Precision Thermometer Module, ProtoSupplies", "url": "https://protosupplies.com/product/gy-906-mlx90614-non-contact-precision-thermometer-module/", "accessed": "2026-12-30"},
+    {"id": "melexis", "title": "MLX90614 family datasheet, Melexis", "url": "https://melexis.com/-/media/files/documents/datasheets/mlx90614-datasheet-melexis.pdf", "accessed": "2026-12-30"},
+    {"id": "photos", "title": "GY-906 module sheet with photos, copy at Micro-Planet", "url": "https://micro-planet.ma/downloads/gy-906.pdf", "accessed": "2026-12-30"},
+    {"id": "size", "title": "GY-906 Infrared Temperature Sensor Module, CEStore (size of the board)", "url": "https://cestore-mm.com/product/gy-906-infrared-temperature-sensor-module", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 17 x 11 mm: CEStore page. Order of the pins, the two holes and the place of the metal can: photos in the sheet at Micro-Planet. Diameter of the can: judged from the same photos. The small parts sit on the back. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The same board is sold with sensors that see a narrower cone (35, 10 or 5 degrees); this file describes the common one with 90 degrees. Whether SDA and SCL rest at VIN or at 3.3 V is not stated. No behaviour: the simulator has neither the registers of this chip nor a sense for the temperature of a surface."}
+}

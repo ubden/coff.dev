@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "generic/laser-module-ky-008",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "KY-008",
+  "title": {"tr": "Lazer modülü (KY-008)", "en": "Laser module (KY-008)"},
+  "category": "module",
+  "summary": {"tr": "Kırmızı bir nokta gönderen küçük lazer. Bir taretin nereye baktığını gösterir ya da lazer alarmının ışını olur. Asla göze ya da aynaya tutma. Küçük çocuklar onu yanlarında bir yetişkin olmadan kullanmamalı.", "en": "A small laser that sends out a red dot. It shows where a turret is aiming, or it is the beam of a laser alarm. Never point it at eyes or mirrors. Small children must not use it without an adult."},
+  "aliases": ["KY008", "HW-493", "lazer", "laser", "laser diode", "lazer diyot", "lazer işaretçi", "laser pointer", "650 nm", "taret", "turret", "alarm", "nişan", "aim"],
+  "size": [20.3, 15],
+  "pcb": {"outline": {"shape": "path", "d": "M0 0H18.5V15H0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [1.6, 4.96], "kind": "supply", "side": "left", "functions": ["5 V", "On/off"], "notes": [{"level": "danger", "text": {"tr": "Işının içine bakma, onu kimsenin gözüne tutma. 5 mW gözü yaralayabilir. Aynadan, camdan ve parlak metalden yansıyan ışın da tehlikelidir.", "en": "Do not look into the beam and do not point it at anyone's eyes. 5 mW can injure an eye. A beam that bounces off a mirror, glass or shiny metal is dangerous too."}, "source": "am"}, {"level": "info", "text": {"tr": "Lazerin akımı bu pinden gelir. Pin 1 olunca lazer yanar, 0 olunca söner.", "en": "The current of the laser comes in here. At 1 the laser is on, at 0 it is off."}, "source": "am"}]},
+    {"id": "NC", "at": [1.6, 7.5], "kind": "nc", "optional": true, "side": "left", "functions": ["Not used"], "notes": [{"level": "info", "text": {"tr": "Bu pinin üstünde yazı yoktur. Kimi modülde boştur, kimisinde 5 V girişidir. Önce boş bırak; S ile lazer yanmazsa 5 V'a bağla.", "en": "This pin has no name on the board. On some modules it is not used, on others it is a 5 V input. Leave it open first; connect it to 5 V if the laser does not light with S."}, "source": "am"}]},
+    {"id": "GND", "label": "−", "at": [1.6, 10.04], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kartta − işaretiyle gösterilir.", "en": "Marked − on the board."}, "source": "am"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0, 4.96], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 7.5], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 10.04], "to": [-3.8, 0], "width": 0.64},
+    {"use": "mounting-hole", "at": [9.6, 12.9], "d": 1.5},
+    {"use": "mounting-hole", "at": [12.6, 13.1], "d": 2.2},
+    {"use": "mounting-hole", "at": [17.2, 12.1], "d": 1.4},
+    {"use": "silk-text", "at": [1.7, 2.6], "text": "S", "size": 1.7, "weight": 700},
+    {"use": "silk-text", "at": [1.7, 12.5], "text": "−", "size": 2, "weight": 700},
+    {"use": "silk-frame", "at": [4.8, 7.5], "w": 2.1, "h": 3.9, "width": 0.16},
+    {"use": "passive", "id": "resistor", "kind": "r", "size": "0805", "at": [4.8, 7.5], "rot": 90, "title": {"tr": "Direnç", "en": "Resistor"}, "info": {"tr": "Lazerden geçen akımı sınırlar. Bu yüzden ayrıca direnç takman gerekmez.", "en": "Limits the current through the laser. That is why you do not need to add a resistor."}},
+    {"use": "block", "at": [8.5, 7.5], "w": 4.6, "h": 3.6, "tone": "#5f8f3e", "r": 0.1, "height": 4},
+    {"use": "disc", "at": [7.6, 6.7], "d": 1.1, "tone": "#c3c8cc", "height": 4.6, "material": "metal"},
+    {"use": "disc", "at": [7.6, 8.4], "d": 1.1, "tone": "#c3c8cc", "height": 4.6, "material": "metal"},
+    {"use": "block", "at": [11.6, 7.5], "w": 4.6, "h": 4.8, "tone": "#b98a35", "r": 0.2, "height": 5.4, "material": "gold"},
+    {"use": "block", "id": "head", "at": [16.9, 7.5], "w": 6.2, "h": 6, "tone": "#c89b3c", "r": 0.3, "height": 6, "material": "gold", "title": {"tr": "Lazer başlığı", "en": "Laser head"}, "info": {"tr": "Pirinç borunun içinde 650 nm kırmızı lazer ve ışığı tek noktaya toplayan bir mercek vardır. Işın bu uçtan çıkar.", "en": "Inside the brass tube are a red 650 nm laser and a lens that gathers the light into one dot. The beam leaves at this end."}},
+    {"use": "block", "at": [19.85, 7.5], "w": 0.7, "h": 2.4, "tone": "#4a1414", "r": 0.1, "height": 6.1, "light": "pin:S", "shines": "red"}
+  ],
+  "works": {
+    "as": "laser",
+    "pins": { "plus": "S", "minus": "GND" },
+    "source": "am",
+    "where": "Section Pinout: S gets 5 V and the laser is on, GND is the other end"
+  },
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "am", "where": "Section Pinout, 3.3 V boards: also works on 3.3 V boards, the beam can be a little dimmer", "when": {"tr": "Modül 5 V için yapılmıştır. 3,3 V ile ışık biraz sönük kalabilir.", "en": "The module is made for 5 V. At 3.3 V the light can be a little weaker."}},
+    "supplyVoltsMax": {"value": 5, "source": "ks", "where": "Specification, operating voltage 5 V"},
+    "supplyMilliamps": {"value": 40, "source": "ks", "where": "Specification, operating current < 40 mA", "when": {"tr": "En çok. Üretici yalnız \"40 mA'den az\" yazar.", "en": "At most. The maker only says \"less than 40 mA\"."}}
+  },
+  "guide": [
+    {"text": {"tr": "Önce güvenlik: lazeri göze, insana, hayvana, aynaya, cama ve parlak metale tutma. Küçük çocuklar onu yanlarında bir yetişkin olmadan kullanmamalı.", "en": "Safety first: do not point the laser at eyes, people, animals, mirrors, glass or shiny metal. Small children must not use it without an adult."}, "pins": ["S"]},
+    {"text": {"tr": "− pinini GND'ye, S pinini kartın bir dijital pinine bağla. Ortadaki pini boş bırak.", "en": "Connect − to GND and S to a digital pin of the board. Leave the middle pin open."}, "pins": ["GND", "S", "NC"]},
+    {"text": {"tr": "Lazer 40 mA'e yakın akım çekebilir; bu bir kart pini için çoktur. Uzun süre yanacaksa akımı 5 V pininden al ve bir transistörle aç kapat.", "en": "The laser can draw nearly 40 mA, which is a lot for a pin of a board. If it stays on for long, take the current from the 5 V pin and switch it with a transistor."}, "pins": ["S"]},
+    {"text": {"tr": "Modülü, ışın kimsenin göz hizasından geçmeyecek gibi sabitle. Programda lazeri yalnız gerektiği kadar yak.", "en": "Fix the module so that the beam cannot pass at eye level. In the program switch the laser on only for as long as you need it."}},
+    {"text": {"tr": "Lazer alarmı için ışını karşıdaki bir LDR ya da lazer alıcı modülüne tut. Biri ışını kesince değer değişir.", "en": "For a laser alarm aim the beam at an LDR or a laser receiver module on the other side. When someone breaks the beam, the value changes."}}
+  ],
+  "sources": [
+    {"id": "ks", "title": "KT0193F Project 7: Laser Transmitter Module (KY-008), Keyestudio documentation", "url": "https://docs.keyestudio.com/projects/KT0193F/en/latest/_sources/docs/07.md.txt", "accessed": "2026-12-30"},
+    {"id": "am", "title": "Arduino Laser Module KY-008 (HW-493): wiring, pinout and code, ArduinoModulesInfo (with photo)", "url": "https://arduinomodules.info/ky-008-laser-transmitter-module", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 18.5 x 15 mm and head of 6 mm: Keyestudio and ArduinoModulesInfo. Place of the pins, the resistor, the head and the holes: judged from the photo on ArduinoModulesInfo; the head stands out about 2 mm over the edge. The name of the maker on the board is left out. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The middle pin differs: Keyestudio calls it not connected, ArduinoModulesInfo a 5 V input on most boards. The real current is only known as less than 40 mA. The lowest voltage is the 3.3 V that ArduinoModulesInfo names for ESP32 and Pico. That the beam falls on another part cannot be shown yet."}
+}

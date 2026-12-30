@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "benewake/tf-luna",
+  "kind": "part",
+  "brand": "Benewake",
+  "name": "TF-Luna",
+  "title": {"tr": "Lazerli mesafe sensörü, 8 m (TF-Luna)", "en": "Laser distance sensor, 8 m (TF-Luna)"},
+  "category": "sensor",
+  "summary": {"tr": "Gözle görülmeyen ışıkla 20 cm ile 8 m arasını ölçen küçük kutu. Dar bir ışınla tek bir noktaya bakar; bir servonun üstünde döndürünce odayı nokta nokta tarar. 20 cm'den yakını doğru ölçemez.", "en": "A small box that measures from 20 cm to 8 m with light you cannot see. It looks at one spot with a narrow beam; turned by a servo it scans the room point by point. It cannot measure closer than 20 cm correctly."},
+  "aliases": ["TFLuna", "TF Luna", "lidar", "LiDAR", "ToF", "time of flight", "mesafe", "distance", "lazer", "laser", "radar", "tarama", "scan", "UART", "I2C"],
+  "size": [35, 22.4],
+  "pins": [
+    {"id": "5V", "at": [13.25, 21], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["3.7-5.2 V"], "notes": [{"level": "danger", "text": {"tr": "1 numaralı tel. Ters bağlantıya ve fazla gerilime karşı koruması yoktur. Güç vermeden önce 1 ile 4'ü iki kez kontrol et.", "en": "Wire number 1. It has no protection against swapped wires or too much voltage. Check 1 and 4 twice before you switch the power on."}, "source": "manual"}, {"level": "caution", "text": {"tr": "3,3 V yetmez, en az 3,7 V ister. ESP32 ve Pico kartlarında da USB'nin 5 V'unu kullan.", "en": "3.3 V is not enough, it needs at least 3.7 V. Use the 5 V of the USB port on an ESP32 or a Pico as well."}, "source": "sheet"}]},
+    {"id": "SDA", "label": "RXD/SDA", "at": [14.95, 21], "kind": "io", "style": "socket", "side": "bottom", "functions": ["I2C SDA", "UART RX"], "notes": [{"level": "info", "text": {"tr": "2 numaralı tel. I2C modunda SDA, seri hat modunda sensörün dinlediği RX pinidir; seri hatta kartın TX pinine gider.", "en": "Wire number 2. It is SDA in I2C mode. In serial mode it is RX, where the sensor listens; there it goes to TX of the board."}, "source": "manual"}, {"level": "caution", "text": {"tr": "Sinyalleri 3,3 V'tur. 5 V'luk kartta araya seviye çevirici koy.", "en": "Its signals are 3.3 V. On a 5 V board put a level shifter in between."}, "source": "sheet"}]},
+    {"id": "SCL", "label": "TXD/SCL", "at": [16.65, 21], "kind": "io", "style": "socket", "side": "bottom", "functions": ["I2C SCL", "UART TX"], "notes": [{"level": "info", "text": {"tr": "3 numaralı tel. I2C modunda SCL, seri hat modunda ölçümlerin çıktığı TX pinidir; seri hatta kartın RX pinine gider.", "en": "Wire number 3. It is SCL in I2C mode. In serial mode it is TX, where the measurements come out; there it goes to RX of the board."}, "source": "manual"}]},
+    {"id": "GND", "at": [18.35, 21], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "4 numaralı tel.", "en": "Wire number 4."}, "source": "manual"}]},
+    {"id": "MODE", "label": "5", "at": [20.05, 21], "kind": "control", "style": "socket", "optional": true, "side": "bottom", "functions": ["I2C or serial"], "notes": [{"level": "info", "text": {"tr": "5 numaralı tel. GND'ye bağlarsan sensör I2C ile konuşur. Boş bırakırsan ya da 3,3 V verirsen seri hattı kullanır.", "en": "Wire number 5. Connected to GND, the sensor talks over I2C. Left open or at 3.3 V, it uses the serial line."}, "source": "manual"}]},
+    {"id": "READY", "label": "6", "at": [21.75, 21], "kind": "output", "style": "socket", "optional": true, "side": "bottom", "functions": ["Data ready"], "notes": [{"level": "info", "text": {"tr": "6 numaralı tel. I2C modunda yeni ölçüm hazır olunca 1 olur. Çoğu projede boş kalır.", "en": "Wire number 6. In I2C mode it goes to 1 when a new measurement is ready. Most projects leave it open."}, "source": "manual"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [17.5, 9], "w": 35, "h": 4.5, "tone": "#23262a", "r": 2.2, "height": 2},
+    {"use": "mounting-hole", "at": [2.25, 9], "d": 2.2},
+    {"use": "mounting-hole", "at": [32.75, 9], "d": 2.2},
+    {"use": "block", "id": "body", "at": [17.5, 9.5], "w": 26.5, "h": 19, "tone": "#23262a", "r": 3.4, "height": 11.5, "title": {"tr": "Gövde", "en": "Body"}, "info": {"tr": "Siyah kutunun içinde lazer, algılayıcı ve mesafeyi hesaplayan bir çip vardır. Devre arkada açıktadır, parmağınla dokunma.", "en": "The laser, the sensor and a chip that works out the distance sit in the black box. The circuit is open at the back; do not touch it with your fingers."}},
+    {"use": "block", "at": [17.5, 19.8], "w": 18, "h": 5.2, "tone": "#1b1e21", "r": 0.5, "height": 11.4},
+    {"use": "block", "id": "socket", "at": [17.5, 20.4], "w": 11.4, "h": 3.4, "tone": "#e6e2d6", "r": 0.2, "height": 9, "material": "plastic-white", "title": {"tr": "Kablo yuvası", "en": "Cable socket"}, "info": {"tr": "Altı telli kablo buraya takılır. Mercekler sana bakarken teller soldan sağa 1 ile 6 arasıdır.", "en": "The cable with six wires goes here. With the lenses facing you the wires are number 1 to 6 from left to right."}},
+    {"use": "block", "at": [17.5, 20.9], "w": 10.4, "h": 1.7, "tone": "#77725f", "r": 0.1, "height": 9.1},
+    {"use": "block", "at": [13.25, 20.9], "w": 0.55, "h": 1.1, "tone": "#d9dde0", "r": 0.05, "height": 9.2, "material": "metal"},
+    {"use": "block", "at": [14.95, 20.9], "w": 0.55, "h": 1.1, "tone": "#d9dde0", "r": 0.05, "height": 9.2, "material": "metal"},
+    {"use": "block", "at": [16.65, 20.9], "w": 0.55, "h": 1.1, "tone": "#d9dde0", "r": 0.05, "height": 9.2, "material": "metal"},
+    {"use": "block", "at": [18.35, 20.9], "w": 0.55, "h": 1.1, "tone": "#d9dde0", "r": 0.05, "height": 9.2, "material": "metal"},
+    {"use": "block", "at": [20.05, 20.9], "w": 0.55, "h": 1.1, "tone": "#d9dde0", "r": 0.05, "height": 9.2, "material": "metal"},
+    {"use": "block", "at": [21.75, 20.9], "w": 0.55, "h": 1.1, "tone": "#d9dde0", "r": 0.05, "height": 9.2, "material": "metal"},
+    {"use": "disc", "at": [12.25, 9], "d": 10.5, "tone": "#15171a", "height": 12},
+    {"use": "disc", "id": "left-lens", "at": [12.25, 9], "d": 8.6, "tone": "#2a1a33", "height": 12.3, "material": "glass", "title": {"tr": "Mercek", "en": "Lens"}, "info": {"tr": "İki mercekten biri göze zarar vermeyen Sınıf 1 kızılötesi ışık gönderir, öteki geri dönen ışığı toplar. İkisini de temiz ve açık tut.", "en": "One of the two lenses sends infrared light of Class 1, which is safe for the eyes, the other gathers the light that comes back. Keep both clean and free."}},
+    {"use": "disc", "at": [10.95, 7.6], "d": 1.5, "tone": "#7d6a94", "height": 12.32, "material": "glass"},
+    {"use": "disc", "at": [22.75, 9], "d": 10.5, "tone": "#15171a", "height": 12},
+    {"use": "disc", "id": "right-lens", "at": [22.75, 9], "d": 8.6, "tone": "#2a1a33", "height": 12.3, "material": "glass", "title": {"tr": "Mercek", "en": "Lens"}, "info": {"tr": "Işık gidip dönene kadar geçen süreden mesafe bulunur. 1 metrede yalnız 3,5 cm genişliğinde bir noktayı görür.", "en": "The time the light needs to go and come back gives the distance. At 1 metre it sees a spot only 3.5 cm wide."}},
+    {"use": "disc", "at": [21.45, 7.6], "d": 1.5, "tone": "#7d6a94", "height": 12.32, "material": "glass"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.7, "source": "sheet", "where": "page 2, Electrical parameters, supply voltage 3.7 V-5.2 V"},
+    "supplyVoltsMax": {"value": 5.2, "source": "sheet", "where": "page 2, Electrical parameters, supply voltage 3.7 V-5.2 V", "when": {"tr": "Çalışma aralığının üst ucu. Fazlasına karşı koruması yoktur.", "en": "Upper end of the working range. It has no protection against more."}},
+    "supplyMilliamps": {"value": 70, "source": "sheet", "where": "page 2, Electrical parameters, average current ≤ 70 mA", "when": {"tr": "Ortalama, en çok.", "en": "On average, at most."}},
+    "supplyMilliampsPeak": {"value": 150, "source": "sheet", "where": "page 2, Electrical parameters, peak current 150 mA"},
+    "logicVolts": {"value": 3.3, "source": "sheet", "where": "page 2, Electrical parameters, communication level LVTTL (3.3 V)"}
+  },
+  "i2c": {"addresses": ["0x10"], "source": "sheet"},
+  "guide": [
+    {"text": {"tr": "5V telini 5 V'a, GND telini GND'ye bağla. Telleri ters takma, sensörün koruması yoktur.", "en": "Connect the 5V wire to 5 V and the GND wire to GND. Do not swap them, the sensor has no protection."}, "pins": ["5V", "GND"]},
+    {"text": {"tr": "I2C için 5 numaralı teli de GND'ye bağla, sonra 2'yi SDA, 3'ü SCL pinine tak. Adresi 0x10'dur.", "en": "For I2C also connect wire 5 to GND, then 2 to SDA and 3 to SCL. The address is 0x10."}, "pins": ["MODE", "SDA", "SCL"]},
+    {"text": {"tr": "Seri hat için 5'i boş bırak, 2'yi kartın TX, 3'ü RX pinine bağla. Hız 115200'dür ve sensör saniyede 100 ölçüm gönderir.", "en": "For the serial line leave 5 open and connect 2 to TX and 3 to RX of the board. The speed is 115200 and the sensor sends 100 measurements a second."}, "pins": ["MODE", "SDA", "SCL"]},
+    {"text": {"tr": "20 cm'den yakın değerlere güvenme. Uzaktaki cisim ışık noktasından büyük olmalı: 8 metrede en az 28 cm.", "en": "Do not trust values below 20 cm. A far object has to be larger than the spot of light: at least 28 cm at 8 metres."}},
+    {"text": {"tr": "Aynada, parlak fayansta, camda ve suda yanlış ölçer. Koyu renkli cisimleri 8 m yerine yaklaşık 2,5 metreye kadar görür.", "en": "It measures wrongly on mirrors, shiny tiles, glass and water. Dark objects are seen up to about 2.5 metres instead of 8."}}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "TF-Luna LiDAR module datasheet PD-TF-Luna-Datasheet-A05, Benewake", "url": "https://en.benewake.com/uploadfiles/2024/04/20240426135921367.pdf", "accessed": "2026-12-30"},
+    {"id": "manual", "title": "TF-Luna LiDAR module product manual A05, Benewake", "url": "https://en.benewake.com/uploadfiles/2024/04/20240426135946148.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Benewake manual, Figure 3: 35 mm over both ears, body 26.5 x 19 mm, 21.25 mm with the socket, holes 30.5 mm apart, two lenses of 10.5 mm. Figure 4: wires 1 to 6 from left to right. The contacts are drawn wider apart than they are, so that they can be clicked, and the socket stands out 1 mm more. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The manual does not say which lens sends the light, what the plug is called or how many volts the signal pins survive; 3.3 V is the working level. The measuring limits hold for a white board (90 %) indoors. No behaviour yet: neither the I2C registers nor the serial frames of this sensor exist in the simulator."}
+}

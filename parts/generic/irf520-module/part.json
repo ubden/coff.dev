@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "generic/irf520-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "IRF520 MOSFET module",
+  "title": {"tr": "MOSFET anahtar modülü (IRF520)", "en": "MOSFET switch module (IRF520)"},
+  "category": "module",
+  "summary": {"tr": "5 V'luk bir kartın küçük sinyaliyle pilden beslenen lamba, şerit LED ya da motoru açıp kapatır, PWM ile kısar. 3,3 V'luk kartlar için uygun değildir, çünkü transistör tam açılmaz.", "en": "With a small signal a 5 V board switches a lamp, an LED strip or a motor that has its own supply, or dims it with PWM. It does not suit 3.3 V boards, because the transistor does not open fully."},
+  "chip": "IRF520",
+  "aliases": ["IRF520", "IRF520N", "MOS Module", "MOSFET modülü", "MOSFET module", "motor sürücü", "motor driver", "elektronik anahtar", "electronic switch", "PWM", "LED dimmer"],
+  "size": [32.1, 33.5],
+  "pcb": {"outline": {"shape": "path", "d": "M7.8 0H30.9L32.1 1.2V32.3L30.9 33.5H7.8L6.6 32.3V1.2z"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [0.6, 21.2], "kind": "input", "side": "left", "functions": ["GATE", "PWM"], "notes": [{"level": "danger", "text": {"tr": "3,3 V'luk kartla (ESP32, Pico) kullanma. Bu transistör 10 V için yapılmıştır; 3,3 V'ta ya hiç açılmaz ya da yarım açılıp çok ısınır. O kartlar için AOD4184'lü modülü seç.", "en": "Do not use it with a 3.3 V board (ESP32, Pico). This transistor is made for 10 V; at 3.3 V it either stays off or opens halfway and gets very hot. Choose the module with the AOD4184 for those boards."}, "source": "chip"}, {"level": "info", "text": {"tr": "1 olunca yük çalışır. PWM verirsen motorun hızını ya da lambanın ışığını ayarlar. Boştayken karttaki direnç onu 0'da tutar.", "en": "At 1 the load works. PWM sets the speed of a motor or the light of a lamp. While it is open a resistor on the board holds it at 0."}, "source": "proto"}]},
+    {"id": "VCC", "at": [0.6, 23.74], "kind": "nc", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Bu pin hiçbir yere bağlı değildir. Boş bırakabilirsin.", "en": "This pin is connected to nothing. You can leave it open."}, "source": "proto"}]},
+    {"id": "GND1", "label": "GND", "at": [0.6, 26.28], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "caution", "text": {"tr": "Kartının GND pini buraya bağlanır. Bu kablo olmadan sinyal işe yaramaz.", "en": "GND of your board goes here. Without this wire the signal does nothing."}, "source": "proto"}]},
+    {"id": "V+", "at": [24.6, 8.2], "kind": "passive", "style": "socket", "side": "right", "functions": ["Load plus"], "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu. VIN ile aynı hattır, yani sürekli gerilim taşır.", "en": "The plus end of the load. It is the same line as VIN, so it always carries the voltage."}, "source": "proto"}]},
+    {"id": "V-", "label": "V−", "at": [24.6, 13.2], "kind": "passive", "style": "socket", "side": "right", "functions": ["SINK", "Load minus"], "notes": [{"level": "caution", "text": {"tr": "Yükün eksi ucu. Transistör bu ucu açıp kapatır; bu yüzden yükün eksisini başka bir GND'ye bağlarsan hep açık kalır.", "en": "The minus end of the load. The transistor switches this end, so a load whose minus goes to another GND stays on all the time."}, "source": "proto"}, {"level": "caution", "text": {"tr": "Modülde motor için koruma diyodu yoktur. Motor ya da röle bobini bağlarsan uçlarına ters yönde bir diyot koy, örneğin 1N4007.", "en": "The module has no diode for motors. With a motor or a relay coil put a diode across its ends, pointing backwards, for example a 1N4007."}, "source": "envistia"}]},
+    {"id": "VIN", "at": [24.6, 22.1], "kind": "supply", "style": "socket", "side": "right", "volts": 12, "ownSupply": true, "functions": ["Load supply up to 24 V"], "notes": [{"level": "caution", "text": {"tr": "Yükün kendi kaynağının artısı, en çok 24 V doğru akım. Karttan besleme.", "en": "The plus of the supply for the load, 24 V DC at most. Do not feed it from the board."}, "source": "module"}]},
+    {"id": "GND2", "label": "GND", "at": [24.6, 27.1], "kind": "ground", "style": "socket", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Yük kaynağının eksisi. Soldaki GND ile aynı hattır.", "en": "The minus of the load supply. It is the same line as the GND at the left."}, "source": "proto"}]}
+  ],
+  "joined": [["GND1", "GND2"], ["VIN", "V+"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [19.5, 2.5], "d": 3.1, "ring": true},
+    {"use": "mounting-hole", "at": [19.5, 31], "d": 3.1, "ring": true},
+    {"use": "header", "at": [8.0, 23.74], "cols": 1, "rows": 3, "kind": "male"},
+    {"use": "leg", "at": [8.0, 21.2], "to": [-7.4, 0], "width": 0.64},
+    {"use": "leg", "at": [8.0, 23.74], "to": [-7.4, 0], "width": 0.64},
+    {"use": "leg", "at": [8.0, 26.28], "to": [-7.4, 0], "width": 0.64},
+    {"use": "silk-text", "at": [11.6, 21.2], "text": "SIG", "size": 1.75, "weight": 700},
+    {"use": "silk-text", "at": [11.6, 23.74], "text": "VCC", "size": 1.75, "weight": 700},
+    {"use": "silk-text", "at": [11.6, 26.28], "text": "GND", "size": 1.75, "weight": 700},
+    {"use": "silk-text", "at": [8.8, 11.2], "text": "MOS Module", "size": 1.6, "weight": 700, "rot": 90},
+    {"use": "silk-frame", "at": [13.6, 11.2], "w": 5.6, "h": 11, "r": 0.1, "width": 0.2},
+    {"use": "block", "id": "mosfet", "at": [12.4, 11.2], "w": 3, "h": 10.2, "tone": "#17191c", "r": 0.2, "height": 18, "title": {"tr": "MOSFET IRF520", "en": "MOSFET IRF520"}, "info": {"tr": "Elektronik anahtar, ayakta durur. 5 V sinyalle yaklaşık 2 A'e kadar iyi açılır, daha fazla akımda çok ısınır. Metal sırtı V− vidasıyla aynı hattır, başka metale değdirme.", "en": "An electronic switch, standing upright. With a 5 V signal it opens well up to about 2 A; with more current it gets very hot. Its metal back is the same line as V−; do not let it touch other metal."}},
+    {"use": "block", "at": [14.55, 11.2], "w": 1.3, "h": 10.2, "tone": "#c8ccd1", "height": 21, "material": "metal"},
+    {"use": "passive", "at": [17.1, 20], "kind": "r", "size": "1206"},
+    {"use": "passive", "at": [17.1, 27.4], "kind": "r", "size": "1206"},
+    {"use": "led-chip", "id": "signal-led", "at": [17.1, 23.7], "color": "green", "size": "1206", "light": "pin:SIG", "title": {"tr": "Sinyal ışığı", "en": "Signal light"}, "info": {"tr": "SIG 1 iken yanar. Yanması transistörün tam açıldığını göstermez: 3,3 V'ta da yanar.", "en": "Lit while SIG is 1. It does not show that the transistor is fully open: it also shines at 3.3 V."}},
+    {"use": "silk-text", "at": [30.8, 8.2], "text": "V+", "size": 1.4, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [30.8, 13.2], "text": "V−", "size": 1.4, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [30.8, 22.1], "text": "VIN", "size": 1.4, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [30.8, 27.1], "text": "GND", "size": 1.4, "weight": 700, "rot": 90},
+    {"use": "terminal", "id": "load", "at": [25.4, 10.7], "ways": 2, "pitch": 5, "rot": -90, "tone": "#2f6be0", "title": {"tr": "Yük vidaları", "en": "Load screws"}, "info": {"tr": "Açıp kapatacağın lamba, şerit LED ya da motor buraya bağlanır.", "en": "The lamp, LED strip or motor that you want to switch goes here."}},
+    {"use": "terminal", "id": "supply", "at": [25.4, 24.6], "ways": 2, "pitch": 5, "rot": -90, "tone": "#2f6be0", "title": {"tr": "Kaynak vidaları", "en": "Supply screws"}, "info": {"tr": "Yükün pili ya da adaptörü buraya bağlanır, en çok 24 V.", "en": "The battery or adapter of the load goes here, 24 V at most."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 24, "source": "module", "where": "page 3, output load voltage 0-24 V", "when": {"tr": "VIN için, yalnız doğru akım.", "en": "For VIN, direct current only."}},
+    "turnOnVolts": {"value": 10, "source": "chip", "where": "page 2, drain-source on-state resistance 0.27 Ω max at VGS = 10 V, ID = 5.5 A", "when": {"tr": "SIG 10 V iken direnci en çok 0,27 Ω. 5 V'ta ancak yaklaşık 2 A geçirebilir, 3,3 V için veri sayfasında bir değer yoktur.", "en": "With 10 V at SIG its resistance is 0.27 Ω at most. With 5 V it can pass only about 2 A; for 3.3 V the data sheet has no value at all."}},
+    "ioVoltsMax": {"value": 20, "source": "chip", "where": "page 1, absolute maximum ratings, gate-source voltage ± 20 V", "when": {"tr": "Kesin üst sınır, çalışma değeri değil. 5 V sinyal güvenlidir.", "en": "The absolute upper edge, not a working value. A 5 V signal is safe."}},
+    "switchMilliampsMax": {"value": 2000, "source": "chip", "where": "page 3, figure 1, typical curve for VGS = 5.0 V levels off at about 2 A; load test with 5 V: page of ProtoSupplies", "when": {"tr": "5 V'luk sinyalle, veri sayfasındaki tipik eğriye göre. 1 A üstünde soğutucu tak. Bir satıcı denemesinde 3,5 A geçmiş ve transistör 71 °C olmuş; ama her transistör bunu yapamaz.", "en": "With a 5 V signal, by the typical curve of the data sheet. Above 1 A add a heat sink. In the test of one shop 3.5 A flowed and the transistor reached 71 °C, but not every transistor can do that."}},
+    "switchVoltsMax": {"value": 24, "source": "module", "where": "page 3, output load voltage 0-24 V", "when": {"tr": "Modül için. Transistör tek başına 100 V'a dayanır, ama vidalar ve kart bunun için yapılmamıştır.", "en": "For the module. The transistor alone withstands 100 V, but the screws and the board are not made for it."}}
+  },
+  "works": {"as": "pull-downs", "pins": {"in": ["SIG"], "out": ["V-"]}, "levels": {"up": 4, "down": 3.5, "of": "volts"}, "drive": [{"supply": 5, "low": [[0.1, 280], [0.4, 1000], [1, 1800], [2, 2000]]}], "source": "chip", "where": "Page 3, figure 1, typical output characteristics at 25 °C, curve for VGS = 5.0 V, read from the figure; threshold 2 V to 4 V on page 2"},
+  "guide": [
+    {"text": {"tr": "SIG'i Uno gibi 5 V'luk bir kartın PWM verebilen pinine, GND'yi kartın GND pinine bağla. VCC pinini boş bırak.", "en": "Connect SIG to a pin that can do PWM on a 5 V board such as an Uno, and GND to GND of the board. Leave VCC open."}, "pins": ["SIG", "GND1", "VCC"]},
+    {"text": {"tr": "Yükün artısını V+ vidasına, eksisini V− vidasına bağla. Şerit LED'de artı ve eksiye dikkat et.", "en": "Connect the plus of the load to V+ and its minus to V−. Mind plus and minus of an LED strip."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Yük motorsa uçlarına bir diyot koy: çizgili ucu V+ tarafına gelsin. Yoksa motor dururken çıkan gerilim transistörü bozabilir.", "en": "If the load is a motor put a diode across it with the end that has the ring at V+. Otherwise the voltage of the stopping motor can destroy the transistor."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "En son yükün pilini ya da adaptörünü bağla: artısı VIN, eksisi sağdaki GND. Yalnız düşük gerilimli doğru akım kullan.", "en": "Last connect the battery or adapter of the load: plus to VIN, minus to the right GND. Use only low voltage direct current."}, "pins": ["VIN", "GND2"]},
+    {"text": {"tr": "Birkaç dakika çalıştırıp transistörün ısınıp ısınmadığına bak. Metaline dokunma, elini yaklaştırman yeter.", "en": "Let it work for a few minutes and check whether the transistor gets hot. Do not touch its metal; holding your hand near it is enough."}}
+  ],
+  "sources": [
+    {"id": "module", "title": "IRF520 MOS driver module, data sheet, AZ-Delivery (copy at xplore-dna)", "url": "https://xplore-dna.net/pluginfile.php/15813/mod_folder/content/0/datenblatt_mos_modul.pdf?forcedownload=1", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "IRF520 Power MOSFET, data sheet S21-0819-Rev. C, Vishay Siliconix", "url": "https://www.vishay.com/docs/91017/irf520.pdf", "accessed": "2026-12-30"},
+    {"id": "proto", "title": "IRF520 N-Ch MOSFET Module, product page with load test, ProtoSupplies", "url": "https://protosupplies.com/product/irf520-n-ch-mosfet-module/", "accessed": "2026-12-30"},
+    {"id": "envistia", "title": "IRF520 24V MOSFET Driver Module User Guide, Envistia Mall", "url": "https://envistiamall.com/blogs/learn/irf520-24v-mosfet-driver-module-user-guide", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 33.5 x 25.5 mm: AZ-Delivery sheet. Order of pins and screws, places of all parts and the print: photo in the same sheet and a photo of the same board by Electropeak. The angled pins stick out by about 6 mm, judged. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Shops say this module works with 3.3 V; the curves of the chip data sheet begin at 4.5 V. The calculation uses the typical curve for 5 V at the gate also when the signal is higher, and leaves the output off below 4 V. The board does not say which maker the transistor comes from."}
+}

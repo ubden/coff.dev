@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "phoenix-contact/1729128",
+  "kind": "part",
+  "brand": "Phoenix Contact",
+  "name": "1729128 screw terminal block MKDSN 1,5/2-5,08",
+  "title": {"tr": "İki vidalı klemens (5,08 mm)", "en": "Screw terminal block with two screws (5.08 mm)"},
+  "category": "passive",
+  "summary": {"tr": "Kalın kabloları karta lehimsiz bağlar. Pil ya da motor kablosunu vidayla sıkarsın, alttaki iki bacak delikli karta lehimlenir. İnce atlama kablolarının taşıyamayacağı motor akımları için uygundur.", "en": "It connects thick wires to a board without solder. You clamp the wire of a battery or motor with a screw, and the two legs below are soldered into a perforated board. It suits motor currents that thin jumper wires cannot carry."},
+  "aliases": ["1729128", "MKDSN 1,5/ 2-5,08", "klemens", "vidalı klemens", "screw terminal", "terminal block", "5.08", "5,08 mm", "KF301", "bağlantı", "connector", "güç dağıtımı", "power distribution"],
+  "size": [10.16, 8.1],
+  "pins": [
+    {"id": "1", "at": [2.54, 4.05], "kind": "passive", "style": "lead", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "Alttaki bacak. A tel girişiyle birleşiktir. Karta lehimlenir.", "en": "The leg below. It is joined with wire opening A and is soldered into the board."}, "source": "sheet"}]},
+    {"id": "2", "at": [7.62, 4.05], "kind": "passive", "style": "lead", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "Alttaki bacak. B tel girişiyle birleşiktir.", "en": "The leg below. It is joined with wire opening B."}, "source": "sheet"}]},
+    {"id": "A", "at": [2.54, 7.2], "kind": "passive", "style": "socket", "side": "bottom", "optional": true, "functions": ["Wire"], "notes": [{"level": "info", "text": {"tr": "Buraya telin ucunu sok ve üstteki vidayı sık. Altındaki 1. bacakla birleşiktir.", "en": "Push the end of the wire in here and tighten the screw on top. It is joined with leg 1 below."}, "source": "sheet"}, {"level": "info", "text": {"tr": "Kesiti 1,5 mm² olan bir telle en çok 13,5 A geçebilir. İnce tel çok daha azını taşır, çünkü önce telin kendisi ısınır.", "en": "With a wire of 1.5 mm² at most 13.5 A may pass. A thin wire carries far less, because the wire itself gets hot first."}, "source": "sheet"}]},
+    {"id": "B", "at": [7.62, 7.2], "kind": "passive", "style": "socket", "side": "bottom", "optional": true, "functions": ["Wire"], "notes": [{"level": "info", "text": {"tr": "Buraya telin ucunu sok ve üstteki vidayı sık. Altındaki 2. bacakla birleşiktir.", "en": "Push the end of the wire in here and tighten the screw on top. It is joined with leg 2 below."}, "source": "sheet"}, {"level": "info", "text": {"tr": "Kesiti 1,5 mm² olan bir telle en çok 13,5 A geçebilir. İnce tel çok daha azını taşır, çünkü önce telin kendisi ısınır.", "en": "With a wire of 1.5 mm² at most 13.5 A may pass. A thin wire carries far less, because the wire itself gets hot first."}, "source": "sheet"}]}
+  ],
+  "joined": [["1", "A"], ["2", "B"]],
+  "drawing": [
+    {"use": "terminal", "id": "body", "at": [5.08, 4.05], "ways": 2, "pitch": 5.08, "tone": "#3f9b46", "title": {"tr": "Klemens", "en": "Terminal block"}, "info": {"tr": "İki vida birbirinden ayrıdır. Her vida altındaki metal parçayı kaldırıp teli sıkıştırır. Teli çekince çıkmıyorsa iyi sıkılmıştır.", "en": "The two screws are separate from each other. Each one lifts a piece of metal that clamps the wire. If the wire does not come out when you pull, it is tight enough."}}
+  ],
+  "limits": {
+
+  },
+  "guide": [
+    {"text": {"tr": "Telin ucundan 6 mm plastiği soy. Çok telli kabloda uçları parmağınla burarak topla.", "en": "Strip 6 mm of plastic from the end of the wire. With a wire of many strands twist them together with your fingers."}},
+    {"text": {"tr": "Vidayı gevşet, teli önden sok ve vidayı sık. Dışarıda çıplak tel kalmasın, yandaki tele değebilir.", "en": "Loosen the screw, push the wire in from the front and tighten it. No bare wire may stay outside; it could touch the one next to it."}, "pins": ["A", "B"]},
+    {"text": {"tr": "Teli hafifçe çek. Çıkıyorsa yeniden sık.", "en": "Pull the wire gently. If it comes out, tighten the screw again."}},
+    {"text": {"tr": "Alttaki bacakları delikli karta lehimle. Aralarındaki 5,08 mm tam iki delik aralığıdır.", "en": "Solder the legs below into a perforated board. The 5.08 mm between them are exactly two hole distances."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Pil için kullanıyorsan hangi vidanın artı olduğunu karta yaz.", "en": "If you use it for a battery write on the board which screw is plus."}, "pins": ["A", "B"]}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "1729128 MKDSN 1,5/ 2-5,08 printed-circuit board connector, data sheet, 2017-03-20, Phoenix Contact (copy at Megastar)", "url": "https://www.megastar.com/content/pdfs/1729128.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 10.16 x 8.1 mm, legs 4.05 mm from the back edge and 5.08 mm apart, order of the screws: drawing on page 6 of the data sheet. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The legs of this terminal are 0.5 x 1 mm. The data sheet does not say whether they fit a breadboard; they are thicker than usual jumper wires, so try gently or solder it to a board."}
+}

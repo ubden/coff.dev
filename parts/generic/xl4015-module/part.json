@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "id": "generic/xl4015-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "XL4015 5 A step-down module with current limit",
+  "title": {"tr": "Güçlü gerilim düşürücü, akım ayarlı (XL4015)", "en": "Strong step-down converter with current limit (XL4015)"},
+  "category": "power",
+  "summary": {"tr": "12 V adaptörden 5 V ya da 6 V yapıp birçok servoyu birden besleyebilir, örneğin bir robot kolunu. İki vidası vardır: biri gerilimi, öteki en büyük akımı ayarlar.", "en": "It makes 5 V or 6 V from a 12 V adapter and can feed many servos at once, for example those of a robot arm. It has two screws: one sets the voltage, the other the largest current."},
+  "chip": "XL4015E1",
+  "aliases": ["XL4015", "XL4015E1", "PSU1031", "5A", "gerilim düşürücü", "voltaj düşürücü", "step down", "buck converter", "DC-DC", "CC CV", "servo beslemesi", "servo power", "regülatör", "voltage regulator"],
+  "size": [51, 26.3],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "props": {
+    "volts": {"type": "number", "label": {"tr": "Vidayla ayarladığın çıkış", "en": "Output you set with the screw"}, "unit": "V", "default": 5, "min": 1.25, "max": 30}
+  },
+  "pins": [
+    {"id": "IN+", "at": [5, 6.1], "kind": "supply", "style": "socket", "side": "left", "volts": 12, "ownSupply": true, "functions": ["Input 8-32 V"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısı buraya gelir. Artı ile eksiyi ters bağlarsan modül yanabilir; güç vermeden önce iki kez bak.", "en": "The plus of the supply goes here. If plus and minus are swapped the module can burn out; look twice before you switch on."}, "source": "tomson"}, {"level": "caution", "text": {"tr": "En az 8 V ister. Bazı satıcılar 5 V yazar, ama çipin belgesi 8 V'tan başlar; iki lityum pil (6 V ile 8,4 V) bu yüzden yetmez.", "en": "It needs at least 8 V. Some shops write 5 V, but the sheet of the chip starts at 8 V; this is why two lithium cells (6 V to 8.4 V) are not enough."}, "source": "chip"}]},
+    {"id": "IN-", "label": "IN−", "at": [5, 11.1], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi, alttaki vida. Yalnız kaynağın teli buraya gelir.", "en": "The minus of the supply, the lower screw. Only the wire of the supply goes here."}, "source": "module"}]},
+    {"id": "OUT+", "at": [46, 14.6], "kind": "rail", "style": "socket", "side": "right", "adjustable": {"prop": "volts"}, "optional": true, "functions": ["Output 1.25-30 V"], "notes": [{"level": "danger", "text": {"tr": "Önce hiçbir şey bağlamadan buradaki gerilimi multimetreyle ölç ve soldaki vidayla ayarla. Yeni modülün kaça ayarlı olduğu bilinmez; yüksekse servolarını bozar.", "en": "First measure the voltage here with a multimeter while nothing is connected, and set it with the left screw. Nobody knows what a new module is set to; if it is high it destroys your servos."}, "source": "tomson"}]},
+    {"id": "OUT-", "label": "OUT−", "at": [46, 19.6], "kind": "ground", "style": "socket", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Çıkışın eksisi. Servoların eksisi ve kartın GND pini buraya gelir.", "en": "The minus of the output. The minus of the servos and GND of the board go here."}, "source": "module"}, {"level": "caution", "text": {"tr": "Modül akımı IN− ile OUT− arasındaki küçük bir dirençte ölçer. İkisini dışarıdan birleştirirsen, örneğin aynı adaptörden beslenen motor sürücünün GND'siyle, gerilim ayarı çalışır ama akım sınırı çalışmaz.", "en": "The module measures the current in a small resistor between IN− and OUT−. If you join the two outside, for example through GND of a motor driver on the same adapter, the voltage setting still works but the current limit does not."}, "source": "shunt"}]}
+  ],
+  "joined": [["IN-", "OUT-"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.2, 1.9], "d": 2.6},
+    {"use": "mounting-hole", "at": [48.9, 1.9], "d": 2.6},
+    {"use": "mounting-hole", "at": [2.2, 24.4], "d": 2.6},
+    {"use": "mounting-hole", "at": [48.9, 24.4], "d": 2.6},
+    {"use": "pads", "at": [13.6, 8.6], "cols": 1, "rows": 5, "pitch": [1, 1.7], "size": [4.2, 0.9], "tone": "tin"},
+    {"use": "block", "at": [24.2, 8.6], "w": 1.8, "h": 9.6, "tone": "#c3c8cc", "r": 0.15, "height": 1.3, "material": "metal"},
+    {"use": "block", "id": "chip", "at": [19, 8.6], "w": 8.6, "h": 10, "tone": "#24272b", "r": 0.2, "text": ["XL4015", "E1"], "textColor": "#aeb4ba", "textSize": 1.6, "height": 4.5, "title": {"tr": "XL4015 çipi", "en": "XL4015 chip"}, "info": {"tr": "Gerilimi saniyede 180.000 kez açıp kapatarak düşürür. 5 A verebilir, ama uzun süre 3 A'in üstünde soğutucu ister.", "en": "It lowers the voltage by switching it on and off 180,000 times a second. It can give 5 A, but for long use above 3 A it needs a heat sink."}},
+    {"use": "block", "id": "adjuster", "at": [27.6, 5.4], "w": 4.8, "h": 9.7, "tone": "#2f6be0", "r": 0.15, "height": 10, "title": {"tr": "Gerilim ayarı", "en": "Voltage adjuster"}, "info": {"tr": "Saat yönünde çevirince çıkış gerilimi yükselir. Yeni modülde gerilim düşmeye başlamadan önce ters yöne 10-20 tur çevirmen gerekebilir.", "en": "Turning it clockwise raises the output voltage. On a new module you may need 10 to 20 turns the other way before the voltage begins to fall."}},
+    {"use": "disc", "at": [26.7, 9.0], "d": 2.1, "tone": "#d6a94a", "height": 11, "material": "metal"},
+    {"use": "silk-path", "at": [26.7, 9.0], "w": 2, "h": 0.5, "width": 0.45, "color": "#6d4f14", "d": "M-0.85 0H0.85"},
+    {"use": "block", "id": "current", "at": [33.2, 5.4], "w": 4.8, "h": 9.7, "tone": "#2f6be0", "r": 0.15, "height": 10, "title": {"tr": "Akım ayarı", "en": "Current adjuster"}, "info": {"tr": "Saat yönünde çevirince izin verilen en büyük akım artar. Çok kısık kalırsa servolar zorlanınca gerilim düşer ve kırmızı ışık yanar.", "en": "Turning it clockwise raises the largest current that is allowed. If it is set too low the voltage falls as soon as the servos work hard, and the red light comes on."}},
+    {"use": "disc", "at": [32.3, 9.0], "d": 2.1, "tone": "#d6a94a", "height": 11, "material": "metal"},
+    {"use": "silk-path", "at": [32.3, 9.0], "w": 2, "h": 0.5, "width": 0.45, "color": "#6d4f14", "d": "M-0.85 0H0.85"},
+    {"use": "silk-text", "at": [27.6, 11.6], "text": "V", "size": 1.5, "weight": 700},
+    {"use": "silk-text", "at": [33.2, 11.6], "text": "A", "size": 1.5, "weight": 700},
+    {"use": "led-chip", "id": "limit-led", "at": [15.6, 1.8], "color": "red", "size": "0805", "title": {"tr": "Akım sınırı ışığı", "en": "Current limit light"}, "info": {"tr": "Kırmızı yanarsa modül akımı sınırlıyordur: yük çok akım istiyor ya da akım vidası çok kısık.", "en": "If it is red the module limits the current: the load wants too much, or the current screw is set too low."}},
+    {"use": "silk-text", "at": [13, 1.8], "text": "R", "size": 1.2, "weight": 700},
+    {"use": "led-chip", "at": [39.8, 24.6], "color": "blue", "size": "0805"},
+    {"use": "silk-text", "at": [37.6, 24.6], "text": "B", "size": 1.2, "weight": 700},
+    {"use": "led-chip", "id": "charge-led", "at": [45, 24.6], "color": "green", "size": "0805", "title": {"tr": "Şarj ışıkları", "en": "Charging lights"}, "info": {"tr": "Mavi ve yeşil ışık, modül pil şarjı için kullanılınca anlam taşır. Servo beslerken bunlara bakma.", "en": "The blue and green lights mean something only when the module charges a battery. Ignore them while it feeds servos."}},
+    {"use": "silk-text", "at": [42.8, 24.6], "text": "G", "size": 1.2, "weight": 700},
+    {"use": "cap-can", "at": [41.7, 6.2], "d": 8, "height": 10.5, "text": "220", "rot": 0},
+    {"use": "cap-can", "at": [8.7, 19.7], "d": 8, "height": 10.5, "text": "220", "rot": 0},
+    {"use": "diode-smd", "id": "diode", "at": [17.4, 20.4], "w": 7, "h": 4.2, "text": "SK54", "rot": 90, "title": {"tr": "Diyot", "en": "Diode"}, "info": {"tr": "Çip kapalıyken bobinin akımı bunun içinden geçmeye devam eder.", "en": "While the chip is switched off, the current of the coil keeps flowing through it."}},
+    {"use": "block", "id": "coil", "at": [27.6, 20.4], "w": 13.2, "h": 8.6, "tone": "#e2b11d", "r": 3.4, "height": 13, "title": {"tr": "Bobin", "en": "Coil"}, "info": {"tr": "Kalın telli halka bobin. Çip açıkken enerji depolar, kapalıyken geri verir.", "en": "A ring with thick wire. It stores energy while the chip is switched on and gives it back while it is off."}},
+    {"use": "silk-path", "at": [27.6, 20.4], "w": 12, "h": 9.4, "width": 0.75, "color": "#c4702c", "d": "M-5.25 -3.6V3.6M-4.20 -4.4V4.4M-3.15 -4.4V4.4M-2.10 -4.4V4.4M-1.05 -4.4V4.4M0.00 -4.4V4.4M1.05 -4.4V4.4M2.10 -4.4V4.4M3.15 -4.4V4.4M4.20 -4.4V4.4M5.25 -3.6V3.6"},
+    {"use": "chip", "at": [37.8, 19.2], "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "dot": true},
+    {"use": "chip", "at": [35.6, 13.7], "w": 3, "h": 1.8, "sides": [0, 3], "pitch": 0.95, "lead": "gull", "height": 1.1},
+    {"use": "passive", "at": [49, 6], "kind": "c", "size": "1206", "rot": 90},
+    {"use": "passive", "at": [1.9, 18.6], "kind": "c", "size": "1206", "rot": 90},
+    {"use": "passive", "at": [40.9, 14], "kind": "r", "size": "0603", "rot": 90},
+    {"use": "terminal", "id": "input", "at": [4.2, 8.6], "ways": 2, "pitch": 5, "rot": 90, "tone": "#2f6be0", "title": {"tr": "Giriş vidaları", "en": "Input screws"}, "info": {"tr": "Üstte artı, altta eksi.", "en": "Plus at the top, minus below."}},
+    {"use": "terminal", "id": "output", "at": [46.8, 17.1], "ways": 2, "pitch": 5, "rot": -90, "tone": "#2f6be0", "title": {"tr": "Çıkış vidaları", "en": "Output screws"}, "info": {"tr": "Üstte artı, altta eksi.", "en": "Plus at the top, minus below."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 8, "source": "module", "where": "page 1, input voltage 8 V to 36 V", "when": {"tr": "Ayrıca giriş, çıkıştan en az 1,5 V yüksek olmalı.", "en": "The input must also be at least 1.5 V above the output."}},
+    "supplyVoltsMax": {"value": 32, "source": "module", "where": "page 3, functional diagram, input voltage 8 to 32 V DC", "when": {"tr": "Üst sınır. Aynı belgenin yazısı 36 V der, küçük olan alındı.", "en": "The upper edge. The text of the same sheet says 36 V; the smaller value is used."}},
+    "dropoutVolts": {"value": 1.5, "source": "tomson", "where": "Usage Notes, the input must be at least 1.5 V above the output"},
+    "railMilliampsMax": {"value": 3000, "source": "tomson", "where": "Usage Notes, add a heat sink when the output is above 3 A", "when": {"tr": "Sürekli ve soğutucusuz. Soğutucuyla en çok 5 A.", "en": "Continuous, without a heat sink. With a heat sink 5 A at most."}}
+  },
+  "guide": [
+    {"text": {"tr": "12 V adaptörün artısını soldaki üst vidaya (IN+), eksisini alttakine (IN−) bağla. OUT tarafı boş kalsın.", "en": "Connect the plus of the 12 V adapter to the upper left screw (IN+) and its minus to the lower one (IN−). Leave the OUT side empty."}, "pins": ["IN+", "IN-"]},
+    {"text": {"tr": "Multimetreyi OUT+ ile OUT− vidalarına değdir. Gerilim vidasını (soldaki mavi parça) çevirip servonun istediği değere, örneğin 5,0 V'a getir.", "en": "Hold the multimeter to OUT+ and OUT−. Turn the voltage screw (left blue part) to the value that the servo needs, for example 5.0 V."}, "pins": ["OUT+", "OUT-"]},
+    {"text": {"tr": "Akım vidasını saat yönünde birkaç tur açık bırak. Kısık kalırsa servolar yüklenince gerilim çöker ve titrerler.", "en": "Leave the current screw open, a few turns clockwise. If it is set too low the voltage collapses under load and the servos shake."}},
+    {"text": {"tr": "Gücü kes. Servoların artısını OUT+, eksisini OUT− vidasına bağla. Kartın GND pini de OUT− vidasına gelsin.", "en": "Switch the power off. Connect the plus of the servos to OUT+ and their minus to OUT−. GND of the board goes to OUT− as well."}, "pins": ["OUT+", "OUT-"]},
+    {"text": {"tr": "Servoların yakınına OUT+ ile OUT− arasına 1000 µF bir kondansatör koy. Birkaç servo aynı anda kalkınca gerilim daha az oynar.", "en": "Put a 1000 µF capacitor between OUT+ and OUT− close to the servos. Then the voltage moves less when several servos start together."}, "pins": ["OUT+", "OUT-"]}
+  ],
+  "sources": [
+    {"id": "module", "title": "XL4015 Step-Down DC Module with CV/CC Control, PSU1031, data sheet, Handson Technology", "url": "https://www.handsontec.com/dataspecs/module/XL4015-5A-PS.pdf", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "XL4015 5A 180KHz 36V Buck DC to DC Converter, data sheet, XLSEMI", "url": "https://www.xlsemi.com/datasheet/XL4015-EN.pdf", "accessed": "2026-12-30"},
+    {"id": "shunt", "title": "5A Adjustable Step Down CC / CV Module (XL4015), product page with measurements, ProtoSupplies", "url": "https://protosupplies.com/product/5a-adjustable-step-down-cc-cv-module/", "accessed": "2026-12-30"},
+    {"id": "tomson", "title": "XL4015 5A DC-DC Adjustable Step Down Power Supply Module, product page, Tomson Electronics", "url": "https://tomsonelectronics.com/collections/dc-dc-converters/products/xl4015-5a-dc-dc-adjustable-step-down-power-supply-module", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 51 x 26.3 mm: page 1 of the Handson sheet. Places of the screws, parts and lights and what they mean: picture and table on page 3. The letters V and A next to the blue parts are added. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet names 36 V in its table and 32 V in its picture as largest input; the lower one is used, so the output ends at about 30 V. The 3 A without a heat sink, the 1.5 V and the measuring resistor come from pages about similar boards. The calculation knows neither the current screw nor that resistor."}
+}

@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "omron/ss-5gl",
+  "kind": "part",
+  "brand": "Omron",
+  "name": "SS-5GL subminiature basic switch with hinge lever",
+  "title": {"tr": "Kollu sınır anahtarı (SS-5GL)", "en": "Limit switch with a lever (SS-5GL)"},
+  "category": "switch",
+  "summary": {"tr": "Uzun kolu, bir şey ona hafifçe değince basılan küçük anahtar. Kayan bir parçanın yolun sonuna geldiğini anlamaya yarar: bant arabası, robot kolu ya da kapak. Bırakınca kendi kendine geri döner.", "en": "A small switch whose long lever is pressed when something touches it lightly. It tells when a sliding part has reached the end of its way: a carriage on a belt, a robot arm or a lid. When let go it goes back by itself."},
+  "aliases": ["SS-5GL", "KW12-3", "KW12", "microswitch", "micro switch", "mikro switch", "mikro anahtar", "limit switch", "limit anahtarı", "sınır anahtarı", "end stop", "endstop", "lever switch", "kollu anahtar", "SPDT", "bumper switch", "çarpma sensörü"],
+  "size": [20, 20.6],
+  "pins": [
+    {"id": "COM", "at": [1.9, 20.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Ortak bacak, gövdede C yazar. Kol serbestken NC'ye, basılıyken NO'ya bağlıdır.", "en": "The common leg, marked C on the body. It is joined with NC while the lever is free and with NO while it is pressed."}, "source": "datasheet"}]},
+    {"id": "NO", "at": [10.7, 20.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kol serbestken boştadır, basılınca COM ile birleşir.", "en": "Joined with nothing while the lever is free; it joins COM when the lever is pressed."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [18, 20.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kol serbestken COM'a bağlıdır, basılınca ayrılır.", "en": "Joined with COM while the lever is free; it comes off when the lever is pressed."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["COM", "NC"], ["COM", "NO"]],
+  "drawing": [
+    {"use": "block", "at": [1.9, 18.2], "w": 0.9, "h": 4.2, "tone": "#c9b98a", "r": 0.1, "height": 3, "material": "metal"},
+    {"use": "block", "at": [10.7, 18.2], "w": 0.9, "h": 4.2, "tone": "#c9b98a", "r": 0.1, "height": 3, "material": "metal"},
+    {"use": "block", "at": [18, 18.2], "w": 0.9, "h": 4.2, "tone": "#c9b98a", "r": 0.1, "height": 3, "material": "metal"},
+    {"use": "block", "at": [7.2, 6.3], "w": 2.2, "h": 1.6, "tone": "#a83a34", "r": 0.3, "height": 4.4},
+    {"use": "block", "id": "body", "at": [9.9, 11.95], "w": 19.8, "h": 9.7, "tone": "#26292d", "r": 0.5, "height": 6.4, "title": {"tr": "Gövde", "en": "Body"}, "info": {"tr": "İçinde yaylı ince bir metal dil vardır. Kol yeterince inince dil bir anda öteki kontağa atlar, bu yüzden \"çıt\" sesi duyulur.", "en": "Inside is a thin metal tongue with a spring. When the lever is down far enough the tongue jumps to the other contact at once, which is why you hear a click."}},
+    {"use": "block", "at": [5.2, 6.9], "w": 10, "h": 0.9, "tone": "#26292d", "r": 0.2, "height": 6.4},
+    {"use": "block", "at": [5.2, 14.2], "w": 4.2, "h": 4.8, "tone": "#1d2023", "r": 1.6, "height": 6.5},
+    {"use": "mounting-hole", "at": [5.2, 13.9], "d": 2.4},
+    {"use": "block", "at": [14.7, 14.2], "w": 4.2, "h": 4.8, "tone": "#1d2023", "r": 1.6, "height": 6.5},
+    {"use": "mounting-hole", "at": [14.7, 13.9], "d": 2.4},
+    {"use": "disc", "at": [8.6, 14.2], "d": 1.7, "tone": "#16181a", "height": 6.5},
+    {"use": "silk-text", "at": [11.2, 9.6], "text": "SS-5GL", "size": 1.9, "weight": 600, "color": "#d9dcde"},
+    {"use": "silk-text", "at": [1.9, 15.6], "text": "C", "size": 0.95, "weight": 600, "color": "#b9bec2"},
+    {"use": "silk-text", "at": [10.9, 15.9], "text": "NO", "size": 0.95, "weight": 600, "color": "#b9bec2"},
+    {"use": "silk-text", "at": [18.3, 15.6], "text": "NC", "size": 0.95, "weight": 600, "color": "#b9bec2"},
+    {"use": "cable", "id": "lever", "hand": "press:1", "moves": [0, 1.7], "at": [11.2, 3.75], "color": "#cfd4d8", "width": 0.9, "z": 3.2, "points": [[-8.4, 2.6], [-8.2, 1.9], [8.4, -2.75]], "title": {"tr": "Metal kol", "en": "Metal lever"}, "info": {"tr": "Bir şey bu kolu bastırınca ortak bacak NC'den ayrılır ve NO'ya geçer. Güç açıkken üstüne basılı tutarak dene.", "en": "When something pushes this lever down, the common leg leaves NC and goes over to NO. Hold it down while the power is on to try it."}}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 30, "source": "older", "where": "page 157, Ratings, SS-5, 30 VDC", "when": {"tr": "Buradaki akım değeri bu doğru gerilim içindir. Bu laboratuvarda prizdeki elektrik hiçbir zaman kullanılmaz.", "en": "The current given here is for this direct voltage. This laboratory never uses electricity from a wall socket."}},
+    "switchMilliampsMax": {"value": 3000, "source": "older", "where": "page 157, Ratings, SS-5, 30 VDC: inductive load 3 A, motor load 3 A, resistive load 4 A", "when": {"tr": "Motor ve bobin için üst sınır. Lambada 2 A, yalnız direnç olan yüklerde 4 A.", "en": "The upper edge for motors and coils. For lamps it is 2 A, for loads that are only a resistance 4 A."}}
+  },
+  "guide": [
+    {"text": {"tr": "COM'u GND'ye, NO'yu kartın bir dijital pinine bağla ve pini INPUT_PULLUP yap. Kol basılınca 0, serbestken 1 okursun.", "en": "Connect COM to GND and NO to a digital pin and set the pin to INPUT_PULLUP. You read a 0 while the lever is pressed and a 1 while it is free."}, "pins": ["COM", "NO"]},
+    {"text": {"tr": "Makinede NO yerine NC kullanmak daha güvenlidir: kablo koparsa pin 1 olur ve program bunu basılmış gibi görüp durur.", "en": "On a machine NC is safer than NO: if a wire breaks the pin becomes 1 and the program takes it for pressed and stops."}, "pins": ["COM", "NC"]},
+    {"text": {"tr": "Basılınca sinyal birkaç milisaniye titrer. Programda kısa bir süre bekleyip yeniden oku ya da bir Bounce kütüphanesi kullan.", "en": "When pressed the signal shakes for a few milliseconds. Wait a moment in the program and read again, or use a Bounce library."}, "pins": ["COM"]},
+    {"text": {"tr": "Üretici bu çeşidi 5 V'ta en az 160 mA için yapar; kartın pininden çok daha az akım geçer. Yıllarca güvenilir kalması gerekiyorsa SS-01GL al.", "en": "The maker builds this version for at least 160 mA at 5 V; far less flows through a pin of a board. If it has to stay reliable for years buy the SS-01GL."}},
+    {"text": {"tr": "Anahtarı makineyi durduran duvar gibi kullanma. Arkasına sağlam bir durdurucu koy, kol yalnız haber versin.", "en": "Do not use the switch as the wall that stops the machine. Put a solid stop behind it and let the lever only give the message."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SS Subminiature Basic Switch data sheet, Omron", "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ss.pdf", "accessed": "2026-12-30"},
+    {"id": "older", "title": "SS Subminiature Basic Switch, older data sheet, Omron (ratings for direct voltage), copy at Cutting Edge", "url": "https://cuttedge.com.au/uploads/2/7/1/4/27140759/omron_ss_series_data_sheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Omron data sheet, page 5: body 19.8 x 10.2 x 6.4 mm, holes 9.5 mm apart, legs 8.8 and 7.3 mm apart and in the order C, NO, NC, lever 14.5 mm long. The lever is drawn free, about 6 mm above the body; it moves down as a whole here, the real one turns around its left end. The print is shortened. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The current for direct voltage comes from an older sheet; the present one gives only alternating voltage for the SS-5. The cheap KW12-3 has the same shape and use, but its own values and sometimes another order of legs. The time for which the contacts bounce is not in the sheet."}
+}

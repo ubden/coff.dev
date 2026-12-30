@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "generic/battery-holder-18650-2s",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Battery holder 2 x 18650 in series",
+  "title": {"tr": "18650 pil yuvası (iki pil, 7,4 V)", "en": "18650 battery holder (two cells, 7.4 V)"},
+  "category": "power",
+  "summary": {"tr": "İki 18650 pili arka arkaya bağlar, gerilimleri toplanır: dolu 8,4 V, boş yaklaşık 6 V. Tekerlekli robotlarda motor sürücüyü ve bir gerilim düşürücüyle servoları beslemek için çok kullanılır.", "en": "It connects two 18650 cells one after the other so that their voltages add up: 8.4 V full, about 6 V empty. Often used on wheeled robots to feed the motor driver and, through a step-down converter, the servos."},
+  "aliases": ["18650", "2S", "7.4V", "7,4 V", "8.4V", "lityum iyon pil", "Li-ion", "lithium ion", "pil yuvası", "battery holder", "robot pili", "robot battery", "seri pil", "ASS-1053"],
+  "size": [90.5, 58],
+  "pins": [
+    {"id": "-", "label": "−", "at": [6.1, 57.7], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["Minus"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo, iki pilin eksisi. Motor sürücünün GND'sine ve kartın GND pinine gider.", "en": "The black wire, the minus of both cells. It goes to GND of the motor driver and to GND of the board."}, "source": "holder"}]},
+    {"id": "+", "at": [11.18, 57.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 7.4, "functions": ["Plus 7.4 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kabloyu siyah kabloya değdirme. Kısa devrede çok büyük bir akım geçer; kablolar ve piller yanacak kadar ısınabilir. Buraya bir sigorta ve bir anahtar koymak iyi olur.", "en": "Do not let the red wire touch the black one. In a short circuit a very large current flows, and wires and cells can get hot enough to burn. A fuse and a switch here are a good idea."}, "source": "care"}, {"level": "danger", "text": {"tr": "Dolu piller 8,4 V verir. Kartın 5 V ya da 3,3 V pinine ve servolara doğrudan bağlama; araya gerilim düşürücü koy.", "en": "Full cells give 8.4 V. Do not connect this directly to the 5 V or 3.3 V pin of a board or to servos; put a step-down converter in between."}, "source": "cell"}, {"level": "caution", "text": {"tr": "Toplam 6 V'un altına inince kullanmayı bırak: pil başına 3 V demektir, daha fazla boşalan pil bozulur.", "en": "Stop using it when the total falls below 6 V: that is 3 V for each cell, and a cell that is emptied further is damaged."}, "source": "care"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [11.3, 37.85], "color": "#1c1e21", "width": 1.6, "z": 2, "points": [[5.2, -19.35], [-0.2, -19.35], [-1.37, -19.27], [-2.39, -19.04], [-3.25, -18.65], [-3.95, -18.1], [-4.5, -17.4], [-4.89, -16.54], [-5.12, -15.52], [-5.2, -14.35], [-5.2, 19.35]]},
+    {"use": "cable", "at": [13.84, 39.85], "color": "#c8362e", "width": 1.6, "z": 2, "points": [[2.66, -17.35], [0.0, -17.35], [-0.62, -17.31], [-1.16, -17.18], [-1.62, -16.98], [-1.99, -16.69], [-2.29, -16.31], [-2.49, -15.85], [-2.62, -15.31], [-2.66, -14.69], [-2.66, 17.35]]},
+    {"use": "block", "id": "holder", "at": [52.5, 20.5], "w": 76, "h": 41, "tone": "#24272b", "r": 1.2, "height": 6, "title": {"tr": "Yuva", "en": "Holder"}, "info": {"tr": "İki pil seri bağlıdır, yani akım ikisinin içinden arka arkaya geçer. Bu yüzden biri ters takılırsa ya da boşsa yuva düzgün gerilim vermez.", "en": "The two cells are in series, so the current passes through one after the other. If one is the wrong way round or empty the holder does not give the right voltage."}},
+    {"use": "cell", "id": "cell-1", "at": [52.5, 10.6], "length": 65, "d": 18.4, "tone": "#2c9a8c", "text": "18650   3.7 V   Li-ion", "rot": 0, "title": {"tr": "1. pil", "en": "Cell 1"}, "info": {"tr": "18650 lityum iyon pil: 18 mm çapında, 65 mm boyunda. Dolu 4,2 V, boş 3 V. Yalnız şarj aletinde şarj edilir, yuvanın içinde değil.", "en": "18650 lithium-ion cell, 18 mm thick and 65 mm long. 4.2 V full, 3 V empty. It is charged only in a charger, not in the holder."}},
+    {"use": "cell", "id": "cell-2", "at": [52.5, 30.4], "length": 65, "d": 18.4, "tone": "#2c9a8c", "text": "18650   3.7 V   Li-ion", "rot": 180, "title": {"tr": "2. pil", "en": "Cell 2"}, "info": {"tr": "18650 lityum iyon pil: 18 mm çapında, 65 mm boyunda. Dolu 4,2 V, boş 3 V. Yalnız şarj aletinde şarj edilir, yuvanın içinde değil.", "en": "18650 lithium-ion cell, 18 mm thick and 65 mm long. 4.2 V full, 3 V empty. It is charged only in a charger, not in the holder."}},
+    {"use": "block", "at": [52.5, 0.65], "w": 76, "h": 1.3, "tone": "#33373b", "r": 0.3, "height": 16},
+    {"use": "block", "at": [52.5, 20.5], "w": 76, "h": 1.3, "tone": "#33373b", "r": 0.3, "height": 16},
+    {"use": "block", "at": [52.5, 40.35], "w": 76, "h": 1.3, "tone": "#33373b", "r": 0.3, "height": 16},
+    {"use": "block", "at": [15.4, 20.5], "w": 1.8, "h": 41, "tone": "#33373b", "r": 0.3, "height": 19},
+    {"use": "block", "at": [89.6, 20.5], "w": 1.8, "h": 41, "tone": "#33373b", "r": 0.3, "height": 19},
+    {"use": "silk-text", "at": [81.0, 10.6], "text": "+", "size": 5, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [24.0, 30.4], "text": "+", "size": 5, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-path", "at": [18.2, 10.6], "w": 3.2, "h": 11, "width": 0.7, "color": "#c9ced3", "d": "M-1.6 -5.2L1.6 -4L-1.6 -2.8L1.6 -1.6L-1.6 -0.4L1.6 0.8L-1.6 2L1.6 3.2L-1.6 4.4L1.6 5.2"},
+    {"use": "silk-path", "at": [86.8, 30.4], "w": 3.2, "h": 11, "width": 0.7, "color": "#c9ced3", "d": "M-1.6 -5.2L1.6 -4L-1.6 -2.8L1.6 -1.6L-1.6 -0.4L1.6 0.8L-1.6 2L1.6 3.2L-1.6 4.4L1.6 5.2"}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 2600, "source": "cell", "where": "section 3.1, nominal capacity 2600 mAh (0.2C, 2.75 V discharge)", "when": {"tr": "Samsung ICR18650-26F pil örneği. Seri bağlı iki pilde gerilim iki katına çıkar, kapasite aynı kalır.", "en": "For the Samsung ICR18650-26F cell as an example. Two cells in series double the voltage, but the capacity stays the same."}}
+  },
+  "guide": [
+    {"text": {"tr": "Aynı marka, aynı kapasitede ve aynı yaşta iki pil al. Koruma devresi olan (protected) pil seç.", "en": "Take two cells of the same brand, capacity and age. Choose cells with a protection circuit (protected)."}},
+    {"text": {"tr": "İkisini de ayrı ayrı şarj aletinde doldur. Bir pili dolu, ötekini boş takma: boş olan çabuk bozulur.", "en": "Charge both in a charger, each on its own. Do not use a full one together with an empty one: the empty one is soon damaged."}},
+    {"text": {"tr": "Pilleri takarken birinin artısı sağa, ötekinin artısı sola bakar. Yaylı taraf pilin eksisi içindir.", "en": "When you insert the cells the plus of one looks to the right and that of the other to the left. The side with the spring is for the minus of the cell."}},
+    {"text": {"tr": "Kablolara bir şey bağlamadan önce multimetreyle ölç: 6 V ile 8,4 V arası görmelisin.", "en": "Measure with a multimeter before you connect anything to the wires: it must show between 6 V and 8.4 V."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Siyah kabloyu motor sürücünün ve kartın GND'sine, kırmızı kabloyu sigortadan geçirip sürücünün motor beslemesine bağla.", "en": "Connect the black wire to GND of the motor driver and of the board, and the red wire through a fuse to the motor supply of the driver."}, "pins": ["-", "+"]},
+    {"text": {"tr": "İşin bitince pilleri çıkar. Ne kadar dayanır: 2600 mAh ÷ çekilen akım; 1 A çeken robotta yaklaşık 2,5 saat.", "en": "Take the cells out when you are done. How long they last: 2600 mAh ÷ the current; about 2.5 hours for a robot that draws 1 A."}}
+  ],
+  "sources": [
+    {"id": "holder", "title": "18650 Battery Holder 2-Cells, data sheet, Handson Technology", "url": "https://www.handsontec.com/dataspecs/accessory/18650%20x2%20holder.pdf", "accessed": "2026-12-30"},
+    {"id": "cell", "title": "Specification of product ICR18650-26F, version 1.0, Samsung SDI (copy at Battery Junction)", "url": "https://files.batteryjunction.com/frontend/files/samsung/datasheet/SAMSUNG-26F-FLAT-Datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "care", "title": "Li-Ion & LiPoly Batteries, Adafruit Learning System", "url": "https://learn.adafruit.com/li-ion-and-lipoly-batteries?view=all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Holder 76 x 41 x 19 mm, both wires at one short side, springs at opposite ends, minus sign at each spring: drawing and photo in the Handson sheet. Cell 18.4 x 65 mm: Samsung data sheet. The wires are 76 mm long in reality and are drawn shorter; their ends stand 5.08 mm apart so that they fit a breadboard. The colour of the cells is free. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The drawing of the sheet prints the red wire above the black one; which of the two comes out first can differ, so go by the colour. Lowest voltage and largest current depend on the cell: Samsung names 2.75 V and 5200 mA for the example; 3 V for each cell is used here."}
+}
