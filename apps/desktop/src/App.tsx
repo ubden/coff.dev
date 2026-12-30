@@ -2,6 +2,7 @@ import { Component, type ReactNode } from 'react';
 import { hasFaults, hasKits, hasLessons } from './content.ts';
 import { Button } from './parts/Button.tsx';
 import { AboutScreen } from './screens/AboutScreen.tsx';
+import { CompareScreen, FIRST_BOARDS } from './screens/CompareScreen.tsx';
 import { DeskScreen } from './screens/DeskScreen.tsx';
 import { FaultsScreen } from './screens/FaultsScreen.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
@@ -24,6 +25,7 @@ export function App() {
   if (route.screen === 'desk') screen = <DeskScreen />;
   else if (route.screen === 'parts') screen = <PartsScreen />;
   else if (route.screen === 'item') screen = <ItemScreen key={route.id} id={route.id} />;
+  else if (route.screen === 'compare') screen = <CompareScreen ids={route.ids.length ? route.ids : FIRST_BOARDS} />;
   else if (route.screen === 'faults') screen = <FaultsScreen query={route.query} />;
   else if (route.screen === 'lessons') screen = <LessonsScreen {...(route.id ? { id: route.id } : {})} />;
   else if (route.screen === 'kits') screen = <KitsScreen {...(route.id ? { id: route.id } : {})} />;
@@ -47,7 +49,7 @@ export function App() {
           {app().history.now.items.length > 0 || route.screen === 'desk' ? link({ screen: 'desk' }, text(T.circuit)) : null}
           {hasLessons && link({ screen: 'lessons' }, text(T.lessons))}
           {hasKits && link({ screen: 'kits' }, text(T.kits))}
-          {link({ screen: 'parts' }, text(T.parts), ['item'])}
+          {link({ screen: 'parts' }, text(T.parts), ['item', 'compare'])}
           {link({ screen: 'tools' }, text(TOOL.all))}
           {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
           {link({ screen: 'about' }, text(T.about))}
@@ -65,7 +67,7 @@ export function App() {
         </div>
       )}
       <main key={route.screen} className={route.screen === 'desk' ? 'screen still' : 'screen'}>
-        <Guard key={routeHash(route)}>{screen}</Guard>
+        <Guard key={route.screen === 'compare' ? 'compare' : routeHash(route)}>{screen}</Guard>
       </main>
     </>
   );

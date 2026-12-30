@@ -1,3 +1,4 @@
+import type { FeatureName } from './features.ts';
 import type { Shape } from './symbols/index.ts';
 
 /** Every text a user can read exists in both languages. */
@@ -82,6 +83,14 @@ export interface Limit {
   by?: { prop: string; values: Record<string, number> };
   /** The limit follows the supply of the part: this share of it. `value` holds for the usual supply. */
   ofSupply?: number;
+}
+
+export interface Feature {
+  what: FeatureName;
+  /** Id of an entry in sources. */
+  source: string;
+  /** Page, table or section in that source. */
+  where?: string;
 }
 
 export interface Source {
@@ -194,6 +203,8 @@ export interface Item {
   leds?: [string, string][];
   drawing: Shape[];
   limits: Record<string, Limit>;
+  /** What the item brings along: radio, USB socket, things on the board. */
+  features?: Feature[];
   /**
    * Addresses a part can have on the I2C bus, the one it is delivered with first: ["0x76", "0x77"].
    * `legs`: pins that choose one of them by being on plus or on ground, the one that counts 1 first.

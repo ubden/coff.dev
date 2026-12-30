@@ -9,6 +9,15 @@ export function useNumber(): (n: number) => string {
   return (n) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', { maximumFractionDigits: 3 });
 }
 
+/** A number with its unit. Memory is written the way it stands on the box. */
+export function useAmount(): (value: number, unit: string) => string {
+  const number = useNumber();
+  return (value, unit) => {
+    if (unit !== 'KB' || value < 1024) return `${number(value)} ${unit}`;
+    return value < 1024 ** 2 ? `${number(value / 1024)} MB` : `${number(value / 1024 ** 2)} GB`;
+  };
+}
+
 /** Everything about one pin: first what it is for, then the technical part. */
 export function PinFacts({ item, pin }: { item: Item; pin: Pin }) {
   const text = useText();
@@ -52,7 +61,7 @@ export function PinFacts({ item, pin }: { item: Item; pin: Pin }) {
 
 export function LimitTable({ item, only, pin, props }: { item: Item; only?: LimitName[]; pin?: Pin; props?: PropValues | undefined }) {
   const text = useText();
-  const number = useNumber();
+  const amount = useAmount();
   const rows = (only ?? (Object.keys(LIMITS) as LimitName[])).flatMap((name) => {
     const limit = limitOf(item, name, { ...(pin && { pin }), props });
     return limit ? [{ name, limit, info: LIMITS[name] }] : [];
@@ -66,9 +75,7 @@ export function LimitTable({ item, only, pin, props }: { item: Item; only?: Limi
           <Fragment key={name}>
             <dt title={text(info.plain)}>{text(info.label)}</dt>
             <dd>
-              <strong>
-                {number(limit.value)} {info.unit}
-              </strong>
+              <strong>{amount(limit.value, info.unit)}</strong>
               {limit.when && <span>{text(limit.when)}</span>}
               {source && (
                 <a href={source.url} target="_blank" rel="noreferrer" title={source.title}>

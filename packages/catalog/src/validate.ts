@@ -1,3 +1,4 @@
+import { isFeatureName } from './features.ts';
 import { isLimitName } from './limits.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { SYMBOLS } from './symbols/index.ts';
@@ -9,7 +10,7 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'leds', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'leds', 'drawing', 'limits', 'features', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'ownSupply'];
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
@@ -144,6 +145,13 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     const where = `limit ${name}`;
     if (!isLimitName(name)) bad(where, 'unknown name');
     checkLimit(where, limit);
+  }
+  const seen = new Set<string>();
+  for (const f of item.features ?? []) {
+    if (!isFeatureName(f.what)) bad('features', `"${f.what}" is not a known name`);
+    if (seen.has(f.what)) bad('features', `"${f.what}" is there twice`);
+    seen.add(f.what);
+    cites(`feature ${f.what}`, f.source);
   }
   for (const pair of item.leds ?? []) {
     if (pair.length !== 2 || pair[0] === pair[1]) bad('leds', 'each entry needs two different pins');

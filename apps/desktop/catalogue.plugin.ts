@@ -27,7 +27,7 @@ export function catalogue(): Plugin {
       const list = files().map((file) => {
         this.addWatchFile(file);
         const i = JSON.parse(readFileSync(file, 'utf8')) as Item;
-        return { file, entry: { id: i.id, kind: i.kind, brand: i.brand, name: i.name, title: i.title, category: i.category, summary: i.summary, chip: i.chip, aliases: i.aliases, size: i.size, state: i.review.state } };
+        return { file, entry: { id: i.id, kind: i.kind, brand: i.brand, name: i.name, title: i.title, category: i.category, summary: i.summary, chip: i.chip, aliases: i.aliases, features: i.features?.map((f) => f.what), size: i.size, state: i.review.state } };
       });
       return `export const entries = ${JSON.stringify(list.map((l) => l.entry))};
 export const load = { ${list.map((l) => `${JSON.stringify(l.entry.id)}: () => import(${JSON.stringify(l.file)})`).join(', ')} };`;

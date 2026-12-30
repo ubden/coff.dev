@@ -3,8 +3,9 @@ import { entries } from 'virtual:catalogue';
 import { Icon } from '../parts/Icon.tsx';
 import { CategoryRow, SearchField, useSearch } from '../parts/Shelf.tsx';
 import { Thumb } from '../parts/Thumb.tsx';
-import { routeHash, useText } from '../store.ts';
-import { T } from '../texts.ts';
+import { Button } from '../parts/Button.tsx';
+import { go, routeHash, useText } from '../store.ts';
+import { COMPARE, T } from '../texts.ts';
 
 export function PartsScreen() {
   const text = useText();
@@ -16,7 +17,10 @@ export function PartsScreen() {
         <SearchField value={query} onChange={setQuery} label={text(T.searchParts)} autoFocus />
       </header>
       <CategoryRow used={used} value={category} onChange={setCategory} />
-      <p className="quiet">{`${found.length} / ${entries.length}`}</p>
+      <div className="list-head">
+        <p className="quiet">{`${found.length} / ${entries.length}`}</p>
+        {(category === null || category === 'board') && <Button label={text(COMPARE.all)} onClick={() => go({ screen: 'compare', ids: [] })} />}
+      </div>
       <ul className="grid">
         {found.map((e) => (
           <li key={e.id}>

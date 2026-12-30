@@ -40,7 +40,7 @@ node tools/check-items.ts --svg out <part of the folder name>     then open out/
 - The legs of an item of the category `led` are called `A` (plus) and `K` (minus); the rules find the direction of the light by these names. Diodes (category `semiconductor`) use the same two names. The first leg of a capacitor with a plus side is `+`, the second `-`; capacitors without one use `1` and `2`. The category of all capacitors is `passive`.
 - `limits`: a limit that holds for this pin only, for example 50 mA for the 3.3 V pin while the 5 V pin gives 500 mA. It wins over the limit of the whole item. Allowed are `railMilliampsMax`, `logicVolts`, `outputVoltsMax`, `ioVoltsMax`, `inputHighVoltsMin`, `ioMilliampsSafe`, `ioMilliampsMax`, `forwardVolts` and `forwardMilliampsMax`. Give a sensor with `ANALOG OUT` its `outputVoltsMax` when it stays below the supply voltage; without it the rules expect the full supply voltage on the wire.
 - `ownSupply`: a `supply` pin that must not be fed from the board, for example the motor supply of a driver.
-- `optional`: a pin that usually stays free, for example the second bus of a sensor. The app does not suggest a wire for it.
+- `optional`: a pin that usually stays free, for example the second bus of a sensor or a board pin that is wired to the board's own memory. The app does not suggest a wire for it and does not count it as a free pin.
 - `notes`: things a beginner would trip over. `danger` can damage something, `caution` causes wrong behaviour, `info` is good to know.
 - `joined`: pins that are the same wire inside the item, for example all GND pins.
 - `contacts`: pairs of pins that a button, switch or knob connects. A button has one pair, `[["1", "3"]]`; a switch with three legs has two, the common leg first: `[["2", "1"], ["2", "3"]]`. A potentiometer gives its wiper and both ends in the same way. Every part of the category `switch` needs it; the wiring check looks through these pairs. If none of the pins in the pairs is a supply or ground, as in a relay or an optocoupler, the check treats them as a circuit of their own.
@@ -63,6 +63,21 @@ Inputs of many chips follow their own supply: they read "1" from 0.7 x VCC on an
 "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "when": {"tr": "VCC 5 V iken. ...", "en": "With VCC at 5 V. ..."}},
 "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet"}
 ```
+
+Boards also name the speed and memory of their main chip: `clockMegahertz`, `flashKilobytes` (memory for the program) and `ramKilobytes`. Use the memory that belongs to the board as it is sold: a separate memory chip counts when programs are stored in it. 1 MB is 1024 KB. When a board is sold with different sizes, write the smallest one and name the others in `when`.
+
+## Features
+
+`features` lists what the item brings along, each with its source. The names are in [features.ts](../packages/catalog/src/features.ts): radios, the USB socket and things on the board such as a camera or a microphone.
+
+```
+"features": [
+  {"what": "wifi", "source": "module", "where": "Section 1.1"},
+  {"what": "usb-c", "source": "guide", "where": "Board description"}
+]
+```
+
+A radio counts only when the board as it is sold can use it.
 
 ## Drawing
 

@@ -31,6 +31,8 @@ describe('texts of the interface', () => {
 
 describe('addresses', () => {
   const routes: Route[] = [
+    { screen: 'compare', ids: [] },
+    { screen: 'compare', ids: ['arduino/uno-r3', 'raspberry-pi/4-model-b'] },
     { screen: 'tools' },
     { screen: 'tools', id: 'led' },
     { screen: 'home' },

@@ -1,4 +1,5 @@
 export * from './types.ts';
+export * from './features.ts';
 export * from './limits.ts';
 export * from './pen.ts';
 export * from './render.ts';

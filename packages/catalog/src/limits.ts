@@ -120,6 +120,21 @@ export const LIMITS = {
     label: { tr: 'Girişte istediği gerilim payı', en: 'Extra voltage it needs at the input' },
     plain: { tr: 'Giriş, çıkıştan en az bu kadar yüksek olmalı.', en: 'The input must be at least this much higher than the output.' },
   },
+  clockMegahertz: {
+    unit: 'MHz',
+    label: { tr: 'İşlemci hızı', en: 'Processor speed' },
+    plain: { tr: 'Saniyede kaç milyon adım attığı. Ses, ekran ve kamera işleri hızlı işlemci ister.', en: 'How many million steps it takes each second. Sound, displays and cameras need a fast one.' },
+  },
+  flashKilobytes: {
+    unit: 'KB',
+    label: { tr: 'Program belleği', en: 'Program memory' },
+    plain: { tr: 'Yazdığın program buraya sığmalı. Elektrik kesilince silinmez.', en: 'Your program has to fit in here. It stays when the power is off.' },
+  },
+  ramKilobytes: {
+    unit: 'KB',
+    label: { tr: 'Çalışma belleği (RAM)', en: 'Working memory (RAM)' },
+    plain: { tr: 'Program çalışırken kullandığı yer. Büyük ekran resimleri ve uzun yazılar burayı doldurur.', en: 'Room the program uses while it runs. Large pictures and long texts fill it up.' },
+  },
   capacityMilliampHours: {
     unit: 'mAh',
     label: { tr: 'Pil kapasitesi', en: 'Battery capacity' },

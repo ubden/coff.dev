@@ -1,5 +1,5 @@
 declare module 'virtual:catalogue' {
-  import type { Category, Item, Text } from '@coff/catalog';
+  import type { Category, FeatureName, Item, Text } from '@coff/catalog';
   export interface Entry {
     id: string;
     kind: 'board' | 'part';
@@ -10,6 +10,7 @@ declare module 'virtual:catalogue' {
     summary: Text;
     chip?: string;
     aliases?: string[];
+    features?: FeatureName[];
     size: [number, number];
     state: 'draft' | 'checked';
   }
