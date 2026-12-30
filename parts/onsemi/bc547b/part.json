@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "onsemi",
   "name": "BC547B",
+  "title": { "tr": "NPN transistör (BC547B)", "en": "NPN transistor (BC547B)" },
   "category": "semiconductor",
   "summary": {"tr": "Küçük akımlar için elektronik anahtar ve yükselteç (NPN transistör). Bir LED'i, küçük bir buzzer'ı ya da küçük bir röleyi kartın sinyaliyle açar.", "en": "An electronic switch and amplifier for small currents (NPN transistor). It turns an LED, a small buzzer or a small relay on with the signal of a board."},
   "aliases": ["transistör", "transistor", "NPN", "BC547", "BC546", "BC548", "BJT", "TO-92", "anahtar", "yükselteç", "amplifier"],

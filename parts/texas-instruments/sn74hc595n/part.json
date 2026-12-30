@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Texas Instruments",
   "name": "SN74HC595N",
+  "title": { "tr": "Çıkış çoğaltıcı (74HC595)", "en": "Output expander (74HC595)" },
   "category": "chip",
   "summary": {"tr": "Kartın üç piniyle sekiz çıkış elde etmeni sağlayan çip. Bitleri sırayla alır, sonra sekizini birden gösterir. Çok sayıda LED yakmak için kullanılır.", "en": "A chip that turns three pins of the board into eight outputs. It takes the bits one after the other and then shows all eight at once. It is used to drive many LEDs."},
   "aliases": ["74HC595", "595", "HC595", "kaydırmalı kaydedici", "shift register", "port çoğaltıcı", "shiftOut", "LED", "7 segment", "DIP-16"],

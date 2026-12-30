@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Generic",
   "name": "HC-SR501",
+  "title": { "tr": "Hareket sensörü (HC-SR501)", "en": "Movement sensor (HC-SR501)" },
   "category": "sensor",
   "summary": {"tr": "Hareket sensörü. Önünden bir insan ya da hayvan geçince çıkış pinini 1 yapar. Yaydıkları ısıyı uzaktan fark eder.", "en": "Motion sensor. When a person or an animal passes in front of it, it sets its output pin to 1. It notices the heat they give off from a distance."},
   "aliases": ["PIR", "motion", "hareket sensörü", "hareket dedektörü", "infrared", "kızılötesi", "alarm"],

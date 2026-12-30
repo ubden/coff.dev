@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Texas Instruments",
   "name": "NE555P",
+  "title": { "tr": "Zamanlayıcı (NE555P)", "en": "Timer (NE555P)" },
   "category": "chip",
   "summary": {"tr": "Kart ve program olmadan zaman tutan çip. İki direnç ve bir kondansatörle LED yakıp söndürür, ses üretir ya da bir düğmeye basınca belli bir süre çalışır.", "en": "A chip that keeps time without a board and without a program. With two resistors and a capacitor it blinks an LED, makes a tone or stays on for a set time after a button press."},
   "aliases": ["555", "NE555", "timer", "zamanlayıcı", "LM555", "flaşör", "blink", "osilatör", "oscillator", "DIP-8"],

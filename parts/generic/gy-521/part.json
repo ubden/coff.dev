@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Generic",
   "name": "GY-521 (MPU-6050)",
+  "title": { "tr": "İvme ve dönüş sensörü (GY-521)", "en": "Motion and tilt sensor (GY-521)" },
   "category": "sensor",
   "summary": {"tr": "Hareketi ve dönmeyi ölçen kart. Eğilip eğilmediğini, sallandığını ve ne kadar hızlı döndüğünü bildirir. Üzerindeki çip MPU-6050.", "en": "A board that measures movement and turning. It tells whether it is tilted, whether it shakes and how fast it turns. The chip on it is the MPU-6050."},
   "chip": "MPU-6050",

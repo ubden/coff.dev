@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Infineon",
   "name": "IRLZ44N",
+  "title": { "tr": "N kanal MOSFET (IRLZ44N)", "en": "N-channel MOSFET (IRLZ44N)" },
   "category": "semiconductor",
   "summary": {"tr": "Büyük akımları açıp kapatan elektronik anahtar (N kanallı MOSFET). LED şeridi, motor ya da pompa için uygundur. Kontrol bacağı sürekli akım istemez, yalnız gerilim ister.", "en": "An electronic switch for big currents (N-channel MOSFET). It suits LED strips, motors and pumps. Its control leg needs no steady current, only a voltage."},
   "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "logic level", "IRLZ44", "IRLZ44NPbF", "TO-220", "LED şerit", "motor", "anahtar"],

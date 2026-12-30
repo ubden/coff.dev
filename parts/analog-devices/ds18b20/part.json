@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Analog Devices",
   "name": "DS18B20",
+  "title": { "tr": "Sıcaklık sensörü (DS18B20)", "en": "Temperature sensor (DS18B20)" },
   "category": "sensor",
   "summary": {"tr": "Üç bacaklı sıcaklık sensörü. −55 °C ile +125 °C arasını ölçer. Her birinin kendi numarası vardır, bu yüzden birçoğu aynı kabloyu paylaşabilir.", "en": "A temperature sensor with three legs. It measures from −55 °C to +125 °C. Each one has its own number, so many of them can share one wire."},
   "aliases": ["1-Wire", "OneWire", "Dallas", "Maxim", "sıcaklık sensörü", "temperature", "termometre", "TO-92"],

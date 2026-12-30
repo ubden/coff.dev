@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "STMicroelectronics",
   "name": "L293D",
+  "title": { "tr": "Motor sürücü (L293D)", "en": "Motor driver (L293D)" },
   "category": "driver",
   "summary": {"tr": "İki küçük motoru kartın sinyalleriyle ileri ve geri döndüren çip. Motorların akımını kart değil, bağladığın pil verir.", "en": "A chip that turns two small motors forwards and backwards from the signals of a board. The current for the motors comes from the battery you connect, not from the board."},
   "aliases": ["L293", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "DC motor", "robot", "step motor", "DIP-16"],

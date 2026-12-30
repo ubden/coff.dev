@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Texas Instruments",
   "name": "ULN2003AN",
+  "title": { "tr": "Yedi kanallı sürücü (ULN2003AN)", "en": "Seven-channel driver (ULN2003AN)" },
   "category": "driver",
   "summary": {"tr": "Yedi elektronik anahtarı tek gövdede toplayan çip. Kartın zayıf sinyalleriyle röle, küçük adım motoru ya da LED şeridi açıp kapatır.", "en": "A chip with seven electronic switches in one body. The weak signals of a board turn relays, a small stepper motor or LED strips on and off with it."},
   "aliases": ["ULN2003", "ULN2003A", "Darlington", "sürücü", "driver", "step motor", "adım motoru", "stepper", "28BYJ-48", "röle", "relay", "DIP-16"],

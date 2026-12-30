@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Diotec",
   "name": "2N2222A",
+  "title": { "tr": "NPN transistör (2N2222A)", "en": "NPN transistor (2N2222A)" },
   "category": "semiconductor",
   "summary": {"tr": "Kartın küçük sinyaliyle daha büyük bir akımı açıp kapatan elektronik anahtar (NPN transistör). Küçük bir röle, bir buzzer ya da birkaç LED için uygundur.", "en": "An electronic switch that turns a bigger current on and off with the small signal of a board (NPN transistor). It suits a small relay, a buzzer or a few LEDs."},
   "aliases": ["transistör", "transistor", "NPN", "2N2222", "PN2222A", "P2N2222A", "BJT", "TO-92", "anahtar", "switch", "röle sürücü"],

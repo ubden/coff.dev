@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "STMicroelectronics",
   "name": "L7805CV",
+  "title": { "tr": "5 V regülatör (L7805CV)", "en": "5 V regulator (L7805CV)" },
   "category": "power",
   "summary": {"tr": "Daha yüksek bir gerilimden sabit 5 V yapan üç bacaklı parça. Örneğin 9 V'luk bir adaptörle 5 V'luk sensörleri beslersin. Fazla gerilimi ısıya çevirir.", "en": "A part with three legs that makes a steady 5 V from a higher voltage. With a 9 V adapter, for example, you can feed 5 V sensors. It turns the extra voltage into heat."},
   "aliases": ["7805", "LM7805", "L7805", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "5V", "TO-220"],

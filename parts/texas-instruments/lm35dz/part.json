@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Texas Instruments",
   "name": "LM35DZ",
+  "title": { "tr": "Sıcaklık sensörü (LM35DZ)", "en": "Temperature sensor (LM35DZ)" },
   "category": "sensor",
   "summary": {"tr": "Sıcaklığı gerilim olarak veren üç bacaklı sensör: her 1 °C için 10 mV. Basit bağlantıyla 2 °C ile 100 °C arasını ölçer ve kartın analog pinine bağlanır.", "en": "A sensor with three legs that gives the temperature as a voltage: 10 mV for every 1 °C. With simple wiring it measures from 2 °C to 100 °C and connects to an analog pin of the board."},
   "aliases": ["LM35", "LM35D", "sıcaklık sensörü", "temperature sensor", "termometre", "analog", "TO-92"],

@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Vishay",
   "name": "1N4007",
+  "title": { "tr": "Diyot (1N4007)", "en": "Diode (1N4007)" },
   "category": "semiconductor",
   "summary": {"tr": "Akım için tek yönlü kapı. En çok motor ve röle bobinlerinin yanında, kapanırken oluşan yüksek gerilimi zararsız hâle getirmek için ve ters bağlanan pile karşı kullanılır.", "en": "A one-way gate for current. It is mostly used across motors and relay coils, where it takes away the high voltage that appears at switch-off, and as protection against a battery put in backwards."},
   "aliases": ["diyot", "diode", "doğrultucu", "rectifier", "flyback", "koruma diyodu", "freewheeling", "1N4001", "1N400x", "DO-41"],

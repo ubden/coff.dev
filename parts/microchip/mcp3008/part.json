@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Microchip",
   "name": "MCP3008",
+  "title": { "tr": "Analog giriş çoğaltıcı (MCP3008)", "en": "Analog input expander (MCP3008)" },
   "category": "chip",
   "summary": {"tr": "Analog pini olmayan ya da az olan kartlara sekiz ölçüm girişi ekleyen çip. Gerilimi 0 ile 1023 arasında bir sayıya çevirir ve SPI ile karta gönderir.", "en": "A chip that adds eight measuring inputs to boards with few or no analog pins. It turns a voltage into a number from 0 to 1023 and sends it to the board over SPI."},
   "aliases": ["ADC", "analog dijital çevirici", "analog to digital", "10 bit", "SPI", "analog giriş", "analog input", "MCP3008-I/P", "DIP-16"],

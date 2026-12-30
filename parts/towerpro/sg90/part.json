@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Tower Pro",
   "name": "SG90",
+  "title": { "tr": "Servo motor (SG90)", "en": "Servo motor (SG90)" },
   "category": "motor",
   "summary": {"tr": "Söylediğin açıya dönüp orada duran küçük motor. Robot kolu, kapak ya da ibre oynatmak için kullanılır.", "en": "A small motor that turns to the angle you tell it and stays there. Used to move a robot arm, a lid or a pointer."},
   "aliases": ["servo", "servo motor", "micro servo", "9g", "açı", "robot"],

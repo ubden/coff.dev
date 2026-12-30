@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Aosong",
   "name": "DHT22 (AM2302)",
+  "title": { "tr": "Sıcaklık ve nem sensörü (DHT22)", "en": "Temperature and humidity sensor (DHT22)" },
   "category": "sensor",
   "summary": {"tr": "Havanın sıcaklığını ve nemini ölçer, sonucu tek bir kablodan sayı olarak gönderir. 2 saniyede bir yeni değer verir.", "en": "Measures the temperature and the humidity of the air and sends the result as numbers over a single wire. It gives a new value every 2 seconds."},
   "aliases": ["AM2302", "DHT", "nem sensörü", "sıcaklık sensörü", "humidity", "temperature"],

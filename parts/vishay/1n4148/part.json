@@ -4,6 +4,7 @@
   "kind": "part",
   "brand": "Vishay",
   "name": "1N4148",
+  "title": { "tr": "Hızlı diyot (1N4148)", "en": "Fast diode (1N4148)" },
   "category": "semiconductor",
   "summary": {"tr": "Küçük akımlar için hızlı, tek yönlü kapı. Sinyalleri birbirinden ayırmak için kullanılır; motor akımı için küçük kalır.", "en": "A fast one-way gate for small currents. It is used to keep signals apart; it is too small for the current of a motor."},
   "aliases": ["diyot", "diode", "sinyal diyodu", "signal diode", "1N914", "4148", "DO-35", "hızlı diyot"],
