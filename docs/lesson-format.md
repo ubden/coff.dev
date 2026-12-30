@@ -13,6 +13,7 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `project` | The finished circuit, the same format the app saves |
 | `steps` | `title`, `text` and, if the step talks about pins, `pins` as `[["uno", "D8"], ["led", "A"]]`. The drawing points at them |
 | `code` | The program, once with Turkish and once with English comments |
+| `language` | Left out for an Arduino sketch, `python` for MicroPython |
 | `questions` | `ask` and `answer`: something to think about, not a test |
 
 The easiest way to get `project`: build the circuit in the app, save it, and copy the content of the file.
@@ -26,7 +27,7 @@ The easiest way to get `project`: build the circuit in the app, save it, and cop
 - a part is not connected;
 - the wiring check has a warning about the circuit;
 - the two programs differ in more than comments and texts on a screen;
-- a program has no `setup()` or no `loop()`.
+- an Arduino program has no `setup()` or no `loop()`, a MicroPython program no `while True:`.
 
 ### How to write one
 

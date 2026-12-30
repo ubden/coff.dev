@@ -22,7 +22,7 @@ npm run dev
 - **Take it with you.** A circuit as PNG, SVG or PDF, with a parts list and a wiring table for spreadsheets.
 - **Open Wokwi circuits** from a `diagram.json` or the downloaded archive.
 - **Tools for the bench:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, and a converter that turns a picture into code for a display.
-- **Lessons and two kits** (Arduino Uno and ESP32), with circuits that pass the wiring check and programs for the Arduino IDE.
+- **26 lessons in four kits** (Arduino Uno, ESP32 and Raspberry Pi Pico), with circuits that pass the wiring check and programs for the Arduino IDE or MicroPython.
 - **Ask somebody.** Copy a circuit as text with its limits and warnings and paste it into a chat with a friend or an assistant.
 - **Fault dictionary.** Paste the message you got and read what to do.
 

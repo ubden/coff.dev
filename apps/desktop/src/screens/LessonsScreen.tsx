@@ -68,7 +68,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
           ))}
         </ol>
         <h2>{text(T.code)}</h2>
-        <p className="quiet">{text(T.codeNote)}</p>
+        <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
         <pre className="code">
           <code>{lesson.code[lang]}</code>
         </pre>

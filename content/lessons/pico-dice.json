@@ -1,0 +1,314 @@
+{
+ "id": "pico-dice",
+ "order": 20,
+ "minutes": 30,
+ "title": {
+  "tr": "Dijital zar",
+  "en": "Digital dice"
+ },
+ "summary": {
+  "tr": "Düğmeye bas, küçük ekranda zar dönsün ve dursun.",
+  "en": "Press the button and a die rolls on a small display."
+ },
+ "project": {
+  "format": 1,
+  "name": "Digital dice",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "b1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     96,
+     68
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "R+19"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+40"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "b7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğme kalsın",
+    "en": "Keep one button"
+   },
+   "text": {
+    "tr": "Işığı, direnci ve ikinci düğmeyi kablolarıyla birlikte çıkar. Birinci düğme GP14'te kalır.",
+    "en": "Take out the light, the resistor and the second button with their wires. The first button stays on GP14."
+   },
+   "pins": [
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "b1",
+     "3"
+    ],
+    [
+     "bb",
+     "a19"
+    ],
+    [
+     "bb",
+     "a40"
+    ],
+    [
+     "bb",
+     "a42"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Artı raya güç ver",
+    "en": "Power the plus rail"
+   },
+   "text": {
+    "tr": "Pico'nun 3V3 pini üst sırada 5. sütundadır. Oradan üstteki artı raya kırmızı bir kablo çek. Sonra kartın hemen sağından üst artı rayı alt artı raya bağla. Raylar birbirine kendiliğinden bağlı değildir.",
+    "en": "Pin 3V3 of the Pico is in column 5 of the upper row. Run a red wire from there to the upper plus rail. Then connect the upper plus rail to the lower one just to the right of the board. The rails are not connected to each other by themselves."
+   },
+   "pins": [
+    [
+     "pico",
+     "3V3"
+    ],
+    [
+     "bb",
+     "j5"
+    ],
+    [
+     "bb",
+     "R+4"
+    ],
+    [
+     "bb",
+     "R+19"
+    ],
+    [
+     "bb",
+     "L+19"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Dört kablo: GND eksi raya, VCC artı raya, SCL 7. sütuna (GP5), SDA 6. sütuna (GP4). Ekranın pinleri dışarı baktığı için bir ucu dişi kablo kullan. Bazı ekranlarda GND ile VCC yer değiştirmiştir, üstündeki yazıya bak.",
+    "en": "Four wires: GND to the minus rail, VCC to the plus rail, SCL to column 7 (GP5), SDA to column 6 (GP4). Use wires with a socket at one end, because the display has pins. On some displays GND and VCC are swapped, so read what is printed on yours."
+   },
+   "pins": [
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "bb",
+     "b7"
+    ],
+    [
+     "bb",
+     "a6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranın kütüphanesini kur",
+    "en": "Install the library for the display"
+   },
+   "text": {
+    "tr": "Kart bağlıyken Thonny'de Araçlar menüsünden \"Paketleri yönet\"i aç, micropython-ssd1306 ara ve kur. Yazarı Stefan Lehmann. Kütüphane bilgisayara değil Pico'nun içine kurulur.",
+    "en": "With the board connected open \"Manage packages\" in the Tools menu of Thonny, search for micropython-ssd1306 and install it. Its author is Stefan Lehmann. The library goes onto the Pico, not onto your computer."
+   }
+  },
+  {
+   "title": {
+    "tr": "Zarı at",
+    "en": "Roll the die"
+   },
+   "text": {
+    "tr": "Programı çalıştır ve düğmeye bas. Zar önce hızlı, sonra yavaş döner ve durur. Ekran boş kalırsa kabloları denetle; Kabukta EIO yazıyorsa Pico ekranı bulamamıştır, çoğu zaman SDA ile SCL ters takılmıştır.",
+    "en": "Run the program and press the button. The die rolls fast, then slower, then stops. If the display stays dark, check the wires; EIO in the Shell means that the Pico cannot find the display, most often because SDA and SCL are swapped."
+   }
+  }
+ ],
+ "code": {
+  "tr": "from machine import Pin, I2C\nfrom random import randint\nfrom time import sleep\nfrom ssd1306 import SSD1306_I2C\n\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n# Her sayının noktaları: (sütun, satır)\nDOTS = {\n    1: [(1, 1)],\n    2: [(0, 0), (2, 2)],\n    3: [(0, 0), (1, 1), (2, 2)],\n    4: [(0, 0), (2, 0), (0, 2), (2, 2)],\n    5: [(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)],\n    6: [(0, 0), (2, 0), (0, 1), (2, 1), (0, 2), (2, 2)],\n}\n\n\ndef show(number):\n    screen.fill(0)                  # ekranı temizle\n    screen.rect(32, 0, 64, 64, 1)   # zarın kenarı\n    for column, row in DOTS[number]:\n        screen.fill_rect(39 + column * 20, 7 + row * 20, 10, 10, 1)\n    screen.show()\n\n\nshow(1)\nwhile True:\n    if button.value() == 0:\n        for i in range(12):         # 12 kez değiş, gittikçe yavaşla\n            show(randint(1, 6))\n            sleep(0.02 + i * 0.02)\n        while button.value() == 0:\n            sleep(0.01)             # düğme bırakılana kadar bekle\n",
+  "en": "from machine import Pin, I2C\nfrom random import randint\nfrom time import sleep\nfrom ssd1306 import SSD1306_I2C\n\nbutton = Pin(14, Pin.IN, Pin.PULL_UP)\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n# The dots of every number: (column, row)\nDOTS = {\n    1: [(1, 1)],\n    2: [(0, 0), (2, 2)],\n    3: [(0, 0), (1, 1), (2, 2)],\n    4: [(0, 0), (2, 0), (0, 2), (2, 2)],\n    5: [(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)],\n    6: [(0, 0), (2, 0), (0, 1), (2, 1), (0, 2), (2, 2)],\n}\n\n\ndef show(number):\n    screen.fill(0)                  # clear the display\n    screen.rect(32, 0, 64, 64, 1)   # edge of the die\n    for column, row in DOTS[number]:\n        screen.fill_rect(39 + column * 20, 7 + row * 20, 10, 10, 1)\n    screen.show()\n\n\nshow(1)\nwhile True:\n    if button.value() == 0:\n        for i in range(12):         # change 12 times, slower and slower\n            show(randint(1, 6))\n            sleep(0.02 + i * 0.02)\n        while button.value() == 0:\n            sleep(0.01)             # wait until the button is released\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Zar hileli mi, nasıl anlarsın?",
+    "en": "Is the die fair? How can you tell?"
+   },
+   "answer": {
+    "tr": "Çok kez atıp say. 600 atışta her sayı yaklaşık 100 kez gelmeli. Düğmeye basmak yerine programda 600 kez randint(1, 6) çağırıp saydırabilirsin.",
+    "en": "Roll it many times and count. In 600 rolls every number should come up about 100 times. Instead of pressing the button 600 times, let the program call randint(1, 6) and count."
+   }
+  },
+  {
+   "ask": {
+    "tr": "20 yüzlü bir zar nasıl yapılır?",
+    "en": "How do you make a die with 20 sides?"
+   },
+   "answer": {
+    "tr": "randint(1, 20) yaz. Nokta çizmek zorlaşır, onun yerine sayıyı screen.text(str(number), 56, 28) ile yazdır.",
+    "en": "Write randint(1, 20). Drawing dots gets hard, so print the number with screen.text(str(number), 56, 28) instead."
+   }
+  }
+ ],
+ "language": "python"
+}

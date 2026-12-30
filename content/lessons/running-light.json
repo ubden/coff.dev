@@ -1,0 +1,764 @@
+{
+ "id": "running-light",
+ "order": 23,
+ "minutes": 45,
+ "title": {
+  "tr": "Yürüyen ışık",
+  "en": "Running light"
+ },
+ "summary": {
+  "tr": "Üç pinle sekiz ışığı yönet. Küçük bir çip pinlerini çoğaltır.",
+  "en": "Control eight lights with three pins. A small chip gives you more of them."
+ },
+ "project": {
+  "format": 1,
+  "name": "Running light",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/sn74hc595n",
+    "at": [
+     106.65,
+     16.64
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     129.31,
+     34.39
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     138.44,
+     18.91
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     144.55,
+     34.39
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     153.68,
+     18.91
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     159.79,
+     34.39
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     168.92,
+     18.91
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     175.03,
+     34.39
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led4",
+    "item": "generic/led-5mm",
+    "at": [
+     184.16,
+     18.91
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     190.27,
+     34.39
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led5",
+    "item": "generic/led-5mm",
+    "at": [
+     199.4,
+     18.91
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     205.51,
+     34.39
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led6",
+    "item": "generic/led-5mm",
+    "at": [
+     214.64,
+     18.91
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     220.75,
+     34.39
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led7",
+    "item": "generic/led-5mm",
+    "at": [
+     229.88,
+     18.91
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r8",
+    "item": "generic/resistor",
+    "at": [
+     235.99,
+     34.39
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led8",
+    "item": "generic/led-5mm",
+    "at": [
+     245.12,
+     18.91
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "d16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a45"
+    ],
+    "to": [
+     "bb",
+     "L-36"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a46"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a51"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a52"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a58"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "a63"
+    ],
+    "to": [
+     "bb",
+     "L-50"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi tak",
+    "en": "Plug in the chip"
+   },
+   "text": {
+    "tr": "74HC595 çipi ortadaki boşluğun üstüne, 5. ile 12. sütunların arasına gelir. Ucundaki yarım ay çentik sola baksın. Bacakları genişse masaya bastırıp biraz içeri eğ, zorlama.",
+    "en": "The 74HC595 chip goes across the gap in the middle, from column 5 to column 12. The half-moon notch at its end points to the left. If the legs stand too wide, press them against the table to bend them in a little; do not use force."
+   },
+   "pins": [
+    [
+     "chip",
+     "QB"
+    ],
+    [
+     "chip",
+     "GND"
+    ],
+    [
+     "chip",
+     "VCC"
+    ],
+    [
+     "chip",
+     "QH'"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güç ver",
+    "en": "Give it power"
+   },
+   "text": {
+    "tr": "Kartın 5V pini üst artı raya, bir GND pini üst eksi raya, öbür GND pini alt eksi raya gider. Çipin VCC (5. sütun) ve SRCLR (11. sütun) bacakları üst artı raya, OE (8. sütun) üst eksi raya, GND (12. sütun) alt eksi raya bağlanır. OE bacağını boşta bırakırsan ışıklar rastgele yanar ya da hiç yanmaz.",
+    "en": "The 5V pin of the board goes to the upper plus rail, one GND pin to the upper minus rail and another one to the lower minus rail. VCC (column 5) and SRCLR (column 11) of the chip are connected to the upper plus rail, OE (column 8) to the upper minus rail and GND (column 12) to the lower minus rail. If you leave OE open, the lights come on at random or not at all."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND1"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "chip",
+     "VCC"
+    ],
+    [
+     "chip",
+     "SRCLR"
+    ],
+    [
+     "chip",
+     "OE"
+    ],
+    [
+     "chip",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç sinyal kablosunu çek",
+    "en": "Add the three signal wires"
+   },
+   "text": {
+    "tr": "D11 veriyi taşır ve SER'e (7. sütun) gider. D12 her basamakta bir kez vurur, SRCLK'ye (10. sütun) gider. D10 \"şimdi göster\" der, RCLK'ye (9. sütun) gider.",
+    "en": "D11 carries the data and goes to SER (column 7). D12 ticks once for every digit and goes to SRCLK (column 10). D10 says \"show it now\" and goes to RCLK (column 9)."
+   },
+   "pins": [
+    [
+     "uno",
+     "D11"
+    ],
+    [
+     "uno",
+     "D12"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "chip",
+     "SER"
+    ],
+    [
+     "chip",
+     "SRCLK"
+    ],
+    [
+     "chip",
+     "RCLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sekiz ışığı kur",
+    "en": "Build the eight lights"
+   },
+   "text": {
+    "tr": "Her ışık için aynı üç adım: 1 kΩ direnç, LED'in uzun bacağı direncin ucuna, kısa bacağı eksi raya. Önce birini kur ve dene, sonra öbür yediye geç. Çipin bütün bacakları birlikte en çok 70 mA verebilir. 1 kΩ ile her LED 3 mA kadar çeker, sekizi 25 mA eder.",
+    "en": "The same three steps for every light: a 1 kΩ resistor, the long leg of the LED at the end of the resistor, the short leg to the minus rail. Build one and try it before you do the other seven. All legs of the chip together can give 70 mA at most. With 1 kΩ every LED takes about 3 mA, which makes 25 mA for all eight."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led1",
+     "K"
+    ],
+    [
+     "r8",
+     "1"
+    ],
+    [
+     "led8",
+     "A"
+    ],
+    [
+     "led8",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çıkışları bağla",
+    "en": "Connect the outputs"
+   },
+   "text": {
+    "tr": "QA birinci ışığa, QB ikinciye, sırayla QH sekizinciye gider. QA üst taraftadır (6. sütun), öbür yedisi altta yan yana durur.",
+    "en": "QA goes to the first light, QB to the second and so on up to QH for the eighth. QA is on the upper side (column 6), the other seven stand next to each other on the lower side."
+   },
+   "pins": [
+    [
+     "chip",
+     "QA"
+    ],
+    [
+     "chip",
+     "QB"
+    ],
+    [
+     "chip",
+     "QC"
+    ],
+    [
+     "chip",
+     "QD"
+    ],
+    [
+     "chip",
+     "QE"
+    ],
+    [
+     "chip",
+     "QF"
+    ],
+    [
+     "chip",
+     "QG"
+    ],
+    [
+     "chip",
+     "QH"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int DATA_PIN = 11;   // SER\nconst int CLOCK_PIN = 12;  // SRCLK\nconst int SHOW_PIN = 10;   // RCLK\n\nvoid show(byte lights) {\n  digitalWrite(SHOW_PIN, LOW);\n  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, lights);  // sekiz basamağı tek tek gönder\n  digitalWrite(SHOW_PIN, HIGH);                     // şimdi hepsini birden göster\n}\n\nvoid setup() {\n  pinMode(DATA_PIN, OUTPUT);\n  pinMode(CLOCK_PIN, OUTPUT);\n  pinMode(SHOW_PIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 8; i++) {   // soldan sağa\n    show(1 << i);                 // yalnız i numaralı ışık\n    delay(80);\n  }\n  for (int i = 6; i > 0; i--) {   // sağdan sola\n    show(1 << i);\n    delay(80);\n  }\n}\n",
+  "en": "const int DATA_PIN = 11;   // SER\nconst int CLOCK_PIN = 12;  // SRCLK\nconst int SHOW_PIN = 10;   // RCLK\n\nvoid show(byte lights) {\n  digitalWrite(SHOW_PIN, LOW);\n  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, lights);  // send the eight digits one by one\n  digitalWrite(SHOW_PIN, HIGH);                     // now show them all at once\n}\n\nvoid setup() {\n  pinMode(DATA_PIN, OUTPUT);\n  pinMode(CLOCK_PIN, OUTPUT);\n  pinMode(SHOW_PIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int i = 0; i < 8; i++) {   // from left to right\n    show(1 << i);                 // only light number i\n    delay(80);\n  }\n  for (int i = 6; i > 0; i--) {   // and back\n    show(1 << i);\n    delay(80);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bütün ışıkları aynı anda yakmak için show içine ne yazarsın?",
+    "en": "What do you give to show to switch all lights on?"
+   },
+   "answer": {
+    "tr": "show(0b11111111) ya da show(255). İkisi aynı sayıdır: sekiz basamağın her biri bir ışıktır, 1 yanar, 0 söner.",
+    "en": "show(0b11111111) or show(255). Both are the same number: each of the eight digits is one light, 1 is on and 0 is off."
+   }
+  },
+  {
+   "ask": {
+    "tr": "16 ışık istersen kaç pin daha gerekir?",
+    "en": "How many more pins do you need for 16 lights?"
+   },
+   "answer": {
+    "tr": "Hiç. İkinci bir 74HC595'in SER bacağını birincinin QH' bacağına bağlarsın, öbür iki sinyal ikisine birden gider. Sekiz basamak yerine on altı gönderirsin.",
+    "en": "None. Connect SER of a second 74HC595 to QH' of the first one and give the other two signals to both. Then you send sixteen digits instead of eight."
+   }
+  }
+ ]
+}

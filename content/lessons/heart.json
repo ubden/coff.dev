@@ -1,0 +1,211 @@
+{
+ "id": "heart",
+ "order": 25,
+ "minutes": 25,
+ "title": {
+  "tr": "Atan kalp",
+  "en": "Beating heart"
+ },
+ "summary": {
+  "tr": "64 ışıklı bir matriste kendi çizdiğin kalp atsın.",
+  "en": "Draw a heart on a matrix of 64 lights and let it beat."
+ },
+ "project": {
+  "format": 1,
+  "name": "Beating heart",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "matrix",
+    "item": "generic/max7219-8x8",
+    "at": [
+     98,
+     4
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "matrix",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "matrix",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "matrix",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "matrix",
+     "CS"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "matrix",
+     "CLK"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Doğru tarafı bul",
+    "en": "Find the right side"
+   },
+   "text": {
+    "tr": "Modülün iki yanında da pin yerleri vardır. DIN yazan taraf giriştir, kabloları oraya tak. DOUT yazan taraf ikinci bir modül eklemek içindir.",
+    "en": "The module has pins on both sides. The side marked DIN is the input, that is where the wires go. The side marked DOUT is for adding a second module."
+   },
+   "pins": [
+    [
+     "matrix",
+     "DIN"
+    ],
+    [
+     "matrix",
+     "CS"
+    ],
+    [
+     "matrix",
+     "CLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş kabloyu çek",
+    "en": "Add five wires"
+   },
+   "text": {
+    "tr": "VCC 5V'a, GND GND'ye gider. DIN D12'ye, CS D10'a, CLK D11'e bağlanır. Bir ucu dişi beş kablo yeter, breadboard gerekmez.",
+    "en": "VCC goes to 5V and GND to GND. DIN is connected to D12, CS to D10 and CLK to D11. Five wires with a socket at one end are enough, no breadboard needed."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "matrix",
+     "VCC"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "matrix",
+     "GND"
+    ],
+    [
+     "uno",
+     "D12"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "uno",
+     "D11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı yükle",
+    "en": "Upload the program"
+   },
+   "text": {
+    "tr": "Kütüphane yöneticisinden LedControl (Eberhard Fahle) kütüphanesini kur ve programı yükle. Kalp yan duruyorsa modülü çevir; matrisler değişik yönlerde takılmış olabilir.",
+    "en": "Install the library LedControl (Eberhard Fahle) with the library manager and upload the program. If the heart lies on its side, turn the module; the matrix may be fitted in another direction."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kendi resmini çiz",
+    "en": "Draw your own picture"
+   },
+   "text": {
+    "tr": "Kareli kâğıda 8x8 bir kare çiz ve içini boya. Boyalı her kare 1, boş her kare 0 olur. Her satır programda bir satırdır. Bir gülen yüz dene.",
+    "en": "Draw a square of 8 by 8 boxes on squared paper and fill some of them. Every filled box is a 1, every empty one a 0. Each row is one line in the program. Try a smiley."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <LedControl.h>\n\nLedControl matrix(12, 11, 10, 1);  // DIN, CLK, CS, modül sayısı\n\nconst byte BIG[8] = {\n  0b01100110,\n  0b11111111,\n  0b11111111,\n  0b11111111,\n  0b01111110,\n  0b00111100,\n  0b00011000,\n  0b00000000\n};\n\nconst byte SMALL[8] = {\n  0b00000000,\n  0b00100100,\n  0b01111110,\n  0b01111110,\n  0b00111100,\n  0b00011000,\n  0b00000000,\n  0b00000000\n};\n\nvoid show(const byte picture[]) {\n  for (int row = 0; row < 8; row++) {\n    matrix.setRow(0, row, picture[row]);\n  }\n}\n\nvoid setup() {\n  matrix.shutdown(0, false);   // çip uykuda başlar, uyandır\n  matrix.setIntensity(0, 2);   // parlaklık, 0 ile 15 arası\n  matrix.clearDisplay(0);\n}\n\nvoid loop() {\n  show(BIG);\n  delay(150);\n  show(SMALL);\n  delay(100);\n  show(BIG);\n  delay(150);\n  show(SMALL);\n  delay(600);                  // iki atış arasında dinlen\n}\n",
+  "en": "#include <LedControl.h>\n\nLedControl matrix(12, 11, 10, 1);  // DIN, CLK, CS, number of modules\n\nconst byte BIG[8] = {\n  0b01100110,\n  0b11111111,\n  0b11111111,\n  0b11111111,\n  0b01111110,\n  0b00111100,\n  0b00011000,\n  0b00000000\n};\n\nconst byte SMALL[8] = {\n  0b00000000,\n  0b00100100,\n  0b01111110,\n  0b01111110,\n  0b00111100,\n  0b00011000,\n  0b00000000,\n  0b00000000\n};\n\nvoid show(const byte picture[]) {\n  for (int row = 0; row < 8; row++) {\n    matrix.setRow(0, row, picture[row]);\n  }\n}\n\nvoid setup() {\n  matrix.shutdown(0, false);   // the chip starts asleep, wake it up\n  matrix.setIntensity(0, 2);   // brightness, 0 to 15\n  matrix.clearDisplay(0);\n}\n\nvoid loop() {\n  show(BIG);\n  delay(150);\n  show(SMALL);\n  delay(100);\n  show(BIG);\n  delay(150);\n  show(SMALL);\n  delay(600);                  // rest between two beats\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "64 ışık için neden 64 kablo gerekmiyor?",
+    "en": "Why do 64 lights not need 64 wires?"
+   },
+   "answer": {
+    "tr": "MAX7219 satırları sırayla, saniyede yüzlerce kez yakar. Bir anda yalnız bir satır yanar ama gözün hepsini birden görür. Karta da yalnız ne göstereceğini söylemek kalır.",
+    "en": "The MAX7219 lights the rows one after the other, hundreds of times a second. Only one row is on at any moment, but your eye sees all of them. The board only has to say what to show."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Kalp dakikada kaç kez atıyor?",
+    "en": "How many times a minute does the heart beat?"
+   },
+   "answer": {
+    "tr": "Bir tur 150 + 100 + 150 + 600 = 1000 ms sürer ve bir \"güm-güm\"dür. Demek ki dakikada 60. Koşmuş gibi atsın istersen 600 yerine 200 yaz: dakikada 100 olur.",
+    "en": "One round takes 150 + 100 + 150 + 600 = 1000 ms and is one \"lub-dub\", so 60 a minute. For a heart that has been running write 200 instead of 600: that makes 100 a minute."
+   }
+  }
+ ]
+}

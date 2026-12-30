@@ -20,7 +20,9 @@ export interface Lesson {
   minutes: number;
   project: Project;
   steps: LessonStep[];
-  /** Arduino program with comments in both languages. */
+  /** What the program is written in: an Arduino sketch, unless it says `python` (MicroPython). */
+  language?: 'python';
+  /** The program with comments in both languages. */
   code: Record<'tr' | 'en', string>;
   /** Questions to think about, with the answer. */
   questions: { ask: Text; answer: Text }[];
@@ -53,8 +55,13 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
     text(`question ${i + 1}`, q.ask);
     text(`answer ${i + 1}`, q.answer);
   });
-  for (const lang of ['tr', 'en'] as const) if (!/void setup\(\)[\s\S]*void loop\(\)/.test(lesson.code[lang] ?? '')) bad(`the ${lang} program needs setup() and loop()`);
-  const strip = (code: string) => code.replace(/\/\/.*$/gm, '').replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/\s+/g, ' ').trim();
+  if (lesson.language && lesson.language !== 'python') bad(`has the unknown language "${lesson.language}"`);
+  const python = lesson.language === 'python';
+  for (const lang of ['tr', 'en'] as const) {
+    const code = lesson.code[lang] ?? '';
+    if (python ? !/^while True:/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
+  }
+  const strip = (code: string) => code.replace(python ? /#.*$/gm : /\/\/.*$/gm, '').replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/\s+/g, ' ').trim();
   if (strip(lesson.code.tr) !== strip(lesson.code.en)) bad('the two programs differ in more than comments and texts');
   if (problems.length) return problems;
 

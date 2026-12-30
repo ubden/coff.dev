@@ -1,0 +1,232 @@
+{
+ "id": "pico-light",
+ "order": 18,
+ "minutes": 30,
+ "title": {
+  "tr": "Pico'da ilk ışık",
+  "en": "First light on a Pico"
+ },
+ "summary": {
+  "tr": "Kartına MicroPython kur ve bir LED'i Python ile yakıp söndür.",
+  "en": "Put MicroPython on your board and blink an LED with Python."
+ },
+ "project": {
+  "format": 1,
+  "name": "First light on a Pico",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     75.84,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pico'yu tak",
+    "en": "Plug in the Pico"
+   },
+   "text": {
+    "tr": "Kartı breadboard'un sol ucuna, ortadaki boşluğun üstüne tak. USB girişi dışarı baksın. Köşedeki GP0 pini 1. sütuna gelir, GP15 pini 20. sütuna. Pinleri lehimsiz bir Pico aldıysan önce lehimlemek gerekir; \"Pico H\" pinleri takılı gelir.",
+    "en": "Plug the board into the left end of the breadboard, across the gap in the middle, with the USB socket facing out. The corner pin GP0 lands in column 1 and GP15 in column 20. If your Pico came without pins, they have to be soldered on first; a \"Pico H\" comes with its pins fitted."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP0"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığı kur",
+    "en": "Build the light"
+   },
+   "text": {
+    "tr": "470 Ω direnci 26. sütundan 30. sütuna tak. LED'in uzun bacağı 30'a, kısa bacağı 31'e gelir. Pico'nun pini Arduino'nunkinden zayıftır: açıldığında 4 mA'e göre ayarlıdır. 470 Ω ile LED'den yaklaşık 3 mA geçer, ışık için bu yeter.",
+    "en": "Put the 470 Ω resistor from column 26 to column 30. The long leg of the LED goes into 30, the short one into 31. A pin of the Pico is weaker than one of an Arduino: after start-up it is set for 4 mA. With 470 Ω about 3 mA flow through the LED, which is enough to see it well."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç kabloyu çek",
+    "en": "Add three wires"
+   },
+   "text": {
+    "tr": "Yeşil: 20. sütundan (GP15) 26. sütuna. Siyah: 31. sütundan eksi raya. Siyah: 3. sütundan (kartın GND pini) eksi raya. Akım GP15'ten çıkar, dirençten ve LED'den geçer, GND'den karta döner.",
+    "en": "Green: from column 20 (GP15) to column 26. Black: from column 31 to the minus rail. Black: from column 3 (a GND pin of the board) to the minus rail. The current leaves GP15, passes the resistor and the LED and returns to the board through GND."
+   },
+   "pins": [
+    [
+     "bb",
+     "a20"
+    ],
+    [
+     "bb",
+     "a26"
+    ],
+    [
+     "bb",
+     "a31"
+    ],
+    [
+     "bb",
+     "L-24"
+    ],
+    [
+     "bb",
+     "a3"
+    ],
+    [
+     "bb",
+     "L-2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "MicroPython'u kur",
+    "en": "Install MicroPython"
+   },
+   "text": {
+    "tr": "Bilgisayarına ücretsiz Thonny programını kur. Pico'nun üstündeki BOOTSEL düğmesini basılı tutarken USB kablosunu tak, sonra bırak: bilgisayarda bir bellek gibi görünür. Thonny'nin sağ alt köşesine tıkla, \"Install MicroPython\" seç, kartını (Pico ya da Pico W) işaretle ve kur. Bunu yalnız bir kez yaparsın.",
+    "en": "Install the free Thonny app on your computer. Hold the BOOTSEL button on the Pico while you plug in the USB cable, then let go: the board shows up like a memory stick. Click the lower right corner of Thonny, choose \"Install MicroPython\", pick your board (Pico or Pico W) and install. You do this only once."
+   }
+  },
+  {
+   "title": {
+    "tr": "Programı çalıştır",
+    "en": "Run the program"
+   },
+   "text": {
+    "tr": "Programı Thonny'ye yapıştır ve yeşil Çalıştır düğmesine bas. Arduino'daki gibi derleme beklemezsin, ışık hemen yanıp sönmeye başlar. Kapatmak için kırmızı Durdur düğmesine bas.",
+    "en": "Paste the program into Thonny and press the green Run button. There is no waiting for a compiler as with an Arduino, the light starts to blink at once. The red Stop button ends it."
+   }
+  }
+ ],
+ "code": {
+  "tr": "from machine import Pin\nfrom time import sleep\n\nled = Pin(15, Pin.OUT)  # GP15'ten dışarı sinyal vereceğiz\n\nwhile True:             # sonsuza kadar tekrarla\n    led.on()\n    sleep(0.5)          # yarım saniye bekle\n    led.off()\n    sleep(0.5)\n",
+  "en": "from machine import Pin\nfrom time import sleep\n\nled = Pin(15, Pin.OUT)  # we send a signal out of GP15\n\nwhile True:             # repeat for ever\n    led.on()\n    sleep(0.5)          # wait half a second\n    led.off()\n    sleep(0.5)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Satırların başındaki boşluklar ne işe yarar?",
+    "en": "What are the spaces at the start of a line for?"
+   },
+   "answer": {
+    "tr": "Python hangi satırın döngünün içinde olduğunu boşluklardan anlar. Dört boşluklu satırlar while True ile birlikte tekrarlanır. Boşluğu silersen satır döngünün dışına çıkar.",
+    "en": "Python uses them to see which lines belong to the loop. The lines with four spaces are repeated together with while True. Delete the spaces and the line is no longer part of the loop."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Kartı prize takınca program neden kendiliğinden başlamıyor?",
+    "en": "Why does the program not start by itself when the board gets power?"
+   },
+   "answer": {
+    "tr": "Program şimdilik yalnız bilgisayarında. Thonny'de \"Farklı kaydet\" deyip Raspberry Pi Pico'yu seç ve adını main.py koy. Pico her açılışta bu adı arar ve çalıştırır.",
+    "en": "So far the program is only on your computer. In Thonny choose \"Save as\", pick the Raspberry Pi Pico and name the file main.py. The Pico looks for that name every time it starts and runs it."
+   }
+  }
+ ],
+ "language": "python"
+}

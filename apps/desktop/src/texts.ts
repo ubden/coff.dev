@@ -161,6 +161,7 @@ export const T = {
   missing: t('Eksik', 'Missing'),
   code: t('Program', 'Program'),
   codeNote: t('Arduino IDE ile kendi kartında dene.', 'Try it on your own board with the Arduino IDE.'),
+  codeNotePython: t('Thonny programıyla kendi kartında dene.', 'Try it on your own board with the Thonny app.'),
   copyCode: t('Programı kopyala', 'Copy the program'),
   copied: t('Kopyalandı', 'Copied'),
   // About

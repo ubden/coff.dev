@@ -1,0 +1,288 @@
+{
+ "id": "pico-duel",
+ "order": 19,
+ "minutes": 30,
+ "title": {
+  "tr": "Kim daha hızlı?",
+  "en": "Who is faster?"
+ },
+ "summary": {
+  "tr": "İki düğme, bir ışık, iki oyuncu. Işık yanınca ilk basan kazanır.",
+  "en": "Two buttons, one light, two players. The first to press when the light comes on wins."
+ },
+ "project": {
+  "format": 1,
+  "name": "Who is faster?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     75.84,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "b1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "b2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     132.75,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j52"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a54"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık yerinde kalsın",
+    "en": "Keep the light"
+   },
+   "text": {
+    "tr": "Kart, direnç ve LED önceki dersteki gibi durur. Kablo değiştirirken USB'yi çıkar.",
+    "en": "The board, the resistor and the LED stay as in the last lesson. Unplug USB while you change wires."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Birinci oyuncunun düğmesi",
+    "en": "Button of player one"
+   },
+   "text": {
+    "tr": "Düğmeyi 40. sütundan 42. sütuna, ortadaki boşluğun üstüne tak. 19. sütundan (GP14) 40. sütuna sarı, 42. sütundan eksi raya siyah bir kablo çek.",
+    "en": "Put a button across the gap in the middle, from column 40 to column 42. Run a yellow wire from column 19 (GP14) to column 40 and a black one from column 42 to the minus rail."
+   },
+   "pins": [
+    [
+     "bb",
+     "a19"
+    ],
+    [
+     "bb",
+     "a40"
+    ],
+    [
+     "bb",
+     "a42"
+    ],
+    [
+     "bb",
+     "L-35"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkinci oyuncunun düğmesi",
+    "en": "Button of player two"
+   },
+   "text": {
+    "tr": "Öbür düğme 52. sütundan 54. sütuna gelir. Üst sırada 20. sütunda GP16 vardır; oradan 52. sütuna mor bir kablo çek. 54. sütunu eksi raya bağla.",
+    "en": "The other button goes from column 52 to column 54. In the upper row column 20 holds GP16; run a purple wire from there to column 52. Connect column 54 to the minus rail."
+   },
+   "pins": [
+    [
+     "bb",
+     "j20"
+    ],
+    [
+     "bb",
+     "j52"
+    ],
+    [
+     "bb",
+     "a54"
+    ],
+    [
+     "bb",
+     "L-46"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Programı çalıştır. Yazılar Thonny'nin altındaki Kabuk bölümünde çıkar. İki ile altı saniye arasında, ne zaman olacağını kimsenin bilmediği bir anda ışık yanar. Işık yanmadan basan o turu kaybeder.",
+    "en": "Run the program. Its messages appear in the Shell at the bottom of Thonny. After two to six seconds, nobody knows when, the light comes on. Press before that and you lose the round."
+   }
+  }
+ ],
+ "code": {
+  "tr": "from machine import Pin\nfrom random import uniform\nfrom time import sleep\n\nled = Pin(15, Pin.OUT)\none = Pin(14, Pin.IN, Pin.PULL_UP)  # basılınca 0 okunur\ntwo = Pin(16, Pin.IN, Pin.PULL_UP)\npoints = [0, 0]\n\n\ndef winner(player):\n    points[player - 1] = points[player - 1] + 1\n    print(\"Kazanan oyuncu:\", player, \"  \", points[0], \"-\", points[1])\n\n\nwhile True:\n    led.off()\n    print(\"Hazır ol...\")\n    sleep(uniform(2, 6))            # 2 ile 6 saniye arası rastgele\n    if one.value() == 0:            # ışıktan önce bastı\n        winner(2)\n    elif two.value() == 0:\n        winner(1)\n    else:\n        led.on()\n        while one.value() == 1 and two.value() == 1:\n            pass                    # biri basana kadar bekle\n        if one.value() == 0:\n            winner(1)\n        else:\n            winner(2)\n    sleep(2)\n",
+  "en": "from machine import Pin\nfrom random import uniform\nfrom time import sleep\n\nled = Pin(15, Pin.OUT)\none = Pin(14, Pin.IN, Pin.PULL_UP)  # reads 0 while pressed\ntwo = Pin(16, Pin.IN, Pin.PULL_UP)\npoints = [0, 0]\n\n\ndef winner(player):\n    points[player - 1] = points[player - 1] + 1\n    print(\"The winner is player\", player, \"  \", points[0], \"-\", points[1])\n\n\nwhile True:\n    led.off()\n    print(\"Get ready...\")\n    sleep(uniform(2, 6))            # a random time from 2 to 6 seconds\n    if one.value() == 0:            # pressed before the light\n        winner(2)\n    elif two.value() == 0:\n        winner(1)\n    else:\n        led.on()\n        while one.value() == 1 and two.value() == 1:\n            pass                    # wait until somebody presses\n        if one.value() == 0:\n            winner(1)\n        else:\n            winner(2)\n    sleep(2)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bekleme süresi neden rastgele?",
+    "en": "Why is the waiting time random?"
+   },
+   "answer": {
+    "tr": "Hep üç saniye olsaydı ışığı beklemez, içinden sayardın. O zaman oyun tepkini değil sayı saymanı ölçerdi.",
+    "en": "If it was always three seconds, you would count instead of watching the light. The game would then measure how well you count, not how fast you react."
+   }
+  },
+  {
+   "ask": {
+    "tr": "İkisi tam aynı anda basarsa kim kazanır?",
+    "en": "Who wins if both press at exactly the same time?"
+   },
+   "answer": {
+    "tr": "Birinci oyuncu, çünkü program önce onun düğmesine bakar. Adil olsun istersen ikisine de basılıysa \"berabere\" yazan bir satır ekle.",
+    "en": "Player one, because the program looks at that button first. To be fair, add a line that prints \"draw\" when both are pressed."
+   }
+  }
+ ],
+ "language": "python"
+}

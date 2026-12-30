@@ -1,0 +1,316 @@
+{
+ "id": "pico-diary",
+ "order": 22,
+ "minutes": 30,
+ "title": {
+  "tr": "Sıcaklık günlüğü",
+  "en": "Temperature diary"
+ },
+ "summary": {
+  "tr": "Pico her dakika sıcaklığı bir dosyaya yazsın. Sonra bilgisayarda çizgi grafiğini çiz.",
+  "en": "Let the Pico write the temperature to a file every minute. Then draw a graph of it on your computer."
+ },
+ "project": {
+  "format": 1,
+  "name": "Temperature diary",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "temp",
+    "item": "analog-devices/ds18b20",
+    "at": [
+     71.73,
+     18.11
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     74.33,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     96,
+     68
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+19"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+40"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "b7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Devre aynı",
+    "en": "The same circuit"
+   },
+   "text": {
+    "tr": "Önceki dersin devresini hiç değiştirme. Yeni olan yalnız program: Pico'nun içinde bir dosya açar ve her dakika sonuna bir satır ekler.",
+    "en": "Leave the circuit of the last lesson as it is. Only the program is new: it opens a file on the Pico and adds a line to its end every minute."
+   },
+   "pins": [
+    [
+     "temp",
+     "GND"
+    ],
+    [
+     "temp",
+     "DQ"
+    ],
+    [
+     "temp",
+     "VDD"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "bb",
+     "b7"
+    ],
+    [
+     "bb",
+     "a6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programı karta kaydet",
+    "en": "Save the program on the board"
+   },
+   "text": {
+    "tr": "Thonny'de \"Farklı kaydet\" deyip Raspberry Pi Pico'yu seç, adını main.py koy. Artık Pico bilgisayar olmadan da çalışır. USB'den bir telefon şarj aletine tak ve ölçmek istediğin yere bırak: pencerenin önü, dolabın içi, balkon.",
+    "en": "In Thonny choose \"Save as\", pick the Raspberry Pi Pico and name the file main.py. The Pico now works without a computer. Plug it into a phone charger and leave it where you want to measure: by the window, in a cupboard, on the balcony."
+   }
+  },
+  {
+   "title": {
+    "tr": "Dosyayı al",
+    "en": "Fetch the file"
+   },
+   "text": {
+    "tr": "Birkaç saat sonra Pico'yu yine bilgisayara bağla ve Thonny'de Durdur düğmesine bas. Görünüm menüsünden Dosyalar'ı aç, diary.csv dosyasına sağ tıkla ve bilgisayarına indir.",
+    "en": "After a few hours connect the Pico to the computer again and press Stop in Thonny. Open Files in the View menu, right-click diary.csv and download it to your computer."
+   }
+  },
+  {
+   "title": {
+    "tr": "Grafiğini çiz",
+    "en": "Draw the graph"
+   },
+   "text": {
+    "tr": "Dosyayı bir tablo programıyla aç. İlk sütun kaçıncı dakika, ikinci sütun sıcaklık. İki sütunu seç ve çizgi grafiği ekle. Pencere ne zaman açıldı, kalorifer ne zaman yandı, çizgiden bulabilir misin?",
+    "en": "Open the file with a spreadsheet. The first column is the minute, the second the temperature. Select both and insert a line chart. Can you find out from the line when the window was opened or the heating came on?"
+   }
+  }
+ ],
+ "code": {
+  "tr": "from machine import Pin, I2C\nfrom time import sleep, sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\nfound = sensor.scan()\nminute = 0\n\nwhile True:\n    sensor.convert_temp()\n    sleep_ms(750)\n    degrees = sensor.read_temp(found[0])\n    with open(\"diary.csv\", \"a\") as file:  # \"a\": dosyanın sonuna ekle\n        file.write(\"{},{:.1f}\\n\".format(minute, degrees))\n    screen.fill(0)\n    screen.text(\"{:.1f} C\".format(degrees), 0, 16)\n    screen.text(\"Satir: \" + str(minute + 1), 0, 36)\n    screen.show()\n    minute = minute + 1\n    sleep(59)                             # bir sonraki dakikayı bekle\n",
+  "en": "from machine import Pin, I2C\nfrom time import sleep, sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\nfound = sensor.scan()\nminute = 0\n\nwhile True:\n    sensor.convert_temp()\n    sleep_ms(750)\n    degrees = sensor.read_temp(found[0])\n    with open(\"diary.csv\", \"a\") as file:  # \"a\": add to the end of the file\n        file.write(\"{},{:.1f}\\n\".format(minute, degrees))\n    screen.fill(0)\n    screen.text(\"{:.1f} C\".format(degrees), 0, 16)\n    screen.text(\"Lines: \" + str(minute + 1), 0, 36)\n    screen.show()\n    minute = minute + 1\n    sleep(59)                             # wait for the next minute\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pico'ya kaç günlük kayıt sığar?",
+    "en": "How many days fit on the Pico?"
+   },
+   "answer": {
+    "tr": "Bir satır yaklaşık 10 harf. Günde 1440 dakika olduğuna göre günde 14 kB kadar yer tutar. Pico'da dosyalar için yaklaşık 1,4 MB yer vardır: 100 gün kadar sığar.",
+    "en": "A line has about 10 characters. A day has 1440 minutes, so that is about 14 kB a day. The Pico has about 1.4 MB for files: enough for some 100 days."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Elektrik kesilip gelirse ne olur?",
+    "en": "What happens after a power cut?"
+   },
+   "answer": {
+    "tr": "Dosyadaki satırlar silinmez, yenileri sonuna eklenir. Ama minute yeniden 0'dan başlar. Gerçek saati bilmesi için DS3231 gibi pilli bir saat modülü eklenir.",
+    "en": "The lines in the file stay and new ones are added after them. But minute starts from 0 again. To know the real time it needs a clock module with a battery, such as a DS3231."
+   }
+  }
+ ],
+ "language": "python"
+}

@@ -1,0 +1,368 @@
+{
+ "id": "pico-thermometer",
+ "order": 21,
+ "minutes": 35,
+ "title": {
+  "tr": "Oda termometresi",
+  "en": "Room thermometer"
+ },
+ "summary": {
+  "tr": "Sıcaklığı tek kabloyla konuşan bir sensörle ölç, ekranda göster.",
+  "en": "Measure the temperature with a sensor that talks over a single wire and show it on the display."
+ },
+ "project": {
+  "format": 1,
+  "name": "Room thermometer",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "temp",
+    "item": "analog-devices/ds18b20",
+    "at": [
+     71.73,
+     18.11
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     74.33,
+     34.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     96,
+     68
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+19"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a33"
+    ],
+    "to": [
+     "bb",
+     "L+27"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-38"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+40"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "b7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran kalsın",
+    "en": "Keep the display"
+   },
+   "text": {
+    "tr": "Düğmeyi ve iki kablosunu çıkar. Ekran, artı ray ve eksi ray zar dersindeki gibi kalır.",
+    "en": "Take out the button and its two wires. The display and both rails stay as in the dice lesson."
+   },
+   "pins": [
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "bb",
+     "b7"
+    ],
+    [
+     "bb",
+     "a6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sensörü tak",
+    "en": "Plug in the sensor"
+   },
+   "text": {
+    "tr": "DS18B20'nin düz yüzü sana baksın. Soldan sağa bacakları GND, DQ ve VDD'dir; 28, 29 ve 30. sütunlara gelir. 28'i eksi raya, 30'u artı raya bağla. Ters takarsan çok ısınır: parmağını yakacak gibi olursa hemen USB'yi çek.",
+    "en": "Turn the flat side of the DS18B20 towards you. From left to right its legs are GND, DQ and VDD; they go into columns 28, 29 and 30. Connect 28 to the minus rail and 30 to the plus rail. The wrong way round it gets very hot: if that happens, pull out the USB cable at once."
+   },
+   "pins": [
+    [
+     "temp",
+     "GND"
+    ],
+    [
+     "temp",
+     "DQ"
+    ],
+    [
+     "temp",
+     "VDD"
+    ],
+    [
+     "bb",
+     "a28"
+    ],
+    [
+     "bb",
+     "L-21"
+    ],
+    [
+     "bb",
+     "a30"
+    ],
+    [
+     "bb",
+     "L+24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Direnci ekle",
+    "en": "Add the resistor"
+   },
+   "text": {
+    "tr": "4,7 kΩ direnç 29. sütundan 33. sütuna gelir, 33. sütun da artı raya bağlanır. Sensör ve kart bu hattı yalnız GND'ye bağlayabilir; hattı yeniden yukarı çeken bu dirençtir. O olmazsa sensör bulunmaz.",
+    "en": "The 4.7 kΩ resistor goes from column 29 to column 33, and column 33 is connected to the plus rail. The sensor and the board can only connect this line to GND; the resistor is what pulls it up again. Without it the sensor is not found."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "bb",
+     "a33"
+    ],
+    [
+     "bb",
+     "L+27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Veri kablosunu çek",
+    "en": "Add the data wire"
+   },
+   "text": {
+    "tr": "20. sütundan (GP15) 29. sütuna yeşil bir kablo çek. Pico soruyu da cevabı da bu tek kablodan geçirir. Aynı kabloya on sensör daha bağlayabilirsin, her birinin kendi numarası vardır.",
+    "en": "Run a green wire from column 20 (GP15) to column 29. Question and answer both travel over this single wire. You could connect ten more sensors to it, each has a number of its own."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "bb",
+     "a20"
+    ],
+    [
+     "bb",
+     "a29"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ölç",
+    "en": "Measure"
+   },
+   "text": {
+    "tr": "Programı çalıştır. onewire ve ds18x20 kütüphaneleri MicroPython'un içindedir, yeni bir şey kurmazsın. Sensörü iki parmağınla tut, sayı birkaç saniyede yükselir.",
+    "en": "Run the program. The libraries onewire and ds18x20 are part of MicroPython, there is nothing to install. Hold the sensor between two fingers and the number climbs within seconds."
+   }
+  }
+ ],
+ "code": {
+  "tr": "from machine import Pin, I2C\nfrom time import sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n\ndef show(first, second):\n    screen.fill(0)\n    screen.text(first, 0, 16)\n    screen.text(second, 0, 36)\n    screen.show()\n\n\nfound = sensor.scan()               # hatta kim var?\n\nwhile True:\n    if not found:\n        show(\"Sensor yok\", \"Kabloya bak\")\n        found = sensor.scan()\n        sleep_ms(500)\n        continue\n    sensor.convert_temp()           # ölçmeye başla\n    sleep_ms(750)                   # ölçüm bu kadar sürer\n    degrees = sensor.read_temp(found[0])\n    show(\"Sicaklik\", \"{:.1f} C\".format(degrees))\n    print(degrees)\n",
+  "en": "from machine import Pin, I2C\nfrom time import sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n\ndef show(first, second):\n    screen.fill(0)\n    screen.text(first, 0, 16)\n    screen.text(second, 0, 36)\n    screen.show()\n\n\nfound = sensor.scan()               # who is on the wire?\n\nwhile True:\n    if not found:\n        show(\"No sensor\", \"Check the wire\")\n        found = sensor.scan()\n        sleep_ms(500)\n        continue\n    sensor.convert_temp()           # start to measure\n    sleep_ms(750)                   # measuring takes this long\n    degrees = sensor.read_temp(found[0])\n    show(\"Temperature\", \"{:.1f} C\".format(degrees))\n    print(degrees)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ekranda 85.0 yazıyorsa ne olmuştur?",
+    "en": "What happened if the display shows 85.0?"
+   },
+   "answer": {
+    "tr": "Sensör henüz ölçüm yapmamıştır, bu onun açılıştaki değeridir. Çoğu zaman bekleme süresi kısadır ya da beslemesi kesilmiştir. sleep_ms(750) satırına ve kırmızı kabloya bak.",
+    "en": "The sensor has not measured yet, this is the value it starts with. Most often the waiting time is too short or its supply was interrupted. Check the line sleep_ms(750) and the red wire."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Neden \"Sicaklik\" yazdık da \"Sıcaklık\" yazmadık?",
+    "en": "Why is the text on the display so plain?"
+   },
+   "answer": {
+    "tr": "Bu ekran kütüphanesinin harfleri yalnız İngilizce alfabeyi bilir. ı, ş ve ğ harfleri için ekrana kendi çizimini koyman gerekir.",
+    "en": "The letters of this display library only cover the English alphabet, in one size. For other letters or bigger numbers you have to draw your own."
+   }
+  }
+ ],
+ "language": "python"
+}

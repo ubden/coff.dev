@@ -1,0 +1,473 @@
+{
+ "id": "turntable",
+ "order": 26,
+ "minutes": 40,
+ "title": {
+  "tr": "Döner tabla",
+  "en": "Turntable"
+ },
+ "summary": {
+  "tr": "Kumanda koluyla bir adım motorunu yavaşça iki yana döndür.",
+  "en": "Turn a stepper motor slowly both ways with a joystick."
+ },
+ "project": {
+  "format": 1,
+  "name": "Turntable",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "joy",
+    "item": "generic/joystick-ky-023",
+    "at": [
+     96,
+     66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "generic/uln2003-stepper-driver",
+    "at": [
+     24,
+     -52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/stepper-28byj-48",
+    "at": [
+     70,
+     -92
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     122,
+     -82
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "drv",
+     "IN1"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "drv",
+     "IN2"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "drv",
+     "IN3"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "drv",
+     "IN4"
+    ],
+    "to": [
+     "uno",
+     "D11"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "drv",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "A"
+    ],
+    "to": [
+     "drv",
+     "A"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "B"
+    ],
+    "to": [
+     "drv",
+     "B"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "motor",
+     "C"
+    ],
+    "to": [
+     "drv",
+     "C"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "D"
+    ],
+    "to": [
+     "drv",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "motor",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "joy",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "joy",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "joy",
+     "VRx"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ayrı artı",
+    "en": "Two separate plus rails"
+   },
+   "text": {
+    "tr": "Alttaki artı ray kartın 5V pinine, üstteki artı ray pil yatağına bağlanır. İki artıyı birbirine bağlama. Eksi rayları ise birleştir: kart ile pilin eksisi ortak olmazsa sürücü sinyali anlamaz.",
+    "en": "The lower plus rail is connected to the 5V pin of the board, the upper one to the battery holder. Never join the two plus rails. The minus rails do belong together: without a common minus the driver cannot understand the signals of the board."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "bb",
+     "L-24"
+    ],
+    [
+     "bb",
+     "R-24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motoru sürücüsüne tak",
+    "en": "Plug the motor into its driver"
+   },
+   "text": {
+    "tr": "Motorun beyaz fişi sürücü kartındaki yuvaya tek yönde girer. Motor 240 mA kadar çeker, kartın bir pini ise 20 mA verebilir. Aradaki sürücü bu akımı pinler yerine besleme hattından alır.",
+    "en": "The white plug of the motor fits into the socket of the driver board in one direction only. The motor takes about 240 mA, but a pin of the board can give 20 mA. The driver in between takes this current from the supply instead of the pins."
+   },
+   "pins": [
+    [
+     "motor",
+     "A"
+    ],
+    [
+     "motor",
+     "B"
+    ],
+    [
+     "motor",
+     "C"
+    ],
+    [
+     "motor",
+     "D"
+    ],
+    [
+     "motor",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sürücüyü karta bağla",
+    "en": "Connect the driver"
+   },
+   "text": {
+    "tr": "IN1, IN2, IN3 ve IN4 sırayla D8, D9, D10 ve D11'e gider. Sürücünün artı ucu üstteki artı raya, eksi ucu üstteki eksi raya bağlanır. Dört pil 6 V verir, sürücü bunun yaklaşık 1 V'unu kendinde tutar, motora 5 V kalır.",
+    "en": "IN1, IN2, IN3 and IN4 go to D8, D9, D10 and D11 in this order. The plus contact of the driver goes to the upper plus rail, the minus contact to the upper minus rail. Four cells give 6 V, the driver keeps about 1 V of it and 5 V are left for the motor."
+   },
+   "pins": [
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN2"
+    ],
+    [
+     "drv",
+     "IN3"
+    ],
+    [
+     "drv",
+     "IN4"
+    ],
+    [
+     "drv",
+     "VIN"
+    ],
+    [
+     "drv",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kumanda kolunu bağla",
+    "en": "Connect the joystick"
+   },
+   "text": {
+    "tr": "GND alttaki eksi raya, 5V alttaki artı raya, VRx A0'a gider. Kol iki potansiyometredir: VRx sağ-sol, VRy ileri-geri. Bize şimdilik biri yeter.",
+    "en": "GND goes to the lower minus rail, 5V to the lower plus rail and VRx to A0. The stick is two potentiometers: VRx for left and right, VRy for up and down. One is enough for now."
+   },
+   "pins": [
+    [
+     "joy",
+     "GND"
+    ],
+    [
+     "joy",
+     "5V"
+    ],
+    [
+     "joy",
+     "VRx"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Döndür",
+    "en": "Turn it"
+   },
+   "text": {
+    "tr": "Stepper kütüphanesi Arduino IDE ile birlikte gelir. Programı yükle ve kolu it: çok itersen hızlı, az itersen yavaş döner. Motorun miline kartondan bir daire yapıştır, üstüne sergilemek istediğin şeyi koy.",
+    "en": "The Stepper library comes with the Arduino IDE. Upload the program and push the stick: far for fast, a little for slow. Glue a cardboard disc to the shaft and put something on it that you want to show."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Stepper.h>\n\nconst int STICK_PIN = A0;\nconst int STEPS = 2048;               // bir tam tur kaç adım?\nStepper motor(STEPS, 8, 10, 9, 11);   // IN1, IN3, IN2, IN4: ortadaki ikisi yer değiştirir\n\nvoid rest() {                         // akımı kes, motor ısınmasın\n  for (int pin = 8; pin <= 11; pin++) {\n    digitalWrite(pin, LOW);\n  }\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int push = analogRead(STICK_PIN) - 512;  // ortada 0\n  int force = abs(push);\n  if (force < 60) {                        // kol ortada: dur\n    rest();\n    return;\n  }\n  motor.setSpeed(map(force, 60, 512, 2, 14));  // dakikada 2 ile 14 tur\n  if (push > 0) {\n    motor.step(8);\n  } else {\n    motor.step(-8);\n  }\n}\n",
+  "en": "#include <Stepper.h>\n\nconst int STICK_PIN = A0;\nconst int STEPS = 2048;               // how many steps make one turn?\nStepper motor(STEPS, 8, 10, 9, 11);   // IN1, IN3, IN2, IN4: the middle two are swapped\n\nvoid rest() {                         // no current, so the motor stays cool\n  for (int pin = 8; pin <= 11; pin++) {\n    digitalWrite(pin, LOW);\n  }\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int push = analogRead(STICK_PIN) - 512;  // 0 in the middle\n  int force = abs(push);\n  if (force < 60) {                        // stick in the middle: stop\n    rest();\n    return;\n  }\n  motor.setSpeed(map(force, 60, 512, 2, 14));  // 2 to 14 turns a minute\n  if (push > 0) {\n    motor.step(8);\n  } else {\n    motor.step(-8);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu motorun servo ya da düz motordan farkı ne?",
+    "en": "How is this motor different from a servo or a plain motor?"
+   },
+   "answer": {
+    "tr": "Düz motor durmadan döner, nerede olduğunu bilmez. Servo yarım tur içinde bir açıya gider. Adım motoru istediğin kadar tur atar ve her adımı sayılır: 512 adım tam çeyrek turdur.",
+    "en": "A plain motor just keeps turning and does not know where it is. A servo goes to an angle within half a turn. A stepper turns as far as you like and every step is counted: 512 steps are exactly a quarter turn."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Hızı 14 yerine 30 yaparsan ne olur?",
+    "en": "What happens if you write 30 instead of 14?"
+   },
+   "answer": {
+    "tr": "Motor titrer ama dönmez. İçindeki dişliler çok küçültür, mil o hıza yetişemez ve adım kaçırır. Bu motor 5 V ile dakikada yaklaşık 15 turun üstüne çıkamaz.",
+    "en": "The motor hums but does not turn. Its gears reduce the speed a lot, the rotor cannot keep up and misses steps. With 5 V this motor cannot go much above 15 turns a minute."
+   }
+  }
+ ]
+}

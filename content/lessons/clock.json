@@ -1,0 +1,349 @@
+{
+ "id": "clock",
+ "order": 24,
+ "minutes": 30,
+ "title": {
+  "tr": "Masa saati",
+  "en": "Desk clock"
+ },
+ "summary": {
+  "tr": "Elektrik kesilse de saati unutmayan bir masa saati yap.",
+  "en": "Build a desk clock that keeps the time even without power."
+ },
+ "project": {
+  "format": 1,
+  "name": "Desk clock",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "tm",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     26,
+     -40
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rtc",
+    "item": "generic/ds3231-zs-042",
+    "at": [
+     104,
+     66
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "tm",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "tm",
+     "DIO"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "tm",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "tm",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "rtc",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "rtc",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "rtc",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "rtc",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Raylara güç ver",
+    "en": "Power the rails"
+   },
+   "text": {
+    "tr": "Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. İki kısa kabloyla üstteki rayları da alttakilere bağla. Kartta tek bir 5V pini var; raylar onu çoğaltır.",
+    "en": "Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. Join the upper rails to the lower ones with two short wires. The board has only one 5V pin; the rails multiply it."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "bb",
+     "L+25"
+    ],
+    [
+     "bb",
+     "R+25"
+    ],
+    [
+     "bb",
+     "L-24"
+    ],
+    [
+     "bb",
+     "R-24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "CLK D2'ye, DIO D3'e gider. VCC artı raya, GND eksi raya.",
+    "en": "CLK goes to D2 and DIO to D3. VCC goes to the plus rail, GND to the minus rail."
+   },
+   "pins": [
+    [
+     "tm",
+     "CLK"
+    ],
+    [
+     "tm",
+     "DIO"
+    ],
+    [
+     "tm",
+     "VCC"
+    ],
+    [
+     "tm",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saat modülünü bağla",
+    "en": "Connect the clock module"
+   },
+   "text": {
+    "tr": "SDA A4'e, SCL A5'e gider; Uno'da bu iki iş hep bu pinlerdedir. VCC artı raya, GND eksi raya. Modülün arkasındaki pil kart kapalıyken de saati işletir.",
+    "en": "SDA goes to A4 and SCL to A5; on an Uno these two jobs always sit on these pins. VCC goes to the plus rail, GND to the minus rail. The coin cell on the back keeps the clock running while the board is off."
+   },
+   "pins": [
+    [
+     "rtc",
+     "SDA"
+    ],
+    [
+     "rtc",
+     "SCL"
+    ],
+    [
+     "rtc",
+     "VCC"
+    ],
+    [
+     "rtc",
+     "GND"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pile dikkat et",
+    "en": "Mind the battery"
+   },
+   "text": {
+    "tr": "Bu modüllerin çoğu takılı pili şarj etmeye çalışır, ama CR2032 şarj edilmez. Modülü sürekli 5 V'a takılı bırakacaksan şarj edilebilen LIR2032 kullan ya da modülün üstünde \"201\" yazan küçük direncin yanındaki diyodu bir büyüğe söktür.",
+    "en": "Most of these modules try to charge the cell, but a CR2032 cannot be charged. If the module stays on 5 V for long, use a rechargeable LIR2032 or have an adult remove the small diode next to the resistor marked \"201\"."
+   }
+  },
+  {
+   "title": {
+    "tr": "Kütüphaneleri kur ve yükle",
+    "en": "Install the libraries and upload"
+   },
+   "text": {
+    "tr": "Kütüphane yöneticisinden RTClib (Adafruit) ve TM1637 (Avishay Orpaz) kütüphanelerini kur. Program ilk yüklendiğinde saati bilgisayarından alır. Ekranda saat ile dakika yazar, ortadaki iki nokta saniyede bir yanıp söner.",
+    "en": "Install the libraries RTClib (Adafruit) and TM1637 (Avishay Orpaz) with the library manager. The first time it runs, the program takes the time from your computer. The display shows hours and minutes and the colon blinks every second."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <RTClib.h>\n#include <TM1637Display.h>\n\nRTC_DS3231 rtc;\nTM1637Display display(2, 3);  // CLK, DIO\n\nvoid setup() {\n  Serial.begin(9600);\n  display.setBrightness(3);   // 0 ile 7 arası\n  if (!rtc.begin()) {\n    Serial.println(\"Saat modülü bulunamadı, kabloları denetle\");\n    while (true) {\n    }\n  }\n  if (rtc.lostPower()) {      // pil bitmiş ya da yeni takılmış\n    rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // bilgisayarın saati\n  }\n}\n\nvoid loop() {\n  DateTime now = rtc.now();\n  int number = now.hour() * 100 + now.minute();  // 14:05 için 1405\n  if (now.second() % 2 == 0) {\n    display.showNumberDecEx(number, 0b01000000, true);  // iki nokta açık\n  } else {\n    display.showNumberDecEx(number, 0, true);\n  }\n  delay(200);\n}\n",
+  "en": "#include <Wire.h>\n#include <RTClib.h>\n#include <TM1637Display.h>\n\nRTC_DS3231 rtc;\nTM1637Display display(2, 3);  // CLK, DIO\n\nvoid setup() {\n  Serial.begin(9600);\n  display.setBrightness(3);   // 0 to 7\n  if (!rtc.begin()) {\n    Serial.println(\"No clock module found, check the wires\");\n    while (true) {\n    }\n  }\n  if (rtc.lostPower()) {      // the cell was empty or is new\n    rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // time of your computer\n  }\n}\n\nvoid loop() {\n  DateTime now = rtc.now();\n  int number = now.hour() * 100 + now.minute();  // 1405 for 14:05\n  if (now.second() % 2 == 0) {\n    display.showNumberDecEx(number, 0b01000000, true);  // with the colon\n  } else {\n    display.showNumberDecEx(number, 0, true);\n  }\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kart neden saati kendisi tutmuyor?",
+    "en": "Why does the board not keep the time itself?"
+   },
+   "answer": {
+    "tr": "Uno açıldığından beri geçen süreyi sayabilir ama kapanınca hepsini unutur. Ayrıca günde birkaç dakika şaşabilir. DS3231 sıcaklığa göre kendini düzeltir ve yılda birkaç dakikadan az şaşar.",
+    "en": "An Uno can count the time since it was switched on, but it forgets everything when the power goes. It can also be wrong by minutes a day. The DS3231 corrects itself for the temperature and is off by no more than a few minutes a year."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Yaz saati değişince ne yaparsın?",
+    "en": "What do you do when daylight saving time starts?"
+   },
+   "answer": {
+    "tr": "Programa bir kez rtc.adjust satırını koşulsuz yazıp yüklersin, sonra eski hâlini geri yüklersin. Daha rahatı, bir düğme ekleyip her basışta saati bir ileri almaktır.",
+    "en": "Upload the program once with the rtc.adjust line outside the if, then upload the normal version again. A nicer way is to add a button that moves the clock one hour ahead with every press."
+   }
+  }
+ ]
+}
