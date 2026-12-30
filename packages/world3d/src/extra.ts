@@ -1,7 +1,10 @@
 import { itemLights, itemScreens, itemSolids, itemTurning, PCB_THICKNESS, type Item, type Light, type PropValues, type Turning } from '@coff/catalog';
 import type { Picture, PinSource, Placed } from '@coff/project';
 import * as THREE from 'three';
-import { itemHeight, makePiece, standing, type Body, type Materials } from './body.ts';
+import { heightAt, itemHeight, makePiece, standing, type Body, type Materials } from './body.ts';
+
+/** In front of the picture on the lid, which is pulled forward itself. */
+const ABOVE = { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -16 } as const;
 
 interface Screen {
   mesh: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
@@ -46,7 +49,7 @@ export class Extra {
     const glass = Math.max(0, ...itemSolids(item, props).flatMap(({ solid }) => (solid.material === 'screen' && solid.body !== 'dome' && solid.body !== 'rod' ? [base + solid.z[1]] : [])));
     this.screens = itemScreens(item, props).map((screen) => {
       const canvas = document.createElement('canvas');
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(...screen.size), new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -16 }));
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(...screen.size), new THREE.MeshBasicMaterial({ transparent: true, ...ABOVE }));
       mesh.rotation.set(-Math.PI / 2, 0, (-screen.rot * Math.PI) / 180);
       mesh.position.set(screen.at[0], (glass || itemHeight(item, props)) + 0.03, screen.at[1]);
       mesh.visible = false;
@@ -54,12 +57,11 @@ export class Extra {
       return { mesh, canvas, version: -1 };
     });
 
-    const top = itemHeight(item, props) + 0.02;
     this.bars = itemLights(item, props).flatMap((light) => {
       if (!light.to) return [];
       const [[ax, ay], [bx, by]] = [light.at, light.to];
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(bx - ax, by - ay) + 1.4 * light.r, 0.06, 2 * light.r), new THREE.MeshBasicMaterial({ color: light.color }));
-      mesh.position.set((ax + bx) / 2, top, (ay + by) / 2);
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(bx - ax, by - ay) + 1.4 * light.r, 0.06, 2 * light.r), new THREE.MeshBasicMaterial({ color: light.color, ...ABOVE }));
+      mesh.position.set((ax + bx) / 2, heightAt(item, props, light.at) + 0.05, (ay + by) / 2);
       mesh.rotation.y = -Math.atan2(by - ay, bx - ax);
       mesh.visible = false;
       this.group.add(mesh);

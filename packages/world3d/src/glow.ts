@@ -10,10 +10,12 @@ export class Glow {
 
   constructor() {
     const material = new THREE.ShaderMaterial({
-      uniforms: { scale: { value: 1000 } },
+      uniforms: { scale: { value: 1000 }, paint: { value: 0 } },
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.CustomBlending,
+      blendSrc: THREE.OneFactor,
+      blendDst: THREE.OneMinusSrcAlphaFactor,
       vertexShader: `
         uniform float scale;
         attribute float size;
@@ -28,13 +30,17 @@ export class Glow {
           gl_Position = projectionMatrix * seen;
         }`,
       fragmentShader: `
+        uniform float paint;
         varying vec4 vTint;
         void main() {
           float r = length(gl_PointCoord - 0.5) * 2.0;
           if (r > 1.0) discard;
           float light = pow(1.0 - r, 2.2) + 0.8 * smoothstep(0.32, 0.0, r);
-          gl_FragColor = vec4(mix(vTint.rgb, vec3(1.0), 0.6 * smoothstep(0.25, 0.0, r)), vTint.a * min(1.0, light));
+          float strength = vTint.a * min(1.0, light);
+          gl_FragColor = vec4(mix(vTint.rgb, vec3(1.0), 0.45 * smoothstep(0.2, 0.0, r)), 1.0);
           #include <colorspace_fragment>
+          // The middle hides what is below it, or the light of a white body would only look white. Around it light is added.
+          gl_FragColor = vec4(gl_FragColor.rgb * strength, mix(0.85 * vTint.a * smoothstep(0.34, 0.2, r), strength, paint));
         }`,
     });
     this.points = new THREE.Points(new THREE.BufferGeometry(), material);
@@ -47,6 +53,11 @@ export class Glow {
   /** Pixels that one unit covers at a distance of one unit. */
   setScale(scale: number): void {
     this.points.material.uniforms.scale!.value = scale;
+  }
+
+  /** In a bright room light cannot be added any more; there it is painted. */
+  setBright(bright: boolean): void {
+    this.points.material.uniforms.paint!.value = bright ? 1 : 0;
   }
 
   begin(): void {

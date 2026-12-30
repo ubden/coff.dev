@@ -1,11 +1,11 @@
-import { hitBoxes, itemLights, PCB_THICKNESS, type Item, type Point } from '@coff/catalog';
+import { hitBoxes, itemLights, PCB_THICKNESS, type Item, type Light, type Point } from '@coff/catalog';
 import { sameTarget, uidsOf, WIRE_TONES, wirePoints, type DeskEvents, type Look, type Target } from '@coff/canvas';
 import { deskBox, gripAt, itemGrips, pinDirection, pluggedHoles, toDesk, toItem, type End, type Items, type PinSource, type Placed, type Project } from '@coff/project';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { itemHeight, makeBody, Materials, pinTop, standing, type Body } from './body.ts';
+import { heightAt, itemHeight, makeBody, Materials, pinTop, standing, type Body } from './body.ts';
 import { Extra } from './extra.ts';
 import { Glow } from './glow.ts';
 
@@ -23,7 +23,11 @@ interface Kind {
   body: Body;
   meshes: THREE.InstancedMesh[];
   uids: string[];
+  /** Its lights, each with the height of the surface it sits in. */
+  lights: { light: Light; height: number }[];
 }
+
+const lightsOf = ({ item, placed: { props } }: View): Kind['lights'] => itemLights(item, props).map((light) => ({ light, height: heightAt(item, props, light.at) + 0.5 }));
 
 /** Parts of the tube of a wire: along it and around it. */
 const TUBE = [40, 8] as const;
@@ -151,7 +155,7 @@ export class World {
     this.shade.material.opacity = look === 'dark' ? 0.5 : 0.26;
     this.sky.groundColor.set(look === 'dark' ? '#0c1216' : '#8b9da5');
     // Added light cannot be seen on white.
-    this.glow.points.material.blending = look === 'dark' ? THREE.AdditiveBlending : THREE.NormalBlending;
+    this.glow.setBright(look !== 'dark');
     this.invalidate();
   }
 
@@ -205,7 +209,7 @@ export class World {
     }
     for (const [key, group] of groups) {
       let kind = this.kinds.get(key);
-      if (!kind) this.kinds.set(key, (kind = { body: makeBody(group[0]!.item, group[0]!.placed.props, this.materials), meshes: [], uids: [] }));
+      if (!kind) this.kinds.set(key, (kind = { body: makeBody(group[0]!.item, group[0]!.placed.props, this.materials), meshes: [], uids: [], lights: lightsOf(group[0]!) }));
       if (kind.uids.length !== group.length) this.populate(kind, group.length);
       kind.uids = group.map((v) => v.placed.uid);
       group.forEach((view, i) => {
@@ -406,7 +410,7 @@ export class World {
     // An arm that moves takes its shadow along.
     for (const extra of this.extras.values()) if (extra.show(live)) this.renderer.shadowMap.needsUpdate = true;
     glow.begin();
-    for (const { placed, item, base } of live ? this.views.values() : []) {
+    for (const { placed, item, key, base } of live ? this.views.values() : []) {
       const shine = (at: Point, height: number, size: number, color: string, alpha: number) => {
         const [x, y] = toDesk(placed, item, at);
         glow.add(x, base + height, y, size, color, alpha);
@@ -418,15 +422,14 @@ export class World {
       for (const grip of itemGrips(item, placed.props)) if (grip.does === 'press' && live!.read(placed.uid, `closed:${grip.pin ?? grip.contact}`)?.on) shine(grip.at, top + 0.8, Math.max(6, Math.min(...grip.size) * 1.6), '#ffb23e', 0.8);
       const sound = item.category === 'sound' ? live!.read(placed.uid, 'sound') : undefined;
       if (sound?.on) shine([item.size[0] / 2, item.size[1] / 2], top + 1.5, Math.min(...item.size) * (1.6 + 0.8 * ((performance.now() / 600) % 1)), '#5cc8ff', 0.25 + 0.45 * (sound.level ?? 1));
-      for (const light of itemLights(item, placed.props)) {
+      for (const { light, height } of this.kinds.get(key)?.lights ?? []) {
         const pin = light.signal?.slice(light.signal.indexOf(':') + 1);
         const { on, level = 1, color } = live!.read(placed.uid, pin ?? '') ?? {};
         if (light.signal?.startsWith('pin-low:') ? on !== false : !on) continue;
         const tone = color === undefined ? light.color : `#${color.toString(16).padStart(6, '0')}`;
-        const height = item.pcb ? standing(item) + 3 : top;
         // The bar of a digit lights up as a body of its own and only glimmers around it.
         if (light.to) shine([(light.at[0] + light.to[0]) / 2, (light.at[1] + light.to[1]) / 2], height, light.r * 9, tone, 0.3 * level);
-        else shine(light.at, height, light.r * 7 * (0.5 + 0.5 * level), tone, 0.25 + 0.75 * level);
+        else shine(light.at, height, light.r * 7 * (0.7 + 0.3 * level), tone, 0.25 + 0.75 * level);
       }
     }
     glow.end();

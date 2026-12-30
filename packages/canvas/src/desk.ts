@@ -836,8 +836,10 @@ export class Desk {
   /** A lamp shines around itself. The bar of a digit is seen as a bar first. */
   private lightUp(light: Light, color: number, level: number, at: (p: Point) => Point, marks: Graphics, shine: (p: Point, r: number, color: number, alpha: number, to?: Point) => void): void {
     if (!light.to) {
+      // First its own colour, or a light on a white body would only look pale.
+      marks.circle(...at(light.at), light.r * U).fill({ color, alpha: 0.2 + 0.6 * level });
       shine(light.at, light.r * 3.6 * (0.6 + 0.4 * level), color, 0.85 * (0.25 + 0.75 * level));
-      return shine(light.at, light.r * 1.5, 0xffffff, 0.55 * level);
+      return shine(light.at, light.r * 1.1, 0xffffff, 0.5 * level);
     }
     const alpha = 0.3 + 0.7 * level;
     marks.moveTo(...at(light.at)).lineTo(...at(light.to)).stroke({ width: 2 * light.r * U, color, alpha, cap: 'round' });

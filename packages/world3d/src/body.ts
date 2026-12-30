@@ -1,4 +1,4 @@
-import { BLEED, itemSolids, paintItem, paintTurning, PCB_THICKNESS, pcbMaterial, rectPath, type Item, type Material, type PlacedSolid, type PropValues, type Solid, type Turning } from '@coff/catalog';
+import { BLEED, itemSolids, paintItem, paintTurning, PCB_THICKNESS, pcbMaterial, rectPath, type Item, type Material, type PlacedSolid, type Point, type PropValues, type Solid, type Turning } from '@coff/catalog';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -87,6 +87,19 @@ export function itemHeight(item: Item, props?: PropValues, owner?: string): numb
   const base = item.pcb ? standing(item) + PCB_THICKNESS : 0;
   const solids = itemSolids(item, props).filter((s) => owner === undefined || s.owner === owner);
   return Math.max(base, ...solids.map((s) => base + topOf(s.solid)));
+}
+
+/** Height of the surface that is seen from above at a point of the item. */
+export function heightAt(item: Item, props: PropValues | undefined, [x, y]: Point): number {
+  const base = item.pcb ? standing(item) + PCB_THICKNESS : 0;
+  const under = itemSolids(item, props).filter(({ solid: o, at, rot }) => {
+    const a = (-rot * Math.PI) / 180;
+    const [dx, dy] = [x - at[0], y - at[1]];
+    const [u, v] = [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
+    if (o.body === 'box') return Math.abs(u - o.at[0]) <= o.size[0] / 2 && Math.abs(v - o.at[1]) <= o.size[1] / 2;
+    return (o.body === 'cylinder' || o.body === 'dome') && Math.hypot(u - o.at[0], v - o.at[1]) <= o.r;
+  });
+  return Math.max(base, ...under.map((s) => base + topOf(s.solid)));
 }
 
 function shapesOf(d: string): THREE.Shape[] {
