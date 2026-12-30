@@ -22,7 +22,7 @@ Windows, macOS, Linux · internetsiz çalışır · ücretsiz ve açık kaynak
 |---|---|
 | Windows 10 ve 11 | `Coff.dev_…_x64-setup.exe` |
 | macOS 13.3 ve sonrası | Apple çipli Mac için `Coff.dev_…_aarch64.dmg`, Intel için `Coff.dev_…_x64.dmg` |
-| Linux, x86-64, 2022 ve sonrası | `.AppImage`, `.deb` ya da `.rpm` |
+| Linux, x86-64, Ubuntu 22.04 ya da o kadar yeni bir sistem | `.AppImage`, `.deb` ya da `.rpm` |
 
 Hepsi [sürümler sayfasında](https://github.com/ubden/coff.dev/releases). Sayfa boşsa ilk önizleme hazırlanıyor demektir; o zamana kadar [kaynaktan çalıştır](#kaynaktan-çalıştır). winget ve Microsoft Store ilk önizlemeden sonra gelir.
 
@@ -104,7 +104,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <details>
 <summary><b>Henüz çalışmayanlar</b></summary>
 
-- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Şablonlar, isim alanları, başka sınıftan türeyen sınıflar ve kendi işleçlerin henüz çalışmaz; program hangi satır olduğunu söyler.
+- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Şablonlar, isim alanları, başka sınıftan türeyen sınıflar, yıkıcılar, union ve kendi işleçlerin henüz çalışmaz; program hangi satır olduğunu söyler.
 - MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
 - Raspberry Pi 3, 4, 5 ve Zero 2 W kablolanır ve denetlenir ama henüz program çalıştırmaz.
 - 310 parçanın 192'sinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.

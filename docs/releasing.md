@@ -9,7 +9,7 @@ The program in the window is the page in `apps/desktop/src`. The window around i
 3. Tag the commit `v0.2.0` and push the tag. [release.yml](../.github/workflows/release.yml) checks everything, builds the packages and puts them into a **draft**. If a system fails, run that job again while the release is still a draft.
 4. All four systems are green? Install the draft on a clean computer and try it.
 5. Publish the draft. [channels.yml](../.github/workflows/channels.yml) writes the channels, and installed programs find the new version within four hours.
-6. On a computer with the version before, open the page About and update. If that fails, put the last `preview.json` and `stable.json` back into the release `updates`, so that nobody else gets it, and release a new version. A version that is out is never replaced.
+6. On a computer with the version before, open the page About and update. If that fails, take `preview.json` and `stable.json` out of the files `channels-before` of the workflow run and put them back into the release `updates`, so that nobody else gets it, and release a new version. A version that is out is never replaced.
 
 Versions before 1.0.0 and versions with a `-` are previews. They go to the preview channel only.
 
@@ -30,7 +30,7 @@ Versions before 1.0.0 and versions with a `-` are previews. They go to the previ
 | What | Where |
 |---|---|
 | Versions of the crates | `apps/desktop/src-tauri/Cargo.lock`, made with `cargo generate-lockfile`, or from the files of a run of the checks |
-| Public key for updates, made with `npx @tauri-apps/cli@2.13.1 signer generate` | `plugins.updater.pubkey` in `tauri.conf.json` |
+| Public key for updates, made with `npx @tauri-apps/cli@2.13.1 signer generate -w <file outside of the repository>`. Without `-w` it shows the private key on the screen | `plugins.updater.pubkey` in `tauri.conf.json` |
 | Private key and its password | secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` of the environment `release`, which only tags `v*` may use |
 | Identity in the Microsoft Store | variables `STORE_NAME`, `STORE_PUBLISHER`, `STORE_PUBLISHER_NAME`, from "Product identity" in Partner Center |
 

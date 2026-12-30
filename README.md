@@ -22,7 +22,7 @@ Windows, macOS, Linux · works offline · free and open source
 |---|---|
 | Windows 10 and 11 | `Coff.dev_…_x64-setup.exe` |
 | macOS 13.3 and newer | `Coff.dev_…_aarch64.dmg` for Apple chips, `Coff.dev_…_x64.dmg` for Intel |
-| Linux, x86-64, from the year 2022 on | `.AppImage`, `.deb` or `.rpm` |
+| Linux, x86-64, Ubuntu 22.04 or a system as new | `.AppImage`, `.deb` or `.rpm` |
 
 All of them are on the [releases page](https://github.com/ubden/coff.dev/releases). If it is still empty, the first preview is being built; until then, [run it from the source](#run-it-from-the-source). winget and the Microsoft Store follow after the first preview.
 
@@ -104,7 +104,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <details>
 <summary><b>What does not work yet</b></summary>
 
-- Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. Templates, namespaces, classes built on other classes and own operators do not work yet; the program tells you the line.
+- Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. Templates, namespaces, classes built on other classes, destructors, unions and own operators do not work yet; the program tells you the line.
 - MicroPython behaves like version 1.25 and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
 - The Raspberry Pi 3, 4, 5 and Zero 2 W can be wired and checked, but run no program yet.
 - 192 of the 310 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.

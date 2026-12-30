@@ -82,16 +82,22 @@ pub fn serial_open(path: String, speed: u32, heard: Channel<InvokeResponseBody>,
     let end = over.clone();
     let ear = thread::spawn(move || {
         let mut bytes = [0u8; 4096];
+        // A board that was pulled out can look like a line that ends again and again.
+        let mut ends = 0;
         while !end.load(Ordering::Relaxed) {
             match from.read(&mut bytes) {
-                Ok(0) => thread::sleep(PATIENCE),
-                Ok(n) => {
+                Ok(0) if ends < 10 => {
+                    ends += 1;
+                    thread::sleep(PATIENCE);
+                }
+                Ok(n) if n > 0 => {
+                    ends = 0;
                     if heard.send(InvokeResponseBody::Raw(bytes[..n].to_vec())).is_err() {
                         return;
                     }
                 }
                 Err(e) if matches!(e.kind(), ErrorKind::TimedOut | ErrorKind::Interrupted | ErrorKind::WouldBlock) => {}
-                Err(_) => {
+                _ => {
                     let _ = heard.send(InvokeResponseBody::Raw(Vec::new()));
                     return;
                 }
