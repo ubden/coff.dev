@@ -48,7 +48,7 @@
     {"use": "block", "at": [21.1, 13.05], "w": 1.5, "h": 1.6, "tone": "#e9edee", "r": 0.1, "height": 2.25},
     {"use": "block", "at": [21.65, 10.85], "w": 1.9, "h": 1.7, "tone": "#dfe4e6", "r": 0.1, "height": 2.25},
     {"use": "block", "at": [21.75, 10.85], "w": 0.95, "h": 0.95, "tone": "#7a7fa6", "r": 0.05, "height": 2.3},
-    {"use": "sot23", "id": "regulator", "at": [14.6, 10.9], "rot": 90, "pins": 5, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "sot23", "id": "regulator", "at": [14.6, 10.9], "rot": 90, "pins": 5, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VCC pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VCC to the 3.3 V the chip wants."}},
     {"use": "sot23", "id": "shifter", "at": [17, 5.2], "rot": 90, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "5 V ile çalışan bir kartın sinyallerini çipin gerilimine indirir. Bu yüzden Arduino Uno'ya araya parça koymadan bağlanır.", "en": "Lowers the signals of a 5 V board to the voltage of the chip. That is why it connects to an Arduino Uno without a part in between."}},
     {"use": "sot23", "at": [17, 16.9], "rot": -90},
     {"use": "passive", "at": [13.6, 5.5], "rot": 90, "kind": "r", "size": "0603"},
@@ -77,7 +77,7 @@
   "guide": [
     {"text": {"tr": "Kabloyu yuvaya tak. VCC'yi 5 V ya da 3,3 V pinine, GND'yi GND pinine bağla. Kablo ucunda önce yuvadaki sırayı kontrol et: SDA, SCL, GND, VCC.", "en": "Plug in the cable. Connect VCC to 5 V or 3.3 V and GND to GND. Check the order at the socket first: SDA, SCL, GND, VCC."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit VEML7700 kitaplığıyla da okunur: begin() ile başlat, readLux() ile oku. Hazır kitaplıklar eski veri sayfasının katsayısını kullanır: çıkan lüks, yeni sayfaya göre yaklaşık yüzde 14 düşük kalır.", "en": "The Adafruit VEML7700 library reads it too: start with begin() and read with readLux(). The ready libraries use a factor of an older data sheet: their lux is about 14 percent lower than the new sheet says."}},
+    {"text": {"tr": "Adafruit VEML7700 kütüphanesiyle da okunur: begin() ile başlat, readLux() ile oku. Hazır kütüphaneler eski veri sayfasının katsayısını kullanır: çıkan lüks, yeni sayfaya göre yaklaşık yüzde 14 düşük kalır.", "en": "The Adafruit VEML7700 library reads it too: start with begin() and read with readLux(). The ready libraries use a factor of an older data sheet: their lux is about 14 percent lower than the new sheet says."}},
     {"text": {"tr": "Çip güçlü ışıkta eksik sayar. readLux(VEML_LUX_AUTO) hem ayarı kendisi seçer hem bunu düzeltir, ama yanıtı birkaç saniye sürebilir.", "en": "The chip counts too little in strong light. readLux(VEML_LUX_AUTO) picks the settings itself and corrects this, but its answer can take a few seconds."}}
   ],
   "sources": [
@@ -87,5 +87,5 @@
     {"id": "appnote", "title": "Designing the VEML7700 Into an Application, document 84323, Vishay Semiconductors", "url": "https://www.vishay.com/docs/84323/designingveml7700.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 30 x 22 mm and the order at the socket: DFRobot wiki. Places of the parts, holes and print: measured in the board picture on the wiki, with the board size as the ruler. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The library of DFRobot is not in the simulator, that of Adafruit is. Places carry the error of a picture, about 0.3 mm. The simulator uses 0.0042 lux per count from the data sheet of 2024; the wiki still says 0.0036."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The library of DFRobot is not in the simulator, that of Adafruit is. Places carry the error of a picture, about 0.3 mm. The simulator uses 0.0042 lux per count from the data sheet of 2024; the wiki still says 0.0036."}
 }

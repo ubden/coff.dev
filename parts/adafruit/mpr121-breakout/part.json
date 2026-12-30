@@ -103,5 +103,5 @@
     {"id": "datasheet", "title": "MPR121 data sheet, Rev. 4, Freescale Semiconductor (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/MPR121.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Photo of the product page for the colour of the plugs. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "How much a finger adds (10 pF) is our choice; the data sheet names no value. Feeling a hand from a distance and using pads as pins for lights are not simulated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Only the first two of the four addresses can be entered in this file; SDA and SCL as address choices are told in the text. How much a finger adds (10 pF) is our choice; the data sheet names no value. Feeling a hand from a distance and using pads as pins for lights are not simulated."}
 }

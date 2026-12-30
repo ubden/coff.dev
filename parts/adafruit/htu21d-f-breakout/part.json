@@ -37,7 +37,7 @@
     {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.5, "ring": 0.55},
     {"use": "led-chip", "id": "power-led", "at": [3.56, 5.21], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
     {"use": "passive", "kind": "r", "size": "0603", "at": [5.59, 5.33], "rot": 90},
-    {"use": "chip", "id": "sensor", "w": 3, "h": 3, "sides": [0, 0], "lead": "none", "height": 0.85, "mark": "none", "title": {"tr": "HTU21D-F çipi", "en": "HTU21D-F chip"}, "info": {"tr": "Üstündeki açıklıktan hava girer. Beyaz koruyucu kaplama varsa onu çıkarma; açıklığa su ve yapıştırıcı değdirme.", "en": "Air enters through the opening on its top. If there is a white cover, leave it on; keep water and glue away from the opening."}, "at": [12.7, 8.89]},
+    {"use": "chip", "id": "sensor", "w": 3, "h": 3, "sides": [0, 0], "lead": "none", "height": 0.85, "mark": "none", "title": {"tr": "HTU21D-F çipi", "en": "HTU21D-F chip"}, "info": {"tr": "Üstündeki beyaz süzgeç havayı içeri alır, tozu dışarıda tutar. Onu çıkarma; su ve yapıştırıcı değdirme.", "en": "The white filter on top lets the air in and keeps dust out. Leave it on and keep water and glue away."}, "at": [12.7, 8.89]},
     {"use": "silk-text", "at": [7.75, 16.89], "text": "VIN", "size": 1.1, "weight": 700},
     {"use": "silk-text", "at": [10.29, 13.59], "text": "3Vo", "size": 1.1, "weight": 700},
     {"use": "silk-text", "at": [12.83, 16.89], "text": "GND", "size": 1.1, "weight": 700},
@@ -46,7 +46,7 @@
     {"use": "silk-text", "at": [13.46, 1.14], "text": "HTU21D-F", "size": 1.6, "weight": 700},
     {"use": "silk-text", "at": [14.22, 3.18], "text": "Temp & Humidity", "size": 1.1, "weight": 700},
     {"use": "silk-text", "at": [1.11, 4.82], "text": "on", "size": 1.1, "weight": 700},
-    {"use": "disc", "at": [12.7, 8.89], "d": 1.5, "tone": "#e9e9e4", "height": 0.87}
+    {"use": "block", "at": [12.43, 8.89], "w": 1.85, "h": 2.35, "tone": "#f2f2f0", "r": 0.4, "height": 0.95}
   ],
   "limits": {
     "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Power Pins, VIN: a voltage regulator on board that will take 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
@@ -60,8 +60,8 @@
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit_HTU21DF kütüphanesinin örneğini aç. Aynı çip için SparkFunHTU21D kütüphanesi de vardır; ikisinden birini seç.", "en": "Open the example of the Adafruit_HTU21DF library. There is also the SparkFunHTU21D library for the same chip; choose one of them."}},
-    {"text": {"tr": "Kartı kendi ısınan bir parçanın yanına koyma. Birkaç derecelik fark nemi de yanlış gösterir.", "en": "Do not put the board next to a part that gets warm. A few degrees make the humidity wrong too."}}
+    {"text": {"tr": "Adafruit_HTU21DF kütüphanesinin HTU21DFtest örneğini aç. Aynı çip için SparkFunHTU21D kütüphanesi de vardır; ikisinden birini seç.", "en": "Open the example HTU21DFtest of the Adafruit_HTU21DF library. There is also the SparkFunHTU21D library for the same chip; choose one of them."}},
+    {"text": {"tr": "Kartı ısınan bir parçanın yanına koyma. Birkaç derecelik fark nem değerini de bozar.", "en": "Do not put the board next to a part that gets warm. A few degrees make the humidity wrong too."}}
   ],
   "sources": [
     {"id": "product", "title": "Adafruit HTU21D-F Temperature and Humidity Sensor Breakout Board, product 1899, Adafruit", "url": "https://www.adafruit.com/product/1899", "accessed": "2026-12-30"},
@@ -70,5 +70,5 @@
     {"id": "design", "title": "Adafruit HTU21D Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-HTU21D-Breakout-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. STEMMA QT version. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Older boards without STEMMA QT plugs have another shape and are not drawn. The register for a flat battery is not followed."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Older boards without STEMMA QT plugs have another shape and are not drawn. The register for a flat battery is not followed. What the power light draws is in no document."}
 }

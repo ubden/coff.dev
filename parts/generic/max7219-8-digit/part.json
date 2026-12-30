@@ -54,10 +54,10 @@
     {"text": {"tr": "İkinci bir modül için sağdaki beş deliği onun soldaki beş deliğine bağla.", "en": "For a second module connect the five holes on the right to the five holes on its left."}, "pins": ["VCC2", "GND2", "DOUT", "CS2", "CLK2"]}
   ],
   "sources": [
-    {"id": "chip", "title": "MAX7219/MAX7221 Serially Interfaced, 8-Digit LED Display Drivers, rev 6, Analog Devices (Maxim)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/max7219-max7221.pdf", "accessed": "2026-12-30"},
-    {"id": "shop", "title": "MAX7219 8 digit 7 segment display module, ControllersTech (shop page with measured photo)", "url": "https://shop.controllerstech.com/products/max7219-8-digit-7-segment-display-module", "accessed": "2026-12-30"},
-    {"id": "photo", "title": "MAX7219 8 digit seven segment LED display module, ThingsInNet (photos of front and back)", "url": "https://thingsinnet.com/product/max7219-8-digit-seven-segment-led-display-module", "accessed": "2026-12-30"}
+    {"id": "chip", "title": "MAX7219/MAX7221 Serially Interfaced, 8-Digit LED Display Drivers, rev 6, Analog Devices (Maxim)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/max7219-max7221.pdf", "accessed": "2026-12-31"},
+    {"id": "shop", "title": "MAX7219 8 digit 7 segment display module, ControllersTech (shop page with measured photo)", "url": "https://shop.controllerstech.com/products/max7219-8-digit-7-segment-display-module", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "MAX7219 8 digit seven segment LED display module, ThingsInNet (photos of front and back)", "url": "https://thingsinnet.com/product/max7219-8-digit-seven-segment-led-display-module", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Board 82 x 15 mm: measured photo of the ControllersTech page. Holes, pin rows, digit blocks and prints: judged from the front photo of the ThingsInNet page with these measures and the pin spacing of 2.54 mm as the scale. On the real board the right digit block reaches about 1 mm further to the right and covers half of the holes; it is moved so that they can be used. The names of the holes on the right stand only on the back. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Unbranded module, versions differ (another one is 71 x 22 mm with a socketed chip). That digit 0 is on the right is told by several tutorials for this board and was not measured. The digit size of 9.14 mm is the usual one of 0.36 inch blocks. The resistor that sets the current of the lights was not measured."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Unbranded module, versions differ. That digit 0 is on the right comes from tutorials and was not measured. The digit size of 9.14 mm is the usual one of 0.36 inch blocks. One shop gives 4.7 to 5.3 V for the module; the limits here are those of the chip. The resistor that sets the current was not measured."}
 }

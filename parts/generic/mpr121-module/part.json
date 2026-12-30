@@ -65,14 +65,15 @@
   "limits": {
     "supplyVoltsMin": {"value": 2.5, "source": "original", "where": "Product Overview of the board with the same parts: no regulation on the board, the voltage supplied should be between 2.5 and 3.6VDC", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
     "supplyVoltsMax": {"value": 3.6, "source": "original", "where": "Product Overview of the board with the same parts: no regulation on the board, the voltage supplied should be between 2.5 and 3.6VDC", "when": {"tr": "Çalışma aralığının üst ucu. Kartta regülatör yoktur, 5 V verme.", "en": "Upper end of the working range. There is no regulator, never give it 5 V."}},
-    "supplyMilliamps": {"value": 0.393, "source": "datasheet", "where": "Table 5, Average Supply Current, Run Mode @ 1 ms sample period, typical 393 µA", "when": {"tr": "Yalnız çip, on iki uca bakarken.", "en": "The chip alone while it looks at the twelve pads."}}
+    "supplyMilliamps": {"value": 0.393, "source": "datasheet", "where": "Table 5, Average Supply Current, Run Mode @ 1 ms sample period, typical 393 µA", "when": {"tr": "Yalnız çip, on iki uca bakarken.", "en": "The chip alone while it looks at the twelve pads."}},
+    "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 3, Absolute Maximum Ratings: SCL, SDA and IRQ at most VDD + 0.3 V", "when": {"tr": "Besleme 3,3 V iken kesin sınır. Aşınca çip bozulabilir.", "en": "Absolute limit with a 3.3 V supply. Beyond it the chip can be damaged."}}
   },
   "i2c": {"addresses": ["0x5a"], "source": "shop"},
   "senses": [{"id": "pads"}],
   "works": {"as": "mpr121", "pins": {"in": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"], "out": "IRQ"}, "source": "datasheet", "where": "Table 2, Register Map, and sections 5.1 to 5.11"},
   "guide": [
     {"text": {"tr": "3.3V pinini 3,3 V'a, GND pinini GND'ye bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect 3.3V to 3.3 V and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["3V3", "GND"]},
-    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21. Uno 5 V ile çalışır, onda araya iki yönlü seviye çevirici koy.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32. An Uno works with 5 V; with it put a two-way level shifter in between."}, "pins": ["SCL", "SDA"]},
     {"text": {"tr": "Adafruit MPR121 kütüphanesini kur. Adafruit_MPR121 cap; yaz, setup içinde cap.begin(0x5A) ile başlat. loop içinde cap.touched() sana bir sayı verir; bu sayının 3 numaralı biti 1 ise 3 numaralı uca dokunuluyordur: if (cap.touched() & (1 << 3)).", "en": "Install the Adafruit MPR121 library. Write Adafruit_MPR121 cap; and start it in setup with cap.begin(0x5A). In loop cap.touched() gives you a number; when bit 3 of that number is 1, pad 3 is being touched: if (cap.touched() & (1 << 3))."}},
     {"text": {"tr": "Uçlardan birine bir tel tak, telin öteki ucunu bir muza, bir kaşığa ya da alüminyum folyoya bağla. Telleri kısa tut: uzun teller de parmak gibi görünür.", "en": "Put a wire into one of the pads and connect its other end to a banana, a spoon or a piece of foil. Keep the wires short: long ones look like fingers too."}},
     {"text": {"tr": "Program başlarken uçlara dokunma. Çip o anda parmaksız halini öğrenir; parmağın üstündeyse ilk dokunuşu fark etmez.", "en": "Do not touch the pads while the program starts. At that moment the chip learns how they look without a finger; if yours is on one, it misses the first touch."}}
@@ -84,5 +85,5 @@
     {"id": "datasheet", "title": "MPR121 data sheet, Rev. 4, Freescale Semiconductor (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/datasheets/MPR121.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Pins, holes and parts: read from the open Eagle file of the board that this one is a copy of, and compared with the photos of the shop; the shop gives 30 x 20 x 2 mm. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "How much a finger adds (10 pF) is our choice; the data sheet names no value. Boards of other makers may carry a regulator. Feeling a hand from a distance and using pads as pins for lights are not simulated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "How much a finger adds (10 pF) is our choice; the data sheet names no value. Boards of other makers may carry a regulator. Feeling a hand from a distance and using pads as pins for lights are not simulated."}
 }

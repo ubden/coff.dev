@@ -27,8 +27,8 @@
   ],
   "joined": [["DS", "DS2"], ["SCL", "SCL2"], ["SDA", "SDA2"], ["VCC", "VCC2"], ["GND", "GND2"]],
   "drawing": [
-    {"use": "mounting-hole", "at": [2.3, 25.8], "d": 3, "ring": 0.55},
-    {"use": "mounting-hole", "at": [25.6, 25.8], "d": 3, "ring": 0.55},
+    {"use": "mounting-hole", "at": [2.3, 25.8], "d": 3},
+    {"use": "mounting-hole", "at": [25.6, 25.8], "d": 3},
     {"use": "mounting-hole", "at": [14.5, 22.4], "d": 1.6, "ring": 0.55},
     {"use": "silk-frame", "at": [26.5, 12.57], "w": 2.4, "h": 18, "width": 0.2},
     {"use": "silk-frame", "at": [1.4, 14.68], "w": 2.4, "h": 12.6, "width": 0.2},
@@ -83,7 +83,7 @@
     {"text": {"tr": "Arkadaki yuvaya şarj edilen bir LIR2032 pil tak. CR2032 takma.", "en": "Put a rechargeable LIR2032 into the holder on the back. Do not use a CR2032."}},
     {"text": {"tr": "VCC pinini kartın 5 V pinine, GND pinini GND'ye bağla.", "en": "Connect VCC to 5 V of the board and GND to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla: Uno'da A4 ve A5. İki pin sırası da aynı işi görür, birini kullanman yeter.", "en": "Connect SDA and SCL to the pins with the same names: A4 and A5 on an Uno. Both rows of pins do the same; one of them is enough."}, "pins": ["SDA", "SCL"]},
-    {"text": {"tr": "RTClib kitaplığındaki RTC_DS1307 sınıfını kullan. Saati ilk seferde rtc.adjust ile ayarla, sonra bu satırı sil.", "en": "Use the class RTC_DS1307 of the library RTClib. Set the time once with rtc.adjust, then remove that line."}},
+    {"text": {"tr": "RTClib kütüphanesindeki RTC_DS1307 sınıfını kullan. Saati ilk seferde rtc.adjust ile ayarla, sonra bu satırı sil.", "en": "Use the class RTC_DS1307 of the library RTClib. Set the time once with rtc.adjust, then remove that line."}},
     {"text": {"tr": "Bellek çipini ayrıca kullanabilirsin, adresi 0x50. Her yazmadan sonra delay(10); ile bekle.", "en": "You can use the memory chip as well, its address is 0x50. Wait with delay(10); after each write."}}
   ],
   "sources": [
@@ -92,5 +92,5 @@
     {"id": "memory", "title": "AT24C32 2-Wire Serial EEPROM, Rev. 0336, Atmel", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc0336.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Size and holes: shop page. Places of the pins and parts: photo of the chip side on the same page, drawn over a millimetre grid; the pins are 2.54 mm apart. Drawn from scratch, without logos. The battery holder is on the back and is not drawn.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "What BAT is joined with was not measured. Other sellers have the memory at 0x57 or leave out the glass diode. The page gives 28 x 28 mm as an approximate size."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "What BAT is joined with was not measured. Other sellers have the memory at 0x57 or leave out the glass diode. The page gives 28 x 28 mm as an approximate size."}
 }

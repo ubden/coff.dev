@@ -126,9 +126,9 @@
   ],
   "limits": {
     "supplyVoltsMin": {"value": 4.5, "source": "chip", "where": "Section 8, electrical parameters, valid for VDD = 4.5 to 5.5 V", "when": {"tr": "Işıkların veri sayfasındaki değerler bu gerilimden başlar. 5 V için yapılmıştır.", "en": "The values in the data sheet of the lights start here. Made for 5 V."}},
-    "supplyVoltsMax": {"value": 5.5, "source": "chip", "where": "Section 7, absolute maximum ratings, power supply voltage -0.5 to +5.5 V", "when": {"tr": "Işıkların bozulmadan dayandığı en üst uç. Normalde 5 V ver.", "en": "The very edge the lights survive. Normally give them 5 V."}},
-    "supplyMilliampsPeak": {"value": 3840, "source": "chip", "where": "Section 8, largest LED output current 20 mA for each color, times 3 colors and 64 lights (calculated)", "when": {"tr": "64 ışığın hepsi tam parlaklıkta beyaz yanarken, en kötü durum. Böyle kullanma: kart çok ısınır.", "en": "With all 64 lights at full brightness white, the worst case. Do not use it like that: the board gets very hot."}},
-    "ioVoltsMax": {"value": 5.3, "source": "chip", "where": "Section 7, absolute maximum ratings, logic input voltage up to VDD + 0.3 V; calculated for VDD = 5 V", "when": {"tr": "5 V ile beslenirken veri ve saat uçlarının dayandığı en üst uç. Normalde 5 V sinyal ver.", "en": "The very edge data and clock survive on a 5 V supply. Normally give them 5 V signals."}}
+    "supplyVoltsMax": {"value": 5.5, "source": "chip", "where": "Section 8, electrical parameters, valid for VDD = 4.5 to 5.5 V; section 7 gives the same 5.5 V as absolute maximum", "when": {"tr": "Çalışma aralığının üst ucu. Işıkların dayandığı sınır da aynıdır, bu yüzden 5 V ver.", "en": "The top end of the working range. It is also the edge the lights survive, so give them 5 V."}},
+    "supplyMilliampsPeak": {"value": 2560, "source": "product", "where": "Description: each LED draws as much as 40 mA, up to 2.5 A per panel; 40 mA times 64 lights (calculated)", "when": {"tr": "64 ışığın hepsi tam parlaklıkta beyaz yanarken, en kötü durum. Böyle kullanma: üretici, kartın aşırı ısınıp eriyebileceğini yazar. Olağan kullanımda yaklaşık 500 mA çeker.", "en": "With all 64 lights at full brightness white, the worst case. Do not use it like that: the maker writes that the board can overheat and melt. Usual pictures take about 500 mA."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "chip", "where": "Section 7, absolute maximum ratings, logic input voltage up to VDD + 0.3 V, taken without the 0.3 V", "when": {"tr": "5 V ile beslenirken. Veri ve saat uçlarına beslemeden daha yüksek gerilim verme.", "en": "With a supply of 5 V. Never give data and clock more than the supply."}}
   },
   "works": {"as": "apa102", "pins": {"data": "DIN", "clock": "CIN", "next": "DOUT", "nextClock": "COUT"}, "source": "chip", "where": "Section 9, feature descriptions: serial data structure, 256 grey levels, 5-bit brightness"},
   "guide": [
@@ -139,11 +139,11 @@
     {"text": {"tr": "Bir ışığın numarası satır x 8 + sütundur. Satırlar uçların olduğu üst kenardan, sütunlar CIN tarafından sayılır.", "en": "The number of a light is row x 8 + column. Rows count from the top edge with the pads, columns from the side of CIN."}}
   ],
   "sources": [
-    {"id": "product", "title": "Adafruit DotStar High Density 8x8 Grid, 64 RGB LED Pixels (product 3444), Adafruit", "url": "https://www.adafruit.com/product/3444", "accessed": "2026-12-30"},
-    {"id": "files", "title": "Adafruit DotStar High Density 8x8 Grid PCB files (open hardware design file, CC BY-SA)", "url": "https://github.com/adafruit/DotStar-2020-8x8-Matrix-PCB", "accessed": "2026-12-30"},
-    {"id": "chip", "title": "SK9822 integrated light source intelligent control LED, SHIJI Lighting (same messages as APA102; copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/2343/SK9822_SHIJI.pdf", "accessed": "2026-12-30"},
-    {"id": "library", "title": "Adafruit DotStar library, README and header", "url": "https://github.com/adafruit/Adafruit_DotStar", "accessed": "2026-12-30"}
+    {"id": "product", "title": "Adafruit DotStar High Density 8x8 Grid, 64 RGB LED Pixels (product 3444), Adafruit", "url": "https://www.adafruit.com/product/3444", "accessed": "2026-12-31"},
+    {"id": "files", "title": "Adafruit DotStar High Density 8x8 Grid PCB files (open hardware design file, CC BY-SA)", "url": "https://github.com/adafruit/DotStar-2020-8x8-Matrix-PCB", "accessed": "2026-12-31"},
+    {"id": "chip", "title": "SK9822 integrated light source intelligent control LED, SHIJI Lighting (same messages as APA102; copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/2343/SK9822_SHIJI.pdf", "accessed": "2026-12-31"},
+    {"id": "library", "title": "Adafruit DotStar library, README and header", "url": "https://github.com/adafruit/Adafruit_DotStar", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Outline, lights, holes and pads: board file. Names of the pads from the photo of the back. The pads are on the back, so from the front the row is the other way round. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The data sheet of the 2020 size was not found; voltage and current come from the SK9822 in the 5050 size, which takes the same messages. The two extra power pads in the middle of the back are left out."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The data sheet of the 2020 size was not found; the voltages come from the SK9822 in the 5050 size, which takes the same messages. That sheet allows 60 mA for each light, the maker of the panel says 40 mA. The two extra power pads in the middle of the back are left out."}
 }

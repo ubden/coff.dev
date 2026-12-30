@@ -14,8 +14,8 @@
   "pins": [
     {"id": "GND", "at": [8.89, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
     {"id": "3V3", "at": [11.43, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "5 V bağlama. Çip en çok 3,6 V ile çalışır, kartta regülatör yok.", "en": "Do not connect 5 V. The chip works with at most 3.6 V and the board has no regulator."}, "source": "product"}]},
-    {"id": "SDA", "at": [13.97, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 2.2 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 2.2 kΩ resistor is already on the board."}, "source": "design"}]},
-    {"id": "SCL", "at": [16.51, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 2.2 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 2.2 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]}
+    {"id": "SDA", "at": [13.97, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 2,2 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 2.2 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [16.51, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 2,2 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 2.2 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]}
   ],
   "drawing": [
     {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
@@ -57,8 +57,8 @@
   "guide": [
     {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "SparkFun VEML7700 kitaplığını kur. Önce Wire.begin(), sonra begin(), sonra getLux(). Wire.begin() unutulursa sensör bulunamaz.", "en": "Install the SparkFun VEML7700 library. First Wire.begin(), then begin(), then getLux(). Without Wire.begin() the sensor is not found."}},
-    {"text": {"tr": "Hazır kitaplıklar eski veri sayfasının katsayısını kullanır: çıkan lüks, yeni sayfaya göre yaklaşık yüzde 14 düşük kalır. Güçlü ışıkta fark büyür, çünkü bu kitaplık eğriyi düzeltmez.", "en": "The ready libraries use a factor of an older data sheet: their lux is about 14 percent lower than the new sheet says. In strong light the gap grows, as this library does not correct the curve."}}
+    {"text": {"tr": "SparkFun VEML7700 kütüphanesini kur. Önce Wire.begin(), sonra begin(), sonra getLux(). Wire.begin() unutulursa sensör bulunamaz.", "en": "Install the SparkFun VEML7700 library. First Wire.begin(), then begin(), then getLux(). Without Wire.begin() the sensor is not found."}},
+    {"text": {"tr": "Hazır kütüphaneler eski veri sayfasının katsayısını kullanır: çıkan lüks, yeni sayfaya göre yaklaşık yüzde 14 düşük kalır. Güçlü ışıkta fark büyür, çünkü bu kütüphane eğriyi düzeltmez.", "en": "The ready libraries use a factor of an older data sheet: their lux is about 14 percent lower than the new sheet says. In strong light the gap grows, as this library does not correct the curve."}}
   ],
   "sources": [
     {"id": "product", "title": "SparkFun Ambient Light Sensor, VEML7700 (Qwiic), SPX-18981, SparkFun", "url": "https://www.sparkfun.com/products/18981", "accessed": "2026-12-30"},
@@ -67,5 +67,5 @@
     {"id": "design", "title": "SparkFun Ambient Light Sensor VEML7700 (open KiCad design files), SparkFun", "url": "https://github.com/sparkfun/SparkFun_Ambient_Light_Sensor-VEML7700", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open KiCad file of the maker. Colour and print: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The shop page still gives older numbers (0.005 lux per count, 167 klx); the drawing and the simulator follow the data sheet of 2024. The solder pads that switch off the resistors and the power light are left out."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The shop page still gives older numbers (0.005 lux per count, 167 klx); the drawing and the simulator follow the data sheet of 2024. The solder pads that switch off the resistors and the power light are left out."}
 }

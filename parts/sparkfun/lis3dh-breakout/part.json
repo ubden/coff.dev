@@ -6,7 +6,7 @@
   "name": "SparkFun Triple Axis Accelerometer Breakout - LIS3DH",
   "title": {"tr": "İvme sensörü (SparkFun LIS3DH)", "en": "Acceleration sensor (SparkFun LIS3DH)"},
   "category": "sensor",
-  "summary": {"tr": "Üç yönde ivmeyi ölçen küçük kırmızı kart. Eğimi, sallanmayı ve vuruşu bulur; bir adım sayar ya da titreyen çamaşır makinesini izleyen bir alarm yapabilirsin. Yalnız 3,3 V ile çalışır: regülatörü yoktur, 5 V onu bozar.", "en": "A small red board that measures acceleration in three directions. It finds tilt, shaking and taps; make a step counter or an alarm that watches a trembling washing machine. It only runs on 3.3 V: it has no regulator and 5 V destroys it."},
+  "summary": {"tr": "Üç yönde ivmeyi ölçen küçük kırmızı kart. Eğimi, sallanmayı ve vuruşu bulur; bir adımsayar ya da çamaşır makinesinin durduğunu haber veren bir kutu yapabilirsin. Yalnız 3,3 V ile çalışır: regülatörü yoktur, 5 V onu bozar.", "en": "A small red board that measures acceleration in three directions. It finds tilt, shaking and taps; make a step counter or a box that tells you when the washing machine has stopped. It only runs on 3.3 V: it has no regulator and 5 V destroys it."},
   "chip": "LIS3DH",
   "aliases": ["SEN-13963", "13963", "LIS3DH", "ivme", "ivmeölçer", "eğim", "sallanma", "dokunma", "vuruş", "titreşim", "accelerometer", "tilt", "shake", "tap", "click", "vibration", "I2C", "SPI", "adım sayar", "step counter"],
   "size": [22.86, 12.7],
@@ -71,9 +71,9 @@
   "works": {"as": "lis3dh", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Table 21 Register address map and the register descriptions; Table 4 and Table 10 to 14 for sensitivity and output data rates"},
   "guide": [
     {"text": {"tr": "VCC pinini 3,3 V'a, GND pinini GND'ye bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect VCC to 3.3 V and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["VCC", "GND"]},
-    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "SparkFunLIS3DH kütüphanesini kur. LIS3DH myIMU; satırı I2C ve 0x19 adresi demektir; setup içinde myIMU.begin() çağır, loop içinde myIMU.readFloatAccelX() ivmeyi g olarak verir.", "en": "Install the SparkFunLIS3DH library. The line LIS3DH myIMU; means I2C and the address 0x19; call myIMU.begin() in setup, and in loop myIMU.readFloatAccelX() gives the acceleration in g."}},
-    {"text": {"tr": "Adafruit_LIS3DH kütüphanesi de çalışır, ama o 0x18 adresini arar. Bu kart için lis.begin(0x19) yaz.", "en": "The Adafruit_LIS3DH library works as well, but it looks for the address 0x18. For this board write lis.begin(0x19)."}}
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21. Uno 5 V ile çalışır, onda araya iki yönlü seviye çevirici koy.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32. An Uno works with 5 V; with it put a two-way level shifter in between."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SparkFun LIS3DH kütüphanesini kur ve #include <SparkFunLIS3DH.h> yaz. LIS3DH myIMU; satırı I2C ve 0x19 adresi demektir; setup içinde myIMU.begin() çağır, loop içinde myIMU.readFloatAccelX() ivmeyi g olarak verir.", "en": "Install the SparkFun LIS3DH library and write #include <SparkFunLIS3DH.h>. The line LIS3DH myIMU; means I2C and the address 0x19; call myIMU.begin() in setup, and in loop myIMU.readFloatAccelX() gives the acceleration in g."}},
+    {"text": {"tr": "Adafruit LIS3DH kütüphanesi de çalışır, ama o 0x18 adresini arar. Bu kart için lis.begin(0x19) yaz.", "en": "The Adafruit LIS3DH library works as well, but it looks for the address 0x18. For this board write lis.begin(0x19)."}}
   ],
   "sources": [
     {"id": "product", "title": "SparkFun Triple Axis Accelerometer Breakout - LIS3DH, SEN-13963, SparkFun", "url": "https://www.sparkfun.com/products/13963", "accessed": "2026-12-30"},
@@ -82,5 +82,5 @@
     {"id": "datasheet", "title": "LIS3DH data sheet, STMicroelectronics", "url": "https://www.st.com/resource/en/datasheet/lis3dh.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Photo of the product page for the print on the chip. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The voltage inputs A1 to A3 and the temperature are not simulated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The voltage inputs A1 to A3 and the temperature are not simulated."}
 }

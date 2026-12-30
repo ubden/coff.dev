@@ -42,18 +42,18 @@
   "guide": [
     {"text": {"tr": "+ yazan VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. - yazan GND pinini kartın GND pinine bağla.", "en": "Connect VCC, marked +, to 5 V on an Arduino Uno or to 3.3 V on an ESP32 or a Pico. Connect GND, marked -, to GND of the board."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "D yazan SDA pinini kartının SDA pinine, C yazan SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA, marked D, to the SDA pin of your board and SCL, marked C, to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
-    {"text": {"tr": "Adafruit_LEDBackpack ve Adafruit_GFX kütüphanelerini kur. Programda Adafruit_8x16matrix kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit_LEDBackpack and Adafruit_GFX. Use Adafruit_8x16matrix in the program and write begin(0x70) in setup."}},
+    {"text": {"tr": "Adafruit LED Backpack ve Adafruit GFX kütüphanelerini kur. Programda Adafruit_8x16matrix kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit LED Backpack and Adafruit GFX. Use Adafruit_8x16matrix in the program and write begin(0x70) in setup."}},
     {"text": {"tr": "setup içine setRotation(1) yaz; pinler solda durunca yazı düz çıkar. Kayan yazı için imleci her adımda bir sola al, ekranı temizle ve yazıyı yeniden bas.", "en": "Write setRotation(1) in setup; with the pins at the left the writing is upright. For running text move the cursor one to the left in each step, clear the display and print the text again."}},
     {"text": {"tr": "Yazdıkların writeDisplay() satırından önce görünmez. Kütüphane resmi önce kartın belleğinde hazırlar.", "en": "Nothing shows before the line writeDisplay(). The library first prepares the picture in the memory of your board."}}
   ],
   "sources": [
-    {"id": "product", "title": "Adafruit 16x8 1.2\" LED Matrix + Backpack - Ultra Bright Round Red LEDs, product 2037, Adafruit", "url": "https://www.adafruit.com/product/2037", "accessed": "2026-12-30"},
-    {"id": "wiring", "title": "Adafruit LED Backpacks, 1.2\" 16x8 Matrix Arduino Setup, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/1-2-16x8-matrix-arduino-setup", "accessed": "2026-12-30"},
-    {"id": "address", "title": "Adafruit LED Backpacks, Changing I2C Address, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address", "accessed": "2026-12-30"},
-    {"id": "faq", "title": "Adafruit LED Backpacks, F.A.Q., Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/faq", "accessed": "2026-12-30"},
-    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-30"},
-    {"id": "design", "title": "Adafruit LED Backpacks (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpacks", "accessed": "2026-12-30"}
+    {"id": "product", "title": "Adafruit 16x8 1.2\" LED Matrix + Backpack - Ultra Bright Round Red LEDs, product 2037, Adafruit", "url": "https://www.adafruit.com/product/2037", "accessed": "2026-12-31"},
+    {"id": "wiring", "title": "Adafruit LED Backpacks, 1.2\" 16x8 Matrix Arduino Setup, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/1-2-16x8-matrix-arduino-setup", "accessed": "2026-12-31"},
+    {"id": "address", "title": "Adafruit LED Backpacks, Changing I2C Address, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address", "accessed": "2026-12-31"},
+    {"id": "faq", "title": "Adafruit LED Backpacks, F.A.Q., Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/faq", "accessed": "2026-12-31"},
+    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit LED Backpacks (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpacks", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Board size, holes and pins and the size of the display: read from the open Eagle file of the maker. Seen from the side with the lights; the chip and the small parts are on the other side. Drawn from scratch, without the logo. That the pins belong to the left: the guide says so at its end.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "STEMMA QT plugs on the back are not drawn. The guide says that 5 V is best and 3 V also seems to work, while the data sheet of the chip starts at 4.5 V. The two matrices and the pins come unsoldered."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "STEMMA QT plugs on the back are not drawn. The guide says that 5 V is best and 3 V also seems to work, while the data sheet of the chip starts at 4.5 V. The two matrices and the pins come unsoldered."}
 }

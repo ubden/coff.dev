@@ -136,10 +136,10 @@
     {"text": {"tr": "Bir sensörle konuşmadan önce kanalını aç: Wire.beginTransmission(0x70); Wire.write(1 << 0); Wire.endTransmission(); Buradaki 0 kanalın numarasıdır.", "en": "Open the channel before you talk to a sensor: Wire.beginTransmission(0x70); Wire.write(1 << 0); Wire.endTransmission(); The 0 is the number of the channel."}}
   ],
   "sources": [
-    {"id": "guide", "title": "Qwiic MUX Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/qwiic-mux-hookup-guide/all", "accessed": "2026-12-30"},
-    {"id": "datasheet", "title": "TCA9548A 8-Channel I2C Switch with Reset, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf", "accessed": "2026-12-30"},
-    {"id": "design", "title": "Qwiic Mux TCA9548A (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/Qwiic_Mux_TCA9548A", "accessed": "2026-12-30"}
+    {"id": "guide", "title": "Qwiic MUX Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/qwiic-mux-hookup-guide/all", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "TCA9548A 8-Channel I2C Switch with Reset, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Qwiic Mux TCA9548A (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/Qwiic_Mux_TCA9548A", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Pins are drawn at the contacts inside the plugs. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Colours were not compared with a photo. The first version, BOB-14685, has only one main plug and its power light in another place. The order of the wires in the two main plugs follows from the other eight, which use the same plug."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The first version, BOB-14685, has only one main plug and its power light in another place. The order of the wires in the two main plugs follows from the other eight, which use the same plug, and from the board file."}
 }

@@ -6,7 +6,7 @@
   "name": "GY-213V-HDC1080",
   "title": {"tr": "HDC1080 nem ve sıcaklık modülü (GY-213V)", "en": "HDC1080 humidity and temperature module (GY-213V)"},
   "category": "sensor",
-  "summary": {"tr": "Nemi ve sıcaklığı I2C ile veren küçük mor kart. Sıcaklıkta yaklaşık 0,2, nemde yaklaşık 2 puan doğrulukla ölçer. Kartta regülatör yoktur ve arkasında 3,3 V ile beslenmesi yazılıdır.", "en": "A small purple board that gives humidity and temperature over I2C. It measures to within about 0.2 degrees and 2 points of humidity. It has no regulator, and the print on its back asks for 3.3 V."},
+  "summary": {"tr": "Nemi ve sıcaklığı I2C ile veren küçük mor kart. Sıcaklıkta yaklaşık 0,2 °C, nemde yaklaşık %2 yanılabilir. Kartta regülatör yoktur ve arkasında 3,3 V ile beslenmesi yazılıdır.", "en": "A small purple board that gives humidity and temperature over I2C. It may be off by about 0.2 °C and 2 % of humidity. It has no regulator, and the print on its back asks for 3.3 V."},
   "chip": "HDC1080",
   "aliases": ["CJMCU-1080", "GY213V", "HDC1000", "Texas Instruments", "nem", "sıcaklık", "humidity", "temperature", "I2C", "0x40"],
   "size": [15.24, 15.24],
@@ -39,7 +39,7 @@
     "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "Section 7.3 recommended operating conditions, VDD 2.7 to 5.5 V", "when": {"tr": "Çipin çalışma aralığının alt ucu.", "en": "Lower end of the working range of the chip."}},
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 7.3 recommended operating conditions, VDD 2.7 to 5.5 V", "when": {"tr": "Çipin çalışma aralığının üst ucu. Aynı mor kart Si7021 ya da HTU21D ile de satılır; onlar 5 V'a dayanmaz.", "en": "Upper end of the working range of the chip. The same purple board is also sold with a Si7021 or HTU21D, and those do not stand 5 V."}},
     "supplyMilliamps": {"value": 0.19, "source": "datasheet", "where": "Section 7.5, supply current during a humidity measurement, typical 190 µA", "when": {"tr": "Yalnız çip, nemi ölçtüğü anda. Isıtıcısı açılırsa 7,2 mA daha çeker.", "en": "The chip alone, at the moment it measures humidity. Its heater adds 7.2 mA when switched on."}},
-    "ioVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 7.1 gives 6 V as the absolute maximum of SCL and SDA; section 7.3 works up to 5.5 V", "when": {"tr": "SCL ve SDA için.", "en": "For SCL and SDA."}}
+    "ioVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Section 7.3 recommended operating conditions, supply up to 5.5 V; section 7.6, SCL and SDA are read against VDD", "when": {"tr": "SCL ve SDA için.", "en": "For SCL and SDA."}}
   },
   "i2c": {"addresses": ["0x40"], "source": "datasheet"},
   "senses": [{"id": "celsius"}, {"id": "humidity"}],
@@ -47,7 +47,7 @@
   "guide": [
     {"text": {"tr": "+ pinini kartının 3,3 V pinine, - pinini GND pinine bağla. Sıraya dikkat et: kırmızı SparkFun HTU21D kartında artı ile eksi yer değiştirmiştir.", "en": "Connect + to the 3.3 V pin of your board and - to GND. Mind the order: on the red HTU21D board of SparkFun plus and minus are swapped."}, "pins": ["3V3", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "ClosedCube_HDC1080 kütüphanesini kur ve hdc1080.begin(0x40) yaz. readTemperature() ve readHumidity() her çağrıda yeni bir ölçüm yapar.", "en": "Install the library ClosedCube_HDC1080 and write hdc1080.begin(0x40). readTemperature() and readHumidity() take a new measurement at every call."}},
+    {"text": {"tr": "ClosedCube HDC1080 kütüphanesini kur, hdc1080demo örneğini aç; adres orada hdc1080.begin(0x40) olarak yazılıdır. readTemperature() ve readHumidity() her çağrıda yeni bir ölçüm yapar.", "en": "Install the library ClosedCube HDC1080 and open its example hdc1080demo; the address is written there as hdc1080.begin(0x40). readTemperature() and readHumidity() take a new measurement at every call."}},
     {"text": {"tr": "INA219 akım sensörü de 0x40 adresini kullanır. İkisini aynı hatta bağlayacaksan INA219 kartının adresini değiştir.", "en": "The current sensor INA219 uses 0x40 too. To have both on the same lines change the address of the INA219 board."}}
   ],
   "sources": [
@@ -58,5 +58,5 @@
     {"id": "sparkfun", "title": "HTU21D Breakout (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/HTU21D_Breakout", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Pins, print, colour and places of the parts: photos of both sides. Size and holes: the photos agree with the open SparkFun board of the same shape, with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The board has no maker who publishes a drawing, so the size is within about half a millimetre. The heater can be switched on, but its warmth is not in the values."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The board has no maker who publishes a drawing, so the size is within about half a millimetre. The heater can be switched on, but its warmth is not in the values."}
 }

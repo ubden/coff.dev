@@ -55,13 +55,14 @@
   ],
   "limits": {
     "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Power pins, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının alt ucu.", "en": "For the Vin pin, lower end of the working range."}},
-    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power pins, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu. Ekranın kendisi regülatörden 3,3 V alır.", "en": "For the Vin pin, upper end of the working range. The screen itself gets 3.3 V from the regulator."}}
+    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power pins, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu. Ekranın kendisi regülatörden 3,3 V alır.", "en": "For the Vin pin, upper end of the working range. The screen itself gets 3.3 V from the regulator."}},
+    "ioVoltsMax": {"value": 5, "source": "product", "where": "Description: Everything is 3 or 5V logic safe", "when": {"tr": "Kartın giriş pinleri. Seviye çevirici ekran için gerilimi indirir.", "en": "The input pins of the board. The level shifter lowers the voltage for the display."}}
   },
   "works": {"as": "ssd1680", "pins": {"command": "DC", "select": "ECS", "reset": "RST", "busy": "BUSY"}, "source": "pinouts", "where": "Data control pins: ECS, D/C, RST, BUSY"},
   "guide": [
     {"text": {"tr": "Vin pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCK ve MOSI pinlerini kartının SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23. ECS, D/C, RST ve BUSY dört boş dijital pine gider.", "en": "Connect SCK and MOSI to the SPI pins of your board: 13 and 11 on an Uno, 18 and 23 on an ESP32. ECS, D/C, RST and BUSY go to four free digital pins."}, "pins": ["SCK", "MOSI", "ECS", "DC", "RST", "BUSY"]},
-    {"text": {"tr": "Programda Adafruit_ThinkInk kütüphanesini ve ThinkInk_213_Mono_GDEY0213B74 sınıfını kullan. Ağustos 2024 öncesinin kartlarında cam başkadır.", "en": "In the program use the library Adafruit_ThinkInk with the class ThinkInk_213_Mono_GDEY0213B74. Boards from before August 2024 have another glass."}},
+    {"text": {"tr": "Adafruit EPD kütüphanesini kur; programda Adafruit_ThinkInk.h dosyasını ve ThinkInk_213_Mono_GDEY0213B74 sınıfını kullan. Ağustos 2024 öncesinin kartlarında cam başkadır.", "en": "Install the library Adafruit EPD; in the program use its file Adafruit_ThinkInk.h with the class ThinkInk_213_Mono_GDEY0213B74. Boards from before August 2024 have another glass."}},
     {"text": {"tr": "Uno ile çalışırken SRCS ve MISO pinlerini de bağla; resim karttaki bellek çipinde hazırlanır.", "en": "With an Uno connect SRCS and MISO too; the picture is prepared in the memory chip of the board."}, "pins": ["SRCS", "MISO"]},
     {"text": {"tr": "Resim değişirken ekran birkaç kez yanıp söner, bu birkaç saniye sürer. Ekranı üç dakikadan sık yenileme.", "en": "While the picture changes, the screen flickers a few times for a few seconds. Do not refresh it more often than every three minutes."}}
   ],
@@ -71,5 +72,5 @@
     {"id": "panel", "title": "2.13inch e-Paper V4 specification, Waveshare: glass of the same size with the same chip", "url": "https://files.waveshare.com/upload/4/4e/2.13inch_e-Paper_V4_Specification.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 61.5 x 39.3 mm: product page. Holes, pins, glass and names: measured on the photo of the front on the product page. Size of the glass and the picture: specification of a glass with the same chip and dots. The card slot, the memory and the EYESPI socket are on the back. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The memory chip, the card slot and ENA are not calculated; the library keeps the picture in the memory of the board. No voltage limit for the signals is named, only that 3-5 V boards work. The three minutes are the advice of another maker for the same kind of glass."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The memory chip, the card slot and ENA are not calculated; the library keeps the picture in the memory of the board. Pins, holes and glass were measured on a photo, because no design file of this version was found. The three minutes are the advice of another maker for the same kind of glass."}
 }

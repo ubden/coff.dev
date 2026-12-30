@@ -53,7 +53,7 @@
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SPI hatlarını bağla: SCK → 13, MISO → 12, MOSI → 11, CS → 10 (Arduino Uno). ESP32'de 18, 19, 23 ve 5.", "en": "Connect the SPI lines: SCK to 13, MISO to 12, MOSI to 11, CS to 10 (Arduino Uno). On an ESP32 18, 19, 23 and 5."}, "pins": ["SCK", "MISO", "MOSI", "CS"]},
-    {"text": {"tr": "SPIMemory kitaplığında SPIFlash flash(10); ve flash.begin(); yaz. Sırası hep aynıdır: flash.eraseSector(0); flash.writeByte(0, 42); flash.readByte(0);", "en": "With the library SPIMemory write SPIFlash flash(10); and flash.begin();. The order is always the same: flash.eraseSector(0); flash.writeByte(0, 42); flash.readByte(0);"}}
+    {"text": {"tr": "SPIMemory kütüphanesinde SPIFlash flash(10); ve flash.begin(); yaz. Sırası hep aynıdır: flash.eraseSector(0); flash.writeByte(0, 42); flash.readByte(0);", "en": "With the library SPIMemory write SPIFlash flash(10); and flash.begin();. The order is always the same: flash.eraseSector(0); flash.writeByte(0, 42); flash.readByte(0);"}}
   ],
   "sources": [
     {"id": "product", "title": "Adafruit SPI FLASH Breakout, W25Q64, 64 MBit / 8 MByte, product 5636, Adafruit", "url": "https://www.adafruit.com/product/5636", "accessed": "2026-12-30"},
@@ -61,5 +61,5 @@
     {"id": "design", "title": "Adafruit SPI FLASH Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-SPI-FLASH-Breakout-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Colours were not compared with a photo. How much current the pin 3V3 may give to other parts was not read. The library that Adafruit names, Adafruit_SPIFlash, is not in the app; SPIMemory and the one of SparkFun are."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "How much current the pin 3V3 may give to other parts was not read. The library that Adafruit names, Adafruit_SPIFlash, is not in the app; SPIMemory and the one of SparkFun are."}
 }

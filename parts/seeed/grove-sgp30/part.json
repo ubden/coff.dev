@@ -18,6 +18,7 @@
     {"id": "GND", "at": [5.25, 8.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
   ],
   "drawing": [
+    {"use": "silk-path", "at": [28.51, 11.68], "w": 6.8, "h": 9, "width": 1, "color": "#dfe6ec", "d": "M-2.57 -4H3.17V4H-2.57"},
     {"use": "mounting-hole", "at": [10, 21.93], "d": 2.2},
     {"use": "mounting-hole", "at": [10, 1.93], "d": 2.2},
     {"use": "mounting-hole", "at": [40, 11.93], "d": 2.2},
@@ -68,6 +69,6 @@
     {"id": "sch", "title": "Grove - VOC and eCO2 Gas Sensor (SGP30) v1.0, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-VOC_and_eCO2_Gas_Sensor-SGP30/res/Grove-VOC_and_eCO2_Gas_Sensor%20-SGP30.zip", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Sensirion Gas Sensors Datasheet SGP30, version 1.0, May 2020", "url": "https://sensirion.com/media/documents/984E0DD5/61644B8B/Sensirion_Gas_Sensors_Datasheet_SGP30.pdf", "accessed": "2026-12-30"}
   ],
-  "drawingSource": "Outline: the usual Grove board of 20 x 40 mm. Places of the parts and printed names: read from the open board file. Drawn from scratch, without the logo of the maker.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "No document gives the answer of the sensor for a gas, so the way from the gas slider to ppb is our own. How the chip finds its zero anew over hours is left out. The eight test pads on the back are not counted as pins."}
+  "drawingSource": "Outline: the usual Grove board of 20 x 40 mm. Places of the parts and printed names: read from the open board file. The slot around the sensor is drawn as a light line. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-31", "open": "No document gives the answer of the sensor for a gas, so the way from the gas slider to ppb is our own. How the chip finds its zero anew over hours is left out. The eight test pads on the back are not counted as pins."}
 }

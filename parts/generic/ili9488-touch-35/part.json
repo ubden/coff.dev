@@ -8,7 +8,7 @@
   "category": "display",
   "summary": {"tr": "320 x 480 noktalı, büyük bir renkli ekran. Düğmeli bir kumanda paneli ya da birkaç ölçüm eğrisi rahatça sığar. Her nokta için üç bayt ister, bu yüzden küçük ekranlardan yavaştır.", "en": "A large colour display with 320 x 480 dots. There is room for a control panel with buttons or for several curves. It wants three bytes for each dot, so it is slower than small displays."},
   "chip": "ILI9488",
-  "aliases": ["ILI9488", "XPT2046", "TFT", "renkli ekran", "dokunmatik ekran", "touchscreen", "colour display", "color display", "LCD", "3.5 inch", "3,5 inç", "320x480", "480x320", "MSP3520", "SPI ekran", "Arduino_GFX", "480x320"],
+  "aliases": ["ILI9488", "XPT2046", "TFT", "renkli ekran", "dokunmatik ekran", "touchscreen", "colour display", "color display", "LCD", "3.5 inch", "3,5 inç", "320x480", "480x320", "MSP3520", "SPI ekran", "Arduino_GFX"],
   "size": [56.34, 98],
   "pcb": {"outline": {"shape": "rect", "radius": 0.3}, "color": "red", "pinText": null},
   "pins": [
@@ -37,7 +37,7 @@
     {"use": "mounting-hole", "at": [52.92, 3], "d": 3.2, "ring": true},
     {"use": "mounting-hole", "at": [52.92, 95], "d": 3.2, "ring": true},
     {"use": "silk-frame", "at": [28.17, 2], "w": 10.5, "h": 2.7, "width": 0.2},
-    {"use": "silk-text", "at": [34.96, 2], "text": "SD", "size": 1.35, "weight": 700},
+    {"use": "silk-text", "at": [34.96, 2], "text": "J4", "size": 1.35, "weight": 700},
     {"use": "silk-frame", "at": [28.17, 96], "w": 36, "h": 2.7, "width": 0.2},
     {"use": "silk-text", "at": [11.66, 94.5], "text": "VCC", "size": 0.9, "weight": 700, "align": "left", "rot": -90},
     {"use": "silk-text", "at": [14.2, 94.5], "text": "GND", "size": 0.9, "weight": 700, "align": "left", "rot": -90},
@@ -81,5 +81,5 @@
     {"id": "espi", "title": "TFT_eSPI, User_Setup.h with remarks about the ILI9488", "url": "https://github.com/Bodmer/TFT_eSPI/blob/master/User_Setup.h", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board, holes, both pin rows, panel and picture area: dimension drawing of the maker. Colours: photos on the same page. On the real board the pin names are printed on the back; here they are drawn on the front. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "This is the board MSP3520; many shops sell copies, and the version without touch leaves the T_ pins without function. The data sheet of the XPT2046 was not opened. The current is worked out from the power, not measured."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "This is the board MSP3520; many shops sell copies, and the version without touch leaves the T_ pins without function. The limits of the touch chip are not given. The current is worked out from the power, not measured."}
 }

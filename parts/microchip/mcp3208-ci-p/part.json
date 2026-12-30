@@ -46,8 +46,8 @@
     {"text": {"tr": "Programda SPI.h yeter: üç bayt yolla, son 12 biti al. Gerilim = sayı × VREF ÷ 4096.", "en": "In the program SPI.h is enough: send three bytes and take the last 12 bits. Voltage = number × VREF ÷ 4096."}}
   ],
   "sources": [
-    {"id": "datasheet", "title": "MCP3204/3208 2.7V 4-channel/8-channel 12-bit A/D converters with SPI serial interface datasheet, Microchip (DS21298E)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21298e.pdf", "accessed": "2026-12-30"}
+    {"id": "datasheet", "title": "MCP3204/3208 2.7V 4-channel/8-channel 12-bit A/D converters with SPI serial interface datasheet, Microchip (DS21298E)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21298e.pdf", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Microchip datasheet DS21298E: page 1 (package types) and page 15, table 3-1 (pin function table, PDIP with 16 legs). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Grade C and grade B differ only in how exact they are. The lowest voltage read as 1 and the highest pin voltage follow VDD, but the format holds one value each."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Grade C and grade B differ only in how exact they are. The sheet gives the clock limit only at 5 V and at 2.7 V, nothing in between."}
 }

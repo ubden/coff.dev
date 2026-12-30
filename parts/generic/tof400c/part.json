@@ -48,5 +48,5 @@
     {"id": "datasheet", "title": "VL53L1X datasheet, STMicroelectronics (copy at Pololu)", "url": "https://www.pololu.com/file/0J1506/vl53l1x.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, holes, cover and pins: read from the straight photo of the front at Otronic, scaled with the 2.54 mm pin spacing; that gives 19.8 x 11.7 mm, and espboards.dev says 20 x 11 mm. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Otronic gives another size (13 x 10.4 mm) that does not fit its own photo. How high the signals may be is only said in general (3-5 V systems). ST has published no register map, so the simulation follows the registers that the open libraries use."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Otronic names the chip VL53L1X; espboards.dev does too, but its program treats the module as a VL53L0X. Otronic gives a size (13 x 10.4 mm) that does not fit its own photo. How high the signals may be is only said in general (3-5 V systems). ST has published no register map; the simulation follows the open libraries."}
 }

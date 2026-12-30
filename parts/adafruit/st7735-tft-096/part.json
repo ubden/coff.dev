@@ -7,8 +7,8 @@
   "title": {"tr": "0,96 inç renkli ekran (Adafruit 3533)", "en": "0.96 inch colour display (Adafruit 3533)"},
   "category": "display",
   "summary": {"tr": "80 x 160 noktalı, parmak ucu büyüklüğünde uzun bir ekran. Bir satır yazı ve bir küçük resim için yeterlidir; takılabilir işlerde az yer kaplar. 5 V'luk kartla da doğrudan çalışır.", "en": "A long screen with 80 x 160 dots, about as large as a fingertip. Enough for a line of text and a small picture, and it takes little room in wearables. It works directly with a 5 V board too."},
-  "chip": "ST7735S",
-  "aliases": ["3533", "ST7735S", "renkli ekran", "ekran", "display", "colour screen", "color screen", "EYESPI", "microSD", "ST7735", "TFT", "LCD", "0.96", "0,96", "80x160", "160x80"],
+  "chip": "ST7735R",
+  "aliases": ["3533", "ST7735R", "renkli ekran", "ekran", "display", "colour screen", "color screen", "EYESPI", "microSD", "ST7735", "TFT", "LCD", "0.96", "0,96", "80x160", "160x80"],
   "size": [31.75, 27.81],
   "pcb": {"outline": {"shape": "path", "d": "M0 2.54A2.54 2.54 0 0 1 5.08 2.54V5.08H26.67V2.54A2.54 2.54 0 0 1 31.75 2.54V25.27A2.54 2.54 0 0 1 29.21 27.81H2.54A2.54 2.54 0 0 1 0 25.27z"}, "color": "black", "pinText": null},
   "pins": [
@@ -19,7 +19,7 @@
     {"id": "MISO", "at": [13.33, 25.4], "kind": "output", "side": "bottom", "optional": true, "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD karttan okumak içindir, ekran bu pini kullanmaz.", "en": "Only for reading the microSD card, the display does not use it."}, "source": "pinouts"}]},
     {"id": "MOSI", "at": [15.87, 25.4], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"]},
     {"id": "TFT_CS", "label": "TFTCS", "at": [18.41, 25.4], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer. Kart yuvasının CS pininden ayrı, kendi pini olmalı.", "en": "Selects the display. It needs a pin of its own, separate from the one of the card slot."}, "source": "pinouts"}]},
-    {"id": "RST", "at": [20.95, 25.4], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "RST", "at": [20.95, 25.4], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Kart bunu her açılışta kendisi de yapar, ama üretici pini boş bir dijital pine bağlamanı önerir.", "en": "The display restarts when this is 0. The board also does this by itself at power-on, but the maker advises to connect the pin to a free digital pin."}, "source": "pinouts"}]},
     {"id": "DC", "at": [23.49, 25.4], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "pinouts"}]},
     {"id": "SD_CS", "label": "SDCS", "at": [26.03, 25.4], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS", "Card"], "notes": [{"level": "info", "text": {"tr": "Arkadaki microSD kart yuvası içindir. Kart kullanmayacaksan boş bırak.", "en": "For the microSD card slot on the back. Leave it open if you do not use a card."}, "source": "pinouts"}]},
     {"id": "BL", "label": "LIT", "at": [28.57, 25.4], "kind": "input", "side": "bottom", "optional": true, "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Boşken arka ışık yanar. PWM verirsen parlaklığı ayarlarsın, 0 verince söner.", "en": "Left open the backlight is on. With PWM you set the brightness, with 0 it goes out."}, "source": "pinouts"}]}
@@ -54,8 +54,8 @@
     {"text": {"tr": "Vin pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCK ve MOSI pinlerini kartının SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23.", "en": "Connect SCK and MOSI to the SPI pins of your board: 13 and 11 on an Uno, 18 and 23 on an ESP32."}, "pins": ["SCK", "MOSI"]},
     {"text": {"tr": "CS, RST ve DC pinlerini üç boş dijital pine bağla ve numaralarını programa yaz.", "en": "Connect CS, RST and DC to three free digital pins and write their numbers in the program."}, "pins": ["TFT_CS", "RST", "DC"]},
-    {"text": {"tr": "Programda Adafruit_ST7735 kütüphanesinde ekranı tft.initR(INITR_MINI160x80); ile başlat, yatay yazmak için tft.setRotation(3); ekle.", "en": "In the program start the screen with tft.initR(INITR_MINI160x80); from the library Adafruit_ST7735 and add tft.setRotation(3); to write along the long side."}},
-    {"text": {"tr": "Renkler ters çıkarsa (siyah yer beyaz görünürse) kartında yeni cam vardır: tft.initR(INITR_MINI160x80_PLUGIN); yaz.", "en": "If the colours are reversed (black looks white) your board has the newer glass: write tft.initR(INITR_MINI160x80_PLUGIN);"}}
+    {"text": {"tr": "Buradaki ekran eski camlıdır. Programda Adafruit_ST7735 kütüphanesinde onu tft.initR(INITR_MINI160x80); ile başlat, yatay yazmak için tft.setRotation(3); ekle.", "en": "In the program start the screen with tft.initR(INITR_MINI160x80); from the library Adafruit_ST7735 and add tft.setRotation(3); to write along the long side."}},
+    {"text": {"tr": "27 Ocak 2023'ten sonra satılan kartlarda yeni cam vardır. Gerçek kartında resim kayar ve renkler ters çıkarsa tft.initR(INITR_MINI160x80_PLUGIN); yaz.", "en": "Boards sold since 27 January 2023 have a newer glass. If on your real board the picture is shifted and the colours are reversed, write tft.initR(INITR_MINI160x80_PLUGIN);"}}
   ],
   "sources": [
     {"id": "product", "title": "Adafruit 0.96\" 160x80 Color TFT Display w/ MicroSD Card Breakout, product 3533, Adafruit", "url": "https://www.adafruit.com/product/3533", "accessed": "2026-12-30"},
@@ -63,5 +63,5 @@
     {"id": "design", "title": "Adafruit 0.96 160x80 TFT Display Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-0.96-160x80-TFT-Display-Breakout-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board, holes, pins and glass: read from the open Eagle file of the maker. Picture worked out from the 0.96 inch diagonal. Colours: photo in the same place. The card slot is on the back. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Two kinds of glass are sold on this board; the older one, for INITR_MINI160x80, is calculated here. The pages give no supply current. The card slot is not calculated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Two kinds of glass were sold on this board. The older one, for INITR_MINI160x80, is calculated here; boards sold since 27 January 2023 have the newer one. The pages give no supply current. The card slot is not calculated."}
 }

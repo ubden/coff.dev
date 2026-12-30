@@ -28,9 +28,9 @@
     {"use": "disc", "at": [5.48, 4.95], "d": 3.5, "tone": "#20262c", "height": 4.14}
   ],
   "limits": {
-    "supplyVoltsMin": {"value": 2.7, "source": "product", "where": "Technical details, power range"},
+    "supplyVoltsMin": {"value": 2.7, "source": "product", "where": "Technical details, power range", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
     "supplyVoltsMax": {"value": 3.6, "source": "product", "where": "Technical details, power range", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "The top end of the working range."}},
-    "supplyMilliamps": {"value": 1.3, "source": "melexis", "where": "Tables 4 and 6, supply current, typical 1.3 mA, at most 2.5 mA"}
+    "supplyMilliamps": {"value": 1.3, "source": "melexis", "where": "Table 7, supply current, typical 1.3 mA, at most 2.5 mA", "when": {"tr": "Tipik değer, en çok 2,5 mA.", "en": "Typical value, 2.5 mA at most."}}
   },
   "i2c": {"addresses": ["0x5a"], "source": "product"},
   "senses": [{"id": "target"}, {"id": "celsius"}],
@@ -38,7 +38,7 @@
   "guide": [
     {"text": {"tr": "PWR bacağını kartın 3,3 V pinine, GND bacağını GND pinine bağla. Metal çıkıntı üstteyken PWR sağ altta, GND sağ üsttedir.", "en": "Connect PWR to the 3.3 V pin of your board and GND to GND. With the metal tab at the top, PWR is at the bottom right and GND at the top right."}, "pins": ["PWR", "GND"]},
     {"text": {"tr": "SCL ve SDA bacaklarını kartın aynı adlı pinlerine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21. İki hattan da PWR'a birer 10 kΩ direnç koy.", "en": "Connect SCL and SDA to the pins of the same name: A5 and A4 on an Uno, 22 and 21 on an ESP32. Put a 10 kΩ resistor from each line to PWR."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Programda Adafruit MLX90614 kütüphanesini kullan, adres 0x5A. İki değer okursun: baktığı şey ve sensörün kendi sıcaklığı.", "en": "Use the Adafruit MLX90614 library, address 0x5A. You read two values: the thing it looks at and the temperature of the sensor itself."}},
+    {"text": {"tr": "Adafruit MLX90614 kütüphanesini kur ve begin() ile başlat; adres 0x5A'dır. readObjectTempC() baktığı şeyin, readAmbientTempC() sensörün kendi sıcaklığını verir.", "en": "Install the Adafruit MLX90614 library and start with begin(); the address is 0x5A. readObjectTempC() gives the temperature of the thing it looks at, readAmbientTempC() that of the sensor itself."}},
     {"text": {"tr": "Cisme yaklaş: 90 derecelik koninin içindeki her şeyin ortalamasını ölçer.", "en": "Go close: it measures the average of everything inside a cone of 90 degrees."}},
     {"text": {"tr": "Parlak metali yanlış ölçer; üstüne mat bant yapıştır, bandı ölç. Camın arkasını göremez, camın kendisini ölçer. Tıbbi ateş ölçer değildir.", "en": "It measures shiny metal wrongly; put matt tape on it and measure the tape. It cannot see through glass, it measures the glass. It is not a medical thermometer."}}
   ],
@@ -48,5 +48,5 @@
     {"id": "melexis", "title": "MLX90614 family data sheet, Melexis", "url": "https://melexis.com/-/media/files/documents/datasheets/mlx90614-datasheet-melexis.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Diameters of the can, the base, the window and the circle of the legs: Melexis data sheet, figure 41. Order of the legs seen from above with the tab at the top: photo on the Adafruit wiring page. The legs are drawn bent apart so that they fit a breadboard. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "No longer stocked by Adafruit. The missing resistors on SCL and SDA are not noticed by the simulator. Left out: PWM output, filters, a new address. Distance and shiny surfaces are not counted."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "No longer stocked by Adafruit. The missing resistors on SCL and SDA are not noticed by the simulator. Left out: PWM output, filters, a new address. Distance and shiny surfaces are not counted."}
 }

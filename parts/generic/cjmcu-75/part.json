@@ -37,9 +37,9 @@
     {"use": "chip", "id": "chip", "at": [14.6, 8.4], "w": 3.9, "h": 4.9, "text": ["LM75A"], "textSize": 0.95, "sides": [4, 0], "pitch": 1.27, "lead": "gull", "height": 1.6, "mark": "top-left", "title": {"tr": "LM75A sıcaklık çipi", "en": "LM75A temperature chip"}, "info": {"tr": "Kendi sıcaklığını ölçer ve 0,125 derecelik adımlarla verir. Çip karta yapışık olduğu için kartın sıcaklığını da duyar.", "en": "Measures its own temperature and gives it in steps of 0.125 degrees. As the chip sits on the board, it feels the warmth of the board too."}}
   ],
   "limits": {
-    "supplyVoltsMin": {"value": 2.8, "source": "datasheet", "where": "Table 13 (recommended operating conditions), supply voltage min 2.8 V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
-    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Table 13 (recommended operating conditions), supply voltage max 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
-    "supplyMilliamps": {"value": 0.1, "source": "datasheet", "where": "Static characteristics, average supply current, normal mode, I2C-bus inactive, typical 100 µA (max 200 µA)", "when": {"tr": "Yalnız çip, tipik değer.", "en": "The chip alone, typical value."}}
+    "supplyVoltsMin": {"value": 2.8, "source": "datasheet", "where": "Table 17 (recommended operating conditions), supply voltage min 2.8 V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Table 17 (recommended operating conditions), supply voltage max 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 0.1, "source": "datasheet", "where": "Table 18 (static characteristics), average supply current, normal mode, I2C-bus inactive, typical 100 µA (max 200 µA)", "when": {"tr": "Yalnız çip, tipik değer.", "en": "The chip alone, typical value."}}
   },
   "i2c": {"addresses": ["0x48", "0x49", "0x4a", "0x4b", "0x4c", "0x4d", "0x4e", "0x4f"], "source": "datasheet"},
   "senses": [{"id": "celsius", "min": -55, "max": 125, "source": "datasheet"}],
@@ -48,7 +48,7 @@
     {"text": {"tr": "Önce arkayı çevir: A0, A1 ve A2 noktalarının her birini lehimle GND ya da VCC tarafına birleştir. Üçü de GND olursa adres 0x48'dir.", "en": "Turn the board over first: join each of the pads A0, A1 and A2 with solder to the GND or the VCC side. With all three on GND the address is 0x48."}},
     {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Kütüphanesiz de okunur: 0x48 adresine 0 gönder, 2 bayt iste, ilk bayt tam dereceyi verir. Hazır kitaplık istersen Temperature LM75 Derived'ı kur.", "en": "You can read it without a library: send 0 to the address 0x48 and ask for 2 bytes, the first one is the whole degrees. For a ready library install Temperature LM75 Derived."}},
+    {"text": {"tr": "Önce Wire.begin() yaz. Kütüphanesiz de okunur: 0x48 adresine 0 gönder, 2 bayt iste, ilk bayt tam dereceyi verir. Hazır kütüphanenin listedeki adı I2C Temperature Sensors derived from the LM75; NXP_LM75A nesnesini oluştur ve readTemperatureC() ile oku.", "en": "Write Wire.begin() first. You can read it without a library: send 0 to the address 0x48 and ask for 2 bytes, the first one is the whole degrees. The ready library is listed as I2C Temperature Sensors derived from the LM75; make an NXP_LM75A object and read with readTemperatureC()."}},
     {"text": {"tr": "Kartı ısınan parçalardan uzak tut; çip havayı değil, üstünde durduğu kartı ölçer.", "en": "Keep the board away from parts that get warm; the chip measures the board it sits on, not the air."}}
   ],
   "sources": [
@@ -57,5 +57,5 @@
     {"id": "datasheet", "title": "LM75B digital temperature sensor data sheet, NXP Semiconductors (compares it with the LM75A)", "url": "https://www.nxp.com/docs/en/data-sheet/LM75B.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Size 20 x 13.1 mm: shop page. Places of pins, hole and parts and the print: measured in the picture of the top side, with the 2.54 mm pin grid as the ruler. Circuit: the traced schematic. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The simulator starts with all three pads on GND; open pads are not simulated. Some sellers put a clone of the LM75 on the board that gives only half degrees. The alarm light is drawn but does not light up. Places carry the error of a photo, about 0.5 mm."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The data sheet is that of the LM75B, the successor of the LM75A. Some sellers put a clone on the board that gives only half degrees. Open address pads are not simulated, and the alarm light is drawn but does not light up. Places carry the error of a photo, about 0.5 mm."}
 }

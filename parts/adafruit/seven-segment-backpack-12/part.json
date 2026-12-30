@@ -52,19 +52,19 @@
   "guide": [
     {"text": {"tr": "Vin ve Vio pinlerini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect Vin and Vio to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["Vin", "Vio", "GND"]},
     {"text": {"tr": "SDA pinini kartının SDA pinine, SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA to the SDA pin of your board and SCL to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
-    {"text": {"tr": "Adafruit_LEDBackpack ve Adafruit_GFX kütüphanelerini kur. Programda Adafruit_7segment kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit_LEDBackpack and Adafruit_GFX. Use Adafruit_7segment in the program and write begin(0x70) in setup."}},
+    {"text": {"tr": "Adafruit LED Backpack ve Adafruit GFX kütüphanelerini kur. Programda Adafruit_7segment kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit LED Backpack and Adafruit GFX. Use Adafruit_7segment in the program and write begin(0x70) in setup."}},
     {"text": {"tr": "Noktaları writeDigitRaw(2, sayı) ile yak: 2 ortadaki iki nokta, 4 sol alt, 8 sol üst, 16 sağ üstteki nokta. Birkaçı için sayıları topla.", "en": "Switch the dots on with writeDigitRaw(2, number): 2 is the colon in the middle, 4 the lower left, 8 the upper left, 16 the dot at the upper right. Add the numbers for several of them."}},
     {"text": {"tr": "Yazdıkların writeDisplay() satırından önce görünmez. Kütüphane resmi önce kartın belleğinde hazırlar.", "en": "Nothing shows before the line writeDisplay(). The library first prepares the picture in the memory of your board."}}
   ],
   "sources": [
-    {"id": "product", "title": "Adafruit 1.2\" 4-Digit 7-Segment Display w/I2C Backpack - Red, product 1270, Adafruit", "url": "https://www.adafruit.com/product/1270", "accessed": "2026-12-30"},
-    {"id": "photo", "title": "Photo of the back of the board, product 1270, Adafruit", "url": "https://cdn-shop.adafruit.com/970x728/1270-06.jpg", "accessed": "2026-12-30"},
-    {"id": "wiring", "title": "Adafruit LED Backpacks, 1.2\" 7-segment Arduino Wiring and Setup, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/1-2-inch-7-segment-backpack-arduino-wiring-and-setup", "accessed": "2026-12-30"},
-    {"id": "address", "title": "Adafruit LED Backpacks, Changing I2C Address, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address", "accessed": "2026-12-30"},
-    {"id": "faq", "title": "Adafruit LED Backpacks, F.A.Q., Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/faq", "accessed": "2026-12-30"},
-    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-30"},
-    {"id": "design", "title": "Adafruit LED Backpacks (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpacks", "accessed": "2026-12-30"}
+    {"id": "product", "title": "Adafruit 1.2\" 4-Digit 7-Segment Display w/I2C Backpack - Red, product 1270, Adafruit", "url": "https://www.adafruit.com/product/1270", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "Photo of the back of the board, product 1270, Adafruit", "url": "https://cdn-shop.adafruit.com/970x728/1270-06.jpg", "accessed": "2026-12-31"},
+    {"id": "wiring", "title": "Adafruit LED Backpacks, 1.2\" 7-segment Arduino Wiring and Setup, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/1-2-inch-7-segment-backpack-arduino-wiring-and-setup", "accessed": "2026-12-31"},
+    {"id": "address", "title": "Adafruit LED Backpacks, Changing I2C Address, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address", "accessed": "2026-12-31"},
+    {"id": "faq", "title": "Adafruit LED Backpacks, F.A.Q., Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/faq", "accessed": "2026-12-31"},
+    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit LED Backpacks (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpacks", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Board size, holes, pins, the body of the display and the places of the digits and dots: read from the open Eagle file of the older version, which has the same five pins; the photo of the new board shows the same layout. Size of the digits: photo of the front. The display is a little wider than the board. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The guide still says that 5 V is needed; that is the version before June 2023 without the converter. The two STEMMA QT plugs on the back are not drawn. What the converter itself takes from the supply is not stated, the calculated current is that of the digits."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The guide still says that 5 V is needed; that is the version before June 2023 without the converter. The two STEMMA QT plugs on the back are not drawn. What the converter itself takes from the supply is not stated, the calculated current is that of the digits."}
 }

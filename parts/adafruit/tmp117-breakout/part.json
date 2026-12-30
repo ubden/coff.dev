@@ -6,7 +6,7 @@
   "name": "TMP117 High Accuracy I2C Temperature Sensor",
   "title": {"tr": "Çok hassas sıcaklık sensörü (Adafruit TMP117)", "en": "Very precise temperature sensor (Adafruit TMP117)"},
   "category": "sensor",
-  "summary": {"tr": "Listedeki en doğru sıcaklık kartlarından biri: -20 ile 50 °C arasında en çok 0,1 derece şaşar. Bir serada ya da deneyde küçük değişimleri görmek için seç. Ateş ölçmek için tıbbi alet yerine geçmez. Saniyede bir yeni değer verir, daha hızlı okumak işe yaramaz.", "en": "One of the most exact temperature boards in the list: at most 0.1 degrees off between -20 and 50 °C. Choose it to see small changes in a greenhouse or an experiment. It does not replace a medical thermometer. It has a new value once a second, reading faster does not help."},
+  "summary": {"tr": "Çok doğru bir sıcaklık kartı: -20 ile 50 °C arasında en çok 0,1 derece şaşar. Bir serada ya da deneyde küçük değişimleri görmek için seç. Ateş ölçmek için tıbbi alet yerine geçmez. Saniyede bir yeni değer verir, daha hızlı okumak işe yaramaz.", "en": "A very exact temperature board: at most 0.1 degrees off between -20 and 50 °C. Choose it to see small changes in a greenhouse or an experiment. It does not replace a medical thermometer. It has a new value once a second, reading faster does not help."},
   "chip": "TMP117",
   "aliases": ["4821", "TMP117", "sıcaklık sensörü", "termometre", "hassas", "temperature", "precision", "thermometer", "STEMMA QT", "Qwiic", "I2C", "0x48"],
   "size": [25.4, 17.78],
@@ -58,7 +58,7 @@
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit TMP117 kitaplığını kur. begin() ile başlat, getEvent(&temp) ile oku, sayı temp.temperature içindedir.", "en": "Install the Adafruit TMP117 library. Start with begin(), read with getEvent(&temp); the number is in temp.temperature."}},
+    {"text": {"tr": "Adafruit TMP117 kütüphanesini kur. begin() ile başlat, getEvent(&temp) ile oku, sayı temp.temperature içindedir.", "en": "Install the Adafruit TMP117 library. Start with begin(), read with getEvent(&temp); the number is in temp.temperature."}},
     {"text": {"tr": "Kart ısınan bir şeyin yanında durmasın. Çipin çevresindeki yarık, ısının karttan gelmesini zorlaştırmak içindir.", "en": "Keep the board away from anything warm. The slot around the chip is there to keep the heat of the board out."}}
   ],
   "sources": [
@@ -68,5 +68,5 @@
     {"id": "design", "title": "Adafruit TMP117 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-TMP117-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour, slot and print: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The learning page calls the first pin VCC, the board prints VIN. The solder jumper for 0x49 on the back is not in the drawing. The memory of the chip that keeps settings without power is not simulated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The learning page calls the first pin VCC, the board prints VIN. The solder jumper for 0x49 on the back is not in the drawing. The memory of the chip that keeps settings without power is not simulated."}
 }

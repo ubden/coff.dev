@@ -6,7 +6,7 @@
   "name": "MCP9808 High Accuracy I2C Temperature Sensor Breakout",
   "title": {"tr": "Hassas sıcaklık sensörü (Adafruit MCP9808)", "en": "Precise temperature sensor (Adafruit MCP9808)"},
   "category": "sensor",
-  "summary": {"tr": "Çoğu sensör 1 ya da 2 derece şaşarken bu kart -20 ile 100 °C arasında en çok yarım derece şaşar. Başka termometreleri onunla karşılaştırabilir ya da bir akvaryum odasını izleyebilirsin. Nemi ölçmez ve su geçirmez değildir.", "en": "Where most sensors are 1 or 2 degrees off, this board is at most half a degree off between -20 and 100 °C. Use it to check other thermometers or to watch the room of an aquarium. It does not measure humidity and it is not waterproof."},
+  "summary": {"tr": "Çoğu sensör 1 ya da 2 derece şaşarken bu kart -20 ile 100 °C arasında en çok yarım derece şaşar. Başka termometreleri onunla karşılaştırabilir ya da bir kuluçka makinesinin içini izleyebilirsin. Nemi ölçmez ve su geçirmez değildir.", "en": "Where most sensors are 1 or 2 degrees off, this board is at most half a degree off between -20 and 100 °C. Use it to check other thermometers or to watch the inside of an egg incubator. It does not measure humidity and it is not waterproof."},
   "chip": "MCP9808",
   "aliases": ["5027", "1782", "MCP9808", "sıcaklık sensörü", "termometre", "hassas", "temperature", "precision", "thermometer", "STEMMA QT", "Qwiic", "I2C", "0x18"],
   "size": [25.4, 17.78],
@@ -35,7 +35,7 @@
     {"use": "resistor-array", "at": [7.87, 8.89], "rot": 90, "w": 3.2, "h": 1.6, "ways": 4},
     {"use": "led-chip", "id": "power-led", "at": [4.06, 5.21], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
     {"use": "resistor-array", "at": [17.53, 8.89], "rot": 90, "w": 3.2, "h": 1.6, "ways": 4},
-    {"use": "chip", "id": "chip", "at": [12.7, 8.89], "w": 3, "h": 3, "text": ["MCP", "9808"], "textSize": 0.7, "sides": [4, 0], "pitch": 0.65, "lead": "gull", "height": 1.1, "mark": "top-left", "title": {"tr": "MCP9808 sıcaklık çipi", "en": "MCP9808 temperature chip"}, "info": {"tr": "Çeyrek derece doğrulukla ölçer ve 0,0625 derecelik adımlarla verir. Yeni bir değer için çeyrek saniye ister.", "en": "Measures to within a quarter of a degree and gives steps of 0.0625 degrees. It needs a quarter of a second for a new value."}},
+    {"use": "chip", "id": "chip", "at": [12.7, 8.89], "w": 3, "h": 3, "text": ["MCP", "9808"], "textSize": 0.7, "sides": [4, 0], "pitch": 0.65, "lead": "gull", "height": 1.1, "mark": "top-left", "title": {"tr": "MCP9808 sıcaklık çipi", "en": "MCP9808 temperature chip"}, "info": {"tr": "Genellikle çeyrek derece, en çok yarım derece şaşar ve 0,0625 derecelik adımlarla ölçer. Yeni bir değer için çeyrek saniye ister.", "en": "Usually a quarter of a degree off, half a degree at most, in steps of 0.0625 degrees. It needs a quarter of a second for a new value."}},
     {"use": "silk-text", "at": [12.7, 1.9], "text": "MCP9808", "size": 1.45, "weight": 700},
     {"use": "silk-text", "at": [12.7, 3.9], "text": "Temp Sensor", "size": 1.3, "weight": 700},
     {"use": "silk-text", "at": [6.35, 17.05], "text": "VIN", "size": 1.05, "weight": 700},
@@ -56,7 +56,7 @@
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit MCP9808 kitaplığını kur. begin(0x18) ile başlat, readTempC() ile oku. İki okuma arasında en az 250 ms bekle, yoksa aynı sayıyı görürsün.", "en": "Install the Adafruit MCP9808 library. Start with begin(0x18) and read with readTempC(). Wait at least 250 ms between two readings, or you see the same number."}},
+    {"text": {"tr": "Adafruit MCP9808 kütüphanesini kur. begin(0x18) ile başlat, readTempC() ile oku. İki okuma arasında en az 250 ms bekle, yoksa aynı sayıyı görürsün.", "en": "Install the Adafruit MCP9808 library. Start with begin(0x18) and read with readTempC(). Wait at least 250 ms between two readings, or you see the same number."}},
     {"text": {"tr": "Kartı parmağınla tutarak ölçme: elinin sıcaklığı sayıyı birkaç derece yükseltir.", "en": "Do not hold the board while you measure: the warmth of your hand lifts the number by a few degrees."}}
   ],
   "sources": [
@@ -66,5 +66,5 @@
     {"id": "design", "title": "Adafruit MCP9808 Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-MCP9808-Breakout-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker (STEMMA QT version). Colour and print: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The jumpers A1 and A2 on the back give six more addresses; they are not in the drawing and not simulated. The older version without plugs has pins of its own for A1 and A2."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The jumpers A1 and A2 on the back give six more addresses; they are not in the drawing and not simulated. The older version without plugs has pins of its own for A1 and A2."}
 }

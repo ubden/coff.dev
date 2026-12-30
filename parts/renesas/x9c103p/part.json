@@ -35,11 +35,11 @@
     {"text": {"tr": "VCC bacağını 5 V'a, VSS bacağını GND'ye bağla.", "en": "Connect VCC to 5 V and VSS to GND."}, "pins": ["VCC", "VSS"]},
     {"text": {"tr": "INC, U/D ve CS bacaklarını kartın üç dijital pinine bağla, örneğin 2, 3 ve 4.", "en": "Connect INC, U/D and CS to three digital pins of the board, for example 2, 3 and 4."}, "pins": ["INC", "U/D", "CS"]},
     {"text": {"tr": "VH ucunu 5 V'a, VL ucunu GND'ye bağla. VW ucunda programla değişen bir gerilim çıkar.", "en": "Connect VH to 5 V and VL to GND. At VW there is a voltage that your program changes."}, "pins": ["VH", "VW", "VL"]},
-    {"text": {"tr": "X9C10X kitaplığında: X9C103 pot; pot.begin(2, 3, 4); pot.setPosition(50, true); Kitaplık olmadan CS 0 iken INC bacağını 1 ve 0 yaparak ilerle.", "en": "With the library X9C10X: X9C103 pot; pot.begin(2, 3, 4); pot.setPosition(50, true); Without a library move step by step with INC going to 1 and 0 while CS is 0."}}
+    {"text": {"tr": "X9C10X kütüphanesini kur. Programın başına X9C103 pot; yaz, setup içinde pot.begin(2, 3, 4); ve pot.setPosition(50, true); çağır. Kütüphane kullanmadan da olur: CS 0 iken INC bacağını 1 ve 0 yaptıkça sürgü birer basamak ilerler.", "en": "Install the library X9C10X. Write X9C103 pot; at the top of the program and call pot.begin(2, 3, 4); and pot.setPosition(50, true); in setup. It also works without a library: while CS is 0 the contact moves one step each time INC goes to 1 and back to 0."}}
   ],
   "sources": [
-    {"id": "datasheet", "title": "X9C102, X9C103, X9C104, X9C503 Digitally Controlled Potentiometer datasheet, Renesas (FN8222 Rev 4.00)", "url": "https://www.renesas.com/en/document/dst/x9c102-x9c103-x9c104-x9c503-datasheet", "accessed": "2026-12-30"}
+    {"id": "datasheet", "title": "X9C102, X9C103, X9C104, X9C503 Digitally Controlled Potentiometer datasheet, Renesas (FN8222 Rev 4.00)", "url": "https://www.renesas.com/en/document/dst/x9c102-x9c103-x9c104-x9c503-datasheet", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Renesas datasheet FN8222: page 1 (pin configuration, 8 Ld PDIP) and page 3 (pin descriptions). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The place at which a new chip stands is not in the data sheet; the app begins in the middle. The end to end resistance differs by up to 20 % between chips."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The place at which a new chip stands is not in the data sheet; the app begins in the middle. The end to end resistance differs by up to 20 % between chips."}
 }

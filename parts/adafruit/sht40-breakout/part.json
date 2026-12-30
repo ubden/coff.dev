@@ -19,6 +19,7 @@
     {"id": "SDA", "at": [17.78, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinouts"}]}
   ],
   "drawing": [
+    {"use": "silk-path", "at": [12.7, 8.89], "w": 5.4, "h": 5.4, "width": 0.81, "color": "#0a0c0e", "d": "M-2.29 1.78V-2.67H2.29V1.78"},
     {"use": "passive", "kind": "c", "size": "0805", "at": [7.62, 11.68]},
     {"use": "sot23", "id": "regulator", "pins": 5, "at": [7.87, 8.26], "rot": -90, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi sensör çipinin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the sensor chip wants."}},
     {"use": "passive", "kind": "c", "size": "0805", "at": [8, 4.95]},
@@ -63,15 +64,15 @@
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
     {"text": {"tr": "Adafruit_SHT4x kütüphanesinin SHT4test örneğini aç. SHT31 kütüphanesi bu çipi okuyamaz, çünkü komutları başkadır.", "en": "Open the example SHT4test of the Adafruit_SHT4x library. The SHT31 library cannot read this chip because its commands are different."}},
     {"text": {"tr": "Isıtıcıyı yalnız sensör ıslandığında kullan. Isıtıcı açıkken okunan sıcaklık odanın sıcaklığı değildir.", "en": "Use the heater only when the sensor got wet. While it is on, the temperature you read is not the one of the room."}},
-    {"text": {"tr": "Adresi 0x44 değişmez. İki tane kullanacaksan araya TCA9548A gibi bir I2C çoklayıcı koy.", "en": "Its address 0x44 cannot be changed. For two of them put an I2C multiplexer such as the TCA9548A in between."}}
+    {"text": {"tr": "Adresi 0x44 değişmez. İki tane kullanacaksan araya TCA9548A gibi bir I2C çoklayıcı koy: bu parça, I2C hattını sırayla birine ya da öbürüne bağlar.", "en": "Its address 0x44 cannot be changed. For two of them put an I2C multiplexer such as the TCA9548A in between: it connects the I2C lines to one or the other in turn."}}
   ],
   "sources": [
     {"id": "product", "title": "Adafruit Sensirion SHT40 Temperature and Humidity Sensor, product 4885, Adafruit", "url": "https://www.adafruit.com/product/4885", "accessed": "2026-12-30"},
-    {"id": "pinouts", "title": "Adafruit Sensirion SHT40, SHT41 and SHT45 Temperature and Humidity Sensors, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-sht40-temperature-humidity-sensor/pinouts", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit Sensirion SHT40, SHT41 & SHT45 Temperature and Humidity Sensors, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-sht40-temperature-humidity-sensor/pinouts", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Datasheet SHT4x 4th generation humidity and temperature sensor, Sensirion, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/5776/Datasheet_SHT4x.pdf", "accessed": "2026-12-30"},
     {"id": "heater", "title": "Application note, Using the integrated heater of SHT4x in high-humidity environments, Sensirion", "url": "https://sensirion.com/media/documents/A88858C9/629626D4/Application_Note_Creep_Mitigation_SHT4x.pdf", "accessed": "2026-12-31"},
     {"id": "design", "title": "Adafruit SHT40 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-SHT40-PCB", "accessed": "2026-12-30"}
   ],
-  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. The files hold the same places for SHT40, SHT41 and SHT45; only the print differs. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "By how many degrees the heater warms the chip comes from a note of the maker, who measured on a board of its own. What the power light draws is in no document."}
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. The files hold the same places for SHT40, SHT41 and SHT45; only the print differs. The slot around the sensor is drawn as a dark line. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-31", "open": "By how many degrees the heater warms the chip comes from a note of the maker, who measured on a board of its own. What the power light draws is in no document."}
 }

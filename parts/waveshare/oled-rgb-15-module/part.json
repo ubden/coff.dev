@@ -60,5 +60,5 @@
     {"id": "chip", "title": "SSD1351 datasheet revision 1.5, Solomon Systech (copy at Waveshare)", "url": "https://files.waveshare.com/upload/a/a7/SSD1351-Revision_1.5.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 44.5 x 37 mm and holes: size drawing on the product page; pin row and glass measured on the same picture. Picture 26.86 mm square: wiki page. Pin order: photo of the back. The names are printed on the back and drawn on the front here; the socket on the back is not drawn. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The maker writes that supply and signals should have the same voltage, but the diagram shows no level shifter behind the 3.3 V regulator. The place of the picture inside the glass is measured on a photo."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The maker writes that supply and signals should have the same voltage, but the diagram shows no level shifter behind the 3.3 V regulator. The place of the picture inside the glass is measured on a photo."}
 }

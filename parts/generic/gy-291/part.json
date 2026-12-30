@@ -6,7 +6,7 @@
   "name": "GY-291 (ADXL345)",
   "title": {"tr": "İvme ve eğim sensörü (GY-291)", "en": "Acceleration and tilt sensor (GY-291)"},
   "category": "sensor",
-  "summary": {"tr": "Üç yönde ivmeyi ölçen, en çok satılan mavi ADXL345 modülü. Eğimi, sallanmayı ve vuruşu bulur; bir adım sayar ya da hırsız alarmı için uygundur. Üstünde regülatör vardır, VCC pinine 5 V da verebilirsin. Işığı yoktur, çalıştığını ancak programdan anlarsın.", "en": "The common blue ADXL345 module that measures acceleration in three directions. It finds tilt, shaking and taps; good for a step counter or a burglar alarm. It has a regulator, so VCC also takes 5 V. It has no light, only a program can tell whether it works."},
+  "summary": {"tr": "Üç yönde ivmeyi ölçen, sık rastlanan mavi ADXL345 modülü. Eğimi, sallanmayı ve vuruşu bulur; bir adımsayar ya da yerinden oynatılınca öten bir alarm yapabilirsin. Üstünde regülatör vardır, VCC pinine 5 V da verebilirsin. Işığı yoktur, çalıştığını ancak programdan anlarsın.", "en": "The common blue ADXL345 module that measures acceleration in three directions. It finds tilt, shaking and taps; make a step counter or an alarm that sounds when somebody moves it. It has a regulator, so VCC also takes 5 V. It has no light, only a program can tell whether it works."},
   "chip": "ADXL345",
   "aliases": ["GY291", "ADXL345", "ivme", "ivmeölçer", "eğim", "sallanma", "darbe", "vuruş", "titreşim", "accelerometer", "tilt", "shake", "tap", "vibration", "I2C", "SPI", "deprem", "adım sayar", "alarm", "step counter"],
   "size": [15.8, 20.4],
@@ -46,7 +46,7 @@
     "supplyVoltsMin": {"value": 3, "source": "shop", "where": "Technical data, operating voltage 3-5 V (VCC)", "when": {"tr": "Satıcının verdiği aralığın alt ucu.", "en": "Lower end of the range the shop gives."}},
     "supplyVoltsMax": {"value": 5, "source": "shop", "where": "Technical data, operating voltage 3-5 V (VCC)", "when": {"tr": "Satıcının verdiği aralığın üst ucu. Çipin kendisi en çok 3,6 V ile çalışır.", "en": "Upper end of the range the shop gives. The chip itself runs on 3.6 V at most."}},
     "supplyMilliamps": {"value": 0.145, "source": "datasheet", "where": "Table 1, Power Supply, Supply Current at an output rate above 100 Hz, typical 145 µA", "when": {"tr": "Yalnız çip, ölçüm yaparken.", "en": "The chip alone while it measures."}},
-    "inputHighVoltsMin": {"value": 2.64, "source": "datasheet", "where": "Serial communications, digital input high level VIH min 0.8 x VDD I/O", "when": {"tr": "Çip 3,3 V ile çalışırken.", "en": "While the chip runs on 3.3 V."}},
+    "inputHighVoltsMin": {"value": 2.64, "source": "datasheet", "where": "Serial communications, digital input high level VIH min 0.8 x VDD I/O (Table 8, SPI); 0.75 x VDD I/O with I2C (Table 10)", "when": {"tr": "Çip 3,3 V ile çalışırken.", "en": "While the chip runs on 3.3 V."}},
     "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Absolute Maximum Ratings: digital pins VDD I/O + 0.3 V or 3.6 V, whichever is less", "when": {"tr": "Kesin sınır. Hatlarda seviye çevirici yoktur.", "en": "Absolute limit. The lines have no level shifter."}}
   },
   "i2c": {"addresses": ["0x53", "0x1d"], "legs": ["SDO"], "source": "datasheet"},
@@ -54,15 +54,15 @@
   "works": {"as": "adxl345", "pins": {"out": ["INT1", "INT2"]}, "source": "datasheet", "where": "Table 16 Register Map and Register Definitions, Table 1 sensitivity"},
   "guide": [
     {"text": {"tr": "VCC pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pini GND'ye gider.", "en": "Connect VCC to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico. GND goes to GND."}, "pins": ["VCC", "GND"]},
-    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21. Uno'da araya iki yönlü seviye çevirici koymak en güvenli yoldur: çipin pinleri en çok 3,6 V kaldırır.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32. On an Uno a two-way level shifter in between is the safest way: the pins of the chip survive 3.6 V at most."}, "pins": ["SCL", "SDA"]},
     {"text": {"tr": "SDO pinini GND'ye bağla ki adres 0x53 olsun. CS boş kalabilir.", "en": "Connect SDO to GND so that the address is 0x53. CS can stay open."}, "pins": ["SDO", "CS"]},
-    {"text": {"tr": "Adafruit_ADXL345 kütüphanesini kur ve setup içinde accel.begin() çağır. Hiç cevap gelmezse tarayıcı programla adrese bak: 0x1D çıkarsa SDO 1 okunuyordur.", "en": "Install the Adafruit_ADXL345 library and call accel.begin() in setup. If nothing answers, look for the address with a scanner program: 0x1D means that SDO reads 1."}},
-    {"text": {"tr": "Sallanınca haber almak istersen vuruş (tap) özelliğini aç: SparkFun_ADXL345 kütüphanesinde eşik ve süre verilir, olay olunca INT1 pini 1 olur.", "en": "To be told when it is knocked, switch on tap detection: the SparkFun_ADXL345 library takes a threshold and a time, and pin INT1 goes to 1 when it happens."}, "pins": ["INT1"]}
+    {"text": {"tr": "Adafruit ADXL345 kütüphanesini kur. #include <Adafruit_ADXL345_U.h> ve Adafruit_ADXL345_Unified accel(12345); yaz, setup içinde accel.begin() çağır. Hiç cevap gelmezse tarayıcı programla adrese bak: 0x1D çıkarsa SDO 1 okunuyordur.", "en": "Install the Adafruit ADXL345 library. Write #include <Adafruit_ADXL345_U.h> and Adafruit_ADXL345_Unified accel(12345); and call accel.begin() in setup. If nothing answers, look for the address with a scanner program: 0x1D means that SDO reads 1."}},
+    {"text": {"tr": "Modüle vurulunca haber almak istersen vuruş (tap) özelliğini aç: SparkFun ADXL345 kütüphanesinde bir eşik ve bir süre verirsin, vuruş gelince INT1 pini 1 olur.", "en": "To be told when somebody knocks on it, switch on tap detection: in the SparkFun ADXL345 library you give a threshold and a time, and pin INT1 goes to 1 at a knock."}, "pins": ["INT1"]}
   ],
   "sources": [
     {"id": "shop", "title": "Acceleration sensor ADXL345 GY-291, Bastelgarage (shop page with sizes and photos)", "url": "https://www.bastelgarage.ch/acceleration-sensor-adxl345-gy-291", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "ADXL345 Digital Accelerometer data sheet, Rev. 0, Analog Devices (copy at SparkFun)", "url": "https://www.sparkfun.com/datasheets/Sensors/Accelerometer/ADXL345.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outer size 20.4 x 15.8 mm, hole spacing 15 mm and pin names: page of the shop. Order and place of the pins, parts and prints: read from its straight photo of the front, with a pin spacing of 2.54 mm. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Boards of many makers with small differences. No schematic was found: the type of regulator and what holds SDO and CS when they are open are not confirmed, so the text tells you to connect SDO. The shop names 3 mm holes, 15 mm apart."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Boards of many makers with small differences. No schematic was found: the type of regulator is not confirmed. The photo shows 10 kΩ at CS and 4.7 kΩ at SDO, but not where they lead, so the text tells you to connect SDO."}
 }

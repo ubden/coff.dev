@@ -43,12 +43,12 @@
     {"text": {"tr": "VDD ve VREF bacaklarını kartın sinyal gerilimine, VSS, AGND ve EXT bacaklarını GND'ye bağla.", "en": "Connect VDD and VREF to the signal voltage of the board, and VSS, AGND and EXT to GND."}, "pins": ["VDD", "VREF", "VSS", "AGND", "EXT"]},
     {"text": {"tr": "A0, A1 ve A2 bacaklarını GND'ye bağla, adres 0x48 olur.", "en": "Connect A0, A1 and A2 to GND; the address is then 0x48."}, "pins": ["A0", "A1", "A2"]},
     {"text": {"tr": "SDA ve SCL hatlarını karta bağla ve her birinden VDD'ye 10 kΩ direnç koy.", "en": "Connect SDA and SCL to the board and put a 10 kΩ resistor from each of them to VDD."}, "pins": ["SDA", "SCL"]},
-    {"text": {"tr": "Adafruit_PCF8591 kitaplığında pcf.begin(0x48); yaz. pcf.analogRead(0) ölçer, pcf.enableDAC(true); ve pcf.analogWrite(128); çıkışa gerilimin yarısını verir.", "en": "With the library Adafruit_PCF8591 write pcf.begin(0x48);. pcf.analogRead(0) measures; pcf.enableDAC(true); and pcf.analogWrite(128); put half of the voltage on the output."}}
+    {"text": {"tr": "Adafruit PCF8591 kütüphanesini kur. Programın başına Adafruit_PCF8591 pcf; yaz, setup içinde pcf.begin(0x48); çağır. pcf.analogRead(0) ölçer, pcf.enableDAC(true); ve pcf.analogWrite(128); çıkışa gerilimin yarısını verir.", "en": "Install the library Adafruit PCF8591. Write Adafruit_PCF8591 pcf; at the top of the program and call pcf.begin(0x48); in setup. pcf.analogRead(0) measures; pcf.enableDAC(true); and pcf.analogWrite(128); put half of the voltage on the output."}}
   ],
   "sources": [
-    {"id": "datasheet", "title": "PCF8591 8-bit A/D and D/A converter, product data sheet, NXP", "url": "https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf", "accessed": "2026-12-30"},
-    {"id": "bus", "title": "24AA256/24LC256/24FC256 I2C serial EEPROM datasheet, Microchip (DS20001203Y, page 7: pull-up resistor for the I2C line)", "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA256-24LC256-24FC256-256K-I2C-Serial-EEPROM-DS20001203.pdf", "accessed": "2026-12-30"}
+    {"id": "datasheet", "title": "PCF8591 8-bit A/D and D/A converter, product data sheet, NXP", "url": "https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf", "accessed": "2026-12-31"},
+    {"id": "bus", "title": "24AA256/24LC256/24FC256 I2C serial EEPROM datasheet, Microchip (DS20001203Y, page 7: pull-up resistor for the I2C line)", "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/24AA256-24LC256-24FC256-256K-I2C-Serial-EEPROM-DS20001203.pdf", "accessed": "2026-12-31"}
   ],
   "drawingSource": "NXP data sheet PCF8591: pin configuration for DIP16 (PCF8591P) and pin description table. Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The maker lists this case as an older type; shops still sell it. The highest and lowest voltage of the output with a load are not modelled exactly."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The highest and lowest voltage of the output with a load are not modelled exactly. The sheet gives no value for the I2C resistors; 10 kΩ comes from an I2C sheet of Microchip."}
 }

@@ -22,8 +22,8 @@
     {"id": "Vo", "at": [31.22, 15], "kind": "nc", "style": "header", "side": "right", "optional": true, "functions": [], "notes": [{"level": "info", "text": {"tr": "Üreticinin pin tablosunda açıklaması yoktur. Boş bırak.", "en": "The maker's table of pins says nothing about it. Leave it open."}, "source": "manual"}]}
   ],
   "drawing": [
-    {"use": "block", "at": [2, 11.35], "w": 4, "h": 10.3, "tone": "#1d2126", "r": 0.4, "height": 1.6},
-    {"use": "block", "at": [30.9, 10.1], "w": 4, "h": 12.8, "tone": "#1d2126", "r": 0.4, "height": 1.6},
+    {"use": "block", "at": [2, 11.35], "w": 4, "h": 10.3, "tone": "#1f5b3a", "r": 0.4, "height": 1.6},
+    {"use": "block", "at": [30.9, 10.1], "w": 4, "h": 12.8, "tone": "#1f5b3a", "r": 0.4, "height": 1.6},
     {"use": "block", "id": "cap", "at": [16.45, 9.85], "w": 26, "h": 19.7, "tone": "#c9a64a", "r": 0.8, "height": 8.5, "material": "metal", "title": {"tr": "Altın kaplı kutu", "en": "Gold plated box"}, "info": {"tr": "İçinde küçük bir lamba ve ışığı ölçen bir göz vardır. Kutuya bastırma; eğilirse ışığın yolu değişir ve ölçüm bozulur.", "en": "Inside are a small lamp and an eye that measures its light. Do not press on the box; when it bends, the way of the light changes and the measurement goes wrong."}},
     {"use": "block", "id": "window", "at": [7.75, 6.1], "w": 8.1, "h": 12.2, "tone": "#ece9df", "r": 0.3, "height": 8.6, "material": "plastic-white", "title": {"tr": "Hava penceresi", "en": "Window for the air"}, "info": {"tr": "Hava bu süzgeçten girer. Kapatma ve toz tutmasına izin verme.", "en": "Air enters through this filter. Do not cover it and keep dust away from it."}},
     {"use": "silk-text", "at": [21, 12], "text": "MH-Z19C", "size": 2.2, "weight": 500, "color": "#5d4a18"}
@@ -40,8 +40,8 @@
   "works": {"as": "mh-z19", "pins": {"out": "PWM"}, "source": "manual", "where": "Pin table; PWM output with its formula; serial port 9600 baud, commands 0x86 and 0x79, checksum"},
   "guide": [
     {"text": {"tr": "Vin pinini 5 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V and GND to GND."}, "pins": ["Vin", "GND"]},
-    {"text": {"tr": "Tx pinini kartın RX pinine, Rx pinini TX pinine bağla. Uno'da SoftwareSerial ile 10 ve 11, ESP32'de 16 ve 17 numaralı pinleri kullan.", "en": "Connect Tx to RX of your board and Rx to TX. Use the pins 10 and 11 with SoftwareSerial on an Uno, or 16 and 17 on an ESP32."}, "pins": ["Tx", "Rx"]},
-    {"text": {"tr": "MHZ19 kütüphanesinin BasicUsage örneğini aç ya da FF 01 86 00 00 00 00 00 79 baytlarını kendin gönder. Cevabın üçüncü baytı çarpı 256 artı dördüncü baytı ppm değeridir.", "en": "Open the example BasicUsage of the library MHZ19, or send the bytes FF 01 86 00 00 00 00 00 79 yourself. The third byte of the answer times 256 plus the fourth is the value in ppm."}},
+    {"text": {"tr": "Tx pinini kartın RX pinine, Rx pinini TX pinine bağla. Uno'da SoftwareSerial ile 10 ve 11 numaralı pinleri kullan. ESP32'de 16 ve 17 numaralı pinleri kullan ve hattı Serial2.begin(9600, SERIAL_8N1, 16, 17) ile başlat.", "en": "Connect Tx to RX of your board and Rx to TX. Use the pins 10 and 11 with SoftwareSerial on an Uno. On an ESP32 use 16 and 17 and start the line with Serial2.begin(9600, SERIAL_8N1, 16, 17)."}, "pins": ["Tx", "Rx"]},
+    {"text": {"tr": "MH-Z19 kütüphanesinin (MHZ19.h) BasicUsage örneğini aç ya da FF 01 86 00 00 00 00 00 79 baytlarını kendin gönder. Cevabın üçüncü baytı çarpı 256 artı dördüncü baytı ppm değeridir.", "en": "Open the example BasicUsage of the library MH-Z19 (MHZ19.h), or send the bytes FF 01 86 00 00 00 00 00 79 yourself. The third byte of the answer times 256 plus the fourth is the value in ppm."}},
     {"text": {"tr": "Açılınca bir dakika bekle. Sensör günde bir kez en düşük değeri 400 ppm sayar; hiç havalandırılmayan bir yerde bu ayarı kapat.", "en": "Wait one minute after the start. Once a day the sensor takes the lowest value as 400 ppm; switch this off in a place that never gets fresh air."}},
     {"text": {"tr": "Bu sensör öğrenmek içindir. Gaz kaçağına, dumana ya da havasız kalmaya karşı can güvenliği için onaylı bir alarm cihazı kullan.", "en": "This sensor is for learning. To protect people from leaking gas, smoke or bad air use an approved alarm."}}
   ],
@@ -50,5 +50,5 @@
     {"id": "notes", "title": "MH-Z19B, notes about commands that the manual leaves out, RevSpace", "url": "https://revspace.nl/MH-Z19B", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Winsen manual version 1.2, drawings of the version with pins: box, side strips, rows 29.54 mm apart, pitch 2.54 mm. The names of the pins are given from below there and are mirrored here. Colours: judged by eye. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "It tells 410 ppm during the first minute, as people report it. The temperature and some commands are known from users, not from the maker. The version for up to 5000 ppm is assumed. Setting the zero has no effect."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "It tells 410 ppm during the first minute, as people report it. The temperature and some commands are known from users, not from the maker. The version for up to 5000 ppm is assumed. Setting the zero has no effect."}
 }

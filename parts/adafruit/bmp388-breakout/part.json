@@ -6,7 +6,7 @@
   "name": "BMP388 Precision Barometric Pressure and Altimeter",
   "title": {"tr": "Hava basıncı ve yükseklik sensörü (Adafruit BMP388)", "en": "Air pressure and altitude sensor (Adafruit BMP388)"},
   "category": "sensor",
-  "summary": {"tr": "Hava basıncını ve sıcaklığı ölçer. Basınç yükseldikçe düştüğü için program bundan yüksekliği hesaplar. BMP280'den daha hassastır ve küçük yükseklik farklarını görür.", "en": "Measures air pressure and temperature. Pressure falls with height, so a program can work out the height from it. It is more exact than the BMP280 and sees small differences in height."},
+  "summary": {"tr": "Hava basıncını ve sıcaklığı ölçer. Yükseğe çıktıkça basınç düşer; program yüksekliği bundan hesaplar. BMP280'den daha hassastır, yükseklik farkını yaklaşık 0,7 metre yanılmayla bulur.", "en": "Measures air pressure and temperature. Pressure falls with height, so a program can work out the height from it. It is more exact than the BMP280 and finds a difference in height to about 0.7 m."},
   "chip": "BMP388",
   "aliases": ["3966", "BMP3XX", "Bosch", "basınç", "rakım", "yükseklik", "hava durumu", "barometre", "pressure", "altitude", "barometer", "weather", "STEMMA QT", "Qwiic", "I2C", "SPI"],
   "size": [25.4, 17.78],
@@ -22,7 +22,7 @@
     {"id": "SDO", "at": [13.97, 15.24], "kind": "io", "side": "bottom", "optional": true, "functions": ["I2C address", "SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Boşken adres 0x77 olur, GND'ye bağlarsan 0x76. İki tanesini aynı karta bağlarken işe yarar. SPI kullanırken veri çıkışıdır.", "en": "Left open, the address is 0x77; connected to GND it is 0x76. That helps when two of them share one board. With SPI it is the data output."}, "source": "pinouts"}]},
     {"id": "SDA", "at": [16.51, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA", "SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinouts"}]},
     {"id": "CS", "at": [19.05, 15.24], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Yalnız SPI ile bağlarken gerekir. I2C kullanıyorsan boş bırak.", "en": "Only needed when you connect it over SPI. Leave it open with I2C."}, "source": "pinouts"}]},
-    {"id": "INT", "at": [21.59, 15.24], "kind": "output", "side": "bottom", "optional": true, "functions": ["INT"], "notes": [{"level": "info", "text": {"tr": "Yeni bir ölçüm hazır olunca haber verebilir. Kütüphanesi bunu kullanmaz, çoğu projede boş kalır.", "en": "Can report that a new measurement is ready. Its library does not use it; in most projects it stays open."}, "source": "pinouts"}]}
+    {"id": "INT", "at": [21.59, 15.24], "kind": "output", "side": "bottom", "optional": true, "functions": ["INT"], "limits": {"logicVolts": {"value": 3.3, "source": "pinouts", "where": "INT: the logic level is 3.3V output, so it can be read by 5V microcontrollers", "when": {"tr": "INT pininin verdiği sinyal.", "en": "The signal that INT gives."}}}, "notes": [{"level": "info", "text": {"tr": "Yeni bir ölçüm hazır olunca haber verebilir. Kütüphanesi bunu kullanmaz, çoğu projede boş kalır.", "en": "Can report that a new measurement is ready. Its library does not use it; in most projects it stays open."}, "source": "pinouts"}]}
   ],
   "drawing": [
     {"use": "passive", "kind": "r", "size": "0603", "at": [12.19, 4.32]},
@@ -77,5 +77,5 @@
     {"id": "design", "title": "Adafruit BMP3xx PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-BMP3xx-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. STEMMA QT version. The files of the BMP388 and BMP390 have the same places. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The store for many values inside the chip (FIFO) is left out. What the power light draws is in no document."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The store for many values inside the chip (FIFO) is left out. What the power light draws is in no document."}
 }

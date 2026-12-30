@@ -10,7 +10,7 @@
   "chip": "ST7789",
   "aliases": ["4311", "ST7789", "renkli ekran", "ekran", "display", "colour screen", "color screen", "EYESPI", "microSD", "TFT", "LCD", "IPS", "2.0", "2 inch", "2 inç", "240x320", "320x240"],
   "size": [35.56, 59.05],
-  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
   "pins": [
     {"id": "VIN", "at": [5.08, 56.52], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
     {"id": "3V", "label": "3Vo", "at": [7.62, 56.52], "kind": "rail", "side": "bottom", "optional": true, "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Karttaki regülatörden çıkan 3,3 V'tur, besleme girişi değildir. Boş kalabilir.", "en": "The 3.3 V from the regulator on the board, not an input for the supply. It may stay open."}, "source": "pinouts"}]},
@@ -19,7 +19,7 @@
     {"id": "MISO", "at": [15.24, 56.52], "kind": "output", "side": "bottom", "optional": true, "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD karttan okumak içindir, ekran bu pini kullanmaz.", "en": "Only for reading the microSD card, the display does not use it."}, "source": "pinouts"}]},
     {"id": "MOSI", "at": [17.78, 56.52], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"]},
     {"id": "TFT_CS", "label": "CS", "at": [20.32, 56.52], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer. Kart yuvasının CS pininden ayrı, kendi pini olmalı.", "en": "Selects the display. It needs a pin of its own, separate from the one of the card slot."}, "source": "pinouts"}]},
-    {"id": "RST", "at": [22.86, 56.52], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "RST", "at": [22.86, 56.52], "kind": "input", "side": "bottom", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Kart bunu her açılışta kendisi de yapar, ama üretici pini boş bir dijital pine bağlamanı önerir.", "en": "The display restarts when this is 0. The board also does this by itself at power-on, but the maker advises to connect the pin to a free digital pin."}, "source": "pinouts"}]},
     {"id": "DC", "label": "D/C", "at": [25.4, 56.52], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "pinouts"}]},
     {"id": "SD_CS", "label": "SDCS", "at": [27.94, 56.52], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS", "Card"], "notes": [{"level": "info", "text": {"tr": "Arkadaki microSD kart yuvası içindir. Kart kullanmayacaksan boş bırak.", "en": "For the microSD card slot on the back. Leave it open if you do not use a card."}, "source": "pinouts"}]},
     {"id": "BL", "at": [30.48, 56.52], "kind": "input", "side": "bottom", "optional": true, "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Boşken arka ışık yanar. PWM verirsen parlaklığı ayarlarsın, 0 verince söner.", "en": "Left open the backlight is on. With PWM you set the brightness, with 0 it goes out."}, "source": "pinouts"}]}
@@ -55,7 +55,7 @@
     {"text": {"tr": "Vin pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect Vin to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCK ve MOSI pinlerini kartının SPI pinlerine bağla: Uno'da 13 ve 11, ESP32'de 18 ve 23.", "en": "Connect SCK and MOSI to the SPI pins of your board: 13 and 11 on an Uno, 18 and 23 on an ESP32."}, "pins": ["SCK", "MOSI"]},
     {"text": {"tr": "CS, RST ve DC pinlerini üç boş dijital pine bağla ve numaralarını programa yaz.", "en": "Connect CS, RST and DC to three free digital pins and write their numbers in the program."}, "pins": ["TFT_CS", "RST", "DC"]},
-    {"text": {"tr": "Programda Adafruit_ST7789 kütüphanesinde ekranı tft.init(240, 320); ile başlat. Yatay kullanmak için tft.setRotation(1); ekle.", "en": "In the program start the screen with tft.init(240, 320); from the library Adafruit_ST7789. To use it lying on its side add tft.setRotation(1);"}},
+    {"text": {"tr": "Programda Adafruit_ST7789 kütüphanesinde ekranı tft.init(240, 320); ile başlat. Resim ters durursa tft.setRotation(2); ekle. Yatay kullanmak için 1 yaz.", "en": "In the program start the screen with tft.init(240, 320); from the library Adafruit_ST7789. If the picture is upside down add tft.setRotation(2); To use it lying on its side write 1 there."}},
     {"text": {"tr": "Bu ekranda 76 800 nokta var. Uno ile bütün ekranı boyamak gözle görülür; yalnız değişen yeri yeniden çiz.", "en": "This screen has 76,800 dots. With an Uno you can watch the whole screen being painted; redraw only what changes."}}
   ],
   "sources": [
@@ -64,5 +64,5 @@
     {"id": "design", "title": "Adafruit 2.0 inch 240x320 TFT PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-2.0-inch-240x320-TFT-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board, holes, pins and glass: read from the open Eagle file of the maker. Picture worked out from the 2.0 inch diagonal. Colours: photo in the same place. The card slot is on the back. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The pages give no supply current. The card slot is not calculated. RST has a reset chip on the board, so it would also work unconnected."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The pages give no supply current. The card slot is not calculated."}
 }

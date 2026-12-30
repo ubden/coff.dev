@@ -6,7 +6,7 @@
   "name": "CJMCU-7620 PAJ7620U2 Gesture Recognition Sensor Module",
   "title": {"tr": "El hareketi sensörü (PAJ7620U2)", "en": "Hand gesture sensor (PAJ7620U2)"},
   "category": "sensor",
-  "summary": {"tr": "Elinin üstünden hangi yöne geçtiğini, yaklaştığını, daire çizdiğini ya da el salladığını anlayan küçük mor kart. Lambayı dokunmadan açıp kapatabilirsin. Kartı çevirirsen yönler de döner; yukarı dediğin sola dönüşür.", "en": "A small purple board that tells which way your hand passes over it, whether it comes nearer, draws a circle or waves. Switch a lamp without touching it. Turn the board and the directions turn too: your up becomes a left."},
+  "summary": {"tr": "Elini kartın üstünden hangi yöne geçirdiğini, yaklaştırdığını, elinle daire çizdiğini ya da salladığını anlayan küçük mor kart. Bir lambayı dokunmadan açıp kapatabilirsin. Kartı çevirirsen yönler de döner; yukarı dediğin hareket sol diye okunur.", "en": "A small purple board that tells which way your hand passes over it, whether it comes nearer, draws a circle or waves. Switch a lamp without touching it. Turn the board and the directions turn too: your up becomes a left."},
   "chip": "PAJ7620U2",
   "aliases": ["PAJ7620", "PAJ7620U2", "el hareketi", "jest", "hareket algılama", "dokunmadan", "gesture", "hand", "swipe", "touchless", "RevEng", "I2C", "0x73", "CJMCU", "CJMCU-7620"],
   "size": [20.18, 16],
@@ -42,14 +42,15 @@
   "limits": {
     "supplyVoltsMin": {"value": 2.8, "source": "shop", "where": "Electrical Parameters, Input Voltage 2.8V ~ 3.3V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
     "supplyVoltsMax": {"value": 3.3, "source": "shop", "where": "Electrical Parameters, Input Voltage 2.8V ~ 3.3V", "when": {"tr": "Çalışma aralığının güvenli üst ucu.", "en": "Safe upper end of the working range."}},
-    "supplyMilliamps": {"value": 2.82, "source": "shop", "where": "Operating current: 2.82 mA (typical)", "when": {"tr": "Normal hızda, tipik.", "en": "At normal speed, typical."}}
+    "supplyMilliamps": {"value": 2.82, "source": "shop", "where": "Operating current: 2.82 mA (typical)", "when": {"tr": "Normal hızda, tipik.", "en": "At normal speed, typical."}},
+    "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Section 4.1, Absolute Maximum Rating: SCL, SDA and INT_N at most VDD + 0.3 V", "when": {"tr": "Besleme 3,3 V iken kesin sınır. Aşınca çip bozulabilir.", "en": "Absolute limit with a 3.3 V supply. Beyond it the chip can be damaged."}}
   },
   "i2c": {"addresses": ["0x73"], "source": "shop"},
   "senses": [{"id": "gesture"}],
   "works": {"as": "paj7620", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 7: bank select 0xEF, ID 0x00 and 0x01, interrupt masks 0x41 and 0x42, flags 0x43 and 0x44, idle time and enable in bank 1"},
   "guide": [
     {"text": {"tr": "VCC pinini 3,3 V'a, GND pinini GND'ye bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect VCC to 3.3 V and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["VCC", "GND"]},
-    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21. Uno 5 V ile çalışır, onda araya iki yönlü seviye çevirici koy.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32. An Uno works with 5 V; with it put a two-way level shifter in between."}, "pins": ["SCL", "SDA"]},
     {"text": {"tr": "RevEng PAJ7620 kütüphanesini kur. RevEng_PAJ7620 sensor; yaz, setup içinde sensor.begin() ile başlat. loop içinde sensor.readGesture() sana GES_UP, GES_LEFT ya da GES_WAVE gibi bir sonuç verir; hareket yoksa GES_NONE gelir.", "en": "Install the RevEng PAJ7620 library. Write RevEng_PAJ7620 sensor; and start it in setup with sensor.begin(). In loop sensor.readGesture() gives you a result such as GES_UP, GES_LEFT or GES_WAVE, or GES_NONE when nothing moved."}},
     {"text": {"tr": "Elini çipin 5 ile 15 cm üstünden geçir. Çok yavaş ya da kolunla birlikte geçirirsen çip hareketi seçemeyebilir.", "en": "Move your hand 5 to 15 cm above the chip. If you move very slowly or with your whole arm, the chip may not make it out."}},
     {"text": {"tr": "Yönler kartla birlikte döner. Pinler solda kalacak biçimde tutarsan RevEng kütüphanesinin yönleri tutar. Eski paj7620.h kütüphanesi yönleri başka adlandırır: orada yukarı yerine sağ ya da sol görürsen ya kartı çevir ya da adları programda değiştir.", "en": "The directions turn with the board. Hold it with the pins at the left and the directions of the RevEng library are right. The old library paj7620.h names them differently: if you see right or left instead of up there, turn the board or swap the names in your program."}}
@@ -60,5 +61,5 @@
     {"id": "library", "title": "RevEng PAJ7620, Arduino library by Aaron Crandall (names of the commands and directions)", "url": "https://github.com/acrandal/RevEng_PAJ7620", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Size, hole and names of the pins: shop page. Places of the holes, the chip and the small parts, and which way the chip sits: read from the two photos of the shop, straightened with the size of the board. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The shop page gives 3.3 to 5 V in one table and 2.8 to 3.3 V in another; the lower one is used. What the two small three-legged parts are is read from their look. Following a finger and the size of the hand are not simulated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The shop page gives 3.3 to 5 V in one table and 2.8 to 3.3 V in another; the lower one is used. What the two small three-legged parts are is read from their look. Following a finger and the size of the hand are not simulated."}
 }

@@ -56,10 +56,10 @@
     {"text": {"tr": "İkinci bir panel eklemek için soldaki beş pini onun sağdaki beş pinine bağla ve programdaki sayıyı 8 yap.", "en": "To add a second panel connect the five pins on the left to the five pins on its right, and change the number in the program to 8."}, "pins": ["VCC2", "GND2", "DOUT", "CS2", "CLK2"]}
   ],
   "sources": [
-    {"id": "chip", "title": "MAX7219/MAX7221 Serially Interfaced, 8-Digit LED Display Drivers, rev 6, Analog Devices (Maxim)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/max7219-max7221.pdf", "accessed": "2026-12-30"},
-    {"id": "handson", "title": "MAX7219 4 in 1 dot matrix display module user guide, Handson Technology", "url": "https://handsontec.com/dataspecs/module/MAX7219-4-In-1.pdf", "accessed": "2026-12-30"},
-    {"id": "fc16", "title": "MD_MAX72XX library documentation, FC-16 module (photo of the board, pins, orientation)", "url": "https://majicdesigns.github.io/MD_MAX72XX/page_f_c16.html", "accessed": "2026-12-30"}
+    {"id": "chip", "title": "MAX7219/MAX7221 Serially Interfaced, 8-Digit LED Display Drivers, rev 6, Analog Devices (Maxim)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/max7219-max7221.pdf", "accessed": "2026-12-31"},
+    {"id": "handson", "title": "MAX7219 4 in 1 dot matrix display module user guide, Handson Technology", "url": "https://handsontec.com/dataspecs/module/MAX7219-4-In-1.pdf", "accessed": "2026-12-31"},
+    {"id": "fc16", "title": "MD_MAX72XX library documentation, FC-16 module (photo of the board, pins, orientation)", "url": "https://majicdesigns.github.io/MD_MAX72XX/page_f_c16.html", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Panel 128 x 32 mm with 32 x 8 lights: Handson user guide (it gives 33 mm for the short side) and shop pages that give 32 mm. Order and names of the pins at both ends and which end is the input: photo and text of the FC-16 page. The matrices cover the whole board, so the pins are drawn as legs that stick out at both ends; their distance from the edge is judged with the pin spacing of 2.54 mm. The item is entered 8 mm longer than the board because of these legs. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Unbranded panel, versions differ: green or blue lights, a red board, older ones with turned letters. The names of the pins stand on the back. The 1.3 A hold for four chips at 40 mA per segment; the resistor on the module was not measured. The seller names M3 holes under the matrices; they are not drawn."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Unbranded panel, versions differ: green or blue lights, a red board, older ones with turned letters. The names of the pins stand on the back. The 1.3 A hold for four chips at 40 mA per segment; the resistor on the module was not measured. The seller names M3 holes under the matrices; they are not drawn."}
 }

@@ -55,13 +55,13 @@
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, VIN: 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
     "supplyMilliamps": {"value": 0.11, "source": "datasheet", "where": "4.3 Electrical Specifications, ALS active mode current, typical 110 µA", "when": {"tr": "Yalnız çip. Karttaki güç ışığı buna eklenir.", "en": "The chip alone. The power light on the board comes on top."}}
   },
-  "i2c": {"addresses": ["0x53"], "source": "pinouts"},
+  "i2c": {"addresses": ["0x53"], "source": "datasheet"},
   "senses": [{"id": "uv"}, {"id": "lux"}],
   "works": {"as": "ltr390", "pins": {"out": "INT"}, "source": "datasheet", "where": "6. Register Set and 7. ALS/UVI Formula"},
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit LTR390 kitaplığını kur. begin() ile başlat, setMode(LTR390_MODE_UVS) seç ve newDataAvailable() doğru olunca readUVS() ile oku.", "en": "Install the Adafruit LTR390 library. Start with begin(), choose setMode(LTR390_MODE_UVS) and read with readUVS() once newDataAvailable() is true."}},
+    {"text": {"tr": "Adafruit LTR390 kütüphanesini kur. begin() ile başlat, setMode(LTR390_MODE_UVS) seç ve newDataAvailable() doğru olunca readUVS() ile oku.", "en": "Install the Adafruit LTR390 library. Start with begin(), choose setMode(LTR390_MODE_UVS) and read with readUVS() once newDataAvailable() is true."}},
     {"text": {"tr": "UV indeksi için kazancı LTR390_GAIN_18, çözünürlüğü LTR390_RESOLUTION_20BIT yap ve sayıyı 2300'e böl. Sonuç 3 ve üstündeyse güneşten korunmak gerekir.", "en": "For the UV index set the gain to LTR390_GAIN_18 and the resolution to LTR390_RESOLUTION_20BIT and divide the count by 2300. At 3 and above you need protection from the sun."}},
     {"text": {"tr": "Parlaklık için setMode(LTR390_MODE_ALS) ve readALS() kullan. Lüks = 0,6 × sayı ÷ (kazanç × süre); süre 18 bitte 1, 20 bitte 4'tür.", "en": "For the brightness use setMode(LTR390_MODE_ALS) and readALS(). Lux = 0.6 × count ÷ (gain × time); the time is 1 with 18 bit and 4 with 20 bit."}}
   ],
@@ -73,5 +73,5 @@
     {"id": "design", "title": "Adafruit LTR390 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LTR390-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour, sensor and print: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The sentence about window glass is common knowledge, not from the opened pages. The version of 2022 has another print and is not drawn. Changes of the light between two values (variance alarm) are named in the data sheet without a register, so they are left out."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The sentence about window glass is common knowledge, not from the opened pages. The version of 2022 has another print and is not drawn. Changes of the light between two values (variance alarm) are named in the data sheet without a register, so they are left out."}
 }

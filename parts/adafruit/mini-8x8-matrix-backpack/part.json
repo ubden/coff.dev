@@ -42,18 +42,18 @@
   "guide": [
     {"text": {"tr": "+ yazan VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. - yazan GND pinini kartın GND pinine bağla.", "en": "Connect VCC, marked +, to 5 V on an Arduino Uno or to 3.3 V on an ESP32 or a Pico. Connect GND, marked -, to GND of the board."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "D yazan SDA pinini kartının SDA pinine, C yazan SCL pinini SCL pinine bağla: Uno'da A4 ve A5, ESP32'de 21 ve 22.", "en": "Connect SDA, marked D, to the SDA pin of your board and SCL, marked C, to its SCL pin: A4 and A5 on an Uno, 21 and 22 on an ESP32."}, "pins": ["SDA", "SCL"]},
-    {"text": {"tr": "Adafruit_LEDBackpack ve Adafruit_GFX kütüphanelerini kur. Programda Adafruit_8x8matrix kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit_LEDBackpack and Adafruit_GFX. Use Adafruit_8x8matrix in the program and write begin(0x70) in setup."}},
-    {"text": {"tr": "drawPixel(sütun, satır, LED_ON) tek bir ışığı yakar; sayma sol üstten 0 ile başlar. Çizgi, daire ve harf için Adafruit_GFX komutlarını kullan.", "en": "drawPixel(column, row, LED_ON) switches on a single light; counting starts with 0 at the upper left. Use the commands of Adafruit_GFX for lines, circles and letters."}},
+    {"text": {"tr": "Adafruit LED Backpack ve Adafruit GFX kütüphanelerini kur. Programda Adafruit_8x8matrix kullan, setup içinde begin(0x70) yaz.", "en": "Install the libraries Adafruit LED Backpack and Adafruit GFX. Use Adafruit_8x8matrix in the program and write begin(0x70) in setup."}},
+    {"text": {"tr": "drawPixel(sütun, satır, LED_ON) tek bir ışığı yakar; sayma sol üstten 0 ile başlar. Çizgi, daire ve harf için Adafruit GFX komutlarını kullan.", "en": "drawPixel(column, row, LED_ON) switches on a single light; counting starts with 0 at the upper left. Use the commands of Adafruit GFX for lines, circles and letters."}},
     {"text": {"tr": "Yazdıkların writeDisplay() satırından önce görünmez. Kütüphane resmi önce kartın belleğinde hazırlar.", "en": "Nothing shows before the line writeDisplay(). The library first prepares the picture in the memory of your board."}}
   ],
   "sources": [
-    {"id": "product", "title": "Adafruit Mini 8x8 LED Matrix w/I2C Backpack - Red, product 870, Adafruit", "url": "https://www.adafruit.com/product/870", "accessed": "2026-12-30"},
-    {"id": "wiring", "title": "Adafruit LED Backpacks, 0.8\" 8x8 Matrix Arduino Wiring and Setup, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/0-8-8x8-matrix-arduino-wiring-and-setup", "accessed": "2026-12-30"},
-    {"id": "address", "title": "Adafruit LED Backpacks, Changing I2C Address, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address", "accessed": "2026-12-30"},
-    {"id": "faq", "title": "Adafruit LED Backpacks, F.A.Q., Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/faq", "accessed": "2026-12-30"},
-    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-30"},
-    {"id": "design", "title": "Adafruit LED Backpacks (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpacks", "accessed": "2026-12-30"}
+    {"id": "product", "title": "Adafruit Mini 8x8 LED Matrix w/I2C Backpack - Red, product 870, Adafruit", "url": "https://www.adafruit.com/product/870", "accessed": "2026-12-31"},
+    {"id": "wiring", "title": "Adafruit LED Backpacks, 0.8\" 8x8 Matrix Arduino Wiring and Setup, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/0-8-8x8-matrix-arduino-wiring-and-setup", "accessed": "2026-12-31"},
+    {"id": "address", "title": "Adafruit LED Backpacks, Changing I2C Address, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/changing-i2c-address", "accessed": "2026-12-31"},
+    {"id": "faq", "title": "Adafruit LED Backpacks, F.A.Q., Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-led-backpack/faq", "accessed": "2026-12-31"},
+    {"id": "chip", "title": "HT16K33 RAM mapping 16*8 LED controller driver with keyscan, rev 1.10, Holtek, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/ht16K33v110.pdf", "accessed": "2026-12-31"},
+    {"id": "design", "title": "Adafruit LED Backpacks (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-LED-Backpacks", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Board size, holes and pins and the size of the display: read from the open Eagle file of the maker. Seen from the side with the lights; the chip and the small parts are on the other side. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The guide says that 3 V also seems to work, while the data sheet of the chip starts at 4.5 V; both are stated by their makers. The four pins come unsoldered. On this small board only A0 and A1 can be changed."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The guide says that 3 V also seems to work, while the data sheet of the chip starts at 4.5 V; both are stated by their makers. The four pins come unsoldered. On this small board only A0 and A1 can be changed."}
 }

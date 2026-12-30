@@ -90,10 +90,10 @@
     {"text": {"tr": "Ölçü aletini aç ve bir ucunu girişe, bir ucunu çıkışa koy. Devrenin dalgayı nasıl değiştirdiğini görürsün.", "en": "Open the meter and put one lead on the input and one on the output. You see how the circuit changes the wave."}}
   ],
   "sources": [
-    {"id": "manual", "title": "UTG900E Series Function Generator, user manual, UNI-T", "url": "https://www.batronix.com/files/Uni-Trend/UTG900E/UTG900E%20Series%20Waveform%20Generators%20-%20User%20Manual.pdf", "accessed": "2026-12-30"},
-    {"id": "catalog", "title": "UNI-T 2024 catalog, UTG900E series: 2 mVpp to 20 Vpp and ±10 V into high resistance", "url": "https://storage.googleapis.com/uni-tdocuments/2024_Catalog_v5.pdf", "accessed": "2026-12-30"},
-    {"id": "shop", "title": "UTG932E 30 MHz arbitrary waveform generator, 172 x 90 x 68 mm, UNI-T US", "url": "https://uni-trendus.com/products/utg932e", "accessed": "2026-12-30"}
+    {"id": "manual", "title": "UTG900E Series Function Generator, user manual, UNI-T", "url": "https://www.batronix.com/files/Uni-Trend/UTG900E/UTG900E%20Series%20Waveform%20Generators%20-%20User%20Manual.pdf", "accessed": "2026-12-31"},
+    {"id": "catalog", "title": "UNI-T 2024 catalog, UTG900E series: 2 mVpp to 20 Vpp and ±10 V into high resistance", "url": "https://storage.googleapis.com/uni-tdocuments/2024_Catalog_v5.pdf", "accessed": "2026-12-31"},
+    {"id": "shop", "title": "UTG932E 30 MHz arbitrary waveform generator, 172 x 90 x 68 mm, UNI-T US", "url": "https://uni-trendus.com/products/utg932e", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Case of 172 x 90 mm. Screen, keys, knob and the sockets on the right side are measured on the photos of the maker, about 1 mm of doubt. The lead with two clips comes with it and is drawn much shorter than it is. No logo. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The real one goes up to 30 MHz (square 15 MHz, sawtooth and triangle 400 kHz); here the setting ends at 1 MHz because the circuit is worked out step by step. Pulse, noise, own waves, modulation and sweep are missing."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The real one goes up to 30 MHz (square 15 MHz, sawtooth and triangle 400 kHz); here the setting ends at 1 MHz because the circuit is worked out step by step. Pulse, noise, own waves, modulation and sweep are missing."}
 }

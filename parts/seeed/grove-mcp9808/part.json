@@ -6,7 +6,7 @@
   "name": "Grove - I2C High Accuracy Temperature Sensor (MCP9808)",
   "title": {"tr": "Hassas sıcaklık sensörü (Grove MCP9808)", "en": "Precise temperature sensor (Grove MCP9808)"},
   "category": "sensor",
-  "summary": {"tr": "Kabloyla takılan hassas termometre: -20 ile 100 °C arasında en çok yarım derece şaşar. 5 V'luk Arduino Uno'ya da 3,3 V'luk ESP32'ye de doğrudan bağlanır. Akvaryum odası ya da kuluçka kutusu gibi yarım derecenin önemli olduğu yerler için uygundur. Alarm çıkışı kabloda yoktur, arkadaki noktaya lehimlenir.", "en": "A precise thermometer that plugs in with a cable: at most half a degree off between -20 and 100 °C. It connects directly to a 5 V Arduino Uno and to a 3.3 V ESP32. Good where half a degree matters, such as an egg incubator. The alarm output is not in the cable, it is a solder pad on the back."},
+  "summary": {"tr": "Kabloyla takılan hassas termometre: -20 ile 100 °C arasında en çok yarım derece şaşar. 5 V'luk Arduino Uno'ya da 3,3 V'luk ESP32'ye de doğrudan bağlanır. Kuluçka makinesi gibi yarım derecenin önemli olduğu yerler için uygundur. Alarm çıkışı kabloda yoktur, arkadaki noktaya lehimlenir.", "en": "A precise thermometer that plugs in with a cable: at most half a degree off between -20 and 100 °C. It connects directly to a 5 V Arduino Uno and to a 3.3 V ESP32. Good where half a degree matters, such as an egg incubator. The alarm output is not in the cable, it is a solder pad on the back."},
   "chip": "MCP9808",
   "aliases": ["101020556", "Grove", "Seeed", "MCP9808", "sıcaklık sensörü", "termometre", "hassas", "temperature", "precision", "thermometer", "I2C", "0x18"],
   "size": [41.92, 23.84],
@@ -36,11 +36,11 @@
     {"use": "passive", "at": [26.6, 10.01], "rot": 90, "kind": "c", "size": "0603"},
     {"use": "passive", "at": [28, 10.01], "rot": 90, "kind": "c", "size": "0603"},
     {"use": "passive", "at": [27.24, 14.21], "kind": "r", "size": "0603"},
-    {"use": "sot23", "id": "regulator", "at": [18.48, 12.69], "pins": 3, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "sot23", "id": "regulator", "at": [18.48, 12.69], "pins": 3, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VCC pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VCC to the 3.3 V the chip wants."}},
     {"use": "sot23", "id": "shifter", "at": [24.45, 11.92], "pins": 3, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "5 V ile çalışan bir kartın sinyallerini çipin gerilimine indirir. Bu yüzden Arduino Uno'ya araya parça koymadan bağlanır.", "en": "Lowers the signals of a 5 V board to the voltage of the chip. That is why it connects to an Arduino Uno without a part in between."}},
     {"use": "sot23", "at": [21.66, 11.92], "pins": 3},
     {"use": "silk-path", "at": [32.9, 11.92], "d": "M2.6 3.2V4.6H-3.4V-4.6H2.6V-3.2", "w": 6, "h": 9.2, "width": 0.8, "color": "#dfe6ec"},
-    {"use": "chip", "id": "chip", "at": [33.98, 11.92], "rot": 90, "w": 3, "h": 3, "text": ["MCP", "9808"], "textSize": 0.65, "sides": [4, 0], "pitch": 0.65, "lead": "gull", "height": 1.1, "mark": "bottom-left", "title": {"tr": "MCP9808 sıcaklık çipi", "en": "MCP9808 temperature chip"}, "info": {"tr": "Çeyrek derece doğrulukla ölçer ve 0,0625 derecelik adımlarla verir. Yeni bir değer için çeyrek saniye ister.", "en": "Measures to within a quarter of a degree and gives steps of 0.0625 degrees. It needs a quarter of a second for a new value."}},
+    {"use": "chip", "id": "chip", "at": [33.98, 11.92], "rot": 90, "w": 3, "h": 3, "text": ["MCP", "9808"], "textSize": 0.65, "sides": [4, 0], "pitch": 0.65, "lead": "gull", "height": 1.1, "mark": "bottom-left", "title": {"tr": "MCP9808 sıcaklık çipi", "en": "MCP9808 temperature chip"}, "info": {"tr": "Genellikle çeyrek derece, en çok yarım derece şaşar ve 0,0625 derecelik adımlarla ölçer. Yeni bir değer için çeyrek saniye ister.", "en": "Usually a quarter of a degree off, half a degree at most, in steps of 0.0625 degrees. It needs a quarter of a second for a new value."}},
     {"use": "silk-text", "at": [8.1, 14.92], "text": "SCL", "size": 0.95, "weight": 700, "align": "left"},
     {"use": "silk-text", "at": [8.1, 12.92], "text": "SDA", "size": 0.95, "weight": 700, "align": "left"},
     {"use": "silk-text", "at": [8.1, 10.92], "text": "VCC", "size": 0.95, "weight": 700, "align": "left"},
@@ -71,7 +71,7 @@
   "guide": [
     {"text": {"tr": "Kabloyu yuvaya tak. Kırmızı tel VCC: Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a. Siyah tel GND.", "en": "Plug in the cable. The red wire is VCC: to 5 V on an Arduino Uno, to 3.3 V on an ESP32 or a Pico. The black wire is GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "Sarı tel SCL'ye, beyaz tel SDA'ya gider: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "The yellow wire goes to SCL and the white one to SDA: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit MCP9808 kitaplığı bu kartla da çalışır: begin(0x18) ile başlat, readTempC() ile oku. İki okuma arasında en az 250 ms bekle.", "en": "The Adafruit MCP9808 library works with this board too: start with begin(0x18) and read with readTempC(). Wait at least 250 ms between two readings."}}
+    {"text": {"tr": "Adafruit MCP9808 kütüphanesi bu kartla da çalışır: begin(0x18) ile başlat, readTempC() ile oku. İki okuma arasında en az 250 ms bekle.", "en": "The Adafruit MCP9808 library works with this board too: start with begin(0x18) and read with readTempC(). Wait at least 250 ms between two readings."}}
   ],
   "sources": [
     {"id": "wiki", "title": "Grove - I2C High Accuracy Temperature Sensor (MCP9808), Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-I2C_High_Accuracy_Temperature_Sensor-MCP9808/", "accessed": "2026-12-30"},
@@ -79,5 +79,5 @@
     {"id": "design", "title": "Grove - I2C High Accuracy Temperature Sensor (MCP9808) design files, Seeed Studio (zip)", "url": "https://files.seeedstudio.com/wiki/Grove-I2C_High_Accuracy_Temperature_Sensor-MCP9808/res/Grove-I2C_High_Accuracy_Temperature_Sensor-MCP9808.zip", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes and parts: read from the open Eagle file of the maker. Order of the wires, slot and colour: pictures on the wiki. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The alarm pad ALE on the back is not a pin here, so the alarm of the chip cannot be wired. The library of Seeed itself is not simulated, the one of Adafruit is. The socket is drawn upright although the cable goes in from the side."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The alarm pad ALE on the back is not a pin here, so the alarm of the chip cannot be wired. The library of Seeed itself is not simulated, the one of Adafruit is. The socket is drawn upright although the cable goes in from the side."}
 }

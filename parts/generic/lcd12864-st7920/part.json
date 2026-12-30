@@ -6,7 +6,7 @@
   "name": "12864B V2.0 graphic LCD (ST7920)",
   "title": {"tr": "Grafik LCD ekran 128x64 (ST7920)", "en": "Graphic LCD 128x64 (ST7920)"},
   "category": "display",
-  "summary": {"tr": "Mavi zemin üstüne beyaz noktalar çizen, avuç içi kadar büyük ekran. Uzaktan okunması gereken bir sera ya da kuluçka göstergesi için küçük OLED'lerden rahattır. Tuzağı PSB pinidir: GND'ye bağlanmazsa ekran üç kabloyla gelenleri dinlemez.", "en": "A display as large as your palm that draws white dots on a blue ground. Better than the small OLEDs for a greenhouse or an incubator that you read from a distance. The trap is the pin PSB: unless it goes to GND, the display does not listen to what comes over three wires."},
+  "summary": {"tr": "Mavi zemin üstüne beyaz noktalar çizen, avuç içi kadar büyük ekran. Uzaktan okunması gereken bir sera ya da kuluçka göstergesi için küçük OLED'lerden rahattır. PSB pini GND'ye bağlanmazsa ekran üç kabloyla gelenleri dinlemez.", "en": "A display as large as your palm that draws white dots on a blue ground. Better than the small OLEDs for a greenhouse or an incubator that you read from a distance. The trap is the pin PSB: unless it goes to GND, the display does not listen to what comes over three wires."},
   "chip": "ST7920",
   "aliases": ["12864", "12864B", "12864B V2.0", "LCD12864", "GLCD", "ST7920", "grafik LCD", "ekran", "gösterge", "graphic LCD", "display", "screen", "128x64", "U8g2", "RepRap"],
   "size": [93, 70],
@@ -73,7 +73,7 @@
     "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "DC characteristics for VDD = 4.5 to 5.5 V, operating voltage, min", "when": {"tr": "Yaygın 5 V sürümü için. 3,3 V sürümü ayrıdır ve arkasında yazar.", "en": "For the common 5 V version. The 3.3 V version is a separate one and says so on its back."}},
     "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "DC characteristics for VDD = 4.5 to 5.5 V, operating voltage, max", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
     "supplyMilliamps": {"value": 60, "source": "manual", "where": "Section 6, LED backlight characteristics, measured at a forward current of 60 mA; the chip itself takes 0.45 mA", "when": {"tr": "Arka ışık yanarken. Neredeyse tamamı ışığa gider; ekranın kendisi 1 mA bile çekmez.", "en": "With the light on. Nearly all of it goes into the light; the display itself takes less than 1 mA."}},
-    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "DC characteristics for VDD = 4.5 to 5.5 V, input high voltage VIH1 min 0.7 VDD; calculated for 5 V", "when": {"tr": "5 V ile beslenirken bir 1 bundan yüksek olmalı. ESP32 ve Pico'nun 3,3 V sinyali bunun biraz altındadır; çoğu ekran yine de çalışır, ama söz verilmez.", "en": "With a 5 V supply a 1 has to be higher than this. The 3.3 V signals of an ESP32 or a Pico are a little below it; most displays still work, but nobody promises it."}}
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "DC characteristics for VDD = 4.5 to 5.5 V, input high voltage VIH1 min 0.7 VDD; calculated for 5 V", "when": {"tr": "5 V ile beslenirken bir 1 bundan yüksek olmalı. ESP32 ve Pico'nun 3,3 V sinyali bunun biraz altındadır; çoğu ekran yine de çalışır, ama garantisi yoktur.", "en": "With a 5 V supply a 1 has to be higher than this. The 3.3 V signals of an ESP32 or a Pico are a little below it; most displays still work, but nobody promises it."}}
   },
   "works": {"as": "st7920", "pins": {"select": "RS", "data": "RW", "clock": "E", "mode": "PSB", "reset": "RST"}, "source": "datasheet", "where": "Instruction sets 1 and 2, table 8 graphic RAM addresses, serial interface timing diagram"},
   "guide": [
@@ -81,7 +81,7 @@
     {"text": {"tr": "Arka yüzde R9 yazan yere bak. Orada direnç yoksa PSB ucunu GND'ye bağla; varsa önce onu sök.", "en": "Look for the mark R9 on the back. If there is no resistor on it, connect PSB to GND; if there is one, take it off first."}, "pins": ["PSB"]},
     {"text": {"tr": "E ucunu 13, R/W ucunu 11, RS ucunu 10 numaralı pine bağla. RST için 8 numaralı pini kullan.", "en": "Connect E to pin 13, R/W to pin 11 and RS to pin 10. Use pin 8 for RST."}, "pins": ["E", "RW", "RS", "RST"]},
     {"text": {"tr": "Arka ışık için BLA'yı 5 V'a, BLK'yi GND'ye bağla.", "en": "For the light behind the glass connect BLA to 5 V and BLK to GND."}, "pins": ["BLA", "BLK"]},
-    {"text": {"tr": "U8g2 kitaplığını kur ve U8G2_ST7920_128X64_F_SW_SPI u8g2(U8G2_R0, 13, 11, 10, 8); satırıyla başla. Resim kartta 1 kB yer ister.", "en": "Install the library U8g2 and start with the line U8G2_ST7920_128X64_F_SW_SPI u8g2(U8G2_R0, 13, 11, 10, 8);. The picture takes 1 kB on your board."}}
+    {"text": {"tr": "U8g2 kütüphanesini kur ve U8G2_ST7920_128X64_F_SW_SPI u8g2(U8G2_R0, 13, 11, 10, 8); satırıyla başla. Resim kartta 1 kB yer ister.", "en": "Install the library U8g2 and start with the line U8G2_ST7920_128X64_F_SW_SPI u8g2(U8G2_R0, 13, 11, 10, 8);. The picture takes 1 kB on your board."}}
   ],
   "sources": [
     {"id": "module", "title": "12864B Parallel/Serial Graphic LCD Module (HCMODU0032), Hobby Components support forum: dimensions, photo, wiring, note on R9", "url": "https://forum.hobbycomponents.com/viewtopic.php?t=1395", "accessed": "2026-12-30"},
@@ -90,5 +90,5 @@
     {"id": "datasheet", "title": "ST7920 Chinese fonts built-in LCD controller/driver V3.0, Sitronix, copy at Waveshare", "url": "https://www.waveshare.com/datasheet/LCD_en_PDF/ST7920.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Circuit board 93 x 70 mm, holes 88 x 65 mm, the row of 20 pins from 14 mm on the left, window 72 x 39 mm and dots 66.52 x 33.24 mm: dimension drawing at Hobby Components. Colors, the strip of the light on the left and the raised part of the frame (about 78 x 51 mm, estimated): photo on the same page.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The current of the light is the test current in the manual of the 3.3 V version; none was found for the 5 V one. Whether R9 is fitted differs from one batch to the next. The eight parallel wires are not calculated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The current of the light is the test current in the manual of the 3.3 V version; none was found for the 5 V one. Whether R9 is fitted differs from one batch to the next. The eight parallel wires are not calculated."}
 }

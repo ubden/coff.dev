@@ -30,6 +30,11 @@
     {"use": "passive", "kind": "r", "size": "0603", "at": [7.62, 3.18], "rot": 90},
     {"use": "passive", "kind": "r", "size": "0603", "at": [5.71, 3.18], "rot": -90},
     {"use": "sot23", "id": "chip", "pins": 6, "title": {"tr": "MCP4725 çipi", "en": "MCP4725 chip"}, "info": {"tr": "Programın yolladığı 0 ile 4095 arasındaki sayıyı 0 ile VCC arasında bir gerilime çevirir.", "en": "Turns a number from 0 to 4095 into a voltage between 0 V and VCC."}, "at": [7.62, 7.62]},
+    {"use": "pads", "id": "address", "at": [7.62, 12.07], "cols": 1, "rows": 3, "pitch": [1, 0.81], "size": [1.27, 0.63], "tone": "tin", "title": {"tr": "Adres noktası (ADDR)", "en": "Address pad (ADDR)"}, "info": {"tr": "Ortadaki nokta GND ile birleşikse adres 0x60, VCC ile birleşikse 0x61 olur. Kart GND ile birleşik gelir.", "en": "With the middle pad joined to GND the address is 0x60, joined to VCC it is 0x61. The board comes joined to GND."}},
+    {"use": "silk-frame", "at": [7.62, 12.07], "w": 1.9, "h": 2.9, "width": 0.2},
+    {"use": "silk-text", "at": [5.95, 12.07], "rot": -90, "text": "ADDR", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [7.62, 10.1], "text": "GND", "size": 0.75, "weight": 700},
+    {"use": "silk-text", "at": [7.62, 14.05], "text": "VCC", "size": 0.75, "weight": 700},
     {"use": "passive", "kind": "r", "size": "0603", "at": [9.53, 11.43], "rot": -90},
     {"use": "silk-text", "at": [3.9, 1.27], "text": "OUT", "size": 0.95, "weight": 700},
     {"use": "silk-text", "at": [3.9, 3.81], "text": "GND", "size": 0.95, "weight": 700},
@@ -50,7 +55,7 @@
     {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
     {"text": {"tr": "OUT ve yanındaki GND arasındaki gerilimi ölç.", "en": "Measure the voltage between OUT and the GND next to it."}, "pins": ["OUT", "GND.2"]},
-    {"text": {"tr": "Adafruit_MCP4725 kitaplığı bu kartla da çalışır, yalnız adresi değiştir: dac.begin(0x60);", "en": "The library Adafruit_MCP4725 works with this board too, only change the address: dac.begin(0x60);"}}
+    {"text": {"tr": "Adafruit_MCP4725 kütüphanesi bu kartla da çalışır, yalnız adresi değiştir: dac.begin(0x60);", "en": "The library Adafruit_MCP4725 works with this board too, only change the address: dac.begin(0x60);"}}
   ],
   "sources": [
     {"id": "guide", "title": "MCP4725 Digital to Analog Converter Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/mcp4725-digital-to-analog-converter-hookup-guide/all", "accessed": "2026-12-30"},
@@ -58,5 +63,5 @@
     {"id": "design", "title": "MCP4725 Breakout (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/MCP4725_Breakout", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Colours were not compared with a photo. The two solder bridges for the address and the resistors are not drawn."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The bridge on the back that switches off the two resistors is not shown. The address is set by the solder pad ADDR and is a setting here."}
 }

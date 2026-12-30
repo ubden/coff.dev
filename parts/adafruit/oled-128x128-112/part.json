@@ -6,7 +6,7 @@
   "name": "Monochrome 1.12\" 128x128 OLED Graphic Display - STEMMA QT / Qwiic",
   "title": {"tr": "1,12 inç kare OLED ekran (Adafruit 5297)", "en": "1.12 inch square OLED display (Adafruit 5297)"},
   "category": "display",
-  "summary": {"tr": "128 x 128 noktalı, siyah beyaz kare ekran. Küçük OLED ekranların iki katı satır gösterir: sekiz satır ölçümü ya da bir pusulayı tek seferde sığdırabilirsin. Tuzağı bellektir: resim kartta 2 kB yer ister, bu yüzden Arduino Uno'da çalışmaz.", "en": "A square black and white display with 128 x 128 dots. It shows twice as many lines as the small OLED displays: eight lines of readings or a compass fit at once. The trap is the memory: the picture takes 2 kB on your board, so it does not work with an Arduino Uno."},
+  "summary": {"tr": "128 x 128 noktalı, siyah beyaz kare ekran. Küçük OLED ekranların iki katı satır gösterir: sekiz satır ölçümü ya da bir pusulayı tek seferde sığdırabilirsin. Resim kartta 2 kB bellek ister, bu yüzden Arduino Uno'da çalışmaz.", "en": "A square black and white display with 128 x 128 dots. It shows twice as many lines as the small OLED displays: eight lines of readings or a compass fit at once. The trap is the memory: the picture takes 2 kB on your board, so it does not work with an Arduino Uno."},
   "chip": "SH1107",
   "aliases": ["5297", "OLED", "kare ekran", "ekran", "gösterge", "display", "screen", "square", "1.12", "128x128", "SH1107", "SH110X", "monochrome", "STEMMA QT", "Qwiic", "I2C"],
   "size": [30.48, 40.64],
@@ -56,7 +56,7 @@
   "guide": [
     {"text": {"tr": "VIN ucunu ESP32 ya da Pico'nun 3,3 V pinine, GND ucunu GND pinine bağla. 5 V'luk bir kartta VIN 5 V alır.", "en": "Connect VIN to the 3.3 V pin of an ESP32 or a Pico and GND to GND. On a 5 V board VIN gets 5 V."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "Data ucunu SDA pinine, Clk ucunu SCL pinine bağla: ESP32'de 21 ve 22, Pico'da GP4 ve GP5.", "en": "Connect Data to SDA and Clk to SCL: 21 and 22 on an ESP32, GP4 and GP5 on a Pico."}, "pins": ["Data", "Clk"]},
-    {"text": {"tr": "Adafruit_SH110X kitaplığını kur. Ekranı Adafruit_SH1107(128, 128, &Wire) ile tanımla, display.begin(0x3D, true) ile başlat.", "en": "Install the library Adafruit_SH110X. Define the display with Adafruit_SH1107(128, 128, &Wire) and start it with display.begin(0x3D, true)."}},
+    {"text": {"tr": "Adafruit_SH110X kütüphanesini kur. Ekranı Adafruit_SH1107(128, 128, &Wire) ile tanımla, display.begin(0x3D, true) ile başlat.", "en": "Install the library Adafruit_SH110X. Define the display with Adafruit_SH1107(128, 128, &Wire) and start it with display.begin(0x3D, true)."}},
     {"text": {"tr": "Yazdıkların display.display() satırından önce görünmez. İlk açılışta ekranda karışık noktalar olur; önce display.clearDisplay() yaz.", "en": "Nothing shows before the line display.display(). At the first start there are random dots on the display, so begin with display.clearDisplay()."}}
   ],
   "sources": [
@@ -68,5 +68,5 @@
     {"id": "design", "title": "Adafruit 1.12\" 128x128 monochrome OLED PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-1.12in-128x128-OLED-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board outline, holes, pins and the place of the glass: open Eagle file of the maker. Lit area 20.08 x 20.08 mm from the data sheet of the glass, colors from the photos. Seen from the side with the display; plugs and small parts are on the other side. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "SPI, which needs a bridge on the back, is not calculated. Current while running is calculated from the glass data sheet with 85 percent for the voltage converter, which is an estimate."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "SPI, which needs a bridge on the back, is not calculated. The current while running is calculated from the glass data sheet with 85 percent for the voltage converter, which is an estimate."}
 }

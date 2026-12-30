@@ -10,7 +10,7 @@
   "chip": "SSD1351",
   "aliases": ["1431", "SSD1351", "renkli ekran", "ekran", "display", "colour screen", "color screen", "EYESPI", "microSD", "OLED", "renkli OLED", "colour OLED", "color OLED", "1.5", "1,5", "128x128"],
   "size": [43.18, 41.91],
-  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
   "pins": [
     {"id": "MOSI", "label": "SI", "at": [8.89, 1.52], "kind": "input", "side": "top", "functions": ["SPI MOSI"]},
     {"id": "SCK", "label": "CL", "at": [11.43, 1.52], "kind": "input", "side": "top", "functions": ["SPI SCK"]},
@@ -50,7 +50,7 @@
     "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Pinouts, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının alt ucu.", "en": "For the Vin pin, lower end of the working range."}},
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts, Vin: 3-5VDC", "when": {"tr": "Vin pini için, çalışma aralığının üst ucu. Ekranın kendisi regülatörden 3,3 V alır.", "en": "For the Vin pin, upper end of the working range. The display itself gets 3.3 V from the regulator."}},
     "supplyMilliamps": {"value": 30, "source": "product", "where": "Technical details: about 30 mA in practice, depends on the number of lit dots", "when": {"tr": "Uygulamada yaklaşık değer. Ne kadar çok nokta yanarsa o kadar çok akım ister.", "en": "About this much in practice. The more dots are lit, the more current it wants."}},
-    "ioVoltsMax": {"value": 5, "source": "pinouts", "where": "Pinouts: use 3-5V logic level", "when": {"tr": "Kartın giriş pinleri. Seviye çevirici ekran için gerilimi indirir.", "en": "The input pins of the board. The level shifter lowers the voltage for the display."}}
+    "ioVoltsMax": {"value": 5, "source": "product", "where": "Technical details: 3.3-5V logic and power", "when": {"tr": "Kartın giriş pinleri. Seviye çevirici ekran için gerilimi indirir.", "en": "The input pins of the board. The level shifter lowers the voltage for the display."}}
   },
   "works": {"as": "ssd1351", "pins": {"command": "DC", "select": "TFT_CS", "reset": "RST"}, "source": "pinouts", "where": "Display pins"},
   "guide": [
@@ -66,5 +66,5 @@
     {"id": "design", "title": "Adafruit 1.5\" Color OLED PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-1.5inch-Color-OLED-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board, holes, pins and glass: read from the open Eagle file of the maker. Glass measured on the photo, picture worked out from the 1.5 inch diagonal. Colours: photo in the same place. The card slot is on the back. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The page also names a pin Lite, which this board does not have. The open design files are those of the version before the EYESPI socket; the pin row is the same on the photo. The card slot is not calculated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The pinout page also names a pin Lite, which this board does not have. The open design files are those of the version before the EYESPI socket; the pin row is the same on the photo. The card slot is not calculated."}
 }

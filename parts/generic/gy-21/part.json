@@ -12,7 +12,7 @@
   "size": [10.2, 12.7],
   "pcb": {"outline": {"shape": "rect", "radius": 0.3}, "color": "blue", "pinText": null},
   "pins": [
-    {"id": "VIN", "at": [1.29, 11.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "mysensors"}]},
+    {"id": "VIN", "at": [1.29, 11.4], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V. Modülün arkası boşsa regülatörü yoktur; o zaman yalnız 3,3 V ver.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico. If the back of your module is empty, it has no regulator; then give it 3.3 V only."}, "source": "mysensors"}]},
     {"id": "GND", "at": [3.83, 11.4], "kind": "ground", "side": "bottom", "functions": ["GND"]},
     {"id": "SCL", "at": [6.37, 11.4], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci modülün arkasında hazırdır.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor of this line is on the back of the module."}, "source": "shop"}]},
     {"id": "SDA", "at": [8.91, 11.4], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci modülün arkasında hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is on the back of the module."}, "source": "shop"}]}
@@ -51,5 +51,5 @@
     {"id": "datasheet", "title": "Si7021-A20 I2C humidity and temperature sensor data sheet, Silicon Labs, copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/035/931/original/Support_Documents_TechnicalDocs_Si7021-A20.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Order of the pins, hole, chip and print: photos of the front (MySensors) and of the back (epartners). Size measured in both photos with the 2.54 mm between two pins as the ruler. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The board has no maker who publishes limits: 5 V at VIN comes from the MySensors guide, while one shop asks for 3.3 V only. Size is within about half a millimetre. The regulator, the level shifter and the resistors on the back are not drawn."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The board has no maker who publishes limits: 5 V at VIN comes from the MySensors guide, while one shop asks for 3.3 V only and advises against an Uno. Size is within about half a millimetre. The regulator, the level shifter and the resistors on the back are not drawn."}
 }

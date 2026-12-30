@@ -16,7 +16,7 @@
     {"id": "GND", "at": [8.89, 15.24], "kind": "ground", "side": "bottom", "functions": ["GND"]},
     {"id": "SCL", "at": [11.43, 15.24], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "pinouts"}]},
     {"id": "SDA", "at": [13.97, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinouts"}]},
-    {"id": "GPIO", "at": [16.51, 15.24], "kind": "io", "side": "bottom", "functions": ["GPIO"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Bu pin doğrudan çipe bağlıdır ve en çok 3,6 V'a dayanır. 5 V ile çalışan bir kartın pinine bağlama.", "en": "This pin goes straight to the chip, which stands 3.6 V at most. Do not connect it to a pin of a 5 V board."}, "source": "datasheet"}]},
+    {"id": "GPIO", "at": [16.51, 15.24], "kind": "io", "side": "bottom", "functions": ["GPIO"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Bu pin doğrudan çipe bağlıdır. Çipin sinyal pinleri en çok 3,6 V'a dayanır; 5 V ile çalışan bir kartın pinine bağlama.", "en": "This pin goes straight to the chip, whose signal pins stand 3.6 V at most. Do not connect it to a pin of a 5 V board."}, "source": "datasheet"}]},
     {"id": "INT", "at": [19.05, 15.24], "kind": "output", "side": "bottom", "functions": ["INTERRUPT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Bir renk ayarladığın sınırın dışına çıkınca LOW olur, clearInterruptStatus() çağrılınca bırakır. Direnci kartta 3,3 V'a bağlıdır, INPUT_PULLUP yazman gerekmez.", "en": "Goes LOW when a color leaves the limits you have set and lets go after clearInterruptStatus(). Its resistor on the board goes to 3.3 V, so you do not need INPUT_PULLUP."}, "source": "design"}]}
   ],
   "drawing": [
@@ -59,7 +59,7 @@
   "limits": {
     "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Power Pins, VIN: 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, VIN: 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu.", "en": "For the VIN pin, upper end of the working range."}},
-    "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Figure 7 (Electrical Characteristics), supply current, active mode, typical 210 µA", "when": {"tr": "Yalnız çip. Karttaki güç ışığı ve beyaz lamba buna eklenir.", "en": "The chip alone. The power light and the white lamp on the board come on top."}}
+    "supplyMilliamps": {"value": 0.21, "source": "datasheet", "where": "Figure 6 (Electrical Characteristics), supply current, active mode, typical 210 µA", "when": {"tr": "Yalnız çip. Karttaki güç ışığı ve beyaz lamba buna eklenir.", "en": "The chip alone. The power light and the white lamp on the board come on top."}}
   },
   "i2c": {"addresses": ["0x39"], "source": "datasheet"},
   "senses": [{"id": "lux"}, {"id": "red"}, {"id": "green"}, {"id": "blue"}],
@@ -67,7 +67,7 @@
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit AS7341 kitaplığını kur. begin() ile başlat, setATIME(100), setASTEP(999) ve setGain(AS7341_GAIN_256X) ile ayarla.", "en": "Install the Adafruit AS7341 library. Start with begin() and set it up with setATIME(100), setASTEP(999) and setGain(AS7341_GAIN_256X)."}},
+    {"text": {"tr": "Adafruit AS7341 kütüphanesini kur. begin() ile başlat, setATIME(100), setASTEP(999) ve setGain(AS7341_GAIN_256X) ile ayarla.", "en": "Install the Adafruit AS7341 library. Start with begin() and set it up with setATIME(100), setASTEP(999) and setGain(AS7341_GAIN_256X)."}},
     {"text": {"tr": "readAllChannels() on kanalı okur, getChannel(AS7341_CHANNEL_630nm_F7) içlerinden birini verir. Altı sayacı olduğu için çip iki kez ölçer; bu ayarla bir okuma yarım saniyeden uzun sürer.", "en": "readAllChannels() reads all ten channels, getChannel(AS7341_CHANNEL_630nm_F7) gives you one of them. The chip has only six counters and measures twice, so with these settings one reading takes more than half a second."}},
     {"text": {"tr": "Karanlıkta setLEDCurrent(10) ve enableLED(true) ile beyaz lambayı aç. Benzetimde mor ve mavi gözler mavi sürgüyü, yeşil gözler yeşili, turuncu göz yeşille kırmızının ortasını, kırmızı gözler kırmızıyı izler. Hepsi ışık arttıkça büyür.", "en": "In the dark switch on the white lamp with setLEDCurrent(10) and enableLED(true). In the simulator the violet and blue eyes follow the blue slider, the green ones green, the orange one the middle of green and red, the red ones red. All of them grow with the light."}}
   ],
@@ -78,5 +78,5 @@
     {"id": "design", "title": "Adafruit AS7341 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-AS7341-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour, sensor, lamp and print: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "In the simulator the white lamp does not light the sensor, and the counts come from the warm white lamp of the data sheet, taken as 355 lux. How the sliders for red, green and blue go into the eight colors is our own simple choice. The print of the version of 2023 looks a little different."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The data sheet names SCL, SDA and INT for the limit of 3.6 V, not GPIO. In the simulator the white lamp does not light the sensor, and how the sliders for red, green and blue go into the eight colors is our own simple choice. The print of the version of 2023 looks a little different."}
 }

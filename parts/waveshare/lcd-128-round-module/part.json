@@ -6,7 +6,7 @@
   "name": "1.28inch LCD Module (round)",
   "title": {"tr": "Yuvarlak renkli ekran (1,28 inç)", "en": "Round colour display (1.28 inch)"},
   "category": "display",
-  "summary": {"tr": "240 x 240 noktalı yuvarlak bir renkli ekran. Kartında gerilim çevirici olduğu için 5 V ile çalışan Uno da doğrudan bağlanır. Saat ve gösterge yapmak için uygundur.", "en": "A round colour display with 240 x 240 dots. The board carries a voltage converter, so a 5 V Uno connects directly too. Good for clocks and gauges."},
+  "summary": {"tr": "240 x 240 noktalı yuvarlak bir renkli ekran. Kartında seviye çevirici olduğu için 5 V ile çalışan Uno da doğrudan bağlanır. Saat ve gösterge yapmak için uygundur.", "en": "A round colour display with 240 x 240 dots. The board carries a level shifter, so a 5 V Uno connects directly too. Good for clocks and gauges."},
   "chip": "GC9A01",
   "aliases": ["19192", "GC9A01", "GC9A01A", "yuvarlak ekran", "round display", "round LCD", "IPS", "renkli ekran", "colour display", "color display", "1.28 inch", "1,28 inç", "240x240", "saat ekranı", "SPI ekran"],
   "size": [37.5, 43.8],
@@ -56,5 +56,5 @@
     {"id": "shifter", "title": "TXS0108E 8-bit bidirectional voltage-level translator datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/txs0108e.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline 37.5 x 40.4 mm: size drawing on the product page. Picture 32.4 mm across: wiki page. The socket sits on the back; here it is drawn a little beyond the edge so that its eight contacts can be reached, in the order printed on the back. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The marking YF08E on the photo of the back means TXS0108E in the list of Texas Instruments, while the diagram seems to name a sister type; the limits are those of the TXS0108E. The edge of the glass is an estimate. No current is published."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The marking YF08E on the photo of the back means TXS0108E in the list of Texas Instruments, while the diagram seems to name a sister type; the limits are those of the TXS0108E. The edge of the glass is an estimate. No current is published."}
 }

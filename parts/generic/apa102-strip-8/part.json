@@ -14,7 +14,7 @@
   "pins": [
     {"id": "GND", "kind": "ground", "functions": ["GND"], "notes": [{"level": "caution", "text": {"tr": "Kontrol kartının GND'si ile güç kaynağının GND'si burada birleşmeli. Yoksa ışıklar rastgele yanar.", "en": "The GND of the control board and of the power supply must meet here. Otherwise the lights flicker at random."}, "source": "pololu"}], "at": [0.8, 1.4], "style": "lead", "side": "left"},
     {"id": "CI", "kind": "input", "functions": ["Clock in"], "notes": [{"level": "info", "text": {"tr": "Saat girişi. Her vuruşta bir bit okunur; bu yüzden zamanlama şaşmaz.", "en": "Clock input. One bit is read at each beat, so the timing cannot go wrong."}, "source": "pololu"}], "at": [0.8, 3.8], "style": "lead", "side": "left"},
-    {"id": "DI", "kind": "input", "functions": ["Data in"], "notes": [{"level": "info", "text": {"tr": "Veri girişi. Şeridin üstündeki oklar girişten çıkışa bakar; ters uca bağlarsan hiçbir ışık yanmaz.", "en": "Data input. The arrows on the strip point from the input to the output; at the wrong end no light comes on."}, "source": "shop"}], "at": [0.8, 6.2], "style": "lead", "side": "left"},
+    {"id": "DI", "kind": "input", "functions": ["Data in"], "notes": [{"level": "info", "text": {"tr": "Veri girişi. Şeridin üstündeki oklar girişten çıkışa bakar; ters uca bağlarsan hiçbir ışık yanmaz.", "en": "Data input. The arrows on the strip point from the input to the output; at the wrong end no light comes on."}, "source": "pololu"}], "at": [0.8, 6.2], "style": "lead", "side": "left"},
     {"id": "5V", "kind": "supply", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Sekiz ışık tam beyazda 424 mA kadar çeker. Parlaklık düşükken kartın 5 V pini yeter, tam parlaklık için ayrı bir 5 V kaynak kullan.", "en": "Eight lights draw about 424 mA at full white. With low brightness the 5 V pin of the board will do; for full brightness use a separate 5 V supply."}, "source": "shop"}], "at": [0.8, 8.6], "style": "lead", "side": "left"},
     {"id": "GND2", "label": "GND", "optional": true, "kind": "ground", "functions": ["GND"], "at": [139, 1.4], "style": "lead", "side": "right"},
     {"id": "CO", "optional": true, "kind": "output", "functions": ["Clock out"], "notes": [{"level": "info", "text": {"tr": "Saatin çıkışı. Sonraki şeridin CI ucuna gider.", "en": "The clock goes out here. It leads to CI of the next strip."}, "source": "shop"}], "at": [139, 3.8], "style": "lead", "side": "right"},
@@ -151,9 +151,9 @@
   ],
   "limits": {
     "supplyVoltsMin": {"value": 4.5, "source": "chip", "where": "Section 8, electrical parameters, valid for VDD = 4.5 to 5.5 V", "when": {"tr": "Işıkların veri sayfasındaki değerler bu gerilimden başlar. 5 V için yapılmıştır.", "en": "The values in the data sheet of the lights start here. Made for 5 V."}},
-    "supplyVoltsMax": {"value": 5.5, "source": "chip", "where": "Section 7, absolute maximum ratings, power supply voltage -0.5 to +5.5 V", "when": {"tr": "Işıkların bozulmadan dayandığı en üst uç. Normalde 5 V ver.", "en": "The very edge the lights survive. Normally give them 5 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "chip", "where": "Section 8, electrical parameters, valid for VDD = 4.5 to 5.5 V; section 7 gives the same 5.5 V as absolute maximum", "when": {"tr": "Çalışma aralığının üst ucu. Işıkların dayandığı sınır da aynıdır, bu yüzden 5 V ver.", "en": "The top end of the working range. It is also the edge the lights survive, so give them 5 V."}},
     "supplyMilliampsPeak": {"value": 424, "source": "shop", "where": "Specs, current at full white 53 mA/pixel, times 8 (calculated)", "when": {"tr": "Sekiz ışığın hepsi tam parlaklıkta beyaz yanarken.", "en": "With all eight lights at full brightness white."}},
-    "ioVoltsMax": {"value": 5.3, "source": "chip", "where": "Section 7, absolute maximum ratings, logic input voltage up to VDD + 0.3 V; calculated for VDD = 5 V", "when": {"tr": "5 V ile beslenirken veri ve saat uçlarının dayandığı en üst uç. Normalde 5 V sinyal ver.", "en": "The very edge data and clock survive on a 5 V supply. Normally give them 5 V signals."}}
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "chip", "where": "Section 7, absolute maximum ratings, logic input voltage up to VDD + 0.3 V, taken without the 0.3 V", "when": {"tr": "5 V ile beslenirken. Veri ve saat uçlarına beslemeden daha yüksek gerilim verme.", "en": "With a supply of 5 V. Never give data and clock more than the supply."}}
   },
   "works": {"as": "apa102", "pins": {"data": "DI", "clock": "CI", "next": "DO", "nextClock": "CO"}, "source": "chip", "where": "Section 9, feature descriptions: serial data structure, 256 grey levels, 5-bit brightness"},
   "guide": [
@@ -164,11 +164,11 @@
     {"text": {"tr": "setup içinde strip.begin() ve strip.setBrightness(40) yaz. Renkleri ayarladıktan sonra strip.show() demezsen hiçbir şey değişmez.", "en": "Write strip.begin() and strip.setBrightness(40) in setup. Nothing changes until strip.show() comes after the colors."}}
   ],
   "sources": [
-    {"id": "shop", "title": "HDR Addressable LED strip, SK9822 (APA102 compatible), 60 pixels/m, ElectroMage", "url": "https://shop.electromage.com/products/addressable-led-strip-sk9822-5-meters-60-pixels-m", "accessed": "2026-12-30"},
-    {"id": "pololu", "title": "Addressable RGB 60-LED Strip, 5V, 1m (SK9822), Pololu", "url": "https://www.pololu.com/product/3089", "accessed": "2026-12-30"},
-    {"id": "chip", "title": "SK9822 integrated light source intelligent control LED, SHIJI Lighting (same messages as APA102; copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/2343/SK9822_SHIJI.pdf", "accessed": "2026-12-30"},
-    {"id": "library", "title": "Adafruit DotStar library, README and header", "url": "https://github.com/adafruit/Adafruit_DotStar", "accessed": "2026-12-30"}
+    {"id": "shop", "title": "HDR Addressable LED strip, SK9822 (APA102 compatible), 60 pixels/m, ElectroMage", "url": "https://shop.electromage.com/products/addressable-led-strip-sk9822-5-meters-60-pixels-m", "accessed": "2026-12-31"},
+    {"id": "pololu", "title": "Addressable RGB 60-LED Strip, 5V, 1m (SK9822), Pololu", "url": "https://www.pololu.com/product/3089", "accessed": "2026-12-31"},
+    {"id": "chip", "title": "SK9822 integrated light source intelligent control LED, SHIJI Lighting (same messages as APA102; copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/2343/SK9822_SHIJI.pdf", "accessed": "2026-12-31"},
+    {"id": "library", "title": "Adafruit DotStar library, README and header", "url": "https://github.com/adafruit/Adafruit_DotStar", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Width 10 mm, 16.7 mm from light to light, black board and the order GND, clock, data, 5 V: ElectroMage page. Names of the pads and one light for each piece: Pololu page. Shape of the pads and place of the lights from the photos of both pages. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Strips of other makers can have the pads in another order or 12 mm of width: read the print. The data sheet gives no lowest voltage for a sure 1 on data and clock. The small capacitors next to the lights are not drawn."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Strips of other makers can have the pads in another order or 12 mm of width: read the print. The data sheet gives no lowest voltage for a sure 1 on data and clock. The small capacitors next to the lights are not drawn."}
 }

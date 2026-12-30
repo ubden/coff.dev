@@ -43,7 +43,7 @@
     {"use": "disc", "at": [19.9, 9.1], "d": 1.5, "tone": "#8f979d", "height": 8.16},
     {"use": "passive", "at": [11.9, 5.4], "rot": 90, "kind": "c", "size": "0603"},
     {"use": "passive", "at": [13.5, 5.4], "rot": 90, "kind": "c", "size": "0603"},
-    {"use": "sot23", "id": "regulator", "at": [12.6, 9.2], "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VIN pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VIN to the 3.3 V the chip wants."}},
+    {"use": "sot23", "id": "regulator", "at": [12.6, 9.2], "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VCC pinine gelen gerilimi çipin istediği 3,3 V'a düşürür.", "en": "Lowers the voltage at VCC to the 3.3 V the chip wants."}},
     {"use": "passive", "at": [12.8, 12.3], "kind": "r", "size": "0603"},
     {"use": "passive", "at": [12.8, 13.8], "kind": "r", "size": "0603"},
     {"use": "block", "at": [8.4, 6.26], "w": 2.8, "h": 0.7, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
@@ -62,7 +62,7 @@
     {"use": "block", "at": [7.5, 16.5], "w": 3.1, "h": 2, "tone": "#eef1f3", "r": 0.05, "text": ["IIC"], "textColor": "#14171a", "textSize": 1.6, "height": 0.04}
   ],
   "limits": {
-    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage"},
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, operating voltage", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
     "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, operating voltage", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "The top end of the working range."}},
     "supplyMilliamps": {"value": 1.2, "source": "wiki", "where": "Specification, operating current"}
   },
@@ -72,16 +72,16 @@
   "guide": [
     {"text": {"tr": "Kabloyu yuvaya tak. VCC'yi 5 V ya da 3,3 V pinine, GND'yi GND pinine bağla. Kablo ucunda önce yuvadaki sırayı kontrol et: SDA, SCL, GND, VCC.", "en": "Plug in the cable. Connect VCC to 5 V or 3.3 V and GND to GND. Check the order at the socket first: SDA, SCL, GND, VCC."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Programda Adafruit MLX90614 kütüphanesini kullan, adres 0x5A. DFRobot'un kendi kütüphanesi de vardır.", "en": "Use the Adafruit MLX90614 library, address 0x5A. DFRobot has a library of its own as well."}},
+    {"text": {"tr": "Adafruit MLX90614 kütüphanesini kur ve begin() ile başlat; adres 0x5A'dır. readObjectTempC() baktığı şeyin, readAmbientTempC() sensörün kendi sıcaklığını verir. DFRobot'un kendi kütüphanesi de vardır.", "en": "Install the Adafruit MLX90614 library and start with begin(); the address is 0x5A. readObjectTempC() gives the temperature of the thing it looks at, readAmbientTempC() that of the sensor itself. DFRobot has a library of its own as well."}},
     {"text": {"tr": "Ölçeceğin şey tüpün gördüğü daireyi doldurmalı: 10 cm uzakta bu daire yaklaşık 6 cm geniştir.", "en": "The thing has to fill the circle that the tube sees: at 10 cm this circle is about 6 cm wide."}},
     {"text": {"tr": "Parlak metali yanlış ölçer; üstüne mat bant yapıştır, bandı ölç. Camın arkasını göremez, camın kendisini ölçer. Tıbbi ateş ölçer değildir.", "en": "It measures shiny metal wrongly; put matt tape on it and measure the tape. It cannot see through glass, it measures the glass. It is not a medical thermometer."}}
   ],
   "sources": [
     {"id": "wiki", "title": "Gravity: MLX90614 I2C Non-contact IR Temperature Sensor (SEN0206), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0206/", "accessed": "2026-12-30"},
     {"id": "sch", "title": "SEN0206 schematic V1.0, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/20499/SEN0206_ir-thermometer-sensor_schematics_1.0.pdf", "accessed": "2026-12-30"},
-    {"id": "photo", "title": "SEN0206 product photo, DFRobot", "url": "https://www.dfrobot.com/product-1279.html", "accessed": "2026-12-30"},
+    {"id": "photo", "title": "Gravity: I2C Non-contact IR Temperature Sensor (MLX90614-DCC), SEN0206, product page with photos, DFRobot", "url": "https://www.dfrobot.com/product-1495.html", "accessed": "2026-12-30"},
     {"id": "melexis", "title": "MLX90614 family data sheet, Melexis", "url": "https://melexis.com/-/media/files/documents/datasheets/mlx90614-datasheet-melexis.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 31.5 x 18 mm and the order at the socket: DFRobot wiki, table and picture. Diameter of the tube and its window: Melexis data sheet, figure 42. Places of the other parts: measured in the picture on the wiki. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The four holes at the edge carry the same lines, but their order is not printed in the picture, so they are not pins here. The address is that of the sensor data sheet. Left out: sleep pin tricks, PWM output, filters, a new address."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The four holes at the edge carry VCC, GND, SCL and SDA of the socket; they are not pins here. The address is that of the sensor data sheet. Left out: sleep pin tricks, PWM output, filters, a new address."}
 }

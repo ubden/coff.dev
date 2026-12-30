@@ -48,15 +48,17 @@
   "limits": {
     "supplyVoltsMin": {"value": 2.6, "source": "product", "where": "Features & Specs, Operating Voltage: 2.6V-3.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
     "supplyVoltsMax": {"value": 3.5, "source": "product", "where": "Features & Specs, Operating Voltage: 2.6V-3.5V", "when": {"tr": "Çalışma aralığının üst ucu. Kartta regülatör yoktur, 5 V verme.", "en": "Upper end of the working range. There is no regulator, never give it 5 V."}},
-    "supplyMilliamps": {"value": 18, "source": "datasheet", "where": "Table 16, ranging average, typical 16 mA, maximum 18 mA", "when": {"tr": "Yalnız sensör, sürekli ölçerken. Regülatör ve ışık bunun içinde değildir.", "en": "The sensor alone while it keeps measuring. The regulator and the light are not included."}},
-    "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Table 16, note 4: peak current (including VCSEL) can reach 40 mA"}
+    "supplyMilliamps": {"value": 18, "source": "datasheet", "where": "Table 16, ranging average, typical 16 mA, maximum 18 mA", "when": {"tr": "Yalnız sensör, sürekli ölçerken. Kartın ışığı bunun içinde değildir.", "en": "The sensor alone while it keeps measuring. The light of the board is not included."}},
+    "supplyMilliampsPeak": {"value": 40, "source": "datasheet", "where": "Table 16, note 4: peak current (including VCSEL) can reach 40 mA"},
+    "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Table 13, absolute maximum ratings: SCL, SDA, XSHUT and GPIO1 at most 3.6 V", "when": {"tr": "Kesin sınır. Aşınca sensör bozulabilir.", "en": "Absolute limit. Beyond it the sensor can be damaged."}}
   },
   "i2c": {"addresses": ["0x29"], "source": "product"},
   "senses": [{"id": "centimetres"}],
   "works": {"as": "vl53l1x", "pins": {"off": "SHUT", "out": "INT"}, "source": "datasheet", "where": "Table 4 for the distance modes, section 2.5.2 for the timing budget and Table 11 for the reference registers; the other registers are not in it, they follow the open libraries"},
   "guide": [
     {"text": {"tr": "3.3V pinini 3,3 V'a, GND pinini GND'ye bağla. Uno'da da 3.3V yazan pini kullan.", "en": "Connect 3.3V to 3.3 V and GND to GND. On an Uno use the pin marked 3.3V as well."}, "pins": ["3V3", "GND"]},
-    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21. Uno 5 V ile çalışır, onda araya iki yönlü seviye çevirici koy.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32. An Uno works with 5 V; with it put a two-way level shifter in between."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "Yeni sensörün camında koruyucu bir film vardır. Kullanmadan önce onu çıkar, yoksa ölçüm bozulur.", "en": "A new sensor has a protective film on its glass. Take it off before use, or the readings go wrong."}},
     {"text": {"tr": "SparkFun VL53L1X 4m Laser Distance Sensor kütüphanesini kur. SFEVL53L1X sensor; yaz; setup içinde Wire.begin() ve sensor.begin() gelir. begin() bu kütüphanede her şey yolundaysa 0 verir, 1 değil.", "en": "Install the SparkFun VL53L1X 4m Laser Distance Sensor library. Write SFEVL53L1X sensor; in setup come Wire.begin() and sensor.begin(). In this library begin() gives 0 when all is well, not 1."}},
     {"text": {"tr": "loop içinde sensor.startRanging() ile başlat, sensor.checkForDataReady() 1 olana kadar bekle, sensor.getDistance() ile milimetreyi al, sonra sensor.clearInterrupt() ve sensor.stopRanging() yaz.", "en": "In loop start with sensor.startRanging(), wait until sensor.checkForDataReady() is 1, take the millimetres with sensor.getDistance(), then write sensor.clearInterrupt() and sensor.stopRanging()."}},
     {"text": {"tr": "Karanlıkta 4 metreye kadar görür; güçlü ışıkta uzun menzil ayarı 1 metreyi bile göremeyebilir. Aydınlık yerde kısa menzil ayarını seç, o yaklaşık 1,3 metreye ulaşır.", "en": "In the dark it sees up to 4 metres; in strong light the long range setting may not even reach 1 metre. In a bright place choose the short range setting, which gets to about 1.3 metres."}},
@@ -68,5 +70,5 @@
     {"id": "datasheet", "title": "VL53L1X datasheet, STMicroelectronics (copy at Pololu)", "url": "https://www.pololu.com/file/0J1506/vl53l1x.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Photo of the product page for the names beside the pins. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The current of the light is not in the documents. ST has published no register map, so the simulation follows the registers that the open libraries use. Offset and window corrections of the library are not simulated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The current of the light is not in the documents. ST has published no register map, so the simulation follows the registers that the open libraries use. Offset and window corrections of the library are not simulated."}
 }

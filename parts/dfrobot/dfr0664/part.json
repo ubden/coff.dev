@@ -12,11 +12,11 @@
   "size": [35.7, 60],
   "pcb": {"outline": {"shape": "rect", "radius": 1.5}, "color": "black", "pinText": null},
   "pins": [
-    {"id": "VCC", "at": [6.42, 1.4], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartında hangisi varsa onu ver, 3,3 V ya da 5 V. Modülün regülatörü ekran için gerilimi kendi düşürür.", "en": "Give it what your board has, 3.3 V or 5 V. The regulator of the module lowers it for the screen."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [6.42, 1.4], "kind": "supply", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartında hangisi varsa onu ver, 3,3 V ya da 5 V. Modülün regülatörü ekran için gerilimi kendi düşürür.", "en": "Give it what your board has, 3.3 V or 5 V. The regulator of the module lowers it for the screen."}, "source": "sch"}]},
     {"id": "GND", "at": [8.96, 1.4], "kind": "ground", "side": "top", "functions": ["GND"]},
     {"id": "SCLK", "at": [11.5, 1.4], "kind": "input", "side": "top", "functions": ["SPI SCK"]},
     {"id": "MOSI", "at": [14.04, 1.4], "kind": "input", "side": "top", "functions": ["SPI MOSI"]},
-    {"id": "MISO", "optional": true, "at": [16.58, 1.4], "kind": "output", "side": "top", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD kart içindir. Kart kullanmıyorsan boş bırak.", "en": "Only for the microSD card. Leave it open if you do not use a card."}, "source": "wiki"}]},
+    {"id": "MISO", "optional": true, "at": [16.58, 1.4], "kind": "output", "side": "top", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD kart içindir. Kart kullanmıyorsan boş bırak.", "en": "Only for the microSD card. Leave it open if you do not use a card."}, "source": "sch"}]},
     {"id": "CS", "at": [19.12, 1.4], "kind": "input", "side": "top", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran kendisine gönderileni dinler. Aynı SPI hattında birden çok parça varsa her birinin ayrı CS pini olur.", "en": "The display listens while this is 0. When several parts share the SPI lines each one gets a CS pin of its own."}, "source": "wiki"}]},
     {"id": "RES", "at": [21.66, 1.4], "kind": "input", "side": "top", "functions": ["Reset"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "wiki"}]},
     {"id": "DC", "at": [24.2, 1.4], "kind": "input", "side": "top", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "wiki"}]},
@@ -63,5 +63,5 @@
     {"id": "size", "title": "DFR0664 dimension drawing, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/21137/DFR0664_st7789-240-320-ips-lcd-display-module_dimension_v1.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board, holes and pin row: dimension drawing of the maker. Glass and printed names: measured on the photo of the front with a ruler beside it. Picture 40.8 x 30.6 mm: wiki. The card slot, the level shifter and the socket for the flat cable (GDI) are on the back and are not drawn. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The diagram does not name the level shifter, so no voltage limit for the signals is given. The place of the picture inside the glass is taken from another board with the same glass size. The flat cable socket (GDI) and the card slot are not calculated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The diagram does not name the level shifter, so no voltage limit for the signals is given. The place of the picture inside the glass is taken from another board with the same glass size. The flat cable socket (GDI) and the card slot are not calculated."}
 }

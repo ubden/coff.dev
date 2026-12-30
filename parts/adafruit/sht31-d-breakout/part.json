@@ -18,9 +18,10 @@
     {"id": "SDA", "at": [12.7, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 10 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 10 kΩ resistor is already on the board."}, "source": "pinouts"}]},
     {"id": "ADDR", "at": [15.24, 15.24], "kind": "input", "side": "bottom", "optional": true, "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Boşken adres 0x44 olur. VIN'e bağlarsan 0x45 olur; iki sensörü aynı karta bağlarken işe yarar.", "en": "Left open, the address is 0x44. Connected to VIN it is 0x45; that helps when two sensors share one board."}, "source": "pinouts"}]},
     {"id": "RST", "at": [17.78, 15.24], "kind": "input", "side": "bottom", "optional": true, "functions": ["RESET"], "notes": [{"level": "info", "text": {"tr": "GND'ye değdiği sürece sensör susar, bırakınca baştan başlar. Çoğu projede boş kalır.", "en": "While it touches GND the sensor is silent; released, it starts again. In most projects it stays open."}, "source": "pinouts"}]},
-    {"id": "ALRT", "at": [20.32, 15.24], "kind": "output", "side": "bottom", "optional": true, "functions": ["ALERT"], "notes": [{"level": "info", "text": {"tr": "Çipe yazılan sınırlar aşılınca 1 olur. Bu programda sınırlar yok, pin hep 0 kalır.", "en": "Becomes 1 when limits written into the chip are passed. This program leaves the limits out, so the pin stays 0."}, "source": "datasheet"}]}
+    {"id": "ALRT", "at": [20.32, 15.24], "kind": "output", "side": "bottom", "optional": true, "functions": ["ALERT"], "notes": [{"level": "info", "text": {"tr": "Çipe yazılan sınırlar aşılınca 1 olur. Bu laboratuvarda sınır yazılamaz, pin hep 0 kalır.", "en": "Becomes 1 when limits written into the chip are passed. In this lab no limits can be written, so the pin stays 0."}, "source": "datasheet"}]}
   ],
   "drawing": [
+    {"use": "silk-path", "at": [12.7, 7.86], "w": 8.5, "h": 6.4, "width": 0.9, "color": "#0a0c0e", "d": "M-3.81 2.74V-2.74H3.81V2.74"},
     {"use": "mounting-hole", "at": [2.54, 15.24], "d": 2.54},
     {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.54},
     {"use": "passive", "kind": "c", "size": "0805", "at": [7.11, 7.68], "rot": -90},
@@ -33,7 +34,7 @@
     {"use": "plug", "id": "stemma-right", "at": [23.09, 8.89], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir I2C parçası takabilirsin.", "en": "The same as the port on the left. You can plug a second I2C part in here."}},
     {"use": "plug", "id": "stemma-left", "at": [2.31, 8.89], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Lehimsiz bağlantı için. Kablosu sırasıyla GND, güç, SDA ve SCL hatlarını taşır: siyah, kırmızı, mavi, sarı. Pinlerle aynı hatlardır.", "en": "For connecting without soldering. Its cable carries GND, power, SDA and SCL in this order: black, red, blue, yellow. They are the same lines as the pins."}},
     {"use": "led-chip", "id": "power-led", "at": [3.56, 5.21], "color": "green", "size": "0603", "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
-    {"use": "chip", "id": "sensor", "w": 2.5, "h": 2.5, "sides": [0, 0], "lead": "none", "height": 0.9, "mark": "none", "title": {"tr": "SHT31 çipi", "en": "SHT31 chip"}, "info": {"tr": "Ortasındaki yuvarlak açıklıktan hava girer; nem ve sıcaklık orada ölçülür. Açıklığa dokunma, su ya da yapıştırıcı değdirme.", "en": "Air enters through the round opening in the middle; humidity and temperature are measured there. Do not touch it and keep water and glue away."}, "at": [12.76, 7.43]},
+    {"use": "chip", "id": "sensor", "w": 2.5, "h": 2.5, "sides": [0, 0], "lead": "none", "height": 0.9, "mark": "none", "title": {"tr": "SHT31 çipi", "en": "SHT31 chip"}, "info": {"tr": "Üstündeki beyaz süzgeç havayı içeri alır, tozu dışarıda tutar. Onu çıkarma; su ve yapıştırıcı değdirme.", "en": "The white filter on top lets the air in and keeps dust out. Leave it on and keep water and glue away."}, "at": [12.76, 7.43]},
     {"use": "passive", "kind": "r", "size": "0603", "at": [6.41, 5.21]},
     {"use": "silk-text", "at": [5.14, 13.65], "text": "VIN", "size": 1.1, "weight": 700},
     {"use": "silk-text", "at": [12.83, 16.89], "text": "SDA", "size": 1.1, "weight": 700},
@@ -45,13 +46,13 @@
     {"use": "silk-text", "at": [10.22, 13.59], "text": "SCL", "size": 1.1, "weight": 700},
     {"use": "silk-text", "at": [17.91, 16.89], "text": "RST", "size": 1.1, "weight": 700},
     {"use": "silk-text", "at": [20.45, 13.65], "text": "ALRT", "size": 1.1, "weight": 700},
-    {"use": "disc", "at": [12.76, 7.43], "d": 1.3, "tone": "#3a3f45", "height": 0.92}
+    {"use": "block", "at": [12.76, 7.43], "w": 1.95, "h": 1.95, "tone": "#f2f2f0", "r": 0.15, "height": 1}
   ],
   "limits": {
     "supplyVoltsMin": {"value": 2.5, "source": "pinouts", "where": "Power Pins, Vin: the chip can use 2.5-5VDC for power", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
     "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Power Pins, Vin: the chip can use 2.5-5VDC for power", "when": {"tr": "Çalışma aralığının üst ucu. SCL ve SDA hatları VIN'e çekilir, bu yüzden 3,3 V'luk karta 5 V ile bağlama.", "en": "Upper end of the working range. SCL and SDA are pulled up to VIN, so do not supply it with 5 V next to a 3.3 V board."}},
     "supplyMilliamps": {"value": 0.8, "source": "datasheet", "where": "Table 3, supply current while measuring, typical 800 µA", "when": {"tr": "Yalnız çip, ölçtüğü anda. Güç ışığı bunun içinde değildir.", "en": "The chip alone, at the moment it measures. The power light is not included."}},
-    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Table 5, max voltage on pins: VDD + 0.3 V", "when": {"tr": "VIN 5 V iken. Sinyal VIN'den yüksek olmasın.", "en": "With VIN at 5 V. The signal should not be higher than VIN."}}
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "pinouts", "where": "Vin: give it the same power as the logic level of your microcontroller; SCL and SDA have a 10K pullup to Vin", "when": {"tr": "SCL ve SDA için, VIN 5 V iken. VIN'e 3,3 V verdiysen sinyal de 3,3 V olmalı.", "en": "For SCL and SDA with VIN at 5 V. If VIN gets 3.3 V, the signals should be 3.3 V too."}}
   },
   "i2c": {"addresses": ["0x44", "0x45"], "legs": ["ADDR"], "source": "pinouts"},
   "senses": [{"id": "celsius"}, {"id": "humidity"}],
@@ -59,7 +60,7 @@
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit_SHT31 kütüphanesinin SHT31test örneğini aç. Kütüphanede sht31.begin(0x44) yazar; \"Couldn't find SHT31\" görürsen tellere ve adrese bak.", "en": "Open the example SHT31test of the Adafruit_SHT31 library. It says sht31.begin(0x44); if you see \"Couldn't find SHT31\", check the wires and the address."}},
+    {"text": {"tr": "Adafruit_SHT31 kütüphanesinin SHT31test örneğini aç. Örnekte adres sht31.begin(0x44) olarak hazır yazılıdır; \"Couldn't find SHT31\" görürsen tellere ve adrese bak.", "en": "Open the example SHT31test of the Adafruit_SHT31 library. The address is already there as sht31.begin(0x44); if you see \"Couldn't find SHT31\", check the wires and the address."}},
     {"text": {"tr": "Değerlerin hızla değişmesini bekleme: sensör havaya uyar ve bu birkaç saniye sürer. Üstüne hafifçe nefes verip nemin yükselişini izleyebilirsin.", "en": "Do not expect the values to jump: the sensor follows the air and that takes some seconds. Breathe on it gently and watch the humidity rise."}}
   ],
   "sources": [
@@ -68,6 +69,6 @@
     {"id": "datasheet", "title": "Datasheet SHT3x-DIS Humidity and Temperature Sensor, Sensirion, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/2857/Sensirion_Humidity_SHT3x_Datasheet_digital-767294.pdf", "accessed": "2026-12-30"},
     {"id": "design", "title": "Adafruit SHT31 Sensor Breakout PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-SHT31-Sensor-Breakout-PCB", "accessed": "2026-12-30"}
   ],
-  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. STEMMA QT version. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Older boards without STEMMA QT plugs are smaller (17.8 x 12.7 mm) and are not drawn. What the power light draws is in no document."}
+  "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. STEMMA QT version. The slot around the sensor is drawn as a dark line. White filter: photos of the shop. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Older boards without STEMMA QT plugs are smaller (17.8 x 12.7 mm) and are not drawn. Limits for the ALRT pin cannot be written. What the power light draws is in no document."}
 }

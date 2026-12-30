@@ -3,20 +3,20 @@
   "id": "adafruit/pcf8523-breakout",
   "kind": "part",
   "brand": "Adafruit",
-  "name": "PCF8523 Real Time Clock Breakout (3295)",
+  "name": "PCF8523 Real Time Clock Breakout, STEMMA QT (5189)",
   "title": {"tr": "Saat modülü (Adafruit PCF8523)", "en": "Clock module (Adafruit PCF8523)"},
   "category": "module",
-  "summary": {"tr": "Tarihi ve saati tutan, 3,3 V ile de 5 V ile de çalışan ucuz bir saat. ESP32 ya da Pico ile yaptığın bir veri kaydında DS1307'nin yerine geçer. Adresi DS1307 ve DS3231 ile aynıdır, 0x68; programda doğru sınıfı seçmezsen yanlış saat okursun.", "en": "A low-cost clock that works with 3.3 V and with 5 V. In a data logger with an ESP32 or a Pico it takes the place of a DS1307. Its address is 0x68, the same as a DS1307 or DS3231; with the wrong class in the program you read a wrong time."},
+  "summary": {"tr": "Tarihi ve saati tutar; 3,3 V ile de 5 V ile de çalışır. ESP32 ya da Pico ile yaptığın bir veri kaydında DS1307'nin yerine geçer. Adresi DS1307 ve DS3231 ile aynıdır, 0x68; programda doğru sınıfı seçmezsen yanlış saat okursun.", "en": "Keeps the date and the time and works with 3.3 V and with 5 V. In a data logger with an ESP32 or a Pico it takes the place of a DS1307. Its address is 0x68, the same as a DS1307 or DS3231; with the wrong class in the program you read a wrong time."},
   "chip": "PCF8523",
-  "aliases": ["3295", "5189", "RTC", "real time clock", "saat", "tarih", "gerçek zamanlı saat", "takvim", "clock", "date", "data logger", "veri kaydı", "STEMMA QT", "Qwiic", "I2C"],
+  "aliases": ["5189", "3295", "RTC", "real time clock", "saat", "tarih", "gerçek zamanlı saat", "takvim", "clock", "date", "data logger", "veri kaydı", "STEMMA QT", "Qwiic", "I2C"],
   "size": [25.4, 17.78],
-  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "pcb": {"outline": {"shape": "path", "d": "M2.54 0H6.22L8 1.78H17.4L19.18 0H22.86A2.54 2.54 0 0 1 25.4 2.54V15.24A2.54 2.54 0 0 1 22.86 17.78H2.54A2.54 2.54 0 0 1 0 15.24V2.54A2.54 2.54 0 0 1 2.54 0Z"}, "color": "black", "pinText": null},
   "pins": [
     {"id": "VIN", "at": [7.62, 15.24], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
     {"id": "GND", "at": [10.16, 15.24], "kind": "ground", "side": "bottom", "functions": ["GND"]},
     {"id": "SCL", "at": [12.7, 15.24], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, HIGH-level input voltage VIH min 0.7 VDD", "when": {"tr": "VIN 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VIN at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VIN pinine bağlayan 10 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VIN is already on the board, so you do not need to add one."}, "source": "design"}]},
     {"id": "SDA", "at": [15.24, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, HIGH-level input voltage VIH min 0.7 VDD", "when": {"tr": "VIN 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VIN at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VIN pinine bağlayan 10 kΩ direnç kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 10 kΩ resistor from this line to VIN is already on the board, so you do not need to add one."}, "source": "design"}]},
-    {"id": "SQW", "at": [17.78, 15.24], "kind": "output", "side": "bottom", "optional": true, "functions": ["Interrupt", "Square wave"], "notes": [{"level": "info", "text": {"tr": "Program isterse düzenli bir sinyal ya da bir süre dolunca haber verir. Yalnız GND tarafına çeker, pinMode(pin, INPUT_PULLUP) ile oku. Çoğu projede boş kalır.", "en": "On request it gives a regular signal or tells when a time has run out. It only pulls to GND, so read it with pinMode(pin, INPUT_PULLUP). Most projects leave it open."}, "source": "datasheet"}]}
+    {"id": "SQW", "at": [17.78, 15.24], "kind": "output", "side": "bottom", "optional": true, "functions": ["Interrupt", "Square wave"], "notes": [{"level": "info", "text": {"tr": "Program isterse düzenli bir sinyal verir ya da bir süre dolunca haber verir. Yalnız GND tarafına çeker, pinMode(pin, INPUT_PULLUP) ile oku. Çoğu projede boş kalır.", "en": "On request it gives a regular signal or tells when a time has run out. It only pulls to GND, so read it with pinMode(pin, INPUT_PULLUP). Most projects leave it open."}, "source": "datasheet"}]}
   ],
   "drawing": [
     {"use": "crystal", "id": "crystal", "w": 3.2, "h": 1.5, "title": {"tr": "Kristal (32,768 kHz)", "en": "Crystal (32.768 kHz)"}, "info": {"tr": "Saniyede 32.768 kez titreşir. Çip bu titreşimleri sayarak bir saniyeyi bulur.", "en": "It swings 32,768 times per second. The chip counts these swings to know when a second has passed."}, "at": [11.05, 6.6]},
@@ -49,8 +49,8 @@
   ],
   "limits": {
     "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Power pins, VCC: this chip can be powered by 3-5VDC", "when": {"tr": "Adafruit'in verdiği aralığın alt ucu. Çip 1,8 V'a kadar iner.", "en": "Lower end of the range Adafruit gives. The chip goes down to 1.8 V."}},
-    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Recommended operating conditions, supply voltage VDD max 5.5 V"},
-    "supplyMilliamps": {"value": 0.2, "source": "datasheet", "where": "Static characteristics, supply current with the I2C bus active at 1 MHz, max 200 µA", "when": {"tr": "Yalnız çip, en çok. Güç ışığı bunun içinde değildir.", "en": "The chip alone, at most. The power light is not included."}}
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Static characteristics (table 48), supply voltage VDD max 5.5 V"},
+    "supplyMilliamps": {"value": 0.2, "source": "datasheet", "where": "Static characteristics (table 48), supply current with the I2C bus active at 1000 kHz, max 200 µA", "when": {"tr": "Yalnız çip, en çok. Güç ışığı bunun içinde değildir.", "en": "The chip alone, at most. The power light is not included."}}
   },
   "i2c": {"addresses": ["0x68"], "source": "pinouts"},
   "works": {"as": "pcf8523", "pins": {"out": "SQW"}, "source": "datasheet", "where": "Register overview table; Control registers; Time and date registers; Timer registers"},
@@ -58,14 +58,14 @@
     {"text": {"tr": "Arka yüzdeki yuvaya bir CR1220 pil tak, artı yüzü sana baksın.", "en": "Put a CR1220 battery into the holder on the back with the plus side facing you."}},
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "RTClib kitaplığındaki RTC_PCF8523 sınıfını kullan. Saati ilk seferde rtc.adjust ile ayarla ve ardından rtc.start(); yaz.", "en": "Use the class RTC_PCF8523 of the library RTClib. Set the time once with rtc.adjust and write rtc.start(); after it."}}
+    {"text": {"tr": "RTClib kütüphanesindeki RTC_PCF8523 sınıfını kullan. Saati ilk seferde rtc.adjust ile ayarla ve ardından rtc.start(); yaz.", "en": "Use the class RTC_PCF8523 of the library RTClib. Set the time once with rtc.adjust and write rtc.start(); after it."}}
   ],
   "sources": [
-    {"id": "product", "title": "Adafruit PCF8523 Real Time Clock Breakout Board, product 3295, Adafruit", "url": "https://www.adafruit.com/product/3295", "accessed": "2026-12-30"},
+    {"id": "product", "title": "Adafruit PCF8523 Real Time Clock Breakout Board, STEMMA QT, product 5189, Adafruit", "url": "https://www.adafruit.com/product/5189", "accessed": "2026-12-30"},
     {"id": "pinouts", "title": "Adafruit PCF8523 Real Time Clock, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-pcf8523-real-time-clock/pinouts", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "PCF8523 Real-Time Clock (RTC) and calendar, product data sheet, NXP", "url": "https://www.nxp.com/docs/en/data-sheet/PCF8523.pdf", "accessed": "2026-12-30"},
     {"id": "design", "title": "Adafruit PCF8523 RTC Breakout PCB (open Eagle design files, STEMMA QT version), Adafruit", "url": "https://github.com/adafruit/Adafruit-PCF8523-RTC-Breakout-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Drawn is the version with STEMMA QT plugs. The battery holder is on the back and is not drawn. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Colours were not compared with a photo. The older version without plugs has another size. The current of the power light is in no document."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The older board without plugs (3295) has another size. The current of the power light is in no document."}
 }

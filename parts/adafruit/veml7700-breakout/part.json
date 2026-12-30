@@ -6,7 +6,7 @@
   "name": "VEML7700 Lux Sensor",
   "title": {"tr": "Işık sensörü, lüks ölçer (Adafruit VEML7700)", "en": "Light sensor that measures lux (Adafruit VEML7700)"},
   "category": "sensor",
-  "summary": {"tr": "Işığın ne kadar parlak olduğunu gözün gördüğü gibi, lüks olarak ölçer. Ay ışığından güneşe kadar her ışıkta çalışır. Bir ekranın parlaklığını odaya göre ayarlamak için iyidir. Penceresi kartın üst kenarındadır, ışık oradan ve üstten gelmeli.", "en": "It measures how bright the light is the way an eye sees it, in lux. It works in any light from the moon to the sun. Good for matching the brightness of a display to the room. Its window is at the top edge of the board, so the light has to come from there and from above."},
+  "summary": {"tr": "Işığın ne kadar parlak olduğunu gözün gördüğü gibi, lüks olarak ölçer. Ay ışığından güneşe kadar her ışıkta çalışır. Bir ekranın parlaklığını odaya göre ayarlamak için iyidir. Işığı kartın ön yüzünden görür, o yüzü ışığa çevir.", "en": "It measures how bright the light is the way an eye sees it, in lux. It works in any light from the moon to the sun. Good for matching the brightness of a display to the room. It sees the light from the front of the board, so turn that side to the light."},
   "chip": "VEML7700",
   "aliases": ["4162", "VEML7700", "ışık sensörü", "lüks ölçer", "aydınlık", "parlaklık", "light sensor", "lux meter", "ambient light", "brightness", "STEMMA QT", "Qwiic", "I2C", "0x10"],
   "size": [25.4, 17.78],
@@ -61,7 +61,7 @@
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit VEML7700 kitaplığını kur. begin() ile başlat, readLux() ile oku. Hazır kitaplıklar eski veri sayfasının katsayısını kullanır: çıkan lüks, yeni sayfaya göre yaklaşık yüzde 14 düşük kalır.", "en": "Install the Adafruit VEML7700 library. Start with begin() and read with readLux(). The ready libraries use a factor of an older data sheet: their lux is about 14 percent lower than the new sheet says."}},
+    {"text": {"tr": "Adafruit VEML7700 kütüphanesini kur. begin() ile başlat, readLux() ile oku. Hazır kütüphaneler eski veri sayfasının katsayısını kullanır: çıkan lüks, yeni sayfaya göre yaklaşık yüzde 14 düşük kalır.", "en": "Install the Adafruit VEML7700 library. Start with begin() and read with readLux(). The ready libraries use a factor of an older data sheet: their lux is about 14 percent lower than the new sheet says."}},
     {"text": {"tr": "Çip güçlü ışıkta eksik sayar. readLux(VEML_LUX_AUTO) hem ayarı kendisi seçer hem bunu düzeltir, ama yanıtı birkaç saniye sürebilir.", "en": "The chip counts too little in strong light. readLux(VEML_LUX_AUTO) picks the settings itself and corrects this, but its answer can take a few seconds."}},
     {"text": {"tr": "Adresi hep 0x10'dur, değişmez. Aynı hatta iki tane çalıştıramazsın; ikincisi için TCA9548A gibi bir I2C çoklayıcı gerekir.", "en": "Its address is always 0x10. Two of them cannot share the same lines; for a second one you need an I2C multiplexer such as the TCA9548A."}}
   ],
@@ -73,5 +73,5 @@
     {"id": "design", "title": "Adafruit VEML7700 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-VEML7700-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour, window and print: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The older version without plugs is not drawn. The simulator uses 0.0042 lux per count from the data sheet of 2024; the shop page still says 0.0036. The white channel is always 1.4 times the light channel, a real lamp may give up to 5 times."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The older version without plugs is not drawn. The simulator uses 0.0042 lux per count from the data sheet of 2024; the shop page still says 0.0036. The white channel is always 1.4 times the light channel, a real lamp may give up to 5 times."}
 }

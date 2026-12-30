@@ -59,6 +59,7 @@
     {"text": {"tr": "Programda GxEPD2 kütüphanesini ve GxEPD2_290_T94_V2 sınıfını kullan. Yatay yazmak için display.setRotation(1); ya da display.setRotation(3); ekle.", "en": "In the program use the library GxEPD2 with the class GxEPD2_290_T94_V2. To write along the long side add display.setRotation(1); or display.setRotation(3);"}},
     {"text": {"tr": "Resim değişirken ekran birkaç kez yanıp söner ve bu 3 saniye kadar sürer. Bu normaldir, bozuk sanma.", "en": "While the picture changes, the screen flickers a few times and this takes about 3 seconds. That is normal, it is not broken."}},
     {"text": {"tr": "İki tam yenileme arasında en az 180 saniye bırak ve ekranı en az günde bir kez yenile. Hep aynı resim durursa izi kalabilir.", "en": "Leave at least 180 seconds between two full refreshes and refresh the screen at least once a day. If one picture stays for long, a trace of it may remain."}},
+    {"text": {"tr": "Ekranı display.init(115200, true, 2, false); ile başlat. Buradaki 2, reset sinyalinin 2 milisaniye sürmesini sağlar; daha uzun bir reset bu modülde ekranın gücünü keser.", "en": "Start the display with display.init(115200, true, 2, false); The 2 makes the reset signal last 2 milliseconds; on this module a longer reset cuts the power of the display."}, "pins": ["RST"]},
     {"text": {"tr": "Resim değişince display.hibernate(); ile ekranı uyut. Resim yine durur; uzun süre yüksek gerilimde bekleyen ekran zarar görür.", "en": "After a new picture put the display to sleep with display.hibernate(); The picture stays; a display that waits with its high voltage on for long gets damaged."}}
   ],
   "sources": [
@@ -69,5 +70,5 @@
     {"id": "shifter", "title": "TXS0108E 8-bit bidirectional voltage-level translator datasheet, Texas Instruments", "url": "https://www.ti.com/lit/ds/symlink/txs0108e.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board 89.5 x 38 mm, notch, holes and picture: size drawing on the product page. Glass 79 x 36.7 mm: mechanical drawing in the V2 specification. The cable socket sits on the back; it is drawn a little further out so that its eight contacts can be reached, and their names, which are printed on the back, are drawn on the front. Order and spacing of the contacts: photo of the back. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Boards of the version V1 have another chip. The simulation takes the short refresh of 0.42 s from the sister panel of 2.13 inches. A reset longer than a few milliseconds also cuts the power of the panel in the circuit diagram; that is not simulated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Boards of the version V1 have another chip. The simulation takes the short refresh of 0.42 s from the sister panel of 2.13 inches. That a long reset cuts the power of the panel is not simulated."}
 }

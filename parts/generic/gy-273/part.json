@@ -6,7 +6,7 @@
   "name": "GY-273 (HMC5883L)",
   "title": {"tr": "Pusula modülü (GY-273, HMC5883L)", "en": "Compass module (GY-273, HMC5883L)"},
   "category": "sensor",
-  "summary": {"tr": "Eski derslerin çoğunda kullanılan HMC5883L pusulasını taşıyan modül. Dünya'nın manyetik alanını üç yönde ölçer, programın bundan kuzeyi bulur. Aynı baskıyla satılan birçok modülün üstünde başka bir çip vardır; örnek program çalışmazsa önce I2C adresine bak.", "en": "The module with the HMC5883L, the compass of most older tutorials. It measures the magnetic field of the Earth in three directions and your program finds north from that. Many modules with the same print carry another chip; if the example does not work, look at the I2C address first."},
+  "summary": {"tr": "Eski örneklerin çoğunda geçen HMC5883L pusula çipini taşıyan modül. Dünya'nın manyetik alanını üç yönde ölçer, programın bundan kuzeyi bulur. Aynı yazıyla satılan birçok modülde başka bir çip vardır; örnek program çalışmazsa önce I2C adresine bak.", "en": "The module with the HMC5883L, the compass of most older tutorials. It measures the magnetic field of the Earth in three directions and your program finds north from that. Many modules with the same print carry another chip; if the example does not work, look at the I2C address first."},
   "chip": "HMC5883L",
   "aliases": ["GY273", "HMC5883L", "HMC5883", "HW-127", "pusula", "compass", "manyetometre", "magnetometer", "kuzey", "north", "yön", "heading", "manyetik alan"],
   "size": [18.5, 13.5],
@@ -47,8 +47,8 @@
   "guide": [
     {"text": {"tr": "VCC pinini Uno'da 5 V'a, ESP32'de 3,3 V'a, GND pinini GND'ye bağla.", "en": "Connect VCC to 5 V on an Uno or to 3.3 V on an ESP32, and GND to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Önce I2C adresini tara. 0x1E çıkarsa çip HMC5883L olur ve Adafruit HMC5883 Unified kütüphanesi çalışır. 0x0D çıkarsa QMC5883LCompass kütüphanesini kur.", "en": "Scan for the I2C address first. 0x1E means the chip is an HMC5883L and the library Adafruit HMC5883 Unified works. If you find 0x0D, install the library QMC5883LCompass."}},
-    {"text": {"tr": "Modülü yatay tut ve motordan, hoparlörden ve mıknatıstan uzağa tak. Yön, atan2(y, x) ile bulunur.", "en": "Keep the module level and mount it away from motors, loudspeakers and magnets. The direction comes from atan2(y, x)."}}
+    {"text": {"tr": "Önce bir I2C tarayıcı programı çalıştır, o hattaki adresleri yazar. 0x1E çıkarsa çip HMC5883L'dir, Adafruit HMC5883 Unified kütüphanesini kur. 0x0D çıkarsa QMC5883LCompass, 0x2C çıkarsa Adafruit QMC5883P Library gerekir.", "en": "First run an I2C scanner program, it prints the addresses on the lines. 0x1E means that the chip is an HMC5883L: install the library Adafruit HMC5883 Unified. For 0x0D you need QMC5883LCompass, for 0x2C the Adafruit QMC5883P Library."}},
+    {"text": {"tr": "Modülü yatay tut ve motordan, hoparlörden ve mıknatıstan uzağa tak. Yön atan2(y, x) ile bulunur; sonucu 180 / PI ile çarparsan derece olur.", "en": "Keep the module level and mount it away from motors, loudspeakers and magnets. The direction comes from atan2(y, x); multiply it by 180 / PI to get degrees."}}
   ],
   "sources": [
     {"id": "shop", "title": "GY-273 HMC5883L Triple Axis Magnetometer Compass Module, Probots (shop page: HMC variant at address 0x1E, 18 x 14 mm, pins, supply)", "url": "https://probots.co.in/gy-273-hmc5883l-triple-axis-magnetometer-compass-module.html", "accessed": "2026-12-30"},
@@ -56,5 +56,5 @@
     {"id": "photo", "title": "GY-273 3-axis compass module, Bastelgarage (straight photo of the same board, 18.5 x 13.9 mm)", "url": "https://bastelgarage.ch/gy-273-qmc5883l-3-axis-compass-magnetometer-module", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outer size: shop pages. Holes, pins, chip, parts and print: read from straight photos of the board, scaled with the 2.54 mm pin spacing. Order of the pins: shop page. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Honeywell no longer makes this chip, so most boards with this print carry another one today: QMC5883L at 0x0D or QMC5883P at 0x2C. The shop says that its board has the HMC5883L; no board was measured. The thickness and value of the parts are not known."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Many boards with this print carry another chip: QMC5883L at 0x0D or QMC5883P at 0x2C. The shop says that its board has the HMC5883L; no board was measured. The photo shows 4.7 kΩ resistors; where they lead and how many volts the signal pins survive is not documented."}
 }

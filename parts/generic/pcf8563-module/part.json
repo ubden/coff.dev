@@ -14,14 +14,14 @@
   "pins": [
     {"id": "INT", "at": [1.15, 2.6], "kind": "output", "side": "left", "optional": true, "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Alarm gelince ya da süre dolunca GND olur. Modülde bu hattın direnci yoksa pinMode(pin, INPUT_PULLUP) ile oku.", "en": "Goes to GND when the alarm goes off or a time has run out. Read it with pinMode(pin, INPUT_PULLUP), in case the module has no resistor on it."}, "source": "datasheet"}]},
     {"id": "COT", "at": [1.15, 5.14], "kind": "output", "side": "left", "optional": true, "functions": ["Clock output"], "notes": [{"level": "info", "text": {"tr": "Saniyede 1, 32, 1.024 ya da 32.768 kez değişen bir sinyal verir. Çoğu projede boş kalır.", "en": "Gives a signal that repeats 1, 32, 1,024 or 32,768 times per second. Most projects leave it open."}, "source": "datasheet"}]},
-    {"id": "SCL", "at": [1.15, 7.68], "kind": "input", "side": "left", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, HIGH-level input voltage VIH min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 1 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 1 kΩ resistor from this line to VCC is already on the module, so you do not need to add one."}, "source": "shop"}]},
-    {"id": "SDA", "at": [1.15, 10.22], "kind": "io", "side": "left", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, HIGH-level input voltage VIH min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 1 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 1 kΩ resistor from this line to VCC is already on the module, so you do not need to add one."}, "source": "shop"}]},
+    {"id": "SCL", "at": [1.15, 7.68], "kind": "input", "side": "left", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, HIGH-level input voltage VIH min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Satıcı, bu hattı VCC pinine bağlayan 1 kΩ direncin modülde olduğunu yazar; fotoğraflarda ise görünmez. Kart modülü bulamazsa bu hat ile VCC arasına 4,7 kΩ direnç ekle.", "en": "The shop says that a 1 kΩ resistor from this line to VCC is on the module, but the photos show none. If your board does not find the module, add 4.7 kΩ between this line and VCC."}, "source": "shop"}]},
+    {"id": "SDA", "at": [1.15, 10.22], "kind": "io", "side": "left", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Static characteristics, HIGH-level input voltage VIH min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Satıcı, bu hattı VCC pinine bağlayan 1 kΩ direncin modülde olduğunu yazar; fotoğraflarda ise görünmez. Kart modülü bulamazsa bu hat ile VCC arasına 4,7 kΩ direnç ekle.", "en": "The shop says that a 1 kΩ resistor from this line to VCC is on the module, but the photos show none. If your board does not find the module, add 4.7 kΩ between this line and VCC."}, "source": "shop"}]},
     {"id": "GND", "at": [1.15, 12.76], "kind": "ground", "side": "left", "functions": ["GND"]},
     {"id": "VCC", "at": [1.15, 15.3], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "shop"}]}
   ],
   "drawing": [
-    {"use": "mounting-hole", "at": [41.2, 2.3], "d": 2.6, "ring": 0.55},
-    {"use": "mounting-hole", "at": [41.2, 15.4], "d": 2.6, "ring": 0.55},
+    {"use": "mounting-hole", "at": [41.2, 2.3], "d": 2.6},
+    {"use": "mounting-hole", "at": [41.2, 15.4], "d": 2.6},
     {"use": "silk-frame", "at": [1.15, 8.95], "w": 2.2, "h": 15.3, "width": 0.2},
     {"use": "silk-frame", "at": [7.6, 2.6], "w": 3.4, "h": 2, "width": 0.2},
     {"use": "passive", "kind": "c", "size": "0805", "at": [7.6, 2.6]},
@@ -38,7 +38,7 @@
     {"use": "diode", "kind": "glass", "span": 4.8, "rot": 90, "at": [22.3, 4.2]},
     {"use": "silk-frame", "at": [22.3, 14.8], "w": 2.4, "h": 5.4, "width": 0.2},
     {"use": "diode", "kind": "glass", "span": 4.8, "rot": 90, "at": [22.3, 14.8]},
-    {"use": "disc", "id": "holder", "at": [32, 8.8], "d": 15.4, "tone": "#6b4a3a", "height": 3.4, "title": {"tr": "Pil yuvası", "en": "Battery holder"}, "info": {"tr": "Buraya düğme pil takılır. Modülün elektriği kesilince saat bu pille saymaya devam eder.", "en": "A coin cell goes in here. Without power the clock goes on counting on this battery."}},
+    {"use": "disc", "id": "holder", "at": [32, 8.8], "d": 15.4, "tone": "#6b4a3a", "height": 3.4, "title": {"tr": "Pil yuvası", "en": "Battery holder"}, "info": {"tr": "Buraya CR1220 düğme pil takılır. Modülün elektriği kesilince saat bu pille saymaya devam eder.", "en": "A CR1220 coin cell goes in here. Without power the clock goes on counting on this battery."}},
     {"use": "disc", "at": [32, 8.8], "d": 12.5, "tone": "#c9ced3", "height": 3.6, "material": "metal"},
     {"use": "silk-text", "at": [32, 8.8], "text": "+", "size": 4, "weight": 700, "color": "#8b9299"},
     {"use": "block", "at": [22.9, 9.2], "w": 2, "h": 2, "tone": "#c9ced3", "r": 0.2, "height": 0.4, "material": "metal"},
@@ -46,17 +46,17 @@
     {"use": "silk-text", "at": [15.4, 0.95], "text": "HW-689", "size": 1.1, "weight": 700}
   ],
   "limits": {
-    "supplyVoltsMin": {"value": 3.3, "source": "shop", "where": "Specifications, input voltage 3.3 V to 5 V", "when": {"tr": "Sayfanın verdiği alt uç. Çip 400 kHz'de 1,8 V'a kadar iner.", "en": "Lower end of the range on the page. The chip goes down to 1.8 V at 400 kHz."}},
-    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Static characteristics, supply voltage VDD max 5.5 V"},
+    "supplyVoltsMin": {"value": 3.3, "source": "shop", "where": "Pin list, VCC: power supply (3.3V/5V)", "when": {"tr": "Sayfanın verdiği en düşük gerilim. Çip 400 kHz'de 1,8 V'a kadar iner.", "en": "The lowest voltage that the page names. The chip goes down to 1.8 V at 400 kHz."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "Static characteristics (table 29), supply voltage VDD max 5.5 V"},
     "supplyMilliamps": {"value": 0.8, "source": "datasheet", "where": "Static characteristics, supply current with the interface active at 400 kHz, max 800 µA", "when": {"tr": "En çok, veri konuşulurken.", "en": "At most, while data is sent."}}
   },
   "i2c": {"addresses": ["0x51"], "source": "datasheet"},
   "works": {"as": "pcf8563", "pins": {"out": "COT"}, "source": "datasheet", "where": "Section 8: register organization, control registers, time and date registers, alarm registers, clock output control, timer registers"},
   "guide": [
-    {"text": {"tr": "Düğme pili yuvasına tak, artı yüzü sana baksın.", "en": "Put the coin cell into the holder with the plus side facing you."}},
+    {"text": {"tr": "CR1220 pili yuvasına tak, artı yüzü sana baksın.", "en": "Put a CR1220 battery into the holder with the plus side facing you."}},
     {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "RTClib kitaplığındaki RTC_PCF8563 sınıfını kullan. Saati ilk seferde rtc.adjust ile ayarla ve ardından rtc.start(); yaz.", "en": "Use the class RTC_PCF8563 of the library RTClib. Set the time once with rtc.adjust and write rtc.start(); after it."}}
+    {"text": {"tr": "RTClib kütüphanesindeki RTC_PCF8563 sınıfını kullan. Saati ilk seferde rtc.adjust ile ayarla ve ardından rtc.start(); yaz.", "en": "Use the class RTC_PCF8563 of the library RTClib. Set the time once with rtc.adjust and write rtc.start(); after it."}}
   ],
   "sources": [
     {"id": "shop", "title": "PCF8563 RTC module, Easy Electronic Module", "url": "https://easyelecmodule.com/product/pcf8563-pcf8563t-8563-module-rtc-breakout-board-for-arduino-arm/", "accessed": "2026-12-30"},
@@ -64,5 +64,5 @@
     {"id": "datasheet", "title": "PCF8563 Real-time clock/calendar, product data sheet, NXP", "url": "https://www.nxp.com/docs/en/data-sheet/PCF8563.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Size: shop page. Places of the pins and parts: photo of the same board (HW-689), drawn over a millimetre grid; the pins are 2.54 mm apart. Drawn from scratch, without logos. A battery is drawn in the holder; it is not part of the module.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The size of the battery was not read from a document; look at your holder. Two diodes stand next to the holder; whether the module charges the battery is not known. The print COT is the clock output of the chip."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The shop page speaks of 1 kΩ resistors at SDA and SCL, but no photo of the front or the back shows any. Two diodes stand next to the holder; whether the module charges the battery is not known. The print COT is the clock output of the chip."}
 }

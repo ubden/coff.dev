@@ -6,7 +6,7 @@
   "name": "Grayscale 1.5\" 128x128 OLED Graphic Display - STEMMA QT / Qwiic",
   "title": {"tr": "1,5 inç gri tonlu OLED ekran (Adafruit 4741)", "en": "1.5 inch OLED display with greys (Adafruit 4741)"},
   "category": "display",
-  "summary": {"tr": "128 x 128 noktalı, her noktası 16 ayrı parlaklıkta yanabilen kare ekran. Yumuşak gölgeli resimler, ibreli gösterge ve küçük fotoğraflar için iyidir. Tuzağı bellektir: resim kartta 8 kB yer ister; Arduino Uno'da 2 kB vardır, ESP32 ya da Pico gerekir.", "en": "A square display with 128 x 128 dots, each of which can shine in 16 steps. Good for pictures with soft shadows, a dial with a needle and small photos. The trap is the memory: the picture takes 8 kB on your board; an Arduino Uno has 2 kB, so you need an ESP32 or a Pico."},
+  "summary": {"tr": "128 x 128 noktalı, her noktası 16 ayrı parlaklıkta yanabilen kare ekran. Yumuşak gölgeli resimler, ibreli gösterge ve küçük fotoğraflar için iyidir. Resim kartta 8 kB bellek ister; Arduino Uno'da 2 kB vardır, bu yüzden ESP32 ya da Pico gerekir.", "en": "A square display with 128 x 128 dots, each of which can shine in 16 steps. Good for pictures with soft shadows, a dial with a needle and small photos. The trap is the memory: the picture takes 8 kB on your board; an Arduino Uno has 2 kB, so you need an ESP32 or a Pico."},
   "chip": "SSD1327",
   "aliases": ["4741", "OLED", "gri tonlu ekran", "kare ekran", "ekran", "gösterge", "display", "screen", "grayscale", "greyscale", "1.5", "128x128", "SSD1327", "STEMMA QT", "Qwiic", "I2C"],
   "size": [35.56, 46.99],
@@ -55,7 +55,7 @@
   "guide": [
     {"text": {"tr": "VIN ucunu ESP32 ya da Pico'nun 3,3 V pinine, GND ucunu GND pinine bağla. 5 V'luk bir kartta VIN 5 V alır.", "en": "Connect VIN to the 3.3 V pin of an ESP32 or a Pico and GND to GND. On a 5 V board VIN gets 5 V."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "Data ucunu SDA pinine, Clk ucunu SCL pinine bağla: ESP32'de 21 ve 22, Pico'da GP4 ve GP5.", "en": "Connect Data to SDA and Clk to SCL: 21 and 22 on an ESP32, GP4 and GP5 on a Pico."}, "pins": ["Data", "Clk"]},
-    {"text": {"tr": "Adafruit_SSD1327 kitaplığını kur. Ekranı Adafruit_SSD1327(128, 128, &Wire) ile tanımla, display.begin(0x3D) ile başlat.", "en": "Install the library Adafruit_SSD1327. Define the display with Adafruit_SSD1327(128, 128, &Wire) and start it with display.begin(0x3D)."}},
+    {"text": {"tr": "Adafruit_SSD1327 kütüphanesini kur. Ekranı Adafruit_SSD1327(128, 128, &Wire) ile tanımla, display.begin(0x3D) ile başlat.", "en": "Install the library Adafruit_SSD1327. Define the display with Adafruit_SSD1327(128, 128, &Wire) and start it with display.begin(0x3D)."}},
     {"text": {"tr": "Renk yerine 0 ile 15 arasında bir parlaklık yaz. Çizdiklerin display.display() satırından önce görünmez.", "en": "Instead of a color write a brightness from 0 to 15. What you draw does not show before the line display.display()."}}
   ],
   "sources": [
@@ -67,5 +67,5 @@
     {"id": "design", "title": "Adafruit Grayscale 1.5\" 128x128 OLED PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-Grayscale-1.5-inch-128x128-OLED-PCB", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board outline, holes, pins and the place of the glass: open Eagle file of the maker. Lit area 26.86 x 26.86 mm from the data sheet of the glass, colors from the photos. Seen from the side with the display; plugs and small parts are on the other side. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The maker does not say how much current the board takes. The running value is calculated from the glass data sheet (32 mA at 15 V with all dots lit) with 85 percent for the voltage converter, an estimate. SPI, which needs two bridges on the back to be cut, is not calculated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The maker does not say how much current the board takes. The running value is calculated from the glass data sheet (32 mA at 15 V with all dots lit) with 85 percent for the voltage converter, an estimate. SPI, which needs two bridges on the back to be cut, is not calculated."}
 }

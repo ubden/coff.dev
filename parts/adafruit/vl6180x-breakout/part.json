@@ -67,7 +67,7 @@
   "guide": [
     {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "Adafruit VL6180X kütüphanesini kur. setup içinde vl.begin() gelir; loop içinde vl.readRange() mesafeyi milimetre olarak, vl.readLux(VL6180X_ALS_GAIN_5) ışığı lüks olarak verir.", "en": "Install the Adafruit VL6180X library. In setup comes vl.begin(); in loop vl.readRange() gives the distance in millimetres and vl.readLux(VL6180X_ALS_GAIN_5) the light in lux."}},
+    {"text": {"tr": "Adafruit_VL6180X kütüphanesini kur. setup içinde vl.begin() gelir; loop içinde vl.readRange() mesafeyi milimetre olarak, vl.readLux(VL6180X_ALS_GAIN_5) ışığı lüks olarak verir.", "en": "Install the Adafruit_VL6180X library. In setup comes vl.begin(); in loop vl.readRange() gives the distance in millimetres and vl.readLux(VL6180X_ALS_GAIN_5) the light in lux."}},
     {"text": {"tr": "Sonuç 255 ise ölçüm başarısızdır: karşısında bir şey yok ya da çok uzakta. Bunu vl.readRangeStatus() ile anla; 0 ölçümün iyi olduğunu söyler.", "en": "If the result is 255 the measurement has failed: nothing is there or it is too far away. Check it with vl.readRangeStatus(); 0 says that the measurement is good."}},
     {"text": {"tr": "VL53L0X kütüphanesi bu sensörle çalışmaz. Adları benzer ve adresleri aynıdır ama çipler birbirinden farklıdır.", "en": "The library for the VL53L0X does not work with this sensor. The names are alike and the address is the same, but the chips are different."}}
   ],
@@ -78,5 +78,5 @@
     {"id": "datasheet", "title": "VL6180X datasheet DocID026171 Rev 7, STMicroelectronics (copy at Pololu)", "url": "https://www.pololu.com/file/0J961/vl6180x.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Photo of the product page for the colour of the plugs. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The current of the regulator and the light is not in the documents. In the simulation something white is in front of it; dark things and strong sunlight, which shorten the distance, are left out."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The current of the regulator and the light is not in the documents. In the simulation something white is in front of it; dark things and strong sunlight, which shorten the distance, are left out."}
 }

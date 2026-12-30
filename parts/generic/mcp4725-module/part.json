@@ -10,12 +10,12 @@
   "chip": "MCP4725",
   "aliases": ["MCP4725", "DAC", "GY-4725", "analog çıkış", "gerilim", "dijital analog", "analog output", "voltage", "waveform", "sinüs", "dalga", "I2C", "12 bit"],
   "size": [15, 15],
-  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": {"size": 1.15, "gap": 1.75, "max": 4}},
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": {"size": 1.15, "gap": 1.5, "max": 4}},
   "props": {
     "address": {"type": "choice", "label": {"tr": "ADDR lehim noktası", "en": "Solder pad ADDR"}, "default": "0x60", "options": [{"value": "0x60", "label": {"tr": "GND (0x60)", "en": "GND (0x60)"}}, {"value": "0x61", "label": {"tr": "VCC (0x61)", "en": "VCC (0x61)"}}]}
   },
   "pins": [
-    {"id": "OUT", "at": [1.4, 1.15], "kind": "output", "side": "left", "functions": ["Analog output"], "notes": [{"level": "caution", "text": {"tr": "İstenen gerilim buradan çıkar. En çok 25 mA verebilir, motor ya da lamba sürmez.", "en": "The voltage comes out here. It gives 25 mA at most and cannot drive a motor or a lamp."}, "source": "shop"}]},
+    {"id": "OUT", "at": [1.4, 1.15], "kind": "output", "side": "left", "functions": ["Analog output"], "notes": [{"level": "caution", "text": {"tr": "İstenen gerilim buradan çıkar. Yalnız sinyal içindir: motor, lamba ya da hoparlör bağlama.", "en": "The voltage comes out here. It is only a signal: do not connect a motor, a lamp or a speaker."}, "source": "datasheet"}]},
     {"id": "GND.2", "label": "GND", "at": [1.4, 3.69], "kind": "ground", "side": "left", "optional": true, "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "OUT ile birlikte ölçü aletine ya da öteki devreye gider.", "en": "Goes to the meter or the other circuit together with OUT."}, "source": "shop"}]},
     {"id": "SCL", "at": [1.4, 6.23], "kind": "input", "side": "left", "functions": ["I2C SCL"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Electrical characteristics, SDA and SCL input high voltage VIH min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 4,7 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 4.7 kΩ resistor from this line to VCC is already on the module, so you do not need to add one."}, "source": "shop"}]},
     {"id": "SDA", "at": [1.4, 8.77], "kind": "io", "side": "left", "functions": ["I2C SDA"], "limits": {"inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Electrical characteristics, SDA and SCL input high voltage VIH min 0.7 VDD", "when": {"tr": "VCC 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VCC at 5 V. With a 3.3 V supply 2.31 V is enough."}}}, "notes": [{"level": "info", "text": {"tr": "Bu hattı VCC pinine bağlayan 4,7 kΩ direnç modülün üstünde hazır, ayrıca direnç takman gerekmez.", "en": "A 4.7 kΩ resistor from this line to VCC is already on the module, so you do not need to add one."}, "source": "shop"}]},
@@ -26,14 +26,16 @@
   "drawing": [
     {"use": "mounting-hole", "at": [13.2, 1.9], "d": 3},
     {"use": "mounting-hole", "at": [13.2, 13.1], "d": 3},
-    {"use": "passive", "kind": "r", "size": "0603", "at": [7.4, 2.4], "rot": 90},
-    {"use": "passive", "kind": "r", "size": "0603", "at": [9.1, 2.4], "rot": 90},
-    {"use": "passive", "kind": "c", "size": "0603", "at": [10.8, 2.4], "rot": 90},
-    {"use": "sot23", "id": "chip", "pins": 6, "at": [8.6, 7.1], "rot": 90, "title": {"tr": "MCP4725 çipi", "en": "MCP4725 chip"}, "info": {"tr": "0 ile 4095 arasındaki sayıyı bir gerilime çevirir. Başlangıç değerini elektrik kesilince de unutmaz.", "en": "Turns a number from 0 to 4095 into a voltage. It does not forget its start value without power."}},
-    {"use": "pads", "id": "address", "at": [8.6, 11.6], "cols": 1, "rows": 3, "pitch": [1, 0.8], "size": [1.1, 0.6], "tone": "tin", "title": {"tr": "Adres noktası (ADDR)", "en": "Address pad (ADDR)"}, "info": {"tr": "Ortadaki nokta GND ile birleşikse adres 0x60, VCC ile birleşikse 0x61 olur.", "en": "With the middle pad joined to GND the address is 0x60, joined to VCC it is 0x61."}},
-    {"use": "silk-frame", "at": [8.6, 11.6], "w": 1.9, "h": 3, "width": 0.2},
-    {"use": "passive", "kind": "r", "size": "0603", "at": [10.8, 11.4], "rot": 90},
-    {"use": "silk-text", "at": [6.6, 11.6], "rot": -90, "text": "ADDR", "size": 0.8, "weight": 700},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [6, 2.9], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.9, 2.9], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [9.9, 2.9], "rot": 90},
+    {"use": "sot23", "id": "chip", "pins": 6, "at": [8.15, 7.3], "title": {"tr": "MCP4725 çipi", "en": "MCP4725 chip"}, "info": {"tr": "0 ile 4095 arasındaki sayıyı bir gerilime çevirir. Başlangıç değerini elektrik kesilince de unutmaz.", "en": "Turns a number from 0 to 4095 into a voltage. It does not forget its start value without power."}},
+    {"use": "pads", "id": "address", "at": [7.9, 11.6], "cols": 1, "rows": 3, "pitch": [1, 0.8], "size": [1.1, 0.6], "tone": "tin", "title": {"tr": "Adres noktası (ADDR)", "en": "Address pad (ADDR)"}, "info": {"tr": "Ortadaki nokta GND ile birleşikse adres 0x60, VCC ile birleşikse 0x61 olur.", "en": "With the middle pad joined to GND the address is 0x60, joined to VCC it is 0x61."}},
+    {"use": "silk-frame", "at": [7.9, 11.6], "w": 1.9, "h": 2.9, "width": 0.2},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [9.9, 11], "rot": 90},
+    {"use": "silk-text", "at": [6.2, 11.6], "rot": -90, "text": "ADDR", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [7.9, 9.55], "text": "GND", "size": 0.75, "weight": 700},
+    {"use": "silk-text", "at": [7.9, 13.65], "text": "VCC", "size": 0.75, "weight": 700},
     {"use": "silk-text", "at": [14.1, 7.5], "rot": 90, "text": "MCP4725", "size": 1, "weight": 700}
   ],
   "limits": {
@@ -47,12 +49,12 @@
     {"text": {"tr": "VCC pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VCC to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
     {"text": {"tr": "OUT ve yanındaki GND arasındaki gerilimi ölç.", "en": "Measure the voltage between OUT and the GND next to it."}, "pins": ["OUT", "GND.2"]},
-    {"text": {"tr": "Adafruit_MCP4725 kitaplığında dac.begin(0x60); yaz. dac.setVoltage(2048, false); besleme geriliminin yarısını verir.", "en": "With the library Adafruit_MCP4725 write dac.begin(0x60);. dac.setVoltage(2048, false); gives half of the supply voltage."}}
+    {"text": {"tr": "Adafruit_MCP4725 kütüphanesinde dac.begin(0x60); yaz. dac.setVoltage(2048, false); besleme geriliminin yarısını verir.", "en": "With the library Adafruit_MCP4725 write dac.begin(0x60);. dac.setVoltage(2048, false); gives half of the supply voltage."}}
   ],
   "sources": [
     {"id": "shop", "title": "MCP4725 12-Bit DAC Module, ProtoSupplies", "url": "https://protosupplies.com/product/mcp4725-12-bit-dac-module/", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "MCP4725 12-Bit Digital-to-Analog Converter with EEPROM Memory, DS22039D, Microchip", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22039d.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Size: shop page. Places of the pins and parts: photo on the same page, drawn over a millimetre grid; the pins are 2.54 mm apart. Drawn from scratch, without logos.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "Some of these boards carry a chip version whose address starts at 0x62 or 0x64; a search for I2C addresses shows it."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "Some of these boards carry a chip version whose address starts at 0x62 or 0x64; a search for I2C addresses shows it. The address is set by a solder pad and is a setting here."}
 }

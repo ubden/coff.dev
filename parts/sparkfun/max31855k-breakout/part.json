@@ -17,7 +17,7 @@
   "pins": [
     {"id": "GND", "at": [1.27, 3.56], "kind": "ground", "side": "left", "functions": ["GND"]},
     {"id": "VCC", "at": [1.27, 6.1], "kind": "supply", "side": "left", "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V. 5 V çipi bozar, kartta regülatör yok.", "en": "3.3 V only. 5 V destroys the chip, the board has no regulator."}, "source": "datasheet"}]},
-    {"id": "SCK", "at": [1.27, 8.64], "kind": "input", "side": "left", "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Saat hattı, kartın sürer. Arduino Uno'da SPI kitaplığıyla 13. pine gider; pinleri kitaplığa sen yazıyorsan herhangi bir dijital pin olur.", "en": "The clock line, driven by your board. With the SPI library of an Arduino Uno it goes to pin 13; if you name the pins to the library yourself, any digital pin will do."}, "source": "product"}]},
+    {"id": "SCK", "at": [1.27, 8.64], "kind": "input", "side": "left", "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Saat hattı; vuruşları kartın üretir. ESP32'de 18. pine gider. Arduino Uno'nun 5 V'luk pinini doğrudan bağlama, araya seviye çevirici koy.", "en": "The clock line, driven by your board. On an ESP32 it goes to pin 18. Do not connect a 5 V pin of an Arduino Uno directly, put a level shifter in between."}, "source": "product"}]},
     {"id": "SO", "at": [1.27, 11.18], "kind": "output", "side": "left", "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Ölçüm bu pinden çıkar, kartının bir girişine bağlanır.", "en": "The reading comes out here and goes to an input of your board."}, "source": "datasheet"}]},
     {"id": "NC", "at": [1.27, 13.72], "kind": "nc", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Hiçbir yere bağlı değil, boş bırak.", "en": "Connected to nothing, leave it open."}, "source": "design"}]},
     {"id": "CS", "at": [1.27, 16.26], "kind": "input", "side": "left", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Seçme pini. Aynı SPI hattında birkaç modül varsa her birinin CS pini kartının ayrı bir pinine gider.", "en": "The select pin. With several modules on the same SPI lines each CS goes to a pin of its own."}, "source": "datasheet"}]}
@@ -56,7 +56,7 @@
     {"text": {"tr": "VCC pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect VCC to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCK, CS ve SO pinlerini kartının SPI pinlerine bağla: ESP32'de SCK 18, SO 19, CS için 5. Uno ile kullanacaksan SCK ve CS için seviye çevirici koy.", "en": "Connect SCK, CS and SO to the SPI pins of your board: on an ESP32 SCK to 18, SO to 19 and CS to 5. With an Uno put a level shifter on SCK and CS."}, "pins": ["SCK", "CS", "SO"]},
     {"text": {"tr": "Probun iki ucunu + ve - deliklerine lehimle ya da K tipi termokupl soketi tak. Sarı uç +, kırmızı uç - tarafına gider.", "en": "Solder the two ends of the probe into the holes + and -, or fit a socket for type K thermocouples. Yellow goes to +, red to -."}},
-    {"text": {"tr": "Adafruit MAX31855 kitaplığıyla oku: readCelsius() ucun, readInternal() kartın sıcaklığını verir.", "en": "Read it with the Adafruit MAX31855 library: readCelsius() gives the tip, readInternal() the board."}}
+    {"text": {"tr": "Adafruit MAX31855 kütüphanesiyle oku: readCelsius() ucun, readInternal() kartın sıcaklığını verir.", "en": "Read it with the Adafruit MAX31855 library: readCelsius() gives the tip, readInternal() the board."}}
   ],
   "sources": [
     {"id": "product", "title": "SparkFun Thermocouple Breakout, MAX31855K, SEN-13266, SparkFun", "url": "https://www.sparkfun.com/products/13266", "accessed": "2026-12-30"},
@@ -64,5 +64,5 @@
     {"id": "design", "title": "MAX31855K Thermocouple Breakout (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/MAX31855K_Thermocouple_Breakout", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline with its notches, pins, holes and parts: read from the open Eagle file of the maker. Colour: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The shop gives -200 to 700 °C as the range with an accuracy of 2 °C, the data sheet -200 to 1350 °C as the whole range. The colours of the probe wires are the American ones."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The shop gives -200 to 700 °C as the range with an accuracy of 2 °C, the data sheet -200 to 1350 °C as the whole range. The colors of the probe wires are the American ones."}
 }

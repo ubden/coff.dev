@@ -6,7 +6,7 @@
   "name": "High Precision Temperature Sensor - TMP117 (Qwiic)",
   "title": {"tr": "Çok hassas sıcaklık sensörü, Qwiic kablolu (SparkFun TMP117)", "en": "Very precise temperature sensor with Qwiic plugs (SparkFun TMP117)"},
   "category": "sensor",
-  "summary": {"tr": "0,1 derece doğrulukla ölçen, kabloyla takılan kart. Bir odadaki küçük değişimi ya da iki termometre arasındaki farkı görmek için uygundur. Saniyede bir yeni değer hazırlar. SparkFun'ın kitaplığı begin() satırından önce Wire.begin() ister, unutulursa sensör bulunamaz.", "en": "A board that measures to within 0.1 degrees and plugs in with a cable. Good to see a small change in a room or the difference between two thermometers. It has a new value once a second. The SparkFun library wants Wire.begin() before begin(); without it the sensor is not found."},
+  "summary": {"tr": "0,1 derece doğrulukla ölçen, kabloyla takılan kart. Bir odadaki küçük değişimi ya da iki termometre arasındaki farkı görmek için uygundur. Saniyede bir yeni değer hazırlar. SparkFun'ın kütüphanesi begin() satırından önce Wire.begin() ister, unutulursa sensör bulunamaz.", "en": "A board that measures to within 0.1 degrees and plugs in with a cable. Good to see a small change in a room or the difference between two thermometers. It has a new value once a second. The SparkFun library wants Wire.begin() before begin(); without it the sensor is not found."},
   "chip": "TMP117",
   "aliases": ["SEN-15805", "TMP117", "Qwiic", "sıcaklık sensörü", "termometre", "hassas", "temperature", "precision", "thermometer", "I2C", "0x48"],
   "size": [25.4, 25.4],
@@ -17,8 +17,8 @@
   "pins": [
     {"id": "GND", "at": [7.62, 24.13], "kind": "ground", "side": "bottom", "functions": ["GND"]},
     {"id": "3V3", "at": [10.16, 24.13], "kind": "supply", "side": "bottom", "functions": ["3.3 V"], "notes": [{"level": "info", "text": {"tr": "Kart 1,8 ile 5,5 V arasında çalışır. Qwiic kablosu takılıysa 3,3 V ver, çünkü kablodaki öbür kartlar 5 V'a dayanmayabilir.", "en": "The board works from 1.8 to 5.5 V. With a Qwiic cable in place give it 3.3 V, as other boards on the cable may not stand 5 V."}, "source": "product"}]},
-    {"id": "SDA", "at": [12.7, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 2.2 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 2.2 kΩ resistor is already on the board."}, "source": "design"}]},
-    {"id": "SCL", "at": [15.24, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 2.2 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 2.2 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]},
+    {"id": "SDA", "at": [12.7, 24.13], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartının SDA pinine bağlanır. 2,2 kΩ direnci kartın üstünde hazırdır.", "en": "Goes to the SDA pin of your board. Its 2.2 kΩ resistor is already on the board."}, "source": "design"}]},
+    {"id": "SCL", "at": [15.24, 24.13], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartının SCL pinine bağlanır. Bu hattın 2,2 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "Goes to the SCL pin of your board. The 2.2 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "design"}]},
     {"id": "INT", "at": [17.78, 24.13], "kind": "output", "side": "bottom", "functions": ["INTERRUPT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Sınır aşılınca, istersen her yeni değerde LOW olur. Direnci kartta hazırdır.", "en": "Goes LOW when a limit is passed or, if you like, at each new value. Its resistor is already on the board."}, "source": "design"}]}
   ],
   "drawing": [
@@ -57,9 +57,9 @@
   "senses": [{"id": "celsius", "min": -55, "max": 150, "source": "datasheet"}],
   "works": {"as": "tmp117", "pins": {"out": "INT"}, "source": "datasheet", "where": "Section 7.6 (register map) and 7.3 to 7.4 (modes, alert)"},
   "guide": [
-    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. Kart 5 V ile de çalışır ama Qwiic kablosundaki öbür kartlar buna dayanmayabilir.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. The board works with 5 V too, but other boards on the Qwiic cable may not stand it."}, "pins": ["3V3", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "SparkFun TMP117 kitaplığını kur. Önce Wire.begin(), sonra begin() yaz. dataReady() doğru olunca readTempC() ile oku.", "en": "Install the SparkFun TMP117 library. Write Wire.begin() first, then begin(). When dataReady() is true, read with readTempC()."}},
+    {"text": {"tr": "SparkFun TMP117 kütüphanesini kur. Önce Wire.begin(), sonra begin() yaz. dataReady() doğru olunca readTempC() ile oku.", "en": "Install the SparkFun TMP117 library. Write Wire.begin() first, then begin(). When dataReady() is true, read with readTempC()."}},
     {"text": {"tr": "Çipin iki yanındaki yarıklar kartın ısısını uzak tutar. Kartı yine de ısınan bir kartın hemen üstüne koyma.", "en": "The slots on both sides of the chip keep the heat of the board away. Even so do not put it right on top of a warm board."}}
   ],
   "sources": [
@@ -68,5 +68,5 @@
     {"id": "design", "title": "SparkFun High Precision Temperature Sensor TMP117 Qwiic (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/SparkFun_High_Precision_Temperature_Sensor_TMP117_Qwiic", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour, slots and print: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The board prints 3.3V at the second pin; it is called 3V3 here. The address pads on the back are a setting here and not in the drawing. The memory of the chip that keeps settings without power is not simulated."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The board prints 3.3V at the second pin; it is called 3V3 here. The address pads on the back are a setting here and not in the drawing. The memory of the chip that keeps settings without power is not simulated."}
 }

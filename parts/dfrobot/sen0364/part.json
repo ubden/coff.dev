@@ -62,7 +62,7 @@
   "guide": [
     {"text": {"tr": "Kabloyu kartın arkasındaki yuvaya tak. VCC'yi (+) 5 V ya da 3,3 V pinine, GND'yi (-) GND pinine bağla.", "en": "Plug the cable into the socket on the back. Connect VCC (+) to 5 V or 3.3 V and GND (-) to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "DFRobot_AS7341 kitaplığını kur. begin() 0 verirse sensör bulunmuştur; öteki kitaplıklarda olduğu gibi doğru değil, 0 bekle.", "en": "Install the DFRobot_AS7341 library. When begin() gives 0 the sensor was found; do not wait for true as with other libraries."}},
+    {"text": {"tr": "DFRobot_AS7341 kütüphanesini kur. begin() 0 verirse sensör bulunmuştur. Öteki kütüphanelerin çoğunda bunun tersi olur, orada 1 başarı demektir.", "en": "Install the DFRobot_AS7341 library. When begin() gives 0 the sensor was found. Most other libraries do the opposite, there 1 means success."}},
     {"text": {"tr": "startMeasure(as7341.eF1F4ClearNIR) ve readSpectralDataOne() mordan yeşile dört rengi, eF5F8ClearNIR ve readSpectralDataTwo() yeşilden kırmızıya öteki dördü okur.", "en": "startMeasure(as7341.eF1F4ClearNIR) and readSpectralDataOne() read the four colors from violet to green, eF5F8ClearNIR and readSpectralDataTwo() the other four from green to red."}},
     {"text": {"tr": "Karanlıkta controlLed(10) ve enableLed(true) ile lambaları aç. Benzetimde mor ve mavi gözler mavi sürgüyü, yeşil gözler yeşili, turuncu göz yeşille kırmızının ortasını, kırmızı gözler kırmızıyı izler. Hepsi ışık arttıkça büyür.", "en": "In the dark switch on the lamps with controlLed(10) and enableLed(true). In the simulator the violet and blue eyes follow the blue slider, the green ones green, the orange one the middle of green and red, the red ones red. All of them grow with the light."}}
   ],
@@ -73,5 +73,5 @@
     {"id": "datasheet", "title": "AS7341 data sheet, document DS000504, version 3-00, ams", "url": "https://look.ams-osram.com/m/24266a3e584de4db/original/AS7341-DS000504.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, sensor, lamps, pads and texts: dimension drawing of the maker. Colours and the order of the wires: pictures in the wiki and the schematic. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The socket for the cable is on the back and is not drawn; the four round pads show where its wires come through. In the simulator the lamps do not light the sensor. How the sliders for red, green and blue go into the eight colors is our own simple choice."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The socket for the cable is on the back and is not drawn; the four round pads show where its wires come through. In the simulator the lamps do not light the sensor. How the sliders for red, green and blue go into the eight colors is our own simple choice."}
 }

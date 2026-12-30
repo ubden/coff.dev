@@ -6,7 +6,7 @@
   "name": "Digital Temperature Sensor - TMP102 (Qwiic)",
   "title": {"tr": "Sıcaklık sensörü, Qwiic kablolu (SparkFun TMP102)", "en": "Temperature sensor with Qwiic plugs (SparkFun TMP102)"},
   "category": "sensor",
-  "summary": {"tr": "TMP102 kartının kabloyla takılan, lehim istemeyen hâli. Yarım derece doğrulukla ölçer. Qwiic girişi olan bir kartla hızlı başlamak için uygundur; arkadaki noktalarla aynı kabloda dört tanesi çalışır. 3,3 V ister.", "en": "The TMP102 board that plugs in with a cable, without soldering. It measures to within half a degree. Good for a quick start with a board that has a Qwiic port; with the pads on the back four of them share one cable. It wants 3.3 V."},
+  "summary": {"tr": "TMP102 kartının kabloyla takılan, lehim istemeyen hâli. Genellikle yarım derece, en çok 2 derece şaşar. Qwiic girişi olan bir kartla hızlı başlamak için uygundur; arkadaki noktalarla aynı kabloda dört tanesi çalışır. 3,3 V ister.", "en": "The TMP102 board that plugs in with a cable, without soldering. It is usually half a degree off, 2 at most. Good for a quick start with a board that has a Qwiic port; with the pads on the back four of them share one cable. It wants 3.3 V."},
   "chip": "TMP102",
   "aliases": ["SEN-16304", "TMP102", "Qwiic", "sıcaklık sensörü", "termometre", "temperature", "thermometer", "I2C", "0x48"],
   "size": [25.4, 25.4],
@@ -56,7 +56,7 @@
   "guide": [
     {"text": {"tr": "3V3 pinini kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V bağlama.", "en": "Connect 3V3 to the 3.3 V pin of your board and GND to GND. Do not connect 5 V."}, "pins": ["3V3", "GND"]},
     {"text": {"tr": "SCL pinini kartının SCL pinine, SDA pinini SDA pinine bağla: Uno'da A5 ve A4, ESP32'de 22 ve 21.", "en": "Connect SCL to the SCL pin of your board and SDA to its SDA pin: A5 and A4 on an Uno, 22 and 21 on an ESP32."}, "pins": ["SCL", "SDA"]},
-    {"text": {"tr": "SparkFun TMP102 kitaplığını kur. begin() ile başlat, readTempC() ile oku. Pille çalışıyorsan okumalar arasında sleep() ile uyutabilirsin.", "en": "Install the SparkFun TMP102 library. Start with begin() and read with readTempC(). On a battery put it to sleep with sleep() between readings."}},
+    {"text": {"tr": "SparkFun TMP102 kütüphanesini kur. Önce Wire.begin(), sonra begin() yaz, readTempC() ile oku; Wire.begin() unutulursa sensör bulunamaz. Pille çalışıyorsan okumalar arasında sleep() ile uyutabilirsin.", "en": "Install the SparkFun TMP102 library. Write Wire.begin() first, then begin(), and read with readTempC(); without Wire.begin() the sensor is not found. On a battery put it to sleep with sleep() between readings."}},
     {"text": {"tr": "Arduino Uno'ya da bağlanır: sinyal hatlarını kart 3,3 V'ta tutar, Uno bunu 1 olarak okur. Yalnız güç pini 3,3 V'a gitmeli.", "en": "It connects to an Arduino Uno too: the board holds the signal lines at 3.3 V and the Uno reads that as 1. Only the supply pin has to go to 3.3 V."}}
   ],
   "sources": [
@@ -65,5 +65,5 @@
     {"id": "design", "title": "SparkFun Temperature Sensor TMP102 Qwiic (open Eagle design files), SparkFun", "url": "https://github.com/sparkfun/Temperature_Sensor_TMP102_Qwiic", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Board size, holes, pins, plugs and parts: read from the open Eagle file of the maker. Colour and print: picture of the shop. Drawn from scratch, without the logo.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The address pads on the back are a setting here and not in the drawing. The solder pads that switch off the resistors and the power light are left out."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The address pads on the back are a setting here and not in the drawing. The solder pads that switch off the resistors and the power light are left out."}
 }

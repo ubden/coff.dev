@@ -97,9 +97,9 @@
     {"text": {"tr": "CC ışığı yanarsa devre sınırdan çok akım istiyordur. Önce kısa devre ara, yoksa sınırı büyüt.", "en": "If the CC light comes on the circuit wants more than the limit. Look for a short circuit first; if there is none, raise the limit."}, "pins": ["+"]}
   ],
   "sources": [
-    {"id": "manual", "title": "KORAD KA3005D digital DC power supply, user manual with specifications", "url": "https://eu.manuals.plus/ae/32347867642", "accessed": "2026-12-30"},
-    {"id": "shop", "title": "KORAD KA3005D laboratory power supply 0-30 V, 0-5 A, reichelt elektronik", "url": "https://www.reichelt.com/de/en/shop/product/laboratory_power_supply_unit_0_-_30_v_0_-_5_a_stabilized-135688", "accessed": "2026-12-30"}
+    {"id": "manual", "title": "KORAD KA3005D digital DC power supply, user manual with specifications", "url": "https://eu.manuals.plus/ae/32347867642", "accessed": "2026-12-31"},
+    {"id": "maker", "title": "KA-SERIES DC Power Supply (KA3005D: 0-30 V, 0-5 A, steps of 10 mV and 1 mA), Korad Technology", "url": "https://www.koradtechnology.com/product/83.html", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Front of 110 x 156 mm from the manual. The places of the display, keys and terminals are measured on photos of the maker, about 2 mm of doubt. The label carries no logo. Drawn from scratch.",
-  "review": {"state": "draft", "date": "2026-12-30", "open": "The resistance of the output and the ripple are not modelled. How the third display writes the power is judged. The memories, OCP and OVP keys do nothing here."}
+  "review": {"state": "checked", "date": "2026-12-31", "open": "The manual gives a height of 156 mm, the page of the maker 165 mm with the feet. The resistance of the output and the ripple (at most 2 mV) are not modelled. How the third display writes the power is judged. The memories, OCP and OVP keys do nothing here."}
 }
