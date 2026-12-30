@@ -52,6 +52,22 @@ export interface Stop {
 export const isBreadboard = (c: Contact): boolean => c.item.category === 'breadboard';
 export const isSignal = (c: Contact): boolean => c.pin.kind === 'io' || c.pin.kind === 'input' || c.pin.kind === 'output';
 export const isDiode = (item: Item): boolean => item.category === 'semiconductor' && item.pins.length === 2 && item.pins.some((p) => p.id === 'A') && item.pins.some((p) => p.id === 'K');
+/** Plus and minus leg of every light in the item. */
+export const ledsOf = (item: Item): [string, string][] => item.leds ?? (item.category === 'led' ? [['A', 'K']] : []);
+
+/** Limit of one light: its own when the lights of the item differ, otherwise the one of the item. */
+export function ledLimit(item: Item, name: 'forwardVolts' | 'forwardMilliampsMax', placed: Placed, light: [string, string]): number | undefined {
+  const pin = item.pins.find((p) => light.includes(p.id) && p.limits?.[name]);
+  return limitOf(item, name, { ...placed, ...(pin ? { pin } : {}) })?.value;
+}
+
+/** Pins of a relay or an optocoupler that touch nothing else in the part, so the two sides are two circuits. */
+export function sideOf(c: Contact): string {
+  const own = (c.item.contacts ?? []).flat();
+  const apart = own.includes(c.pin.id) && own.length < c.item.pins.length && !c.item.pins.some((p) => own.includes(p.id) && (p.kind === 'supply' || p.kind === 'ground'));
+  return apart ? `${c.placed.uid} contacts` : c.placed.uid;
+}
+
 const isPower = (item: Item): boolean => item.category === 'power';
 
 /** A source is a board or a battery. A regulator gives a voltage too, but lives on another source. */
@@ -92,6 +108,14 @@ export class Circuit {
     return net && this.known.get(net);
   }
 
+  /** Address of a part on the I2C bus: chosen by its legs, by its setting, or the one it comes with. */
+  addressOf(p: Placed, item: Item): string | undefined {
+    const { addresses, legs } = item.i2c ?? {};
+    // A leg that hangs loose counts as ground; most chips pull it down.
+    if (addresses && legs) return addresses[legs.reduce((sum, id, i) => sum + (this.at(p, id)?.rails.length ? 2 ** i : 0), 0)];
+    return addresses && String(propOf(item, p.props, 'address') ?? addresses[0]);
+  }
+
   /** The battery whose plus holds the minus of this one. */
   private under(c: Contact): Contact | undefined {
     if (!isPower(c.item)) return undefined;
@@ -129,6 +153,7 @@ export class Circuit {
         } else from.ways.push({ id, uids: [placed.uid], to, kind, ohms, drop, forward });
       }
     };
+    for (const light of ledsOf(item)) join(...light, 'diode', 0, ledLimit(item, 'forwardVolts', placed, light) ?? 0);
     const ohms = propOf(item, placed.props, 'ohms');
     const [first, second] = item.pins as [Pin, Pin];
     if (item.contacts) {
@@ -137,7 +162,7 @@ export class Circuit {
       const ends = item.contacts.map(([, b]) => b);
       if (knob && ends.length === 2) join(ends[0]!, ends[1]!, this.at(placed, item.contacts[0]![0]) ? 'track' : 'resistor', ohms);
     } else if (item.pins.length !== 2) return;
-    else if (item.category === 'led' || isDiode(item)) join('A', 'K', 'diode', 0, limitOf(item, 'forwardVolts', placed)?.value ?? 0);
+    else if (isDiode(item)) join('A', 'K', 'diode', 0, limitOf(item, 'forwardVolts', placed)?.value ?? 0);
     else if (item.category !== 'passive') return;
     else if (typeof ohms === 'number') join(first.id, second.id, 'resistor', ohms);
     // Light and heat change it, so it can be anything.
@@ -192,6 +217,8 @@ export class Circuit {
    * their own. Every switch, knob and light dependent resistor is tried at both of its ends.
    */
   throughResistors(from: Known, held: (k: Known) => number | undefined): number | undefined {
+    // Straight on ground or on a supply: no resistor can change that.
+    if (from.grounds.length || from.rails.length) return undefined;
     const index = new Map<Known, number>();
     const free = [from];
     index.set(from, 0);

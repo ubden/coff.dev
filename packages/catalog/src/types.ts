@@ -66,7 +66,7 @@ export interface Pin {
 }
 
 /** Limits that can differ from pin to pin. */
-export const PIN_LIMITS = ['railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsMax'] as const;
+export const PIN_LIMITS = ['railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsMax', 'forwardVolts', 'forwardMilliampsMax'] as const;
 export type PinLimitName = (typeof PIN_LIMITS)[number];
 
 /** Fixed units per name, see LIMITS in limits.ts. */
@@ -190,10 +190,15 @@ export interface Item {
   joined?: string[][];
   /** Pairs of pins that a button, a switch or a knob connects: ["2", "1"] and ["2", "3"] for a switch with three legs. */
   contacts?: [string, string][];
+  /** Lights inside the item, plus leg first: ["R", "K"], ["G", "K"], ["B", "K"]. A plain LED needs no entry, its legs are "A" and "K". */
+  leds?: [string, string][];
   drawing: Shape[];
   limits: Record<string, Limit>;
-  /** Addresses a part can have on the I2C bus, the one it is delivered with first: ["0x76", "0x77"]. */
-  i2c?: { addresses: string[]; source: string };
+  /**
+   * Addresses a part can have on the I2C bus, the one it is delivered with first: ["0x76", "0x77"].
+   * `legs`: pins that choose one of them by being on plus or on ground, the one that counts 1 first.
+   */
+  i2c?: { addresses: string[]; legs?: string[]; source: string };
   /** Behaviour model in the simulation. Missing: the item can be drawn and wired only. */
   behaviour?: string;
   /** Short wiring instructions. */

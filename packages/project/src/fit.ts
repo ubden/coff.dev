@@ -81,7 +81,7 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const partHigh = limitOf(part, 'inputHighVoltsMin', { volts })?.value;
   const signals = part.pins.filter((p) => !p.optional && ['io', 'input', 'output'].includes(p.kind));
   // Highest voltage the part puts on a wire, and the lowest "1" it sends.
-  const levels = signals.filter((p) => p.kind !== 'input').map((p) => ({ analog: p.functions?.includes('ANALOG OUT') ?? false, volts: (limitOf(part, 'outputVoltsMax', { pin: p }) ?? limitOf(part, 'logicVolts', { pin: p }))?.value ?? volts }));
+  const levels = signals.filter((p) => p.kind !== 'input' && !p.functions?.includes('SINK')).map((p) => ({ analog: p.functions?.includes('ANALOG OUT') ?? false, volts: (limitOf(part, 'outputVoltsMax', { pin: p }) ?? limitOf(part, 'logicVolts', { pin: p }))?.value ?? volts }));
   const partLevel = levels.some((l) => l.volts === undefined) ? undefined : Math.max(...levels.map((l) => l.volts!));
   const partOne = Math.min(...levels.filter((l) => !l.analog).map((l) => l.volts ?? Infinity));
   let toPart = false;

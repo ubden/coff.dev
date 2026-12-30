@@ -1,7 +1,7 @@
 import { limitOf, LIMITS, type LimitName } from '@coff/catalog';
-import { isBreadboard } from './circuit.ts';
+import { Circuit, isBreadboard } from './circuit.ts';
 import { namesOf, seatList, standsIn } from './list.ts';
-import { buildNets, pinKey } from './nets.ts';
+import { pinKey } from './nets.ts';
 import type { Items, Project } from './project.ts';
 import { checkProject, powerBudget } from './rules.ts';
 
@@ -56,6 +56,7 @@ const WORDS = {
 /** The whole circuit in words, for a person or an assistant who cannot see the desk. Ends with an empty question. */
 export function tellCircuit(project: Project, items: Items, lang: Lang): string {
   const w = WORDS[lang];
+  const circuit = new Circuit(project, items);
   const names = namesOf(project, items, lang);
   const number = (n: number) => (Math.round(n * 100) / 100).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
   const lines = [`# ${w.title}${project.name ? `: ${project.name}` : ''}`, '', w.intro, w.ask, '', `## ${w.parts}`];
@@ -70,7 +71,8 @@ export function tellCircuit(project: Project, items: Items, lang: Lang): string 
       const limit = limitOf(item, name, p);
       return limit ? [`${LIMITS[name].label[lang].toLocaleLowerCase(lang)} ${number(limit.value)} ${LIMITS[name].unit}`] : [];
     });
-    if (item.i2c) facts.push(`${w.addresses} ${String(p.props?.address ?? item.i2c.addresses[0])}`);
+    const address = circuit.addressOf(p, item);
+    if (address) facts.push(`${w.addresses} ${address}`);
     const model = item.brand === 'Generic' ? '' : item.name.startsWith(item.brand) ? item.name : `${item.brand} ${item.name}`;
     const called = names.get(p.uid)!;
     lines.push(`- ${called}${model && !called.startsWith(model) ? ` [${model}]` : ''}${facts.length ? `: ${facts.join('; ')}` : ''}`);
@@ -79,7 +81,7 @@ export function tellCircuit(project: Project, items: Items, lang: Lang): string 
   // Pins that are only joined inside an item are left out: nobody put anything there.
   const touched = new Set(project.wires.flatMap((x) => [pinKey(...x.from), pinKey(...x.to)]));
   for (const p of project.items) for (const [pin] of standsIn(p, project, items)?.holes ?? []) touched.add(pinKey(p.uid, pin));
-  const nets = buildNets(project, items).list.flatMap((net) => {
+  const nets = circuit.nets.list.flatMap((net) => {
     const ends = net.contacts.filter((c) => !isBreadboard(c) && touched.has(pinKey(c.placed.uid, c.pin.id)));
     return ends.length > 1 ? [`- ${ends.map((c) => `${names.get(c.placed.uid)!}: ${c.pin.label ?? c.pin.id}`).join(' ↔ ')}`] : [];
   });

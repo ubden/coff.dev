@@ -9,7 +9,7 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'leds', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'ownSupply'];
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
@@ -145,7 +145,11 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (!isLimitName(name)) bad(where, 'unknown name');
     checkLimit(where, limit);
   }
-  if (item.category === 'led') for (const id of ['A', 'K']) if (!pins.has(id)) bad('pins', `the legs of an LED are named "A" and "K", "${id}" is missing`);
+  for (const pair of item.leds ?? []) {
+    if (pair.length !== 2 || pair[0] === pair[1]) bad('leds', 'each entry needs two different pins');
+    for (const id of pair) if (!pins.has(id)) bad('leds', `pin "${id}" does not exist`);
+  }
+  if (item.category === 'led' && !item.leds) for (const id of ['A', 'K']) if (!pins.has(id)) bad('pins', `the legs of an LED are named "A" and "K", "${id}" is missing`);
   const low = item.limits?.supplyVoltsMin?.value;
   const high = item.limits?.supplyVoltsMax?.value;
   if (low !== undefined && high !== undefined && low > high) bad('limits', 'the lowest supply voltage is above the highest');
@@ -153,6 +157,10 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   if (item.i2c) {
     if (!item.i2c.addresses?.length) bad('i2c', 'needs an address');
     for (const a of item.i2c.addresses ?? []) if (!/^0x[0-7][0-9a-f]$/.test(a)) bad('i2c', `"${a}" is not a 7-bit address like 0x3c`);
+    if (item.i2c.legs) {
+      for (const id of item.i2c.legs) if (!pins.has(id)) bad('i2c', `pin "${id}" does not exist`);
+      if (item.i2c.addresses.length !== 2 ** item.i2c.legs.length) bad('i2c', 'needs one address for each way the legs can be connected');
+    }
     cites('i2c', item.i2c.source);
     for (const f of ['I2C SDA', 'I2C SCL']) if (!item.pins.some((p) => p.functions?.includes(f))) bad('i2c', `no pin has the function "${f}"`);
   }

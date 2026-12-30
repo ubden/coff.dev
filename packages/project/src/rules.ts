@@ -1,5 +1,5 @@
-import { limitOf, propOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
-import { Circuit, givesPower, isDiode, isSignal, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
+import { limitOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
+import { Circuit, givesPower, isDiode, isSignal, ledLimit, ledsOf, sideOf, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
 import type { Contact } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 
@@ -47,8 +47,8 @@ const canMeasure = (c: Contact): boolean => c.pin.functions?.some((f) => f.start
 const feedsOn = (item: Item): number | undefined => (item.limits.supplyMilliamps ?? item.limits.supplyMilliampsPeak)?.value;
 const isI2C = (c: Contact): boolean => has(c, 'I2C SDA') || has(c, 'I2C SCL');
 
-/** A pin that can push and pull a wire. */
-const canDrive = (c: Contact): boolean => (c.item.kind === 'board' && c.pin.kind === 'io') || c.pin.kind === 'output';
+/** A pin that can push and pull a wire. An open output only pulls. */
+const canDrive = (c: Contact): boolean => (c.item.kind === 'board' && c.pin.kind === 'io') || (c.pin.kind === 'output' && !has(c, 'SINK'));
 /** Opens the sentence when the fault only shows while something is pressed or turned. */
 const WHEN: Record<How, Text> = {
   wire: t('', ''),
@@ -93,7 +93,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     [
       ...k.rails.map((c) => ({ c: c as Contact, volts: c.volts })),
       ...k.real.flatMap((c) => {
-        const volts = isSignal(c) && c.pin.kind !== 'input' && c.placed.uid !== to.placed.uid ? level(c) : undefined;
+        const volts = isSignal(c) && c.pin.kind !== 'input' && !has(c, 'SINK') && c.placed.uid !== to.placed.uid ? level(c) : undefined;
         return volts === undefined ? [] : [{ c, volts }];
       }),
     ].sort((a, b) => b.volts - a.volts);
@@ -285,21 +285,22 @@ export function checkProject(project: Project, items: Items): Finding[] {
     }
     // Two parts with one address
     const bus = parts.filter((c) => has(c, 'I2C SDA') && c.item.i2c);
-    const addressOf = (c: Contact) => String(propOf(c.item, c.placed.props, 'address') ?? c.item.i2c!.addresses[0]);
+    const addressOf = (c: Contact) => circuit.addressOf(c.placed, c.item)!;
     const taken = new Set(bus.map(addressOf));
     const byAddress = new Map<string, Contact>();
     for (const c of bus) {
       const address = addressOf(c);
       const first = byAddress.get(address);
       const free = c.item.i2c!.addresses.find((a) => !taken.has(a));
+      const legs = c.item.i2c!.legs?.join(', ');
       if (first)
         add(
           'same-address',
           'caution',
           t('İki parçanın adresi aynı', 'Two parts have the same address'),
           t(
-            `${name(first).tr} ile ${name(c).tr} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${free ? ` Birinin adresini ${free} yap.` : ''}`,
-            `${name(first).en} and ${name(c).en} both use the address ${address} on this bus, so the board cannot tell them apart.${free ? ` Set one of them to ${free}.` : ''}`,
+            `${name(first).tr} ile ${name(c).tr} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${free ? ` ${legs ? `${legs} bacaklarını başka türlü bağlayarak birinin` : 'Birinin'} adresini ${free} yap.` : ''}`,
+            `${name(first).en} and ${name(c).en} both use the address ${address} on this bus, so the board cannot tell them apart.${free ? ` Set one of them to ${free}${legs ? ` by connecting its legs ${legs} in another way` : ''}.` : ''}`,
           ),
           [end(first), end(c)],
         );
@@ -423,7 +424,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
         add('same-row', 'caution', t('Anahtarın bacakları birbirine bağlı', 'The legs of the switch are joined'), t(`${me.tr} bir işe yaramaz, çünkü ${pair[0]} ve ${pair[1]} bacakları aynı yere bağlı. Parçayı çevir ya da bir bacağı başka bir sıraya tak.`, `${me.en} does nothing, because legs ${pair[0]} and ${pair[1]} are connected to the same place. Turn it or move one leg to another row.`), pair.map((id): End => [placed.uid, id]));
     }
 
-    if (item.category === 'led') checkLed(placed, item, me);
+    for (const light of ledsOf(item)) checkLed(placed, item, me, light);
     if (item.category === 'passive') checkCapacitor(placed, item, me);
     if (isDiode(item)) {
       const [a, k] = [netOf(placed, 'A'), netOf(placed, 'K')];
@@ -472,8 +473,9 @@ export function checkProject(project: Project, items: Items): Finding[] {
   }
 
   /** A light needs a resistor in its way and the right direction. */
-  function checkLed(placed: Placed, item: Item, me: Text): void {
-    const [na, nk] = [netOf(placed, 'A'), netOf(placed, 'K')];
+  function checkLed(placed: Placed, item: Item, me: Text, light: [string, string]): void {
+    const [A, K] = light;
+    const [na, nk] = [netOf(placed, A), netOf(placed, K)];
     if (!na || !nk || na === nk) return;
     const up = circuit.walk(na, placed.uid, 'up');
     const down = circuit.walk(nk, placed.uid, 'down');
@@ -481,21 +483,23 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const plus = pick(up, (k) => k.rails.length > 0, placed.uid);
     let minus = pick(down, takes, placed.uid);
     if (minus?.pin && plus?.pin && end(minus.pin).join(' ') === end(plus.pin).join(' ')) minus = undefined;
-    const ends: End[] = [[placed.uid, 'A'], [placed.uid, 'K']];
+    const ends: End[] = [[placed.uid, A], [placed.uid, K]];
     if (!plus || !minus) {
       // A battery without a second pole on the board side is not worth a word; the wrong way round is.
       const low = pick(up, takes, placed.uid);
       const high = pick(down, (k) => k.rails.length > 0, placed.uid);
       if (low && high && !(low.pin && high.pin))
-        add('led-reversed', 'caution', t('LED ters bağlı', 'The LED is the wrong way round'), t(`${me.tr} için uzun bacak (A) artı tarafa, kısa bacak (K) GND tarafına gelmeli.`, `The long leg (A) of ${me.en} belongs to the plus side, the short leg (K) to GND.`), ends);
+        add('led-reversed', 'caution', t('LED ters bağlı', 'The LED is the wrong way round'), item.category === 'led' && !item.leds
+          ? t(`${me.tr} için uzun bacak (A) artı tarafa, kısa bacak (K) GND tarafına gelmeli.`, `The long leg (A) of ${me.en} belongs to the plus side, the short leg (K) to GND.`)
+          : t(`${me.tr} için ${A} artı tarafa, ${K} GND tarafına gelmeli.`, `${A} of ${me.en} belongs to the plus side, ${K} to GND.`), ends);
       return;
     }
     const volts = plus.pin ? level(plus.pin) : plus.stop.k.volts;
     if (volts === undefined) return;
     const ohms = plus.stop.ohms + minus.stop.ohms;
     const others = plus.stop.drop + minus.stop.drop;
-    const own = limitOf(item, 'forwardVolts', placed)?.value;
-    const limit = limitOf(item, 'forwardMilliampsMax', placed)?.value;
+    const own = ledLimit(item, 'forwardVolts', placed, light);
+    const limit = ledLimit(item, 'forwardMilliampsMax', placed, light);
     const when = WHEN[worst(plus.stop.how, minus.stop.how)];
     const pins = [plus, minus].flatMap((s) => (s.pin ? [{ pin: s.pin, by: s.stop.last }] : []));
     const silence = () => pins.forEach(({ pin }) => told.add(end(pin).join(' ')));
@@ -528,7 +532,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (limit !== undefined && milliamps > limit) {
       silence();
       add('led-current', 'danger', t('LED\'den fazla akım geçiyor', 'Too much current through the LED'), t(`${when.tr}Yaklaşık ${v(milliamps, 'tr')} mA geçer, LED en çok ${v(limit, 'tr')} mA'e dayanır. Daha büyük bir direnç kullan.`, `${when.en}About ${v(milliamps, 'en')} mA flow, the LED survives ${v(limit, 'en')} mA. Use a larger resistor.`), ends);
-    } else for (const { pin, by } of pins) load(pin, by, milliamps, me, true, [placed.uid, 'A']);
+    } else for (const { pin, by } of pins) load(pin, by, milliamps, me, true, [placed.uid, A]);
   }
 
   /** Too much voltage that does not come over a plain wire: through a closed switch, a knob or resistors. */
@@ -585,7 +589,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const up = group.get(uid);
     return up === undefined || up === uid ? uid : root(up);
   };
-  for (const { real } of known.values()) for (const c of real) group.set(root(c.placed.uid), root(real[0]!.placed.uid));
+  for (const { real } of known.values()) for (const c of real) group.set(root(sideOf(c)), root(sideOf(real[0]!)));
   /** Where the ground of a source is: its nets and the source itself. A battery on top of another one has the ground of that one. */
   const groundOf = (s: { placed: Placed; item: Item }): (Known | string)[] => {
     const nets = s.item.pins.filter((p) => p.kind === 'ground').flatMap((p) => netOf(s.placed, p.id) ?? []);

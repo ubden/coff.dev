@@ -77,7 +77,7 @@ export const LIMITS = {
   },
   forwardVolts: {
     unit: 'V',
-    label: { tr: 'Yanarken üstünde kalan gerilim', en: 'Voltage across it while lit' },
+    label: { tr: 'Akım geçerken üstünde kalan gerilim', en: 'Voltage across it while current flows' },
     plain: { tr: 'Direnç hesabında bu gerilim çıkarılır.', en: 'Subtract this when you work out the resistor.' },
   },
   forwardMilliampsMax: {

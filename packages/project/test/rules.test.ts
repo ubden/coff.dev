@@ -114,6 +114,18 @@ describe('checkProject', () => {
     ['two batteries in a ring', ['short'], { a: 'battery', b: 'battery' }, 'a.MINUS-b.PLUS a.PLUS-b.MINUS'],
     ['a regulator between battery and sensor', [], { a: 'battery', b: 'battery', r: 'regulator', s: 'beeper' }, 'a.MINUS-b.PLUS a.PLUS-r.IN r.GND-b.MINUS r.OUT-s.VCC s.GND-b.MINUS'],
     ['a regulator without ground', ['no-ground'], { a: 'battery', b: 'battery', r: 'regulator' }, 'a.MINUS-b.PLUS a.PLUS-r.IN'],
+    ['a relay that switches a circuit of its own', [], { u: 'uno', k: 'relay', b: 'battery', m: 'motor' }, 'u.5V-k.VCC u.GND1-k.GND u.D2-k.IN b.PLUS-k.COM k.NO-m.1 m.2-b.MINUS'],
+    // Lights inside a part
+    ['a coloured light with one resistor for each colour', [], { u: 'uno', a: 'resistor', b: 'resistor', c: 'resistor', l: 'rgb' }, 'u.D2-a.1 a.2-l.R u.D3-b.1 b.2-l.G u.A0-c.1 c.2-l.B l.K-u.GND1'],
+    ['one colour without a resistor', ['led-no-resistor'], { u: 'uno', a: 'resistor', l: 'rgb' }, 'u.D2-a.1 a.2-l.R u.D3-l.G l.K-u.GND1'],
+    ['an optocoupler that keeps two circuits apart', [], { u: 'uno', r: 'resistor', o: 'opto', b: 'battery', q: ohm(1000), d: 'led' }, 'u.D2-r.1 r.2-o.A o.K-u.GND1 b.PLUS-q.1 q.2-d.A d.K-o.C o.E-b.MINUS'],
+    ['an optocoupler without a resistor', ['led-no-resistor'], { u: 'uno', o: 'opto' }, 'u.D2-o.A o.K-u.GND1'],
+    // Open outputs only pull down
+    ['an open output of a 5 V chip with a pull-up to 3.3 V', [], { e: 'esp', o: 'open', r: ohm(10000) }, 'e.5V-o.VCC e.GND-o.GND e.3V3-r.1 r.2-o.OUT o.OUT-e.IO4'],
+    ['an input on GND beside a voltage divider', [], { e: 'esp', a: ohm(10000), b: ohm(10000) }, 'e.5V-a.1 a.2-b.1 b.2-e.GND e.GND-e.IO4'],
+    // Legs choose the address
+    ['two memories with the same address legs', ['same-address'], { e: 'esp', a: 'memory', b: 'memory' }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL b.A1-e.GND'],
+    ['two memories with different address legs', [], { e: 'esp', a: 'memory', b: 'memory' }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL b.A1-e.3V3'],
     ['two circuits that do not touch', [], { u: 'uno', r: 'resistor', d: 'led', b: 'battery', q: ohm(330), e: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1 b.PLUS-q.1 q.2-e.A e.K-b.MINUS'],
   ];
   for (const [what, want, parts, wires] of more) it(`says ${want.join(', ') || 'nothing'} about ${what}`, () => expect(rules(parts, wires)).toEqual(want));
