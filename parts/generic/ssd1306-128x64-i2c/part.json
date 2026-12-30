@@ -37,6 +37,7 @@
     "ioVoltsMax": {"value": 5, "source": "wiki", "where": "Product description, 3.3 V and 5 V level logic compatible", "when": {"tr": "Üretici bu modülün SCL ve SDA pinlerinin 5 V kartla doğrudan çalıştığını yazar. Başka üreticilerin modülünde böyle olmayabilir.", "en": "The maker states that SCL and SDA of this module work directly with a 5 V board. Modules of other makers may differ."}}
   },
   "i2c": {"addresses": ["0x3c", "0x3d"], "source": "datasheet"},
+  "works": {"as": "ssd1306", "source": "datasheet", "where": "Command table and graphic display data RAM"},
   "guide": [
     {"text": {"tr": "Önce ekranın üstündeki yazıları oku: GND ve VCC pinlerinin yeri modülden modüle değişir.", "en": "Read the print on the module first: the places of GND and VCC differ from module to module."}, "pins": ["GND", "VCC"]},
     {"text": {"tr": "GND pinini GND pinine bağla. VCC pini 3,3 V ile çalışan kartta 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine gider.", "en": "Connect GND to GND. VCC goes to 3.3 V on a 3.3 V board and to 5 V on a 5 V board."}, "pins": ["GND", "VCC"]},

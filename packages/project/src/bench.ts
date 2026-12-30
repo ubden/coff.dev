@@ -1,10 +1,10 @@
-import { limitOf, propOf, type Item } from '@coff/catalog';
-import { buildChip, type Chip } from './chips.ts';
+import { isDevice, jobOf, limitOf, propOf, senseOf, type Item } from '@coff/catalog';
+import { buildChip, type Chip, type Turn } from './chips.ts';
 import { isDiode, ledLimit, ledsOf } from './circuit.ts';
 import { Block, Capacitor, Curve, junction, Line, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
-import { buildNets, pinKey } from './nets.ts';
-import type { Items, Placed, Project } from './project.ts';
+import { buildNets, pinKey, type Net } from './nets.ts';
+import type { End, Items, Placed, Project } from './project.ts';
 import { overloadsOf, wireAmps, type Solved } from './solved.ts';
 
 /** A pin that switches on and off by itself: `duty` is the share of the time it is 1. */
@@ -23,6 +23,8 @@ export interface Hands {
   closed?: number[];
   /** Knob of a potentiometer or the light on a light sensor, 0 to 1. */
   turned?: number;
+  /** What there is around a sensor, see `senses` in the catalogue. What is not here is as usual. */
+  sense?: Record<string, number>;
 }
 
 export type AllHands = ReadonlyMap<string, Hands>;
@@ -145,7 +147,7 @@ export class Bench {
   private readonly supplies: { part: Line; uid: string; pin: string; heavy: number }[] = [];
   private readonly skipped: string[] = [];
   private readonly relays = new Map<string, () => readonly number[]>();
-  private readonly pulses = new Map<Line, Pulse & { cycle: number; on: boolean; next: number; volts: number }>();
+  private readonly pulses = new Map<Line, Pulse & { on: boolean; begin: number; next: number; volts: number }>();
   /** Where an island of the circuit can have its zero, the first ones first. */
   private readonly zeros: number[] = [];
   private zeroOf = new Map<number, number>();
@@ -171,7 +173,7 @@ export class Bench {
   private trace: Trace | undefined;
   private readonly known = new Map<string, Float64Array>();
   /** Pins that a program can set, and what it made of them. */
-  private readonly pins = new Map<string, { set: (hand: PinHand | undefined) => void; state: string }>();
+  private readonly pins = new Map<string, { set: (hand: PinHand | undefined, volts?: number) => void; state: string }>();
   private readonly driven = new Map<string, PinHand | undefined>();
   /** Counts how often the voltages changed, and which nodes were held at the last look of a program. */
   private moves = 0;
@@ -221,13 +223,18 @@ export class Bench {
       c.bits = [...old.bits];
       c.memory.splice(0, c.memory.length, ...old.memory);
       c.since = old.since;
+      c.alarm = old.alarm;
       c.react(c.bits, true);
     }
   }
 
+  /** Counts how often the hands changed, for those who remember what is connected. */
+  version = 0;
+
   /** What the person does now. */
   setHands(hands: AllHands): void {
     this.hands = hands;
+    this.version++;
     this.short = undefined;
     this.lost = false;
     for (const f of this.follow) f();
@@ -290,30 +297,32 @@ export class Bench {
     return this.add(new Curve(uid, [undefined, k], [inner, to], pass));
   }
 
-  /** A pin of a board that a person sets. */
+  /** A pin of a board that a person sets, or an output of a part that a program reaches through messages. */
   private pin(uid: string, pin: string, ground: string, logic: number | undefined): void {
     const part = this.source(uid, pin, ground, 0);
-    const set = (hand: PinHand | undefined) => {
+    const set = (hand: PinHand | undefined, volts?: number) => {
+      logic = volts ?? logic;
+      const running = this.pulses.get(part);
       this.pulses.delete(part);
       const works = hand !== undefined && (logic !== undefined || hand === 'low' || hand === 'down');
       part.passes = works ? 1 / (hand === 'up' || hand === 'down' ? PULL_OHMS : SOURCE_OHMS) : 0;
       if (!works) return;
       if (typeof hand === 'string') part.volts = hand === 'low' || hand === 'down' ? 0 : logic!;
       else if (hand.duty <= 0 || hand.duty >= 1 || !(hand.hertz > 0)) part.volts = hand.duty > 0.5 ? logic! : 0;
-      else this.pulse(part, { ...hand, volts: logic! });
+      else this.pulse(part, { ...hand, volts: logic! }, running);
     };
     this.pins.set(pinKey(uid, pin), { set, state: '' });
     this.follow.push(() => set(this.driven.has(pinKey(uid, pin)) ? this.driven.get(pinKey(uid, pin)) : this.hands.get(uid)?.pins?.[pin]));
   }
 
-  /** A program sets a pin of its board. The rest stays as it is, so this is much quicker than new hands. */
-  drive(uid: string, pin: string, hand: PinHand | undefined): void {
+  /** A program sets a pin of its board. The rest stays as it is, so this is much quicker than new hands. `volts`: how high a 1 is. */
+  drive(uid: string, pin: string, hand: PinHand | undefined, volts?: number): void {
     const key = pinKey(uid, pin);
     this.driven.set(key, hand);
     const p = this.pins.get(key);
     if (!p) return;
-    p.set(hand);
-    p.state = typeof hand === 'object' ? 'p' : (hand ?? '');
+    p.set(hand, volts);
+    p.state = (typeof hand === 'object' ? 'p' : (hand ?? '')) + (volts === undefined ? '' : volts.toFixed(4));
     this.ground();
     this.sudden = true;
     this.still = false;
@@ -339,12 +348,71 @@ export class Bench {
     return this.holds[node] ? this.v[node]! - (zero === undefined ? 0 : this.v[zero]!) : undefined;
   }
 
-  private pulse(part: Line, p: Pulse & { volts: number }): void {
-    const cycle = Math.floor(this.time * p.hertz + 1e-9);
-    const on = this.time * p.hertz - cycle < p.duty - 1e-9;
-    this.pulses.set(part, { ...p, cycle, on, next: (cycle + (on ? p.duty : 1)) / p.hertz });
-    part.volts = on ? p.volts : 0;
+  /** `running`: the pin switches already. As in a real chip a new duty counts from the next pulse on. */
+  private pulse(part: Line, p: Pulse & { volts: number }, running: { hertz: number; on: boolean; begin: number; next: number } | undefined): void {
+    const goes = running?.hertz === p.hertz && running.next > this.time ? running : { on: true, begin: this.time, next: this.time + p.duty / p.hertz };
+    this.pulses.set(part, { ...p, on: goes.on, begin: goes.begin, next: goes.next });
+    part.volts = goes.on ? p.volts : 0;
   }
+
+  /** How far the piece of a motor has turned that turns. Undefined for everything else. */
+  turn(uid: string): Turn | undefined {
+    return this.chips.find((c) => c.uid === uid && c.turn)?.turn!();
+  }
+
+  /** What there is around a sensor. */
+  sense(uid: string, id: string): number {
+    const sense = this.present.find((p) => p.placed.uid === uid)?.item.senses?.find((s) => s.id === id);
+    return this.hands.get(uid)?.sense?.[id] ?? (sense ? senseOf(sense).start : 0);
+  }
+
+  /**
+   * Pins that a signal at this pin reaches: over wires, resistors as they stand in signal lines, closed
+   * contacts and level shifters. A line that carries a supply or ground passes nothing on.
+   */
+  reach(uid: string, pin: string): readonly End[] {
+    if (this.reachedAt !== this.version) {
+      this.reachedAt = this.version;
+      this.reached.clear();
+    }
+    const key = pinKey(uid, pin);
+    let known = this.reached.get(key);
+    if (known) return known;
+    known = [];
+    this.reached.set(key, known);
+    const start = this.nets.of(uid, pin);
+    const seen = new Set<Net>(start && [start]);
+    for (const net of seen) {
+      if (net.contacts.some(({ pin: p }) => p.kind === 'ground' || p.kind === 'supply' || p.kind === 'rail')) continue;
+      for (const { placed, item, pin: p } of net.contacts) {
+        if (placed.uid !== uid || p.id !== pin) known.push([placed.uid, p.id]);
+        for (const other of this.passes(placed, item, p.id)) {
+          const next = this.nets.of(placed.uid, other);
+          if (next) seen.add(next);
+        }
+      }
+    }
+    return known;
+  }
+  private readonly reached = new Map<string, End[]>();
+  private reachedAt = -1;
+
+  /** Pins of the same part to which a signal goes on. */
+  private passes({ uid, props }: Placed, item: Item, pin: string): string[] {
+    if (item.works?.as === 'level-shifter') {
+      const [high, low] = [jobOf(item.works, 'high'), jobOf(item.works, 'low')];
+      return [low[high.indexOf(pin)], high[low.indexOf(pin)]].filter((id) => id !== undefined);
+    }
+    if (hasContacts(item)) {
+      const closed = isTwoWay(item) ? [this.hands.get(uid)?.closed?.length ? 1 : 0] : (this.hands.get(uid)?.closed ?? []);
+      return closed.flatMap((i) => (item.contacts![i]?.includes(pin) ? item.contacts![i]!.filter((id) => id !== pin) : []));
+    }
+    const ohms = item.category === 'passive' && item.pins.length === 2 ? propOf(item, props, 'ohms') : undefined;
+    return typeof ohms === 'number' && ohms <= 10_000 ? item.pins.filter((p) => p.id !== pin).map((p) => p.id) : [];
+  }
+
+  /** The pin hangs on a wire, a leg in a breadboard or something else that conducts. */
+  wired = (uid: string, pin: string): boolean => !!this.nets.of(uid, pin);
 
   private build(placed: Placed, item: Item, wireEnds: ReadonlySet<string>): void {
     const { uid } = placed;
@@ -440,9 +508,21 @@ export class Bench {
       });
     }
 
+    if (item.works && isDevice(item.works) && ground) for (const id of jobOf(item.works, 'out')) if (wired(id)) this.pin(uid, id, ground.id, 5);
     if (item.works) {
-      const chip = buildChip(item.works, { uid, item, node: (pin) => this.nodeOf(uid, pin), wired, add: this.add, inner: () => this.count++ });
+      const chip = buildChip(item.works, {
+        uid,
+        item,
+        node: (pin) => this.nodeOf(uid, pin),
+        wired,
+        add: this.add,
+        inner: () => this.count++,
+        now: () => this.time,
+        sense: (id) => this.sense(uid, id),
+        follow: (moved) => void this.follow.push(moved),
+      });
       if (chip) this.chips.push(chip);
+      if (item.works.as === 'stepper') return;
     }
 
     if (coil !== undefined && item.contacts) {
@@ -487,7 +567,8 @@ export class Bench {
       }
       return;
     }
-    const needs = limit('supplyMilliamps');
+    // What a servo takes depends on what it does.
+    const needs = item.works?.as === 'servo' ? undefined : limit('supplyMilliamps');
     if (item.category === 'motor' && item.pins.length === 2) {
       const top = limit('supplyVoltsMax');
       if (needs && top) line(uid, first!.id, second!.id, top / (needs / 1000));
@@ -527,6 +608,7 @@ export class Bench {
       uid,
       memory: [],
       since: 0,
+      alarm: Infinity,
       bits: [false],
       watch: [
         (v, now) => {
@@ -621,7 +703,7 @@ export class Bench {
     let key = '#';
     for (const p of this.pins.values()) key += `${p.state},`;
     for (const p of this.pulses.values()) key += p.on ? 1 : 0;
-    for (const c of this.chips) key += `,${c.bits.map(Number).join('')}.${c.memory.join('.')}`;
+    for (const c of this.chips) key += `,${c.bits.map(Number).join('')}.${c.mark ? c.mark() : c.memory.join('.')}`;
     return key;
   }
 
@@ -654,18 +736,24 @@ export class Bench {
   private nextEdge(): number {
     let next = Infinity;
     for (const p of this.pulses.values()) next = Math.min(next, p.next);
+    for (const c of this.chips) next = Math.min(next, c.alarm);
     return next;
   }
 
-  /** Switches the pins whose moment has come. */
+  /** Switches the pins whose moment has come, and wakes the parts that asked for it. */
   private edges(): void {
     for (const [part, p] of this.pulses) {
       while (p.next <= this.time + 1e-12) {
-        if (p.on) p.next = (p.cycle + 1) / p.hertz;
-        else p.next = (++p.cycle + p.duty) / p.hertz;
+        if (!p.on) p.begin = p.next;
+        p.next = p.begin + (p.on ? 1 : p.duty) / p.hertz;
         p.on = !p.on;
       }
       part.volts = p.on ? p.volts : 0;
+    }
+    for (const c of this.chips) {
+      if (c.alarm > this.time + 1e-12) continue;
+      c.alarm = Infinity;
+      c.ring?.();
     }
     this.sudden = true;
   }
@@ -783,8 +871,9 @@ export class Bench {
       if (i % 16 === 0 && performance.now() > stop) break;
     }
     // Without anything that moves a short does not need time to show.
-    if (!this.caps.length && !this.pulses.size && !this.short && !this.lost) this.checkShort();
-    this.still = !!this.short || this.lost || (!this.sudden && !this.pulses.size && this.caps.every((c) => Math.abs(c.amps[0]!) < CREEP * c.farads));
+    const waits = this.pulses.size > 0 || this.chips.some((c) => c.alarm < Infinity);
+    if (!this.caps.length && !waits && !this.short && !this.lost) this.checkShort();
+    this.still = !!this.short || this.lost || (!this.sudden && !waits && this.caps.every((c) => Math.abs(c.amps[0]!) < CREEP * c.farads));
     return this.time - start;
   }
 

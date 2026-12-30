@@ -1,4 +1,5 @@
 import type { FeatureName } from './features.ts';
+import type { Sense } from './senses.ts';
 import type { Shape } from './symbols/index.ts';
 import type { Works } from './works.ts';
 
@@ -204,6 +205,8 @@ export interface Item {
   contacts?: [string, string][];
   /** Light, heat or something else changes the resistance between the two legs. At least two steps, from one end to the other. */
   varies?: { what: Text; steps: { label: Text; ohms: number }[]; source: string };
+  /** What a person can change around the item while the power is on: how warm it is, how far the wall is. */
+  senses?: Sense[];
   /** Lights inside the item, plus leg first: ["R", "K"], ["G", "K"], ["B", "K"]. A plain LED needs no entry, its legs are "A" and "K". */
   leds?: [string, string][];
   drawing: Shape[];

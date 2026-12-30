@@ -209,6 +209,7 @@ export const T = {
   motorBack: t('ters yöne dönüyor', 'turning the other way'),
   motorWeak: t('gerilim az, dönmeyebilir', 'too few volts, it may not turn'),
   motorStands: t('duruyor', 'standing still'),
+  stands: t('Dönüş açısı', 'Turned to'),
   noCurrent: t('Akım yok', 'No current'),
   // Item page
   overview: t('Tanıtım', 'Overview'),

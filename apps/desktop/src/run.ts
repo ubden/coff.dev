@@ -1,5 +1,5 @@
 import type { Item } from '@coff/catalog';
-import { Bench, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type Project, type Solved, type Trace } from '@coff/project';
+import { Bench, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Trace } from '@coff/project';
 import { build, Rig, runsSketches, type Built, type Controller } from '@coff/sketch';
 import { powerSource, withHands } from './power.ts';
 
@@ -56,7 +56,9 @@ export class Run {
     this.rig = new Rig(this.bench);
     this.source = {
       kind: 'simulation',
-      read: (uid, pin) => this.now.read(uid, pin),
+      read: (uid, pin) => this.glow(uid, pin) ?? this.now.read(uid, pin),
+      screen: (uid) => this.rig.wiring.device(uid)?.picture(),
+      turn: (uid) => this.bench.turn(uid)?.turn,
       wire: (id) => this.now.wire!(id),
       subscribe: (changed) => {
         this.drawings.add(changed);
@@ -81,6 +83,18 @@ export class Run {
 
   get trace(): Trace | undefined {
     return this.traced;
+  }
+
+  /** A light that a chip on the part switches. */
+  private glow(uid: string, name: string): PinState | undefined {
+    if (!this.rig.wiring.has(uid)) return undefined;
+    const light = this.rig.wiring.device(uid)?.light(name);
+    return light && { on: light.level > 0.004, level: light.level, ...(light.color !== undefined && { color: light.color }) };
+  }
+
+  /** How a motor stands or how far a knob was turned, in degrees, as the maker counts them. */
+  stands(uid: string): number | undefined {
+    return this.bench.turn(uid)?.shows;
   }
 
   /** The board at work on its program. */

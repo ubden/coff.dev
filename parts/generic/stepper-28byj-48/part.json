@@ -42,9 +42,11 @@
     {"use": "silk-text", "at": [26.0, 68.6], "text": "+", "size": 1.7, "weight": 700, "color": "#3a3f44"}
   ],
   "limits": {
+    "coilOhms": {"value": 50, "source": "motor", "where": "DC resistance 50 Ω ± 7 %"},
     "supplyVoltsMax": {"value": 5, "source": "motor", "where": "Page 1, table, rated voltage 5 VDC", "when": {"tr": "Motorun çalışma gerilimi. Motorun üzerinde de yazar.", "en": "The voltage the motor is made for. It is also printed on the motor."}},
     "supplyMilliamps": {"value": 240, "source": "proto", "where": "Description: power draw is approximately 240 mA", "when": {"tr": "Motor dururken de çeker, çünkü bobinler mili yerinde tutar.", "en": "It draws this while standing still too, because the coils hold the shaft in place."}}
   },
+  "works": {"as": "stepper", "pins": {"coils": ["A", "B", "C", "D"], "common": "+"}, "turns": {"degrees": 0.17578125, "speed": 88}, "source": "motor", "where": "Stride angle 5.625°/64 for half a step, out-traction frequency above 1000 Hz"},
   "guide": [
     {"text": {"tr": "Motorun fişini ULN2003 sürücü kartının beyaz yuvasına tak. Fiş tek yönde girer; mavi kablo A'ya, kırmızı kablo + ucuna gelir.", "en": "Push the plug of the motor into the white socket of the ULN2003 driver board. It fits in one direction only; the blue wire arrives at A and the red wire at +."}, "pins": ["A", "B", "C", "D", "+"]},
     {"text": {"tr": "Sürücü kartına 5 V'u ayrı bir kaynaktan ver. Kaynağın eksisini kontrol kartının GND pinine de bağla.", "en": "Give the driver board 5 V from a separate supply and connect the minus of that supply to GND of the control board as well."}, "pins": ["+"]},

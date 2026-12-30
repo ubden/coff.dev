@@ -1,10 +1,10 @@
 import { charsText, decimals } from './compile.ts';
-import type { Library } from './library.ts';
+import type { Functions, Library } from './library.ts';
 import { FnRef, Ref, type Machine } from './machine.ts';
 import { isChars, isNum, type Type } from './types.ts';
 
 /** Microseconds for one call: on the small chips, on the fast ones. */
-const takes = (m: Machine, avr: number, fast = avr / 25): void => {
+export const takes = (m: Machine, avr: number, fast = avr / 25): void => {
   m.time += m.world.chip.kind === 'avr' ? avr : fast;
 };
 
@@ -132,7 +132,6 @@ function gather(m: Machine, line: SerialLine, enough: (bytes: number[]) => unkno
 }
 const letters = (bytes: number[]) => String.fromCharCode(...bytes);
 
-const print = (m: Machine, s: SerialLine, v: unknown, t: Type, base: number | undefined) => s.write(m, show(m, v, t, base));
 
 const LETTER: Record<string, RegExp> = { isAlpha: /[A-Za-z]/, isAlphaNumeric: /[A-Za-z0-9]/, isDigit: /[0-9]/, isHexadecimalDigit: /[0-9A-Fa-f]/, isLowerCase: /[a-z]/, isUpperCase: /[A-Z]/, isPunct: /[!-/:-@[-`{-~]/, isSpace: /[ \f\n\r\t\v]/, isWhitespace: /[ \t]/, isAscii: /[\x00-\x7f]/, isControl: /[\x00-\x1f\x7f]/, isGraph: /[!-~]/, isPrintable: /[ -~]/ };
 
@@ -152,15 +151,17 @@ interface PinMemory {
   interrupts: Map<number, { fn: FnRef; mode: number; last: 0 | 1 }>;
   tones: Map<number, number>;
   seed: number | undefined;
+  /** Pins whose PWM a library took away for its own use, with the name of the library. */
+  taken: Map<number, string>;
 }
 const memories = new WeakMap<Machine, PinMemory>();
 export function memory(m: Machine): PinMemory {
   let k = memories.get(m);
-  if (!k) memories.set(m, (k = { mode: new Map(), high: new Map(), writeBits: 8, interrupts: new Map(), tones: new Map(), seed: undefined }));
+  if (!k) memories.set(m, (k = { mode: new Map(), high: new Map(), writeBits: 8, interrupts: new Map(), tones: new Map(), seed: undefined, taken: new Map() }));
   return k;
 }
 
-function mode(m: Machine, n: number, to: 'in' | 'up' | 'down' | 'out'): void {
+export function mode(m: Machine, n: number, to: 'in' | 'up' | 'down' | 'out'): void {
   takes(m, 3.5, 0.3);
   if (!pin(m, n)) return;
   const k = memory(m);
@@ -172,7 +173,7 @@ function mode(m: Machine, n: number, to: 'in' | 'up' | 'down' | 'out'): void {
   }
 }
 
-function write(m: Machine, n: number, v: number): void {
+export function write(m: Machine, n: number, v: number): void {
   takes(m, 3.6, 0.15);
   if (!pin(m, n)) return;
   const k = memory(m);
@@ -183,7 +184,7 @@ function write(m: Machine, n: number, v: number): void {
   if (m.world.chip.family === 'avr' && k.mode.get(n) !== 'up') m.world.drive(n, v ? 'up' : undefined);
 }
 
-const digital = (m: Machine, n: number): number => {
+export const digital = (m: Machine, n: number): number => {
   takes(m, 3.2, 0.12);
   return pin(m, n) ? m.world.level(n) : 0;
 };
@@ -222,6 +223,11 @@ function analogWrite(m: Machine, n: number, v: number): void {
   const top = 2 ** memory(m).writeBits - 1;
   if (!p.pwm) {
     m.world.note(`pwm ${n}`, `${p.id} pini PWM yapamaz: analogWrite yalnız açar ya da kapatır. Üzerinde ~ ya da PWM yazan bir pin seç.`, `Pin ${p.id} cannot do PWM: analogWrite only switches it on or off. Choose a pin marked with ~ or PWM.`);
+    return pulse(m, n, v * 2 > top ? 1 : 0);
+  }
+  const taken = memory(m).taken.get(n);
+  if (taken) {
+    m.world.note(`taken ${n}`, `${taken} kütüphanesi ${n} numaralı pinin PWM sayacını kullanıyor: analogWrite burada yalnız açar ya da kapatır.`, `The library ${taken} uses the timer behind the PWM of pin ${n}: analogWrite only switches it on or off here.`);
     return pulse(m, n, v * 2 > top ? 1 : 0);
   }
   pulse(m, n, v / top);
@@ -290,6 +296,25 @@ const wait = (m: Machine, us: number): number => {
   m.wait = { until: m.time + Math.max(0, us) };
   return 0;
 };
+
+/** The functions of everything that takes text: `write` gets the bytes. */
+export const printing = <T>(write: (m: Machine, self: T, bytes: string) => number): Functions => {
+  const print = (m: Machine, s: T, v: unknown, t: Type, base?: number) => write(m, s, show(m, v, t, base));
+  return {
+    'size_t print(any value)': print,
+    'size_t print(any value, int base)': print,
+    'size_t println()': (m: Machine, s: T) => write(m, s, '\r\n'),
+    'size_t println(any value)': (m: Machine, s: T, v: unknown, t: Type) => write(m, s, `${show(m, v, t)}\r\n`),
+    'size_t println(any value, int base)': (m: Machine, s: T, v: unknown, t: Type, base: number) => write(m, s, `${show(m, v, t, base)}\r\n`),
+    'size_t printf(text pattern, ...)': (m: Machine, s: T, pattern: string, ...values: unknown[]) => write(m, s, format(m, pattern, values)),
+    'size_t write(uint8_t value)': (m: Machine, s: T, v: number) => write(m, s, String.fromCharCode(v)),
+    'size_t write(text value)': write,
+    'size_t write(const uint8_t* values, size_t count)': (m: Machine, s: T, r: Ref, n: number) => write(m, s, String.fromCharCode(...listed(r, n))),
+  };
+};
+
+/** The first bytes of a list. */
+export const listed = (r: Ref, n: number): number[] => (r.at.slice(r.i, r.i + n) as number[]).map((x) => x & 255);
 
 export const CORE: Library = {
   functions: {
@@ -454,15 +479,7 @@ export const CORE: Library = {
         'void begin(unsigned long baud, unsigned long config = 0, int rx = -1, int tx = -1)': (_m: Machine, s: SerialLine, baud: number) => s.begin(baud),
         'void end()': (_m: Machine, s: SerialLine) => s.begin(0),
         'bool truth()': () => 1,
-        'size_t print(any value)': print,
-        'size_t print(any value, int base)': print,
-        'size_t println()': (m: Machine, s: SerialLine) => s.write(m, '\r\n'),
-        'size_t println(any value)': (m: Machine, s: SerialLine, v: unknown, t: Type) => s.write(m, `${show(m, v, t)}\r\n`),
-        'size_t println(any value, int base)': (m: Machine, s: SerialLine, v: unknown, t: Type, base: number) => s.write(m, `${show(m, v, t, base)}\r\n`),
-        'size_t printf(text pattern, ...)': (m: Machine, s: SerialLine, pattern: string, ...values: unknown[]) => s.write(m, format(m, pattern, values)),
-        'size_t write(uint8_t value)': (m: Machine, s: SerialLine, v: number) => s.write(m, String.fromCharCode(v)),
-        'size_t write(text value)': (m: Machine, s: SerialLine, v: string) => s.write(m, v),
-        'size_t write(const uint8_t* values, size_t count)': (m: Machine, s: SerialLine, r: Ref, n: number) => s.write(m, String.fromCharCode(...(r.at.slice(r.i, r.i + n) as number[]).map((x) => x & 255))),
+        ...printing<SerialLine>((m, s, bytes) => s.write(m, bytes)),
         'int available()': (m: Machine) => (takes(m, 0.8, 0.1), m.world.inbox.length),
         'int availableForWrite()': () => 63,
         'int read()': (m: Machine) => (takes(m, 1, 0.1), m.world.inbox.shift() ?? -1),

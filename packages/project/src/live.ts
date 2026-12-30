@@ -4,7 +4,19 @@ export interface PinState {
   on?: boolean;
   /** Brightness of a light, 0 to 1. Left out: full. */
   level?: number;
+  /** Color of a light that can have any, as 0xrrggbb. */
+  color?: number;
   volts?: number;
+}
+
+/** What a display shows. */
+export interface Picture {
+  readonly width: number;
+  readonly height: number;
+  /** Another number for another picture. */
+  readonly version: number;
+  /** Red, green, blue and how much it covers, 0 to 255 each. */
+  readonly pixels: Uint8ClampedArray;
 }
 
 /**
@@ -15,6 +27,10 @@ export interface PinState {
 export interface PinSource {
   readonly kind: 'sample' | 'simulation' | 'usb' | 'network';
   read(uid: string, pin: string): PinState | undefined;
+  /** The picture on a display that is on. */
+  screen?(uid: string): Picture | undefined;
+  /** How far the piece of a motor has turned that turns, in degrees clockwise. */
+  turn?(uid: string): number | undefined;
   /** Amperes in a wire from its first end to the second, for sources that know them. */
   wire?(id: string): number | undefined;
   /** Calls back after values changed. Returns a function that ends it. */

@@ -29,6 +29,7 @@
     "supplyMilliamps": {"value": 500, "source": "maker", "where": "Reviews, reply of Tower Pro on 2021-11-07: about 0.5 A to 2 A", "when": {"tr": "Üretici yalnız \"yaklaşık 0,5 ile 2 A\" yazar. Bu değer aralığın alt ucudur.", "en": "The maker only says \"about 0.5 A to 2 A\". This is the lower end of that range."}},
     "supplyMilliampsPeak": {"value": 2000, "source": "maker", "where": "Reviews, reply of Tower Pro on 2021-11-07: about 0.5 A to 2 A", "when": {"tr": "Üreticinin yazdığı aralığın üst ucu. Servo en çok zorlandığında çeker, kaynağını buna göre seç.", "en": "The upper end of the range the maker names. Expect it when the servo works hardest and choose your supply for it."}}
   },
+  "works": {"as": "servo", "pins": {"signal": "Signal"}, "levels": {"up": 2, "down": 1, "of": "volts"}, "turns": {"pulse": [500, 2400], "degrees": 180, "speed": 500}, "source": "handson", "where": "Brief data: pulse width 500-2400 µs, 0.12 s for 60° at 4.8 V"},
   "guide": [
     {"text": {"tr": "Kırmızı kabloyu ayrı bir 5 V kaynağın artısına, kahverengi kabloyu aynı kaynağın eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V supply and the brown wire to the minus of the same supply."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},

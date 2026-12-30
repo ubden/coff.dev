@@ -23,8 +23,11 @@ export const ledMaterial = (c: LedColor): `led-${'red' | 'green' | 'blue' | 'yel
  * What switches a light on: "power" while the board is supplied, "pin:<id>" while that pin is high,
  * "pin-low:<id>" while it is low.
  */
-/** `power`: on with the supply; `lit`: a loose LED, on while current flows; `pin:X` and `pin-low:X`: follows a pin. */
-export type LightSignal = 'power' | 'lit' | `pin:${string}` | `pin-low:${string}`;
+/**
+ * `power`: on with the supply; `lit`: a loose LED, on while current flows; `pin:X` and `pin-low:X`: follows a pin;
+ * `light:X`: a light with this name that the chip on the part switches.
+ */
+export type LightSignal = 'power' | 'lit' | `pin:${string}` | `pin-low:${string}` | `light:${string}`;
 
 const tin = (pen: Pen, x: number, y: number, w: number, h: number) =>
   pen.rect(x, y, w, h, {

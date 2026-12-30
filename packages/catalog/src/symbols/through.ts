@@ -1,6 +1,6 @@
 /** Parts with legs that go through a board or into a breadboard, and what is built from them. Millimetres, origin in the middle. */
 import { darker, lighter, paint, type Pen, type Solid } from '../pen.ts';
-import { define } from './define.ts';
+import { define, type Light } from './define.ts';
 
 const tin = (pen: Pen, x: number, y: number, w: number, h: number) =>
   pen.rect(x, y, w, h, { r: 0.08, fill: { linear: [x, y, x + w, y + h], stops: [[0, '#eef1f3'], [0.5, '#c3c8cd'], [1, '#858b92']] } });
@@ -252,33 +252,67 @@ export const cable = define<{ points: [number, number][]; color: string; width?:
   solids: (p) => rods(p.points.map(([x, y]): [number, number, number] => [x, y, p.z ?? 1.4]), (p.width ?? 1.4) / 2, paint(p.color)),
 });
 
-/** Digits made of seven bars. All bars are dark until a program lights them. `points: false` leaves out the dot behind each digit. */
-export const digits = define<{ count: number; w: number; h: number; digit: [w: number, h: number]; pitch: number; colon?: boolean; points?: boolean; tone?: string; off?: string; height?: number }>({
+/** Ends of the seven bars of a digit and the place of its dot, for a digit of this size. Slanted like the real ones. */
+function bars([w, h]: [number, number]): { t: number; bars: Record<string, [[number, number], [number, number]]>; dot: [number, number] } {
+  const t = w * 0.17;
+  const [x, y, k] = [w / 2 - t / 2, h / 2 - t / 2, t * 0.62];
+  const at = (px: number, py: number): [number, number] => [px - py * 0.12, py];
+  return {
+    t,
+    bars: {
+      a: [at(-x + k, -y), at(x - k, -y)],
+      b: [at(x, -y + k), at(x, -k)],
+      c: [at(x, k), at(x, y - k)],
+      d: [at(-x + k, y), at(x - k, y)],
+      e: [at(-x, k), at(-x, y - k)],
+      f: [at(-x, -y + k), at(-x, -k)],
+      g: [at(-x + k, 0), at(x - k, 0)],
+    },
+    dot: [x + t * 1.1, y],
+  };
+}
+
+const RED = '#ff3b2e';
+
+/**
+ * Digits made of seven bars, dark until something lights them. `points: false` leaves out the dot behind each digit.
+ * `by`: what lights the bars. "pin": the legs a to g and DP of a single digit. "light": the chip on the part, which
+ * calls them "0a" to "3g", "0dp" and "colon".
+ */
+export const digits = define<{ count: number; w: number; h: number; digit: [w: number, h: number]; pitch: number; colon?: boolean; points?: boolean; tone?: string; off?: string; height?: number; by?: 'pin' | 'light'; color?: string }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 0.3, p.height ?? 7);
     pen.block(-p.w / 2, -p.h / 2, p.w, p.h, p.tone ?? '#15181a', { r: 0.4, depth: 0.08 });
-    const [w, h] = p.digit;
-    const t = w * 0.17;
+    const { t, bars: all, dot } = bars(p.digit);
     const off = p.off ?? '#4a3230';
-    const bar = (x0: number, y0: number, x1: number, y1: number) => pen.line([[x0, y0], [x1, y1]], off, t);
     for (let i = 0; i < p.count; i++)
       pen.group([(i - (p.count - 1) / 2) * p.pitch, 0], 0, (g) => {
-        // Slanted like the real ones
-        const at = (x: number, y: number): [number, number] => [x - y * 0.12, y];
-        const line = (a: [number, number], b: [number, number]) => g.line([a, b], off, t);
-        const [x, y, k] = [w / 2 - t / 2, h / 2 - t / 2, t * 0.62];
-        for (const row of [-y, 0, y]) line(at(-x + k, row), at(x - k, row));
-        for (const side of [-x, x]) for (const [from, to] of [[-y + k, -k], [k, y - k]] as const) line(at(side, from), at(side, to));
-        if (p.points !== false) g.circle(x + t * 1.1, y, t * 0.5, { fill: off });
+        for (const line of Object.values(all)) g.line(line, off, t);
+        if (p.points !== false) g.circle(...dot, t * 0.5, { fill: off });
       });
-    if (p.colon) for (const s of [-1, 1]) bar(-s * h * 0.024, s * h * 0.2, -s * h * 0.024, s * h * 0.2 + 0.01);
+    if (p.colon) for (const [x, y] of colon(p.digit[1])) pen.line([[x, y], [x, y + 0.01]], off, t);
   },
   solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 7], material: paint(p.tone ?? '#15181a') }],
+  lights: (p) => {
+    if (!p.by) return [];
+    const { t, bars: all, dot } = bars(p.digit);
+    const color = p.color ?? RED;
+    const list: Light[] = [];
+    for (let i = 0; i < p.count; i++) {
+      const dx = (i - (p.count - 1) / 2) * p.pitch;
+      for (const [name, [from, to]] of Object.entries(all)) list.push({ at: [from[0] + dx, from[1]], to: [to[0] + dx, to[1]], r: t / 2, color, signal: p.by === 'pin' ? `pin:${name}` : `light:${i}${name}` });
+      if (p.points !== false) list.push({ at: [dot[0] + dx, dot[1]], r: t * 0.5, color, signal: p.by === 'pin' ? 'pin:DP' : `light:${i}dp` });
+    }
+    if (p.colon) for (const at of colon(p.digit[1])) list.push({ at, r: t / 2, color, signal: 'light:colon' });
+    return list;
+  },
 });
 
-/** Field of round lights, all dark until a program lights them. */
-export const dots = define<{ cols: number; rows: number; w: number; h: number; pitch: number; d?: number; tone?: string; off?: string; height?: number }>({
+const colon = (h: number): [number, number][] => [-1, 1].map((s) => [-s * h * 0.024, s * h * 0.2]);
+
+/** Field of round lights, dark until the chip on the part lights them. It calls them "row,column", counted from the top left. */
+export const dots = define<{ cols: number; rows: number; w: number; h: number; pitch: number; d?: number; tone?: string; off?: string; height?: number; color?: string }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 0.2, p.height ?? 6);
@@ -288,6 +322,11 @@ export const dots = define<{ cols: number; rows: number; w: number; h: number; p
     for (let c = 0; c < p.cols; c++) for (let y = 0; y < p.rows; y++) pen.circle((c - (p.cols - 1) / 2) * p.pitch, (y - (p.rows - 1) / 2) * p.pitch, r, { fill: off, stroke: darker(off, 0.35), width: 0.08 });
   },
   solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 6], material: paint(p.tone ?? '#15181a') }],
+  lights: (p) => {
+    const list: Light[] = [];
+    for (let y = 0; y < p.rows; y++) for (let c = 0; c < p.cols; c++) list.push({ at: [(c - (p.cols - 1) / 2) * p.pitch, (y - (p.rows - 1) / 2) * p.pitch], r: (p.d ?? p.pitch * 0.74) / 2, color: p.color ?? RED, signal: `light:${y},${c}` });
+    return list;
+  },
 });
 
 /** Thumb stick from above. */

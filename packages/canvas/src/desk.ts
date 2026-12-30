@@ -1,4 +1,4 @@
-import { BLEED, hitBoxes, itemLights, type Item, type Lang, type Point } from '@coff/catalog';
+import { BLEED, hitBoxes, itemLights, itemScreens, itemTurning, type Item, type Lang, type Light, type Point, type Turning } from '@coff/catalog';
 import {
   buildNets,
   deskBox,
@@ -20,7 +20,7 @@ import {
   type WireColor,
 } from '@coff/project';
 import { Application, CanvasSource, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
-import { Pictures } from './raster.ts';
+import { Pictures, ScreenPicture } from './raster.ts';
 import { along, distanceTo, WIRE_TONES, wirePoints } from './wire.ts';
 
 /** Units of the scene per millimetre. Pixi rounds curves too coarsely when a circle is only one unit wide. */
@@ -90,6 +90,12 @@ interface View {
   placed: Placed;
   item: Item;
   sprite: Sprite;
+  /** What moves or lights up on top of the picture: arms, displays, the segments of digits. */
+  over: Container;
+  pieces: { turning: Turning; sprite: Sprite }[];
+  screens: ScreenPicture[];
+  /** Lights that are drawn as they are and not only as a shine. */
+  marks: Graphics;
   /** Light around pins and lamps. Lies in a layer of its own because it is added to what is below. */
   glow: Container;
   dots: Graphics;
@@ -411,9 +417,10 @@ export class Desk {
       present.add(placed.uid);
       let view = this.views.get(placed.uid);
       if (!view) {
-        view = { placed, item, sprite: new Sprite(), glow: new Container(), dots: new Graphics(), labels: null, step: 0 };
+        view = { placed, item, sprite: new Sprite(), over: new Container(), pieces: [], screens: [], marks: new Graphics(), glow: new Container(), dots: new Graphics(), labels: null, step: 0 };
         this.views.set(placed.uid, view);
-        this.itemLayer.addChild(view.sprite);
+        this.itemLayer.addChild(view.sprite, view.over);
+        view.over.addChild(view.marks);
         this.glowLayer.addChild(view.glow);
         this.dotLayer.addChild(view.dots);
       } else if ((view.placed === placed || held?.has(placed.uid)) && view.item === item) return;
@@ -422,7 +429,10 @@ export class Desk {
       if (redraw || view.placed.rot !== placed.rot) this.dropLabels(view);
       view.item = item;
       view.placed = placed;
-      if (redraw || !view.step) this.setPicture(view, view.step || this.pictures.step(item, 8));
+      if (redraw || !view.step) {
+        this.furnish(view);
+        this.setPicture(view, view.step || this.pictures.step(item, 8));
+      }
       this.seat(view);
     });
     // Later items lie on top of earlier ones, breadboards below everything.
@@ -430,11 +440,13 @@ export class Desk {
     this.project.items.forEach((placed, i) => {
       const view = this.views.get(placed.uid);
       const z = view?.item.category === 'breadboard' ? i - 10_000 : i;
-      if (view && view.sprite.zIndex !== z) view.sprite.zIndex = z;
+      if (view && view.sprite.zIndex !== z) view.over.zIndex = (view.sprite.zIndex = z) + 0.5;
     });
     for (const [uid, view] of this.views) {
       if (present.has(uid)) continue;
+      for (const s of view.screens) s.destroy();
       view.sprite.destroy();
+      view.over.destroy({ children: true });
       view.glow.destroy({ children: true });
       view.dots.destroy();
       view.labels?.destroy({ children: true });
@@ -450,7 +462,34 @@ export class Desk {
     this.changedView();
   }
 
+  /** Makes room for the pieces that turn and for the displays of an item. */
+  private furnish(view: View): void {
+    const { item, placed, over } = view;
+    for (const s of view.screens) s.destroy();
+    for (const p of view.pieces) p.sprite.destroy();
+    const at = ([x, y]: readonly [number, number]): Point => [(x - item.size[0] / 2) * U, (y - item.size[1] / 2) * U];
+    view.screens = itemScreens(item, placed.props).map((screen) => {
+      const picture = new ScreenPicture(screen.size, U);
+      picture.sprite.position.set(...at(screen.at));
+      picture.sprite.angle = screen.rot;
+      over.addChild(picture.sprite);
+      return picture;
+    });
+    view.pieces = itemTurning(item, placed.props).map((turning) => {
+      const sprite = new Sprite();
+      sprite.anchor.set(0.5);
+      sprite.position.set(...at(turning.at));
+      over.addChild(sprite);
+      return { turning, sprite };
+    });
+  }
+
   private setPicture(view: View, step: number): void {
+    view.pieces.forEach(({ turning, sprite }, i) => {
+      sprite.texture = this.pictures.piece(view.item, view.placed.props, i, turning, step);
+      sprite.scale.set(U / step);
+      sprite.angle = turning.start + (this.live?.turn?.(view.placed.uid) ?? 0);
+    });
     view.step = step;
     view.sprite.texture = this.pictures.get(view.item, view.placed.props, step);
     view.sprite.scale.set(U / step);
@@ -461,7 +500,7 @@ export class Desk {
     const { placed, item } = view;
     const x = (placed.at[0] + item.size[0] / 2) * U;
     const y = (placed.at[1] + item.size[1] / 2) * U;
-    for (const node of [view.sprite, view.glow, view.dots, view.labels]) {
+    for (const node of [view.sprite, view.over, view.glow, view.dots, view.labels]) {
       if (!node) continue;
       node.position.set(x, y);
       node.angle = placed.rot;
@@ -484,7 +523,7 @@ export class Desk {
       }
       this.setPicture(view, step);
     }
-    this.pictures.trim(new Set([...this.views.values()].map((v) => v.sprite.texture)));
+    this.pictures.trim(new Set([...this.views.values()].flatMap((v) => [v.sprite.texture, ...v.pieces.map((p) => p.sprite.texture)])));
     this.syncLabels();
     if (left) this.sharpen = window.setTimeout(() => this.refine(), 16);
   }
@@ -668,22 +707,36 @@ export class Desk {
     if (!this.ready || only?.size === 0) return;
     const number = new Intl.NumberFormat(this.lang === 'tr' ? 'tr-TR' : 'en-US', { maximumFractionDigits: 0, useGrouping: false });
     for (const view of this.views.values()) {
-      const { placed, item, glow, dots } = view;
+      const { placed, item, glow, dots, marks } = view;
       if (only && !only.has(placed.uid)) continue;
       const middle: Point = [item.size[0] / 2, item.size[1] / 2];
       const at = (p: Point): Point => [(p[0] - middle[0]) * U, (p[1] - middle[1]) * U];
-      for (const child of glow.removeChildren()) child.destroy();
       dots.clear();
+      marks.clear();
+      const turn = this.live?.turn?.(placed.uid) ?? 0;
+      for (const p of view.pieces) p.sprite.angle = p.turning.start + turn;
+      const picture = this.live?.screen?.(placed.uid);
+      for (const s of view.screens) s.show(picture);
+      // Displays have many lights that go on and off all the time, so their pictures are used again.
+      let shines = 0;
       if (this.live) {
-        const shine = (p: Point, r: number, color: number, alpha: number) => {
-          const s = new Sprite(this.glowTexture);
-          s.anchor.set(0.5);
-          s.position.set(...at(p));
-          s.width = s.height = r * 2 * U;
+        const shine = (p: Point, r: number, color: number, alpha: number, to?: Point) => {
+          let s = glow.children[shines++] as Sprite | undefined;
+          if (!s) {
+            s = new Sprite(this.glowTexture);
+            s.anchor.set(0.5);
+            glow.addChild(s);
+          }
+          const [a, b] = [at(p), at(to ?? p)];
+          const far = Math.hypot(b[0] - a[0], b[1] - a[1]);
+          s.visible = true;
+          s.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+          s.width = r * 2 * U + far;
+          s.height = r * 2 * U;
+          s.rotation = far ? Math.atan2(b[1] - a[1], b[0] - a[0]) : 0;
           s.tint = color;
           s.alpha = alpha;
           s.blendMode = this.tone.shine;
-          glow.addChild(s);
         };
         // Holes under a board or a module cannot be seen.
         const above = this.above(view);
@@ -703,13 +756,13 @@ export class Desk {
           const lit = signal?.startsWith('pin-low:') ? state?.on === false : state?.on;
           if (!lit) continue;
           const level = state?.level ?? 1;
-          const color = Number.parseInt(light.color.slice(1), 16);
-          shine(light.at, light.r * 3.6 * (0.6 + 0.4 * level), color, 0.85 * (0.25 + 0.75 * level));
-          shine(light.at, light.r * 1.5, 0xffffff, 0.55 * level);
+          const color = state?.color ?? Number.parseInt(light.color.slice(1), 16);
+          this.lightUp(light, color, level, at, marks, shine);
         }
         // A switch that is pressed.
         if (this.live.read(placed.uid, 'closed')?.on) shine(middle, Math.max(3, Math.min(...item.size) * 0.7), PRESSED, 0.6);
       }
+      for (let i = shines; i < glow.children.length; i++) glow.children[i]!.visible = false;
       for (const row of view.labels?.children ?? []) {
         const state = this.live?.read(placed.uid, row.label);
         const dot = row.getChildByLabel('dot') as Graphics;
@@ -736,6 +789,18 @@ export class Desk {
     });
     this.drawFlow();
     this.invalidate();
+  }
+
+  /** A lamp shines around itself. The bar of a digit is seen as a bar first. */
+  private lightUp(light: Light, color: number, level: number, at: (p: Point) => Point, marks: Graphics, shine: (p: Point, r: number, color: number, alpha: number, to?: Point) => void): void {
+    if (!light.to) {
+      shine(light.at, light.r * 3.6 * (0.6 + 0.4 * level), color, 0.85 * (0.25 + 0.75 * level));
+      return shine(light.at, light.r * 1.5, 0xffffff, 0.55 * level);
+    }
+    const alpha = 0.3 + 0.7 * level;
+    marks.moveTo(...at(light.at)).lineTo(...at(light.to)).stroke({ width: 2 * light.r * U, color, alpha, cap: 'round' });
+    marks.moveTo(...at(light.at)).lineTo(...at(light.to)).stroke({ width: 0.8 * light.r * U, color: 0xffffff, alpha: 0.35 * alpha, cap: 'round' });
+    shine(light.at, light.r * 3, color, 0.5 * alpha, light.to);
   }
 
   /** Dots that move from plus to minus. The timer only runs while there is current, and rests in a hidden window. */

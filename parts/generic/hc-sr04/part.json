@@ -36,6 +36,8 @@
     "logicVolts": {"value": 5, "source": "manual", "where": "Wiring notes: Echo pin outputs 5V logic", "when": {"tr": "Echo pini.", "en": "Echo pin."}},
     "inputHighVoltsMin": {"value": 2, "source": "manual", "where": "Wiring notes, minimum trigger voltage about 2 V", "when": {"tr": "Trig pini. 3,3 V ile çalışan bir kartın pini yeter.", "en": "Trig pin. A pin of a 3.3 V board is enough."}}
   },
+  "senses": [{"id": "centimetres", "min": 2, "max": 400, "source": "datasheet"}],
+  "works": {"as": "ranger", "pins": {"trigger": "Trig", "echo": "Echo"}, "levels": {"up": 2, "down": 0.8, "of": "volts"}, "source": "datasheet", "where": "Timing diagram: 10 µs pulse, 8 cycles at 40 kHz, echo as long as the sound is under way"},
   "guide": [
     {"text": {"tr": "Önce GND pinini kartın GND pinine, sonra VCC pinini kartın 5 V veren pinine bağla.", "en": "Connect GND to a GND pin of the board first, then VCC to the pin of the board that gives 5 V."}, "pins": ["GND", "VCC"]},
     {"text": {"tr": "Trig pinini kartın herhangi bir çıkış pinine bağla. Bu bağlantı 5 V kartta da 3,3 V kartta da aynıdır.", "en": "Connect Trig to any output pin of the board. This wire is the same on a 5 V board and on a 3.3 V board."}, "pins": ["Trig"]},

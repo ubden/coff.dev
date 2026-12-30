@@ -5,6 +5,8 @@ export interface Light {
   at: [number, number];
   /** Radius of the glowing area in millimetres. */
   r: number;
+  /** A bar of light that goes from `at` to here, `r` to both sides. */
+  to?: [number, number];
   color: string;
   signal: LightSignal | undefined;
 }
@@ -16,6 +18,19 @@ export interface Screen {
   pixels: [number, number];
 }
 
+/** A piece that turns while the power is on: the arm of a servo, the shaft of a motor. */
+export interface Turning {
+  /** The axis it turns around. */
+  at: [number, number];
+  /** Degrees clockwise at which it stands while nothing moves it. */
+  start: number;
+  /** Farthest distance from the axis. */
+  reach: number;
+  /** Drawing and bodies around the axis, at 0 degrees. */
+  draw(pen: Pen): void;
+  solids: Solid[];
+}
+
 export interface SymbolDef<P> {
   /** Width and height around the middle; used for clicks and highlights. */
   size(p: P): [number, number];
@@ -24,6 +39,8 @@ export interface SymbolDef<P> {
   solids?(p: P): Solid[];
   lights?(p: P): Light[];
   screen?(p: P): Screen;
+  /** `draw` and `solids` leave this piece out. */
+  turns?(p: P): Turning;
 }
 
 export const define = <P>(def: SymbolDef<P>): SymbolDef<P> => def;

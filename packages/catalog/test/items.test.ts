@@ -49,7 +49,7 @@ describe('checkWorks', () => {
   const good: Works = { as: 'gates', gates: { Y: ['nand', 'A', 'B'] }, drive: [{ supply: 5, high: [[0.2, 4]], low: [[0.17, 4]] }], source: 'datasheet' };
   const check = (works: object, pins = ['A', 'B', 'Y', 'Z']) => {
     const found: string[] = [];
-    checkWorks({ ...good, ...works } as Works, new Set(pins), (what) => found.push(what));
+    checkWorks({ ...good, ...works } as Works, new Set(pins), new Set(['lux']), (what) => found.push(what));
     return found.join('\n');
   };
 

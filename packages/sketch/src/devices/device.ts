@@ -1,0 +1,135 @@
+import type { DeviceName, Item, Pin, PropValues, SenseName } from '@coff/catalog';
+import { jobOf } from '@coff/catalog';
+import type { Picture, PinHand } from '@coff/project';
+
+/** A pin of a part that understands messages. */
+export interface Contact {
+  device: Device;
+  pin: string;
+}
+
+/** What a part sees and does on the desk. */
+export interface Site {
+  readonly uid: string;
+  readonly item: Item;
+  readonly props: PropValues | undefined;
+  /** Seconds since the power was switched on, as the program that talks to it counts them. */
+  now(): number;
+  /** What the person set around it. */
+  sense(id: SenseName): number;
+  /** Volts between a pin and its ground. Undefined when nothing holds the pin. */
+  volts(pin: string): number | undefined;
+  /** Share of the time that a pin is 1, for example 0.5 with PWM. Undefined when nothing holds the pin. */
+  level(pin: string): number | undefined;
+  /** Sets one of its outputs. `volts`: how high a 1 is. */
+  drive(pin: string, hand: PinHand | undefined, volts?: number): void;
+  /** Pins of other parts on the same wire. */
+  others(pin: string): readonly Contact[];
+}
+
+/** The pins of a part that belong to one SPI connection. */
+export interface Port {
+  clock: string;
+  /** Listens. */
+  hears?: string | undefined;
+  /** Answers. */
+  speaks?: string | undefined;
+  /** Low while the part is meant. Without it the part always listens. */
+  select?: string | undefined;
+}
+
+/** A light that a chip switches. */
+export interface Glow {
+  /** Brightness, 0 to 1. */
+  level: number;
+  /** 0xrrggbb, for lights that can have any color. */
+  color?: number;
+}
+
+/**
+ * A part that understands messages. Each kind has a class of its own, which knows what the bytes mean.
+ * Everything in it is as after switching on when `start` is over.
+ */
+export abstract class Device {
+  readonly site: Site;
+  /** Goes up whenever something changes that people can see. */
+  version = 0;
+
+  constructor(site: Site) {
+    this.site = site;
+  }
+
+  /** The power came on. What it knew is gone. */
+  start(): void {}
+  /** The person changed something around it or in the circuit. Also called after `start`. For parts that act on their own. */
+  feel(): void {}
+  /** Bytes that came over I2C to its address. False: it refuses them. */
+  receive(_bytes: readonly number[]): boolean {
+    return true;
+  }
+  /** Bytes that a program asks for over I2C. */
+  request(count: number): number[] {
+    return new Array<number>(count).fill(255);
+  }
+  /** A byte over SPI while the part is selected. Gives the one that goes back; undefined: it has nothing to say. */
+  swap(_byte: number, _port: Port): number | undefined {
+    return undefined;
+  }
+  /** Its SPI connections. A display with touch has two. */
+  get ports(): Port[] {
+    const { item } = this.site;
+    const clock = pinWith(item, 'SPI SCK')?.id;
+    return clock === undefined ? [] : [{ clock, hears: pinWith(item, 'SPI MOSI')?.id, speaks: pinWith(item, 'SPI MISO')?.id, select: this.job('select') ?? pinWith(item, 'SPI CS')?.id }];
+  }
+  /** A program changed the level of one of its pins. SPI libraries do so with the select pin around each exchange. */
+  edge(_pin: string, _high: boolean): void {}
+  /** What its display shows. Undefined: it is dark. */
+  picture(): Picture | undefined {
+    return undefined;
+  }
+  /** A light on it, by the name in the drawing. */
+  light(_name: string): Glow | undefined {
+    return undefined;
+  }
+
+  /** The pin for a job, see `works.pins` in the catalogue. */
+  protected job(name: string): string | undefined {
+    return this.jobs(name)[0];
+  }
+  protected jobs(name: string): string[] {
+    return jobOf(this.site.item.works!, name);
+  }
+  /** 1 or 0 at the pin for a job, or `missing` when there is none or nothing holds it. */
+  protected high(name: string, missing: boolean): boolean {
+    const pin = this.job(name);
+    const level = pin === undefined ? undefined : this.site.level(pin);
+    return level === undefined ? missing : level > 0.5;
+  }
+}
+
+/** The class for each behaviour in `DEVICES` of the catalogue. */
+export type Kinds = Partial<Record<DeviceName, new (site: Site) => Device>>;
+
+/** Pin of an item with this function, for example "I2C SDA". */
+export const pinWith = (item: Item, what: string): Pin | undefined => item.pins.find((p) => p.functions?.includes(what));
+
+/** A picture whose dots are colored one by one. */
+export class Canvas implements Picture {
+  readonly width: number;
+  readonly height: number;
+  readonly pixels: Uint8ClampedArray;
+  version = 0;
+  constructor(width: number, height: number) {
+    this.width = width;
+    this.height = height;
+    this.pixels = new Uint8ClampedArray(width * height * 4);
+  }
+  /** `alpha`: how much it covers what is drawn below, 0 to 255. */
+  set(x: number, y: number, color: number, alpha: number): void {
+    const at = (y * this.width + x) * 4;
+    this.pixels[at] = color >> 16;
+    this.pixels[at + 1] = (color >> 8) & 255;
+    this.pixels[at + 2] = color & 255;
+    this.pixels[at + 3] = alpha;
+  }
+}

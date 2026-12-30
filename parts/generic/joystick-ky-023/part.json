@@ -49,6 +49,8 @@
     "supplyVoltsMax": {"value": 5, "source": "proto", "where": "Module Connections, +5V = Vcc (3.3 - 5V)", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta en çok 3,3 V ver.", "en": "Only with a 5 V board. With a 3.3 V board give it 3.3 V at most."}},
     "supplyMilliamps": {"value": 2, "source": "proto", "where": "Description, Joystick Controls: two 5K potentiometers; calculated as 2 x 5 V / 5 kOhm", "when": {"tr": "5 V ile, hesapla bulundu. 3,3 V ile daha da az.", "en": "At 5 V, found by calculation. Even less at 3.3 V."}}
   },
+  "senses": [{"id": "across"}, {"id": "along"}],
+  "works": {"as": "sensor", "gives": {"VRx": {"of": "across", "at": [[-100, 0], [100, 1]], "share": true, "ohms": 2500}, "VRy": {"of": "along", "at": [[-100, 0], [100, 1]], "share": true, "ohms": 2500}}, "source": "joyit", "where": "Two potentiometers of 10 kΩ"},
   "guide": [
     {"text": {"tr": "GND pinini kartın GND pinine bağla. +5V pinini 5 V kartta 5 V pinine, 3,3 V kartta (ESP32, Pico) 3,3 V pinine bağla.", "en": "Connect GND to GND of the board. Connect +5V to 5 V on a 5 V board and to 3.3 V on a 3.3 V board (ESP32, Pico)."}, "pins": ["GND", "5V"]},
     {"text": {"tr": "VRx ve VRy pinlerini gerilim ölçebilen iki pine bağla. Uno kartında bunlar A0 ve A1 olabilir.", "en": "Connect VRx and VRy to two pins that can measure a voltage. On an Uno these can be A0 and A1."}, "pins": ["VRx", "VRy"]},

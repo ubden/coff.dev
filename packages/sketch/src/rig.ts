@@ -4,12 +4,14 @@ import { boardOf, type Board } from './board.ts';
 import { compile, type Compiled } from './compile.ts';
 import { CORE, watch } from './core.ts';
 import { fromBytes, toBytes } from './lex.ts';
+import { HEADERS } from './libraries/index.ts';
 import type { Library } from './library.ts';
 import { Machine, type Chip, type World } from './machine.ts';
 import { SketchError, type Problem } from './problem.ts';
+import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
-export const LIBRARIES: Record<string, Library> = { '': CORE, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {} };
+export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {} };
 
 export type Built = { program: Compiled; problem?: undefined } | { program?: undefined; problem: Problem };
 
@@ -18,7 +20,7 @@ export function build(source: string, item: Item): Built {
   const board = boardOf(item);
   if (!board) throw new Error(`${item.id} runs no sketches`);
   try {
-    return { program: compile(source, { sizes: board.sizes, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always }) };
+    return { program: compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always }) };
   } catch (e) {
     if (e instanceof SketchError) return { problem: e.problem };
     throw e;
@@ -49,6 +51,9 @@ export class Controller implements World {
   /** Counts every byte that ever came, also those that are not kept any more. */
   received = 0;
   readonly notes = new Map<string, Problem>();
+  readonly bus: Bus;
+  /** Pins that carry messages, with the name of the line, for example "I2C SDA". */
+  readonly carries = new Map<number, string>();
   private readonly rig: Rig;
   /** Second of the circuit at which the program started. */
   private start = 0;
@@ -70,6 +75,7 @@ export class Controller implements World {
     this.board = boardOf(item)!;
     this.chip = this.board.chip;
     this.program = program;
+    this.bus = new Lines(rig.wiring, uid, this.board, () => this.at, (key, tr, en) => this.note(key, tr, en), this.carries);
     this.machine = new Machine(program.code, this, this.chip.kind);
     this.reset();
   }
@@ -148,6 +154,8 @@ export class Controller implements World {
       else this.hands.set(id, hand);
       this.rig.bench.drive(this.uid, id, hand);
     }
+    this.rig.wiring.now = this.at;
+    for (const id of ids) this.rig.wiring.tell(this.uid, id, hand);
     this.rig.changes++;
   }
 
@@ -211,10 +219,13 @@ export class Rig {
   controllers: Controller[] = [];
   /** Counts what programs did to their pins. */
   changes = 0;
+  /** The parts that understand messages. */
+  readonly wiring: Wiring;
   private off = false;
 
   constructor(bench: Bench, programs: ReadonlyMap<string, Compiled> = new Map()) {
     this.bench = bench;
+    this.wiring = new Wiring(bench, () => this.controllers);
     for (const [uid, program] of programs) this.load(uid, program);
   }
 
@@ -230,6 +241,7 @@ export class Rig {
   /** The circuit was changed while everything goes on. */
   move(bench: Bench): void {
     this.bench = bench;
+    this.wiring.move(bench);
     this.controllers = this.controllers.filter((c) => bench.project.items.some((p) => p.uid === c.uid));
   }
 
@@ -246,6 +258,7 @@ export class Rig {
   /** Lets time go on. Stops early after `work` milliseconds of computing. Returns the seconds that passed. */
   run(seconds: number, work = Infinity): number {
     const { bench, controllers } = this;
+    this.wiring.tend();
     if (!controllers.length) return bench.run(seconds, work);
     const begin = bench.time;
     const end = begin + seconds;
@@ -265,6 +278,7 @@ export class Rig {
         to = Math.max(bench.time, Math.min(to, c.at));
       }
       if (to > bench.time) bench.run(to - bench.time, Math.max(1, stop - performance.now()));
+      this.wiring.tend();
     }
     if (bench.short) this.off = true;
     return bench.time - begin;

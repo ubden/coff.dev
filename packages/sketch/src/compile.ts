@@ -1,7 +1,7 @@
 import type { Text } from '@coff/catalog';
 import { fromBytes, lex, toBytes } from './lex.ts';
-import { signature, type LibClass, type Library, type Signature } from './library.ts';
-import { copy, FnRef, Op, Ref, wrap, type Code, type FnInfo, type Machine, type Native } from './machine.ts';
+import { signature, typeOf, type LibClass, type Library, type Signature } from './library.ts';
+import { copy, FnRef, Op, Ref, wrap, type Chip, type Code, type FnInfo, type Machine, type Native } from './machine.ts';
 import { parse, type Program } from './parse.ts';
 import { closest, fail, type Problem, type Spot } from './problem.ts';
 import { ANY, BOOL, isChars, isNum, isText, isWhole, sameType, sizeOf, STRING, typeName, VOID, type Decl, type Expr, type Fn, type Num, type Sizes, type Stmt, type Struct, type Type } from './types.ts';
@@ -10,6 +10,8 @@ export interface Setting {
   sizes: Sizes;
   /** Headers by name. The one without a name is always there. */
   libraries: Record<string, Library>;
+  /** The kind of chip, for libraries that not every board has. */
+  family?: Chip['family'];
   /** Libraries that the core of this board includes by itself. */
   always?: Library[];
   /** Names the board gives a number: A0, LED_BUILTIN. */
@@ -102,6 +104,8 @@ export function compile(source: string, setting: Setting): Compiled {
       if (near) fail(at, `"${name}" bulunamadı. "${near}" mi demek istedin?`, `"${name}" was not found. Did you mean "${near}"?`);
       return fail(at, `"${name}" kütüphanesi burada henüz yok. Program gerçek kartta çalışır.`, `The library "${name}" is not here yet. The program works on a real board.`);
     }
+    const other = setting.family && lib.instead?.[setting.family];
+    if (other && at) fail(at, `Bu kartta "${name}" kütüphanesi yok. Yerine "${other}" yaz.`, `This board has no library "${name}". Write "${other}" instead.`);
     for (const n of lib.needs ?? []) include(n, undefined);
     used.push(lib);
   };
@@ -109,8 +113,9 @@ export function compile(source: string, setting: Setting): Compiled {
   const classes = new Map<string, LibClass>();
   for (const lib of used) for (const [name, c] of Object.entries(lib.classes ?? {})) classes.set(name, c);
 
+  const code = used.map((lib) => lib.code ?? '').join('\n').trim();
   // A String is a type of the language here; the library only brings its methods.
-  const program = parse(lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'));
+  const program = parse(lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'), code ? lex(code) : undefined);
   return new Compiler(program, setting, used, classes).all();
 }
 
@@ -155,6 +160,7 @@ class Compiler {
   private readonly libFunctions = new Map<string, Signature[]>();
   private readonly methods = new Map<string, Map<string, Signature[]>>();
   private readonly makers = new Map<string, Signature[]>();
+  private readonly libFields = new Map<string, Map<string, { type: Type; native: Native }>>();
   private readonly libNames = new Map<string, { type: Type; value: unknown }>();
   private readonly typesOf = new Map<Expr, Type>();
   private readonly lines = new Set<number>();
@@ -186,6 +192,7 @@ class Compiler {
       const list = new Map<string, Signature[]>();
       for (const [text, native] of Object.entries(c.methods)) this.enlist(list, signature(text, native, types));
       this.methods.set(name, list);
+      this.libFields.set(name, new Map(Object.entries(c.fields ?? {}).map(([text, read]) => [/\w+$/.exec(text)![0], { type: typeOf(text.replace(/\s*\w+$/, ''), types), native: (_m, self: never) => read(self) }])));
     }
   }
 
@@ -437,6 +444,8 @@ class Compiler {
       case 'member': {
         const shared = this.shared_(e);
         if (shared) return this.typeOf(shared);
+        const own = this.libField(e);
+        if (own) return own.type;
         const { list, i } = this.member(e);
         return list.fields[i]!.type;
       }
@@ -464,6 +473,8 @@ class Compiler {
   private binaryType(e: Extract<Expr, { k: 'binary' }>): Type {
     if (e.op === ',') return this.typeOf(e.b);
     const [a, b] = [this.typeOf(e.a), this.typeOf(e.b)];
+    const own = this.operator(e, a);
+    if (own) return own.ret;
     if (['==', '!=', '<', '>', '<=', '>=', '&&', '||'].includes(e.op)) return BOOL;
     if (isNum(a) && isNum(b)) {
       if (e.op === '<<' || e.op === '>>') return this.grown(a);
@@ -479,6 +490,12 @@ class Compiler {
     return fail(e.at, `"${e.op}" ${named(a).tr} ile ${named(b).tr} arasında çalışmaz.${wrong.k === 'string' ? ' Sayıya çevirmek için .toInt() yaz.' : ''}`, `"${e.op}" does not work between ${named(a).en} and ${named(b).en}.${wrong.k === 'string' ? ' Write .toInt() to get a number.' : ''}`);
   }
 
+  /** `now + span` between objects of a library. */
+  private operator(e: Extract<Expr, { k: 'binary' }>, a: Type): Signature | undefined {
+    const list = a.k === 'lib' ? this.methods.get(a.name)?.get(`operator${e.op}`) : undefined;
+    return list && this.pick(list, [e.b]);
+  }
+
   /** `lamp.count` where the count belongs to the class as a whole. */
   private shared_(e: Extract<Expr, { k: 'member' }>): Expr | undefined {
     let t = this.typeOf(e.of);
@@ -486,6 +503,13 @@ class Compiler {
     if (t.k !== 'struct' || t.fields.some((f) => f.name === e.name)) return undefined;
     const name = `${t.name}::${e.name}`;
     return this.scopes[0]!.has(name) ? { k: 'name', name, at: e.at } : undefined;
+  }
+
+  /** `receiver.command`, a value that a class of a library shows. */
+  private libField(e: Extract<Expr, { k: 'member' }>): { type: Type; native: Native } | undefined {
+    const t = this.typeOf(e.of);
+    const of = e.arrow && t.k === 'ptr' ? t.to : t;
+    return of.k === 'lib' ? this.libFields.get(of.name)?.get(e.name) : undefined;
   }
 
   private member(e: Extract<Expr, { k: 'member' }>): { list: Struct; i: number } {
@@ -577,7 +601,8 @@ class Compiler {
       case 'member':
         if (this.shared_(e)) return this.value(this.shared_(e)!);
         this.owner(e);
-        this.emit(Op.FIELD, this.member(e).i);
+        if (this.libField(e)) this.native(this.libField(e)!.native, 1);
+        else this.emit(Op.FIELD, this.member(e).i);
         return type;
       case 'index':
         if (this.typeOf(e.of).k === 'string') {
@@ -682,6 +707,7 @@ class Compiler {
     if (e.k === 'member') {
       const shared = this.shared_(e);
       if (shared) return this.tryPlace(shared);
+      if (this.libField(e)) return undefined;
       const { list, i } = this.member(e);
       this.owner(e);
       this.push(i);
@@ -721,7 +747,7 @@ class Compiler {
 
   private hasPlace(e: Expr): boolean {
     if (e.k === 'name') return !!this.find(e.name) || this.field(e.name) >= 0;
-    if (e.k === 'member') return true;
+    if (e.k === 'member') return !this.libField(e);
     if (e.k === 'index') return this.typeOf(e.of).k !== 'string';
     if (e.k === 'unary') return e.op === '*' ? this.typeOf(e.of).k !== 'fn' : e.op === '++' || e.op === '--';
     return e.k === 'call' && this.callRet(e).k === 'ref';
@@ -944,6 +970,12 @@ class Compiler {
     if (op === ',') {
       this.drop(e.a);
       return this.value(e.b);
+    }
+    const own = this.operator(e, this.typeOf(e.a));
+    if (own) {
+      this.value(e.a);
+      this.callNative(own, [e.b], false, 1);
+      return own.ret;
     }
     if (op === '&&' || op === '||') {
       this.truth(e.a);

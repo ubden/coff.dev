@@ -1,4 +1,4 @@
-import { BLEED, itemSolids, paintItem, PCB_THICKNESS, pcbMaterial, rectPath, type Item, type Material, type PlacedSolid, type PropValues, type Solid } from '@coff/catalog';
+import { BLEED, itemSolids, paintItem, paintTurning, PCB_THICKNESS, pcbMaterial, rectPath, type Item, type Material, type PlacedSolid, type PropValues, type Solid, type Turning } from '@coff/catalog';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -172,13 +172,13 @@ function flip(g: THREE.BufferGeometry): void {
   for (let i = 0; i < normal.count; i++) normal.setZ(i, -normal.getZ(i));
 }
 
-/** Drawing seen from above as texture coordinates. */
-function project(g: THREE.BufferGeometry, item: Item): void {
+/** Drawing seen from above as texture coordinates. The picture begins at -x and -y. */
+function project(g: THREE.BufferGeometry, [w, h]: readonly [number, number], x: number, y = x): void {
   const p = g.getAttribute('position');
   const uv = new Float32Array(p.count * 2);
   for (let i = 0; i < p.count; i++) {
-    uv[i * 2] = (p.getX(i) + BLEED) / (item.size[0] + 2 * BLEED);
-    uv[i * 2 + 1] = 1 - (p.getZ(i) + BLEED) / (item.size[1] + 2 * BLEED);
+    uv[i * 2] = (p.getX(i) + x) / w;
+    uv[i * 2 + 1] = 1 - (p.getZ(i) + y) / h;
   }
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
 }
@@ -205,7 +205,7 @@ export function makeBody(item: Item, props: PropValues | undefined, materials: M
   };
   const lid = (g: THREE.BufferGeometry) => {
     const made = bare(g);
-    project(made, item);
+    project(made, [item.size[0] + 2 * BLEED, item.size[1] + 2 * BLEED], BLEED);
     lids.push(made);
   };
 
@@ -234,10 +234,31 @@ export function makeBody(item: Item, props: PropValues | undefined, materials: M
     if (top && !look(s.solid.material).glass) lid(top);
   }
 
+  const step = Math.min(14, 2048 / Math.max(item.size[0] + 2 * BLEED, item.size[1] + 2 * BLEED));
+  return finish(groups, lids, paintItem(item, props, step, true), materials);
+}
+
+/** A piece that turns around the upright axis through the origin. `base`: height of the surface it belongs to. */
+export function makePiece(turning: Turning, base: number, materials: Materials): Body {
+  const groups = new Map<Material, THREE.BufferGeometry[]>();
+  const lids: THREE.BufferGeometry[] = [];
+  const side = 2 * (turning.reach + 1);
+  for (const solid of turning.solids) {
+    const made = build({ solid, at: [0, 0], rot: 0 }, base);
+    groups.set(solid.material, [...(groups.get(solid.material) ?? []), bare(made.side)]);
+    if (!made.top) continue;
+    const top = bare(made.top);
+    project(top, [side, side], side / 2);
+    lids.push(top);
+  }
+  return finish(groups, lids, paintTurning(turning, 14), materials);
+}
+
+/** One mesh for each material, and one for all faces that show the drawing. */
+function finish(groups: Map<Material, THREE.BufferGeometry[]>, lids: THREE.BufferGeometry[], picture: HTMLCanvasElement, materials: Materials): Body {
   const parts: Body['parts'] = [];
   for (const [m, list] of groups) parts.push({ geometry: mergeGeometries(list), material: materials.get(m) });
-  const step = Math.min(14, 2048 / Math.max(item.size[0] + 2 * BLEED, item.size[1] + 2 * BLEED));
-  const texture = new THREE.CanvasTexture(paintItem(item, props, step));
+  const texture = new THREE.CanvasTexture(picture);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
   // The picture lies on faces of the same height; the offset keeps the two from flickering when seen from far away.

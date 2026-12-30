@@ -6,6 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { itemHeight, makeBody, Materials, pinTop, standing, type Body } from './body.ts';
+import { Extra } from './extra.ts';
 import { Glow } from './glow.ts';
 
 interface View {
@@ -36,6 +37,7 @@ export class World {
   private readonly controls: OrbitControls;
   private readonly sun = new THREE.DirectionalLight('#fff4e4', 2.1);
   private readonly kinds = new Map<string, Kind>();
+  private readonly extras = new Map<string, Extra>();
   private readonly bodies = new THREE.Group();
   private readonly glow = new Glow();
   private readonly sky = new THREE.HemisphereLight('#cfe6ef', '#0c1216', 0.5);
@@ -147,6 +149,7 @@ export class World {
     cancelAnimationFrame(this.frame);
     this.controls.dispose();
     for (const kind of this.kinds.values()) this.drop(kind);
+    for (const extra of this.extras.values()) extra.dispose();
     this.clear(this.wires);
     this.clear(this.marks);
     this.glow.dispose();
@@ -194,12 +197,32 @@ export class World {
         mesh.boundingBox = null;
       }
     }
+    this.furnish();
     this.drawWires();
     this.drawLive();
     this.drawMarks();
     this.light();
     if (first) this.fit();
     this.invalidate();
+  }
+
+  /** Pieces that turn, displays and digits belong to one item each. */
+  private furnish(): void {
+    for (const [uid, extra] of this.extras) {
+      if (this.views.get(uid)?.key === extra.key) continue;
+      extra.dispose();
+      this.extras.delete(uid);
+    }
+    for (const { placed, item, key, matrix } of this.views.values()) {
+      let extra = this.extras.get(placed.uid);
+      if (!extra) {
+        if (!Extra.needed(item, placed.props)) continue;
+        this.extras.set(placed.uid, (extra = new Extra(key, placed, item, this.materials)));
+        this.scene.add(extra.group);
+      }
+      extra.group.matrix.copy(matrix);
+      extra.group.matrixWorldNeedsUpdate = true;
+    }
   }
 
   private populate(kind: Kind, count: number): void {
@@ -359,6 +382,8 @@ export class World {
 
   private drawLive(): void {
     const { live, glow } = this;
+    // An arm that moves takes its shadow along.
+    for (const extra of this.extras.values()) if (extra.show(live)) this.renderer.shadowMap.needsUpdate = true;
     glow.begin();
     for (const { placed, item, base } of live ? this.views.values() : []) {
       const shine = (at: Point, height: number, size: number, color: string, alpha: number) => {
@@ -371,9 +396,13 @@ export class World {
       const top = itemHeight(item, placed.props);
       for (const light of itemLights(item, placed.props)) {
         const pin = light.signal?.slice(light.signal.indexOf(':') + 1);
-        const { on, level = 1 } = live!.read(placed.uid, pin ?? '') ?? {};
+        const { on, level = 1, color } = live!.read(placed.uid, pin ?? '') ?? {};
         if (light.signal?.startsWith('pin-low:') ? on !== false : !on) continue;
-        shine(light.at, item.pcb ? standing(item) + 3 : top, light.r * 7 * (0.5 + 0.5 * level), light.color, 0.25 + 0.75 * level);
+        const tone = color === undefined ? light.color : `#${color.toString(16).padStart(6, '0')}`;
+        const height = item.pcb ? standing(item) + 3 : top;
+        // The bar of a digit lights up as a body of its own and only glimmers around it.
+        if (light.to) shine([(light.at[0] + light.to[0]) / 2, (light.at[1] + light.to[1]) / 2], height, light.r * 9, tone, 0.3 * level);
+        else shine(light.at, height, light.r * 7 * (0.5 + 0.5 * level), tone, 0.25 + 0.75 * level);
       }
     }
     glow.end();

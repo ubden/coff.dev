@@ -1,4 +1,5 @@
 import type { PinHand } from '@coff/project';
+import type { Bus } from './wiring.ts';
 import { fail, SketchError, type Problem } from './problem.ts';
 
 /** A place that holds a value: what `&x` gives. */
@@ -60,6 +61,8 @@ export interface World {
   level(pin: number): 0 | 1;
   /** Volts on a pin. Undefined when nothing holds it. */
   volts(pin: number): number | undefined;
+  /** The parts it can talk to. */
+  readonly bus: Bus;
   /** Bytes for the computer. */
   print(bytes: string): void;
   /** Bytes from the computer that the program has not read yet. */
@@ -86,6 +89,8 @@ export interface Chip {
   volts: number;
   adcBits: number;
   adcVolts: number;
+  /** Pins of I2C and SPI when the program names none. */
+  lines: { sda?: number; scl?: number; mosi?: number; miso?: number; sck?: number; ss?: number };
 }
 
 export interface ChipPin {

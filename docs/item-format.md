@@ -86,13 +86,32 @@ Boards also name the speed and memory of their main chip: `clockMegahertz`, `fla
 }
 ```
 
-- `as`: one of the behaviours in [works.ts](../packages/catalog/src/works.ts), with a sentence about each: `gates`, `timer`, `ring-counter`, `shift-out`, `shift-in`, `decoder`, `digit-driver`, `flip-flops`, `comparators`, `amplifiers`, `pull-downs`, `half-bridges`, `h-bridges` and `selector`.
+- `as`: one of the behaviours in [works.ts](../packages/catalog/src/works.ts), with a sentence about each: `gates`, `timer`, `ring-counter`, `shift-out`, `shift-in`, `decoder`, `digit-driver`, `flip-flops`, `comparators`, `amplifiers`, `pull-downs`, `half-bridges`, `h-bridges`, `selector`, `sensor`, `ranger`, `servo`, `stepper`, `step-driver`, `encoder` and `level-shifter`.
 - `pins`: which pin does which job, one name or a list. The jobs of each behaviour are in the same file. Lists that belong together stand in the same order: the first input belongs to the first output.
 - `drive`: how strong the outputs are. Each pair is the voltage that the output loses and the current in mA that flows then, both rising. `high` counts from the supply down, `low` from ground up. In the example a pin that is 1 loses 0.2 V at 4 mA, so 4.3 V are left of 4.5 V. Take the typical values of the datasheet, not the guaranteed ones: the app shows what usually happens. Give several supplies when the datasheet has them; the app works out the ones in between. A first pair with 0 mA says that nothing flows below that voltage.
 - `levels`: when an input changes to 1 (`up`) and back to 0 (`down`), as a share of the supply or, with `"of": "volts"`, in volts. Needed for Schmitt triggers and for inputs that do not follow the supply. Without it an input changes at half the supply.
 - `open`: inputs that something on the module holds at 1 while no wire is connected, for example a jumper.
 
-A new behaviour is a function in [chips.ts](../packages/project/src/chips.ts). It needs a test in `chips.test.ts` with a real part from the catalogue.
+- `gives`: for a `sensor`, what each output does for each value of the surroundings, for example 10 mV for each degree. Points in between are worked out.
+- `turns`: for motors, how far and how fast they turn, and which pulse means which angle.
+
+A new behaviour is a function in [chips.ts](../packages/project/src/chips.ts) or, for things that move or feel, in [movers.ts](../packages/project/src/movers.ts). It needs a test with a real part from the catalogue.
+
+### Parts that understand messages
+
+Displays, digital sensors and other parts with I2C, SPI or a protocol of their own have the name of their chip as behaviour: `"as": "ssd1306"`. The names are in the list `DEVICES` in the same file. Their pins need the right `functions`, such as `I2C SDA` or `SPI SCK`, because the app follows the wires from there to the board.
+
+What the bytes mean is written once for each chip, in [packages/sketch/src/devices](../packages/sketch/src/devices). The libraries that programs use to talk to them are in [packages/sketch/src/libraries](../packages/sketch/src/libraries). A new chip needs a class in the first folder and usually a library in the second, both written by us from the datasheet and the public functions of the library. Do not copy code from libraries under the GPL or LGPL. The test runs a real program against a real part, as in `oled.test.ts`.
+
+## What a sensor feels
+
+`senses` lists what a person can change around a part while the power is on. Each entry becomes a slider or a button in the app.
+
+```
+"senses": [{"id": "celsius", "min": -40, "max": 80, "source": "datasheet"}, {"id": "humidity"}]
+```
+
+The names, units and usual ranges are in [senses.ts](../packages/catalog/src/senses.ts). Give `min` and `max` only where the part has another range than usual, with the source for it.
 
 ## Features
 

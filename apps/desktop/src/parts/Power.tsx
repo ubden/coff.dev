@@ -1,4 +1,4 @@
-import type { Item } from '@coff/catalog';
+import { senseOf, type Item, type Sense } from '@coff/catalog';
 import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, nameOf, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
 import { useReducer } from 'react';
@@ -75,6 +75,8 @@ export function PinByProgram({ run, placed, pin }: { run: Run; placed: Placed; p
       </button>
     );
   }
+  const line = number === undefined ? undefined : c.carries.get(number);
+  if (line) return <span className="by-program on">{line}</span>;
   const hand = c.hands.get(pin);
   const output = isPulse(hand) || hand === 'high' || hand === 'low';
   return <span className={`by-program ${output && hand !== 'low' ? 'on' : ''}`}>{isPulse(hand) ? `PWM ${percent(hand.duty)}` : hand === 'high' ? '1' : hand === 'low' ? '0' : text(T.pinIn)}</span>;
@@ -155,8 +157,50 @@ const Fact = ({ name, value }: { name: string; value: string }) => (
   </div>
 );
 
-/** Button, switch, knob or light: what a hand does to a part. */
-export function ItemHands({ hands, setHands, placed, item }: Pick<Place, 'hands' | 'setHands' | 'placed' | 'item'>) {
+type Handed = Pick<Place, 'hands' | 'setHands' | 'placed' | 'item'>;
+
+/** Can a person do something with this part while the power is on? */
+const isMovable = (item: Item): boolean => hasContacts(item) || isKnob(item) || !!item.varies || !!item.senses?.length;
+
+/** Button, switch, knob, light or the warmth around a sensor: what a hand does to a part. */
+export function ItemHands(props: Handed) {
+  return (
+    <>
+      <Turned {...props} />
+      {props.item.senses?.map((sense) => <Around key={sense.id} {...props} sense={sense} />)}
+      <Contacts {...props} />
+    </>
+  );
+}
+
+/** What a sensor feels. */
+function Around({ hands, setHands, placed, sense }: Handed & { sense: Sense }) {
+  const text = useText();
+  const number = useNumber();
+  const { id, title, unit, min, max, start, step, wide, flips } = senseOf(sense);
+  const value = hands.get(placed.uid)?.sense?.[id] ?? start;
+  const set = (v: number) => setHands(withHands(hands, placed.uid, { sense: { ...hands.get(placed.uid)?.sense, [id]: v } }));
+  if (flips)
+    return (
+      <button type="button" className={`press ${value ? 'down' : ''}`} aria-pressed={value > 0} onClick={() => set(value ? 0 : 1)}>
+        {text(title)}
+      </button>
+    );
+  // Over several powers of ten each step of the slider is a share and not an amount.
+  const least = Math.max(min, step);
+  const [at, from] = wide ? [Math.log(value / least) / Math.log(max / least), (t: number) => Number((least * (max / least) ** t).toPrecision(2))] : [value, (v: number) => v];
+  return (
+    <label className="turn">
+      <span>
+        {text(title)}
+        <b>{unit === '%' ? text({ tr: `%${number(value)}`, en: `${number(value)}%` }) : `${number(value)}${unit === '°' ? '' : ' '}${unit}`}</b>
+      </span>
+      <input type="range" min={wide ? 0 : min} max={wide ? 1 : max} step={wide ? 0.005 : step} value={at} onChange={(e) => set(from(e.target.valueAsNumber))} />
+    </label>
+  );
+}
+
+function Turned({ hands, setHands, placed, item }: Handed) {
   const text = useText();
   const round = useRound();
   const hand = hands.get(placed.uid);
@@ -180,6 +224,12 @@ export function ItemHands({ hands, setHands, placed, item }: Pick<Place, 'hands'
       </label>
     );
   }
+  return null;
+}
+
+function Contacts({ hands, setHands, placed, item }: Handed) {
+  const text = useText();
+  const hand = hands.get(placed.uid);
   if (!hasContacts(item)) return null;
   const contacts = item.contacts!;
   const closed = (i: number) => !!hand?.closed?.includes(i);
@@ -206,9 +256,11 @@ export function ItemHands({ hands, setHands, placed, item }: Pick<Place, 'hands'
 
 /** What flows through a part right now. */
 export function ItemNow(props: Place) {
-  const { placed, item, solved } = props;
+  const { placed, item, solved, run } = props;
   const text = useText();
   const facts = useFacts(item, placed.uid, solved);
+  const stands = run.stands(placed.uid);
+  if (stands !== undefined) facts.push([text(T.stands), `${Math.round(stands)}°`]);
   return (
     <section className="now">
       <h3>{text(T.powerNow)}</h3>
@@ -310,7 +362,7 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
     return item ? [{ placed, item }] : [];
   });
   const boards = present.filter(({ item }) => item.kind === 'board');
-  const movable = present.filter(({ item }) => item.kind === 'part' && (hasContacts(item) || isKnob(item) || item.varies));
+  const movable = present.filter(({ item }) => item.kind === 'part' && isMovable(item));
   const skipped = present.filter(({ placed, item }) => solved.skipped.includes(placed.uid) && isFed(item, placed.uid, solved));
   if (!solved.settled) return <p className="note caution"><Icon name="warn" /><span>{text(T.powerLost)}</span></p>;
   if (!boards.length && !present.some(({ item }) => item.category === 'power')) return <p className="quiet">{text(T.powerNoBoard)}</p>;
@@ -331,7 +383,9 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
       )}
       {boards.map(({ placed, item }) => {
         const c = props.run.controller(placed.uid);
-        const pins = pinsToSet(item, (pin) => !!nets.of(placed.uid, pin) || !!c?.used.has(c.board.numbers.get(pin) ?? -1)).filter((pin) => !c || c.used.has(c.board.numbers.get(pin) ?? -1));
+        // The Uno has holes for SDA and A4, which are the same pin. The one with a wire stands for both.
+        const twin = (pin: string) => (c?.board.ids.get(c.board.numbers.get(pin) ?? -1) ?? []).some((other) => other !== pin && !nets.of(placed.uid, pin) && !!nets.of(placed.uid, other));
+        const pins = pinsToSet(item, (pin) => !!nets.of(placed.uid, pin) || !!c?.used.has(c.board.numbers.get(pin) ?? -1)).filter((pin) => !c || (c.used.has(c.board.numbers.get(pin) ?? -1) && !twin(pin)));
         return (
           pins.length > 0 && (
             <section key={placed.uid} className="now">

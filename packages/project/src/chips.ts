@@ -1,6 +1,7 @@
-import { jobOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
+import { isDevice, jobOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
 import { Block, Line, type Part } from './flow.ts';
 import { above, clamp } from './math.ts';
+import { buildMover } from './movers.ts';
 
 /** What a chip needs from the circuit it sits in. */
 export interface Socket {
@@ -9,9 +10,14 @@ export interface Socket {
   node(pin: string): number;
   wired(pin: string): boolean;
   add<P extends Part>(part: P): P;
-  /** Amplifiers are found in steps, from a weak one to the real one. */
   /** One more node, inside the chip. */
   inner(): number;
+  /** Seconds since the power was switched on. */
+  now(): number;
+  /** What the person set around the part. */
+  sense(id: string): number;
+  /** Calls back when the hands of the person moved, and once at the start. */
+  follow(moved: () => void): void;
 }
 
 /** A chip that switches: it watches voltages and changes its outputs when one of them crosses a line. */
@@ -26,9 +32,21 @@ export interface Chip {
   since: number;
   /** What it remembers. Survives when the circuit around it is changed. */
   memory: number[];
+  /** Second at which it wants to do something by itself. */
+  alarm: number;
+  ring?(): void;
+  /** Everything in its memory that decides how it acts on the circuit. Without it that is all of it. */
+  mark?(): string;
+  /** How far the piece that turns has come, in degrees clockwise, and the number a person wants to read. */
+  turn?(): Turn;
 }
 
-type Level = boolean | undefined;
+export interface Turn {
+  turn: number;
+  shows: number;
+}
+
+export type Level = boolean | undefined;
 
 /** Amplification of an amplifier that nothing holds back. */
 const GAIN = 1e5;
@@ -75,13 +93,33 @@ const DIGITS = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7c, 0x07, 0x7f, 0x67];
 
 const number = (bits: boolean[]): number => bits.reduce((sum, bit, i) => sum + (bit ? 2 ** i : 0), 0);
 
-/** Builds the chip into the circuit. Undefined for amplifiers: they follow their inputs without switching. */
+/** What the builders of all behaviours share. */
+export interface Kit {
+  works: Works;
+  socket: Socket;
+  chip: Chip;
+  list(job: string): string[];
+  /** Nodes of the supply and of ground. */
+  vcc: number;
+  gnd: number;
+  /** Their pins. */
+  plus: string | undefined;
+  minus: string;
+  watch(f: Chip['watch'][number]): number;
+  input(pin: string): number;
+  inputs(job: string): number[];
+  /** The bit at this place, or `missing` when the chip has no such pin. */
+  bit(i: number | undefined, missing?: boolean): boolean;
+}
+
+/** Builds the chip into the circuit. Undefined for parts that never switch, such as amplifiers. */
 export function buildChip(works: Works, socket: Socket): Chip | undefined {
+  if (isDevice(works)) return undefined;
   const { uid, item, node, add } = socket;
   const list = (job: string) => jobOf(works, job);
   const supplies = item.pins.filter((p) => p.kind === 'supply').map((p) => p.id);
   const plus = supplies.find((id) => id !== list('power')[0]) ?? supplies[0];
-  const minus = item.pins.find((p) => p.kind === 'ground')!.id;
+  const minus = item.pins.find((p) => p.kind === 'ground')?.id ?? item.pins[0]!.id;
   const [vcc, gnd] = [node(plus ?? minus), node(minus)];
   const [high, low] = [strength(works.drive ?? [], 'high'), strength(works.drive ?? [], 'low')];
   const levels = works.levels ?? { up: 0.5, down: 0.48 };
@@ -105,7 +143,7 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
     return undefined;
   }
 
-  const chip: Chip = { uid, watch: [], bits: [], react: () => undefined, memory: [], since: 0 };
+  const chip: Chip = { uid, watch: [], bits: [], react: () => undefined, memory: [], since: 0, alarm: Infinity };
   const watch = (f: Chip['watch'][number]): number => (chip.bits.push(false), chip.watch.push(f) - 1);
   const least = 0.85 * (item.limits.supplyVoltsMin?.value ?? 2);
   if (plus) watch((v) => v[vcc]! - v[gnd]! - least);
@@ -121,6 +159,7 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
   };
   const inputs = (job: string) => list(job).map(input);
   const bit = (i: number | undefined, missing = false): boolean => (i === undefined ? missing : chip.bits[i]!);
+  if (buildMover({ works, socket, chip, list, vcc, gnd, plus, minus, watch, input, inputs, bit })) return chip;
 
   /** An output with its strength. `power`: pin that feeds it. */
   const output = (pin: string, power = plus): ((level: Level) => void) => {

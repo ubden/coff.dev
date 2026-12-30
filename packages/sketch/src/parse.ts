@@ -22,9 +22,9 @@ const ASSIGN = new Set(['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<
 /** Functions of libraries that take values between < and >. */
 const POINTED = new Set(['addLeds']);
 
-/** Reads the words of a program. `libs` are the classes that its libraries bring. */
-export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>): Program {
-  const { tokens } = lexed;
+/** Reads the words of a program. `libs` are the classes that its libraries bring, `before` is what they bring in C++. */
+export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before?: Lexed): Program {
+  const tokens = before ? [...before.tokens.slice(0, -1).map((t) => ({ ...t, line: 0 })), ...lexed.tokens] : lexed.tokens;
   const types = basicTypes(sizes);
   for (const name of libs) types.set(name, { k: 'lib', name } satisfies Lib);
   const INT = types.get('int') as Num;

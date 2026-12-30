@@ -1,6 +1,7 @@
 import { isFeatureName } from './features.ts';
 import { isLimitName } from './limits.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
+import { checkSenses } from './senses.ts';
 import { SYMBOLS } from './symbols/index.ts';
 import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
 import { checkWorks } from './works.ts';
@@ -11,8 +12,11 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'leds', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'senses', 'leds', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
+
+/** Behaviours that work without a supply of their own. */
+const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper']);
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
 export function validateItem(data: unknown, folder?: string): string[] {
@@ -186,10 +190,11 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     for (const f of ['I2C SDA', 'I2C SCL']) if (!item.pins.some((p) => p.functions?.includes(f))) bad('i2c', `no pin has the function "${f}"`);
   }
 
+  checkSenses(item, (what) => bad('senses', what));
   if (item.works) {
-    checkWorks(item.works, pins, (what) => bad('works', what));
+    checkWorks(item.works, pins, new Set(item.senses?.map((s) => s.id)), (what) => bad('works', what));
     cites('works', item.works.source);
-    for (const kind of ['supply', 'ground']) if (item.works.as !== 'pull-downs' && !item.pins.some((p) => p.kind === kind)) bad('works', `needs a pin of the kind "${kind}"`);
+    for (const kind of ['supply', 'ground']) if (!NO_SUPPLY.has(item.works.as) && !item.pins.some((p) => p.kind === kind)) bad('works', `needs a pin of the kind "${kind}"`);
   }
 
   // Props

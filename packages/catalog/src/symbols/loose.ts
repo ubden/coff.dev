@@ -264,7 +264,15 @@ export const screen = define<{
   screen: (p) => ({ at: [0, 0], size: [p.w, p.h], pixels: p.pixels }),
 });
 
-/** Small hobby servo from above, output shaft near the top. `angle` 0..180. */
+/** The white arm on a servo, pointing up at 0 degrees. */
+const arm = (pen: Pen, length: number): void => {
+  pen.shadow(-1.6, -length, 3.2, length + 3, 1.6, 4);
+  pen.path(`M-2.6 0L-1.5 ${0.6 - length}A1.5 1.5 0 0 1 1.5 ${0.6 - length}L2.6 0A2.6 2.6 0 0 1 -2.6 0z`, { fill: { linear: [-2.6, 0, 2.6, 0], stops: [[0, '#ffffff'], [1, '#c9cdd1']] }, stroke: '#8f959b', width: 0.14 });
+  for (let i = 0; i < Math.floor((length - 4) / 2); i++) pen.circle(0, -5 - i * 2, 0.42, { fill: '#6d7379' });
+  pen.circle(0, 0, 1.2, { fill: '#d5d9dd', stroke: '#70767c', width: 0.2 });
+};
+
+/** Small hobby servo from above, output shaft near the top. `angle` 0..180: 0 is to the right, as with the real ones. */
 export const servo = define<{ w: number; h: number; tone?: string; angle?: number; label?: string }>({
   size: (p) => [p.w, p.h + 9.6],
   draw: (pen, p) => {
@@ -279,19 +287,49 @@ export const servo = define<{ w: number; h: number; tone?: string; angle?: numbe
     if (p.label) pen.text(0, p.h * 0.26, p.label, { size: 2.4, color: '#ffffff', weight: 700, opacity: 0.85 });
     const sy = -p.h / 2 + p.w / 2;
     pen.circle(0, sy, p.w * 0.46, { fill: lighter(t, 0.12), stroke: darker(t, 0.35), width: 0.16 });
-    pen.group([0, sy], (p.angle ?? 90) - 90, (g) => {
-      g.shadow(-1.6, -14, 3.2, 17, 1.6, 4);
-      g.path('M-2.6 0L-1.5 -13.4A1.5 1.5 0 0 1 1.5 -13.4L2.6 0A2.6 2.6 0 0 1 -2.6 0z', { fill: { linear: [-2.6, 0, 2.6, 0], stops: [[0, '#ffffff'], [1, '#c9cdd1']] }, stroke: '#8f959b', width: 0.14 });
-      for (let i = 0; i < 5; i++) g.circle(0, -5 - i * 2, 0.42, { fill: '#6d7379' });
-      g.circle(0, 0, 1.2, { fill: '#d5d9dd', stroke: '#70767c', width: 0.2 });
-    });
   },
   solids: (p) => [
     { body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, 22.5], material: paint(p.tone ?? '#2f6fd0') },
     { body: 'box', at: [0, 0], size: [p.w, p.h + 9.6], z: [15.5, 18], material: paint(p.tone ?? '#2f6fd0') },
     { body: 'cylinder', at: [0, -p.h / 2 + p.w / 2], r: p.w * 0.46, z: [22.5, 26.5], material: paint(p.tone ?? '#2f6fd0') },
-    { body: 'box', at: [0, -p.h / 2 + p.w / 2 - 6.5], size: [4, 16], z: [27, 28.6], material: 'plastic-white', radius: 1.8 },
   ],
+  turns: (p) => ({
+    at: [0, -p.h / 2 + p.w / 2],
+    start: 90 - (p.angle ?? 90),
+    reach: 15,
+    draw: (pen) => arm(pen, 14),
+    solids: [{ body: 'box', at: [0, -6.5], size: [4, 16], z: [27, 28.6], material: 'plastic-white', radius: 1.8 }],
+  }),
+});
+
+/**
+ * The shaft of a motor from above. `arm`: a white arm of this length sits on it, otherwise a small red mark
+ * shows how it turns. `flat`: how wide the shaft is where it is filed off.
+ */
+export const shaft = define<{ d: number; from?: number; height: number; tone?: string; flat?: number; arm?: number }>({
+  size: (p) => [p.d, p.d],
+  draw: () => undefined,
+  turns: (p) => {
+    const [r, tone, f] = [p.d / 2, p.tone ?? '#c3c9cd', (p.flat ?? p.d) / 2];
+    return {
+      at: [0, 0],
+      start: 0,
+      reach: Math.max(r, p.arm ?? 0) + 1,
+      draw: (pen) => {
+        const x = Math.sqrt(Math.max(0, r * r - f * f));
+        const fill = { linear: [-r, -r, r, r] as [number, number, number, number], stops: [[0, lighter(tone, 0.3)], [0.5, tone], [1, darker(tone, 0.3)]] as [number, string][] };
+        pen.shadow(-r, -r, p.d, p.d, r, 2);
+        if (x > 0.05) pen.path(`M${-x} ${-f}H${x}A${r} ${r} 0 0 1 ${x} ${f}H${-x}A${r} ${r} 0 0 1 ${-x} ${-f}z`, { fill, stroke: darker(tone, 0.5), width: 0.12 });
+        else pen.circle(0, 0, r, { fill, stroke: darker(tone, 0.5), width: 0.12 });
+        if (p.arm) arm(pen, p.arm);
+        else pen.line([[0, -r * 0.86], [0, 0]], '#e0352b', Math.max(0.35, r * 0.26));
+      },
+      solids: [
+        { body: 'cylinder', at: [0, 0], r, z: [p.from ?? 0, p.height], material: 'metal' },
+        ...(p.arm ? [{ body: 'box' as const, at: [0, 1 - p.arm / 2] as [number, number], size: [4, p.arm + 2] as [number, number], z: [p.height, p.height + 1.6] as [number, number], material: 'plastic-white' as const, radius: 1.8 }] : [{ body: 'box' as const, at: [0, -r * 0.45] as [number, number], size: [Math.max(0.5, r * 0.3), r * 0.9] as [number, number], z: [p.height, p.height + 0.3] as [number, number], material: '#e0352b' as const }]),
+      ],
+    };
+  },
 });
 
 /** Small DC motor lying on its side, shaft towards -y. */

@@ -42,6 +42,7 @@ export const SYMBOLS = {
   vented: loose.vented,
   screen: loose.screen,
   servo: loose.servo,
+  shaft: loose.shaft,
   motor: loose.motor,
   terminal: loose.terminal,
   block: loose.block,
@@ -93,6 +94,6 @@ type Bound<P> = { [K in keyof P]: P[K] | `$${string}` };
 
 export type Shape = { [K in SymbolName]: Placed & { use: K } & Bound<ParamsOf<K>> }[SymbolName];
 
-export type { Light, Screen, SymbolDef } from './define.ts';
+export type { Light, Screen, SymbolDef, Turning } from './define.ts';
 export { LED_COLORS, type LedColor, type LightSignal } from './board.ts';
 export { resistorBands } from './loose.ts';

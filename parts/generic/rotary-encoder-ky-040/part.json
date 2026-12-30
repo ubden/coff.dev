@@ -49,6 +49,8 @@
     "supplyVoltsMax": {"value": 5, "source": "proto", "where": "Module Connections, '+' = Vcc (3.3 - 5V)", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta en çok 3,3 V ver.", "en": "Only with a 5 V board. With a 3.3 V board give it 3.3 V at most."}},
     "supplyMilliamps": {"value": 1, "source": "handson", "where": "Page 3, Rotary Encoder Schematic, R2 and R3 10K; calculated as 2 x 5 V / 10 kOhm", "when": {"tr": "5 V ile ve iki kontak da kapalıyken, hesapla bulundu.", "en": "At 5 V with both contacts closed, found by calculation."}}
   },
+  "senses": [{"id": "notches"}],
+  "works": {"as": "encoder", "pins": {"a": "CLK", "b": "DT"}, "source": "handson", "where": "Pulse picture: turned with the clock, CLK changes before DT"},
   "guide": [
     {"text": {"tr": "GND pinini kartın GND pinine bağla. + pinini 5 V kartta 5 V pinine, 3,3 V kartta (ESP32, Pico) 3,3 V pinine bağla.", "en": "Connect GND to GND of the board. Connect + to 5 V on a 5 V board and to 3.3 V on a 3.3 V board (ESP32, Pico)."}, "pins": ["GND", "VCC"]},
     {"text": {"tr": "CLK ve DT pinlerini iki dijital pine bağla. Hızlı çevirince tık kaçırmamak için, değişimi programa hemen haber verebilen (interrupt) pinleri seç; Uno kartında bunlar 2 ve 3 numaralı pinlerdir.", "en": "Connect CLK and DT to two digital pins. So that no click is missed when you turn it fast, choose pins that can report a change to the program at once (interrupt); on an Uno these are pins 2 and 3."}, "pins": ["CLK", "DT"]},

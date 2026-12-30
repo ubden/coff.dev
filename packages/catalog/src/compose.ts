@@ -1,6 +1,6 @@
 import { darker, lighter, n, Pen, rectPath, type Material, type Op, type Solid } from './pen.ts';
 import { allProps, type PropValues } from './props.ts';
-import { SYMBOLS, type Light, type Screen, type Shape, type SymbolDef, type SymbolName } from './symbols/index.ts';
+import { SYMBOLS, type Light, type Screen, type Shape, type SymbolDef, type SymbolName, type Turning } from './symbols/index.ts';
 import type { Item, PcbColor, Pin, Point, Text } from './types.ts';
 
 const PCB: Record<PcbColor, string> = {
@@ -100,8 +100,11 @@ function pinText(pen: Pen, item: Item): void {
   }
 }
 
-/** The whole item as drawing operations, in millimetres from its top left corner. */
-export function drawItem(item: Item, values: PropValues = {}): Op[] {
+/**
+ * The whole item as drawing operations, in millimetres from its top left corner. `still`: without the pieces
+ * that turn, for views that draw those on their own, see `itemTurning`.
+ */
+export function drawItem(item: Item, values: PropValues = {}, still = false): Op[] {
   const pen = new Pen();
   const [w, h] = item.size;
   if (item.pcb) {
@@ -116,7 +119,12 @@ export function drawItem(item: Item, values: PropValues = {}): Op[] {
     pen.path(d, { stroke: lighter(color, 0.3), width: 0.1, opacity: 0.5 });
   }
   const shapes = resolve(item, values);
-  for (const s of shapes) pen.group(s.at, s.rot, (g) => s.def.draw(g, s.params));
+  for (const s of shapes)
+    pen.group(s.at, s.rot, (g) => {
+      s.def.draw(g, s.params);
+      const t = still ? undefined : s.def.turns?.(s.params);
+      if (t) g.group(t.at, t.start, (inner) => t.draw(inner));
+    });
   for (const pin of item.pins) drawPad(pen, pin, item.size);
   pinText(pen, item);
   return pen.ops;
@@ -144,8 +152,23 @@ export function itemSolids(item: Item, values: PropValues = {}): PlacedSolid[] {
   );
 }
 
+/** The pieces that turn. `at` is the axis on the item, `start` counts from the item. */
+export function itemTurning(item: Item, values: PropValues = {}): Turning[] {
+  return resolve(item, values).flatMap((s) => {
+    const t = s.def.turns?.(s.params);
+    return t ? [{ ...t, at: place(t.at, s.at, s.rot), start: t.start + s.rot }] : [];
+  });
+}
+
+/** One of these pieces as drawing operations around its axis. */
+export function drawTurning(turning: Turning): Op[] {
+  const pen = new Pen();
+  turning.draw(pen);
+  return pen.ops;
+}
+
 export function itemLights(item: Item, values: PropValues = {}): Light[] {
-  return resolve(item, values).flatMap((s) => (s.def.lights?.(s.params) ?? []).map((l) => ({ ...l, at: place(l.at, s.at, s.rot) })));
+  return resolve(item, values).flatMap((s) => (s.def.lights?.(s.params) ?? []).map((l) => ({ ...l, at: place(l.at, s.at, s.rot), ...(l.to ? { to: place(l.to, s.at, s.rot) } : {}) })));
 }
 
 export function itemScreens(item: Item, values: PropValues = {}): (Screen & { rot: number })[] {

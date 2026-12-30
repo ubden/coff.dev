@@ -163,6 +163,9 @@ function read(item: Item): Board | undefined {
   const light = LIGHT[item.id] ?? names['LED_BUILTIN'] ?? (/^arduino\//.test(item.id) ? numbers.get('D13') : undefined);
   if (light !== undefined && pins.has(light)) names['LED_BUILTIN'] = light;
 
+  const lines: Chip['lines'] = {};
+  for (const word of ['SDA', 'SCL', 'MOSI', 'MISO', 'SCK', 'SS'] as const) if (names[word] !== undefined) lines[word.toLowerCase() as keyof Chip['lines']] = names[word];
+
   const adc = family === 'avr' || family === 'esp8266' ? (limitOf(item, 'adcVoltsMax')?.value ?? volts) : volts;
   const macros: Record<string, string> = { ...MACROS };
   if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1' });
@@ -173,7 +176,7 @@ function read(item: Item): Board | undefined {
   if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
 
   return {
-    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc },
+    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, lines },
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,

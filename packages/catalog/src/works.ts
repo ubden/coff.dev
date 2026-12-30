@@ -1,3 +1,5 @@
+import type { SenseName } from './senses.ts';
+
 /**
  * How a chip works while it has power. The behaviour itself is written once for each name; an item says
  * which of its pins has which job and how strong its outputs are.
@@ -14,6 +16,12 @@ export interface Works {
   open?: string[];
   /** Strength of the outputs at one supply voltage or at several. */
   drive?: Drive[];
+  /** For "sensor": what its output pins show. */
+  gives?: Record<string, Gives>;
+  /** For motors that go to a place. */
+  turns?: Turns;
+  /** For "step-driver": the parts of a step by the number at `size`: [1, 2, 4, 8, …]. */
+  sizes?: number[];
   /** Id of an entry in sources. */
   source: string;
   /** Page, table or section in that source. */
@@ -31,6 +39,29 @@ export interface Drive {
   high?: [volts: number, milliamps: number][];
   /** Towards ground, while the output is 0. */
   low?: [volts: number, milliamps: number][];
+}
+
+/** An output that shows what a sensor measures. */
+export interface Gives {
+  /** What it measures. It has to be in `senses`. */
+  of: SenseName;
+  /** Volts on the pin at some values, small values first. Straight on in between, and flat outside. */
+  at: [value: number, volts: number][];
+  /** The volts are shares of the supply: 1 is all of it. */
+  share?: true;
+  /** Resistance of the output. */
+  ohms: number;
+  /** Seconds that the output keeps its largest value, for example after somebody moved. */
+  holds?: number;
+}
+
+export interface Turns {
+  /** Servo: microseconds of the pulse at both ends. */
+  pulse?: [from: number, to: number];
+  /** Servo: degrees between both ends. Stepper: degrees of one full step at the shaft. */
+  degrees: number;
+  /** Degrees in a second when it goes as fast as it can. */
+  speed: number;
 }
 
 export const GATES = ['not', 'copy', 'and', 'nand', 'or', 'nor', 'xor', 'xnor'] as const;
@@ -72,9 +103,69 @@ export const WORKS = {
   'h-bridges': { in: 'many', out: 'many', speed: 'some', on: 'maybe', power: 'one' },
   /** Connects one of `ways` with `common`, chosen by the number at `select` (lowest bit first). `drive` gives the resistance. */
   selector: { select: 'many', off: 'maybe', common: 'one', ways: 'many' },
+  /** Shows what it measures as a voltage, see `gives`. */
+  sensor: {},
+  /** A pulse at `trigger` sends a sound, and `echo` is 1 for as long as the sound is under way. */
+  ranger: { trigger: 'one', echo: 'one' },
+  /** Goes to the place that the length of the pulses says, see `turns`. */
+  servo: { signal: 'one' },
+  /** The coils in the order of the steps. With `common` they share one leg, otherwise each coil has two ends one after the other. */
+  stepper: { coils: 'many', common: 'maybe' },
+  /** Moves the current in two coils on by one step at each pulse. `size`: pins that choose smaller steps, lowest bit first. */
+  'step-driver': { step: 'one', direction: 'one', size: 'some', off: 'maybe', sleep: 'maybe', reset: 'maybe', power: 'one', out: 'many' },
+  /** Two contacts to ground that close one after the other while the knob turns. */
+  encoder: { a: 'one', b: 'one' },
+  /** Joins each pin of `high` with its partner of `low`, two sides with different voltages. */
+  'level-shifter': { high: 'many', low: 'many', above: 'one', below: 'one' },
 } as const satisfies Record<string, Record<string, Job>>;
 
-export type WorksName = keyof typeof WORKS;
+/**
+ * Parts that understand messages. The circuit only knows that they need current; what they do with the
+ * bytes is written in packages/sketch/src/devices. Pins of I2C and SPI are found by their functions.
+ */
+export const DEVICES = {
+  // Displays and lights
+  ssd1306: {},
+  sh1106: {},
+  hd44780: { select: 'one', write: 'maybe', enable: 'one', data: 'many', contrast: 'maybe', light: 'maybe' },
+  /** The same with a small chip behind it that turns I2C into those pins. */
+  'hd44780-i2c': {},
+  tm1637: { clock: 'one', data: 'one' },
+  max7219: { data: 'one', clock: 'one', select: 'one', next: 'maybe', nextClock: 'maybe', nextSelect: 'maybe' },
+  /** Lights in a row, each with a chip of its own. */
+  ws2812: { data: 'one', next: 'maybe' },
+  st7735: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe' },
+  st7789: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe' },
+  ili9341: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe', touchSelect: 'maybe', touchIrq: 'maybe' },
+  ssd1681: { command: 'one', select: 'maybe', reset: 'maybe', busy: 'maybe' },
+  // Sensors
+  dht: { data: 'one' },
+  ds18b20: { data: 'one' },
+  bme280: {},
+  bmp280: {},
+  aht20: {},
+  bh1750: {},
+  mpu6050: {},
+  as5600: { out: 'maybe' },
+  vl53l0x: {},
+  tcs34725: {},
+  apds9960: {},
+  max30102: {},
+  ads1115: { in: 'many' },
+  ina219: { plus: 'one', minus: 'one' },
+  hx711: { data: 'one', clock: 'one' },
+  // Clocks, storage, more pins and the rest
+  ds3231: {},
+  pca9685: { out: 'many', off: 'maybe' },
+  mfrc522: { select: 'one', reset: 'maybe' },
+  'ir-receiver': { out: 'one' },
+} as const satisfies Record<string, Record<string, Job>>;
+
+export type DeviceName = keyof typeof DEVICES;
+export type WorksName = keyof typeof WORKS | DeviceName;
+
+/** The part understands messages. */
+export const isDevice = (works: Works): works is Works & { as: DeviceName } => Object.hasOwn(DEVICES, works.as);
 
 /** Pins an item names for a job, as a list. */
 export const jobOf = (works: Works, job: string): string[] => {
@@ -83,10 +174,11 @@ export const jobOf = (works: Works, job: string): string[] => {
 };
 
 /** Checks what the item says about its behaviour. */
-export function checkWorks(works: Works, pins: ReadonlySet<string>, bad: (what: string) => void): void {
-  const jobs: Record<string, Job> | undefined = Object.hasOwn(WORKS, works.as) ? WORKS[works.as] : undefined;
+export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: ReadonlySet<string>, bad: (what: string) => void): void {
+  const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
+  const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'levels', 'open', 'drive', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'levels', 'open', 'drive', 'gives', 'turns', 'sizes', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -110,7 +202,19 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, bad: (what: 
     if (!(up > 0) || !(down > 0) || down > up || (of !== 'volts' && up >= 1)) bad('"levels" needs "up" and a smaller "down"');
   }
   for (const id of works.open ?? []) if (!pins.has(id)) bad(`pin "${id}" does not exist`);
-  if (!works.drive?.length) bad('"drive" is missing');
+  if (NEEDS_DRIVE.has(works.as) && !works.drive?.length) bad('"drive" is missing');
+  if ((works.as === 'sensor') !== !!works.gives) bad('"gives" belongs to the behaviour "sensor"');
+  for (const [out, g] of Object.entries(works.gives ?? {})) {
+    if (!pins.has(out)) bad(`pin "${out}" does not exist`);
+    if (!senses.has(g.of)) bad(`"${out}" shows "${g.of}", which is not in "senses"`);
+    if (!(g.ohms > 0)) bad(`"${out}" needs the resistance of the output`);
+    if (!(g.at?.length >= 2) || g.at.some(([x, v], i) => !(v >= 0) || (g.share && v > 1) || (i > 0 && x <= g.at[i - 1]![0]))) bad(`"${out}" needs two pairs or more with rising values`);
+  }
+  if (['servo', 'stepper'].includes(works.as) !== !!works.turns) bad('"turns" belongs to a servo or a stepper');
+  if (works.turns) {
+    const { pulse, degrees, speed } = works.turns;
+    if (!(degrees > 0) || !(speed > 0) || (works.as === 'servo') !== !!pulse || (pulse && !(pulse[0] < pulse[1]))) bad('"turns" needs "degrees", "speed" and for a servo a rising "pulse"');
+  }
   for (const d of works.drive ?? []) {
     if (!(d.supply > 0)) bad('"drive" needs the supply voltage');
     if (!d.high && !d.low) bad('"drive" needs "high" or "low"');
@@ -125,6 +229,9 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, bad: (what: 
   }
 }
 
+/** Behaviours that make no sense without the strength of their outputs. */
+const NEEDS_DRIVE: ReadonlySet<string> = new Set(['gates', 'timer', 'ring-counter', 'shift-out', 'shift-in', 'decoder', 'digit-driver', 'flip-flops', 'comparators', 'amplifiers', 'pull-downs', 'half-bridges', 'h-bridges', 'selector', 'step-driver']);
+
 /** Jobs whose lists belong together: the first pin of one goes with the first pin of the others. */
 const SIDE_BY_SIDE: Partial<Record<WorksName, string[]>> = {
   'flip-flops': ['data', 'clock', 'set', 'clear', 'out', 'inverse'],
@@ -133,4 +240,5 @@ const SIDE_BY_SIDE: Partial<Record<WorksName, string[]>> = {
   'pull-downs': ['in', 'out'],
   'half-bridges': ['in', 'on', 'out'],
   'h-bridges': ['in', 'out'],
+  'level-shifter': ['high', 'low'],
 };
