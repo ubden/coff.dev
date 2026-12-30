@@ -1,10 +1,10 @@
-import { digital, mode, takes } from '../core.ts';
+import { digital, mode, takes, wayOf } from '../core.ts';
 import type { LibClass, Library } from '../library.ts';
 import { FnRef, type Machine } from '../machine.ts';
 import { noteFloating } from './tools-help.ts';
 
 /** The numbers that pinMode takes. */
-const setPin = (m: Machine, pin: number, way: number): void => mode(m, pin, way === 2 || way === 5 ? 'up' : way === 9 ? 'down' : way === 1 ? 'out' : 'in');
+const setPin = (m: Machine, pin: number, way: number): void => mode(m, pin, wayOf(m, pin, way));
 const millis = (m: Machine): number => Math.floor(m.time / 1000);
 
 /** A pin that counts as changed only when its level has stayed the same for a while. */

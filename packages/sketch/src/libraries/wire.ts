@@ -23,9 +23,9 @@ export class TwoWire {
   of(m: Machine): State {
     let s = this.states.get(m);
     if (!s) {
-      const { sda, scl } = m.world.chip.lines;
       // The second pair has no usual pins of its own on most boards.
-      this.states.set(m, (s = { sda: this.number ? undefined : sda, scl: this.number ? undefined : scl, hertz: 100_000, begun: false, address: 0, out: [], inbox: [] }));
+      const { sda, scl, sda1, scl1 } = m.world.chip.lines;
+      this.states.set(m, (s = { sda: this.number ? sda1 : sda, scl: this.number ? scl1 : scl, hertz: 100_000, begun: false, address: 0, out: [], inbox: [] }));
     }
     return s;
   }
@@ -35,7 +35,10 @@ export class TwoWire {
     if (sda !== undefined && sda >= 0) s.sda = sda;
     if (scl !== undefined && scl >= 0) s.scl = scl;
     takes(m, 20, 40);
-    if (s.sda === undefined || s.scl === undefined) return m.world.note(`wire${this.number}`, 'Bu kartta I2C için pin yazılmalı: Wire.begin(SDA pini, SCL pini);', 'This board needs the pins for I2C: Wire.begin(SDA pin, SCL pin);');
+    if (s.sda === undefined || s.scl === undefined) {
+      const name = this.number ? `Wire${this.number}` : 'Wire';
+      return m.world.note(`wire${this.number}`, `Bu kartta I2C için pin yazılmalı: ${name}.begin(SDA pini, SCL pini);`, `This board needs the pins for I2C: ${name}.begin(SDA pin, SCL pin);`);
+    }
     s.begun = true;
     // Both wires are held up by weak resistors while nobody speaks.
     for (const n of [s.sda, s.scl]) if (m.world.chip.pins.has(n)) m.world.drive(n, 'up');

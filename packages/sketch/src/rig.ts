@@ -25,7 +25,7 @@ export function build(source: string, item: Item, language: Language = 'arduino'
   if (!board) throw new Error(`${item.id} runs no sketches`);
   try {
     if (language === 'python') return { program: readPython(source, board.chip) };
-    const { code, warnings, lines, variables } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always });
+    const { code, warnings, lines, variables } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always, hints: board.hints });
     return {
       program: {
         language,
@@ -188,9 +188,10 @@ export class Controller implements World {
       const v = bench.probe(this.uid, id, this.board.ground);
       if (v !== undefined) return v;
     }
-    if (ids.some((id) => bench.pressed(this.uid, id))) return 0;
+    const button = this.board.buttons.find((b) => ids.includes(b.pin));
+    if (button && ids.some((id) => bench.pressed(this.uid, id))) return button.high ? this.chip.volts : 0;
     const hand = this.hands.get(ids[0]!);
-    if (hand === undefined) return ids.some((id) => this.board.pulled.has(id)) ? this.chip.volts : undefined;
+    if (hand === undefined) return !button?.pulled ? undefined : button.high ? 0 : this.chip.volts;
     if (isFlat(hand)) return hand.volts;
     if (isPulse(hand)) return (bench.time * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
     return hand === 'high' || hand === 'up' ? this.chip.volts : 0;

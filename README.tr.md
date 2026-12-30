@@ -77,7 +77,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 ## Neler yapar
 
 **Kur**
-- **80 kart ve 312 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
+- **134 kart ve 312 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - **Tek adımda başka kart.** Arduino'nun yerine ESP32 koy: kablolar aynı işi yapan pinlere geçer, program uyar, yeni kart istiyorsa 5 V'luk sinyale iki direnç eklenir.
 - **Hatalar sen kablo çekerken bulunur:** kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım.
 
@@ -101,14 +101,14 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu, ekran için resim.
 - **Yanında götür:** PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa; malzeme listesi ve bağlantı tablosuyla. Wokwi devreleri de açılır.
 
-<img src="docs/images/boards.webp" alt="Katalogdaki kartlardan 24'ü">
+<img src="docs/images/boards.webp" alt="Katalogdaki kartlardan 40'ı">
 
 <details>
 <summary><b>Henüz çalışmayanlar</b></summary>
 
 - Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Şablonlar, isim alanları, başka sınıftan türeyen sınıflar, yıkıcılar, union ve kendi işleçlerin henüz çalışmaz; program hangi satır olduğunu söyler.
 - MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
-- Raspberry Pi 3, 4, 5 ve Zero 2 W kablolanır ve denetlenir ama henüz program çalıştırmaz.
+- Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) kablolanır ve denetlenir ama henüz program çalıştırmaz.
 - 312 parçanın 193'ünde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
 - Bluetooth Low Energy, kamera görüntüsü ve `PORTB` gibi kayıtlara doğrudan erişim henüz yok.

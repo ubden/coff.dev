@@ -259,6 +259,7 @@ export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object
   HIGH: t('Pin açık: 5 V’luk kartta 5 V, 3,3 V’luk kartta 3,3 V.', 'Pin on: 5 V on a 5 V board, 3.3 V on a 3.3 V board.'),
   LOW: t('Pin kapalı: 0 V.', 'Pin off: 0 V.'),
   INPUT_PULLUP: t('Giriş, içeride artıya bağlı bir dirençle. Düğmeye basılmazken HIGH, basılınca LOW okunur.', 'An input with a resistor to plus inside. Reads HIGH while the button is open and LOW when it is pressed.'),
+  INPUT_PULLDOWN: t('Giriş, içeride GND’ye bağlı bir dirençle. Düğme pini artıya bağlıyorsa basılmazken LOW, basılınca HIGH okunur. Uno, Nano ve Mega’da yoktur.', 'An input with a resistor to GND inside. When the button joins the pin with plus, it reads LOW while open and HIGH when pressed. The Uno, Nano and Mega do not have it.'),
   LED_BUILTIN: t('Kartın üstündeki ışığın pini.', 'The pin of the light on the board.'),
   if: t('Parantezdeki doğruysa süslü parantezin içi çalışır.', 'Runs what is in the braces when the condition is true.'),
   else: t('if doğru değilse çalışan bölüm.', 'The part that runs when the if is not true.'),

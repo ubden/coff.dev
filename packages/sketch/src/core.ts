@@ -3,7 +3,7 @@ import { C } from './core-c.ts';
 import { Ws2812 } from './devices/lights.ts';
 import { copyBytes, fillBytes } from './libraries/radio-bytes.ts';
 import type { Functions, Library } from './library.ts';
-import { FnRef, Ref, type Machine, type SerialPins } from './machine.ts';
+import { FnRef, Ref, type Chip, type Machine, type SerialPins } from './machine.ts';
 import { isChars, isNum, type Type } from './types.ts';
 import type { Ear } from './uart.ts';
 
@@ -236,9 +236,40 @@ function pin(m: Machine, n: number) {
   return p;
 }
 
+/** Pins that can only be inputs and have no resistor inside. */
+export const onlyListens = (m: { world: { chip: Chip } }, n: number): boolean => (m.world.chip.model === 'esp32' && n >= 34) || (m.world.chip.model === 'esp32-s2' && n === 46);
+
+/** `drain`: an output that only pulls down and lets go. */
+export type PinWay = 'in' | 'up' | 'down' | 'out' | 'drain';
+
+/** More modes than INPUT, OUTPUT and INPUT_PULLUP, by the kind of chip. An AVR has none. */
+export const WAYS: Record<Chip['family'], Record<string, number>> = {
+  avr: {},
+  esp32: { INPUT_PULLDOWN: 9, OUTPUT_OPEN_DRAIN: 19 },
+  esp8266: { INPUT_PULLDOWN_16: 9, OUTPUT_OPEN_DRAIN: 19 },
+  rp2040: { INPUT_PULLDOWN: 9, OUTPUT_OPENDRAIN: 19 },
+  other: { INPUT_PULLDOWN: 9 },
+};
+
+/** What a number means that a program gives to pinMode. Some programs for the ESP32 write 1, 3, 5 and 9 as they stand in its registers. */
+export function wayOf(m: Machine, n: number, v: number): PinWay {
+  const way = v === 1 || v === 3 ? 'out' : v === 2 || v === 5 ? 'up' : v === 9 || v === 10 ? 'down' : v === 19 ? 'drain' : 'in';
+  const { family, model } = m.world.chip;
+  const say = (tr: string, en: string): PinWay => {
+    m.world.note(`pull ${n}`, tr, en);
+    return 'in';
+  };
+  if ((way === 'out' || way === 'drain') && onlyListens(m, n)) return say(`${n} numaralı pin yalnız giriş olabilir. Çıkış için başka bir pin seç.`, `Pin ${n} can only be an input. Choose another pin for an output.`);
+  if (way !== 'up' && way !== 'down') return way;
+  if (onlyListens(m, n)) return say(`${n} numaralı pinin içinde direnç yok, pinMode burada yalnız INPUT yapar. Dışarıdan bir direnç tak ya da başka bir pin seç.`, `Pin ${n} has no resistor inside, so pinMode only makes it an INPUT. Add a resistor outside, or choose another pin.`);
+  if (way === 'down' && family === 'esp8266' && n !== 16) return say(`Bu çipte aşağı çeken direnç yalnız 16 numaralı pinde (D0) var. ${n} için pinle GND arasına 10 kΩ direnç koy.`, `On this chip only pin 16 (D0) has a resistor to ground. For pin ${n}, put one of 10 kΩ between the pin and GND.`);
+  if (way === 'down' && model.startsWith('ra4m1')) return say(`Bu kartın çipinde aşağı çeken direnç yok, INPUT_PULLDOWN burada INPUT gibi davranır. Pinle GND arasına 10 kΩ direnç koy.`, `The chip of this board has no resistor to ground, so INPUT_PULLDOWN does the same as INPUT. Put a resistor of 10 kΩ between the pin and GND.`);
+  return way;
+}
+
 /** What each pin was told: what a program can ask for, kept for each machine. */
 interface PinMemory {
-  mode: Map<number, 'in' | 'up' | 'down' | 'out'>;
+  mode: Map<number, PinWay>;
   high: Map<number, number>;
   readBits?: number;
   writeBits: number;
@@ -265,13 +296,14 @@ export function sendColor(m: Machine, n: number, r: number, g: number, b: number
   return lights.length > 0;
 }
 
-export function mode(m: Machine, n: number, to: 'in' | 'up' | 'down' | 'out'): void {
+export function mode(m: Machine, n: number, to: PinWay): void {
   takes(m, 3.5, 0.3);
   if (n === m.world.chip.rgb?.alias) return;
   if (!pin(m, n)) return;
   const k = memory(m);
   k.mode.set(n, to);
   if (to === 'out') m.world.drive(n, k.high.get(n) ? 'high' : 'low');
+  else if (to === 'drain') m.world.drive(n, k.high.get(n) ? undefined : 'low');
   else {
     m.world.drive(n, to === 'in' ? undefined : to);
     k.high.set(n, to === 'up' ? 1 : 0);
@@ -286,6 +318,7 @@ export function write(m: Machine, n: number, v: number): void {
   const k = memory(m);
   k.high.set(n, v ? 1 : 0);
   if (k.mode.get(n) === 'out') return m.world.drive(n, v ? 'high' : 'low');
+  if (k.mode.get(n) === 'drain') return m.world.drive(n, v ? undefined : 'low');
   // Without pinMode a 1 only switches the weak resistor on. The light glows a little, and everybody wonders why.
   m.world.note(`mode ${n}`, `pinMode(${n}, OUTPUT); yazılmadığı için ${n} numaralı pin çıkış değil.`, `Pin ${n} is no output because pinMode(${n}, OUTPUT); is missing.`);
   if (m.world.chip.family === 'avr' && k.mode.get(n) !== 'up') m.world.drive(n, v ? 'up' : undefined);
@@ -507,7 +540,7 @@ export const SERIAL_METHODS: Functions = {
 export const CORE: Library = {
   functions: {
     ...C,
-    'void pinMode(uint8_t pin, int mode)': (m: Machine, n: number, v: number) => mode(m, n, v === 1 || v === 3 ? 'out' : v === 2 || v === 5 ? 'up' : v === 9 || v === 10 ? 'down' : 'in'),
+    'void pinMode(uint8_t pin, int mode)': (m: Machine, n: number, v: number) => mode(m, n, wayOf(m, n, v)),
     'void digitalWrite(uint8_t pin, uint8_t value)': write,
     'int digitalRead(uint8_t pin)': digital,
     'int analogRead(uint8_t pin)': analogRead,

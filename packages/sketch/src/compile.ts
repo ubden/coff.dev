@@ -21,6 +21,8 @@ export interface Setting {
   names?: Record<string, number>;
   /** What `#ifdef` can ask for. */
   macros?: Record<string, string>;
+  /** What to say about names that this board does not have. */
+  hints?: Record<string, Text>;
 }
 
 export interface Compiled {
@@ -530,6 +532,8 @@ class Compiler {
       yield* ['if', 'while', 'for', 'true', 'false', 'return'];
     }.call(this);
     if (name === 'LED_BUILTIN') fail(at, 'Bu kartta LED_BUILTIN adı yok. Yakmak istediğin LED hangi pindeyse onun numarasını yaz, örneğin 2.', 'This board has no name LED_BUILTIN. Write the number of the pin your LED is on, for example 2.');
+    const hint = this.setting.hints?.[name];
+    if (hint) fail(at, hint.tr, hint.en);
     const near = closest(name, names);
     if (near) fail(at, `"${name}" bilinmiyor. "${near}" mi demek istedin?${near.toLowerCase() === name.toLowerCase() ? ' Büyük ve küçük harf fark eder.' : ''}`, `"${name}" is unknown. Did you mean "${near}"?${near.toLowerCase() === name.toLowerCase() ? ' Upper and lower case matter.' : ''}`);
     if (isCall) fail(at, `"${name}" adında bir fonksiyon yok.`, `There is no function named "${name}".`);

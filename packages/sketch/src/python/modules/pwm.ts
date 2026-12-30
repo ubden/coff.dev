@@ -3,7 +3,8 @@ import { int, kind, MISSING, type Table } from '../native.ts';
 import type { Runner } from '../runner.ts';
 import { Class, hinted, Instance, raise, RUNTIME_ERROR, VALUE_ERROR, type Value } from '../value.ts';
 import { CLOCK, core, each, familyOf, given, nameOf } from './board.ts';
-import { onlyListens, pinAt, pinOf, type Pin } from './pins.ts';
+import { onlyListens } from '../../core.ts';
+import { pinAt, pinOf, type Pin } from './pins.ts';
 
 /** machine.PWM: a pin that switches by itself, many times a second. Every port counts in its own way. */
 export abstract class Pwm extends Instance {

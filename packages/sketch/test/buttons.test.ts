@@ -23,6 +23,17 @@ function press(board: string, pin: string, mode: string, name: string): string[]
 
 describe('buttons on boards', () => {
   it('reads the BOOT button of an ESP32', () => expect(press('espressif/esp32-devkitc-v4', 'GPIO0', 'INPUT_PULLUP', '0')).toEqual(['1', '0', '1']));
+  it('reads a button that joins its pin with the supply', () => {
+    expect(press('stmicroelectronics/nucleo-g431rb', 'PC13', 'INPUT', 'PC13')).toEqual(['0', '1', '0']);
+    expect(press('stmicroelectronics/nucleo-f767zi', 'PC13', 'INPUT', 'USER_BTN')).toEqual(['0', '1', '0']);
+    expect(press('generic/black-f407ve', 'PA0', 'INPUT_PULLDOWN', 'BTN_K_UP')).toEqual(['0', '1', '0']);
+  });
+  it('knows which chips can pull a pin down', () => {
+    const down = (board: string, pin: string, name: string) => press(board, pin, 'INPUT_PULLDOWN', name);
+    expect(down('espressif/esp32-devkitc-v4', 'GPIO0', '0')).toEqual(['0', '0', '0']);
+    expect(() => down('arduino/uno-r3', 'D2', '2')).toThrow('INPUT_PULLUP');
+    expect(() => down('nodemcu/devkit-v1', 'D1', '5')).toThrow('no resistor to ground');
+  });
   it('reads a button whose pin has no place on the edge of the board', () => expect(press('doit/esp32-devkit-v1', 'GPIO0', 'INPUT_PULLUP', '0')).toEqual(['1', '0', '1']));
   it('needs no resistor in the chip where one is on the board', () => {
     expect(press('lilygo/t-display', 'GPIO35', 'INPUT', '35')).toEqual(['1', '0', '1']);

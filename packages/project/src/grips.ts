@@ -6,7 +6,7 @@ export interface Grip extends HandPlace {
   does: 'press' | 'flip' | 'turn' | 'stick' | 'feel' | 'finger' | 'reset';
   /** Place in the list of contacts. */
   contact?: number;
-  /** Pin of a board that a button on it connects to ground. */
+  /** Pin of a board that a button on it connects to ground, or to the supply when it is `high`. */
   pin?: string;
   sense?: SenseName;
 }
@@ -47,5 +47,5 @@ export function pressed(item: Item): number[] {
   return (item.contacts ?? []).flatMap(([a], i) => (turned.includes(a) ? [] : [i]));
 }
 
-/** Pins that buttons on a board connect to ground, and whether a resistor next to them pulls them up. */
-export const buttonsOf = (item: Item): { pin: string; pulled: boolean }[] => itemGrips(item).flatMap(({ pin, pulled = false }) => (pin === undefined ? [] : [{ pin, pulled }]));
+/** Pins that buttons on a board connect to ground, and whether a resistor next to them pulls them up. With `high` it is the other way round. */
+export const buttonsOf = (item: Item): { pin: string; pulled: boolean; high: boolean }[] => itemGrips(item).flatMap(({ pin, pulled = false, high = false }) => (pin === undefined ? [] : [{ pin, pulled, high }]));

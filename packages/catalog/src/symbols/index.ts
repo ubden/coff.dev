@@ -101,6 +101,8 @@ interface Placed {
   hand?: HandSpot;
   /** A button on a board whose pin has a resistor to plus next to it. */
   pulled?: boolean;
+  /** The button joins its pin with the supply and not with ground. The resistor then goes to ground. */
+  high?: boolean;
   /** Millimetres that the shape moves when the contact named in "hand" changes over. */
   moves?: Point;
 }

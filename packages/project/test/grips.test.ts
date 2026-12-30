@@ -44,8 +44,9 @@ describe('grips', () => {
   it('presses buttons on a board', () => {
     const esp = board('espressif/esp32-devkitc-v4');
     expect(itemGrips(esp).map((g) => g.does).sort()).toEqual(['press', 'reset']);
-    expect(buttonsOf(esp)).toEqual([{ pin: 'GPIO0', pulled: false }]);
-    expect(buttonsOf(board('stmicroelectronics/nucleo-f411re'))).toEqual([{ pin: 'PC13', pulled: true }]);
+    expect(buttonsOf(esp)).toEqual([{ pin: 'GPIO0', pulled: false, high: false }]);
+    expect(buttonsOf(board('stmicroelectronics/nucleo-f411re'))).toEqual([{ pin: 'PC13', pulled: true, high: false }]);
+    expect(buttonsOf(board('stmicroelectronics/nucleo-g431rb'))).toEqual([{ pin: 'PC13', pulled: true, high: true }]);
   });
 
   it('connects the pin of a pressed button to ground', () => {
@@ -63,5 +64,20 @@ describe('grips', () => {
     expect(volts()).toBeCloseTo(1.65, 2);
     bench.setHands(new Map([['n', { pressed: ['PC13'] }]]));
     expect(volts()).toBeCloseTo(0, 2);
+  });
+
+  it('connects the pin of a button to the supply where the board does', () => {
+    const [nucleo, resistor] = [board('stmicroelectronics/nucleo-g431rb'), part('generic/resistor')];
+    const items: Items = new Map([nucleo, resistor].map((i) => [i.id, i]));
+    const project: Project = { format: 1, name: '', items: [{ uid: 'n', item: nucleo.id, at: [0, 0], rot: 0 }, { uid: 'r', item: resistor.id, at: [100, 0], rot: 0, props: { ohms: 10_000 } }], wires: [{ id: 'w', from: ['n', 'PC13'], to: ['r', '1'], color: 'green' }, { id: 'x', from: ['r', '2'], to: ['n', nucleo.pins.find((p) => p.kind === 'ground')!.id], color: 'black' }] };
+    const bench = new Bench(project, items);
+    const volts = () => {
+      bench.look();
+      bench.run(1e-3);
+      return bench.look().volts('n', 'PC13');
+    };
+    expect(volts()).toBeCloseTo(0, 2);
+    bench.setHands(new Map([['n', { pressed: ['PC13'] }]]));
+    expect(volts()).toBeCloseTo(3.3, 2);
   });
 });

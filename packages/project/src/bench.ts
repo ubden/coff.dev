@@ -606,10 +606,12 @@ export class Bench {
         }
         if (p.kind === 'io') this.pin(uid, p.id, ground.id, limitOf(item, 'logicVolts', { pin: p })?.value);
       }
-      for (const { pin, pulled } of buttonsOf(item)) {
+      for (const { pin, pulled, high } of buttonsOf(item)) {
         if (!wired(pin)) continue;
-        if (pulled) line(uid, pin, ground.id, BUTTON_OHMS).volts = limit('logicVolts') ?? 3.3;
+        const logic = limit('logicVolts') ?? 3.3;
+        if (pulled) line(uid, pin, ground.id, BUTTON_OHMS).volts = high ? 0 : logic;
         const button = line(uid, pin, ground.id, CONTACT_OHMS);
+        if (high) button.volts = logic;
         this.follow.push(() => (button.passes = this.pressed(uid, pin) ? 1 / CONTACT_OHMS : 0));
       }
       return;

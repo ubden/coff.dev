@@ -1,4 +1,4 @@
-import { digital, memory, mode, write } from '../../core.ts';
+import { digital, memory, mode, onlyListens, write } from '../../core.ts';
 import { field, int, kind, MISSING, type Table } from '../native.ts';
 import type { Runner } from '../runner.ts';
 import { ATTRIBUTE_ERROR, bare, Class, hinted, Instance, isInt, OS_ERROR, raise, VALUE_ERROR, type Named, type Value } from '../value.ts';
@@ -140,9 +140,6 @@ export function pinObject(m: Runner, v: Value, example: (n: number) => string): 
   const words = example(Number(v));
   return hinted(ATTRIBUTE_ERROR, `Burada pinin numarası yetmez, Pin nesnesi gerekir: ${words}`, `The number of the pin is not enough here, it has to be a Pin: ${words}`, "'int' object has no attribute 'init'");
 }
-
-/** Pins of the ESP32 that only listen and have no resistor of their own. */
-export const onlyListens = (m: Runner, n: number): boolean => (m.world.chip.model === 'esp32' && n >= 34) || (m.world.chip.model === 'esp32-s2' && n === 46);
 
 /** `Pin(...)` and `pin.init(...)`. */
 function set(m: Runner, p: Pin, how: Value, pull: Value, value: Value, alt: Value): void {

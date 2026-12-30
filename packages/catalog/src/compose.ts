@@ -205,6 +205,8 @@ export interface HandPlace {
   label?: string;
   /** The pin of the button has a resistor to plus on the board. */
   pulled?: boolean;
+  /** The button joins the pin with the supply, and the resistor goes to ground. */
+  high?: boolean;
 }
 
 /** Topmost first. Every key of a keypad is a place of its own. */
@@ -215,7 +217,7 @@ export function itemHands(item: Item, values: PropValues = {}): HandPlace[] {
       if (!hand) return [];
       const own = { rot: s.rot, ...(id !== undefined && { id }) };
       if (hand === 'keys') return (s.def.keys?.(s.params) ?? []).map((k, i) => ({ ...own, hand: `press:${i}`, at: place(k.at, s.at, s.rot), size: k.size, label: k.label }));
-      return [{ ...own, ...(s.shape.pulled && { pulled: true }), hand, at: s.at, size: s.def.size(s.params) }];
+      return [{ ...own, ...(s.shape.pulled && { pulled: true }), ...(s.shape.high && { high: true }), hand, at: s.at, size: s.def.size(s.params) }];
     })
     .reverse();
 }
