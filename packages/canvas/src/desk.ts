@@ -180,6 +180,8 @@ export class Desk {
   private ready = false;
   private destroyed = false;
   private onlyShow = false;
+  /** Shows everything again, as long as nobody has moved the view. */
+  private fitted: (() => void) | undefined;
 
   private constructor(host: HTMLElement, events: DeskEvents) {
     this.host = host;
@@ -336,11 +338,13 @@ export class Desk {
   }
 
   zoomBy(factor: number): void {
+    this.fitted = undefined;
     this.fly(this.center, this.zoom * factor);
   }
 
   /** Brings everything, or one item, into view. `top`: pixels at the upper edge where buttons lie over the drawing. */
   fit(uid?: string, calm = false, top = 0): void {
+    this.fitted = () => this.fit(uid, true, top);
     const boxes = this.project.items.flatMap((p) => {
       const item = this.items.get(p.item);
       return item && (!uid || p.uid === uid) ? [deskBox(p, item)] : [];
@@ -386,6 +390,7 @@ export class Desk {
     const { clientWidth: w, clientHeight: h } = this.host;
     if (!w || !h) return;
     this.app.renderer.resize(w, h, window.devicePixelRatio || 1);
+    if (this.onlyShow) this.fitted?.();
     this.changedView();
   }
 
@@ -1082,6 +1087,7 @@ export class Desk {
       if (!b) return;
       const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
       const middle: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      this.fitted = undefined;
       this.center = [this.center[0] - (middle[0] - g.middle[0]) / this.zoom, this.center[1] - (middle[1] - g.middle[1]) / this.zoom];
       this.zoomAt(middle[0], middle[1], distance / (g.distance || 1));
       this.gesture = { kind: 'pinch', distance, middle };
@@ -1092,6 +1098,7 @@ export class Desk {
       g.x = e.clientX;
       g.y = e.clientY;
       this.host.style.cursor = 'grabbing';
+      this.fitted = undefined;
       this.center = [this.center[0] - dx / this.zoom, this.center[1] - dy / this.zoom];
       this.changedView();
     } else if (g.kind === 'item') {
@@ -1217,6 +1224,7 @@ export class Desk {
     const pixels = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
     // A touchpad that scrolls sideways moves the desk; a wheel or a pinch zooms.
     if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      this.fitted = undefined;
       this.center = [this.center[0] + e.deltaX / this.zoom, this.center[1] + e.deltaY / this.zoom];
       this.changedView();
       return;
@@ -1226,6 +1234,7 @@ export class Desk {
 
   private zoomAt(clientX: number, clientY: number, factor: number): void {
     const before = this.toWorld(clientX, clientY);
+    this.fitted = undefined;
     this.zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.zoom * factor));
     const after = this.toWorld(clientX, clientY);
     this.center = [this.center[0] + before[0] - after[0], this.center[1] + before[1] - after[1]];

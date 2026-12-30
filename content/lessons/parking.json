@@ -1,0 +1,631 @@
+{
+  "id": "parking",
+  "order": 50,
+  "minutes": 60,
+  "title": {
+    "tr": "Otopark bariyeri",
+    "en": "A car park barrier"
+  },
+  "summary": {
+    "tr": "Araç yaklaşınca bariyer kalkar, ekrandaki boş yer sayısı bir azalır. LCD ekran, mesafe sensörü, servo ve ESP32 birlikte çalışır.",
+    "en": "The barrier goes up when a car comes near, and the number of free places on the display goes down. An LCD, a distance sensor, a servo and an ESP32 work together."
+  },
+  "project": {
+    "format": 1,
+    "name": "Car park barrier",
+    "items": [
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-830",
+        "at": [
+          0,
+          0
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          14,
+          -58
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "shift",
+        "item": "sparkfun/logic-level-converter",
+        "at": [
+          50.8,
+          19.68
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "sonar",
+        "item": "generic/hc-sr04",
+        "at": [
+          96.88,
+          -5.17
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "r1",
+        "item": "generic/resistor",
+        "at": [
+          71.79,
+          17.11
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 220
+        }
+      },
+      {
+        "uid": "buzzer",
+        "item": "generic/buzzer-passive",
+        "at": [
+          80.21,
+          -3.67
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "lcd",
+        "item": "generic/lcd1602-i2c",
+        "at": [
+          74,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "gate",
+        "item": "towerpro/sg90",
+        "at": [
+          16,
+          66
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -70,
+          62
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "R-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "R+1"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "j23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "bb",
+          "i22"
+        ],
+        "to": [
+          "bb",
+          "R-18"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "bb",
+          "a23"
+        ],
+        "to": [
+          "bb",
+          "L+19"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "esp",
+          "D22"
+        ],
+        "to": [
+          "bb",
+          "j25"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "esp",
+          "D21"
+        ],
+        "to": [
+          "bb",
+          "j24"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "bb",
+          "a25"
+        ],
+        "to": [
+          "lcd",
+          "SCL"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "bb",
+          "a24"
+        ],
+        "to": [
+          "lcd",
+          "SDA"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "lcd",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+24"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "lcd",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-26"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "esp",
+          "D18"
+        ],
+        "to": [
+          "bb",
+          "j21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "bb",
+          "a21"
+        ],
+        "to": [
+          "bb",
+          "i47"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "esp",
+          "D5"
+        ],
+        "to": [
+          "bb",
+          "i46"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "bb",
+          "i45"
+        ],
+        "to": [
+          "bb",
+          "L+37"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "i48"
+        ],
+        "to": [
+          "bb",
+          "L-39"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "esp",
+          "D19"
+        ],
+        "to": [
+          "bb",
+          "j28"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "bb",
+          "i35"
+        ],
+        "to": [
+          "bb",
+          "L-31"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "gate",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "gate",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "gate",
+          "VCC"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "İki gerilim, bir çevirici",
+        "en": "Two voltages and one shifter"
+      },
+      "text": {
+        "tr": "LCD ekran ve mesafe sensörü 5 V ile çalışır, ESP32'nin pinleri ise en çok 3,6 V'a dayanır. Aralarına seviye çevirici tak: HV tarafı 5 V'a, LV tarafı 3V3'e bağlanır, GND ortaktır. Numaralar karşılıklıdır: LV1'e giren sinyal HV1'den çıkar.",
+        "en": "The LCD and the distance sensor run on 5 V, but the pins of the ESP32 stand 3.6 V at most. Put a level shifter between them: the HV side goes to 5 V, the LV side to 3V3, and GND is shared. The numbers belong together: what goes in at LV1 comes out at HV1."
+      },
+      "pins": [
+        [
+          "shift",
+          "HV"
+        ],
+        [
+          "shift",
+          "LV"
+        ],
+        [
+          "shift",
+          "GND"
+        ],
+        [
+          "shift",
+          "GND2"
+        ],
+        [
+          "esp",
+          "VIN"
+        ],
+        [
+          "esp",
+          "3V3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "LCD ekran",
+        "en": "The LCD"
+      },
+      "text": {
+        "tr": "Ekranın arkasındaki küçük kart sayesinde iki sinyal kablosu yeter: SDA ve SCL. SCL çeviricinin 1. kanalından D22'ye, SDA 2. kanalından D21'e gider. Yazı hiç görünmezse arkadaki mavi vidayı çevir: karşıtlık ayarıdır.",
+        "en": "Thanks to the small board on its back the display needs only two signal wires, SDA and SCL. SCL goes through channel 1 of the shifter to D22, SDA through channel 2 to D21. If no letters show, turn the blue screw on the back: it sets the contrast."
+      },
+      "pins": [
+        [
+          "lcd",
+          "SCL"
+        ],
+        [
+          "lcd",
+          "SDA"
+        ],
+        [
+          "shift",
+          "HV1"
+        ],
+        [
+          "shift",
+          "HV2"
+        ],
+        [
+          "shift",
+          "LV1"
+        ],
+        [
+          "shift",
+          "LV2"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "lcd",
+          "VCC"
+        ],
+        [
+          "lcd",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Aracı gören göz",
+        "en": "The eye that sees the car"
+      },
+      "text": {
+        "tr": "Trig pini 3,3 V'u da anlar, doğrudan D5'e gider. Echo ise 5 V verir; o yüzden 3. kanaldan geçip D18'e varır. Sensör sesin gidip dönme süresini ölçer: her 58 mikrosaniye bir santimetredir.",
+        "en": "Trig understands 3.3 V as well, so it goes straight to D5. Echo gives 5 V, so it passes channel 3 on its way to D18. The sensor measures how long a sound takes to go and come back: every 58 microseconds are one centimetre."
+      },
+      "pins": [
+        [
+          "sonar",
+          "Trig"
+        ],
+        [
+          "sonar",
+          "Echo"
+        ],
+        [
+          "sonar",
+          "VCC"
+        ],
+        [
+          "sonar",
+          "GND"
+        ],
+        [
+          "shift",
+          "HV3"
+        ],
+        [
+          "shift",
+          "LV3"
+        ],
+        [
+          "esp",
+          "D5"
+        ],
+        [
+          "esp",
+          "D18"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Bariyer ve zil",
+        "en": "The barrier and the beep"
+      },
+      "text": {
+        "tr": "Servo kendi pilinden beslenir: kalkarken çok akım çeker ve ESP32'yi yeniden başlatabilir. Pilin eksi ucu GND'ye bağlı olmalı, yoksa servo sinyali anlamaz. Buzzer 220 Ω dirençle D19'a bağlanır, direnç akımı pinin verebileceği kadar tutar.",
+        "en": "The servo has its own battery: when it starts it draws so much current that the ESP32 may restart. The minus of the battery must be joined with GND, or the servo does not understand the signal. The buzzer goes to D19 through 220 Ω, which keeps the current at what the pin can give."
+      },
+      "pins": [
+        [
+          "gate",
+          "Signal"
+        ],
+        [
+          "gate",
+          "VCC"
+        ],
+        [
+          "gate",
+          "GND"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "buzzer",
+          "+"
+        ],
+        [
+          "buzzer",
+          "-"
+        ],
+        [
+          "esp",
+          "D4"
+        ],
+        [
+          "esp",
+          "D19"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Araç gelsin",
+        "en": "Here comes a car"
+      },
+      "text": {
+        "tr": "Çalıştır ve mesafe sensörünü seçip uzaklığı 15 cm yap: bariyer kalkar. Uzaklığı yeniden artır, araç geçmiş olur, bariyer iner ve boş yer 4 olur. Karttaki BOOT düğmesine basınca bir araç çıkar. Olan her şeyi seri ekranda da okursun.",
+        "en": "Run it, select the distance sensor and set 15 cm: the barrier goes up. Move the car away again: it is through, the barrier comes down and 4 places are free. Press the BOOT button on the board and a car leaves. The serial monitor tells you everything too."
+      },
+      "pins": [
+        [
+          "sonar",
+          "Trig"
+        ],
+        [
+          "gate",
+          "Signal"
+        ]
+      ]
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <ESP32Servo.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nServo gate;\n\nconst int TRIG = 5;\nconst int ECHO = 18;\nconst int BUZZER = 19;\nconst int GATE = 4;\nconst int LEAVE = 0;   // karttaki BOOT düğmesi\n\nconst int NEAR = 25;   // cm: daha yakını araç sayılır\nconst int ALL = 5;     // otoparktaki yer sayısı\nint places = ALL;\n\nfloat distance() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 30000);\n  return time == 0 ? 400 : time / 58.0;\n}\n\nvoid show(const char* message) {\n  lcd.clear();\n  lcd.print(message);\n  lcd.setCursor(0, 1);\n  lcd.print(\"Bos yer: \");\n  lcd.print(places);\n  Serial.print(message);\n  Serial.print(\", bos yer: \");\n  Serial.println(places);\n}\n\nvoid waiting() {\n  show(places > 0 ? \"Hos geldin\" : \"Otopark dolu\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(LEAVE, INPUT_PULLUP);\n  gate.setPeriodHertz(50);\n  gate.attach(GATE, 500, 2400);\n  gate.write(0);\n  lcd.init();\n  lcd.backlight();\n  waiting();\n}\n\nvoid loop() {\n  if (distance() < NEAR && places > 0) {\n    tone(BUZZER, 1500, 150);\n    gate.write(90);\n    show(\"Gecebilirsin\");\n    while (distance() < NEAR) delay(100);   // araç geçene kadar bekle\n    delay(1000);\n    gate.write(0);\n    places--;\n    waiting();\n  }\n\n  if (digitalRead(LEAVE) == LOW && places < ALL) {\n    places++;\n    waiting();\n    while (digitalRead(LEAVE) == LOW) delay(10);\n  }\n\n  delay(100);\n}\n",
+    "en": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n#include <ESP32Servo.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nServo gate;\n\nconst int TRIG = 5;\nconst int ECHO = 18;\nconst int BUZZER = 19;\nconst int GATE = 4;\nconst int LEAVE = 0;   // the BOOT button on the board\n\nconst int NEAR = 25;   // cm: anything closer counts as a car\nconst int ALL = 5;     // places in the car park\nint places = ALL;\n\nfloat distance() {\n  digitalWrite(TRIG, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG, LOW);\n  long time = pulseIn(ECHO, HIGH, 30000);\n  return time == 0 ? 400 : time / 58.0;\n}\n\nvoid show(const char* message) {\n  lcd.clear();\n  lcd.print(message);\n  lcd.setCursor(0, 1);\n  lcd.print(\"Free: \");\n  lcd.print(places);\n  Serial.print(message);\n  Serial.print(\", free: \");\n  Serial.println(places);\n}\n\nvoid waiting() {\n  show(places > 0 ? \"Welcome\" : \"Car park is full\");\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIG, OUTPUT);\n  pinMode(ECHO, INPUT);\n  pinMode(LEAVE, INPUT_PULLUP);\n  gate.setPeriodHertz(50);\n  gate.attach(GATE, 500, 2400);\n  gate.write(0);\n  lcd.init();\n  lcd.backlight();\n  waiting();\n}\n\nvoid loop() {\n  if (distance() < NEAR && places > 0) {\n    tone(BUZZER, 1500, 150);\n    gate.write(90);\n    show(\"You may pass\");\n    while (distance() < NEAR) delay(100);   // wait until the car is through\n    delay(1000);\n    gate.write(0);\n    places--;\n    waiting();\n  }\n\n  if (digitalRead(LEAVE) == LOW && places < ALL) {\n    places++;\n    waiting();\n    while (digitalRead(LEAVE) == LOW) delay(10);\n  }\n\n  delay(100);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Ekranda neden \"Hoş geldin\" değil \"Hos geldin\" yazıyor?",
+        "en": "Why does the display not show letters such as ş or ğ?"
+      },
+      "answer": {
+        "tr": "Bu ekranın harfleri içindeki çipte hazırdır ve ş, ğ, ı orada yoktur. İstersen lcd.createChar ile en çok sekiz harfi kendin çizersin: her harf 5 x 8 noktadır.",
+        "en": "Its letters are stored in the chip inside, and those are not among them. With lcd.createChar you can draw up to eight letters yourself, each 5 x 8 dots."
+      }
+    },
+    {
+      "ask": {
+        "tr": "while (distance() < NEAR) satırı olmasa ne olurdu?",
+        "en": "What would happen without the line while (distance() < NEAR)?"
+      },
+      "answer": {
+        "tr": "Bariyer bir saniye sonra aracın üstüne inerdi. Bir de aynı araç durduğu sürece yeniden yeniden sayılırdı.",
+        "en": "The barrier would come down on the car after a second. And the same car would be counted again and again while it stands there."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Çıkan araçları da kendiliğinden saymak için ne eklersin?",
+        "en": "What would you add to count the leaving cars by itself?"
+      },
+      "answer": {
+        "tr": "Çıkışa ikinci bir mesafe sensörü. Echo pini çeviricinin boş kalan 4. kanalından geçer.",
+        "en": "A second distance sensor at the exit. Its Echo goes through channel 4 of the shifter, which is still free."
+      }
+    }
+  ]
+}
