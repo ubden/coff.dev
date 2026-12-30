@@ -26,7 +26,7 @@
     {"id": "D8", "at": [16.51, 17.75], "kind": "io", "style": "castellated", "side": "right", "functions": ["GPIO2", "PWM", "SPI SCK"]},
     {"id": "D7", "at": [16.51, 20.29], "kind": "io", "style": "castellated", "side": "right", "functions": ["GPIO1", "PWM", "UART RX"]}
   ],
-  "internal": ["GPIO25"],
+  "internal": ["GPIO25", "GPIO22", "GPIO23"],
   "drawing": [
     {"use": "silk-text", "at": [2.76, 5.5], "rot": 270, "text": "USR", "size": 0.85, "weight": 700},
     {"use": "silk-text", "at": [3.68, 5.5], "rot": 270, "text": "PWR", "size": 0.85, "weight": 700},
@@ -35,7 +35,7 @@
     {"use": "silk-text", "at": [16.05, 22.13], "text": "B", "size": 1.1, "weight": 700},
     {"use": "led-chip", "id": "user-led", "at": [2.58, 3.34], "rot": 90, "color": "yellow", "size": "0603", "light": "pin-low:GPIO25", "title": {"tr": "Kullanıcı ışığı (USR)", "en": "User light (USR)"}, "info": {"tr": "GPIO25 pinine bağlı sarı ışık, programda adı LED_BUILTIN. Ters çalışır: LOW yazınca yanar, HIGH yazınca söner. Kırmızı şarj ışığıyla aynı küçük parçanın içindedir.", "en": "A yellow light on GPIO25, called LED_BUILTIN in programs. It works the other way round: LOW switches it on, HIGH switches it off. It shares one small part with the red charge light."}},
     {"use": "led-chip", "id": "charge-led", "at": [3.38, 3.34], "rot": 90, "color": "red", "size": "0603", "title": {"tr": "Şarj ışığı (PWR)", "en": "Charge light (PWR)"}, "info": {"tr": "Pil şarj devresine bağlı kırmızı ışık. Yanında PWR yazar ama güç ışığı değildir. Kartın arkasındaki pil uçlarına yalnız tek hücreli, koruma devreli 3,7 V lityum pil bağlanır. Artı ile eksi ters bağlanırsa kart bozulabilir.", "en": "A red light wired to the battery charger. PWR is printed beside it, but it is not a power light. Only a single-cell 3.7 V lithium battery with a protection circuit belongs on the battery pads at the back. Swapping plus and minus can destroy the board."}},
-    {"use": "rgb-led", "id": "rgb", "at": [14.83, 3.34], "rot": 90, "size": 1.5, "title": {"tr": "Renkli ışık (RGB)", "en": "Colour light (RGB)"}, "info": {"tr": "İstediğin renkte yanar. Programda önce GPIO23'e HIGH yaz, bu pin ışığın gücünü açar; sonra renk bilgisini GPIO22'den gönder.", "en": "Shows any colour. In the program write HIGH to GPIO23 first, that pin switches the power of the light on; then send the colour through GPIO22."}},
+    {"use": "rgb-led", "id": "rgb", "at": [14.83, 3.34], "rot": 90, "size": 1.5, "data": "GPIO22", "feeds": "GPIO23", "title": {"tr": "Renkli ışık (RGB)", "en": "Colour light (RGB)"}, "info": {"tr": "İstediğin renkte yanar. Programda önce GPIO23'e HIGH yaz, bu pin ışığın gücünü açar; sonra renk bilgisini GPIO22'den gönder.", "en": "Shows any colour. In the program write HIGH to GPIO23 first, that pin switches the power of the light on; then send the colour through GPIO22."}},
     {"use": "pads", "at": [8.89, 7.39], "cols": 12, "rows": 1, "pitch": [0.56, 1], "size": [0.36, 0.95], "tone": "gold"},
     {"use": "pads", "at": [8.89, 2.87], "cols": 2, "rows": 1, "pitch": [8.64, 1], "size": [0.95, 1.8], "tone": "gold"},
     {"use": "pads", "at": [8.89, 6.87], "cols": 2, "rows": 1, "pitch": [8.64, 1], "size": [0.95, 1.8], "tone": "gold"},

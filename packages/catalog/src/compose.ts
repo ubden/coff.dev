@@ -173,6 +173,13 @@ export function itemLights(item: Item, values: PropValues = {}): Light[] {
   return resolve(item, values).flatMap((s) => (s.def.lights?.(s.params) ?? []).map((l) => ({ ...l, at: place(l.at, s.at, s.rot), ...(l.to ? { to: place(l.to, s.at, s.rot) } : {}) })));
 }
 
+/** The light on a board that takes its colour from a pin: the pin, and the one that switches its power. */
+export function colorLight(item: Item): { data: string; feeds?: string | undefined; shape: Item['drawing'][number] } | undefined {
+  type Lamp = Item['drawing'][number] & { data?: string; feeds?: string };
+  const shape = item.kind === 'board' ? item.drawing.find((s): s is Lamp & { data: string } => s.use === 'rgb-led' && (s as Lamp).data !== undefined) : undefined;
+  return shape && { data: shape.data, feeds: shape.feeds, shape };
+}
+
 export function itemScreens(item: Item, values: PropValues = {}): (Screen & { rot: number })[] {
   return resolve(item, values).flatMap((s) => {
     const screen = s.def.screen?.(s.params);

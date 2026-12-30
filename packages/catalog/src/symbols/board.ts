@@ -269,8 +269,11 @@ export const chipAntenna = define<{ w: number; h: number; tone?: string; height?
   },
 });
 
-/** Addressable colour light (WS2812 and similar). */
-export const rgbLed = define<{ size?: number; light?: LightSignal }>({
+/**
+ * Addressable colour light (WS2812 and similar). `data`: the pin of the board that sends the colour, and
+ * `feeds`: the pin that has to be high first because it gives the light its power.
+ */
+export const rgbLed = define<{ size?: number; light?: LightSignal; data?: string; feeds?: string }>({
   size: (p) => [p.size ?? 5, p.size ?? 5],
   draw: (pen, p) => {
     const s = p.size ?? 5;
@@ -287,7 +290,7 @@ export const rgbLed = define<{ size?: number; light?: LightSignal }>({
     { body: 'box', at: [0, 0], size: [p.size ?? 5, p.size ?? 5], z: [0, 1.4], material: 'plastic-white' },
     { body: 'cylinder', at: [0, 0], r: (p.size ?? 5) * 0.36, z: [1.4, 1.45], material: 'led-white' },
   ],
-  lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: p.light }],
+  lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: p.data === undefined ? p.light : 'light:0' }],
 });
 
 export const button = define<{ w: number; h: number; cap?: 'round' | 'square' | 'oval'; capSize?: number; capColor?: string; body?: 'metal' | 'black' }>({

@@ -93,11 +93,12 @@ Boards also name the speed and memory of their main chip: `clockMegahertz`, `fla
 - `open`: inputs that something on the module holds at 1 while no wire is connected, for example a jumper.
 
 - `gives`: for a `sensor`, what each output does for each value of the surroundings, for example 10 mV for each degree. Points in between are worked out.
+- Next to the values an output in `gives` can have `sinks` (resistance while it pulls to ground), `holds` and `rests` (seconds that it stays at its largest value, then seconds in which it notices nothing) and `swings` (times a second that it goes to its first value and back).
 - `turns`: for motors, how far and how fast they turn, and which pulse means which angle.
-
 - `spins`: for a `motor`, turns a minute without a load at some voltages. The first pair has 0 turns and is the voltage at which the motor just stands still.
 - `light`: for a `photodiode`, microamperes at some values of lux.
 - `sizes` and `amps`: for a `step-driver`, the parts of a step for each setting of its pins, and the current that the knob on the board is set to.
+
 A new behaviour is a function in [chips.ts](../packages/project/src/chips.ts) or, for things that move or feel, in [movers.ts](../packages/project/src/movers.ts). It needs a test with a real part from the catalogue.
 
 ### Parts that understand messages
@@ -137,7 +138,8 @@ A radio counts only when the board as it is sold can use it.
 - Give a symbol an `id`, `title` and `info` when it is worth clicking: main chip, regulator, connector, button, light. The info text says what it does in one to three sentences.
 - `"$name"` takes the value from `props`, for example the colour of an LED.
 - `light` connects a light to a signal: `power`, `pin:D13` (on while high), `pin-low:D13` (on while low) or `lit` (current flows through the part; loose LEDs have this on their own).
-- `internal` lists pins of the main chip that do not reach the edge of the board but drive a light on it or hang on a button, for example `["GP25"]` on the Pico. Only `light` and `hand` can use them.
+- `data` on an `rgb-led` of a board is the pin that sends it the colour, and `feeds` the pin that has to be high first because it gives the light its power. Programs then light it with `rgbLedWrite` or with the NeoPixel libraries.
+- `internal` lists pins of the main chip that do not reach the edge of the board but drive a light on it or hang on a button, for example `["GP25"]` on the Pico. Only `light`, `data`, `feeds` and `hand` can use them.
 - `hand` says what a person can do at this place while the power is on, in the drawing and in 3D: `press:0` holds the first of the `contacts` closed, `press:GPIO0` holds the button of a pin on a board down (the pin is then at ground), `flip:0` changes a contact over with each click, `keys` makes one button of each key of a keypad, `turn` turns a knob and `turn:notches` a sensor that counts turns, `stick` pushes a joystick, `feel:touch` holds a finger on a sensor, `finger` touches a display, `reset` starts the program again. A part with a single button or switch needs none: the whole part is the place.
 - `pulled` next to `press:` on a board says that a resistor on the board holds the pin at 1 while nobody presses. Leave it out when no source shows the resistor.
 - `moves` next to `flip` is how far the lever slides when the contact changes, in millimetres to the right and down.

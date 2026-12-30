@@ -1,4 +1,5 @@
 import { charsText, decimals } from './compile.ts';
+import { Ws2812 } from './devices/lights.ts';
 import type { Functions, Library } from './library.ts';
 import { FnRef, Ref, type Machine } from './machine.ts';
 import { isChars, isNum, type Type } from './types.ts';
@@ -171,8 +172,17 @@ export function memory(m: Machine): PinMemory {
   return k;
 }
 
+/** Sends one colour to the light on a pin. False when there is none with power. */
+export function sendColor(m: Machine, n: number, r: number, g: number, b: number): boolean {
+  takes(m, 60, 32);
+  const lights = m.world.bus.at(n).flatMap(({ device, pin }) => (device instanceof Ws2812 && device.data === pin ? [device] : []));
+  for (const light of new Set(lights)) light.receive([g, r, b]);
+  return lights.length > 0;
+}
+
 export function mode(m: Machine, n: number, to: 'in' | 'up' | 'down' | 'out'): void {
   takes(m, 3.5, 0.3);
+  if (n === m.world.chip.rgb?.alias) return;
   if (!pin(m, n)) return;
   const k = memory(m);
   k.mode.set(n, to);
@@ -185,6 +195,8 @@ export function mode(m: Machine, n: number, to: 'in' | 'up' | 'down' | 'out'): v
 
 export function write(m: Machine, n: number, v: number): void {
   takes(m, 3.6, 0.15);
+  const { rgb } = m.world.chip;
+  if (n === rgb?.alias) return colorWrite(m, n, v ? 64 : 0, v ? 64 : 0, v ? 64 : 0);
   if (!pin(m, n)) return;
   const k = memory(m);
   k.high.set(n, v ? 1 : 0);
@@ -192,6 +204,17 @@ export function write(m: Machine, n: number, v: number): void {
   // Without pinMode a 1 only switches the weak resistor on. The light glows a little, and everybody wonders why.
   m.world.note(`mode ${n}`, `pinMode(${n}, OUTPUT); yazılmadığı için ${n} numaralı pin çıkış değil.`, `Pin ${n} is no output because pinMode(${n}, OUTPUT); is missing.`);
   if (m.world.chip.family === 'avr' && k.mode.get(n) !== 'up') m.world.drive(n, v ? 'up' : undefined);
+}
+
+/** `rgbLedWrite` of the ESP32. */
+export function colorWrite(m: Machine, n: number, r: number, g: number, b: number): void {
+  const { rgb } = m.world.chip;
+  const at = n === rgb?.alias ? rgb.pin : n;
+  if (!pin(m, at) || sendColor(m, at, r, g, b)) return;
+  const own = [...m.world.chip.pins.keys()].find((k) => m.world.bus.at(k).some((c) => c.device instanceof Ws2812 && c.device.data === c.pin));
+  if (own === undefined) m.world.note(`rgb ${at}`, `${at} numaralı pinde renkli ışık yok.`, `There is no colour light on pin ${at}.`);
+  else if (n === rgb?.alias) m.world.note(`rgb ${at}`, `RGB_BUILTIN ${at} numaralı pini kullanır, bu kartın ışığı ise ${own} numaralı pinde. rgbLedWrite(${own}, …) yaz.`, `RGB_BUILTIN uses pin ${at}, but the light of this board is on pin ${own}. Write rgbLedWrite(${own}, …).`);
+  else m.world.note(`rgb ${at}`, `${at} numaralı pinde renkli ışık yok, ışık ${own} numaralı pinde.`, `There is no colour light on pin ${at}, the light is on pin ${own}.`);
 }
 
 export const digital = (m: Machine, n: number): number => {

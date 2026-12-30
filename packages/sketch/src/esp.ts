@@ -1,4 +1,4 @@
-import { memory, pulse } from './core.ts';
+import { colorWrite, memory, pulse } from './core.ts';
 import type { Library } from './library.ts';
 import type { Machine } from './machine.ts';
 
@@ -89,6 +89,8 @@ export const ESP32: Library = {
       m.world.note(`dac ${pin}`, 'dacWrite burada hızlı PWM ile gösteriliyor: ortalama gerilim aynı, sinyal düz değil.', 'dacWrite is shown as fast PWM here: the mean voltage is the same, but the signal is not flat.');
       pulse(m, pin, value / 255, 100_000);
     },
+    'void rgbLedWrite(uint8_t pin, uint8_t red, uint8_t green, uint8_t blue)': colorWrite,
+    'void neopixelWrite(uint8_t pin, uint8_t red, uint8_t green, uint8_t blue)': colorWrite,
     'uint32_t esp_random()': (m: Machine) => Math.floor(m.world.chance() * 4294967296),
   },
   classes: {

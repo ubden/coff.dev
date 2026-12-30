@@ -223,6 +223,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
         const pin = v.slice(v.indexOf(':') + 1);
         if (!pins.has(pin) && !item.internal?.includes(pin)) bad(where, `the light follows the unknown pin "${pin}"`);
       }
+      if (s.use === 'rgb-led' && (key === 'data' || key === 'feeds') && !pins.has(String(v)) && !item.internal?.includes(String(v))) bad(where, `"${key}" names the unknown pin "${v}"`);
     }
     if (s.hand !== undefined) checkHand(item, s, pins, (what) => bad(where, what));
     if (s.moves !== undefined) {

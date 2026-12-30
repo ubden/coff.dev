@@ -1,8 +1,9 @@
-import { limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
+import { colorLight, limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
 import type { Bench, Picture, PinHand } from '@coff/project';
 import type { Board } from './board.ts';
 import { pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
+import { Ws2812 } from './devices/lights.ts';
 
 /** Pins that carry SPI. `select`: given when the library selects the part itself for this one exchange. */
 export interface SpiLines {
@@ -38,7 +39,7 @@ class Place implements Site {
   readonly told = new Map<string, number>();
   on = false;
   looked = -1;
-  private readonly wiring: Wiring;
+  protected readonly wiring: Wiring;
   private readonly ground: string | undefined;
 
   constructor(wiring: Wiring, uid: string, item: Item, props: PropValues | undefined) {
@@ -52,7 +53,9 @@ class Place implements Site {
   now = (): number => Math.max(this.wiring.now, this.wiring.bench.time);
   sense = (id: SenseName): number => this.wiring.bench.sense(this.uid, id);
   finger = (): readonly [x: number, y: number] | undefined => this.wiring.bench.finger(this.uid);
-  load = (amps: number): void => this.wiring.bench.load(this.uid, amps);
+  load(amps: number): void {
+    this.wiring.bench.load(this.uid, amps);
+  }
   volts = (pin: string): number | undefined => (this.ground === undefined ? undefined : this.wiring.bench.probe(this.uid, pin, this.ground));
 
   level(pin: string): number | undefined {
@@ -80,6 +83,38 @@ class Place implements Site {
   }
 }
 
+/** A colour light that is soldered on a board. It has power as long as its board has some. */
+class Aboard extends Place {
+  private readonly feeds: string | undefined;
+  constructor(wiring: Wiring, uid: string, { item, feeds }: Own) {
+    super(wiring, uid, item, undefined);
+    this.feeds = feeds;
+  }
+  /** Its current is part of what the board needs. */
+  override load(): void {}
+  override get fed(): boolean {
+    return this.feeds === undefined || (this.told.get(this.feeds) ?? 0) > 0.5;
+  }
+}
+
+/** The light of a board as if it were a part of its own. */
+interface Own {
+  item: Item;
+  pins: ReadonlySet<string>;
+  feeds: string | undefined;
+}
+const owns = new WeakMap<Item, { own: Own | undefined }>();
+function ownOf(board: Item): Own | undefined {
+  let known = owns.get(board);
+  if (!known) {
+    const light = colorLight(board);
+    const { i2c: _, contacts: __, ...rest } = board;
+    const own = light && { item: { ...rest, drawing: [light.shape], works: { as: 'ws2812', pins: { data: light.data }, source: '', where: '' } } as Item, pins: new Set([light.data, light.feeds ?? light.data]), feeds: light.feeds };
+    owns.set(board, (known = { own }));
+  }
+  return known.own;
+}
+
 /** Everything on the desk that understands messages, and who is connected with whom. */
 export class Wiring {
   bench: Bench;
@@ -103,11 +138,13 @@ export class Wiring {
     const old = new Map(this.places);
     this.places.clear();
     for (const { uid, item: id, props } of bench.project.items) {
-      const item = bench.items.get(id);
-      const Kind = item && kindOf(item);
+      const found = bench.items.get(id);
+      const own = found && ownOf(found);
+      const item = own?.item ?? found;
+      const Kind = own ? Ws2812 : item && kindOf(item);
       if (!item || !Kind) continue;
       const before = old.get(uid);
-      const place = new Place(this, uid, item, props);
+      const place = own ? new Aboard(this, uid, own) : new Place(this, uid, item, props);
       if (before?.place.item === item) {
         place.on = before.place.on;
         const { device } = before;
@@ -178,8 +215,10 @@ export class Wiring {
     if (!list) {
       list = this.bench.reach(uid, pin).flatMap(([other, id]) => {
         const entry = this.places.get(other);
-        return entry ? [{ device: entry.device, pin: id }] : [];
+        return entry && !(entry.place instanceof Aboard) ? [{ device: entry.device, pin: id }] : [];
       });
+      const own = this.places.get(uid);
+      if (own && ownOf(this.bench.items.get(this.bench.project.items.find((p) => p.uid === uid)!.item)!)?.pins.has(pin)) list.push({ device: own.device, pin });
       this.known.set(key, list);
     }
     return list;

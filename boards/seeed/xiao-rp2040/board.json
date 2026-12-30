@@ -26,7 +26,7 @@
     {"id": "D8", "at": [16.51, 17.02], "kind": "io", "style": "castellated", "side": "right", "functions": ["GPIO2", "PWM", "SPI SCK"]},
     {"id": "D7", "at": [16.61, 19.56], "kind": "io", "style": "castellated", "side": "right", "functions": ["GPIO1", "PWM", "UART RX"]}
   ],
-  "internal": ["GPIO17", "GPIO16", "GPIO25"],
+  "internal": ["GPIO17", "GPIO16", "GPIO25", "GPIO12", "GPIO11"],
   "drawing": [
     {"use": "silk-text", "at": [1.95, 21.3], "text": "R", "size": 1.15, "weight": 700},
     {"use": "silk-text", "at": [15.83, 21.3], "text": "B", "size": 1.15, "weight": 700},
@@ -55,7 +55,7 @@
     {"use": "button", "id": "reset", "hand": "reset", "at": [4.83, 21.11], "w": 3, "h": 2.6, "cap": "round", "capSize": 1.5, "capColor": "#23262b", "title": {"tr": "R düğmesi (yeniden başlat)", "en": "R button (restart)"}, "info": {"tr": "Reset düğmesi. Basınca kart yeniden başlar ve program baştan çalışır. Yüklü program silinmez.", "en": "The reset button. Press it and the board restarts; the program begins again. It does not delete the program."}},
     {"use": "pads", "at": [12.95, 21.11], "cols": 2, "rows": 1, "pitch": [3.4, 1], "size": [0.7, 1.8], "tone": "tin"},
     {"use": "button", "id": "boot", "at": [12.95, 21.11], "w": 3, "h": 2.6, "cap": "round", "capSize": 1.5, "capColor": "#23262b", "title": {"tr": "B düğmesi (Boot)", "en": "B button (Boot)"}, "info": {"tr": "Kart bilgisayarda görünmezse B'yi basılı tut, USB kablosunu tak, sonra bırak: kart yeni program bekler.", "en": "If the computer does not find the board, hold B, plug in the USB cable, then let go: the board waits for a new program."}},
-    {"use": "rgb-led", "id": "rgb", "at": [8.89, 21.11], "size": 2.4, "title": {"tr": "Renkli ışık (RGB)", "en": "Colour light (RGB)"}, "info": {"tr": "İstediğin renkte yanar. Programda önce GPIO11'e HIGH yaz, ışığın gücü oradan gelir; sonra renk bilgisini GPIO12'den gönder. Arduino'daki adları NEOPIXEL_POWER ve PIN_NEOPIXEL.", "en": "Shows any colour. In the program write HIGH to GPIO11 first, that pin powers the light; then send the colour through GPIO12. In Arduino they are called NEOPIXEL_POWER and PIN_NEOPIXEL."}}
+    {"use": "rgb-led", "id": "rgb", "at": [8.89, 21.11], "size": 2.4, "data": "GPIO12", "feeds": "GPIO11", "title": {"tr": "Renkli ışık (RGB)", "en": "Colour light (RGB)"}, "info": {"tr": "İstediğin renkte yanar. Programda önce GPIO11'e HIGH yaz, ışığın gücü oradan gelir; sonra renk bilgisini GPIO12'den gönder. Arduino'daki adları NEOPIXEL_POWER ve PIN_NEOPIXEL.", "en": "Shows any colour. In the program write HIGH to GPIO11 first, that pin powers the light; then send the colour through GPIO12. In Arduino they are called NEOPIXEL_POWER and PIN_NEOPIXEL."}}
   ],
   "limits": {
     "logicVolts": {"value": 3.3, "source": "datasheet", "where": "Table 646, IOVDD = 3.3 V"},

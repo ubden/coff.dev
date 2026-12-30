@@ -59,6 +59,25 @@ const LIGHT: Record<string, number> = {
   'sparkfun/pro-micro-5v': 17,
 };
 
+/** Pin of the colour light as the Arduino core has it, and the number of pins of the chip. RGB_BUILTIN is the sum. */
+const RGB: Record<string, readonly [pin: number, count: number]> = {
+  'adafruit/feather-esp32-s3': [33, 49],
+  'espressif/esp32-c3-devkitm-1': [8, 22],
+  'espressif/esp32-c6-devkitc-1': [8, 31],
+  'espressif/esp32-s2-saola-1': [18, 47],
+  // The core still has the pin of the first version of this board, on the newer one the light is on 38.
+  'espressif/esp32-s3-devkitc-1': [48, 49],
+  'wemos/s3-mini': [47, 49],
+};
+
+/** Names of the same thing in the cores of other boards. */
+const NEOPIXEL: Record<string, Record<string, string>> = {
+  'dfrobot/firebeetle-2-esp32-e': { D8: '5' },
+  'adafruit/feather-esp32-s3': { PIN_NEOPIXEL: '33', NEOPIXEL_POWER: '21', NUM_NEOPIXELS: '1' },
+  'seeed/xiao-rp2040': { PIN_NEOPIXEL: '12', NEOPIXEL_POWER: '11' },
+  'seeed/xiao-rp2350': { PIN_NEOPIXEL: '22', NEOPIXEL_POWER: '23' },
+};
+
 /** Boards whose Arduino core knows the names D0, D1 and so on. */
 const NAMED = /^(seeed|wemos\/d1-mini|nodemcu|deneyap|dfrobot|stmicroelectronics|arduino\/nano-esp32)/;
 
@@ -164,8 +183,12 @@ function read(item: Item): Board | undefined {
     if (/^seeed\//.test(item.id) && pins.get(n)!.analog && /^D\d+$/.test(p.id)) name(p.id.replace('D', 'A'), n);
   }
   for (const id of Object.keys(INSIDE[item.id] ?? {})) if (/^LED/.test(id)) name(id, numbers.get(id));
+  const [rgbPin, count] = RGB[item.id] ?? [];
+  const rgb = rgbPin === undefined ? undefined : { alias: rgbPin + count!, pin: rgbPin };
+  if (rgb) names['RGB_BUILTIN'] = rgb.alias;
   const light = LIGHT[item.id] ?? names['LED_BUILTIN'] ?? (/^arduino\//.test(item.id) ? numbers.get('D13') : undefined);
   if (light !== undefined && pins.has(light)) names['LED_BUILTIN'] = light;
+  else if (rgb) names['LED_BUILTIN'] = rgb.alias;
 
   const lines: Chip['lines'] = {};
   for (const word of ['SDA', 'SCL', 'MOSI', 'MISO', 'SCK', 'SS'] as const) if (names[word] !== undefined) lines[word.toLowerCase() as keyof Chip['lines']] = names[word];
@@ -177,13 +200,15 @@ function read(item: Item): Board | undefined {
   const macros: Record<string, string> = { ...MACROS, __DATE__: `"${date} ${String(now.getDate()).padStart(2)} ${year}"`, __TIME__: `"${time}"`, __FILE__: '"sketch.ino"' };
   if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1' });
   if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' });
+  if (rgb) Object.assign(macros, { RGB_BUILTIN: String(rgb.alias), RGB_BRIGHTNESS: '64' });
+  Object.assign(macros, NEOPIXEL[item.id]);
   if (family === 'esp8266') Object.assign(macros, { ESP8266: '1', ARDUINO_ARCH_ESP8266: '1' });
   if (family === 'rp2040') Object.assign(macros, { ARDUINO_ARCH_RP2040: '1' });
   const chipMacro: Record<string, string> = { ATmega328P: '__AVR_ATmega328P__', ATmega2560: '__AVR_ATmega2560__', ATmega32U4: '__AVR_ATmega32U4__', ATtiny85: '__AVR_ATtiny85__' };
   if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
 
   return {
-    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, lines },
+    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, lines, rgb },
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,

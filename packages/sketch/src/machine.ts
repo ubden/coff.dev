@@ -91,6 +91,8 @@ export interface Chip {
   adcVolts: number;
   /** Pins of I2C and SPI when the program names none. */
   lines: { sda?: number; scl?: number; mosi?: number; miso?: number; sck?: number; ss?: number };
+  /** The ESP32 has a second number for the pin of its colour light: digitalWrite with it makes the light white. */
+  rgb?: { alias: number; pin: number } | undefined;
 }
 
 export interface ChipPin {
