@@ -45,10 +45,35 @@ jobs:
             echo "$mark"
           } >> "$GITHUB_OUTPUT"
 
-  build:
+  # One draft for all four systems. If each of them made its own, two could come out.
+  draft:
     needs: ready
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     permissions:
       contents: write
+    outputs:
+      id: ${{ steps.draft.outputs.id }}
+    steps:
+      - id: draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.ready.outputs.version }}
+          NOTES: ${{ needs.ready.outputs.notes }}
+          PREVIEW: ${{ needs.ready.outputs.preview }}
+        run: |
+          id="$(gh release view "$TAG" --json databaseId --jq .databaseId 2>/dev/null || gh api -X POST "repos/$GH_REPO/releases" \
+            -f tag_name="$TAG" -f name="Coff.dev $VERSION" -f body="$NOTES" -F draft=true -F prerelease="$PREVIEW" --jq .id)"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: [ready, draft]
+    permissions:
+      contents: write
+    # Holds the key that signs updates. Only tags like v0.2.0 may use it.
+    environment: release
     strategy:
       fail-fast: false
       matrix:
@@ -57,6 +82,7 @@ jobs:
           - { name: Mac with Apple chip, on: macos-latest, args: '--target aarch64-apple-darwin', target: aarch64-apple-darwin }
           - { name: Mac with Intel chip, on: macos-latest, args: '--target x86_64-apple-darwin', target: x86_64-apple-darwin }
           # The oldest system that still has the right web view. What is built there runs on newer ones too.
+          # GitHub ends this image in April 2027. From then on: ubuntu-24.04 with the container ubuntu:22.04.
           - { name: Linux, on: ubuntu-22.04, args: '' }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.on }}
@@ -83,8 +109,7 @@ jobs:
           projectPath: apps/desktop
           tauriScript: npx --yes @tauri-apps/cli@2.13.1
           args: ${{ matrix.args }}
-          tagName: ${{ github.ref_name }}
-          releaseName: Coff.dev ${{ needs.ready.outputs.version }}
+          releaseId: ${{ needs.draft.outputs.id }}
           releaseBody: ${{ needs.ready.outputs.notes }}
           releaseDraft: true
           prerelease: ${{ needs.ready.outputs.preview }}

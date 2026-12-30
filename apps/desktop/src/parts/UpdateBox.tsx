@@ -1,7 +1,7 @@
 import type { Text } from '@coff/catalog';
 import { useSyncExternalStore } from 'react';
 import { installed } from '../shell.ts';
-import { keepForRestart, routeHash, useApp, useText } from '../store.ts';
+import { forgetRestart, keepForRestart, routeHash, useApp, useText } from '../store.ts';
 import '../style-update.css';
 import { UPDATE } from '../texts-update.ts';
 import { newsIn, updates } from '../update.ts';
@@ -33,7 +33,8 @@ export function UpdateBox() {
   if (about?.store) return <p>{text(UPDATE.store)}</p>;
 
   const news = version ? newsIn(notes, lang) : [];
-  const bad = step === 'no-answer' || step === 'no-file' || step === 'not-installed';
+  const bad = step === 'no-answer' || step === 'empty' || step === 'no-file' || step === 'not-installed' || step === 'not-kept';
+  const here = step === 'ready' || step === 'not-kept';
   const words = step === 'idle' ? null : UPDATE[step];
   return (
     <div className="update-box">
@@ -45,8 +46,8 @@ export function UpdateBox() {
       )}
       {step === 'fetching' && <progress aria-label={text(fill(UPDATE.fetching, version))} {...(share === undefined ? {} : { value: share })} />}
       <div className="actions">
-        {step === 'ready' || step === 'not-installed' ? (
-          <Button look="main" icon={step === 'ready' ? 'turn' : 'save'} label={text(step === 'ready' ? UPDATE.install : UPDATE.again)} onClick={() => void (step === 'ready' ? updates.install(keepForRestart) : updates.check())} />
+        {here || step === 'not-installed' ? (
+          <Button look="main" icon={here ? 'turn' : 'save'} label={text(step === 'ready' ? UPDATE.install : UPDATE.again)} onClick={() => void (here ? updates.install(keepForRestart, forgetRestart) : updates.check())} />
         ) : step === 'found' || step === 'no-file' ? (
           <Button look="main" icon="save" label={text(step === 'found' ? UPDATE.fetch : UPDATE.again)} onClick={() => void updates.fetch()} />
         ) : step === 'fetching' || step === 'installing' ? null : (

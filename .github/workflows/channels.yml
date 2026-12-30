@@ -38,14 +38,20 @@ jobs:
           version="$(jq -er .version new/latest.json)"
           version="${version#v}"
           test "v$version" = "$TAG"
-          jq -e '.platforms | length > 0 and all(.[]; (.signature | length > 0) and (.url | startswith("https://github.com/")))' new/latest.json
+          # The file names the packages by their address in the API of GitHub, which answers only 60 times an hour
+          # for each network. A class would be cut off, so the public addresses take their place.
+          gh api "repos/$GH_REPO/releases/tags/$TAG" --jq '[.assets[] | {(.url): .browser_download_url}] | add' > new/urls.json
+          jq --slurpfile public new/urls.json '.platforms |= map_values(.url = ($public[0][.url] // .url))' new/latest.json > new/feed.json
+          jq -e '.platforms | all(.[]; (.signature | length > 0) and (.url | startswith("https://github.com/")))' new/feed.json
+          # A system that is missing here would get an error in the place of an update.
+          jq -e '.platforms | has("windows-x86_64") and has("darwin-aarch64") and has("darwin-x86_64") and has("linux-x86_64")' new/feed.json
           gh release view updates >/dev/null 2>&1 || gh release create updates --prerelease --latest=false \
             --title "Update channels" --notes "The installed program reads these files. This is not a version."
           gh release download updates --pattern '*.json' --dir old || true
           tell() {
             before="$(jq -r '.version // "0.0.0"' "old/$1.json" 2>/dev/null || echo 0.0.0)"
             if node tools/release.ts newer "$version" "${before#v}"; then
-              cp new/latest.json "new/$1.json"
+              cp new/feed.json "new/$1.json"
               gh release upload updates "new/$1.json" --clobber
               echo "$1: ${before#v} -> $version"
             else

@@ -43,12 +43,16 @@ pub async fn update_check(app: AppHandle, found: State<'_, Found>, preview: bool
         .endpoints(vec![feed])
         .map_err(|e| e.to_string())?
         .timeout(Duration::from_secs(30))
+        // Windows would hide the window before it knows whether the installer starts. If something blocks the
+        // installer, the program would live on unseen.
+        .on_before_exit(|| {})
         .build()
         .map_err(|e| e.to_string())?;
     let mut update = match updater.check().await {
         Ok(Some(update)) => update,
-        // GitHub answered, but this channel has no version yet.
-        Ok(None) | Err(tauri_plugin_updater::Error::ReleaseNotFound) => return Ok(None),
+        Ok(None) => return Ok(None),
+        // The channel has no version yet, or GitHub or something on the way answered with an error. The two look the same.
+        Err(tauri_plugin_updater::Error::ReleaseNotFound) => return Err("empty".into()),
         Err(e) => return Err(e.to_string()),
     };
     // The question is short, but the installer may take a while on a slow line.

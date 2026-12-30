@@ -21,13 +21,13 @@ Windows, macOS, Linux · works offline · free and open source
 | System | Package |
 |---|---|
 | Windows 10 and 11 | `Coff.dev_…_x64-setup.exe` |
-| macOS 12 and newer | `Coff.dev_…_aarch64.dmg` for Apple chips, `Coff.dev_…_x64.dmg` for Intel |
-| Linux | `.AppImage`, `.deb` or `.rpm` |
+| macOS 13.3 and newer | `Coff.dev_…_aarch64.dmg` for Apple chips, `Coff.dev_…_x64.dmg` for Intel |
+| Linux, x86-64, from the year 2022 on | `.AppImage`, `.deb` or `.rpm` |
 
 All of them are on the [releases page](https://github.com/ubden/coff.dev/releases). If it is still empty, the first preview is being built; until then, [run it from the source](#run-it-from-the-source). winget and the Microsoft Store follow after the first preview.
 
 - **Windows** may show a blue window that says the publisher is unknown. Choose "More info", then "Run anyway".
-- **macOS** wants your permission once: System Settings, Privacy & Security, "Open Anyway".
+- **macOS** wants your permission once. Open Coff.dev and close the warning, then choose "Open Anyway" in System Settings, Privacy & Security.
 
 Coff.dev looks for new versions by itself, shows what is new and installs them when you say so. Your open project comes back afterwards. You can switch this off on the page "About".
 
@@ -104,7 +104,9 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <details>
 <summary><b>What does not work yet</b></summary>
 
-- Programs are run by an interpreter. Results are those of a real board (samples are compared with the output of g++), the time commands take is about right. MicroPython behaves like version 1.25.
+- Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. Templates, namespaces, classes built on other classes and own operators do not work yet; the program tells you the line.
+- MicroPython behaves like version 1.25 and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
+- The Raspberry Pi 3, 4, 5 and Zero 2 W can be wired and checked, but run no program yet.
 - 192 of the 310 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing.
 - Bluetooth Low Energy, camera pictures, direct access to registers such as `PORTB`, and frequency analysis are not there yet.
@@ -121,7 +123,7 @@ npm ci
 npm run dev
 ```
 
-Then open the address it shows. The program in the window needs [Rust](https://rustup.rs) as well; [docs/releasing.md](docs/releasing.md) says how the packages are built.
+Then open the address it shows. For the program in its own window see [docs/releasing.md](docs/releasing.md#the-window-on-your-own-computer).
 
 ## Repository
 
@@ -140,7 +142,7 @@ Then open the address it shows. The program in the window needs [Rust](https://r
 | `data/` | Candidate boards and parts, not yet verified |
 | `tools/` | Checks and helper scripts |
 
-The interface uses React and TypeScript, PixiJS for the drawing and three.js for 3D. The window uses Tauri, written in Rust. `npm test`, `npm run typecheck` and `npm run items` are the checks CI runs.
+The interface uses React and TypeScript, PixiJS for the drawing and three.js for 3D. The window uses Tauri, written in Rust. `npm test`, `npm run typecheck` and `npm run items` are the checks to run before you send something.
 
 ## Contributing
 

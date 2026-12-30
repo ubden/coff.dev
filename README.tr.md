@@ -21,13 +21,13 @@ Windows, macOS, Linux · internetsiz çalışır · ücretsiz ve açık kaynak
 | Sistem | Paket |
 |---|---|
 | Windows 10 ve 11 | `Coff.dev_…_x64-setup.exe` |
-| macOS 12 ve sonrası | Apple çipli Mac için `Coff.dev_…_aarch64.dmg`, Intel için `Coff.dev_…_x64.dmg` |
-| Linux | `.AppImage`, `.deb` ya da `.rpm` |
+| macOS 13.3 ve sonrası | Apple çipli Mac için `Coff.dev_…_aarch64.dmg`, Intel için `Coff.dev_…_x64.dmg` |
+| Linux, x86-64, 2022 ve sonrası | `.AppImage`, `.deb` ya da `.rpm` |
 
 Hepsi [sürümler sayfasında](https://github.com/ubden/coff.dev/releases). Sayfa boşsa ilk önizleme hazırlanıyor demektir; o zamana kadar [kaynaktan çalıştır](#kaynaktan-çalıştır). winget ve Microsoft Store ilk önizlemeden sonra gelir.
 
 - **Windows**, yayımcıyı tanımadığını söyleyen mavi bir pencere açabilir. "Ek bilgi", sonra "Yine de çalıştır" seç.
-- **macOS** bir kez izin ister: Sistem Ayarları, Gizlilik ve Güvenlik, "Yine de Aç".
+- **macOS** bir kez izin ister. Coff.dev'i aç, uyarıyı kapat; sonra Sistem Ayarları, Gizlilik ve Güvenlik bölümünde "Yine de Aç" seç.
 
 Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen isteyince kurar. Açık projen sonra geri gelir. "Hakkında" sayfasından kapatabilirsin.
 
@@ -104,7 +104,9 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <details>
 <summary><b>Henüz çalışmayanlar</b></summary>
 
-- Programı bir yorumlayıcı çalıştırır. Sonuçlar gerçek karttakiyle aynıdır (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. MicroPython, 1.25 sürümü gibi davranır.
+- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Şablonlar, isim alanları, başka sınıftan türeyen sınıflar ve kendi işleçlerin henüz çalışmaz; program hangi satır olduğunu söyler.
+- MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
+- Raspberry Pi 3, 4, 5 ve Zero 2 W kablolanır ve denetlenir ama henüz program çalıştırmaz.
 - 310 parçanın 192'sinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
 - Bluetooth Low Energy, kamera görüntüsü, `PORTB` gibi kayıtlara doğrudan erişim ve frekans analizi henüz yok.
@@ -121,7 +123,7 @@ npm ci
 npm run dev
 ```
 
-Sonra yazdığı adresi aç. Pencereli program için [Rust](https://rustup.rs) da gerekir; paketlerin nasıl hazırlandığını [docs/releasing.md](docs/releasing.md) anlatır (İngilizce).
+Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/releasing.md](docs/releasing.md#the-window-on-your-own-computer) dosyasına bak (İngilizce).
 
 ## Depo
 
@@ -140,7 +142,7 @@ Sonra yazdığı adresi aç. Pencereli program için [Rust](https://rustup.rs) d
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `tools/` | Denetimler ve yardımcı betikler |
 
-Arayüz React ve TypeScript ile yazıldı; çizim PixiJS, 3D three.js kullanır. Pencere, Rust ile yazılmış Tauri'dir. CI'ın koştuğu denetimler: `npm test`, `npm run typecheck` ve `npm run items`.
+Arayüz React ve TypeScript ile yazıldı; çizim PixiJS, 3D three.js kullanır. Pencere, Rust ile yazılmış Tauri'dir. Bir şey göndermeden önce koşulacak denetimler: `npm test`, `npm run typecheck` ve `npm run items`.
 
 ## Katkı
 

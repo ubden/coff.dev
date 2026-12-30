@@ -15,8 +15,12 @@ export type Step =
   | 'ready'
   | 'installing'
   | 'no-answer'
+  /** GitHub has no version in this channel, or gave no useful answer. */
+  | 'empty'
   | 'no-file'
-  | 'not-installed';
+  | 'not-installed'
+  /** The open project could not be put away, so nothing was installed. */
+  | 'not-kept';
 
 export interface Wishes {
   /** Looks for a new version now and then and brings it. */
@@ -45,11 +49,13 @@ const KEY = { wishes: 'coff.update', last: 'coff.version' };
 /** Whoever has a preview gets the next one too, until they say otherwise. */
 const usual = (version: string): Wishes => ({ auto: true, preview: version.startsWith('0.') || version.includes('-') });
 
-/** Follows new versions of the installed program. `keep` saves the open project, `updated` is told once after an update. */
+/** Follows new versions of the installed program. */
 export class Updates {
   state: State = { step: 'idle', about: undefined, version: '', notes: '', share: undefined, wishes: usual('') };
   private readonly listeners = new Set<() => void>();
   private busy = false;
+  /** The person changed the channel while something was on its way: what comes is from the wrong one. */
+  private stale = false;
 
   subscribe = (l: () => void): (() => void) => {
     this.listeners.add(l);
@@ -64,9 +70,10 @@ export class Updates {
   /** Something the person should see without looking for it. */
   get waiting(): boolean {
     const { step, wishes } = this.state;
-    return step === 'ready' || step === 'installing' || step === 'not-installed' || (step === 'found' && !wishes.auto);
+    return step === 'ready' || step === 'installing' || step === 'not-installed' || step === 'not-kept' || (step === 'found' && !wishes.auto);
   }
 
+  /** `updated` is told once after an update. */
   async start(updated: (version: string) => void): Promise<void> {
     if (!installed()) return;
     const about = await ask<About>('about');
@@ -82,21 +89,30 @@ export class Updates {
     this.set({ about, wishes });
     if (about.store) return;
     const look = () => {
-      if (this.state.wishes.auto && this.state.step !== 'ready') void this.check(true);
+      if (this.state.wishes.auto && this.state.step !== 'ready' && this.state.step !== 'not-kept') void this.check(true);
     };
     setTimeout(look, FIRST);
     setInterval(look, AGAIN);
   }
 
   wish(next: Partial<Wishes>): void {
-    const wishes = { ...this.state.wishes, ...next };
+    const { wishes: before, step } = this.state;
+    const wishes = { ...before, ...next };
     try {
-      localStorage.setItem(KEY.wishes, JSON.stringify(wishes));
+      // Only what the person chose. The rest stays as usual for the version, which changes with 1.0.0.
+      localStorage.setItem(KEY.wishes, JSON.stringify({ ...(JSON.parse(localStorage.getItem(KEY.wishes) ?? '{}') as Partial<Wishes>), ...next }));
     } catch {
       // It holds until the program is closed.
     }
     this.set({ wishes });
-    if (next.auto || next.preview !== undefined) void this.check(true);
+    if (wishes.preview !== before.preview && step !== 'installing') {
+      if (this.busy) this.stale = true;
+      else {
+        this.set({ step: 'idle', version: '', notes: '' });
+        void this.check(true);
+      }
+    } else if (next.auto && step === 'found') void this.fetch();
+    else if (next.auto && step !== 'ready' && step !== 'not-kept') void this.check(true);
   }
 
   /** `quiet`: nobody asked for it, so a failure is not worth a word. */
@@ -110,12 +126,19 @@ export class Updates {
       const news = await ask<{ version: string; notes: string } | null>('update_check', { preview });
       if (news) this.set({ step: 'found', version: news.version, notes: news.notes });
       else this.set({ step: 'newest', version: '', notes: '' });
-    } catch {
-      this.set({ step: quiet ? before : 'no-answer' });
+    } catch (e) {
+      this.set({ step: quiet ? before : e === 'empty' ? 'empty' : 'no-answer' });
     } finally {
       this.busy = false;
     }
+    if (this.stale) return this.again();
     if (this.state.step === 'found' && this.state.wishes.auto) await this.fetch();
+  }
+
+  private again(): Promise<void> {
+    this.stale = false;
+    this.set({ step: 'idle', version: '', notes: '' });
+    return this.check(true);
   }
 
   async fetch(): Promise<void> {
@@ -135,17 +158,27 @@ export class Updates {
     } finally {
       this.busy = false;
     }
+    if (this.stale) await this.again();
   }
 
-  /** Closes the program, installs and opens it again. `keep` comes first and puts the work of the person away. */
-  async install(keep: () => void | Promise<void>): Promise<void> {
+  /**
+   * Closes the program, installs and opens it again. `keep` comes first, puts the work of the person away and throws
+   * when it cannot. `forget` takes that copy away again when the program stays open.
+   */
+  async install(keep: () => void, forget: () => void): Promise<void> {
     if (this.busy) return;
     this.busy = true;
     this.set({ step: 'installing' });
     try {
-      await keep();
+      try {
+        keep();
+      } catch {
+        this.set({ step: 'not-kept' });
+        return;
+      }
       await ask('update_install');
     } catch {
+      forget();
       this.set({ step: 'not-installed' });
     } finally {
       this.busy = false;

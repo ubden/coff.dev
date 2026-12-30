@@ -34,6 +34,8 @@ export interface About {
 /** Links to other pages open in the browser of the person. The window itself stays on Coff.dev. */
 export function openLinksOutside(page: Document): void {
   const open = (e: MouseEvent) => {
+    // The right button opens the menu.
+    if (e.button > 1) return;
     const link = (e.target as Element | null)?.closest?.('a');
     if (!link || !/^(https|mailto):/.test(link.href)) return;
     e.preventDefault();

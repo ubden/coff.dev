@@ -229,6 +229,8 @@ function saveNow(): void {
   } catch {
     // Only needed when the window is loaded again.
   }
+  // While a new version is installed the desk can still be changed. The copy for the next start has to keep up.
+  if (hasRestart()) keep(KEY.restart, { id: state.id, project });
   const known = storedProjects();
   if (!dirty || (!project.items.length && !known.some((r) => r.id === state.id))) return;
   const recent = [{ id: state.id, changed: Date.now(), project }, ...known.filter((r) => r.id !== state.id)];
@@ -238,10 +240,28 @@ function saveNow(): void {
 }
 window.addEventListener('pagehide', saveNow);
 
-/** Puts the work away before the program closes for an update. The next start opens it again. */
+/** Puts the work away before the program closes for an update. The next start opens it again. Throws when there is no room for it. */
 export function keepForRestart(): void {
   saveNow();
+  if (dirty && state.history.now.items.length) throw new Error('not saved');
   keep(KEY.restart, { id: state.id, project: state.history.now });
+}
+
+const hasRestart = (): boolean => {
+  try {
+    return localStorage.getItem(KEY.restart) !== null;
+  } catch {
+    return false;
+  }
+};
+
+/** The program stays open after all. Without this the next start would open an old copy. */
+export function forgetRestart(): void {
+  try {
+    localStorage.removeItem(KEY.restart);
+  } catch {
+    // Nothing was put away either.
+  }
 }
 
 window.addEventListener('storage', (e) => {

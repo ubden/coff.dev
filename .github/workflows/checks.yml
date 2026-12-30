@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        on: [windows-latest, macos-latest, ubuntu-22.04]
+        on: [windows-latest, macos-latest, ubuntu-24.04]
     runs-on: ${{ matrix.on }}
     timeout-minutes: 40
     steps:
@@ -50,9 +50,20 @@ jobs:
       - name: The shell needs a page to hold
         shell: bash
         run: mkdir -p apps/desktop/dist && echo '<!doctype html>' > apps/desktop/dist/index.html
+      # Only until Cargo.lock is in the repository: made here, taken from the files of the run and committed.
+      - name: Versions of the crates
+        id: lock
+        shell: bash
+        working-directory: apps/desktop/src-tauri
+        run: test -f Cargo.lock || { cargo generate-lockfile; echo "new=true" >> "$GITHUB_OUTPUT"; }
+      - if: steps.lock.outputs.new && runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cargo-lock
+          path: apps/desktop/src-tauri/Cargo.lock
       - name: Format
         working-directory: apps/desktop/src-tauri
         run: cargo fmt --check
       - name: Compile
         working-directory: apps/desktop/src-tauri
-        run: cargo clippy --all-targets -- -D warnings
+        run: cargo clippy --locked --all-targets -- -D warnings

@@ -38,7 +38,11 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
     if (!paper) return;
     const done = () => setPaper('');
     window.addEventListener('afterprint', done, { once: true });
-    void document.querySelector<HTMLImageElement>('.sheet-picture')?.decode().then(() => window.print(), done);
+    void document
+      .querySelector<HTMLImageElement>('.sheet-picture')
+      ?.decode()
+      .then(() => window.print())
+      .catch(done);
     return () => window.removeEventListener('afterprint', done);
   }, [paper]);
 

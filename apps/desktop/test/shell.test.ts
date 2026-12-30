@@ -81,7 +81,7 @@ describe('updates', () => {
     shell.answers.update_install = () => void order.push('install');
     const { updates } = await begin();
     await updates.check();
-    await updates.install(() => void order.push('keep'));
+    await updates.install(() => void order.push('keep'), () => void order.push('forget'));
     expect(order).toEqual(['keep', 'install']);
   });
 
@@ -112,7 +112,8 @@ describe('updates', () => {
     await updates.check();
     expect(updates.state.step).toBe('found');
     expect(shell.asked('update_fetch')).toHaveLength(0);
-    expect(JSON.parse(storage.get('coff.update')!)).toEqual({ auto: false, preview: true });
+    // Only the choice of the person is kept. Previews end by themselves with 1.0.0.
+    expect(JSON.parse(storage.get('coff.update')!)).toEqual({ auto: false });
     await updates.fetch();
     expect(updates.state.step).toBe('ready');
   });
@@ -127,9 +128,60 @@ describe('updates', () => {
     await updates.check();
     expect(updates.state.step).toBe('ready');
     shell.answers.update_install = () => Promise.reject('disk');
-    await updates.install(() => undefined);
+    const forget = vi.fn();
+    await updates.install(() => undefined, forget);
     expect(updates.state.step).toBe('not-installed');
+    expect(forget).toHaveBeenCalledOnce();
     expect(updates.waiting).toBe(true);
+  });
+
+  it('do not install while the open project could not be put away', async () => {
+    shell.answers.update_check = () => ({ version: '0.3.0', notes: '' });
+    const { updates } = await begin();
+    await updates.check();
+    const full = () => {
+      throw new Error('full');
+    };
+    await updates.install(full, () => undefined);
+    expect(updates.state.step).toBe('not-kept');
+    expect(shell.asked('update_install')).toHaveLength(0);
+    // The installer is still here.
+    await updates.install(() => undefined, () => undefined);
+    expect(shell.asked('update_install')).toHaveLength(1);
+    expect(shell.asked('update_check')).toHaveLength(1);
+  });
+
+  it('come from the other channel when the person changes it during a download', async () => {
+    let arrived = () => undefined as void;
+    shell.answers.update_check = ({ preview }) => (preview ? { version: '0.3.0-preview.1', notes: '' } : null);
+    shell.answers.update_fetch = () => new Promise<void>((done) => (arrived = done));
+    const { updates } = await begin();
+    const all = updates.check();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(updates.state.step).toBe('fetching');
+    updates.wish({ preview: false });
+    arrived();
+    await all;
+    expect(updates.state).toMatchObject({ step: 'newest', version: '' });
+    expect(updates.waiting).toBe(false);
+  });
+
+  it('keep an installer that is here when only the switch for downloads moves', async () => {
+    shell.answers.update_check = () => ({ version: '0.3.0', notes: '' });
+    const { updates } = await begin();
+    await updates.check();
+    updates.wish({ auto: false });
+    updates.wish({ auto: true });
+    await vi.advanceTimersByTimeAsync(10);
+    expect(updates.state.step).toBe('ready');
+    expect(shell.asked('update_fetch')).toHaveLength(1);
+  });
+
+  it('say when the channel has no version', async () => {
+    shell.answers.update_check = () => Promise.reject('empty');
+    const { updates } = await begin();
+    await updates.check();
+    expect(updates.state.step).toBe('empty');
   });
 
   it('leave previews out for whoever has a finished version', async () => {
