@@ -1,4 +1,4 @@
-import { BUS_FUNCTIONS, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
+import { BUS_FUNCTIONS, itemLights, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
 
 export type FitLevel = 'ok' | 'extra' | 'no' | 'unknown';
 
@@ -37,8 +37,11 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const wiring: Fit['wiring'] = [];
   const add = (level: FitLevel, text: Text) => reasons.push({ level, text });
   const used = new Set<string>();
+  // A pin with a light on the board works too, but another one is less confusing.
+  const lit = new Set(itemLights(board).map((l) => l.signal?.replace(/^pin(-low)?:/, '')));
+  const cost = (p: Pin) => risky(p) + (lit.has(p.id) ? 0.25 : 0);
   const take = (match: (p: Pin) => boolean, shared = false): Pin | undefined => {
-    const free = board.pins.filter((p) => !used.has(p.id) && (shared || !busy.has(p.id)) && match(p)).sort((a, b) => risky(a) - risky(b));
+    const free = board.pins.filter((p) => !used.has(p.id) && (shared || !busy.has(p.id)) && match(p)).sort((a, b) => cost(a) - cost(b));
     const pin = free[0];
     if (pin) used.add(pin.id);
     return pin;
@@ -64,7 +67,7 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
       const fits = rails.filter((r) => r.volts! >= min && r.volts! <= max);
       // The voltage that suits the signals of the board comes first.
       const rail = fits.sort((a, b) => Math.abs(a.volts! - (board.limits.logicVolts?.value ?? 0)) - Math.abs(b.volts! - (board.limits.logicVolts?.value ?? 0)))[0];
-      if (!rail) add('extra', t(`${tr(min)}–${tr(max)} V ister, kartta böyle bir güç pini yok. Ayrı besleme gerekir.`, `It needs ${en(min)}–${en(max)} V and the board has no such power pin. It needs its own supply.`));
+      if (!rail) add('extra', t(`${min === max ? tr(min) : `${tr(min)}–${tr(max)}`} V ister, kartta böyle bir güç pini yok. Ayrı besleme gerekir.`, `It needs ${min === max ? en(min) : `${en(min)}–${en(max)}`} V and the board has no such power pin. It needs its own supply.`));
       else {
         volts = rail.volts!;
         wiring.push([supply.id, rail.id]);
