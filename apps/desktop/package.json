@@ -13,6 +13,7 @@
     "@coff/canvas": "*",
     "@coff/catalog": "*",
     "@coff/project": "*",
+    "@coff/sketch": "*",
     "@coff/world3d": "*",
     "@fontsource-variable/instrument-sans": "5.3.1",
     "@fontsource/jetbrains-mono": "5.3.1",

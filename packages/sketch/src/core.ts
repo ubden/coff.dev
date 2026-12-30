@@ -1,0 +1,614 @@
+import { charsText, decimals } from './compile.ts';
+import type { Library } from './library.ts';
+import { FnRef, Ref, type Machine } from './machine.ts';
+import { isChars, isNum, type Type } from './types.ts';
+
+/** Microseconds for one call: on the small chips, on the fast ones. */
+const takes = (m: Machine, avr: number, fast = avr / 25): void => {
+  m.time += m.world.chip.kind === 'avr' ? avr : fast;
+};
+
+/** The text of any value, as print shows it. */
+export function show(m: Machine, v: unknown, t: Type, base?: number): string {
+  if (t.k === 'string') return v as string;
+  if (isChars(t)) return charsText(m, v);
+  if (isNum(t)) {
+    const n = v as number;
+    if (t.float) return decimals(n, base ?? 2);
+    if (t.name === 'char' && base === undefined) return String.fromCharCode(n & 255);
+    if (base === undefined || base === 10) return String(n);
+    if (base === 0) return String.fromCharCode(n & 255);
+    return (n < 0 ? n + 2 ** (Math.max(4, t.size) * 8) : n).toString(Math.max(2, Math.min(36, base))).toUpperCase();
+  }
+  const o = v as { toText?: () => string } | undefined;
+  if (o?.toText) return o.toText();
+  return m.stop('Bu değer yazdırılamaz.', 'This value cannot be printed.');
+}
+
+/** Fills in a pattern such as "%02d:%02d". `values`: each one followed by its type. */
+export function format(m: Machine, pattern: string, values: unknown[]): string {
+  let i = 0;
+  const next = (): [unknown, Type] => {
+    if (i >= values.length) return m.stop(`"${pattern}" içinde verilenden çok % işareti var.`, `"${pattern}" has more % signs than there are values.`);
+    i += 2;
+    return [values[i - 2], values[i - 1] as Type];
+  };
+  return pattern.replace(/%([-+ 0#]*)(\*|\d+)?(?:\.(\*|\d+))?(hh|h|ll|l|z|j|t|L)?([diuxXocsfFeEgGp%])|%/g, (all, flags: string | undefined, width: string | undefined, places: string | undefined, _size, kind: string | undefined) => {
+    if (kind === undefined) return all;
+    if (kind === '%') return '%';
+    const wide = width === '*' ? Number(next()[0]) : Number(width ?? 0);
+    const digits = places === '*' ? Number(next()[0]) : places === undefined ? undefined : Number(places);
+    const [v, t] = next();
+    let out: string;
+    let sign = '';
+    if (kind === 's') {
+      if (t.k !== 'string' && !isChars(t)) m.stop('"%s" bir metin ister. Sayılar için %d yaz.', '"%s" needs a text. Write %d for numbers.');
+      if (t.k === 'string') m.world.note('%s', '"%s" ile String yazdırılmaz: sonuna .c_str() ekle. Burada çalışır, gerçek kartta bozuk harfler çıkar.', 'A String does not go with "%s": add .c_str() behind it. It works here but prints rubbish on a real board.');
+      out = show(m, v, t);
+      if (digits !== undefined) out = out.slice(0, digits);
+    } else if (typeof v !== 'number') return m.stop(`"%${kind}" bir sayı ister.`, `"%${kind}" needs a number.`);
+    else if (kind === 'c') out = String.fromCharCode(v & 255);
+    else if ('fFeEgG'.includes(kind)) {
+      // The small boards leave this out to save room.
+      if (m.world.chip.family === 'avr') return '?';
+      if (v < 0) sign = '-';
+      const a = Math.abs(v);
+      out = 'fF'.includes(kind) ? decimals(a, digits ?? 6) : 'eE'.includes(kind) ? a.toExponential(digits ?? 6).replace(/e([+-])(\d)$/, 'e$10$2') : String(Number(a.toPrecision(digits || 6)));
+      if (kind === 'E' || kind === 'G') out = out.toUpperCase();
+    } else {
+      const whole = isNum(t) && t.float ? 0 : v;
+      if (whole < 0 && 'di'.includes(kind)) sign = '-';
+      const a = whole < 0 && !'di'.includes(kind) ? whole + 2 ** (Math.max(m.world.chip.kind === 'avr' ? 2 : 4, isNum(t) ? t.size : 4) * 8) : Math.abs(whole);
+      out = kind === 'x' ? a.toString(16) : kind === 'X' ? a.toString(16).toUpperCase() : kind === 'o' ? a.toString(8) : String(a);
+      if (digits !== undefined) out = out.padStart(digits, '0');
+      if (flags!.includes('#') && a) out = (kind === 'x' ? '0x' : kind === 'X' ? '0X' : kind === 'o' ? '0' : '') + out;
+    }
+    if (!sign && 'difFeEgG'.includes(kind)) sign = flags!.includes('+') ? '+' : flags!.includes(' ') ? ' ' : '';
+    if (flags!.includes('-')) return (sign + out).padEnd(wide);
+    const zero = flags!.includes('0') && kind !== 's' && kind !== 'c' && !(digits !== undefined && 'dixXou'.includes(kind));
+    return zero ? sign + out.padStart(wide - sign.length, '0') : (sign + out).padStart(wide);
+  });
+}
+
+/** Writes a text with the zero at its end into a list. */
+export function putChars(m: Machine, to: unknown, text: string, room = Infinity): void {
+  if (!(to instanceof Ref)) return m.stop('Metnin yazılacağı yer yok (nullptr).', 'There is no place for the text (nullptr).');
+  const cut = text.slice(0, Math.max(0, room - 1));
+  if (room <= 0) return;
+  if (to.i + cut.length + 1 > to.at.length) m.stop(`Metin sığmıyor: ${cut.length} harf ve sonundaki sıfır için ${cut.length + 1} yer gerekir, listede ${to.at.length - to.i} yer var.`, `The text does not fit: ${cut.length} characters and the zero at the end need ${cut.length + 1} places, the list has ${to.at.length - to.i}.`);
+  const signed = m.world.chip.kind === 'avr';
+  for (let i = 0; i < cut.length; i++) to.at[to.i + i] = signed ? (cut.charCodeAt(i) << 24) >> 24 : cut.charCodeAt(i);
+  to.at[to.i + cut.length] = 0;
+}
+
+const whole = (text: string): number => {
+  const m = /^\s*([+-]?\d+)/.exec(text);
+  return m ? Number(m[1]) : 0;
+};
+const real = (text: string): number => {
+  const m = /^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)/.exec(text);
+  return m ? Number(m[1]) : 0;
+};
+
+/** The serial line to the computer. */
+export class SerialLine {
+  baud = 0;
+  timeout = 1000;
+  /** Moment at which the last byte has left. */
+  private done = 0;
+
+  begin(baud: number): void {
+    this.baud = baud;
+  }
+
+  write(m: Machine, bytes: string): number {
+    if (!this.baud) {
+      m.world.note('begin', 'Serial.begin(9600); yazılmadığı için hiçbir yazı bilgisayara gitmiyor.', 'Nothing reaches the computer because Serial.begin(9600); is missing.');
+      return bytes.length;
+    }
+    takes(m, 2 + bytes.length * 1.5);
+    // 64 bytes wait on their own. More than that, and the program has to wait too.
+    const each = 1e7 / this.baud;
+    this.done = Math.max(this.done, m.time) + bytes.length * each;
+    m.time = Math.max(m.time, this.done - 64 * each);
+    m.world.print(bytes);
+    return bytes.length;
+  }
+
+  flush(m: Machine): void {
+    m.time = Math.max(m.time, this.done);
+  }
+}
+
+/** Reads what the computer sent until `enough` says so or the time is over. */
+function gather(m: Machine, line: SerialLine, enough: (bytes: number[]) => unknown): void {
+  const { inbox } = m.world;
+  m.wait = { until: m.time + line.timeout * 1000, each: 1000, test: () => enough(inbox) };
+  const now = enough(inbox);
+  if (now !== undefined) {
+    const value = now;
+    m.wait = { until: m.time, test: () => value };
+  }
+}
+const letters = (bytes: number[]) => String.fromCharCode(...bytes);
+
+const print = (m: Machine, s: SerialLine, v: unknown, t: Type, base: number | undefined) => s.write(m, show(m, v, t, base));
+
+const LETTER: Record<string, RegExp> = { isAlpha: /[A-Za-z]/, isAlphaNumeric: /[A-Za-z0-9]/, isDigit: /[0-9]/, isHexadecimalDigit: /[0-9A-Fa-f]/, isLowerCase: /[a-z]/, isUpperCase: /[A-Z]/, isPunct: /[!-/:-@[-`{-~]/, isSpace: /[ \f\n\r\t\v]/, isWhitespace: /[ \t]/, isAscii: /[\x00-\x7f]/, isControl: /[\x00-\x1f\x7f]/, isGraph: /[!-~]/, isPrintable: /[ -~]/ };
+
+/** The pin with this number. Tells when the board has none. */
+function pin(m: Machine, n: number) {
+  const p = m.world.chip.pins.get(n);
+  if (!p) m.world.note(`pin ${n}`, `Bu kartta ${n} numaralı pin yok ya da dışarı çıkmıyor.`, `This board has no pin ${n}, or it does not lead outside.`);
+  return p;
+}
+
+/** What each pin was told: what a program can ask for, kept for each machine. */
+interface PinMemory {
+  mode: Map<number, 'in' | 'up' | 'down' | 'out'>;
+  high: Map<number, number>;
+  readBits?: number;
+  writeBits: number;
+  interrupts: Map<number, { fn: FnRef; mode: number; last: 0 | 1 }>;
+  tones: Map<number, number>;
+  seed: number | undefined;
+}
+const memories = new WeakMap<Machine, PinMemory>();
+export function memory(m: Machine): PinMemory {
+  let k = memories.get(m);
+  if (!k) memories.set(m, (k = { mode: new Map(), high: new Map(), writeBits: 8, interrupts: new Map(), tones: new Map(), seed: undefined }));
+  return k;
+}
+
+function mode(m: Machine, n: number, to: 'in' | 'up' | 'down' | 'out'): void {
+  takes(m, 3.5, 0.3);
+  if (!pin(m, n)) return;
+  const k = memory(m);
+  k.mode.set(n, to);
+  if (to === 'out') m.world.drive(n, k.high.get(n) ? 'high' : 'low');
+  else {
+    m.world.drive(n, to === 'in' ? undefined : to);
+    k.high.set(n, to === 'up' ? 1 : 0);
+  }
+}
+
+function write(m: Machine, n: number, v: number): void {
+  takes(m, 3.6, 0.15);
+  if (!pin(m, n)) return;
+  const k = memory(m);
+  k.high.set(n, v ? 1 : 0);
+  if (k.mode.get(n) === 'out') return m.world.drive(n, v ? 'high' : 'low');
+  // Without pinMode a 1 only switches the weak resistor on. The light glows a little, and everybody wonders why.
+  m.world.note(`mode ${n}`, `pinMode(${n}, OUTPUT); yazılmadığı için ${n} numaralı pin çıkış değil.`, `Pin ${n} is no output because pinMode(${n}, OUTPUT); is missing.`);
+  if (m.world.chip.family === 'avr' && k.mode.get(n) !== 'up') m.world.drive(n, v ? 'up' : undefined);
+}
+
+const digital = (m: Machine, n: number): number => {
+  takes(m, 3.2, 0.12);
+  return pin(m, n) ? m.world.level(n) : 0;
+};
+
+function analogRead(m: Machine, n: number): number {
+  const { chip } = m.world;
+  // analogRead(0) means A0 on the small boards.
+  if (chip.family === 'avr' && n < 14 && chip.pins.get(14)?.analog) n += 14;
+  takes(m, 112, 40);
+  const p = pin(m, n);
+  if (!p) return 0;
+  if (!p.analog) {
+    m.world.note(`analog ${n}`, `${p.id} pini gerilim ölçemez (analogRead). Pin sayfasında ADC yazan bir pin seç.`, `Pin ${p.id} cannot measure volts (analogRead). Choose a pin marked with ADC.`);
+    return 0;
+  }
+  const bits = memory(m).readBits ?? chip.adcBits;
+  const v = m.world.volts(n);
+  const top = 2 ** bits;
+  // Nothing is connected: the pin picks up whatever is in the air.
+  if (v === undefined) return Math.floor(top * (0.3 + 0.12 * Math.sin(m.time * 3.14159e-4) + 0.1 * m.world.chance()));
+  return Math.max(0, Math.min(top - 1, Math.floor((v / chip.adcVolts) * top)));
+}
+
+/** Switches a pin with this share of a 1. */
+export function pulse(m: Machine, n: number, duty: number, hertz?: number): void {
+  const p = pin(m, n);
+  if (!p) return;
+  memory(m).mode.set(n, 'out');
+  m.world.drive(n, duty <= 0 ? 'low' : duty >= 1 ? 'high' : { duty, hertz: hertz ?? p.hertz });
+}
+
+function analogWrite(m: Machine, n: number, v: number): void {
+  takes(m, 7, 0.5);
+  const p = pin(m, n);
+  if (!p) return;
+  const top = 2 ** memory(m).writeBits - 1;
+  if (!p.pwm) {
+    m.world.note(`pwm ${n}`, `${p.id} pini PWM yapamaz: analogWrite yalnız açar ya da kapatır. Üzerinde ~ ya da PWM yazan bir pin seç.`, `Pin ${p.id} cannot do PWM: analogWrite only switches it on or off. Choose a pin marked with ~ or PWM.`);
+    return pulse(m, n, v * 2 > top ? 1 : 0);
+  }
+  pulse(m, n, v / top);
+}
+
+function tone(m: Machine, n: number, hertz: number, ms: number): void {
+  takes(m, 12, 1);
+  if (!pin(m, n)) return;
+  const k = memory(m);
+  if (hertz <= 0) return noTone(m, n);
+  k.tones.set(n, ms > 0 ? m.time + ms * 1000 : Infinity);
+  pulse(m, n, 0.5, hertz);
+  m.world.watching = true;
+}
+function noTone(m: Machine, n: number): void {
+  takes(m, 4, 0.5);
+  memory(m).tones.delete(n);
+  if (m.world.chip.pins.has(n)) m.world.drive(n, 'low');
+}
+
+/** Called in small steps while somebody waits: tones that end and pins that call a function. */
+export function watch(m: Machine): void {
+  const k = memory(m);
+  for (const [n, until] of k.tones) if (m.time >= until) noTone(m, n);
+  for (const [n, i] of k.interrupts) {
+    const now = m.world.level(n);
+    if (now === i.last) continue;
+    i.last = now;
+    // 1: any change, 2: from 1 to 0, 3: from 0 to 1.
+    if (i.mode === 1 || (i.mode === 2 && !now) || (i.mode === 3 && now)) m.call(i.fn);
+  }
+  m.world.watching = k.interrupts.size > 0 || [...k.tones.values()].some((t) => t < Infinity);
+}
+
+function pulseIn(m: Machine, n: number, level: number, timeout: number): number {
+  takes(m, 5, 0.5);
+  if (!pin(m, n)) return 0;
+  const want = level ? 1 : 0;
+  /** 0: waits for the last pulse to end, 1: waits for the start, 2: measures. */
+  let [stage, from] = [m.world.level(n) === want ? 0 : 1, 0];
+  m.wait = {
+    until: m.time + timeout,
+    each: m.world.chip.kind === 'avr' ? 4 : 2,
+    late: 0,
+    test: () => {
+      const now = m.world.level(n);
+      if (stage === 0 && now !== want) stage = 1;
+      else if (stage === 1 && now === want) [stage, from] = [2, m.time];
+      else if (stage === 2 && now !== want) return Math.round(m.time - from);
+      return undefined;
+    },
+  };
+  return 0;
+}
+
+const random = (m: Machine): number => {
+  const k = memory(m);
+  // Like the real one: the same seed gives the same numbers, and without a seed they are always the same.
+  let s = k.seed ?? (m.world.chip.family === 'avr' ? 1 : Math.floor(m.world.chance() * 2147483646) + 1);
+  s = Number((BigInt(s) * 16807n) % 2147483647n);
+  k.seed = s;
+  return s;
+};
+
+const wait = (m: Machine, us: number): number => {
+  m.wait = { until: m.time + Math.max(0, us) };
+  return 0;
+};
+
+export const CORE: Library = {
+  functions: {
+    'void pinMode(uint8_t pin, int mode)': (m: Machine, n: number, v: number) => mode(m, n, v === 1 || v === 3 ? 'out' : v === 2 || v === 5 ? 'up' : v === 9 || v === 10 ? 'down' : 'in'),
+    'void digitalWrite(uint8_t pin, uint8_t value)': write,
+    'int digitalRead(uint8_t pin)': digital,
+    'int analogRead(uint8_t pin)': analogRead,
+    'void analogWrite(uint8_t pin, int value)': analogWrite,
+    'void analogReference(uint8_t mode)': () => 0,
+    'void analogReadResolution(int bits)': (m: Machine, n: number) => (memory(m).readBits = Math.max(1, Math.min(16, n))),
+    'void analogWriteResolution(int bits)': (m: Machine, n: number) => (memory(m).writeBits = Math.max(1, Math.min(16, n))),
+    'void delay(unsigned long ms)': (m: Machine, ms: number) => wait(m, ms * 1000),
+    'void delayMicroseconds(unsigned int us)': (m: Machine, us: number) => wait(m, us),
+    'unsigned long millis()': (m: Machine) => (takes(m, 1.5, 0.05), Math.floor(m.time / 1000) >>> 0),
+    'unsigned long micros()': (m: Machine) => (takes(m, 3.5, 0.05), (m.world.chip.kind === 'avr' ? Math.floor(m.time / 4) * 4 : Math.floor(m.time)) >>> 0),
+    'void yield()': (m: Machine) => takes(m, 0.5, 0.5),
+    'void tone(uint8_t pin, unsigned int hertz, unsigned long ms = 0)': tone,
+    'void noTone(uint8_t pin)': noTone,
+    'unsigned long pulseIn(uint8_t pin, uint8_t level, unsigned long timeout = 1000000)': pulseIn,
+    'unsigned long pulseInLong(uint8_t pin, uint8_t level, unsigned long timeout = 1000000)': pulseIn,
+    'void shiftOut(uint8_t dataPin, uint8_t clockPin, uint8_t order, uint8_t value)': (m: Machine, data: number, clock: number, order: number, v: number) => {
+      for (let i = 0; i < 8; i++) {
+        write(m, data, (v >> (order ? 7 - i : i)) & 1);
+        write(m, clock, 1);
+        write(m, clock, 0);
+      }
+    },
+    'uint8_t shiftIn(uint8_t dataPin, uint8_t clockPin, uint8_t order)': (m: Machine, data: number, clock: number, order: number) => {
+      let v = 0;
+      for (let i = 0; i < 8; i++) {
+        write(m, clock, 1);
+        v |= digital(m, data) << (order ? 7 - i : i);
+        write(m, clock, 0);
+      }
+      return v;
+    },
+    'int digitalPinToInterrupt(uint8_t pin)': (m: Machine, n: number) => {
+      const p = m.world.chip.pins.get(n);
+      return p ? n : -1;
+    },
+    'void attachInterrupt(int number, function run, int mode)': (m: Machine, n: number, fn: FnRef, how: number) => {
+      takes(m, 4, 1);
+      const { chip } = m.world;
+      // attachInterrupt(0, …) is the old way of writing pin 2 on the Uno.
+      if (chip.family === 'avr' && (n === 0 || n === 1) && chip.pins.get(n)?.id === `D${n}`) n += 2;
+      if (!pin(m, n)) return;
+      memory(m).interrupts.set(n, { fn, mode: how, last: m.world.level(n) });
+      m.world.watching = true;
+    },
+    'void detachInterrupt(int number)': (m: Machine, n: number) => void memory(m).interrupts.delete(n),
+    'void interrupts()': (m: Machine) => void (m.masked = 0),
+    'void sei()': (m: Machine) => void (m.masked = 0),
+    'void noInterrupts()': (m: Machine) => void (m.masked = 1),
+    'void cli()': (m: Machine) => void (m.masked = 1),
+    'long random(long end)': (m: Machine, end: number) => (takes(m, 45, 0.5), end > 0 ? random(m) % end : 0),
+    'long random(long start, long end)': (m: Machine, start: number, end: number) => (takes(m, 45, 0.5), end > start ? start + (random(m) % (end - start)) : start),
+    'void randomSeed(unsigned long seed)': (m: Machine, s: number) => void (s && (memory(m).seed = s % 2147483647 || 1)),
+    'long map(long value, long fromLow, long fromHigh, long toLow, long toHigh)': (m: Machine, v: number, a: number, b: number, c: number, d: number) => {
+      takes(m, 45, 0.1);
+      if (a === b) return m.world.chip.family === 'avr' ? -1 : 0;
+      return (Math.trunc((Math.imul(v - a, d - c) | 0) / (b - a)) + c) | 0;
+    },
+    'any min(any a, any b)': (_m: Machine, a: number, b: number) => Math.min(a, b),
+    'any max(any a, any b)': (_m: Machine, a: number, b: number) => Math.max(a, b),
+    'any constrain(any value, any low, any high)': (_m: Machine, v: number, a: number, b: number) => (v < a ? a : v > b ? b : v),
+    'any abs(any value)': (_m: Machine, v: number) => Math.abs(v),
+    'any sq(any value)': (_m: Machine, v: number) => v * v,
+    'double fabs(double value)': (_m: Machine, v: number) => Math.abs(v),
+    'double sqrt(double value)': (m: Machine, v: number) => (takes(m, 25, 0.1), Math.sqrt(v)),
+    'double pow(double base, double exponent)': (m: Machine, a: number, b: number) => (takes(m, 130, 0.3), a ** b),
+    'double exp(double value)': (m: Machine, v: number) => (takes(m, 90, 0.2), Math.exp(v)),
+    'double log(double value)': (m: Machine, v: number) => (takes(m, 90, 0.2), Math.log(v)),
+    'double log10(double value)': (m: Machine, v: number) => (takes(m, 90, 0.2), Math.log10(v)),
+    'double sin(double angle)': (m: Machine, v: number) => (takes(m, 110, 0.2), Math.sin(v)),
+    'double cos(double angle)': (m: Machine, v: number) => (takes(m, 110, 0.2), Math.cos(v)),
+    'double tan(double angle)': (m: Machine, v: number) => (takes(m, 130, 0.2), Math.tan(v)),
+    'double asin(double value)': (m: Machine, v: number) => (takes(m, 130, 0.2), Math.asin(v)),
+    'double acos(double value)': (m: Machine, v: number) => (takes(m, 130, 0.2), Math.acos(v)),
+    'double atan(double value)': (m: Machine, v: number) => (takes(m, 130, 0.2), Math.atan(v)),
+    'double atan2(double y, double x)': (m: Machine, y: number, x: number) => (takes(m, 140, 0.2), Math.atan2(y, x)),
+    'double floor(double value)': (_m: Machine, v: number) => Math.floor(v),
+    'double ceil(double value)': (_m: Machine, v: number) => Math.ceil(v),
+    'double trunc(double value)': (_m: Machine, v: number) => Math.trunc(v),
+    'double fmod(double a, double b)': (_m: Machine, a: number, b: number) => a % b,
+    'double radians(double degrees)': (_m: Machine, v: number) => (v * Math.PI) / 180,
+    'double degrees(double radians)': (_m: Machine, v: number) => (v * 180) / Math.PI,
+    'bool isnan(double value)': (_m: Machine, v: number) => Number(Number.isNaN(v)),
+    'bool isinf(double value)': (_m: Machine, v: number) => Number(v === Infinity || v === -Infinity),
+    'uint8_t bitRead(unsigned long value, uint8_t bit)': (_m: Machine, v: number, n: number) => (n > 31 ? 0 : (v >>> n) & 1),
+    'unsigned long bit(uint8_t n)': (_m: Machine, n: number) => (n > 31 ? 0 : (1 << n) >>> 0),
+    'uint8_t lowByte(unsigned long value)': (_m: Machine, v: number) => v & 255,
+    'uint8_t highByte(unsigned long value)': (_m: Machine, v: number) => (v >>> 8) & 255,
+    'unsigned int makeWord(uint8_t high, uint8_t low)': (_m: Machine, h: number, l: number) => h * 256 + l,
+    'text F(text value)': (_m: Machine, s: string) => s,
+    'text PSTR(text value)': (_m: Machine, s: string) => s,
+    'unsigned int strlen(const char* text)': (m: Machine, r: unknown) => charsText(m, r).length,
+    'int strcmp(const char* a, const char* b)': (m: Machine, a: unknown, b: unknown) => compare(charsText(m, a), charsText(m, b)),
+    'int strncmp(const char* a, const char* b, size_t count)': (m: Machine, a: unknown, b: unknown, n: number) => compare(charsText(m, a).slice(0, n), charsText(m, b).slice(0, n)),
+    'int strcasecmp(const char* a, const char* b)': (m: Machine, a: unknown, b: unknown) => compare(charsText(m, a).toLowerCase(), charsText(m, b).toLowerCase()),
+    'char* strcpy(char* to, const char* from)': (m: Machine, to: unknown, from: unknown) => (putChars(m, to, charsText(m, from)), to),
+    'char* strncpy(char* to, const char* from, size_t count)': (m: Machine, to: Ref, from: unknown, n: number) => {
+      const text = charsText(m, from);
+      for (let i = 0; i < n; i++) put(m, to, i, i < text.length ? (text.charCodeAt(i) << 24) >> 24 : 0);
+      return to;
+    },
+    'char* strcat(char* to, const char* from)': (m: Machine, to: unknown, from: unknown) => (putChars(m, to, charsText(m, to) + charsText(m, from)), to),
+    'char* strncat(char* to, const char* from, size_t count)': (m: Machine, to: unknown, from: unknown, n: number) => (putChars(m, to, charsText(m, to) + charsText(m, from).slice(0, n)), to),
+    'char* strchr(const char* text, int character)': (m: Machine, r: Ref, c: number) => {
+      const i = c ? charsText(m, r).indexOf(String.fromCharCode(c & 255)) : charsText(m, r).length;
+      return i < 0 ? 0 : new Ref(r.at, r.i + i);
+    },
+    'char* strstr(const char* text, const char* part)': (m: Machine, r: Ref, part: unknown) => {
+      const i = charsText(m, r).indexOf(charsText(m, part));
+      return i < 0 ? 0 : new Ref(r.at, r.i + i);
+    },
+    'int atoi(const char* text)': (m: Machine, r: unknown) => whole(charsText(m, r)),
+    'long atol(const char* text)': (m: Machine, r: unknown) => whole(charsText(m, r)),
+    'double atof(const char* text)': (m: Machine, r: unknown) => real(charsText(m, r)),
+    'char* itoa(int value, char* to, int base)': (m: Machine, v: number, to: unknown, base: number) => (putChars(m, to, (v < 0 && base !== 10 ? v + 65536 : v).toString(base)), to),
+    'char* ltoa(long value, char* to, int base)': (m: Machine, v: number, to: unknown, base: number) => (putChars(m, to, (v < 0 && base !== 10 ? v + 4294967296 : v).toString(base)), to),
+    'char* utoa(unsigned int value, char* to, int base)': (m: Machine, v: number, to: unknown, base: number) => (putChars(m, to, v.toString(base)), to),
+    'char* ultoa(unsigned long value, char* to, int base)': (m: Machine, v: number, to: unknown, base: number) => (putChars(m, to, v.toString(base)), to),
+    'char* dtostrf(double value, int width, uint8_t digits, char* to)': (m: Machine, v: number, width: number, digits: number, to: unknown) => (putChars(m, to, width < 0 ? decimals(v, digits).padEnd(-width) : decimals(v, digits).padStart(width)), to),
+    'int sprintf(char* to, text pattern, ...)': (m: Machine, to: unknown, pattern: string, ...values: unknown[]) => {
+      const text = format(m, pattern, values);
+      takes(m, 60 + text.length * 5, 1);
+      putChars(m, to, text);
+      return text.length;
+    },
+    'int snprintf(char* to, size_t room, text pattern, ...)': (m: Machine, to: unknown, room: number, pattern: string, ...values: unknown[]) => {
+      const text = format(m, pattern, values);
+      takes(m, 60 + text.length * 5, 1);
+      putChars(m, to, text, room);
+      return text.length;
+    },
+    'void* memset(void* to, int value, size_t bytes)': (m: Machine, to: Ref, v: number, n: number) => {
+      // Lists hold whole items here, so a count in bytes may be larger than the list.
+      for (let i = to.i; i < Math.min(to.at.length, to.i + n); i++) if (typeof to.at[i] === 'number') to.at[i] = v ? v & 255 : 0;
+        else if (Array.isArray(to.at[i]) && !v) clear(to.at[i] as unknown[]);
+      takes(m, n * 0.4, n * 0.01);
+      return to;
+    },
+    'void* memcpy(void* to, const void* from, size_t bytes)': (m: Machine, to: Ref, from: Ref, n: number) => {
+      for (let i = 0; i < n && to.i + i < to.at.length && from.i + i < from.at.length; i++) to.at[to.i + i] = from.at[from.i + i];
+      takes(m, n * 0.5, n * 0.01);
+      return to;
+    },
+    'uint8_t pgm_read_byte(const void* address)': (m: Machine, r: Ref) => ((r.at[r.i] as number) ?? m.stop('Listenin dışına çıkıldı.', 'Outside of the list.')) & 255,
+    'uint16_t pgm_read_word(const void* address)': (m: Machine, r: Ref) => ((r.at[r.i] as number) ?? m.stop('Listenin dışına çıkıldı.', 'Outside of the list.')) & 65535,
+    'float pgm_read_float(const void* address)': (_m: Machine, r: Ref) => r.at[r.i],
+    'int toupper(int c)': (_m: Machine, c: number) => (c > 96 && c < 123 ? c - 32 : c),
+    'int tolower(int c)': (_m: Machine, c: number) => (c > 64 && c < 91 ? c + 32 : c),
+    ...Object.fromEntries(Object.entries(LETTER).map(([name, test]) => [`bool ${name}(int c)`, (_m: Machine, c: number) => Number(test.test(String.fromCharCode(c & 255)))])),
+    'bool isalpha(int c)': (_m: Machine, c: number) => Number(LETTER['isAlpha']!.test(String.fromCharCode(c & 255))),
+    'bool isdigit(int c)': (_m: Machine, c: number) => Number(LETTER['isDigit']!.test(String.fromCharCode(c & 255))),
+    'bool isspace(int c)': (_m: Machine, c: number) => Number(LETTER['isSpace']!.test(String.fromCharCode(c & 255))),
+  },
+  classes: {
+    HardwareSerial: {
+      make: { '(int number = 0)': () => new SerialLine() },
+      methods: {
+        'void begin(unsigned long baud, unsigned long config = 0, int rx = -1, int tx = -1)': (_m: Machine, s: SerialLine, baud: number) => s.begin(baud),
+        'void end()': (_m: Machine, s: SerialLine) => s.begin(0),
+        'bool truth()': () => 1,
+        'size_t print(any value)': print,
+        'size_t print(any value, int base)': print,
+        'size_t println()': (m: Machine, s: SerialLine) => s.write(m, '\r\n'),
+        'size_t println(any value)': (m: Machine, s: SerialLine, v: unknown, t: Type) => s.write(m, `${show(m, v, t)}\r\n`),
+        'size_t println(any value, int base)': (m: Machine, s: SerialLine, v: unknown, t: Type, base: number) => s.write(m, `${show(m, v, t, base)}\r\n`),
+        'size_t printf(text pattern, ...)': (m: Machine, s: SerialLine, pattern: string, ...values: unknown[]) => s.write(m, format(m, pattern, values)),
+        'size_t write(uint8_t value)': (m: Machine, s: SerialLine, v: number) => s.write(m, String.fromCharCode(v)),
+        'size_t write(text value)': (m: Machine, s: SerialLine, v: string) => s.write(m, v),
+        'size_t write(const uint8_t* values, size_t count)': (m: Machine, s: SerialLine, r: Ref, n: number) => s.write(m, String.fromCharCode(...(r.at.slice(r.i, r.i + n) as number[]).map((x) => x & 255))),
+        'int available()': (m: Machine) => (takes(m, 0.8, 0.1), m.world.inbox.length),
+        'int availableForWrite()': () => 63,
+        'int read()': (m: Machine) => (takes(m, 1, 0.1), m.world.inbox.shift() ?? -1),
+        'int peek()': (m: Machine) => m.world.inbox[0] ?? -1,
+        'void flush()': (m: Machine, s: SerialLine) => s.flush(m),
+        'void setTimeout(unsigned long ms)': (_m: Machine, s: SerialLine, ms: number) => void (s.timeout = ms),
+        // Without an end sign the board waits for the whole time: that is why readString feels slow.
+        'String readString()': (m: Machine, s: SerialLine) => {
+          let [count, since] = [-1, m.time];
+          m.wait = {
+            until: Infinity,
+            each: 1000,
+            test: () => {
+              if (m.world.inbox.length !== count) [count, since] = [m.world.inbox.length, m.time];
+              return m.time - since >= s.timeout * 1000 ? letters(m.world.inbox.splice(0)) : undefined;
+            },
+          };
+        },
+        'String readStringUntil(char end)': (m: Machine, s: SerialLine, end: number) => {
+          const code = end & 255;
+          gather(m, s, (box) => {
+            const i = box.indexOf(code);
+            if (i < 0) return undefined;
+            const text = letters(box.splice(0, i + 1).slice(0, -1));
+            return text;
+          });
+          if (m.wait) {
+            const { test } = m.wait;
+            const until = m.wait.until;
+            m.wait.test = () => test!() ?? (m.time >= until ? letters(m.world.inbox.splice(0)) : undefined);
+          }
+        },
+        'long parseInt()': (m: Machine, s: SerialLine) => parseNumber(m, s, /-?\d+/),
+        'float parseFloat()': (m: Machine, s: SerialLine) => parseNumber(m, s, /-?\d*\.?\d+/),
+      },
+    },
+    // A String is a plain text here. Its methods get the place where it lies.
+    String: {
+      make: {},
+      methods: {
+        'unsigned int length()': (_m: Machine, r: Ref) => (r.at[r.i] as string).length,
+        'bool isEmpty()': (_m: Machine, r: Ref) => Number(!r.at[r.i]),
+        'char charAt(unsigned int index)': (_m: Machine, r: Ref, i: number) => ((r.at[r.i] as string).charCodeAt(i) << 24) >> 24,
+        'void setCharAt(unsigned int index, char value)': (_m: Machine, r: Ref, i: number, c: number) => {
+          const s = r.at[r.i] as string;
+          if (i < s.length) r.at[r.i] = s.slice(0, i) + String.fromCharCode(c & 255) + s.slice(i + 1);
+        },
+        'const char* c_str()': (m: Machine, r: Ref) => {
+          const bytes = Array.from(r.at[r.i] as string, (c) => (m.world.chip.kind === 'avr' ? (c.charCodeAt(0) << 24) >> 24 : c.charCodeAt(0)));
+          return new Ref([...bytes, 0], 0);
+        },
+        'bool concat(any value)': (m: Machine, r: Ref, v: unknown, t: Type) => ((r.at[r.i] = (r.at[r.i] as string) + show(m, v, t)), 1),
+        'int indexOf(char value, int from = 0)': (_m: Machine, r: Ref, c: number, from: number) => (r.at[r.i] as string).indexOf(String.fromCharCode(c & 255), from),
+        'int indexOf(text value, int from = 0)': (_m: Machine, r: Ref, s: string, from: number) => (r.at[r.i] as string).indexOf(s, from),
+        'int lastIndexOf(char value)': (_m: Machine, r: Ref, c: number) => (r.at[r.i] as string).lastIndexOf(String.fromCharCode(c & 255)),
+        'int lastIndexOf(text value)': (_m: Machine, r: Ref, s: string) => (r.at[r.i] as string).lastIndexOf(s),
+        'String substring(unsigned int from)': (_m: Machine, r: Ref, a: number) => (r.at[r.i] as string).slice(a),
+        'String substring(unsigned int from, unsigned int to)': (_m: Machine, r: Ref, a: number, b: number) => (r.at[r.i] as string).substring(a, b),
+        'bool startsWith(text start, unsigned int from = 0)': (_m: Machine, r: Ref, s: string, from: number) => Number((r.at[r.i] as string).startsWith(s, from)),
+        'bool endsWith(text end)': (_m: Machine, r: Ref, s: string) => Number((r.at[r.i] as string).endsWith(s)),
+        'bool equals(text other)': (_m: Machine, r: Ref, s: string) => Number(r.at[r.i] === s),
+        'bool equalsIgnoreCase(text other)': (_m: Machine, r: Ref, s: string) => Number((r.at[r.i] as string).toLowerCase() === s.toLowerCase()),
+        'int compareTo(text other)': (_m: Machine, r: Ref, s: string) => compare(r.at[r.i] as string, s),
+        'long toInt()': (_m: Machine, r: Ref) => whole(r.at[r.i] as string) | 0,
+        'float toFloat()': (_m: Machine, r: Ref) => Math.fround(real(r.at[r.i] as string)),
+        'double toDouble()': (_m: Machine, r: Ref) => real(r.at[r.i] as string),
+        'void trim()': (_m: Machine, r: Ref) => void (r.at[r.i] = (r.at[r.i] as string).replace(/^[ \f\n\r\t\v]+|[ \f\n\r\t\v]+$/g, '')),
+        'void toUpperCase()': (_m: Machine, r: Ref) => void (r.at[r.i] = (r.at[r.i] as string).replace(/[a-z]+/g, (s) => s.toUpperCase())),
+        'void toLowerCase()': (_m: Machine, r: Ref) => void (r.at[r.i] = (r.at[r.i] as string).replace(/[A-Z]+/g, (s) => s.toLowerCase())),
+        'void replace(text what, text by)': (_m: Machine, r: Ref, a: string, b: string) => void (a && (r.at[r.i] = (r.at[r.i] as string).replaceAll(a, () => b))),
+        'void replace(char what, char by)': (_m: Machine, r: Ref, a: number, b: number) => void (r.at[r.i] = (r.at[r.i] as string).replaceAll(String.fromCharCode(a & 255), () => String.fromCharCode(b & 255))),
+        'void remove(unsigned int from)': (_m: Machine, r: Ref, a: number) => void (r.at[r.i] = (r.at[r.i] as string).slice(0, a)),
+        'void remove(unsigned int from, unsigned int count)': (_m: Machine, r: Ref, a: number, n: number) => {
+          const s = r.at[r.i] as string;
+          r.at[r.i] = s.slice(0, a) + s.slice(a + n);
+        },
+        'bool reserve(unsigned int size)': () => 1,
+        'void toCharArray(char* to, unsigned int room, unsigned int from = 0)': (m: Machine, r: Ref, to: unknown, room: number, from: number) => putChars(m, to, (r.at[r.i] as string).slice(from), room),
+      },
+    },
+  },
+  objects: { Serial: ['HardwareSerial', () => new SerialLine()] },
+  constants: {
+    LOW: 0,
+    HIGH: 1,
+    INPUT: 0,
+    OUTPUT: 1,
+    INPUT_PULLUP: 2,
+    LSBFIRST: 0,
+    MSBFIRST: 1,
+    CHANGE: 1,
+    FALLING: 2,
+    RISING: 3,
+    DEC: 10,
+    HEX: 16,
+    OCT: 8,
+    BIN: 2,
+    DEFAULT: 1,
+    EXTERNAL: 0,
+    INTERNAL: 3,
+    PI: ['double', Math.PI],
+    HALF_PI: ['double', Math.PI / 2],
+    TWO_PI: ['double', Math.PI * 2],
+    DEG_TO_RAD: ['double', Math.PI / 180],
+    RAD_TO_DEG: ['double', 180 / Math.PI],
+    EULER: ['double', Math.E],
+    M_PI: ['double', Math.PI],
+    NAN: ['float', Number.NaN],
+    INFINITY: ['float', Infinity],
+    SERIAL_8N1: 6,
+    NOT_A_PIN: 0,
+    INT16_MAX: 32767,
+    UINT16_MAX: ['unsigned int', 65535],
+    INT32_MAX: ['long', 2147483647],
+    UINT32_MAX: ['unsigned long', 4294967295],
+    ULONG_MAX: ['unsigned long', 4294967295],
+    LONG_MAX: ['long', 2147483647],
+  },
+};
+
+function parseNumber(m: Machine, s: SerialLine, pattern: RegExp): void {
+  let [count, since] = [-1, m.time];
+  m.wait = {
+    until: Infinity,
+    each: 1000,
+    test: () => {
+      const { inbox } = m.world;
+      const text = letters(inbox);
+      const found = new RegExp(`(${pattern.source})(?=[^\\d.])`).exec(text);
+      if (inbox.length !== count) [count, since] = [inbox.length, m.time];
+      const late = m.time - since >= s.timeout * 1000;
+      if (!found && !late) return undefined;
+      const hit = found ?? pattern.exec(text);
+      inbox.splice(0, hit ? hit.index + hit[0].length : inbox.length);
+      return hit ? Number(hit[0]) : 0;
+    },
+  };
+}
+
+const compare = (a: string, b: string): number => (a === b ? 0 : a < b ? -1 : 1);
+
+function put(m: Machine, r: Ref, i: number, v: number): void {
+  if (r.i + i >= r.at.length) m.stop(`Listenin dışına yazılıyor: ${r.at.length} öğesi var.`, `Writing outside of the list: it has ${r.at.length} items.`);
+  r.at[r.i + i] = v;
+}
+
+function clear(list: unknown[]): void {
+  for (let i = 0; i < list.length; i++) Array.isArray(list[i]) ? clear(list[i] as unknown[]) : (list[i] = typeof list[i] === 'string' ? '' : 0);
+}

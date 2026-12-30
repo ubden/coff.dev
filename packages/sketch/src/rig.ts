@@ -1,0 +1,248 @@
+import type { Item } from '@coff/catalog';
+import type { Bench, PinHand } from '@coff/project';
+import { boardOf, type Board } from './board.ts';
+import { compile, type Compiled } from './compile.ts';
+import { CORE, watch } from './core.ts';
+import { fromBytes } from './lex.ts';
+import type { Library } from './library.ts';
+import { Machine, type Chip, type World } from './machine.ts';
+import { SketchError, type Problem } from './problem.ts';
+
+/** Every header a program can use. */
+export const LIBRARIES: Record<string, Library> = { '': CORE, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {} };
+
+export type Built = { program: Compiled; problem?: undefined } | { program?: undefined; problem: Problem };
+
+/** Reads a program for a board. */
+export function build(source: string, item: Item): Built {
+  const board = boardOf(item);
+  if (!board) throw new Error(`${item.id} runs no sketches`);
+  try {
+    return { program: compile(source, { sizes: board.sizes, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always }) };
+  } catch (e) {
+    if (e instanceof SketchError) return { problem: e.problem };
+    throw e;
+  }
+}
+
+/** Seconds that go by between two looks at the other boards. */
+const SLICE = 1e-3;
+/** Microseconds a program may be ahead of the circuit when it reads a pin. */
+const AHEAD = 12;
+/** Characters of the serial monitor that are kept. */
+const ROOM = 60_000;
+
+/** A board that works through its program. */
+export class Controller implements World {
+  readonly uid: string;
+  readonly item: Item;
+  readonly board: Board;
+  readonly chip: Chip;
+  readonly program: Compiled;
+  machine: Machine;
+  watching = false;
+  inbox: number[] = [];
+  /** What the program told its pins, for the drawing. */
+  readonly hands = new Map<string, PinHand>();
+  /** What came over the serial line, in bytes. */
+  private bytes = '';
+  /** Counts every byte that ever came, also those that are not kept any more. */
+  received = 0;
+  readonly notes = new Map<string, Problem>();
+  private readonly rig: Rig;
+  /** Second of the circuit at which the program started. */
+  private start = 0;
+  /** Pins at which the program feels for a finger, and those with a finger on them. */
+  readonly touchPins = new Set<number>();
+  readonly touching = new Set<number>();
+  private again = false;
+  private readonly last = new Map<number, 0 | 1>();
+  private seed = 1;
+
+  constructor(rig: Rig, uid: string, item: Item, program: Compiled) {
+    this.rig = rig;
+    this.uid = uid;
+    this.item = item;
+    this.board = boardOf(item)!;
+    this.chip = this.board.chip;
+    this.program = program;
+    this.machine = new Machine(program.code, this, this.chip.kind);
+    this.reset();
+  }
+
+  /** The program starts again, as with the button on the board. */
+  reset(): void {
+    for (const n of this.board.ids.keys()) if (this.hands.size) this.drive(n, undefined);
+    this.hands.clear();
+    this.last.clear();
+    this.notes.clear();
+    this.inbox = [];
+    this.watching = this.again = false;
+    this.machine = new Machine(this.program.code, this, this.chip.kind);
+    this.start = this.rig.bench.time;
+  }
+
+  /** Seconds since the start of the program. */
+  get time(): number {
+    return this.machine.time / 1e6;
+  }
+
+  /** Second of the circuit up to which the program has run. */
+  get at(): number {
+    return this.start + this.time;
+  }
+
+  get problem(): Problem | undefined {
+    return this.machine.problem;
+  }
+
+  /** The text in the serial monitor. */
+  get text(): string {
+    return fromBytes(this.bytes).replace(/\r\n?/g, '\n');
+  }
+
+  clear(): void {
+    this.bytes = '';
+  }
+
+  /** What the person sends over the serial line. */
+  send(bytes: string): void {
+    // 64 bytes fit into the board. What comes on top is lost.
+    for (const c of bytes) if (this.inbox.length < (this.chip.kind === 'avr' ? 64 : 256)) this.inbox.push(c.charCodeAt(0));
+  }
+
+  run(until: number, work: number): void {
+    this.machine.run((until - this.start) * 1e6, work);
+    if (this.again) this.reset();
+  }
+
+  sync(time: number): void {
+    const { bench } = this.rig;
+    const more = this.start + time / 1e6 - bench.time;
+    if (more > 1e-9) bench.run(more);
+  }
+
+  check(): void {
+    watch(this.machine);
+  }
+
+  drive(pin: number, hand: PinHand | undefined): void {
+    const ids = this.board.ids.get(pin);
+    if (!ids) return;
+    const before = this.hands.get(ids[0]!);
+    if (before === hand || (typeof before === 'object' && typeof hand === 'object' && before.duty === hand.duty && before.hertz === hand.hertz)) return;
+    this.sync(this.machine?.time ?? 0);
+    for (const id of ids) {
+      if (hand === undefined) this.hands.delete(id);
+      else this.hands.set(id, hand);
+      this.rig.bench.drive(this.uid, id, hand);
+    }
+    this.rig.changes++;
+  }
+
+  volts(pin: number): number | undefined {
+    const { bench } = this.rig;
+    const ids = this.board.ids.get(pin);
+    if (!ids || !this.board.ground) return undefined;
+    if (this.start + this.machine.time / 1e6 - bench.time > AHEAD * 1e-6) this.sync(this.machine.time);
+    for (const id of ids) {
+      const v = bench.probe(this.uid, id, this.board.ground);
+      if (v !== undefined) return v;
+    }
+    const hand = this.hands.get(ids[0]!);
+    if (hand === undefined) return undefined;
+    if (typeof hand === 'object') return (bench.time * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
+    return hand === 'high' || hand === 'up' ? this.chip.volts : 0;
+  }
+
+  level(pin: number): 0 | 1 {
+    const v = this.volts(pin);
+    let now: 0 | 1;
+    // Nothing holds the pin: it follows the hum of the mains, and what it reads means nothing.
+    if (v === undefined) now = Math.sin(this.machine.time * 3.14159e-4 + pin) + 0.8 * (this.chance() - 0.5) > 0 ? 1 : 0;
+    else now = v >= this.board.high ? 1 : v <= this.board.low ? 0 : (this.last.get(pin) ?? (v > (this.board.high + this.board.low) / 2 ? 1 : 0));
+    this.last.set(pin, now);
+    return now;
+  }
+
+  print(bytes: string): void {
+    this.bytes += bytes;
+    this.received += bytes.length;
+    if (this.bytes.length > ROOM * 1.2) this.bytes = this.bytes.slice(-ROOM);
+  }
+
+  chance(): number {
+    // The same start gives the same course, so that a strange moment can be seen again.
+    this.seed = (this.seed * 48271) % 2147483647;
+    return this.seed / 2147483647;
+  }
+
+  touched(pin: number): boolean {
+    this.touchPins.add(pin);
+    return this.touching.has(pin);
+  }
+
+  restart(): void {
+    this.again = true;
+    this.machine.wait = { until: Infinity };
+  }
+
+  note(key: string, tr: string, en: string): void {
+    if (!this.notes.has(key)) this.notes.set(key, { ...this.machine.spot(), text: { tr, en } });
+  }
+}
+
+/** A circuit together with the programs on its boards. */
+export class Rig {
+  bench: Bench;
+  readonly controllers: Controller[];
+  /** Counts what programs did to their pins. */
+  changes = 0;
+  private off = false;
+
+  constructor(bench: Bench, programs: ReadonlyMap<string, Compiled>) {
+    this.bench = bench;
+    this.controllers = [...programs].flatMap(([uid, program]) => {
+      const placed = bench.project.items.find((p) => p.uid === uid);
+      const item = placed && bench.items.get(placed.item);
+      return item ? [new Controller(this, uid, item, program)] : [];
+    });
+  }
+
+  /** The circuit was changed while everything goes on. */
+  move(bench: Bench): void {
+    this.bench = bench;
+  }
+
+  /** At least one program still runs. */
+  get busy(): boolean {
+    return !this.off && this.controllers.some((c) => !c.problem);
+  }
+
+  /** Lets time go on. Stops early after `work` milliseconds of computing. Returns the seconds that passed. */
+  run(seconds: number, work = Infinity): number {
+    const { bench, controllers } = this;
+    if (!controllers.length) return bench.run(seconds, work);
+    const begin = bench.time;
+    const end = begin + seconds;
+    const stop = work === Infinity ? Infinity : performance.now() + work;
+    if (this.off && !bench.short && !bench.lost) {
+      // The power is back: every program starts from the beginning.
+      this.off = false;
+      for (const c of controllers) c.reset();
+    }
+    while (bench.time < end - 1e-10 && !bench.short && !bench.lost) {
+      const left = stop - performance.now();
+      if (left <= 0) break;
+      let to = Math.min(end, bench.time + SLICE);
+      for (const c of controllers) {
+        if (c.problem) continue;
+        c.run(to, left);
+        to = Math.max(bench.time, Math.min(to, c.at));
+      }
+      if (to > bench.time) bench.run(to - bench.time, Math.max(1, stop - performance.now()));
+    }
+    if (bench.short) this.off = true;
+    return bench.time - begin;
+  }
+}

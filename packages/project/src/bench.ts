@@ -13,11 +13,11 @@ export interface Pulse {
   hertz: number;
 }
 
-export type PinHand = 'high' | 'low' | 'up' | Pulse;
+export type PinHand = 'high' | 'low' | 'up' | 'down' | Pulse;
 
 /** What a person does to the circuit while it has power. Nothing of this is part of the project. */
 export interface Hands {
-  /** Pins of a board: 1, 0, switching, or an input with the resistor to plus inside the chip switched on. Others are inputs. */
+  /** Pins of a board: 1, 0, switching, or an input with the resistor to plus or to ground inside the chip switched on. Others are inputs. */
   pins?: Record<string, PinHand>;
   /** Places in the list of contacts that are closed. For a switch with two ways: `true` is the second one. */
   closed?: number[];
@@ -170,6 +170,13 @@ export class Bench {
   private readonly held: Uint8Array;
   private trace: Trace | undefined;
   private readonly known = new Map<string, Float64Array>();
+  /** Pins that a program can set, and what it made of them. */
+  private readonly pins = new Map<string, { set: (hand: PinHand | undefined) => void; state: string }>();
+  private readonly driven = new Map<string, PinHand | undefined>();
+  /** Counts how often the voltages changed, and which nodes were held at the last look of a program. */
+  private moves = 0;
+  private seen = -1;
+  private readonly holds: Uint8Array;
 
   /** `earlier`: a bench of the same project before a change. Charges, counters and the time stay as they were. */
   constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench) {
@@ -188,6 +195,7 @@ export class Bench {
     const n = this.count;
     this.fixed = new Uint8Array(n);
     this.held = new Uint8Array(n);
+    this.holds = new Uint8Array(n);
     this.island = new Links(n);
     this.v = new Float64Array(n);
     this.tried = new Float64Array(n);
@@ -202,6 +210,7 @@ export class Bench {
 
   private inherit(earlier: Bench): void {
     this.time = earlier.time;
+    for (const [key, hand] of earlier.driven) this.driven.set(key, hand);
     for (const c of this.caps) {
       const old = earlier.caps.find((o) => o.uid === c.uid && o.farads === c.farads);
       if (old) c.charge = old.charge;
@@ -284,16 +293,44 @@ export class Bench {
   /** A pin of a board that a person sets. */
   private pin(uid: string, pin: string, ground: string, logic: number | undefined): void {
     const part = this.source(uid, pin, ground, 0);
-    this.follow.push(() => {
-      const hand = this.hands.get(uid)?.pins?.[pin];
+    const set = (hand: PinHand | undefined) => {
       this.pulses.delete(part);
-      const works = hand !== undefined && (logic !== undefined || hand === 'low');
-      part.passes = works ? 1 / (hand === 'up' ? PULL_OHMS : SOURCE_OHMS) : 0;
+      const works = hand !== undefined && (logic !== undefined || hand === 'low' || hand === 'down');
+      part.passes = works ? 1 / (hand === 'up' || hand === 'down' ? PULL_OHMS : SOURCE_OHMS) : 0;
       if (!works) return;
-      if (typeof hand === 'string') part.volts = hand === 'low' ? 0 : logic!;
+      if (typeof hand === 'string') part.volts = hand === 'low' || hand === 'down' ? 0 : logic!;
       else if (hand.duty <= 0 || hand.duty >= 1 || !(hand.hertz > 0)) part.volts = hand.duty > 0.5 ? logic! : 0;
       else this.pulse(part, { ...hand, volts: logic! });
-    });
+    };
+    this.pins.set(pinKey(uid, pin), { set, state: '' });
+    this.follow.push(() => set(this.driven.has(pinKey(uid, pin)) ? this.driven.get(pinKey(uid, pin)) : this.hands.get(uid)?.pins?.[pin]));
+  }
+
+  /** A program sets a pin of its board. The rest stays as it is, so this is much quicker than new hands. */
+  drive(uid: string, pin: string, hand: PinHand | undefined): void {
+    const key = pinKey(uid, pin);
+    this.driven.set(key, hand);
+    const p = this.pins.get(key);
+    if (!p) return;
+    p.set(hand);
+    p.state = typeof hand === 'object' ? 'p' : (hand ?? '');
+    this.ground();
+    this.sudden = true;
+    this.still = false;
+  }
+
+  /** Volts of a pin at this very moment, measured against another one. Undefined when nothing holds it. */
+  probe(uid: string, pin: string, ground: string): number | undefined {
+    if (this.short || this.lost) return undefined;
+    if (this.sudden) this.jump();
+    const [node, zero] = [this.nets.of(uid, pin)?.id, this.nets.of(uid, ground)?.id];
+    if (node === undefined) return undefined;
+    if (this.seen !== this.moves) {
+      this.holds.fill(0);
+      this.hold(this.holds);
+      this.seen = this.moves;
+    }
+    return this.holds[node] ? this.v[node]! - (zero === undefined ? 0 : this.v[zero]!) : undefined;
   }
 
   private pulse(part: Line, p: Pulse & { volts: number }): void {
@@ -549,6 +586,7 @@ export class Bench {
   /** Takes over the voltages that were tried. */
   private accept(): void {
     this.v.set(this.tried);
+    this.moves++;
     for (const p of this.parts) p.flow(this.v);
   }
 
@@ -575,6 +613,7 @@ export class Bench {
   /** Everything that decides the voltages of a circuit without capacitors. */
   private key(): string {
     let key = '#';
+    for (const p of this.pins.values()) key += `${p.state},`;
     for (const p of this.pulses.values()) key += p.on ? 1 : 0;
     for (const c of this.chips) key += `,${c.bits.map(Number).join('')}.${c.memory.join('.')}`;
     return key;
@@ -597,12 +636,12 @@ export class Bench {
   }
 
   /** Notes the nodes that something conducting holds now. The others hang in the air, whatever number came out. */
-  private hold(): void {
+  private hold(held = this.held): void {
     const links = new Links(this.count);
     for (const p of this.parts) for (const [a, b] of p.joins(this.v)) links.join(a, b);
     for (let n = 0; n < this.count; n++) {
       const zero = this.zeroOf.get(this.island.root(n));
-      if (zero !== undefined && links.root(zero) === links.root(n)) this.held[n] = 1;
+      if (zero !== undefined && links.root(zero) === links.root(n)) held[n] = 1;
     }
   }
 

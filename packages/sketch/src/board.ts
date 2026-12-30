@@ -1,0 +1,184 @@
+import { limitOf, type Item, type Pin } from '@coff/catalog';
+import { ESP32, ESP8266 } from './esp.ts';
+import type { Library } from './library.ts';
+import type { Chip, ChipPin } from './machine.ts';
+import { MACROS } from './macros.ts';
+import { AVR, WIDE, type Sizes } from './types.ts';
+
+/** What a program finds on a board. */
+export interface Board {
+  chip: Chip;
+  sizes: Sizes;
+  /** Names of pins: A0, LED_BUILTIN, SDA. */
+  names: Record<string, number>;
+  macros: Record<string, string>;
+  /** What the core of this board knows on top of the common functions. */
+  always: Library[];
+  /** Pins of the catalogue behind each number. Some boards bring one pin out twice. */
+  ids: ReadonlyMap<number, readonly string[]>;
+  /** The other way round. */
+  numbers: ReadonlyMap<string, number>;
+  /** Volts that surely read as 1 and as 0. */
+  high: number;
+  low: number;
+  ground: string | undefined;
+}
+
+/** Numbers that the Arduino core gives to lights without a pin of their own. */
+const INSIDE: Record<string, Record<string, number>> = {
+  'arduino/leonardo': { LED_BUILTIN_RX: 17, LED_BUILTIN_TX: 30 },
+  'arduino/micro': { LED_BUILTIN_TX: 30 },
+  'sparkfun/pro-micro-5v': { LED_BUILTIN_RX: 17, LED_BUILTIN_TX: 30 },
+  'arduino/nano-33-ble': { LEDR: 22, LEDG: 23, LEDB: 24, LED_PWR: 25 },
+  'arduino/nano-esp32': { GPIO45: 16 },
+  'raspberry-pi/pico-w': { WL_GPIO0: 64 },
+  'raspberry-pi/pico-2-w': { WL_GPIO0: 64 },
+  'seeed/xiao-nrf52840': { 'P0.26': 11, 'P0.30': 13, 'P0.06': 12 },
+  'seeed/xiao-samd21': { PA17: 13, PA18: 12, PA19: 11 },
+};
+
+/** The light of LED_BUILTIN where the catalogue does not say it. */
+const LIGHT: Record<string, number> = {
+  'adafruit/feather-esp32-s3': 13,
+  'digistump/digispark': 1,
+  'nodemcu/devkit-v1': 2,
+  'raspberry-pi/pico': 25,
+  'raspberry-pi/pico-2': 25,
+  'raspberry-pi/pico-w': 64,
+  'raspberry-pi/pico-2-w': 64,
+  'seeed/xiao-esp32c6': 15,
+  'seeed/xiao-esp32s3': 21,
+  'seeed/xiao-nrf52840': 11,
+  'seeed/xiao-rp2040': 17,
+  'seeed/xiao-rp2350': 25,
+  'seeed/xiao-samd21': 13,
+  'sparkfun/pro-micro-5v': 17,
+};
+
+/** Boards whose Arduino core knows the names D0, D1 and so on. */
+const NAMED = /^(seeed|wemos\/d1-mini|nodemcu|deneyap|dfrobot|stmicroelectronics|arduino\/nano-esp32)/;
+
+const familyOf = (chip: string): Chip['family'] | undefined => {
+  if (/^AT(mega|tiny)/.test(chip)) return 'avr';
+  if (/ESP8266/.test(chip)) return 'esp8266';
+  if (/RA4M1/.test(chip)) return 'other';
+  if (/^ESP/.test(chip)) return 'esp32';
+  if (/^RP2\d{3}/.test(chip)) return 'rp2040';
+  // The Raspberry Pi with Linux runs no sketches.
+  if (/^(BCM|RP3A0)/.test(chip)) return undefined;
+  return /^(nRF|SAMD|STM32)/.test(chip) ? 'other' : undefined;
+};
+
+/** ESP32-S3-WROOM-1 is an esp32-s3, ESP-WROOM-32 and ESP32-S are plain ones. */
+const modelOf = (chip: string): string => /^ESP32-(?:S[23]|C[356]|H2|P4)/.exec(chip)?.[0].toLowerCase() ?? (/^ESP(32|-WROOM-32)/.test(chip) ? 'esp32' : chip.toLowerCase());
+
+const boards = new WeakMap<Item, { board: Board | undefined }>();
+
+/** The board as its programs see it. Undefined when it does not run sketches. */
+export function boardOf(item: Item): Board | undefined {
+  let known = boards.get(item);
+  if (!known) boards.set(item, (known = { board: read(item) }));
+  return known.board;
+}
+
+function read(item: Item): Board | undefined {
+  const family = item.kind === 'board' && item.chip ? familyOf(item.chip) : undefined;
+  if (!family) return undefined;
+  const ids = new Map<number, string[]>();
+  const numbers = new Map<string, number>();
+  const pins = new Map<number, ChipPin>();
+  const names: Record<string, number> = {};
+  const volts = limitOf(item, 'logicVolts')?.value ?? 5;
+
+  const place = (n: number, id: string, pin?: Pin): void => {
+    numbers.set(id, n);
+    const list = ids.get(n);
+    if (list) return void list.push(id);
+    ids.set(n, [id]);
+    const does = pin?.functions ?? [];
+    pins.set(n, {
+      id,
+      analog: does.some((f) => /^(ADC|AIN|A\d+$)/.test(f)) || /^A\d+$/.test(id),
+      pwm: !pin || does.includes('PWM'),
+      touch: does.some((f) => /^(TOUCH\d*|T\d)$/.test(f)),
+      hertz: limitOf(item, 'pwmHertz', pin ? { pin } : {})?.value ?? 1000,
+    });
+  };
+
+  const io = item.pins.filter((p) => p.kind === 'io' || (p.kind === 'input' && p.functions?.length));
+  const words = (p: Pin) => [p.id, ...(p.functions ?? [])];
+  const numbered = (p: Pin, way: RegExp): number | undefined => {
+    for (const w of words(p)) {
+      const m = way.exec(w);
+      if (m) return Number(m[1]);
+    }
+    return undefined;
+  };
+  const byGpio = (family === 'esp32' || family === 'esp8266' || family === 'rp2040') && item.id !== 'arduino/nano-esp32';
+  const late: Pin[] = [];
+  for (const p of io) {
+    const n = byGpio ? numbered(p, /^(?:GPIO|IO|GP)(\d+)(?:_\d)?$/) : numbered(p, /^[DP](\d+)$/);
+    if (n === undefined) late.push(p);
+    else place(n, p.id, p);
+  }
+  // A0 comes after the last digital pin.
+  const top = item.id === 'arduino/mega-2560-rev3' ? 54 : /32U4/.test(item.chip!) ? 18 : family === 'esp8266' || item.id === 'arduino/nano-esp32' ? 17 : 14;
+  for (const p of late) {
+    const a = numbered(p, /^A(\d+)$/);
+    const st = /^P([A-H])(\d+)$/.exec(words(p).find((w) => /^P[A-H]\d+$/.test(w)) ?? '');
+    if (st && !/^A\d+$/.test(p.id)) place(100 + (st[1]!.charCodeAt(0) - 65) * 16 + Number(st[2]), p.id, p);
+    else if (a !== undefined && /^A\d+$/.test(p.id)) place(top + a, p.id, p);
+  }
+  // The Uno brings A4 out a second time, next to AREF.
+  for (const group of item.joined ?? []) {
+    const n = group.map((id) => numbers.get(id)).find((x) => x !== undefined);
+    if (n !== undefined) for (const id of group) if (!numbers.has(id) && io.some((p) => p.id === id)) place(n, id);
+  }
+  for (const [id, n] of Object.entries(INSIDE[item.id] ?? {})) place(n, id);
+  for (const id of item.internal ?? []) {
+    const m = /^(?:GPIO|GP)(\d+)$/.exec(id);
+    if (m && !numbers.has(id)) place(Number(m[1]), id);
+  }
+
+  const name = (word: string, n: number | undefined) => {
+    if (n !== undefined && !(word in names)) names[word] = n;
+  };
+  const role: Record<string, string> = { 'I2C SDA': 'SDA', 'I2C SCL': 'SCL', 'SPI SCK': 'SCK', 'SPI MOSI': 'MOSI', 'SPI MISO': 'MISO', 'SPI CS': 'SS', 'UART TX': 'TX', 'UART RX': 'RX' };
+  for (const p of io) {
+    const n = numbers.get(p.id);
+    if (n === undefined) continue;
+    for (const w of words(p)) {
+      if (/^A\d+$/.test(w) || /^P[A-H]\d+$/.test(w) || w === 'LED_BUILTIN' || (NAMED.test(item.id) && /^D\d+$/.test(w)) || (item.id === 'bbc/microbit-v2' && /^P\d+$/.test(w))) name(w, n);
+      if (role[w]) name(role[w]!, n);
+      const channel = /^ADC(\d+)$/.exec(w);
+      if (family === 'avr' && channel) name(`A${channel[1]}`, n);
+    }
+    // On the small boards of Seeed A0 and D0 are the same pin.
+    if (/^seeed\//.test(item.id) && pins.get(n)!.analog && /^D\d+$/.test(p.id)) name(p.id.replace('D', 'A'), n);
+  }
+  for (const id of Object.keys(INSIDE[item.id] ?? {})) if (/^LED/.test(id)) name(id, numbers.get(id));
+  const light = LIGHT[item.id] ?? names['LED_BUILTIN'] ?? (/^arduino\//.test(item.id) ? numbers.get('D13') : undefined);
+  if (light !== undefined && pins.has(light)) names['LED_BUILTIN'] = light;
+
+  const adc = family === 'avr' || family === 'esp8266' ? (limitOf(item, 'adcVoltsMax')?.value ?? volts) : volts;
+  const macros: Record<string, string> = { ...MACROS };
+  if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1' });
+  if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' });
+  if (family === 'esp8266') Object.assign(macros, { ESP8266: '1', ARDUINO_ARCH_ESP8266: '1' });
+  if (family === 'rp2040') Object.assign(macros, { ARDUINO_ARCH_RP2040: '1' });
+  const chipMacro: Record<string, string> = { ATmega328P: '__AVR_ATmega328P__', ATmega2560: '__AVR_ATmega2560__', ATmega32U4: '__AVR_ATmega32U4__', ATtiny85: '__AVR_ATtiny85__' };
+  if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
+
+  return {
+    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc },
+    sizes: family === 'avr' ? AVR : WIDE,
+    names,
+    macros,
+    always: family === 'esp32' ? [ESP32] : family === 'esp8266' ? [ESP8266] : [],
+    ids,
+    numbers,
+    high: limitOf(item, 'inputHighVoltsMin')?.value ?? 0.6 * volts,
+    low: 0.3 * volts,
+    ground: item.pins.find((p) => p.kind === 'ground')?.id,
+  };
+}
