@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "diotec/bc557b",
+  "kind": "part",
+  "brand": "Diotec",
+  "name": "BC557B",
+  "title": {"tr": "PNP transistör (BC557B)", "en": "PNP transistor (BC557B)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Küçük bir yükün artı tarafını açıp kapatan transistör (PNP). NPN'in tersine çalışır: kartın pini 0 olunca açılır, 1 olunca kapanır.", "en": "A transistor that switches the plus side of a small load (PNP). It works the other way round than an NPN: it switches on when the board pin is 0 and off when it is 1."},
+  "aliases": ["transistör", "transistor", "PNP", "BC557", "BC556", "BC558", "BJT", "TO-92", "anahtar", "high side switch", "artı taraf anahtarı"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "C", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "E", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "Kartın sinyal geriliminden yüksek bir gerilime bağlama. 5 V'luk kart, E'si 12 V'a bağlı bir PNP'yi kapatamaz; yük sürekli çalışır.", "en": "Do not connect it to more than the signal voltage of the board. A 5 V board cannot switch off a PNP with E at 12 V; the load runs all the time."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her PNP transistörde aynı değildir. BC557B'de soldan sağa C, B, E; onsemi 2N3906'da ise E, B, C.", "en": "The order of the legs is not the same for every PNP transistor. The BC557B has C, B, E from left to right, but the onsemi 2N3906 has E, B, C."}, "source": "n3906"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["BC", "557B"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. NPN olan BC547'ye çok benzer; üstündeki yazıyı okumadan takma. Sondaki B harfi akımı ne kadar güçlendirdiğini gösterir.", "en": "The printed side is flat, the back is round. It looks much like the BC547, which is an NPN, so read the print before you use it. The letter B at the end tells how much it amplifies the current."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum ratings, collector current DC: -100 mA", "when": {"tr": "Kesin üst sınırdır. B'de 1 kΩ varken 5 V'luk kartta yaklaşık 80 mA'e, 3,3 V'luk kartta 45 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 1 kΩ at B it switches on fully up to about 80 mA from a 5 V board and 45 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 45, "source": "datasheet", "where": "page 1, Maximum ratings, collector-emitter voltage, B open: -45 V", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Maximum ratings, power dissipation, footnote on the leg temperature", "when": {"tr": "Üst sınırdır, bacakları 25 °C'de kalırsa. Sıcak yerde daha azdır.", "en": "The upper edge, while its legs stay at 25 °C. It is less in a warm place."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: C, B, E.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: C, B, E."}, "pins": ["C", "B", "E"]},
+    {"text": {"tr": "E bacağını kartın sinyal gerilimine bağla: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3.", "en": "Connect E to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board."}, "pins": ["E"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. Bir de B ile E arasına 10 kΩ koy: kart açılırken pin henüz boştadır, bu direnç o sırada transistörü kapalı tutar.", "en": "Board pin → 1 kΩ resistor → B. Also put 10 kΩ between B and E, so that the transistor stays off while the board starts and its pin is floating."}, "pins": ["B", "E"]},
+    {"text": {"tr": "Yükü C ile GND arasına koy. LED için: C → 330 Ω → LED'in uzun bacağı, kısa bacak → GND.", "en": "Put the load between C and GND. For an LED: C → 330 Ω → long leg of the LED, short leg → GND."}, "pins": ["C"]},
+    {"text": {"tr": "Programda ters düşün: pine 0 yazınca yük çalışır, 1 yazınca durur.", "en": "Think the other way round in the program: write 0 to the pin and the load runs, write 1 and it stops."}, "pins": ["B"]},
+    {"text": {"tr": "Yükü eksi tarafından açabiliyorsan NPN (BC547B ya da BC337) daha kolaydır ve 12 V gibi daha yüksek yük gerilimlerinde de çalışır.", "en": "If you can switch the load on its minus side an NPN (BC547B or BC337) is easier, and it also works with higher load voltages such as 12 V."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BC556 to BC559 general purpose PNP transistors datasheet, Diotec Semiconductor (version 2026-03-30)", "url": "https://diotec.com/request/datasheet/bc556.pdf", "accessed": "2026-12-30"},
+    {"id": "n3906", "title": "2N3906, MMBT3906, PZT3906 PNP general-purpose amplifier datasheet, onsemi (PZT3906/D, Rev. 2, October 2017)", "url": "https://www.onsemi.com/pdf/datasheet/pzt3906-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Diotec datasheet: page 1 (leg order 1 C, 2 B, 3 E seen from the printed side) and page 3 (body 4.6 x 4.6 mm, 3.6 mm deep, legs bent to 2.54 mm on taped parts, at least 12.5 mm long). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Only the BC557B of Diotec was checked. The 80 and 45 mA are worked out from the test points on page 2 (100 mA with 5 mA at the base, 0.9 V at the base). The 10 kΩ between B and E are common practice, not from the sheet. The sheet writes PNP values with a minus sign."}
+}

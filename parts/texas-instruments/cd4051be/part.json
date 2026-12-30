@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "texas-instruments/cd4051be",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "CD4051BE",
+  "title": {"tr": "Sekiz yollu analog seçici (CD4051)", "en": "Eight-way analog selector (CD4051)"},
+  "category": "chip",
+  "summary": {"tr": "Sekiz hattan birini tek bir ortak uca bağlayan çip. Kartında az analog pin varsa sekiz sensörü sırayla tek pinden okursun. Hangi hattın bağlanacağını üç pinle seçersin.", "en": "A chip that connects one of eight lines to one common end. If your board has few analog pins you read eight sensors one after the other with a single pin. Three pins choose which line is connected."},
+  "aliases": ["CD4051", "4051", "74HC4051", "çoklayıcı", "multiplexer", "mux", "analog anahtar", "analog switch", "analog pin çoğaltma", "DIP-16"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "CH4", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true},
+    {"id": "CH6", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "optional": true},
+    {"id": "COM", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "functions": ["Common"], "notes": [{"level": "info", "text": {"tr": "Ortak uç. Seçtiğin hat buraya bağlanır. Gerilim ölçeceksen kartın analog okuyabilen bir pinine (örneğin A0) götür.", "en": "The common end. The line you choose is connected to it. To measure voltages take it to a pin of the board that can read analog values (A0, for example)."}, "source": "datasheet"}]},
+    {"id": "CH7", "at": [0.4, 8.89], "kind": "passive", "style": "lead", "side": "left", "optional": true},
+    {"id": "CH5", "at": [0.4, 11.43], "kind": "passive", "style": "lead", "side": "left", "optional": true},
+    {"id": "INH", "at": [0.4, 13.97], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "GND'ye bağla. VDD'ye bağlanırsa hiçbir hat seçilmez; boşta bırakma.", "en": "Connect it to GND. If it goes to VDD no line is chosen; do not leave it floating."}, "source": "datasheet"}]},
+    {"id": "VEE", "at": [0.4, 16.51], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "GND'ye bağla. Ayrı bir bacak olmasının nedeni eksi gerilimli sinyallerdir; kart projelerinde VSS ile aynı yere gider.", "en": "Connect it to GND. It is a separate leg only for signals with a negative voltage; in projects with a board it goes to the same place as VSS."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 19.05], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 19.05], "kind": "input", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Seçme bacağı. 1 olunca hat numarasına 4 ekler. Kullanmıyorsan GND'ye bağla.", "en": "Selecting leg. At 1 it adds 4 to the number of the line. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "B", "at": [8.02, 16.51], "kind": "input", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Seçme bacağı. 1 olunca hat numarasına 2 ekler. Kullanmıyorsan GND'ye bağla.", "en": "Selecting leg. At 1 it adds 2 to the number of the line. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "A", "at": [8.02, 13.97], "kind": "input", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Seçme bacağı. 1 olunca hat numarasına 1 ekler. Kullanmıyorsan GND'ye bağla.", "en": "Selecting leg. At 1 it adds 1 to the number of the line. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "CH3", "at": [8.02, 11.43], "kind": "passive", "style": "lead", "side": "right", "optional": true},
+    {"id": "CH0", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sekiz hattan ilki. CH0'dan CH7'ye kadar hepsi aynıdır; buradaki gerilim 0 V ile VDD arasında kalmalı.", "en": "The first of eight lines. All from CH0 to CH7 are the same; the voltage here must stay between 0 V and VDD."}, "source": "datasheet"}]},
+    {"id": "CH1", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "optional": true},
+    {"id": "CH2", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "optional": true},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V. 5 V ile beslersen 3,3 V'luk sinyali 1 olarak okuması garanti değildir.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board. When fed with 5 V it is not guaranteed to read a 3.3 V signal as 1."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "3,3 V ile çalışır ama hatların direnci daha yüksek olur; üretici bu direnci ancak 5 V'tan başlayarak verir. Ölçüm için sorun olmaz, akım taşımak için uygun değildir.", "en": "It works at 3.3 V, but the resistance of the lines is higher; the maker gives it only from 5 V on. This is fine for measuring, not for carrying current."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 10.16], "pins": 16, "text": ["CD4051BE"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. İçini sekiz konumlu döner bir anahtar gibi düşün; anahtarı elin yerine A, B ve C bacakları çevirir. Akım iki yönde de geçebilir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Think of a rotary switch with eight positions inside; the legs A, B and C turn it instead of your hand. Current can flow in both directions."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "page 1, Features, single supply range 3 V to 20 V (performance degrades for VDD < 3 V)"},
+    "supplyVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Features, single supply range 3 V to 20 V, and page 5, Absolute Maximum Ratings, supply voltage 20 V", "when": {"tr": "Kesin üst sınırdır. Kartın sinyal gerilimiyle, yani 5 V ya da 3,3 V ile besle.", "en": "The absolute upper edge. Feed it with the signal voltage of the board, 5 V or 3.3 V."}},
+    "supplyMilliamps": {"value": 0.06, "source": "datasheet", "where": "page 6, Electrical Characteristics, quiescent device current at VDD = 5 V, 25 °C, max 60 µA", "when": {"tr": "5 V ile en çok.", "en": "At most, at 5 V."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "page 8, Electrical Characteristics, control inputs, VIH min: 3.5 V at VDD = 5 V, 7 V at 10 V, 11 V at 15 V", "when": {"tr": "A, B, C ve INH için, VDD 5 V iken. VDD 3,3 V ise yaklaşık 2,3 V yeter.", "en": "For A, B, C and INH with VDD at 5 V. With VDD at 3.3 V about 2.3 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "page 5, Absolute Maximum Ratings, DC input voltage up to VDD + 0.5 V, and page 19, inputs not more than 0.5 V above VDD", "when": {"tr": "VDD 5 V iken. Hiçbir bacağa VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give a leg more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}},
+    "ioMilliampsMax": {"value": 10, "source": "datasheet", "where": "page 5, Absolute Maximum Ratings, DC input current, any one input ±10 mA", "when": {"tr": "Tek bacak için kesin üst sınırdır, çalışma değeri değildir. Motor ya da LED şeridi için kullanma.", "en": "The absolute upper edge for one leg, not a working value. Do not use it for motors or LED strips."}}
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3) bağla. VSS, VEE ve INH'yi GND'ye bağla. VDD ile VSS arasına, çipe yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board). Connect VSS, VEE and INH to GND. Put 100 nF between VDD and VSS close to the chip."}, "pins": ["VDD", "VSS", "VEE", "INH"]},
+    {"text": {"tr": "A, B ve C bacaklarını kartın üç dijital pinine, COM'u bir analog pinine bağla.", "en": "Connect A, B and C to three digital pins of the board and COM to an analog pin."}, "pins": ["A", "B", "C", "COM"]},
+    {"text": {"tr": "Sensörlerin çıkışlarını CH0'dan başlayarak CH bacaklarına bağla. Kullanmadıkların boş kalabilir.", "en": "Connect the outputs of the sensors to the CH legs, starting with CH0. Those you do not use may stay free."}, "pins": ["CH0", "CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7"]},
+    {"text": {"tr": "Hat numarası A + 2 × B + 4 × C'dir. CH5 için A = 1, B = 0, C = 1 yap: 1 + 4 = 5.", "en": "The number of the line is A + 2 × B + 4 × C. For CH5 set A = 1, B = 0, C = 1: 1 + 4 = 5."}, "pins": ["A", "B", "C"]},
+    {"text": {"tr": "Hattı seçtikten sonra çok kısa bekleyip (örneğin 1 ms) COM'u oku, sonra öteki hatta geç.", "en": "After choosing a line wait a moment (1 ms, for example), read COM, then go on to the next line."}, "pins": ["COM"]},
+    {"text": {"tr": "Bağlı hat birkaç yüz Ω'luk bir direnç gibi davranır. Bu yüzden sinyal için uygundur, güç için değil.", "en": "The connected line behaves like a resistor of a few hundred Ω. That is why it suits signals, not power."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CD4051B, CD4052B, CD4053B CMOS single 8-channel analog multiplexer/demultiplexer datasheet, Texas Instruments (SCHS047O, revised May 2026)", "url": "https://www.ti.com/lit/ds/symlink/cd4051b.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SCHS047O: page 3 (pin numbers, CD4051B) and page 1 (19.3 mm long, PDIP with 16 legs). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The resistance of a line is given for 5 V (typical 470 Ω, at most 1050 Ω at 25 °C, page 6), not for 3.3 V. The lowest voltage read as 1 at 3.3 V is worked out as 0.7 x VDD. Waiting 1 ms is a generous choice of ours."}
+}

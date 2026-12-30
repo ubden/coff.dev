@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "vishay/bzx55c5v1",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "BZX55C5V1",
+  "title": {"tr": "Zener diyot 5,1 V (BZX55C5V1)", "en": "Zener diode 5.1 V (BZX55C5V1)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Üzerindeki gerilimi yaklaşık 5,1 V'ta tutan diyot. Normal diyodun tersine takılır: çizgili ucu artıya bakar. Yanında hep bir direnç ister.", "en": "A diode that holds the voltage across it at about 5.1 V. It is used the other way round than a normal diode: the end with the line points to plus. It always needs a resistor."},
+  "aliases": ["zener", "zener diyot", "Zener diode", "5V1", "BZX55", "gerilim sınırlayıcı", "voltage clamp", "koruma", "DO-35", "diyot"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. Zener olarak kullanırken GND'ye bağlanır.", "en": "The anode. When it works as a Zener it goes to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki koyu çizgi bu bacağı gösterir. Zener olarak kullanırken artı tarafa bakar.", "en": "The cathode. The dark band on the glass marks this leg. When it works as a Zener it points to plus."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Beslemeyi buraya dirençsiz bağlama. Gerilim 5,1 V'u geçince akımı yalnız direnç sınırlar; direnç yoksa diyot yanabilir.", "en": "Never connect a supply here without a resistor. Above 5.1 V only the resistor limits the current; without one the diode can burn out."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "1N4148 gibi küçük bir cam boru; ikisini üstündeki yazıdan ayırırsın. Bu bir sel kapağı gibidir: gerilim 5,1 V'a gelene kadar kapalı durur, sonra fazlasını geçirir.", "en": "A small glass tube like the 1N4148; you tell them apart by the print. It is like a flood gate: it stays closed until the voltage reaches 5.1 V, then it lets the extra through."}}
+  ],
+  "limits": {
+    "zenerVolts": {"value": 5.1, "source": "datasheet", "where": "page 2, Electrical Characteristics, Zener voltage at 5 mA", "when": {"tr": "5 mA geçerken; diyottan diyoda 4,8 ile 5,4 V arasında değişir.", "en": "At 5 mA; it is between 4.8 and 5.4 V from one diode to the next."}},
+    "forwardVolts": {"value": 1.5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA", "when": {"tr": "Ters takılırsa, yani A artıda ise, 200 mA'de en çok. O zaman 5,1 V'ta tutmaz.", "en": "At most at 200 mA when it is the wrong way round, with A at plus. Then it does not hold 5.1 V."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case at 25 °C", "when": {"tr": "Kesin üst sınırdır; 5,1 V'ta yaklaşık 98 mA eder. Çalışırken 5-10 mA yeter; üretici 5,1 V'u 5 mA'de ölçer.", "en": "The absolute upper edge; at 5.1 V this is about 98 mA. For normal use 5 to 10 mA is enough; the maker measures the 5.1 V at 5 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili ucu (K) artı tarafa, öbür ucu (A) GND'ye bağla. Normal diyotla karşılaştırırsan ters durur; doğrusu budur.", "en": "Connect the end with the band (K) to the plus side and the other end (A) to GND. Compared with a normal diode it sits backwards; that is right."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Direnci artı besleme ile K arasına koy: besleme → direnç → K. 5,1 V'u K'dan alırsın.", "en": "Put the resistor between the plus supply and K: supply → resistor → K. You take the 5.1 V from K."}, "pins": ["K"]},
+    {"text": {"tr": "Direnci hesapla: (besleme − 5,1) ÷ akım. 9 V ve 10 mA için (9 − 5,1) ÷ 0,010 = 390 Ω. Bağladığın devre bunun en çok 5 mA'ini çeksin; kalanı diyottan geçer ve gerilimi sabit tutar.", "en": "Work out the resistor: (supply − 5.1) ÷ current. For 9 V and 10 mA it is (9 − 5.1) ÷ 0.010 = 390 Ω. Let the circuit you connect draw at most 5 mA of it; the rest flows through the diode and keeps the voltage steady."}, "pins": ["K"]},
+    {"text": {"tr": "5 V'luk kartın girişini korumak için: sinyal → 1 kΩ → kartın pini ve K, A → GND. Sinyal 12 V'a çıksa bile pin yaklaşık 5,1 V'ta kalır (diyottan diyoda 4,8 ile 5,4 V arası).", "en": "To protect an input of a 5 V board: signal → 1 kΩ → board pin and K, A → GND. Even if the signal rises to 12 V the pin stays at about 5.1 V (4.8 to 5.4 V, no two diodes are quite the same)."}, "pins": ["K", "A"]},
+    {"text": {"tr": "3,3 V'luk kartın pinini bu diyotla koruma; 5,1 V o pin için fazladır.", "en": "Do not protect a pin of a 3.3 V board with this diode; 5.1 V is too much for that pin."}},
+    {"text": {"tr": "Sensör ya da kart beslemek için uygun değildir, çok az akım verir. Bunun için L7805CV gibi bir regülatör kullan.", "en": "It is not suited to feed a sensor or a board, it gives very little current. Use a regulator such as the L7805CV for that."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BZX55 series small signal Zener diodes datasheet, Vishay (document 85604, Rev. 2.0, 7 November 2024)", "url": "https://www.vishay.com/docs/85604/bzx55.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 5 (DO-35, glass 3.1 to 3.9 mm long and 1.3 to 1.7 mm thick, wires 0.4 to 0.6 mm, band at the cathode) and the photo on page 1 (orange glass with a dark band). The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The voltage is 4.8 to 5.4 V at 5 mA (page 2) and changes a little with the current. The 98 mA are worked out from 500 mW and 5.1 V. The protection circuit with 1 kΩ is common practice, not from the sheet."}
+}

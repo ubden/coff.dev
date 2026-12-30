@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "generic/buzzer-passive",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Passive buzzer",
+  "title": {"tr": "Buzzer (pasif)", "en": "Buzzer (passive)"},
+  "category": "sound",
+  "summary": {"tr": "Kartın gönderdiği tonu çalan küçük ses parçası. Kendi kendine ötmez, bu yüzden melodi çalabilir.", "en": "A small sounder that plays the tone your board sends. It does not beep by itself, so it can play melodies."},
+  "aliases": ["buzzer", "zil", "pasif buzzer", "passive buzzer", "melodi", "melody", "tone", "manyetik buzzer", "magnetic buzzer", "CEM-1203", "CEM-1203(42)"],
+  "size": [12.3, 17.3],
+  "pins": [
+    {"id": "+", "at": [2.34, 17], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. Üstteki + işareti bu tarafı gösterir. 5 V hattına gider.", "en": "The plus leg. The + sign on top marks this side. It goes to the 5 V line."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Ses çalarken 3,5 V ile 35 mA'e kadar akım çeker, 5 V ile daha da fazla. Bu, çoğu kartın tek pini için çoktur; araya bir NPN transistör koy.", "en": "While it plays it draws up to 35 mA at 3.5 V, and more at 5 V. That is too much for a single pin of most boards; put an NPN transistor in between."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Sürekli gerilimde bırakma. Ses çıkmaz ama içindeki 42 Ω'luk bobinden 5 V'ta yaklaşık 120 mA geçer ve buzzer ısınır.", "en": "Do not leave steady voltage on it. It makes no sound, but at 5 V about 120 mA flows through its 42 Ω coil and it heats up."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [9.96, 17], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. Üreticinin devresinde transistörün C bacağına bağlanır.", "en": "The minus leg. In the circuit of the maker it goes to leg C of the transistor."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.34, 8.5], "to": [0, 8.5], "width": 0.6},
+    {"use": "leg", "at": [9.96, 8.5], "to": [0, 8.5], "width": 0.6},
+    {"use": "buzzer", "id": "body", "at": [6.15, 6.15], "d": 12, "title": {"tr": "Buzzer gövdesi", "en": "Buzzer body"}, "info": {"tr": "İçinde küçük bir mıknatıs, bir bobin ve ince bir metal zar vardır. Akım açılıp kapandıkça zar titrer ve ses çıkar. Saniyede kaç kez açılıp kapandığı sesin inceliğini belirler.", "en": "Inside are a small magnet, a coil and a thin metal disc. The disc moves each time the current switches on and off, and that makes the sound. How many times per second it switches sets how high the tone is."}}
+  ],
+  "limits": {
+    "coilOhms": {"value": 42, "source": "datasheet", "where": "page 1, Specifications, coil resistance"},
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "page 1, Specifications, operating voltage 3.0 to 5.0 Vo-p", "when": {"tr": "Açılıp kapanan gerilimin tepe değeri.", "en": "The top value of the voltage that switches on and off."}},
+    "supplyVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Specifications, operating voltage 3.0 to 5.0 Vo-p", "when": {"tr": "Açılıp kapanan gerilimin tepe değeri. Sürekli 5 V verme.", "en": "The top value of the voltage that switches on and off. Do not give it a steady 5 V."}},
+    "supplyMilliamps": {"value": 35, "source": "datasheet", "where": "page 1, Specifications, current consumption at 3.5 Vo-p, 2048 Hz, half duty square wave, max", "when": {"tr": "2048 Hz'lik ton çalarken, 3,5 V ile en çok. 5 V ile daha fazladır.", "en": "At most, with a 2048 Hz tone at 3.5 V. At 5 V it is more."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bu buzzer yalnız ton gönderince öter. 5 V verince kendi kendine öten çeşidin adı aktif buzzer'dır.", "en": "This buzzer only sounds when you send it a tone. The kind that beeps by itself at 5 V is called an active buzzer."}},
+    {"text": {"tr": "Artı bacağı 5 V'a, eksi bacağı bir NPN transistörün (örneğin 2N2222A) C bacağına, transistörün E bacağını GND'ye bağla.", "en": "Connect the plus leg to 5 V, the minus leg to C of an NPN transistor (a 2N2222A, for example) and E of the transistor to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ → transistörün B bacağı. Böylece pinden 5 mA'den az akım geçer.", "en": "Board pin → 1 kΩ → leg B of the transistor. This way less than 5 mA flows from the pin."}},
+    {"text": {"tr": "Buzzer'ın iki bacağı arasına bir 1N4148 koy, çizgili ucu artı tarafa gelsin. Bobin kapanırken çıkan yüksek gerilimi bu diyot karşılar.", "en": "Put a 1N4148 across the two legs of the buzzer with its line towards plus. This diode takes the high voltage that the coil makes when it switches off."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Arduino'da tone(pin, 2048) yazınca ses başlar, noTone(pin) yazınca durur. Bu parça 2048 Hz için yapılmıştır; en yüksek sesi o civarda verir.", "en": "On an Arduino tone(pin, 2048) starts the sound and noTone(pin) stops it. This part is made for 2048 Hz and is loudest around it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CEM-1203(42) magnetic buzzer (audio transducer) datasheet, Same Sky (29 January 2025)", "url": "https://www.sameskydevices.com/product/resource/cem-1203-42-.pdf", "accessed": "2026-12-30"},
+    {"id": "tone", "title": "tone(), Arduino reference (source text of the page)", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Advanced%20IO/tone.adoc", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Same Sky datasheet, page 2: body 12 mm wide and 8.5 mm high, black, sound hole in the middle, + sign on the side of the plus leg, legs 0.6 mm thick and 6.5 mm apart. Here the legs are drawn 7.62 mm apart to fit a breadboard, and sticking out below so that they can be seen. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "This is a magnetic buzzer. Buzzers of the piezo kind look alike but work differently and are not described here. The 120 mA are worked out from 5 V and 42 Ω. The maker uses 180 Ω at the base of the transistor; the guide uses 1 kΩ to protect the board pin."}
+}

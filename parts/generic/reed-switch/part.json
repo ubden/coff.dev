@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "generic/reed-switch",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Reed switch",
+  "title": {"tr": "Manyetik anahtar (reed)", "en": "Magnetic switch (reed)"},
+  "category": "switch",
+  "summary": {"tr": "Yanına mıknatıs gelince kapanan küçük anahtar. İnce cam borunun içinde iki metal dil vardır. Kapı ve pencere algılamak için kullanılır.", "en": "A small switch that closes when a magnet comes near. Inside the thin glass tube are two metal tongues. It is used to notice an open door or window."},
+  "aliases": ["reed", "reed switch", "manyetik anahtar", "mıknatıs", "magnet", "kapı sensörü", "door sensor", "pencere sensörü", "KSK-1A66", "cam anahtar"],
+  "size": [20.92, 2.8],
+  "pins": [
+    {"id": "1", "at": [0.3, 1.4], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İki uç aynıdır, hangisinin nereye gittiği fark etmez.", "en": "Both ends are the same, it does not matter which goes where."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Prizdeki elektriği (230 V) bununla açıp kapatma. Yalnız kartın düşük gerilimiyle kullan.", "en": "Never switch mains electricity (230 V) with it. Use it only with the low voltage of your board."}, "source": "datasheet"}]},
+    {"id": "2", "at": [20.62, 1.4], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Bacağı bükerken camı zorlama: bükeceğin yer ile camın arasını penseyle tut. Bacağı bükmek ya da kısaltmak, anahtarın mıknatısa ne kadar duyarlı olduğunu da değiştirir.", "en": "Do not strain the glass when you bend a leg: hold the wire with pliers between the bend and the glass. Bending or cutting a leg also changes how sensitive the switch is to a magnet."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["1", "2"]],
+  "drawing": [
+    {"use": "leg", "at": [0.3, 1.4], "to": [3.6, 0], "width": 0.5},
+    {"use": "leg", "at": [20.62, 1.4], "to": [-3.6, 0], "width": 0.5},
+    {"use": "block", "id": "glass", "at": [10.46, 1.4], "w": 14, "h": 2.2, "tone": "#a9d3b4", "r": 1.0, "height": 2.2, "material": "glass", "title": {"tr": "Cam boru", "en": "Glass tube"}, "info": {"tr": "İçinde iki ince metal dil vardır, aralarında küçük bir boşluk kalır. Mıknatıs yaklaşınca diller birbirine yapışır ve akım geçer. Mıknatıs uzaklaşınca ayrılırlar.", "en": "Inside are two thin metal tongues with a small gap between them. When a magnet comes near they stick together and current flows. When it goes away they part again."}},
+    {"use": "silk-path", "at": [10.46, 1.4], "w": 13.8, "h": 0.7, "d": "M-6.9 -0.34H1.4V-0.08H-6.9Z", "fill": true, "color": "#6f7b80"},
+    {"use": "silk-path", "at": [10.46, 1.4], "w": 13.8, "h": 0.7, "d": "M6.9 0.08H-1.4V0.34H6.9Z", "fill": true, "color": "#59646a"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 180, "source": "datasheet", "where": "page 1, Contact Data, switching voltage max (DC or peak AC)", "when": {"tr": "Kesin üst sınırdır. Kart projelerinde 12 V'u geçme.", "en": "The absolute upper edge. In projects with a board stay at 12 V or less."}},
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 1, Contact Data, switching current max", "when": {"tr": "Kesin üst sınırdır. Akım küçüldükçe anahtar daha uzun yaşar.", "en": "The absolute upper edge. The smaller the current, the longer the switch lives."}},
+    "powerWattsMax": {"value": 10, "source": "datasheet", "where": "page 1, Contact Data, rated power max: any DC combination of volts and amperes", "when": {"tr": "Gerilim × akım bunu geçmemeli.", "en": "Voltage × current must stay below this."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bir ucunu GND'ye, öbür ucunu kartın bir dijital pinine bağla.", "en": "Connect one end to GND and the other end to a digital pin of the board."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Programda pini INPUT_PULLUP yap. Mıknatıs yanındayken 0, uzaktayken 1 okursun.", "en": "Set the pin to INPUT_PULLUP in the program. You read 0 with the magnet near and 1 with the magnet away."}},
+    {"text": {"tr": "Kapı alarmı için anahtarı kasaya, mıknatısı kapıya tak. Kapı kapalıyken ikisi yan yana durmalı.", "en": "For a door alarm fix the switch to the frame and the magnet to the door. With the door closed the two must be next to each other."}},
+    {"text": {"tr": "Mıknatısı camın çevresinde gezdirip en iyi çalıştığı yeri bul. Uzaklık mıknatısın gücüne ve yönüne göre değişir.", "en": "Move the magnet around the glass and find the place where it works best. The distance depends on the strength and the direction of the magnet."}},
+    {"text": {"tr": "Motoru, lambayı ya da röleyi bununla doğrudan açma. Kart anahtarı okusun, yükü bir transistör açsın.", "en": "Do not switch a motor, a lamp or a relay with it directly. Let the board read the switch and a transistor turn on the load."}},
+    {"text": {"tr": "Yere düşürme. Sert bir darbe anahtarı bozabilir ya da duyarlılığını değiştirebilir.", "en": "Do not drop it. A hard knock can destroy the switch or change how sensitive it is."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "KSK-1A66 series reed switches datasheet, Standex Electronics (version 03, 5 March 2019)", "url": "https://standexdetect.com/wp-content/uploads/sites/2/2025/09/datasheet-reed-switch-series-ksk-1a66.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Standex datasheet: page 2 (glass at most 14 mm long and 2.2 mm thick, wires at most 0.5 mm thick, 44.3 mm over all) and the photo on page 1 (greenish glass). The legs are drawn 20.32 mm apart (eight breadboard holes); the real wires are longer. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet warns of mechanical stress on the wires; holding them with pliers while bending is common practice. It gives no distance for a magnet, only 10 to 40 ampere-turns measured with a test coil. The 12 V in the text are our own cautious choice. Other reed switches open instead of close; look at the type of yours."}
+}

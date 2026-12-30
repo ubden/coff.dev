@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "generic/speaker-8ohm",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Speaker 8 Ω 0.5 W",
+  "title": {"tr": "Hoparlör (8 Ω, 0,5 W)", "en": "Speaker (8 Ω, 0.5 W)"},
+  "category": "sound",
+  "summary": {"tr": "Elektrik sinyalini sese çeviren küçük hoparlör. Müzik, konuşma ve ton çalar ama kartın pini için çok akım çeker; araya yükselteç koyman gerekir.", "en": "A small speaker that turns an electric signal into sound. It plays music, speech and tones, but it draws too much current for a board pin, so it needs an amplifier in between."},
+  "aliases": ["hoparlör", "speaker", "8 ohm", "0.5 W", "ses", "sound", "kolon", "müzik", "loudspeaker", "CMS-3048-058SP"],
+  "size": [30, 42],
+  "pins": [
+    {"id": "+", "at": [13.73, 41.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Speaker +"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. 5 V'luk pinde 5 ÷ 8 = 0,625 A akım isterdi; bu, bir pinin verebileceğinin çok üstündedir. Araya yükselteç ya da transistör koy.", "en": "Never connect it straight to a board pin. At 5 V it would ask for 5 ÷ 8 = 0.625 A, far more than a pin can give. Put an amplifier or a transistor in between."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tek hoparlörde iki ucun yerini değiştirmen sesi bozmaz. İki hoparlör kullanıyorsan ikisini de aynı yönde bağla.", "en": "With one speaker you may swap the two ends. With two speakers connect both the same way round."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [16.27, 41.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Speaker −"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. 5 V'luk pinde 5 ÷ 8 = 0,625 A akım isterdi; bu, bir pinin verebileceğinin çok üstündedir. Araya yükselteç ya da transistör koy.", "en": "Never connect it straight to a board pin. At 5 V it would ask for 5 ÷ 8 = 0.625 A, far more than a pin can give. Put an amplifier or a transistor in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [13.4, 28], "points": [[0, 0], [-1.6, 5], [0.33, 9], [0.33, 12.4]], "color": "#c8382f", "width": 1.3},
+    {"use": "cable", "at": [16.6, 28], "points": [[0, 0], [1.6, 5], [-0.33, 9], [-0.33, 12.4]], "color": "#26292d", "width": 1.3},
+    {"use": "leg", "at": [13.73, 40.2], "to": [0, 1.5]},
+    {"use": "leg", "at": [16.27, 40.2], "to": [0, 1.5]},
+    {"use": "disc", "at": [15, 15], "d": 30, "tone": "#aeb4ba", "height": 2, "material": "metal"},
+    {"use": "disc", "at": [15, 15], "d": 27, "tone": "#3a3e43", "height": 3},
+    {"use": "disc", "id": "cone", "at": [15, 15], "d": 24, "tone": "#1f2226", "height": 4, "title": {"tr": "Zar (koni)", "en": "Cone"}, "info": {"tr": "İçteki bobinden akım geçince bu ince zar öne ve arkaya hareket eder, havayı titretir ve ses çıkar. İncedir, parmağınla bastırma.", "en": "When current flows through the coil inside, this thin cone moves forwards and backwards, shakes the air and makes sound. It is thin, do not press it with a finger."}},
+    {"use": "silk-path", "at": [15, 15], "w": 20, "h": 20, "d": "M-10 0A10 10 0 1 0 10 0A10 10 0 1 0 -10 0Z", "fill": false, "color": "#43484e"},
+    {"use": "silk-path", "at": [15, 15], "w": 16, "h": 16, "d": "M-8 0A8 8 0 1 0 8 0A8 8 0 1 0 -8 0Z", "fill": false, "color": "#43484e"},
+    {"use": "disc", "at": [15, 15], "d": 11, "tone": "#2b2f34", "height": 4.8}
+  ],
+  "limits": {
+    "coilOhms": {"value": 8, "source": "datasheet", "where": "page 1, Specifications, impedance 8 Ω", "when": {"tr": "Ses çalarken. Doğru akımda biraz daha azdır.", "en": "While it plays a sound. A little less with a steady current."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Specifications, input power, typical 0.5 W, max 1.0 W for 1 minute on and 2 minutes off, 10 cycles", "when": {"tr": "Sürekli çalışırken. Kısa süre için 1 W'a dayanır: 1 dakika açık, 2 dakika kapalı.", "en": "For steady use. It survives 1 W for a short time: 1 minute on, 2 minutes off."}}
+  },
+  "guide": [
+    {"text": {"tr": "Hoparlörün arkasındaki iki lehim noktasına birer kablo lehimle. Metal gövdeye değmesinler.", "en": "Solder a wire to each of the two pads on the back of the speaker. They must not touch the metal frame."}, "pins": ["+", "-"]},
+    {"text": {"tr": "En kolay yol bir yükselteç çipidir. LM386 ile: çipin çıkışı → 220 µF kondansatörün artısı, kondansatörün eksisi → hoparlör, hoparlörün öbür ucu → GND.", "en": "The easiest way is an amplifier chip. With an LM386: output of the chip → plus of a 220 µF capacitor, minus of the capacitor → speaker, other end of the speaker → GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Yalnız ton çalacaksan bir NPN transistör yeter: 5 V → 100 Ω → hoparlör → C, E → GND, kartın pini → 1 kΩ → B. Sonra tone(pin, 440) yaz. Ses kısık olur ama hiçbir parça zorlanmaz.", "en": "For plain tones an NPN transistor is enough: 5 V → 100 Ω → speaker → C, E → GND, board pin → 1 kΩ → B. Then write tone(pin, 440). The sound is quiet, but no part is strained."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Bu devrede hoparlörün iki ucu arasına bir 1N4148 koy, çizgili ucu artı tarafa gelsin. Hoparlörün içinde bobin vardır ve kapanırken yüksek gerilim üretir.", "en": "In this circuit put a 1N4148 between the two ends of the speaker with its line towards plus. There is a coil in the speaker and it makes a high voltage when it switches off."}, "pins": ["+", "-"]},
+    {"text": {"tr": "100 Ω'u atlama. O olmadan hoparlörden 0,6 A'e yakın akım geçer; bu, 0,5 W'lık hoparlör için çok fazladır.", "en": "Do not leave out the 100 Ω. Without it nearly 0.6 A flows through the speaker, far too much for a 0.5 W speaker."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CMS-3048-058SP miniature speaker datasheet, Same Sky (11 September 2024)", "url": "https://www.sameskydevices.com/product/resource/cms-3048-058sp.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Same Sky datasheet, page 2: 30 mm wide, 4.8 mm deep, metal frame, black cone with rings. The speaker comes with two solder pads on its back and without wires; the wires are drawn so that it can be connected. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The maker's drawing does not show which pad is plus; look for a mark on yours. With 100 Ω about 46 mA flows (worked out). The LM386 circuit is not in this sheet; it is explained in the file of that chip."}
+}

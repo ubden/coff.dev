@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm317t",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM317T",
+  "title": {"tr": "Ayarlanabilir regülatör (LM317T)", "en": "Adjustable regulator (LM317T)"},
+  "category": "power",
+  "summary": {"tr": "Daha yüksek bir gerilimden senin seçtiğin gerilimi yapan üç bacaklı parça. Çıkışı iki dirençle ayarlarsın, 1,25 V'tan başlar. Fazla gerilimi ısıya çevirir.", "en": "A part with three legs that makes the voltage you choose from a higher one. You set the output with two resistors, starting at 1.25 V. It turns the extra voltage into heat."},
+  "aliases": ["LM317", "LM317T/NOPB", "LM317-N", "regülatör", "regulator", "ayarlı regülatör", "adjustable regulator", "gerilim düşürücü", "güç kaynağı", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "ADJ", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "notes": [{"level": "info", "text": {"tr": "Ayar bacağı. OUT ile arasına R1, GND ile arasına R2 konur. İki direncin oranı çıkış gerilimini belirler.", "en": "The adjusting leg. R1 goes between it and OUT, R2 between it and GND. The ratio of the two resistors sets the output voltage."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "R1'i 240 Ω'dan büyük seçme. Çıkıştan hep küçük bir akım geçmeli, bunu R1 sağlar. R1 büyük olursa ve çıkışa bir şey bağlı değilse gerilim yükselebilir.", "en": "Do not make R1 bigger than 240 Ω. A small current has to flow from the output all the time, and R1 takes care of that. If R1 is bigger and nothing is connected to the output, the voltage can rise."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "adjustable": {"pin": "ADJ", "volts": 1.25}, "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "danger", "text": {"tr": "Bir kart ya da sensör bağlamadan önce buradaki gerilimi multimetreyle ölç. Yanlış bir direnç, çıkışı giriş gerilimine yaklaştırabilir.", "en": "Measure the voltage here with a multimeter before you connect a board or a sensor. A wrong resistor can bring the output close to the input voltage."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da bu bacağa bağlıdır. GND'ye ya da başka bir metale değmesin.", "en": "The metal back is connected to this leg too. It must not touch GND or other metal."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "İstediğin çıkıştan en az 3 V fazlasını ver. 5 V çıkış için 8 V'un altına inme.", "en": "Give it at least 3 V more than the output you want. For 5 V do not go below 8 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına, bacaklara yakın 0,1 µF kondansatör koy.", "en": "If the supply is far away put a 0.1 µF capacitor between IN and GND close to the legs."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM317T"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Fazla gerilim burada ısıya dönüşür. Metal sırt OUT ile birdir; soğutucu vidalarsan soğutucu da çıkış geriliminde olur. L7805CV'ye çok benzer ama bacak sırası başkadır.", "en": "The extra voltage turns into heat here. The metal back is the same as OUT; if you screw on a heat sink it carries the output voltage too. It looks much like an L7805CV, but the order of the legs is different."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.25, "source": "datasheet", "where": "page 3, Device comparison table, input voltage range 4.25 to 40 V", "when": {"tr": "En düşük çıkış (1,25 V) için. Daha yüksek çıkışta giriş de artmalı: çıkış + 3 V.", "en": "For the lowest output (1.25 V). A higher output needs a higher input: output + 3 V."}},
+    "supplyVoltsMax": {"value": 40, "source": "datasheet", "where": "page 6, Absolute Maximum Ratings, input-output voltage differential +40 V; page 3, input voltage range 4.25 to 40 V", "when": {"tr": "Kesin üst sınırdır, IN ile OUT arasındaki fark için. Isınmasın diye 12 V'u geçmemen iyi olur.", "en": "The absolute upper edge for the difference between IN and OUT. To keep it cool it is better not to go above 12 V."}},
+    "dropoutVolts": {"value": 3, "source": "datasheet", "where": "page 8, Electrical Characteristics, reference voltage given for 3 V ≤ VIN − VOUT ≤ 40 V", "when": {"tr": "Üretici ayarın doğru kalmasını bu farktan itibaren garanti eder.", "en": "From this difference on the maker guarantees that the setting stays right."}},
+    "railMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 1, Features, 1.5 A output current", "when": {"tr": "Yalnız iyi bir soğutucuyla ve düşük gerilim farkıyla. Soğutucusuz bunun çok altında kal, yoksa parça aşırı ısınır.", "en": "Only with a good heat sink and a small voltage difference. Without a heat sink stay far below this or the part gets too hot."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, OUT, IN. L7805CV ile aynı sıra değildir.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: ADJ, OUT, IN. This is not the order of the L7805CV."}, "pins": ["ADJ", "OUT", "IN"]},
+    {"text": {"tr": "R1'i OUT ile ADJ arasına, R2'yi ADJ ile GND arasına koy. Adaptörün artısı IN'e, eksisi GND'ye gider.", "en": "Put R1 between OUT and ADJ and R2 between ADJ and GND. The plus of the adapter goes to IN, its minus to GND."}, "pins": ["OUT", "ADJ", "IN"]},
+    {"text": {"tr": "Çıkışı hesapla: 1,25 V × (1 + R2 ÷ R1). R1 = 220 Ω ve R2 = 680 Ω ile 1,25 × 4,09 = 5,1 V eder.", "en": "Work out the output: 1.25 V × (1 + R2 ÷ R1). With R1 = 220 Ω and R2 = 680 Ω it is 1.25 × 4.09 = 5.1 V."}, "pins": ["OUT", "ADJ"]},
+    {"text": {"tr": "Çevirerek ayarlamak istersen R1 = 240 Ω kullan, R2 yerine 5 kΩ potansiyometre tak. Bağlamadan önce gerilimi ölç.", "en": "To set it with a knob use R1 = 240 Ω and a 5 kΩ potentiometer as R2. Measure the voltage before you connect anything."}, "pins": ["ADJ", "OUT"]},
+    {"text": {"tr": "IN ile GND arasına 0,1 µF, OUT ile GND arasına 1 µF kondansatör koy. Gerilim daha sakin kalır.", "en": "Put 0.1 µF between IN and GND and 1 µF between OUT and GND. The voltage stays calmer."}, "pins": ["IN", "OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − çıkış) × akım. 12 V'tan 5 V yaparken 0,2 A için 7 × 0,2 = 1,4 W eder. Parça çok ısınır, çalışırken dokunma.", "en": "Work out the heat: (input − output) × current. From 12 V to 5 V with 0.2 A it is 7 × 0.2 = 1.4 W. The part gets very hot, do not touch it while it works."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM117, LM317-N wide temperature three-pin adjustable regulator datasheet, Texas Instruments (SNVS774Q, revised June 2020)", "url": "https://www.ti.com/lit/ds/symlink/lm317-n.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Texas Instruments datasheet SNVS774Q: page 5 (front view of the TO-220 case NDE: 1 ADJ, 2 VOUT and tab, 3 VIN) and page 1 (14.986 x 10.16 mm). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The wiring check works out the voltage of OUT from the two resistors in the circuit. With 240 Ω about 5 mA flows through R1; the sheet asks for 3.5 mA typically and 10 mA at most (page 8), so measure the output without a load too. No current without a heat sink is named."}
+}
