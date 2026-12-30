@@ -81,6 +81,18 @@ export class Capacitor extends Line {
   across = (v: Float64Array): number => v[this.nodes[0]]! - v[this.nodes[1]]!;
 }
 
+/** Reads the voltages every time they have been worked out. Nothing flows through it. */
+export class Reader extends Line {
+  private readonly read: (v: Float64Array) => void;
+  constructor(uid: string, pins: readonly [string, string], nodes: readonly [number, number], read: (v: Float64Array) => void) {
+    super(uid, pins, nodes, 0);
+    this.read = read;
+  }
+  override flow(v: Float64Array): void {
+    this.read(v);
+  }
+}
+
 const H = 1e-6;
 
 /** Two ends with any curve between volts and amperes: a diode, a light. */

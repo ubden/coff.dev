@@ -1,6 +1,6 @@
 import { senseOf } from '@coff/catalog';
 import type { Kit } from './chips.ts';
-import { Block, Curve, junction, Line } from './flow.ts';
+import { Block, Curve, junction, Line, Reader } from './flow.ts';
 import { above, clamp } from './math.ts';
 
 /** Shortest way from one angle to another, -180 to 180. */
@@ -28,18 +28,6 @@ const LOOK = 0.02;
 
 /** Turns in a second that the eye can still follow when it sees about 30 pictures in that time. */
 const FOLLOWS = 3.5;
-
-/** Reads the voltages every time they have been worked out. Nothing flows through it. */
-class Reader extends Line {
-  private readonly read: (v: Float64Array) => void;
-  constructor(uid: string, pins: readonly [string, string], nodes: readonly [number, number], read: (v: Float64Array) => void) {
-    super(uid, pins, nodes, 0);
-    this.read = read;
-  }
-  override flow(v: Float64Array): void {
-    this.read(v);
-  }
-}
 
 /** Parts that measure, move or take their time. Gives false for behaviours that are none of these. */
 export function buildMover(kit: Kit): boolean {

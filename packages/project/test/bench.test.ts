@@ -99,6 +99,29 @@ describe('Bench', () => {
     expect(amps * 1000).toBeLessThan(5);
   });
 
+  it('does not mix up two pins that pulse and are set again and again', () => {
+    const b = bench({ u: 'uno', r: ohms(10_000), q: ohms(10_000) }, 'u.D2-r.1 r.2-u.GND1 u.D3-q.1 q.2-u.GND1');
+    const [low, high] = [() => b.drive('u', 'D2', { duty: 0.3, hertz: 1000 }, 5), () => b.drive('u', 'D3', { duty: 0.6, hertz: 1000 }, 5)];
+    low();
+    b.run(0.0005);
+    high();
+    b.run(0.00137);
+    b.look();
+    for (let i = 0; i < 20; i++) {
+      (i % 2 ? low : high)();
+      b.run(0.0025);
+    }
+    const seen = b.look();
+    expect(seen.volts('r', '1')).toBeCloseTo(1.5, 1);
+    expect(seen.volts('q', '1')).toBeCloseTo(3, 1);
+    // Always 0 and always 1 are no pulses, and a pin that is let go hangs in the air.
+    b.drive('u', 'D2', { duty: 1, hertz: 1000 }, 5);
+    b.drive('u', 'D3', { duty: 0, hertz: 1000 }, 5);
+    expect([b.probe('u', 'D2', 'GND1')!, b.probe('u', 'D3', 'GND1')!].map(Math.round)).toEqual([5, 0]);
+    b.drive('u', 'D2', undefined, 5);
+    expect(b.probe('r', '1', 'GND1')).toBeCloseTo(0);
+  });
+
   it('notices a short after a moment, but not a capacitor that fills', () => {
     const b = bench({ u: 'uno', c: farads(1e-3) }, 'u.5V-c.+ c.--u.GND1');
     b.run(0.2);

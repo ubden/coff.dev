@@ -3,7 +3,7 @@ import { buildChip, type Chip, type Turn } from './chips.ts';
 import { isDiode, ledLimit, ledsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import { buttonsOf } from './grips.ts';
-import { Block, Capacitor, Curve, junction, Line, type Part } from './flow.ts';
+import { Block, Capacitor, Curve, junction, Line, Reader, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
@@ -24,6 +24,10 @@ export type PinHand = 'high' | 'low' | 'up' | 'down' | Pulse | Flat;
 
 export const isPulse = (hand: PinHand | undefined): hand is Pulse => typeof hand === 'object' && 'hertz' in hand;
 export const isFlat = (hand: PinHand | undefined): hand is Flat => typeof hand === 'object' && 'volts' in hand;
+/** Pulses that are neither always 0 nor always 1. */
+const switches = (hand: PinHand | undefined): hand is Pulse => isPulse(hand) && hand.duty > 0 && hand.duty < 1 && hand.hertz > 0;
+/** The hand in a word, as far as it decides a voltage. */
+const wordOf = (hand: PinHand | undefined): string => (switches(hand) ? 'pulse' : isPulse(hand) ? (hand.duty > 0.5 ? 'high' : 'low') : isFlat(hand) ? hand.volts.toFixed(4) : (hand ?? 'open'));
 
 /** What a person does to the circuit while it has power. Nothing of this is part of the project. */
 export interface Hands {
@@ -91,21 +95,37 @@ export const hasContacts = (item: Item): boolean => !!item.contacts && !isKnob(i
 class Meter {
   time = 0;
   readonly volts: Float64Array;
-  readonly amps: number[][];
+  readonly amps: Float64Array;
   /** Joules turned into heat. */
   readonly heat: Float64Array;
-  constructor(nodes: number, parts: readonly Part[]) {
+  constructor(nodes: number, ends: number, parts: number) {
     this.volts = new Float64Array(nodes);
-    this.amps = parts.map((p) => p.nodes.map(() => 0));
-    this.heat = new Float64Array(parts.length);
+    this.amps = new Float64Array(ends);
+    this.heat = new Float64Array(parts);
   }
   clear(): void {
     this.time = 0;
     this.volts.fill(0);
     this.heat.fill(0);
-    for (const a of this.amps) a.fill(0);
+    this.amps.fill(0);
   }
 }
+
+/** What flows at one moment: the current into each end of each part, one part after the other, and the watts of each part. */
+interface Flow {
+  amps: Float64Array;
+  watts: Float64Array;
+}
+
+/** What a circuit without capacitors does in one of its states. Most circuits come back to the same few of them all the time. */
+interface State extends Flow {
+  v: Float64Array;
+  held: Uint8Array | undefined;
+  /** No chip wants to change anything here. */
+  quiet: boolean;
+}
+/** Number of states that are kept. */
+const STATES = 1024;
 
 /** Voltages of some places over time. */
 export class Trace {
@@ -163,7 +183,8 @@ export class Bench {
   private readonly chips: Chip[] = [];
   private readonly lights = new Map<string, Part>();
   private readonly loads = new Map<string, { amps: number }>();
-  private readonly supplies: { part: Line; uid: string; pin: string; heavy: number }[] = [];
+  /** `end`: place of its current in the list of all of them. */
+  private readonly supplies: { part: Line; uid: string; pin: string; heavy: number; end: number }[] = [];
   private readonly skipped: string[] = [];
   /** Parts that make a sound, with the nodes of their two ends. */
   private readonly ears = new Map<string, { ear: Ear; plus: number; minus: number }>();
@@ -185,14 +206,28 @@ export class Bench {
   private soft = true;
   private sudden = true;
   private readonly meter: Meter;
-  /** The current of each part without the shortest peaks, and the most of it since the last look. */
-  private readonly slow: number[][];
-  private readonly heavy: number[][];
-  private readonly before: number[][];
+  /** Place of the first end of each part in the list of all ends. */
+  private readonly ends: Int32Array;
+  private flows: Flow;
+  private before: Flow;
+  /** The current at each end without the shortest peaks, and the most of it since the last look. */
+  private readonly slow: Float64Array;
+  private readonly heavy: Float64Array;
   /** Nodes that were connected to something at some time since the last look. */
   private readonly held: Uint8Array;
   private trace: Trace | undefined;
-  private readonly known = new Map<string, Float64Array>();
+  private readonly known = new Map<string, State>();
+  /** The state that is known, when the circuit is in one. */
+  private state: State | undefined;
+  /** Parts that conduct or not. Only they decide which islands there are. */
+  private bridges: Line[] = [];
+  private readonly open: Uint8Array;
+  private grounded = false;
+  private readonly readers: Reader[];
+  /** Numbers for everything the hands did so far, the one of now, and that together with the loads and the pins. */
+  private readonly told = new Map<string, number>();
+  private here = 0;
+  private scene = '';
   /** Pins that a program can set, and what it made of them. */
   private readonly pins = new Map<string, { set: (hand: PinHand | undefined, volts?: number) => void; state: string }>();
   private readonly driven = new Map<string, PinHand | undefined>();
@@ -225,8 +260,17 @@ export class Bench {
     this.moved = new Float64Array(n);
     this.base = new Equations(n);
     this.sum = new Equations(n);
-    this.meter = new Meter(n, this.parts);
-    [this.slow, this.heavy, this.before] = [0, 1, 2].map(() => this.parts.map((p) => p.nodes.map(() => 0))) as [number[][], number[][], number[][]];
+    this.ends = new Int32Array(this.parts.length + 1);
+    this.parts.forEach((p, i) => (this.ends[i + 1] = this.ends[i]! + p.nodes.length));
+    const all = this.ends[this.parts.length]!;
+    for (const s of this.supplies) s.end = this.ends[this.parts.indexOf(s.part)]!;
+    this.bridges = this.parts.filter((p) => p instanceof Line && !(p instanceof Capacitor)) as Line[];
+    this.open = new Uint8Array(this.bridges.length);
+    this.readers = this.parts.filter((p) => p instanceof Reader);
+    this.meter = new Meter(n, all, this.parts.length);
+    const flow = (): Flow => ({ amps: new Float64Array(all), watts: new Float64Array(this.parts.length) });
+    [this.flows, this.before] = [flow(), flow()];
+    [this.slow, this.heavy] = [new Float64Array(all), new Float64Array(all)];
     if (earlier) this.inherit(earlier);
     this.setHands(hands);
   }
@@ -259,14 +303,35 @@ export class Bench {
     this.short = undefined;
     this.lost = false;
     for (const f of this.follow) f();
-    this.known.clear();
+    const told = JSON.stringify([...hands]);
+    if (this.told.size > 4 * STATES) (this.told.clear(), this.known.clear());
+    this.here = this.told.get(told) ?? this.told.size;
+    this.told.set(told, this.here);
+    this.scene = this.sceneOf();
     this.ground();
     this.sudden = true;
     this.still = false;
   }
 
+  /** Everything outside of the chips that decides the voltages. */
+  private sceneOf(): string {
+    let scene = `${this.here}`;
+    for (const l of this.loads.values()) scene += `,${l.amps}`;
+    for (const p of this.pins.values()) scene += `,${p.state}`;
+    return scene;
+  }
+
   /** Gives each island one zero: the first ground of a supply in it. */
   private ground(): void {
+    let same = this.grounded;
+    for (let i = 0; i < this.bridges.length; i++) {
+      const open = this.bridges[i]!.passes ? 0 : 1;
+      if (this.open[i] === open) continue;
+      this.open[i] = open;
+      same = false;
+    }
+    if (same) return;
+    this.grounded = true;
     this.island = new Links(this.count);
     for (const p of this.parts) {
       if (p instanceof Line && !(p instanceof Capacitor) && !p.passes) continue;
@@ -305,7 +370,7 @@ export class Bench {
   private source(uid: string, plus: string, minus: string, volts: number, ohms = SOURCE_OHMS): Line {
     const part = this.line(uid, plus, minus, ohms);
     part.volts = volts;
-    this.supplies.push({ part, uid, pin: plus, heavy: 0 });
+    this.supplies.push({ part, uid, pin: plus, heavy: 0, end: 0 });
     return part;
   }
 
@@ -323,15 +388,13 @@ export class Bench {
     const part = this.source(uid, pin, ground, 0);
     const set = (hand: PinHand | undefined, volts?: number) => {
       logic = volts ?? logic;
-      const running = this.pulses.get(part);
-      this.pulses.delete(part);
       const works = hand !== undefined && (logic !== undefined || hand === 'low' || hand === 'down' || isFlat(hand));
       part.passes = works ? 1 / (hand === 'up' || hand === 'down' ? PULL_OHMS : PIN_OHMS) : 0;
+      if (works && switches(hand)) return this.pulse(part, { ...hand, volts: logic! });
+      this.pulses.delete(part);
       if (!works) return;
       if (typeof hand === 'string') part.volts = hand === 'low' || hand === 'down' ? 0 : logic!;
-      else if (isFlat(hand)) part.volts = hand.volts;
-      else if (hand.duty <= 0 || hand.duty >= 1 || !(hand.hertz > 0)) part.volts = hand.duty > 0.5 ? logic! : 0;
-      else this.pulse(part, { ...hand, volts: logic! }, running);
+      else part.volts = isFlat(hand) ? hand.volts : hand.duty > 0.5 ? logic! : 0;
     };
     this.pins.set(pinKey(uid, pin), { set, state: '' });
     this.follow.push(() => set(this.driven.has(pinKey(uid, pin)) ? this.driven.get(pinKey(uid, pin)) : this.hands.get(uid)?.pins?.[pin]));
@@ -344,7 +407,8 @@ export class Bench {
     const p = this.pins.get(key);
     if (!p) return;
     p.set(hand, volts);
-    p.state = (isPulse(hand) ? 'p' : isFlat(hand) ? hand.volts.toFixed(4) : (hand ?? '')) + (volts === undefined ? '' : volts.toFixed(4));
+    p.state = wordOf(hand) + (volts === undefined ? '' : volts.toFixed(4));
+    this.scene = this.sceneOf();
     this.ground();
     this.sudden = true;
     this.still = false;
@@ -355,6 +419,7 @@ export class Bench {
     const load = this.loads.get(uid);
     if (!load || Math.abs(load.amps - amps) < 1e-5) return;
     load.amps = amps;
+    this.scene = this.sceneOf();
     this.sudden = true;
     this.still = false;
   }
@@ -367,7 +432,12 @@ export class Bench {
 
   /** The program of a board is gone: its pins are in the hands of the person again. */
   release(uid: string): void {
-    for (const key of [...this.driven.keys()]) if (key.startsWith(pinKey(uid, ''))) this.driven.delete(key);
+    for (const key of [...this.driven.keys()]) {
+      if (!key.startsWith(pinKey(uid, ''))) continue;
+      this.driven.delete(key);
+      const pin = this.pins.get(key);
+      if (pin) pin.state = '';
+    }
     this.setHands(this.hands);
   }
 
@@ -378,15 +448,15 @@ export class Bench {
     const [node, zero] = [this.nets.of(uid, pin)?.id, this.nets.of(uid, ground)?.id];
     if (node === undefined) return undefined;
     if (this.seen !== this.moves) {
-      this.holds.fill(0);
-      this.hold(this.holds);
+      this.holds.set(this.mask());
       this.seen = this.moves;
     }
     return this.holds[node] ? this.v[node]! - (zero === undefined ? 0 : this.v[zero]!) : undefined;
   }
 
-  /** `running`: the pin switches already. As in a real chip a new duty counts from the next pulse on. */
-  private pulse(part: Line, p: Pulse & { volts: number }, running: { hertz: number; on: boolean; begin: number; next: number } | undefined): void {
+  /** As in a real chip a new duty counts from the next pulse on. */
+  private pulse(part: Line, p: Pulse & { volts: number }): void {
+    const running = this.pulses.get(part);
     const goes = running?.hertz === p.hertz && running.next > this.time ? running : { on: true, begin: this.time, next: this.time + p.duty / p.hertz };
     this.pulses.set(part, { ...p, on: goes.on, begin: goes.begin, next: goes.next });
     part.volts = goes.on ? p.volts : 0;
@@ -725,7 +795,11 @@ export class Bench {
         if (!Number.isFinite(far)) break;
         // Steps that jump to and fro over a corner get shorter until they meet it.
         if (far < best * 0.9) [best, waits] = [far, 0];
-        else if (++waits > 6 && best < 1) [most, waits] = [Math.min(most, far) / 2, 0];
+        else if (++waits > 6 && best < 1) {
+          // Where next to no current flows, rounding alone moves a voltage by some microvolts.
+          if (far < 1e-4) return true;
+          [most, waits] = [Math.min(most, far) / 2, 0];
+        }
         const share = far > most ? most / far : 1;
         for (let n = 0; n < count; n++) tried[n]! += (moved[n]! - tried[n]!) * share;
         if (far < 1e-7 || !bent.length) return true;
@@ -736,9 +810,39 @@ export class Bench {
 
   /** Takes over the voltages that were tried. */
   private accept(): void {
-    this.v.set(this.tried);
+    const { v, parts, ends } = this;
+    const { amps, watts } = this.flows;
+    v.set(this.tried);
     this.moves++;
-    for (const p of this.parts) p.flow(this.v);
+    this.state = undefined;
+    for (let i = 0; i < parts.length; i++) {
+      const p = parts[i]!;
+      p.flow(v);
+      const at = ends[i]!;
+      let heat = 0;
+      for (let j = 0; j < p.amps.length; j++) {
+        const a = (amps[at + j] = p.amps[j]!);
+        heat += a * v[p.nodes[j]!]!;
+      }
+      watts[i] = heat;
+    }
+  }
+
+  /** The same for a state that has been worked out before. */
+  private recall(state: State): void {
+    this.v.set(state.v);
+    this.moves++;
+    this.state = state;
+    this.flows.amps.set(state.amps);
+    this.flows.watts.set(state.watts);
+    for (const r of this.readers) r.flow(this.v);
+  }
+
+  private keep(key: string): State {
+    if (this.known.size >= STATES) this.known.clear();
+    const state = { v: Float64Array.from(this.v), amps: Float64Array.from(this.flows.amps), watts: Float64Array.from(this.flows.watts), held: undefined, quiet: false };
+    this.known.set(key, state);
+    return state;
   }
 
   /** Works out the very moment after something switched. Chips that answer switch again. */
@@ -747,12 +851,18 @@ export class Bench {
       for (const c of this.caps) rest ? c.rest() : c.hold();
       const key = this.caps.length ? '' : this.key();
       const known = key ? this.known.get(key) : undefined;
-      if (known) this.tried.set(known);
+      if (known) this.recall(known);
       else if (!this.settle(this.v)) return void (this.lost = true);
-      else if (key && this.known.size < 256) this.known.set(key, Float64Array.from(this.tried));
-      this.accept();
+      else {
+        this.accept();
+        if (key) this.state = this.keep(key);
+      }
       this.trace?.add(this.time, this.v);
-      if (!this.answer()) break;
+      if (this.state?.quiet) break;
+      if (!this.answer()) {
+        if (this.state) this.state.quiet = true;
+        break;
+      }
       this.time += ANSWER;
       if (this.time > this.nextEdge()) this.edges();
     }
@@ -763,10 +873,13 @@ export class Bench {
 
   /** Everything that decides the voltages of a circuit without capacitors. */
   private key(): string {
-    let key = '#';
-    for (const p of this.pins.values()) key += `${p.state},`;
-    for (const p of this.pulses.values()) key += p.on ? 1 : 0;
-    for (const c of this.chips) key += `,${c.bits.map(Number).join('')}.${c.mark ? c.mark() : c.memory.join('.')}`;
+    let key = this.scene;
+    for (const [part, p] of this.pulses) if (p.on) key += `^${part.nodes[0]}`;
+    for (const c of this.chips) {
+      let bits = 0;
+      for (const b of c.bits) bits = 2 * bits + (b ? 1 : 0);
+      key += `;${bits}.${c.mark ? c.mark() : c.memory.join('.')}`;
+    }
     return key;
   }
 
@@ -774,8 +887,8 @@ export class Bench {
   private answer(): boolean {
     let any = false;
     for (const c of this.chips) {
+      if (!this.differs(c)) continue;
       const now = c.watch.map((f, i) => f(this.v, c.bits[i]!) > 0);
-      if (now.every((b, i) => b === c.bits[i])) continue;
       const before = c.bits;
       c.bits = now;
       if (!before[0]) c.since = this.time;
@@ -786,14 +899,29 @@ export class Bench {
     return any;
   }
 
-  /** Notes the nodes that something conducting holds now. The others hang in the air, whatever number came out. */
-  private hold(held = this.held): void {
+  /** One of the inputs of a chip is not what it was. */
+  private differs({ watch, bits }: Chip): boolean {
+    for (let i = 0; i < watch.length; i++) if (watch[i]!(this.v, bits[i]!) > 0 !== bits[i]) return true;
+    return false;
+  }
+
+  private hold(): void {
+    const mask = this.mask();
+    for (let n = 0; n < mask.length; n++) this.held[n]! |= mask[n]!;
+  }
+
+  /** The nodes that something conducting holds now. The others hang in the air, whatever number came out. */
+  private mask(): Uint8Array {
+    if (this.state?.held) return this.state.held;
+    const held = new Uint8Array(this.count);
     const links = new Links(this.count);
     for (const p of this.parts) for (const [a, b] of p.joins(this.v)) links.join(a, b);
     for (let n = 0; n < this.count; n++) {
       const zero = this.zeroOf.get(this.island.root(n));
       if (zero !== undefined && links.root(zero) === links.root(n)) held[n] = 1;
     }
+    if (this.state) this.state.held = held;
+    return held;
   }
 
   private nextEdge(): number {
@@ -868,8 +996,9 @@ export class Bench {
     }
     const next = h * Math.min(6, 0.9 / Math.sqrt(Math.max(far, 1e-4)));
     this.step = h < this.step ? Math.max(this.step, next) : next;
-    this.parts.forEach((p, i) => p.amps.forEach((a, j) => (this.before[i]![j] = a)));
-    const old = Float64Array.from(this.v);
+    [this.before, this.flows] = [this.flows, this.before];
+    const old = this.moved;
+    old.set(this.v);
     this.accept();
     for (const c of this.caps) c.charge = c.across(this.v);
     this.measure(h, true, old);
@@ -919,23 +1048,20 @@ export class Bench {
     meter.time += h;
     for (let n = 0; n < this.count; n++) meter.volts[n]! += ((old[n]! + v[n]!) / 2) * h;
     const fades = Math.exp(-h / 1e-4);
-    this.parts.forEach((p, i) => {
-      const [sums, before, slow, heavy] = [meter.amps[i]!, this.before[i]!, this.slow[i]!, this.heavy[i]!];
-      let heat = 0;
-      for (let j = 0; j < sums.length; j++) {
-        const now = p.amps[j]!;
-        const was = moved ? before[j]! : now;
-        sums[j]! += ((was + now) / 2) * h;
-        slow[j] = slow[j]! * fades + Math.abs(now) * (1 - fades);
-        heavy[j] = Math.max(heavy[j]!, slow[j]!);
-        const n = p.nodes[j]!;
-        heat += (was * old[n]! + now * v[n]!) / 2;
-      }
-      meter.heat[i]! += heat * h;
-    });
+    const { amps, watts } = this.flows;
+    const { amps: was, watts: warm } = moved ? this.before : this.flows;
+    const { slow, heavy } = this;
+    for (let k = 0; k < amps.length; k++) {
+      const now = amps[k]!;
+      meter.amps[k]! += ((was[k]! + now) / 2) * h;
+      const calm = slow[k]! * fades + Math.abs(now) * (1 - fades);
+      slow[k] = calm;
+      if (calm > heavy[k]!) heavy[k] = calm;
+    }
+    for (let i = 0; i < watts.length; i++) meter.heat[i]! += ((warm[i]! + watts[i]!) / 2) * h;
     for (const s of this.supplies) {
       const slow = Math.exp(-h / 0.01);
-      s.heavy = s.heavy * slow + Math.abs(s.part.amps[0]!) * (1 - slow);
+      s.heavy = s.heavy * slow + Math.abs(amps[s.end]!) * (1 - slow);
       if (s.heavy > SHORT_AMPS) this.short = { uid: s.uid, pin: s.pin };
     }
   }
@@ -964,7 +1090,7 @@ export class Bench {
   }
 
   private checkShort(): void {
-    const shorted = this.supplies.find((s) => Math.abs(s.part.amps[0]!) > SHORT_AMPS);
+    const shorted = this.supplies.find((s) => Math.abs(this.flows.amps[s.end]!) > SHORT_AMPS);
     if (shorted) this.short = { uid: shorted.uid, pin: shorted.pin };
   }
 
@@ -981,7 +1107,7 @@ export class Bench {
 
   /** What flows: the average since the last look, or this very moment when no time has passed. */
   look(): Solved {
-    const { meter, parts, heavy } = this;
+    const { meter, parts, heavy, ends } = this;
     const skipped = this.skipped;
     const closed = (uid: string) => this.relays.get(uid)?.() ?? this.hands.get(uid)?.closed ?? [];
     const closedNow = new Map(this.present.map(({ placed }) => [placed.uid, closed(placed.uid)]));
@@ -991,10 +1117,10 @@ export class Bench {
 
     const time = meter.time;
     const volts = time ? meter.volts.map((x) => x / time) : Float64Array.from(this.v);
-    const amps = parts.map((p, i) => (time ? meter.amps[i]!.map((x) => x / time) : [...p.amps]));
+    const amps = time ? meter.amps.map((x) => x / time) : Float64Array.from(this.flows.amps);
     const heat = new Map<string, number>();
     parts.forEach((p, i) => {
-      const watts = time ? meter.heat[i]! / time : p.amps.reduce((sum, a, j) => sum + a * this.v[p.nodes[j]!]!, 0);
+      const watts = time ? meter.heat[i]! / time : this.flows.watts[i]!;
       if (!(p instanceof Capacitor)) heat.set(p.uid, (heat.get(p.uid) ?? 0) + watts);
     });
 
@@ -1006,12 +1132,12 @@ export class Bench {
       p.pins.forEach((pin, j) => {
         if (pin === undefined) return;
         const key = pinKey(p.uid, pin);
-        into.set(key, (into.get(key) ?? 0) + amps[i]![j]!);
-        most.set(key, (most.get(key) ?? 0) + (time ? heavy[i]![j]! : Math.abs(p.amps[j]!)));
+        into.set(key, (into.get(key) ?? 0) + amps[ends[i]! + j]!);
+        most.set(key, (most.get(key) ?? 0) + (time ? heavy[ends[i]! + j]! : Math.abs(amps[ends[i]! + j]!)));
       }),
     );
-    const places = new Map(parts.map((p, i) => [p, i]));
-    const top = heavy.map((h) => h[0]!);
+    const places = new Map(parts.map((p, i) => [p, ends[i]!]));
+    const top = Float64Array.from(heavy);
     const result: Solved = {
       ...nothing,
       volts: (uid, pin) => {
@@ -1021,12 +1147,12 @@ export class Bench {
       amps: (uid, pin) => into.get(pinKey(uid, pin)) ?? 0,
       most: (uid, pin) => {
         const light = this.lights.get(pinKey(uid, pin));
-        if (light) return time ? top[places.get(light)!]! : Math.abs(light.amps[0]!);
+        if (light) return Math.abs((time ? top : amps)[places.get(light)!]!);
         return Math.max(most.get(pinKey(uid, pin)) ?? 0, Math.abs(into.get(pinKey(uid, pin)) ?? 0));
       },
       light: (uid, pin) => {
         const part = this.lights.get(pinKey(uid, pin));
-        return part && amps[places.get(part)!]![0]!;
+        return part && amps[places.get(part)!]!;
       },
       watts: (uid) => heat.get(uid) ?? 0,
       wire: wireAmps(this.project, this.items, this.nets.list, (uid, pin) => into.get(pinKey(uid, pin)) ?? 0),
@@ -1034,7 +1160,7 @@ export class Bench {
     result.overloads = overloadsOf(this.present, result);
     meter.clear();
     this.held.fill(0);
-    heavy.forEach((h, i) => h.splice(0, h.length, ...this.slow[i]!));
+    heavy.set(this.slow);
     return result;
   }
 }
