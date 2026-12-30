@@ -19,11 +19,14 @@ describe('the Rust packages in the program', () => {
 
   it('get the usual text where the package forgot it', () => {
     const [apache, mit] = ['LICENSE-APACHE', 'LICENSE-MIT'].map((f) => readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8')) as [string, string];
-    const text = usualText('Apache-2.0 OR MIT', ['Ada <ada@example.com>', 'Grace'], apache, mit)!;
+    const known = { MIT: mit, 'Apache-2.0': apache, 'MPL-2.0': 'Mozilla' };
+    const text = usualText('Apache-2.0 OR MIT', ['Ada <ada@example.com>', 'Grace'], known)!;
     expect(text).toContain('Copyright (c) Ada, Grace\n');
     expect(text).not.toContain('example.com');
     expect(text).toContain('Permission is hereby granted');
-    expect(usualText('Apache-2.0', [], apache, mit)).toBe(apache);
-    expect(usualText('MPL-2.0', [], apache, mit)).toBeUndefined();
+    expect(usualText('Apache-2.0', [], known)).toBe(apache);
+    expect(usualText('MPL-2.0', [], known)).toBe('Mozilla');
+    expect(usualText('BSD-3-Clause', ['Ada'], known)).toMatch(/^Copyright \(c\) Ada\n[^]*Neither the name/);
+    expect(usualText('Zlib', [], known)).toBeUndefined();
   });
 });
