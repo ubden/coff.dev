@@ -73,11 +73,15 @@ export function buildMover(kit: Kit): boolean {
         [memory[does], memory[ends]] = [0, Infinity];
         const [quiet, most] = [g.at[0]![1], Math.max(...g.at.map(([, v]) => v))];
         const measured = () => between(g.at, socket.sense(g.of));
-        const volts = () => (memory[does] === 0 ? measured() : memory[does] === 1 && g.holds ? most : quiet);
+        const volts = () => (g.snaps ? g.at[memory[does] === 3 ? 1 : 0]![1] : memory[does] === 0 ? measured() : memory[does] === 1 && g.holds ? most : quiet);
         holds(pin, g.ohms, (supply) => (bit(0) ? (g.share ? volts() * supply : Math.min(volts(), supply)) : undefined), g.sinks);
         /** What it measures has changed. */
         const look = () => {
-          if (g.swings) {
+          if (g.snaps) {
+            const feels = socket.sense(g.of);
+            if (feels >= g.at[1]![0]) memory[does] = 3;
+            else if (feels <= g.at[0]![0]) memory[does] = 0;
+          } else if (g.swings) {
             // In silence it does not swing, and there is nothing to work out.
             if (Math.abs(measured() - quiet) < 1e-3) [memory[does], memory[ends]] = [0, Infinity];
             else if (memory[ends] === Infinity) memory[ends] = socket.now() + 0.5 / g.swings;
@@ -107,6 +111,20 @@ export function buildMover(kit: Kit): boolean {
         for (const o of outputs) if (memory[o.ends]! <= socket.now() + 1e-9) o.end();
         wait();
       };
+      return true;
+    }
+    case 'current-sensor': {
+      const [ins, outs, out] = [list('plus'), list('minus'), list('out')[0]!];
+      const [share, ohms] = [works.perAmp!, works.ohms!];
+      // The legs of one side are joined inside, so the first of them stands for all.
+      const block = new Block(uid, [ins[0], outs[0], out, plus, minus], [node(ins[0]!), node(outs[0]!), node(out), vcc, gnd], ([a, b, o, up, down]) => {
+        const [amps, supply] = [(a! - b!) / ohms, up! - down!];
+        const into = supply < 1 ? 0 : (o! - down! - supply * Math.min(0.98, Math.max(0.02, 0.5 + amps * share))) / 100;
+        return [amps, -amps, into, Math.max(0, -into), Math.min(0, -into)];
+      });
+      // Only the magnet around the wire joins the two circuits.
+      block.apart = [[0, 1], [2, 3, 4]];
+      add(block);
       return true;
     }
     case 'photodiode': {

@@ -8,12 +8,12 @@ const ones = (s: Solved, pins: string[], uid = 'c') => pins.map((p) => ((s.volts
 const list = (name: string, count: number, from = 0) => Array.from({ length: count }, (_, i) => `${name}${i + from}`);
 
 /** A chip that only exists here: the pins its behaviour names, and a supply. */
-function chip(works: Omit<Works, 'source' | 'drive'> & { drive?: Works['drive'] }, outs: string[], others: string[] = []): string {
+function chip(works: Omit<Works, 'source' | 'drive'> & { drive?: Works['drive'] | undefined }, outs: string[], others: string[] = []): string {
   const id = `test/${made.size}`;
-  const full: Works = { source: 'x', drive: [{ supply: 5, high: [[0.2, 4]], low: [[0.2, 4]] }], ...works };
-  const names = new Set([...Object.values(works.pins ?? {}).flat(), ...Object.entries(works.gates ?? {}).flatMap(([out, [, ...from]]) => [out, ...from]), ...Object.keys(works.frees ?? {}), ...others].filter((n) => !n.startsWith('.')));
+  const full = { source: 'x', drive: [{ supply: 5, high: [[0.2, 4]], low: [[0.2, 4]] }], ...works } as Works;
+  const names = new Set([...Object.values(works.pins ?? {}).flat(), ...Object.entries(works.gates ?? {}).flatMap(([out, [, ...from]]) => [out, ...from]), ...Object.keys(works.frees ?? {}), ...Object.keys(works.gives ?? {}), ...others].filter((n) => !n.startsWith('.')));
   const wrong: string[] = [];
-  checkWorks(full, names, new Set(), (what) => wrong.push(what));
+  checkWorks(full, names, new Set(Object.values(works.gives ?? {}).map((g) => g.of)), (what) => wrong.push(what));
   if (wrong.length) throw new Error(wrong.join('\n'));
   const pins = [{ id: 'VCC', kind: 'supply' }, { id: 'GND', kind: 'ground' }, ...[...names].map((n) => ({ id: n, kind: outs.includes(n) ? 'output' : 'input' }))].map((p) => ({ ...p, at: [0, 0] }));
   made.set(id, { ...load('texas-instruments/sn74hc00n'), id, pins, works: full } as unknown as Item);
@@ -195,6 +195,23 @@ describe('chips that connect and choose', () => {
     const y = on(w, 'D2 S', ['u:5V c:Y1', 'c:Y r:1', 'r:2 u:GND2'], { r: ['generic/resistor', { ohms: 10_000 }] });
     expect(y.set({ D2: 'low' }).volts('c', 'Y')).toBeCloseTo(0, 1);
     expect(y.set({ D2: 'high' }).volts('c', 'Y')).toBeCloseTo(4.94, 1);
+  });
+
+  it('shows a current that has nothing to do with its own circuit', () => {
+    const c = chip({ as: 'current-sensor', pins: { plus: 'IP', minus: 'IM', out: 'O' }, perAmp: 0.037, ohms: 0.01, drive: undefined }, ['O']);
+    const d = on(c, '', ['b:+ r:1', 'r:2 c:IP', 'c:IM b:-'], { b: ['generic/battery-9v', {}], r: ['generic/resistor', { ohms: 10 }] });
+    const s = d.set({});
+    const amps = s.amps('c', 'IP')!;
+    expect(amps).toBeGreaterThan(0.4);
+    expect(s.volts('c', 'O')).toBeCloseTo(2.5 + amps * 0.185, 2);
+  });
+
+  it('jumps when a magnet comes and jumps back when it is far away', () => {
+    const id = chip({ as: 'sensor', gives: { O: { of: 'field', at: [[2, 1], [5, 0]], share: true, ohms: 100, snaps: true } }, drive: undefined }, ['O']);
+    made.set(id, { ...made.get(id)!, senses: [{ id: 'field' }] });
+    const d = on(id, '');
+    const at = (field: number) => (d.bench.setHands(new Map([['c', { sense: { field } }]])), d.bench.run(0.001), ones(d.bench.look(), ['O']));
+    expect([0, 3, 6, 3, 1].map(at).join('')).toBe('11001');
   });
 
   it('holds a voltage and amplifies by a fixed number', () => {

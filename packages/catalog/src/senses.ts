@@ -32,6 +32,11 @@ export const SENSES = {
   motion: { title: { tr: 'Biri hareket ediyor', en: 'Somebody moves' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   touch: { title: { tr: 'Parmak değiyor', en: 'A finger touches it' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   magnet: { title: { tr: 'Mıknatısın açısı', en: 'Angle of the magnet' }, unit: '°', min: 0, max: 359, start: 0, step: 1 },
+  /** Strength of a magnet at the place where the sensor feels it, above zero for the south pole. */
+  field: { title: { tr: 'Mıknatısın gücü', en: 'Strength of the magnet' }, unit: 'mT', min: -100, max: 100, start: 0, step: 0.5 },
+  bend: { title: { tr: 'Bükülme', en: 'Bend' }, unit: '°', min: 0, max: 90, start: 0, step: 1 },
+  uv: { title: { tr: 'Morötesi ışık (UV indeksi)', en: 'Ultraviolet light (UV index)' }, unit: '', min: 0, max: 11, start: 0, step: 0.1 },
+  shaking: { title: { tr: 'Sallanıyor', en: 'It is shaken' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
   roll: { title: { tr: 'Sağa sola eğim', en: 'Tilt to the side' }, unit: '°', min: -180, max: 180, start: 0, step: 1 },
   pitch: { title: { tr: 'Öne arkaya eğim', en: 'Tilt to the front' }, unit: '°', min: -90, max: 90, start: 0, step: 1 },
   spin: { title: { tr: 'Dönme hızı', en: 'Speed of turning' }, unit: '°/s', min: -250, max: 250, start: 0, step: 1 },
@@ -47,6 +52,13 @@ export const SENSES = {
   /** The small remote control that comes with most kits. */
   remote: { title: { tr: 'Kumandada basılan düğme', en: 'Button pressed on the remote' }, unit: '', min: 0, max: 21, start: 0, step: 1, buttons: ['CH−', 'CH', 'CH+', '|<<', '>>|', '>||', '−', '+', 'EQ', '0', '100+', '200+', '1', '2', '3', '4', '5', '6', '7', '8', '9'] },
   card: { title: { tr: 'Kart okuyucunun üstünde', en: 'A card lies on the reader' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
+  sky: { title: { tr: 'Gökyüzünü görüyor', en: 'It sees the sky' }, unit: '', min: 0, max: 1, start: 1, step: 1, flips: true },
+  // The place it starts at is Anıtkabir in Ankara.
+  latitude: { title: { tr: 'Enlem', en: 'Latitude' }, unit: '°', min: -90, max: 90, start: 39.9251, step: 0.0001 },
+  longitude: { title: { tr: 'Boylam', en: 'Longitude' }, unit: '°', min: -180, max: 180, start: 32.8369, step: 0.0001 },
+  altitude: { title: { tr: 'Denizden yükseklik', en: 'Height above the sea' }, unit: 'm', min: -400, max: 9000, start: 900, step: 1 },
+  speed: { title: { tr: 'Gidiş hızı', en: 'Speed of travel' }, unit: 'km/h', min: 0, max: 200, start: 0, step: 1 },
+  course: { title: { tr: 'Gidiş yönü: 0 kuzey, 90 doğu', en: 'Direction: 0 north, 90 east' }, unit: '°', min: 0, max: 359, start: 0, step: 1 },
 } as const satisfies Record<string, SenseKind>;
 
 export type SenseName = keyof typeof SENSES;

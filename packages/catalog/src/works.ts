@@ -31,6 +31,9 @@ export interface Works {
   gain?: number;
   /** For "shunt": the volts it holds between `reference` and `anode`. */
   volts?: number;
+  /** For "current-sensor": the share of the supply that its output moves for each ampere, and the resistance on the way of the current. */
+  perAmp?: number;
+  ohms?: number;
   /** Share of the supply at which an input turns to 1 and back to 0, or fixed volts. Without it both are at half the supply. */
   levels?: { up: number; down: number; of?: 'supply' | 'volts' };
   /** Inputs that something inside keeps at 1 while nothing is connected, for example a jumper on the module. */
@@ -89,6 +92,8 @@ export interface Gives {
   rests?: number;
   /** Times in a second that the output goes to its first value and back, as the signal of a microphone does. */
   swings?: number;
+  /** For two pairs in `at`: the output jumps to the second value when it is reached and stays there until the first one is, as a switch for magnets does. */
+  snaps?: true;
 }
 
 export interface Turns {
@@ -174,6 +179,8 @@ export const WORKS = {
   switches: { on: 'many', one: 'many', other: 'many' },
   /** Shows what it measures as a voltage, see `gives`. */
   sensor: {},
+  /** Shows the current from `plus` to `minus` as a voltage around half the supply, see `perAmp` and `ohms`: ACS712. */
+  'current-sensor': { plus: 'many', minus: 'many', out: 'one' },
   /** A pulse at `trigger` sends a sound, and `echo` is 1 for as long as the sound is under way. */
   ranger: { trigger: 'one', echo: 'one' },
   /** Goes to the place that the length of the pulses says, see `turns`. */
@@ -245,7 +252,8 @@ export const DEVICES = {
   'hc-05': { out: 'maybe', key: 'maybe' },
   'hc-12': { set: 'maybe' },
   gps: {},
-  dfplayer: { out: 'maybe', speaker: 'many' },
+  /** `previous`, `next`, `first` and `fifth`: pins for a button to GND. */
+  dfplayer: { out: 'maybe', speaker: 'many', previous: 'maybe', next: 'maybe', first: 'maybe', fifth: 'maybe' },
   // Radio
   nrf24l01: { enable: 'one', out: 'maybe' },
   sx1278: { reset: 'maybe', out: 'maybe' },
@@ -268,7 +276,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'volts', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -301,6 +309,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   if ((works.until !== undefined) !== (works.as === 'one-shots') || (works.until !== undefined && !(works.until > 0.1 && works.until < 1))) bad('"until" belongs to "one-shots" and is a share between 0.1 and 1');
   if (works.gain !== undefined && (works.as !== 'amplifiers' || !(works.gain > 0))) bad('"gain" belongs to "amplifiers" and is above 0');
   if (jobOf(works, 'reference').length && works.as === 'amplifiers' && !works.gain) bad('"reference" needs a "gain"');
+  if (works.as === 'current-sensor' ? !works.perAmp || !(works.ohms! > 0) : works.perAmp !== undefined || works.ohms !== undefined) bad('"perAmp" and "ohms" belong to the behaviour "current-sensor"');
   if ((works.as === 'shunt') !== !!works.volts) bad('"volts" belongs to the behaviour "shunt"');
   if (works.tails && !['digit-driver', 'digit-counter'].includes(works.as)) bad('"tails" belongs to a digit');
   if (works.levels) {
@@ -313,10 +322,11 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   for (const [out, g] of Object.entries(works.gives ?? {})) {
     if (!pins.has(out)) bad(`pin "${out}" does not exist`);
     if (!senses.has(g.of)) bad(`"${out}" shows "${g.of}", which is not in "senses"`);
-    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'ohms', 'sinks', 'holds', 'rests', 'swings'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
+    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'ohms', 'sinks', 'holds', 'rests', 'swings', 'snaps'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
     if (!(g.ohms > 0)) bad(`"${out}" needs the resistance of the output`);
     for (const key of ['sinks', 'holds', 'rests', 'swings'] as const) if (g[key] !== undefined && !(g[key] > 0)) bad(`"${key}" at "${out}" has to be larger than 0`);
     if ((g.rests && !g.holds) || (g.swings && g.holds)) bad(`"${out}" cannot do both: "rests" goes with "holds", and "swings" stands alone`);
+    if (g.snaps && (g.at?.length !== 2 || g.holds || g.swings)) bad(`"snaps" at "${out}" needs two pairs and stands alone`);
     if (!(g.at?.length >= 2) || g.at.some(([x, v], i) => !(v >= 0) || (g.share && v > 1) || (i > 0 && x <= g.at[i - 1]![0]))) bad(`"${out}" needs two pairs or more with rising values`);
   }
   if (['servo', 'stepper'].includes(works.as) !== !!works.turns) bad('"turns" belongs to a servo or a stepper');
