@@ -118,3 +118,85 @@ describe('a pin that switches', () => {
     expect(pinInProgram(esp, esp.pins.find((p) => p.functions?.includes('PWM'))!.id)).toMatch(/^\d+$/);
   });
 });
+
+describe('a board with a program', () => {
+  let next: ((at: number) => void) | undefined;
+  let clock = 0;
+  beforeEach(() => {
+    clock = performance.now();
+    vi.stubGlobal('requestAnimationFrame', (f: (at: number) => void) => ((next = f), 1));
+    vi.stubGlobal('cancelAnimationFrame', () => (next = undefined));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+  const frames = (n: number) => {
+    for (let i = 0; i < n && next; i++) {
+      const f = next;
+      next = undefined;
+      f((clock += 16));
+    }
+  };
+  const blink = 'int n = 0;\nvoid setup() {\n  pinMode(9, OUTPUT);\n}\nvoid loop() {\n  digitalWrite(9, HIGH);\n  delay(100);\n  digitalWrite(9, LOW);\n  delay(100);\n  n++;\n}\n';
+  const withCode = (code: string): Project => ({ ...project, items: project.items.map((i) => (i.uid === 'u' ? { ...i, code } : i)) });
+
+  it('runs it with the power, and the hands of the person let go of its pins', () => {
+    const run = new Run(withCode(blink), items, pwm, () => undefined);
+    const seen = new Set<string>();
+    for (let i = 0; i < 40; i++) {
+      frames(1);
+      seen.add(String(run.controller('u')!.hands.get('D9')));
+    }
+    expect([...seen].sort()).toEqual(['high', 'low']);
+    expect(run.source.read('u', 'D9')?.volts).toBeGreaterThan(0);
+    run.unload('u');
+    frames(20);
+    expect(run.solved.volts('u', 'D9')).toBeCloseTo(1.25, 1);
+  });
+
+  it('keeps running while the text changes, until the new one is started', () => {
+    const first = withCode(blink);
+    const run = new Run(first, items, new Map(), () => undefined);
+    frames(30);
+    const at = run.controller('u')!.time;
+    const second = withCode(blink.replace('n++', 'n--'));
+    run.follow(second, items, new Map());
+    frames(5);
+    expect(run.controller('u')!.time).toBeGreaterThan(at);
+    expect(run.programs.get('u')!.source).toBe(blink);
+    run.start('u', second.items[0]!.code!);
+    expect(run.controller('u')!.time).toBeLessThan(0.01);
+    run.start('u', 'void setup() {');
+    expect(run.programs.get('u')!.problem?.line).toBe(1);
+    expect(run.controller('u')).toBeUndefined();
+  });
+
+  it('goes on after a wire was moved', () => {
+    const start = withCode(blink);
+    const run = new Run(start, items, new Map(), () => undefined);
+    frames(30);
+    const c = run.controller('u')!;
+    const at = c.time;
+    run.follow({ ...start, wires: start.wires.slice(1) }, items, new Map());
+    frames(5);
+    expect(run.controller('u')).toBe(c);
+    expect(c.time).toBeGreaterThan(at);
+  });
+
+  it('goes line by line and stops where it is told to', () => {
+    const run = new Run(withCode(blink), items, new Map(), () => undefined);
+    const c = run.controller('u')!;
+    const step = () => {
+      run.step('u');
+      frames(5);
+      return c.machine.line;
+    };
+    run.setPaused(true);
+    run.reset('u');
+    expect(c.machine.line).toBe(3);
+    expect([step(), step(), step(), step(), step(), step()]).toEqual([6, 7, 8, 9, 10, 6]);
+    expect(run.paused).toBe(true);
+    c.stopAt(new Set([9]));
+    run.setPaused(false);
+    frames(60);
+    expect([run.paused, c.machine.line]).toEqual([true, 9]);
+  });
+});

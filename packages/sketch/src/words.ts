@@ -1,0 +1,77 @@
+import type { Item } from '@coff/catalog';
+import { boardOf } from './board.ts';
+import type { Functions, Library } from './library.ts';
+import { MACROS } from './macros.ts';
+import { LIBRARIES } from './rig.ts';
+
+/** A name a program can use, for suggestions and help. */
+export interface Word {
+  name: string;
+  kind: 'function' | 'class' | 'constant' | 'object' | 'own';
+  /** How it is written: `int analogRead(uint8_t pin)`. More than one when it can be called in different ways. */
+  ways: string[];
+}
+
+export interface Words {
+  all: Map<string, Word>;
+  /** What can stand behind the dot of an object. */
+  members: Map<string, Map<string, Word>>;
+}
+
+const functions = (list: Functions | undefined, into: Map<string, Word>): Map<string, Word> => {
+  for (const text of Object.keys(list ?? {})) {
+    const name = /(\w+)\s*\(/.exec(text)?.[1];
+    if (!name) continue;
+    const known = into.get(name);
+    // Texts and functions have names of their own in the libraries here.
+    const way = text.replace(/\btext\b/g, 'String').replace(/\bfunction\b/g, 'void (*)()').replace(/\bany\b/g, 'value').replace('value value', 'value');
+    if (known) known.ways.push(way);
+    else into.set(name, { name, kind: 'function', ways: [way] });
+  }
+  return into;
+};
+
+/** Names for a program that is being written. It does not have to be complete. */
+export function wordsFor(item: Item, source: string): Words {
+  const board = boardOf(item);
+  const used: Library[] = [LIBRARIES['']!, ...(board?.always ?? [])];
+  const seen = new Set(['']);
+  const include = (name: string): void => {
+    const lib = LIBRARIES[name];
+    if (!lib || seen.has(name)) return;
+    seen.add(name);
+    lib.needs?.forEach(include);
+    used.push(lib);
+  };
+  for (const m of source.matchAll(/^\s*#\s*include\s*[<"]([^>"\n]+)[>"]/gm)) include(m[1]!);
+
+  const all = new Map<string, Word>();
+  const members: Words['members'] = new Map();
+  const methods = new Map<string, Map<string, Word>>();
+  for (const name of Object.keys(board?.names ?? {})) all.set(name, { name, kind: 'constant', ways: [] });
+  for (const lib of used) {
+    functions(lib.functions, all);
+    for (const name of Object.keys(lib.constants ?? {})) all.set(name, { name, kind: 'constant', ways: [] });
+    for (const [name, c] of Object.entries(lib.classes ?? {})) {
+      all.set(name, { name, kind: 'class', ways: Object.keys(c.make).map((m) => `${name}${m}`) });
+      methods.set(name, functions(c.methods, new Map()));
+    }
+    for (const [name, [cls]] of Object.entries(lib.objects ?? {})) {
+      all.set(name, { name, kind: 'object', ways: [] });
+      const list = methods.get(cls);
+      if (list) members.set(name, list);
+    }
+  }
+  for (const way of Object.keys(MACROS).filter((m) => m.startsWith('bit'))) {
+    const name = way.slice(0, way.indexOf('('));
+    all.set(name, { name, kind: 'function', ways: [way.replace('v', 'value').replace('n', 'bit').replace(' b)', ' on)')] });
+  }
+  // The names of the program itself, without its comments and texts.
+  const bare = source.replace(/\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?/g, ' ').replace(/^\s*#\s*include[^\n]*/gm, '');
+  for (const [name] of bare.matchAll(/[A-Za-z_]\w*/g)) if (!all.has(name)) all.set(name, { name, kind: 'own', ways: [] });
+  for (const m of bare.matchAll(/\b([A-Za-z_]\w*)\s*[&*]?\s+([A-Za-z_]\w*)\s*[;({=,[)]/g)) {
+    const list = methods.get(m[1]!);
+    if (list) members.set(m[2]!, list);
+  }
+  return { all, members };
+}

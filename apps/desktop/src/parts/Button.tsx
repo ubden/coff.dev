@@ -23,7 +23,7 @@ export function Button({ icon, look = 'soft', label, children, className = '', .
 }
 
 /** Puts text on the clipboard and says so for a moment. */
-export function CopyButton({ label, words }: { label: string; words: () => string }) {
+export function CopyButton({ label, words, plain }: { label: string; words: () => string; plain?: boolean }) {
   const text = useText();
   const [copied, setCopied] = useState(false);
   const copy = () =>
@@ -31,5 +31,5 @@ export function CopyButton({ label, words }: { label: string; words: () => strin
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     });
-  return <Button icon={copied ? 'good' : 'copy'} label={copied ? text(T.copied) : label} onClick={copy} />;
+  return <Button look={plain ? 'plain' : 'soft'} icon={copied ? 'good' : 'copy'} label={copied ? text(T.copied) : label} onClick={copy} />;
 }

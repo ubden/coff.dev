@@ -4,7 +4,7 @@ Windows, macOS ve Linux için açık kaynak elektronik laboratuvarı. Gerçek ka
 
 [English](README.md)
 
-> **Durum: geliştirmenin başındayız.** Henüz indirilecek bir şey yok ve programlar daha çalıştırılmıyor. "Bugün ne çalışıyor" bölümü gerçek durumu yazar; "Ne yapıyoruz" bölümündekiler daha yapılacak.
+> **Durum: geliştirmenin başındayız.** Henüz indirilecek bir şey yok. "Bugün ne çalışıyor" bölümü gerçek durumu yazar; "Ne yapıyoruz" bölümündekiler daha yapılacak.
 
 ## Bugün ne çalışıyor
 
@@ -17,7 +17,8 @@ npm run dev
 
 - **Masa.** Kart ve parça yerleştir, bacakları breadboard'a tak, kablo çek, geri al, dosyaya kaydet. Aynı devre çizim olarak ya da 3D, koyu ya da açık renkte görünür.
 - **Kablo denetimi.** Kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım: sen kablo çekerken veri sayfalarındaki değerlerden bulunur.
-- **Elektrik ver.** Bütün devrenin gerilim ve akımları hesaplanır: kartın pinlerini kendin aç, düğmelere bas, potansiyometreyi çevir; LED'ler yansın, akım kablolarda aksın. Dirençsiz LED ve kısa devre sayılarla görünür.
+- **Program çalışır.** Arduino programını çizimin yanında yaz: renkli yazım, öneriler ve her komut için bir satır açıklama var. Çalıştırınca pinler devreye gerçek gerilim verir, `analogRead` onu okur, seri ekran seninle yazışır. Satır satır ilerlet, istediğin satırda durdur, değişkenleri izle. Hatalar sade sözlerle anlatılır.
+- **Elektrik ver.** Bütün devrenin gerilim ve akımları hesaplanır. Program yokken kartın pinlerini kendin açarsın. Düğmelere bas, potansiyometreyi çevir; LED'ler yansın, akım kablolarda aksın. Dirençsiz LED ve kısa devre sayılarla görünür.
 - **Zaman akar.** Kondansatör dolar, pin `analogWrite` gibi açılıp kapanır, 555 yanıp söner, 4017 sayar, motor sürücü motoru iki yöne döndürür. Zamanı bin kat yavaşlatabilir ya da durdurabilirsin.
 - **Ölçü aleti ve osiloskop.** Çizimdeki pinlere en çok üç uç tak; gerilimi, dalga şeklini, frekansı ve doluluk oranını gör.
 - **Kendini anlatan parçalar.** Çizimdeki her pin ve entegre tıklanır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
@@ -25,11 +26,11 @@ npm run dev
 - **Yanında götür.** Devreni PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
 - **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu ve resmi ekran koduna çeviren dönüştürücü.
-- **Beş kitte 33 ders.** Yedisi kart da program da istemez, ders sayfasında çalışır: yavaş sönen ışık, merdiven ışığı, yürüyen ışık, iki yöne dönen motor. Ötekiler Arduino Uno, ESP32 ve Raspberry Pi Pico içindir; devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython ile yüklenir.
+- **Beş kitte 33 ders.** Yedisi kart da program da istemez, ders sayfasında çalışır: yavaş sönen ışık, merdiven ışığı, yürüyen ışık, iki yöne dönen motor. Ötekiler Arduino Uno, ESP32 ve Raspberry Pi Pico içindir; devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython ile yüklenir. Ek kütüphane istemeyenler ders sayfasında çalışır.
 - **Birine sor.** Devreni sınırları ve uyarılarıyla birlikte yazı olarak kopyala, bir arkadaşına ya da yapay zekâya yapıştır.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 
-Programlar henüz derlenmez ve çalıştırılmaz. Katalogdaki yirmi çip işini yapar; ötekilerin ve sensörlerin çıkışı hesaplanmaz. Ekran hangi parçalarda böyle olduğunu yazar.
+Arduino programını bir yorumlayıcı çalıştırır: sonuçlar gerçek karttakiyle aynıdır (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Ekran, sensör ve motor kütüphaneleri, MicroPython ve WiFi henüz yok. Katalogdaki yirmi çip işini yapar; ötekilerin ve sensörlerin çıkışı hesaplanmaz. Ekran hangi parçalarda böyle olduğunu yazar.
 
 ## Ne yapıyoruz
 
@@ -52,6 +53,7 @@ Arayüz React ve TypeScript ile yazılıyor; çizim PixiJS, 3D three.js kullanı
 | `apps/desktop/` | Arayüz |
 | `packages/catalog/` | Parça biçimi, çizim, parça denetimi, arıza araması |
 | `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, dersler, kitler |
+| `packages/sketch/` | Arduino programları: C++'ı okur, devrede çalıştırır |
 | `packages/canvas/`, `packages/world3d/` | Masa, çizim olarak ve 3D |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
 | `content/` | Dersler, kitler, arıza sözlüğü |

@@ -32,7 +32,7 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
       if (item.kind !== 'board') return undefined;
       const logic = limitOf(item, 'logicVolts', p ? { pin: p } : {})?.value;
       if (isPulse(asked)) return { on: asked.duty > 0, level: Math.sqrt(asked.duty), ...voltsOf(logic && logic * asked.duty) };
-      if (asked) return { on: asked !== 'low', ...voltsOf(asked === 'low' ? 0 : logic) };
+      if (asked) return { on: asked === 'high' || asked === 'up', ...voltsOf(asked === 'low' || asked === 'down' ? 0 : logic) };
       return p?.kind === 'rail' && p.volts !== undefined ? { on: true, volts: p.volts } : undefined;
     }
     const least = p && (p.kind === 'io' || p.kind === 'input') ? limitOf(item, 'inputHighVoltsMin', { pin: p })?.value : undefined;

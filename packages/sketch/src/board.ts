@@ -72,6 +72,9 @@ const familyOf = (chip: string): Chip['family'] | undefined => {
 /** ESP32-S3-WROOM-1 is an esp32-s3, ESP-WROOM-32 and ESP32-S are plain ones. */
 const modelOf = (chip: string): string => /^ESP32-(?:S[23]|C[356]|H2|P4)/.exec(chip)?.[0].toLowerCase() ?? (/^ESP(32|-WROOM-32)/.test(chip) ? 'esp32' : chip.toLowerCase());
 
+/** Whether a board is programmed with Arduino sketches. A Raspberry Pi with Linux is not. */
+export const runsSketches = (item: Item): boolean => item.kind === 'board' && !!boardOf(item);
+
 const boards = new WeakMap<Item, { board: Board | undefined }>();
 
 /** The board as its programs see it. Undefined when it does not run sketches. */

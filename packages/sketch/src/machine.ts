@@ -207,10 +207,10 @@ export interface Wait {
   silent?: boolean;
 }
 
-/** Runs a program step by step in the time of the circuit. */
 /** Microseconds between two looks at pins that call a function when they change. */
 const LOOK = 20;
 
+/** Runs a program step by step in the time of the circuit. */
 export class Machine {
   /** Microseconds since the board started. */
   time = 0;
@@ -235,6 +235,11 @@ export class Machine {
   private fn = -1;
   /** Interrupts wait while this is above zero. */
   masked = 0;
+  /** Lines at which the program stops, and whether it does so at the very next one. */
+  stops: ReadonlySet<number> = new Set();
+  stepping = false;
+  /** It stands in front of `line` until `goOn`. */
+  halted = false;
 
   constructor(code: Code, world: World, kind: 'avr' | 'fast' = 'avr') {
     this.code = code;
@@ -254,6 +259,12 @@ export class Machine {
     return this.asked.length;
   }
 
+  /** Goes on after a stop. `step`: only up to the next line. */
+  goOn(step = false): void {
+    this.halted = false;
+    this.stepping = step;
+  }
+
   /** Where the program is now. */
   spot(pc = this.pc): { line: number; col: number; length: number } {
     const s = this.code.spots[Math.max(0, pc - 1)] ?? 0;
@@ -270,7 +281,7 @@ export class Machine {
     if (this.problem) return;
     const stop = work === Infinity ? Infinity : performance.now() + work;
     try {
-      while (this.time < until) {
+      while (this.time < until && !this.halted) {
         if (this.wait) {
           if (!this.waiting(until)) continue;
           if (performance.now() > stop) return;
@@ -348,6 +359,7 @@ export class Machine {
     const { stack, globals, cost } = this;
     const { ops, consts, functions, natives } = this.code;
     let { pc, sp, fp, time } = this;
+    const stops = this.stops.size ? this.stops : undefined;
     let left = 20_000;
     /** Keeps the fields in step with the local copies, for messages and for the libraries. */
     const save = () => {
@@ -363,6 +375,12 @@ export class Machine {
         switch (op) {
           case Op.LINE:
             this.line = ops[pc++]!;
+            if (this.stepping || (stops && stops.has(this.line))) {
+              this.halted = true;
+              this.stepping = false;
+              save();
+              return;
+            }
             break;
           case Op.CONST:
             stack[sp++] = consts[ops[pc++]!];

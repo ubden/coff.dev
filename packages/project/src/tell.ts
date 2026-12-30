@@ -29,6 +29,7 @@ const WORDS = {
     power: 'Besleme',
     draws: (now: string, peak: string | undefined, max: string | undefined) => `bağlı parçalar ${now} mA çeker${peak ? `, kısa süreliğine ${peak} mA` : ''}${max ? `; en çok ${max} mA verir` : ''}`,
     unknown: (n: number) => `${n} parçanın akımı bilinmiyor`,
+    program: 'Program',
     question: 'Sorum',
   },
   en: {
@@ -49,6 +50,7 @@ const WORDS = {
     power: 'Supply',
     draws: (now: string, peak: string | undefined, max: string | undefined) => `the parts draw ${now} mA${peak ? `, ${peak} mA for a moment` : ''}${max ? `; it gives ${max} mA at most` : ''}`,
     unknown: (n: number) => `the current of ${n} ${n === 1 ? 'part is' : 'parts is'} not known`,
+    program: 'Program',
     question: 'My question',
   },
 } as const;
@@ -103,5 +105,6 @@ export function tellCircuit(project: Project, items: Items, lang: Lang): string 
         return `- ${names.get(b.uid) ?? b.name[lang]} ${b.pin} (${number(b.volts)} V): ${drawn}${b.unknown ? `; ${w.unknown(b.unknown)}` : ''}`;
       }),
     );
+  for (const p of project.items) if (p.code?.trim()) lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, '```cpp', p.code.trim(), '```');
   return [...lines, '', `## ${w.question}`, ''].join('\n');
 }

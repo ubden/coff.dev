@@ -16,6 +16,22 @@ export async function readText(file: Blob): Promise<string> {
     const text = await file.text();
     return projectInPage(text) ?? text;
   }
+  const text = await outOfZip(file, /(^|\/)diagram\.json$/);
+  if (text === undefined) throw new Error('no diagram.json');
+  return text;
+}
+
+/** The Arduino program that lies next to the circuit in such an archive. */
+export async function readSketch(file: Blob): Promise<string | undefined> {
+  try {
+    return await outOfZip(file, /(^|\/)sketch\.ino$/);
+  } catch {
+    return undefined;
+  }
+}
+
+/** The first file with such a name. */
+async function outOfZip(file: Blob, wanted: RegExp): Promise<string | undefined> {
   const data = await file.arrayBuffer();
   const view = new DataView(data);
   // The list of files is at the end, behind a comment of up to 64 KB.
@@ -24,14 +40,14 @@ export async function readText(file: Blob): Promise<string> {
   let at = view.getUint32(end + 16, true);
   for (let left = view.getUint16(end + 10, true); left > 0; left--) {
     const [method, size, name, extra, comment, start] = [view.getUint16(at + 10, true), view.getUint32(at + 20, true), view.getUint16(at + 28, true), view.getUint16(at + 30, true), view.getUint16(at + 32, true), view.getUint32(at + 42, true)];
-    if (/(^|\/)diagram\.json$/.test(new TextDecoder().decode(new Uint8Array(data, at + 46, name)))) {
+    if (wanted.test(new TextDecoder().decode(new Uint8Array(data, at + 46, name)))) {
       const from = start + 30 + view.getUint16(start + 26, true) + view.getUint16(start + 28, true);
       const packed = new Blob([data.slice(from, from + size)]).stream();
       return limited(method === 8 ? packed.pipeThrough(new DecompressionStream('deflate-raw')) : packed);
     }
     at += 46 + name + extra + comment;
   }
-  throw new Error('no diagram.json');
+  return undefined;
 }
 
 async function limited(stream: ReadableStream<Uint8Array>): Promise<string> {

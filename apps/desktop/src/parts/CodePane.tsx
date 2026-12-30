@@ -1,0 +1,251 @@
+import type { Item } from '@coff/catalog';
+import { nameOf, type Items, type Placed, type Project } from '@coff/project';
+import { build, runsSketches, showVariable, type Controller, type Problem } from '@coff/sketch';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { COMMANDS } from '../commands.ts';
+import { MOD } from '../files.ts';
+import type { Loaded, Run } from '../run.ts';
+import { useApp, useText } from '../store.ts';
+import { STARTER, T } from '../texts.ts';
+import { Button, CopyButton } from './Button.tsx';
+import { Editor, type EditorHandle, type Help } from './Editor.tsx';
+import { Icon } from './Icon.tsx';
+
+interface Props {
+  project: Project;
+  items: Items;
+  run: Run | null;
+  /** Board that was picked in the drawing. */
+  picked: string | undefined;
+  onCode: (uid: string, code: string) => void;
+  /** Switches the power on or off. */
+  onPower: (on: boolean) => void;
+  onClose: () => void;
+}
+
+const NO_STOPS: ReadonlySet<number> = new Set();
+
+/** The program of a board, and what it says. */
+export function CodePane(props: Props) {
+  const { project, items, picked, onClose } = props;
+  const text = useText();
+  const [chosen, setChosen] = useState<string | undefined>(picked);
+  const boards = project.items.flatMap((placed) => {
+    const item = items.get(placed.item);
+    return item?.kind === 'board' ? [{ placed, item }] : [];
+  });
+  useEffect(() => {
+    if (boards.some((b) => b.placed.uid === picked)) setChosen(picked);
+  }, [picked]);
+  const board = boards.find((b) => b.placed.uid === chosen) ?? boards.find((b) => runsSketches(b.item)) ?? boards[0];
+  return (
+    <section className="code-pane" aria-label={text(T.program)}>
+      {!board || !runsSketches(board.item) ? (
+        <>
+          <header>
+            <strong>{text(T.program)}</strong>
+            <Button look="plain" icon="close" label={text(T.close)} onClick={onClose} />
+          </header>
+          <p className="quiet code-none">{text(board ? T.programLinux : T.programNoBoard)}</p>
+        </>
+      ) : (
+        <BoardCode key={board.placed.uid} {...props} {...board}>
+          {boards.length > 1 ? (
+            <select aria-label={text(T.programOf)} value={board.placed.uid} onChange={(e) => setChosen(e.target.value)}>
+              {boards.map((b) => (
+                <option key={b.placed.uid} value={b.placed.uid}>
+                  {text(nameOf(b.placed, b.item))}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <strong>{text(nameOf(board.placed, board.item))}</strong>
+          )}
+        </BoardCode>
+      )}
+    </section>
+  );
+}
+
+function BoardCode({ placed, item, run, onCode, onPower, onClose, children }: Props & { placed: Placed; item: Item; children: React.ReactNode }) {
+  const text = useText();
+  const lang = useApp((s) => s.lang);
+  const { uid } = placed;
+  const value = placed.code ?? STARTER[lang];
+  const editor = useRef<EditorHandle>(null);
+  const [help, setHelp] = useState<Help | null>(null);
+  const [stops, setStops] = useState(NO_STOPS);
+  const loaded = run?.programs.get(uid);
+  const controller = run?.controller(uid);
+  const fresh = loaded?.source === value;
+  const check = useCheck(value, item, fresh ? loaded : undefined);
+  const crashed = fresh ? controller?.problem : undefined;
+  const problem = crashed ?? check.problem;
+  const notes = fresh && controller ? [...controller.notes.values()] : [];
+  const warnings = [...check.warnings, ...notes].filter((w) => !problem || w.line !== problem.line);
+  useEffect(() => controller?.stopAt(stops), [controller, stops]);
+
+  const start = () => {
+    if (placed.code === undefined) onCode(uid, value);
+    const { problem } = build(value, item);
+    if (problem) editor.current?.go(problem.line, problem.col);
+    if (run) run.start(uid, value);
+    else onPower(true);
+  };
+  const running = !!controller && !controller.problem;
+  const same = running && fresh;
+  const halted = same && run!.paused;
+  return (
+    <>
+      <header>
+        {children}
+        <CopyButton label={text(T.copyCode)} words={() => value} plain />
+        <Button look="plain" icon="close" label={text(T.close)} onClick={onClose} />
+      </header>
+      <div
+        className="code-body"
+        onKeyDown={(e) => {
+          if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey)) return;
+          e.preventDefault();
+          start();
+        }}
+      >
+        <Editor
+          handle={editor}
+          item={item}
+          value={value}
+          onChange={(code) => onCode(uid, code)}
+          problem={problem}
+          warnings={warnings}
+          here={same && run && (run.paused || run.pace < 0.2) ? controller.machine.line : undefined}
+          stops={stops}
+          onStop={(line) => {
+            // An empty line or a brace does nothing: the next line that does something is meant.
+            const lines = build(value, item).program?.lines;
+            const at = stops.has(line) || !lines ? line : Math.min(...[...lines].filter((l) => l >= line));
+            if (Number.isFinite(at)) setStops(new Set(stops.has(at) ? [...stops].filter((l) => l !== at) : [...stops, at]));
+          }}
+          onHelp={useCallback((h: Help | null) => setHelp((now) => (now?.name === h?.name && now?.way === h?.way ? now : h)), [])}
+        />
+      </div>
+      <div className="code-run">
+        <Button look={same ? 'soft' : 'main'} icon={same ? 'turn' : 'play'} label={text(same ? T.programAgain : T.programRun)} title={`${MOD}Enter`} onClick={() => (same ? run!.reset(uid) : start())} />
+        {run && (
+          <>
+            <Button look="plain" icon="stop" label={text(T.programStop)} onClick={() => onPower(false)} />
+            {same && <Button look="plain" icon={halted ? 'play' : 'pause'} label={text(halted ? T.timeGo : T.timeStop)} onClick={() => run.setPaused(!run.paused)} />}
+            {same && <Button look="plain" icon="step" label={text(T.programStep)} onClick={() => run.step(uid)} />}
+          </>
+        )}
+        <span className={`code-state ${problem ? 'wrong' : same ? 'on' : ''}`}>{text(crashed ? T.programStopped : problem ? T.programWrong : halted ? T.timeStopped : same ? T.programOn : running ? T.programChanged : T.programReady).replace('{}', String(problem?.line ?? controller?.machine.line ?? ''))}</span>
+      </div>
+      <div className="code-words" aria-live="polite">
+        {problem ? (
+          <Message problem={problem} level="danger" onGo={(p) => editor.current?.go(p.line, p.col)} />
+        ) : warnings.length ? (
+          warnings.slice(0, 3).map((w) => <Message key={`${w.line}.${w.col}.${w.text.en}`} problem={w} level="caution" onGo={(p) => editor.current?.go(p.line, p.col)} />)
+        ) : help ? (
+          <p className="code-help">
+            <code>{help.way ?? help.name}</code> {COMMANDS[help.name] && text(COMMANDS[help.name]!)}
+          </p>
+        ) : (
+          <p className="code-help">{text(T.programHint)}</p>
+        )}
+      </div>
+      <Monitor controller={controller} variables={fresh ? loaded : undefined} />
+    </>
+  );
+}
+
+function Message({ problem, level, onGo }: { problem: Problem; level: 'danger' | 'caution'; onGo: (p: Problem) => void }) {
+  const text = useText();
+  return (
+    <button type="button" className={`finding ${level}`} onClick={() => onGo(problem)}>
+      <Icon name={level === 'danger' ? 'danger' : 'warn'} />
+      <span>
+        <strong>{text(T.programLine).replace('{}', String(problem.line))}</strong>
+        {text(problem.text)}
+      </span>
+    </button>
+  );
+}
+
+/** Reads the program while it is written, a moment after the last key. */
+function useCheck(source: string, item: Item, loaded: Loaded | undefined): { problem: Problem | undefined; warnings: Problem[] } {
+  const [state, setState] = useState<{ source: string; problem: Problem | undefined; warnings: Problem[] }>({ source: '', problem: undefined, warnings: [] });
+  const known = useMemo(() => loaded && { problem: loaded.problem, warnings: loaded.program?.warnings ?? [] }, [loaded]);
+  useEffect(() => {
+    if (known) return;
+    const timer = setTimeout(() => {
+      const { problem, program } = build(source, item);
+      setState({ source, problem, warnings: program?.warnings ?? [] });
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [source, item, known]);
+  return known ?? (state.source === source ? state : { problem: undefined, warnings: [] });
+}
+
+/** What the program writes, what it is told, and the values of its variables. */
+export function Monitor({ controller, variables }: { controller: Controller | undefined; variables?: Loaded | undefined }) {
+  const text = useText();
+  const [side, setSide] = useState<'serial' | 'values'>('serial');
+  const [line, setLine] = useState('');
+  const paper = useRef<HTMLPreElement>(null);
+  const low = useRef(true);
+  const words = controller?.text ?? '';
+  const list = variables?.program?.variables ?? [];
+  useEffect(() => {
+    const p = paper.current;
+    if (p && low.current) p.scrollTop = p.scrollHeight;
+  }, [words, side]);
+  const showing = side === 'values' && list.length ? 'values' : 'serial';
+  return (
+    <div className="monitor">
+      <header>
+        <button type="button" aria-pressed={showing === 'serial'} onClick={() => setSide('serial')}>
+          {text(T.monitor)}
+        </button>
+        {list.length > 0 && (
+          <button type="button" aria-pressed={showing === 'values'} onClick={() => setSide('values')}>
+            {text(T.values)}
+          </button>
+        )}
+        {showing === 'serial' && words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => controller!.clear()} />}
+      </header>
+      {showing === 'values' ? (
+        <dl className="values">
+          {list.map((v) => (
+            <div key={v.name}>
+              <dt>{v.name}</dt>
+              <dd>{controller ? showVariable(controller.machine, v) : '–'}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <>
+          <pre
+            ref={paper}
+            tabIndex={0}
+            onScroll={(e) => {
+              const p = e.currentTarget;
+              low.current = p.scrollTop + p.clientHeight > p.scrollHeight - 24;
+            }}
+          >
+            {words || <em>{text(T.monitorEmpty)}</em>}
+          </pre>
+          {controller && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                controller.send(line);
+                setLine('');
+              }}
+            >
+              <input value={line} aria-label={text(T.monitorSend)} placeholder={text(T.monitorSend)} onChange={(e) => setLine(e.target.value)} />
+            </form>
+          )}
+        </>
+      )}
+    </div>
+  );
+}

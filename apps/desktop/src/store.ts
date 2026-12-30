@@ -1,9 +1,10 @@
 import type { Look } from '@coff/canvas';
 import type { Item, Lang, Text } from '@coff/catalog';
 import { emptyProject, fromWokwi, readProject, readWokwi, record, redo, startHistory, undo, wokwiItems, writeProject, type History, type Items, type Project, type WokwiDiagram } from '@coff/project';
+import { runsSketches } from '@coff/sketch';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { entries, load } from 'virtual:catalogue';
-import { readText } from './files.ts';
+import { readSketch, readText } from './files.ts';
 import { parseRoute, routeHash, type Route } from './route.ts';
 import { T } from './texts.ts';
 
@@ -262,7 +263,7 @@ export async function openFile(file: File): Promise<boolean> {
     const text = await readText(file);
     const diagram = readWokwi(text);
     if (diagram) {
-      await openWokwi(diagram, file.name.replace(/\.[^.]*$/, ''));
+      await openWokwi(diagram, file.name.replace(/\.[^.]*$/, ''), await readSketch(file));
       return true;
     }
     project = readProject(text);
@@ -277,12 +278,14 @@ export async function openFile(file: File): Promise<boolean> {
   return true;
 }
 
-async function openWokwi(diagram: WokwiDiagram, name: string): Promise<void> {
+async function openWokwi(diagram: WokwiDiagram, name: string, sketch?: string): Promise<void> {
   await Promise.all(wokwiItems(diagram).map(loadItem));
   const { project, unknown, lost } = fromWokwi(diagram, state.items, name === 'diagram' ? 'Wokwi' : name);
   if (!project.items.length) return say(T.wokwiNothing);
+  const board = sketch?.trim() ? project.items.find((p) => runsSketches(state.items.get(p.item)!)) : undefined;
+  if (board) board.code = sketch!;
   const names = unknown.map((type) => type.replace(/^(wokwi|board|chip)-/, '')).join(', ');
-  const parts = (lang: Lang) => [T.wokwiOpened[lang], ...(names ? [`${T.wokwiUnknown[lang]}: ${names}.`] : []), ...(lost ? [`${T.wokwiLost[lang]}: ${lost}.`] : []), T.wokwiProgram[lang]].join(' ');
+  const parts = (lang: Lang) => [T.wokwiOpened[lang], ...(names ? [`${T.wokwiUnknown[lang]}: ${names}.`] : []), ...(lost ? [`${T.wokwiLost[lang]}: ${lost}.`] : []), ...(board ? [] : [T.wokwiProgram[lang]])].join(' ');
   await openProject(project, newId(), { tr: parts('tr'), en: parts('en') });
   saveSoon();
 }

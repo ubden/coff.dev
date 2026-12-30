@@ -1,5 +1,5 @@
 import type { Text } from '@coff/catalog';
-import { lex, toBytes } from './lex.ts';
+import { fromBytes, lex, toBytes } from './lex.ts';
 import { signature, type LibClass, type Library, type Signature } from './library.ts';
 import { copy, FnRef, Op, Ref, wrap, type Code, type FnInfo, type Machine, type Native } from './machine.ts';
 import { parse, type Program } from './parse.ts';
@@ -23,6 +23,16 @@ export interface Compiled {
   warnings: Problem[];
   /** Bytes that the variables outside of the functions take. */
   bytes: number;
+  /** Variables outside of the functions whose values can be shown while the program runs. */
+  variables: Variable[];
+  /** Lines at which a statement starts, where the program can stop. */
+  lines: ReadonlySet<number>;
+}
+
+export interface Variable {
+  name: string;
+  slot: number;
+  type: Type;
 }
 
 interface Var {
@@ -104,6 +114,28 @@ export function compile(source: string, setting: Setting): Compiled {
   return new Compiler(program, setting, used, classes).all();
 }
 
+const canShow = (t: Type): boolean => isNum(t) || t.k === 'string' || (t.k === 'array' && canShow(t.of));
+
+/** The value of a variable as the program would write it. */
+export function showVariable(machine: Machine, v: Variable): string {
+  const show = (value: unknown, t: Type): string => {
+    if (t.k === 'string') return JSON.stringify(fromBytes(String(value)));
+    if (t.k === 'array') {
+      const list = value as unknown[];
+      if (!Array.isArray(list)) return '';
+      if (isNum(t.of) && t.of.name === 'char') return JSON.stringify(fromBytes(list.slice(0, list.indexOf(0) < 0 ? undefined : list.indexOf(0)).map((c) => String.fromCharCode(Number(c) & 255)).join('')));
+      return `{${list.slice(0, 12).map((x) => show(x, t.of)).join(', ')}${list.length > 12 ? ', …' : ''}}`;
+    }
+    if (isNum(t)) {
+      if (t.name === 'bool') return value ? 'true' : 'false';
+      if (t.name === 'char' && Number(value) > 31 && Number(value) < 127) return `'${String.fromCharCode(Number(value))}'`;
+      if (t.float) return Number.isInteger(value) ? (value as number).toFixed(1) : String(Number((value as number).toPrecision(6)));
+    }
+    return String(value);
+  };
+  return show(machine.globals[v.slot], v.type);
+}
+
 class Compiler {
   private readonly program: Program;
   private readonly setting: Setting;
@@ -125,6 +157,7 @@ class Compiler {
   private readonly makers = new Map<string, Signature[]>();
   private readonly libNames = new Map<string, { type: Type; value: unknown }>();
   private readonly typesOf = new Map<Expr, Type>();
+  private readonly lines = new Set<number>();
   private globals = 0;
   private bytes = 0;
   private scopes: Map<string, Var>[] = [new Map()];
@@ -194,6 +227,8 @@ class Compiler {
       code: { ops: Int32Array.from(this.ops), spots: Int32Array.from(this.spots), consts: this.consts, functions: this.functions, natives: this.natives, globals: this.globals, locals },
       warnings: this.warnings.sort((a, b) => a.line - b.line),
       bytes: this.bytes,
+      lines: this.lines,
+      variables: later.flatMap(([d, v]) => (v.isConst || !canShow(v.type) ? [] : [{ name: d.name, slot: v.slot, type: v.type }])),
     };
   }
 
@@ -1656,7 +1691,10 @@ class Compiler {
 
   private statement(s: Stmt): void {
     this.at = s.at;
-    if (s.k !== 'block' && s.k !== 'empty') this.emit(Op.LINE, s.at.line);
+    if (s.k !== 'block' && s.k !== 'empty') {
+      this.emit(Op.LINE, s.at.line);
+      this.lines.add(s.at.line);
+    }
     switch (s.k) {
       case 'empty':
         return;

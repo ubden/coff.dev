@@ -1,5 +1,7 @@
+import type { Item } from '@coff/catalog';
 import { Bench, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type Project, type Solved, type Trace } from '@coff/project';
-import { powerSource } from './power.ts';
+import { build, Rig, runsSketches, type Built, type Controller } from '@coff/sketch';
+import { powerSource, withHands } from './power.ts';
 
 /** Milliseconds of computing for one picture. The rest of the 16 belongs to the drawing. */
 const WORK = 9;
@@ -8,6 +10,9 @@ const DRAW = 30;
 const NUMBERS = 6;
 /** Milliseconds an overload stays on the screen, so that a short one can be read. */
 const HOLD = 2500;
+
+/** The program on a board, as it was when it was put there. */
+export type Loaded = Built & { source: string };
 
 /**
  * A circuit whose time goes on with the clock on the wall. The drawing follows about 30 times a second,
@@ -21,8 +26,11 @@ export class Run {
   paused = false;
   /** Share of the wanted speed that this computer reaches. */
   speed = 1;
+  /** Programs by board. Boards without one have their pins set by the person. */
+  readonly programs = new Map<string, Loaded>();
   readonly source: PinSource;
   private bench: Bench;
+  private readonly rig: Rig;
   private hands: AllHands;
   private now!: PinSource;
   private looks: Solved[] = [];
@@ -35,6 +43,8 @@ export class Run {
   private last = 0;
   private drawn = 0;
   private count = 0;
+  /** On the way to the next line: a long delay() is not waited for. */
+  private rush = false;
   /** An overload that is over still stands on the screen for a while. */
   private fading = false;
 
@@ -43,6 +53,7 @@ export class Run {
     this.numbers = numbers;
     this.hands = hands;
     this.bench = new Bench(project, items, hands);
+    this.rig = new Rig(this.bench);
     this.source = {
       kind: 'simulation',
       read: (uid, pin) => this.now.read(uid, pin),
@@ -52,6 +63,7 @@ export class Run {
         return () => this.drawings.delete(changed);
       },
     };
+    for (const placed of project.items) if (placed.code?.trim()) this.put(placed.uid);
     this.jolt();
   }
 
@@ -71,6 +83,11 @@ export class Run {
     return this.traced;
   }
 
+  /** The board at work on its program. */
+  controller(uid: string): Controller | undefined {
+    return this.rig.controllers.find((c) => c.uid === uid);
+  }
+
   /** Reads the recorded volts between two pins, or between a pin and ground. Undefined when they are not recorded. */
   reader(red: End, black: End | null): ((i: number) => number) | undefined {
     const place = (end: End) => this.probes.findIndex((p) => p[0] === end[0] && p[1] === end[1]);
@@ -81,14 +98,67 @@ export class Run {
 
   /** Takes over what changed on the desk or under the hands. */
   follow(project: Project, items: Items, hands: AllHands): void {
-    const other = project !== this.bench.project || items !== this.bench.items;
+    const other = !sameCircuit(project, this.bench.project) || items !== this.bench.items;
     if (!other && hands === this.hands) return;
     this.hands = hands;
     if (other) {
+      const known = new Set(this.project.items.map((i) => i.uid));
       this.bench = new Bench(project, items, hands, this.bench);
+      this.rig.move(this.bench);
       this.traced = this.probes.length ? this.bench.record(this.probes) : undefined;
+      for (const uid of this.programs.keys()) if (!project.items.some((i) => i.uid === uid)) this.programs.delete(uid);
+      // A board that comes with a program, for example out of the clipboard, starts it.
+      for (const placed of project.items) if (placed.code?.trim() && !known.has(placed.uid)) this.put(placed.uid);
     } else this.bench.setHands(hands);
     this.jolt();
+  }
+
+  /** Puts the program on its board and starts it. */
+  start(uid: string, source: string): void {
+    this.put(uid, source);
+    this.paused = false;
+    this.jolt();
+    this.numbers();
+  }
+
+  /** Takes the program off its board. */
+  unload(uid: string): void {
+    this.programs.delete(uid);
+    this.rig.load(uid, undefined);
+    this.jolt();
+    this.numbers();
+  }
+
+  /** Goes through the program one line at a time. */
+  step(uid: string): void {
+    const c = this.controller(uid);
+    if (!c || c.problem) return;
+    c.machine.goOn(true);
+    this.rush = true;
+    this.paused = false;
+    this.go();
+  }
+
+  /** As the button on the board does. */
+  reset(uid: string): void {
+    const c = this.controller(uid);
+    c?.reset();
+    // While the time stands still the program waits in front of its first line.
+    if (this.paused) c?.machine.goOn(true);
+    this.jolt();
+    this.numbers();
+  }
+
+  private put(uid: string, source = this.project.items.find((p) => p.uid === uid)?.code ?? ''): void {
+    const item = this.itemOf(uid);
+    if (!item || !runsSketches(item)) return;
+    const built = build(source, item);
+    this.programs.set(uid, { ...built, source });
+    this.rig.load(uid, built.program);
+  }
+
+  private itemOf(uid: string): Item | undefined {
+    return this.items.get(this.project.items.find((p) => p.uid === uid)?.item ?? '');
   }
 
   /** Records the voltages of these pins. */
@@ -100,19 +170,21 @@ export class Run {
       this.bench.stopRecording();
       this.traced = undefined;
     }
-    this.start();
+    this.go();
   }
 
   setPace(pace: number): void {
     this.pace = pace;
     this.speed = 1;
-    this.start();
+    this.go();
     this.numbers();
   }
 
   setPaused(paused: boolean): void {
     this.paused = paused;
-    this.start();
+    this.rush = false;
+    if (!paused) for (const c of this.rig.controllers) c.machine.goOn();
+    this.go();
     this.numbers();
   }
 
@@ -123,16 +195,16 @@ export class Run {
 
   /** Something changed: the new values are there at once, the time goes on afterwards. */
   private jolt(): void {
-    this.bench.run(1e-6, WORK);
+    this.rig.run(1e-6, WORK);
     this.bench.look();
     this.looks = [this.bench.look()];
     this.publish();
     // The drawing of this very change comes from the caller, after the present rendering.
     queueMicrotask(() => this.redraw());
-    this.start();
+    this.go();
   }
 
-  private start(): void {
+  private go(): void {
     if (this.frame || this.paused) return;
     this.last = performance.now();
     this.frame = requestAnimationFrame(this.tick);
@@ -144,24 +216,36 @@ export class Run {
     const real = Math.min(0.1, Math.max(0, at - this.last) / 1000);
     this.last = at;
     const wanted = real * this.pace;
-    if (wanted > 0) this.speed += (this.bench.run(wanted, WORK) / wanted - this.speed) * 0.08;
+    if (this.rush) this.rig.run(2, WORK);
+    else if (wanted > 0) this.speed += (this.rig.run(wanted, WORK) / wanted - this.speed) * 0.08;
+    if (this.rig.halted) {
+      this.paused = true;
+      this.rush = false;
+    }
     // A circuit in which nothing moves needs no time. A measurement goes on, as the paper of a plotter does.
-    const rests = this.bench.still && !this.traced;
-    if ((rests && !this.fading) || at - this.drawn >= DRAW) {
+    const rests = this.bench.still && !this.traced && !this.rig.busy;
+    if ((rests && !this.fading) || this.paused || at - this.drawn >= DRAW) {
       this.drawn = at;
       this.looks.push(this.bench.look());
       if (this.looks.length > NUMBERS) this.looks.shift();
       if (rests) this.looks = [this.bench.look()];
-      const due = rests || ++this.count % NUMBERS === 0;
+      const due = rests || this.paused || ++this.count % NUMBERS === 0;
       this.publish(due);
       this.redraw();
       if (due) this.numbers();
     }
-    if (!rests || this.fading) this.frame = requestAnimationFrame(this.tick);
+    if ((!rests || this.fading) && !this.paused) this.frame = requestAnimationFrame(this.tick);
   };
 
   private redraw(): void {
     for (const changed of this.drawings) changed();
+  }
+
+  /** What holds the pins: programs where there are some, the person elsewhere. */
+  private get allHands(): AllHands {
+    let all = this.hands;
+    for (const c of this.rig.controllers) all = withHands(all, c.uid, { pins: Object.fromEntries(c.hands) });
+    return all;
   }
 
   private publish(due = true): void {
@@ -174,6 +258,16 @@ export class Run {
       this.fading = this.overloads.size > mean.overloads.length;
       this.solved = { ...mean, overloads: [...this.overloads.values()].map((o) => o.overload) };
     }
-    this.now = powerSource(this.bench.project, this.bench.items, this.hands, quick, this.solved);
+    this.now = powerSource(this.bench.project, this.bench.items, this.allHands, quick, this.solved);
   }
+}
+
+/** A changed program or name leaves the circuit as it is. */
+function sameCircuit(a: Project, b: Project): boolean {
+  if (a === b) return true;
+  if (a.wires !== b.wires || a.items.length !== b.items.length) return false;
+  return a.items.every((p, i) => {
+    const o = b.items[i]!;
+    return p === o || (p.uid === o.uid && p.item === o.item && p.at === o.at && p.rot === o.rot && p.props === o.props);
+  });
 }

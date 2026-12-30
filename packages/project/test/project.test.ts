@@ -58,6 +58,8 @@ describe('files', () => {
     expect(() => readProject(with_({ props: [] }))).toThrow();
     expect(() => readProject(with_({ props: null }))).toThrow();
     expect(readProject(with_({ props: { color: 'pink' } })).items).toHaveLength(1);
+    expect(() => readProject(with_({ code: 5 }))).toThrow();
+    expect(readProject(with_({ code: 'void loop() {}' })).items[0]!.code).toBe('void loop() {}');
   });
   it('gives every wire an id of its own', () => {
     const wire = (id?: unknown) => ({ id, from: ['u', 'D2'], to: ['u', 'D3'], color: 'red' });

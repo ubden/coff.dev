@@ -4,7 +4,7 @@ import { deflateRawSync } from 'node:zlib';
 import type { Item } from '@coff/catalog';
 import { solveCircuit, type AllHands, type Items, type Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
-import { readText } from '../src/files.ts';
+import { readSketch, readText } from '../src/files.ts';
 import { readNumber } from '../src/number.ts';
 import { parseRoute, routeHash, type Route } from '../src/route.ts';
 import { clicked, pinsToSet, powerSource, withPin } from '../src/power.ts';
@@ -147,6 +147,9 @@ describe('files from outside', () => {
 
   it('are refused when nothing useful or far too much is inside', async () => {
     await expect(readText(zip('sketch.ino', new Uint8Array(3), 0))).rejects.toThrow();
+    expect(await readSketch(zip('demo/sketch.ino', deflateRawSync('void setup() {}'), 8))).toBe('void setup() {}');
+    expect(await readSketch(zip('diagram.json', new Uint8Array(3), 0))).toBeUndefined();
+    expect(await readSketch(new Blob(['{}']))).toBeUndefined();
     await expect(readText(new Blob(['PK\u0003\u0004 broken']))).rejects.toThrow();
     await expect(readText(zip('diagram.json', deflateRawSync(new Uint8Array(20_000_000)), 8))).rejects.toThrow('too big');
   });

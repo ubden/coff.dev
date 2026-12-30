@@ -1,9 +1,12 @@
 import type { Target } from '@coff/canvas';
-import { hasContacts, needsOf, type AllHands, type Lesson } from '@coff/project';
-import { useEffect, useState } from 'react';
+import { hasContacts, needsOf, type AllHands, type Items, type Lesson, type Project } from '@coff/project';
+import { useEffect, useMemo, useState } from 'react';
 import { useKits, useLessons } from '../content.ts';
+import { highlight } from '../highlight.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
+import { Monitor } from '../parts/CodePane.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
+import { Ink } from '../parts/Editor.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
@@ -37,6 +40,13 @@ export function LessonsScreen({ id }: { id?: string }) {
   );
 }
 
+function withProgram(lesson: Lesson, lang: 'tr' | 'en', items: Items): Project {
+  const { project, code, language } = lesson;
+  if (!code || language) return project;
+  const board = project.items.find((i) => items.get(i.item)?.kind === 'board');
+  return { ...project, items: project.items.map((i) => (i === board ? { ...i, code: code[lang] } : i)) };
+}
+
 function LessonPage({ lesson }: { lesson: Lesson }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
@@ -46,12 +56,16 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   useEffect(() => wanted.forEach((i) => void loadItem(i)), [lesson]);
   const ready = wanted.every((i) => items.has(i));
   const nameOfNeed = useNeedName();
-  const { project, code } = lesson;
+  const { code } = lesson;
+  /** The circuit with the program on its board. */
+  const project = useMemo(() => withProgram(lesson, lang, items), [lesson, lang, ready]);
   const [on, setOn] = useState(false);
   const [hands, setHands] = useState<AllHands>(new Map());
   const [picked, setPicked] = useState<Target | null>(null);
   const run = useRun(on && ready, project, items, hands);
-  const hints = [...(code ? [text(T.powerLessonCode)] : []), ...(project.items.some((i) => items.has(i.item) && hasContacts(items.get(i.item)!)) ? [text(T.powerLesson)] : [])];
+  const board = run && project.items.find((i) => run.programs.has(i.uid))?.uid;
+  const controller = board && run ? run.controller(board) : undefined;
+  const hints = [...(code && run && !controller ? [text(T.powerLessonCode)] : []), ...(project.items.some((i) => items.has(i.item) && hasContacts(items.get(i.item)!)) ? [text(T.powerLesson)] : [])];
   /** Buttons are pressed in the drawing. */
   const press = (t: Target | null) => {
     const placed = run && (t?.type === 'item' || t?.type === 'symbol') ? project.items.find((i) => i.uid === t.uid) : undefined;
@@ -70,6 +84,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
         {run && (
           <div className="lesson-power">
             <PowerPanel hands={hands} setHands={setHands} solved={run.solved} run={run} metering={false} project={project} items={items} onPick={setPicked} />
+            {controller && board && run && (run.programs.get(board)!.source.includes('Serial.') || !!run.programs.get(board)?.program?.variables.length) && <Monitor controller={controller} variables={run.programs.get(board)} />}
             {hints.length > 0 && <p className="quiet">{hints.join(' ')}</p>}
           </div>
         )}
@@ -79,7 +94,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
         <h1>{text(lesson.title)}</h1>
         <p className="lead">{text(lesson.summary)}</p>
         <div className="actions">
-          <Button look="main" icon="wire" label={text(T.startLesson)} onClick={() => void openProject({ ...structuredClone(lesson.project), name: text(lesson.title) })} />
+          <Button look="main" icon="wire" label={text(T.startLesson)} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
         </div>
         {ready && (
           <p className="need-line">
@@ -102,7 +117,9 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
             <h2>{text(T.code)}</h2>
             <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
             <pre className="code">
-              <code>{code[lang]}</code>
+              <code>
+                <Ink pieces={highlight(code[lang], lesson.language === 'python')} />
+              </code>
             </pre>
             <CopyButton label={text(T.copyCode)} words={() => code[lang]} />
           </>

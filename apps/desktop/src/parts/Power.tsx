@@ -1,6 +1,7 @@
 import type { Item } from '@coff/catalog';
 import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, nameOf, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
+import { useReducer } from 'react';
 import { useText } from '../store.ts';
 import { fedVolts, isFed, isPulse, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin } from '../power.ts';
 import type { Run } from '../run.ts';
@@ -58,6 +59,27 @@ export function PinSwitch({ hands, setHands, placed, item, pin }: Setting) {
   );
 }
 
+/** What the program made of a pin, and a finger for pins that can feel one. */
+export function PinByProgram({ run, placed, pin }: { run: Run; placed: Placed; pin: string }) {
+  const text = useText();
+  const percent = usePercent();
+  const [, show] = useReducer((n: number) => n + 1, 0);
+  const c = run.controller(placed.uid);
+  if (!c) return null;
+  const number = c.board.numbers.get(pin);
+  if (number !== undefined && c.touchPins.has(number)) {
+    const on = c.touching.has(number);
+    return (
+      <button type="button" className={`press ${on ? 'down' : ''}`} aria-pressed={on} onClick={() => (on ? c.touching.delete(number) : c.touching.add(number), show())}>
+        {text(on ? T.release : T.touchPin)}
+      </button>
+    );
+  }
+  const hand = c.hands.get(pin);
+  const output = isPulse(hand) || hand === 'high' || hand === 'low';
+  return <span className={`by-program ${output && hand !== 'low' ? 'on' : ''}`}>{isPulse(hand) ? `PWM ${percent(hand.duty)}` : hand === 'high' ? '1' : hand === 'low' ? '0' : text(T.pinIn)}</span>;
+}
+
 /** How long a switching pin is on, and how fast it switches. */
 export function PinPulse({ hands, setHands, placed, item, pin }: Setting) {
   const text = useText();
@@ -92,17 +114,23 @@ export function PinPulse({ hands, setHands, placed, item, pin }: Setting) {
 }
 
 /** Voltage and current of a pin, and the switch for it on a board. */
-export function PinNow({ hands, setHands, solved, placed, item, pin }: Place & { pin: string }) {
+export function PinNow({ hands, setHands, solved, run, placed, item, pin }: Place & { pin: string }) {
   const text = useText();
   const round = useRound();
   const p = item.pins.find((x) => x.id === pin);
   const state = hands.get(placed.uid)?.pins?.[pin];
   const volts = solved.volts(placed.uid, pin);
   const amps = Math.abs(solved.amps(placed.uid, pin));
-  const isIo = item.kind === 'board' && p?.kind === 'io';
+  const isIo = item.kind === 'board' && p?.kind === 'io' && !run.controller(placed.uid);
   return (
     <section className="now">
       <h3>{text(T.powerNow)}</h3>
+      {p?.kind === 'io' && run.controller(placed.uid) && (
+        <p className="programmed">
+          {text(T.pinByProgram)}
+          <PinByProgram run={run} placed={placed} pin={pin} />
+        </p>
+      )}
       {isIo && <PinSwitch hands={hands} setHands={setHands} placed={placed} item={item} pin={pin} />}
       {isIo && <PinPulse hands={hands} setHands={setHands} placed={placed} item={item} pin={pin} />}
       {isIo && (!state || state === 'up') && (
@@ -302,7 +330,8 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
         </section>
       )}
       {boards.map(({ placed, item }) => {
-        const pins = pinsToSet(item, (pin) => !!nets.of(placed.uid, pin));
+        const c = props.run.controller(placed.uid);
+        const pins = pinsToSet(item, (pin) => !!nets.of(placed.uid, pin) || !!c?.used.has(c.board.numbers.get(pin) ?? -1)).filter((pin) => !c || c.used.has(c.board.numbers.get(pin) ?? -1));
         return (
           pins.length > 0 && (
             <section key={placed.uid} className="now">
@@ -315,10 +344,16 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
                     <li key={pin}>
                       <button type="button" className="pin-name" onClick={() => item.pins.some((p) => p.id === pin) && onPick({ type: 'pin', uid: placed.uid, pin })}>
                         <code>{pin}</code>
-                        <em>{volts !== undefined ? `${round(volts)} V` : asked || solved.short ? '' : text(T.pinFloats)}</em>
+                        <em>{volts !== undefined ? `${round(volts)} V` : asked || solved.short || c ? '' : text(T.pinFloats)}</em>
                       </button>
-                      <PinSwitch {...props} placed={placed} item={item} pin={pin} />
-                      <PinPulse {...props} placed={placed} item={item} pin={pin} />
+                      {c ? (
+                        <PinByProgram run={props.run} placed={placed} pin={pin} />
+                      ) : (
+                        <>
+                          <PinSwitch {...props} placed={placed} item={item} pin={pin} />
+                          <PinPulse {...props} placed={placed} item={item} pin={pin} />
+                        </>
+                      )}
                     </li>
                   );
                 })}

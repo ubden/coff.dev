@@ -146,7 +146,7 @@ function CircuitCard({ project, items, onPoint, onPick, power }: Props) {
           ))}
         </dl>
       </details>
-      <p className="quiet foot">{text(power ? T.powerAssumed : T.noSimulation)}</p>
+      <p className="quiet foot">{power ? `${text(T.powerAssumed)}${power.run.programs.size ? ` ${text(T.programAssumed)}` : ''}` : text(T.powerIsOff)}</p>
     </>
   );
 }

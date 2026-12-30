@@ -319,6 +319,12 @@ export class Bench {
     this.still = false;
   }
 
+  /** The program of a board is gone: its pins are in the hands of the person again. */
+  release(uid: string): void {
+    for (const key of [...this.driven.keys()]) if (key.startsWith(pinKey(uid, ''))) this.driven.delete(key);
+    this.setHands(this.hands);
+  }
+
   /** Volts of a pin at this very moment, measured against another one. Undefined when nothing holds it. */
   probe(uid: string, pin: string, ground: string): number | undefined {
     if (this.short || this.lost) return undefined;

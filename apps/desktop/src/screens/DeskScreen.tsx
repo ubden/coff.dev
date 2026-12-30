@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Entry } from 'virtual:catalogue';
 import { fileName, handOver, MOD } from '../files.ts';
 import { Button } from '../parts/Button.tsx';
+import { CodePane } from '../parts/CodePane.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
@@ -42,13 +43,22 @@ export function DeskScreen() {
   const [blackNext, setBlackNext] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; title: string; note: string } | null>(null);
   const [sheet, setSheet] = useState(false);
-  const [shelf, setShelf] = useState(() => window.innerWidth > 820);
+  /** The left column holds the parts or the program. */
+  const [side, setSide] = useState<'parts' | 'program' | null>(() => (window.innerWidth <= 820 ? null : project.items.some((i) => i.code) ? 'program' : 'parts'));
+  const shelf = side === 'parts';
+  const coding = side === 'program';
+  const setShelf = (to: boolean) => setSide(to ? 'parts' : null);
+  const setCoding = (to: boolean) => setSide(to ? 'program' : window.innerWidth > 820 ? 'parts' : null);
 
   // Forget what is picked when it is gone, for example after an undo step.
   const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : uidsOf(picked).every((uid) => project.items.some((i) => i.uid === uid)));
   const current = alive ? picked : null;
   useEffect(() => setPointed([]), [current, project]);
   useEffect(() => (setPicked(null), setOn(false), setMetering(false), setLeads(NO_LEADS), setHands(new Map())), [id]);
+  // A circuit that comes with a program shows it.
+  useEffect(() => {
+    if (window.innerWidth > 820 && project.items.some((i) => i.code)) setSide('program');
+  }, [id]);
 
   const run = useRun(on, project, items, hands);
   const solved = run?.solved;
@@ -61,6 +71,9 @@ export function DeskScreen() {
     const red = placedLeads.red.flatMap((end, i) => (end ? [{ end, color: Number.parseInt(LEADS[i]![look === 'light' ? 'light' : 'dark'].slice(1), 16) }] : []));
     return placedLeads.black ? [...red, { end: placedLeads.black, color: 0x2a3338 }] : red;
   }, [metering, placedLeads, look]);
+
+  const alone = !run?.programs.size && project.items.some((i) => items.get(i.item)?.kind === 'board');
+  const ribbon = run && (run.paused ? T.timeStopped : run.speed < 0.85 ? T.tooFast : alone ? T.powerNote : null);
 
   const switchOn = (to: boolean) => {
     setOn(to);
@@ -130,12 +143,14 @@ export function DeskScreen() {
         f();
       };
       if (mod && low === 's') return act(save);
+      if (mod && e.key === 'Enter' && !e.defaultPrevented && !(e.target as HTMLElement).closest('dialog')) return act(() => (on ? switchOn(false) : undefined, switchOn(true)));
       if ((e.target as HTMLElement).closest('input, textarea, select, dialog')) return;
       if (mod && low === 'z') return act(e.shiftKey ? redoStep : undoStep);
       if (mod && low === 'y') return act(redoStep);
       if (e.key === 'Escape') return act(() => (desk.current?.cancel() ? undefined : setPicked(null)));
       if (!mod && low === 'f') return act(() => (solid ? world.current?.fit() : desk.current?.fit()));
       if (!mod && low === 'e') return act(() => switchOn(!on));
+      if (!mod && low === 'p') return act(() => setCoding(!coding));
       if (!mod && low === 'm') return act(() => switchMeter(!metering));
       if (mod && low === 'a') return act(() => setPicked(itemsTarget(project.items.map((i) => i.uid))));
       if (!current) return;
@@ -201,7 +216,7 @@ export function DeskScreen() {
   };
 
   return (
-    <div className={`desk ${shelf ? '' : 'no-shelf'}`}>
+    <div className={`desk ${coding ? 'coding' : shelf ? '' : 'no-shelf'}`}>
       <div className="toolbar" role="toolbar">
         <Button look="plain" icon="panel" label={text(T.parts)} aria-pressed={shelf} onClick={() => setShelf(!shelf)} />
         <input className="title" aria-label={text(T.projectName)} placeholder={text(T.untitled)} value={project.name} onChange={(e) => edit({ ...project, name: e.target.value }, 'name')} />
@@ -217,6 +232,10 @@ export function DeskScreen() {
             {text(T.solid)}
           </button>
         </div>
+        <button type="button" className="toggle program-toggle" aria-pressed={coding} title={text(T.programHintKey)} onClick={() => setCoding(!coding)}>
+          <Icon name="code" />
+          {text(T.program)}
+        </button>
         <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHint)} onClick={() => switchOn(!on)}>
           <Icon name="bolt" />
           {text(T.powerOn)}
@@ -227,6 +246,17 @@ export function DeskScreen() {
         </button>
       </div>
       {shelf && <Shelf onTake={(e, at) => void take(e, at)} />}
+      {coding && (
+        <CodePane
+          project={project}
+          items={items}
+          run={run}
+          picked={current && 'uid' in current ? current.uid : undefined}
+          onCode={(uid, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? { ...i, code } : i)) }, `code.${uid}`)}
+          onPower={switchOn}
+          onClose={() => setCoding(false)}
+        />
+      )}
       <div className={`stage ${metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
         {solid ? (
           <WorldView world={world} project={project} items={items} picked={current} live={run?.source ?? null} onPick={click} />
@@ -239,7 +269,7 @@ export function DeskScreen() {
             {text(T.emptyDeskText)}
           </div>
         )}
-        {solved && (solved.short ? <p className="ribbon short">{text(T.powerShort).replace('{}', solved.short.pin)}</p> : <p className="ribbon">{text(run!.paused ? T.timeStopped : run!.speed < 0.85 ? T.tooFast : T.powerNote).replace('{}', String(Math.max(1, Math.round(run!.speed * 100))))}</p>)}
+        {solved && (solved.short ? <p className="ribbon short">{text(T.powerShort).replace('{}', solved.short.pin)}</p> : ribbon && <p className="ribbon">{text(ribbon).replace('{}', String(Math.max(1, Math.round(run!.speed * 100))))}</p>)}
         {wiring && <p className="ribbon low">{text(T.wiringHint)}</p>}
         <div className="zoom">
           <Button look="plain" icon="plus" label={text(T.zoomIn)} onClick={() => (solid ? world.current?.zoomBy(1.35) : desk.current?.zoomBy(1.5))} />
