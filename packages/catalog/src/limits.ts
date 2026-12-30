@@ -1,4 +1,4 @@
-import type { PropValues } from './compose.ts';
+import { propOf, type PropValues } from './props.ts';
 import type { Item, Limit, Pin, PinLimitName, Text } from './types.ts';
 
 export interface LimitInfo {
@@ -132,6 +132,6 @@ export function isLimitName(name: string): name is LimitName {
 export function limitOf(item: Item, name: LimitName, at: { pin?: Pin; props?: PropValues | undefined } = {}): Limit | undefined {
   const limit = at.pin?.limits?.[name as PinLimitName] ?? item.limits[name];
   if (!limit?.by) return limit;
-  const value = limit.by.values[String(at.props?.[limit.by.prop] ?? item.props?.[limit.by.prop]?.default)];
+  const value = limit.by.values[String(propOf(item, at.props, limit.by.prop))];
   return value === undefined ? limit : { ...limit, value };
 }

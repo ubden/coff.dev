@@ -1,4 +1,5 @@
-import { BLEED, drawItem, type PropValues } from './compose.ts';
+import { BLEED, drawItem } from './compose.ts';
+import type { PropValues } from './props.ts';
 import { toCanvas } from './render.ts';
 import type { Item } from './types.ts';
 

@@ -185,6 +185,8 @@ export interface Item {
   internal?: string[];
   /** Groups of pins that are one wire inside the item. */
   joined?: string[][];
+  /** Pairs of pins that a button, a switch or a knob connects: ["2", "1"] and ["2", "3"] for a switch with three legs. */
+  contacts?: [string, string][];
   drawing: Shape[];
   limits: Record<string, Limit>;
   /** Addresses a part can have on the I2C bus, the one it is delivered with first: ["0x76", "0x77"]. */

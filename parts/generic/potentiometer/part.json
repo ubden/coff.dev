@@ -17,6 +17,7 @@
     {"id": "2", "at": [5.7, 13.3], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Kayan uç. Gerilimi 1 ile 3'ün gerilimleri arasındadır ve mili çevirdikçe değişir.", "en": "The wiper. Its voltage lies between those of 1 and 3 and changes as you turn the shaft."}, "source": "datasheet"}]},
     {"id": "3", "at": [8.24, 13.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Direncin öbür ucu. Mili sağa çevirdikçe ortadaki bacak bu uca yaklaşır.", "en": "The other end of the resistor. Turning the shaft to the right brings the middle leg closer to this end."}, "source": "datasheet"}]}
   ],
+  "contacts": [["2", "1"], ["2", "3"]],
   "drawing": [
     {"use": "leg", "at": [3.16, 11], "to": [0, 2.3], "width": 0.8},
     {"use": "leg", "at": [5.7, 11], "to": [0, 2.3], "width": 0.8},

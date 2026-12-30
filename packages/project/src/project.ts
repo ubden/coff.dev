@@ -168,13 +168,24 @@ export function readProject(text: string): Project {
   for (const i of data.items) {
     if (typeof i.uid !== 'string' || typeof i.item !== 'string' || !Array.isArray(i.at) || !number(i.at[0]) || !number(i.at[1])) throw new Error('structure');
     if (![0, 90, 180, 270].includes(i.rot) || uids.has(i.uid)) throw new Error('structure');
+    if (i.name !== undefined && typeof i.name !== 'string') throw new Error('structure');
+    if (i.props !== undefined && (typeof i.props !== 'object' || i.props === null || Array.isArray(i.props))) throw new Error('structure');
     uids.add(i.uid);
   }
   const wires = data.wires.filter((w) => {
     if (!Array.isArray(w.from) || !Array.isArray(w.to)) throw new Error('structure');
     return uids.has(w.from[0]) && uids.has(w.to[0]);
   });
-  return { format: 1, name: data.name, items: data.items, wires: wires.map((w) => (WIRE_COLORS.includes(w.color) ? w : { ...w, color: 'green' })) };
+  const project: Project = { format: 1, name: data.name, items: data.items, wires: [] };
+  const ids = new Set(uids);
+  for (const w of wires) {
+    // Every wire needs an id of its own, or the desk would draw only one of them.
+    const own = typeof w.id === 'string' && !ids.has(w.id);
+    const id = own ? w.id : freshId({ ...project, wires: [...project.wires, ...wires.filter((o) => typeof o.id === 'string')] }, 'w');
+    ids.add(id);
+    project.wires.push({ id, from: w.from, to: w.to, color: WIRE_COLORS.includes(w.color) ? w.color : 'green' });
+  }
+  return project;
 }
 
 export const writeProject = (p: Project): string => `${JSON.stringify(p, null, 1)}\n`;

@@ -1,0 +1,17 @@
+import type { Item } from './types.ts';
+
+export type PropValues = Record<string, string | number>;
+
+/** What was chosen if the item knows it, otherwise the default. Files written by hand or by a newer version can hold anything. */
+export function propOf(item: Pick<Item, 'props'>, values: PropValues | undefined, name: string): string | number | undefined {
+  const prop = item.props?.[name];
+  const value = values?.[name];
+  if (!prop) return value;
+  if (prop.type === 'choice') return prop.options.some((o) => o.value === value) ? value : prop.default;
+  return typeof value === 'number' && value >= prop.min && value <= prop.max ? value : prop.default;
+}
+
+/** All settings of an item, filled up with the defaults. */
+export function allProps(item: Pick<Item, 'props'>, values?: PropValues): PropValues {
+  return Object.fromEntries(Object.keys(item.props ?? {}).map((name) => [name, propOf(item, values, name)!]));
+}

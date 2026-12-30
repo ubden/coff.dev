@@ -1,8 +1,7 @@
 import { darker, lighter, n, Pen, rectPath, type Material, type Op, type Solid } from './pen.ts';
+import { allProps, type PropValues } from './props.ts';
 import { SYMBOLS, type Light, type Screen, type Shape, type SymbolDef, type SymbolName } from './symbols/index.ts';
 import type { Item, PcbColor, Pin, Point, Text } from './types.ts';
-
-export type PropValues = Record<string, string | number>;
 
 const PCB: Record<PcbColor, string> = {
   black: '#17191b',
@@ -20,10 +19,6 @@ export const titleOf = (item: Pick<Item, 'name' | 'title'>): Text => item.title 
 /** The maker. Things without a maker, such as a resistor, have none to show. */
 export const brandOf = (item: Pick<Item, 'brand'>): string | undefined => (item.brand === 'Generic' ? undefined : item.brand);
 
-export function defaultProps(item: Item): PropValues {
-  return Object.fromEntries(Object.entries(item.props ?? {}).map(([k, p]) => [k, p.default]));
-}
-
 interface Resolved {
   use: SymbolName;
   at: Point;
@@ -35,7 +30,7 @@ interface Resolved {
 
 /** Fills in "$name" parameters from the item's props. */
 function resolve(item: Item, values: PropValues): Resolved[] {
-  const props = { ...defaultProps(item), ...values };
+  const props = allProps(item, values);
   return item.drawing.map((shape) => {
     const params = Object.fromEntries(
       Object.entries(shape).map(([k, v]) => [k, typeof v === 'string' && v.startsWith('$') ? props[v.slice(1)] : v]),

@@ -43,6 +43,7 @@ node tools/check-items.ts --svg out <part of the folder name>     then open out/
 - `optional`: a pin that usually stays free, for example the second bus of a sensor. The app does not suggest a wire for it.
 - `notes`: things a beginner would trip over. `danger` can damage something, `caution` causes wrong behaviour, `info` is good to know.
 - `joined`: pins that are the same wire inside the item, for example all GND pins.
+- `contacts`: pairs of pins that a button, switch or knob connects. A button has one pair, `[["1", "3"]]`; a switch with three legs has two, the common leg first: `[["2", "1"], ["2", "3"]]`. A potentiometer gives its wiper and both ends in the same way. Every part of the category `switch` needs it; the wiring check looks through these pairs.
 
 ## Limits
 

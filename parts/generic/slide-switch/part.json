@@ -14,6 +14,7 @@
     {"id": "2", "label": "COM", "at": [5.8, 7.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Ortak bacak. Sürgünün yerine göre 1'e ya da 3'e bağlanır.", "en": "The common leg. It is connected to 1 or to 3, depending on the slider."}, "source": "datasheet"}]},
     {"id": "3", "at": [8.34, 7.3], "kind": "passive", "style": "lead", "side": "bottom"}
   ],
+  "contacts": [["2", "1"], ["2", "3"]],
   "drawing": [
     {"use": "leg", "at": [3.26, 3.4], "to": [0, 3.9], "width": 0.6},
     {"use": "leg", "at": [5.8, 3.4], "to": [0, 3.9], "width": 0.6},

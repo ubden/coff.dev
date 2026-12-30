@@ -19,8 +19,8 @@ const holes = Array.from({ length: 5 }, (_, r) => Array.from({ length: 10 }, (_,
 export const catalogue: Items = new Map(
   [
     item('uno', {
-      kind: 'board', category: 'board', size: [60, 50], volts: { logicVolts: 5, ioVoltsMax: 5.5, inputHighVoltsMin: 3, ioMilliampsSafe: 20, railMilliampsMax: 400 },
-      pins: [pin('5V', 'rail', [1, 1], { volts: 5 }), pin('3V3', 'rail', [1, 4], { volts: 3.3, limits: { railMilliampsMax: { value: 50, source: 's' } } }), pin('GND1', 'ground', [1, 7]), pin('GND2', 'ground', [1, 10]), pin('D2', 'io', [1, 13]), pin('D3', 'io', [1, 16], { functions: ['PWM'] }), pin('A4', 'io', [1, 19], { functions: ['ADC4', 'I2C SDA'] }), pin('A5', 'io', [1, 22], { functions: ['ADC5', 'I2C SCL'] }), pin('A0', 'io', [1, 25], { functions: ['ADC0'] })],
+      kind: 'board', category: 'board', size: [60, 50], volts: { supplyVoltsMin: 7, supplyVoltsMax: 12, logicVolts: 5, ioVoltsMax: 5.5, inputHighVoltsMin: 3, ioMilliampsSafe: 20, ioMilliampsMax: 40, railMilliampsMax: 400 },
+      pins: [pin('5V', 'rail', [1, 1], { volts: 5 }), pin('3V3', 'rail', [1, 4], { volts: 3.3, limits: { railMilliampsMax: { value: 50, source: 's' } } }), pin('GND1', 'ground', [1, 7]), pin('GND2', 'ground', [1, 10]), pin('D2', 'io', [1, 13]), pin('D3', 'io', [1, 16], { functions: ['PWM'] }), pin('A4', 'io', [1, 19], { functions: ['ADC4', 'I2C SDA'] }), pin('A5', 'io', [1, 22], { functions: ['ADC5', 'I2C SCL'] }), pin('A0', 'io', [1, 25], { functions: ['ADC0'] }), pin('VIN', 'supply', [1, 28], { volts: 9 })],
       joined: [['GND1', 'GND2']],
     }),
     item('esp', {
@@ -29,6 +29,11 @@ export const catalogue: Items = new Map(
     }),
     item('led', { category: 'led', size: [5, 10], limits: { forwardVolts: { value: 2, source: 's', by: { prop: 'color', values: { blue: 3.3 } } }, forwardMilliampsMax: { value: 30, source: 's' } }, props: { color: { type: 'choice', label: text, default: 'red', options: [{ value: 'red', label: text }, { value: 'blue', label: text }] } }, pins: [pin('A', 'passive', [1.23, 8], { style: 'lead' }), pin('K', 'passive', [3.77, 8], { style: 'lead' })] }),
     item('resistor', { category: 'passive', size: [12, 3], pins: [pin('1', 'passive', [0.92, 1.5], { style: 'lead' }), pin('2', 'passive', [11.08, 1.5], { style: 'lead' })], props: { ohms: { type: 'number', label: text, unit: 'Ω', default: 220, min: 1, max: 1e6 } } }),
+    item('press', { category: 'switch', pins: [pin('1', 'passive', [1, 1]), pin('2', 'passive', [1, 8]), pin('3', 'passive', [6, 1]), pin('4', 'passive', [6, 8])], joined: [['1', '2'], ['3', '4']], contacts: [['1', '3']] }),
+    item('slide', { category: 'switch', pins: [pin('1', 'passive', [1, 1]), pin('2', 'passive', [3, 1]), pin('3', 'passive', [5, 1])], contacts: [['2', '1'], ['2', '3']] }),
+    item('knob', { category: 'passive', pins: [pin('1', 'passive', [1, 1]), pin('2', 'passive', [3, 1], { functions: ['ANALOG OUT'] }), pin('3', 'passive', [5, 1])], contacts: [['2', '1'], ['2', '3']], props: { ohms: { type: 'number', label: text, unit: 'Ω', default: 10000, min: 1000, max: 1e6 } } }),
+    item('ldr', { category: 'passive', pins: [pin('1', 'passive', [1, 1]), pin('2', 'passive', [3, 1])] }),
+    item('regulator', { category: 'chip', volts: { supplyVoltsMin: 7, supplyVoltsMax: 35 }, pins: [pin('IN', 'supply', [1, 1]), pin('GND', 'ground', [3, 1]), pin('OUT', 'rail', [5, 1], { volts: 5 })] }),
     item('sonar', { volts: { supplyVoltsMin: 4.5, supplyVoltsMax: 5.5, supplyMilliamps: 15 }, pins: [pin('VCC', 'supply', [1, 9]), pin('TRIG', 'input', [3, 9]), pin('ECHO', 'output', [5, 9]), pin('GND', 'ground', [7, 9])] }),
     item('bme', { volts: { supplyVoltsMin: 1.71, supplyVoltsMax: 3.6, supplyMilliamps: 1, ioVoltsMax: 3.6 }, i2c: { addresses: ['0x76', '0x77'], source: 's' }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('SCL', 'input', [5, 9], { functions: ['I2C SCL'] }), pin('SDA', 'io', [7, 9], { functions: ['I2C SDA'] }), pin('INT', 'output', [9, 9], { optional: true })] }),
     item('button3v', { volts: { supplyVoltsMin: 3, supplyVoltsMax: 3.6, ioVoltsMax: 3.6 }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('IN', 'input', [5, 9])] }),

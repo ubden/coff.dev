@@ -1,5 +1,5 @@
 import { isLimitName } from './limits.ts';
-import { BLEED, drawItem, defaultProps, symbolBoxes } from './compose.ts';
+import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { SYMBOLS } from './symbols/index.ts';
 import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
 
@@ -9,14 +9,23 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'ownSupply'];
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
 export function validateItem(data: unknown, folder?: string): string[] {
   const problems: string[] = [];
-  const bad = (where: string, what: string) => problems.push(`${where}: ${what}`);
-  if (typeof data !== 'object' || data === null) return ['the file is not an object'];
+  try {
+    check(data, folder, problems);
+  } catch (e) {
+    problems.push(`the file is built wrongly somewhere: ${(e as Error).message}`);
+  }
+  return problems;
+}
+
+function check(data: unknown, folder: string | undefined, problems: string[]): void {
+  const bad = (where: string, what: string): void => void problems.push(`${where}: ${what}`);
+  if (typeof data !== 'object' || data === null) return void problems.push('the file is not an object');
   const item = data as Item;
 
   const text = (where: string, t: Text | undefined) => {
@@ -46,7 +55,7 @@ export function validateItem(data: unknown, folder?: string): string[] {
   if (!item.name) bad('name', 'is missing');
   if (item.title) text('title', item.title);
   text('summary', item.summary);
-  if (!point('size', item.size)) return problems;
+  if (!point('size', item.size)) return;
 
   // Sources
   const sources = new Set<string>();
@@ -79,7 +88,7 @@ export function validateItem(data: unknown, folder?: string): string[] {
   const pins = new Set<string>();
   const spots = new Map<string, string>();
   const [w, h] = item.size;
-  if (!Array.isArray(item.pins)) return [...problems, 'pins: is missing'];
+  if (!Array.isArray(item.pins)) return bad('pins', 'is missing');
   for (const p of item.pins) {
     const where = `pin ${p.id}`;
     for (const key of Object.keys(p)) if (!PIN_KEYS.includes(key)) bad(where, `unknown field "${key}"`);
@@ -118,6 +127,12 @@ export function validateItem(data: unknown, folder?: string): string[] {
       joinedPins.add(id);
     }
   }
+
+  for (const pair of item.contacts ?? []) {
+    if (pair.length !== 2 || pair[0] === pair[1]) bad('contacts', 'each entry needs two different pins');
+    for (const id of pair) if (!pins.has(id)) bad('contacts', `pin "${id}" does not exist`);
+  }
+  if (item.category === 'switch' && !item.contacts) bad('contacts', 'say which pins the switch connects');
 
   // Limits
   for (const [name, limit] of Object.entries(item.limits ?? {})) {
@@ -184,7 +199,7 @@ export function validateItem(data: unknown, folder?: string): string[] {
   // The drawing itself must work and stay near the item.
   if (!problems.length) {
     try {
-      const svg = JSON.stringify(drawItem(item, defaultProps(item)));
+      const svg = JSON.stringify(drawItem(item));
       if (/NaN|Infinity|undefined/.test(svg)) bad('drawing', 'contains a broken number');
       for (const { name, box } of symbolBoxes(item)) {
         const [x, y, bw, bh] = box;
@@ -194,5 +209,4 @@ export function validateItem(data: unknown, folder?: string): string[] {
       bad('drawing', `cannot be drawn: ${(e as Error).message}`);
     }
   }
-  return problems;
 }

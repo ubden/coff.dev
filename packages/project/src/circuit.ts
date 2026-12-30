@@ -1,0 +1,259 @@
+import { limitOf, propOf, type Item, type Pin } from '@coff/catalog';
+import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
+import type { Items, Placed, Project } from './project.ts';
+
+/** A pin that gives a voltage. */
+export interface Rail extends Contact {
+  volts: number;
+}
+
+/** A net and what the rules need to know about it. */
+export interface Known {
+  net: Net;
+  /** Everything but the holes of breadboards. */
+  real: Contact[];
+  rails: Rail[];
+  /** Ground of a board or a battery. */
+  grounds: Contact[];
+  /** Ground pins of parts. They wait for a ground, they are none. */
+  minus: Contact[];
+  volts: number | undefined;
+  ways: Way[];
+}
+
+/** A connection between two nets that goes through a part. */
+interface Way {
+  /** The same in both directions. */
+  id: number;
+  /** Two resistors side by side are one way. */
+  uids: string[];
+  to: Known;
+  kind: 'resistor' | 'track' | 'contact' | 'knob' | 'unknown' | 'diode';
+  ohms: number;
+  /** Volts a diode takes for itself. */
+  drop: number;
+  /** For a diode: current flows from here to there. */
+  forward: boolean;
+}
+
+/** How a net is reached: by wire, only while a switch is closed, or only at the end of a knob. */
+export type How = 'wire' | 'closed' | 'turned';
+
+export interface Stop {
+  k: Known;
+  ohms: number;
+  drop: number;
+  how: How;
+  used: string[];
+  /** The part that touches this net on the way. */
+  last: string;
+}
+
+export const isBreadboard = (c: Contact): boolean => c.item.category === 'breadboard';
+export const isSignal = (c: Contact): boolean => c.pin.kind === 'io' || c.pin.kind === 'input' || c.pin.kind === 'output';
+export const isDiode = (item: Item): boolean => item.category === 'semiconductor' && item.pins.length === 2 && item.pins.some((p) => p.id === 'A') && item.pins.some((p) => p.id === 'K');
+const isPower = (item: Item): boolean => item.category === 'power';
+
+/** A source is a board or a battery. A regulator gives a voltage too, but lives on another source. */
+export const givesPower = (item: Item): boolean => item.kind === 'board' || (item.pins.some((p) => p.kind === 'rail' && p.volts !== undefined) && !item.pins.some((p) => p.kind === 'supply'));
+
+const worse = (a: How, b: How): How => (a === 'turned' || b === 'turned' ? 'turned' : a === 'closed' || b === 'closed' ? 'closed' : 'wire');
+export const worst = (...list: How[]): How => list.reduce(worse, 'wire');
+
+/** Resistance of a wire. A closed switch has it too, so that the sums stay finite. */
+const WIRE_OHMS = 0.01;
+
+export class Circuit {
+  readonly nets: Nets;
+  readonly all: { placed: Placed; item: Item }[];
+  readonly known = new Map<Net, Known>();
+  private count = 0;
+
+  constructor(project: Project, items: Items) {
+    this.nets = buildNets(project, items);
+    this.all = project.items.flatMap((placed) => {
+      const item = items.get(placed.item);
+      return item && item.category !== 'breadboard' ? [{ placed, item }] : [];
+    });
+    for (const net of this.nets.list) {
+      const real = net.contacts.filter((c) => !isBreadboard(c));
+      const rails = real.flatMap((c) => (c.pin.kind === 'rail' && c.pin.volts !== undefined ? [{ ...c, volts: c.pin.volts + this.below(c) }] : []));
+      let grounds = real.filter((c) => c.pin.kind === 'ground' && givesPower(c.item));
+      // The minus of one battery on the plus of the next: they stand in a row, nothing is shorted.
+      if (rails.length && grounds.length && rails.every((r) => isPower(r.item) && !this.ring(r)) && grounds.every((g) => isPower(g.item) && !rails.some((r) => r.placed.uid === g.placed.uid))) grounds = [];
+      const minus = real.filter((c) => c.pin.kind === 'ground' && !givesPower(c.item));
+      this.known.set(net, { net, real, rails, grounds, minus, volts: rails.length ? Math.max(...rails.map((r) => r.volts)) : undefined, ways: [] });
+    }
+    for (const { placed, item } of this.all) this.link(placed, item);
+  }
+
+  at(p: Placed, pin: string): Known | undefined {
+    const net = this.nets.of(p.uid, pin);
+    return net && this.known.get(net);
+  }
+
+  /** The battery whose plus holds the minus of this one. */
+  private under(c: Contact): Contact | undefined {
+    if (!isPower(c.item)) return undefined;
+    const minus = c.item.pins.find((p) => p.kind === 'ground');
+    const net = minus && this.nets.of(c.placed.uid, minus.id);
+    return net?.contacts.find((o) => o.pin.kind === 'rail' && o.pin.volts !== undefined && isPower(o.item) && o.placed.uid !== c.placed.uid);
+  }
+
+  /** All batteries under this one, or undefined when they bite their own tail. */
+  private stack(c: Contact): Contact[] | undefined {
+    const list: Contact[] = [];
+    const seen = new Set([c.placed.uid]);
+    for (let next = this.under(c); next; next = this.under(next)) {
+      if (seen.has(next.placed.uid)) return undefined;
+      seen.add(next.placed.uid);
+      list.push(next);
+    }
+    return list;
+  }
+
+  private below = (c: Contact): number => (this.stack(c) ?? []).reduce((sum, o) => sum + o.pin.volts!, 0);
+  private ring = (c: Contact): boolean => this.stack(c) === undefined;
+
+  /** Enters what a part connects: resistors, switches, knobs, diodes and lights. */
+  private link(placed: Placed, item: Item): void {
+    const join = (a: string, b: string, kind: Way['kind'], ohms = 0, drop = 0) => {
+      const [x, y] = [this.at(placed, a), this.at(placed, b)];
+      if (!x || !y || x === y) return;
+      const id = this.count++;
+      for (const [from, to, forward] of [[x, y, true], [y, x, false]] as const) {
+        const twin = kind === 'resistor' ? from.ways.find((w) => w.to === to && w.kind === 'resistor') : undefined;
+        if (twin) {
+          twin.ohms = 1 / (1 / twin.ohms + 1 / ohms);
+          twin.uids.push(placed.uid);
+        } else from.ways.push({ id, uids: [placed.uid], to, kind, ohms, drop, forward });
+      }
+    };
+    const ohms = propOf(item, placed.props, 'ohms');
+    const [first, second] = item.pins as [Pin, Pin];
+    if (item.contacts) {
+      const knob = typeof ohms === 'number';
+      for (const [a, b] of item.contacts) join(a, b, knob ? 'knob' : 'contact', knob ? ohms / 2 : 0);
+      const ends = item.contacts.map(([, b]) => b);
+      if (knob && ends.length === 2) join(ends[0]!, ends[1]!, this.at(placed, item.contacts[0]![0]) ? 'track' : 'resistor', ohms);
+    } else if (item.pins.length !== 2) return;
+    else if (item.category === 'led' || isDiode(item)) join('A', 'K', 'diode', 0, limitOf(item, 'forwardVolts', placed)?.value ?? 0);
+    else if (item.category !== 'passive') return;
+    else if (typeof ohms === 'number') join(first.id, second.id, 'resistor', ohms);
+    // Light and heat change it, so it can be anything.
+    else if (!item.limits.voltsMax) join(first.id, second.id, 'unknown');
+  }
+
+  /**
+   * Every net the current reaches from here, the way with the least resistance first. "up" goes against
+   * the current to its source, "down" follows it to ground; that decides which way a diode lets it pass.
+   */
+  walk(from: Known, uid: string, way: 'up' | 'down'): Stop[] {
+    const done: Stop[] = [];
+    const open: Stop[] = [{ k: from, ohms: 0, drop: 0, how: 'wire', used: [uid], last: uid }];
+    while (open.length) {
+      let i = 0;
+      for (let j = 1; j < open.length; j++) if (open[j]!.ohms < open[i]!.ohms) i = j;
+      const step = open.splice(i, 1)[0]!;
+      if (done.some((d) => d.k === step.k)) continue;
+      done.push(step);
+      if (step.k.rails.length || step.k.grounds.length) continue;
+      for (const w of step.k.ways) {
+        if (w.kind === 'unknown' || w.uids.some((u) => step.used.includes(u))) continue;
+        if (w.kind === 'diode' && w.forward !== (way === 'down')) continue;
+        open.push({
+          k: w.to,
+          ohms: step.ohms + (w.kind === 'knob' ? 0 : w.ohms),
+          drop: step.drop + w.drop,
+          how: worse(step.how, w.kind === 'knob' ? 'turned' : w.kind === 'contact' ? 'closed' : 'wire'),
+          used: [...step.used, ...w.uids],
+          last: w.uids.join('+'),
+        });
+      }
+    }
+    return done;
+  }
+
+  /** This net and those it is joined with while a switch is closed or, with "knobs", a knob is at its end. */
+  near(from: Known, knobs = false): Stop[] {
+    const done: Stop[] = [{ k: from, ohms: 0, drop: 0, how: 'wire', used: [], last: '' }];
+    for (const step of done) {
+      if (step.k !== from && (step.k.rails.length || step.k.grounds.length)) continue;
+      for (const w of step.k.ways) {
+        if (!(w.kind === 'contact' || (knobs && w.kind === 'knob')) || w.uids.some((u) => step.used.includes(u)) || done.some((d) => d.k === w.to)) continue;
+        done.push({ k: w.to, ohms: 0, drop: 0, how: worse(step.how, w.kind === 'knob' ? 'turned' : 'closed'), used: [...step.used, ...w.uids], last: w.uids.join('+') });
+      }
+    }
+    return done;
+  }
+
+  /**
+   * Highest voltage a net can have when it hangs on resistors. "held" says which nets have a voltage of
+   * their own. Every switch, knob and light dependent resistor is tried at both of its ends.
+   */
+  throughResistors(from: Known, held: (k: Known) => number | undefined): number | undefined {
+    const index = new Map<Known, number>();
+    const free = [from];
+    index.set(from, 0);
+    const fixed = new Map<Known, number>();
+    const ends = new Map<number, Way>();
+    for (const k of free) {
+      for (const w of k.ways) {
+        if (w.kind === 'diode') continue;
+        if (w.kind !== 'resistor' && w.kind !== 'track') ends.set(w.id, w);
+        if (index.has(w.to) || fixed.has(w.to)) continue;
+        const volts = w.to.grounds.length ? 0 : (w.to.volts ?? held(w.to));
+        if (volts !== undefined) fixed.set(w.to, volts);
+        else index.set(w.to, free.push(w.to) - 1);
+      }
+    }
+    if (![...fixed.values()].some((x) => x > 0)) return undefined;
+
+    /** Conductance of a way while one of them is pushed to its end. */
+    const lets = (w: Way, end: Way | undefined): number => {
+      const here = w.id === end?.id;
+      switch (w.kind) {
+        case 'resistor':
+          return 1 / w.ohms;
+        case 'track':
+          return 0;
+        case 'knob':
+          return here ? 1 / WIRE_OHMS : 1 / (w.uids[0] === end?.uids[0] ? w.ohms * 2 : w.ohms);
+        default:
+          return here ? 1 / WIRE_OHMS : 0;
+      }
+    };
+
+    let top = 0;
+    for (const end of [undefined, ...ends.values()]) {
+      const n = free.length;
+      const rows = free.map((k, r) => {
+        const row = new Array<number>(n + 1).fill(0);
+        row[r] = 1e-9; // a little leakage, so that a loose net is at 0 V
+        for (const w of k.ways) {
+          if (w.kind === 'diode') continue;
+          const g = lets(w, end);
+          if (!g) continue;
+          row[r]! += g;
+          const c = index.get(w.to);
+          if (c === undefined) row[n]! += g * (fixed.get(w.to) ?? 0);
+          else row[c]! -= g;
+        }
+        return row;
+      });
+      top = Math.max(top, solveFirst(rows));
+    }
+    return top;
+  }
+}
+
+/** Solves the equations and gives the first unknown. The matrix is small and its diagonal is the largest. */
+function solveFirst(rows: number[][]): number {
+  const n = rows.length;
+  for (let c = n - 1; c > 0; c--)
+    for (let r = 0; r < c; r++) {
+      const f = rows[r]![c]! / rows[c]![c]!;
+      if (f) for (let i = 0; i <= n; i++) rows[r]![i]! -= f * rows[c]![i]!;
+    }
+  return rows[0]![n]! / rows[0]![0]!;
+}

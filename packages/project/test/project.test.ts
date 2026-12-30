@@ -44,6 +44,19 @@ describe('files', () => {
   it('refuses other files', () => {
     for (const bad of ['{}', '[]', 'null', '{"format":2}', '{"format":1,"name":"a","items":[{"uid":"a"}],"wires":[]}']) expect(() => readProject(bad), bad).toThrow();
   });
+  it('refuses a name or settings of the wrong kind', () => {
+    const with_ = (more: object) => JSON.stringify({ format: 1, name: 'a', items: [{ uid: 'a', item: 'led', at: [0, 0], rot: 0, ...more }], wires: [] });
+    expect(() => readProject(with_({ name: {} }))).toThrow();
+    expect(() => readProject(with_({ props: [] }))).toThrow();
+    expect(() => readProject(with_({ props: null }))).toThrow();
+    expect(readProject(with_({ props: { color: 'pink' } })).items).toHaveLength(1);
+  });
+  it('gives every wire an id of its own', () => {
+    const wire = (id?: unknown) => ({ id, from: ['u', 'D2'], to: ['u', 'D3'], color: 'red' });
+    const p = readProject(JSON.stringify({ format: 1, name: 'a', items: [{ uid: 'u', item: 'uno', at: [0, 0], rot: 0 }], wires: [wire('w1'), wire('w1'), wire(), wire(7), wire('w2')] }));
+    expect(new Set(p.wires.map((w) => w.id)).size).toBe(5);
+    expect(p.wires[4]!.id).toBe('w2');
+  });
   it('drops wires that lead nowhere', () => {
     const p = build({ u: 'uno' }, 'u.D2-x.1');
     expect(readProject(writeProject(p)).wires).toEqual([]);

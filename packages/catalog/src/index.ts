@@ -2,6 +2,7 @@ export * from './types.ts';
 export * from './limits.ts';
 export * from './pen.ts';
 export * from './render.ts';
+export * from './props.ts';
 export * from './compose.ts';
 export * from './picture.ts';
 export * from './validate.ts';

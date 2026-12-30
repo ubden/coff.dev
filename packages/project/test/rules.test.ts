@@ -53,6 +53,81 @@ describe('checkProject', () => {
     expect(rules({ u: 'uno', c: 'elko' }, 'u.3V3-c.+ c.--u.GND1')).toEqual([]);
   });
 
+  const ohm = (ohms: number) => ({ item: 'resistor', props: { ohms } });
+  const more: [string, string[], Parameters<typeof build>[0], string][] = [
+    // The board can hurt itself with its own 5 V pin
+    ['5 V on a 3.3 V pin of the same board', ['too-many-volts'], { e: 'esp' }, 'e.5V-e.IO4'],
+    ['5 V on a 5 V pin', [], { u: 'uno' }, 'u.5V-u.D2'],
+    // Buttons, switches and knobs
+    ['a button between 5V and GND', ['short-closed'], { u: 'uno', b: 'press' }, 'u.5V-b.1 b.3-u.GND1'],
+    ['a button between 5V and a pin that is tied to GND', ['short-closed'], { u: 'uno', b: 'press' }, 'u.5V-b.1 b.3-u.D2 u.D2-u.GND1'],
+    ['a button and a switch in a row that short the supply', ['short-closed'], { u: 'uno', b: 'press', s: 'slide' }, 'u.5V-b.1 b.3-s.2 s.1-u.GND1'],
+    ['a switch that chooses between 5V and GND', [], { u: 'uno', s: 'slide' }, 'u.5V-s.1 u.GND1-s.3 s.2-u.D2'],
+    ['a button with a resistor to GND', [], { u: 'uno', b: 'press', r: ohm(10000) }, 'u.5V-b.1 b.3-u.D2 u.D2-r.1 r.2-u.GND1'],
+    ['the same with 5 V on a 3.3 V board', ['too-many-volts'], { e: 'esp', b: 'press', r: ohm(10000) }, 'e.5V-b.1 b.3-e.IO4 e.IO4-r.1 r.2-e.GND'],
+    ['a knob between 5V and GND on a 3.3 V board', ['too-many-volts'], { e: 'esp', p: 'knob' }, 'e.5V-p.1 p.3-e.GND p.2-e.IO4'],
+    ['a knob between 3V3 and GND', [], { e: 'esp', p: 'knob' }, 'e.3V3-p.1 p.3-e.GND p.2-e.IO4'],
+    ['a knob whose wiper sits on GND', ['short-closed'], { u: 'uno', p: 'knob' }, 'u.5V-p.1 p.2-u.GND1'],
+    ['a button turned by 90 degrees', ['same-row'], { u: 'uno', b: 'press' }, 'u.D2-b.1 u.GND1-b.4 b.1-b.3 u.D3-b.2'],
+    ['a button with both wires on one end', ['loose-end'], { u: 'uno', b: 'press' }, 'u.D2-b.1 b.2-u.D3'],
+    ['a switch with its legs in one row', ['same-row'], { u: 'uno', s: 'slide' }, 'u.D2-s.1 s.1-s.2 s.2-s.3'],
+    // Resistors on the way to a pin
+    ['a pull-up to 5 V on a 3.3 V pin', ['too-many-volts'], { e: 'esp', r: ohm(10000) }, 'e.5V-r.1 r.2-e.IO4'],
+    ['a divider that divides too little', ['too-many-volts'], { e: 'esp', a: ohm(1000), b: ohm(10000) }, 'e.5V-a.1 a.2-e.IO4 a.2-b.1 b.2-e.GND'],
+    ['a divider of 1 k and 2 k', [], { e: 'esp', a: ohm(1000), b: ohm(2000) }, 'e.5V-a.1 a.2-e.IO4 a.2-b.1 b.2-e.GND'],
+    ['a light sensor on 5 V and a 3.3 V pin', ['too-many-volts'], { e: 'esp', l: 'ldr', r: ohm(10000) }, 'e.5V-l.1 l.2-e.IO4 e.IO4-r.1 r.2-e.GND'],
+    ['a light sensor on 3.3 V', [], { e: 'esp', l: 'ldr', r: ohm(10000) }, 'e.3V3-l.1 l.2-e.IO4 e.IO4-r.1 r.2-e.GND'],
+    // Lights
+    ['a light behind a switch', ['led-no-resistor'], { b: 'battery', s: 'slide', d: 'led' }, 'b.PLUS-s.2 s.1-d.A d.K-b.MINUS'],
+    ['a light with a switch in the minus wire', ['led-no-resistor'], { u: 'uno', s: 'press', d: 'led' }, 'u.5V-d.A d.K-s.1 s.3-u.GND1'],
+    ['two lights in a row without a resistor', ['led-no-resistor'], { b: 'battery', c: 'led', d: 'led' }, 'b.PLUS-c.A c.K-d.A d.K-b.MINUS'],
+    ['two blue lights in a row on 5 V', ['led-dim'], { u: 'uno', r: 'resistor', c: { item: 'led', props: { color: 'blue' } }, d: { item: 'led', props: { color: 'blue' } } }, 'u.5V-r.1 r.2-c.A c.K-d.A d.K-u.GND1'],
+    ['a light on the wiper of a knob', ['led-no-resistor'], { u: 'uno', p: 'knob', d: 'led' }, 'u.5V-p.1 p.3-u.GND1 p.2-d.A d.K-u.GND1'],
+    ['a light with a small resistor behind a switch', ['led-current'], { b: 'battery', s: 'slide', r: ohm(47), d: 'led' }, 'b.PLUS-s.2 s.1-r.1 r.2-d.A d.K-b.MINUS'],
+    ['a light from 5V to a pin', ['led-no-resistor'], { u: 'uno', d: 'led' }, 'u.5V-d.A d.K-u.D2'],
+    ['the same with a resistor', [], { u: 'uno', d: 'led', r: 'resistor' }, 'u.5V-r.1 r.2-d.A d.K-u.D2'],
+    ['the same the wrong way round', ['led-reversed'], { u: 'uno', d: 'led', r: 'resistor' }, 'u.5V-r.1 r.2-d.K d.A-u.D2'],
+    ['a light between two pins', ['led-no-resistor'], { u: 'uno', d: 'led' }, 'u.D2-d.A d.K-u.D3'],
+    ['a pin that measures the voltage of a light', [], { u: 'uno', d: 'led', r: 'resistor' }, 'u.5V-r.1 r.2-d.A d.K-u.GND1 u.A0-d.A'],
+    ['a pin that measures at the minus leg', [], { u: 'uno', d: 'led', r: 'resistor' }, 'u.5V-d.A d.K-r.1 r.2-u.GND1 u.A0-d.K'],
+    ['two resistors side by side', ['pin-current'], { u: 'uno', a: 'resistor', b: 'resistor', d: 'led' }, 'u.D2-a.1 u.D2-b.1 a.2-d.A b.2-d.A d.K-u.GND1'],
+    ['a weak resistor beside a strong one', ['led-current'], { u: 'uno', a: ohm(10000), b: ohm(10), d: 'led' }, 'u.D2-a.1 u.D2-b.1 a.2-d.A b.2-d.A d.K-u.GND1'],
+    ['a pull-down beside a missing resistor', ['led-current'], { u: 'uno', a: ohm(10000), b: ohm(10), d: 'led' }, 'a.1-d.A a.2-u.GND1 u.D2-b.1 b.2-d.A d.K-u.GND1'],
+    // One pin, several parts
+    ['three lights on one pin', ['pin-current'], { u: 'uno', a: 'resistor', b: 'resistor', c: 'resistor', x: 'led', y: 'led', z: 'led' }, 'u.D2-a.1 a.2-x.A x.K-u.GND1 u.D2-b.1 b.2-y.A y.K-u.GND1 u.D2-c.1 c.2-z.A z.K-u.GND1'],
+    ['two lights behind one resistor', [], { u: 'uno', a: 'resistor', x: 'led', y: 'led' }, 'u.D2-a.1 a.2-x.A a.2-y.A x.K-u.GND1 y.K-u.GND1'],
+    // Supplies
+    ['a beeper behind a switch', [], { b: 'battery', s: 'slide', a: 'beeper' }, 'b.PLUS-s.2 s.1-a.VCC a.GND-b.MINUS'],
+    ['a beeper with a switch in the minus wire', [], { b: 'battery', s: 'slide', a: 'beeper' }, 'b.PLUS-a.VCC a.GND-s.2 s.1-b.MINUS'],
+    ['a beeper on a transistor', [], { u: 'uno', q: 'npn', r: ohm(1000), a: 'beeper' }, 'u.D2-r.1 r.2-q.B q.E-u.GND1 u.5V-a.VCC a.GND-q.C'],
+    ['plus and minus swapped', ['swapped-supply'], { u: 'uno', a: 'beeper' }, 'u.5V-a.GND u.GND1-a.VCC'],
+    ['too few volts for the board', ['supply-low'], { u: 'uno', b: 'battery' }, 'b.PLUS-u.VIN b.MINUS-u.GND1'],
+    ['two batteries in a row for the board', [], { u: 'uno', a: 'battery', b: 'battery' }, 'a.MINUS-b.PLUS a.PLUS-u.VIN b.MINUS-u.GND1'],
+    ['three batteries in a row for the board', ['supply-high'], { u: 'uno', a: 'battery', b: 'battery', c: 'battery' }, 'a.MINUS-b.PLUS b.MINUS-c.PLUS a.PLUS-u.VIN c.MINUS-u.GND1'],
+    ['two batteries in a ring', ['short'], { a: 'battery', b: 'battery' }, 'a.MINUS-b.PLUS a.PLUS-b.MINUS'],
+    ['a regulator between battery and sensor', [], { a: 'battery', b: 'battery', r: 'regulator', s: 'beeper' }, 'a.MINUS-b.PLUS a.PLUS-r.IN r.GND-b.MINUS r.OUT-s.VCC s.GND-b.MINUS'],
+    ['a regulator without ground', ['no-ground'], { a: 'battery', b: 'battery', r: 'regulator' }, 'a.MINUS-b.PLUS a.PLUS-r.IN'],
+    ['two circuits that do not touch', [], { u: 'uno', r: 'resistor', d: 'led', b: 'battery', q: ohm(330), e: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1 b.PLUS-q.1 q.2-e.A e.K-b.MINUS'],
+  ];
+  for (const [what, want, parts, wires] of more) it(`says ${want.join(', ') || 'nothing'} about ${what}`, () => expect(rules(parts, wires)).toEqual(want));
+
+  it('warns only a little when the current stays small', () => {
+    const level = (...args: Parameters<typeof build>) => checkProject(build(...args), catalogue).find((f) => f.rule === 'too-many-volts')?.level;
+    expect(level({ e: 'esp', r: ohm(10000) }, 'e.5V-r.1 r.2-e.IO4')).toBe('caution');
+    expect(level({ e: 'esp', b: 'press' }, 'e.5V-b.1 b.3-e.IO4')).toBe('danger');
+  });
+
+  it('calls it a danger when a pin gives more than it survives', () => {
+    const [f] = checkProject(build({ u: 'uno', a: 'beeper', b: 'beeper' }, 'u.D2-a.VCC u.D2-b.VCC u.GND1-a.GND u.GND1-b.GND'), catalogue);
+    expect(f).toMatchObject({ rule: 'pin-current', level: 'danger' });
+    expect(f?.text.en).toContain('60 mA');
+  });
+
+  it('does not contradict itself when it rounds', () => {
+    // 5 V, 2 V and 150 Ω make exactly the 20 mA that are allowed.
+    for (const ohms of [146, 147, 148, 150]) for (const f of checkProject(build({ u: 'uno', r: ohm(ohms), d: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1'), catalogue)) expect(f.text.en).not.toContain('About 20 mA');
+  });
+
   it('is quiet when the second sensor has another address', () => {
     const wires = 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL a.VCC-b.VCC a.GND-b.GND a.SDA-b.SDA a.SCL-b.SCL';
     expect(rules({ e: 'esp', a: 'bme', b: { item: 'bme', props: { address: '0x77' } } }, wires)).toEqual([]);
@@ -90,6 +165,11 @@ describe('powerBudget', () => {
   it('adds up what hangs on a power pin', () => {
     const [b] = powerBudget(build({ u: 'uno', s: 'sonar', m: 'servo' }, 'u.5V-s.VCC u.5V-m.VCC'), catalogue);
     expect(b).toMatchObject({ pin: '5V', volts: 5, max: 400, total: 715, unknown: 0 });
+  });
+
+  it('looks through a closed switch', () => {
+    const [b] = powerBudget(build({ u: 'uno', s: 'slide', a: 'beeper' }, 'u.5V-s.2 s.1-a.VCC'), catalogue);
+    expect(b).toMatchObject({ pin: '5V', total: 30 });
   });
 
   it('uses the limit of the pin when it has its own', () => {
