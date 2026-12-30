@@ -238,8 +238,18 @@
     "ioMilliampsSafe": {"value": 4, "source": "gpio", "where": "Voltage specifications for GPIO pins on BCM2711 products, note b: default drive strength 4 mA; note c: maximum 8 mA", "when": {"tr": "Pi açıldığındaki ayarda. Daha çok akım çekersen pinin gerilimi düşer. Çip en çok 8 mA'e ayarlanabilir.", "en": "With the setting after start-up. If you draw more, the voltage of the pin drops. The chip can be set to 8 mA at most."}},
     "ioMilliampsTotal": {"value": 50, "source": "pads", "where": "Safe current limits for GPIO pins: BCM2711 products, maximum total", "when": {"tr": "Bütün GPIO pinleri birlikte. Üretici tek pin için bozulma sınırı vermez.", "en": "All GPIO pins together. The maker gives no damage limit for a single pin."}},
     "supplyMilliamps": {"value": 600, "source": "power", "where": "Typical power requirements: Raspberry Pi 4 Model B, typical bare-board active current", "when": {"tr": "Karta hiçbir şey takılı değilken, çalışırken.", "en": "While it runs, with nothing plugged into the board."}},
-    "supplyMilliampsPeak": {"value": 1250, "source": "power", "where": "Current draw in amps by model and workload: Raspberry Pi 4B, Stress, Max", "when": {"tr": "İşlemci tam yükteyken; monitör, klavye, fare ve ağ kablosu takılı.", "en": "With the processor fully busy; a monitor, a keyboard, a mouse and a network cable are plugged in."}}
+    "supplyMilliampsPeak": {"value": 1250, "source": "power", "where": "Current draw in amps by model and workload: Raspberry Pi 4B, Stress, Max", "when": {"tr": "İşlemci tam yükteyken; monitör, klavye, fare ve ağ kablosu takılı.", "en": "With the processor fully busy; a monitor, a keyboard, a mouse and a network cable are plugged in."}},
+    "clockMegahertz": {"value": 1800, "source": "models", "where": "Raspberry Pi 4 Model B, components, SoC; older boards: source \"speed\", table of default values, arm_freq", "when": {"tr": "1.3'e kadar olan eski kart sürümlerinde 1500 MHz'tir.", "en": "On older boards, up to revision 1.3, it is 1500 MHz."}},
+    "ramKilobytes": {"value": 1048576, "source": "models", "where": "Raspberry Pi 4 Model B, components, Memory", "when": {"tr": "En küçük model: 1 GB. 2, 3, 4 ve 8 GB'lık modelleri de var.", "en": "The smallest model: 1 GB. There are also models with 2, 3, 4 and 8 GB."}}
   },
+  "features": [
+    {"what": "wifi", "source": "models", "where": "Raspberry Pi 4 Model B, components, Wireless module"},
+    {"what": "bluetooth-le", "source": "models", "where": "Raspberry Pi 4 Model B, components, Wireless module"},
+    {"what": "bluetooth-classic", "source": "radio", "where": "Section 1.1, Overview: Bluetooth 5.0 + EDR; that the 4 Model B carries this chip: source \"firmware\""},
+    {"what": "ethernet", "source": "models", "where": "Raspberry Pi 4 Model B, ports, Gigabit Ethernet port"},
+    {"what": "usb-c", "source": "models", "where": "Raspberry Pi 4 Model B, ports, USB Type-C power port"},
+    {"what": "sd-card", "source": "models", "where": "Raspberry Pi 4 Model B, ports, MicroSD card slot"}
+  ],
   "guide": [
     {"text": {"tr": "Kabloları Pi'nin fişi çekiliyken tak. Kapatırken önce menüden Shutdown'u seç, yeşil ışığın kısa yanıp sönmeleri bitince fişi çek. Yoksa microSD karttaki dosyalar bozulabilir.", "en": "Connect wires while the Pi is unplugged. To switch it off, first choose Shutdown in the menu and pull the plug when the short flashes of the green light are over. Otherwise files on the microSD card can be damaged."}},
     {"text": {"tr": "Bütün GPIO pinleri 3,3 V'tur ve 5 V'a dayanmaz. 5 V veren bir sinyali doğrudan bağlama; araya seviye çevirici ya da iki dirençli gerilim bölücü koy.", "en": "All GPIO pins work at 3.3 V and cannot take 5 V. Do not connect a 5 V signal directly; put a level shifter or a divider made of two resistors in between."}},
@@ -261,7 +271,10 @@
     {"id": "brief", "title": "Raspberry Pi 4 Computer Model B, product brief, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-product-brief.pdf", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "Raspberry Pi 4 Model B reduced schematics, revision 4, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-reduced-schematics.pdf", "accessed": "2026-12-30"},
     {"id": "drawing", "title": "Raspberry Pi 4 Model B mechanical drawing (PDF and DXF), Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf", "accessed": "2026-12-30"},
-    {"id": "gpiozero", "title": "GPIO Zero library: input devices (Button uses the pull-up inside the chip)", "url": "https://github.com/gpiozero/gpiozero/blob/main/gpiozero/input_devices.py", "accessed": "2026-12-30"}
+    {"id": "gpiozero", "title": "GPIO Zero library: input devices (Button uses the pull-up inside the chip)", "url": "https://github.com/gpiozero/gpiozero/blob/main/gpiozero/input_devices.py", "accessed": "2026-12-30"},
+    {"id": "speed", "title": "Raspberry Pi Documentation: Overclocking options, default values by model", "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/config_txt/overclocking.adoc", "accessed": "2026-12-30"},
+    {"id": "radio", "title": "CYW43455 datasheet 002-15051 Rev. *O, Cypress / Infineon (copy at iarduino.ru)", "url": "https://iarduino.ru/lib/758fb01dc51ea374f64ae591a2f2d5ba.pdf", "accessed": "2026-12-30"},
+    {"id": "firmware", "title": "Raspberry Pi firmware package, folder debian/added-firmware/brcm: the file names give the radio chip of each model", "url": "https://github.com/RPi-Distro/firmware-nonfree", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, holes, header, sockets, chips and small parts: Raspberry Pi 4 Model B mechanical drawing (DXF), read as dimensions. Colours and printed texts: photo of the board in the Raspberry Pi documentation. Drawn from scratch; the logos are left out.",
   "review": {

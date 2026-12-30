@@ -142,8 +142,15 @@
     "ioVoltsMax": {"value": 3.6, "source": "chip", "where": "Table 5-1, VIH max", "when": {"tr": "En üst uç, 3,3 V besleme için. Normal sinyal 3,3 V'tur, 5 V bağlanmaz.", "en": "Upper edge, for the 3.3 V supply. A normal signal is 3.3 V; 5 V must not be connected."}},
     "inputHighVoltsMin": {"value": 2.475, "source": "chip", "where": "Table 5-1, VIH min = 0.75 x VIO, VIO = 3.3 V"},
     "ioMilliampsMax": {"value": 12, "source": "chip", "where": "Table 5-1, IMAX", "when": {"tr": "Bir pin için en üst sınır.", "en": "Upper limit for one pin."}},
-    "adcVoltsMax": {"value": 3.2, "source": "schematic", "where": "ADC sheet: divider R13 220 kΩ, R14 100 kΩ, so 1 V x 320 / 100; the chip measures 0 to 1.0 V (ESP8266EX Datasheet, Section 4.9)", "when": {"tr": "Kartın A0 pininde. Çipin kendi ucu en çok 1 V ölçer.", "en": "At the A0 pin of the board. The chip itself measures 1 V at most."}}
+    "adcVoltsMax": {"value": 3.2, "source": "schematic", "where": "ADC sheet: divider R13 220 kΩ, R14 100 kΩ, so 1 V x 320 / 100; the chip measures 0 to 1.0 V (ESP8266EX Datasheet, Section 4.9)", "when": {"tr": "Kartın A0 pininde. Çipin kendi ucu en çok 1 V ölçer.", "en": "At the A0 pin of the board. The chip itself measures 1 V at most."}},
+    "clockMegahertz": {"value": 160, "source": "chip", "where": "Section 3.1.1: maximum clock speed of 160 MHz; 80 MHz is the first choice in boards.txt (source boards)", "when": {"tr": "Arduino kartı 80 MHz ile başlatır; 160 MHz menüden seçilir.", "en": "Arduino starts the board at 80 MHz; 160 MHz is chosen in the menu."}},
+    "flashKilobytes": {"value": 4096, "source": "parts", "where": "README, introduction: ESP-12-E core, 32 Mbit (4 MB) flash version; about 1 MB for one program in boards.txt (source boards)", "when": {"tr": "Tek bir program bunun en çok 1 MB kadarını kullanabilir.", "en": "One program can use about 1 MB of it at most."}},
+    "ramKilobytes": {"value": 80, "source": "boards", "where": "nodemcuv2.upload.maximum_data_size=81920; about 50 KB while connected: ESP8266EX datasheet, Section 3.1.2", "when": {"tr": "Programının verileri için ayrılan kısım. WiFi bağlıyken bunun yaklaşık 50 KB'ı boş kalır.", "en": "The part meant for the data of your program. About 50 KB of it stays free while WiFi is connected."}}
   },
+  "features": [
+    {"what": "wifi", "source": "chip", "where": "Section 1.1"},
+    {"what": "usb-micro", "source": "schematic", "where": "USB_Micro"}
+  ],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bilgisayara bağla. Bilgisayar kartı görmezse CP2102 sürücüsünü kur.", "en": "Connect the board to the computer with a micro USB cable. If the computer does not find it, install the CP2102 driver."}},
     {"text": {"tr": "Arduino IDE'ye ESP8266 kart paketini ekle ve \"NodeMCU 1.0 (ESP-12E Module)\" kartını seç.", "en": "Add the ESP8266 board package to the Arduino IDE and choose \"NodeMCU 1.0 (ESP-12E Module)\"."}},
@@ -159,6 +166,7 @@
     {"id": "chip", "title": "ESP8266EX Datasheet, version 7.1, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf", "accessed": "2026-12-30"},
     {"id": "boot", "title": "esptool documentation: Boot Mode Selection (ESP8266), Espressif", "url": "https://docs.espressif.com/projects/esptool/en/latest/esp8266/advanced-topics/boot-mode-selection.html", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the ESP8266: pins of the board \"nodemcu\", ESP8266 Community Forum", "url": "https://github.com/esp8266/Arduino/blob/master/variants/nodemcu/pins_arduino.h", "accessed": "2026-12-30"},
+    {"id": "boards", "title": "Arduino core for the ESP8266: boards.txt (speed and memory of each board), ESP8266 Community Forum", "url": "https://github.com/esp8266/Arduino/blob/master/boards.txt", "accessed": "2026-12-30"},
     {"id": "docs", "title": "ESP8266 Arduino Core documentation: Reference (digital and analog pins), ESP8266 Community Forum", "url": "https://github.com/esp8266/Arduino/blob/master/doc/reference.rst", "accessed": "2026-12-30"},
     {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"}
   ],

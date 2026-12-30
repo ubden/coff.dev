@@ -311,8 +311,14 @@
     "ioMilliampsMax": {"value": 40, "source": "chip", "where": "Section 31, DC current per I/O pin"},
     "ioMilliampsSafe": {"value": 20, "source": "product", "where": "Tech Specs, DC Current per I/O Pin"},
     "ioMilliampsTotal": {"value": 200, "source": "chip", "where": "Section 31, DC current VCC and GND pins; groups: Section 31.1, notes 3 and 4", "when": {"tr": "Kesin sınır, bu değere yaklaşma. Bazı pin gruplarının sınırı daha düşük: D0-D5 birlikte 100 mA'yı, A0-A15 birlikte 100 mA'yı geçmemeli.", "en": "Absolute limit, stay well below it. Some groups of pins have a lower limit: D0-D5 together must stay below 100 mA, and so must A0-A15 together."}},
-    "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}}
+    "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
+    "clockMegahertz": {"value": 16, "source": "datasheet", "where": "Features, ATmega2560 Processor, page 2"},
+    "flashKilobytes": {"value": 256, "source": "datasheet", "where": "Features, ATmega2560 Processor, page 2", "when": {"tr": "8 KB'ını açılış yazılımı (bootloader) kullanır; programına 248 KB kalır.", "en": "The boot loader takes 8 KB of it; 248 KB are left for your program."}},
+    "ramKilobytes": {"value": 8, "source": "datasheet", "where": "Features, ATmega2560 Processor, page 2"}
   },
+  "features": [
+    {"what": "usb-b", "source": "datasheet", "where": "Board topology, page 6: USB B connector"}
+  ],
   "sources": [
     {"id": "product", "title": "Arduino Mega 2560 Rev3: Tech Specs and FAQ, Arduino Official Store", "url": "https://store.arduino.cc/products/arduino-mega-2560-rev3", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino Mega 2560 Rev3 Product Reference Manual A000067, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf", "accessed": "2026-12-30"},

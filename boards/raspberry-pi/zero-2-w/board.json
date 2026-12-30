@@ -171,8 +171,17 @@
     "ioMilliampsSafe": {"value": 8, "source": "gpio", "where": "Voltage specifications for GPIO pins on RP3A0 products, note b: default drive strength 8 mA", "when": {"tr": "Pi açıldığındaki ayarda. Daha çok akım çekersen pinin gerilimi düşebilir.", "en": "With the setting after start-up. If you draw more, the voltage of the pin can drop."}},
     "ioMilliampsMax": {"value": 16, "source": "pads", "where": "Safe current limits for GPIO pins: RP3A0 products, maximum per pin", "when": {"tr": "Tek pin için en üst sınır.", "en": "The upper limit for a single pin."}},
     "ioMilliampsTotal": {"value": 50, "source": "pads", "where": "Safe current limits for GPIO pins: RP3A0 products, maximum total", "when": {"tr": "Bütün GPIO pinleri birlikte.", "en": "All GPIO pins together."}},
-    "supplyMilliamps": {"value": 350, "source": "power", "where": "Typical power requirements: Raspberry Pi Zero 2 W, typical bare-board active current", "when": {"tr": "Karta hiçbir şey takılı değilken, çalışırken.", "en": "While it runs, with nothing plugged into the board."}}
+    "supplyMilliamps": {"value": 350, "source": "power", "where": "Typical power requirements: Raspberry Pi Zero 2 W, typical bare-board active current", "when": {"tr": "Karta hiçbir şey takılı değilken, çalışırken.", "en": "While it runs, with nothing plugged into the board."}},
+    "clockMegahertz": {"value": 1000, "source": "models", "where": "Raspberry Pi Zero 2 W, components, SiP"},
+    "ramKilobytes": {"value": 524288, "source": "models", "where": "Raspberry Pi Zero 2 W, components, SiP: 512 MB"}
   },
+  "features": [
+    {"what": "wifi", "source": "models", "where": "Raspberry Pi Zero 2 W, components, Wireless module"},
+    {"what": "bluetooth-le", "source": "models", "where": "Raspberry Pi Zero 2 W, components, Wireless module"},
+    {"what": "bluetooth-classic", "source": "radio", "where": "Title of the report \"BT EDR_Raspberry Pi Zero 2 W\""},
+    {"what": "usb-micro", "source": "models", "where": "Raspberry Pi Zero 2 W, ports, Micro USB ports"},
+    {"what": "sd-card", "source": "models", "where": "Raspberry Pi Zero 2 W, ports, MicroSD card slot"}
+  ],
   "guide": [
     {"text": {"tr": "Önce deliklere 2x20'lik erkek başlık lehimle. Lehim yapmak istemiyorsan başlığı takılı olan modeli (Zero 2 WH) al. Lehimsiz deliğe sokulan kablo iyi temas etmez.", "en": "First solder a 2x20 male header into the holes. If you do not want to solder, buy the version with the header fitted (Zero 2 WH). A wire just pushed into a hole makes poor contact."}},
     {"text": {"tr": "Kabloları Pi'nin fişi çekiliyken tak. Kapatırken önce menüden Shutdown'u seç ya da sudo poweroff yaz, sonra fişi çek. Yoksa microSD karttaki dosyalar bozulabilir.", "en": "Connect wires while the Pi is unplugged. To switch it off, first choose Shutdown in the menu or type sudo poweroff, then pull the plug. Otherwise files on the microSD card can be damaged."}},
@@ -193,7 +202,8 @@
     {"id": "brief", "title": "Raspberry Pi Zero 2 W, product brief, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf", "accessed": "2026-12-30"},
     {"id": "schematic", "title": "Raspberry Pi Zero 2 W reduced schematics, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-reduced-schematics.pdf", "accessed": "2026-12-30"},
     {"id": "drawing", "title": "Raspberry Pi Zero 2 W mechanical drawing, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf", "accessed": "2026-12-30"},
-    {"id": "gpiozero", "title": "GPIO Zero library: input devices (Button uses the pull-up inside the chip)", "url": "https://github.com/gpiozero/gpiozero/blob/main/gpiozero/input_devices.py", "accessed": "2026-12-30"}
+    {"id": "gpiozero", "title": "GPIO Zero library: input devices (Button uses the pull-up inside the chip)", "url": "https://github.com/gpiozero/gpiozero/blob/main/gpiozero/input_devices.py", "accessed": "2026-12-30"},
+    {"id": "radio", "title": "Raspberry Pi Zero 2 W: list of the radio test reports (Taiwan), Raspberry Pi", "url": "https://pip.raspberrypi.com/categories/775-taiwan", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, holes, header holes, sockets, chips, coils and crystal: Raspberry Pi Zero 2 W mechanical drawing (PDF, 1:1), read as dimensions. The remaining small parts, colours and printed texts: photo of the board in the Raspberry Pi documentation, straightened with the four holes; the place of the light was compared with the test pad table. Drawn from scratch; the logos are left out.",
   "review": {

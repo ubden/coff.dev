@@ -115,8 +115,18 @@
     "ioMilliampsMax": {"value": 40, "source": "datasheet", "where": "Table 5-3, IOH typical", "when": {"tr": "Pin en güçlü ayardayken HIGH verirken. LOW verirken 28 mA. IO16 için 20 mA.", "en": "While the pin gives HIGH at its strongest setting. 28 mA while it gives LOW. 20 mA for IO16."}},
     "ioMilliampsSafe": {"value": 20, "source": "datasheet", "where": "Appendix A.1, note 8: default drive strength"},
     "ioMilliampsTotal": {"value": 1200, "source": "datasheet", "where": "Table 5-1, cumulative IO output current", "when": {"tr": "Çipin bütün pinleri birlikte, en üst sınır. Kartın regülatörü bu kadarını vermeyebilir.", "en": "All pins of the chip together, absolute upper limit. The regulator of the board may not supply that much."}},
-    "adcVoltsMax": {"value": 2.45, "source": "datasheet", "where": "Table 4-4, Atten = 3: effective range 150 to 2450 mV", "when": {"tr": "En geniş ölçüm ayarında doğru ölçülen en yüksek gerilim.", "en": "The highest voltage that is measured correctly, at the widest range."}}
+    "adcVoltsMax": {"value": 2.45, "source": "datasheet", "where": "Table 4-4, Atten = 3: effective range 150 to 2450 mV", "when": {"tr": "En geniş ölçüm ayarında doğru ölçülen en yüksek gerilim.", "en": "The highest voltage that is measured correctly, at the widest range."}},
+    "clockMegahertz": {"value": 240, "source": "boards", "where": "esp32cam.menu.CPUFreq.240, the first choice; ESP32 datasheet, Section 4.1.1: up to 240 MHz", "when": {"tr": "Arduino kartı bu hızda çalıştırır. Kart üreticisinin belgesinde 160 MHz yazar.", "en": "Arduino runs the board at this speed. The sheet of the board maker says 160 MHz."}},
+    "flashKilobytes": {"value": 4096, "source": "spec", "where": "Page 2, SPI Flash: default 32 Mbit; program space 3145728 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun bu kart için ayarında bunun 3 MB'ı programına ayrılır.", "en": "With the Arduino setting for this board 3 MB of it is for your program."}},
+    "ramKilobytes": {"value": 520, "source": "spec", "where": "Page 2, RAM: 520KB SRAM +4M PSRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır. Kartta ayrıca 4 MB PSRAM var.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program. The board also has 4 MB of PSRAM."}}
   },
+  "features": [
+    {"what": "wifi", "source": "spec", "where": "Page 2, Wi-Fi: 802.11 b/g/n"},
+    {"what": "bluetooth-classic", "source": "spec", "where": "Page 2, Bluetooth: 4.2 BR/EDR and BLE"},
+    {"what": "bluetooth-le", "source": "spec", "where": "Page 2, Bluetooth: 4.2 BR/EDR and BLE"},
+    {"what": "camera", "source": "spec", "where": "Page 1, OV2640 camera"},
+    {"what": "sd-card", "source": "spec", "where": "Page 1, Support TF card"}
+  ],
   "guide": [
     {"text": {"tr": "Program yüklemek için USB - seri adaptör gerekir. Adaptörün 5 V'unu 5V'a, GND'sini GND'ye, TX'ini U0R'ye, RX'ini U0T'ye bağla. Adaptörün sinyalleri 3,3 V'a ayarlı olmalı.", "en": "You need a USB to serial adapter for uploads. Connect its 5 V to 5V, its GND to GND, its TX to U0R and its RX to U0T. The signals of the adapter must be set to 3.3 V."}, "pins": ["5V", "GND1", "U0R", "U0T"]},
     {"text": {"tr": "Yüklemeden önce IO0'ı GND'ye bağla ve kartın arkasındaki RST düğmesine bas. Arduino IDE'de \"AI Thinker ESP32-CAM\" kartını seç ve programı yükle.", "en": "Before the upload connect IO0 to GND and press the RST button on the back. Choose \"AI Thinker ESP32-CAM\" in the Arduino IDE and upload the program."}, "pins": ["IO0", "GND2"]},
@@ -130,6 +140,7 @@
     {"id": "schematic", "title": "ESP32_CAM schematic V1.6 (2018/1/30), copy in the Seeed Studio document repository", "url": "https://raw.githubusercontent.com/SeeedDocument/forum_doc/master/reg/ESP32_CAM_V1.6.pdf", "accessed": "2026-12-30"},
     {"id": "guide", "title": "ESP32-CAM AI-Thinker Pinout Guide: GPIOs Usage Explained, Random Nerd Tutorials", "url": "https://randomnerdtutorials.com/esp32-cam-ai-thinker-pinout/", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the ESP32: board \"AI Thinker ESP32-CAM\" (pins of the variant \"esp32\"), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/esp32/pins_arduino.h", "accessed": "2026-12-30"},
+    {"id": "boards", "title": "Arduino core for the ESP32: boards.txt (speed and program space of each board), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "ESP32 Series Datasheet v5.3, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf", "accessed": "2026-12-30"},
     {"id": "gpio", "title": "ESP-IDF Programming Guide: GPIO and RTC GPIO (ESP32), Espressif", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html", "accessed": "2026-12-30"},
     {"id": "boot", "title": "esptool documentation: Boot Mode Selection (ESP32), Espressif", "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html", "accessed": "2026-12-30"}

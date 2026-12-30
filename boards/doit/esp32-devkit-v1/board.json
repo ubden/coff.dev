@@ -137,8 +137,17 @@
     "ioMilliampsMax": {"value": 40, "source": "datasheet", "where": "Table 5-3, IOH typical", "when": {"tr": "Pin en güçlü ayardayken HIGH verirken. LOW verirken 28 mA. TX2 ve RX2 için 20 mA.", "en": "While the pin gives HIGH at its strongest setting. 28 mA while it gives LOW. 20 mA for TX2 and RX2."}},
     "ioMilliampsSafe": {"value": 20, "source": "datasheet", "where": "Appendix A.1, note 8: default drive strength"},
     "ioMilliampsTotal": {"value": 1200, "source": "datasheet", "where": "Table 5-1, cumulative IO output current", "when": {"tr": "Çipin bütün pinleri birlikte, en üst sınır. Kartın regülatörü bu kadarını vermeyebilir.", "en": "All pins of the chip together, absolute upper limit. The regulator of the board may not supply that much."}},
-    "adcVoltsMax": {"value": 2.45, "source": "datasheet", "where": "Table 4-4, Atten = 3: effective range 150 to 2450 mV", "when": {"tr": "En geniş ölçüm ayarında doğru ölçülen en yüksek gerilim.", "en": "The highest voltage that is measured correctly, at the widest range."}}
+    "adcVoltsMax": {"value": 2.45, "source": "datasheet", "where": "Table 4-4, Atten = 3: effective range 150 to 2450 mV", "when": {"tr": "En geniş ölçüm ayarında doğru ölçülen en yüksek gerilim.", "en": "The highest voltage that is measured correctly, at the widest range."}},
+    "clockMegahertz": {"value": 240, "source": "module", "where": "Section 1.1: up to 240 MHz"},
+    "flashKilobytes": {"value": 4096, "source": "module", "where": "Section 1.1 and Table 1: 4 MB SPI flash; program space 1310720 bytes in boards.txt (source boards)", "when": {"tr": "Arduino'nun normal ayarında bunun yaklaşık 1,2 MB'ı programına ayrılır; ayar değiştirilebilir.", "en": "With the normal setting of Arduino about 1.2 MB of it is for your program; the setting can be changed."}},
+    "ramKilobytes": {"value": 520, "source": "module", "where": "Section 1.1: 520 KB SRAM", "when": {"tr": "WiFi ve Bluetooth da bu belleği kullanır; programına daha azı kalır.", "en": "WiFi and Bluetooth use part of it too, so less is left for your program."}}
   },
+  "features": [
+    {"what": "wifi", "source": "module", "where": "Section 1.1"},
+    {"what": "bluetooth-classic", "source": "module", "where": "Section 1.1: Bluetooth V4.2 BR/EDR and Bluetooth LE"},
+    {"what": "bluetooth-le", "source": "module", "where": "Section 1.1: Bluetooth V4.2 BR/EDR and Bluetooth LE"},
+    {"what": "usb-micro", "source": "schematic", "where": "USB Part, USB_Micro"}
+  ],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bilgisayara bağla. Arduino IDE'de \"DOIT ESP32 DEVKIT V1\" kartını seç.", "en": "Connect the board to the computer with a micro USB cable. Choose \"DOIT ESP32 DEVKIT V1\" in the Arduino IDE."}},
     {"text": {"tr": "Pinleri karttaki yazıya bakarak say. ESP32 kartlarının 30, 36 ve 38 pinlileri vardır; pin sıraları aynı değildir.", "en": "Go by the names printed on the board. ESP32 boards come with 30, 36 or 38 pins, and the order of the pins differs."}},
@@ -152,7 +161,9 @@
     {"id": "dimensions", "title": "Overview of the ESP32 DevKit DOIT V1, with the design view of the board, Dan Aukes, Embedded Systems Design", "url": "https://embedded-systems-design.github.io/overview-of-the-esp32-devkit-doit-v1/", "accessed": "2026-12-30"},
     {"id": "photo", "title": "DOIT ESP32 DEVKIT V1 pinout with board photo, copy in the TronixLab repository", "url": "https://github.com/TronixLab/DOIT_ESP32_DevKit-v1_30P", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the ESP32: pins of the board \"doitESP32devkitV1\", Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/variants/doitESP32devkitV1/pins_arduino.h", "accessed": "2026-12-30"},
+    {"id": "boards", "title": "Arduino core for the ESP32: boards.txt (speed and program space of each board), Espressif", "url": "https://github.com/espressif/arduino-esp32/blob/master/boards.txt", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "ESP32 Series Datasheet v5.3, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf", "accessed": "2026-12-30"},
+    {"id": "module", "title": "ESP32-WROOM-32 Datasheet v3.8, Espressif", "url": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32_datasheet_en.pdf", "accessed": "2026-12-30"},
     {"id": "gpio", "title": "ESP-IDF Programming Guide: GPIO and RTC GPIO (ESP32), Espressif", "url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-reference/peripherals/gpio.html", "accessed": "2026-12-30"},
     {"id": "boot", "title": "esptool documentation: Boot Mode Selection (ESP32), Espressif", "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html", "accessed": "2026-12-30"},
     {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"}

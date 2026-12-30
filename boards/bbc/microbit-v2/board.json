@@ -106,8 +106,19 @@
     "ioVoltsMax": {"value": 3.6, "source": "edge", "where": "GPIO capabilities, nRF52: tolerable pin voltages, VDD + 0.3 V", "when": {"tr": "Kart 3,3 V ile çalışırken bozulma sınırı. Pille çalışırken sınır daha düşüktür: besleme artı 0,3 V.", "en": "The damage limit while the board runs at 3.3 V. On batteries it is lower: the supply plus 0.3 V."}},
     "inputHighVoltsMin": {"value": 2.31, "source": "edge", "where": "GPIO capabilities, nRF52: VIH min, 0.7 x VDD", "when": {"tr": "Kart 3,3 V ile çalışırken (beslemenin 0,7 katı).", "en": "While the board runs at 3.3 V (0.7 times the supply)."}},
     "ioMilliampsSafe": {"value": 2, "source": "nrf52833", "where": "Section 6.8.3.1, page 277: IOH,SD and IOL,SD typical, standard drive", "when": {"tr": "Pinlerin olağan ayarında. Çipin tipik değeridir, çipten çipe 1 ile 4 mA arasında değişir. Daha çok akım çekersen pinin gerilimi düşer. LED için 1 kΩ direnç iyi bir seçimdir.", "en": "With the normal setting of the pins. It is the typical value of the chip and lies between 1 and 4 mA from chip to chip. If you draw more, the voltage of the pin drops. For an LED a 1 kΩ resistor is a good choice."}},
-    "adcVoltsMax": {"value": 3.3, "source": "micropython", "where": "MicroBitAnalogDigitalPin.read_analog(): 1023 means 3.3 V", "when": {"tr": "P0, P1 ve P2'de ölçülebilen en yüksek gerilim; okunan sayı 1023 olur.", "en": "The highest voltage P0, P1 and P2 can measure; the reading is then 1023."}}
+    "adcVoltsMax": {"value": 3.3, "source": "micropython", "where": "MicroBitAnalogDigitalPin.read_analog(): 1023 means 3.3 V", "when": {"tr": "P0, P1 ve P2'de ölçülebilen en yüksek gerilim; okunan sayı 1023 olur.", "en": "The highest voltage P0, P1 and P2 can measure; the reading is then 1023."}},
+    "clockMegahertz": {"value": 64, "source": "rev22", "where": "nRF52 application processor, Speed"},
+    "flashKilobytes": {"value": 512, "source": "rev22", "where": "nRF52 application processor, Flash ROM", "when": {"tr": "Programınla birlikte kartın hazır yazılım parçaları da (örneğin Bluetooth) buraya yazılır.", "en": "Ready-made software parts of the board, such as Bluetooth, are stored in here along with your program."}},
+    "ramKilobytes": {"value": 128, "source": "rev22", "where": "nRF52 application processor, RAM"}
   },
+  "features": [
+    {"what": "bluetooth-le", "source": "rev22", "where": "Bluetooth wireless communication"},
+    {"what": "usb-micro", "source": "rev22", "where": "USB communications, Connector"},
+    {"what": "display", "source": "rev22", "where": "Display: 5 x 5 lights"},
+    {"what": "microphone", "source": "rev22", "where": "Microphone"},
+    {"what": "speaker", "source": "rev22", "where": "Speaker"},
+    {"what": "motion", "source": "rev22", "where": "Motion sensor: LSM303AGR"}
+  ],
   "guide": [
     {"text": {"tr": "Beş büyük halkaya timsah ağızlı kablo takılır. Kabloyu dik tut: P0, P1 ve P2'nin yanındaki dar şeritlere değerse ekranda bozulma olabilir. Dar şeritler için kenar konnektörlü bir genişletme kartı gerekir.", "en": "Crocodile clips go on the five big rings. Keep the clip straight: if it touches the narrow strips next to P0, P1 and P2, the display can flicker. For the narrow strips you need a breakout board with an edge connector."}, "pins": ["P0", "P1", "P2", "3V", "GND"]},
     {"text": {"tr": "LED'i 1 kΩ dirençle P1 ile GND arasına bağla. Pinler az akım verir: motor, röle ve parlak LED'ler için araya transistör ya da sürücü koy.", "en": "Connect an LED with a 1 kΩ resistor between P1 and GND. The pins give little current: for motors, relays and bright LEDs put a transistor or a driver in between."}, "pins": ["P1", "GND"]},

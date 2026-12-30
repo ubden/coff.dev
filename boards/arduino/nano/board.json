@@ -124,8 +124,14 @@
     "ioMilliampsMax": {"value": 40, "source": "chip", "where": "Section 29.1, DC current per I/O pin"},
     "ioMilliampsSafe": {"value": 20, "source": "product", "where": "Tech Specs, DC Current per I/O Pins"},
     "ioMilliampsTotal": {"value": 200, "source": "chip", "where": "Section 29.1, DC current VCC and GND pins; groups: Table 30-1, notes 3 and 4", "when": {"tr": "Kesin sınır, bu değere yaklaşma. Pin gruplarının ayrı sınırı var: D0-D4, D5-D13 ve A0-A5 gruplarının her biri 100 mA'yı, D0-D4 ile A0-A5 birlikte 150 mA'yı geçmemeli.", "en": "Absolute limit, stay well below it. Groups of pins have their own limit: D0-D4, D5-D13 and A0-A5 must each stay below 100 mA, and D0-D4 together with A0-A5 below 150 mA."}},
-    "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}}
+    "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
+    "clockMegahertz": {"value": 16, "source": "datasheet", "where": "Features, ATmega328 Microcontroller, page 2"},
+    "flashKilobytes": {"value": 32, "source": "datasheet", "where": "Features, ATmega328 Microcontroller, page 2", "when": {"tr": "2 KB'ını açılış yazılımı (bootloader) kullanır; programına 30 KB kalır.", "en": "The boot loader takes 2 KB of it; 30 KB are left for your program."}},
+    "ramKilobytes": {"value": 2, "source": "datasheet", "where": "Features, ATmega328 Microcontroller, page 2"}
   },
+  "features": [
+    {"what": "usb-mini", "source": "datasheet", "where": "Features, Power, page 2: Mini-B USB connection"}
+  ],
   "sources": [
     {"id": "product", "title": "Arduino Nano: Tech Specs and FAQ, Arduino Official Store", "url": "https://store.arduino.cc/products/arduino-nano", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino Nano Product Reference Manual A000005, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf", "accessed": "2026-12-30"},

@@ -63,8 +63,14 @@
     "inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "Table 646, VIH min at IOVDD = 3.3 V"},
     "ioMilliampsSafe": {"value": 4, "source": "datasheet", "where": "Table 346, DRIVE: reset value 4 mA; 2, 4, 8 or 12 mA can be chosen", "when": {"tr": "Kart açıldığındaki ayar. Daha çok akım çekersen pinin gerilimi düşer. Program bir pini 12 mA'e kadar güçlendirebilir.", "en": "The setting after start-up. If you draw more, the voltage of the pin drops. A program can raise a pin up to 12 mA."}},
     "ioMilliampsTotal": {"value": 50, "source": "datasheet", "where": "Table 646, maximum total IOVDD current; the same value for IOVSS", "when": {"tr": "Çipin sınırı: akım veren pinlerin toplamı. Akım alan pinlerin toplamı da ayrıca 50 mA'i geçmemeli.", "en": "Limit of the chip for all pins that give current. The pins that take current must also stay below 50 mA together."}},
-    "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Table 648, ADC input range up to ADC_AVDD"}
+    "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Table 648, ADC input range up to ADC_AVDD"},
+    "clockMegahertz": {"value": 133, "source": "wiki", "where": "Specification, Processor: up to 133 MHz; 200 MHz is the first choice in boards.txt (source boards), allowed at 1.15 V: RP2040 datasheet, Section 1.2", "when": {"tr": "Kart üreticisinin verdiği değer. Arduino kartı 200 MHz ile başlatır; hız menüden seçilir.", "en": "The value given by the maker of the board. Arduino starts the board at 200 MHz; the speed is chosen in the menu."}},
+    "flashKilobytes": {"value": 2048, "source": "wiki", "where": "Specification, Flash: 2 MB Onboard Flash"},
+    "ramKilobytes": {"value": 264, "source": "wiki", "where": "Specification, RAM: 264 KB SRAM"}
   },
+  "features": [
+    {"what": "usb-c", "source": "wiki", "where": "Specification, Power: input voltage (Type-C)"}
+  ],
   "guide": [
     {"text": {"tr": "Breadboard'da kullanacaksan iki kenara pin başlığı lehimle, sonra kartı USB-C kablosuyla bilgisayara bağla.", "en": "For a breadboard, solder pin headers along both edges, then connect the board to the computer with a USB-C cable."}},
     {"text": {"tr": "İlk programında U yazan ışığın kırmızısını yak: LED_BUILTIN adını kullan, LOW yazınca yanar.", "en": "Switch on the red of the light marked U with your first program: use the name LED_BUILTIN; LOW switches it on."}},
@@ -78,6 +84,7 @@
     {"id": "design", "title": "XIAO RP2040 v1.3 schematic and KiCad board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/XIAO-RP2040/res/XIAO_RP2040_v1.3_SCH&PCB_20260304.zip", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "RP2040 Datasheet, release 14, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the Pico boards (earlephilhower): pins of the board \"seeed_xiao_rp2040\"", "url": "https://github.com/earlephilhower/arduino-pico/blob/master/variants/seeed_xiao_rp2040/pins_arduino.h", "accessed": "2026-12-30"},
+    {"id": "boards", "title": "Arduino core for the Pico boards (earlephilhower): boards.txt (speed and memory of each board)", "url": "https://github.com/earlephilhower/arduino-pico/blob/master/boards.txt", "accessed": "2026-12-30"},
     {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, pin positions, part positions and how far the USB socket stands out: KiCad board file v1.3 of Seeed Studio, only its measurements were read. Lid, label and button colours and which parts are fitted: board photo in the wiki. Drawn from scratch.",

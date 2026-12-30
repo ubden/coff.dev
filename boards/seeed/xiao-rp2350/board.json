@@ -58,8 +58,15 @@
     "inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "Table 1683, VIH min at IOVDD = 3.3 V"},
     "ioMilliampsSafe": {"value": 4, "source": "datasheet", "where": "Table 885 (PADS_BANK0: GPIO0 Register), DRIVE: 2, 4, 8 or 12 mA; default 4 mA in Table 1673", "when": {"tr": "Kart açıldığındaki ayar. Daha çok akım çekersen pinin gerilimi düşer. Program bir pini 12 mA'e kadar güçlendirebilir.", "en": "The setting after start-up. If you draw more, the voltage of the pin drops. A program can raise a pin up to 12 mA."}},
     "ioMilliampsTotal": {"value": 100, "source": "datasheet", "where": "Table 1683, maximum total IOVDD current; the same value for IOVSS", "when": {"tr": "Çipin sınırı: akım veren pinlerin toplamı. Akım alan pinlerin toplamı da ayrıca 100 mA'i geçmemeli.", "en": "Limit of the chip for all pins that give current. The pins that take current must also stay below 100 mA together."}},
-    "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Table 1685, ADC input range up to ADC_AVDD"}
+    "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Table 1685, ADC input range up to ADC_AVDD"},
+    "clockMegahertz": {"value": 150, "source": "wiki", "where": "Specification, Processor: Dual Cortex-M33 @ 150MHz"},
+    "flashKilobytes": {"value": 2048, "source": "wiki", "where": "Specification, Flash: 2MB Flash"},
+    "ramKilobytes": {"value": 520, "source": "wiki", "where": "Specification, RAM: 520kB SRAM"}
   },
+  "features": [
+    {"what": "usb-c", "source": "design", "where": "Schematic, sheet 03 Power: USB2.0 Type C"},
+    {"what": "battery-charger", "source": "design", "where": "Schematic, sheet 03 Power: SGM40567-4.2, lithium battery charger"}
+  ],
   "guide": [
     {"text": {"tr": "Breadboard'da kullanacaksan iki kenara pin başlığı lehimle, sonra kartı USB-C kablosuyla bilgisayara bağla.", "en": "For a breadboard, solder pin headers along both edges, then connect the board to the computer with a USB-C cable."}},
     {"text": {"tr": "İlk programında USR yazan sarı ışığı yak: LED_BUILTIN adını kullan, LOW yazınca yanar.", "en": "Switch on the yellow light marked USR with your first program: use the name LED_BUILTIN; LOW switches it on."}},

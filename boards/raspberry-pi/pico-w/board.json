@@ -154,8 +154,17 @@
     "inputHighVoltsMin": {"value": 2, "source": "rp2040", "where": "Table 646, VIH min at IOVDD = 3.3 V"},
     "ioMilliampsSafe": {"value": 4, "source": "rp2040", "where": "Table 346, DRIVE: reset value 4 mA; 2, 4, 8 or 12 mA can be chosen", "when": {"tr": "Kart açıldığındaki ayar. Daha çok akım çekersen pinin gerilimi düşer. Program bir pini 12 mA'e kadar güçlendirebilir.", "en": "The setting after start-up. If you draw more, the voltage of the pin drops. A program can raise a pin up to 12 mA."}},
     "ioMilliampsTotal": {"value": 50, "source": "rp2040", "where": "Table 646, maximum total IOVDD current; the same value for IOVSS", "when": {"tr": "Çipin sınırı: akım veren pinlerin toplamı. Akım alan pinlerin toplamı da ayrıca 50 mA'i geçmemeli.", "en": "Limit of the chip for all pins that give current. The pins that take current must also stay below 50 mA together."}},
-    "adcVoltsMax": {"value": 3.3, "source": "rp2040", "where": "Table 648, ADC input range up to ADC_AVDD", "when": {"tr": "ADC_VREF 3,3 V'tayken (kartın normal hâli).", "en": "With ADC_VREF at 3.3 V (the normal state of the board)."}}
+    "adcVoltsMax": {"value": 3.3, "source": "rp2040", "where": "Table 648, ADC input range up to ADC_AVDD", "when": {"tr": "ADC_VREF 3,3 V'tayken (kartın normal hâli).", "en": "With ADC_VREF at 3.3 V (the normal state of the board)."}},
+    "clockMegahertz": {"value": 133, "source": "datasheet", "where": "Chapter 1, key features: up to 133 MHz; 200 MHz: source \"rp2040\", section 2.15.3.1, note; start value: source \"clock\", SYS_CLK_HZ", "when": {"tr": "Çipin olağan iç geriliminde en yüksek hız; gerilim yükseltilince 200 MHz de olur. Üreticinin yazılım paketi (SDK) çipi 125 MHz ile başlatır.", "en": "The highest speed at the usual voltage inside the chip; with a raised one 200 MHz is possible too. The maker's software kit (SDK) starts the chip at 125 MHz."}},
+    "flashKilobytes": {"value": 2048, "source": "datasheet", "where": "Chapter 1, key features: 2 MB"},
+    "ramKilobytes": {"value": 264, "source": "datasheet", "where": "Chapter 1, key features"}
   },
+  "features": [
+    {"what": "wifi", "source": "datasheet", "where": "Chapter 1, key features"},
+    {"what": "bluetooth-le", "source": "datasheet", "where": "Chapter 1, key features"},
+    {"what": "bluetooth-classic", "source": "datasheet", "where": "Chapter 1, key features"},
+    {"what": "usb-micro", "source": "datasheet", "where": "Chapter 1, key features"}
+  ],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bilgisayara bağla. Güç de program da bu kablodan gelir.", "en": "Connect the board to the computer with a micro USB cable. Power and programs both come through this cable."}},
     {"text": {"tr": "Sensörün + ucunu 3V3'e, eksi ucunu herhangi bir GND'ye bağla.", "en": "Connect the plus of the sensor to 3V3 and its minus to any GND."}, "pins": ["3V3", "GND5"]},
@@ -170,7 +179,8 @@
     {"id": "sdk", "title": "Raspberry Pi Pico SDK: default pins of the board \"pico_w\"", "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/boards/include/boards/pico_w.h", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the Pico boards (earlephilhower): pins of the board \"rpipicow\"", "url": "https://github.com/earlephilhower/arduino-pico/blob/master/variants/rpipicow/pins_arduino.h", "accessed": "2026-12-30"},
     {"id": "micropython", "title": "MicroPython: pin names of the board RPI_PICO_W (LED = EXT_GPIO0)", "url": "https://github.com/micropython/micropython/blob/master/ports/rp2/boards/RPI_PICO_W/pins.csv", "accessed": "2026-12-30"},
-    {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"}
+    {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"},
+    {"id": "clock", "title": "Raspberry Pi Pico SDK: SYS_CLK_HZ, clock of the RP2040 after the start", "url": "https://github.com/raspberrypi/pico-sdk/blob/master/src/rp2040/hardware_regs/include/hardware/platform_defs.h", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, pins, holes, debug holes and part positions: Raspberry Pi Pico W Datasheet, Figure 3 (dimensions with top assembly). Colours, printed texts and antenna area: board photo in Figure 1 (Rev3 board). Drawn from scratch.",
   "review": {"state": "checked", "date": "2026-12-30", "open": "I2C, SPI and UART pins are the defaults of the Pico SDK and of the Arduino core; the other choices listed behind them follow the pinout in Figure 2. The chip can do more than that on GP20, GP21, GP22, GP26, GP27 and GP28; this is not listed. The light is on WL_GPIO0 of the radio chip, which is not a pin of the board; \"internal\" uses this name. GPIO23, GPIO24, GPIO25 and GPIO29 of the RP2040 serve the radio chip and do not reach the edge. The maker calls the current settings of a pin (2 to 12 mA) no hard limit and gives no absolute limit per pin, so ioMilliampsMax is left out. The current the board draws with WiFi on was not taken from a source and is left out. The 300 mA belong to the 3V3 pin; the 500 mA at VBUS are the USB rule for a computer port, not a number from the maker of the board. AGND is not listed as joined with GND because the maker keeps it as a separate analog ground. The logo on the chip is left out, the pin names stand on the back of the real board and are not drawn."}

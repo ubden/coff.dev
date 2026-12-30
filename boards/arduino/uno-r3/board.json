@@ -192,8 +192,14 @@
     "ioMilliampsMax": {"value": 40, "source": "chip", "where": "Section 29.1, DC current per I/O pin"},
     "ioMilliampsSafe": {"value": 20, "source": "product", "where": "Tech Specs, DC Current per I/O Pin"},
     "ioMilliampsTotal": {"value": 200, "source": "chip", "where": "Section 29.1, DC current VCC and GND pins; groups: Table 30-1, notes 3 and 4", "when": {"tr": "Kesin sınır, bu değere yaklaşma. Pin gruplarının ayrı sınırı var: D0-D4, D5-D13 ve A0-A5 gruplarının her biri 100 mA'yı, D0-D4 ile A0-A5 birlikte 150 mA'yı geçmemeli.", "en": "Absolute limit, stay well below it. Groups of pins have their own limit: D0-D4, D5-D13 and A0-A5 must each stay below 100 mA, and D0-D4 together with A0-A5 below 150 mA."}},
-    "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}}
+    "adcVoltsMax": {"value": 5, "source": "aref", "where": "Arduino AVR Boards, DEFAULT", "when": {"tr": "Programda başka ölçüm aralığı seçilmediyse.", "en": "Unless the program selects another measuring range."}},
+    "clockMegahertz": {"value": 16, "source": "datasheet", "where": "Features, ATMega328P Processor, page 2"},
+    "flashKilobytes": {"value": 32, "source": "datasheet", "where": "Features, ATMega328P Processor, page 2; boot loader: source \"boards\", uno.upload.maximum_size = 32256 bytes", "when": {"tr": "0,5 KB'ını açılış yazılımı (bootloader) kullanır; programına 31,5 KB kalır.", "en": "The boot loader takes 0.5 KB of it; 31.5 KB are left for your program."}},
+    "ramKilobytes": {"value": 2, "source": "datasheet", "where": "Features, ATMega328P Processor, page 2"}
   },
+  "features": [
+    {"what": "usb-b", "source": "datasheet", "where": "Board topology, page 6: X2, USB B connector"}
+  ],
   "sources": [
     {"id": "product", "title": "Arduino Uno Rev3: Tech Specs and FAQ, Arduino Official Store", "url": "https://store.arduino.cc/products/arduino-uno-rev3", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "Arduino UNO R3 Product Reference Manual A000066, Arduino", "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf", "accessed": "2026-12-30"},
@@ -202,7 +208,8 @@
     {"id": "aref", "title": "Language reference: analogReference(), Arduino", "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/", "accessed": "2026-12-30"},
     {"id": "power", "title": "Powering Alternatives for Arduino Boards, Arduino", "url": "https://github.com/arduino/docs-content/blob/main/content/learn/04.electronics/10.power-pins/power-pins.md", "accessed": "2026-12-30"},
     {"id": "features", "title": "UNO Rev3 features: barrel plug and 9 V battery, Arduino", "url": "https://github.com/arduino/docs-content/blob/main/content/hardware/uno/boards/uno-rev3/features.md", "accessed": "2026-12-30"},
-    {"id": "cad", "title": "Arduino UNO R3 design files (UNO-TH_Rev3e, Eagle), Arduino, CC BY-SA 4.0", "url": "https://github.com/arduino/docs-content/blob/main/content/hardware/uno/boards/uno-rev3/downloads/A000066-cad-files.zip", "accessed": "2026-12-30"}
+    {"id": "cad", "title": "Arduino UNO R3 design files (UNO-TH_Rev3e, Eagle), Arduino, CC BY-SA 4.0", "url": "https://github.com/arduino/docs-content/blob/main/content/hardware/uno/boards/uno-rev3/downloads/A000066-cad-files.zip", "accessed": "2026-12-30"},
+    {"id": "boards", "title": "Arduino AVR core: board list with the room for programs, Arduino", "url": "https://github.com/arduino/ArduinoCore-avr/blob/master/boards.txt", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, holes, pin positions and part positions: dimensions read from Arduino's Eagle board file UNO-TH_Rev3e. Printed texts and part sizes not in that file: measured on the board photos in the documentation and in the Arduino Store. Drawn from scratch.",
   "review": {"state": "checked", "date": "2026-12-30", "open": "Arduino's documents disagree on the 3V3 pin: 50 mA on the product page, 150 mA in the article on power pins; the smaller value is used. The VIN pin is marked 9 V because Arduino names a 9 V battery; the allowed range is 7-12 V. The current limit of the 5V pin is the value for USB supply (500 mA); for other supplies the article on power pins names up to 1 A. The six ICSP pins are drawn but cannot be wired."}

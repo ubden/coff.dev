@@ -159,8 +159,14 @@
     "inputHighVoltsMin": {"value": 2, "source": "rp2350", "where": "Table 1683, VIH min at IOVDD = 3.3 V"},
     "ioMilliampsSafe": {"value": 4, "source": "rp2350", "where": "Table 885 (PADS_BANK0: GPIO0 Register), DRIVE: 2, 4, 8 or 12 mA; default 4 mA in Table 1673", "when": {"tr": "Kart açıldığındaki ayar. Daha çok akım çekersen pinin gerilimi düşer. Program bir pini 12 mA'e kadar güçlendirebilir.", "en": "The setting after start-up. If you draw more, the voltage of the pin drops. A program can raise a pin up to 12 mA."}},
     "ioMilliampsTotal": {"value": 100, "source": "rp2350", "where": "Table 1683, maximum total IOVDD current; the same value for IOVSS", "when": {"tr": "Çipin sınırı: akım veren pinlerin toplamı. Akım alan pinlerin toplamı da ayrıca 100 mA'i geçmemeli.", "en": "Limit of the chip for all pins that give current. The pins that take current must also stay below 100 mA together."}},
-    "adcVoltsMax": {"value": 3.3, "source": "rp2350", "where": "Table 1685, ADC input range up to ADC_AVDD", "when": {"tr": "ADC_VREF 3,3 V'tayken (kartın normal hâli).", "en": "With ADC_VREF at 3.3 V (the normal state of the board)."}}
+    "adcVoltsMax": {"value": 3.3, "source": "rp2350", "where": "Table 1685, ADC input range up to ADC_AVDD", "when": {"tr": "ADC_VREF 3,3 V'tayken (kartın normal hâli).", "en": "With ADC_VREF at 3.3 V (the normal state of the board)."}},
+    "clockMegahertz": {"value": 150, "source": "datasheet", "where": "Chapter 1, key features"},
+    "flashKilobytes": {"value": 4096, "source": "datasheet", "where": "Chapter 1, key features: 4 MB"},
+    "ramKilobytes": {"value": 520, "source": "datasheet", "where": "Chapter 1, key features"}
   },
+  "features": [
+    {"what": "usb-micro", "source": "datasheet", "where": "Chapter 1, key features"}
+  ],
   "guide": [
     {"text": {"tr": "Kartı micro USB kablosuyla bilgisayara bağla. Güç de program da bu kablodan gelir.", "en": "Connect the board to the computer with a micro USB cable. Power and programs both come through this cable."}},
     {"text": {"tr": "Sensörün + ucunu 3V3'e, eksi ucunu herhangi bir GND'ye bağla.", "en": "Connect the plus of the sensor to 3V3 and its minus to any GND."}, "pins": ["3V3", "GND5"]},

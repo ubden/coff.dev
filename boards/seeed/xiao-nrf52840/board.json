@@ -62,8 +62,16 @@
     "inputHighVoltsMin": {"value": 2.31, "source": "datasheet", "where": "Section 6.9.3.1, VIH min = 0.7 x VDD"},
     "ioMilliampsSafe": {"value": 2, "source": "datasheet", "where": "Section 6.9.3.1, IOH,SD and IOL,SD typical, standard drive", "when": {"tr": "Arduino'nun kullandığı normal ayar. Çipin tipik değeridir, çipten çipe 1 ile 4 mA arasında değişir. LED için 1 kΩ direnç iyi bir seçimdir.", "en": "Normal setting used by Arduino. It is the typical value of the chip and lies between 1 and 4 mA from chip to chip. For an LED a 1 kΩ resistor is a good choice."}},
     "ioMilliampsMax": {"value": 9, "source": "datasheet", "where": "Section 6.9.3.1, IOH,HDH typical 9 mA and IOL,HDH typical 10 mA, high drive; pin advice in Table 145", "when": {"tr": "Çipin tipik değeri: pin OUTPUT_H0H1 ile güçlü ayara alınmışken ve akım verirken. Pin akım alırken 10 mA. Çipin üreticisi güçlü ayarı kenardaki pinlerden yalnız D4 ve D5 için uygun görür; ötekilerde Bluetooth bozulabilir.", "en": "Typical value of the chip, with the pin set to strong by OUTPUT_H0H1 and giving current. 10 mA when current flows into the pin. Of the pins on the edge the maker of the chip finds the strong setting suitable for D4 and D5 only; on the others Bluetooth may suffer."}},
-    "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Section 6.23.2, inputs AIN0 to AIN7 cannot exceed VDD"}
+    "adcVoltsMax": {"value": 3.3, "source": "datasheet", "where": "Section 6.23.2, inputs AIN0 to AIN7 cannot exceed VDD"},
+    "clockMegahertz": {"value": 64, "source": "wiki", "where": "Specifications comparison, Processor: 64 MHz"},
+    "flashKilobytes": {"value": 1024, "source": "wiki", "where": "Specifications comparison, Memory: 1MB Flash and 2MB onboard Flash; program space 811008 bytes in boards.txt (source boards)", "when": {"tr": "Arduino programına bunun 792 KB'ı kalır. Karttaki ayrı 2 MB'lık bellek bu sayıya girmez.", "en": "792 KB of it is left for an Arduino program. The separate 2 MB memory on the board is not counted here."}},
+    "ramKilobytes": {"value": 256, "source": "wiki", "where": "Specifications comparison, Memory: 256 KB RAM", "when": {"tr": "Arduino programına bunun en çok 232 KB'ı kalır.", "en": "At most 232 KB of it is left for an Arduino program."}}
   },
+  "features": [
+    {"what": "bluetooth-le", "source": "wiki", "where": "Specifications comparison, Wireless Connectivity"},
+    {"what": "usb-c", "source": "wiki", "where": "Hardware setup: USB Type-C cable"},
+    {"what": "battery-charger", "source": "wiki", "where": "Specifications comparison, Battery Charge Chip: BQ25101"}
+  ],
   "guide": [
     {"text": {"tr": "Breadboard'da kullanacaksan iki kenara pin başlığı lehimle, sonra kartı USB-C kablosuyla bilgisayara bağla.", "en": "For a breadboard, solder pin headers along both edges, then connect the board to the computer with a USB-C cable."}},
     {"text": {"tr": "İlk programında USR yazan ışığın kırmızısını yak: LED_BUILTIN adını kullan, LOW yazınca yanar.", "en": "Switch on the red of the light marked USR with your first program: use the name LED_BUILTIN; LOW switches it on."}},
@@ -77,6 +85,7 @@
     {"id": "design", "title": "XIAO nRF52840 v1.2 schematic and KiCad board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/XIAO-BLE/Res/260828_Seeed_Studio_XIAO_nRF52840_v1.2.zip", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "nRF52840 Product Specification v1.5, Nordic Semiconductor (copy on the server of Seeed Studio)", "url": "https://files.seeedstudio.com/wiki/XIAO-BLE/nRF52840_PS_v1.5.pdf", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the nRF52 boards of Seeed Studio: board \"Seeed_XIAO_nRF52840\", wiring_constants.h and wiring_digital.c", "url": "https://github.com/Seeed-Studio/Adafruit_nRF52_Arduino/blob/master/variants/Seeed_XIAO_nRF52840/variant.h", "accessed": "2026-12-30"},
+    {"id": "boards", "title": "Arduino core for the nRF52 boards of Seeed Studio: boards.txt, board \"xiaonRF52840\"", "url": "https://github.com/Seeed-Studio/Adafruit_nRF52_Arduino/blob/master/boards.txt", "accessed": "2026-12-30"},
     {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, pin positions, part positions and how far the USB socket stands out: KiCad board file v1.2 of Seeed Studio, only its measurements were read. Lid, label, antenna and button colours and which parts are fitted: board photo in the wiki. Drawn from scratch.",

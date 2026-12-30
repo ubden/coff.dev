@@ -57,8 +57,14 @@
     "ioMilliampsSafe": {"value": 2, "source": "datasheet", "where": "Table 37-15, IOH max 2 mA and IOL max 2.5 mA at DRVSTR = 0", "when": {"tr": "Arduino'nun kullandığı normal ayar (zayıf), pin akım verirken. Pin akım alırken 2,5 mA. LED için 1 kΩ direnç iyi bir seçimdir.", "en": "Normal setting used by Arduino (weak), with the pin giving current. 2.5 mA when current flows into the pin. For an LED a 1 kΩ resistor is a good choice."}},
     "ioMilliampsMax": {"value": 7, "source": "datasheet", "where": "Table 37-15, IOH max 7 mA and IOL max 10 mA at DRVSTR = 1", "when": {"tr": "Pin güçlü ayara alınırsa (DRVSTR) ve akım verirken. Pin akım alırken 10 mA. Arduino'daki pinMode bu ayarı açmaz.", "en": "With the pin set to strong (DRVSTR) and giving current. 10 mA when current flows into the pin. pinMode in Arduino does not switch this setting on."}},
     "ioMilliampsTotal": {"value": 46, "source": "datasheet", "where": "Table 37-2, note 1: maximum source current per cluster (absolute maximum ratings)", "when": {"tr": "Çipin kesin sınırı, çalışma değeri değil. Bir pin grubunun toplamıdır: D1, D6, D7, D8, D9 ve D10 aynı gruptadır; D2, D3, D4 ve D5 başka bir gruptadır.", "en": "Absolute limit of the chip, not a working value. It is the sum of one group of pins: D1, D6, D7, D8, D9 and D10 are one group; D2, D3, D4 and D5 are another."}},
-    "adcVoltsMax": {"value": 3.3, "source": "core", "where": "cores/arduino/wiring_analog.c, AR_DEFAULT: reference VDDANA/2 with gain 1/2", "when": {"tr": "Arduino'nun açılıştaki ayarında.", "en": "With the setting Arduino starts with."}}
+    "adcVoltsMax": {"value": 3.3, "source": "core", "where": "cores/arduino/wiring_analog.c, AR_DEFAULT: reference VDDANA/2 with gain 1/2", "when": {"tr": "Arduino'nun açılıştaki ayarında.", "en": "With the setting Arduino starts with."}},
+    "clockMegahertz": {"value": 48, "source": "wiki", "where": "Specification, Processor: up to 48 MHz"},
+    "flashKilobytes": {"value": 256, "source": "wiki", "where": "Specification, Flash: 256 KB; seeed_XIAO_m0.upload.offset=0x2000 in boards.txt (source boards)", "when": {"tr": "Bunun 8 KB'ını açılış programı kullanır.", "en": "The boot loader uses 8 KB of it."}},
+    "ramKilobytes": {"value": 32, "source": "wiki", "where": "Specification, RAM: 32 KB SRAM"}
   },
+  "features": [
+    {"what": "usb-c", "source": "wiki", "where": "Specification, Power: input voltage (Type-C)"}
+  ],
   "guide": [
     {"text": {"tr": "Breadboard'da kullanacaksan iki kenara pin başlığı lehimle, sonra kartı USB-C kablosuyla bilgisayara bağla.", "en": "For a breadboard, solder pin headers along both edges, then connect the board to the computer with a USB-C cable."}},
     {"text": {"tr": "İlk programında L yazan sarı ışığı yak: LED_BUILTIN adını kullan, LOW yazınca yanar.", "en": "Switch on the yellow light marked L with your first program: use the name LED_BUILTIN; LOW switches it on."}},
@@ -71,6 +77,7 @@
     {"id": "design", "title": "XIAO SAMD21 v2.1 schematic and KiCad board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/XIAO_SAMD21_v2.1_SCH&PCB_20260304.zip", "accessed": "2026-12-30"},
     {"id": "datasheet", "title": "SAM D21/DA1 Family Data Sheet DS40001882L, Microchip", "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU32/ProductDocuments/DataSheets/SAM-D21-DA1-Family-Data-Sheet-DS40001882.pdf", "accessed": "2026-12-30"},
     {"id": "core", "title": "Arduino core for the SAMD boards of Seeed Studio: board \"XIAO_m0\", wiring_digital.c and wiring_analog.c", "url": "https://github.com/Seeed-Studio/ArduinoCore-samd/blob/master/variants/XIAO_m0/variant.h", "accessed": "2026-12-30"},
+    {"id": "boards", "title": "Arduino core for the SAMD boards of Seeed Studio: boards.txt, board \"seeed_XIAO_m0\"", "url": "https://github.com/Seeed-Studio/ArduinoCore-samd/blob/master/boards.txt", "accessed": "2026-12-30"},
     {"id": "usb", "title": "USB-IF Compliance Updates: Peripheral Power Consumption, USB Implementers Forum", "url": "https://compliance.usb.org/index.asp?UpdateFile=Policies", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, pin positions, part positions and how far the USB socket stands out: KiCad board file v2.1 of Seeed Studio, only its measurements were read. Lid, label and light positions and which parts are fitted: board photo in the wiki. Drawn from scratch.",

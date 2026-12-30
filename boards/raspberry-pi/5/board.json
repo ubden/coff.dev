@@ -251,8 +251,18 @@
     "inputHighVoltsMin": {"value": 2, "source": "gpio", "where": "Voltage specifications for GPIO pins on RP1 products, VIH min"},
     "ioMilliampsSafe": {"value": 4, "source": "rp1", "where": "Table 21, page 33, DRIVE: reset value 0x1 = 4 mA (choices 2, 4, 8 and 12 mA)", "when": {"tr": "Pi açıldığındaki ayarda. Daha çok akım çekersen pinin gerilimi düşebilir. Çip en çok 12 mA'e ayarlanabilir.", "en": "With the setting after start-up. If you draw more, the voltage of the pin can drop. The chip can be set to 12 mA at most."}},
     "ioMilliampsTotal": {"value": 50, "source": "pads", "where": "Safe current limits for GPIO pins: RP1 products, maximum total", "when": {"tr": "Bütün GPIO pinleri birlikte. Üretici tek pin için bozulma sınırı vermez.", "en": "All GPIO pins together. The maker gives no damage limit for a single pin."}},
-    "supplyMilliamps": {"value": 800, "source": "power", "where": "Typical power requirements: Raspberry Pi 5, typical bare-board active current", "when": {"tr": "Karta hiçbir şey takılı değilken, çalışırken.", "en": "While it runs, with nothing plugged into the board."}}
+    "supplyMilliamps": {"value": 800, "source": "power", "where": "Typical power requirements: Raspberry Pi 5, typical bare-board active current", "when": {"tr": "Karta hiçbir şey takılı değilken, çalışırken.", "en": "While it runs, with nothing plugged into the board."}},
+    "clockMegahertz": {"value": 2400, "source": "models", "where": "Raspberry Pi 5, components, SoC"},
+    "ramKilobytes": {"value": 1048576, "source": "models", "where": "Raspberry Pi 5, components, Memory", "when": {"tr": "En küçük model: 1 GB. 2, 4, 8 ve 16 GB'lık modelleri de var.", "en": "The smallest model: 1 GB. There are also models with 2, 4, 8 and 16 GB."}}
   },
+  "features": [
+    {"what": "wifi", "source": "models", "where": "Raspberry Pi 5, components, Wireless module"},
+    {"what": "bluetooth-le", "source": "models", "where": "Raspberry Pi 5, components, Wireless module"},
+    {"what": "bluetooth-classic", "source": "radio", "where": "Title of the report \"FCC_ISED BT – BDR & EDR\""},
+    {"what": "ethernet", "source": "models", "where": "Raspberry Pi 5, ports, Gigabit Ethernet port"},
+    {"what": "usb-c", "source": "models", "where": "Raspberry Pi 5, ports, USB Type-C power port"},
+    {"what": "sd-card", "source": "models", "where": "Raspberry Pi 5, ports, MicroSD card slot"}
+  ],
   "guide": [
     {"text": {"tr": "Kabloları Pi'nin fişi çekiliyken tak. Kapatırken güç düğmesine kısa basıp Shutdown'u seç, ışık kırmızı olunca fişi çek. Yoksa microSD karttaki dosyalar bozulabilir.", "en": "Connect wires while the Pi is unplugged. To switch it off, press the power button briefly, choose Shutdown and pull the plug when the light is red. Otherwise files on the microSD card can be damaged."}},
     {"text": {"tr": "Bütün GPIO pinleri 3,3 V'tur ve 5 V'a dayanmaz. 5 V veren bir sinyali doğrudan bağlama; araya seviye çevirici ya da iki dirençli gerilim bölücü koy.", "en": "All GPIO pins work at 3.3 V and cannot take 5 V. Do not connect a 5 V signal directly; put a level shifter or a divider made of two resistors in between."}},
@@ -275,7 +285,8 @@
     {"id": "interfaces", "title": "Raspberry Pi Documentation: Interfaces", "url": "https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/configuration/interfaces.adoc", "accessed": "2026-12-30"},
     {"id": "brief", "title": "Raspberry Pi 5, product brief, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf", "accessed": "2026-12-30"},
     {"id": "drawing", "title": "Raspberry Pi 5 mechanical drawing, Raspberry Pi", "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf", "accessed": "2026-12-30"},
-    {"id": "gpiozero", "title": "GPIO Zero library: input devices (Button uses the pull-up inside the chip)", "url": "https://github.com/gpiozero/gpiozero/blob/main/gpiozero/input_devices.py", "accessed": "2026-12-30"}
+    {"id": "gpiozero", "title": "GPIO Zero library: input devices (Button uses the pull-up inside the chip)", "url": "https://github.com/gpiozero/gpiozero/blob/main/gpiozero/input_devices.py", "accessed": "2026-12-30"},
+    {"id": "radio", "title": "Raspberry Pi 5: list of the radio test reports (FCC), Raspberry Pi", "url": "https://pip.raspberrypi.com/categories/897-fcc", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Outline, holes, header, sockets, chips, button, light and the bigger small parts: Raspberry Pi 5 mechanical drawing (PDF, 1:1), read as dimensions. The remaining small parts, colours and printed texts: photo of the board in the Raspberry Pi documentation, straightened with the six holes. Drawn from scratch; the logos are left out.",
   "review": {
