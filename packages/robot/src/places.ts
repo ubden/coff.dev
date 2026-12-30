@@ -1,5 +1,6 @@
 import type { Point, Text } from '@coff/catalog';
 import type { Drive, Things, Wall } from '@coff/project';
+import type { Body } from './fit.ts';
 import { smooth } from './shapes.ts';
 
 /** A place where a robot can drive. */
@@ -15,6 +16,8 @@ export interface Place extends Things {
   lux: number;
   /** Without a fence around it. */
   open?: true;
+  /** Made for these alone. */
+  only?: readonly Body[];
 }
 
 export const THICK = 20;
@@ -63,7 +66,8 @@ export const PLACES: readonly Place[] = [
     ...base,
     id: 'maze',
     title: { tr: 'Labirent', en: 'Maze' },
-    tip: { tr: 'Duvarı izleyerek öbür köşeye varmak için. Yollar 40 cm geniş.', en: 'For reaching the far corner along the wall. The paths are 40 cm wide.' },
+    tip: { tr: 'Duvarı izleyerek öbür köşedeki siyah daireye varmak için. Yollar 40 cm geniş.', en: 'For reaching the black circle in the far corner along the wall. The paths are 40 cm wide.' },
+    stripes: [{ width: 160, points: [[1798, 1400], [1802, 1400]] }],
     size: [2000, 1600],
     start: [200, 200, 90],
     walls: maze(400, [[1, 0, 1, 3], [2, 1, 2, 4], [3, 0, 3, 2], [3, 3, 4, 3], [4, 1, 4, 3], [2, 1, 2, 1]].filter(([a, b, c, d]) => a !== c || b !== d) as [number, number, number, number][]),
@@ -116,6 +120,7 @@ export const PLACES: readonly Place[] = [
     size: [1200, 560],
     start: [690, 290, 0],
     open: true,
+    only: ['belt'],
     cubes: (['red', 'green', 'blue', 'blue', 'red', 'green', 'red', 'blue'] as const).map((look, i) => ({ at: [360 - 32 * i, 290] as Point, size: 30, look })),
   },
   {
@@ -126,6 +131,7 @@ export const PLACES: readonly Place[] = [
     size: [980, 900],
     start: [290, 450, 0],
     open: true,
+    only: ['turret'],
     targets: [{ at: [660, 210], to: [660, 690], seconds: 12, size: 110, tall: 150, look: 'red' }],
   },
   {
@@ -136,6 +142,7 @@ export const PLACES: readonly Place[] = [
     size: [1080, 980],
     start: [290, 490, 0],
     open: true,
+    only: ['turret'],
     targets: [
       { at: [490, 860], size: 90, tall: 130, look: 'green' },
       { at: [740, 490], size: 90, tall: 130, look: 'red' },
@@ -150,9 +157,33 @@ export const PLACES: readonly Place[] = [
     size: [1400, 800],
     start: [260, 400, 0],
   },
+  {
+    ...base,
+    id: 'balance',
+    title: { tr: 'Denge alanı', en: 'Balancing ground' },
+    tip: { tr: 'İki tekerlek üstünde duran robot için düz bir yer. Dürt, kendini toplayabiliyor mu bak.', en: 'A flat place for a robot that stands on two wheels. Give it a push and see whether it can catch itself.' },
+    size: [1200, 700],
+    start: [600, 350, 0],
+  },
+  {
+    ...base,
+    id: 'hand',
+    title: { tr: 'Masa', en: 'Table' },
+    tip: { tr: 'Beş parmaklı robot el için: sayı gösterir, taş kâğıt makas oynar.', en: 'For a robot hand with five fingers: it shows numbers and plays rock, paper, scissors.' },
+    size: [560, 400],
+    start: [200, 200, -90],
+    open: true,
+    only: ['hand'],
+  },
 ];
 
 export const placeOf = (id: string | undefined): Place => PLACES.find((p) => p.id === id) ?? PLACES[0]!;
+
+/** The ready places for such a robot. */
+export const placesFor = (body: Body): readonly Place[] => {
+  const own = PLACES.filter((p) => p.only?.includes(body));
+  return own.length ? own : PLACES.filter((p) => !p.only);
+};
 
 /** What stands on this floor, without what belongs to the room itself. */
 export const thingsOf = ({ walls, stripes, lamps, cubes, goals, hills, targets }: Place): Things => ({ walls, stripes, lamps, ...(cubes && { cubes }), ...(goals && { goals }), ...(hills && { hills }), ...(targets && { targets }) });

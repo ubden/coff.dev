@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { Bench, type Lesson } from '@coff/project';
-import { Arm, Belt, Turret, degrees, fitRobot, Legs, Life, LOOK, placeFor, type Rover } from '@coff/robot';
+import { Arm, Balancer, Belt, Biped, degrees, fitRobot, Hand, Legs, Life, LOOK, placeFor, type Rover, type Sign, Turret } from '@coff/robot';
 import { build, Rig } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 
@@ -32,7 +32,8 @@ function drive(id: string, seconds: number, look: (life: Life, bench: Bench, rig
   return life;
 }
 
-describe('the robots of the lessons', () => {
+// A robot that drives for half a minute takes its time on a busy computer.
+describe('the robots of the lessons', { timeout: 120_000 }, () => {
   it('robot-drive goes straight and turns a corner', () => {
     const { robot: rover } = drive('robot-drive', 2.1);
     expect(rover.pose.x - rover.start.x).toBeGreaterThan(400);
@@ -124,5 +125,44 @@ describe('the robots of the lessons', () => {
     expect(lies).toBe(0);
     expect(robot.pose.x - robot.start.x).toBeGreaterThan(350);
     expect(Math.abs(robot.pose.y - robot.start.y)).toBeLessThan(80);
+  });
+
+  it('robot-maze finds the black circle in the far corner', () => {
+    const { robot } = drive('robot-maze', 32);
+    expect(Math.hypot(robot.pose.x - 1800, robot.pose.y - 1400)).toBeLessThan(180);
+    expect((robot as Rover).pace).toBeCloseTo(0);
+  });
+
+  it('robot-balance stands, and stands again after a push', () => {
+    let most = 0;
+    const { robot } = drive('robot-balance', 7, (life, bench) => {
+      const it = life.robot as Balancer;
+      if (bench.time > 3 && bench.time - LOOK <= 3) it.nudge(1);
+      if (bench.time > 3) most = Math.max(most, Math.abs(degrees(it.lean)));
+    });
+    expect([(robot as Balancer).held, (robot as Balancer).fallen]).toEqual([false, false]);
+    expect(most).toBeGreaterThan(1.5);
+    expect(Math.abs(robot.pose.x - robot.start.x)).toBeLessThan(300);
+  });
+
+  it('robot-biped walks ahead like a penguin', () => {
+    let lies = 0;
+    const { robot } = drive('robot-biped', 9, (life) => (life.robot as Biped).lies && life.robot.time > 1 && lies++);
+    expect(lies).toBe(0);
+    expect(robot.pose.x - robot.start.x).toBeGreaterThan(80);
+  });
+
+  it('robot-hexapod walks on three legs at a time', () => {
+    let least = 6;
+    const { robot } = drive('robot-hexapod', 6, (life) => life.robot.time > 2 && (least = Math.min(least, (life.robot as Legs).feet[0])));
+    expect(least).toBeGreaterThanOrEqual(3);
+    expect(robot.pose.x - robot.start.x).toBeGreaterThan(300);
+  });
+
+  it('robot-hand plays rock, paper, scissors', () => {
+    const seen = new Set<Sign | undefined>();
+    drive('robot-hand', 24, (life) => seen.add((life.robot as Hand).sign));
+    expect(seen.size).toBeGreaterThan(2);
+    expect(seen.has('rock')).toBe(true);
   });
 });

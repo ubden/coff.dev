@@ -1,4 +1,4 @@
-import type { Legs } from '@coff/robot';
+import type { Walker } from '@coff/robot';
 import * as THREE from 'three';
 
 /** With less than this many millimetres left it can tip over at any moment. */
@@ -30,7 +30,7 @@ export class Stance {
     this.node.add(this.area, this.edge, this.dot);
   }
 
-  show({ ring, middle: [x, y], balance }: Legs): void {
+  show({ ring, middle: [x, y], balance }: Walker): void {
     const spots = this.area.geometry.getAttribute('position') as THREE.BufferAttribute;
     const count = Math.min(ring.length, MOST);
     ring.slice(0, count).forEach(([px, py], i) => spots.setXYZ(i, px, 1.2, -py));

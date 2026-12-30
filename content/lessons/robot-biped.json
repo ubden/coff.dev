@@ -1,0 +1,422 @@
+{
+  "id": "robot-biped",
+  "order": 47,
+  "minutes": 60,
+  "title": {
+    "tr": "İki bacaklı robot",
+    "en": "A robot on two legs"
+  },
+  "summary": {
+    "tr": "Dört servo ve iki kocaman ayak. Robot bir ayağının üstüne yatar, kalçasını döndürür ve penguen gibi yürür.",
+    "en": "Four servos and two very large feet. The robot leans onto one foot, turns its hips and walks like a penguin."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "hipL",
+        "item": "towerpro/sg90",
+        "at": [
+          -8,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "hipR",
+        "item": "towerpro/sg90",
+        "at": [
+          26,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "footL",
+        "item": "towerpro/sg90",
+        "at": [
+          60,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "footR",
+        "item": "towerpro/sg90",
+        "at": [
+          94,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          128,
+          84
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "hipL",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "hipL",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "hipL",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "hipR",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "hipR",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-11"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "hipR",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "footL",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+16"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "footL",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-17"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "footL",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "footR",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "footR",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "footR",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "walk",
+      "build": "biped"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Sırası önemli",
+        "en": "Their order matters"
+      },
+      "text": {
+        "tr": "Servoları soldan sağa bu sırayla koy: sol kalça, sağ kalça, sol ayak, sağ ayak. Sinyalleri D32, D33, D25 ve D26'ya gider. Dört servo bir robot kol da olabilir; \"Robot\" ekranının sağında \"İki bacaklı\" seçilidir.",
+        "en": "Put the servos in this order from left to right: left hip, right hip, left foot, right foot. Their signals go to D32, D33, D25 and D26. Four servos could be a robot arm as well; on the right of the \"Robot\" view \"Two legs\" is chosen."
+      },
+      "pins": [
+        [
+          "hipL",
+          "Signal"
+        ],
+        [
+          "hipR",
+          "Signal"
+        ],
+        [
+          "footL",
+          "Signal"
+        ],
+        [
+          "footR",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Servolara ayrı pil",
+        "en": "A battery for the servos"
+      },
+      "text": {
+        "tr": "Servolar dört AA pille çalışır, ESP32 ise USB'den. Kalkan bir servo o kadar çok akım çeker ki aynı kaynaktan beslenen kart yeniden başlar. İki tarafın GND'si breadboard'da birleşir, yoksa servolar sinyali anlayamaz.",
+        "en": "The servos run on four AA cells, the ESP32 on USB. A servo that starts draws so much current that a board on the same supply restarts. The GND of both sides meets on the breadboard, or the servos cannot read the signal."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "L-25"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "esp",
+          "GND1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Tek ayakta durmak",
+        "en": "Standing on one foot"
+      },
+      "text": {
+        "tr": "Ayağa kalk ve bir ayağını kaldır: önce gövden öbür yana kayar. Robotun da ağırlığı basan ayağın üstüne gelmeli. Ayak bileği 20 derece yatınca gövde o yana kayar, yerdeki küçük halka yeşil şeklin içinde kalır. Öbür ayak daha çok yatar ve yerden kalkar.",
+        "en": "Stand up and lift one foot: first your body moves to the other side. The weight of the robot must come above the foot it stands on, too. When that ankle tilts by 20 degrees the body moves over, and the small ring on the floor stays inside the green figure. The other foot tilts more and leaves the floor."
+      }
+    },
+    {
+      "title": {
+        "tr": "Adım kalçadan gelir",
+        "en": "The step comes from the hips"
+      },
+      "text": {
+        "tr": "Sağ ayak havadayken iki kalça birlikte sağa döner. Basan ayak yerinde kaldığı için bütün robot onun çevresinde döner ve sağ taraf öne geçer. Sonra sıra öbür ayağa gelir. Altı satırlık loop bir çift adımdır.",
+        "en": "While the right foot is in the air both hips turn to the right. The foot on the floor stays where it is, so the whole robot turns around it and its right side goes ahead. Then it is the turn of the other foot. The six lines in loop are one pair of steps."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yürüt ve boz",
+        "en": "Walk it and break it"
+      },
+      "text": {
+        "tr": "Elektrik ver ve \"Robotu izle\" düğmesine bas. Sağda yere basan ayak sayısını ve denge payını görürsün. LEAN sayısını 5 yapıp yeniden dene: ağırlık basan ayağın üstüne gelmez, robot kaldırdığı ayağa geri düşer ve ilerleyemez.",
+        "en": "Turn the power on and press \"Follow\". On the right you see how many feet are on the floor and how much balance is left. Set LEAN to 5 and try again: the weight does not get above the foot on the floor, the robot falls back onto the one it lifted and gets nowhere."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\nconst int PINS[4] = {32, 33, 25, 26};  // sol kalça, sağ kalça, sol ayak, sağ ayak\nServo joints[4];\nfloat now[4] = {90, 90, 90, 90};\n\nconst int TURN = 25;  // kalça bu kadar döner\nconst int LEAN = 20;  // basan ayak bu kadar yatar\nconst int LIFT = 38;  // öbür ayak daha çok yatar, yerden kalkar\n\n// Dört servoyu birlikte, verilen sürede yeni duruşa götürür.\nvoid pose(int hipL, int hipR, int footL, int footR, int ms) {\n  float target[4] = {90.0f + hipL, 90.0f + hipR, 90.0f + footL, 90.0f + footR};\n  int steps = ms / 20;\n  float part[4];\n  for (int i = 0; i < 4; i++) part[i] = (target[i] - now[i]) / steps;\n  for (int s = 0; s < steps; s++) {\n    for (int i = 0; i < 4; i++) {\n      now[i] += part[i];\n      joints[i].write(round(now[i]));\n    }\n    delay(20);\n  }\n}\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(90);\n  }\n  delay(1000);\n}\n\nvoid loop() {\n  pose(TURN, TURN, LEAN, LIFT, 300);      // sola yat, sağ ayak havada\n  pose(-TURN, -TURN, LEAN, LIFT, 300);    // kalçalar döner, sağ taraf öne geçer\n  pose(-TURN, -TURN, 0, 0, 200);          // iki ayak yerde\n  pose(-TURN, -TURN, -LIFT, -LEAN, 300);  // sağa yat, sol ayak havada\n  pose(TURN, TURN, -LIFT, -LEAN, 300);    // şimdi sol taraf öne geçer\n  pose(TURN, TURN, 0, 0, 200);\n}\n",
+    "en": "#include <ESP32Servo.h>\n\nconst int PINS[4] = {32, 33, 25, 26};  // left hip, right hip, left foot, right foot\nServo joints[4];\nfloat now[4] = {90, 90, 90, 90};\n\nconst int TURN = 25;  // the hips turn this far\nconst int LEAN = 20;  // the foot on the floor tilts this far\nconst int LIFT = 38;  // the other foot tilts more and leaves the floor\n\n// Moves all four servos together to a new pose in the given time.\nvoid pose(int hipL, int hipR, int footL, int footR, int ms) {\n  float target[4] = {90.0f + hipL, 90.0f + hipR, 90.0f + footL, 90.0f + footR};\n  int steps = ms / 20;\n  float part[4];\n  for (int i = 0; i < 4; i++) part[i] = (target[i] - now[i]) / steps;\n  for (int s = 0; s < steps; s++) {\n    for (int i = 0; i < 4; i++) {\n      now[i] += part[i];\n      joints[i].write(round(now[i]));\n    }\n    delay(20);\n  }\n}\n\nvoid setup() {\n  for (int i = 0; i < 4; i++) {\n    joints[i].attach(PINS[i], 500, 2400);\n    joints[i].write(90);\n  }\n  delay(1000);\n}\n\nvoid loop() {\n  pose(TURN, TURN, LEAN, LIFT, 300);      // lean left, right foot in the air\n  pose(-TURN, -TURN, LEAN, LIFT, 300);    // the hips turn, the right side goes ahead\n  pose(-TURN, -TURN, 0, 0, 200);          // both feet on the floor\n  pose(-TURN, -TURN, -LIFT, -LEAN, 300);  // lean right, left foot in the air\n  pose(TURN, TURN, -LIFT, -LEAN, 300);    // now the left side goes ahead\n  pose(TURN, TURN, 0, 0, 200);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Ayaklar neden bu kadar büyük?",
+        "en": "Why are the feet so large?"
+      },
+      "answer": {
+        "tr": "Basan ayak ne kadar büyükse ağırlık merkezinin kayabileceği yer o kadar geniş olur. Sivri ayaklı bir robotun her an denge kurması gerekirdi.",
+        "en": "The larger the foot on the floor, the more room the centre of gravity has. A robot on pointed feet would have to balance all the time."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robotu geriye nasıl yürütürsün?",
+        "en": "How do you make it walk backwards?"
+      },
+      "answer": {
+        "tr": "TURN sayısının önüne eksi koy. Kalçalar ters yöne döner, havadaki ayak geriye gider.",
+        "en": "Put a minus in front of TURN. The hips turn the other way and the foot in the air goes back."
+      }
+    }
+  ]
+}

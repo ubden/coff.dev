@@ -28,7 +28,7 @@ describe('which robot a circuit is', () => {
   it('takes wheels or tracks when two motors are there, however many servos', () => {
     const items = [at('l', 0, 0, motor), at('r', 200, 0, motor), ...['a', 'b', 'c', 'd'].map((u, i) => at(u, i * 40, 100))];
     expect(fitRobot(desk(items), all)!.body).toBe('wheels');
-    expect(fitRobot(desk(items, { place: 'room', tracks: true }), all)!.body).toBe('tracks');
+    expect(fitRobot(desk(items, { place: 'room', build: 'tracks' }), all)!.body).toBe('tracks');
   });
 });
 
@@ -110,7 +110,7 @@ describe('legs', () => {
   it('stands on four feet with its centre of gravity in the middle', () => {
     const legs = new Legs(fit, placeOf('walk'));
     legs.run(1, hold(stance));
-    expect(legs.feet).toBe(4);
+    expect(legs.feet).toEqual([4, 4]);
     expect(legs.lies).toBe(false);
     expect(legs.balance).toBeGreaterThan(80);
     expect(legs.up[2]).toBeCloseTo(1, 6);
@@ -146,7 +146,7 @@ describe('legs', () => {
     for (const [count, roles] of [[6, ['hip', 'thigh', 'knee']], [4, ['hip', 'thigh']]] as const) {
       const legs = new Legs({ ...fit, joints: joints(count, roles) }, placeOf('walk'));
       legs.run(0.5, hold({}));
-      expect(legs.feet).toBe(count);
+      expect(legs.feet).toEqual([count, count]);
     }
   });
 });

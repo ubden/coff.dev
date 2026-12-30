@@ -6,6 +6,11 @@ const TURNS = [131, 65.5, 32.8, 16.4];
 /** One step of the threshold for movements, in g. */
 const JOLT = 0.032;
 
+/** Seconds without another change after which it no longer turns. */
+const STILL = 0.03;
+/** Nothing turns faster than this many degrees a second: somebody moved a slider or put a robot back on its feet. */
+const FASTEST = 2000;
+
 /** The MPU-6050: feels where down is and how fast it turns. */
 export class Mpu6050 extends Registers {
   private seen = 0;
@@ -13,6 +18,10 @@ export class Mpu6050 extends Registers {
   /** What it felt the last time, and whether it has moved since a program asked. */
   private rest: readonly number[] = [];
   private moved = false;
+  /** Roll and pitch at the last change, when that was, and how fast both changed. */
+  private lean: readonly number[] = [];
+  private leaned = 0;
+  private turns: readonly number[] = [0, 0];
 
   override start(): void {
     // It sleeps until a program wakes it up.
@@ -23,6 +32,13 @@ export class Mpu6050 extends Registers {
     this.seen = 0;
     this.rest = this.pull;
     this.moved = false;
+    this.lean = this.leans;
+    this.leaned = this.began;
+    this.turns = [0, 0];
+  }
+
+  private get leans(): number[] {
+    return [this.site.sense('roll'), this.site.sense('pitch')];
   }
 
   /** Lying still it only feels what keeps it from falling: one g upwards. */
@@ -34,8 +50,15 @@ export class Mpu6050 extends Registers {
 
   /** Somebody tilts it. */
   override feel(): void {
-    const { pull, rest, memory } = this;
+    const { pull, rest, memory, leans, lean } = this;
     this.rest = pull;
+    const passed = this.site.now() - this.leaned;
+    if (passed > 1e-3 && leans.some((at, i) => at !== lean[i])) {
+      const turns = leans.map((at, i) => (((at - lean[i]! + 540) % 360) - 180) / passed);
+      this.turns = turns.some((t) => Math.abs(t) > FASTEST) ? [0, 0] : turns;
+      this.lean = leans;
+      this.leaned += passed;
+    }
     if (!this.asleep && memory[0x38]! & 0x40 && pull.some((g, i) => Math.abs(g - rest[i]!) > memory[0x1f]! * JOLT)) this.moved = true;
   }
 
@@ -57,7 +80,8 @@ export class Mpu6050 extends Registers {
     const perDegree = TURNS[(memory[0x1b]! >> 3) & 3]!;
     this.pull.forEach((g, i) => this.pair(0x3b + 2 * i, word(g * perG)));
     this.pair(0x41, word((site.sense('celsius') - 36.53) * 340));
-    [0, 0, site.sense('spin')].forEach((speed, i) => this.pair(0x43 + 2 * i, word(speed * perDegree)));
+    const [x = 0, y = 0] = site.now() - this.leaned < STILL ? this.turns : [];
+    [x, y, site.sense('spin')].forEach((speed, i) => this.pair(0x43 + 2 * i, word(speed * perDegree)));
   }
 
   protected override write(at: number, byte: number): void {

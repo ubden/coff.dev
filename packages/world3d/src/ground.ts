@@ -1,6 +1,6 @@
 import type { Point } from '@coff/catalog';
 import type { Cube } from '@coff/project';
-import { PLATES, radians, type Body, type Place } from '@coff/robot';
+import { PLATES, radians, STAYS, type Body, type Place } from '@coff/robot';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -93,7 +93,7 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
     if (closed) ctx.closePath();
     ctx.stroke();
   }
-  if (body !== 'arm' && body !== 'belt' && body !== 'turret') {
+  if (!STAYS.has(body)) {
     // Where it starts and where it looks.
     const { front, back, wide } = PLATES[body];
     const side = body === 'legs' ? 70 : body === 'tracks' ? 40 : 16;

@@ -339,8 +339,8 @@ export class Desk {
     this.fly(this.center, this.zoom * factor);
   }
 
-  /** Brings everything, or one item, into view. */
-  fit(uid?: string, calm = false): void {
+  /** Brings everything, or one item, into view. `top`: pixels at the upper edge where buttons lie over the drawing. */
+  fit(uid?: string, calm = false, top = 0): void {
     const boxes = this.project.items.flatMap((p) => {
       const item = this.items.get(p.item);
       return item && (!uid || p.uid === uid) ? [deskBox(p, item)] : [];
@@ -352,8 +352,8 @@ export class Desk {
     const y1 = Math.max(...boxes.map((b) => b[1] + b[3]));
     const { clientWidth: w, clientHeight: h } = this.host;
     // Room for the names beside a board.
-    const zoom = Math.min(w / (x1 - x0 + 46), h / (y1 - y0 + 14), 16);
-    this.fly([(x0 + x1) / 2, (y0 + y1) / 2], zoom, calm);
+    const zoom = Math.min(w / (x1 - x0 + 46), (h - top) / (y1 - y0 + 14), 16);
+    this.fly([(x0 + x1) / 2, (y0 + y1 - top / zoom) / 2], zoom, calm);
   }
 
   private fly(center: Point, zoom: number, calm = false): void {

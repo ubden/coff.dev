@@ -94,8 +94,8 @@ export interface Drive {
   /** What the person put on the floor in place of what was there. */
   things?: Things;
   seats?: Record<string, Seat>;
-  /** Rolls on tracks instead of wheels. */
-  tracks?: true;
+  /** Which robot it is when the same motors could be several: tracks instead of wheels, two legs instead of an arm. */
+  build?: string;
 }
 
 /** Reads what somebody else may have written. Throws when it is something else. */
@@ -110,7 +110,7 @@ export function readDrive(data: unknown): Drive {
     const l = list(v);
     return l.length === 2 ? [number(l[0]), number(l[1])] : fail();
   };
-  const { place, start, things, seats, tracks } = record(data);
+  const { place, start, things, seats, build } = record(data);
   const drive: Drive = { place: typeof place === 'string' ? place : fail() };
   if (start !== undefined) {
     const l = list(start);
@@ -147,7 +147,7 @@ export function readDrive(data: unknown): Drive {
       }),
     };
   }
-  if (tracks === true) drive.tracks = true;
+  if (build !== undefined) drive.build = typeof build === 'string' ? build : fail();
   if (seats !== undefined)
     drive.seats = Object.fromEntries(
       Object.entries(record(seats)).map(([uid, seat]) => {

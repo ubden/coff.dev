@@ -6,8 +6,12 @@ export const WHEEL = { across: 65, wide: 26 } as const;
 /** From the middle of a left wheel to the middle of a right one. */
 export const TRACK = 135;
 
-/** Rolls, reaches out from where it stands, walks, carries things past itself on a belt, or turns a head that aims. */
-export type Body = 'wheels' | 'tracks' | 'arm' | 'legs' | 'belt' | 'turret';
+/** Rolls, balances on two wheels, reaches out from where it stands, walks, moves its fingers, carries things past itself on a belt, or turns a head that aims. */
+export type Body = 'wheels' | 'tracks' | 'balance' | 'arm' | 'legs' | 'biped' | 'hand' | 'belt' | 'turret';
+
+/** What can be put together from the same motors. */
+const BUILDS = { wheels: 'wheels', tracks: 'tracks', balance: 'balance', arm: 'arm', biped: 'biped', hand: 'hand', four: 'legs', six: 'legs', eight: 'legs' } as const satisfies Record<string, Body>;
+export type Build = keyof typeof BUILDS;
 
 /** The plate that carries everything, seen from the middle of the robot. Those that stay where they are have it beside them. */
 export interface Plate {
@@ -23,11 +27,16 @@ export interface Plate {
 export const PLATES: Record<Body, Plate> = {
   wheels: { front: 115, back: -95, wide: 140, up: 45 },
   tracks: { front: 95, back: -95, wide: 104, up: 62 },
+  balance: { front: 38, back: -38, wide: 104, up: 112 },
   arm: { front: -75, back: -235, wide: 150, up: 9 },
+  hand: { front: 75, back: -85, wide: 150, up: 9, aside: 150 },
+  biped: { front: 38, back: -38, wide: 98, up: 70 },
   legs: { front: 78, back: -78, wide: 104, up: 14 },
   belt: { front: 150, back: -150, wide: 130, up: 9, aside: 150 },
   turret: { front: -75, back: -235, wide: 150, up: 9 },
 };
+/** These stand where they are, with their plate on the table beside them. */
+export const STAYS: ReadonlySet<Body | undefined> = new Set<Body>(['arm', 'hand', 'belt', 'turret']);
 /** A motor that is quicker than this has no gears and could not move a robot. */
 const QUICKEST = 1000;
 
@@ -66,8 +75,8 @@ export interface Eye {
   down?: true;
 }
 
-/** What a servo moves: the four joints of an arm, one of the joints of a leg, an arm across a belt, or the head of a turret. */
-export type Role = 'base' | 'shoulder' | 'elbow' | 'claw' | 'hip' | 'thigh' | 'knee' | 'gate' | 'pan' | 'tilt' | 'push';
+/** What a servo moves: the four joints of an arm, one of the joints of a leg, a finger, an arm across a belt, or the head of a turret. */
+export type Role = 'base' | 'shoulder' | 'elbow' | 'claw' | 'hip' | 'thigh' | 'knee' | 'foot' | 'thumb' | 'index' | 'tall' | 'ring' | 'small' | 'gate' | 'pan' | 'tilt' | 'push';
 
 export interface Joint {
   uid: string;
@@ -88,6 +97,9 @@ export interface Lamp {
 /** How a circuit is put together as a robot. */
 export interface Fit {
   body: Body;
+  /** Which of the possible robots it is, and all that these motors could be. */
+  build?: Build;
+  builds?: readonly Build[];
   wheels: Wheel[];
   joints: Joint[];
   eyes: Eye[];
@@ -141,9 +153,20 @@ function ahead(i: number, count: number, widest: number, plate: Plate): { at: Po
 const ROW = 30;
 const ARM: readonly Role[] = ['base', 'shoulder', 'elbow', 'claw'];
 const LEG: readonly Role[] = ['hip', 'thigh', 'knee'];
+export const FINGERS = ['thumb', 'index', 'tall', 'ring', 'small'] as const satisfies readonly Role[];
 
-/** Four servos and more move an arm, eight, twelve or eighteen of them legs. They are read like words on a page: row by row, from left to right. */
-function jointsOf(servos: Placed[], seats: Record<string, Seat>): Joint[] {
+/** What these motors can be, the usual one first. */
+function buildsOf(motors: number, servos: number): readonly Build[] {
+  if (motors > 1) return motors === 2 ? ['wheels', 'tracks', 'balance'] : ['wheels', 'tracks'];
+  if (servos > 17) return ['six', 'four', 'eight'];
+  if (servos > 15) return ['four', 'six', 'eight'];
+  if (servos > 11) return ['four', 'six'];
+  if (servos > 7) return ['four'];
+  return servos < 4 ? [] : servos === 4 ? ['arm', 'biped'] : servos === 5 ? ['arm', 'hand'] : ['arm'];
+}
+
+/** The servos are read like words on a page: row by row, from left to right. */
+function jointsOf(servos: Placed[], seats: Record<string, Seat>, build: Build): Joint[] {
   const flipped = (uid: string) => !!seats[uid]?.flipped;
   const down = [...servos].sort((a, b) => a.at[1] - b.at[1]);
   const rows: Placed[][] = [];
@@ -153,9 +176,11 @@ function jointsOf(servos: Placed[], seats: Record<string, Seat>): Joint[] {
     else rows.push([placed]);
   }
   const read = rows.flatMap((row) => row.sort((a, b) => a.at[0] - b.at[0]));
-  if (read.length < 4) return [];
-  if (read.length < 8) return ARM.map((role, i) => ({ uid: read[i]!.uid, role, flipped: flipped(read[i]!.uid) }));
-  const [legs, each] = read.length < 12 ? [4, 2] : read.length < 18 ? [4, 3] : [6, 3];
+  if (build === 'arm' || build === 'hand') return (build === 'arm' ? ARM : FINGERS).map((role, i) => ({ uid: read[i]!.uid, role, flipped: flipped(read[i]!.uid) }));
+  // Both hips first, then both feet.
+  if (build === 'biped') return read.map(({ uid }, i) => ({ uid, role: i < 2 ? 'hip' : 'foot', leg: i % 2, flipped: flipped(uid) }));
+  const legs = build === 'eight' ? 8 : build === 'six' ? 6 : 4;
+  const each = read.length < 3 * legs ? 2 : 3;
   return read.slice(0, legs * each).map(({ uid }, i) => ({ uid, role: LEG[i % each]!, leg: Math.floor(i / each), flipped: flipped(uid) }));
 }
 
@@ -209,17 +234,19 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
   const seats = project.drive?.seats ?? {};
   const motors = parts.filter((p) => isWheelMotor(p.item)).slice(0, 4);
   const servos = parts.filter((p) => p.item.works?.as === 'servo').map((p) => p.placed);
-  const joints = motors.length < 2 ? jointsOf(servos, seats) : [];
+  const builds = buildsOf(motors.length, servos.length);
+  const build = builds.find((b) => b === project.drive?.build) ?? builds[0];
+  const joints = build && motors.length < 2 ? jointsOf(servos, seats, build) : [];
   const found = parts.flatMap(({ placed, item }) => {
     const kind = eyeOf(item);
     return kind ? [{ uid: placed.uid, item, kind }] : [];
   });
   if (motors.length === 1 && !joints.length) return beltOf(motors[0]!.placed, servos, found, seats);
   if (!motors.length && !joints.length) return turretOf(parts, servos, found, seats);
-  if (motors.length < 2 && !joints.length) return undefined;
-  const body: Body = !joints.length ? (project.drive?.tracks ? 'tracks' : 'wheels') : joints.some((j) => j.role === 'hip') ? 'legs' : 'arm';
-  // Nothing but its joints moves with an arm; its sensors stay in the hands of the person.
-  if (body === 'arm') return { body, joints, wheels: [], eyes: [] };
+  if (!build) return undefined;
+  const body = BUILDS[build];
+  // Nothing but its joints moves with an arm or a hand; its sensors stay in the hands of the person.
+  if (body === 'arm' || body === 'hand') return { body, build, builds, joints, wheels: [], eyes: [] };
   const plate = PLATES[body];
   const pairs = joints.length ? 0 : Math.floor(motors.length / 2);
   const wheels = motors.slice(0, pairs * 2).map(({ placed: { uid } }, i): Wheel => ({ uid, side: i < pairs ? 'left' : 'right', x: pairs === 1 ? 0 : i % 2 ? -58 : 58, flipped: !!seats[uid]?.flipped }));
@@ -238,7 +265,7 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
     // The servo hangs in front of the plate.
     if (!seats[first.uid]?.at) first.at = [plate.front + 16, 0];
   }
-  return { body, joints, wheels, eyes, ...(first && { neck: servo }) };
+  return { body, build, builds, joints, wheels, eyes, ...(first && { neck: servo }) };
 }
 
 /** The ready place that suits the sensors of a robot. */
@@ -246,7 +273,8 @@ export function placeSuiting({ body, eyes, joints }: Fit): string {
   if (body === 'arm') return 'table';
   if (body === 'belt') return 'belt';
   if (body === 'turret') return joints.length > 2 ? 'range' : 'aim';
-  if (body === 'legs') return 'walk';
+  if (body === 'legs' || body === 'biped') return 'walk';
+  if (body === 'balance' || body === 'hand') return body;
   if (body === 'tracks') return 'corridor';
   const has = (...kinds: EyeKind[]) => eyes.some((e) => kinds.includes(e.kind));
   return has('floor') ? 'line' : has('flame') ? 'fire' : has('light') ? 'lamp' : has('sonar', 'beam') ? 'boxes' : 'room';

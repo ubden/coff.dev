@@ -1,0 +1,491 @@
+{
+  "id": "robot-balance",
+  "order": 46,
+  "minutes": 90,
+  "title": {
+    "tr": "Dengede duran robot",
+    "en": "A robot that keeps its balance"
+  },
+  "summary": {
+    "tr": "İki tekerlek üstünde ayakta duran bir robot. Hareket sensörü ne kadar eğildiğini söyler, ESP32 saniyede yüz kereden çok motorları düzeltir.",
+    "en": "A robot that stands upright on two wheels. A motion sensor tells it how far it leans, and the ESP32 corrects the motors more than a hundred times a second."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "pololu/tb6612fng-carrier",
+        "at": [
+          36.4,
+          -5.2
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -34,
+          -106
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          54,
+          -106
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -128,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "mpu",
+        "item": "generic/gy-521",
+        "at": [
+          -34,
+          30
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "mpu",
+          "VCC"
+        ],
+        "to": [
+          "esp",
+          "VIN"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "mpu",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "mpu",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "mpu",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "driver",
+          "PWMB"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "driver",
+          "BIN2"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "BIN1"
+        ],
+        "to": [
+          "esp",
+          "D5"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "STBY"
+        ],
+        "to": [
+          "esp",
+          "TX2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "AIN1"
+        ],
+        "to": [
+          "esp",
+          "RX2"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "AIN2"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "PWMA"
+        ],
+        "to": [
+          "esp",
+          "D2"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "GND1"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "VCC"
+        ],
+        "to": [
+          "esp",
+          "3V3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "BO1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "BO2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "AO1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "AO2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "VMOT"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND2"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "balance",
+      "build": "balance"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Avucundaki süpürge",
+        "en": "A broom on your palm"
+      },
+      "text": {
+        "tr": "Bir süpürgeyi avucunda dik tut: süpürge öne düşerse elini öne götürürsün. Robot da böyle durur. Öne eğilince tekerlekler öne koşar ve yeniden ağırlığın altına girer. Durursa düşer.",
+        "en": "Balance a broom on your palm: when it falls ahead, you move your hand ahead. The robot stands in the same way. When it leans ahead, its wheels run ahead and get below the weight again. If they stop, it falls."
+      }
+    },
+    {
+      "title": {
+        "tr": "Hareket sensörü",
+        "en": "The motion sensor"
+      },
+      "text": {
+        "tr": "MPU6050 kartının SDA pini D21'e, SCL pini D22'ye, VCC pini VIN'e gider; kartın kendi regülatörü 5 V'u 3,3 V yapar. Üstündeki X oku robotun önüne bakmalı. Robotun ortasına sıkıca vidala: sensör titrerse robot da titrer.",
+        "en": "On the MPU6050 board SDA goes to D21, SCL to D22 and VCC to VIN; its own regulator turns the 5 V into 3.3 V. The X arrow on it must point to the front of the robot. Screw it down firmly in the middle: when the sensor shakes, so does the robot."
+      },
+      "pins": [
+        [
+          "mpu",
+          "SDA"
+        ],
+        [
+          "mpu",
+          "SCL"
+        ],
+        [
+          "mpu",
+          "VCC"
+        ],
+        [
+          "mpu",
+          "GND"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "VIN"
+        ],
+        [
+          "esp",
+          "GND1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Küçük ama güçlü sürücü",
+        "en": "A small driver that wastes little"
+      },
+      "text": {
+        "tr": "Denge için motorlar çabuk olmalı. L298N pilin geriliminden yaklaşık 2 V yer; buradaki TB6612FNG yarım voltun altında kalır, motora daha çok gerilim gider. VCC sinyal gerilimidir ve 3V3'e bağlanır, VMOT pile. STBY pini 0 iken sürücü uyur: robot düşünce program motorları böyle kapatır. Karttaki TX2 17, RX2 16 numaralı pindir.",
+        "en": "For keeping its balance the robot needs quick motors. An L298N eats about 2 V of the battery; the TB6612FNG used here stays below half a volt, so more of it reaches the motors. VCC is the voltage of the signals and goes to 3V3, VMOT goes to the battery. While the STBY pin is 0 the driver sleeps: this is how the program switches the motors off when the robot has fallen. TX2 on the board is pin 17, RX2 is pin 16."
+      },
+      "pins": [
+        [
+          "driver",
+          "VCC"
+        ],
+        [
+          "driver",
+          "VMOT"
+        ],
+        [
+          "driver",
+          "GND2"
+        ],
+        [
+          "driver",
+          "GND1"
+        ],
+        [
+          "driver",
+          "STBY"
+        ],
+        [
+          "driver",
+          "PWMA"
+        ],
+        [
+          "driver",
+          "AIN1"
+        ],
+        [
+          "driver",
+          "AIN2"
+        ],
+        [
+          "driver",
+          "PWMB"
+        ],
+        [
+          "driver",
+          "BIN1"
+        ],
+        [
+          "driver",
+          "BIN2"
+        ],
+        [
+          "esp",
+          "TX2"
+        ],
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki duyu, tek açı",
+        "en": "Two senses, one angle"
+      },
+      "text": {
+        "tr": "Sensörün içinde iki ölçer var. İvmeölçer yerin ne yanda olduğunu bilir, ama robot sarsılınca şaşırır. Jiroskop dönüşü hemen duyar, ama saydığı açı dakikalar içinde kayar. Program her turda yüzde 98 jiroskoba, yüzde 2 ivmeölçere inanır: açı hem hızlı hem doğru olur.",
+        "en": "The sensor holds two instruments. The accelerometer knows where down is, but shaking confuses it. The gyroscope notices a turn at once, but the angle it adds up drifts within minutes. In every round the program believes the gyroscope by 98 percent and the accelerometer by 2: the angle is both quick and right."
+      }
+    },
+    {
+      "title": {
+        "tr": "Ayarla ve dürt",
+        "en": "Tune it and push it"
+      },
+      "text": {
+        "tr": "Elektrik ver, robot ayakta kalır. \"Öne dürt\" düğmesine bas: koşar, durur ve toparlanır. Şimdi KP sayısını 10 yap: çok yavaş davranır ve düşer. \"Ayağa kaldır\" ile yeniden denersin. Gerçek robotta sayılar başka çıkar; hep önce KP, sonra KD, en son KI ve KV ayarlanır.",
+        "en": "Turn the power on and the robot stays upright. Press \"Push it ahead\": it runs, stops and catches itself. Now set KP to 10: it reacts too weakly and falls. \"Stand it up\" lets you try again. A real robot wants other numbers; always set KP first, then KD, and KI and KV last."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n\nconst int MPU = 0x68;\nconst int PINS[] = {19, 18, 5, 17, 16, 4, 2};\nconst int SLEEP = 17;  // sürücünün uyku pini\n\n// Üç ayar. Önce KP, sonra KD, en son KI.\nfloat KP = 30;   // ne kadar eğiksem o kadar hızlı\nfloat KD = 1.0;  // ne kadar hızlı düşüyorsam o kadar hızlı\nfloat KI = 150;  // hâlâ eğiksem biraz daha\nfloat KV = 0.01; // yol alıyorsam geriye yaslan\n\nfloat angle = 0;  // öne eğim, derece\nfloat sum = 0;\nfloat pace = 0;  // gücün yavaş ortalaması: ne kadar hızlı gidiyorum\nunsigned long last;\n\nvoid drive(int left, int right) {\n  digitalWrite(5, left > 0);\n  digitalWrite(18, left < 0);\n  analogWrite(19, abs(left));\n  digitalWrite(16, right > 0);\n  digitalWrite(4, right < 0);\n  analogWrite(2, abs(right));\n}\n\nvoid setup() {\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  Wire.begin();\n  Wire.setClock(400000);\n  Wire.beginTransmission(MPU);  // sensörü uyandır\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission();\n  delay(100);\n  last = micros();\n}\n\nvoid loop() {\n  Wire.beginTransmission(MPU);\n  Wire.write(0x3B);\n  Wire.endTransmission(false);\n  Wire.requestFrom(MPU, 14);\n  int16_t raw[7];\n  for (int i = 0; i < 7; i++) {\n    int high = Wire.read();\n    raw[i] = high << 8 | Wire.read();\n  }\n\n  float seconds = (micros() - last) / 1e6;\n  last = micros();\n  float down = atan2(-raw[0], raw[2]) * 57.3;  // ivmeölçer: yerin yönü\n  float speed = raw[5] / 131.0;                // jiroskop: derece/saniye\n  // Jiroskop hızlıdır ama yavaş yavaş kayar; ivmeölçer onu düzeltir.\n  angle = 0.98 * (angle + speed * seconds) + 0.02 * down;\n\n  if (abs(angle) > 40) {  // düştü: motorları kapat, kaldırılmayı bekle\n    digitalWrite(SLEEP, LOW);\n    drive(0, 0);\n    angle = down;\n    sum = pace = 0;\n    delay(20);\n    return;\n  }\n  digitalWrite(SLEEP, HIGH);\n  float error = angle + KV * pace;\n  sum = constrain(sum + KI * error * seconds, -255, 255);\n  int power = constrain(KP * error + KD * speed + sum, -255, 255);\n  pace = 0.95 * pace + 0.05 * power;\n  drive(power, power);\n  delay(4);\n}\n",
+    "en": "#include <Wire.h>\n\nconst int MPU = 0x68;\nconst int PINS[] = {19, 18, 5, 17, 16, 4, 2};\nconst int SLEEP = 17;  // the pin that lets the driver sleep\n\n// Three settings. First KP, then KD, KI last.\nfloat KP = 30;   // the more I lean, the faster\nfloat KD = 1.0;  // the quicker I fall, the faster\nfloat KI = 150;  // still leaning? a little more\nfloat KV = 0.01; // rolling away? lean back\n\nfloat angle = 0;  // leaning ahead in degrees\nfloat sum = 0;\nfloat pace = 0;  // a slow average of the power: how fast I roll\nunsigned long last;\n\nvoid drive(int left, int right) {\n  digitalWrite(5, left > 0);\n  digitalWrite(18, left < 0);\n  analogWrite(19, abs(left));\n  digitalWrite(16, right > 0);\n  digitalWrite(4, right < 0);\n  analogWrite(2, abs(right));\n}\n\nvoid setup() {\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  Wire.begin();\n  Wire.setClock(400000);\n  Wire.beginTransmission(MPU);  // wake the sensor up\n  Wire.write(0x6B);\n  Wire.write(0);\n  Wire.endTransmission();\n  delay(100);\n  last = micros();\n}\n\nvoid loop() {\n  Wire.beginTransmission(MPU);\n  Wire.write(0x3B);\n  Wire.endTransmission(false);\n  Wire.requestFrom(MPU, 14);\n  int16_t raw[7];\n  for (int i = 0; i < 7; i++) {\n    int high = Wire.read();\n    raw[i] = high << 8 | Wire.read();\n  }\n\n  float seconds = (micros() - last) / 1e6;\n  last = micros();\n  float down = atan2(-raw[0], raw[2]) * 57.3;  // accelerometer: where down is\n  float speed = raw[5] / 131.0;                // gyroscope: degrees a second\n  // The gyroscope is quick but drifts slowly; the accelerometer puts it right.\n  angle = 0.98 * (angle + speed * seconds) + 0.02 * down;\n\n  if (abs(angle) > 40) {  // fallen: motors off, wait to be stood up\n    digitalWrite(SLEEP, LOW);\n    drive(0, 0);\n    angle = down;\n    sum = pace = 0;\n    delay(20);\n    return;\n  }\n  digitalWrite(SLEEP, HIGH);\n  float error = angle + KV * pace;\n  sum = constrain(sum + KI * error * seconds, -255, 255);\n  int power = constrain(KP * error + KD * speed + sum, -255, 255);\n  pace = 0.95 * pace + 0.05 * power;\n  drive(power, power);\n  delay(4);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "delay(4) yerine delay(100) yazarsan ne olur?",
+        "en": "What happens with delay(100) in place of delay(4)?"
+      },
+      "answer": {
+        "tr": "Robot saniyede on kere bile düzeltemez. İki düzeltme arasında o kadar eğilir ki motorlar yetişemez ve düşer.",
+        "en": "The robot corrects itself less than ten times a second. Between two corrections it leans so far that the motors cannot catch up, and it falls."
+      }
+    },
+    {
+      "ask": {
+        "tr": "KV satırı ne işe yarar?",
+        "en": "What is KV for?"
+      },
+      "answer": {
+        "tr": "Onsuz robot dik durur ama bir yana doğru gitmeyi sürdürür. KV, yol aldıkça biraz geriye yaslanmasını sağlar; böylece yavaşlar ve yerinde kalır.",
+        "en": "Without it the robot stands upright but keeps rolling to one side. KV makes it lean back a little as long as it rolls; so it slows down and stays in its place."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robotu öne sürmek için ne değişmeli?",
+        "en": "What has to change to drive the robot ahead?"
+      },
+      "answer": {
+        "tr": "Hedef açı. error satırından 1 çıkarırsan robot bir derece öne eğik durmak ister ve düşmemek için öne gider.",
+        "en": "The angle it aims for. Take 1 away from error and the robot wants to lean ahead by one degree; to keep from falling it has to roll ahead."
+      }
+    }
+  ]
+}

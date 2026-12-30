@@ -1,0 +1,7 @@
+{
+  "id": "robot-esp32-moves",
+  "order": 9,
+  "title": { "tr": "ESP32 hareketli robotlar kiti", "en": "ESP32 moving robots kit" },
+  "summary": { "tr": "Beyni ESP32 olan beş robot daha: labirentten çıkan bir araba, iki tekerlek üstünde dengede duran, iki bacağıyla ve altı bacağıyla yürüyen robotlar ve taş, kâğıt, makas oynayan bir el.", "en": "Five more robots with an ESP32 as their brain: a car that finds its way out of a maze, robots that balance on two wheels, walk on two legs and on six, and a hand that plays rock, paper, scissors." },
+  "lessons": ["robot-maze", "robot-balance", "robot-biped", "robot-hexapod", "robot-hand"]
+}

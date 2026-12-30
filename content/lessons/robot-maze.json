@@ -1,0 +1,640 @@
+{
+  "id": "robot-maze",
+  "order": 45,
+  "minutes": 60,
+  "title": {
+    "tr": "Labirentten çıkan robot",
+    "en": "A robot finds its way out of a maze"
+  },
+  "summary": {
+    "tr": "Üç mesafe sensörlü robot araba sağdaki duvarı hiç bırakmadan yürür, labirentin öbür köşesindeki siyah daireyi bulur ve durur.",
+    "en": "A robot car with three distance sensors never lets go of the wall on its right. It finds the black circle in the far corner of the maze and stops."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "sl",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          -22,
+          152
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "sf",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          30,
+          152
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "sr",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          82,
+          152
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "end",
+        "item": "generic/tcrt5000-module",
+        "at": [
+          108,
+          100
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "esp",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+17"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "bb",
+          "R+1"
+        ],
+        "to": [
+          "bb",
+          "L+1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "sl",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "sl",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-5"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "sl",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D34"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "sf",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+12"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "sf",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-13"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "sf",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D35"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "sr",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+20"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "sr",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-21"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "sr",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "end",
+          "VCC"
+        ],
+        "to": [
+          "esp",
+          "3V3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "end",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "end",
+          "DO"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      }
+    ],
+    "drive": {
+      "place": "maze"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Araba ve sürücü",
+        "en": "The car and its driver"
+      },
+      "text": {
+        "tr": "Motorlar, sürücü ve dört AA pil, telefonla sürülen robottaki gibi bağlıdır. Altı komut kablosu ESP32'nin aynı kenarında yan yana durur: D23, D22, D21, D19, D18 ve D4.",
+        "en": "The motors, the driver and the four AA cells are connected as in the robot that you drive with your phone. The six wires for the orders sit next to each other on one side of the ESP32: D23, D22, D21, D19, D18 and D4."
+      },
+      "pins": [
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "esp",
+          "GND2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Üç göz: sol, ön, sağ",
+        "en": "Three eyes: left, front, right"
+      },
+      "text": {
+        "tr": "Bunlar Sharp mesafe sensörleridir. Kızılötesi ışık gönderir, ne kadar yakında duvar varsa o kadar yüksek gerilim verir. 5 V isterler, ama çıkışları en çok 3,1 V olur; bu yüzden ESP32'nin pinine doğrudan bağlanır. Soldan sağa D34, D35 ve D32'ye giderler.",
+        "en": "These are Sharp distance sensors. They send out infrared light, and the nearer the wall, the higher the voltage they give. They want 5 V, but their output never goes above 3.1 V, so it can go straight to a pin of the ESP32. From left to right they go to D34, D35 and D32."
+      },
+      "pins": [
+        [
+          "sl",
+          "VO"
+        ],
+        [
+          "sf",
+          "VO"
+        ],
+        [
+          "sr",
+          "VO"
+        ],
+        [
+          "esp",
+          "D34"
+        ],
+        [
+          "esp",
+          "D35"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "VIN"
+        ],
+        [
+          "bb",
+          "R+17"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Yere bakan sensör",
+        "en": "A sensor that looks at the floor"
+      },
+      "text": {
+        "tr": "Çıkışta yerde siyah bir daire var. TCRT5000 modülü bunu görür: beyaz yerde DO pini 0, siyahta 1 verir. Modülü 3,3 V ile besle, o zaman çıkışı da ESP32'ye uygun olur.",
+        "en": "There is a black circle on the floor at the way out. The TCRT5000 module sees it: over a white floor its DO pin gives 0, over black it gives 1. Feed the module with 3.3 V, then its output suits the ESP32 as well."
+      },
+      "pins": [
+        [
+          "end",
+          "VCC"
+        ],
+        [
+          "end",
+          "GND"
+        ],
+        [
+          "end",
+          "DO"
+        ],
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "D33"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Sağ el kuralı",
+        "en": "The right hand rule"
+      },
+      "text": {
+        "tr": "Karanlık bir labirentte sağ elini duvara koyup hiç kaldırmadan yürürsen sonunda çıkışa varırsın. Robot da böyle yapar: sağdaki duvara 15 cm uzakta kalır. Duvar biterse sağa kıvrılır, önü kapanırsa sola döner. Haritaya ihtiyacı yoktur.",
+        "en": "If you put your right hand on the wall of a dark maze and walk without ever lifting it, you reach the way out in the end. The robot does the same: it stays 15 cm away from the wall on its right. Where the wall ends it bends to the right, where the way is blocked it turns left. It needs no map."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yumuşak dönüş",
+        "en": "Bending gently"
+      },
+      "text": {
+        "tr": "Program iki sayıyı toplar. KP: duvardan ne kadar uzaksam o kadar dön. KD: uzaklık hızla değişiyorsa buna karşı koy. Yalnız KP ile robot duvar boyunca sağa sola sallanır; KD onu sakinleştirir. Elektrik ver ve \"Üstten\" düğmesine bas, bıraktığı ize bak. Sonra KD sayısını 0 yapıp yeniden dene.",
+        "en": "The program adds up two numbers. KP: the further I am from where I want to be, the more I turn. KD: when the distance changes quickly, work against it. With KP alone the robot sways from side to side along the wall; KD calms it down. Turn the power on, press \"From above\" and look at the trail. Then set KD to 0 and try again."
+      }
+    }
+  ],
+  "code": {
+    "tr": "const int LEFT = 34, FRONT = 35, RIGHT = 32;  // mesafe sensörleri\nconst int FLOOR = 33;                         // çizgi sensörü\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst int SPEED = 150;\nconst float WALL = 15;  // sağdaki duvara bu kadar uzak git, cm\nconst float KP = 7;     // uzaklaştıkça ne kadar dönsün\nconst float KD = 60;    // değişime ne kadar karşı koysun\n\nfloat before = WALL;\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\n// Sensörün gerilimini santimetreye çevirir.\nfloat distance(int pin) {\n  float volts = analogRead(pin) * 3.3 / 4095;\n  if (volts < 0.4) return 80;\n  return 27.86 * pow(volts, -1.15);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  pinMode(FLOOR, INPUT);\n  delay(500);\n}\n\nvoid loop() {\n  if (digitalRead(FLOOR) == HIGH) {  // siyah daire: labirent bitti\n    drive(0, 0);\n    Serial.print(\"Çıkışı buldum! Süre: \");\n    Serial.println(millis() / 1000);\n    while (true) delay(1000);\n  }\n\n  if (distance(FRONT) < 15) {  // yol kapalı: sola dön\n    drive(-SPEED, SPEED);\n    while (distance(FRONT) < 45) delay(10);\n    before = distance(RIGHT);\n  }\n\n  float right = min(distance(RIGHT), 32.0f);  // duvar bitti mi? sağa kıvrıl\n  float turn = KP * (right - WALL) + KD * (right - before);\n  before = right;\n  turn = constrain(turn, -90, 90);\n  drive(SPEED + turn, SPEED - turn);\n  delay(20);\n}\n",
+    "en": "const int LEFT = 34, FRONT = 35, RIGHT = 32;  // distance sensors\nconst int FLOOR = 33;                         // line sensor\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nconst int SPEED = 150;\nconst float WALL = 15;  // stay this far from the wall on the right, cm\nconst float KP = 7;     // how hard to turn when too far\nconst float KD = 60;    // how hard to work against a change\n\nfloat before = WALL;\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\n// Turns the volts of a sensor into centimetres.\nfloat distance(int pin) {\n  float volts = analogRead(pin) * 3.3 / 4095;\n  if (volts < 0.4) return 80;\n  return 27.86 * pow(volts, -1.15);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  pinMode(FLOOR, INPUT);\n  delay(500);\n}\n\nvoid loop() {\n  if (digitalRead(FLOOR) == HIGH) {  // black circle: out of the maze\n    drive(0, 0);\n    Serial.print(\"Found the way out! Seconds: \");\n    Serial.println(millis() / 1000);\n    while (true) delay(1000);\n  }\n\n  if (distance(FRONT) < 15) {  // no way ahead: turn left\n    drive(-SPEED, SPEED);\n    while (distance(FRONT) < 45) delay(10);\n    before = distance(RIGHT);\n  }\n\n  float right = min(distance(RIGHT), 32.0f);  // no wall? bend to the right\n  float turn = KP * (right - WALL) + KD * (right - before);\n  before = right;\n  turn = constrain(turn, -90, 90);\n  drive(SPEED + turn, SPEED - turn);\n  delay(20);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Robot neden sol sensörü kullanmıyor?",
+        "en": "Why does the robot not use the sensor on the left?"
+      },
+      "answer": {
+        "tr": "Sağ el kuralına yalnız sağ ve ön yeter. Soldakini sen kullan: önü kapanınca hangi yan boşsa oraya dönsün.",
+        "en": "For the right hand rule, right and front are enough. The left one is for you: let the robot turn to the side that is free when the way is blocked."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Sağ el kuralı her labirentte işe yarar mı?",
+        "en": "Does the right hand rule work in every maze?"
+      },
+      "answer": {
+        "tr": "Hayır. Çıkış, dış duvara değmeyen bir duvar adasının ortasındaysa robot dışarıda döner durur. Buradaki labirentte de böyle bir ada var, ama çıkış köşede olduğu için sorun olmaz.",
+        "en": "No. If the goal is in the middle of an island of walls that does not touch the outer wall, the robot goes round and round outside. This maze has such an island as well, but the way out is in the corner, so it does no harm."
+      }
+    },
+    {
+      "ask": {
+        "tr": "min(…, 32) neden var?",
+        "en": "Why is there a min(…, 32)?"
+      },
+      "answer": {
+        "tr": "Duvar bitince sensör birden 80 cm görür. Sınır olmasa fark çok büyür ve robot sert bir dönüşle duvarın ucuna çarpar.",
+        "en": "Where the wall ends the sensor suddenly sees 80 cm. Without the limit the difference would get very large, and the robot would turn so hard that it hits the end of the wall."
+      }
+    }
+  ]
+}

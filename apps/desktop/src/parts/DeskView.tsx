@@ -15,6 +15,8 @@ interface Props {
   locked?: boolean;
   /** Changes when the view should show everything again. */
   fitKey?: string;
+  /** Pixels at the upper edge where buttons lie over the drawing. */
+  top?: number;
   desk?: Ref<Desk | null>;
   /** Starts a wire at this pin as soon as the drawing is there. */
   wireFrom?: End | null;
@@ -75,7 +77,7 @@ export function DeskView(props: Props) {
   useEffect(() => desk?.pick(picked), [desk, picked]);
   useEffect(() => desk?.point(pointed), [desk, pointed]);
   useEffect(() => desk?.probe(probes), [desk, probes]);
-  useEffect(() => desk?.fit(undefined, true), [desk, fitKey]);
+  useEffect(() => desk?.fit(undefined, true, props.top), [desk, fitKey]);
   useEffect(() => {
     if (!desk || !wireFrom) return;
     desk.startWire(wireFrom);

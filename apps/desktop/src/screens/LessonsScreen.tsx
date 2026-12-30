@@ -87,7 +87,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
             <RobotView {...{ project, items, fit, run, taken, setTaken, floor }} facts inking={false} setInking={() => undefined} setDrive={(change) => setDrive(changed(project.drive, change))} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
           </div>
         )}
-        {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onHold={holdWith(run, items, hands, setHands)} locked fitKey={`${lesson.id}${on}`} />}
+        {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
         {ready && (
           <div className="corner">
             {fit && (

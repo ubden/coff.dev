@@ -104,6 +104,19 @@ void loop() {
     expect(turn).toBe(1310);
   });
 
+  it('feels how fast somebody tilts it, and that he stopped', () => {
+    const code = plain(WAKE).replace('Serial.println(GyZ);', 'Serial.print(GyX); Serial.print(" "); Serial.println(GyY);').replace('delay(333)', 'delay(20)');
+    const t = new Trial({ u: UNO, d: 'generic/gy-521' }, five('VCC'), code).sense('d', { roll: 0, pitch: 0 }).run(0.2);
+    // 100 degrees a second to one side, 50 back.
+    for (let i = 1; i <= 30; i++) t.sense('d', { roll: i, pitch: -i / 2 }).run(0.01);
+    const [x, y] = last(t).split(' ').slice(-2).map((v) => Number(v) / 131);
+    expect(x).toBeGreaterThan(90);
+    expect(x).toBeLessThan(110);
+    expect(y! / x!).toBeCloseTo(-0.5, 1);
+    t.run(0.2);
+    expect(last(t)).toMatch(/ 0 0$/);
+  });
+
   it('sleeps until the program wakes it up', () => {
     const t = new Trial({ u: UNO, d: 'generic/gy-521' }, five('VCC'), plain('')).run(0.1);
     expect(last(t)).toMatch(/^0 0 0 .* 0$/);

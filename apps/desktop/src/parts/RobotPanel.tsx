@@ -1,6 +1,6 @@
 import { senseOf, type Text } from '@coff/catalog';
 import { nameOf, type Lamp, type Target, type Things, type Wall } from '@coff/project';
-import { PLACES, placeFor, placeOf, radians, thingsOf, type Eye, type Fit, type Reading } from '@coff/robot';
+import { Balancer, fitRobot, placeFor, placeOf, placesFor, placeSuiting, radians, STAYS, thingsOf, type Body, type Build, type Eye, type Fit, type Reading } from '@coff/robot';
 import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
 import { Button } from './Button.tsx';
@@ -10,8 +10,9 @@ import { RobotFacts } from './RobotFacts.tsx';
 import { carry, type RobotState } from './RobotView.tsx';
 
 /** Millimetres in front of the robot at which something new appears. An arm has to reach it. */
-const AHEAD = { wheels: 320, tracks: 320, legs: 320, arm: 150, belt: 150, turret: 360 } as const;
-const ASSUMED = { wheels: R.assumed, tracks: R.assumedTracks, arm: R.assumedArm, legs: R.assumedLegs, belt: R.assumedBelt, turret: R.assumedTurret } as const;
+const AHEAD: Partial<Record<Body, number>> = { arm: 150, belt: 150, turret: 360 };
+const ASSUMED = { wheels: R.assumed, tracks: R.assumedTracks, balance: R.assumedBalance, arm: R.assumedArm, hand: R.assumedHand, legs: R.assumedLegs, biped: R.assumedBiped, belt: R.assumedBelt, turret: R.assumedTurret } as const satisfies Record<Body, Text>;
+const BUILT = { wheels: R.rolls, tracks: R.tracks, balance: R.balancing, arm: R.arm, biped: R.biped, hand: R.hand, four: R.four, six: R.six, eight: R.eight } as const satisfies Record<Build, Text>;
 
 interface Props extends RobotState {
   onPick: (uid: string) => void;
@@ -28,8 +29,10 @@ export function RobotPanel(props: Props) {
   const ready = placeOf(drive?.place);
   const belt = fit.body === 'belt';
   const turret = fit.body === 'turret';
-  /** A belt needs its own table and a turret something to aim at. Nobody else has a use for these. */
-  const places = PLACES.filter((p) => p.id === ready.id || ((p.id === 'belt') === belt && !!p.targets === turret));
+  const hand = fit.body === 'hand';
+  const suiting = placesFor(fit.body);
+  const places = suiting.includes(ready) ? suiting : [ready, ...suiting];
+  const { builds = [] } = fit;
   const { walls, lamps, stripes, cubes = [], goals = [], targets = [] } = place;
   const robot = run?.life?.robot;
   const [sx, sy, sa] = place.start;
@@ -40,7 +43,8 @@ export function RobotPanel(props: Props) {
   const spot = (): [number, number] => {
     const edge = fit.body === 'arm' ? 30 : 80;
     const inside = (v: number, size: number) => Math.round(Math.max(edge, Math.min(size - edge, v)));
-    return [inside(pose.x + Math.cos(pose.a) * AHEAD[fit.body], place.size[0]), inside(pose.y + Math.sin(pose.a) * AHEAD[fit.body], place.size[1])];
+    const ahead = AHEAD[fit.body] ?? 320;
+    return [inside(pose.x + Math.cos(pose.a) * ahead, place.size[0]), inside(pose.y + Math.sin(pose.a) * ahead, place.size[1])];
   };
   const addWall = (wall: Omit<Wall, 'at'>) => {
     setThings({ walls: [...walls, { ...wall, at: spot() }] });
@@ -61,6 +65,13 @@ export function RobotPanel(props: Props) {
     const { flipped: _, ...rest } = drive?.seats?.[uid] ?? {};
     setDrive({ seats: { ...drive?.seats, [uid]: { ...rest, ...(!flipped && { flipped: true as const }) } } });
   };
+  /** The usual robot needs no word. Its place goes with it when the new one cannot use it. */
+  const rebuild = (build: Build) => {
+    setTaken(null);
+    const next = fitRobot({ ...project, drive: { place: ready.id, ...drive, build } }, items);
+    const stays = !next || placesFor(next.body).includes(ready);
+    setDrive({ build: build === builds[0] ? undefined : build, ...(!stays && { place: placeSuiting(next), start: undefined, things: undefined }) });
+  };
   const wall = taken?.what === 'wall' ? walls[taken.index] : undefined;
   const lamp = taken?.what === 'lamp' ? lamps[taken.index] : undefined;
   const cube = taken?.what === 'cube' ? cubes[taken.index] : undefined;
@@ -71,6 +82,15 @@ export function RobotPanel(props: Props) {
       <header className="card-head">
         <h2>{text(R.robot)}</h2>
       </header>
+      {builds.length > 1 && (
+        <div className="switch" role="group" aria-label={text(R.build)}>
+          {builds.map((build) => (
+            <button key={build} type="button" aria-pressed={fit.build === build} onClick={() => fit.build !== build && rebuild(build)}>
+              {text(BUILT[build])}
+            </button>
+          ))}
+        </div>
+      )}
       {places.length > 1 && (
         <select aria-label={text(R.place)} value={ready.id} onChange={(e) => (setTaken(null), setDrive({ place: e.target.value, start: undefined, things: undefined }))}>
           {places.map((p) => (
@@ -81,10 +101,17 @@ export function RobotPanel(props: Props) {
         </select>
       )}
       <p className="quiet">{text(ready.tip)}</p>
-      {robot ? <RobotFacts robot={robot} /> : <p className="quiet">{text(belt ? R.beltFirst : turret ? R.turretFirst : R.powerFirst)}</p>}
+      {robot ? <RobotFacts robot={robot} /> : <p className="quiet">{text(belt ? R.beltFirst : turret ? R.turretFirst : hand ? R.handFirst : R.powerFirst)}</p>}
       <div className="presses">
         <Button label={text(R.left)} onClick={() => carry(props, pose, { a: pose.a + radians(15) })} />
         <Button label={text(R.right)} onClick={() => carry(props, pose, { a: pose.a - radians(15) })} />
+        {robot instanceof Balancer && (
+          <>
+            <Button label={text(R.nudge)} onClick={() => robot.nudge(1)} />
+            <Button label={text(R.nudgeBack)} onClick={() => robot.nudge(-1)} />
+            <Button label={text(R.liftUp)} onClick={() => run!.carry({})} />
+          </>
+        )}
         {run && <Button label={text(R.home)} onClick={() => run.goHome()} />}
         {run && <Button label={text(R.startHere)} onClick={() => carry({ run: null, setDrive }, pose, {})} />}
       </div>
@@ -109,15 +136,6 @@ export function RobotPanel(props: Props) {
       {fit.wheels.length > 0 && (
         <>
           <h3>{text(R.wheels)}</h3>
-          {!belt && (
-            <div className="switch" role="group" aria-label={text(R.rollsOn)}>
-              {(['wheels', 'tracks'] as const).map((body) => (
-                <button key={body} type="button" aria-pressed={fit.body === body} onClick={() => setDrive({ tracks: body === 'tracks' ? true : undefined })}>
-                  {text(body === 'tracks' ? R.tracks : R.rolls)}
-                </button>
-              ))}
-            </div>
-          )}
           <ul className="robot-rows" title={text(R.flipHint)}>
             {fit.wheels.map(({ uid, side, flipped }) => {
               const speed = run?.stands(uid)?.perMinute;
@@ -136,7 +154,7 @@ export function RobotPanel(props: Props) {
           </ul>
         </>
       )}
-      {(fit.body === 'arm' || belt || turret) && fit.joints.length > 0 && (
+      {STAYS.has(fit.body) && fit.joints.length > 0 && (
         <>
           <h3>{text(belt ? R.gates : R.joints)}</h3>
           <ul className="robot-rows" title={text(R.flipServo)}>
@@ -154,7 +172,7 @@ export function RobotPanel(props: Props) {
           </ul>
         </>
       )}
-      {fit.body === 'legs' && <LegRows fit={fit} at={(uid) => run?.life?.bearing(uid)} onPick={onPick} />}
+      {(fit.body === 'legs' || fit.body === 'biped') && <LegRows fit={fit} at={(uid) => run?.life?.bearing(uid)} onPick={onPick} />}
 
       {(wall || lamp || cube || target) && (
         <>
@@ -165,8 +183,8 @@ export function RobotPanel(props: Props) {
           </div>
         </>
       )}
-      <h3>{text(belt ? R.row : R.floor)}</h3>
-      <div className="presses">
+      {!hand && <h3>{text(belt ? R.row : R.floor)}</h3>}
+      <div className="presses" hidden={hand}>
         {turret && (
           <>
             <Button label={text(R.target)} onClick={() => addTarget({})} />
@@ -202,9 +220,14 @@ function LegRows({ fit, at, onPick }: { fit: Fit; at: (uid: string) => number | 
   const text = useText();
   const number = useNumber();
   const legs = [...new Set(fit.joints.map((j) => j.leg!))];
-  const roles = [...new Set(fit.joints.map((j) => j.role as 'hip' | 'thigh' | 'knee'))];
+  const roles = [...new Set(fit.joints.map((j) => j.role as 'hip' | 'thigh' | 'knee' | 'foot'))];
   /** Pairs from the front to the back; two pairs have no middle one. */
-  const nameOfLeg = (leg: number) => PLACED[leg % 2 ? 'right' : 'left'][legs.length > 4 ? Math.floor(leg / 2) : leg < 2 ? 0 : 2]!;
+  const nameOfLeg = (leg: number): string => {
+    const side = text(leg % 2 ? R.rightWheel : R.leftWheel);
+    const pair = Math.floor(leg / 2);
+    if (legs.length < 4) return side;
+    return legs.length > 6 ? `${side} ${number(pair + 1)}` : text(PLACED[leg % 2 ? 'right' : 'left'][legs.length > 4 ? pair : 2 * pair]!);
+  };
   return (
     <table>
       <thead>
@@ -218,7 +241,7 @@ function LegRows({ fit, at, onPick }: { fit: Fit; at: (uid: string) => number | 
       <tbody>
         {legs.map((leg) => (
           <tr key={leg}>
-            <th scope="row">{text(nameOfLeg(leg))}</th>
+            <th scope="row">{nameOfLeg(leg)}</th>
             {fit.joints
               .filter((j) => j.leg === leg)
               .map(({ uid }) => (
@@ -251,7 +274,7 @@ function Seen({ eye, reading }: { eye: Eye; reading: Reading | undefined }) {
   if (value === undefined || !sense) return null;
   const { unit, max } = senseOf(sense);
   const far = eye.kind === 'sonar' || eye.kind === 'beam';
-  return <b>{unit === '%' ? percent(value / 100) : `${far && value >= max ? '> ' : ''}${number(Math.round(value * 10) / 10)}${unit === '°' ? '' : ' '}${unit}`}</b>;
+  return <b>{unit === '%' ? percent(value / 100) : `${far && value >= max ? '> ' : ''}${number(Math.round(value * 10) / 10 || 0)}${unit === '°' ? '' : ' '}${unit}`}</b>;
 }
 
 /** Left, middle or right among the sensors of its kind. Nothing to say when it is the only one. */

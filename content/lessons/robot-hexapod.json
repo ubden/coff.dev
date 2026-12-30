@@ -1,0 +1,828 @@
+{
+  "id": "robot-hexapod",
+  "order": 48,
+  "minutes": 90,
+  "title": {
+    "tr": "Altı bacaklı böcek robot",
+    "en": "An insect robot with six legs"
+  },
+  "summary": {
+    "tr": "On iki servo ve altı bacak. Üç bacak basarken öbür üçü öne geçer; robot hiç sallanmadan, dört ayaklıdan çok daha hızlı yürür.",
+    "en": "Twelve servos and six legs. Three legs stand while the other three go ahead; the robot walks without swaying and much faster than the one on four legs."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          62,
+          6
+        ],
+        "rot": 90
+      },
+      {
+        "uid": "pwm",
+        "item": "adafruit/pca9685-servo-driver",
+        "at": [
+          46,
+          70
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -60,
+          70
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s0",
+        "item": "towerpro/sg90",
+        "at": [
+          -10,
+          130
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s1",
+        "item": "towerpro/sg90",
+        "at": [
+          28,
+          130
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s2",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          130
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s3",
+        "item": "towerpro/sg90",
+        "at": [
+          128,
+          130
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s4",
+        "item": "towerpro/sg90",
+        "at": [
+          -10,
+          206
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s5",
+        "item": "towerpro/sg90",
+        "at": [
+          28,
+          206
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s6",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          206
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s7",
+        "item": "towerpro/sg90",
+        "at": [
+          128,
+          206
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s8",
+        "item": "towerpro/sg90",
+        "at": [
+          -10,
+          282
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s9",
+        "item": "towerpro/sg90",
+        "at": [
+          28,
+          282
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s10",
+        "item": "towerpro/sg90",
+        "at": [
+          90,
+          282
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "s11",
+        "item": "towerpro/sg90",
+        "at": [
+          128,
+          282
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "pwm",
+          "VCC"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GND2"
+        ],
+        "to": [
+          "pwm",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "esp",
+          "D21"
+        ],
+        "to": [
+          "pwm",
+          "SDA"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "esp",
+          "D22"
+        ],
+        "to": [
+          "pwm",
+          "SCL"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "pwm",
+          "VSERVO"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "pwm",
+          "GNDSERVO"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "s0",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM0"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "s0",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V0"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "s0",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G0"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "s1",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "s1",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V1"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "s1",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "s2",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM2"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "s2",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "s2",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "s3",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "s3",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "s3",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "s4",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM4"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "s4",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "s4",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "s5",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM5"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w23",
+        "from": [
+          "s5",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w24",
+        "from": [
+          "s5",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G5"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w25",
+        "from": [
+          "s6",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM6"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w26",
+        "from": [
+          "s6",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V6"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w27",
+        "from": [
+          "s6",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G6"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w28",
+        "from": [
+          "s7",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM7"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w29",
+        "from": [
+          "s7",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V7"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w30",
+        "from": [
+          "s7",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G7"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w31",
+        "from": [
+          "s8",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM8"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w32",
+        "from": [
+          "s8",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V8"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w33",
+        "from": [
+          "s8",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w34",
+        "from": [
+          "s9",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM9"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w35",
+        "from": [
+          "s9",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V9"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w36",
+        "from": [
+          "s9",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w37",
+        "from": [
+          "s10",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM10"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w38",
+        "from": [
+          "s10",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V10"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w39",
+        "from": [
+          "s10",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G10"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w40",
+        "from": [
+          "s11",
+          "Signal"
+        ],
+        "to": [
+          "pwm",
+          "PWM11"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w41",
+        "from": [
+          "s11",
+          "VCC"
+        ],
+        "to": [
+          "pwm",
+          "V11"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w42",
+        "from": [
+          "s11",
+          "GND"
+        ],
+        "to": [
+          "pwm",
+          "G11"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "walk",
+      "build": "six"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "İki kabloyla on iki servo",
+        "en": "Twelve servos on two wires"
+      },
+      "text": {
+        "tr": "PCA9685 kartı on altı servoya kadar sinyal üretir. ESP32 ona yalnız SDA (D21) ve SCL (D22) ile hangi servonun nerede duracağını söyler. Kartın VCC pini çipi besler ve 3V3'e gider.",
+        "en": "The PCA9685 board makes the signals for up to sixteen servos. The ESP32 only tells it over SDA (D21) and SCL (D22) where each servo has to stand. VCC of the board feeds its chip and goes to 3V3."
+      },
+      "pins": [
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "3V3"
+        ],
+        [
+          "esp",
+          "GND2"
+        ],
+        [
+          "pwm",
+          "SDA"
+        ],
+        [
+          "pwm",
+          "SCL"
+        ],
+        [
+          "pwm",
+          "VCC"
+        ],
+        [
+          "pwm",
+          "GND"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Servoların gücü",
+        "en": "Power for the servos"
+      },
+      "text": {
+        "tr": "Servolar gücünü kartın üstündeki yeşil vidalı girişten alır. Buradaki dört AA pil simülasyonda yeter. Gerçekte on iki servo birden yüklenir: en az 6 amper verebilen bir 5 V kaynak kullan.",
+        "en": "The servos get their power from the green screw terminal on the board. The four AA cells here are enough for the simulation. In real life twelve servos pull at once: use a 5 V supply that gives at least 6 amperes."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "pwm",
+          "VSERVO"
+        ],
+        [
+          "pwm",
+          "GNDSERVO"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Bacakların sırası",
+        "en": "The order of the legs"
+      },
+      "text": {
+        "tr": "Her sırada iki bacak var: önce sol, sonra sağ. Her bacakta önce kalça, sonra uyluk servosu gelir. Üstteki sıra ön bacaklar, ortadaki orta, alttaki arka bacaklar. Kanallar da aynı sırada: sol ön 0 ve 1, sağ ön 2 ve 3… Sağdaki tabloda hepsinin açısını görürsün.",
+        "en": "Every row holds two legs: first the left one, then the right one. In each leg the hip comes first and the thigh second. The upper row is the front pair, then the middle one, then the back one. The channels follow the same order: front left 0 and 1, front right 2 and 3… The table on the right shows all their angles."
+      },
+      "pins": [
+        [
+          "s0",
+          "Signal"
+        ],
+        [
+          "s1",
+          "Signal"
+        ],
+        [
+          "s2",
+          "Signal"
+        ],
+        [
+          "s3",
+          "Signal"
+        ],
+        [
+          "pwm",
+          "PWM0"
+        ],
+        [
+          "pwm",
+          "PWM1"
+        ],
+        [
+          "pwm",
+          "PWM2"
+        ],
+        [
+          "pwm",
+          "PWM3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki üçgen",
+        "en": "Two triangles"
+      },
+      "text": {
+        "tr": "Karıncalar da böyle yürür. Sol ön, sağ orta ve sol arka ayak bir üçgen kurar; öbür üç ayak ikinci üçgeni. Biri yerdeyken ağırlık merkezi hep üçgenin içindedir, bu yüzden robot durduğu her an dengededir. Yerdeki yeşil şeklin nasıl değiştiğine bak.",
+        "en": "Ants walk like this as well. Front left, middle right and back left make one triangle, the other three feet the second one. While one of them stands, the centre of gravity is always inside, so the robot is in balance at every moment. Watch how the green figure on the floor changes."
+      }
+    },
+    {
+      "title": {
+        "tr": "Yürüt",
+        "en": "Let it walk"
+      },
+      "text": {
+        "tr": "Elektrik ver. Yerdeki üç ayak gövdeyi öne iter, havadaki üçü bu sırada öne geçer. STEP sayısını 600 yaparsan daha hızlı yürür. Aynı on iki servoyla dört ayaklı robot da kurabilirsin: sağdan \"Dört bacaklı\" seç, programı \"Dört ayaklı robot yürür\" dersinden al.",
+        "en": "Turn the power on. The three feet on the floor push the body ahead while the three in the air go to the front. With STEP at 600 it walks faster. The same twelve servos also make a robot on four legs: choose \"Four legs\" on the right and take the program from the lesson \"A robot walks on four legs\"."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n\nAdafruit_PWMServoDriver pwm;\n\nconst float STEP = 1000;  // bir adım, milisaniye\nconst float SWING = 22;   // kalça ne kadar öne ve arkaya gider\nconst float LIFT = 30;    // havadaki ayak ne kadar kalkar\nconst float STAND = 90;   // ayaktayken uylukların açısı\n\n// Kanal 2 x bacak: kalça, bir sonraki: uyluk.\nvoid joint(int channel, float degrees) {\n  pwm.writeMicroseconds(channel, 500 + degrees * 1900 / 180);\n}\n\nvoid setup() {\n  pwm.begin();\n  pwm.setPWMFreq(50);\n  for (int leg = 0; leg < 6; leg++) {\n    joint(leg * 2, 90);\n    joint(leg * 2 + 1, STAND);\n  }\n  delay(1000);\n}\n\nvoid loop() {\n  for (int leg = 0; leg < 6; leg++) {\n    // Bacaklar: sol ön 0, sağ ön 1, sol orta 2, sağ orta 3, sol arka 4, sağ arka 5.\n    // 0, 3 ve 4 bir üçgendir; 1, 2 ve 5 öbürü. Biri basarken öbürü havadadır.\n    bool first = leg == 0 || leg == 3 || leg == 4;\n    float t = millis() / STEP + (first ? 0 : 0.5);\n    t = t - floor(t);\n\n    float hip, up = 0;\n    if (t < 0.5) {\n      hip = SWING * (1 - 4 * t);  // yerde: önden arkaya it\n    } else {\n      float air = (t - 0.5) * 2;\n      hip = SWING * (2 * air - 1);  // havada: arkadan öne geç\n      up = LIFT * sin(air * PI);\n    }\n    joint(leg * 2, 90 + hip);\n    joint(leg * 2 + 1, STAND + up);\n  }\n  delay(20);\n}\n",
+    "en": "#include <Wire.h>\n#include <Adafruit_PWMServoDriver.h>\n\nAdafruit_PWMServoDriver pwm;\n\nconst float STEP = 1000;  // one step in milliseconds\nconst float SWING = 22;   // how far the hip swings to the front and back\nconst float LIFT = 30;    // how far a foot in the air lifts\nconst float STAND = 90;   // angle of the thighs while standing\n\n// Channel 2 x leg: the hip, the next one: the thigh.\nvoid joint(int channel, float degrees) {\n  pwm.writeMicroseconds(channel, 500 + degrees * 1900 / 180);\n}\n\nvoid setup() {\n  pwm.begin();\n  pwm.setPWMFreq(50);\n  for (int leg = 0; leg < 6; leg++) {\n    joint(leg * 2, 90);\n    joint(leg * 2 + 1, STAND);\n  }\n  delay(1000);\n}\n\nvoid loop() {\n  for (int leg = 0; leg < 6; leg++) {\n    // Legs: front left 0, front right 1, middle left 2, middle right 3, back left 4, back right 5.\n    // 0, 3 and 4 make one triangle; 1, 2 and 5 the other. One stands while the other is in the air.\n    bool first = leg == 0 || leg == 3 || leg == 4;\n    float t = millis() / STEP + (first ? 0 : 0.5);\n    t = t - floor(t);\n\n    float hip, up = 0;\n    if (t < 0.5) {\n      hip = SWING * (1 - 4 * t);  // on the floor: push from front to back\n    } else {\n      float air = (t - 0.5) * 2;\n      hip = SWING * (2 * air - 1);  // in the air: back to the front\n      up = LIFT * sin(air * PI);\n    }\n    joint(leg * 2, 90 + hip);\n    joint(leg * 2 + 1, STAND + up);\n  }\n  delay(20);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Altı bacaklı neden dört ayaklıdan hızlıdır?",
+        "en": "Why is it faster than a robot on four legs?"
+      },
+      "answer": {
+        "tr": "Dört ayaklı ağır robot dengede kalmak için her seferinde tek ayağını kaldırır. Altı bacaklı üçünü birden kaldırır: iki hamlede bütün ayaklar öne geçer.",
+        "en": "A slow robot on four legs lifts one foot at a time to keep its balance. With six legs three lift together: in two moves all feet are at the front."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Robotu olduğu yerde nasıl döndürürsün?",
+        "en": "How do you turn it on the spot?"
+      },
+      "answer": {
+        "tr": "Yalnız bir yandaki kalçaların SWING değerini eksi yap. O yandaki ayaklar geri, öbürleri öne iter.",
+        "en": "Make SWING negative for the hips of one side only. The feet of that side push back, the others ahead."
+      }
+    }
+  ]
+}

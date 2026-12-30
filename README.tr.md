@@ -31,7 +31,7 @@ npm run dev
 - **Yanında götür.** Devreni PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
 - **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu ve resmi ekran koduna çeviren dönüştürücü.
-- **Altı kitte 37 ders.** Yedisi kart da program da istemez, ders sayfasında çalışır: yavaş sönen ışık, merdiven ışığı, yürüyen ışık, iki yöne dönen motor. Dördünde bir robot araba kurulur. Ötekiler Arduino Uno, ESP32 ve Raspberry Pi Pico içindir; devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython ile yüklenir. Ek kütüphane istemeyenler ders sayfasında çalışır.
+- **Dokuz kitte 49 ders.** Yedisi kart da program da istemez, ders sayfasında çalışır: yavaş sönen ışık, merdiven ışığı, yürüyen ışık, iki yöne dönen motor. Beşinde bir robot araba kurulur, sonuncusu telefondan sürülür; üçünde tank, robot kol ve yürüyen robot, birinde renkleri ayıran bir konveyör, ikisinde hedefini bulan bir taret. Hepsi ESP32'li beş ders daha var: labirentten çıkan, iki tekerlek üstünde dengede duran, iki ve altı bacakla yürüyen robotlar ve taş, kâğıt, makas oynayan bir el. Ötekiler Arduino Uno, ESP32 ve Raspberry Pi Pico içindir; devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython ile yüklenir. Ek kütüphane istemeyenler ders sayfasında çalışır.
 - **Birine sor.** Devreni sınırları ve uyarılarıyla birlikte yazı olarak kopyala, bir arkadaşına ya da yapay zekâya yapıştır.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 

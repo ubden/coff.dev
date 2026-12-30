@@ -1,0 +1,471 @@
+{
+  "id": "robot-hand",
+  "order": 49,
+  "minutes": 45,
+  "title": {
+    "tr": "Taş, kâğıt, makas oynayan el",
+    "en": "A hand that plays rock, paper, scissors"
+  },
+  "summary": {
+    "tr": "Beş parmaklı bir robot el: her servo bir ipi çeker ve parmağı kapatır. El üçe kadar sayar, sonra taş, kâğıt ya da makas gösterir.",
+    "en": "A robot hand with five fingers: each servo pulls a string that bends a finger. The hand counts to three and then shows rock, paper or scissors."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "thumb",
+        "item": "towerpro/sg90",
+        "at": [
+          -23,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "index",
+        "item": "towerpro/sg90",
+        "at": [
+          11,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "tall",
+        "item": "towerpro/sg90",
+        "at": [
+          45,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "ring",
+        "item": "towerpro/sg90",
+        "at": [
+          79,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "small",
+        "item": "towerpro/sg90",
+        "at": [
+          113,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          146,
+          84
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "thumb",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "thumb",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "thumb",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "index",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+8"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "index",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-9"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "index",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "tall",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+13"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "tall",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-14"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "tall",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "ring",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+18"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "ring",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-19"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "ring",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "small",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+23"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "small",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "small",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D27"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      }
+    ],
+    "drive": {
+      "place": "hand",
+      "build": "hand"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Her parmağa bir servo",
+        "en": "One servo for each finger"
+      },
+      "text": {
+        "tr": "Servoları soldan sağa bu sırayla koy: başparmak, işaret, orta, yüzük, serçe. Sinyalleri D32, D33, D25, D26 ve D27'ye gider. \"Robot\" ekranının sağında \"Robot el\" seçilidir.",
+        "en": "Put the servos in this order from left to right: thumb, index, middle, ring and little finger. Their signals go to D32, D33, D25, D26 and D27. On the right of the \"Robot\" view \"Robot hand\" is chosen."
+      },
+      "pins": [
+        [
+          "thumb",
+          "Signal"
+        ],
+        [
+          "index",
+          "Signal"
+        ],
+        [
+          "tall",
+          "Signal"
+        ],
+        [
+          "ring",
+          "Signal"
+        ],
+        [
+          "small",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ],
+        [
+          "esp",
+          "D27"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kasların pili",
+        "en": "The battery for the muscles"
+      },
+      "text": {
+        "tr": "Beş servo aynı anda kapanınca kartın veremeyeceği kadar akım çeker. Güç dört AA pilden gelir, ESP32 USB'den çalışır, eksiler breadboard'da birleşir.",
+        "en": "Five servos that close together draw more current than the board can give. The power comes from four AA cells, the ESP32 runs on USB, and the minus sides meet on the breadboard."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "L-25"
+        ],
+        [
+          "esp",
+          "GND1"
+        ],
+        [
+          "bb",
+          "R-16"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İpler kas gibi çalışır",
+        "en": "Strings work like muscles"
+      },
+      "text": {
+        "tr": "Kendi kolunu tut ve parmaklarını oynat: hareket eden kaslar elinde değil, kolundadır. Robot elde de servolar kolun içindedir, ipler parmak uçlarına kadar gider. \"Parçalarına ayır\" sürgüsünü çekince servoları görürsün.",
+        "en": "Hold your own forearm and move your fingers: the muscles that work are in your arm and not in your hand. In the robot hand the servos sit in the arm as well, and strings run to the tips of the fingers. Pull the slider \"Take apart\" to see the servos."
+      }
+    },
+    {
+      "title": {
+        "tr": "Bir el işareti beş sayıdır",
+        "en": "A sign is five numbers"
+      },
+      "text": {
+        "tr": "Programda her işaret beş sayıdan oluşur: 1 açık parmak, 0 kapalı parmak. Makas {0, 1, 1, 0, 0} olur. show() bu sayıları okur ve her servoya 20 ya da 160 derece yazar.",
+        "en": "In the program every sign is five numbers: 1 is a straight finger, 0 a bent one. Scissors are {0, 1, 1, 0, 0}. show() reads them and writes 20 or 160 degrees to each servo."
+      }
+    },
+    {
+      "title": {
+        "tr": "Oyna",
+        "en": "Play"
+      },
+      "text": {
+        "tr": "Elektrik ver. El üçe kadar sayar, sen de aynı anda elini göster. random(3) her turda 0, 1 ya da 2 seçer, robotun ne göstereceğini program da önceden bilmez. Seri ekranda seçimini okuyabilirsin.",
+        "en": "Turn the power on. The hand counts to three; show your own hand at the same moment. random(3) picks 0, 1 or 2 in every round, so not even the program knows beforehand what comes. You can read its choice in the serial monitor."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\nconst int PINS[5] = {32, 33, 25, 26, 27};  // başparmak, işaret, orta, yüzük, serçe\nconst int OPEN = 20, SHUT = 160;           // parmak düz, parmak kapalı\nServo fingers[5];\n\n// Beş parmağın durumu: 1 açık, 0 kapalı.\nvoid show(const int up[5]) {\n  for (int i = 0; i < 5; i++) fingers[i].write(up[i] ? OPEN : SHUT);\n}\n\nconst int ROCK[5] = {0, 0, 0, 0, 0};\nconst int SCISSORS[5] = {0, 1, 1, 0, 0};\nconst int PAPER[5] = {1, 1, 1, 1, 1};\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 5; i++) fingers[i].attach(PINS[i], 500, 2400);\n  show(PAPER);\n  delay(1000);\n}\n\nvoid loop() {\n  // Üçe kadar parmakla say\n  int count[5] = {0, 0, 0, 0, 0};\n  show(count);\n  delay(700);\n  for (int n = 1; n <= 3; n++) {\n    count[n] = 1;\n    show(count);\n    Serial.println(n);\n    delay(600);\n  }\n\n  int choice = random(3);  // 0, 1 ya da 2\n  if (choice == 0) {\n    show(ROCK);\n    Serial.println(\"Taş!\");\n  } else if (choice == 1) {\n    show(SCISSORS);\n    Serial.println(\"Makas!\");\n  } else {\n    show(PAPER);\n    Serial.println(\"Kâğıt!\");\n  }\n  delay(2500);\n}\n",
+    "en": "#include <ESP32Servo.h>\n\nconst int PINS[5] = {32, 33, 25, 26, 27};  // thumb, index, middle, ring, little\nconst int OPEN = 20, SHUT = 160;           // finger straight, finger bent\nServo fingers[5];\n\n// The state of the five fingers: 1 straight, 0 bent.\nvoid show(const int up[5]) {\n  for (int i = 0; i < 5; i++) fingers[i].write(up[i] ? OPEN : SHUT);\n}\n\nconst int ROCK[5] = {0, 0, 0, 0, 0};\nconst int SCISSORS[5] = {0, 1, 1, 0, 0};\nconst int PAPER[5] = {1, 1, 1, 1, 1};\n\nvoid setup() {\n  Serial.begin(115200);\n  for (int i = 0; i < 5; i++) fingers[i].attach(PINS[i], 500, 2400);\n  show(PAPER);\n  delay(1000);\n}\n\nvoid loop() {\n  // Count to three with the fingers\n  int count[5] = {0, 0, 0, 0, 0};\n  show(count);\n  delay(700);\n  for (int n = 1; n <= 3; n++) {\n    count[n] = 1;\n    show(count);\n    Serial.println(n);\n    delay(600);\n  }\n\n  int choice = random(3);  // 0, 1 or 2\n  if (choice == 0) {\n    show(ROCK);\n    Serial.println(\"Rock!\");\n  } else if (choice == 1) {\n    show(SCISSORS);\n    Serial.println(\"Scissors!\");\n  } else {\n    show(PAPER);\n    Serial.println(\"Paper!\");\n  }\n  delay(2500);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "\"Beğendim\" işaretini nasıl yaparsın?",
+        "en": "How do you make a thumbs up?"
+      },
+      "answer": {
+        "tr": "Yeni bir dizi yazarsın: {1, 0, 0, 0, 0}. Sonra onu show() ile gösterirsin.",
+        "en": "You write a new list: {1, 0, 0, 0, 0}. Then you hand it to show()."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Parmak yarı kapalı durabilir mi?",
+        "en": "Can a finger stay half bent?"
+      },
+      "answer": {
+        "tr": "Evet. Servoya 20 ile 160 arasında bir açı, örneğin 90 yazarsan ip yarıya kadar çekilir.",
+        "en": "Yes. Write an angle between 20 and 160 to the servo, for example 90, and the string is pulled halfway."
+      }
+    }
+  ]
+}

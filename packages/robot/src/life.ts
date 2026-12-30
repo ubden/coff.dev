@@ -1,7 +1,10 @@
 import type { AllHands, Bench } from '@coff/project';
 import { Arm } from './arm.ts';
+import { Balancer } from './balancer.ts';
 import { Belt } from './belt.ts';
-import type { Fit } from './fit.ts';
+import { Biped } from './biped.ts';
+import type { Body, Fit } from './fit.ts';
+import { Hand } from './hand.ts';
 import { Legs } from './legs.ts';
 import type { Place } from './places.ts';
 import type { Motors, Reading, Robot } from './robot.ts';
@@ -14,6 +17,8 @@ export const LOOK = 5e-3;
 /** Volts at which a laser made for 5 V can be seen. */
 const LIT = 2.5;
 
+const MADE: Record<Body, new (fit: Fit, place: Place, earlier?: Robot) => Robot> = { wheels: Rover, tracks: Rover, balance: Balancer, arm: Arm, hand: Hand, legs: Legs, biped: Biped, belt: Belt, turret: Turret };
+
 /** Ties the motors and sensors of a running circuit to a robot on its floor. */
 export class Life {
   readonly robot: Robot;
@@ -25,8 +30,7 @@ export class Life {
   private told = '';
 
   constructor(fit: Fit, place: Place, earlier?: Life) {
-    const Made = fit.body === 'arm' ? Arm : fit.body === 'legs' ? Legs : fit.body === 'belt' ? Belt : fit.body === 'turret' ? Turret : Rover;
-    this.robot = new Made(fit, place, earlier?.robot);
+    this.robot = new MADE[fit.body](fit, place, earlier?.robot);
     if (earlier) {
       for (const [uid, at] of earlier.stood) this.stood.set(uid, at);
       for (const [uid, at] of earlier.servos) this.servos.set(uid, at);

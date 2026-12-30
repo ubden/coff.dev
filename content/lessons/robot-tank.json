@@ -457,7 +457,7 @@
     ],
     "drive": {
       "place": "corridor",
-      "tracks": true
+      "build": "tracks"
     }
   },
   "steps": [

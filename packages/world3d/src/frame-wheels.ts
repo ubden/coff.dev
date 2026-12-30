@@ -17,24 +17,30 @@ export function motor(shop: Workshop, uid: string, itemOf: ItemOf, x: number, ou
   }
 }
 
+/** A wheel with its tyre, `out` is 1 on the right. */
+export function wheel(shop: Workshop, uid: string, x: number, out: number): THREE.Object3D {
+  const node = shop.loose(shop.group([x, RADIUS, (out * TRACK) / 2]), 0, 0, out * 70);
+  node.userData.uid = uid;
+  shop.put(new THREE.CylinderGeometry(RADIUS, RADIUS, WHEEL.wide, 48).rotateX(Math.PI / 2), '#1b1d1f', undefined, node, { roughness: 0.9 });
+  for (const face of [-1, 1]) {
+    const z = face * (WHEEL.wide / 2 + 0.3);
+    const disc = (radius: number, thick: number, at: Spot, color: string, more = {}) => shop.put(new THREE.CylinderGeometry(radius, radius, thick, 40).rotateX(Math.PI / 2), color, at, node, more);
+    disc(RADIUS - 7, 0.8, [0, 0, z], YELLOW);
+    for (let i = 0; i < 5; i++) {
+      const a = (i * Math.PI * 2) / 5;
+      disc(5.2, 1, [Math.cos(a) * 14.5, Math.sin(a) * 14.5, z + face * 0.3], '#2a2c2e');
+    }
+    disc(4, 2, [0, 0, z + face * 0.6], '#8f969b', { metalness: 0.8 });
+  }
+  return node;
+}
+
 export function wheelFrame(fit: Fit, itemOf: ItemOf): Frame {
   const shop = new Workshop();
   const wheels = fit.wheels.map(({ uid, side, x }) => {
     const out = side === 'left' ? -1 : 1;
     motor(shop, uid, itemOf, x, out, TRACK / 2 - WHEEL.wide / 2);
-    const node = shop.loose(shop.group([x, RADIUS, (out * TRACK) / 2]), 0, 0, out * 70);
-    node.userData.uid = uid;
-    shop.put(new THREE.CylinderGeometry(RADIUS, RADIUS, WHEEL.wide, 48).rotateX(Math.PI / 2), '#1b1d1f', undefined, node, { roughness: 0.9 });
-    for (const face of [-1, 1]) {
-      const z = face * (WHEEL.wide / 2 + 0.3);
-      const disc = (radius: number, thick: number, at: Spot, color: string, more = {}) => shop.put(new THREE.CylinderGeometry(radius, radius, thick, 40).rotateX(Math.PI / 2), color, at, node, more);
-      disc(RADIUS - 7, 0.8, [0, 0, z], YELLOW);
-      for (let i = 0; i < 5; i++) {
-        const a = (i * Math.PI * 2) / 5;
-        disc(5.2, 1, [Math.cos(a) * 14.5, Math.sin(a) * 14.5, z + face * 0.3], '#2a2c2e');
-      }
-      disc(4, 2, [0, 0, z + face * 0.6], '#8f969b', { metalness: 0.8 });
-    }
+    const node = wheel(shop, uid, x, out);
     return { uid, node };
   });
   if (fit.wheels.length === 2) {

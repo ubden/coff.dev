@@ -1,13 +1,16 @@
 import { itemTurning, type Item, type Point } from '@coff/catalog';
 import type { Look } from '@coff/canvas';
 import type { Items, PinSource, Project } from '@coff/project';
-import { BELT, fenceOf, Legs, loadRobot, PLATES, degrees, radians, Turret, TURRET, type Body, type Eye, type Fit, type Life, type Loose, type Place, type Plate } from '@coff/robot';
+import { BELT, fenceOf, loadRobot, PLATES, degrees, radians, STAYS, Turret, TURRET, Walker, type Body, type Eye, type Fit, type Life, type Loose, type Place, type Plate } from '@coff/robot';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { itemHeight } from './body.ts';
 import { Cast, type Role } from './cast.ts';
 import { armFrame } from './frame-arm.ts';
+import { balanceFrame } from './frame-balance.ts';
 import { beltFrame } from './frame-belt.ts';
+import { bipedFrame } from './frame-biped.ts';
+import { handFrame } from './frame-hand.ts';
 import { legFrame } from './frame-legs.ts';
 import { turretFrame } from './frame-turret.ts';
 import { trackFrame, wheelFrame } from './frame-wheels.ts';
@@ -43,18 +46,21 @@ const RAYS = 15;
 /** Millimetres that the upper plates go up when a robot is taken apart. */
 const APART = 70;
 
-const FRAMES: Record<Body, (fit: Fit, itemOf: ItemOf) => Frame> = { wheels: wheelFrame, tracks: trackFrame, arm: armFrame, legs: legFrame, belt: beltFrame, turret: turretFrame };
+const FRAMES: Record<Body, (fit: Fit, itemOf: ItemOf) => Frame> = { wheels: wheelFrame, tracks: trackFrame, balance: balanceFrame, arm: armFrame, hand: handFrame, legs: legFrame, biped: bipedFrame, belt: beltFrame, turret: turretFrame };
 /** What the plates are made of. */
 const PLATES_OF: Record<Body, THREE.MeshStandardMaterialParameters> = {
   wheels: { color: '#2f8fa8', transparent: true, opacity: 0.82, roughness: 0.25 },
   tracks: { color: '#5d6d55', roughness: 0.6 },
+  balance: { color: '#2f8fa8', transparent: true, opacity: 0.82, roughness: 0.25 },
   arm: { color: '#d8b27d', roughness: 0.75 },
+  hand: { color: '#d8b27d', roughness: 0.75 },
+  biped: { color: '#343a40', roughness: 0.6 },
   legs: { color: '#eceef0', roughness: 0.5 },
   belt: { color: '#d8b27d', roughness: 0.75 },
   turret: { color: '#d8b27d', roughness: 0.75 },
 };
-/** These stand where they are, with their plate on the table beside them. */
-const stays = (body: Body | undefined): boolean => body === 'arm' || body === 'belt' || body === 'turret';
+/** How high above the floor a camera that follows looks, and how much it takes in. */
+const GAZE: Partial<Record<Body, readonly [up: number, radius: number]>> = { arm: [90, 260], turret: [90, 260], belt: [40, 380], balance: [90, 260], hand: [140, 260] };
 
 const up = new THREE.Vector3(0, 1, 0);
 
@@ -181,10 +187,13 @@ export class Floor extends Stage {
     const radius = Math.hypot(w, h) / 2;
     if (this.sight === 'follow') {
       const { a } = this.life?.robot.pose ?? { a: 0 };
-      // From behind and above, as somebody who walks after it.
-      this.frameBall(this.robot.position.clone().setY(this.built?.body === 'arm' || this.built?.body === 'turret' ? 90 : 40), this.built?.body === 'belt' ? 380 : 260, new THREE.Vector3(-Math.cos(a) * 0.9, 0.75, Math.sin(a) * 0.9));
+      // From behind and above, as somebody who walks after it. A hand shows its palm.
+      const way = this.built?.body === 'hand' ? -0.9 : 0.9;
+      const [high, wide] = (this.built && GAZE[this.built.body]) ?? [40, 260];
+      this.frameBall(this.robot.position.clone().setY(high), wide, new THREE.Vector3(-Math.cos(a) * way, way < 0 ? 0.3 : 0.75, Math.sin(a) * way));
     } else if (this.sight === 'top') this.frameBall(middle, Math.max(w / Math.max(1, this.camera.aspect), h) / 2, new THREE.Vector3(0, 1, 0.0001));
     else if (this.built?.body === 'belt') this.frameBall(middle, radius * 0.9, new THREE.Vector3(0, 0.62, 0.75));
+    else if (this.built?.body === 'hand') this.frameBall(middle.setY(110), radius * 0.72, new THREE.Vector3(0.12, 0.35, 0.9));
     // Over the shoulder of a turret, or nobody would see the faces of its targets.
     else if (this.built?.body === 'turret') this.frameBall(middle, radius * 0.86, new THREE.Vector3(-0.62, 0.7, 0.62));
     else this.frameBall(middle, radius * 0.98, new THREE.Vector3(0, 0.95, 0.75));
@@ -280,7 +289,7 @@ export class Floor extends Stage {
     let height: number = whole.up;
     plate(height);
     // Beside something that stays where it is the plate stands on feet, all others are carried by the frame.
-    if (stays(fit.body)) posts(0, height - 3);
+    if (STAYS.has(fit.body)) posts(0, height - 3);
     const loads = loadRobot(project, items, fit);
     loads.forEach((row, i) => {
       if (i) plate(height);
@@ -318,7 +327,7 @@ export class Floor extends Stage {
       } else if (fit.body === 'belt') seats.push({ placed, item: eye.item, matrix: overBelt(eye) });
       else if (eye.kind === 'floor') seats.push({ placed, item: eye.item, matrix: lookDown(eye.item, eye.at, eye.turned) });
       else if (eye.kind === 'flame') seats.push({ placed, item: eye.item, matrix: standOn(eye.item, [eye.at[0] - eye.item.size[0] / 2 + 8, eye.at[1]], height, radians(eye.turned)) });
-      else seats.push({ placed, item: eye.item, matrix: lookAhead(eye.item, [eye.at[0] + 2, eye.at[1]], whole.up + eye.item.size[1] / 2 + 1, eye.turned) });
+      else seats.push({ placed, item: eye.item, matrix: lookAhead(eye.item, [eye.at[0] + 2, eye.at[1]], fit.body === 'biped' ? whole.up - 28 : whole.up + eye.item.size[1] / 2 + 1, eye.turned) });
     }
     this.deck.show(seats);
     this.eyes.show(heads);
@@ -340,18 +349,18 @@ export class Floor extends Stage {
 
   private spreadOut(): void {
     this.mechanics?.shop.apart(this.apart);
-    this.chassis.position.y = this.deck.group.position.y = this.apart * (stays(this.built?.body) ? 0 : APART);
+    this.chassis.position.y = this.deck.group.position.y = this.apart * (STAYS.has(this.built?.body) ? 0 : this.built?.body === 'biped' ? 2 * APART : APART);
   }
 
   /** Everything that changes while the robot moves. */
   private update(): void {
     const { life } = this;
     // A new circuit has a new life before it has a new body.
-    if (!life || life.robot.fit.body !== this.built?.body || life.robot.fit.joints.length !== this.built.joints.length) return;
+    if (!life || life.robot.fit.body !== this.built?.body || life.robot.fit.build !== this.built.build || life.robot.fit.joints.length !== this.built.joints.length) return;
     const { x, y, a } = life.robot.pose;
-    const { up: sky, z } = life.robot;
-    const legs = life.robot instanceof Legs ? life.robot : undefined;
-    const at = new THREE.Vector3(x, z + (legs?.high ?? 0), -y);
+    const { up: sky, z, high, off } = life.robot;
+    const legs = life.robot instanceof Walker ? life.robot : undefined;
+    const at = new THREE.Vector3(x + off * Math.cos(a), z + high, -y - off * Math.sin(a));
     const stands = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(sky[0], sky[2], -sky[1]), up);
     let moved = !at.equals(this.robot.position) || this.robot.rotation.y !== a || !stands.equals(this.lean.quaternion);
     this.robot.position.copy(at);
@@ -359,7 +368,7 @@ export class Floor extends Stage {
     this.lean.quaternion.copy(stands);
     if (this.mechanics?.show(life.robot)) {
       moved = true;
-      if (this.apart || stays(this.built.body)) this.mechanics.shop.apart(this.apart);
+      if (this.apart || STAYS.has(this.built.body)) this.mechanics.shop.apart(this.apart);
     }
     if (this.moveCubes(life.robot.cubes)) moved = true;
     this.stance.node.visible = !!legs;

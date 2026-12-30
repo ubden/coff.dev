@@ -61,8 +61,9 @@ export abstract class Robot {
   up: Vector = [0, 0, 1];
   /** How far the floor under its middle is above the rest of the floor. */
   z = 0;
-  /** How far legs lift it. */
+  /** How far legs lift it, and how far ahead of its place it is drawn. */
   high = 0;
+  off = 0;
   readonly trail: Point[] = [];
   /** Counts how often the trail changed. */
   marks = 0;
@@ -208,7 +209,7 @@ export abstract class Robot {
         return this.sense(eye, { white: this.white(from.x, from.y) }, 1);
       case 'gyro':
         // Its x looks ahead and its y to the left.
-        return this.sense(eye, { spin: degrees(this.spin), pitch: -degrees(Math.asin(clamp(this.up[0], -1, 1))), roll: degrees(Math.atan2(this.up[1], this.up[2])) }, 0.5);
+        return this.sense(eye, { spin: degrees(this.spin), pitch: -degrees(Math.asin(clamp(this.up[0], -1, 1))), roll: degrees(Math.atan2(this.up[1], this.up[2])) }, 0.002);
       case 'flame':
         return this.sense(eye, { flame: 100 * this.shine(from, true) }, 1);
       case 'light': {
