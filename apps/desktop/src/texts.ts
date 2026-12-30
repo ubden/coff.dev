@@ -107,7 +107,9 @@ export const T = {
   color: t('Renk', 'Colour'),
   remove: t('Sil', 'Remove'),
   turn: t('Döndür', 'Turn'),
-  copy: t('Kopyala', 'Duplicate'),
+  copy: t('Çoğalt', 'Duplicate'),
+  manyPicked: t('{} parça seçili', '{} parts picked'),
+  keys: t('Fare ve klavye', 'Mouse and keyboard'),
   name: t('Ad', 'Name'),
   settings: t('Ayarları', 'Settings'),
   open: t('Sayfasını aç', 'Open its page'),
@@ -238,6 +240,20 @@ export const STAGE = {
   run: t('Çalışırken', 'While running'),
   wiring: t('Bağlantıda', 'In the wiring'),
 } as const;
+
+/** `Mod` is Ctrl, or the Command key of a Mac. */
+export const KEYS: [string, Text][] = [
+  ['Shift', t('basılıyken tıkla: birden çok parça seç. Boş yerden sürükle: çerçevenin içindekileri seç', 'hold and click to pick several parts, or drag over an empty place to pick what is inside the frame')],
+  ['Mod+C', t('seçileni kopyala, başka bir projeye de yapıştırılır', 'copy what is picked, also into another project')],
+  ['Mod+V', t('yapıştır', 'paste')],
+  ['Mod+D', t('çoğalt', 'duplicate')],
+  ['Mod+A', t('hepsini seç', 'pick everything')],
+  ['R', t('çeyrek tur döndür', 'turn by a quarter')],
+  ['←↑↓→', t('bir delik kaydır, Shift ile beş delik', 'move by one hole, with Shift by five')],
+  ['Delete', t('sil', 'remove')],
+  ['F', t('hepsini ekrana sığdır', 'show everything')],
+  ['Esc', t('vazgeç', 'cancel')],
+];
 
 /** Plain words for functions the user meets on pins. */
 export const FUNCTION_HELP: [RegExp, Text][] = [

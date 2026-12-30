@@ -1,5 +1,5 @@
 import { hitBoxes, itemLights, PCB_THICKNESS, type Item, type Point } from '@coff/catalog';
-import { sameTarget, WIRE_TONES, wirePoints, type Target } from '@coff/canvas';
+import { sameTarget, uidsOf, WIRE_TONES, wirePoints, type Target } from '@coff/canvas';
 import { deskBox, pinDirection, pluggedHoles, toDesk, toItem, type End, type Items, type PinSource, type Placed, type Project } from '@coff/project';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -370,11 +370,8 @@ export class World {
   private drawMarks(): void {
     this.clear(this.marks);
     const t = this.picked;
-    if (!t || t.type === 'wire') return this.invalidate();
-    const view = this.views.get(t.uid);
-    if (!view) return this.invalidate();
     const color = new THREE.MeshBasicMaterial({ color: '#35b8ee' });
-    if (t.type === 'pin') {
+    if (t?.type === 'pin') {
       const spot = this.spot([t.uid, t.pin]);
       if (spot) {
         const ring = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.18, 10, 40), color);
@@ -382,10 +379,14 @@ export class World {
         ring.position.copy(spot.at).y += 0.3;
         this.marks.add(ring);
       }
-    } else {
-      const hit = t.type === 'symbol' ? hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id)?.box : undefined;
+      return this.invalidate();
+    }
+    for (const uid of uidsOf(t)) {
+      const view = this.views.get(uid);
+      if (!view) continue;
+      const hit = t?.type === 'symbol' ? hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id)?.box : undefined;
       const [x, y, w, h] = hit ?? [0, 0, ...view.item.size];
-      const top = view.base + (hit && t.type === 'symbol' ? itemHeight(view.item, view.placed.props, t.id) + 0.4 : 0.3);
+      const top = view.base + (hit && t?.type === 'symbol' ? itemHeight(view.item, view.placed.props, t.id) + 0.4 : 0.3);
       const foot = view.base + (view.item.pcb ? standing(view.item) + PCB_THICKNESS : 0) + 0.2;
       // Something tall gets a cage around it, everything else a flat frame.
       const heights = hit && top - foot > 3 ? [foot, top] : [top];

@@ -37,7 +37,14 @@ export type Target =
   | { type: 'pin'; uid: string; pin: string }
   | { type: 'symbol'; uid: string; id: string }
   | { type: 'item'; uid: string }
+  /** Two or more; a single one is an 'item'. */
+  | { type: 'items'; uids: string[] }
   | { type: 'wire'; id: string };
+
+/** Items a target stands for. */
+export const uidsOf = (t: Target | null): string[] => (!t || t.type === 'wire' ? [] : t.type === 'items' ? t.uids : [t.uid]);
+
+export const itemsTarget = (uids: string[]): Target | null => (uids.length > 1 ? { type: 'items', uids } : uids[0] ? { type: 'item', uid: uids[0] } : null);
 
 export interface DeskEvents {
   /** The user picked something, or nothing. */
@@ -77,6 +84,8 @@ type Gesture =
   | { kind: 'pan'; x: number; y: number; moved: boolean; target: Target | null | undefined }
   | { kind: 'item'; uid: string; start: Point; moved: boolean; origin: Map<string, Point>; target: Target }
   | { kind: 'wire'; from: End; at: Point; moved: boolean; sticky: boolean }
+  /** A frame drawn with Shift; items whose middle lies in it are added to `before`. */
+  | { kind: 'frame'; start: Point; before: string[] }
   | { kind: 'pinch'; distance: number; middle: Point };
 
 /** The desk: shows a project, lets the user move and wire things and says what was picked. */
@@ -226,6 +235,12 @@ export class Desk {
   }
 
   cancel(): boolean {
+    if (this.gesture?.kind === 'frame') {
+      this.gesture = null;
+      this.draft.clear();
+      this.invalidate();
+      return true;
+    }
     if (this.gesture?.kind !== 'wire') return false;
     this.stopWire();
     return true;
@@ -656,9 +671,11 @@ export class Desk {
         const view = this.views.get(t.uid);
         const hit = view && hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id);
         if (hit) frame(t.uid, [hit.box[0] - 0.35, hit.box[1] - 0.35, hit.box[2] + 0.7, hit.box[3] + 0.7], color, strong ? 0.95 : 0.6, 0.2);
-      } else if (t.type === 'item') {
-        const view = this.views.get(t.uid);
-        if (view && strong) frame(t.uid, [-1.2, -1.2, view.item.size[0] + 2.4, view.item.size[1] + 2.4], PICKED, 0.8, 0.22);
+      } else if (t.type !== 'wire') {
+        for (const uid of strong ? uidsOf(t) : []) {
+          const view = this.views.get(uid);
+          if (view) frame(uid, [-1.2, -1.2, view.item.size[0] + 2.4, view.item.size[1] + 2.4], PICKED, 0.8, 0.22);
+        }
       } else {
         const view = this.wires.get(t.id);
         if (view) line(g, view.points, 2, strong ? PICKED : 0xffffff, strong ? 0.7 : 0.3);
@@ -745,12 +762,21 @@ export class Desk {
       return;
     }
     const target = this.targetAt(at);
+    if (e.shiftKey && !this.onlyShow) {
+      const before = uidsOf(this.picked);
+      // Shift and a click adds an item or takes it out again; small parts are nearly all pins.
+      const [uid] = uidsOf(target);
+      if (uid) return this.events.pick(itemsTarget(before.includes(uid) ? before.filter((u) => u !== uid) : [...before, uid]));
+      this.gesture = { kind: 'frame', start: at, before };
+      return;
+    }
     if (target?.type === 'pin' && !this.onlyShow) {
       const end: End = [target.uid, target.pin];
       this.gesture = { kind: 'wire', from: end, at: this.spot(end)!, moved: false, sticky: false };
     } else if ((target?.type === 'item' || target?.type === 'symbol') && !this.onlyShow) {
-      const along = [...together(this.project, this.items, target.uid)];
-      const origin = new Map(along.map((uid) => [uid, this.views.get(uid)!.placed.at]));
+      const group = uidsOf(this.picked);
+      const along = [...together(this.project, this.items, this.picked?.type === 'items' && group.includes(target.uid) ? group : [target.uid])];
+      const origin = new Map(along.flatMap((uid) => (this.views.has(uid) ? [[uid, this.views.get(uid)!.placed.at] as const] : [])));
       this.gesture = { kind: 'item', uid: target.uid, start: at, moved: false, origin, target };
     } else this.gesture = { kind: 'pan', x: e.clientX, y: e.clientY, moved: false, target };
   }
@@ -798,6 +824,10 @@ export class Desk {
       }
       this.syncWires(new Set(g.origin.keys()));
       this.drawMarks();
+    } else if (g.kind === 'frame') {
+      const [x, y, w, h] = boxOf(g.start, at);
+      this.draft.clear().rect(x * U, y * U, w * U, h * U).fill({ color: PICKED, alpha: 0.1 }).stroke({ width: (1.5 / this.zoom) * U, color: PICKED });
+      this.invalidate();
     } else {
       if (!g.moved && Math.hypot(at[0] - g.at[0], at[1] - g.at[1]) * this.zoom < 6) return;
       if (!g.moved) this.events.wiring?.(g.from);
@@ -836,6 +866,19 @@ export class Desk {
       return;
     }
     const at = this.toWorld(e.clientX, e.clientY);
+    if (g.kind === 'frame') {
+      this.gesture = null;
+      this.draft.clear();
+      this.invalidate();
+      const [x, y, w, h] = boxOf(g.start, at);
+      const inside = [...this.views.values()].filter((v) => {
+        const [a, b, c, d] = deskBox(v.placed, v.item);
+        return a + c / 2 >= x && a + c / 2 <= x + w && b + d / 2 >= y && b + d / 2 <= y + h;
+      });
+      const uids = [...new Set([...g.before, ...inside.map((v) => v.placed.uid)])];
+      if (uids.length > g.before.length) this.events.pick(itemsTarget(uids));
+      return;
+    }
     if (!g.moved) {
       this.gesture = null;
       return this.events.pick({ type: 'pin', uid: g.from[0], pin: g.from[1] });
@@ -899,6 +942,8 @@ export class Desk {
     this.changedView();
   }
 }
+
+const boxOf = (a: Point, b: Point): [number, number, number, number] => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])];
 
 function line(g: Graphics, points: readonly Point[], width: number, color: number | string, alpha = 1, shift = 0): void {
   points.forEach(([x, y], i) => (i ? g.lineTo((x + shift) * U, (y + shift) * U) : g.moveTo((x + shift) * U, (y + shift) * U)));

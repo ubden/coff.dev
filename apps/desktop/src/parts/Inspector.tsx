@@ -1,10 +1,10 @@
-import type { Target } from '@coff/canvas';
 import { brandOf, titleOf, type Item } from '@coff/catalog';
-import { buildNets, checkProject, fitPart, freshId, nameOf, pinKey, powerBudget, snap, turnItem, WIRE_COLORS, withoutItem, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
-import { WIRE_TONES } from '@coff/canvas';
+import { buildNets, checkProject, fitPart, freshId, nameOf, onlyItems, pinKey, powerBudget, turnItems, WIRE_COLORS, withCopy, withoutItems, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
+import { itemsTarget, WIRE_TONES, type Target } from '@coff/canvas';
 import { useMemo } from 'react';
-import { app, edit, go, useText } from '../store.ts';
-import { FIT, T, WIRE_COLOR } from '../texts.ts';
+import { MOD } from '../files.ts';
+import { edit, go, useText } from '../store.ts';
+import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
 import { LimitTable, PinFacts, PropFields, useNumber } from './Pins.tsx';
@@ -28,7 +28,9 @@ export function Inspector(props: Props) {
 
   return (
     <aside className="inspector" aria-live="polite">
-      {wire ? (
+      {picked?.type === 'items' ? (
+        <GroupCard {...props} uids={picked.uids} />
+      ) : wire ? (
         <WireCard {...props} wire={wire} />
       ) : placed && item && picked?.type === 'pin' ? (
         <PinCard {...props} placed={placed} item={item} pin={picked.pin} />
@@ -124,22 +126,22 @@ function CircuitCard({ project, items, onPoint, onPick }: Props) {
       {project.items.length > 0 && (
         <>
           <h3>{text(T.onDesk)}</h3>
-          <ul className="links">
-            {project.items.map((placed) => {
-              const item = items.get(placed.item);
-              return (
-                item && (
-                  <li key={placed.uid}>
-                    <button type="button" onClick={() => onPick({ type: 'item', uid: placed.uid })}>
-                      {text(nameOf(placed, item))}
-                    </button>
-                  </li>
-                )
-              );
-            })}
-          </ul>
+          <PlacedList project={project} items={items} onPick={onPick} />
         </>
       )}
+      <details>
+        <summary>{text(T.keys)}</summary>
+        <dl className="keys">
+          {KEYS.map(([key, what]) => (
+            <div key={key}>
+              <dt>
+                <kbd>{key.replace('Mod+', MOD)}</kbd>
+              </dt>
+              <dd>{text(what)}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
       <p className="quiet foot">{text(T.noSimulation)}</p>
     </>
   );
@@ -191,6 +193,53 @@ function SymbolCard({ placed, item, id, onPick }: Props & { placed: Placed; item
   );
 }
 
+function ItemButtons({ project, items, uids, onPick }: Props & { uids: string[] }) {
+  const text = useText();
+  return (
+    <>
+      <Button icon="turn" label={text(T.turn)} onClick={() => edit(turnItems(project, items, uids))} />
+      <Button icon="copy" label={text(T.copy)} onClick={() => onPick(duplicate(project, items, uids))} />
+      <Button icon="trash" label={text(T.remove)} onClick={() => (edit(withoutItems(project, uids)), onPick(null))} />
+    </>
+  );
+}
+
+/** Several items at once. */
+function GroupCard(props: Props & { uids: string[] }) {
+  const { project, items, uids, onPick } = props;
+  const text = useText();
+  return (
+    <>
+      <Head title={text(T.manyPicked).replace('{}', String(uids.length))} onClose={() => onPick(null)} />
+      <div className="actions">
+        <ItemButtons {...props} />
+      </div>
+      <PlacedList project={project} items={items} uids={uids} onPick={onPick} />
+    </>
+  );
+}
+
+function PlacedList({ project, items, uids, onPick }: Pick<Props, 'project' | 'items' | 'onPick'> & { uids?: string[] }) {
+  const text = useText();
+  return (
+    <ul className="links">
+      {project.items.map((placed) => {
+        const item = items.get(placed.item);
+        return (
+          item &&
+          (!uids || uids.includes(placed.uid)) && (
+            <li key={placed.uid}>
+              <button type="button" onClick={() => onPick({ type: 'item', uid: placed.uid })}>
+                {text(nameOf(placed, item))}
+              </button>
+            </li>
+          )
+        );
+      })}
+    </ul>
+  );
+}
+
 function ItemCard(props: Props & { placed: Placed; item: Item }) {
   const { project, items, placed, item, onPick, onPoint } = props;
   const text = useText();
@@ -204,9 +253,7 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
       <Head over={brandOf(item)} title={text(nameOf(placed, item))} onClose={() => onPick(null)} />
       <p className="lead">{text(item.summary)}</p>
       <div className="actions">
-        <Button icon="turn" label={text(T.turn)} onClick={() => edit(turnItem(project, items, placed.uid))} />
-        <Button icon="copy" label={text(T.copy)} onClick={() => onPick({ type: 'item', uid: duplicate(project, placed, item) })} />
-        <Button icon="trash" label={text(T.remove)} onClick={() => (edit(withoutItem(project, placed.uid)), onPick(null))} />
+        <ItemButtons {...props} uids={[placed.uid]} />
       </div>
       {item.kind === 'part' && item.category !== 'breadboard' && <AutoWire project={project} items={items} placed={placed} item={item} />}
       {item.props && (
@@ -352,10 +399,9 @@ function WireCard({ project, items, wire, onPick }: Props & { wire: Wire }) {
   );
 }
 
-export function duplicate(project: Project, placed: Placed, item: Item): string {
-  const uid = freshId(project, 'i');
-  const { name: _, ...rest } = placed;
-  const copy: Placed = { ...rest, uid, at: [placed.at[0] + (placed.rot % 180 ? item.size[1] : item.size[0]) + 5.08, placed.at[1]] };
-  edit({ ...project, items: [...project.items, { ...copy, at: snap(copy, item, project, app().items) }] });
-  return uid;
+/** Copies items with the wires between them and says what to pick then. */
+export function duplicate(project: Project, items: Items, uids: string[]): Target | null {
+  const made = withCopy(project, onlyItems(project, uids), items);
+  edit(made.project);
+  return itemsTarget(made.uids);
 }

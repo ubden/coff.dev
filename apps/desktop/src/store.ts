@@ -234,6 +234,18 @@ export async function openProject(project: Project, id = newId(), note?: Text): 
 
 export const newProject = (): Promise<void> => openProject(emptyProject(''));
 
+/** A circuit written as text, ours or Wokwi's, with its items loaded. */
+export async function circuitIn(text: string): Promise<Project> {
+  const diagram = readWokwi(text);
+  if (diagram) {
+    await Promise.all(wokwiItems(diagram).map(loadItem));
+    return fromWokwi(diagram, state.items).project;
+  }
+  const project = readProject(text);
+  await Promise.all(project.items.map((i) => loadItem(i.item)));
+  return project;
+}
+
 export async function openFile(file: File): Promise<boolean> {
   let project: Project;
   try {

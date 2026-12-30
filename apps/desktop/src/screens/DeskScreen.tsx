@@ -1,9 +1,9 @@
-import type { Desk, Target } from '@coff/canvas';
-import { beside, freshId, moveItem, snap, turnItem, withoutItem, writeProject, type End, type Placed } from '@coff/project';
+import { itemsTarget, uidsOf, type Desk, type Target } from '@coff/canvas';
+import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withoutItems, writeProject, type End, type Placed } from '@coff/project';
 import type { World } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Entry } from 'virtual:catalogue';
-import { fileName, handOver } from '../files.ts';
+import { fileName, handOver, MOD } from '../files.ts';
 import { Button } from '../parts/Button.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
@@ -12,7 +12,7 @@ import { SheetDialog } from '../parts/SheetDialog.tsx';
 import { Shelf } from '../parts/Shelf.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
 import { SampleSource } from '../sample.ts';
-import { app, edit, loadItem, redoStep, undoStep, useApp, useProjectReady, useText } from '../store.ts';
+import { app, circuitIn, edit, loadItem, redoStep, undoStep, useApp, useProjectReady, useText } from '../store.ts';
 import { T } from '../texts.ts';
 
 export function DeskScreen() {
@@ -37,7 +37,7 @@ export function DeskScreen() {
   const [shelf, setShelf] = useState(() => window.innerWidth > 820);
 
   // Forget what is picked when it is gone, for example after an undo step.
-  const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : project.items.some((i) => i.uid === picked.uid));
+  const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : uidsOf(picked).every((uid) => project.items.some((i) => i.uid === uid)));
   const current = alive ? picked : null;
   useEffect(() => setPointed([]), [current, project]);
   useEffect(() => setPicked(null), [id]);
@@ -93,32 +93,61 @@ export function DeskScreen() {
       if (mod && low === 'y') return act(redoStep);
       if (e.key === 'Escape') return act(() => (desk.current?.cancel() ? undefined : setPicked(null)));
       if (!mod && low === 'f') return act(() => (solid ? world.current?.fit() : desk.current?.fit()));
+      if (mod && low === 'a') return act(() => setPicked(itemsTarget(project.items.map((i) => i.uid))));
       if (!current) return;
+      const uids = uidsOf(current);
       if (e.key === 'Delete' || e.key === 'Backspace') {
-        if (current.type === 'item') return act(() => (edit(withoutItem(project, current.uid)), setPicked(null)));
+        if (current.type === 'item' || current.type === 'items') return act(() => (edit(withoutItems(project, uids)), setPicked(null)));
         if (current.type === 'wire') return act(() => (edit({ ...project, wires: project.wires.filter((w) => w.id !== current.id) }), setPicked(null)));
         return act(() => setPicked(null));
       }
       if (current.type === 'wire') return;
-      const placed = project.items.find((i) => i.uid === current.uid);
-      const item = placed && items.get(placed.item);
-      if (!placed || !item) return;
-      if (mod && low === 'd') return act(() => setPicked({ type: 'item', uid: duplicate(project, placed, item) }));
-      if (!mod && low === 'r') return act(() => edit(turnItem(project, items, placed.uid)));
+      if (mod && low === 'd') return act(() => setPicked(duplicate(project, items, uids)));
+      if (!mod && low === 'r') return act(() => edit(turnItems(project, items, uids)));
       const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
       if (step) {
         const d = e.shiftKey ? 12.7 : 2.54;
-        return act(() => edit(moveItem(project, items, placed.uid, [step[0]! * d, step[1]! * d]), `move.${placed.uid}`));
+        return act(() => edit(moveItems(project, items, uids, [step[0]! * d, step[1]! * d]), `move.${uids.join()}`));
       }
     };
+    // The clipboard holds the text of a project, so parts can go to another window or into a message.
+    const clip = (e: ClipboardEvent) => {
+      if ((e.target as Element | null)?.closest?.('input, textarea, select, dialog')) return;
+      if (e.type === 'paste') {
+        const words = e.clipboardData?.getData('text/plain') ?? '';
+        if (!words.trimStart().startsWith('{')) return;
+        e.preventDefault();
+        void circuitIn(words).then(
+          (copy) => {
+            const { project, uids } = withCopy(app().history.now, copy, app().items);
+            if (!uids.length) return;
+            edit(project);
+            setPicked(itemsTarget(uids));
+            requestAnimationFrame(() => (desk.current ?? world.current)?.fit());
+          },
+          () => undefined,
+        );
+        return;
+      }
+      const uids = uidsOf(current);
+      if (!uids.length || !getSelection()?.isCollapsed) return;
+      e.preventDefault();
+      e.clipboardData?.setData('text/plain', writeProject(onlyItems(project, uids)));
+      if (e.type === 'cut') (edit(withoutItems(project, uids)), setPicked(null));
+    };
+    const clips = ['copy', 'cut', 'paste'] as const;
     window.addEventListener('keydown', key);
-    return () => window.removeEventListener('keydown', key);
+    for (const c of clips) window.addEventListener(c, clip);
+    return () => {
+      window.removeEventListener('keydown', key);
+      for (const c of clips) window.removeEventListener(c, clip);
+    };
   });
 
   const show = (target: Target | null, x: number, y: number) => {
     const placed = target && 'uid' in target ? project.items.find((i) => i.uid === target.uid) : undefined;
     const item = placed && items.get(placed.item);
-    if (!item || !target || target.type === 'item' || target.type === 'wire') return setTip(null);
+    if (!item || (target?.type !== 'pin' && target?.type !== 'symbol')) return setTip(null);
     if (target.type === 'pin') {
       const pin = item.pins.find((p) => p.id === target.pin);
       return setTip(pin && item.category !== 'breadboard' ? { x, y, title: pin.id, note: (pin.functions ?? []).slice(0, 3).join(' · ') } : null);
@@ -132,9 +161,9 @@ export function DeskScreen() {
       <div className="toolbar" role="toolbar">
         <Button look="plain" icon="panel" label={text(T.parts)} aria-pressed={shelf} onClick={() => setShelf(!shelf)} />
         <input className="title" aria-label={text(T.projectName)} placeholder={text(T.untitled)} value={project.name} onChange={(e) => edit({ ...project, name: e.target.value }, 'name')} />
-        <Button look="plain" icon="undo" label={`${text(T.undo)} (Ctrl+Z)`} disabled={!canUndo} onClick={undoStep} />
-        <Button look="plain" icon="redo" label={`${text(T.redo)} (Ctrl+Y)`} disabled={!canRedo} onClick={redoStep} />
-        <Button look="plain" icon="save" label={`${text(T.save)} (Ctrl+S)`} disabled={!project.items.length} onClick={save} />
+        <Button look="plain" icon="undo" label={`${text(T.undo)} (${MOD}Z)`} disabled={!canUndo} onClick={undoStep} />
+        <Button look="plain" icon="redo" label={`${text(T.redo)} (${MOD}Y)`} disabled={!canRedo} onClick={redoStep} />
+        <Button look="plain" icon="save" label={`${text(T.save)} (${MOD}S)`} disabled={!project.items.length} onClick={save} />
         <Button look="plain" icon="picture" label={text(T.takeOut)} disabled={!project.items.length} onClick={() => setSheet(true)} />
         <div className="switch" role="group">
           <button type="button" aria-pressed={!solid} onClick={() => setSolid(false)}>
