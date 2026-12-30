@@ -39,6 +39,8 @@ export class Glow {
     });
     this.points = new THREE.Points(new THREE.BufferGeometry(), material);
     this.points.frustumCulled = false;
+    // Last, or the glass of a light would be painted over its own shine.
+    this.points.renderOrder = 1;
     this.points.visible = false;
   }
 
