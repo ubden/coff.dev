@@ -63,6 +63,7 @@ export const T = {
   value: t('Değer', 'Value'),
   brand: t('Marka', 'Brand'),
   model: t('Model', 'Model'),
+  adjustable: t('gerilimi sen ayarlarsın', 'you set the voltage'),
   document: t('Belgesi', 'Document'),
   from: t('Buradan', 'From'),
   to: t('Buraya', 'To'),

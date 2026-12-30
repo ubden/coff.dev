@@ -60,6 +60,8 @@ export interface Pin {
   notes?: PinNote[];
   /** Stays empty in ordinary use, so no wire is suggested for it: interrupt outputs, extra buses. */
   optional?: true;
+  /** A `rail` whose voltage the user sets: with the setting `prop`, or with two resistors at the leg `pin`, which `volts` keeps at. */
+  adjustable?: { prop: string } | { pin: string; volts: number };
   /** Power input that never comes from a board, for example the motor supply of a driver. */
   ownSupply?: true;
   /** Limits of this pin where they differ from those of the whole item. */
@@ -67,7 +69,7 @@ export interface Pin {
 }
 
 /** Limits that can differ from pin to pin. */
-export const PIN_LIMITS = ['railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsMax', 'forwardVolts', 'forwardMilliampsMax'] as const;
+export const PIN_LIMITS = ['railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsUp', 'ioMilliampsMax', 'forwardVolts', 'forwardMilliampsMax'] as const;
 export type PinLimitName = (typeof PIN_LIMITS)[number];
 
 /** Fixed units per name, see LIMITS in limits.ts. */

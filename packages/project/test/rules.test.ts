@@ -15,7 +15,7 @@ describe('checkProject', () => {
   it('lets a small part hang on a pin', () => expect(rules({ u: 'uno', b: 'bme' }, 'u.D2-b.VCC u.GND1-b.GND')).not.toContain('pin-current'));
   it('has nothing to say about an empty desk or loose parts', () => expect(rules({ u: 'uno', s: 'sonar', d: 'led' })).toEqual([]));
 
-  const cases: [string, Record<string, string>, string][] = [
+  const cases: [string, Parameters<typeof build>[0], string][] = [
     ['short', { u: 'uno' }, 'u.5V-u.GND1'],
     ['two-supplies', { u: 'uno' }, 'u.5V-u.3V3'],
     ['led-no-resistor', { u: 'uno', d: 'led' }, 'u.D2-d.A d.K-u.GND1'],
@@ -49,8 +49,44 @@ describe('checkProject', () => {
     ['cap-volts', { u: 'uno', c: 'elko' }, 'u.5V-c.+ c.--u.GND1'],
     ['led-no-resistor', { u: 'uno', q: 'npn', d: 'led' }, 'u.5V-d.A d.K-q.C q.E-u.GND1'],
     ['led-no-resistor', { u: 'uno', s: 'shift', d: 'led' }, 'u.5V-s.VCC s.GND-u.GND1 s.QA-d.A d.K-u.GND1'],
+    ['pin-current', { u: 'uno', s: 'speaker' }, 'u.D2-s.+ s.--u.GND1'],
+    ['coil-hot', { u: 'uno', s: 'speaker' }, 'u.5V-s.+ s.--u.GND1'],
+    ['coil-hot', { u: 'uno', q: 'npn', s: 'speaker' }, 'u.5V-s.+ s.--q.C q.E-u.GND1'],
+    ['no-flyback', { u: 'uno', q: 'npn', s: 'speaker' }, 'u.5V-s.+ s.--q.C q.E-u.GND1'],
+    ['coil-steady', { u: 'uno', b: 'buzzer' }, 'u.5V-b.+ b.--u.GND1'],
+    ['zener-current', { m: 'mains', z: 'zener' }, 'm.PLUS-z.K z.A-m.MINUS'],
+    ['zener-current', { m: 'mains', r: { item: 'resistor', props: { ohms: 47 } }, z: 'zener' }, 'm.PLUS-r.1 r.2-z.K z.A-m.MINUS'],
+    ['weak-up', { u: 'uno', x: 'expander', r: { item: 'resistor', props: { ohms: 1000 } }, d: 'led' }, 'u.5V-x.VCC u.GND1-x.GND x.P0-r.1 r.2-d.A d.K-u.GND1'],
+    ['dropout', { u: 'uno', a: 'adjust', r: { item: 'resistor', props: { ohms: 240 } }, s: { item: 'resistor', props: { ohms: 720 } } }, 'u.5V-a.IN a.OUT-r.1 r.2-a.ADJ a.ADJ-s.1 s.2-u.GND1'],
   ];
   for (const [rule, parts, wires] of cases) it(`finds "${rule}" in ${wires}`, () => expect(rules(parts, wires)).toContain(rule));
+
+  it('accepts a speaker and a buzzer on a transistor with resistor and diode', () => {
+    expect(rules({ u: 'uno', q: 'npn', b: 'resistor', r: { item: 'resistor', props: { ohms: 100 } }, s: 'speaker', d: 'diode' }, 'u.5V-r.1 r.2-s.+ s.--q.C q.E-u.GND1 u.D2-b.1 b.2-q.B d.K-s.+ d.A-s.-')).toEqual([]);
+    expect(rules({ u: 'uno', q: 'npn', b: 'resistor', s: 'buzzer', d: 'diode' }, 'u.5V-s.+ s.--q.C q.E-u.GND1 u.D2-b.1 b.2-q.B d.K-s.+ d.A-s.-')).toEqual([]);
+  });
+  it('accepts a light that an expander connects to ground', () =>
+    expect(rules({ u: 'uno', x: 'expander', r: { item: 'resistor', props: { ohms: 1000 } }, d: 'led' }, 'u.5V-x.VCC u.GND1-x.GND u.5V-r.1 r.2-d.A d.K-x.P0')).toEqual([]));
+  it('knows that a Zener diode protects a pin', () => {
+    const parts = { u: 'uno', m: 'mains', r: { item: 'resistor', props: { ohms: 1000 } } };
+    expect(rules(parts, 'm.PLUS-r.1 r.2-u.D2 m.MINUS-u.GND1')).toContain('too-many-volts');
+    expect(rules({ ...parts, z: 'zener' }, 'm.PLUS-r.1 r.2-u.D2 m.MINUS-u.GND1 z.K-u.D2 z.A-u.GND2')).toEqual([]);
+  });
+  it('works out what an adjustable regulator gives', () => {
+    const parts = (ohms: number) => ({ m: 'mains', a: 'adjust', r: { item: 'resistor', props: { ohms: 240 } }, s: { item: 'resistor', props: { ohms } }, b: 'bme' });
+    const wires = 'm.PLUS-a.IN a.OUT-r.1 r.2-a.ADJ a.ADJ-s.1 s.2-m.MINUS a.OUT-b.VCC b.GND-m.MINUS';
+    expect(rules(parts(390), wires)).toEqual([]);
+    const [high] = checkProject(build(parts(720), wires), catalogue);
+    expect(high).toMatchObject({ rule: 'supply-high' });
+    expect(high!.text.en).toContain('5 V');
+    // Without the resistors nobody knows, and nothing is claimed.
+    expect(rules({ m: 'mains', a: 'adjust', b: 'bme' }, 'm.PLUS-a.IN a.OUT-b.VCC b.GND-m.MINUS')).toEqual([]);
+  });
+  it('believes the voltage that was set with a screw', () => {
+    const wires = 'm.PLUS-s.IN m.MINUS-s.GND s.OUT-b.VCC b.GND-m.MINUS';
+    expect(rules({ m: 'mains', s: 'screw', b: 'bme' }, wires)).toEqual(['supply-high']);
+    expect(rules({ m: 'mains', s: { item: 'screw', props: { volts: 3.3 } }, b: 'bme' }, wires)).toEqual([]);
+  });
 
   it('writes whole sentences in both languages', () => {
     // The names in the test catalogue are written small.

@@ -28,12 +28,13 @@ export function PinFacts({ item, pin }: { item: Item; pin: Pin }) {
   });
   const plain = [...new Map(known.map((k) => [k.help.en, k])).values()];
   const io = pin.kind === 'io' || pin.kind === 'input' || pin.kind === 'output';
-  const limits = (io ? ['logicVolts', 'ioVoltsMax', 'ioMilliampsSafe', 'ioMilliampsMax', ...(known.some((k) => k.f.startsWith('ADC')) ? ['adcVoltsMax'] : [])] : pin.kind === 'rail' ? ['railMilliampsMax'] : pin.kind === 'supply' ? ['supplyVoltsMin', 'supplyVoltsMax'] : []) as LimitName[];
+  const limits = (io ? ['logicVolts', 'ioVoltsMax', 'ioMilliampsSafe', 'ioMilliampsUp', 'ioMilliampsMax', ...(known.some((k) => k.f.startsWith('ADC')) ? ['adcVoltsMax'] : [])] : pin.kind === 'rail' ? ['railMilliampsMax'] : pin.kind === 'supply' ? ['supplyVoltsMin', 'supplyVoltsMax'] : []) as LimitName[];
   return (
     <>
       <p className="lead">
         {text(PIN_KIND[pin.kind])}
         {pin.volts !== undefined && ` · ${number(pin.volts)} V`}
+        {pin.adjustable && ` · ${text(T.adjustable)}`}
       </p>
       {pin.notes?.map((n) => (
         <p key={n.text.en} className={`note ${n.level}`}>

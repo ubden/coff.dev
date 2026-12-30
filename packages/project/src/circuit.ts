@@ -71,7 +71,7 @@ export function sideOf(c: Contact): string {
 const isPower = (item: Item): boolean => item.category === 'power';
 
 /** A source is a board or a battery. A regulator gives a voltage too, but lives on another source. */
-export const givesPower = (item: Item): boolean => item.kind === 'board' || (item.pins.some((p) => p.kind === 'rail' && p.volts !== undefined) && !item.pins.some((p) => p.kind === 'supply'));
+export const givesPower = (item: Item): boolean => item.kind === 'board' || (item.pins.some((p) => p.kind === 'rail' && (p.volts !== undefined || p.adjustable)) && !item.pins.some((p) => p.kind === 'supply'));
 
 const worse = (a: How, b: How): How => (a === 'turned' || b === 'turned' ? 'turned' : a === 'closed' || b === 'closed' ? 'closed' : 'wire');
 export const worst = (...list: How[]): How => list.reduce(worse, 'wire');
@@ -93,7 +93,10 @@ export class Circuit {
     });
     for (const net of this.nets.list) {
       const real = net.contacts.filter((c) => !isBreadboard(c));
-      const rails = real.flatMap((c) => (c.pin.kind === 'rail' && c.pin.volts !== undefined ? [{ ...c, volts: c.pin.volts + this.below(c) }] : []));
+      const rails = real.flatMap((c) => {
+        const volts = c.pin.kind === 'rail' ? this.gives(c) : undefined;
+        return volts === undefined ? [] : [{ ...c, volts: volts + this.below(c) }];
+      });
       let grounds = real.filter((c) => c.pin.kind === 'ground' && givesPower(c.item));
       // The minus of one battery on the plus of the next: they stand in a row, nothing is shorted.
       if (rails.length && grounds.length && rails.every((r) => isPower(r.item) && !this.ring(r)) && grounds.every((g) => isPower(g.item) && !rails.some((r) => r.placed.uid === g.placed.uid))) grounds = [];
@@ -106,6 +109,30 @@ export class Circuit {
   at(p: Placed, pin: string): Known | undefined {
     const net = this.nets.of(p.uid, pin);
     return net && this.known.get(net);
+  }
+
+  /** Volts of a power pin: fixed, chosen with a setting, or set by two resistors. */
+  private gives({ placed, item, pin }: Contact): number | undefined {
+    const set = pin.adjustable;
+    if (!set) return pin.volts;
+    if ('prop' in set) {
+      const volts = propOf(item, placed.props, set.prop);
+      return typeof volts === 'number' ? volts : pin.volts;
+    }
+    const [out, middle] = [this.nets.of(placed.uid, pin.id), this.nets.of(placed.uid, set.pin)];
+    const isGround = (n: Net | undefined) => !!n?.contacts.some((c) => c.pin.kind === 'ground' && givesPower(c.item));
+    if (isGround(middle)) return set.volts;
+    let [upper, lower] = [0, 0];
+    for (const { placed: p, item: i } of this.all) {
+      const ohms = propOf(i, p.props, 'ohms');
+      if (i.category !== 'passive' || typeof ohms !== 'number' || !middle) continue;
+      const ends = i.pins.map((x) => this.nets.of(p.uid, x.id));
+      if (!ends.includes(middle)) continue;
+      if (ends.includes(out)) upper += 1 / ohms;
+      else if (ends.some(isGround)) lower += 1 / ohms;
+    }
+    // Without both resistors nobody knows where it ends up.
+    return upper && lower ? Math.round(set.volts * (1 + upper / lower) * 100) / 100 : undefined;
   }
 
   /** Address of a part on the I2C bus: chosen by its legs, by its setting, or the one it comes with. */
@@ -121,7 +148,7 @@ export class Circuit {
     if (!isPower(c.item)) return undefined;
     const minus = c.item.pins.find((p) => p.kind === 'ground');
     const net = minus && this.nets.of(c.placed.uid, minus.id);
-    return net?.contacts.find((o) => o.pin.kind === 'rail' && o.pin.volts !== undefined && isPower(o.item) && o.placed.uid !== c.placed.uid);
+    return net?.contacts.find((o) => o.pin.kind === 'rail' && this.gives(o) !== undefined && isPower(o.item) && o.placed.uid !== c.placed.uid);
   }
 
   /** All batteries under this one, or undefined when they bite their own tail. */
@@ -136,7 +163,7 @@ export class Circuit {
     return list;
   }
 
-  private below = (c: Contact): number => (this.stack(c) ?? []).reduce((sum, o) => sum + o.pin.volts!, 0);
+  private below = (c: Contact): number => (this.stack(c) ?? []).reduce((sum, o) => sum + this.gives(o)!, 0);
   private ring = (c: Contact): boolean => this.stack(c) === undefined;
 
   /** Enters what a part connects: resistors, switches, knobs, diodes and lights. */

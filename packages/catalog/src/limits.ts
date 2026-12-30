@@ -65,6 +65,11 @@ export const LIMITS = {
     label: { tr: 'Bir pinden önerilen akım', en: 'Recommended current from one pin' },
     plain: { tr: 'Rahatça kullanabileceğin akım.', en: 'Current you can use without worry.' },
   },
+  ioMilliampsUp: {
+    unit: 'mA',
+    label: { tr: 'Pin 1 iken verebileceği akım', en: 'Current a pin gives while it is 1' },
+    plain: { tr: 'Bu çip GND yönünde güçlü, artı yönünde zayıftır. LED\'i artı ile pin arasına bağla.', en: 'This chip is strong towards GND and weak towards plus. Connect an LED between plus and the pin.' },
+  },
   ioMilliampsTotal: {
     unit: 'mA',
     label: { tr: 'Bütün pinlerden toplam akım', en: 'Current of all pins together' },
@@ -94,6 +99,16 @@ export const LIMITS = {
     unit: 'W',
     label: { tr: 'Harcayabileceği en çok güç', en: 'Most power it can handle' },
     plain: { tr: 'Bundan fazlası parçayı aşırı ısıtır.', en: 'More than this overheats it.' },
+  },
+  coilOhms: {
+    unit: 'Ω',
+    label: { tr: 'Bobin direnci', en: 'Resistance of the coil' },
+    plain: { tr: 'Ne kadar küçükse o kadar çok akım çeker. Pinin gücü çoğu zaman yetmez.', en: 'The smaller it is, the more current it takes. A pin is mostly too weak for it.' },
+  },
+  zenerVolts: {
+    unit: 'V',
+    label: { tr: 'Tuttuğu gerilim', en: 'Voltage it holds' },
+    plain: { tr: 'Çizgili ucu artıda iken gerilim bunun üstüne çıkmaz. Önünde mutlaka bir direnç olmalı.', en: 'With the ringed end at plus the voltage does not rise above this. It always needs a resistor in front.' },
   },
   switchVoltsMax: {
     unit: 'V',

@@ -1,5 +1,6 @@
 import { limitOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
 import { Circuit, givesPower, isDiode, isSignal, ledLimit, ledsOf, sideOf, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
+import { shopOhms } from './calc.ts';
 import type { Contact } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 
@@ -48,7 +49,7 @@ const feedsOn = (item: Item): number | undefined => (item.limits.supplyMilliamps
 const isI2C = (c: Contact): boolean => has(c, 'I2C SDA') || has(c, 'I2C SCL');
 
 /** A pin that can push and pull a wire. An open output only pulls. */
-const canDrive = (c: Contact): boolean => (c.item.kind === 'board' && c.pin.kind === 'io') || (c.pin.kind === 'output' && !has(c, 'SINK'));
+const canDrive = (c: Contact): boolean => (c.pin.kind === 'io' && (c.item.kind === 'board' || (c.item.category === 'chip' && !isI2C(c)))) || (c.pin.kind === 'output' && !has(c, 'SINK'));
 /** Opens the sentence when the fault only shows while something is pressed or turned. */
 const WHEN: Record<How, Text> = {
   wire: t('', ''),
@@ -99,10 +100,11 @@ export function checkProject(project: Project, items: Items): Finding[] {
     ].sort((a, b) => b.volts - a.volts);
 
   // What is drawn from signal pins, added up at the end.
-  const loads = new Map<string, { pin: Contact; parts: Map<string, { milliamps: number; me: Text; light: boolean; at: End }> }>();
-  const load = (pin: Contact, by: string, milliamps: number, me: Text, light: boolean, at: End) => {
-    const key = end(pin).join(' ');
-    const entry = loads.get(key) ?? { pin, parts: new Map() };
+  // A pin that is 1 pushes current out, one that is 0 takes it in; never both at a time.
+  const loads = new Map<string, { pin: Contact; up: boolean; parts: Map<string, { milliamps: number; me: Text; light: boolean; at: End }> }>();
+  const load = (pin: Contact, up: boolean, by: string, milliamps: number, me: Text, light: boolean, at: End) => {
+    const key = `${end(pin).join(' ')} ${up}`;
+    const entry = loads.get(key) ?? { pin, up, parts: new Map() };
     loads.set(key, entry);
     // Two lights behind one resistor share its current.
     if (milliamps > (entry.parts.get(by)?.milliamps ?? 0)) entry.parts.set(by, { milliamps, me, light, at });
@@ -349,9 +351,9 @@ export function checkProject(project: Project, items: Items): Finding[] {
             [[placed.uid, p.id], end(onSignal)],
           );
         // Small parts such as a buzzer may hang on a pin if they draw little enough.
-        else if (onSignal && feedsOn(item)) load(onSignal, placed.uid, feedsOn(item)!, me, false, [placed.uid, p.id]);
+        else if (onSignal && feedsOn(item)) load(onSignal, true, placed.uid, feedsOn(item)!, me, false, [placed.uid, p.id]);
         // A transistor or a diode on the way hides the supply.
-        else if (supplies.length === 1 && !near.some((s) => s.k.real.some((c) => c.item.category === 'semiconductor')))
+        else if (supplies.length === 1 && !near.some((s) => s.k.real.some((c) => c.item.category === 'semiconductor' || c.pin.kind === 'rail')))
           add('no-supply', 'caution', t('Beslemesi eksik', 'No supply'), t(`${me.tr} için ${p.label ?? p.id} pini bir güç pinine bağlı değil.`, `${p.label ?? p.id} of ${me.en} is not connected to a power pin.`), [[placed.uid, p.id]]);
       } else if (max !== undefined && volts > max + 0.001)
         add(
@@ -431,7 +433,10 @@ export function checkProject(project: Project, items: Items): Finding[] {
       if (a?.rails.length && k?.grounds.length)
         add('diode-short', 'danger', t('Diyot kısa devre yapıyor', 'The diode makes a short circuit'), t(`${me.tr} artı ile GND arasında ve akımı geçiren yönde duruyor. Diyodu çevir: çizgili ucu (K) artı tarafa gelmeli.`, `${me.en} sits between plus and GND in the direction that lets current through. Turn it round: the end with the ring (K) belongs to the plus side.`), [[placed.uid, 'A'], [placed.uid, 'K']]);
     }
-    if (item.category === 'motor' && !supplies.length && item.pins.length === 2) checkCoil(placed, item, me);
+    if ((item.category === 'motor' && !supplies.length && item.pins.length === 2) || (both && item.limits.coilOhms)) checkCoil(placed, item, me);
+    if (both && item.limits.coilOhms) checkWinding(placed, item, me, both, item.limits.coilOhms.value);
+    if (item.limits.zenerVolts) checkZener(placed, item, me, item.limits.zenerVolts.value);
+    checkDropout(placed, item, me);
   }
 
   /** A capacitor with a plus leg must not be turned round, and none may see more volts than it survives. */
@@ -452,6 +457,67 @@ export function checkProject(project: Project, items: Items): Finding[] {
       add('cap-volts', 'danger', t('Kondansatöre fazla gerilim geliyor', 'Too many volts on the capacitor'), t(`${me.tr} en çok ${v(max, 'tr')} V'a dayanır, burada ${v(volts, 'tr')} V var. Daha yüksek gerilimli bir kondansatör kullan.`, `${me.en} survives ${v(max, 'en')} V, there are ${v(volts, 'en')} V here. Use a capacitor for a higher voltage.`), ends);
   }
 
+  /** A speaker or a buzzer with a coil: hardly any resistance of its own, and silent while the current is steady. */
+  function checkWinding(placed: Placed, item: Item, me: Text, [first, second]: [Pin, Pin], coil: number): void {
+    const [a, b] = [netOf(placed, first.id), netOf(placed, second.id)];
+    if (!a || !b || a === b) return;
+    const ends: End[] = [[placed.uid, first.id], [placed.uid, second.id]];
+    for (const [high, low] of [[a, b], [b, a]] as const) {
+      const plus = pick(circuit.walk(high, placed.uid, 'up'), (k) => k.rails.length > 0, placed.uid);
+      const minus = pick(circuit.walk(low, placed.uid, 'down'), (k) => takes(k, placed.uid), placed.uid);
+      if (!plus || !minus || (plus.pin && minus.pin && end(plus.pin).join(' ') === end(minus.pin).join(' '))) continue;
+      const volts = plus.pin ? level(plus.pin) : plus.stop.k.volts;
+      if (volts === undefined) continue;
+      const amps = (volts - plus.stop.drop - minus.stop.drop) / (coil + plus.stop.ohms + minus.stop.ohms);
+      if (amps <= 0) continue;
+      const milliamps = Math.round(amps * 1000);
+      const pins = [plus, minus].filter((s) => s.pin);
+      // The catalogue knows the current while it plays.
+      if (pins.length) {
+        if (!feedsOn(item)) for (const s of pins) load(s.pin!, s === plus, placed.uid, milliamps, me, false, ends[0]!);
+        return;
+      }
+      const switched = minus.stop.k.real.some((c) => has(c, 'SINK'));
+      const watts = Math.round(amps * amps * coil * 100) / 100;
+      const most = item.limits.powerWattsMax?.value;
+      const when = WHEN[worst(plus.stop.how, minus.stop.how)];
+      if (most !== undefined && watts > most)
+        add('coil-hot', 'danger', t('Bobinden fazla akım geçiyor', 'Too much current through the coil'), t(`${when.tr}${me.tr} için yaklaşık ${v(milliamps, 'tr')} mA geçer. Bu ${v(watts, 'tr')} W eder, sınırı ${v(most, 'tr')} W. Araya 100 Ω koy.`, `${when.en}About ${v(milliamps, 'en')} mA flow through ${me.en}. That makes ${v(watts, 'en')} W, its limit is ${v(most, 'en')} W. Add 100 Ω.`), ends);
+      else if (!switched)
+        add('coil-steady', 'caution', t('Sabit akımda ses çıkmaz', 'A steady current makes no sound'), t(`${when.tr}${me.tr} hep açık kalır: bir tık sesi verir, sonra susar ve ısınır. Ses için akımın hızla açılıp kapanması gerekir; bir ucunu transistör üzerinden kartın bir pinine bağla.`, `${when.en}${me.en} stays switched on: it clicks once, then keeps silent and gets warm. For a sound the current has to go on and off quickly; connect one end to a pin of the board through a transistor.`), ends);
+      return;
+    }
+  }
+
+  /** A Zener diode holds a voltage by letting current through. Something else has to limit that current. */
+  function checkZener(placed: Placed, item: Item, me: Text, hold: number): void {
+    const [a, k] = [netOf(placed, 'A'), netOf(placed, 'K')];
+    if (!a || !k || a === k) return;
+    const plus = pick(circuit.walk(k, placed.uid, 'up'), (n) => n.rails.length > 0, placed.uid);
+    const minus = circuit.walk(a, placed.uid, 'down').find((s) => s.k.grounds.length);
+    const volts = plus?.pin ? level(plus.pin) : plus?.stop.k.volts;
+    if (!plus || !minus || volts === undefined || volts <= hold + 0.05) return;
+    const ends: End[] = [[placed.uid, 'K'], [placed.uid, 'A']];
+    const ohms = plus.stop.ohms + minus.ohms;
+    const most = item.limits.powerWattsMax?.value;
+    // 10 mA are enough for it to work.
+    const enough = shopOhms((volts - hold) / 0.01);
+    const watts = ohms > 0 ? (hold * (volts - hold)) / ohms : Infinity;
+    if (ohms <= 0 || (most !== undefined && watts > most))
+      add('zener-current', 'danger', t('Zener diyottan fazla akım geçiyor', 'Too much current through the Zener diode'), t(`${me.tr} ${v(volts, 'tr')} V'u ${v(hold, 'tr')} V'ta tutmak için akım geçirir, ${ohms > 0 ? 'önündeki direnç bunun için küçük' : 'önünde onu sınırlayan bir direnç yok'}; diyot yanar. Besleme ile K arasına ${enough} Ω koy.`, `${me.en} lets current through to hold ${v(volts, 'en')} V at ${v(hold, 'en')} V, and ${ohms > 0 ? 'the resistor in front of it is too small' : 'no resistor in front of it limits that'}; the diode burns out. Put ${enough} Ω between the supply and K.`), ends);
+  }
+
+  /** A regulator needs a little more at its input than it gives. */
+  function checkDropout(placed: Placed, item: Item, me: Text): void {
+    const extra = item.limits.dropoutVolts?.value;
+    const [out, into] = [item.pins.find((p) => p.kind === 'rail'), item.pins.find((p) => p.kind === 'supply')];
+    if (extra === undefined || !out || !into || found.some((f) => f.rule === 'supply-low' && f.pins[0]?.[0] === placed.uid)) return;
+    const volts = netOf(placed, out.id)?.rails.find((r) => r.placed.uid === placed.uid)?.volts;
+    const source = feed(placed, into.id);
+    if (volts === undefined || !source || source.volts >= volts + extra - 0.001) return;
+    add('dropout', 'caution', t('Regülatörün girişi az', 'The regulator needs more at its input'), t(`${me.tr} ${v(volts, 'tr')} V vermek için girişte en az ${v(volts + extra, 'tr')} V ister, ${v(source.volts, 'tr')} V geliyor. Çıkış düşük ve oynak olur.`, `To give ${v(volts, 'en')} V, ${me.en} needs ${v(volts + extra, 'en')} V at its input, but gets ${v(source.volts, 'en')} V. The output will be low and unsteady.`), [[placed.uid, into.id], end(source)]);
+  }
+
   /** A motor that a transistor switches off pushes back a high voltage. A diode across it takes that away. */
   function checkCoil(placed: Placed, item: Item, me: Text): void {
     const [a, b] = item.pins.map((p) => netOf(placed, p.id));
@@ -460,7 +526,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (!sink) return;
     const across = all.some(({ placed: p, item: i }) => isDiode(i) && [netOf(p, 'A'), netOf(p, 'K')].every((n) => n === a || n === b));
     if (!across)
-      add('no-flyback', 'caution', t('Motorun koruma diyodu yok', 'The motor has no protection diode'), t(`${me.tr} kapanırken ters yönde yüksek gerilim üretir ve ${name(sink).tr} bozulabilir. Motorun iki ucu arasına bir diyot koy; çizgili ucu artı tarafa gelsin.`, `When ${me.en} switches off it pushes back a high voltage that can damage ${name(sink).en}. Put a diode across the motor, with the ring on the plus side.`), [[placed.uid, item.pins[0]!.id], end(sink)]);
+      add('no-flyback', 'caution', t('Koruma diyodu yok', 'No protection diode'), t(`${me.tr} kapanırken ters yönde yüksek gerilim üretir ve ${name(sink).tr} bozulabilir. İki ucunun arasına bir diyot koy; çizgili ucu artı tarafa gelsin.`, `When ${me.en} switches off it pushes back a high voltage that can damage ${name(sink).en}. Put a diode across its two ends, with the ring on the plus side.`), [[placed.uid, item.pins[0]!.id], end(sink)]);
   }
 
   /** The nearest thing that gives or takes current. A pin that can measure and sits right on the leg is taken as measuring when there is something better. */
@@ -472,6 +538,11 @@ export function checkProject(project: Project, items: Items): Finding[] {
     return found && { stop: found };
   }
 
+  /** Whether current can leave here: into ground or into an open output. */
+  function takes(k: Known, uid: string): boolean {
+    return k.grounds.length > 0 || k.real.some((c) => c.placed.uid !== uid && has(c, 'SINK'));
+  }
+
   /** A light needs a resistor in its way and the right direction. */
   function checkLed(placed: Placed, item: Item, me: Text, light: [string, string]): void {
     const [A, K] = light;
@@ -479,14 +550,13 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (!na || !nk || na === nk) return;
     const up = circuit.walk(na, placed.uid, 'up');
     const down = circuit.walk(nk, placed.uid, 'down');
-    const takes = (k: Known): boolean => k.grounds.length > 0 || k.real.some((c) => c.placed.uid !== placed.uid && has(c, 'SINK'));
     const plus = pick(up, (k) => k.rails.length > 0, placed.uid);
-    let minus = pick(down, takes, placed.uid);
+    let minus = pick(down, (k) => takes(k, placed.uid), placed.uid);
     if (minus?.pin && plus?.pin && end(minus.pin).join(' ') === end(plus.pin).join(' ')) minus = undefined;
     const ends: End[] = [[placed.uid, A], [placed.uid, K]];
     if (!plus || !minus) {
       // A battery without a second pole on the board side is not worth a word; the wrong way round is.
-      const low = pick(up, takes, placed.uid);
+      const low = pick(up, (k) => takes(k, placed.uid), placed.uid);
       const high = pick(down, (k) => k.rails.length > 0, placed.uid);
       if (low && high && !(low.pin && high.pin))
         add('led-reversed', 'caution', t('LED ters bağlı', 'The LED is the wrong way round'), item.category === 'led' && !item.leds
@@ -501,7 +571,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const own = ledLimit(item, 'forwardVolts', placed, light);
     const limit = ledLimit(item, 'forwardMilliampsMax', placed, light);
     const when = WHEN[worst(plus.stop.how, minus.stop.how)];
-    const pins = [plus, minus].flatMap((s) => (s.pin ? [{ pin: s.pin, by: s.stop.last }] : []));
+    const pins = [plus, minus].flatMap((s) => (s.pin ? [{ pin: s.pin, up: s === plus, by: s.stop.last }] : []));
     const silence = () => pins.forEach(({ pin }) => told.add(end(pin).join(' ')));
     if (ohms <= 0) {
       silence();
@@ -532,7 +602,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (limit !== undefined && milliamps > limit) {
       silence();
       add('led-current', 'danger', t('LED\'den fazla akım geçiyor', 'Too much current through the LED'), t(`${when.tr}Yaklaşık ${v(milliamps, 'tr')} mA geçer, LED en çok ${v(limit, 'tr')} mA'e dayanır. Daha büyük bir direnç kullan.`, `${when.en}About ${v(milliamps, 'en')} mA flow, the LED survives ${v(limit, 'en')} mA. Use a larger resistor.`), ends);
-    } else for (const { pin, by } of pins) load(pin, by, milliamps, me, true, [placed.uid, A]);
+    } else for (const { pin, up, by } of pins) load(pin, up, by, milliamps, me, true, [placed.uid, A]);
   }
 
   /** Too much voltage that does not come over a plain wire: through a closed switch, a knob or resistors. */
@@ -551,7 +621,10 @@ export function checkProject(project: Project, items: Items): Finding[] {
       );
       return;
     }
-    const volts = circuit.throughResistors(k, (n) => driversOf(n, to).find(({ c }) => isSignal(c))?.volts);
+    const open = circuit.throughResistors(k, (n) => driversOf(n, to).find(({ c }) => isSignal(c))?.volts);
+    // A Zener diode on the same wire keeps the voltage down.
+    const held = k.real.flatMap((c) => (c.pin.id === 'K' && c.item.limits.zenerVolts && netOf(c.placed, 'A')?.grounds.length ? [c.item.limits.zenerVolts.value] : []));
+    const volts = open === undefined ? undefined : Math.min(open, ...held);
     if (volts !== undefined && volts > max + 0.05)
       add(
         'too-many-volts',
@@ -563,13 +636,18 @@ export function checkProject(project: Project, items: Items): Finding[] {
   }
 
   // Everything that hangs on one signal pin
-  for (const [key, { pin, parts }] of loads) {
+  for (const { pin, up, parts } of loads.values()) {
     const list = [...parts.values()];
     const sum = Math.round(list.reduce((s, p) => s + p.milliamps, 0) * 10) / 10;
-    const safe = limitOf(pin.item, 'ioMilliampsSafe', pin)?.value;
+    const down = limitOf(pin.item, 'ioMilliampsSafe', pin)?.value;
+    const safe = (up ? limitOf(pin.item, 'ioMilliampsUp', pin)?.value : undefined) ?? down;
     const most = limitOf(pin.item, 'ioMilliampsMax', pin)?.value;
-    if (told.has(key) || safe === undefined || sum <= safe) continue;
+    if (told.has(end(pin).join(' ')) || safe === undefined || sum <= safe) continue;
     const [one] = list;
+    if (down !== undefined && safe < down && sum <= down && list.length === 1 && one!.light) {
+      add('weak-up', 'caution', t('Pin bu yönde çok zayıf', 'The pin is too weak in this direction'), t(`${name(pin).tr} ${pin.pin.id} pini 1 iken yalnız ${v(safe, 'tr')} mA verebilir, LED çok sönük kalır. GND yönünde güçlüdür: artı → direnç → LED'in uzun bacağı, kısa bacak → ${pin.pin.id}. O zaman pin 0 olunca LED yanar.`, `${pin.pin.id} of ${name(pin).en} gives only ${v(safe, 'en')} mA while it is 1, so the LED stays very dim. It is strong towards GND: plus → resistor → long leg of the LED, short leg → ${pin.pin.id}. Then the LED is on while the pin is 0.`), [one!.at, end(pin)]);
+      continue;
+    }
     add(
       'pin-current',
       most !== undefined && sum > most ? 'danger' : 'caution',
