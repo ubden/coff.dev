@@ -1,0 +1,7 @@
+{
+  "id": "robot-esp32",
+  "order": 8,
+  "title": { "tr": "ESP32 robot kiti", "en": "ESP32 robot kit" },
+  "summary": { "tr": "Beyni ESP32 olan robot araba: kendi WiFi ağını kurar, telefonunun tarayıcısından sürülür. Burada da dene: yandaki telefon ağa bağlanır, oklar robotu yürütür.", "en": "A robot car with an ESP32 as its brain: it makes its own WiFi network and you drive it from the browser of your phone. Try it here as well: the phone at the side joins the network and its arrows drive the robot." },
+  "lessons": ["robot-phone"]
+}

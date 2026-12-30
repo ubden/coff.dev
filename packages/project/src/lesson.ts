@@ -73,10 +73,10 @@ function checkCode(program: Record<'tr' | 'en', string>, language: string | unde
     const code = program[lang] ?? '';
     if (python ? !/^while True:/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
   }
-  // In Python the spaces at the start of a line belong to the program, and a # inside a text is no comment.
+  // In Python the spaces at the start of a line belong to the program, and a # inside a text is no comment, as // in an address is none in C++.
   const strip = (code: string) =>
     python
       ? code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|#.*$/gm, (s) => (s[0] === '#' ? '' : '""')).split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n')
-      : code.replace(/\/\/.*$/gm, '').replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/\s+/g, ' ').trim();
+      : code.replace(/R"(\w*)\([\s\S]*?\)\1"|"(?:[^"\\]|\\.)*"|\/\/.*$/gm, (s) => (s[0] === '/' ? '' : '""')).replace(/\s+/g, ' ').trim();
   if (strip(program.tr) !== strip(program.en)) bad('the two programs differ in more than comments and texts');
 }

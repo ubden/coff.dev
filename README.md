@@ -29,7 +29,7 @@ npm run dev
 - **Take it with you.** A circuit as PNG, SVG, PDF or a page that opens in every browser, with a parts list and a wiring table for spreadsheets.
 - **Open Wokwi circuits** from a `diagram.json` or the downloaded archive.
 - **Tools for the bench:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, and a converter that turns a picture into code for a display.
-- **40 lessons in seven kits.** Seven need no board and no program and run right on the lesson page: a light that fades, a stairs light, a running light, a motor that turns both ways. Four build a robot car, three a tank, an arm and a robot on legs. The others are for Arduino Uno, ESP32 and Raspberry Pi Pico, with circuits that pass the wiring check and programs for the Arduino IDE or MicroPython. Those that need no extra library run on their page.
+- **41 lessons in eight kits.** Seven need no board and no program and run right on the lesson page: a light that fades, a stairs light, a running light, a motor that turns both ways. Five build a robot car, the last one driven from a phone, three a tank, an arm and a robot on legs. The others are for Arduino Uno, ESP32 and Raspberry Pi Pico, with circuits that pass the wiring check and programs for the Arduino IDE or MicroPython. Those that need no extra library run on their page.
 - **Ask somebody.** Copy a circuit as text with its limits and warnings and paste it into a chat with a friend or an assistant.
 - **Fault dictionary.** Paste the message you got and read what to do.
 

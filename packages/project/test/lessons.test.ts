@@ -53,6 +53,12 @@ describe('every lesson', () => {
     const { language: _, ...unmarked } = lesson;
     expect(validateLesson(unmarked, items).join()).toMatch(/setup\(\)/);
   });
+  it('compares two programs without their texts and comments', () => {
+    const lesson = lessons.find((l) => l.lesson.code && !l.lesson.language)!.lesson;
+    const check = (tr: string, en: string) => validateLesson({ ...lesson, code: { tr: `${tr}\nvoid setup() {}\nvoid loop() {}`, en: `${en}\nvoid setup() {}\nvoid loop() {}` } }, items);
+    expect(check('const char PAGE[] = R"html(<a href="/sol">Sol</a>)html";  // sayfa', 'const char PAGE[] = R"html(<a href="/left">Left</a>)html";')).toEqual([]);
+    expect(check('String a = "http://a.b/ev"; int n = 1;', 'String a = "http://a.b/home"; int n = 2;').join()).toMatch(/differ/);
+  });
   it('compares the indentation and the texts of MicroPython programs', () => {
     const lesson = lessons.find((l) => l.lesson.language === 'python')!.lesson;
     const check = (tr: string, en: string) => validateLesson({ ...lesson, code: { tr, en } }, items);

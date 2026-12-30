@@ -4,6 +4,7 @@ import { PLACES, placeFor, placeOf, radians, thingsOf, type Eye, type Fit, type 
 import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
 import { Button } from './Button.tsx';
+import { Phone } from './Phone.tsx';
 import { useNumber, usePercent } from './Pins.tsx';
 import { RobotFacts } from './RobotFacts.tsx';
 import { carry, type RobotState } from './RobotView.tsx';
@@ -75,6 +76,7 @@ export function RobotPanel(props: Props) {
         {run && <Button label={text(R.home)} onClick={() => run.goHome()} />}
         {run && <Button label={text(R.startHere)} onClick={() => carry({ run: null, setDrive }, pose, {})} />}
       </div>
+      {run && <Phone run={run} />}
 
       {run && fit.eyes.length > 0 && (
         <>

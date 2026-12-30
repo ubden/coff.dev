@@ -28,6 +28,13 @@ describe('checkProject', () => {
   });
   it('lets a small part hang on a pin', () => expect(rules({ u: 'uno', b: 'bme' }, 'u.D2-b.VCC u.GND1-b.GND')).not.toContain('pin-current'));
   it('lets a buzzer with a coil hang on a pin through a resistor', () => expect(rules({ u: 'uno', r: 'resistor', b: 'buzzer' }, 'u.D2-r.1 r.2-b.+ b.--u.GND1')).not.toContain('no-supply'));
+  it('warns of measuring next to WiFi only where something is measured', () => {
+    const esp = catalogue.get('esp')!;
+    const board = { ...esp, pins: esp.pins.map((p) => (p.id === 'IO4' ? { ...p, notes: [{ level: 'caution' as const, text: { tr: 'WiFi', en: 'Analog reading does not work on this pin while WiFi is on.' }, source: 'x' }] } : p)) };
+    const items = new Map([...catalogue, ['esp', board]]);
+    const about = (part: string, pin: string) => checkProject(build({ e: 'esp', p: part }, `e.IO4-p.${pin}`), items).some((f) => f.rule === 'pin-note');
+    expect([about('gate', 'IN'), about('sonar', 'ECHO'), about('warm', 'OUT'), about('resistor', '1')]).toEqual([false, false, true, true]);
+  });
   it('has nothing to say about an empty desk or loose parts', () => expect(rules({ u: 'uno', s: 'sonar', d: 'led' })).toEqual([]));
 
   const cases: [string, Parameters<typeof build>[0], string][] = [

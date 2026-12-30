@@ -1,29 +1,32 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { Bench, type Lesson } from '@coff/project';
-import { Arm, degrees, fitRobot, Legs, Life, LOOK, placeFor } from '@coff/robot';
+import { Arm, degrees, fitRobot, Legs, Life, LOOK, placeFor, type Rover } from '@coff/robot';
 import { build, Rig } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 
 const read = (path: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, '../../..', path), 'utf8'));
 
+const file = (id: string, name: string) => resolve(import.meta.dirname, '../../..', name === 'board' ? 'boards' : 'parts', id, `${name}.json`);
+
 /** Drives the robot of a lesson with its own program. `look` sees every moment. */
-function drive(id: string, seconds: number, look: (life: Life) => void = () => undefined): Life {
+function drive(id: string, seconds: number, look: (life: Life, bench: Bench, rig: Rig) => void = () => undefined): Life {
   const { project, code } = read(`content/lessons/${id}.json`) as Lesson;
-  const items = new Map<string, Item>(project.items.map(({ item }) => [item, read(item === 'arduino/uno-r3' ? `boards/${item}/board.json` : `parts/${item}/part.json`)]));
+  const items = new Map<string, Item>(project.items.map(({ item }) => [item, JSON.parse(readFileSync(file(item, existsSync(file(item, 'board')) ? 'board' : 'part'), 'utf8')) as Item]));
+  const board = project.items.find((i) => items.get(i.item)!.kind === 'board')!;
   const life = new Life(fitRobot(project, items)!, placeFor(project.drive));
   const bench = new Bench(project, items, life.hands(new Map()));
   const rig = new Rig(bench);
-  const { program, problem } = build(code!.en, items.get('arduino/uno-r3')!);
+  const { program, problem } = build(code!.en, items.get(board.item)!);
   expect(problem).toBeUndefined();
-  rig.load('uno', program);
+  rig.load(board.uid, program);
   while (bench.time < seconds) {
     // A program that talks to a chip can go a little further than asked.
     const went = rig.run(LOOK);
     expect(went).toBeGreaterThan(0);
     if (life.follow(bench, went)) bench.setHands(life.hands(new Map()));
-    look(life);
+    look(life, bench, rig);
   }
   expect([bench.short, rig.controllers[0]!.problem]).toEqual([undefined, undefined]);
   return life;
@@ -72,6 +75,27 @@ describe('the robots of the lessons', () => {
     expect(far).toBeGreaterThan(1900);
     expect(highest).toBeGreaterThan(20);
     expect(robot.pose.y).toBeLessThan(1400);
+  });
+
+  it('robot-phone does what the phone says and stops when the phone is gone', () => {
+    // When the phone does what, in seconds, and where the robot is then.
+    const seen: number[][] = [];
+    const orders: [number, string][] = [[2, '/ahead'], [3, '/left'], [3.5, '/ahead'], [4.5, '/back'], [5.5, 'gone']];
+    let next = 0;
+    const { robot } = drive('robot-phone', 7, (life, bench, { net }) => {
+      if (bench.time > 0.5 && !net.phone.wish && next === 0) net.joins(net.phone, 'Coff-Robot', 'your-password', bench.time, 0.5);
+      const [at, order] = orders[next] ?? [Infinity, ''];
+      if (bench.time < at) return;
+      next++;
+      seen.push([life.robot.pose.x, life.robot.pose.y, degrees(life.robot.pose.a)]);
+      if (order === 'gone') net.parts(net.phone);
+      else net.ask(net.phone, { address: `http://192.168.4.1${order}` }, bench.time);
+    });
+    expect(next).toBe(orders.length);
+    const [begin, ahead, turned] = seen as [number[], number[], number[]];
+    expect(ahead[0]! - begin[0]!).toBeGreaterThan(200);
+    expect(turned[2]! - ahead[2]!).toBeGreaterThan(40);
+    expect((robot as Rover).pace).toBeCloseTo(0);
   });
 
   it('robot-walk walks and never falls', () => {

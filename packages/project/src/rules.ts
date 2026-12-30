@@ -63,6 +63,11 @@ const endsOf = (item: Item): [Pin, Pin] | undefined => {
   return pair as [Pin, Pin] | undefined;
 };
 
+/** Notes about measuring while WiFi is on. They say nothing about a pin that only switches. */
+const WHILE_WIFI = /^(?:Analog reading|While WiFi is on, measuring)/;
+/** A pin of a part that knows on and off only. */
+const switches = (c: Contact): boolean => c.pin.kind === 'input' || ((c.pin.kind === 'io' || c.pin.kind === 'output') && !c.pin.functions?.includes('ANALOG OUT'));
+
 /** Checks the wiring. Works without any program: it only looks at how things are connected. */
 export function checkProject(project: Project, items: Items): Finding[] {
   const circuit = new Circuit(project, items);
@@ -313,7 +318,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (k.real.length > 1 && !k.rails.length && !k.grounds.length)
       for (const c of boards)
         for (const note of c.pin.notes ?? [])
-          if (note.level !== 'info') add('pin-note', note.level === 'danger' ? 'caution' : 'info', t(`${c.pin.id} hakkında`, `About ${c.pin.id}`), note.text, [end(c)]);
+          if (note.level !== 'info' && !(WHILE_WIFI.test(note.text.en) && k.real.every((o) => o === c || switches(o)))) add('pin-note', note.level === 'danger' ? 'caution' : 'info', t(`${c.pin.id} hakkında`, `About ${c.pin.id}`), note.text, [end(c)]);
   }
 
   for (const { placed, item } of all) {

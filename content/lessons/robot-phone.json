@@ -1,0 +1,403 @@
+{
+  "id": "robot-phone",
+  "order": 41,
+  "minutes": 60,
+  "title": {
+    "tr": "Telefonla sürülen robot",
+    "en": "A robot you drive with your phone"
+  },
+  "summary": {
+    "tr": "Aynı robot araba, bu kez beyni ESP32. Kart kendi WiFi ağını kurar, telefonun kumanda olur; internet ve uygulama gerekmez.",
+    "en": "The same robot car, now with an ESP32 as its brain. The board makes its own WiFi network and your phone is the remote control; no internet and no app needed."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          14,
+          -62
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -64,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          86,
+          -92
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          -112,
+          -12
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "left",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT1"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "left",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT2"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "right",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "right",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "driver",
+          "GND"
+        ],
+        "to": [
+          "esp",
+          "GND2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "driver",
+          "ENA"
+        ],
+        "to": [
+          "esp",
+          "D23"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "driver",
+          "IN1"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "driver",
+          "IN2"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D4"
+        ],
+        "color": "purple"
+      }
+    ],
+    "drive": {
+      "place": "room"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Uno yerine ESP32",
+        "en": "An ESP32 in place of the Uno"
+      },
+      "text": {
+        "tr": "Motorlar, sürücü ve dört AA pil ilk robot dersindeki gibi kalır. Uno'yu ve 9 V pili çıkar, yerlerine ESP32 kartını koy. ESP32'nin WiFi'si içindedir, bu yüzden kumanda için ek parça gerekmez.",
+        "en": "The motors, the driver and the four AA cells stay as in the first robot lesson. Take out the Uno and the 9 V battery and put the ESP32 board in their place. The ESP32 has WiFi inside, so the remote control needs no extra part."
+      },
+      "pins": [
+        [
+          "left",
+          "M1"
+        ],
+        [
+          "left",
+          "M2"
+        ],
+        [
+          "right",
+          "M1"
+        ],
+        [
+          "right",
+          "M2"
+        ],
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "driver",
+          "12V"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Altı komut kablosu",
+        "en": "Six wires for the orders"
+      },
+      "text": {
+        "tr": "Kablolar kartın aynı kenarında yan yana durur: ENA D23'e, IN1 D22'ye, IN2 D21'e, IN3 D19'a, IN4 D18'e, ENB D4'e. ENA ve ENB'deki iki küçük köprüyü (jumper) çıkarmayı unutma. ESP32'nin pinleri 3,3 V verir; sürücü 2,3 V'tan sonrasını 1 saydığı için bu yeter.",
+        "en": "The wires sit next to each other on one side of the board: ENA to D23, IN1 to D22, IN2 to D21, IN3 to D19, IN4 to D18, ENB to D4. Do not forget to take the two small bridges (jumpers) off ENA and ENB. The pins of the ESP32 give 3.3 V; that is enough, because the driver takes everything above 2.3 V for a 1."
+      },
+      "pins": [
+        [
+          "driver",
+          "ENA"
+        ],
+        [
+          "driver",
+          "IN1"
+        ],
+        [
+          "driver",
+          "IN2"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "esp",
+          "D23"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "D19"
+        ],
+        [
+          "esp",
+          "D18"
+        ],
+        [
+          "esp",
+          "D4"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Kartı besle",
+        "en": "Power the board"
+      },
+      "text": {
+        "tr": "Robotun üstüne küçük bir power bank koy ve ESP32'yi USB kablosuyla ona tak. AA piller yalnız motorları besler. Sürücünün GND vidası kartın GND pinine de gider: ortak eksi olmadan sürücü komutları anlayamaz.",
+        "en": "Put a small power bank on the robot and plug the ESP32 into it with a USB cable. The AA cells only feed the motors. The GND screw of the driver also goes to a GND pin of the board: without a common minus the driver cannot read the orders."
+      },
+      "pins": [
+        [
+          "driver",
+          "GND"
+        ],
+        [
+          "esp",
+          "GND2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Parolayı seç ve yükle",
+        "en": "Choose a password and upload"
+      },
+      "text": {
+        "tr": "Programın başındaki parolayı kendi parolanla değiştir; en az 8 karakter olmalı, yoksa ağ açılmaz. Program tek bir sayfa taşır: beş düğme. Her düğme karta bir adres gönderir, kart da o adresin fonksiyonunu çalıştırır.",
+        "en": "Replace the password at the top of the program with your own; it needs 8 characters or more, otherwise the network does not start. The program holds a single page: five buttons. Each button sends an address to the board, and the board runs the function for that address."
+      }
+    },
+    {
+      "title": {
+        "tr": "Sür",
+        "en": "Drive"
+      },
+      "text": {
+        "tr": "Telefonun WiFi listesinde \"Coff-Robot\" ağını seç, parolayı yaz ve tarayıcıya 192.168.4.1 yaz. Burada da dene: elektriği ver, yandaki telefonda ağa bağlan, sayfayı aç ve oklara bas. Robot, dur düğmesine basana kadar gider. Telefonun ağdan çıkarsa kendiliğinden durur.",
+        "en": "Choose the network \"Coff-Robot\" in the WiFi list of your phone, type the password and open 192.168.4.1 in the browser. Try it here as well: switch the power on, connect the phone at the side, open the page and press the arrows. The robot goes on until you press stop. When your phone leaves the network, it stops by itself."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst char* WIFI_NAME = \"Coff-Robot\";\nconst char* WIFI_PASSWORD = \"kendi-parolan\";  // en az 8 karakter, kendininkini yaz\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nWebServer server(80);\n\n// Telefonun göstereceği sayfa. Her düğme karta kendi adresini sorar.\nconst char PAGE[] = R\"html(<!doctype html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<style>\n  body { text-align: center; font-family: sans-serif }\n  button { width: 88px; height: 88px; margin: 3px; font-size: 34px }\n</style>\n<button onclick=\"fetch('/ileri')\">▲</button><br>\n<button onclick=\"fetch('/sol')\">◀</button>\n<button onclick=\"fetch('/dur')\">■</button>\n<button onclick=\"fetch('/sag')\">▶</button><br>\n<button onclick=\"fetch('/geri')\">▼</button>\n)html\";\n\n// Her tekerlek için bir hız: -255 (tam geri) ile 255 (tam ileri) arası.\nvoid drive(int left, int right) {\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\nvoid order(int left, int right) {\n  drive(left, right);\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid showPage() { server.send(200, \"text/html\", PAGE); }\nvoid ahead() { order(220, 220); }\nvoid back() { order(-220, -220); }\nvoid turnLeft() { order(-150, 150); }\nvoid turnRight() { order(150, -150); }\nvoid halt() { order(0, 0); }\n\nvoid setup() {\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);  // kendi ağını kur\n  server.on(\"/\", showPage);\n  server.on(\"/ileri\", ahead);\n  server.on(\"/geri\", back);\n  server.on(\"/sol\", turnLeft);\n  server.on(\"/sag\", turnRight);\n  server.on(\"/dur\", halt);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();  // telefondan istek geldi mi?\n  if (WiFi.softAPgetStationNum() == 0) drive(0, 0);  // telefon koptuysa dur\n}\n",
+    "en": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst char* WIFI_NAME = \"Coff-Robot\";\nconst char* WIFI_PASSWORD = \"your-password\";  // at least 8 characters, use your own\nconst int PINS[] = {23, 22, 21, 19, 18, 4};\n\nWebServer server(80);\n\n// The page for the phone. Every button asks the board for its own address.\nconst char PAGE[] = R\"html(<!doctype html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<style>\n  body { text-align: center; font-family: sans-serif }\n  button { width: 88px; height: 88px; margin: 3px; font-size: 34px }\n</style>\n<button onclick=\"fetch('/ahead')\">▲</button><br>\n<button onclick=\"fetch('/left')\">◀</button>\n<button onclick=\"fetch('/stop')\">■</button>\n<button onclick=\"fetch('/right')\">▶</button><br>\n<button onclick=\"fetch('/back')\">▼</button>\n)html\";\n\n// One speed for each wheel: from -255 (full back) to 255 (full ahead).\nvoid drive(int left, int right) {\n  digitalWrite(22, left > 0);\n  digitalWrite(21, left < 0);\n  analogWrite(23, abs(left));\n  digitalWrite(19, right > 0);\n  digitalWrite(18, right < 0);\n  analogWrite(4, abs(right));\n}\n\nvoid order(int left, int right) {\n  drive(left, right);\n  server.send(200, \"text/plain\", \"ok\");\n}\n\nvoid showPage() { server.send(200, \"text/html\", PAGE); }\nvoid ahead() { order(220, 220); }\nvoid back() { order(-220, -220); }\nvoid turnLeft() { order(-150, 150); }\nvoid turnRight() { order(150, -150); }\nvoid halt() { order(0, 0); }\n\nvoid setup() {\n  for (int pin : PINS) pinMode(pin, OUTPUT);\n  WiFi.softAP(WIFI_NAME, WIFI_PASSWORD);  // make its own network\n  server.on(\"/\", showPage);\n  server.on(\"/ahead\", ahead);\n  server.on(\"/back\", back);\n  server.on(\"/left\", turnLeft);\n  server.on(\"/right\", turnRight);\n  server.on(\"/stop\", halt);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();  // did the phone ask for something?\n  if (WiFi.softAPgetStationNum() == 0) drive(0, 0);  // stop when the phone is gone\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Robot sola dönerken neden ilerlemiyor?",
+        "en": "Why does the robot not move ahead while it turns left?"
+      },
+      "answer": {
+        "tr": "Sol tekerlek geri, sağ tekerlek ileri aynı hızla döner. Robot olduğu yerde döner.",
+        "en": "The left wheel turns back and the right one ahead at the same speed. The robot turns on the spot."
+      }
+    },
+    {
+      "ask": {
+        "tr": "loop içindeki son satırı silersen ne olur?",
+        "en": "What happens if you delete the last line in loop?"
+      },
+      "answer": {
+        "tr": "Telefonun ağdan çıkınca robot son aldığı komutla gitmeyi sürdürür ve bir yere çarpar.",
+        "en": "When your phone leaves the network, the robot keeps following its last order and runs into something."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Oku bırakınca dursun istersen sayfada neyi değiştirirsin?",
+        "en": "What do you change in the page so that it stops when you let go of an arrow?"
+      },
+      "answer": {
+        "tr": "onclick yerine iki olay yazarsın: onpointerdown komutu, onpointerup ise dur adresini gönderir.",
+        "en": "You write two events in place of onclick: onpointerdown sends the order, onpointerup the address for stop."
+      }
+    }
+  ]
+}
