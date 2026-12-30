@@ -106,7 +106,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <details>
 <summary><b>Henüz çalışmayanlar</b></summary>
 
-- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Şablonlar, isim alanları, başka sınıftan türeyen sınıflar, yıkıcılar, union ve kendi işleçlerin henüz çalışmaz; program hangi satır olduğunu söyler.
+- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Hata yakalama (`try`), istediğin kadar tür alan şablonlar (`typename...`) ve `PORTB` gibi yazmaç adları henüz çalışmaz; program hangi satır olduğunu söyler.
 - MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) kablolanır ve denetlenir ama henüz program çalıştırmaz.
 - 497 parçanın 309'unda çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.

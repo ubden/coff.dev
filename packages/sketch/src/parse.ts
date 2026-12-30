@@ -1,6 +1,6 @@
 import type { Lexed, Token } from './lex.ts';
 import { fail, type Problem } from './problem.ts';
-import { BOOL, basicTypes, isChars, isNum, isWhole, sizeOf, typeName, VOID, type Decl, type Expr, type Fn, type Lib, type Num, type Param, type Sizes, type Stmt, type Struct, type Type } from './types.ts';
+import { BOOL, basicTypes, isChars, isNum, isWhole, line, methodsOf, ownName, sizeOf, spaceOf, spacesOf, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Lib, type Num, type Param, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
 
 export interface Program {
   functions: Fn[];
@@ -11,12 +11,48 @@ export interface Program {
   names: Map<string, { value: number; type: Num }>;
   types: Map<string, Type>;
   warnings: Problem[];
+  /** Functions that are made for each type on their own. */
+  templates: Map<string, Template[]>;
+  /** Namespaces whose names count everywhere: `using namespace std;` */
+  opened: string[];
+  /** `using motor::turn;`: the full name behind a short one. */
+  brought: Map<string, string>;
+  /** Signs that got a meaning of their own: `operator+`. */
+  operators: Set<string>;
+}
+
+/** A class that is made for each type on its own. */
+interface Shape {
+  /** As it is written, and with its namespaces. */
+  own: string;
+  name: string;
+  params: Hole[];
+  words: Token[];
+  there: There;
+  made: Map<string, Struct>;
+  /** `using Four = Ring<T, 4>`: only a name for another type. */
+  alias?: boolean;
+  /** Its functions that stand outside of it. */
+  later: { params: Hole[]; words: Token[] }[];
+}
+/** What a template leaves open. */
+interface Hole {
+  name: string;
+  /** The type of a number. Undefined: it stands for a type. */
+  value?: Num;
+  init?: Token[];
+}
+/** The names that count at a place because of what stands around it. */
+interface There {
+  spaces: string[];
+  bound: ReadonlyMap<string, Type>;
+  given: ReadonlyMap<string, { value: number; type: Num }>;
 }
 
 /** Words that change nothing here. */
-const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'ARDUINO_ISR_ATTR', 'RTC_DATA_ATTR', 'RTC_NOINIT_ATTR', 'RTC_FAST_ATTR', 'RTC_SLOW_ATTR', 'ISR_ATTR', 'explicit', 'noexcept', 'override', 'final']);
-const NOT_YET = new Set(['template', 'namespace', 'virtual', 'operator', 'union', 'friend', 'try', 'throw', 'goto', 'asm', 'dynamic_cast', 'typename', 'concept', 'co_await']);
-const WORDS = new Set(['if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'class', 'enum', 'typedef', 'using', 'sizeof', 'new', 'delete', 'this', 'true', 'false', 'nullptr', 'NULL', 'const', 'constexpr', 'static', 'extern', 'unsigned', 'signed', 'public', 'private', 'protected', ...NOT_YET]);
+const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'ARDUINO_ISR_ATTR', 'RTC_DATA_ATTR', 'RTC_NOINIT_ATTR', 'RTC_FAST_ATTR', 'RTC_SLOW_ATTR', 'ISR_ATTR', 'explicit', 'noexcept', 'override', 'final', 'typename']);
+const NOT_YET = new Set(['try', 'throw', 'goto', 'decltype', 'concept', 'co_await']);
+const WORDS = new Set(['if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'class', 'enum', 'typedef', 'using', 'sizeof', 'new', 'delete', 'this', 'true', 'false', 'nullptr', 'NULL', 'const', 'constexpr', 'static', 'extern', 'unsigned', 'signed', 'public', 'private', 'protected', 'template', 'typename', 'namespace', 'virtual', 'operator', 'union', 'friend', 'asm', 'dynamic_cast', ...NOT_YET]);
 const RANK: Record<string, number> = { '||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '!=': 8, '<': 9, '>': 9, '<=': 9, '>=': 9, '<<': 10, '>>': 10, '+': 11, '-': 11, '*': 12, '/': 12, '%': 12 };
 const ASSIGN = new Set(['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>=']);
 /** Functions of libraries that take values between < and >. */
@@ -38,14 +74,16 @@ export interface Taking {
   mutable: boolean;
 }
 export const takings = new WeakMap<Fn, Taking>();
+/** Classes made from one template. More of them mean that it makes itself again and again. */
+const MOST = 500;
 
 /** Reads the words of a program. `libs` are the classes that its libraries bring, `before` is what they bring in C++. */
 export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before?: Lexed): Program {
-  const tokens = before ? [...before.tokens.slice(0, -1).map((t) => ({ ...t, line: 0 })), ...lexed.tokens] : lexed.tokens;
+  let tokens = before ? [...before.tokens.slice(0, -1).map((t) => ({ ...t, line: 0 })), ...lexed.tokens] : lexed.tokens;
   const types = basicTypes(sizes);
   for (const name of libs) types.set(name, { k: 'lib', name } satisfies Lib);
   const INT = types.get('int') as Num;
-  const program: Program = { functions: [], structs: [], globals: [], names: new Map(), types, warnings: [] };
+  const program: Program = { functions: [], structs: [], globals: [], names: new Map(), types, warnings: [], templates: new Map(), opened: [], brought: new Map(), operators: new Set() };
   /** What is known about the variables so far, for sizes of lists. */
   /** `room`: the length of a list whose length is only known when the program is there. */
   const scopes: Map<string, { type: Type; value?: number; room?: Expr }>[] = [new Map()];
@@ -54,6 +92,60 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   let i = 0;
   let inside: Fn | undefined;
   let nameless = 0;
+  /** The namespaces around, from the outside in. */
+  let spaces: string[] = [];
+  /** The classes around, from the outside in. */
+  let owners: Struct[] = [];
+  /** Who may use what is described now: `private:` */
+  let veil: Veil['how'] | undefined;
+  const allSpaces = new Set<string>(['std']);
+  /** What the holes of a template are filled with. */
+  let bound: ReadonlyMap<string, Type> = new Map();
+  let given: ReadonlyMap<string, { value: number; type: Num }> = new Map();
+  /** Numbers that stay open while only the types of a template are read. */
+  let gaps: ReadonlySet<string> = new Set();
+  const shapes = new Map<string, Shape>();
+  /** Functions named in advance, for their default values. */
+  const promised = new Map<string, Fn>();
+
+  /** The full names that a name can stand for, the nearest first. */
+  const ways = function* (name: string): Iterable<string> {
+    for (let k = owners.length; k > 0; k--) for (const c of line(owners[k - 1]!)) yield `${c.name}::${name}`;
+    for (let k = spaces.length; k > 0; k--) yield `${spaces.slice(0, k).join('::')}::${name}`;
+    yield name;
+    for (const s of program.opened) yield `${s}::${name}`;
+    const far = program.brought.get(name);
+    if (far) yield far;
+  };
+  const seek = <T>(map: ReadonlyMap<string, T>, name: string): T | undefined => {
+    if (!owners.length && !spaces.length && !program.opened.length && !program.brought.size) return map.get(name);
+    for (const n of ways(name)) {
+      const v = map.get(n);
+      if (v !== undefined) return v;
+    }
+    return undefined;
+  };
+  const look = (name: string): Type | undefined => {
+    const own = bound.get(name) ?? seek(types, name);
+    const cut = own ? -1 : name.lastIndexOf('::');
+    if (cut < 0) return own;
+    // `Lamp::Mode` may come from a class that Lamp is built on.
+    const of = look(name.slice(0, cut));
+    return of?.k === 'struct' ? inner(of, name.slice(cut + 2)) : undefined;
+  };
+  /** A type that stands in a class. */
+  const inner = (of: Struct, name: string): Type | undefined => {
+    for (const c of line(of)) if (types.has(`${c.name}::${name}`)) return types.get(`${c.name}::${name}`);
+    return undefined;
+  };
+  const full = (name: string): string => [...spaces, name].join('::');
+  /** The name of a type that is described here. */
+  const typeFull = (name: string): string => (owners.length ? `${owners.at(-1)!.name}::${name}` : full(name));
+  /** Where a function that is written here looks for names. */
+  const space = (of?: Struct): { space?: string } => {
+    const name = of ? spaceOf(of) : spaces.join('::');
+    return name ? { space: name } : {};
+  };
 
   const cur = () => tokens[i]!;
   const peek = (n = 1) => tokens[Math.min(i + n, tokens.length - 1)]!;
@@ -84,8 +176,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   // Constants
 
   const known = (name: string) => {
-    for (let s = scopes.length - 1; s >= 0; s--) if (scopes[s]!.has(name)) return scopes[s]!.get(name);
-    return undefined;
+    for (let s = scopes.length - 1; s > 0; s--) if (scopes[s]!.has(name)) return scopes[s]!.get(name);
+    return seek(scopes[0]!, name);
   };
   const typeOf = (e: Expr): Type | undefined => {
     if (e.k === 'name') return known(e.name)?.type;
@@ -102,7 +194,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   /** The number an expression always has, if it is known before the program runs. */
   const fold = (e: Expr): number | undefined => {
     if (e.k === 'num') return e.value;
-    if (e.k === 'name') return program.names.get(e.name)?.value ?? known(e.name)?.value;
+    if (e.k === 'name') return seek(program.names, e.name)?.value ?? known(e.name)?.value;
     if (e.k === 'size') {
       const t = e.type ?? (e.of && typeOf(e.of));
       return t && sizeOf(t, sizes);
@@ -120,6 +212,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       const v = fold(e.test);
       return v === undefined ? undefined : fold(v ? e.yes : e.no);
     }
+    if (e.k === 'call' && e.of.k === 'name') return worked(e.of.name, e.args);
     if (e.k !== 'binary') return undefined;
     const [a, b] = [fold(e.a), fold(e.b)];
     if (a === undefined || b === undefined) return undefined;
@@ -147,22 +240,362 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     return undefined;
   };
 
+  /** `int list[square(3)]`: what a function of one line gives. */
+  const worked = (name: string, args: readonly Expr[]): number | undefined => {
+    const fn = program.functions.find((f) => f.params.length === args.length && [...ways(name)].includes(f.name));
+    const [line, more] = fn?.body?.k === 'block' ? fn.body.list : [];
+    const values = args.map(fold);
+    if (!fn || more || line?.k !== 'return' || !line.e || values.includes(undefined) || scopes.length > 200) return undefined;
+    scopes.push(new Map(fn.params.map((p, k) => [p.name, { type: p.type, value: values[k]! }])));
+    const value = fold(line.e);
+    scopes.pop();
+    return value;
+  };
+
   // Types
 
   /** `MFRC522::MIFARE_Key`: the name before `::` only says where the type comes from. `Robot::Robot(` is no type. */
-  const scoped = (n = 0): boolean => peek(n).kind === 'name' && is('::', n + 1) && types.has(peek(n + 2).text) && !is('(', n + 3);
+  const scoped = (n = 0): boolean => peek(n).kind === 'name' && is('::', n + 1) && !!look(peek(n + 2).text) && !is('(', n + 3);
+
+  /** The place of the `>` that closes the `<` here. 0: it is no such bracket. */
+  const closing = (n: number): number => {
+    for (let k = n, depth = 0; ; k++) {
+      const t = peek(k);
+      if (t.kind === 'end' || (t.kind === 'op' && [';', '{', '}'].includes(t.text))) return 0;
+      if (t.kind !== 'op') continue;
+      if (t.text === '<') depth++;
+      if (t.text === '>') depth--;
+      if (t.text === '>>') depth -= 2;
+      if (depth <= 0) return k;
+    }
+  };
+
+  /** The type whose name starts here: `Lamp`, `motor::Speed`, `Ring<int, 8>`. `count`: so many words belong to it. */
+  const typeAt = (n = 0): { count: number; type?: Type; shape?: Shape } | undefined => {
+    if (peek(n).kind !== 'name') return undefined;
+    let found: { count: number; type?: Type; shape?: Shape } | undefined;
+    for (let [k, name] = [n, '']; ; k += 2) {
+      name += peek(k).text;
+      const shape = shapes.size && is('<', k + 1) ? seek(shapes, name) : undefined;
+      const end = shape && closing(k + 1);
+      if (shape && end) return { count: end - n + 1, shape };
+      const type = look(name);
+      if (type) found = { count: k - n + 1, type };
+      if (!is('::', k + 1) || peek(k + 2).kind !== 'name') return found;
+      name += '::';
+    }
+  };
+  /** Reads such a name. A class of a template is made here. */
+  const typeHere = (found: NonNullable<ReturnType<typeof typeAt>>): Type => {
+    if (!found.shape) {
+      i += found.count;
+      return found.type!;
+    }
+    while (!is('<')) take();
+    let type = instance(found.shape, angles(found.shape.params));
+    // `Ring<int>::Node`
+    for (let next: Type | undefined; type.k === 'struct' && is('::') && (next = inner(type, peek().text)); type = next) i += 2;
+    return type;
+  };
 
   const typeStart = (n = 0): boolean => {
     const t = peek(n);
     if (t.kind !== 'name') return false;
-    if (scoped(n)) return typeStart(n + 2);
-    if (t.text === 'std') return is('::', n + 1) && is('function', n + 2) && is('<', n + 3);
+    const own = typeAt(n);
+    if ((!own || is('::', n + own.count)) && scoped(n)) return typeStart(n + 2);
+    if (t.text === 'std' && is('::', n + 1) && is('function', n + 2)) return is('<', n + 3);
     if (['const', 'constexpr', 'static', 'unsigned', 'signed', 'struct', 'enum', 'class', 'extern', 'union'].includes(t.text) || IGNORED.has(t.text)) return true;
-    if (!types.has(t.text)) return false;
+    if (!own) return false;
+    const end = n + own.count;
     // `void (*done)(int)`
-    if (is('(', n + 1) && is('*', n + 2)) return (peek(n + 3).kind === 'name' && (is(')', n + 4) || is('[', n + 4))) || is(')', n + 3);
+    if (is('(', end) && is('*', end + 1)) return (peek(end + 2).kind === 'name' && (is(')', end + 3) || is('[', end + 3))) || is(')', end + 2);
+    if (is('(', end) && into(end)) return true;
+    // `int (&list)[N]`
+    if (is('(', end) && is('&', end + 1) && (is(')', end + 2) ? is('[', end + 3) : is(')', end + 3) && is('[', end + 4))) return true;
     // `int(x)` is a value, `Servo::` belongs to a name.
-    return !is('(', n + 1) && !is('::', n + 1) && !is('.', n + 1);
+    return !is('(', end) && !is('::', end) && !is('.', end);
+  };
+
+  /** `(Lamp::*what)`: the address of a function of a class. `n`: where its bracket stands. */
+  const into = (n = 0): ReturnType<typeof typeAt> => {
+    const found = is('(', n) ? typeAt(n + 1) : undefined;
+    return found && is('::', n + 1 + found.count) && is('*', n + 2 + found.count) ? found : undefined;
+  };
+  /** Reads it up to the name. */
+  const intoHere = (found: NonNullable<ReturnType<typeof typeAt>>): Struct => {
+    const at = take();
+    const type = typeHere(found);
+    i += 2;
+    return type.k === 'struct' ? type : fail(at, `"${typeName(type)}" bir sınıf değil.`, `"${typeName(type)}" is not a class.`);
+  };
+
+  // Templates
+
+  /** Reads other words than the ones of the program, with the names that count there. */
+  const elsewhere = <T>(words: Token[], there: There, work: () => T): T => {
+    const kept = { tokens, i, inside, open, spaces, owners, veil, bound, given, gaps, inner: scopes.splice(1) };
+    [tokens, i, inside, open, spaces, owners, veil, bound, given, gaps] = [words, 0, undefined, undefined, [...there.spaces], [], undefined, there.bound, there.given, new Set()];
+    const out = work();
+    ({ tokens, i, inside, open, spaces, owners, veil, bound, given, gaps } = kept);
+    scopes.length = 1;
+    scopes.push(...kept.inner);
+    return out;
+  };
+  const here = (): There => ({ spaces: [...spaces], bound, given });
+  /** The same place with the holes of a template filled in. */
+  const filled = (there: There, params: readonly { name: string; value?: Num }[], args: readonly Arg[]): There => {
+    const [types_, numbers] = [new Map(there.bound), new Map(there.given)];
+    params.forEach((p, n) => {
+      const a = args[n]!;
+      if (typeof a !== 'number') types_.set(p.name, a);
+      else numbers.set(p.name, { value: a, type: p.value! });
+    });
+    return { spaces: there.spaces, bound: types_, given: numbers };
+  };
+  /** The words from one place to another, as a program of their own. */
+  const cut = (from: number, to: number): Token[] => {
+    const last = tokens[to - 1] ?? tokens[from]!;
+    return [...tokens.slice(from, to), { kind: 'end', text: '', line: last.line, col: last.col, length: 1, after: last }];
+  };
+  /** `Ring<Ring<int>>`: the two signs at the end close one bracket each. */
+  const closeAngle = (): void => {
+    if (is('>>')) {
+      const t = cur();
+      tokens.splice(i, 1, { ...t, text: '>', length: 1 }, { ...t, text: '>', length: 1, col: t.col + 1 });
+    }
+    want('>');
+  };
+  const angles = (params: readonly Hole[]): Arg[] => {
+    const at = want('<');
+    const args: Arg[] = [];
+    while (!is('>') && !is('>>')) {
+      if (args.length) want(',');
+      const p = params[args.length];
+      if (!p) return fail(at, `Burada en çok ${params.length} değer olur.`, `No more than ${params.length} value${params.length === 1 ? '' : 's'} fit${params.length === 1 ? 's' : ''} here.`);
+      if (!p.value) {
+        const type = stars(base().type);
+        args.push(is('(') ? { k: 'fn', ret: type, params: paramList().map((x) => x.type) } : type);
+        continue;
+      }
+      const e = binary(RANK['>>']!);
+      const v = fold(e);
+      if (v === undefined && e.k === 'name' && gaps.has(e.name)) args.push({ k: 'hole', name: e.name });
+      else if (v === undefined) return fail(e.at, `"${p.name}" için önceden belli bir sayı gerekiyor.`, `"${p.name}" needs a number that is known in advance.`);
+      else args.push(p.value.name === 'bool' ? Number(!!v) : v);
+    }
+    closeAngle();
+    return args;
+  };
+  /** Adds the default values of what is missing. Undefined: one has none. */
+  const complete = (params: readonly Hole[], args: readonly (Arg | undefined)[], there: There): Arg[] | undefined => {
+    const out: Arg[] = [];
+    for (const [n, p] of params.entries()) {
+      const a = args[n];
+      if (a !== undefined) out.push(a);
+      else if (!p.init) return undefined;
+      else out.push(elsewhere(p.init, filled(there, params.slice(0, n), out), () => (p.value ? (fold(expression()) ?? 0) : stars(base().type))));
+    }
+    return out;
+  };
+  const argName = (a: Arg): string => (typeof a === 'number' ? String(a) : typeName(a));
+  /** The class that a template gives for these types. */
+  const instance = (shape: Shape, some: Arg[]): Type => {
+    if (some.some((a) => typeof a !== 'number' && a.k === 'hole')) return { k: 'hole', name: `${shape.own}<${some.map(argName).join(', ')}>`, of: shape, args: some };
+    const at = tokens[i - 1]!;
+    const args = complete(shape.params, some, shape.there);
+    if (!args) return fail(at, `"${shape.own}" ${shape.params.length} değer ister: ${shape.own}<${shape.params.map((p) => p.name).join(', ')}>`, `"${shape.own}" needs ${shape.params.length} values: ${shape.own}<${shape.params.map((p) => p.name).join(', ')}>`);
+    if (shape.alias) return elsewhere(shape.words, filled(shape.there, shape.params, args), () => stars(base().type));
+    const key = args.map(argName).join(', ');
+    const old = shape.made.get(key);
+    if (old) return old;
+    if (shape.made.size > MOST) return fail(at, `"${shape.own}" kendini durmadan yeniden kuruyor.`, `"${shape.own}" makes itself again and again.`);
+    if (!shape.words.length) return fail(at, `"${shape.own}" henüz tanımlanmadı.`, `"${shape.own}" is not described yet.`);
+    const me: Struct = { k: 'struct', name: `${shape.name}<${key}>`, fields: [], methods: [], makers: [], made: { from: shape, args } };
+    shape.made.set(key, me);
+    const there = filled(shape.there, shape.params, args);
+    elsewhere(shape.words, { ...there, bound: new Map([...there.bound, [shape.own, me]]) }, () => struct(me));
+    for (const l of shape.later) bring(shape, me, l);
+    return me;
+  };
+  /** A function of the class that stands outside of it, for one of the classes that were made. */
+  const bring = (shape: Shape, me: Struct, { params, words }: Shape['later'][number]): void => {
+    elsewhere(words, filled(shape.there, params, me.made!.args), outside);
+  };
+
+  /** From behind the word `template` on. `of`: it stands in a class. */
+  const template = (of?: Struct): void => {
+    const start = take();
+    want('<');
+    const params: Hole[] = [];
+    while (!is('>')) {
+      if (params.length) want(',');
+      let value: Num | undefined;
+      if (is('typename') || is('class')) take();
+      else {
+        const { type } = base();
+        if (!isNum(type)) return fail(start, 'Bir şablonun değeri tam sayı ya da tür olur.', 'What a template takes is a type or a whole number.');
+        value = type;
+      }
+      if (is('...')) notYet(cur());
+      const name = cur().kind === 'name' ? take().text : ` ${params.length}`;
+      let init: Token[] | undefined;
+      if (eat('=')) {
+        const from = i;
+        for (let depth = 0; depth > 0 || !(is(',') || is('>')); take()) {
+          if (cur().kind === 'end') return fail(start, 'Bu şablonun ">" işareti eksik.', 'The ">" of this template is missing.');
+          if (is('<') || is('(')) depth++;
+          if (is('>') || is(')')) depth--;
+          if (is('>>')) depth -= 2;
+        }
+        init = cut(from, i);
+      }
+      params.push({ name, ...(value && { value }), ...(init && { init }) });
+    }
+    take();
+    while (IGNORED.has(cur().text)) take();
+    if (is('template')) notYet(cur());
+    if (is('using')) {
+      take();
+      const own = nameToken(['bir tür', 'type']).text;
+      want('=');
+      const from = i;
+      while (!is(';')) if (take().kind === 'end') semicolon();
+      shapes.set(full(own), { own, name: full(own), params, words: cut(from, i), there: here(), made: new Map(), later: [], alias: true });
+      return void semicolon();
+    }
+    if (is('struct') || is('class') || is('union')) return classTemplate(params);
+    functionTemplate(params, of);
+  };
+  const classTemplate = (params: Hole[]): void => {
+    const begin = i;
+    take();
+    const own = nameToken(['bir sınıf', 'class']).text;
+    const name = full(own);
+    let shape = shapes.get(name);
+    if (!params.length && shape && is('<')) {
+      // `template <> class Box<bool> { … }`: what this one looks like.
+      const from = i;
+      const args = angles(shape.params);
+      const key = args.map(argName).join(', ');
+      tokens.splice(from, i - from);
+      i = begin;
+      const me: Struct = { k: 'struct', name: `${name}<${key}>`, fields: [], methods: [], makers: [], made: { from: shape, args } };
+      shape.made.set(key, me);
+      const kept = bound;
+      bound = new Map([...bound, [own, me]]);
+      struct(me);
+      bound = kept;
+      return void semicolon();
+    }
+    if (!shape) shapes.set(name, (shape = { own, name, params, words: [], there: here(), made: new Map(), later: [] }));
+    if (eat(';')) return;
+    shape.params = params.map((p, n) => (p.init || !shape.params[n]?.init ? p : { ...p, init: shape.params[n].init }));
+    while (!is('{')) if (take().kind === 'end') return fail(tokens[begin]!, 'Bu sınıfın "{" işareti eksik.', 'The "{" of this class is missing.');
+    skipBlock();
+    shape.words = cut(begin, i);
+    semicolon();
+  };
+  /** Something of a class template that stands outside of the class. */
+  const later = (shape: Shape, params: Hole[], words: Token[]): void => {
+    const one = { params, words };
+    shape.later.push(one);
+    for (const me of shape.made.values()) bring(shape, me, one);
+  };
+  const functionTemplate = (params: Hole[], of?: Struct): void => {
+    const begin = i;
+    // The name stands in front of the first bracket that is not inside of < >.
+    let [at, bracket] = [-1, 0];
+    let shape: Shape | undefined;
+    for (let k = 0; ; k++) {
+      const t = peek(k);
+      if (shape && (is(';', k) || is('=', k) || is('{', k))) {
+        // `template <typename T> int Ring<T>::made = 0;`
+        while (!is(';')) if (take().kind === 'end') semicolon();
+        take();
+        return later(shape, params, cut(begin, i));
+      }
+      if (t.kind === 'end' || is(';', k) || is('{', k)) return fail(tokens[begin]!, 'Şablondan sonra bir sınıf ya da fonksiyon gelir.', 'A class or a function follows after a template.');
+      if (is('operator', k)) {
+        at = k;
+        bracket = is('(', k + 1) ? k + 3 : is('[', k + 1) ? k + 3 : k + 2;
+        break;
+      }
+      if (is('(', k)) {
+        [at, bracket] = [k - 1, k];
+        break;
+      }
+      const end = is('<', k + 1) ? closing(k + 1) : 0;
+      if (!end) continue;
+      const found = t.kind === 'name' ? seek(shapes, t.text) : undefined;
+      if (found && is('::', end + 1)) shape = found;
+      if (!params.length && is('(', end + 1)) {
+        // `template <> void show<bool>(bool v)`: one more function with this name.
+        tokens.splice(begin + k + 1, end - k);
+        return of ? undefined : outside();
+      }
+      k = end;
+    }
+    i = begin + bracket;
+    skipBrackets();
+    while (!is('{') && !is(';')) if (take().kind === 'end') return fail(tokens[begin]!, 'Bu fonksiyonun "{" işareti eksik.', 'The "{" of this function is missing.');
+    // Only its name so far. The whole comes later.
+    if (eat(';')) return;
+    skipBlock();
+    const words = cut(begin, i);
+    if (shape) return later(shape, params, words);
+    const there = here();
+    const isOperator = words[at]!.text === 'operator';
+    const own = isOperator ? `operator${words[at + 1]!.text}${words[at + 1]!.text === '(' ? ')' : words[at + 1]!.text === '[' ? ']' : ''}` : words[at]!.text;
+    if (isOperator) program.operators.add(own.slice(8));
+    const made = new Map<string, Fn>();
+    let types_: ReturnType<Template['shape']> | undefined;
+    const one: Template = {
+      name: of ? own : full(own),
+      params: params.map((p) => ({ name: p.name, value: !!p.value })),
+      shape: () =>
+        (types_ ??= elsewhere(words, { ...there, bound: new Map([...there.bound, ...params.filter((p) => !p.value).map((p): [string, Type] => [p.name, { k: 'hole', name: p.name }])]) }, () => {
+          gaps = new Set(params.filter((p) => p.value).map((p) => p.name));
+          i = bracket;
+          const list = paramList();
+          return { types: list.map((p) => p.type), least: list.findIndex((p) => p.init) };
+        })),
+      make: (args) => {
+        const all = complete(params, params.map((p) => args.get(p.name)), there);
+        if (!all) return undefined;
+        const key = all.map(argName).join(', ');
+        let fn = made.get(key);
+        if (fn) return fn;
+        if (made.size > MOST) return fail(words[at]!, `"${own}" kendini durmadan yeniden kuruyor.`, `"${own}" makes itself again and again.`);
+        return elsewhere(words, filled(there, params, all), () => {
+          const { type, isStatic } = base();
+          const ret = stars(type);
+          i = bracket;
+          const place = words[at]!;
+          fn = functionHead(`${own}<${key}>`, place, ret, isStatic ? undefined : of);
+          if (of && isStatic) fn.within = of;
+          // It may call itself.
+          made.set(key, fn);
+          return functionTail(fn);
+        });
+      },
+    };
+    if (of) (of.templates ??= []).push(one);
+    else {
+      const list = program.templates.get(one.name);
+      if (list) list.push(one);
+      else program.templates.set(one.name, [one]);
+    }
+  };
+  /** Goes over everything between { and }. */
+  const skipBlock = (): void => {
+    const at = cur();
+    for (let depth = 0; ; ) {
+      const t = take();
+      if (t.kind === 'end') return fail(at, 'Bu "{" kapanmıyor.', 'This "{" is never closed.');
+      if (t.kind !== 'op') continue;
+      if (t.text === '{') depth++;
+      if (t.text === '}' && --depth === 0) return;
+    }
   };
 
   /** What stands before the names: `const unsigned long`. */
@@ -172,6 +605,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   const base = (): { type: Type; isStatic: boolean; isConst: boolean; isExtern: boolean } => {
     let [isStatic, isConst, isExtern, sign] = [false, false, false, undefined as Token | undefined];
     let type: Type | undefined;
+    let own: ReturnType<typeof typeAt>;
     const words: string[] = [];
     for (;;) {
       const t = cur();
@@ -185,31 +619,30 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       else if (t.text === 'static') isStatic = !!take();
       else if (t.text === 'extern') isExtern = !!take();
       else if (t.text === 'unsigned' || t.text === 'signed') sign = take();
-      else if (t.text === 'struct' || t.text === 'class') {
+      else if (t.text === 'struct' || t.text === 'class' || t.text === 'union') {
         if (type) break;
         type = struct();
       } else if (t.text === 'enum') {
         if (type) break;
         type = enumeration();
       } else if (!type && ['short', 'long', 'int', 'char', 'double'].includes(t.text) && !(words.includes('int') && t.text === 'int')) words.push(take().text);
-      else if (!type && !words.length && !sign && scoped()) {
-        take();
-        take();
-      } else if (!type && !words.length && !sign && t.text === 'std' && typeStart()) {
+      else if (!type && !words.length && !sign && t.text === 'std' && is('::', 1) && is('function', 2)) {
         // `std::function<void(int)>` holds a function like `void (*)(int)`.
         i += 4;
         const ret = stars(base().type);
-        type = { k: 'fn', ret, params: params().map((p) => p.type) };
-        want('>');
-      } else if (!type && !words.length && !sign && types.has(t.text)) {
-        type = types.get(take().text)!;
+        type = { k: 'fn', ret, params: paramList().map((p) => p.type) };
+        closeAngle();
+      } else if (!type && !words.length && !sign && (own = typeAt()) && !is('::', own.count)) {
+        type = typeHere(own);
         // `StaticJsonDocument<200>`: the size does not matter here.
-        if (type.k === 'lib' && is('<')) for (let depth = 0; ; ) {
-          const s = take();
-          if (s.text === '<') depth++;
-          if (s.text === '>' && --depth === 0) break;
-          if (s.kind === 'end') fail(t, `"${t.text}<" kapanmıyor: ">" eksik.`, `"${t.text}<" is never closed: a ">" is missing.`);
+        if (type.k === 'lib' && is('<')) {
+          const end = closing(0);
+          if (!end) fail(t, `"${t.text}<" kapanmıyor: ">" eksik.`, `"${t.text}<" is never closed: a ">" is missing.`);
+          i += end + 1;
         }
+      } else if (!type && !words.length && !sign && scoped()) {
+        take();
+        take();
       } else break;
     }
     if (words.length || sign) {
@@ -227,7 +660,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   const stars = (type: Type): Type => {
     for (;;) {
       if (eat('*')) type = { k: 'ptr', to: type };
-      else if (eat('&') || eat('&&')) type = { k: 'ref', to: type };
+      else if (eat('&')) type = { k: 'ref', to: type };
+      else if (eat('&&')) type = { k: 'ref', to: type, gone: true };
       else if (is('const') || (IGNORED.has(cur().text) && !named())) take();
       else return type;
     }
@@ -257,6 +691,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     else {
       const e = expression();
       n = fold(e);
+      if (n === undefined && e.k === 'name' && gaps.has(e.name)) {
+        want(']');
+        return { k: 'array', of: dimension(type, list), n: 0, hole: e.name };
+      }
       if (n === undefined && open && !open.room) {
         open.room = e;
         n = 0;
@@ -278,7 +716,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     return fail(at, `"${at.text}" listesinin boyu belli değil. Köşeli parantezin içine kaç öğe olacağını yaz.`, `The length of the list "${at.text}" is unknown. Write the number of items between the square brackets.`);
   };
 
-  const params = (): Param[] => {
+  const paramList = (): Param[] => {
     want('(');
     const list: Param[] = [];
     if (is('void') && is(')', 1)) take();
@@ -289,14 +727,30 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         if (t.kind === 'name' && peek().kind === 'name') unknownType(t);
         fail(t, `Her değişkenin önüne türü yazılır: (int ${t.kind === 'name' ? t.text : 'sayi'})`, `Every variable needs its type in front: (int ${t.kind === 'name' ? t.text : 'number'})`);
       }
-      const { type } = base();
-      list.push(param(stars(type)));
+      const at = cur();
+      const { type, isConst } = base();
+      if (type.k === 'auto') fail(at, 'Bir fonksiyonun değişkeninde "auto" burada henüz çalışmıyor. Türünü yaz: int', '"auto" for the variable of a function does not work here yet. Write its type: int');
+      list.push({ ...param(stars(type)), ...(isConst && { isConst }) });
     }
     want(')');
     return list;
   };
   const param = (type: Type): Param => {
     let at = cur();
+    const filledIn = (name: string, t: Type): Param => {
+      const init = eat('=') ? single() : undefined;
+      return { name, type: t, at, ...(init && { init }) };
+    };
+    const member = into();
+    if (member) {
+      const self = intoHere(member);
+      at = cur();
+      const name = cur().kind === 'name' ? take().text : '';
+      want(')');
+      const params = paramList().map((p) => p.type);
+      if (is('const')) take();
+      return filledIn(name, { k: 'fn', ret: type, params, self });
+    }
     // `void (*done)(int)`
     if (is('(') && is('*', 1)) {
       take();
@@ -304,17 +758,25 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       at = cur();
       const name = cur().kind === 'name' ? take().text : '';
       want(')');
-      return { name, type: { k: 'fn', ret: type, params: params().map((p) => p.type) }, at };
+      if (is('[')) return filledIn(name, { k: 'ptr', to: dimension(type) });
+      return filledIn(name, { k: 'fn', ret: type, params: paramList().map((p) => p.type) });
+    }
+    // `int (&list)[N]`: a list with its length
+    if (is('(') && is('&', 1)) {
+      i += 2;
+      at = cur();
+      const name = cur().kind === 'name' ? take().text : '';
+      want(')');
+      return { name, type: { k: 'ref', to: dimension(type) }, at };
     }
     const name = cur().kind === 'name' ? nameToken(['bir değişken', 'variable']).text : '';
-    let t = dimension(type);
-    if (t.k === 'array') t = { k: 'ptr', to: t.of };
-    const init = eat('=') ? single() : undefined;
-    return { name, type: t, at, ...(init && { init }) };
+    const t = dimension(type);
+    return filledIn(name, t.k === 'array' ? { k: 'ptr', to: t.of } : t);
   };
 
   const unknownType = (t: Token): never => {
-    const near = [...types.keys()].find((k) => k.toLowerCase() === t.text.toLowerCase());
+    if (seek(shapes, t.text)) return fail(t, `"${t.text}" bir şablon, türü eksik: ${t.text}<int>`, `"${t.text}" is a template and lacks its type: ${t.text}<int>`);
+    const near = [...types.keys()].find((k) => k.toLowerCase() === t.text.toLowerCase() || k.endsWith(`::${t.text}`));
     if (near) return fail(t, `"${t.text}" bilinmiyor. "${near}" mi demek istedin?`, `"${t.text}" is unknown. Did you mean "${near}"?`);
     return fail(t, `"${t.text}" adında bir tür bilinmiyor. Kütüphanesi en üste #include ile eklenmemiş olabilir.`, `There is no type named "${t.text}". Its library may be missing: add it at the top with #include.`);
   };
@@ -322,15 +784,16 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   const enumeration = (): Type => {
     take();
     const strict = eat('class') || eat('struct');
-    const name = cur().kind === 'name' ? take().text : `enum ${++nameless}`;
+    const own = cur().kind === 'name' ? take().text : `enum ${++nameless}`;
+    const name = own.includes(' ') ? own : typeFull(own);
     if (eat(':')) base();
     if (!is('{')) {
-      const old = types.get(name);
+      const old = look(own);
       return old ?? unknownType(tokens[i - 1]!);
     }
     take();
     const type: Num = { ...INT, own: name };
-    if (!name.includes(' ')) types.set(name, type);
+    if (!own.includes(' ')) types.set(name, type);
     let next = 0;
     while (!is('}')) {
       const t = nameToken(['bir değer', 'value']);
@@ -340,9 +803,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         if (v === undefined) fail(e.at, 'Buraya bir sayı yazılmalı.', 'A number is needed here.');
         next = v;
       }
-      const full = strict ? `${name}::${t.text}` : t.text;
-      program.names.set(full, { value: next, type });
-      if (!strict) program.names.set(`${name}::${t.text}`, { value: next, type });
+      const one = { value: next, type };
+      program.names.set(`${name}::${t.text}`, one);
+      if (!strict) program.names.set(typeFull(t.text), one);
       next++;
       if (!is('}')) want(',');
     }
@@ -350,93 +813,270 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     return type;
   };
 
-  const struct = (): Type => {
-    take();
+  /** `made`: the class of a template, which has its full name already. */
+  const struct = (made?: Struct): Type => {
+    const word = take().text;
+    const union = word === 'union';
+    const kept_ = veil;
     // `struct __attribute__((packed)) Data`: every field takes the place it needs here anyway.
     while (cur().text === '__attribute__') {
       take();
       skipBrackets();
     }
-    const named = cur().kind === 'name';
     const at = cur();
-    const name = named ? take().text : `struct ${++nameless}`;
-    if (is(':')) fail(cur(), 'Bir sınıfı başka bir sınıftan türetmek burada henüz çalışmıyor.', 'Building a class on top of another one does not work here yet.');
-    if (!is('{')) {
-      const old = types.get(name);
+    // `class Outer::Inner { … }`: announced inside of the other class, described outside of it.
+    const far = !made && is('::', 1) ? typeAt() : undefined;
+    const outer = far?.type?.k === 'struct' ? far.type : undefined;
+    if (outer) i += far!.count;
+    const own = outer ? ownName(outer) : at.kind === 'name' ? take().text : '';
+    const name = made?.name ?? outer?.name ?? (own ? typeFull(own) : `struct ${++nameless}`);
+    if (is('final')) take();
+    const old = outer ?? (own && !made ? look(own) : undefined);
+    const around = owners.length ? { outer: owners.at(-1)! } : {};
+    if (!is('{') && !is(':')) {
       if (old) return old;
       if (is(';')) {
         // Announced now, described later.
-        const early: Struct = { k: 'struct', name, fields: [], methods: [], makers: [] };
+        const early: Struct = { k: 'struct', name, fields: [], methods: [], makers: [], ...around };
         types.set(name, early);
         return early;
       }
       return unknownType(at);
     }
-    const old = types.get(name);
-    const me: Struct = old?.k === 'struct' && !old.fields.length ? old : { k: 'struct', name, fields: [], methods: [], makers: [] };
-    types.set(name, me);
-    if (!program.structs.includes(me)) program.structs.push(me);
-    take();
+    const early = outer ?? types.get(name);
+    const me: Struct = made ?? (early?.k === 'struct' && !program.structs.includes(early) ? early : { k: 'struct', name, fields: [], methods: [], makers: [], ...around });
+    if (union) me.union = true;
+    if (!made) types.set(name, me);
+    if (eat(':')) below(me);
+    program.structs.push(me);
+    const brace = want('{');
+    owners.push(me);
+    veil = word === 'class' ? 'private' : undefined;
     // Fixed numbers of the class count for the lengths of its lists.
     scopes.push(new Map());
     while (!is('}')) {
-      if (eat(';')) continue;
-      if ((is('public') || is('private') || is('protected')) && is(':', 1)) {
-        i += 2;
-        continue;
-      }
-      if (is('~')) fail(cur(), 'Sınıfların "~" ile başlayan bölümü burada henüz çalışmıyor.', 'The part of a class that starts with "~" does not work here yet.');
-      while (IGNORED.has(cur().text)) take();
-      if (is(name) && is('(', 1)) {
-        const t = take();
-        me.makers.push(functionRest(name, t, VOID, me));
-        continue;
-      }
-      const { type, isStatic, isConst } = base();
-      if (eat(';')) continue;
-      let isMethod = false;
-      do {
-        const full = stars(type);
-        if (is('operator')) notYet(cur());
-        const d = declarator(full);
-        if (is('(') && !d.isFn) {
-          if (isStatic) {
-            const fn = functionRest(`${name}::${d.at.text}`, d.at, full);
-            fn.within = me;
-            program.functions.push(fn);
-          } else me.methods.push(functionRest(d.at.text, d.at, full, me));
-          isMethod = true;
-          break;
-        }
-        let init: Expr | undefined;
-        if (eat('=')) init = value();
-        else if (is('{')) init = list();
-        const t = sized(d.type, init, d.at);
-        if (isStatic) {
-          const shared: Decl = { name: d.at.text, type: t, at: d.at, ...(init && { init }), isStatic: false, isConst };
-          note(shared);
-          program.globals.push({ ...shared, name: `${name}::${d.at.text}` });
-          continue;
-        }
-        if (t.k === 'ref') fail(d.at, 'Sınıfın içinde "&" ile tutulan alanlar burada henüz çalışmıyor.', 'Fields with "&" do not work here yet.');
-        me.fields.push({ name: d.at.text, type: t, ...(init && { init }) });
-      } while (eat(','));
-      if (!isMethod) semicolon();
+      if (cur().kind === 'end') fail(brace, 'Bu "{" kapanmıyor.', 'This "{" is never closed.');
+      const [lists, now, loose] = [[me.fields, me.methods, me.makers, program.globals, program.functions], veil, is('mutable')];
+      const before = lists.map((l) => l.length);
+      member(me, own);
+      type One = { name: string; of?: Struct; loose?: boolean; veil?: Veil };
+      const [fields, ...rest] = lists.map((l, k) => l.slice(before[k]) as One[]);
+      if (loose) for (const f of fields!) f.loose = true;
+      if (now) for (const x of [...fields!, ...rest.flat().filter((f) => f.of === me || f.name.startsWith(`${me.name}::`))]) x.veil ??= { how: now, of: me };
     }
     take();
     scopes.pop();
+    owners.pop();
+    veil = kept_;
+    // The first virtual function brings a field that says what an object is.
+    if (me.kind === undefined && (me.ender?.slot || me.methods.some((f) => f.slot))) {
+      me.kind = me.from ?? 0;
+      me.fields.splice(me.kind, 0, { name: ' kind', type: { k: 'ptr', to: VOID } });
+    }
     for (const g of program.globals) if (g.name.startsWith(`${name}::`)) note(g);
     return me;
+  };
+  /** `class Dog : public Animal` */
+  const below = (me: Struct): void => {
+    const all: Struct[] = [];
+    do {
+      while (['public', 'private', 'protected', 'virtual'].includes(cur().text)) take();
+      const at = cur();
+      const { type } = base();
+      if (type.k === 'lib') fail(at, `Bir sınıfı kütüphanenin "${type.name}" sınıfından türetmek burada henüz çalışmıyor.`, `Building a class on "${type.name}" of a library does not work here yet.`);
+      if (type.k !== 'struct') return fail(at, `"${at.text}" bir sınıf değil.`, `"${at.text}" is not a class.`);
+      if (!program.structs.includes(type)) fail(at, `"${type.name}" henüz tanımlanmadı.`, `"${type.name}" is not described yet.`);
+      all.push(type);
+    } while (eat(','));
+    const first = all.find((b) => b.fields.some((f) => f.name !== ' kind')) ?? all.find((b) => b.fields.length) ?? all[0]!;
+    me.base = first;
+    me.fields = [...first.fields];
+    me.from = me.fields.length;
+    if (first.kind !== undefined) me.kind = first.kind;
+    const more = all.filter((b) => b !== first);
+    if (!more.length) return;
+    if (more.some((b) => b.fields.some((f) => f.name !== ' kind') || (b.kind !== undefined && b.kind !== first.kind))) fail(cur(), 'Alanları olan iki sınıftan birden türetmek burada henüz çalışmıyor.', 'Building a class on two others that both have fields does not work here yet.');
+    me.more = more;
+  };
+  const sameParams = (a: Fn, b: Fn): boolean => a.params.length === b.params.length && a.params.every((p, n) => typeName(p.type) === typeName(b.params[n]!.type));
+  /** One thing in a class: a field, a function, a type. */
+  const member = (me: Struct, own: string): void => {
+    if (eat(';')) return;
+    if ((is('public') || is('private') || is('protected')) && is(':', 1)) {
+      const how = take().text;
+      veil = how === 'public' ? undefined : (how as Veil['how']);
+      return void take();
+    }
+    if (is('template')) {
+      const end = is('<', 1) ? closing(1) : 0;
+      if (!end || !is('friend', end + 1)) return template(me);
+      (me.friends ??= []).push('*');
+      while (!is(';')) if (take().kind === 'end') semicolon();
+      return void take();
+    }
+    if (is('static_assert')) return promise();
+    if (is('typedef')) return alias();
+    if (is('using')) {
+      // `using Animal::Animal;`: the constructors of the class below count here too.
+      const from = ownerAt(1);
+      if (!from) return alias();
+      i += from.n;
+      const what = is('operator') ? operatorName().text : take().text;
+      if (what === ownName(from.owner))
+        for (const m of from.owner.makers) me.makers.push({ ...m, of: me, body: { k: 'empty', at: m.at }, starts: [{ name: from.owner.name, args: m.params.map((p) => ({ k: 'name', name: p.name, at: p.at })), at: m.at }] });
+      else for (const f of methodsOf(from.owner, what)) if (!me.methods.some((x) => x.name === what && sameParams(x, f))) me.methods.push(f);
+      return void semicolon();
+    }
+    if (is('friend')) {
+      take();
+      const word = is('class') || is('struct') ? peek() : cur();
+      me.friends ??= [];
+      if (word !== cur() || is(';', 1)) {
+        // `friend class Radio;`
+        while (!is(';')) if (take().kind === 'end') semicolon();
+        me.friends.push(word.kind === 'name' && tokens[i - 1] === word ? word.text : '*');
+        return void take();
+      }
+      if (is('template')) me.friends.push('*');
+      outside(me);
+      return;
+    }
+    let virtual = false;
+    while (is('virtual') || (IGNORED.has(cur().text) && !named())) if (take().text === 'virtual') virtual = true;
+    const above = line(me).slice(1);
+    const take_ = (fn: Fn, twin: object | undefined): void => {
+      if (virtual || twin) fn.slot = twin ?? {};
+      if (overrides.has(fn) && !twin) fail(fn.at, `"override" yazıyor ama "${me.base?.name ?? own}" sınıfında böyle bir virtual "${fn.name}" yok.`, `It says "override", but "${me.base?.name ?? own}" has no such virtual "${fn.name}".`);
+    };
+    if (is('~')) {
+      take();
+      const at = take();
+      if (at.text !== own) fail(at, `Burada ~${own} yazmalı.`, `This should be ~${own}.`);
+      const fn = functionRest(`~${own}`, at, VOID, me);
+      fn.role = 'ender';
+      take_(fn, above.find((c) => c.ender?.slot)?.ender!.slot);
+      me.ender = fn;
+      return;
+    }
+    if (own && is(own) && is('(', 1)) {
+      const t = take();
+      const fn = functionRest(me.name, t, VOID, me);
+      fn.role = 'maker';
+      // A copy as usual needs no words.
+      if (fn.lacks !== 'usual' || !fn.params.length) me.makers.push(fn);
+      return;
+    }
+    if (is('operator')) {
+      const at = take();
+      const to = stars(base().type);
+      const fn = functionRest(`operator ${typeName(to)}`, at, to, me);
+      fn.turns = true;
+      program.operators.add(' ');
+      me.methods.push(fn);
+      return;
+    }
+    const first = cur();
+    const { type, isStatic, isConst } = base();
+    if (is(';')) {
+      take();
+      // `union { struct { byte r, g, b; }; byte all[3]; };`: the fields of a nameless struct count as if they stood here.
+      if (type.k === 'struct' && type.name.startsWith('struct ') && ['struct', 'class', 'union'].includes(first.text)) me.fields.push({ name: `#${me.fields.length}`, type });
+      return;
+    }
+    do {
+      const whole = stars(type);
+      if (is(':')) {
+        // `byte : 4;`: nobody uses these bits.
+        me.fields.push({ name: ` ${me.fields.length}`, type: bitsOf(whole) });
+        continue;
+      }
+      const d = is('operator') ? { at: operatorName(), type: whole } : declarator(whole);
+      if (is('(') && !('isFn' in d && d.isFn)) {
+        if (isStatic) {
+          const fn = functionRest(`${me.name}::${d.at.text}`, d.at, whole);
+          fn.within = me;
+          program.functions.push(fn);
+          return;
+        }
+        const fn = functionRest(d.at.text, d.at, whole, me);
+        if (fn.lacks === 'usual') return;
+        take_(fn, above.flatMap((c) => c.methods).find((f) => f.slot && f.name === fn.name && sameParams(f, fn))?.slot);
+        me.methods.push(fn);
+        return;
+      }
+      const part = is(':') ? bitsOf(d.type) : d.type;
+      let init: Expr | undefined;
+      if (eat('=')) init = value();
+      else if (is('{')) init = list();
+      // `static const int PINS[];` gets its length where its values are.
+      const t = isStatic && !init ? part : sized(part, init, d.at);
+      if (isStatic) {
+        const shared: Decl = { name: d.at.text, type: t, at: d.at, ...(init && { init }), isStatic: false, isConst, space: me.name };
+        note(shared);
+        program.globals.push({ ...shared, name: `${me.name}::${d.at.text}` });
+        continue;
+      }
+      if (me.fields.some((f, n) => n >= (me.from ?? 0) && f.name === d.at.text)) fail(d.at, `"${d.at.text}" bu sınıfta zaten var.`, `"${d.at.text}" is in this class already.`);
+      me.fields.push({ name: d.at.text, type: t, ...(init && { init }) });
+    } while (eat(','));
+    semicolon();
+  };
+  /** Functions that say "override". */
+  const overrides = new Set<Fn>();
+  const bitsOf = (type: Type): Type => {
+    const at = want(':');
+    const bits = fold(choose());
+    if (!isWhole(type) || bits === undefined || bits < 0 || bits > type.size * 8) return fail(at, 'İki noktadan sonra bit sayısı gelir ve türe sığmalıdır: byte mod : 3;', 'The number of bits follows after the colon and has to fit into the type: byte mode : 3;');
+    return { ...type, bits };
+  };
+  /** `operator+`, `operator[]` and the like, as one word. */
+  const operatorName = (): Token => {
+    const at = take();
+    const sign = take();
+    if (sign.kind !== 'op') return notYet(sign);
+    if (sign.text === '(') want(')');
+    if (sign.text === '[') want(']');
+    const text = sign.text + (sign.text === '(' ? ')' : sign.text === '[' ? ']' : '');
+    program.operators.add(text);
+    return { ...at, text: `operator${text}` };
+  };
+  /** `Lamp::` in front of the name of a function. `n`: where that name stands. */
+  const ownerAt = (n = 0): { owner: Struct; n: number } | undefined => {
+    const found = typeAt(n);
+    if (!found || !is('::', n + found.count) || (found.type && found.type.k !== 'struct')) return undefined;
+    if (found.type) return { owner: found.type as Struct, n: n + found.count + 1 };
+    const [kept, before] = [i, tokens.length];
+    i += n;
+    const type = typeHere(found);
+    // Two signs may have been taken apart.
+    const end = i - kept + 1;
+    i = kept;
+    return type.k === 'struct' && before <= tokens.length ? { owner: type, n: end } : undefined;
+  };
+  /** `static_assert(sizeof(int) == 2, "…");` */
+  const promise = (): void => {
+    const at = take();
+    want('(');
+    const v = fold(single());
+    const words = eat(',') && cur().kind === 'text' ? take().bytes! : '';
+    want(')');
+    semicolon();
+    if (v === 0) fail(at, `static_assert tutmuyor${words && `: ${words}`}.`, `This static_assert does not hold${words && `: ${words}`}.`);
   };
 
   /** A name with what belongs to it: `pins[4]`, `(*done)(int)`. */
   const declarator = (type: Type): { at: Token; type: Type; isFn?: boolean } => {
-    if (is('(') && is('*', 1)) {
-      i += 2;
+    const member = into();
+    if (member || (is('(') && is('*', 1))) {
+      const self = member && intoHere(member);
+      if (!self) i += 2;
       const at = nameToken(['bir değişken', 'variable']);
       const outer = dimension(INT);
       want(')');
-      const fn: Type = { k: 'fn', ret: type, params: params().map((p) => p.type) };
+      // `int (*row)[3]`: the address of a list
+      if (!self && is('[')) return { at, type: { k: 'ptr', to: dimension(type) } };
+      const fn: Type = { k: 'fn', ret: type, params: paramList().map((p) => p.type), ...(self && { self }) };
+      if (self && is('const')) take();
       const wrap = (t: Type): Type => (t.k === 'array' ? { ...t, of: wrap(t.of) } : fn);
       return { at, type: wrap(outer), isFn: true };
     }
@@ -448,13 +1088,29 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   };
 
   /** From the bracket of the parameters to the end of a function. */
-  const functionRest = (name: string, at: Token, ret: Type, of?: Struct): Fn => {
-    const fn: Fn = { name, at, ret, params: params(), ...(of && { of }) };
-    while (is('const') || IGNORED.has(cur().text)) take();
+  const functionRest = (name: string, at: Token, ret: Type, of?: Struct): Fn => functionTail(functionHead(name, at, ret, of));
+  const functionHead = (name: string, at: Token, ret: Type, of?: Struct): Fn => ({ name, at, ret, params: paramList(), ...(of && { of }), ...space(of) });
+  const functionTail = (fn: Fn): Fn => {
+    const { at, of } = fn;
+    while (is('const') || is('&') || IGNORED.has(cur().text)) {
+      const word = take().text;
+      if (word === 'override') overrides.add(fn);
+      if (word === 'const') fn.still = true;
+    }
+    // `auto half(int x) -> float`
+    if (is('->') && peek().text === 'decltype') {
+      // What it says is what the function gives back anyway.
+      i += 2;
+      skipBrackets();
+      fn.ret = { k: 'auto' };
+    } else if (eat('->')) fn.ret = stars(base().type);
     if (eat(':')) {
       fn.starts = [];
       do {
-        const t = nameToken(['bir alan', 'field']);
+        const t = cur();
+        const below_ = of && !of.fields.some((f) => f.name === t.text) ? typeAt() : undefined;
+        const kin = below_ ? typeHere(below_) : undefined;
+        const name = kin?.k === 'struct' ? kin.name : nameToken(['bir alan', 'field']).text;
         const round = is('(');
         if (!round && !is('{')) want('(');
         take();
@@ -464,10 +1120,17 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
           args.push(value());
         }
         take();
-        fn.starts.push({ name: t.text, args, at: t });
+        fn.starts.push({ name, args, at: t });
       } while (eat(','));
     }
-    if (is('=') && (peek().text === 'default' || peek().text === '0')) notYet(peek());
+    if (is('=') && ['default', 'delete', '0'].includes(peek().text)) {
+      take();
+      const how = take().text;
+      semicolon();
+      fn.lacks = how === '0' ? 'pure' : how === 'delete' ? 'none' : 'usual';
+      if (how === 'default') fn.body = { k: 'empty', at };
+      return fn;
+    }
     if (!is('{')) {
       if (!fn.starts) {
         semicolon();
@@ -489,15 +1152,19 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   const list = (): Expr => {
     const at = want('{');
     const items: Expr[] = [];
+    const names: (string | undefined)[] = [];
     while (!is('}')) {
       if (items.length) want(',');
       if (is('}')) break;
-      // `.x = 5`: the names are taken as they stand, in order.
-      if (is('.') && peek().kind === 'name' && is('=', 2)) i += 3;
+      // `.x = 5`
+      if (is('.') && peek().kind === 'name' && is('=', 2)) {
+        names[items.length] = peek().text;
+        i += 3;
+      }
       items.push(value());
     }
     take();
-    return { k: 'list', items, at };
+    return { k: 'list', items, at, ...(names.length && { names }) };
   };
   const value = (): Expr => (is('{') ? list() : single());
 
@@ -533,6 +1200,12 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     let a = unary();
     for (;;) {
       const t = cur();
+      if ((is('.') || is('->')) && is('*', 1)) {
+        // `(lamp.*what)()`
+        i += 2;
+        a = { k: 'bound', of: a, fn: unary(), arrow: t.text === '->', at: t };
+        continue;
+      }
       const rank = t.kind === 'op' ? RANK[t.text] : undefined;
       if (!rank || rank <= least) return a;
       take();
@@ -577,28 +1250,30 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         const n = expression();
         want(']');
         if (eat('(')) want(')');
-        return { k: 'make', type, n, args: [], at: t };
+        return { k: 'make', type, n, args: is('{') ? [list()] : [], at: t };
       }
-      return { k: 'make', type, args: is('(') ? callArgs() : [], at: t };
+      return { k: 'make', type, args: is('(') ? callArgs() : is('{') ? [list()] : [], at: t };
     }
     if (t.text === 'delete' && t.kind === 'name') {
       // What nobody uses any more goes by itself here.
       take();
-      if (eat('[')) want(']');
-      return { k: 'cast', to: VOID, args: [unary()], at: t };
+      const all = eat('[');
+      if (all) want(']');
+      return { k: 'free', of: unary(), all, at: t };
     }
     return postfix(primary());
   };
 
   /** A type stands here, and nothing but a type up to the bracket. */
   const typeAhead = (n: number): boolean => {
-    const t = peek(n);
-    if (t.kind !== 'name' || !(types.has(t.text) || ['const', 'unsigned', 'signed', 'struct'].includes(t.text))) return false;
-    for (let k = n; ; k++) {
+    const word = (k: number): number => (peek(k).kind !== 'name' ? 0 : ['const', 'unsigned', 'signed', 'struct', 'volatile'].includes(peek(k).text) ? 1 : (typeAt(k)?.count ?? 0));
+    if (!word(n) || is('volatile', n)) return false;
+    for (let k = n; ; ) {
       const u = peek(k);
-      if (u.kind === 'name' && (types.has(u.text) || ['const', 'unsigned', 'signed', 'struct', 'volatile'].includes(u.text))) continue;
-      if (u.text === '*' || u.text === '&') continue;
-      return u.text === ')' || (u.text === '[' && k > n);
+      const more = word(k);
+      if (more) k += more;
+      else if (u.kind === 'op' && (u.text === '*' || u.text === '&')) k++;
+      else return u.kind === 'op' && (u.text === ')' || (u.text === '[' && k > n));
     }
   };
   const castAhead = () => typeAhead(1);
@@ -628,11 +1303,23 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         want(']');
         e = { k: 'index', of: e, i: at, at: t };
       } else if (t.text === '.' || t.text === '->') {
+        if (is('*', 1)) return e;
         take();
+        if (eat('~')) {
+          // `lamp.~Lamp()`
+          base();
+          want('(');
+          want(')');
+          e = { k: 'free', of: e, all: false, here: true, at: t };
+          continue;
+        }
         const name = cur();
         if (name.kind !== 'name') fail(name, `"${t.text}" işaretinden sonra bir ad gelir.`, `A name follows after "${t.text}".`);
-        take();
-        e = { k: 'member', of: e, name: name.text, arrow: t.text === '->', at: name };
+        const word = () => (is('operator') ? operatorName() : take()).text;
+        let full = word();
+        // `lamp.Switch::on()`: the one of the class below
+        while (eat('::')) full += `::${word()}`;
+        e = { k: 'member', of: e, name: full, arrow: t.text === '->', at: name };
         if (POINTED.has(name.text) && is('<')) {
           take();
           const extra: Expr[] = [];
@@ -642,6 +1329,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
           }
           take();
           e = { k: 'call', of: e, args: [...extra, ...callArgs()], at: name };
+        } else if (is('<') && is('(', closing(0) + 1) && closing(0) && program.structs.some((c) => c.templates?.some((x) => x.name === name.text))) {
+          const { params } = program.structs.flatMap((c) => c.templates ?? []).find((x) => x.name === name.text)!;
+          e = { ...e, given: angles(params.map((p) => ({ name: p.name, ...(p.value && { value: INT }) }))) } as Expr;
         } else if (TYPED.has(name.text) && is('<') && typeStart(1)) {
           take();
           const type = stars(base().type);
@@ -683,6 +1373,11 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       take();
       return e;
     }
+    // `::delay(5)`: the one outside of all namespaces
+    if (t.text === '::' && t.kind === 'op' && peek().kind === 'name') {
+      take();
+      return primary();
+    }
     if (t.text === '[') return lambda();
     if (t.text === '{') return list();
     if (t.kind === 'name') {
@@ -699,23 +1394,33 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         take();
         return { k: 'this', at: t };
       }
-      if (/^(static|reinterpret|const)_cast$/.test(t.text)) {
+      if (/^(static|reinterpret|const|dynamic)_cast$/.test(t.text)) {
         take();
         want('<');
         const type = stars(base().type);
-        want('>');
+        closeAngle();
         want('(');
         const e = expression();
         want(')');
-        return { k: 'cast', to: type, args: [e], at: t };
+        return { k: 'cast', to: type, args: [e], at: t, ...(t.text === 'dynamic_cast' && { tried: true }) };
       }
+      const number = given.get(t.text);
+      if (number && !is('::', 1)) {
+        take();
+        return { k: 'num', value: number.value, type: number.type, at: t };
+      }
+      const own = typeAt();
       // `Bounce2::Button()` makes a new one.
-      if (is('::', 1) && types.has(peek(2).text) && is('(', 3)) {
+      if ((!own || is('::', own.count)) && is('::', 1) && look(peek(2).text) && is('(', 3) && !(own?.type?.k === 'struct' && ownName(own.type) === peek(2).text)) {
         take();
         take();
         return primary();
       }
-      if ((types.has(t.text) || t.text === 'unsigned') && (is('(', 1) || is('{', 1) || t.text === 'unsigned')) {
+      if (is('typename')) {
+        take();
+        return primary();
+      }
+      if (t.text === 'unsigned' || (own && (is('(', own.count) || is('{', own.count)))) {
         const type = base().type;
         const args = is('{') ? (list() as Extract<Expr, { k: 'list' }>).items : callArgs();
         return { k: 'cast', to: type, args, at: t };
@@ -726,18 +1431,26 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         return { k: 'num', value: parseInt(t.text.slice(1), 2), type: INT, at: t };
       }
       if (WORDS.has(t.text)) fail(t, `"${t.text}" burada olmaz.`, `"${t.text}" cannot stand here.`);
-      take();
-      let name = t.text;
-      if (name === 'std' && is('::') && STANDARD.has(peek().text)) {
-        take();
-        name = take().text;
+      if (t.text === 'std' && is('::', 1) && STANDARD.has(peek(2).text) && !(is('move', 2) && !is('(', 3))) {
+        i += 2;
         // `std::move(x)` only says that nobody needs x any more.
-        if (name === 'move' && is('(')) return primary();
+        if (is('move')) {
+          take();
+          return { k: 'cast', to: { k: 'auto' }, args: [primary()], gone: true, at: t };
+        }
+        return primary();
       }
+      // `Ring<int, 8>::size`
+      const far = own?.shape && is('::', own.count) ? typeHere(own) : undefined;
+      let name = far?.k === 'struct' ? far.name : take().text;
       while (is('::') && peek().kind === 'name') {
-        if (name === 'std') notYet(t);
         take();
-        name += `::${take().text}`;
+        name += `::${is('operator') ? operatorName().text : take().text}`;
+      }
+      if (name.startsWith('std::') && ![program.functions, program.globals].some((l) => l.some((x) => x.name === name)) && !program.templates.has(name) && !program.names.has(name)) notYet(t);
+      if (is('<') && program.templates.size && closing(0) && ['(', ')', ',', ';', '}'].includes(peek(closing(0) + 1).text)) {
+        const drawn = seek(program.templates, name)?.[0];
+        if (drawn) return { k: 'name', name, given: angles(drawn.params.map((p) => ({ name: p.name, ...(p.value && { value: INT }) }))), at: t };
       }
       return { k: 'name', name, at: t };
     }
@@ -778,10 +1491,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       if (cur().kind === 'end') fail(t, 'Kapatan köşeli parantez "]" eksik.', 'The closing square bracket "]" is missing.');
     }
     take();
-    const list = is('(') ? params() : [];
+    const list = is('(') ? paramList() : [];
     while (IGNORED.has(cur().text)) if (take().text === 'mutable') taking.mutable = true;
     const ret = eat('->') ? stars(base().type) : ({ k: 'auto' } as Type);
-    const fn: Fn = { name: `[${at.line}]`, at, ret, params: list };
+    const fn: Fn = { name: `[${at.line}]`, at, ret, params: list, ...space(owners.at(-1)) };
     takings.set(fn, taking);
     const outer = inside;
     inside = fn;
@@ -889,6 +1602,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         case 'if': {
           take();
           eat('constexpr');
+          if (is('(') && typeStart(1)) return declared(at);
           const test = condition('if');
           if (is('then')) fail(cur(), 'Burada "then" yazılmaz, sil.', 'There is no "then" in this language, remove it.');
           const yes = body('if');
@@ -936,6 +1650,18 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         case 'using':
           alias();
           return { k: 'empty', at };
+        case 'static_assert':
+          promise();
+          return { k: 'empty', at };
+        case 'asm':
+        case '__asm__':
+          take();
+          while (['volatile', '__volatile__'].includes(cur().text)) take();
+          // "nop" only lets a moment pass, and without words it only keeps the compiler from tidying up.
+          if (!is('(') || peek().kind !== 'text' || !/^(\s|nop|;)*$/.test(peek().bytes!)) notYet(at);
+          skipBrackets();
+          semicolon();
+          return { k: 'empty', at };
       }
       if (typeStart()) {
         const list = declaration();
@@ -951,6 +1677,19 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     return { k: 'expr', e, at };
   };
 
+  /** `if (Dog* dog = find()) …`, also with a condition of its own after a semicolon. */
+  const declared = (at: Token): Stmt => {
+    want('(');
+    scopes.push(new Map());
+    const list = declaration();
+    const test: Expr = eat(';') ? expression() : { k: 'name', name: list.at(-1)!.name, at: list.at(-1)!.at };
+    want(')');
+    const yes = body('if');
+    const no = eat('else') ? body('else') : undefined;
+    scopes.pop();
+    return { k: 'block', list: [{ k: 'decl', list, at }, { k: 'if', test, yes, ...(no && { no }), at }], at, end: at };
+  };
+
   const loop = (): Stmt => {
     const at = take();
     want('(');
@@ -962,7 +1701,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         const list = declaration();
         if (list.length === 1 && is(':')) {
           take();
-          const of = expression();
+          const of = is('{') ? value() : expression();
           want(')');
           const inner = body('for');
           scopes.pop();
@@ -985,9 +1724,20 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     return { k: 'for', ...(first && { first }), ...(test && { test }), ...(step && { step }), body: inner, at };
   };
 
-  const choice = (): Stmt => {
-    const at = take();
-    const of = condition('switch');
+  const choice = (of?: Expr): Stmt => {
+    const at = of ? cur() : take();
+    if (!of && is('(') && typeStart(1)) {
+      // `switch (int key = read(); key)`
+      const scope = take();
+      scopes.push(new Map());
+      const list = declaration();
+      const test: Expr = eat(';') ? expression() : { k: 'name', name: list.at(-1)!.name, at: list.at(-1)!.at };
+      want(')');
+      const inner = choice(test);
+      scopes.pop();
+      return { k: 'block', list: [{ k: 'decl', list, at }, inner], at, end: scope };
+    }
+    of ??= condition('switch');
     want('{');
     scopes.push(new Map());
     const cases: Extract<Stmt, { k: 'switch' }>['cases'] = [];
@@ -1013,23 +1763,36 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   };
 
   const alias = (): void => {
+    const name_ = (name: string, type: Type): void => void types.set(typeFull(name), type);
     if (take().text === 'using') {
-      if (is('namespace')) {
-        while (!eat(';')) take();
-        return;
+      if (eat('namespace')) {
+        let name = take().text;
+        while (eat('::')) name += `::${take().text}`;
+        const whole = [...ways(name)].find((n) => allSpaces.has(n)) ?? name;
+        if (!program.opened.includes(whole)) program.opened.push(whole);
+        return void semicolon();
+      }
+      if (is('::', 1)) {
+        // `using motor::turn;`
+        let name = take().text;
+        while (eat('::')) name += `::${take().text}`;
+        const type = look(name);
+        if (type) types.set(typeFull(name.split('::').at(-1)!), type);
+        else program.brought.set(name.split('::').at(-1)!, [...ways(name)].find((n) => program.functions.some((f) => f.name === n) || program.globals.some((g) => g.name === n) || program.templates.has(n) || program.names.has(n)) ?? name);
+        return void semicolon();
       }
       const name = nameToken(['bir tür', 'type']);
       want('=');
       const type = stars(base().type);
-      types.set(name.text, is('(') && is('*', 1) ? param(type).type : type);
+      name_(name.text, is('(') ? (is('*', 1) ? param(type).type : { k: 'fn', ret: type, params: paramList().map((p) => p.type) }) : dimension(type));
     } else {
       const { type } = base();
       // `typedef struct Data { … } Data;` only says its name once more.
       if (type.k === 'struct' && cur().text === type.name && is(';', 1)) take();
       else {
         const d = declarator(stars(type));
-        types.set(d.at.text, d.type);
-        if (type.k === 'struct' && type.name.startsWith('struct ')) type.name = d.at.text;
+        name_(d.at.text, d.type);
+        if (type.k === 'struct' && type.name.startsWith('struct ')) type.name = full(d.at.text);
       }
     }
     semicolon();
@@ -1037,20 +1800,85 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
 
   // The program
 
-  while (cur().kind !== 'end') {
-    const at = cur();
-    if (eat(';')) continue;
-    if (at.kind === 'name' && NOT_YET.has(at.text)) notYet(at);
-    if (at.kind === 'name' && (at.text === 'typedef' || at.text === 'using')) {
-      alias();
-      continue;
+  /** Goes into a class for something of it that stands outside. Gives the way back. */
+  const into_ = (cls: Struct): (() => void) => {
+    const kept = { spaces, owners };
+    spaces = spacesOf(cls);
+    owners = [];
+    for (let c: Struct | undefined = cls; c; c = c.outer) owners.unshift(c);
+    return () => void ({ spaces, owners } = kept);
+  };
+  /** `namespace motor { … }` */
+  const namespace = (): void => {
+    const at = take();
+    const parts: string[] = [];
+    while (cur().kind === 'name') {
+      parts.push(take().text);
+      if (!eat('::')) break;
     }
+    if (eat('=')) {
+      let name = take().text;
+      while (eat('::')) name += `::${take().text}`;
+      return fail(at, `Ad alanına ikinci bir ad vermek burada henüz çalışmıyor. "${name}" yaz.`, `A second name for a namespace does not work here yet. Write "${name}".`);
+    }
+    want('{');
+    const before = spaces;
+    for (const p of parts) {
+      spaces = [...spaces, p];
+      allSpaces.add(spaces.join('::'));
+    }
+    while (!is('}')) {
+      if (cur().kind === 'end') fail(at, 'Bu ad alanının "}" işareti eksik.', 'The "}" of this namespace is missing.');
+      outside();
+    }
+    take();
+    spaces = before;
+  };
+
+  /** One thing outside of all functions. `friend`: the class that names it as a friend. */
+  function outside(friend?: Struct): void {
+    const at = cur();
+    if (eat(';')) return;
+    if (at.kind === 'name' && NOT_YET.has(at.text)) notYet(at);
+    if (at.kind === 'name' && (at.text === 'typedef' || at.text === 'using')) return alias();
+    if (is('template')) return template();
+    if (is('namespace') || (is('inline') && is('namespace', 1))) {
+      eat('inline');
+      return namespace();
+    }
+    if (is('static_assert')) return promise();
+    if (is('extern') && peek().kind === 'text') {
+      // `extern "C" { … }`
+      i += 2;
+      if (!eat('{')) return outside();
+      while (!is('}')) {
+        if (cur().kind === 'end') fail(at, 'Bu "{" kapanmıyor.', 'This "{" is never closed.');
+        outside();
+      }
+      return void take();
+    }
+    while (is('inline') || is('constexpr')) if (ownerAt(1)) take();
+    else break;
     // Blinker::Blinker(int p) : pin(p) { … }
-    const owner = at.kind === 'name' ? types.get(at.text) : undefined;
-    if (owner?.k === 'struct' && is('::', 1) && peek(2).text === at.text && is('(', 3)) {
-      i += 3;
-      define(owner, owner.makers, functionRest(at.text, at, VOID, owner));
-      continue;
+    const owner = ownerAt();
+    if (owner) {
+      const { owner: cls, n } = owner;
+      const [isMaker, isEnder, turns] = [is(ownName(cls), n) && is('(', n + 1), is('~', n), is('operator', n)];
+      if (isMaker || isEnder || turns) {
+        i += n;
+        const back = into_(cls);
+        if (isEnder) take();
+        const word = take();
+        if (turns) {
+          const to = stars(base().type);
+          define(cls, cls.methods, functionRest(`operator ${typeName(to)}`, word, to, cls)).turns = true;
+        } else if (isEnder) {
+          if (!cls.ender) fail(word, `"${cls.name}" sınıfında ~${ownName(cls)} yok. Sınıfın içine de yazılmalı.`, `The class "${cls.name}" has no ~${ownName(cls)}. It has to be named inside of the class too.`);
+          const { slot } = cls.ender!;
+          cls.ender = { ...functionRest(`~${word.text}`, word, VOID, cls), role: 'ender', ...(slot && { slot }) };
+        } else define(cls, cls.makers, functionRest(cls.name, word, VOID, cls)).role = 'maker';
+        return back();
+      }
     }
     if (!typeStart()) {
       if (at.kind === 'name' && peek().kind === 'name' && peek().line === at.line && !WORDS.has(at.text)) unknownType(at);
@@ -1067,74 +1895,107 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     }
     const begin = i;
     const { type, isStatic, isConst, isExtern } = base();
+    // The next thing starts in a new line right after a class.
+    if (type.k === 'struct' && tokens[i - 1]!.text === '}' && cur().line > tokens[i - 1]!.line && typeStart()) semicolon();
     const stays = tokens.slice(begin, i).some((t) => /^RTC_\w+_ATTR$/.test(t.text));
-    if (eat(';')) continue;
-    let ended = false;
+    if (eat(';')) return;
     do {
-      const full = stars(type);
-      const own = cur().kind === 'name' ? types.get(cur().text) : undefined;
-      if (own?.k === 'struct' && is('::', 1)) {
-        i += 2;
-        const name = nameToken(['bir fonksiyon', 'function']);
-        const long = `${own.name}::${name.text}`;
+      const whole = stars(type);
+      const own = ownerAt();
+      if (own) {
+        i += own.n;
+        const cls = own.owner;
+        const back = into_(cls);
+        const name = is('operator') ? operatorName() : nameToken(['bir fonksiyon', 'function']);
+        const long = `${cls.name}::${name.text}`;
         // `int Counter::total = 0;`
         const shared = program.globals.find((g) => g.name === long);
         if (shared && !is('(')) {
+          const long_ = dimension(whole);
           const init = eat('=') ? value() : is('{') ? list() : undefined;
           if (init) shared.init = init;
+          if (shared.type.k === 'array' && shared.type.n < 0) shared.type = sized(long_, init, name);
+          back();
           continue;
         }
-        const fixed = program.functions.findIndex((f) => f.name === long);
-        if (fixed >= 0) {
-          const fn = functionRest(long, name, full);
-          program.functions[fixed] = { ...fn, within: own };
-          ended = true;
-          break;
-        }
-        define(own, own.methods, functionRest(name.text, name, full, own));
-        ended = true;
-        break;
+        const fn = functionRest(name.text, name, whole, cls);
+        back();
+        const fixed = program.functions.findIndex((f) => f.name === long && sameParams(f, fn));
+        const loose = fixed >= 0 ? fixed : program.functions.findIndex((f) => f.name === long && !f.body && f.params.length === fn.params.length);
+        if (loose < 0) return void define(cls, cls.methods, fn);
+        inherit(program.functions[loose]!, fn);
+        const { of: _of, ...rest } = fn;
+        program.functions[loose] = { ...rest, name: long, within: cls };
+        return;
       }
-      const d = declarator(full);
-      if (is('(') && d.type === full && (is(')', 1) || typeStart(1) || (is('void', 1) && is(')', 2)))) {
-        const fn = functionRest(d.at.text, d.at, full);
-        if (fn.body) {
-          const twin = program.functions.find((f) => f.name === fn.name && f.body && f.params.length === fn.params.length && f.params.every((p, n) => typeName(p.type) === typeName(fn.params[n]!.type)));
-          if (twin) fail(fn.at, `"${fn.name}" fonksiyonu iki kez yazılmış. İlki ${twin.at.line}. satırda.`, `The function "${fn.name}" is written twice. The first one is in line ${twin.at.line}.`);
-          program.functions.push(fn);
+      const kept = spaces;
+      // `void motor::turn() { … }`: a function of a namespace that stands outside of it.
+      while (cur().kind === 'name' && is('::', 1) && allSpaces.has(full(cur().text))) {
+        spaces = [...spaces, take().text];
+        take();
+      }
+      const d = is('operator') ? { at: operatorName(), type: whole } : declarator(whole);
+      const name = full(d.at.text);
+      if (is('(') && d.type === whole && (is(')', 1) || typeStart(1) || (is('void', 1) && is(')', 2)))) {
+        const fn = functionRest(name, d.at, whole);
+        spaces = kept;
+        if (friend) fn.within = friend;
+        const key = `${name}(${fn.params.map((p) => typeName(p.type)).join(', ')})`;
+        if (!fn.body) {
+          if (!promised.has(key)) promised.set(key, fn);
+          return;
         }
-        ended = true;
-        break;
+        const early = promised.get(key);
+        if (early) inherit(early, fn);
+        const twin = program.functions.find((f) => f.name === fn.name && f.body && sameParams(f, fn));
+        if (twin) fail(fn.at, `"${fn.name}" fonksiyonu iki kez yazılmış. İlki ${twin.at.line}. satırda.`, `The function "${fn.name}" is written twice. The first one is in line ${twin.at.line}.`);
+        program.functions.push(fn);
+        return;
       }
       if (is('(') && peek(1).kind === 'name' && peek(2).kind === 'name') unknownType(peek(1));
       let decl: Decl;
-      if (is('(')) decl = { name: d.at.text, type: d.type, at: d.at, args: callArgs(), isStatic, isConst, stays };
+      const more = { isStatic, isConst, stays, ...space() };
+      if (is('(')) decl = { name, type: d.type, at: d.at, args: callArgs(), ...more };
       else {
         let init: Expr | undefined;
         if (eat('=')) init = value();
         else if (is('{')) init = list();
+        spaces = kept;
         if (isExtern && !init) continue;
-        decl = { name: d.at.text, type: sized(d.type, init, d.at), at: d.at, ...(init && { init }), isStatic, isConst, stays };
+        decl = { name, type: sized(d.type, init, d.at), at: d.at, ...(init && { init }), ...more };
       }
+      spaces = kept;
       if (decl.type.k === 'void') fail(d.at, `"${d.at.text}" değişkeninin türü "void" olamaz.`, `The variable "${d.at.text}" cannot have the type "void".`);
       const twin = program.globals.find((g) => g.name === decl.name);
       if (twin) fail(d.at, `"${decl.name}" iki kez tanımlanmış. İlki ${twin.at.line}. satırda.`, `"${decl.name}" is declared twice. The first one is in line ${twin.at.line}.`);
       note(decl);
       program.globals.push(decl);
     } while (eat(','));
-    if (!ended) semicolon();
+    semicolon();
   }
+
+  while (cur().kind !== 'end') outside();
   return program;
 
-  /** Puts the body of a method that stands outside of its class into the class. */
-  function define(owner: Struct, among: Fn[], fn: Fn): void {
-    const n = among.findIndex((f) => !f.body && f.params.length === fn.params.length);
-    if (n < 0) fail(fn.at, `"${owner.name}" sınıfında böyle bir "${fn.name}" yok. Sınıfın içine de yazılmalı.`, `The class "${owner.name}" has no such "${fn.name}". It has to be named inside of the class too.`);
-    // Default values stand in the class only.
+  /** Default values stand only where a function is named first. */
+  function inherit(early: Fn, fn: Fn): void {
     fn.params.forEach((p, k) => {
-      const init = among[n]!.params[k]!.init;
+      const init = early.params[k]?.init;
       if (init && !p.init) p.init = init;
     });
+    // A friend of a class stays one.
+    if (early.within && !fn.of) fn.within ??= early.within;
+  }
+
+  /** Puts the body of a method that stands outside of its class into the class. */
+  function define(owner: Struct, among: Fn[], fn: Fn): Fn {
+    const exact = among.findIndex((f) => !f.body && f.name === fn.name && sameParams(f, fn));
+    const n = exact >= 0 ? exact : among.findIndex((f) => !f.body && f.name === fn.name && f.params.length === fn.params.length);
+    if (n < 0) return fail(fn.at, `"${owner.name}" sınıfında böyle bir "${fn.name}" yok. Sınıfın içine de yazılmalı.`, `The class "${owner.name}" has no such "${fn.name}". It has to be named inside of the class too.`);
+    const early = among[n]!;
+    inherit(early, fn);
+    if (early.slot) fn.slot = early.slot;
     among[n] = fn;
+    return fn;
   }
 }

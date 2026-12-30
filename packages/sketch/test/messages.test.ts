@@ -55,6 +55,43 @@ describe('mistakes that everybody makes once', () => {
     });
 });
 
+describe('mistakes with classes and templates', () => {
+  const uses = (top: string, code = '') => `${top}\nvoid setup() {\n${code}\n}\nvoid loop() {}`;
+  const counter = 'class Counter { int n = 0; public: void up() { n++; } };';
+  const animal = 'class Animal { public: virtual void say() = 0; };';
+  const list: [name: string, source: string, line: number, tr: RegExp, en: RegExp][] = [
+    ['private field', uses(counter, 'Counter c; c.n = 5;'), 3, /"n".*private.*public:/, /"n" is private in "Counter".*public:/],
+    ['private field of the class below', uses(`${counter} class Loud : public Counter { public: int twice() { return n * 2; } };`), 1, /"n".*private/, /"n" is private/],
+    ['private constructor', uses('class One { One() {} };', 'One a;'), 3, /"One\(\)".*private/, /"One\(\)" is private/],
+    ['function that is not written', uses(animal, 'Animal a;'), 3, /"say" fonksiyonunun içi yazılmamış/, /its function "say" is not written/],
+    ['override of nothing', uses(`${animal} class Cat : public Animal { void sya() override {} };`), 1, /böyle bir virtual "sya" yok/, /no such virtual "sya"/],
+    ['function that the class does not name', uses(`${counter}\nvoid Counter::down() { n--; }`), 2, /böyle bir "down" yok/, /has no such "down"/],
+    ['change in a const function', uses('struct A { int x; void go() const { x = 1; } };'), 1, /sonunda const yazıyor/, /ends with const/],
+    ['change of a const object', uses('struct A { int x; };\nvoid go(const A &a) { a.x = 1; }'), 2, /"a" bir sabit/, /"a" is a constant/],
+    ['copy that is forbidden', uses('struct A { A() {} A(const A &) = delete; };', 'A a; A b = a;'), 3, /= delete/, /= delete/],
+    ['constructor of the class below', uses('struct A { A(int x) {} };\nstruct B : A { B() {} };'), 2, /Beklenen: A\(int x\)/, /Expected: A\(int x\)/],
+    ['semicolon after a class', uses('struct A {\n  int x;\n}', 'A a;'), 3, /noktalı virgül/, /semicolon/],
+    ['class without its owner', uses('struct A { struct Config { int x; }; };', 'Config c;'), 3, /"A::Config" mi demek istedin/, /Did you mean "A::Config"/],
+    ['sign that the class does not have', uses('struct A { int x; };', 'A a, b; a = a + b;'), 3, /bir "A" nesnesi arasında çalışmaz/, /does not work between an object of "A"/],
+    ['name without its namespace', uses('namespace motor { int speed; }', 'motor::sped = 1;'), 3, /"motor::speed" mi demek istedin/, /Did you mean "motor::speed"/],
+    ['template without a type', uses('template <typename T> struct Box { T v; };', 'Box b;'), 3, /Box<int>/, /Box<int>/],
+    ['template with two types for one', uses('template <typename T> T big(T a, T b) { return a > b ? a : b; }', 'big(1, 2.5);'), 3, /Kendin yaz: big<float>/, /Write it yourself: big<float>/],
+    ['static_assert', uses('static_assert(sizeof(int) == 9, "other board");'), 1, /other board/, /other board/],
+    ['too many bits', uses('struct A { byte mode : 9; };'), 1, /bit sayısı/, /number of bits/],
+    ['try', uses('', 'try { delay(1); } catch (int e) {}'), 3, /"try" gerçek kartta çalışır/, /"try" works on a real board/],
+  ];
+  for (const [name, source, line, tr, en] of list)
+    it(name, () => {
+      const m = message(source);
+      expect([m.line, m.tr, m.en]).toEqual([line, expect.stringMatching(tr), expect.stringMatching(en)]);
+    });
+  it('lets friends in', () => {
+    const { out, problem } = plain(uses('class A { int x = 4; friend class B; friend int peek(const A &); };\nclass B { public: int f() { A a; return a.x; } };\nint peek(const A &a) { return a.x + 1; }', 'Serial.begin(9600); B b; Serial.print(b.f()); Serial.print(peek(A()));'));
+    expect(problem).toBeUndefined();
+    expect(out).toBe('45');
+  });
+});
+
 describe('hints for programs that run', () => {
   const hints = (source: string) => {
     const { warnings, notes } = plain(source, { ms: 50 });

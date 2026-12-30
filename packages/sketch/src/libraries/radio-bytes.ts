@@ -1,26 +1,26 @@
-import { Ref, type Machine } from '../machine.ts';
-import { AVR, isNum, sizeOf, typeName, WIDE, type Num, type Struct, type Type } from '../types.ts';
+import { Ref, TWIN, type Machine, type Twin } from '../machine.ts';
+import { AVR, isNum, placed, sizeOf, typeName, WIDE, type Num, type Struct, type Type } from '../types.ts';
 
 const wideOf = (m: Machine): boolean => m.world.chip.kind !== 'avr';
 
-/** Where a type may begin in memory: the large chips want a number at an address that its size divides. */
-function step(t: Type, wide: boolean): number {
-  if (!wide) return 1;
-  if (t.k === 'array') return step(t.of, wide);
-  if (t.k === 'struct') return Math.max(1, ...t.fields.map((f) => step(f.type, wide)));
-  return isNum(t) ? t.size : 4;
+/** The fields of a struct with their places in memory. */
+function layout(t: Struct, wide: boolean): { at: number; bit: number; type: Type }[] {
+  const { spots } = placed(t, wide ? WIDE : AVR);
+  return t.fields.map(({ type }, i) => ({ ...spots[i]!, type }));
 }
 
-/** The fields of a struct with their places in memory. */
-function layout(t: Struct, wide: boolean): { at: number; type: Type }[] {
-  let at = 0;
-  return t.fields.map(({ type }) => {
-    const each = step(type, wide);
-    const place = Math.ceil(at / each) * each;
-    at = place + sizeOf(type, wide ? WIDE : AVR);
-    return { at: place, type };
-  });
+/** A field that has only some bits of its number. */
+function putBits(bytes: DataView, at: number, v: number, t: Num, bit: number): void {
+  const whole: Num = { ...t, signed: false, name: '' };
+  const mask = ((1n << BigInt(t.bits!)) - 1n) << BigInt(bit);
+  const old = BigInt(getNumber(bytes, at, whole));
+  putNumber(bytes, at, Number((old & ~mask) | ((BigInt(Math.trunc(v)) << BigInt(bit)) & mask)), whole);
 }
+function getBits(bytes: DataView, at: number, t: Num, bit: number): number {
+  const v = BigInt(getNumber(bytes, at, { ...t, signed: false, name: '' })) >> BigInt(bit);
+  return Number(t.signed ? BigInt.asIntN(t.bits!, v) : BigInt.asUintN(t.bits!, v));
+}
+const isBits = (t: Type): t is Num => isNum(t) && t.bits !== undefined;
 
 function putNumber(bytes: DataView, at: number, v: number, t: Num): void {
   if (t.float) return t.size === 8 ? bytes.setFloat64(at, v, true) : bytes.setFloat32(at, v, true);
@@ -41,7 +41,7 @@ function pack(m: Machine, bytes: DataView, at: number, v: unknown, t: Type): voi
   const wide = wideOf(m);
   if (isNum(t)) putNumber(bytes, at, v as number, t);
   else if (t.k === 'array') (v as unknown[]).forEach((x, i) => pack(m, bytes, at + i * sizeOf(t.of, wide ? WIDE : AVR), x, t.of));
-  else if (t.k === 'struct') layout(t, wide).forEach((f, i) => pack(m, bytes, at + f.at, (v as unknown[])[i], f.type));
+  else if (t.k === 'struct') layout(t, wide).forEach((f, i) => (isBits(f.type) ? putBits(bytes, at + f.at, (v as number[])[i]!, f.type, f.bit) : pack(m, bytes, at + f.at, (v as unknown[])[i], f.type)));
   else unfit(m, t);
 }
 /** The other way round. Lists and structs are filled in where they are. */
@@ -50,7 +50,7 @@ function unpack(m: Machine, bytes: DataView, at: number, t: Type, into: unknown)
   if (isNum(t)) return getNumber(bytes, at, t);
   const list = into as unknown[];
   if (t.k === 'array') list.forEach((x, i) => (list[i] = unpack(m, bytes, at + i * sizeOf(t.of, wide ? WIDE : AVR), t.of, x)));
-  else if (t.k === 'struct') layout(t, wide).forEach((f, i) => (list[i] = unpack(m, bytes, at + f.at, f.type, list[i])));
+  else if (t.k === 'struct') layout(t, wide).forEach((f, i) => (list[i] = isBits(f.type) ? getBits(bytes, at + f.at, f.type, f.bit) : unpack(m, bytes, at + f.at, f.type, list[i])));
   else unfit(m, t);
   return into;
 }
@@ -132,7 +132,7 @@ export function seenAs(m: Machine, ref: Ref, of: Type, as: Type): Ref {
       const n = place(key);
       if (n < 0 || n >= own.length) return Reflect.get(own, key) as unknown;
       // The old item has the right form for a struct.
-      const one = [isNum(as) ? 0 : fresh(as)];
+      const one = [isNum(as) ? 0 : fresh(m, as)];
       bytesInto(m, new Ref(one, 0), to, bytesOf(m, ref, from, (n + 1) * each).slice(n * each));
       return written(one[0], () => bytesInto(m, ref, from, [...bytesOf(m, ref, from, n * each), ...bytesOf(m, new Ref(one, 0), to, each)]));
     },
@@ -179,4 +179,51 @@ function emptied(v: unknown, t: Type): unknown {
 
 const sameKind = (a: Type, b: Type): boolean => a === b || (isNum(a) && isNum(b) && a.size === b.size && a.signed === b.signed && !a.float === !b.float);
 /** An empty value of a type that consists of others. */
-const fresh = (t: Type): unknown => (t.k === 'array' ? Array.from({ length: t.n }, () => fresh(t.of)) : t.k === 'struct' ? t.fields.map((f) => fresh(f.type)) : 0);
+const fresh = (m: Machine, t: Type): unknown => (t.k === 'array' ? Array.from({ length: t.n }, () => fresh(m, t.of)) : t.k === 'struct' ? (t.union ? united(m, t) : t.fields.map((f) => fresh(m, f.type))) : 0);
+
+/** Can a value of this type be written down in bytes? */
+const plain = (t: Type): boolean => isNum(t) || (t.k === 'array' ? plain(t.of) : t.k === 'struct' && t.fields.every((f) => plain(f.type)));
+
+/** A list or struct that lies in these bytes. Whatever is read or written there reads or changes them at once. */
+function lying(m: Machine, bytes: DataView, at: number, t: Type): unknown[] {
+  const wide = wideOf(m);
+  const each = t.k === 'array' ? sizeOf(t.of, wide ? WIDE : AVR) : 0;
+  const spots = t.k === 'struct' ? layout(t, wide) : undefined;
+  const own = new Array<unknown>(t.k === 'array' ? t.n : spots!.length).fill(0);
+  const parts: (unknown[] | undefined)[] = [];
+  const place = (key: string | symbol): number => (typeof key === 'string' && /^\d+$/.test(key) && Number(key) < own.length ? Number(key) : -1);
+  const spot = (n: number) => (spots ? spots[n]! : { at: n * each, bit: 0, type: (t as { of: Type }).of });
+  const twin: Twin = {
+    copy: () => united(m, t as Struct, bytes.buffer.slice(bytes.byteOffset + at, bytes.byteOffset + at + sizeOf(t, wide ? WIDE : AVR)) as ArrayBuffer),
+    take: (from) => {
+      if (!(from as { [TWIN]?: Twin })[TWIN]) return false;
+      const other = new DataView(new ArrayBuffer(sizeOf(t, wide ? WIDE : AVR)));
+      pack(m, other, 0, from, t);
+      for (let i = 0; i < other.byteLength; i++) bytes.setUint8(at + i, other.getUint8(i));
+      return true;
+    },
+  };
+  return new Proxy(own, {
+    get(list, key) {
+      if (key === TWIN) return t.k === 'struct' && t.union ? twin : undefined;
+      const n = place(key);
+      if (n < 0) return Reflect.get(list, key) as unknown;
+      const s = spot(n);
+      // An address has no bytes here. It is there for the field that it was given to.
+      if (!plain(s.type)) return list[n];
+      if (isBits(s.type)) return getBits(bytes, at + s.at, s.type, s.bit);
+      return isNum(s.type) ? getNumber(bytes, at + s.at, s.type) : (parts[n] ??= lying(m, bytes, at + s.at, s.type));
+    },
+    set(list, key, value) {
+      const n = place(key);
+      if (n < 0) return Reflect.set(list, key, value);
+      const s = spot(n);
+      if (!plain(s.type)) list[n] = value;
+      else if (isBits(s.type)) putBits(bytes, at + s.at, value as number, s.type, s.bit);
+      else pack(m, bytes, at + s.at, value, s.type);
+      return true;
+    },
+  });
+}
+/** A union: all of its fields lie in the same bytes. */
+export const united = (m: Machine, t: Struct, bytes?: ArrayBuffer): unknown[] => lying(m, new DataView(bytes ?? new ArrayBuffer(sizeOf(t, wideOf(m) ? WIDE : AVR))), 0, t);

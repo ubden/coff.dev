@@ -1,0 +1,66 @@
+ says woof
+8
++fido says ...
++tit says ...
++puppy says ...
+ says woof
+8
+ says tweet
+4
+ says wif
+8
+5
+1
+1
+bye dog 5
+-fido
+-tit
+bye dog 0
+-puppy
+1
++puppy says ...
+ says wif
+wif
+ says wif
+bye dog 0
+-puppy
+on 5
+fan 10
+on 6
+on 5
+fan 20
+on 6
+off 5
+fan stops
+off 6
+6
+3
+103
+1
+7
+11
+54
+50
+4
+2.50
+40
+(g(hh)g)1
+(gg)6
+(i(k0k)i)(ii)(i(kk)i)
+(m|m)
+(tmp3tmp)
+(abc30abc)
+(x(yy)x)yes
+(aa)yes
+(oneone)3
+(held*4held)
+(f(sbox...xobs)f)
+(p(qq)p)
+(r(ttt)r)
+(ww)(ww)(ww)2
+(swsw)(intwoin)
+(gonegone)
+(mm)
+(mm)1
++static says ...
+(ll)(ll)(ll)

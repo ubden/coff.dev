@@ -23,6 +23,26 @@ export class FnRef {
   }
 }
 
+/** What an object with virtual functions knows about its class. */
+export class Kind {
+  readonly name: string;
+  /** The classes it passes for. */
+  readonly line: ReadonlySet<string>;
+  /** The functions it brings for what its classes have promised. */
+  readonly table = new Map<object, FnRef>();
+  constructor(name: string, line: ReadonlySet<string>) {
+    this.name = name;
+    this.line = line;
+  }
+}
+
+/** What a list answers to this whose items all lie in the same bytes: how to make a second one, and how to take over another. */
+export const TWIN = Symbol('twin');
+export interface Twin {
+  copy(): unknown[];
+  take(from: unknown[]): boolean;
+}
+
 export interface FnInfo {
   name: string;
   /** Where its code starts. */
@@ -757,12 +777,17 @@ export function wrap(v: number, kind: number): number {
 
 /** A list or struct with everything in it. Objects of the libraries are shared. */
 export function copy(v: unknown): unknown {
-  return Array.isArray(v) ? v.map(copy) : v;
+  if (!Array.isArray(v)) return v;
+  const twin = (v as { [TWIN]?: Twin })[TWIN];
+  return twin ? twin.copy() : v.map(copy);
 }
 
 export function into(to: unknown[], from: unknown[]): void {
-  for (let i = 0; i < from.length; i++) {
+  if ((to as { [TWIN]?: Twin })[TWIN]?.take(from)) return;
+  for (let i = 0; i < Math.min(from.length, to.length); i++) {
     const v = from[i];
+    // An object stays one of its class.
+    if (to[i] instanceof Kind) continue;
     if (Array.isArray(v) && Array.isArray(to[i])) into(to[i] as unknown[], v);
     else to[i] = copy(v);
   }

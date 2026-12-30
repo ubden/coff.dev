@@ -1,0 +1,44 @@
+9
+7
+3
+0
+4
+15
+6
+1
+a:10
+20
+1
+3
+7
+12
+13
+2
+seen 1
+seen 3
+seen 6
+plain 3
+made once
+9
+4
+idle run run idle run 
+2
+60
+1
+1 3 4 5 8 9 
+16
+one a100 two b207 one c300 
+4
+0
+56
+36
+11
+9
+10
+3
+ptr:10
+ptr2:13
+10
+10
+20
+30
