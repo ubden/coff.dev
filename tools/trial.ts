@@ -5,6 +5,7 @@
  *
  *   node tools/trial.ts build <folder> [target]    two versions, with a key that only lives there
  *   node tools/trial.ts run <folder>               installs the older one and brings it to the newer one
+ *   node tools/trial.ts safari <folder>            looks at the drawings in Safari, which draws like the window on a Mac
  */
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { createReadStream, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
@@ -134,8 +135,8 @@ async function edge(port: number): Promise<Page> {
   };
 }
 
-/** WebKitGTK is driven by its own program. That one starts the window too. */
-async function webkit(binary: string): Promise<Page> {
+/** WebKit is driven by a program of its own. That one opens the window too. */
+async function webkit(wanted: object, address?: string): Promise<Page> {
   const at = 'http://127.0.0.1:4444';
   const call = async (method: string, path: string, body?: object): Promise<any> => {
     const r = await fetch(at + path, { method, ...(body ? { body: JSON.stringify(body), headers: { 'content-type': 'application/json' } } : {}) });
@@ -143,9 +144,10 @@ async function webkit(binary: string): Promise<Page> {
     if (!r.ok) throw new Error(`${path}: ${value?.message ?? r.status}`);
     return value;
   };
-  const { sessionId } = await call('POST', '/session', { capabilities: { alwaysMatch: { 'webkitgtk:browserOptions': { binary, args: [] } } } });
+  const { sessionId } = await call('POST', '/session', { capabilities: { alwaysMatch: wanted } });
   const session = `/session/${sessionId}`;
   await call('POST', `${session}/timeouts`, { script: 60_000 });
+  if (address) await call('POST', `${session}/url`, { url: address });
   return {
     js: (code) => call('POST', `${session}/execute/async`, { script: `const done=arguments[arguments.length-1];(async()=>{${code}})().then(done,(e)=>done('FAILED '+(e.stack??e)))`, args: [] }),
     async shot(name) {
@@ -244,7 +246,7 @@ async function linux(): Promise<void> {
     drivers.pop()?.kill();
     await sleep(1000);
     drivers.push(spawn('WebKitWebDriver', ['--port=4444'], { env, stdio: 'inherit' }));
-    return until('the window', 60, () => webkit(binary));
+    return until('the window', 60, () => webkit({ 'webkitgtk:browserOptions': { binary, args: [] } }));
   };
   try {
     say('installs the package for Debian and Ubuntu');
@@ -299,7 +301,54 @@ async function mac(asked: string[]): Promise<void> {
   sh('pkill', ['-x', 'coff']);
 }
 
+/**
+ * Nothing can look into the window on a Mac, but Safari draws the same page with the same engine. The Macs with a
+ * chip of Apple in the cloud cannot even paint a plain square, so this runs on one with a chip of Intel. That one has no
+ * WebGL: the drawing has to do without, and the robots cannot be seen there.
+ */
+async function safari(): Promise<void> {
+  const dist = join(app, 'dist');
+  const kinds: Record<string, string> = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json', woff2: 'font/woff2', webp: 'image/webp', png: 'image/png' };
+  createServer((q, a) => {
+    const path = join(dist, new URL(q.url!, 'http://x').pathname.replace(/\/$/, '/index.html'));
+    if (!path.startsWith(dist) || !existsSync(path)) return void a.writeHead(404).end();
+    createReadStream(path).pipe(a.writeHead(200, { 'content-type': kinds[path.split('.').at(-1)!] ?? 'application/octet-stream' }));
+  })
+    .listen(PORT, '127.0.0.1')
+    .unref();
+  sh('sudo', ['safaridriver', '--enable']);
+  const driver = spawn('safaridriver', ['--port=4444'], { stdio: 'inherit' });
+  try {
+    const page = await until('Safari', 60, () => webkit({ browserName: 'safari' }, `http://127.0.0.1:${PORT}/`));
+    for (const [name, hash] of [['home', '#/'], ['circuit', '#/live/first-light'], ['robot', '#/live/robot-hexapod']] as const) {
+      await page.js(`location.hash = '${hash}'`);
+      if (name !== 'robot') say(`${name}: ${await until(`colours in the drawing of ${name}`, 40, () => page.js(COLOURS))} colours`);
+      else await sleep(5000);
+      sh('screencapture', ['-x', join(shots, `safari-${name}.png`)]);
+    }
+    await page.close();
+  } finally {
+    driver.kill();
+  }
+}
+
+/** A board has thousands of colours, an empty drawing has one. */
+const COLOURS = `
+  const from = document.querySelector('.drawing canvas');
+  if (!from) return 0;
+  const to = Object.assign(document.createElement('canvas'), { width: from.width, height: from.height }).getContext('2d');
+  await new Promise(requestAnimationFrame);
+  to.drawImage(from, 0, 0);
+  const { size } = new Set(new Uint32Array(to.getImageData(0, 0, from.width, from.height).data.buffer));
+  return size > 1000 && size`;
+
 if (task === 'build') build();
+else if (task === 'safari') {
+  if (!process.env['CI']) throw new Error('This changes the settings of Safari. It is only for computers that are thrown away.');
+  await safari();
+  say('Everything worked.');
+  process.exit(0);
+}
 else if (task === 'run') {
   if (!process.env['CI']) throw new Error('This installs and removes Coff.dev. It is only for computers that are thrown away.');
   const asked = feed();

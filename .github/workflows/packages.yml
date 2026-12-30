@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: 'One of them: windows, mac, mac-intel, linux, store. Empty: all'
+        description: 'One of them: windows, mac, mac-intel, linux, store, safari. Empty: all'
         default: ''
 
 permissions:
@@ -78,6 +78,28 @@ jobs:
           name: pictures-${{ matrix.id }}
           path: ${{ runner.temp }}/trial/shots
           retention-days: 5
+
+  safari:
+    if: inputs.only == '' || inputs.only == 'safari'
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/trial.ts safari "$RUNNER_TEMP/trial"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pictures-safari
+          path: ${{ runner.temp }}/trial/shots
+          retention-days: 5
+          if-no-files-found: ignore
 
   store:
     if: inputs.only == '' || inputs.only == 'store'
