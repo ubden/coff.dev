@@ -322,7 +322,7 @@ export class World {
       const top = itemHeight(item, placed.props);
       for (const light of itemLights(item, placed.props)) {
         const pin = light.signal?.slice(light.signal.indexOf(':') + 1);
-        const on = live!.read(placed.uid, light.signal === 'power' ? 'power' : (pin ?? ''))?.on;
+        const on = live!.read(placed.uid, pin ?? '')?.on;
         if (light.signal?.startsWith('pin-low:') ? on !== false : !on) continue;
         shine(light.at, item.pcb ? standing(item) + 3 : top, light.r * 7, light.color, 1);
       }

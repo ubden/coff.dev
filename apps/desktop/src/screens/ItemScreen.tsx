@@ -72,7 +72,7 @@ function Page({ item }: { item: Item }) {
         {tab === 'overview' && (
           <>
             {item.props && <PropFields props={item.props} values={props} onChange={(n, v) => setProps({ ...props, [n]: v })} />}
-            <LimitTable item={item} />
+            <LimitTable item={item} props={props} />
           </>
         )}
         {tab === 'pins' && <PinTable item={item} onPick={(p) => setPicked({ type: 'pin', uid: 'x', pin: p })} />}

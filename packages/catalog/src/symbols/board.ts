@@ -23,7 +23,8 @@ export const ledMaterial = (c: LedColor): `led-${'red' | 'green' | 'blue' | 'yel
  * What switches a light on: "power" while the board is supplied, "pin:<id>" while that pin is high,
  * "pin-low:<id>" while it is low.
  */
-export type LightSignal = 'power' | `pin:${string}` | `pin-low:${string}`;
+/** `power`: on with the supply; `lit`: a loose LED, on while current flows; `pin:X` and `pin-low:X`: follows a pin. */
+export type LightSignal = 'power' | 'lit' | `pin:${string}` | `pin-low:${string}`;
 
 const tin = (pen: Pen, x: number, y: number, w: number, h: number) =>
   pen.rect(x, y, w, h, {
@@ -223,7 +224,7 @@ export const ledChip = define<{ color: LedColor; size?: '0603' | '0805'; light?:
 });
 
 /** Addressable colour light (WS2812 and similar). */
-export const rgbLed = define<{ size?: number }>({
+export const rgbLed = define<{ size?: number; light?: LightSignal }>({
   size: (p) => [p.size ?? 5, p.size ?? 5],
   draw: (pen, p) => {
     const s = p.size ?? 5;
@@ -240,7 +241,7 @@ export const rgbLed = define<{ size?: number }>({
     { body: 'box', at: [0, 0], size: [p.size ?? 5, p.size ?? 5], z: [0, 1.4], material: 'plastic-white' },
     { body: 'cylinder', at: [0, 0], r: (p.size ?? 5) * 0.36, z: [1.4, 1.45], material: 'led-white' },
   ],
-  lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: undefined }],
+  lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: p.light }],
 });
 
 export const button = define<{ w: number; h: number; cap?: 'round' | 'square'; capSize?: number; capColor?: string; body?: 'metal' | 'black' }>({

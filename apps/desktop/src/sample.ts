@@ -56,6 +56,12 @@ export class SampleSource implements PinSource {
   read(uid: string, pin: string): PinState | undefined {
     const own = this.states.get(uid);
     if (own) return own.get(pin);
+    // A loose LED shines when its plus leg is high and its minus leg low.
+    if (pin === 'lit') return { on: this.at(uid, 'A')?.on === true && this.at(uid, 'K')?.on === false };
+    return this.at(uid, pin);
+  }
+
+  private at(uid: string, pin: string): PinState | undefined {
     const net = this.nets.of(uid, pin);
     if (!net) return undefined;
     if (!this.seen.has(net)) this.seen.set(net, this.follow(net));
@@ -71,6 +77,7 @@ export class SampleSource implements PinSource {
         const state = this.states.get(c.placed.uid)?.get(c.pin.id);
         if (state?.on !== undefined) return { on: state.on };
         if (c.pin.kind === 'rail') return { on: true };
+        if (c.pin.kind === 'ground') return { on: false };
         if (c.item.category !== 'passive' || c.item.pins.length !== 2) continue;
         const far = this.nets.of(c.placed.uid, c.item.pins.find((p) => p.id !== c.pin.id)!.id);
         if (far && !seen.has(far)) {

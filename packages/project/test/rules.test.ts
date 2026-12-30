@@ -47,6 +47,12 @@ describe('checkProject', () => {
     expect(rules({ u: 'uno', r: { item: 'resistor', props: { ohms: 120 } }, d: 'led' }, 'u.5V-r.1 r.2-d.A d.K-u.GND1')).toEqual([]);
   });
 
+  it('knows that a blue light needs more volts than a red one', () => {
+    const from = (board: string, color: string) => rules({ b: board, r: 'resistor', d: { item: 'led', props: { color } } }, `b.3V3-r.1 r.2-d.A d.K-b.${board === 'uno' ? 'GND1' : 'GND'}`);
+    expect(from('esp', 'red')).toEqual([]);
+    expect(from('esp', 'blue')).toEqual(['led-dim']);
+  });
+
   it('finds the light without a resistor on a breadboard too', () =>
     expect(rules({ u: 'uno', b: { item: 'board', at: [0, 100] }, d: { item: 'led', at: [2.54 - 1.23, 100 + 2.54 * 2 - 8] } }, 'u.D2-b.e1 u.GND1-b.e2')).toEqual(['led-no-resistor']));
 
@@ -61,6 +67,11 @@ describe('powerBudget', () => {
   it('adds up what hangs on a power pin', () => {
     const [b] = powerBudget(build({ u: 'uno', s: 'sonar', m: 'servo' }, 'u.5V-s.VCC u.5V-m.VCC'), catalogue);
     expect(b).toMatchObject({ pin: '5V', volts: 5, max: 400, total: 715, unknown: 0 });
+  });
+
+  it('uses the limit of the pin when it has its own', () => {
+    const [b] = powerBudget(build({ u: 'uno', s: 'bme' }, 'u.3V3-s.VCC'), catalogue);
+    expect(b).toMatchObject({ pin: '3V3', max: 50 });
   });
 });
 

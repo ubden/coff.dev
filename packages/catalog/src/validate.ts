@@ -1,7 +1,7 @@
 import { isLimitName } from './limits.ts';
 import { BLEED, drawItem, defaultProps, symbolBoxes } from './compose.ts';
 import { SYMBOLS } from './symbols/index.ts';
-import type { Item, Text } from './types.ts';
+import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
 
 const KINDS = ['board', 'part'];
 const CATEGORIES = ['board', 'breadboard', 'passive', 'led', 'switch', 'sensor', 'display', 'motor', 'sound', 'driver', 'module', 'power'];
@@ -9,8 +9,8 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'joined', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
-const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
+const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits'];
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
 export function validateItem(data: unknown, folder?: string): string[] {
@@ -62,6 +62,19 @@ export function validateItem(data: unknown, folder?: string): string[] {
     if (!id || !sources.has(id)) bad(where, `source "${id}" is not in the list of sources`);
   };
 
+  const checkLimit = (where: string, limit: Limit) => {
+    if (typeof limit.value !== 'number' || !Number.isFinite(limit.value)) bad(where, 'value must be a number');
+    cites(where, limit.source);
+    if (limit.when) text(`${where} condition`, limit.when);
+    if (!limit.by) return;
+    const prop = item.props?.[limit.by.prop];
+    if (prop?.type !== 'choice') return bad(where, `"by" needs a prop with choices, "${limit.by.prop}" is none`);
+    for (const [choice, value] of Object.entries(limit.by.values)) {
+      if (!prop.options.some((o) => o.value === choice)) bad(where, `"${choice}" is not a choice of "${limit.by.prop}"`);
+      if (typeof value !== 'number' || !Number.isFinite(value)) bad(where, `the value for "${choice}" must be a number`);
+    }
+  };
+
   // Pins
   const pins = new Set<string>();
   const spots = new Map<string, string>();
@@ -89,7 +102,12 @@ export function validateItem(data: unknown, folder?: string): string[] {
       text(`${where} note`, note.text);
       cites(`${where} note`, note.source);
     }
+    for (const [name, limit] of Object.entries(p.limits ?? {})) {
+      if (!(PIN_LIMITS as readonly string[]).includes(name)) bad(`${where} limit ${name}`, 'cannot be given for one pin');
+      checkLimit(`${where} limit ${name}`, limit);
+    }
   }
+  for (const id of item.internal ?? []) if (pins.has(id)) bad('internal', `"${id}" is already in pins`);
   const joinedPins = new Set<string>();
   for (const group of item.joined ?? []) {
     if (group.length < 2) bad('joined', 'a group needs two pins or more');
@@ -104,10 +122,9 @@ export function validateItem(data: unknown, folder?: string): string[] {
   for (const [name, limit] of Object.entries(item.limits ?? {})) {
     const where = `limit ${name}`;
     if (!isLimitName(name)) bad(where, 'unknown name');
-    if (typeof limit.value !== 'number' || !Number.isFinite(limit.value)) bad(where, 'value must be a number');
-    cites(where, limit.source);
-    if (limit.when) text(`${where} condition`, limit.when);
+    checkLimit(where, limit);
   }
+  if (item.category === 'led') for (const id of ['A', 'K']) if (!pins.has(id)) bad('pins', `the legs of an LED are named "A" and "K", "${id}" is missing`);
   const low = item.limits?.supplyVoltsMin?.value;
   const high = item.limits?.supplyVoltsMax?.value;
   if (low !== undefined && high !== undefined && low > high) bad('limits', 'the lowest supply voltage is above the highest');
@@ -143,7 +160,7 @@ export function validateItem(data: unknown, folder?: string): string[] {
       if (typeof v === 'string' && v.startsWith('$') && !Object.hasOwn(item.props ?? {}, v.slice(1))) bad(where, `"${key}" uses the unknown prop ${v}`);
       if (key === 'light' && typeof v === 'string' && v.startsWith('pin')) {
         const pin = v.slice(v.indexOf(':') + 1);
-        if (!pins.has(pin)) bad(where, `the light follows the unknown pin "${pin}"`);
+        if (!pins.has(pin) && !item.internal?.includes(pin)) bad(where, `the light follows the unknown pin "${pin}"`);
       }
     }
     if (s.id !== undefined) {

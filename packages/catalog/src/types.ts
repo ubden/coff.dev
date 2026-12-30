@@ -56,7 +56,13 @@ export interface Pin {
    */
   functions?: string[];
   notes?: PinNote[];
+  /** Limits of this pin where they differ from those of the whole item. */
+  limits?: Partial<Record<PinLimitName, Limit>>;
 }
+
+/** Limits that can differ from pin to pin. */
+export const PIN_LIMITS = ['railMilliampsMax', 'ioVoltsMax', 'ioMilliampsSafe', 'ioMilliampsMax'] as const;
+export type PinLimitName = (typeof PIN_LIMITS)[number];
 
 /** Fixed units per name, see LIMITS in limits.ts. */
 export interface Limit {
@@ -67,6 +73,8 @@ export interface Limit {
   where?: string;
   /** Condition under which the value holds. */
   when?: Text;
+  /** Other values for other choices of a prop, for example the voltage of an LED by colour. */
+  by?: { prop: string; values: Record<string, number> };
 }
 
 export interface Source {
@@ -162,6 +170,8 @@ export interface Item {
   };
   props?: Record<string, Prop>;
   pins: Pin[];
+  /** Pins of the chip that are not brought out but that a light on the board follows, for example GP25 on the Pico. */
+  internal?: string[];
   /** Groups of pins that are one wire inside the item. */
   joined?: string[][];
   drawing: Shape[];

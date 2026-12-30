@@ -559,7 +559,7 @@ export class Desk {
           const signal = light.signal;
           const pin = signal?.slice(signal.indexOf(':') + 1);
           const state = pin && this.live.read(placed.uid, pin)?.on;
-          const lit = signal === 'power' ? this.live.read(placed.uid, 'power')?.on : signal?.startsWith('pin-low:') ? state === false : state;
+          const lit = signal?.startsWith('pin-low:') ? state === false : state;
           if (!lit) continue;
           const color = Number.parseInt(light.color.slice(1), 16);
           shine(light.at, light.r * 3.6, color, 0.85);

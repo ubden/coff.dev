@@ -37,7 +37,7 @@ export const led = define<{ color: LedColor; d?: number; light?: LightSignal }>(
       { body: 'dome', at: [0, 0], r, z: 8.6 - r, material: ledMaterial(p.color) },
     ];
   },
-  lights: (p) => [{ at: [0, 0], r: (p.d ?? 5) / 2, color: LED_COLORS[p.color], signal: p.light }],
+  lights: (p) => [{ at: [0, 0], r: (p.d ?? 5) / 2, color: LED_COLORS[p.color], signal: p.light ?? 'lit' }],
 });
 
 const BANDS = ['#1c1a19', '#6b3f1f', '#d03a2b', '#ef7f1a', '#f2cd2e', '#3a9b4c', '#2f63c9', '#7d4bb0', '#8a8d90', '#f4f4f2'];

@@ -39,5 +39,8 @@ describe('validateItem', () => {
   it('finds a wrong folder', () => expect(validateItem(good, 'espressif/other')).toHaveLength(1));
   it('finds a broken drawing', () => expect(broken((i) => delete i.drawing[0].w)).toContain('broken number'));
   it('finds a symbol that would be cut off', () => expect(broken((i) => (i.drawing[0].at = [70, 10]))).toContain('cut off'));
+  it('finds a limit of a pin without a source', () => expect(broken((i) => (i.pins[0].limits = { railMilliampsMax: { value: 5, source: 'memory' } }))).toContain('not in the list of sources'));
+  it('finds a limit that cannot belong to one pin', () => expect(broken((i) => (i.pins[0].limits = { logicVolts: i.limits.logicVolts }))).toContain('cannot be given for one pin'));
+  it('finds a limit by a choice that does not exist', () => expect(broken((i) => (i.limits.logicVolts.by = { prop: 'color', values: { red: 1 } }))).toContain('is none'));
   it('finds a wrong I2C address', () => expect(broken((i) => (i.i2c = { addresses: ['0x9c'], source: 'guide' }))).toContain('7-bit'));
 });

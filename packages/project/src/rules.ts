@@ -1,4 +1,4 @@
-import { titleOf, type Item, type Text } from '@coff/catalog';
+import { limitOf, titleOf, type Item, type Text } from '@coff/catalog';
 import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 
@@ -128,7 +128,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const seen = new Set<string>();
     for (const to of k.real) {
       if (!isSignal(to) || to.pin.kind === 'output') continue;
-      const max = to.item.limits.ioVoltsMax?.value;
+      const max = limitOf(to.item, 'ioVoltsMax', to)?.value;
       const drivers = [
         ...k.rails.map((c) => ({ c, volts: c.pin.volts! })),
         ...k.real.flatMap((c) => {
@@ -310,8 +310,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
     }
     if (a.volts === undefined || !k.ground) return;
     const ohms = a.ohms + k.ohms;
-    const drop = item.limits.forwardVolts?.value;
-    const limit = item.limits.forwardMilliampsMax?.value;
+    const drop = limitOf(item, 'forwardVolts', placed)?.value;
+    const limit = limitOf(item, 'forwardMilliampsMax', placed)?.value;
     if (ohms <= 0) {
       add(
         'led-no-resistor',
@@ -322,9 +322,13 @@ export function checkProject(project: Project, items: Items): Finding[] {
       );
       return;
     }
-    if (drop === undefined || a.volts <= drop) return;
+    if (drop === undefined) return;
+    if (a.volts <= drop) {
+      add('led-dim', 'caution', t('LED yanmayabilir', 'The LED may stay dark'), t(`${me.tr} yanmak için yaklaşık ${v(drop, 'tr')} V ister, burada ${v(a.volts, 'tr')} V var. Kırmızı bir LED kullan ya da 5 V ile besle.`, `${me.en} needs about ${v(drop, 'en')} V to shine, there are ${v(a.volts, 'en')} V here. Use a red LED or feed it from 5 V.`), ends);
+      return;
+    }
     const milliamps = ((a.volts - drop) / ohms) * 1000;
-    const safe = a.pin?.item.limits.ioMilliampsSafe?.value;
+    const safe = a.pin && limitOf(a.pin.item, 'ioMilliampsSafe', a.pin)?.value;
     if (limit !== undefined && milliamps > limit)
       add('led-current', 'danger', t('LED\'den fazla akım geçiyor', 'Too much current through the LED'), t(`Yaklaşık ${v(Math.round(milliamps), 'tr')} mA geçer, LED en çok ${v(limit, 'tr')} mA'e dayanır. Daha büyük bir direnç kullan.`, `About ${v(Math.round(milliamps), 'en')} mA flow, the LED survives ${v(limit, 'en')} mA. Use a larger resistor.`), ends);
     else if (safe !== undefined && milliamps > safe)
@@ -411,7 +415,7 @@ export function powerBudget(project: Project, items: Items): PowerBudget[] {
     }
     if (!uses.size) continue;
     const list = [...uses.values()];
-    const max = rail.item.limits.railMilliampsMax?.value;
+    const max = limitOf(rail.item, 'railMilliampsMax', rail)?.value;
     out.push({
       uid: rail.placed.uid,
       pin: rail.pin.id,

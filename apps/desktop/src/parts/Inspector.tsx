@@ -204,7 +204,7 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
           <span>{text(T.name)}</span>
           <input type="text" value={placed.name ?? ''} placeholder={text(titleOf(item))} onChange={(e) => rename(e.target.value)} />
         </label>
-        <LimitTable item={item} />
+        <LimitTable item={item} props={placed.props} />
       </details>
       <div className="actions">
         <Button icon="book" label={text(T.open)} onClick={() => go({ screen: 'item', id: item.id })} />

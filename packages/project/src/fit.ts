@@ -1,4 +1,4 @@
-import type { Item, Pin, Text } from '@coff/catalog';
+import { BUS_FUNCTIONS, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
 
 export type FitLevel = 'ok' | 'extra' | 'no' | 'unknown';
 
@@ -20,6 +20,8 @@ const tr = (n: number): string => (Math.round(n * 100) / 100).toLocaleString('tr
 const en = (n: number): string => (Math.round(n * 100) / 100).toLocaleString('en-US');
 
 const BUS = ['I2C SDA', 'I2C SCL', 'SPI MOSI', 'SPI MISO', 'SPI SCK', 'SPI CS'];
+/** Pins with these jobs are kept free for them. */
+const RESERVED: readonly string[] = BUS_FUNCTIONS.filter((f) => /^(I2C|SPI|UART)/.test(f));
 const measures = (p: Pin): boolean => p.functions?.some((f) => f.startsWith('ADC')) ?? false;
 const risky = (p: Pin): number => (p.notes ?? []).reduce((s, n) => s + { info: 0, caution: 1, danger: 100 }[n.level], 0);
 
@@ -56,7 +58,7 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
         volts = rail.volts!;
         wiring.push([supply.id, rail.id]);
         const need = part.limits.supplyMilliampsPeak?.value ?? part.limits.supplyMilliamps?.value;
-        const can = board.limits.railMilliampsMax?.value;
+        const can = limitOf(board, 'railMilliampsMax', { pin: rail })?.value;
         if (part.category === 'motor') add('extra', t(`${tr(volts)} V ile çalışır, ama motor akımı için ayrı besleme önerilir. GND'leri birleştir.`, `It runs on ${en(volts)} V, but give the motor its own supply. Connect the grounds.`));
         else if (need !== undefined && can !== undefined && need > can) add('extra', t(`${tr(need)} mA çeker, kart en çok ${tr(can)} mA verir. Ayrı besleme gerekir.`, `It draws ${en(need)} mA, the board gives ${en(can)} mA at most. It needs its own supply.`));
         else add('ok', t(`${rail.id} pininden beslenir (${tr(volts)} V).`, `Runs from the ${rail.id} pin (${en(volts)} V).`));
@@ -88,7 +90,7 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
       pin = take(measures);
       if (!pin) add('no', t('Kartta gerilim ölçebilen pin yok. Ayrı bir ADC gerekir.', 'The board has no pin that can measure a voltage. It needs an extra ADC.'));
     } else if (words.includes('PWM')) pin = take((b) => b.functions?.includes('PWM') ?? false);
-    else pin = take((b) => (b.kind === 'io' || (b.kind === 'input' && p.kind === 'output')) && !b.functions?.some((f) => f.startsWith('UART') || f.startsWith('I2C') || f.startsWith('SPI')));
+    else pin = take((b) => (b.kind === 'io' || (b.kind === 'input' && p.kind === 'output')) && !b.functions?.some((f) => RESERVED.includes(f)));
     if (pin) wiring.push([p.id, pin.id]);
     else if (bus) add('unknown', t(`Kartta ${bus} pini işaretli değil.`, `The board has no pin marked ${bus}.`));
     toPart ||= p.kind !== 'output';

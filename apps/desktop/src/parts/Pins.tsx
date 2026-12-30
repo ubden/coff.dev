@@ -1,4 +1,4 @@
-import { LIMITS, type Item, type LimitName, type Pin, type Prop, type PropValues } from '@coff/catalog';
+import { LIMITS, limitOf, type Item, type LimitName, type Pin, type Prop, type PropValues } from '@coff/catalog';
 import { Fragment } from 'react';
 import { useApp, useText } from '../store.ts';
 import { FUNCTION_HELP, PIN_KIND, T } from '../texts.ts';
@@ -44,17 +44,17 @@ export function PinFacts({ item, pin }: { item: Item; pin: Pin }) {
       <details>
         <summary>{text(T.details)}</summary>
         {!!pin.functions?.length && <p className="tags">{pin.functions.map((f) => <code key={f}>{f}</code>)}</p>}
-        <LimitTable item={item} only={limits} />
+        <LimitTable item={item} only={limits} pin={pin} />
       </details>
     </>
   );
 }
 
-export function LimitTable({ item, only }: { item: Item; only?: LimitName[] }) {
+export function LimitTable({ item, only, pin, props }: { item: Item; only?: LimitName[]; pin?: Pin; props?: PropValues | undefined }) {
   const text = useText();
   const number = useNumber();
   const rows = (only ?? (Object.keys(LIMITS) as LimitName[])).flatMap((name) => {
-    const limit = item.limits[name];
+    const limit = limitOf(item, name, { ...(pin && { pin }), props });
     return limit ? [{ name, limit, info: LIMITS[name] }] : [];
   });
   if (!rows.length) return null;
