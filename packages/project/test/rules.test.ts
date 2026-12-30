@@ -239,6 +239,14 @@ describe('powerBudget', () => {
   });
 });
 
+it('counts a module with the bus on both edges once', () => {
+  const bme = catalogue.get('bme')!;
+  const twice = { ...bme, id: 'twice', pins: [...bme.pins, { ...bme.pins.find((p) => p.id === 'SDA')!, id: 'SDA2', at: [20, 0] as [number, number] }], joined: [['SDA', 'SDA2']] };
+  const project = build({ e: 'esp', a: 'bme' }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL');
+  project.items = project.items.map((i) => (i.uid === 'a' ? { ...i, item: 'twice' } : i));
+  expect(checkProject(project, new Map([...catalogue, ['twice', twice]])).map((f) => f.rule)).not.toContain('same-address');
+});
+
 describe('fitPart', () => {
   const get = (id: string) => catalogue.get(id)!;
   it('connects a 5 V sensor to a 5 V board', () => {
@@ -270,6 +278,17 @@ describe('fitPart', () => {
     const f = fitPart({ ...get('sonar'), pins: [...get('sonar').pins, { id: 'VM', kind: 'supply', at: [9, 9], ownSupply: true }] }, get('uno'));
     expect(f.level).toBe('extra');
     expect(f.rest).toEqual(['VM']);
+  });
+  it('gives every ground its wire, unless they are joined inside', () => {
+    const two = { ...get('sonar'), pins: [...get('sonar').pins, { id: 'GND2', kind: 'ground' as const, at: [9, 9] as [number, number] }] };
+    const grounds = (f: ReturnType<typeof fitPart>) => f.wiring.filter(([p]) => p.startsWith('GND')).map(([p]) => p);
+    expect(grounds(fitPart(two, get('uno')))).toEqual(['GND', 'GND2']);
+    expect(grounds(fitPart({ ...two, joined: [['GND', 'GND2']] }, get('uno')))).toEqual(['GND']);
+  });
+  it('does not put a bare coil on a power pin', () => {
+    const f = fitPart({ ...get('sonar'), limits: { coilOhms: { value: 42, source: 's' }, supplyVoltsMax: { value: 5, source: 's' } } }, get('uno'));
+    expect(f).toMatchObject({ level: 'extra', wiring: [] });
+    expect(f.reasons.at(-1)!.text.en).toContain('119 mA');
   });
   it('believes a sensor that stays below its supply voltage', () => expect(fitPart(get('warm'), get('esp'))).toMatchObject({ level: 'ok', wiring: [['VCC', '5V'], ['GND', 'GND'], ['OUT', 'IO4']] }));
   it('leaves pins alone that usually stay empty', () => expect(fitPart(get('bme'), get('esp')).wiring.map(([p]) => p)).not.toContain('INT'));

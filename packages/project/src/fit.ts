@@ -51,6 +51,13 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const rails = board.pins.filter((p) => p.kind === 'rail' && p.volts !== undefined);
   let volts: number | undefined;
   for (const own of part.pins.filter((p) => p.ownSupply)) add('extra', t(`${own.label ?? own.id} için pil ya da adaptör gerekir, karttan beslenmez. GND'leri birleştir.`, `${own.label ?? own.id} needs a battery or an adapter, not the board. Connect the grounds.`));
+  const coil = part.limits.coilOhms?.value;
+  if (supply && coil !== undefined) {
+    // A bare coil: it wants a signal, and more current than a pin has.
+    const drive = max ?? board.limits.logicVolts?.value ?? 5;
+    add('extra', t(`Pine doğrudan bağlanmaz: bobini ${tr(drive)} V'ta ${tr(Math.round((drive / coil) * 1000))} mA çeker. Araya transistör koy ve sürekli gerilim yerine ses sinyali (tone) ver.`, `Do not connect it to a pin directly: its coil draws ${en(Math.round((drive / coil) * 1000))} mA at ${en(drive)} V. Use a transistor, and send a tone instead of a steady voltage.`));
+    return { level: 'extra', reasons, wiring, rest: [] };
+  }
   if (supply && !supply.ownSupply) {
     if (min === undefined || max === undefined) add('unknown', t('Besleme gerilimi bilinmiyor.', 'The supply voltage is not known.'));
     else {
@@ -69,9 +76,13 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
       }
     }
   }
-  const ground = part.pins.find((p) => p.kind === 'ground');
   const boardGround = board.pins.find((p) => p.kind === 'ground');
-  if (ground && boardGround) wiring.push([ground.id, boardGround.id]);
+  // Grounds that are not joined inside the part each need their own wire.
+  const grounds = part.pins.filter((p) => p.kind === 'ground').sort((a, b) => Number(b.id.startsWith('GND')) - Number(a.id.startsWith('GND')));
+  for (const ground of boardGround ? grounds : []) {
+    const done = part.joined?.some((group) => group.includes(ground.id) && wiring.some(([p]) => p !== ground.id && group.includes(p)));
+    if (!done) wiring.push([ground.id, boardGround!.id]);
+  }
 
   // Signals
   const logic = board.limits.logicVolts?.value;

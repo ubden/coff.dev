@@ -286,7 +286,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
         );
     }
     // Two parts with one address
-    const bus = parts.filter((c) => has(c, 'I2C SDA') && c.item.i2c);
+    // A module may offer the bus on both of its edges; it is still one part.
+    const bus = parts.filter((c) => has(c, 'I2C SDA') && c.item.i2c).filter((c, i, all) => all.findIndex((o) => o.placed.uid === c.placed.uid) === i);
     const addressOf = (c: Contact) => circuit.addressOf(c.placed, c.item)!;
     const taken = new Set(bus.map(addressOf));
     const byAddress = new Map<string, Contact>();
