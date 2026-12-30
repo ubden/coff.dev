@@ -1,0 +1,174 @@
+import type { Target } from '@coff/canvas';
+import { titleOf, type Item, type PropValues } from '@coff/catalog';
+import { deskBox, emptyProject, fitPart, freshId, type End, type Project } from '@coff/project';
+import { useMemo, useState } from 'react';
+import { entries } from 'virtual:catalogue';
+import { Button } from '../parts/Button.tsx';
+import { DeskView } from '../parts/DeskView.tsx';
+import { Icon } from '../parts/Icon.tsx';
+import { Guide, Reasons } from '../parts/Inspector.tsx';
+import { LimitTable, PinFacts, PropFields } from '../parts/Pins.tsx';
+import { app, edit, go, loadItem, openProject, routeHash, useApp, useBoards, useItem, useText } from '../store.ts';
+import { FIT, PIN_KIND, T } from '../texts.ts';
+
+const TABS = ['overview', 'pins', 'wiring', 'compat', 'sources'] as const;
+type Tab = (typeof TABS)[number];
+
+export function ItemScreen({ id }: { id: string }) {
+  const text = useText();
+  const item = useItem(id);
+  if (!entries.some((e) => e.id === id)) return <p className="empty">{text(T.nothingFound)}</p>;
+  if (!item) return <p className="empty">{text(T.loading)}</p>;
+  return <Page item={item} />;
+}
+
+function Page({ item }: { item: Item }) {
+  const text = useText();
+  const items = useApp((s) => s.items);
+  const [tab, setTab] = useState<Tab>('overview');
+  const [picked, setPicked] = useState<Target | null>(null);
+  const [pointed, setPointed] = useState<End[]>([]);
+  const [props, setProps] = useState<PropValues>({});
+  const project = useMemo((): Project => ({ format: 1, name: '', items: [{ uid: 'x', item: item.id, at: [0, 0], rot: 0, ...(item.props ? { props } : {}) }], wires: [] }), [item, props]);
+
+  const pin = picked?.type === 'pin' ? item.pins.find((p) => p.id === picked.pin) : undefined;
+  const shape = picked?.type === 'symbol' ? item.drawing.find((s) => s.id === picked.id) : undefined;
+  const compares = item.kind === 'part' && item.category !== 'breadboard';
+  const tabs = TABS.filter((t) => (t === 'wiring' ? !!item.guide?.length : t === 'compat' ? compares : true));
+
+  return (
+    <div className="item">
+      <section className="item-drawing">
+        <DeskView project={project} items={items} picked={picked} pointed={pointed} locked fitKey={item.id} onPick={(t) => setPicked(t?.type === 'item' ? null : t)} />
+        {!picked && <p className="hint">{text(T.tapDrawing)}</p>}
+      </section>
+      <section className="item-text">
+        <Button look="plain" icon="back" label={text(T.back)} onClick={() => history.back()} />
+        <p className="over">{item.brand}</p>
+        <h1>{text(titleOf(item))}</h1>
+        <p className="lead">{text(item.summary)}</p>
+        <div className="actions">
+          <Button look="main" icon="plus" label={text(T.addToDesk)} onClick={() => void place(item)} />
+        </div>
+        {pin && (
+          <div className="card">
+            <h2>{pin.id}</h2>
+            <PinFacts item={item} pin={pin} />
+          </div>
+        )}
+        {shape?.title && shape.info && (
+          <div className="card">
+            <h2>{text(shape.title)}</h2>
+            <p>{text(shape.info)}</p>
+          </div>
+        )}
+        <div className="tabs" role="tablist">
+          {tabs.map((t) => (
+            <button key={t} type="button" role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>
+              {text({ overview: T.limits, pins: T.pins, wiring: T.wiring, compat: T.compat, sources: T.sources }[t])}
+            </button>
+          ))}
+        </div>
+        {tab === 'overview' && (
+          <>
+            {item.props && <PropFields props={item.props} values={props} onChange={(n, v) => setProps({ ...props, [n]: v })} />}
+            <LimitTable item={item} />
+          </>
+        )}
+        {tab === 'pins' && <PinTable item={item} onPick={(p) => setPicked({ type: 'pin', uid: 'x', pin: p })} />}
+        {tab === 'wiring' && <Guide item={item} onPoint={(pins) => setPointed(pins.map((p) => ['x', p]))} />}
+        {tab === 'compat' && <Compat item={item} />}
+        {tab === 'sources' && <Sources item={item} />}
+      </section>
+    </div>
+  );
+}
+
+function PinTable({ item, onPick }: { item: Item; onPick: (pin: string) => void }) {
+  const text = useText();
+  if (item.pins.length > 120) return <p className="quiet">{`${item.pins.length} ${text(T.pins).toLowerCase()}`}</p>;
+  return (
+    <table className="pins">
+      <tbody>
+        {item.pins.map((p) => (
+          <tr key={p.id} onClick={() => onPick(p.id)}>
+            <th scope="row">
+              <button type="button">{p.id}</button>
+            </th>
+            <td>{text(PIN_KIND[p.kind])}</td>
+            <td className="tags">{p.functions?.map((f) => <code key={f}>{f}</code>)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function Compat({ item }: { item: Item }) {
+  const text = useText();
+  const boards = useBoards();
+  const order = { ok: 0, extra: 1, unknown: 2, no: 3 };
+  const rows = boards.map((board) => ({ board, fit: fitPart(item, board) })).sort((a, b) => order[a.fit.level] - order[b.fit.level]);
+  return (
+    <>
+      <p className="quiet">{text(T.compatText)}</p>
+      <ul className="compat">
+        {rows.map(({ board, fit }) => (
+          <li key={board.id} className={`fit ${fit.level}`}>
+            <h3>
+              <a href={routeHash({ screen: 'item', id: board.id })}>{board.name}</a>
+              <span>{text(FIT[fit.level])}</span>
+            </h3>
+            <Reasons reasons={fit.reasons} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function Sources({ item }: { item: Item }) {
+  const text = useText();
+  return (
+    <>
+      <p className={`state ${item.review.state}`}>
+        <Icon name={item.review.state === 'checked' ? 'good' : 'unknown'} size={16} />
+        {text(item.review.state === 'checked' ? T.checked : T.draft)}
+      </p>
+      <ul className="sources">
+        {item.sources.map((s) => (
+          <li key={s.id}>
+            <a href={s.url} target="_blank" rel="noreferrer">
+              {s.title}
+            </a>
+            <span>{`${text(T.read)} ${s.accessed}`}</span>
+          </li>
+        ))}
+      </ul>
+      <h3>{text(T.drawingFrom)}</h3>
+      <p lang="en">{item.drawingSource}</p>
+      {item.review.open && (
+        <>
+          <h3>{text(T.stillOpen)}</h3>
+          <p lang="en">{item.review.open}</p>
+        </>
+      )}
+    </>
+  );
+}
+
+/** Puts the item next to what is on the desk and goes there. */
+async function place(item: Item): Promise<void> {
+  const { history, items, id } = app();
+  const now = history.now;
+  if (!now.items.length) return openProject({ ...emptyProject(now.name), items: [{ uid: 'i1', item: item.id, at: [0, 0], rot: 0 }] }, id);
+  await Promise.all(now.items.map((i) => loadItem(i.item)));
+  const boxes = now.items.flatMap((i) => {
+    const known = items.get(i.item);
+    return known ? [deskBox(i, known)] : [];
+  });
+  const right = Math.max(0, ...boxes.map((b) => b[0] + b[2]));
+  const top = Math.min(...boxes.map((b) => b[1]), Infinity);
+  edit({ ...now, items: [...now.items, { uid: freshId(now, 'i'), item: item.id, at: [right + 20, Number.isFinite(top) ? top : 0], rot: 0 }] });
+  go({ screen: 'desk' });
+}

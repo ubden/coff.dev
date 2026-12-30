@@ -1,0 +1,69 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { Item } from '@coff/catalog';
+import type { Items, Project } from '@coff/project';
+import { describe, expect, it } from 'vitest';
+import { parseRoute, routeHash, type Route } from '../src/route.ts';
+import { SampleSource } from '../src/sample.ts';
+import * as texts from '../src/texts.ts';
+
+describe('texts of the interface', () => {
+  const all: { tr: string; en: string }[] = [];
+  const walk = (x: unknown): void => {
+    if (!x || typeof x !== 'object' || x instanceof RegExp) return;
+    if ('tr' in x && 'en' in x) all.push(x as { tr: string; en: string });
+    else Object.values(x).forEach(walk);
+  };
+  walk({ ...texts });
+
+  it('exist in both languages', () => {
+    expect(all.length).toBeGreaterThan(80);
+    expect(all.filter((t) => !t.tr.trim() || !t.en.trim())).toEqual([]);
+  });
+
+  it('are not Turkish in the English column', () => {
+    expect(all.filter((t) => t.en !== 'Türkçe' && /[ğşıİçöü]/.test(t.en))).toEqual([]);
+  });
+});
+
+describe('addresses', () => {
+  const routes: Route[] = [
+    { screen: 'home' },
+    { screen: 'desk' },
+    { screen: 'parts' },
+    { screen: 'item', id: 'arduino/uno-r3' },
+    { screen: 'faults', query: 'rst:0x10 & "ğ" #1?' },
+    { screen: 'lessons', id: 'first-light' },
+    { screen: 'about' },
+  ];
+  it.each(routes)('come back the same: $screen', (r) => expect(parseRoute(routeHash(r))).toEqual(r));
+  it('fall back to the start page', () => {
+    expect(parseRoute('#/nowhere')).toEqual({ screen: 'home' });
+    expect(parseRoute('')).toEqual({ screen: 'home' });
+  });
+});
+
+describe('sample values', () => {
+  const read = (path: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, '../../..', path), 'utf8')) as Item;
+  const board = read('boards/espressif/esp32-devkitc-v4/board.json');
+  const items: Items = new Map([[board.id, board]]);
+  const project: Project = { format: 1, name: '', items: [{ uid: 'b', item: board.id, at: [0, 0], rot: 0 }], wires: [] };
+
+  it('always say that they are samples', () => expect(new SampleSource().kind).toBe('sample'));
+
+  it('leave pins alone that must not be used', () => {
+    const live = new SampleSource();
+    live.show(project, items);
+    const risky = board.pins.filter((p) => p.notes?.some((n) => n.level === 'danger')).map((p) => p.id);
+    expect(risky.length).toBeGreaterThan(0);
+    expect(risky.filter((id) => live.read('b', id)?.on !== undefined)).toEqual([]);
+  });
+
+  it('keep analog values inside what the pin can take', () => {
+    const live = new SampleSource();
+    live.show(project, items);
+    const volts = board.pins.flatMap((p) => live.read('b', p.id)?.volts ?? []);
+    expect(volts.length).toBe(2);
+    expect(Math.max(...volts)).toBeLessThanOrEqual(3.3);
+  });
+});

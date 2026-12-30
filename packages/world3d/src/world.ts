@@ -1,0 +1,430 @@
+import { hitBoxes, itemLights, type Item, type Point } from '@coff/catalog';
+import { sameTarget, WIRE_TONES, wirePoints, type Target } from '@coff/canvas';
+import { deskBox, pinDirection, pluggedHoles, toDesk, toItem, type End, type Items, type PinSource, type Placed, type Project } from '@coff/project';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { itemHeight, makeBody, pinTop, standing, type Body } from './body.ts';
+import { Glow } from './glow.ts';
+
+interface View {
+  placed: Placed;
+  item: Item;
+  key: string;
+  /** Height of the surface the item stands on. */
+  base: number;
+  matrix: THREE.Matrix4;
+}
+
+/** All items that look the same. They are drawn in one go, however many there are. */
+interface Kind {
+  body: Body;
+  meshes: THREE.InstancedMesh[];
+  uids: string[];
+}
+
+/** Parts of the tube of a wire: along it and around it. */
+const TUBE = [40, 8] as const;
+const FREE_PIN_HEIGHT = 6;
+
+/** The same project as on the desk, as bodies in space. */
+export class World {
+  private readonly renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  private readonly scene = new THREE.Scene();
+  private readonly camera = new THREE.PerspectiveCamera(32, 1, 1, 4000);
+  private readonly controls: OrbitControls;
+  private readonly sun = new THREE.DirectionalLight('#fff4e4', 2.1);
+  private readonly kinds = new Map<string, Kind>();
+  private readonly bodies = new THREE.Group();
+  private readonly glow = new Glow();
+  private readonly views = new Map<string, View>();
+  private readonly wires = new THREE.Group();
+  private readonly marks = new THREE.Group();
+  private readonly table = new THREE.Group();
+  private readonly end = new AbortController();
+  private readonly host: HTMLElement;
+  private readonly onPick: (target: Target | null) => void;
+  private project: Project = { format: 1, name: '', items: [], wires: [] };
+  private items: Items = new Map();
+  private live: PinSource | null = null;
+  private stopLive: (() => void) | null = null;
+  private picked: Target | null = null;
+  private frame = 0;
+
+  constructor(host: HTMLElement, onPick: (target: Target | null) => void) {
+    this.host = host;
+    this.onPick = onPick;
+    const { renderer, scene, camera, sun } = this;
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 0.9;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    // The light stands still, so shadows only change together with the project.
+    renderer.shadowMap.autoUpdate = false;
+    renderer.domElement.style.cssText = 'display:block;touch-action:none;outline:none';
+    host.append(renderer.domElement);
+
+    const room = new THREE.PMREMGenerator(renderer);
+    scene.environment = room.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.55;
+    room.dispose();
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.radius = 5;
+    sun.shadow.bias = -0.0006;
+    scene.add(sun, sun.target, new THREE.HemisphereLight('#cfe6ef', '#0c1216', 0.5), this.bodies, this.wires, this.marks, this.glow.points);
+
+    // The table is a pool of light on the background of the page and catches the shadows.
+    const table = new THREE.Mesh(new THREE.CircleGeometry(900, 64), new THREE.MeshBasicMaterial({ map: tableTexture(), transparent: true, depthWrite: false, toneMapped: false }));
+    const shade = new THREE.Mesh(new THREE.PlaneGeometry(1800, 1800), new THREE.ShadowMaterial({ opacity: 0.5 }));
+    shade.receiveShadow = true;
+    shade.position.y = 0.02;
+    for (const m of [table, shade]) m.rotation.x = -Math.PI / 2;
+    this.table.add(table, shade);
+    scene.add(this.table);
+
+    camera.position.set(0, 220, 220);
+    this.controls = new OrbitControls(camera, renderer.domElement);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.12;
+    this.controls.maxPolarAngle = Math.PI * 0.49;
+    this.controls.minDistance = 25;
+    this.controls.maxDistance = 1500;
+    this.controls.addEventListener('change', () => this.invalidate());
+
+    const { signal } = this.end;
+    let press: Point | null = null;
+    renderer.domElement.addEventListener('pointerdown', (e) => (press = [e.clientX, e.clientY]), { signal });
+    renderer.domElement.addEventListener(
+      'pointerup',
+      (e) => {
+        if (press && Math.hypot(e.clientX - press[0], e.clientY - press[1]) < 5) this.onPick(this.targetAt(e.clientX, e.clientY));
+        press = null;
+      },
+      { signal },
+    );
+    const size = new ResizeObserver(() => this.resize());
+    size.observe(host);
+    signal.addEventListener('abort', () => size.disconnect());
+    this.resize();
+  }
+
+  destroy(): void {
+    this.end.abort();
+    this.stopLive?.();
+    cancelAnimationFrame(this.frame);
+    this.controls.dispose();
+    for (const kind of this.kinds.values()) this.drop(kind);
+    this.clear(this.wires);
+    this.clear(this.marks);
+    this.glow.dispose();
+    this.scene.environment?.dispose();
+    this.renderer.dispose();
+    this.renderer.domElement.remove();
+  }
+
+  show(project: Project, items: Items): void {
+    if (project === this.project && items === this.items) return;
+    const first = !this.views.size;
+    this.project = project;
+    this.items = items;
+    this.views.clear();
+    const groups = new Map<string, View[]>();
+    for (const placed of project.items) {
+      const item = items.get(placed.item);
+      if (!item) continue;
+      const view: View = { placed, item, key: `${item.id} ${JSON.stringify(placed.props ?? {})}`, base: 0, matrix: new THREE.Matrix4() };
+      this.views.set(placed.uid, view);
+      const group = groups.get(view.key);
+      if (group) group.push(view);
+      else groups.set(view.key, [view]);
+    }
+    for (const [key, kind] of this.kinds) {
+      if (groups.has(key)) continue;
+      this.drop(kind);
+      this.kinds.delete(key);
+    }
+    for (const [key, group] of groups) {
+      let kind = this.kinds.get(key);
+      if (!kind) this.kinds.set(key, (kind = { body: makeBody(group[0]!.item, group[0]!.placed.props), meshes: [], uids: [] }));
+      if (kind.uids.length !== group.length) this.populate(kind, group.length);
+      kind.uids = group.map((v) => v.placed.uid);
+      group.forEach((view, i) => {
+        this.seat(view);
+        for (const mesh of kind.meshes) mesh.setMatrixAt(i, view.matrix);
+      });
+      for (const mesh of kind.meshes) {
+        mesh.instanceMatrix.needsUpdate = true;
+        mesh.boundingSphere = null;
+        mesh.boundingBox = null;
+      }
+    }
+    this.drawWires();
+    this.drawLive();
+    this.drawMarks();
+    if (first && this.views.size) this.fit();
+    this.renderer.shadowMap.needsUpdate = true;
+    this.invalidate();
+  }
+
+  private populate(kind: Kind, count: number): void {
+    for (const mesh of kind.meshes) {
+      this.bodies.remove(mesh);
+      mesh.dispose();
+    }
+    kind.meshes = kind.body.parts.map(({ geometry, material }) => {
+      const mesh = new THREE.InstancedMesh(geometry, material, count);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      this.bodies.add(mesh);
+      return mesh;
+    });
+  }
+
+  private drop(kind: Kind): void {
+    for (const mesh of kind.meshes) {
+      this.bodies.remove(mesh);
+      mesh.dispose();
+    }
+    kind.body.dispose();
+  }
+
+  setLive(source: PinSource | null): void {
+    this.stopLive?.();
+    this.live = source;
+    this.stopLive = source?.subscribe(() => this.drawLive()) ?? null;
+    this.drawLive();
+  }
+
+  pick(target: Target | null): void {
+    if (sameTarget(target, this.picked)) return;
+    this.picked = target;
+    this.drawMarks();
+  }
+
+  fit(): void {
+    const boxes = [...this.views.values()].map((v) => deskBox(v.placed, v.item));
+    if (!boxes.length) return;
+    const x0 = Math.min(...boxes.map((b) => b[0]));
+    const y0 = Math.min(...boxes.map((b) => b[1]));
+    const x1 = Math.max(...boxes.map((b) => b[0] + b[2]));
+    const y1 = Math.max(...boxes.map((b) => b[1] + b[3]));
+    const middle = new THREE.Vector3((x0 + x1) / 2, 4, (y0 + y1) / 2);
+    const radius = Math.max(24, Math.hypot(x1 - x0, y1 - y0) / 2);
+    const half = Math.atan(Math.tan((this.camera.fov * Math.PI) / 360) * Math.min(1, this.camera.aspect));
+    const far = (radius / Math.sin(half)) * 0.92;
+    this.controls.target.copy(middle);
+    this.table.position.set(middle.x, 0, middle.z);
+    this.table.scale.set(radius / 160, 1, radius / 160);
+    this.camera.position.copy(middle).add(new THREE.Vector3(0.18, 0.82, 0.72).normalize().multiplyScalar(far));
+    this.sun.target.position.copy(middle);
+    this.sun.position.copy(middle).add(new THREE.Vector3(-0.55, 1.2, -0.35).multiplyScalar(radius * 2.2));
+    this.renderer.shadowMap.needsUpdate = true;
+    const c = this.sun.shadow.camera;
+    c.left = c.bottom = -radius * 1.25;
+    c.right = c.top = radius * 1.25;
+    c.near = 1;
+    c.far = radius * 6;
+    c.updateProjectionMatrix();
+    this.controls.update();
+    this.invalidate();
+  }
+
+  zoomBy(factor: number): void {
+    const { target } = this.controls;
+    this.camera.position.sub(target).divideScalar(factor).add(target);
+    this.controls.update();
+    this.invalidate();
+  }
+
+  renderNow(): void {
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Puts an item on the table, on its own pins, or into a breadboard. */
+  private seat(view: View): void {
+    const { placed, item } = view;
+    let base = 0;
+    const onPins = item.pcb && standing(item) === 2.5;
+    if (item.category !== 'breadboard') {
+      const board = this.breadboards().find((o) => pluggedHoles(placed, item, o.placed, o.item).length);
+      if (board) base = itemHeight(board.item);
+      else if (onPins) base = FREE_PIN_HEIGHT;
+    }
+    view.base = base;
+    // Items turn around their middle.
+    const [w, h] = item.size;
+    view.matrix
+      .makeTranslation(placed.at[0] + w / 2, base, placed.at[1] + h / 2)
+      .multiply(new THREE.Matrix4().makeRotationY((-placed.rot * Math.PI) / 180))
+      .multiply(new THREE.Matrix4().makeTranslation(-w / 2, 0, -h / 2));
+  }
+
+  private breadboards(): View[] {
+    return [...this.views.values()].filter((v) => v.item.category === 'breadboard');
+  }
+
+  private spot([uid, pin]: End): { at: THREE.Vector3; out: number | undefined } | undefined {
+    const view = this.views.get(uid);
+    const p = view?.item.pins.find((x) => x.id === pin);
+    if (!view || !p) return undefined;
+    const [x, y] = toDesk(view.placed, view.item, p.at);
+    return { at: new THREE.Vector3(x, view.base + pinTop(view.item, p.style), y), out: pinDirection(view.placed, p) };
+  }
+
+  /** Wires of one colour are one body, plugs are another. */
+  private drawWires(): void {
+    this.clear(this.wires);
+    const tubes = new Map<string, { geometry: THREE.BufferGeometry[]; ids: string[] }>();
+    const plugs: { id: string; at: THREE.Vector3 }[] = [];
+    for (const wire of this.project.wires) {
+      const [a, b] = [this.spot(wire.from), this.spot(wire.to)];
+      if (!a || !b) continue;
+      const flat = wirePoints([a.at.x, a.at.z], [b.at.x, b.at.z], a.out, b.out);
+      const rise = Math.min(26, 7 + a.at.distanceTo(b.at) * 0.16);
+      const points = flat.filter((_, i) => i % 3 === 0).map(([x, y], i, all) => {
+        const t = i / (all.length - 1);
+        return new THREE.Vector3(x, a.at.y + (b.at.y - a.at.y) * t + Math.sin(Math.PI * t) ** 0.7 * rise, y);
+      });
+      let group = tubes.get(wire.color);
+      if (!group) tubes.set(wire.color, (group = { geometry: [], ids: [] }));
+      group.geometry.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), TUBE[0], 0.62, TUBE[1]));
+      group.ids.push(wire.id);
+      plugs.push({ id: wire.id, at: a.at }, { id: wire.id, at: b.at });
+    }
+    for (const [color, { geometry, ids }] of tubes) {
+      const mesh = new THREE.Mesh(mergeGeometries(geometry), new THREE.MeshStandardMaterial({ color: WIRE_TONES[color as keyof typeof WIRE_TONES] ?? WIRE_TONES.green!, roughness: 0.5 }));
+      for (const g of geometry) g.dispose();
+      mesh.userData.ids = ids;
+      this.wires.add(mesh);
+    }
+    if (plugs.length) {
+      const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(2.2, 6, 2.2), new THREE.MeshStandardMaterial({ color: '#181c1f', roughness: 0.6 }), plugs.length);
+      plugs.forEach(({ at }, i) => mesh.setMatrixAt(i, new THREE.Matrix4().makeTranslation(at.x, at.y + 2.6, at.z)));
+      mesh.userData.ids = plugs.map((p) => p.id);
+      this.wires.add(mesh);
+    }
+    for (const child of this.wires.children) child.castShadow = true;
+    this.invalidate();
+  }
+
+  private drawLive(): void {
+    const { live, glow } = this;
+    glow.begin();
+    for (const { placed, item, base } of live ? this.views.values() : []) {
+      const shine = (at: Point, height: number, size: number, color: string, alpha: number) => {
+        const [x, y] = toDesk(placed, item, at);
+        glow.add(x, base + height, y, size, color, alpha);
+      };
+      for (const pin of item.pins) if (live!.read(placed.uid, pin.id)?.on && pin.kind !== 'rail' && pin.kind !== 'supply') shine(pin.at, pinTop(item, pin.style) + 0.6, 6, '#2fd86f', 0.9);
+      const top = itemHeight(item, placed.props);
+      for (const light of itemLights(item, placed.props)) {
+        const pin = light.signal?.slice(light.signal.indexOf(':') + 1);
+        const on = live!.read(placed.uid, light.signal === 'power' ? 'power' : (pin ?? ''))?.on;
+        if (light.signal?.startsWith('pin-low:') ? on !== false : !on) continue;
+        shine(light.at, item.pcb ? standing(item) + 3 : top, light.r * 7, light.color, 1);
+      }
+    }
+    glow.end();
+    this.invalidate();
+  }
+
+  private drawMarks(): void {
+    this.clear(this.marks);
+    const t = this.picked;
+    if (!t || t.type === 'wire') return this.invalidate();
+    const view = this.views.get(t.uid);
+    if (!view) return this.invalidate();
+    const color = new THREE.MeshBasicMaterial({ color: t.type === 'item' ? '#6fd8ff' : '#ffffff' });
+    if (t.type === 'pin') {
+      const spot = this.spot([t.uid, t.pin]);
+      if (spot) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.18, 10, 40), color);
+        ring.rotation.x = Math.PI / 2;
+        ring.position.copy(spot.at).y += 0.3;
+        this.marks.add(ring);
+      }
+    } else {
+      const hit = t.type === 'symbol' ? hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id)?.box : undefined;
+      const [x, y, w, h] = hit ?? [0, 0, ...view.item.size];
+      const height = hit ? view.base + itemHeight(view.item) + 0.4 : view.base + 0.3;
+      const grow = hit ? 0.5 : 1.6;
+      const corners = ([[x - grow, y - grow], [x + w + grow, y - grow], [x + w + grow, y + h + grow], [x - grow, y + h + grow]] as Point[]).map((c) => toDesk(view.placed, view.item, c));
+      corners.forEach(([ax, ay], i) => {
+        const [bx, by] = corners[(i + 1) % 4]!;
+        const length = Math.hypot(bx - ax, by - ay);
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(length + 0.3, 0.3, 0.3), color);
+        bar.position.set((ax + bx) / 2, height, (ay + by) / 2);
+        bar.rotation.y = -Math.atan2(by - ay, bx - ax);
+        this.marks.add(bar);
+      });
+    }
+    this.invalidate();
+  }
+
+  private targetAt(clientX: number, clientY: number): Target | null {
+    const box = this.renderer.domElement.getBoundingClientRect();
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2(((clientX - box.left) / box.width) * 2 - 1, 1 - ((clientY - box.top) / box.height) * 2), this.camera);
+    const [hit] = ray.intersectObjects([this.bodies, this.wires], true);
+    if (!hit) return null;
+    const ids = hit.object.userData.ids as string[] | undefined;
+    if (ids) return { type: 'wire', id: ids[hit.instanceId ?? Math.floor(hit.faceIndex! / (TUBE[0] * TUBE[1] * 2))]! };
+    const kind = [...this.kinds.values()].find((k) => k.meshes.includes(hit.object as THREE.InstancedMesh));
+    const view = this.views.get(kind?.uids[hit.instanceId ?? -1] ?? '');
+    if (!view) return null;
+    const [u, v] = toItem(view.placed, view.item, [hit.point.x, hit.point.z]);
+    const pin = view.item.pins.map((p) => ({ p, d: Math.hypot(p.at[0] - u, p.at[1] - v) })).sort((a, b) => a.d - b.d)[0];
+    if (pin && pin.d < 1.25) return { type: 'pin', uid: view.placed.uid, pin: pin.p.id };
+    const symbol = hitBoxes(view.item, view.placed.props).find(({ box: [x, y, w, h] }) => u >= x && v >= y && u <= x + w && v <= y + h);
+    return symbol ? { type: 'symbol', uid: view.placed.uid, id: symbol.id } : { type: 'item', uid: view.placed.uid };
+  }
+
+  private clear(group: THREE.Group): void {
+    for (const child of [...group.children]) {
+      group.remove(child);
+      const mesh = child as THREE.Mesh;
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+      if (mesh instanceof THREE.InstancedMesh) mesh.dispose();
+    }
+  }
+
+  private resize(): void {
+    const { clientWidth: w, clientHeight: h } = this.host;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+    this.glow.setScale((this.renderer.domElement.height / 2) * this.camera.projectionMatrix.elements[5]!);
+    this.invalidate();
+  }
+
+  private invalidate(): void {
+    this.frame ||= requestAnimationFrame(() => {
+      this.frame = 0;
+      // With damping the camera keeps moving a little; "change" asks for the next picture.
+      this.controls.update();
+      this.renderNow();
+    });
+  }
+}
+
+/** Soft light in the middle that fades into the page. */
+function tableTexture(): THREE.Texture {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 512;
+  const ctx = canvas.getContext('2d')!;
+  const g = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
+  g.addColorStop(0, 'rgba(62,92,104,.55)');
+  g.addColorStop(0.3, 'rgba(44,68,78,.38)');
+  g.addColorStop(0.65, 'rgba(28,44,51,.14)');
+  g.addColorStop(1, 'rgba(20,34,41,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}

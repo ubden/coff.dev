@@ -9,7 +9,7 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'joined', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'joined', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes'];
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
@@ -44,6 +44,7 @@ export function validateItem(data: unknown, folder?: string): string[] {
   if ((item.kind === 'board') !== (item.category === 'board')) bad('category', 'boards and only boards use the category "board"');
   if (!item.brand) bad('brand', 'is missing');
   if (!item.name) bad('name', 'is missing');
+  if (item.title) text('title', item.title);
   text('summary', item.summary);
   if (!point('size', item.size)) return problems;
 

@@ -1,4 +1,4 @@
-import type { Item, Text } from '@coff/catalog';
+import { titleOf, type Item, type Text } from '@coff/catalog';
 import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 
@@ -13,7 +13,7 @@ export interface Finding {
 
 export interface PowerUse {
   uid: string;
-  name: string;
+  name: Text;
   milliamps?: number;
   peak?: number;
 }
@@ -21,7 +21,7 @@ export interface PowerUse {
 export interface PowerBudget {
   uid: string;
   pin: string;
-  name: string;
+  name: Text;
   volts: number;
   /** Known only when the maker states it. */
   max?: number;
@@ -34,8 +34,9 @@ export interface PowerBudget {
 const t = (tr: string, en: string): Text => ({ tr, en });
 const v = (n: number, lang: 'tr' | 'en'): string => (Math.round(n * 100) / 100).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
 const end = (c: Contact): End => [c.placed.uid, c.pin.id];
-export const nameOf = (p: Placed, item: Item): string => p.name ?? item.name;
-const name = (c: Contact): string => nameOf(c.placed, c.item);
+/** What the user calls it, or else the everyday name. */
+export const nameOf = (p: Placed, item: Item): Text => (p.name === undefined ? titleOf(item) : { tr: p.name, en: p.name });
+const name = (c: Contact): Text => nameOf(c.placed, c.item);
 const has = (c: Contact, f: string): boolean => c.pin.functions?.includes(f) ?? false;
 const canMeasure = (c: Contact): boolean => c.pin.functions?.some((f) => f.startsWith('ADC')) ?? false;
 
@@ -101,8 +102,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
         'danger',
         t('Kısa devre', 'Short circuit'),
         t(
-          `${name(r)} üzerindeki ${r.pin.id} doğrudan GND'ye bağlı. Kartı takma; önce bu bağlantıyı ayır.`,
-          `${r.pin.id} of ${name(r)} is connected straight to GND. Do not plug the board in; take this connection apart first.`,
+          `${name(r).tr} üzerindeki ${r.pin.id} doğrudan GND'ye bağlı. Kartı takma; önce bu bağlantıyı ayır.`,
+          `${r.pin.id} of ${name(r).en} is connected straight to GND. Do not plug the board in; take this connection apart first.`,
         ),
         [end(r), end(k.grounds[0]!)],
       );
@@ -145,8 +146,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
           'danger',
           t('Pine fazla gerilim geliyor', 'Too much voltage on a pin'),
           t(
-            `${name(worst.c)} ${worst.c.pin.id} pininden ${v(worst.volts, 'tr')} V geliyor. ${name(to)} ${to.pin.id} en çok ${v(max, 'tr')} V'a dayanır. ${fromSignal ? 'Araya seviye çevirici ya da iki dirençli gerilim bölücü koy.' : 'Bu pini daha düşük gerilime bağla.'}`,
-            `${worst.c.pin.id} of ${name(worst.c)} gives ${v(worst.volts, 'en')} V. ${to.pin.id} of ${name(to)} survives ${v(max, 'en')} V at most. ${fromSignal ? 'Put a level shifter or a divider made of two resistors in between.' : 'Connect this pin to a lower voltage.'}`,
+            `${name(worst.c).tr} ${worst.c.pin.id} pininden ${v(worst.volts, 'tr')} V geliyor. ${name(to).tr} ${to.pin.id} en çok ${v(max, 'tr')} V'a dayanır. ${fromSignal ? 'Araya seviye çevirici ya da iki dirençli gerilim bölücü koy.' : 'Bu pini daha düşük gerilime bağla.'}`,
+            `${worst.c.pin.id} of ${name(worst.c).en} gives ${v(worst.volts, 'en')} V. ${to.pin.id} of ${name(to).en} survives ${v(max, 'en')} V at most. ${fromSignal ? 'Put a level shifter or a divider made of two resistors in between.' : 'Connect this pin to a lower voltage.'}`,
           ),
           [end(worst.c), end(to)],
         );
@@ -161,8 +162,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
           'caution',
           t('Sinyal zayıf kalabilir', 'The signal may be too weak'),
           t(
-            `${name(best.c)} ${v(best.volts, 'tr')} V verir, ${name(to)} ise ancak ${v(high, 'tr')} V'tan sonrasını kesin olarak "1" sayar. Bazen çalışır, bazen çalışmaz.`,
-            `${name(best.c)} gives ${v(best.volts, 'en')} V, but ${name(to)} only counts ${v(high, 'en')} V and more as "1" for certain. It may work one day and fail the next.`,
+            `${name(best.c).tr} ${v(best.volts, 'tr')} V verir, ${name(to).tr} ise ancak ${v(high, 'tr')} V'tan sonrasını kesin olarak "1" sayar. Bazen çalışır, bazen çalışmaz.`,
+            `${name(best.c).en} gives ${v(best.volts, 'en')} V, but ${name(to).en} only counts ${v(high, 'en')} V and more as "1" for certain. It may work one day and fail the next.`,
           ),
           [end(best.c), end(to)],
         );
@@ -179,7 +180,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
             'swapped-i2c',
             'caution',
             t('SDA ile SCL yer değiştirmiş', 'SDA and SCL are swapped'),
-            t(`${name(part)} ${part.pin.id}, kartın ${b.slice(4)} pinine gidiyor. İki kabloyu yer değiştir.`, `${part.pin.id} of ${name(part)} goes to the ${b.slice(4)} pin of the board. Swap the two wires.`),
+            t(`${name(part).tr} ${part.pin.id}, kartın ${b.slice(4)} pinine gidiyor. İki kabloyu yer değiştir.`, `${part.pin.id} of ${name(part).en} goes to the ${b.slice(4)} pin of the board. Swap the two wires.`),
             [end(part), end(wrong)],
           );
       }
@@ -191,7 +192,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
             'swapped-uart',
             'caution',
             t('TX ile RX çapraz bağlanmalı', 'TX and RX must cross over'),
-            t(`${name(part)} ${part.pin.id}, kartın aynı adlı pinine gidiyor. TX karşı tarafın RX'ine, RX de TX'ine bağlanır.`, `${part.pin.id} of ${name(part)} goes to the pin with the same name. TX belongs to the RX of the other side and the other way round.`),
+            t(`${name(part).tr} ${part.pin.id}, kartın aynı adlı pinine gidiyor. TX karşı tarafın RX'ine, RX de TX'ine bağlanır.`, `${part.pin.id} of ${name(part).en} goes to the pin with the same name. TX belongs to the RX of the other side and the other way round.`),
             [end(part), end(same)],
           );
       }
@@ -201,7 +202,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
           'not-analog',
           'caution',
           t('Bu pin gerilim ölçemez', 'This pin cannot measure a voltage'),
-          t(`${name(part)} bir gerilim veriyor, ama ${digital.pin.id} yalnız 0 ve 1 okur. Analog bir pin seç.`, `${name(part)} gives a voltage, but ${digital.pin.id} only reads 0 and 1. Choose an analog pin.`),
+          t(`${name(part).tr} bir gerilim veriyor, ama ${digital.pin.id} yalnız 0 ve 1 okur. Analog bir pin seç.`, `${name(part).en} gives a voltage, but ${digital.pin.id} only reads 0 and 1. Choose an analog pin.`),
           [end(part), end(digital)],
         );
     }
@@ -217,8 +218,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
           'caution',
           t('İki parçanın adresi aynı', 'Two parts have the same address'),
           t(
-            `${name(first)} ile ${name(c)} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${c.item.i2c!.addresses.length > 1 ? ` Birinin adresini ${c.item.i2c!.addresses[1]} yap.` : ''}`,
-            `${name(first)} and ${name(c)} both use the address ${address} on this bus, so the board cannot tell them apart.${c.item.i2c!.addresses.length > 1 ? ` Set one of them to ${c.item.i2c!.addresses[1]}.` : ''}`,
+            `${name(first).tr} ile ${name(c).tr} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${c.item.i2c!.addresses.length > 1 ? ` Birinin adresini ${c.item.i2c!.addresses[1]} yap.` : ''}`,
+            `${name(first).en} and ${name(c).en} both use the address ${address} on this bus, so the board cannot tell them apart.${c.item.i2c!.addresses.length > 1 ? ` Set one of them to ${c.item.i2c!.addresses[1]}.` : ''}`,
           ),
           [end(first), end(c)],
         );
@@ -250,17 +251,17 @@ export function checkProject(project: Project, items: Items): Finding[] {
             'motor-on-pin',
             'danger',
             t('Motor pinden beslenmez', 'A pin cannot feed a motor'),
-            t(`${me} ${onSignal.pin.id} pininden besleniyor. Motor pinin verebileceğinden çok akım çeker; ayrı besleme kullan ve GND'leri birleştir.`, `${me} is fed from ${onSignal.pin.id}. A motor draws far more than a pin can give; use a separate supply and connect the grounds.`),
+            t(`${me.tr} ${onSignal.pin.id} pininden besleniyor. Motor pinin verebileceğinden çok akım çeker; ayrı besleme kullan ve GND'leri birleştir.`, `${me.en} is fed from ${onSignal.pin.id}. A motor draws far more than a pin can give; use a separate supply and connect the grounds.`),
             [[placed.uid, p.id], end(onSignal)],
           );
         else if (supplies.length === 1)
-          add('no-supply', 'caution', t('Beslemesi eksik', 'No supply'), t(`${me} için ${p.label ?? p.id} pini bir güç pinine bağlı değil.`, `${p.label ?? p.id} of ${me} is not connected to a power pin.`), [[placed.uid, p.id]]);
+          add('no-supply', 'caution', t('Beslemesi eksik', 'No supply'), t(`${me.tr} için ${p.label ?? p.id} pini bir güç pinine bağlı değil.`, `${p.label ?? p.id} of ${me.en} is not connected to a power pin.`), [[placed.uid, p.id]]);
       } else if (max !== undefined && volts > max + 0.001)
         add(
           'supply-high',
           'danger',
           t('Besleme gerilimi fazla', 'Supply voltage too high'),
-          t(`${me} en çok ${v(max, 'tr')} V ister, ${v(volts, 'tr')} V geliyor.`, `${me} takes ${v(max, 'en')} V at most, but gets ${v(volts, 'en')} V.`),
+          t(`${me.tr} en çok ${v(max, 'tr')} V ister, ${v(volts, 'tr')} V geliyor.`, `${me.en} takes ${v(max, 'en')} V at most, but gets ${v(volts, 'en')} V.`),
           [[placed.uid, p.id], end(k!.rails[0]!)],
         );
       else if (min !== undefined && volts < min - 0.001)
@@ -268,7 +269,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
           'supply-low',
           'caution',
           t('Besleme gerilimi az', 'Supply voltage too low'),
-          t(`${me} en az ${v(min, 'tr')} V ister, ${v(volts, 'tr')} V geliyor. Hiç çalışmayabilir ya da yanlış ölçebilir.`, `${me} needs ${v(min, 'en')} V at least, but gets ${v(volts, 'en')} V. It may not start or may measure wrongly.`),
+          t(`${me.tr} en az ${v(min, 'tr')} V ister, ${v(volts, 'tr')} V geliyor. Hiç çalışmayabilir ya da yanlış ölçebilir.`, `${me.en} needs ${v(min, 'en')} V at least, but gets ${v(volts, 'en')} V. It may not start or may measure wrongly.`),
           [[placed.uid, p.id], end(k!.rails[0]!)],
         );
     }
@@ -276,7 +277,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     // Ground of the part
     const grounds = item.pins.filter((p) => p.kind === 'ground');
     if (grounds.length && !givesPower(item) && !grounds.some((p) => netOf(placed, p.id)?.grounds.some((c) => c.placed.uid !== placed.uid && givesPower(c.item))))
-      add('no-ground', 'caution', t('GND bağlı değil', 'GND is not connected'), t(`${me} için GND pini kartın GND'sine gitmiyor. GND olmadan akım geri dönemez.`, `The GND pin of ${me} does not reach the GND of the board. Without it the current has no way back.`), [[placed.uid, grounds[0]!.id]]);
+      add('no-ground', 'caution', t('GND bağlı değil', 'GND is not connected'), t(`${me.tr} için GND pini kartın GND'sine gitmiyor. GND olmadan akım geri dönemez.`, `The GND pin of ${me.en} does not reach the GND of the board. Without it the current has no way back.`), [[placed.uid, grounds[0]!.id]]);
 
     // Small motor straight on a pin
     if (item.category === 'motor' && !supplies.length) {
@@ -286,7 +287,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
           'motor-on-pin',
           'danger',
           t('Motor pinden beslenmez', 'A pin cannot feed a motor'),
-          t(`${me} doğrudan ${on.pin.id} pinine bağlı. Pin bozulabilir; araya motor sürücü ya da transistör koy.`, `${me} is connected straight to ${on.pin.id}. The pin can be damaged; put a motor driver or a transistor in between.`),
+          t(`${me.tr} doğrudan ${on.pin.id} pinine bağlı. Pin bozulabilir; araya motor sürücü ya da transistör koy.`, `${me.en} is connected straight to ${on.pin.id}. The pin can be damaged; put a motor driver or a transistor in between.`),
           [end(on)],
         );
     }
@@ -295,7 +296,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
   }
 
   /** A light needs a resistor in its way and the right direction. */
-  function checkLed(placed: Placed, item: Item, me: string): void {
+  function checkLed(placed: Placed, item: Item, me: Text): void {
     const plus = item.pins.find((p) => p.id === 'A');
     const minus = item.pins.find((p) => p.id === 'K');
     if (!plus || !minus) return;
@@ -304,7 +305,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
     if (!a || !k) return;
     const ends: End[] = [[placed.uid, plus.id], [placed.uid, minus.id]];
     if (a.ground && (k.volts ?? 0) > 0 && !k.ground) {
-      add('led-reversed', 'caution', t('LED ters bağlı', 'The LED is the wrong way round'), t(`${me} için uzun bacak (A) artı tarafa, kısa bacak (K) GND tarafına gelmeli.`, `The long leg (A) of ${me} belongs to the plus side, the short leg (K) to GND.`), ends);
+      add('led-reversed', 'caution', t('LED ters bağlı', 'The LED is the wrong way round'), t(`${me.tr} için uzun bacak (A) artı tarafa, kısa bacak (K) GND tarafına gelmeli.`, `The long leg (A) of ${me.en} belongs to the plus side, the short leg (K) to GND.`), ends);
       return;
     }
     if (a.volts === undefined || !k.ground) return;
@@ -316,7 +317,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
         'led-no-resistor',
         'danger',
         t('LED dirençsiz bağlı', 'LED without a resistor'),
-        t(`${me} ile kart arasında direnç yok; akımı sınırlayan bir şey olmadığı için LED ya da pin yanabilir. Araya 220 Ω koy.`, `There is no resistor between ${me} and the board. Nothing limits the current, so the LED or the pin can burn out. Add 220 Ω.`),
+        t(`${me.tr} ile kart arasında direnç yok; akımı sınırlayan bir şey olmadığı için LED ya da pin yanabilir. Araya 220 Ω koy.`, `There is no resistor between ${me.en} and the board. Nothing limits the current, so the LED or the pin can burn out. Add 220 Ω.`),
         ends,
       );
       return;
@@ -366,7 +367,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
           'no-common-ground',
           'caution',
           t('GND\'ler birleşik değil', 'The grounds are not connected'),
-          t(`${nameOf(first!.placed, first!.item)} ile ${nameOf(s.placed, s.item)} arasında GND bağlantısı yok. Aralarındaki sinyaller anlamsız kalır.`, `${nameOf(first!.placed, first!.item)} and ${nameOf(s.placed, s.item)} do not share GND. Signals between them have no meaning.`),
+          t(`${nameOf(first!.placed, first!.item).tr} ile ${nameOf(s.placed, s.item).tr} arasında GND bağlantısı yok. Aralarındaki sinyaller anlamsız kalır.`, `${nameOf(first!.placed, first!.item).en} and ${nameOf(s.placed, s.item).en} do not share GND. Signals between them have no meaning.`),
           [first!, s].flatMap(({ placed, item }) => item.pins.filter((p) => p.kind === 'ground').slice(0, 1).map((p): End => [placed.uid, p.id])),
         );
   }
@@ -377,7 +378,7 @@ export function checkProject(project: Project, items: Items): Finding[] {
       'power',
       'danger',
       t('Besleme yetmez', 'The supply is too weak'),
-      t(`${b.name} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(b.total, 'tr')} mA ister. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name} gives ${v(b.max, 'en')} mA at most, the parts want ${v(b.total, 'en')} mA. Use a separate supply.`),
+      t(`${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(b.total, 'tr')} mA ister. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most, the parts want ${v(b.total, 'en')} mA. Use a separate supply.`),
       [[b.uid, b.pin]],
     );
   }

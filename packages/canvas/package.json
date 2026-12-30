@@ -4,11 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT OR Apache-2.0",
-  "exports": {
-    ".": "./src/index.ts"
-  },
+  "exports": "./src/index.ts",
   "dependencies": {
     "@coff/catalog": "*",
+    "@coff/project": "*",
     "pixi.js": "8.24.0"
   }
 }

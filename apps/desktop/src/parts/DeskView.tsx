@@ -1,0 +1,78 @@
+import { Desk, type DeskEvents, type Target } from '@coff/canvas';
+import type { End, Items, PinSource, Project } from '@coff/project';
+import { useEffect, useRef, useState, type Ref } from 'react';
+import { useApp, useText } from '../store.ts';
+import { T } from '../texts.ts';
+
+interface Props {
+  project: Project;
+  items: Items;
+  picked: Target | null;
+  pointed?: End[];
+  live?: PinSource | null;
+  locked?: boolean;
+  /** Changes when the view should show everything again. */
+  fitKey?: string;
+  desk?: Ref<Desk | null>;
+  onPick?: (t: Target | null) => void;
+  onEdit?: (p: Project) => void;
+  onHover?: DeskEvents['hover'];
+  onWiring?: DeskEvents['wiring'];
+}
+
+const NONE: End[] = [];
+
+/** React shell around the drawing. */
+export function DeskView(props: Props) {
+  const { project, items, picked, pointed = NONE, live = null, locked = false, fitKey = '' } = props;
+  const host = useRef<HTMLDivElement>(null);
+  const latest = useRef(props);
+  latest.current = props;
+  const [desk, setDesk] = useState<Desk | null>(null);
+  const [failed, setFailed] = useState(false);
+  const lang = useApp((s) => s.lang);
+  const text = useText();
+
+  useEffect(() => {
+    let gone = false;
+    let made: Desk | null = null;
+    Desk.create(host.current!, {
+      pick: (t) => latest.current.onPick?.(t),
+      edit: (p) => latest.current.onEdit?.(p),
+      hover: (t, x, y) => latest.current.onHover?.(t, x, y),
+      wiring: (e) => latest.current.onWiring?.(e),
+    }).then(
+      (d) => {
+        if (gone) return d.destroy();
+        made = d;
+        setDesk(d);
+        hand(latest.current.desk, d);
+      },
+      () => !gone && setFailed(true),
+    );
+    return () => {
+      gone = true;
+      made?.destroy();
+      hand(latest.current.desk, null);
+    };
+  }, []);
+
+  useEffect(() => desk?.setLang(lang), [desk, lang]);
+  useEffect(() => desk?.setLocked(locked), [desk, locked]);
+  useEffect(() => desk?.show(project, items), [desk, project, items]);
+  useEffect(() => desk?.setLive(live), [desk, live, lang]);
+  useEffect(() => desk?.pick(picked), [desk, picked]);
+  useEffect(() => desk?.point(pointed), [desk, pointed]);
+  useEffect(() => desk?.fit(undefined, true), [desk, fitKey]);
+
+  return (
+    <div className="drawing" ref={host}>
+      {failed && <p className="empty">{text(T.noGraphics)}</p>}
+    </div>
+  );
+}
+
+function hand(ref: Ref<Desk | null> | undefined, value: Desk | null): void {
+  if (typeof ref === 'function') ref(value);
+  else if (ref) ref.current = value;
+}

@@ -1,0 +1,37 @@
+const PATHS = {
+  back: 'M15 5l-7 7 7 7',
+  close: 'M6 6l12 12M18 6L6 18',
+  undo: 'M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-1',
+  redo: 'M15 7l5 5-5 5M20 12H10a5 5 0 0 0 0 10h1',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2L21 21',
+  plus: 'M12 5v14M5 12h14',
+  minus: 'M5 12h14',
+  fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  turn: 'M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+  trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
+  wire: 'M4 6v4a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4M4 3v3M20 18v3',
+  warn: 'M12 4L2.5 20h19zM12 10v5M12 17.6v.4',
+  danger: 'M8 3h8l5 5v8l-5 5H8l-5-5V8zM12 7.5v6M12 16.2v.4',
+  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.6v.4',
+  good: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.2l2.8 2.8L16 9.6',
+  unknown: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.6M12 16.4v.4',
+  save: 'M12 4v11M7.5 11L12 15.5 16.5 11M4 19h16',
+  open: 'M3 7V5h6l2 2h10v12H3z',
+  bolt: 'M13 3L5 14h6l-1 7 8-11h-6z',
+  pulse: 'M3 12h4l2.5-6 5 12 2.5-6h4',
+  book: 'M5 4h9a5 5 0 0 1 5 5v11H9a4 4 0 0 1-4-4zM5 16a4 4 0 0 1 4-4h10',
+  chip: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4',
+  panel: 'M4 5h16v14H4zM10 5v14',
+  link: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+  return (
+    <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={PATHS[name]} />
+    </svg>
+  );
+}

@@ -1,0 +1,896 @@
+import { BLEED, hitBoxes, itemLights, type Item, type Lang, type Point } from '@coff/catalog';
+import {
+  buildNets,
+  deskBox,
+  freshId,
+  GRID,
+  pinDirection,
+  pluggedHoles,
+  snap,
+  toDesk,
+  toItem,
+  WIRE_COLORS,
+  type End,
+  type Items,
+  type Nets,
+  type PinSource,
+  type Placed,
+  type Project,
+  type Wire,
+  type WireColor,
+} from '@coff/project';
+import { Application, CanvasSource, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
+import { Pictures } from './raster.ts';
+import { distanceTo, WIRE_TONES, wirePoints } from './wire.ts';
+
+/** Units of the scene per millimetre. Pixi rounds curves too coarsely when a circle is only one unit wide. */
+const U = 10;
+const MIN_ZOOM = 1.1;
+const MAX_ZOOM = 60;
+const LIVE = 0x2fd86f;
+const MONO = 'JetBrains Mono, Consolas, monospace';
+const SANS = 'Instrument Sans Variable, Segoe UI, sans-serif';
+
+export type Target =
+  | { type: 'pin'; uid: string; pin: string }
+  | { type: 'symbol'; uid: string; id: string }
+  | { type: 'item'; uid: string }
+  | { type: 'wire'; id: string };
+
+export interface DeskEvents {
+  /** The user picked something, or nothing. */
+  pick(target: Target | null): void;
+  /** The user moved or wired something. */
+  edit(project: Project): void;
+  /** What is under the pointer, for a small tip next to it. */
+  hover?(target: Target | null, x: number, y: number): void;
+  /** Wiring from a pin began or ended. */
+  wiring?(from: End | null): void;
+}
+
+/** Names beside a board fade in once they are large enough to read. */
+const labelAlpha = (zoom: number): number => Math.max(0, Math.min(1, (zoom * GRID - 11) / 3));
+
+export const sameTarget = (a: Target | null, b: Target | null): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+interface View {
+  placed: Placed;
+  item: Item;
+  sprite: Sprite;
+  /** Light around pins and lamps. Lies in a layer of its own because it is added to what is below. */
+  glow: Container;
+  dots: Graphics;
+  labels: Container | null;
+  step: number;
+}
+
+interface WireView {
+  wire: Wire;
+  points: Point[];
+  graphics: Graphics;
+}
+
+type Gesture =
+  | { kind: 'pan'; x: number; y: number; moved: boolean; keep: boolean }
+  | { kind: 'item'; uid: string; start: Point; moved: boolean; origin: Map<string, Point>; target: Target }
+  | { kind: 'wire'; from: End; at: Point; moved: boolean; sticky: boolean }
+  | { kind: 'pinch'; distance: number; middle: Point };
+
+/** The desk: shows a project, lets the user move and wire things and says what was picked. */
+export class Desk {
+  private readonly app = new Application();
+  /** A render group: panning and zooming only move it, its contents stay on the graphics card. */
+  private readonly world = new Container({ isRenderGroup: true });
+  private readonly itemLayer = new Container();
+  private readonly dotLayer = new Container();
+  private readonly glowLayer = new Container();
+  private readonly wireLayer = new Container();
+  private readonly labelLayer = new Container();
+  private readonly marks = new Graphics();
+  private readonly draft = new Graphics();
+  private readonly pictures = new Pictures();
+  private readonly views = new Map<string, View>();
+  private readonly wires = new Map<string, WireView>();
+  private readonly pointers = new Map<number, Point>();
+  private readonly end = new AbortController();
+  private readonly host: HTMLElement;
+  private readonly events: DeskEvents;
+
+  private items: Items = new Map();
+  private project: Project = { format: 1, name: '', items: [], wires: [] };
+  private picked: Target | null = null;
+  private hovered: Target | null = null;
+  private pointed: End[] = [];
+  private live: PinSource | null = null;
+  private stopLive: (() => void) | null = null;
+  private lang: Lang = 'tr';
+  private zoom = 6;
+  private center: Point = [0, 0];
+  private gesture: Gesture | null = null;
+  private frame = 0;
+  private sharpen = 0;
+  private glide: { from: [Point, number]; to: [Point, number]; start: number } | null = null;
+  private glowTexture = Texture.EMPTY;
+  private ready = false;
+  private destroyed = false;
+  private onlyShow = false;
+
+  private constructor(host: HTMLElement, events: DeskEvents) {
+    this.host = host;
+    this.events = events;
+  }
+
+  static async create(host: HTMLElement, events: DeskEvents): Promise<Desk> {
+    const desk = new Desk(host, events);
+    await Promise.all([
+      desk.app.init({ backgroundAlpha: 0, antialias: true, autoStart: false, autoDensity: true, resolution: window.devicePixelRatio || 1, preference: 'webgl', width: host.clientWidth || 1, height: host.clientHeight || 1 }),
+      // Names on boards are drawn once, so the letters have to be there before.
+      ...['600 16px "Instrument Sans Variable"', '700 16px "Instrument Sans Variable"', '500 16px "JetBrains Mono"'].map((f) => document.fonts.load(f).catch(() => [])),
+    ]);
+    if (!desk.destroyed) desk.begin();
+    return desk;
+  }
+
+  private begin(): void {
+    const { app, world } = this;
+    app.stage.addChild(world);
+    world.addChild(this.itemLayer, this.marks, this.wireLayer, this.glowLayer, this.dotLayer, this.draft, this.labelLayer);
+    app.stage.eventMode = 'none';
+    this.glowTexture = glowPicture();
+    this.host.append(app.canvas);
+    app.canvas.style.cssText += ';display:block;touch-action:none;outline:none';
+    this.ready = true;
+
+    const { signal } = this.end;
+    const c = app.canvas;
+    c.addEventListener('pointerdown', (e) => this.down(e), { signal });
+    c.addEventListener('pointermove', (e) => this.move(e), { signal });
+    c.addEventListener('pointerup', (e) => this.up(e), { signal });
+    c.addEventListener('pointercancel', (e) => this.up(e), { signal });
+    c.addEventListener('pointerleave', () => this.setHover(null, 0, 0), { signal });
+    c.addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
+    c.addEventListener('wheel', (e) => this.wheel(e), { signal, passive: false });
+    const size = new ResizeObserver(() => this.resize());
+    size.observe(this.host);
+    signal.addEventListener('abort', () => size.disconnect());
+    this.resize();
+    this.sync();
+  }
+
+  destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.end.abort();
+    this.stopLive?.();
+    cancelAnimationFrame(this.frame);
+    clearTimeout(this.sharpen);
+    if (!this.ready) return;
+    this.pictures.destroy();
+    this.app.destroy(true, { children: true });
+  }
+
+  // What to show
+
+  private get nets(): Nets {
+    return buildNets(this.project, this.items);
+  }
+
+  show(project: Project, items: Items): void {
+    if (project === this.project && items === this.items) return;
+    this.project = project;
+    this.items = items;
+    this.sync();
+  }
+
+  setLang(lang: Lang): void {
+    this.lang = lang;
+  }
+
+  /** Looking only: nothing can be moved or wired. */
+  setLocked(locked: boolean): void {
+    this.onlyShow = locked;
+  }
+
+  pick(target: Target | null): void {
+    if (sameTarget(target, this.picked)) return;
+    this.picked = target;
+    this.syncLabels();
+    this.drawMarks();
+  }
+
+  /** Draws attention to pins, for example those named in a warning or a wiring step. */
+  point(pins: End[]): void {
+    this.pointed = pins;
+    this.drawMarks();
+  }
+
+  setLive(source: PinSource | null): void {
+    this.stopLive?.();
+    this.live = source;
+    this.stopLive = source?.subscribe(() => this.drawLive()) ?? null;
+    this.syncLabels();
+    this.drawLive();
+  }
+
+  /** Starts a wire at a pin; the next pin that is clicked ends it. */
+  startWire(from: End): void {
+    const at = this.spot(from);
+    if (!at || this.onlyShow) return;
+    this.gesture = { kind: 'wire', from, at, moved: true, sticky: true };
+    this.events.wiring?.(from);
+    this.host.style.cursor = 'crosshair';
+  }
+
+  cancel(): boolean {
+    if (this.gesture?.kind !== 'wire') return false;
+    this.stopWire();
+    return true;
+  }
+
+  // View
+
+  toWorld(clientX: number, clientY: number): Point {
+    const box = this.app.canvas.getBoundingClientRect();
+    return [this.center[0] + (clientX - box.left - box.width / 2) / this.zoom, this.center[1] + (clientY - box.top - box.height / 2) / this.zoom];
+  }
+
+  get middle(): Point {
+    return this.center;
+  }
+
+  zoomBy(factor: number): void {
+    this.fly(this.center, this.zoom * factor);
+  }
+
+  /** Brings everything, or one item, into view. */
+  fit(uid?: string, calm = false): void {
+    const boxes = this.project.items.flatMap((p) => {
+      const item = this.items.get(p.item);
+      return item && (!uid || p.uid === uid) ? [deskBox(p, item)] : [];
+    });
+    if (!boxes.length) return this.fly([0, 0], 6, calm);
+    const x0 = Math.min(...boxes.map((b) => b[0]));
+    const y0 = Math.min(...boxes.map((b) => b[1]));
+    const x1 = Math.max(...boxes.map((b) => b[0] + b[2]));
+    const y1 = Math.max(...boxes.map((b) => b[1] + b[3]));
+    const { clientWidth: w, clientHeight: h } = this.host;
+    // Room for the names beside a board.
+    const zoom = Math.min(w / (x1 - x0 + 46), h / (y1 - y0 + 14), 16);
+    this.fly([(x0 + x1) / 2, (y0 + y1) / 2], zoom, calm);
+  }
+
+  private fly(center: Point, zoom: number, calm = false): void {
+    const to = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoom));
+    if (calm || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.glide = null;
+      this.center = center;
+      this.zoom = to;
+    } else this.glide = { from: [this.center, this.zoom], to: [center, to], start: performance.now() };
+    this.changedView();
+  }
+
+  private changedView(): void {
+    clearTimeout(this.sharpen);
+    this.sharpen = window.setTimeout(() => this.refine(), 90);
+    this.invalidate();
+  }
+
+  private resize(): void {
+    const { clientWidth: w, clientHeight: h } = this.host;
+    if (!w || !h) return;
+    this.app.renderer.resize(w, h, window.devicePixelRatio || 1);
+    this.changedView();
+  }
+
+  /** Draws one picture soon. Nothing runs while nothing changes. */
+  private invalidate(): void {
+    if (this.frame || !this.ready || this.destroyed) return;
+    this.frame = requestAnimationFrame((now) => {
+      this.frame = 0;
+      if (this.glide) {
+        const t = Math.min(1, (now - this.glide.start) / 260);
+        const e = 1 - (1 - t) ** 3;
+        const { from, to } = this.glide;
+        this.center = [from[0][0] + (to[0][0] - from[0][0]) * e, from[0][1] + (to[0][1] - from[0][1]) * e];
+        this.zoom = from[1] * (to[1] / from[1]) ** e;
+        if (t >= 1) this.glide = null;
+        this.changedView();
+      }
+      const { width, height } = this.app.screen;
+      this.world.scale.set(this.zoom / U);
+      this.world.position.set(width / 2 - this.center[0] * this.zoom, height / 2 - this.center[1] * this.zoom);
+      this.labelLayer.alpha = labelAlpha(this.zoom);
+      this.labelLayer.visible = this.labelLayer.alpha > 0;
+      this.app.render();
+    });
+  }
+
+  /** Renders now, for measuring. */
+  renderNow(): void {
+    this.app.render();
+  }
+
+  // Building the scene
+
+  private sync(): void {
+    if (!this.ready) return;
+    const present = new Set<string>();
+    const moved = new Set<string>();
+    this.project.items.forEach((placed) => {
+      const item = this.items.get(placed.item);
+      if (!item) return;
+      present.add(placed.uid);
+      let view = this.views.get(placed.uid);
+      if (!view) {
+        view = { placed, item, sprite: new Sprite(), glow: new Container(), dots: new Graphics(), labels: null, step: 0 };
+        this.views.set(placed.uid, view);
+        this.itemLayer.addChild(view.sprite);
+        this.glowLayer.addChild(view.glow);
+        this.dotLayer.addChild(view.dots);
+      } else if (view.placed === placed && view.item === item) return;
+      moved.add(placed.uid);
+      const redraw = view.item !== item || view.placed.props !== placed.props;
+      if (redraw || view.placed.rot !== placed.rot) this.dropLabels(view);
+      view.item = item;
+      view.placed = placed;
+      if (redraw || !view.step) this.setPicture(view, view.step || this.pictures.step(item, 8));
+      this.seat(view);
+    });
+    // Later items lie on top of earlier ones, breadboards below everything.
+    this.itemLayer.sortableChildren = true;
+    this.project.items.forEach((placed, i) => {
+      const view = this.views.get(placed.uid);
+      const z = view?.item.category === 'breadboard' ? i - 10_000 : i;
+      if (view && view.sprite.zIndex !== z) view.sprite.zIndex = z;
+    });
+    for (const [uid, view] of this.views) {
+      if (present.has(uid)) continue;
+      view.sprite.destroy();
+      view.glow.destroy({ children: true });
+      view.dots.destroy();
+      view.labels?.destroy({ children: true });
+      this.views.delete(uid);
+    }
+    this.syncWires(moved);
+    this.syncLabels();
+    this.drawMarks();
+    // What moved takes its lights along; the source says when values change.
+    this.drawLive(moved);
+    this.changedView();
+  }
+
+  private setPicture(view: View, step: number): void {
+    view.step = step;
+    view.sprite.texture = this.pictures.get(view.item, view.placed.props, step);
+    view.sprite.scale.set(U / step);
+    view.sprite.pivot.set((view.item.size[0] / 2 + BLEED) * step, (view.item.size[1] / 2 + BLEED) * step);
+  }
+
+  private seat(view: View): void {
+    const { placed, item } = view;
+    const x = (placed.at[0] + item.size[0] / 2) * U;
+    const y = (placed.at[1] + item.size[1] / 2) * U;
+    for (const node of [view.sprite, view.glow, view.dots, view.labels]) {
+      if (!node) continue;
+      node.position.set(x, y);
+      node.angle = placed.rot;
+    }
+  }
+
+  /** Replaces blurred pictures by sharper ones, a few per frame so that nothing stutters. */
+  private refine(): void {
+    if (this.destroyed || this.glide) return;
+    const need = this.zoom * (window.devicePixelRatio || 1);
+    const started = performance.now();
+    let left = false;
+    for (const view of this.views.values()) {
+      if (!this.onScreen(view)) continue;
+      const step = this.pictures.step(view.item, need);
+      if (step === view.step) continue;
+      if (performance.now() - started > 7) {
+        left = true;
+        break;
+      }
+      this.setPicture(view, step);
+    }
+    this.pictures.trim(new Set([...this.views.values()].map((v) => v.sprite.texture)));
+    this.syncLabels();
+    if (left) this.sharpen = window.setTimeout(() => this.refine(), 16);
+  }
+
+  private spot([uid, pin]: End): Point | undefined {
+    const view = this.views.get(uid);
+    const p = view?.item.pins.find((x) => x.id === pin);
+    return view && p && toDesk(view.placed, view.item, p.at);
+  }
+
+  private direction([uid, pin]: End): number | undefined {
+    const view = this.views.get(uid);
+    const p = view?.item.pins.find((x) => x.id === pin);
+    return view && p && pinDirection(view.placed, p);
+  }
+
+  /** `moved`: only wires at these items have to be drawn again. */
+  private syncWires(moved: ReadonlySet<string>): void {
+    const present = new Set<string>();
+    for (const wire of this.project.wires) {
+      const known = this.wires.get(wire.id);
+      if (known?.wire === wire && !moved.has(wire.from[0]) && !moved.has(wire.to[0]) && this.views.has(wire.from[0]) && this.views.has(wire.to[0])) {
+        present.add(wire.id);
+        continue;
+      }
+      const [a, b] = [this.spot(wire.from), this.spot(wire.to)];
+      if (!a || !b) continue;
+      present.add(wire.id);
+      const points = wirePoints(a, b, this.direction(wire.from), this.direction(wire.to));
+      let view = known;
+      if (!view) {
+        view = { wire, points, graphics: new Graphics() };
+        this.wires.set(wire.id, view);
+        this.wireLayer.addChild(view.graphics);
+      }
+      view.wire = wire;
+      view.points = points;
+      drawWire(view.graphics, points, WIRE_TONES[wire.color] ?? WIRE_TONES.green!);
+    }
+    for (const [id, view] of this.wires) {
+      if (present.has(id)) continue;
+      view.graphics.destroy();
+      this.wires.delete(id);
+    }
+  }
+
+  // Names beside the board
+
+  private wantsLabels(view: View): boolean {
+    // Names are only made where somebody can read them.
+    if (labelAlpha(this.zoom) <= 0 || !this.onScreen(view)) return false;
+    if (!view.item.pins.some((p) => p.side)) return false;
+    const uid = this.picked && 'uid' in this.picked ? this.picked.uid : undefined;
+    return view.item.kind === 'board' || uid === view.placed.uid;
+  }
+
+  private dropLabels(view: View): void {
+    view.labels?.destroy({ children: true });
+    view.labels = null;
+  }
+
+  private syncLabels(): void {
+    if (!this.ready) return;
+    const made = new Set<string>();
+    for (const view of this.views.values()) {
+      const want = this.wantsLabels(view);
+      if (!want) this.dropLabels(view);
+      else if (!view.labels) {
+        view.labels = this.makeLabels(view);
+        made.add(view.placed.uid);
+        this.labelLayer.addChild(view.labels);
+        this.seat(view);
+      }
+    }
+    this.drawLive(made);
+    this.sharpenLabels();
+    this.invalidate();
+  }
+
+  private onScreen(view: View): boolean {
+    const { width, height } = this.app.screen;
+    const [x, y, w, h] = deskBox(view.placed, view.item);
+    const [dx, dy] = [width / 2 / this.zoom, height / 2 / this.zoom];
+    return x < this.center[0] + dx && y < this.center[1] + dy && x + w > this.center[0] - dx && y + h > this.center[1] - dy;
+  }
+
+  private makeLabels(view: View): Container {
+    const box = new Container();
+    const { item, placed } = view;
+    const [w, h] = item.size;
+    for (const pin of item.pins) {
+      if (!pin.side) continue;
+      const row = new Container();
+      row.label = pin.id;
+      const [x, y] = [(pin.at[0] - w / 2) * U, (pin.at[1] - h / 2) * U];
+      const gap = 3.4 * U;
+      const turned = pin.side === 'top' || pin.side === 'bottom';
+      if (pin.side === 'left') row.position.set(-w / 2 * U - gap, y);
+      if (pin.side === 'right') row.position.set(w / 2 * U + gap, y);
+      if (pin.side === 'top') row.position.set(x, -h / 2 * U - gap);
+      if (pin.side === 'bottom') row.position.set(x, h / 2 * U + gap);
+      const dot = new Graphics().circle(0, 0, 0.34 * U).stroke({ width: 0.12 * U, color: 0x9fb0b6 });
+      dot.label = 'dot';
+      dot.visible = false;
+      const name = new Text({ text: pin.id, style: { fontFamily: MONO, fontSize: 14, fontWeight: '500', fill: 0x91a2a9 } });
+      name.label = 'name';
+      const value = new Text({ text: '', style: { fontFamily: SANS, fontSize: 14, fontWeight: '500', fill: 0xb9c6cb } });
+      value.label = 'value';
+      // Names grow away from the board. On a turned board some would stand on their head.
+      const dir = pin.side === 'left' || pin.side === 'top' ? -1 : 1;
+      const flipped = placed.rot === (turned ? 90 : 180);
+      if (turned) row.angle = 90;
+      for (const t of [name, value]) {
+        t.scale.set((1.42 * U) / 14);
+        t.anchor.set(dir < 0 !== flipped ? 1 : 0, 0.5);
+        if (flipped) t.angle = 180;
+      }
+      name.x = dir * 0.95 * U;
+      value.x = dir * (0.95 * U + name.width + 0.7 * U);
+      row.addChild(dot, name, value);
+      box.addChild(row);
+    }
+    return box;
+  }
+
+  private sharpenLabels(): void {
+    const need = Math.min(8, Math.max(1, Math.ceil(((this.zoom * 1.42) / 14) * (window.devicePixelRatio || 1) * 2) / 2));
+    for (const view of this.views.values())
+      for (const row of view.labels?.children ?? [])
+        for (const t of row.children) if (t instanceof Text && t.resolution !== need) t.resolution = need;
+  }
+
+  // Live values
+
+  /** `only`: leave the other items as they are. */
+  private drawLive(only?: ReadonlySet<string>): void {
+    if (!this.ready || only?.size === 0) return;
+    const number = new Intl.NumberFormat(this.lang === 'tr' ? 'tr-TR' : 'en-US', { maximumFractionDigits: 0, useGrouping: false });
+    for (const view of this.views.values()) {
+      const { placed, item, glow, dots } = view;
+      if (only && !only.has(placed.uid)) continue;
+      const middle: Point = [item.size[0] / 2, item.size[1] / 2];
+      const at = (p: Point): Point => [(p[0] - middle[0]) * U, (p[1] - middle[1]) * U];
+      for (const child of glow.removeChildren()) child.destroy();
+      dots.clear();
+      if (this.live) {
+        const shine = (p: Point, r: number, color: number, alpha: number) => {
+          const s = new Sprite(this.glowTexture);
+          s.anchor.set(0.5);
+          s.position.set(...at(p));
+          s.width = s.height = r * 2 * U;
+          s.tint = color;
+          s.alpha = alpha;
+          s.blendMode = 'add';
+          glow.addChild(s);
+        };
+        for (const pin of item.pins) {
+          if (!this.live.read(placed.uid, pin.id)?.on || pin.kind === 'rail' || pin.kind === 'supply') continue;
+          shine(pin.at, 2.7, LIVE, 0.55);
+          dots.circle(...at(pin.at), 0.94 * U).fill(LIVE).stroke({ width: 0.1 * U, color: 0x8df3b5, alpha: 0.8 });
+        }
+        for (const light of itemLights(item, placed.props)) {
+          const signal = light.signal;
+          const pin = signal?.slice(signal.indexOf(':') + 1);
+          const state = pin && this.live.read(placed.uid, pin)?.on;
+          const lit = signal === 'power' ? this.live.read(placed.uid, 'power')?.on : signal?.startsWith('pin-low:') ? state === false : state;
+          if (!lit) continue;
+          const color = Number.parseInt(light.color.slice(1), 16);
+          shine(light.at, light.r * 3.6, color, 0.85);
+          shine(light.at, light.r * 1.5, 0xffffff, 0.55);
+        }
+      }
+      for (const row of view.labels?.children ?? []) {
+        const state = this.live?.read(placed.uid, row.label);
+        const dot = row.getChildByLabel('dot') as Graphics;
+        const name = row.getChildByLabel('name') as Text;
+        const value = row.getChildByLabel('value') as Text;
+        const known = state?.on !== undefined;
+        dot.visible = known;
+        if (known) {
+          dot.clear();
+          if (state.on) dot.circle(0, 0, 0.4 * U).fill(LIVE);
+          else dot.circle(0, 0, 0.34 * U).stroke({ width: 0.12 * U, color: 0x9fb0b6 });
+        }
+        const text = state?.volts === undefined ? '' : `${number.format(state.volts * 1000)} mV`;
+        if (value.text !== text) value.text = text;
+        const color = state?.on ? 0xffffff : known || text ? 0xc3cfd3 : 0x91a2a9;
+        if (name.style.fill !== color) name.style.fill = color;
+      }
+    }
+    this.invalidate();
+  }
+
+  // Marks: what is picked, hovered or pointed at
+
+  private drawMarks(): void {
+    if (!this.ready) return;
+    const g = this.marks.clear();
+    const ring = (end: End, color: number, r = 1.32, alpha = 1) => {
+      const at = this.spot(end);
+      if (at) g.circle(at[0] * U, at[1] * U, r * U).stroke({ width: 0.24 * U, color, alpha });
+    };
+    const frame = (uid: string, box: readonly [number, number, number, number], color: number, alpha: number, width: number) => {
+      const view = this.views.get(uid);
+      if (!view) return;
+      const [x, y, w, h] = box;
+      const corners = ([[x, y], [x + w, y], [x + w, y + h], [x, y + h]] as Point[]).map((c) => toDesk(view.placed, view.item, c));
+      const xs = corners.map((c) => c[0]);
+      const ys = corners.map((c) => c[1]);
+      g.roundRect(Math.min(...xs) * U, Math.min(...ys) * U, (Math.max(...xs) - Math.min(...xs)) * U, (Math.max(...ys) - Math.min(...ys)) * U, 0.7 * U).stroke({ width: width * U, color, alpha });
+    };
+    const mark = (t: Target | null, strong: boolean) => {
+      if (!t) return;
+      const color = strong ? 0xffffff : 0xbfd0d6;
+      if (t.type === 'pin') {
+        ring([t.uid, t.pin], color, 1.32, strong ? 1 : 0.8);
+        if (!strong) return;
+        // Everything that is connected to it.
+        for (const c of this.nets.of(t.uid, t.pin)?.contacts ?? []) {
+          const self = c.placed.uid === t.uid && c.pin.id === t.pin;
+          if (!self && c.item.category !== 'breadboard') ring([c.placed.uid, c.pin.id], LIVE, 1.2, 0.75);
+        }
+      } else if (t.type === 'symbol') {
+        const view = this.views.get(t.uid);
+        const hit = view && hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id);
+        if (hit) frame(t.uid, [hit.box[0] - 0.35, hit.box[1] - 0.35, hit.box[2] + 0.7, hit.box[3] + 0.7], color, strong ? 0.95 : 0.6, 0.2);
+      } else if (t.type === 'item') {
+        const view = this.views.get(t.uid);
+        if (view && strong) frame(t.uid, [-1.2, -1.2, view.item.size[0] + 2.4, view.item.size[1] + 2.4], 0x6fd8ff, 0.8, 0.22);
+      } else {
+        const view = this.wires.get(t.id);
+        if (view) line(g, view.points, 2, strong ? 0x6fd8ff : 0xffffff, strong ? 0.7 : 0.3);
+      }
+    };
+    mark(this.hovered, false);
+    mark(this.picked, true);
+    for (const e of this.pointed) {
+      ring(e, 0xffc531, 1.5);
+      ring(e, 0xffc531, 2.2, 0.35);
+    }
+    this.invalidate();
+  }
+
+  // Finding what is under the pointer
+
+  private pinAt(at: Point, reach: number): End | undefined {
+    let best: End | undefined;
+    let bestD = reach;
+    // Later items lie on top. Breadboards come last because parts stand on them.
+    const order = [...this.views.values()].sort((a, b) => b.sprite.zIndex - a.sprite.zIndex);
+    for (const view of order) {
+      const [x, y, w, h] = deskBox(view.placed, view.item);
+      if (at[0] < x - reach || at[1] < y - reach || at[0] > x + w + reach || at[1] > y + h + reach) continue;
+      const [u, v] = toItem(view.placed, view.item, at);
+      for (const pin of view.item.pins) {
+        const d = Math.hypot(pin.at[0] - u, pin.at[1] - v);
+        if (d < bestD - 0.01) {
+          bestD = d;
+          best = [view.placed.uid, pin.id];
+        }
+      }
+      if (best && view.item.category !== 'breadboard') break;
+    }
+    return best;
+  }
+
+  private targetAt(at: Point): Target | null {
+    const pin = this.pinAt(at, Math.max(1.15, 5 / this.zoom));
+    if (pin) return { type: 'pin', uid: pin[0], pin: pin[1] };
+    const reach = Math.max(0.75, 4 / this.zoom);
+    for (const view of [...this.wires.values()].reverse()) if (distanceTo(view.points, at) <= reach) return { type: 'wire', id: view.wire.id };
+    for (const view of [...this.views.values()].sort((a, b) => b.sprite.zIndex - a.sprite.zIndex)) {
+      const [u, v] = toItem(view.placed, view.item, at);
+      const [w, h] = view.item.size;
+      if (u < 0 || v < 0 || u > w || v > h) continue;
+      const hit = hitBoxes(view.item, view.placed.props).find(({ box: [x, y, bw, bh] }) => u >= x && v >= y && u <= x + bw && v <= y + bh);
+      return hit ? { type: 'symbol', uid: view.placed.uid, id: hit.id } : { type: 'item', uid: view.placed.uid };
+    }
+    return null;
+  }
+
+  private setHover(target: Target | null, x: number, y: number): void {
+    const changed = !sameTarget(target, this.hovered);
+    this.hovered = target;
+    if (changed) {
+      if (this.gesture?.kind !== 'wire') this.host.style.cursor = target?.type === 'pin' ? (this.onlyShow ? 'pointer' : 'crosshair') : target ? 'pointer' : '';
+      this.drawMarks();
+    }
+    if (changed || target) this.events.hover?.(target, x, y);
+  }
+
+  // Pointer
+
+  private down(e: PointerEvent): void {
+    this.app.canvas.setPointerCapture(e.pointerId);
+    this.pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    this.glide = null;
+    if (this.pointers.size === 2) {
+      const [a, b] = [...this.pointers.values()] as [Point, Point];
+      this.stopWire();
+      this.gesture = { kind: 'pinch', distance: Math.hypot(a[0] - b[0], a[1] - b[1]), middle: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+      return;
+    }
+    const at = this.toWorld(e.clientX, e.clientY);
+    if (this.gesture?.kind === 'wire' && this.gesture.sticky) return;
+    if (e.button === 1 || e.button === 2) {
+      this.gesture = { kind: 'pan', x: e.clientX, y: e.clientY, moved: false, keep: true };
+      return;
+    }
+    const target = this.targetAt(at);
+    if (target?.type === 'pin' && !this.onlyShow) {
+      const end: End = [target.uid, target.pin];
+      this.gesture = { kind: 'wire', from: end, at: this.spot(end)!, moved: false, sticky: false };
+    } else if ((target?.type === 'item' || target?.type === 'symbol') && !this.onlyShow) {
+      const origin = new Map<string, Point>();
+      const view = this.views.get(target.uid)!;
+      origin.set(target.uid, view.placed.at);
+      // Parts in a breadboard travel with it.
+      if (view.item.category === 'breadboard')
+        for (const other of this.views.values()) if (other !== view && other.item.category !== 'breadboard' && pluggedHoles(other.placed, other.item, view.placed, view.item).length) origin.set(other.placed.uid, other.placed.at);
+      this.gesture = { kind: 'item', uid: target.uid, start: at, moved: false, origin, target };
+    } else {
+      this.gesture = { kind: 'pan', x: e.clientX, y: e.clientY, moved: false, keep: false };
+      if (target) this.gesture.keep = true;
+      if (target) this.events.pick(target);
+    }
+  }
+
+  private move(e: PointerEvent): void {
+    if (this.pointers.has(e.pointerId)) this.pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    const at = this.toWorld(e.clientX, e.clientY);
+    const g = this.gesture;
+    if (!g) {
+      if (e.pointerType !== 'touch') this.setHover(this.targetAt(at), e.clientX, e.clientY);
+      return;
+    }
+    if (g.kind === 'pinch') {
+      const [a, b] = [...this.pointers.values()] as [Point, Point | undefined];
+      if (!b) return;
+      const distance = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const middle: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      this.center = [this.center[0] - (middle[0] - g.middle[0]) / this.zoom, this.center[1] - (middle[1] - g.middle[1]) / this.zoom];
+      this.zoomAt(middle[0], middle[1], distance / (g.distance || 1));
+      this.gesture = { kind: 'pinch', distance, middle };
+    } else if (g.kind === 'pan') {
+      const [dx, dy] = [e.clientX - g.x, e.clientY - g.y];
+      if (!g.moved && Math.hypot(dx, dy) < 4) return;
+      g.moved = true;
+      g.x = e.clientX;
+      g.y = e.clientY;
+      this.host.style.cursor = 'grabbing';
+      this.center = [this.center[0] - dx / this.zoom, this.center[1] - dy / this.zoom];
+      this.changedView();
+    } else if (g.kind === 'item') {
+      const [dx, dy] = [at[0] - g.start[0], at[1] - g.start[1]];
+      if (!g.moved && Math.hypot(dx, dy) * this.zoom < 4) return;
+      if (!g.moved) this.setHover(null, 0, 0);
+      g.moved = true;
+      this.host.style.cursor = 'grabbing';
+      const view = this.views.get(g.uid)!;
+      const start = g.origin.get(g.uid)!;
+      const wish: Placed = { ...view.placed, at: [start[0] + dx, start[1] + dy] };
+      const rest = { ...this.project, items: this.project.items.filter((i) => !g.origin.has(i.uid)) };
+      const spot = snap(wish, view.item, rest, this.items);
+      for (const [uid, from] of g.origin) {
+        const v = this.views.get(uid)!;
+        v.placed = { ...v.placed, at: [from[0] + spot[0] - start[0], from[1] + spot[1] - start[1]] };
+        this.seat(v);
+      }
+      this.syncWires(new Set(g.origin.keys()));
+      this.drawMarks();
+    } else {
+      if (!g.moved && Math.hypot(at[0] - g.at[0], at[1] - g.at[1]) * this.zoom < 6) return;
+      if (!g.moved) this.events.wiring?.(g.from);
+      g.moved = true;
+      const over = this.pinAt(at, Math.max(1.6, 9 / this.zoom));
+      const valid = over && !(over[0] === g.from[0] && over[1] === g.from[1]);
+      this.setHover(valid ? { type: 'pin', uid: over[0], pin: over[1] } : null, e.clientX, e.clientY);
+      const to = valid ? this.spot(over)! : at;
+      const color = this.wireColor(g.from, valid ? over : undefined);
+      drawWire(this.draft.clear(), wirePoints(g.at, to, this.direction(g.from), valid ? this.direction(over) : undefined), WIRE_TONES[color]!);
+      this.draft.alpha = valid ? 1 : 0.75;
+      this.invalidate();
+    }
+  }
+
+  private up(e: PointerEvent): void {
+    this.pointers.delete(e.pointerId);
+    const g = this.gesture;
+    if (!g) return;
+    this.host.style.cursor = '';
+    if (g.kind === 'pinch') {
+      if (!this.pointers.size) this.gesture = null;
+      return;
+    }
+    if (g.kind === 'pan') {
+      this.gesture = null;
+      if (!g.moved && !g.keep) this.events.pick(null);
+      return;
+    }
+    if (g.kind === 'item') {
+      this.gesture = null;
+      if (!g.moved) return this.events.pick(g.target);
+      const moved = new Map([...g.origin.keys()].map((uid) => [uid, this.views.get(uid)!.placed.at]));
+      if ([...moved].every(([uid, at]) => at[0] === g.origin.get(uid)![0] && at[1] === g.origin.get(uid)![1])) return this.sync();
+      this.events.edit({ ...this.project, items: this.project.items.map((i) => (moved.has(i.uid) ? { ...i, at: moved.get(i.uid)! } : i)) });
+      return;
+    }
+    const at = this.toWorld(e.clientX, e.clientY);
+    if (!g.moved) {
+      this.gesture = null;
+      return this.events.pick({ type: 'pin', uid: g.from[0], pin: g.from[1] });
+    }
+    const over = this.pinAt(at, Math.max(1.6, 9 / this.zoom));
+    const { from } = g;
+    this.stopWire();
+    if (over) this.connect(from, over);
+  }
+
+  private stopWire(): void {
+    if (this.gesture?.kind !== 'wire') return;
+    if (this.gesture.moved) this.events.wiring?.(null);
+    this.gesture = null;
+    this.draft.clear();
+    this.host.style.cursor = '';
+    this.setHover(null, 0, 0);
+    this.invalidate();
+  }
+
+  private connect(from: End, to: End): void {
+    if (from[0] === to[0] && from[1] === to[1]) return;
+    const same = (a: End, b: End) => a[0] === b[0] && a[1] === b[1];
+    if (this.project.wires.some((w) => (same(w.from, from) && same(w.to, to)) || (same(w.from, to) && same(w.to, from)))) return;
+    const wire: Wire = { id: freshId(this.project, 'w'), from, to, color: this.wireColor(from, to) };
+    this.events.edit({ ...this.project, wires: [...this.project.wires, wire] });
+  }
+
+  /** Red for power, black for ground, otherwise the colour used least so far. */
+  private wireColor(from: End, to: End | undefined): WireColor {
+    const kinds = [from, to].flatMap((e) => {
+      const contacts = e && this.nets.of(...e)?.contacts;
+      const own = e && this.views.get(e[0])?.item.pins.find((p) => p.id === e[1]);
+      return [...(contacts?.map((c) => c.pin.kind) ?? []), ...(own ? [own.kind] : [])];
+    });
+    if (kinds.includes('ground')) return 'black';
+    if (kinds.includes('rail') || kinds.includes('supply')) return 'red';
+    const free = WIRE_COLORS.filter((c) => c !== 'red' && c !== 'black');
+    const count = (c: WireColor) => this.project.wires.filter((w) => w.color === c).length;
+    return [...free].sort((a, b) => count(a) - count(b))[0]!;
+  }
+
+  private wheel(e: WheelEvent): void {
+    e.preventDefault();
+    this.glide = null;
+    const pixels = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+    // A touchpad that scrolls sideways moves the desk; a wheel or a pinch zooms.
+    if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      this.center = [this.center[0] + e.deltaX / this.zoom, this.center[1] + e.deltaY / this.zoom];
+      this.changedView();
+      return;
+    }
+    this.zoomAt(e.clientX, e.clientY, Math.exp(-pixels * (e.ctrlKey ? 0.01 : 0.0016)));
+  }
+
+  private zoomAt(clientX: number, clientY: number, factor: number): void {
+    const before = this.toWorld(clientX, clientY);
+    this.zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.zoom * factor));
+    const after = this.toWorld(clientX, clientY);
+    this.center = [this.center[0] + before[0] - after[0], this.center[1] + before[1] - after[1]];
+    this.changedView();
+  }
+}
+
+function line(g: Graphics, points: readonly Point[], width: number, color: number | string, alpha = 1, shift = 0): void {
+  points.forEach(([x, y], i) => (i ? g.lineTo((x + shift) * U, (y + shift) * U) : g.moveTo((x + shift) * U, (y + shift) * U)));
+  g.stroke({ width: width * U, color, alpha, cap: 'round', join: 'round' });
+}
+
+function drawWire(g: Graphics, points: readonly Point[], tone: string): void {
+  g.clear();
+  line(g, points, 1.25, 0x000000, 0.22, 0.5);
+  line(g, points, 1.16, 0x0a0f12, 0.85);
+  line(g, points, 0.86, tone);
+  line(g, points, 0.24, 0xffffff, 0.3, -0.16);
+  for (const [x, y] of [points[0]!, points.at(-1)!]) {
+    g.circle(x * U, y * U, 0.92 * U).fill(0x12181b).stroke({ width: 0.14 * U, color: 0x000000, alpha: 0.6 });
+    g.circle(x * U, y * U, 0.52 * U).fill(tone);
+  }
+}
+
+function glowPicture(): Texture {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d')!;
+  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  for (const [at, a] of [[0, 1], [0.25, 0.62], [0.5, 0.24], [0.75, 0.06], [1, 0]] as const) g.addColorStop(at, `rgba(255,255,255,${a})`);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  return new Texture({ source: new CanvasSource({ resource: canvas }) });
+}

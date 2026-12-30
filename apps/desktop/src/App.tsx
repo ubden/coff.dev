@@ -1,0 +1,73 @@
+import type { ReactNode } from 'react';
+import { hasFaults, hasLessons } from './content.ts';
+import { Button } from './parts/Button.tsx';
+import { AboutScreen } from './screens/AboutScreen.tsx';
+import { DeskScreen } from './screens/DeskScreen.tsx';
+import { FaultsScreen } from './screens/FaultsScreen.tsx';
+import { HomeScreen } from './screens/HomeScreen.tsx';
+import { ItemScreen } from './screens/ItemScreen.tsx';
+import { LessonsScreen } from './screens/LessonsScreen.tsx';
+import { PartsScreen } from './screens/PartsScreen.tsx';
+import { app, routeHash, say, setLang, useApp, useText, type Route } from './store.ts';
+import { T } from './texts.ts';
+
+export function App() {
+  const route = useApp((s) => s.route);
+  const notice = useApp((s) => s.notice);
+  const lang = useApp((s) => s.lang);
+  const text = useText();
+
+  let screen: ReactNode;
+  if (route.screen === 'desk') screen = <DeskScreen />;
+  else if (route.screen === 'parts') screen = <PartsScreen />;
+  else if (route.screen === 'item') screen = <ItemScreen key={route.id} id={route.id} />;
+  else if (route.screen === 'faults') screen = <FaultsScreen query={route.query} />;
+  else if (route.screen === 'lessons') screen = <LessonsScreen {...(route.id ? { id: route.id } : {})} />;
+  else if (route.screen === 'about') screen = <AboutScreen />;
+  else screen = <HomeScreen />;
+
+  const link = (to: Route, label: string, also: Route['screen'][] = []) => (
+    <a href={routeHash(to)} aria-current={route.screen === to.screen || also.includes(route.screen) ? 'page' : undefined}>
+      {label}
+    </a>
+  );
+  return (
+    <>
+      <nav className="bar">
+        <a href="#/" className="brand" aria-label={`Coff.dev, ${text(T.home)}`}>
+          <Mark />
+          Coff<span>.dev</span>
+        </a>
+        <div className="bar-links">
+          {app().history.now.items.length > 0 || route.screen === 'desk' ? link({ screen: 'desk' }, text(T.circuit)) : null}
+          {hasLessons && link({ screen: 'lessons' }, text(T.lessons))}
+          {link({ screen: 'parts' }, text(T.parts), ['item'])}
+          {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
+          {link({ screen: 'about' }, text(T.about))}
+        </div>
+        <button type="button" className="lang" lang={lang === 'tr' ? 'en' : 'tr'} onClick={() => setLang(lang === 'tr' ? 'en' : 'tr')}>
+          {text(T.language)}
+        </button>
+      </nav>
+      {notice && (
+        <div className="notice" role="alert">
+          <span>{text(notice)}</span>
+          <Button look="plain" icon="close" label={text(T.close)} onClick={() => say(null)} />
+        </div>
+      )}
+      <main key={route.screen} className={route.screen === 'desk' ? 'screen still' : 'screen'}>
+        {screen}
+      </main>
+    </>
+  );
+}
+
+/** A contact with a live middle, the way pins look on the desk. */
+function Mark() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.4" fill="none" stroke="#c8d0d4" strokeWidth="3.2" />
+      <circle cx="12" cy="12" r="4.2" fill="#2fd86f" />
+    </svg>
+  );
+}

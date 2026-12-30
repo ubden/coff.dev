@@ -23,14 +23,17 @@ const BUS = ['I2C SDA', 'I2C SCL', 'SPI MOSI', 'SPI MISO', 'SPI SCK', 'SPI CS'];
 const measures = (p: Pin): boolean => p.functions?.some((f) => f.startsWith('ADC')) ?? false;
 const risky = (p: Pin): number => (p.notes ?? []).reduce((s, n) => s + { info: 0, caution: 1, danger: 100 }[n.level], 0);
 
-/** Can this part be used with this board, and what does it need? Never says "ok" when a value is missing. */
-export function fitPart(part: Item, board: Item): Fit {
+/**
+ * Can this part be used with this board, and what does it need? Never says "ok" when a value is missing.
+ * `busy`: pins of the board that are in use already; the suggested wiring avoids them, except on a shared bus.
+ */
+export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new Set()): Fit {
   const reasons: Reason[] = [];
   const wiring: Fit['wiring'] = [];
   const add = (level: FitLevel, text: Text) => reasons.push({ level, text });
   const used = new Set<string>();
-  const take = (match: (p: Pin) => boolean): Pin | undefined => {
-    const free = board.pins.filter((p) => !used.has(p.id) && match(p)).sort((a, b) => risky(a) - risky(b));
+  const take = (match: (p: Pin) => boolean, shared = false): Pin | undefined => {
+    const free = board.pins.filter((p) => !used.has(p.id) && (shared || !busy.has(p.id)) && match(p)).sort((a, b) => risky(a) - risky(b));
     const pin = free[0];
     if (pin) used.add(pin.id);
     return pin;
@@ -78,7 +81,7 @@ export function fitPart(part: Item, board: Item): Fit {
     const words = p.functions ?? [];
     const bus = words.find((f) => BUS.includes(f));
     let pin: Pin | undefined;
-    if (bus) pin = take((b) => b.functions?.includes(bus) ?? false);
+    if (bus) pin = take((b) => b.functions?.includes(bus) ?? false, bus !== 'SPI CS');
     else if (words.includes('UART TX')) pin = take((b) => b.functions?.includes('UART RX') ?? false);
     else if (words.includes('UART RX')) pin = take((b) => b.functions?.includes('UART TX') ?? false);
     else if (words.includes('ANALOG OUT')) {

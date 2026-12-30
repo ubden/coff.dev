@@ -1,0 +1,65 @@
+import type { Text } from '@coff/catalog';
+import { buildNets } from './nets.ts';
+import type { End, Items, Project } from './project.ts';
+import { checkProject } from './rules.ts';
+
+export interface LessonStep {
+  title: Text;
+  text: Text;
+  /** Pins the step talks about; the drawing points at them. */
+  pins?: End[];
+}
+
+/** A lesson: a finished circuit, steps that explain it and a program to try. */
+export interface Lesson {
+  id: string;
+  /** Position in the list. */
+  order: number;
+  title: Text;
+  summary: Text;
+  minutes: number;
+  project: Project;
+  steps: LessonStep[];
+  /** Arduino program with comments in both languages. */
+  code: Record<'tr' | 'en', string>;
+  /** Questions to think about, with the answer. */
+  questions: { ask: Text; answer: Text }[];
+}
+
+/** Checks a lesson. The circuit has to be free of any warning. */
+export function validateLesson(lesson: Lesson, items: Items): string[] {
+  const problems: string[] = [];
+  const bad = (what: string) => problems.push(`${lesson.id}: ${what}`);
+  const text = (where: string, t: Text | undefined) => {
+    if (!t?.tr?.trim() || !t?.en?.trim()) bad(`${where} needs a Turkish and an English text`);
+  };
+  text('title', lesson.title);
+  text('summary', lesson.summary);
+  if (!(lesson.minutes > 0)) bad('minutes are missing');
+  const pin = ([uid, id]: End) => {
+    const placed = lesson.project.items.find((i) => i.uid === uid);
+    return placed && items.get(placed.item)?.pins.some((p) => p.id === id);
+  };
+  for (const i of lesson.project.items) if (!items.has(i.item)) bad(`the catalogue has no "${i.item}"`);
+  for (const w of lesson.project.wires) for (const e of [w.from, w.to]) if (!pin(e)) bad(`wire ${w.id} ends at the unknown pin ${e.join(' ')}`);
+  if (!lesson.steps.length) bad('has no steps');
+  lesson.steps.forEach((s, i) => {
+    text(`title of step ${i + 1}`, s.title);
+    text(`step ${i + 1}`, s.text);
+    for (const e of s.pins ?? []) if (!pin(e)) bad(`step ${i + 1} points at the unknown pin ${e.join(' ')}`);
+  });
+  lesson.questions.forEach((q, i) => {
+    text(`question ${i + 1}`, q.ask);
+    text(`answer ${i + 1}`, q.answer);
+  });
+  for (const lang of ['tr', 'en'] as const) if (!/void setup\(\)[\s\S]*void loop\(\)/.test(lesson.code[lang] ?? '')) bad(`the ${lang} program needs setup() and loop()`);
+  const strip = (code: string) => code.replace(/\/\/.*$/gm, '').replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/\s+/g, ' ').trim();
+  if (strip(lesson.code.tr) !== strip(lesson.code.en)) bad('the two programs differ in more than comments and texts');
+  if (problems.length) return problems;
+
+  // Every loose part has to be connected, and nothing may be wrong with the wiring.
+  const nets = buildNets(lesson.project, items);
+  for (const i of lesson.project.items) if (!items.get(i.item)!.pins.some((p) => nets.of(i.uid, p.id))) bad(`"${i.uid}" is not connected`);
+  for (const f of checkProject(lesson.project, items)) if (f.level !== 'info') bad(`the circuit has the warning "${f.rule}": ${f.text.en}`);
+  return problems;
+}

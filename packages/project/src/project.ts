@@ -69,7 +69,8 @@ const SIDE = { right: 0, bottom: 90, left: 180, top: 270 } as const;
 /** Direction in which a wire leaves a pin, in degrees on the desk; undefined when the pin has no side. */
 export const pinDirection = (p: Placed, pin: Pin): number | undefined => (pin.side ? (SIDE[pin.side] + p.rot) % 360 : undefined);
 
-const plugs = (pin: Pin): boolean => pin.style === undefined || pin.style === 'header' || pin.style === 'lead';
+/** Half holes count too: such boards are used with pins soldered on. */
+const plugs = (pin: Pin): boolean => pin.style === undefined || pin.style === 'header' || pin.style === 'lead' || pin.style === 'castellated';
 
 /** Breadboard holes under the pins of an item: [pin of the item, hole]. */
 export function pluggedHoles(p: Placed, item: Item, board: Placed, boardItem: Item): [string, string][] {

@@ -1,5 +1,5 @@
 import type { Item, Pin } from '@coff/catalog';
-import { pluggedHoles, type Items, type Placed, type Project } from './project.ts';
+import { deskBox, pluggedHoles, type Items, type Placed, type Project } from './project.ts';
 
 /** A pin of an item on the desk. */
 export interface Contact {
@@ -21,61 +21,107 @@ export interface Nets {
 
 export const pinKey = (uid: string, pin: string): string => `${uid} ${pin}`;
 
+interface Layout {
+  /** Position of each pin in the list of the item. */
+  index: Map<string, number>;
+  /** Positions of pins that are connected inside the item. */
+  joined: number[][];
+}
+
+const layouts = new WeakMap<Item, Layout>();
+
+function layoutOf(item: Item): Layout {
+  let made = layouts.get(item);
+  if (!made) {
+    const index = new Map(item.pins.map((p, i) => [p.id, i]));
+    made = { index, joined: (item.joined ?? []).map((g) => g.flatMap((id) => index.get(id) ?? [])) };
+    layouts.set(item, made);
+  }
+  return made;
+}
+
+const apart = (a: readonly number[], b: readonly number[]): boolean => a[0]! > b[0]! + b[2]! + 1 || b[0]! > a[0]! + a[2]! + 1 || a[1]! > b[1]! + b[3]! + 1 || b[1]! > a[1]! + a[3]! + 1;
+
+let last: { project: Project; items: Items; nets: Nets } | undefined;
+
 /** Follows wires, breadboard rows and wires inside the items, and groups everything that touches. */
 export function buildNets(project: Project, items: Items): Nets {
-  const parent = new Map<string, string>();
-  const find = (k: string): string => {
+  // The desk, the side panel and the rules all ask about the same project.
+  if (last?.project !== project || last.items !== items) last = { project, items, nets: follow(project, items) };
+  return last.nets;
+}
+
+/** Runs on every change, so pins are plain numbers here: first pin of the item plus its position in it. */
+function follow(project: Project, items: Items): Nets {
+  const present: { placed: Placed; item: Item; first: number; layout: Layout; box: readonly number[] }[] = [];
+  const byUid = new Map<string, (typeof present)[number]>();
+  let count = 0;
+  for (const placed of project.items) {
+    const item = items.get(placed.item);
+    if (!item) continue;
+    const entry = { placed, item, first: count, layout: layoutOf(item), box: deskBox(placed, item) };
+    present.push(entry);
+    byUid.set(placed.uid, entry);
+    count += item.pins.length;
+  }
+  const numberOf = (uid: string, pin: string): number => {
+    const entry = byUid.get(uid);
+    const i = entry?.layout.index.get(pin);
+    return entry && i !== undefined ? entry.first + i : -1;
+  };
+
+  // 0 means untouched, otherwise the number of the parent plus one.
+  const parent = new Int32Array(count);
+  const find = (k: number): number => {
     let root = k;
-    for (let up = parent.get(root); up !== undefined && up !== root; up = parent.get(root)) root = up;
-    for (let at = k; at !== root; ) {
-      const next = parent.get(at)!;
-      parent.set(at, root);
-      at = next;
+    while (parent[root]! - 1 !== root) root = parent[root]! - 1;
+    while (k !== root) {
+      const next = parent[k]! - 1;
+      parent[k] = root + 1;
+      k = next;
     }
     return root;
   };
-  const join = (a: string, b: string) => {
-    for (const k of [a, b]) if (!parent.has(k)) parent.set(k, k);
-    parent.set(find(a), find(b));
+  const join = (a: number, b: number) => {
+    if (a < 0 || b < 0) return;
+    if (!parent[a]) parent[a] = a + 1;
+    if (!parent[b]) parent[b] = b + 1;
+    parent[find(a)] = find(b) + 1;
   };
 
-  const present = project.items.flatMap((placed) => {
-    const item = items.get(placed.item);
-    return item ? [{ placed, item }] : [];
-  });
-  const pins = new Map(present.map(({ placed, item }) => [placed.uid, new Map(item.pins.map((p) => [p.id, p]))]));
-
-  for (const w of project.wires) {
-    if (pins.get(w.from[0])?.has(w.from[1]) && pins.get(w.to[0])?.has(w.to[1])) join(pinKey(...w.from), pinKey(...w.to));
-  }
-  for (const board of present) {
-    if (board.item.category !== 'breadboard') continue;
-    for (const { placed, item } of present) {
-      if (item.category === 'breadboard') continue;
-      for (const [pin, hole] of pluggedHoles(placed, item, board.placed, board.item)) join(pinKey(placed.uid, pin), pinKey(board.placed.uid, hole));
+  for (const w of project.wires) join(numberOf(...w.from), numberOf(...w.to));
+  const boards = present.filter((e) => e.item.category === 'breadboard');
+  for (const e of present) {
+    if (e.item.category === 'breadboard') continue;
+    for (const board of boards) {
+      if (apart(e.box, board.box)) continue;
+      for (const [pin, hole] of pluggedHoles(e.placed, e.item, board.placed, board.item)) join(numberOf(e.placed.uid, pin), numberOf(board.placed.uid, hole));
     }
   }
   // Wires inside an item only matter where something is connected to it.
-  for (const { placed, item } of present) {
-    for (const group of item.joined ?? []) {
-      const used = group.filter((id) => parent.has(pinKey(placed.uid, id)));
-      const [first] = used.length ? used : group;
-      if (used.length) for (const id of group) join(pinKey(placed.uid, first!), pinKey(placed.uid, id));
+  for (const { first, layout } of present) {
+    for (const group of layout.joined) {
+      const used = group.find((i) => parent[first + i]);
+      if (used !== undefined) for (const i of group) join(first + used, first + i);
     }
   }
 
-  const nets = new Map<string, Net>();
-  const byPin = new Map<string, Net>();
-  for (const { placed, item } of present) {
-    for (const pin of item.pins) {
-      const k = pinKey(placed.uid, pin.id);
-      if (!parent.has(k)) continue;
-      const root = find(k);
-      let net = nets.get(root);
-      if (!net) nets.set(root, (net = { id: nets.size, contacts: [] }));
-      net.contacts.push({ placed, item, pin });
-      byPin.set(k, net);
+  const list: Net[] = [];
+  const byRoot = new Map<number, Net>();
+  const byPin = new Map<number, Net>();
+  for (const { placed, item, first } of present) {
+    for (let i = 0; i < item.pins.length; i++) {
+      if (!parent[first + i]) continue;
+      const root = find(first + i);
+      let net = byRoot.get(root);
+      if (!net) {
+        net = { id: list.length, contacts: [] };
+        list.push(net);
+        byRoot.set(root, net);
+      }
+      net.contacts.push({ placed, item, pin: item.pins[i]! });
+      byPin.set(first + i, net);
     }
   }
-  return { list: [...nets.values()], of: (uid, pin) => byPin.get(pinKey(uid, pin)) };
+  return { list, of: (uid, pin) => byPin.get(numberOf(uid, pin)) };
 }

@@ -1,6 +1,6 @@
 import { darker, lighter, n, Pen, rectPath, type Material, type Op, type Solid } from './pen.ts';
 import { SYMBOLS, type Light, type Screen, type Shape, type SymbolDef, type SymbolName } from './symbols/index.ts';
-import type { Item, PcbColor, Pin, Point } from './types.ts';
+import type { Item, PcbColor, Pin, Point, Text } from './types.ts';
 
 export type PropValues = Record<string, string | number>;
 
@@ -13,6 +13,9 @@ const PCB: Record<PcbColor, string> = {
   purple: '#4b2a73',
   teal: '#00808a',
 };
+
+/** The everyday name when there is one, else the model name. */
+export const titleOf = (item: Pick<Item, 'name' | 'title'>): Text => item.title ?? { tr: item.name, en: item.name };
 
 export function defaultProps(item: Item): PropValues {
   return Object.fromEntries(Object.entries(item.props ?? {}).map(([k, p]) => [k, p.default]));

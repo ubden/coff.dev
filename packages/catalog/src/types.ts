@@ -139,7 +139,10 @@ export interface Item {
   id: string;
   kind: 'board' | 'part';
   brand: string;
+  /** Model name, the same in every language. */
   name: string;
+  /** Everyday name for things nobody calls by a model name: "Direnç", "Resistor". */
+  title?: Text;
   category: Category;
   summary: Text;
   /** Main chip of a board or module. */
