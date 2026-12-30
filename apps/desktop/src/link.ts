@@ -8,6 +8,10 @@ import { powerSource, pulseHertz } from './power.ts';
 // firmware/coff-link/PROTOCOL.md describes what a board sends. Nothing in here needs a page, so all of it can be tested.
 
 export const BAUD = 115200;
+/** Speeds of the line that programs use. */
+export const SPEEDS = [300, 1200, 2400, 4800, 9600, 19200, 38400, 57600, 74880, 115200, 230400, 250000, 460800, 500000, 921600, 1000000] as const;
+/** The order in which an unknown speed is looked for: the usual ones first. */
+const USUAL = [115200, 9600, 57600, 74880, 38400, 19200, 230400, 250000, 460800, 921600];
 
 // ---- Frames ----
 
@@ -510,7 +514,9 @@ export class LineError extends Error {
 /** What carries the bytes: a USB port, or a board that a test plays. */
 export interface Transport {
   /** Lets the person choose where there is a choice. `gone` is called when the line ends by itself. */
-  open(heard: (bytes: Uint8Array) => void, gone: () => void): Promise<void>;
+  open(heard: (bytes: Uint8Array) => void, gone: () => void, speed: number): Promise<void>;
+  /** Goes on at another speed. The person does not have to choose again. */
+  setSpeed(speed: number): Promise<void>;
   send(words: string): Promise<void>;
   close(): Promise<void>;
 }
@@ -527,6 +533,12 @@ export interface SerialLike {
   requestPort(): Promise<SerialPortLike>;
 }
 
+/** The speed that a program on the desk asks for. */
+export function speedIn(project: Project): number {
+  const said = Number(project.items.map(({ code }) => /\bSerial\.begin\(\s*(\d+)/.exec(code ?? '')?.[1]).find(Boolean));
+  return SPEEDS.some((s) => s === said) ? said : BAUD;
+}
+
 /** The serial ports of this browser. Undefined where it has none. */
 export const browserSerial = (): SerialLike | undefined => (globalThis.navigator as { serial?: SerialLike } | undefined)?.serial;
 
@@ -540,32 +552,47 @@ export class UsbTransport implements Transport {
   private reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
   private reading: Promise<void> | undefined;
   private closing = false;
+  private heard: (bytes: Uint8Array) => void = () => undefined;
+  private gone: () => void = () => undefined;
 
   constructor(serial: SerialLike) {
     this.serial = serial;
   }
 
-  async open(heard: (bytes: Uint8Array) => void, gone: () => void): Promise<void> {
+  async open(heard: (bytes: Uint8Array) => void, gone: () => void, speed: number): Promise<void> {
+    [this.heard, this.gone] = [heard, gone];
     let port: SerialPortLike;
     try {
       port = await this.serial.requestPort();
     } catch (e) {
       throw new LineError((e as Error).name === 'NotFoundError' ? 'cancelled' : 'blocked');
     }
+    this.port = port;
+    await this.begin(port, speed);
+  }
+
+  async setSpeed(speed: number): Promise<void> {
+    const { port } = this;
+    if (!port || this.closing) return;
+    await this.close();
+    this.closing = false;
+    await this.begin(port, speed);
+  }
+
+  private async begin(port: SerialPortLike, speed: number): Promise<void> {
     try {
-      await port.open({ baudRate: BAUD, bufferSize: 16_384 });
+      await port.open({ baudRate: speed, bufferSize: 16_384 });
     } catch {
       throw new LineError('busy');
     }
-    this.port = port;
     // Two wires of the port switch an ESP32 off when only one of them is on. Boards with USB of their own send only when the first one is on.
     await port.setSignals({ dataTerminalReady: true, requestToSend: true }).catch(() => undefined);
-    this.reading = this.listen(port, heard).then(() => {
-      if (!this.closing) gone();
+    this.reading = this.listen(port).then(() => {
+      if (!this.closing) this.gone();
     });
   }
 
-  private async listen(port: SerialPortLike, heard: (bytes: Uint8Array) => void): Promise<void> {
+  private async listen(port: SerialPortLike): Promise<void> {
     // A damaged byte ends the stream but not the line: the port gives a new stream. When the cable is out, it gives none.
     for (let failed = 0; !this.closing && port.readable && failed < PATIENCE; ) {
       const reader = (this.reader = port.readable.getReader());
@@ -574,7 +601,7 @@ export class UsbTransport implements Transport {
           const { value, done } = await reader.read();
           if (done) return;
           failed = 0;
-          heard(value);
+          this.heard(value);
         }
       } catch {
         failed++;
@@ -606,14 +633,19 @@ export class UsbTransport implements Transport {
 export class PlayedTransport implements Transport {
   sent = '';
   opened = false;
+  speed = 0;
   /** Set it, and the next `open` fails. */
   trouble: OpenTrouble | undefined;
   private heard: ((bytes: Uint8Array) => void) | undefined;
   private gone: (() => void) | undefined;
 
-  async open(heard: (bytes: Uint8Array) => void, gone: () => void): Promise<void> {
+  async open(heard: (bytes: Uint8Array) => void, gone: () => void, speed: number): Promise<void> {
     if (this.trouble) throw new LineError(this.trouble);
-    [this.heard, this.gone, this.opened] = [heard, gone, true];
+    [this.heard, this.gone, this.opened, this.speed] = [heard, gone, true, speed];
+  }
+  async setSpeed(speed: number): Promise<void> {
+    if (this.trouble) throw new LineError(this.trouble);
+    this.speed = speed;
   }
   async send(words: string): Promise<void> {
     this.sent += words;
@@ -641,6 +673,12 @@ const AGAIN = 2000;
 const WONDER = 5000;
 const LOOK = 250;
 const QUESTION = '\x02?\n';
+/** Milliseconds that one speed gets when the right one is looked for. An Uno starts again each time, which takes two seconds. */
+const TRY = 4500;
+/** Signs of text that show whether a speed is the right one. */
+const ENOUGH = 24;
+/** A board with MicroPython takes a line only with both signs at its end. */
+const PROMPT = /^>>> |MicroPython v/m;
 
 /** Why nothing came that could be read. */
 export type Reason = 'nothing' | 'text' | 'noise' | 'newer';
@@ -655,6 +693,10 @@ export class Link {
   /** The board said something, but not lately. */
   silent = false;
   board = new RealBoard();
+  /** Signs a second on the line, ten bits each. */
+  speed = BAUD;
+  /** It tries one speed after the other. */
+  seeking = false;
   /** The board on the desk that the person chose. */
   chosen: string | undefined;
   /** Another number after each change. */
@@ -683,8 +725,9 @@ export class Link {
     return () => this.ears.delete(heard);
   }
 
-  async connect(transport: Transport): Promise<void> {
+  async connect(transport: Transport, speed = BAUD): Promise<void> {
     if (this.phase !== 'off') return;
+    this.speed = speed;
     [this.phase, this.trouble, this.reason, this.silent, this.chosen, this.board] = ['opening', undefined, undefined, false, undefined, new RealBoard()];
     this.tell();
     this.transport = transport;
@@ -695,6 +738,7 @@ export class Link {
           for (const ear of this.ears) ear();
         },
         () => void this.end(transport, 'gone'),
+        speed,
       );
     } catch (e) {
       this.transport = undefined;
@@ -710,6 +754,52 @@ export class Link {
     this.look();
   }
 
+  /** Listens at another speed. What came at the old one is of no use any more. */
+  async setSpeed(speed: number): Promise<void> {
+    this.seeking = false;
+    await this.change(speed);
+  }
+
+  private async change(speed: number): Promise<void> {
+    const { transport } = this;
+    if (!transport || this.phase === 'opening') return;
+    this.speed = speed;
+    [this.phase, this.reason, this.silent, this.board] = ['waiting', undefined, false, new RealBoard()];
+    this.tell();
+    try {
+      await transport.setSpeed(speed);
+    } catch {
+      return this.end(transport, 'gone');
+    }
+    // What was still on its way came at the old speed.
+    this.board = new RealBoard();
+    this.since = this.asked = this.now();
+    this.look();
+  }
+
+  /** Tries the usual speeds until the board can be read. Goes back to the first one when none fits. */
+  async seek(): Promise<void> {
+    if (this.seeking || !this.transport) return;
+    const first = this.speed;
+    this.seeking = true;
+    for (const speed of [...USUAL.filter((s) => s !== first), first]) {
+      await this.change(speed);
+      if (speed === first) break;
+      while (this.seeking && this.transport && this.speed === speed && this.now() - this.since < TRY && this.board.frames.signs < ENOUGH) await new Promise((go) => setTimeout(go, LOOK));
+      // Somebody chose a speed or pulled the cable out.
+      if (!this.seeking || !this.transport) return;
+      if (this.readable) break;
+    }
+    this.seeking = false;
+    this.look();
+  }
+
+  /** What comes in is text, not noise. */
+  private get readable(): boolean {
+    const { signs, strange } = this.board.frames;
+    return !!this.board.hello || (signs > 0 && strange <= signs * 0.1);
+  }
+
   /** Looks at what came in and says so on the page. */
   look(): void {
     if (!this.transport) return;
@@ -722,8 +812,8 @@ export class Link {
         this.asked = now;
         this.transport.send(QUESTION).catch(() => undefined);
       }
-      const { bytes, signs, strange, newer } = board.frames;
-      this.reason = newer ? 'newer' : now - this.since < WONDER ? undefined : !bytes ? 'nothing' : strange > signs * 0.1 ? 'noise' : 'text';
+      const { bytes, newer } = board.frames;
+      this.reason = newer ? 'newer' : now - this.since < WONDER && !(this.readable && board.frames.signs >= ENOUGH) ? undefined : !bytes ? 'nothing' : this.readable ? 'text' : 'noise';
     } else this.reason = undefined;
     this.tell();
   }
@@ -733,6 +823,7 @@ export class Link {
   private async end(transport: Transport | undefined, why: 'gone' | undefined): Promise<void> {
     if (!transport || transport !== this.transport) return;
     clearInterval(this.timer);
+    this.seeking = false;
     this.transport = undefined;
     this.phase = 'off';
     this.trouble = why;
@@ -743,7 +834,7 @@ export class Link {
   /** Writes to the program on the board, as the serial monitor does. */
   send(line: string): void {
     // The first byte of a question would be taken by the library.
-    this.transport?.send(`${line.replaceAll('\x02', '')}\n`).catch(() => undefined);
+    this.transport?.send(`${line.replaceAll('\x02', '')}${PROMPT.test(this.board.text) ? '\r\n' : '\n'}`).catch(() => undefined);
   }
 
   choose(uid: string | undefined): void {

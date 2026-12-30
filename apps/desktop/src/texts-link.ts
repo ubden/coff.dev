@@ -6,7 +6,8 @@ export const LINK = {
   hint: t('Gerçek kartının pinlerini bu çizimde canlı gör', 'See the pins of your real board live in this drawing'),
   linked: t('Kartın bağlı', 'Board connected'),
   leave: t('Bağlantıyı kes', 'Disconnect'),
-  intro: t('Kartını USB ile bilgisayara tak. Işıkları, düğmeleri ve gerilimleri bu çizimde canlı gör.', 'Plug your board into the computer with USB. See its lights, buttons and voltages live in this drawing.'),
+  intro: t('Kartını USB ile bilgisayara tak. Yazdıklarını terminalde oku; ışıklarını, düğmelerini ve gerilimlerini bu çizimde canlı gör.', 'Plug your board into the computer with USB. Read what it writes in the terminal, and see its lights, buttons and voltages live in this drawing.'),
+  onlyWords: t('Yalnız yazdıklarını okumak için ilk iki adımı atla: 3. adımda Bağlan’a bas.', 'To read only what it writes, skip the first two steps and press Connect in step 3.'),
   untried: t('Burası yeni: henüz gerçek kartta denenmedi. İlk deneyenlerden biri sensin!', 'This is new: it has not been tried with a real board yet. You are one of the first!'),
 
   fileTitle: t('Kütüphaneyi ekle', 'Add the library'),
@@ -22,6 +23,10 @@ export const LINK = {
   portText: t('Arduino IDE’nin Seri Port Ekranı açıksa kapat. Düğmeye bas ve listeden kartını seç.', 'Close the Serial Monitor of the Arduino IDE. Press the button and choose your board in the list.'),
   portStart: t('Uno, Nano ve Mega bağlanınca programa baştan başlar. Kartın bir motor ya da röle sürüyorsa buna hazır ol.', 'An Uno, Nano or Mega starts its program again when you connect. Be ready for that if your board drives a motor or a relay.'),
   connect: t('Bağlan', 'Connect'),
+  speed: t('Hız', 'Speed'),
+  speedHint: t('Programında Serial.begin( ) içinde yazan sayı', 'The number in Serial.begin( ) of your program'),
+  seek: t('Hızı Coff bulsun', 'Let Coff find it'),
+  seeking: t('{} hızı deneniyor. Kart her denemede baştan başlayabilir.', 'Trying a speed of {}. The board may start again with each try.'),
   choosing: t('Listeden kartını seç...', 'Choose your board in the list...'),
   already: t('Kartın şu anda bağlı.', 'Your board is connected right now.'),
   noSerial: t(
@@ -43,14 +48,14 @@ export const LINK = {
   waitingText: t('Hat açıldı. Kartın kendini tanıtması birkaç saniye sürer.', 'The line is open. It takes a few seconds until the board says who it is.'),
   steps: t('Adımları göster', 'Show the steps'),
   nothing: t(
-    'Karttan hiç ses yok. En olası neden: karttaki programda CoffLink satırları yok. Satırları ekle, programı yeniden yükle. Doğru kartı seçtiğine de bak.',
-    'Not a sound from the board. Most likely the program on it has no CoffLink lines. Add them and upload the program again. Also check that you chose the right board.',
+    'Karttan hiç ses yok. Programı bir şey yazmıyor olabilir: içinde Serial.begin( ) ve Serial.println( ) ya da CoffLink satırları olmalı. Doğru kartı seçtiğine de bak.',
+    'Not a sound from the board. Its program may write nothing: it needs Serial.begin( ) and Serial.println( ), or the CoffLink lines. Also check that you chose the right board.',
   ),
   text: t(
-    'Program yazı gönderiyor ama CoffLink konuşmuyor. CoffLink.begin(); ve CoffLink.update(); satırlarını ekle, programı yeniden yükle.',
-    'The program sends text, but CoffLink does not talk. Add the lines CoffLink.begin(); and CoffLink.update(); and upload the program again.',
+    'Terminal çalışıyor: kartının yazdıkları burada. Pinlerini de çizimde canlı görmek için programına CoffLink satırlarını ekle.',
+    'The terminal works: this is what your board writes. To see its pins live in the drawing too, add the CoffLink lines to your program.',
   ),
-  noise: t('Gelenler okunmuyor: kart başka bir hızda konuşuyor. Programında Serial.begin(115200); yaz ve yeniden yükle.', 'What arrives cannot be read: the board talks at another speed. Write Serial.begin(115200); in your program and upload it again.'),
+  noise: t('Gelenler okunmuyor: kart başka bir hızda konuşuyor. Programında Serial.begin( ) içinde yazan sayıyı Hız listesinden seç ya da onu Coff bulsun.', 'What arrives cannot be read: the board talks at another speed. Choose the number in Serial.begin( ) of your program from the list Speed, or let Coff find it.'),
   newer: t('Karttaki CoffLink, bu Coff.dev’den daha yeni. Coff.dev’i yenile ya da kütüphaneyi buradan kaydet ve programı yeniden yükle.', 'The CoffLink on the board is newer than this Coff.dev. Update Coff.dev, or save the library from here and upload the program again.'),
 
   which: t('Masadaki hangi kart?', 'Which board on the desk?'),
@@ -66,6 +71,6 @@ export const LINK = {
   silentText: t('Programda uzun bir delay() olabilir. Yerine CoffLink.delay() yaz: çizim beklerken de canlı kalır.', 'The program may be in a long delay(). Write CoffLink.delay() in its place: the drawing then stays live.'),
   noSimulation: t('Gerçek kartın bağlı: çizim onun değerlerini gösteriyor. Elektriği burada vermek için önce bağlantıyı kes.', 'Your real board is connected and the drawing shows its values. Disconnect it first to switch the power on here.'),
 
-  monitor: t('Kartının yazdıkları', 'What your board writes'),
-  monitorEmpty: t('Kartının Serial.print ile yazdıkları burada görünür.', 'What your board writes with Serial.print shows up here.'),
+  monitor: t('Terminal', 'Terminal'),
+  monitorEmpty: t('Kartının Serial.print ya da print ile yazdıkları burada görünür.', 'What your board writes with Serial.print or print shows up here.'),
 };

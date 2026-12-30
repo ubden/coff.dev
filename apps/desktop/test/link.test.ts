@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { build, load } from '../../../packages/project/test/desk.ts';
 import { LINK } from '../../../packages/sketch/src/libraries/link.ts';
 import { readSketch, readText } from '../src/files.ts';
-import { checksum, CORE_NAMES, crc32, FrameReader, libraryFiles, Link, LinkSource, matches, pinsBehind, PlayedTransport, RealBoard, sureMatch, UsbTransport, zip, type Hello, type SerialPortLike } from '../src/link.ts';
+import { checksum, CORE_NAMES, crc32, FrameReader, libraryFiles, Link, LinkSource, matches, pinsBehind, PlayedTransport, RealBoard, speedIn, sureMatch, UsbTransport, zip, type Hello, type SerialPortLike } from '../src/link.ts';
 import { powerSource } from '../src/power.ts';
 
 LIBRARIES['CoffLink.h'] ??= LINK;
@@ -169,6 +169,52 @@ describe('the connection', () => {
     expect(link.reason).toBe('noise');
   });
 
+  it('is a terminal for a program without the library', async () => {
+    const { link, line } = await start();
+    line.play('Park kapisi hazir\r\nArac 1 icin acildi\r\n');
+    vi.advanceTimersByTime(300);
+    expect(link).toMatchObject({ phase: 'waiting', reason: 'text' });
+    expect(link.board.text).toBe('Park kapisi hazir\nArac 1 icin acildi\n');
+    link.send('ac');
+    line.play('MicroPython v1.25.0 on 2025-04-15; Raspberry Pi Pico\r\n>>> ');
+    link.send('print(1)');
+    expect(line.sent).toBe('ac\nprint(1)\r\n');
+  });
+
+  it('goes on at the speed that somebody chooses', async () => {
+    const [link, line] = [new Link(() => Date.now()), new PlayedTransport()];
+    await link.connect(line, 9600);
+    expect(line.speed).toBe(9600);
+    line.play('\xff\xfe\x00\x01');
+    await link.setSpeed(57600);
+    expect([line.speed, link.speed, link.board.text, link.phase]).toEqual([57600, 57600, '', 'waiting']);
+    line.trouble = 'busy';
+    await link.setSpeed(9600);
+    expect(link).toMatchObject({ phase: 'off', trouble: 'gone' });
+  });
+
+  it.each([9600, 38400])('finds the speed by itself: %i baud', async (right) => {
+    const { link, line } = await start();
+    const talk = setInterval(() => line.play(otherSpeed(bytes('Sicaklik: 21.5 derece\r\n'), right, line.speed)), 500);
+    void link.seek();
+    await vi.advanceTimersByTimeAsync(40_000);
+    clearInterval(talk);
+    expect(link).toMatchObject({ speed: right, seeking: false, reason: 'text' });
+    expect(link.board.text).toContain('Sicaklik: 21.5 derece\n');
+  });
+
+  it('goes back to the first speed when the board says nothing', async () => {
+    const { link, line } = await start();
+    void link.seek();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect([line.speed, link.seeking, link.reason]).toEqual([115200, false, 'nothing']);
+    void link.seek();
+    await vi.advanceTimersByTimeAsync(1000);
+    await link.setSpeed(4800);
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(line.speed).toBe(4800);
+  });
+
   it('reads the right speed, to be sure that the test above means something', () => {
     expect(new TextDecoder().decode(otherSpeed(bytes('Sicaklik: 21\r\n'), 115200, 115200))).toBe('Sicaklik: 21\r\n');
   });
@@ -263,6 +309,25 @@ describe('a port of the browser', () => {
     port.out.error(new DOMException('', 'NetworkError'));
     await settle();
     expect(link).toMatchObject({ phase: 'off', trouble: 'gone' });
+  });
+
+  it('opens the same port again at another speed', async () => {
+    const port = new Port();
+    const link = new Link();
+    let asked = 0;
+    await link.connect(new UsbTransport({ requestPort: async () => (asked++, port) }), 115200);
+    await link.setSpeed(9600);
+    port.out.enqueue(bytes('merhaba, buradayim ve okunuyorum\n'));
+    await settle();
+    link.look();
+    expect([asked, link.phase, link.board.text]).toEqual([1, 'waiting', 'merhaba, buradayim ve okunuyorum\n']);
+    await link.disconnect();
+    expect(port.did.filter((d) => d === 'closed' || typeof (d as { baudRate?: number }).baudRate === 'number')).toEqual([{ baudRate: 115200, bufferSize: 16384 }, 'closed', { baudRate: 9600, bufferSize: 16384 }, 'closed']);
+  });
+
+  it('takes the speed of the program on the desk', () => {
+    const desk = (code?: string) => ({ format: 1, name: '', wires: [], items: [{ uid: 'a', item: 'arduino/uno-r3', at: [0, 0], rot: 0, ...(code && { code }) }] }) as never;
+    expect([desk(), desk('void setup() { Serial.begin(9600); }'), desk('Serial.begin( 57600 )'), desk('Serial.begin(12345);')].map(speedIn)).toEqual([115200, 9600, 57600, 115200]);
   });
 
   it('tells a closed list from a port in use', async () => {

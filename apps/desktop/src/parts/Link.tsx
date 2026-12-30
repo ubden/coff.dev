@@ -3,7 +3,7 @@ import type { Items, PinSource, Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
 import { handOver } from '../files.ts';
-import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, sureMatch, UsbTransport, zip, type Match } from '../link.ts';
+import { boardsNamed, browserSerial, libraryFiles, link, LinkSource, matches, SPEEDS, sureMatch, UsbTransport, zip, type Match } from '../link.ts';
 import { app, say, useText } from '../store.ts';
 import '../style-link.css';
 import { LINK } from '../texts-link.ts';
@@ -27,7 +27,7 @@ const fill = (text: Text, word: string): Text => ({ tr: text.tr.replace('{}', wo
 export function useLink(id: string, project: Project, items: Items, again: () => void): Linked {
   // The panel looks at every change. The desk only has to know who is there.
   const { phase, board, trouble, chosen } = link;
-  useSyncExternalStore(link.subscribe, () => [link.phase, link.trouble, link.chosen, link.silent, link.board.hello?.board, link.board.hello?.chip].join());
+  useSyncExternalStore(link.subscribe, () => [link.phase, link.reason === 'text', link.trouble, link.chosen, link.silent, link.board.hello?.board, link.board.hello?.chip].join());
   const open = phase === 'waiting' || phase === 'on';
   const boards = phase === 'on' && board.hello ? matches(board.hello, project, items) : [];
   const match = boards.find((m) => chosen === chosenAs(id, m.uid)) ?? sureMatch(boards);
@@ -57,7 +57,7 @@ const chosenAs = (id: string, uid: string): string => `${id} ${uid}`;
 /** The button in the bar of the desk. */
 export function LinkToggle({ open, onOpen }: { open: boolean; onOpen: () => void }) {
   const text = useText();
-  const known = link.phase === 'on';
+  const known = link.phase === 'on' || link.reason === 'text';
   return (
     <button type="button" className="toggle link-toggle" aria-pressed={open} title={text(open ? LINK.leave : LINK.hint)} onClick={() => (open ? void link.disconnect() : onOpen())}>
       <Icon name="plug" />
@@ -89,9 +89,27 @@ const LINES: readonly (readonly [words: string, ours: boolean])[] = [
   ['}', false],
 ];
 
-/** Three steps from a board in a box to a board in the drawing. */
-export function LinkDialog({ onClose }: { onClose: () => void }) {
+/** Speeds of the line. */
+function Speed({ now, onChoose }: { now: number; onChoose: (speed: number) => void }) {
   const text = useText();
+  return (
+    <label className="link-speed" title={text(LINK.speedHint)}>
+      {text(LINK.speed)}
+      <select value={now} onChange={(e) => onChoose(Number(e.target.value))}>
+        {SPEEDS.map((s) => (
+          <option key={s} value={s}>
+            {s}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+/** Three steps from a board in a box to a board in the drawing. `usual`: the speed in the program on the desk. */
+export function LinkDialog({ usual, onClose }: { usual: number; onClose: () => void }) {
+  const text = useText();
+  const [speed, setSpeed] = useState(usual);
   const box = useRef<HTMLDialogElement>(null);
   useSyncExternalStore(link.subscribe, () => `${link.phase} ${link.trouble}`);
   const { phase, trouble } = link;
@@ -115,7 +133,9 @@ export function LinkDialog({ onClose }: { onClose: () => void }) {
           <h2>{text(LINK.title)}</h2>
           <Button look="plain" icon="close" label={text(T.close)} onClick={() => box.current?.close()} />
         </header>
-        <p className="link-intro">{text(LINK.intro)}</p>
+        <p className="link-intro">
+          {text(LINK.intro)} <strong>{text(LINK.onlyWords)}</strong>
+        </p>
         <p className="note">
           <Icon name="info" />
           <span>{text(LINK.untried)}</span>
@@ -163,7 +183,11 @@ export function LinkDialog({ onClose }: { onClose: () => void }) {
           ) : (
             <>
               {trouble && <Remark look="danger" icon="danger" words={LINK[trouble]} alert />}
-              <Button look="main" icon="plug" label={text(phase === 'opening' ? LINK.choosing : LINK.connect)} disabled={phase === 'opening'} onClick={() => void link.connect(new UsbTransport(serial))} />
+              <div className="link-connect">
+                <Button look="main" icon="plug" label={text(phase === 'opening' ? LINK.choosing : LINK.connect)} disabled={phase === 'opening'} onClick={() => void link.connect(new UsbTransport(serial), speed)} />
+                <Speed now={speed} onChoose={setSpeed} />
+                <span className="quiet">{text(LINK.speedHint)}</span>
+              </div>
             </>
           )}
         </footer>
@@ -187,20 +211,28 @@ export function LinkPane({ id, linked, onSteps, onTake }: { id: string; linked: 
   const text = useText();
   useSyncExternalStore(link.subscribe, () => link.version);
   const { boards, match } = linked;
-  const { phase, reason, silent, board } = link;
-  const waiting = phase === 'waiting';
+  const { phase, reason, silent, board, seeking, speed } = link;
+  const waiting = phase === 'waiting' && (reason !== 'text' || seeking);
   return (
-    <section className="link-pane" aria-label={text(LINK.linked)}>
+    <section className={`link-pane${link.reason === 'text' ? ' plain' : ''}`} aria-label={text(LINK.linked)}>
       <header className={match && !silent ? 'live' : ''}>
         <Icon name="plug" />
         <strong role="status">{waiting ? text(LINK.waiting) : match ? match.item.name : text(LINK.linked)}</strong>
         <Button icon="close" label={text(LINK.leave)} onClick={() => void link.disconnect()} />
       </header>
       <div className="link-state">
-        {waiting ? (
-          reason ? (
+        {seeking ? (
+          <p role="status">{text(fill(LINK.seeking, String(speed)))}</p>
+        ) : phase === 'waiting' ? (
+          reason === 'text' ? (
+            <>
+              <p>{text(LINK.text)}</p>
+              <Button icon="book" label={text(LINK.steps)} onClick={onSteps} />
+            </>
+          ) : reason ? (
             <>
               <Remark look="caution" icon="warn" words={LINK[reason]} alert />
+              {reason === 'noise' && <Button look="main" icon="search" label={text(LINK.seek)} onClick={() => void link.seek()} />}
               <Button icon="book" label={text(LINK.steps)} onClick={onSteps} />
             </>
           ) : (
@@ -266,6 +298,7 @@ function Written({ words }: { words: string }) {
     <div className="monitor">
       <header>
         <strong>{text(LINK.monitor)}</strong>
+        <Speed now={link.speed} onChoose={(speed) => void link.setSpeed(speed)} />
         {words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => link.clear()} />}
       </header>
       <pre

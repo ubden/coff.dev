@@ -21,7 +21,7 @@ import { SwapDialog } from '../parts/SwapDialog.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
 import { endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
 import { holdWith } from '../grasp.ts';
-import { link } from '../link.ts';
+import { link, speedIn } from '../link.ts';
 import { app, circuitIn, edit, loadItem, redoStep, say, takeSwap, undoStep, useApp, useProjectReady, useText } from '../store.ts';
 import { LINK } from '../texts-link.ts';
 import { R } from '../texts-robot.ts';
@@ -378,7 +378,7 @@ export function DeskScreen() {
           }}
         />
       )}
-      {linking && <LinkDialog onClose={() => setLinking(false)} />}
+      {linking && <LinkDialog usual={speedIn(project)} onClose={() => setLinking(false)} />}
       <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} power={power} linked={linked.open}>
         {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
       </Inspector>

@@ -21,6 +21,11 @@
 .link-dialog .sheet-body { padding-bottom: 0; }
 .link-go { position: sticky; bottom: 0; display: grid; justify-items: start; gap: 10px; margin: 18px -22px 0; padding: 12px 22px 16px; background: var(--panel); border-top: 1px solid var(--edge); }
 .link-go .note { margin-top: 0; }
+.link-connect { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.link-connect .quiet { font-size: 14px; }
+.link-speed { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--soft); }
+.link-speed select { height: 32px; padding: 0 6px; color: var(--text); font-variant-numeric: tabular-nums; }
+.link-pane .monitor .link-speed { margin-left: auto; }
 
 .toggle.link-toggle[aria-pressed='true'] { background: var(--live); color: #04210f; }
 .ribbon.real { display: flex; align-items: center; gap: 8px; background: var(--live); color: #04210f; font-weight: 600; }
@@ -50,11 +55,13 @@
 @container (max-width: 560px) {
   .link-pane { grid-template: auto fit-content(50%) minmax(0, 1fr) / minmax(0, 1fr); }
   /* The green band says the same. What the board writes needs the room. */
-  .link-state .measured, .link-state .measured ~ .quiet { display: none; }
+  .link-state .measured, .link-state .measured ~ .quiet, .link-pane.plain .link-state p { display: none; }
   .link-state { padding-bottom: 6px; }
   .link-pane .monitor { position: relative; grid-template-rows: minmax(0, 1fr) auto; border-left: 0; border-top: 1px solid var(--edge); }
   .link-pane .monitor header { position: absolute; z-index: 1; top: 2px; right: 2px; min-height: 0; padding: 0; }
   .link-pane .monitor header strong { display: none; }
+  .link-pane .monitor .link-speed { font-size: 0; gap: 0; }
+  .link-pane .monitor .link-speed select { font-size: 13px; height: 28px; }
   .link-pane .monitor pre { padding-top: 6px; }
   .link-pane > header { min-height: 42px; }
   .stage .ribbon.real { font-size: 13px; }
