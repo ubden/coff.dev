@@ -2,7 +2,7 @@ import { brandOf } from '@coff/catalog';
 import type { Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { entries } from 'virtual:catalogue';
-import { hasFaults, hasLessons } from '../content.ts';
+import { hasFaults, hasKits, hasLessons } from '../content.ts';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon, type IconName } from '../parts/Icon.tsx';
 import { Button } from '../parts/Button.tsx';
@@ -31,6 +31,7 @@ export function HomeScreen() {
   const doors: { icon: IconName; title: string; note: string; open: () => void; main?: boolean }[] = [
     { icon: 'wire', title: text(T.doorDesk), note: text(T.doorDeskText), open: () => void newProject(), main: true },
     ...(hasLessons ? [{ icon: 'book' as const, title: text(T.doorLessons), note: text(T.doorLessonsText), open: () => go({ screen: 'lessons' }) }] : []),
+    ...(hasKits ? [{ icon: 'box' as const, title: text(T.doorKits), note: text(T.doorKitsText), open: () => go({ screen: 'kits' }) }] : []),
     { icon: 'chip', title: text(T.doorParts), note: text(T.doorPartsText), open: () => go({ screen: 'parts' }) },
     ...(hasFaults ? [{ icon: 'bolt' as const, title: text(T.doorFaults), note: text(T.doorFaultsText), open: () => go({ screen: 'faults', query: '' }) }] : []),
   ];

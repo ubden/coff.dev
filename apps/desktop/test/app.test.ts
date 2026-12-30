@@ -34,6 +34,8 @@ describe('addresses', () => {
     { screen: 'item', id: 'arduino/uno-r3' },
     { screen: 'faults', query: 'rst:0x10 & "ğ" #1?' },
     { screen: 'lessons', id: 'first-light' },
+    { screen: 'kits' },
+    { screen: 'kits', id: 'starter' },
     { screen: 'about' },
   ];
   it.each(routes)('come back the same: $screen', (r) => expect(parseRoute(routeHash(r))).toEqual(r));

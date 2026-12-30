@@ -1,11 +1,12 @@
 import { Component, type ReactNode } from 'react';
-import { hasFaults, hasLessons } from './content.ts';
+import { hasFaults, hasKits, hasLessons } from './content.ts';
 import { Button } from './parts/Button.tsx';
 import { AboutScreen } from './screens/AboutScreen.tsx';
 import { DeskScreen } from './screens/DeskScreen.tsx';
 import { FaultsScreen } from './screens/FaultsScreen.tsx';
 import { HomeScreen } from './screens/HomeScreen.tsx';
 import { ItemScreen } from './screens/ItemScreen.tsx';
+import { KitsScreen } from './screens/KitsScreen.tsx';
 import { LessonsScreen } from './screens/LessonsScreen.tsx';
 import { PartsScreen } from './screens/PartsScreen.tsx';
 import { app, go, routeHash, say, setLang, useApp, useText, type Route } from './store.ts';
@@ -23,6 +24,7 @@ export function App() {
   else if (route.screen === 'item') screen = <ItemScreen key={route.id} id={route.id} />;
   else if (route.screen === 'faults') screen = <FaultsScreen query={route.query} />;
   else if (route.screen === 'lessons') screen = <LessonsScreen {...(route.id ? { id: route.id } : {})} />;
+  else if (route.screen === 'kits') screen = <KitsScreen {...(route.id ? { id: route.id } : {})} />;
   else if (route.screen === 'about') screen = <AboutScreen />;
   else screen = <HomeScreen />;
 
@@ -41,6 +43,7 @@ export function App() {
         <div className="bar-links">
           {app().history.now.items.length > 0 || route.screen === 'desk' ? link({ screen: 'desk' }, text(T.circuit)) : null}
           {hasLessons && link({ screen: 'lessons' }, text(T.lessons))}
+          {hasKits && link({ screen: 'kits' }, text(T.kits))}
           {link({ screen: 'parts' }, text(T.parts), ['item'])}
           {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
           {link({ screen: 'about' }, text(T.about))}

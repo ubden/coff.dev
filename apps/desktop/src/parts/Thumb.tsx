@@ -1,9 +1,9 @@
-import { BLEED, paintItem } from '@coff/catalog';
+import { BLEED, paintItem, type PropValues } from '@coff/catalog';
 import { useEffect, useRef, useState } from 'react';
 import { useItem } from '../store.ts';
 
 /** Picture of an item. It is drawn when it scrolls into view, so long lists open at once. */
-export function Thumb({ id, height, width }: { id: string; width: number; height: number }) {
+export function Thumb({ id, height, width, props }: { id: string; width: number; height: number; props?: PropValues }) {
   const box = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
   const item = useItem(seen ? id : undefined);
@@ -23,7 +23,7 @@ export function Thumb({ id, height, width }: { id: string; width: number; height
       const [w, h] = [item.size[0] + 2 * BLEED, item.size[1] + 2 * BLEED];
       // Small parts are not blown up to the size of a board.
       const scale = Math.min(width / w, height / h, 7);
-      const canvas = paintItem(item, undefined, scale * Math.min(2, window.devicePixelRatio || 1));
+      const canvas = paintItem(item, props, scale * Math.min(2, window.devicePixelRatio || 1));
       canvas.style.width = `${w * scale}px`;
       canvas.style.height = `${h * scale}px`;
       box.current.replaceChildren(canvas);

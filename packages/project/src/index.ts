@@ -6,3 +6,4 @@ export * from './fit.ts';
 export * from './history.ts';
 export * from './live.ts';
 export * from './lesson.ts';
+export * from './kit.ts';

@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { validateLesson, type Lesson } from '../src/index.ts';
+import { validateKit, validateLesson, type Kit, type Lesson } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -24,4 +24,14 @@ describe('every lesson', () => {
   }
 
   it('has its own place in the list', () => expect(new Set(lessons.map((l) => l.lesson.order)).size).toBe(lessons.length));
+});
+
+describe('every kit', () => {
+  const kits = readdirSync(join(root, 'content/kits')).map((file) => ({ file, kit: read<Kit>(join(root, 'content/kits', file)) }));
+  for (const { file, kit } of kits) {
+    it(`${kit.id} names lessons that exist, all for one board`, () => {
+      expect(file).toBe(`${kit.id}.json`);
+      expect(validateKit(kit, lessons.map((l) => l.lesson), items)).toEqual([]);
+    });
+  }
 });

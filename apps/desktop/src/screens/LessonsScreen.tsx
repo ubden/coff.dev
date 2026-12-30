@@ -1,8 +1,9 @@
-import type { Lesson } from '@coff/project';
+import { needsOf, type Lesson } from '@coff/project';
 import { useEffect, useState } from 'react';
 import { useLessons } from '../content.ts';
 import { Button } from '../parts/Button.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
+import { useNeedName } from '../parts/Needs.tsx';
 import { loadItem, openProject, routeHash, useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 
@@ -40,6 +41,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   const wanted = [...new Set(lesson.project.items.map((i) => i.item))];
   useEffect(() => wanted.forEach((i) => void loadItem(i)), [lesson]);
   const ready = wanted.every((i) => items.has(i));
+  const nameOfNeed = useNeedName();
   return (
     <div className="item lesson">
       <section className="item-drawing">{ready && <DeskView project={lesson.project} items={items} picked={null} pointed={lesson.steps[step]?.pins ?? []} locked fitKey={lesson.id} />}</section>
@@ -50,6 +52,12 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
         <div className="actions">
           <Button look="main" icon="wire" label={text(T.startLesson)} onClick={() => void openProject({ ...structuredClone(lesson.project), name: text(lesson.title) })} />
         </div>
+        {ready && (
+          <p className="need-line">
+            <strong>{text(T.needs)}: </strong>
+            {[...needsOf(lesson.project, items).map((n) => (n.count > 1 ? `${n.count} × ` : '') + nameOfNeed(n)), `${lesson.project.wires.length} ${text(T.wires)}`].join('; ')}
+          </p>
+        )}
         <ol className="steps">
           {lesson.steps.map((s, i) => (
             <li key={s.title.en}>

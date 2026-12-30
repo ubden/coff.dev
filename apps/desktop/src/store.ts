@@ -22,6 +22,8 @@ interface State {
   id: string;
   history: History<Project>;
   recent: SavedProject[];
+  /** Parts the user ticked as their own, by `needKey`. */
+  owned: ReadonlySet<string>;
   notice: Notice | null;
 }
 
@@ -31,7 +33,7 @@ export interface Notice {
   act?: { label: Text; run: () => void };
 }
 
-const KEY = { lang: 'coff.lang', recent: 'coff.projects', open: 'coff.open' };
+const KEY = { lang: 'coff.lang', recent: 'coff.projects', open: 'coff.open', owned: 'coff.owned' };
 
 function stored<T>(key: string, fallback: T): T {
   try {
@@ -54,6 +56,11 @@ function keep(key: string, value: unknown): boolean {
 /** Read again each time, because a second window may have saved something meanwhile. */
 const storedProjects = (): SavedProject[] => stored<SavedProject[]>(KEY.recent, []).filter((p) => Array.isArray(p?.project?.items));
 
+const storedOwned = (): ReadonlySet<string> => {
+  const list = stored<unknown>(KEY.owned, []);
+  return new Set(Array.isArray(list) ? list.filter((k) => typeof k === 'string') : []);
+};
+
 /** The project that was on the desk before this window was loaded again. */
 function leftOpen(): { id: string; project: Project } | null {
   try {
@@ -74,6 +81,7 @@ let state: State = {
   id: before?.id ?? newId(),
   history: startHistory(before?.project ?? emptyProject('')),
   recent: storedProjects(),
+  owned: storedOwned(),
   notice: null,
 };
 const listeners = new Set<() => void>();
@@ -147,6 +155,14 @@ export function useBoards(): Item[] {
   return ids.flatMap((id) => items.get(id) ?? []);
 }
 
+export function own(key: string, yes: boolean): void {
+  const owned = new Set(storedOwned());
+  if (yes) owned.add(key);
+  else owned.delete(key);
+  keep(KEY.owned, [...owned]);
+  set({ owned });
+}
+
 // Projects
 
 let lastGroup = '';
@@ -196,7 +212,10 @@ function saveNow(): void {
   set({ recent });
 }
 window.addEventListener('pagehide', saveNow);
-window.addEventListener('storage', (e) => e.key === KEY.recent && set({ recent: storedProjects() }));
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY.recent) set({ recent: storedProjects() });
+  if (e.key === KEY.owned) set({ owned: storedOwned() });
+});
 
 export async function openProject(project: Project, id = newId()): Promise<void> {
   saveNow();

@@ -1,0 +1,7 @@
+{
+  "id": "starter",
+  "order": 1,
+  "title": { "tr": "Başlangıç kiti", "en": "Starter kit" },
+  "summary": { "tr": "Bir Arduino Uno ve birkaç ucuz parçayla sırayla kurulan projeler. Her proje bir öncekinin üstüne küçük bir şey ekler.", "en": "Projects to build one after the other with an Arduino Uno and a few cheap parts. Each one adds a little to the one before." },
+  "lessons": ["first-light", "button", "dimmer", "night-light", "distance", "thermometer"]
+}
