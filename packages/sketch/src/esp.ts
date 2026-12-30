@@ -112,17 +112,6 @@ const SLEEP: Functions = {
   ...Object.fromEntries(['pullup_dis', 'pulldown_dis', 'hold_en', 'hold_dis', 'deinit'].map((what) => [`int rtc_gpio_${what}(int pin)`, () => 0])),
 };
 
-/** Waiting the way of FreeRTOS, the small operating system of the ESP32. One tick is a millisecond. */
-const TICKS: Functions = {
-  'void vTaskDelay(uint32_t ticks)': (m: Machine, ms: number) => {
-    takes(m, 2, 2);
-    m.wait = { until: m.time + ms * 1000 };
-  },
-  'uint32_t xTaskGetTickCount()': (m: Machine) => Math.floor(m.time / 1000) >>> 0,
-  'uint32_t pdMS_TO_TICKS(uint32_t ms)': (_m: Machine, ms: number) => ms,
-  'int xPortGetCoreID()': () => 1,
-};
-
 /** Megahertz of the processor. */
 const SPEED: Record<string, number> = { 'esp32-c3': 160, 'esp32-c6': 160, 'esp32-h2': 96 };
 const speeds = new WeakMap<Machine, number>();
@@ -211,7 +200,6 @@ export const ESP32: Library = {
     'int64_t esp_timer_get_time()': (m: Machine) => Math.floor(m.time),
     'void esp_restart()': (m: Machine) => m.world.restart(),
     ...SLEEP,
-    ...TICKS,
     ...TIMERS,
     'bool setCpuFrequencyMhz(uint32_t megahertz)': (m: Machine, mhz: number) => (speeds.set(m, mhz), 1),
     'uint32_t getCpuFrequencyMhz()': speed,

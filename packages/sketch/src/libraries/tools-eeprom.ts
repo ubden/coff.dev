@@ -2,6 +2,7 @@ import { takes } from '../core.ts';
 import { Lasting } from '../lasting.ts';
 import type { LibClass, Library } from '../library.ts';
 import { Ref, type Machine, type World } from '../machine.ts';
+import { bytesInto, bytesOf } from './radio-bytes.ts';
 import { AVR, isNum, sizeOf, typeName, WIDE, type Num, type Type } from '../types.ts';
 
 /** The memory of each board, by the chip on it. */
@@ -231,4 +232,51 @@ const methods: LibClass['methods'] = {
 export const EEPROM: Library = {
   classes: { EEPROMClass: { make: { '()': () => new Eeprom() }, methods } },
   objects: { EEPROM: ['EEPROMClass', () => new Eeprom()] },
+};
+
+/** The same memory without the library, by its addresses: `eeprom_read_byte((uint8_t *)5)`. */
+const direct = new Eeprom();
+const homes = new WeakMap<Machine, Map<unknown, number>>();
+const taken = new WeakMap<Machine, number>();
+/** A number is the address itself. A variable that is marked with EEMEM gets a place when it is used first. */
+function addressOf(m: Machine, where: unknown, t: Type): number {
+  if (!(where instanceof Ref)) return Number(where);
+  const own = t.k === 'ptr' ? lengthOf(t.to, wideOf(m)) : 1;
+  let known = homes.get(m);
+  if (!known) homes.set(m, (known = new Map()));
+  // Single variables stand among all the others of the program, those of a list lie one after the other.
+  const single = where.at === m.globals;
+  const [key, i] = single ? [where.i, 0] : [where.at, where.i];
+  let at = known.get(key);
+  if (at === undefined) {
+    known.set(key, (at = taken.get(m) ?? 0));
+    taken.set(m, at + own * (single ? 1 : where.at.length));
+  }
+  return at + i * own;
+}
+const WORDS: [name: string, type: string][] = [['byte', 'uint8_t'], ['word', 'uint16_t'], ['dword', 'uint32_t'], ['float', 'float']];
+/** avr/eeprom.h */
+export const AVR_EEPROM: Library = {
+  functions: Object.fromEntries([
+    ...WORDS.flatMap(([name, type]) => {
+      const kind = NUMBERS.find(([word]) => word === type)!;
+      const set = (always: boolean) => (m: Machine, where: unknown, t: Type, value: number) => {
+        const own = typeFor(m, kind);
+        const bytes = new DataView(new ArrayBuffer(own.size));
+        putNumber(bytes, 0, value, own);
+        direct.write(m, addressOf(m, where, t), Array.from(new Uint8Array(bytes.buffer)), always);
+      };
+      return [
+        [`${type} eeprom_read_${name}(any address)`, (m: Machine, where: unknown, t: Type) => getNumber(fetch(m, direct, addressOf(m, where, t), typeFor(m, kind)), 0, typeFor(m, kind))],
+        [`void eeprom_write_${name}(any address, ${type} value)`, set(true)],
+        [`void eeprom_update_${name}(any address, ${type} value)`, set(false)],
+      ] as [string, (m: Machine, ...values: never[]) => unknown][];
+    }),
+    ['void eeprom_read_block(any to, any address, size_t count)', (m: Machine, to: unknown, toType: Type, where: unknown, t: Type, count: number) => bytesInto(m, to, toType, direct.read(m, addressOf(m, where, t), count))],
+    ...[true, false].map((always) => [`void eeprom_${always ? 'write' : 'update'}_block(any from, any address, size_t count)`, (m: Machine, from: unknown, fromType: Type, where: unknown, t: Type, count: number) => direct.write(m, addressOf(m, where, t), bytesOf(m, from, fromType, count), always)]),
+    ['void eeprom_busy_wait()', () => 0],
+    ['bool eeprom_is_ready()', () => 1],
+  ]) as Library['functions'] & object,
+  constants: { E2END: 1023 },
+  instead: { esp32: 'EEPROM.h', esp8266: 'EEPROM.h', rp2040: 'EEPROM.h', other: 'EEPROM.h' },
 };

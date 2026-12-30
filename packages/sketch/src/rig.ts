@@ -8,7 +8,8 @@ import type { Engine, Language, Program } from './engine.ts';
 import { fromBytes, readable, toBytes } from './lex.ts';
 import { HEADERS } from './libraries/index.ts';
 import type { Library } from './library.ts';
-import { Machine, type Chip, type World } from './machine.ts';
+import { FnRef, Machine, type Chip, type World } from './machine.ts';
+import { second, SMALL_TASKS } from './tasks.ts';
 import { Net } from './net.ts';
 import { readPython } from './python/index.ts';
 import { SketchError, type Problem } from './problem.ts';
@@ -16,7 +17,7 @@ import type { Talk } from './talk.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
-export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp_system.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'soc/soc.h': {}, 'soc/rtc_cntl_reg.h': {} };
+export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp_system.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, 'soc/soc.h': {}, 'soc/rtc_cntl_reg.h': {} };
 
 export type Built = { program: Program; problem?: undefined } | { program?: undefined; problem: Problem };
 
@@ -35,6 +36,9 @@ export function build(source: string, item: Item, language: Language = 'arduino'
         start: (world) => {
           const machine = new Machine(code, world, board.chip.kind);
           wakeUp(machine);
+          // Programs for the Pico can have a second part for the other core.
+          const [setup, loop] = ['setup1', 'loop1'].map((name) => code.functions.findIndex((f) => f.name === name && !f.params)).map((i) => (i < 0 ? undefined : new FnRef(i)));
+          if (board.chip.family === 'rp2040' && (setup || loop)) second(machine, setup, loop);
           return machine;
         },
         values: (engine) => variables.map((v) => ({ name: v.name, value: engine instanceof Machine ? showVariable(engine, v) : '–' })),
@@ -86,6 +90,7 @@ export class Controller implements World {
   /** Lines in front of which the program stops. */
   stops: ReadonlySet<number> = new Set();
   private again = false;
+  private why: [] | [key: string, tr: string, en: string] = [];
   private readonly last = new Map<number, 0 | 1>();
   private seed = 1;
 
@@ -153,7 +158,10 @@ export class Controller implements World {
 
   run(until: number, work: number): void {
     this.machine.run((until - this.start) * 1e6, work);
-    if (this.again) this.reset();
+    if (!this.again) return;
+    this.reset();
+    if (this.why.length) this.note(...this.why);
+    this.why = [];
   }
 
   sync(time: number): void {
@@ -241,8 +249,9 @@ export class Controller implements World {
     this.net.forget(this);
   }
 
-  restart(): void {
+  restart(...why: [] | [key: string, tr: string, en: string]): void {
     this.again = true;
+    this.why = why;
     this.machine.rest();
   }
 

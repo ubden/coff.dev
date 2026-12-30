@@ -102,8 +102,8 @@ export interface World {
   chance(): number;
   /** A finger lies on the pin. */
   touched(pin: number): boolean;
-  /** The program starts from the beginning, by its own wish. */
-  restart(): void;
+  /** The program starts from the beginning. `why`: a note about it, as the others go. */
+  restart(...why: [] | Parameters<World['note']>): void;
   /** Something the person should know, once for each key. */
   note(key: string, tr: string, en: string): void;
 }
@@ -231,6 +231,8 @@ function costs(kind: 'avr' | 'fast'): Float64Array {
   return c;
 }
 export const COSTS = { avr: costs('avr'), fast: costs('fast') };
+/** Two cores at work do twice as much in the same time. */
+const SHARED = COSTS.fast.map((c) => c / 2);
 
 interface Frame {
   pc: number;
@@ -239,6 +241,19 @@ interface Frame {
   /** Set for a function that was called from outside, in the middle of something else. */
   wait?: Wait | undefined;
   aside?: boolean;
+  /** What happens after the last word of the function that a task began with. */
+  end?: () => void;
+}
+
+/** One of several functions that run side by side: its own variables, and where it is. */
+export interface Strand {
+  stack: unknown[];
+  frames: Frame[];
+  pc: number;
+  sp: number;
+  fp: number;
+  fn: number;
+  wait: Wait | undefined;
 }
 
 /** Something the program waits for. */
@@ -273,9 +288,9 @@ export class Machine {
   line = 0;
   /** Bytes for the variables of functions. A program that calls itself without end runs out of them. */
   private readonly depth: number;
-  private readonly cost: Float64Array;
-  private readonly stack: unknown[] = [];
-  private readonly frames: Frame[] = [];
+  private cost: Float64Array;
+  private stack: unknown[] = [];
+  private frames: Frame[] = [];
   private readonly asked: { fn: number; values: unknown[] }[] = [];
   private pc = 0;
   private sp = 0;
@@ -292,6 +307,10 @@ export class Machine {
   served = 0;
   /** What the chip itself wants to call now, if anything. */
   source: (() => FnRef | undefined) | undefined;
+  /** With several tasks: lets the right one go on. It says until when, and whether all of them only wait. */
+  turn: (() => { until: number; idle: boolean }) | undefined;
+  /** Called after each round of loop(). */
+  round: (() => void) | undefined;
   /** Lines at which the program stops, and whether it does so at the very next one. */
   stops: ReadonlySet<number> = new Set();
   stepping = false;
@@ -319,7 +338,24 @@ export class Machine {
 
   /** Does nothing more. */
   rest(): void {
+    this.turn = undefined;
     this.wait = { until: Infinity };
+  }
+
+  /** Goes on with another function that runs beside this one. Gives this one, to come back to it. */
+  change(to: Strand): Strand {
+    const { stack, frames, pc, sp, fp, fn, wait } = this;
+    ({ stack: this.stack, frames: this.frames, pc: this.pc, sp: this.sp, fp: this.fp, fn: this.fn, wait: this.wait } = to);
+    return { stack, frames, pc, sp, fp, fn, wait };
+  }
+  /** Starts a function here. `end`: what happens after its last word. */
+  begin(f: FnRef, values: unknown[], end: () => void): void {
+    this.frames.push({ pc: this.pc, fp: this.fp, fn: this.fn, end });
+    this.open(f.fn, values);
+  }
+  /** Two cores are at work. */
+  set both(yes: boolean) {
+    this.cost = yes ? SHARED : COSTS.fast;
   }
 
   /** Goes on after a stop. `step`: only up to the next line. */
@@ -345,13 +381,21 @@ export class Machine {
     const stop = work === Infinity ? Infinity : performance.now() + work;
     try {
       while (this.time < until && !this.halted) {
+        const next = this.turn?.();
+        const end = next ? Math.min(until, next.until) : until;
+        if (next?.idle) {
+          this.pass(end);
+          if (this.waits && !this.masked) this.enter();
+          if (performance.now() > stop) return;
+          continue;
+        }
         if (this.wait) {
-          if (!this.waiting(until)) continue;
+          if (!this.waiting(end)) continue;
           if (performance.now() > stop) return;
           if (this.wait) continue;
         }
         if (this.waits && !this.masked) this.enter();
-        this.steps(Math.min(until, this.alarm, this.world.watching ? this.time + LOOK : Infinity));
+        this.steps(Math.min(end, this.alarm, this.world.watching ? this.time + LOOK : Infinity));
         this.ring();
         if (this.world.watching) this.world.check?.();
         if (performance.now() > stop) return;
@@ -369,15 +413,18 @@ export class Machine {
     this.bell?.();
   }
 
-  /** Lets the time pass while the program waits. False when nothing more is to do before `until`. */
-  private waiting(until: number): boolean {
-    const w = this.wait!;
-    const each = w.each ?? Infinity;
-    const step = this.world.watching ? Math.min(each, 50) : each;
-    this.time = Math.max(this.time, Math.min(until, w.until, this.time + step, this.alarm));
+  /** Lets the time pass. */
+  private pass(to: number): void {
+    this.time = Math.max(this.time, Math.min(to, this.alarm, this.world.watching ? this.time + 50 : Infinity));
     this.world.sync(this.time);
     this.ring();
     if (this.world.watching) this.world.check?.();
+  }
+
+  /** Lets the time pass while the program waits. False when nothing more is to do before `until`. */
+  private waiting(until: number): boolean {
+    const w = this.wait!;
+    this.pass(Math.min(until, w.until, this.time + (w.each ?? Infinity)));
     if (this.waits && !this.masked && this.enter()) return true;
     const found = w.test?.();
     if (found !== undefined || this.time >= w.until) {
@@ -399,13 +446,17 @@ export class Machine {
     this.frames.push({ pc: this.pc, fp: this.fp, fn: this.fn, wait: this.wait, aside: true });
     this.wait = undefined;
     this.masked++;
+    this.open(fn, values);
+    this.served++;
+    return true;
+  }
+  private open(fn: number, values: unknown[]): void {
+    const info = this.code.functions[fn]!;
     this.fp = this.sp;
     for (let i = 0; i < info.params; i++) this.stack[this.sp++] = values[i] ?? 0;
     this.sp = this.fp + info.locals;
     this.fn = fn;
     this.pc = info.start;
-    this.served++;
-    return true;
   }
 
   private leave(gives: boolean): void {
@@ -413,7 +464,7 @@ export class Machine {
     const frame = this.frames.pop()!;
     const value = gives ? stack[this.sp - 1] : undefined;
     this.sp = this.fp;
-    if (gives && !frame.aside) stack[this.sp++] = value;
+    if (gives && !frame.aside && !frame.end) stack[this.sp++] = value;
     this.pc = frame.pc;
     this.fp = frame.fp;
     this.fn = frame.fn;
@@ -422,9 +473,11 @@ export class Machine {
       this.masked = Math.max(0, this.masked - 1);
       this.wait = frame.wait;
     }
+    frame.end?.();
   }
 
   private range(list: unknown, i: number): never {
+    if (typeof list === 'number' && list) return this.stop(`Bu adres yalnız bir sayı (${list}): orada programın hiçbir değişkeni yok. Adres almak için &ad yaz.`, `This address is only a number (${list}): no variable of the program lies there. Write &name for an address.`);
     if (!Array.isArray(list)) return this.stop('Bu adres hiçbir yeri göstermiyor (nullptr).', 'This address points at nothing (nullptr).');
     const n = list === this.stack || list === this.globals ? 1 : list.length;
     return this.stop(`Listenin dışına çıkıldı: ${n} öğesi var, istenen sıra ${i}. Sayma 0'dan başlar, son öğe ${n - 1}.`, `Outside of the list: it has ${n} items and number ${i} was asked for. Counting starts at 0, the last item is ${n - 1}.`);
@@ -486,7 +539,7 @@ export class Machine {
             const r = stack[sp - 1] as Ref;
             if (!(r instanceof Ref)) {
               save();
-              this.range(undefined, 0);
+              this.range(r, 0);
             }
             stack[sp - 1] = r.at;
             stack[sp++] = r.i;
@@ -764,7 +817,7 @@ export class Machine {
             const r = stack[sp - 1] as Ref;
             if (!(r instanceof Ref)) {
               save();
-              this.range(undefined, 0);
+              this.range(r, 0);
             }
             stack[sp - 1] = new Ref(r.at, r.i + n);
             break;

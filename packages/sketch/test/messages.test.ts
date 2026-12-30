@@ -109,3 +109,8 @@ describe('hints for programs that run', () => {
   it('point at a pin without PWM', () => expect(hints(inside('analogWrite(4, 100);'))).toMatch(/pwm 4/));
   it('are quiet when all is well', () => expect(hints(inside('pinMode(5, OUTPUT); analogWrite(5, 100); Serial.begin(9600); Serial.println(5 / 2); long ms = 60 * 1000L; byte b = 255; if (ms == 5) b = 1; Serial.print(b);'))).toBe(''));
 });
+
+describe('addresses', () => {
+  it('that are only a number lead to no variable', () => expect(plain(inside('int *p = (int *)0x100; Serial.print(*p);')).problem?.text.en).toMatch(/only a number \(256\)/));
+  it('that are empty point at nothing', () => expect(plain(inside('volatile int *p = (volatile int *)0; Serial.print(*p);')).problem?.text.en).toMatch(/nullptr/));
+});

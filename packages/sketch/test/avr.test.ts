@@ -292,6 +292,26 @@ void loop() { attachInterrupt(0, wakeUp, LOW); LowPower.powerDown(SLEEP_FOREVER,
   });
 });
 
+describe('avr/eeprom.h', () => {
+  it('keeps numbers, lists and marked variables', () => {
+    const t = run(`
+#include <avr/eeprom.h>
+uint8_t EEMEM first; uint16_t EEMEM second; char EEMEM name[8];
+struct Config { byte mode; int level; };
+void setup() {
+  Serial.begin(9600);
+  eeprom_write_byte((uint8_t *)100, 42); eeprom_update_word((uint16_t *)102, 1234);
+  Serial.println(eeprom_read_byte((const uint8_t *)100)); Serial.println(eeprom_read_word((uint16_t *)102));
+  eeprom_write_byte(&first, 7); eeprom_write_word(&second, 65000); eeprom_write_block("coff", name, 5);
+  Serial.println(eeprom_read_byte(&first)); Serial.println(eeprom_read_word(&second));
+  char back[8]; eeprom_read_block(back, name, 5); Serial.println(back);
+  Config c = {3, -5}, d; eeprom_write_block(&c, (void *)200, sizeof(c)); eeprom_read_block(&d, (void *)200, sizeof(d)); Serial.println(d.mode * d.level);
+}
+void loop() {}`, 0.3);
+    expect(t.text.split('\n')).toEqual(['42', '1234', '7', '65000', 'coff', '-15']);
+  });
+});
+
 describe('serial line and SPI by hand', () => {
   it('send and receive bytes', () => {
     const t = run(`

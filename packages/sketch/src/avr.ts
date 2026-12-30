@@ -713,7 +713,7 @@ class Inside {
     const { m, plan, dog } = this;
     this.cell('SREG', { get: () => this.raw('SREG') | (m.masked ? 0 : 128), set: (v) => (this.values.set('SREG', v & 127), (m.masked = v & 128 ? 0 : 1)) });
     this.values.set('MCUSR', causes.get(m.world) ?? 1);
-    if (causes.delete(m.world)) m.world.note('watchdog', 'Bekçi (watchdog) kartı yeniden başlattı: wdt_reset(); zamanında çalışmadı.', 'The watchdog started the board again: wdt_reset(); did not come in time.');
+    causes.delete(m.world);
     if (plan.compare) this.cell('ACSR', { get: () => (this.raw('ACSR') & 0xcf) | (this.compared() ? 32 : 0) | (this.news.has('ANALOG_COMP') ? 16 : 0), set: (v) => (v & 16 && this.news.delete('ANALOG_COMP'), this.values.set('ACSR', v), this.levels.delete(-1), this.watch()) });
     this.then('CLKPR', () => {
       if (this.raw('CLKPR') & 15) m.world.note('clkpr', 'Program çipin saatini yavaşlatıyor (CLKPR). Burada saat hep aynı hızda kalır; gerçek kartta delay() ve Serial de yavaşlar.', 'The program slows the clock of the chip down (CLKPR). It keeps its speed here; on a real board delay() and Serial slow down as well.');
@@ -760,7 +760,7 @@ class Inside {
     }
     dog.due = Infinity;
     causes.set(m.world, 8);
-    m.world.restart();
+    m.world.restart('watchdog', 'Bekçi (watchdog) kartı yeniden başlattı: wdt_reset(); zamanında çalışmadı.', 'The watchdog started the board again: wdt_reset(); did not come in time.');
   }
 
   /** `wdt_enable`: a number from 0 to 9, or nothing to let it rest. */

@@ -112,7 +112,10 @@ export function charsText(m: Machine, r: unknown): string {
   }
 }
 /** What the board does between two rounds of loop(). */
-const between: Native = (m) => void (m.time += m.world.chip.kind === 'avr' ? 0.4 : 2);
+const between: Native = (m) => {
+  m.time += m.world.chip.kind === 'avr' ? 0.4 : 2;
+  m.round?.();
+};
 const boxed: Native = (_m, v: unknown) => new Ref([v], 0);
 /** How many items lie behind an address. */
 const behind: Native = (_m, r: Ref) => r.at.length - r.i;
@@ -2232,6 +2235,12 @@ class Compiler {
       return this.into(a, this.decayed(t));
     }
     if (to.k === 'ref' || to.k === 'auto') return this.into(a, to.k === 'ref' ? to.to : t);
+    // A number that travels as an address: `(void *)3` for a task, `(uint8_t *)10` in the EEPROM.
+    if (to.k === 'ptr' && isNum(t) && !t.float) return void this.value(a);
+    if (isNum(to) && t.k === 'ptr' && t.to.k === 'void') {
+      this.value(a);
+      return this.native((m, v: unknown) => (typeof v === 'number' ? fit(v, to) : m.stop('Adresler burada sayı olarak kullanılamaz.', 'Addresses cannot be used as numbers here.')), 1);
+    }
     if (isNum(to) && t.k === 'ptr') fail(e.at, 'Adresler burada sayı olarak kullanılamaz.', 'Addresses cannot be used as numbers here.');
     this.into(a, to);
   }

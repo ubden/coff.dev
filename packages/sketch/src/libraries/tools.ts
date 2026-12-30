@@ -3,7 +3,7 @@ import { AVR_POWER, AVR_SLEEP, AVR_WDT, LOW_POWER, UTIL_ATOMIC, UTIL_DELAY } fro
 import { BOUNCE2, EZ_BUTTON, ONE_BUTTON } from './tools-buttons.ts';
 import { MFRC522 } from './tools-card.ts';
 import { RTCLIB } from './tools-clock.ts';
-import { EEPROM } from './tools-eeprom.ts';
+import { AVR_EEPROM, EEPROM } from './tools-eeprom.ts';
 import { ENCODER, KEYPAD } from './tools-keypad.ts';
 import { PWM_SERVO_DRIVER } from './tools-pwm.ts';
 import { IR_REMOTE } from './tools-remote.ts';
@@ -24,6 +24,7 @@ export const TOOLS: Record<string, Library> = {
   'AccelStepper.h': ACCEL_STEPPER,
   'MultiStepper.h': MULTI_STEPPER,
   'EEPROM.h': EEPROM,
+  'avr/eeprom.h': AVR_EEPROM,
   'SoftwareSerial.h': SOFTWARE_SERIAL,
   'Adafruit_PWMServoDriver.h': PWM_SERVO_DRIVER,
   'MFRC522.h': MFRC522,

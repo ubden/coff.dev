@@ -3,6 +3,7 @@ import { buttonsOf } from '@coff/project';
 import { coreOf, ELSEWHERE, macrosOf, strangers } from './avr.ts';
 import { SerialLine, WAYS } from './core.ts';
 import { ESP32, ESP8266 } from './esp.ts';
+import { TASKS } from './tasks.ts';
 import type { Library } from './library.ts';
 import type { Chip, ChipPin, SerialPins } from './machine.ts';
 import { MACROS } from './macros.ts';
@@ -547,7 +548,7 @@ function read(item: Item): Board | undefined {
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,
-    always: [serials(uarts, zero), { constants: WAYS[family] }, ...coreOf(modelOf(item.chip!)), ...(family === 'esp32' ? [ESP32] : family === 'esp8266' ? [ESP8266] : [])],
+    always: [serials(uarts, zero), { constants: WAYS[family] }, ...coreOf(modelOf(item.chip!)), ...(family === 'esp32' ? [ESP32, TASKS] : family === 'esp8266' ? [ESP8266] : [])],
     ids,
     numbers,
     high: limitOf(item, 'inputHighVoltsMin')?.value ?? 0.6 * volts,

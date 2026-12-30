@@ -53,7 +53,7 @@ interface There {
 }
 
 /** Words that change nothing here. */
-const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'ARDUINO_ISR_ATTR', 'RTC_DATA_ATTR', 'RTC_NOINIT_ATTR', 'RTC_FAST_ATTR', 'RTC_SLOW_ATTR', 'ISR_ATTR', 'explicit', 'noexcept', 'override', 'final', 'typename']);
+const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'ARDUINO_ISR_ATTR', 'RTC_DATA_ATTR', 'RTC_NOINIT_ATTR', 'RTC_FAST_ATTR', 'RTC_SLOW_ATTR', 'ISR_ATTR', 'EEMEM', 'explicit', 'noexcept', 'override', 'final', 'typename']);
 const NOT_YET = new Set(['try', 'throw', 'goto', 'decltype', 'concept', 'co_await']);
 const WORDS = new Set(['if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'class', 'enum', 'typedef', 'using', 'sizeof', 'new', 'delete', 'this', 'true', 'false', 'nullptr', 'NULL', 'const', 'constexpr', 'static', 'extern', 'unsigned', 'signed', 'public', 'private', 'protected', 'template', 'typename', 'namespace', 'virtual', 'operator', 'union', 'friend', 'asm', 'dynamic_cast', ...NOT_YET]);
 const RANK: Record<string, number> = { '||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '!=': 8, '<': 9, '>': 9, '<=': 9, '>=': 9, '<<': 10, '>>': 10, '+': 11, '-': 11, '*': 12, '/': 12, '%': 12 };
@@ -1289,7 +1289,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   /** A type stands here, and nothing but a type up to the bracket. */
   const typeAhead = (n: number): boolean => {
     const word = (k: number): number => (peek(k).kind !== 'name' ? 0 : ['const', 'unsigned', 'signed', 'struct', 'volatile'].includes(peek(k).text) ? 1 : (typeAt(k)?.count ?? 0));
-    if (!word(n) || is('volatile', n)) return false;
+    if (!word(n)) return false;
     for (let k = n; ; ) {
       const u = peek(k);
       const more = word(k);
