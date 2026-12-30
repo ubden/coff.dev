@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "analog-devices/ds18b20",
+  "kind": "part",
+  "brand": "Analog Devices",
+  "name": "DS18B20",
+  "category": "sensor",
+  "summary": {"tr": "Üç bacaklı sıcaklık sensörü. −55 °C ile +125 °C arasını ölçer. Her birinin kendi numarası vardır, bu yüzden birçoğu aynı kabloyu paylaşabilir.", "en": "A temperature sensor with three legs. It measures from −55 °C to +125 °C. Each one has its own number, so many of them can share one wire."},
+  "aliases": ["1-Wire", "OneWire", "Dallas", "Maxim", "sıcaklık sensörü", "temperature", "termometre", "TO-92"],
+  "size": [6.4, 13.4],
+  "pins": [
+    {"id": "GND", "at": [0.66, 13], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "danger", "text": {"tr": "GND ile VDD yer değiştirirse sensör birkaç saniyede çok ısınır, parmağını yakabilir ve bozulur. Yazılı düz yüze bakarak bağla.", "en": "If GND and VDD are swapped the sensor gets very hot within seconds, can burn your finger and breaks. Look at the flat printed side when you connect it."}, "source": "solderhub"}]},
+    {"id": "DQ", "at": [3.2, 13], "kind": "io", "style": "lead", "side": "bottom", "functions": ["1-Wire"], "notes": [{"level": "caution", "text": {"tr": "DQ ile VDD arasına 4,7 kΩ direnç koy. Bu direnç olmazsa sensör bulunmayabilir ya da program −127 gösterir.", "en": "Put a 4.7 kΩ resistor between DQ and VDD. Without it the sensor may not be found, or the program shows −127."}, "source": "solderhub"}, {"level": "caution", "text": {"tr": "3,3 V ile çalışan kartta direnci 5 V pinine değil 3,3 V pinine bağla.", "en": "On a 3.3 V board connect the resistor to 3.3 V, not to 5 V."}, "source": "solderhub"}]},
+    {"id": "VDD", "at": [5.74, 13], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["3.0-5.5 V"], "notes": [{"level": "info", "text": {"tr": "Düz yüz sana, bacaklar aşağı bakarken en sağdaki bacak.", "en": "The leg on the far right when the flat side faces you and the legs point down."}, "source": "solderhub"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.93, 4.6], "to": [0, 2.2], "width": 0.5},
+    {"use": "leg", "at": [1.93, 6.8], "to": [-1.27, 2.1], "width": 0.5},
+    {"use": "leg", "at": [0.66, 8.9], "to": [0, 4.4], "width": 0.5},
+    {"use": "leg", "at": [3.2, 4.7], "to": [0, 8.6], "width": 0.5},
+    {"use": "leg", "at": [4.47, 4.6], "to": [0, 2.2], "width": 0.5},
+    {"use": "leg", "at": [4.47, 6.8], "to": [1.27, 2.1], "width": 0.5},
+    {"use": "leg", "at": [5.74, 8.9], "to": [0, 4.4], "width": 0.5},
+    {"use": "block", "id": "body", "at": [3.2, 2.5], "w": 4.8, "h": 4.8, "tone": "#24272b", "r": 0.35, "text": ["DS18", "B20"], "textColor": "#c9ced3", "textSize": 1.15, "height": 3.6, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. Sıcaklığı içindeki çip ölçer, yani kendi gövdesinin sıcaklığını söyler. Sonucu gerilim olarak değil sayı olarak gönderir.", "en": "The printed side is flat and the back is round. The chip inside measures the temperature of its own body. It sends the result as a number, not as a voltage."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "DC Electrical Characteristics, Supply Voltage, local power", "when": {"tr": "VDD bacağından beslenirken.", "en": "When it is powered through the VDD leg."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "DC Electrical Characteristics, Supply Voltage, local power", "when": {"tr": "VDD bacağından beslenirken.", "en": "When it is powered through the VDD leg."}},
+    "supplyMilliamps": {"value": 1.5, "source": "datasheet", "where": "DC Electrical Characteristics, Active Current, max", "when": {"tr": "Ölçüm yaparken en çok.", "en": "At most while it measures."}},
+    "inputHighVoltsMin": {"value": 2.2, "source": "datasheet", "where": "DC Electrical Characteristics, Input Logic-High, local power", "when": {"tr": "VDD bacağından beslenirken.", "en": "When it is powered through the VDD leg."}},
+    "ioVoltsMax": {"value": 5.5, "source": "datasheet", "where": "DC Electrical Characteristics, Input Logic-High, max: the lower of 5.5 V or VDD + 0.3 V", "when": {"tr": "Sensör 5,2 V ve üstüyle beslenirken. 3,3 V ile beslenirken en çok 3,6 V.", "en": "When the sensor is supplied with 5.2 V or more. At 3.3 V supply it is 3.6 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, DQ, VDD.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: GND, DQ, VDD."}, "pins": ["GND", "DQ", "VDD"]},
+    {"text": {"tr": "GND bacağını GND pinine bağla. VDD bacağı 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine gider.", "en": "Connect GND to GND. VDD goes to 5 V on a 5 V board and to 3.3 V on a 3.3 V board."}, "pins": ["GND", "VDD"]},
+    {"text": {"tr": "DQ bacağını kartın bir dijital pinine bağla.", "en": "Connect DQ to a digital pin of the board."}, "pins": ["DQ"]},
+    {"text": {"tr": "DQ ile VDD arasına 4,7 kΩ direnç tak. Aynı kabloyu paylaşan sensörler için tek direnç yeter, her sensöre ayrı direnç takma. Kablo metrelerce uzunsa başka bir direnç değeri gerekebilir.", "en": "Put a 4.7 kΩ resistor between DQ and VDD. Sensors that share one wire need only one resistor, so do not add one per sensor. If the wire is many metres long, another value may be needed."}, "pins": ["DQ", "VDD"]},
+    {"text": {"tr": "Yeni sensör eklemek için GND, DQ ve VDD bacaklarını aynı üç kabloya bağla. Program onları kendi numaralarından tanır.", "en": "To add another sensor connect its GND, DQ and VDD to the same three wires. The program tells them apart by their own numbers."}, "pins": ["GND", "DQ", "VDD"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "DS18B20 Programmable Resolution 1-Wire Digital Thermometer datasheet, Analog Devices", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf", "accessed": "2026-12-30"},
+    {"id": "solderhub", "title": "DS18B20 guide, SolderHub (leg order seen from the flat side, typical mistakes)", "url": "https://solderhub.com/en/sensors/ds18b20", "accessed": "2026-12-30"},
+    {"id": "footprint", "title": "TO-92 inline KiCad footprint, KiCad library", "url": "https://gitlab.com/kicad/libraries/kicad-footprints/-/raw/master/Package_TO_SOT_THT.pretty/TO-92_Inline.kicad_mod", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body width 4.8 mm and leg pitch 1.27 mm: KiCad library footprint for TO-92. The body is drawn as tall as it is wide. The legs are drawn bent apart to 2.54 mm, as you do for a breadboard, and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The package drawing of the maker could not be opened, so the height of the body and the length of the legs are judged. The leg order seen from the flat side is confirmed by the pin table of the datasheet (GND 1, DQ 2, VDD 3) and by the SolderHub guide. The format holds one value for the highest pin voltage; for this sensor it depends on the supply (the lower of 5.5 V or VDD + 0.3 V)."}
+}

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "generic/hc-sr501",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "HC-SR501",
+  "category": "sensor",
+  "summary": {"tr": "Hareket sensörü. Önünden bir insan ya da hayvan geçince çıkış pinini 1 yapar. Yaydıkları ısıyı uzaktan fark eder.", "en": "Motion sensor. When a person or an animal passes in front of it, it sets its output pin to 1. It notices the heat they give off from a distance."},
+  "aliases": ["PIR", "motion", "hareket sensörü", "hareket dedektörü", "infrared", "kızılötesi", "alarm"],
+  "size": [32, 24],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.4}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [13.5, 22.5], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Mercek sana bakarken ve pinler alttayken soldaki pin.", "en": "The pin on the left when the lens faces you and the pins are at the bottom."}, "source": "handson"}]},
+    {"id": "OUT", "at": [16, 22.5], "kind": "output", "side": "bottom", "volts": 3.3, "functions": ["Motion"], "notes": [{"level": "info", "text": {"tr": "Hareket görünce 3,3 V verir, görmeyince 0 V. 5 V ile beslesen de çıkış 3,3 V olur.", "en": "It gives 3.3 V when it sees movement and 0 V when it does not. The output is 3.3 V even when you supply 5 V."}, "source": "handson"}, {"level": "caution", "text": {"tr": "Güç verdikten sonra ısınması yaklaşık 1 dakika sürer. Bu sürede gelen değerlere güvenme.", "en": "After power on it needs almost 1 minute to warm up. Do not trust its values during that time."}, "source": "handson"}, {"level": "info", "text": {"tr": "Çıkış 0 olduktan sonra yaklaşık 3 saniye boyunca hiçbir hareketi görmez.", "en": "After the output goes to 0 it sees no movement at all for about 3 seconds."}, "source": "handson"}]},
+    {"id": "VCC", "at": [18.5, 22.5], "kind": "supply", "side": "bottom", "functions": ["5-20 V"], "notes": [{"level": "caution", "text": {"tr": "3,3 V yetmez, en az 5 V ver. Pin yazıları mercek kapağının altında kalabilir; bağlamadan önce kapağı çekip yazılara bak.", "en": "3.3 V is not enough, give it at least 5 V. The pin names may be hidden under the lens cap; pull the cap off and read them before you connect."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2, 12], "d": 2},
+    {"use": "mounting-hole", "at": [30, 12], "d": 2},
+    {"use": "silk-text", "at": [10.2, 22.7], "text": "GND", "size": 1.3, "weight": 700},
+    {"use": "silk-text", "at": [21.8, 22.7], "text": "VCC", "size": 1.3, "weight": 700},
+    {"use": "block", "at": [16, 10.9], "w": 21, "h": 21, "tone": "#e4e7e8", "r": 1.6, "height": 3},
+    {"use": "lens", "id": "lens", "at": [16, 10.9], "d": 20.6, "title": {"tr": "Mercek", "en": "Lens"}, "info": {"tr": "Birçok küçük mercekten oluşan beyaz kapak. Isıyı ortadaki algılayıcıya toplar ve görüş alanını genişletir. Altındaki algılayıcıya parmağınla dokunma.", "en": "A white cap made of many small lenses. It gathers heat onto the sensing part in the middle and widens the view. Do not touch the sensing part below it with your finger."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "handson", "where": "Specifications, operating voltage 5 to 20 V DC", "when": {"tr": "Bazı satıcılar 4,5 V yazar.", "en": "Some sellers say 4.5 V."}},
+    "supplyVoltsMax": {"value": 20, "source": "handson", "where": "Specifications, operating voltage 5 to 20 V DC"},
+    "logicVolts": {"value": 3.3, "source": "handson", "where": "Specifications, output: high 3.3 V, low 0 V", "when": {"tr": "OUT pini, hareket varken.", "en": "OUT pin while there is movement."}}
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartın 5 V veren pinine, GND pinini GND pinine bağla. Bu, 3,3 V ile çalışan kartta da böyledir: ESP32 ve Pico kartlarında USB geriliminin çıktığı 5 V pinini kullan.", "en": "Connect VCC to the pin of the board that gives 5 V and GND to GND. This is the same on a 3.3 V board: on an ESP32 or Pico use the pin that carries the 5 V of the USB port."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "OUT pinini kartın bir giriş pinine doğrudan bağla. 3,3 V verdiği için 5 V kartta da 3,3 V kartta da araya parça gerekmez.", "en": "Connect OUT straight to an input pin of the board. It gives 3.3 V, so neither a 5 V board nor a 3.3 V board needs anything in between."}, "pins": ["OUT"]},
+    {"text": {"tr": "Güç verdikten sonra yaklaşık 1 dakika bekle ve sensörün önünde kıpırdama.", "en": "After power on wait about 1 minute and do not move in front of the sensor."}},
+    {"text": {"tr": "Arka yüzdeki iki turuncu ayardan biri ne kadar uzağı göreceğini (3 ile 7 m), öteki çıkışın ne kadar süre 1 kalacağını belirler.", "en": "Of the two orange knobs on the back, one sets how far it sees (3 to 7 m), the other how long the output stays at 1."}},
+    {"text": {"tr": "Köşedeki atlama (jumper) iki yere takılabilir. H: hareket sürdükçe çıkış 1 kalır. L: süre dolunca çıkış 0 olur, sonra yeniden bakar.", "en": "The jumper in the corner has two positions. H: the output stays at 1 while there is movement. L: the output goes to 0 when the time is over, then it looks again."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "handson", "title": "HC-SR501 Passive Infrared (PIR) Motion Sensor user guide, Handson Technology", "url": "https://handsontec.com/dataspecs/SR501%20Motion%20Sensor.pdf", "accessed": "2026-12-30"},
+    {"id": "electrocomps", "title": "HC-SR501 V2 PIR motion sensor data sheet, ElectroComps (seller)", "url": "https://electrocomps.in/wp-content/uploads/2025/09/HC-SR501-V2.pdf", "accessed": "2026-12-30"},
+    {"id": "footprint", "title": "HC-SR501 KiCad footprint, Tinkerforge kicad-libraries (open hardware design file)", "url": "https://github.com/Tinkerforge/kicad-libraries/blob/master/HC-SR501.kicad_mod", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outer size 32 x 24 mm: ElectroComps data sheet. Hole distance 28 mm: Handson user guide. Three pins in the middle of the long edge, 2.5 mm apart: dimensions read from the open KiCad footprint. The lens cap is 23 mm wide and covers the pins; it is drawn 2 mm smaller so that the pins can be seen. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The current is left out: one data sheet says 65 mA, another less than 0.05 mA. After the output goes to 0 the sensor is blind for about 3 seconds in the Handson guide, 2.5 seconds in the ElectroComps sheet. The sheets also disagree on which way the two knobs must be turned. Versions differ in colour of the board and in the order of the pins, so read the print. Only the lens side is drawn; knobs and jumper sit on the back. The name OUT is not printed in the drawing because there is no room between the pins."}
+}

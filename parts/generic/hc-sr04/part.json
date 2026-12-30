@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "generic/hc-sr04",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "HC-SR04",
+  "category": "sensor",
+  "summary": {"tr": "Mesafe ölçer. Kulağın duyamadığı bir ses gönderir, yankının dönme süresinden önündeki cismin uzaklığını buldurur. 2 cm ile 4 m arasını ölçer.", "en": "Measures distance. It sends a sound you cannot hear, and the time until the echo comes back tells how far away an object is. It measures from 2 cm to 4 m."},
+  "aliases": ["ultrasonic", "ultrasonik", "mesafe sensörü", "distance sensor", "sonar", "uzaklık"],
+  "size": [45, 20],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.6}, "color": "blue", "pinText": {"size": 1.35, "gap": 1.5, "max": 5.5}},
+  "pins": [
+    {"id": "VCC", "at": [18.69, 18.5], "kind": "supply", "side": "bottom", "volts": 5, "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Bu sensör 5 V ister. Üreticinin belgesinde başka bir besleme gerilimi yoktur, 3,3 V ile çalışacağına güvenme.", "en": "This sensor wants 5 V. The maker's document names no other supply voltage, so do not count on it working on 3.3 V."}, "source": "datasheet"}]},
+    {"id": "Trig", "at": [21.23, 18.5], "kind": "input", "side": "bottom", "functions": ["Trigger"], "notes": [{"level": "info", "text": {"tr": "Ölçümü başlatır: program bu pini 10 mikrosaniye boyunca 1 yapar.", "en": "Starts a measurement: the program sets this pin to 1 for 10 microseconds."}, "source": "datasheet"}]},
+    {"id": "Echo", "at": [23.77, 18.5], "kind": "output", "side": "bottom", "volts": 5, "functions": ["Echo"], "notes": [{"level": "danger", "text": {"tr": "Bu pin 5 V verir. ESP32 ve Pico gibi 3,3 V ile çalışan kartlara doğrudan bağlama, kartın pini bozulabilir. Araya iki dirençli gerilim bölücü koy.", "en": "This pin gives 5 V. Do not connect it straight to a 3.3 V board such as an ESP32 or a Pico, it can damage the board pin. Put a voltage divider made of two resistors in between."}, "source": "manual"}]},
+    {"id": "GND", "at": [26.31, 18.5], "kind": "ground", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kart açıkken bağlıyorsan önce GND kablosunu tak.", "en": "If you connect the module while power is on, plug in the GND wire first."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [1.6, 1.6], "d": 1.7},
+    {"use": "mounting-hole", "at": [43.4, 1.6], "d": 1.7},
+    {"use": "mounting-hole", "at": [1.6, 18.4], "d": 1.7},
+    {"use": "mounting-hole", "at": [43.4, 18.4], "d": 1.7},
+    {"use": "silk-text", "at": [22.5, 6.4], "text": "HC-SR04", "size": 1.7, "weight": 700},
+    {"use": "silk-text", "at": [4.5, 18.4], "text": "T", "size": 1.9, "weight": 700},
+    {"use": "silk-text", "at": [40.5, 18.4], "text": "R", "size": 1.9, "weight": 700},
+    {"use": "silk-frame", "at": [22.5, 18.5], "w": 10.6, "h": 2.6},
+    {"use": "crystal", "id": "crystal", "at": [22.5, 3.1], "w": 10.3, "h": 3.6, "title": {"tr": "Kristal", "en": "Crystal"}, "info": {"tr": "Modülün içindeki küçük çipin saatidir. Ses vuruşlarının tam zamanında çıkmasını sağlar.", "en": "The clock of the small chip on the module. It makes the sound pulses leave exactly on time."}},
+    {"use": "can", "id": "transmitter", "at": [9, 10], "d": 16, "height": 12, "mesh": true, "title": {"tr": "Ses veren göz (T)", "en": "Sound sender (T)"}, "info": {"tr": "Saniyede 40.000 kez titreşip kısa bir ses vuruşu gönderir. İnsan kulağı bu sesi duyamaz.", "en": "It vibrates 40,000 times a second and sends a short burst of sound. Human ears cannot hear it."}},
+    {"use": "can", "id": "receiver", "at": [36, 10], "d": 16, "height": 12, "mesh": true, "title": {"tr": "Ses alan göz (R)", "en": "Sound receiver (R)"}, "info": {"tr": "Cisimden dönen yankıyı dinler. Yumuşak ya da eğik yüzeyler yankıyı iyi göndermez.", "en": "It listens for the echo that comes back from the object. Soft or slanted surfaces return a poor echo."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "datasheet", "where": "Electric Parameter table, Working Voltage", "when": {"tr": "Belge yalnız 5 V yazar, alt sınır vermez.", "en": "The document names only 5 V and gives no lower limit."}},
+    "supplyVoltsMax": {"value": 5, "source": "datasheet", "where": "Electric Parameter table, Working Voltage", "when": {"tr": "Belge yalnız 5 V yazar, üst sınır vermez.", "en": "The document names only 5 V and gives no upper limit."}},
+    "supplyMilliamps": {"value": 15, "source": "datasheet", "where": "Electric Parameter table, Working Current"},
+    "logicVolts": {"value": 5, "source": "manual", "where": "Wiring notes: Echo pin outputs 5V logic", "when": {"tr": "Echo pini.", "en": "Echo pin."}},
+    "inputHighVoltsMin": {"value": 2, "source": "manual", "where": "Wiring notes, minimum trigger voltage about 2 V", "when": {"tr": "Trig pini. 3,3 V ile çalışan bir kartın pini yeter.", "en": "Trig pin. A pin of a 3.3 V board is enough."}}
+  },
+  "guide": [
+    {"text": {"tr": "Önce GND pinini kartın GND pinine, sonra VCC pinini kartın 5 V veren pinine bağla.", "en": "Connect GND to a GND pin of the board first, then VCC to the pin of the board that gives 5 V."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "Trig pinini kartın herhangi bir çıkış pinine bağla. Bu bağlantı 5 V kartta da 3,3 V kartta da aynıdır.", "en": "Connect Trig to any output pin of the board. This wire is the same on a 5 V board and on a 3.3 V board."}, "pins": ["Trig"]},
+    {"text": {"tr": "5 V ile çalışan kartta (Arduino Uno gibi) Echo pinini doğrudan bir giriş pinine bağla.", "en": "On a 5 V board (such as an Arduino Uno) connect Echo straight to an input pin."}, "pins": ["Echo"]},
+    {"text": {"tr": "3,3 V ile çalışan kartta (ESP32, Pico) Echo pininden 1 kΩ dirençle kartın pinine git, aynı kart pininden 2 kΩ dirençle GND pinine in. Böylece 5 V yaklaşık 3,3 V olur.", "en": "On a 3.3 V board (ESP32, Pico) go from Echo through a 1 kΩ resistor to the board pin, and from that same board pin through a 2 kΩ resistor to GND. This turns 5 V into about 3.3 V."}, "pins": ["Echo", "GND"]},
+    {"text": {"tr": "Programda Trig pinini 10 mikrosaniye 1 yap, sonra Echo pininin kaç mikrosaniye 1 kaldığını ölç. Bu süreyi 58 sayısına böl, uzaklık santimetre olarak çıkar.", "en": "In the program set Trig to 1 for 10 microseconds, then measure how many microseconds Echo stays at 1. Divide that time by 58 and you have the distance in centimetres."}, "pins": ["Trig", "Echo"]},
+    {"text": {"tr": "İki ölçüm arasında en az 60 milisaniye bekle, yoksa eski yankı yeni ölçüme karışır.", "en": "Wait at least 60 milliseconds between two measurements, otherwise the old echo mixes with the new one."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Ultrasonic Ranging Module HC-SR04, Elecfreaks", "url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf", "accessed": "2026-12-30"},
+    {"id": "manual", "title": "HC-SR04 Ultrasonic Distance Sensor Module manual, ShillehTek (seller)", "url": "https://shillehtek.com/blogs/shillehtek-product-manuals/hc-sr04-ultrasonic-distance-sensor-module-4-pin-for-arduino-manual", "accessed": "2026-12-30"},
+    {"id": "footprint", "title": "HC-SR04 KiCad footprint, ClubRobotInsat (open hardware design file)", "url": "https://github.com/ClubRobotInsat/cartes/blob/master/carteIO/XCVR_HC-SR04.kicad_mod", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outer size 45 x 20 mm: Elecfreaks datasheet. Pin positions from left to right, sound cans (16 mm) and their centres: dimensions read from the open KiCad footprint. How far the pins sit from the lower edge, the crystal, the holes and the printed letters: judged from photos of the module. Drawn from scratch; the angled pins that stick out over the edge are not shown.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Many makers build this module and versions differ. The Elecfreaks document gives only 5 V, no lowest and no highest supply voltage. The highest voltage the Trig pin survives is not stated and is left out. The 2 V trigger level and the 5 V on Echo come from a seller manual; the Elecfreaks document does not repeat them. The distance of the pins from the lower edge is judged."}
+}

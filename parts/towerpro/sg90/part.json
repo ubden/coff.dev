@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "towerpro/sg90",
+  "kind": "part",
+  "brand": "Tower Pro",
+  "name": "SG90",
+  "category": "motor",
+  "summary": {"tr": "Söylediğin açıya dönüp orada duran küçük motor. Robot kolu, kapak ya da ibre oynatmak için kullanılır.", "en": "A small motor that turns to the angle you tell it and stays there. Used to move a robot arm, a lid or a pointer."},
+  "aliases": ["servo", "servo motor", "micro servo", "9g", "açı", "robot"],
+  "size": [30, 60],
+  "pins": [
+    {"id": "GND", "at": [12.46, 58.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi ya da siyah kablo.", "en": "The brown or black wire."}, "source": "handson"}]},
+    {"id": "VCC", "at": [15, 58.3], "kind": "supply", "style": "lead", "side": "bottom", "volts": 5, "functions": ["4.8-6 V"], "notes": [{"level": "caution", "text": {"tr": "Kırmızı kablo. Servo zorlanınca 2 A kadar çekebilir. Kartın pininden besleme, kart yeniden başlar ya da zarar görür. Ayrı bir 5 V kaynak kullan.", "en": "The red wire. Under load the servo can draw as much as 2 A. Do not feed it from the board: the board may restart or be damaged. Use a separate 5 V supply."}, "source": "maker"}]},
+    {"id": "Signal", "at": [17.54, 58.3], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Turuncu ya da sarı kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler.", "en": "The orange or yellow wire. The board sends short pulses here, and the length of the pulse sets the angle."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "at": [13.7, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#7b4a2b", "d": "M0 -5.5V5.5"},
+    {"use": "silk-path", "at": [15, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#d5382c", "d": "M0 -5.5V5.5"},
+    {"use": "silk-path", "at": [16.3, 41], "w": 1.4, "h": 11, "width": 1.25, "color": "#f08a24", "d": "M0 -5.5V5.5"},
+    {"use": "block", "id": "plug", "at": [15, 51.6], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki her zaman artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is always plus."}},
+    {"use": "header", "at": [15, 58.3], "cols": 3, "rows": 1, "kind": "female", "height": 2.5},
+    {"use": "servo", "id": "servo", "at": [15, 20.45], "w": 12.2, "h": 22.7, "tone": "#2a49c4", "angle": 90, "label": "SG90", "title": {"tr": "Servo gövdesi ve kolu", "en": "Servo body and arm"}, "info": {"tr": "İçinde küçük bir motor, dişliler ve açıyı ölçen bir parça vardır. Kolu elinle zorla çevirme, plastik dişliler kırılır.", "en": "Inside are a small motor, gears and a part that measures the angle. Do not force the arm by hand, the plastic gears break."}},
+    {"use": "disc", "at": [15, 21.6], "d": 5.4, "tone": "#3c5acd", "height": 27}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "maker", "where": "Specifications, Operating voltage 4.8 V"},
+    "supplyVoltsMax": {"value": 6, "source": "maker", "where": "Reviews, reply of Tower Pro on 2021-11-07: 4.8 V to 6 V are fine"},
+    "supplyMilliamps": {"value": 500, "source": "maker", "where": "Reviews, reply of Tower Pro on 2021-11-07: about 0.5 A to 2 A", "when": {"tr": "Üretici yalnız \"yaklaşık 0,5 ile 2 A\" yazar. Bu değer aralığın alt ucudur.", "en": "The maker only says \"about 0.5 A to 2 A\". This is the lower end of that range."}},
+    "supplyMilliampsPeak": {"value": 2000, "source": "maker", "where": "Reviews, reply of Tower Pro on 2021-11-07: about 0.5 A to 2 A", "when": {"tr": "Üreticinin yazdığı aralığın üst ucu. Servo en çok zorlandığında çeker, kaynağını buna göre seç.", "en": "The upper end of the range the maker names. Expect it when the servo works hardest and choose your supply for it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu ayrı bir 5 V kaynağın artısına, kahverengi kabloyu aynı kaynağın eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V supply and the brown wire to the minus of the same supply."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Turuncu kabloyu kartın PWM verebilen bir pinine bağla.", "en": "Connect the orange wire to a pin of the board that can give PWM."}, "pins": ["Signal"]},
+    {"text": {"tr": "Üretici, sinyalin en az kaç volt olması gerektiğini yazmaz. 3,3 V ile çalışan kartta servo titriyorsa turuncu kabloya 5 V yapan bir seviye çevirici koy.", "en": "The maker does not state how many volts the signal needs. If the servo jitters on a 3.3 V board, put a level shifter that makes 5 V into the orange wire."}, "pins": ["Signal"]},
+    {"text": {"tr": "Programda servo kütüphanesini kullan ve önce 90 derece ver. Üretici 0 ile 150 derece arasını yazar. Uçlarda vızıldıyorsa sınıra dayanmıştır, açıyı biraz azalt.", "en": "Use the servo library in the program and start with 90 degrees. The maker names a range of 0 to 150 degrees. If it buzzes near the ends it has hit its limit; use a slightly smaller range."}, "pins": ["Signal"]}
+  ],
+  "sources": [
+    {"id": "maker", "title": "SG90 Digital, Tower Pro (product page with replies of the maker)", "url": "https://towerpro.com.tw/product/sg90-7/", "accessed": "2026-12-30"},
+    {"id": "handson", "title": "SG90 Servo Motor user guide, Handson Technology", "url": "https://handsontec.com/dataspecs/SG90-Servo.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 22.7 x 12.2 mm and 32.3 mm over both ears: dimension table on the Tower Pro page. Arm, plug and cable: judged from photos. The cable is 25 cm long and leaves the body at the end with the shaft; it is drawn short and at the other end so that the turning arm does not cover it. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The maker gives the current only as a rough range in a reply to a customer. The lowest and highest signal voltage are not stated and are left out. The maker names 0 to 150 degrees for normal servos, other guides 180 degrees."}
+}

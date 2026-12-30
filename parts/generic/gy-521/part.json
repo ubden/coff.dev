@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "generic/gy-521",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-521 (MPU-6050)",
+  "category": "sensor",
+  "summary": {"tr": "Hareketi ve dönmeyi ölçen kart. Eğilip eğilmediğini, sallandığını ve ne kadar hızlı döndüğünü bildirir. Üzerindeki çip MPU-6050.", "en": "A board that measures movement and turning. It tells whether it is tilted, whether it shakes and how fast it turns. The chip on it is the MPU-6050."},
+  "chip": "MPU-6050",
+  "aliases": ["MPU6050", "gyroscope", "jiroskop", "accelerometer", "ivmeölçer", "IMU", "eğim", "tilt", "hareket", "motion"],
+  "size": [16, 21],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.4}, "color": "blue", "pinText": {"size": 1.35, "gap": 1.35, "max": 3.2}},
+  "pins": [
+    {"id": "VCC", "at": [2.03, 1.61], "kind": "supply", "side": "left", "functions": ["5 V", "3.3 V"], "notes": [{"level": "info", "text": {"tr": "Kartın üstündeki regülatör gelen gerilimi çip için 3,3 V yapar. Bu yüzden 3,3 V da 5 V da verebilirsin.", "en": "The regulator on the board turns the incoming voltage into 3.3 V for the chip. So you can give it 3.3 V or 5 V."}, "source": "tinkered"}, {"level": "caution", "text": {"tr": "Çipin kendisi en çok 3,46 V ile çalışır. Regülatörü olmayan çıplak bir çipe 5 V verme.", "en": "The chip itself runs on 3.46 V at most. Never give 5 V to a bare chip without the regulator."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.03, 4.15], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SCL", "at": [2.03, 6.69], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Kartta bu hattı 3,3 V seviyesine çeken direnç var, ayrıca direnç takman gerekmez.", "en": "The board has a resistor that pulls this line up to 3.3 V, so you do not need to add one."}, "source": "proto"}]},
+    {"id": "SDA", "at": [2.03, 9.23], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Kartta bu hattı 3,3 V seviyesine çeken direnç var, ayrıca direnç takman gerekmez.", "en": "The board has a resistor that pulls this line up to 3.3 V, so you do not need to add one."}, "source": "proto"}]},
+    {"id": "XDA", "optional": true, "at": [2.03, 11.77], "kind": "io", "side": "left", "functions": ["Extra sensor SDA"], "notes": [{"level": "info", "text": {"tr": "Karta ikinci bir sensör bağlamak içindir. Kullanmıyorsan boş bırak. SDA yerine buraya bağlama.", "en": "For connecting a second sensor to this board. Leave it open if you do not use it. Do not connect here instead of SDA."}, "source": "tinkered"}]},
+    {"id": "XCL", "optional": true, "at": [2.03, 14.31], "kind": "output", "side": "left", "functions": ["Extra sensor SCL"], "notes": [{"level": "info", "text": {"tr": "Karta ikinci bir sensör bağlamak içindir. Kullanmıyorsan boş bırak. SCL yerine buraya bağlama.", "en": "For connecting a second sensor to this board. Leave it open if you do not use it. Do not connect here instead of SCL."}, "source": "tinkered"}]},
+    {"id": "AD0", "at": [2.03, 16.85], "kind": "control", "side": "left", "functions": ["I2C address"], "notes": [{"level": "info", "text": {"tr": "Boş kalırsa adres 0x68 olur. 3,3 V pinine bağlarsan 0x69 olur. İki tane GY-521 kullanacaksan birinde bunu yap.", "en": "Left open, the address is 0x68. Connected to 3.3 V it becomes 0x69. Do this on one of them if you use two GY-521 boards."}, "source": "proto"}, {"level": "caution", "text": {"tr": "Bu pine 5 V verme, 3,3 V kullan.", "en": "Do not give this pin 5 V, use 3.3 V."}, "source": "datasheet"}]},
+    {"id": "INT", "optional": true, "at": [2.03, 19.39], "kind": "output", "side": "left", "functions": ["Interrupt"], "notes": [{"level": "info", "text": {"tr": "Yeni ölçüm hazır olunca haber verebilir. Çoğu projede boş kalır.", "en": "It can signal that a new measurement is ready. Most projects leave it open."}, "source": "tinkered"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [13.4, 2.6], "d": 3.3},
+    {"use": "mounting-hole", "at": [13.4, 18.3], "d": 3.3},
+    {"use": "sot23", "id": "regulator", "pins": 5, "at": [8.1, 1.95], "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VCC pinine gelen gerilimi çipin çalıştığı 3,3 V seviyesine düşürür.", "en": "It lowers the voltage at VCC to the 3.3 V the chip runs on."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.6, 1.7], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [7.75, 4.5]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.75, 5.8]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.75, 7.1]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.5, 5.8]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.5, 7.1]},
+    {"use": "block", "at": [13.1, 10.4], "w": 1.8, "h": 4.3, "tone": "#1f2226", "r": 0.15, "height": 1.8},
+    {"use": "block", "at": [13.1, 8.6], "w": 1.8, "h": 0.55, "tone": "#c9b27a", "r": 0.05, "height": 1.82},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [7.3, 13.9]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.5, 13.9]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.3, 15.3]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [10.5, 15.3]},
+    {"use": "led-chip", "id": "power-led", "color": "green", "size": "0603", "at": [7.3, 16.8], "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar.", "en": "Lit while the board has power."}},
+    {"use": "chip", "id": "chip", "at": [9, 10.5], "w": 4, "h": 4, "sides": [6, 6], "pitch": 0.5, "lead": "flat", "height": 0.9, "text": ["MPU", "6050"], "textSize": 0.9, "title": {"tr": "MPU-6050 çipi", "en": "MPU-6050 chip"}, "info": {"tr": "İçinde üç yönde ivme, üç yönde dönme hızı ölçen parçalar vardır. Güç verildiğinde uykudadır, program onu uyandırır.", "en": "Inside are parts that measure acceleration in three directions and turning speed in three directions. It is asleep after power on; the program wakes it up."}},
+    {"use": "silk-text", "at": [15.2, 10.4], "text": "ITG/MPU", "size": 1.1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [8.3, 20.15], "text": "GY-521", "size": 1.2, "weight": 700},
+    {"use": "silk-path", "at": [9.6, 17.6], "w": 2.6, "h": 2.4, "width": 0.16, "d": "M-0.9 0.9H0.9M0.45 0.5L0.9 0.9L0.45 1.3M-0.9 0.9V-1.1M-1.3 -0.6L-0.9 -1.1L-0.5 -0.6"},
+    {"use": "silk-text", "at": [11, 18.5], "text": "X", "size": 0.9, "weight": 700},
+    {"use": "silk-text", "at": [9.6, 16.7], "text": "Y", "size": 0.9, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "tinkered", "where": "Pinout table, VCC (3.3-5V)", "when": {"tr": "GY-521 kartı. Çipin kendisi 2,375 ile 3,46 V arasında çalışır.", "en": "The GY-521 board. The chip itself runs from 2.375 to 3.46 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "tinkered", "where": "Pinout table, VCC (3.3-5V)", "when": {"tr": "Yalnız regülatörlü GY-521 kartı. Çıplak çipe 5 V verilmez.", "en": "Only the GY-521 board with its regulator. The bare chip must not get 5 V."}},
+    "supplyMilliamps": {"value": 3.9, "source": "datasheet", "where": "Section 6.3, normal operating current, gyroscope + accelerometer + DMP, typical", "when": {"tr": "Yalnız çip. Güç ışığı ve regülatör bunun içinde değildir.", "en": "The chip alone. The power light and the regulator are not included."}},
+    "logicVolts": {"value": 3.3, "source": "proto", "where": "Description: I2C lines are pulled up to 3.3 V"},
+    "inputHighVoltsMin": {"value": 2.31, "source": "datasheet", "where": "Section 6.4, VIH min = 0.7 x VLOGIC", "when": {"tr": "Çip 3,3 V ile çalışırken.", "en": "While the chip runs on 3.3 V."}},
+    "ioVoltsMax": {"value": 3.8, "source": "datasheet", "where": "Section 6.9, input voltage level max VDD + 0.5 V", "when": {"tr": "Çip 3,3 V ile çalışırken kesin sınır.", "en": "Absolute limit while the chip runs on 3.3 V."}}
+  },
+  "i2c": {"addresses": ["0x68", "0x69"], "source": "datasheet"},
+  "guide": [
+    {"text": {"tr": "3,3 V ile çalışan kartta (ESP32, Pico) VCC pinini 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla. GND pini GND pinine gider.", "en": "On a 3.3 V board (ESP32, Pico) connect VCC to 3.3 V, on a 5 V board to 5 V. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SCL ve SDA pinlerini kartın aynı adlı pinlerine bağla. Arduino Uno kartında SDA A4, SCL A5 pinidir.", "en": "Connect SCL and SDA to the pins with the same names on the board. On an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "5 V ile çalışan kartta araya seviye çevirici koymak en güvenli yoldur: çipin pinleri en çok 3,8 V kaldırır. Kart hatları 3,3 V seviyesine çektiği için birçok kişi doğrudan bağlar.", "en": "On a 5 V board a level shifter in between is the safest way: the pins of the chip survive 3.8 V at most. Many people connect it directly, because the board pulls the lines up to only 3.3 V."}, "pins": ["SCL", "SDA"]},
+    {"text": {"tr": "XDA, XCL ve INT pinlerini boş bırak. AD0 boş kalırsa adres 0x68, 3,3 V pinine bağlıysa 0x69 olur.", "en": "Leave XDA, XCL and INT open. With AD0 open the address is 0x68, connected to 3.3 V it is 0x69."}, "pins": ["XDA", "XCL", "INT", "AD0"]},
+    {"text": {"tr": "Program çalışınca hep sıfır okuyorsan çip uykudadır. Kütüphanenin başlatma komutunu (begin ya da initialize) çağır.", "en": "If the program only reads zeros, the chip is still asleep. Call the start command of the library (begin or initialize)."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MPU-6000 and MPU-6050 Product Specification Revision 3.4, TDK InvenSense", "url": "https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/mpu-6000-datasheet1.pdf", "accessed": "2026-12-30"},
+    {"id": "proto", "title": "MPU-6050 GY-521 3-axis accel and gyro sensor module, ProtoSupplies (shop page with tests)", "url": "https://protosupplies.com/product/mpu-6050-gy-521-3-axis-accel-gryo-sensor-module/", "accessed": "2026-12-30"},
+    {"id": "tinkered", "title": "MPU6050 pinout and wiring, Tinkered (reference page)", "url": "https://www.tinkered.ai/components/mpu6050", "accessed": "2026-12-30"},
+    {"id": "footprint", "title": "GY-521 KiCad footprint, opatiny/micromouse (open hardware design file)", "url": "https://github.com/opatiny/micromouse/blob/master/electronics/footprints/GY-521.kicad_mod", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outer size 21 x 16 mm: ProtoSupplies page. Pin positions: dimensions read from the open KiCad footprint (its board is 15.88 x 20.96 mm). Size of the chip 4 x 4 x 0.9 mm: TDK InvenSense specification. Position of the other parts and the printed texts: judged from the photo on the ProtoSupplies page. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Generic board, versions differ. ProtoSupplies names 5 V as the typical supply, the Tinkered page 3.3 to 5 V; the type of regulator is not known, so the true lowest and highest supply voltage of the board are not confirmed. The sellers call a level shifter unnecessary on 5 V boards, the chip limit of VDD + 0.5 V says otherwise when a board drives the line high."}
+}
