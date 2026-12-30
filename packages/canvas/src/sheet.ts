@@ -7,6 +7,8 @@ export type Ground = 'dark' | 'white' | 'none';
 export interface SheetOptions {
   lang: 'tr' | 'en';
   ground?: Ground;
+  /** Names below the items; a small picture does without. */
+  named?: boolean;
 }
 
 export interface Sheet {
@@ -18,7 +20,7 @@ export interface Sheet {
 const MARGIN = 9;
 
 /** The whole desk as a still picture: items, wires and the names of what stands alone. */
-export function drawSheet(project: Project, items: Items, { lang, ground = 'dark' }: SheetOptions): Sheet {
+export function drawSheet(project: Project, items: Items, { lang, ground = 'dark', named = true }: SheetOptions): Sheet {
   const boxes = project.items.flatMap((p) => {
     const item = items.get(p.item);
     return item ? [deskBox(p, item)] : [];
@@ -55,7 +57,7 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
   const size = Math.max(3.4, Math.max(...boxes.map((b) => b[0] + b[2])) / 60 - Math.min(...boxes.map((b) => b[0])) / 60, Math.max(...boxes.map((b) => b[1] + b[3])) / 45 - Math.min(...boxes.map((b) => b[1])) / 45);
   const names = namesOf(project, items, lang);
   const [low, high, told]: [number[], number[], Point[]] = [[], [], []];
-  for (const p of project.items) {
+  for (const p of named ? project.items : []) {
     const item = items.get(p.item);
     if (!item || item.category === 'breadboard' || standsIn(p, project, items)) continue;
     const box = deskBox(p, item);

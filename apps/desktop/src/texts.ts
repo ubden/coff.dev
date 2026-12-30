@@ -136,6 +136,8 @@ export const T = {
   makes: t('marka', 'brands'),
   boardsWord: t('kart', 'boards'),
   partsWord: t('parça', 'parts'),
+  projectsWord: t('proje', 'projects'),
+  otherLessons: t('Öbür dersler', 'Other lessons'),
   // Faults
   faultSearch: t('Hata metnini yapıştır ya da bir kelime yaz', 'Paste the message or type a word'),
   faultExample: t('Örneğin: rst:0x10, brownout, not in sync', 'For example: rst:0x10, brownout, not in sync'),

@@ -1,8 +1,10 @@
 import { needKey, needsOf, needsOfAll, sameUse, type Kit, type Lesson, type Need } from '@coff/project';
 import { useEffect, useMemo } from 'react';
+import { entries } from 'virtual:catalogue';
 import { useKits, useLessons } from '../content.ts';
 import { Button } from '../parts/Button.tsx';
 import { Icon } from '../parts/Icon.tsx';
+import { LessonCards } from '../parts/LessonCards.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
 import { Thumb } from '../parts/Thumb.tsx';
 import { loadItem, own, routeHash, useApp, useText } from '../store.ts';
@@ -19,17 +21,30 @@ export function KitsScreen({ id }: { id?: string }) {
       <header className="page-head">
         <h1>{text(T.kits)}</h1>
       </header>
-      <ol className="lessons">
-        {kits.map((k) => (
-          <li key={k.id}>
-            <a href={routeHash({ screen: 'kits', id: k.id })}>
-              <strong>{text(k.title)}</strong>
-              <span>{text(k.summary)}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      <ul className="kits">{lessons.length > 0 && kits.map((k) => <KitCard key={k.id} kit={k} lessons={lessons.filter((l) => k.lessons.includes(l.id))} />)}</ul>
     </div>
+  );
+}
+
+function KitCard({ kit, lessons }: { kit: Kit; lessons: Lesson[] }) {
+  const text = useText();
+  const ids = [...new Set(lessons.flatMap((l) => l.project.items.map((i) => i.item)))];
+  const board = ids.find((id) => entries.find((e) => e.id === id)?.kind === 'board');
+  const parts = ids.filter((id) => id !== board);
+  return (
+    <li>
+      <a href={routeHash({ screen: 'kits', id: kit.id })}>
+        {board && <Thumb id={board} width={210} height={190} />}
+        <strong>{text(kit.title)}</strong>
+        <span>{text(kit.summary)}</span>
+        <em>{`${kit.lessons.length} ${text(T.projectsWord)} · ${ids.length} ${text(T.partsWord)}`}</em>
+        <div>
+          {parts.map((id) => (
+            <Thumb key={id} id={id} width={54} height={44} />
+          ))}
+        </div>
+      </a>
+    </li>
   );
 }
 
@@ -94,26 +109,19 @@ function KitPage({ kit, lessons, alone }: { kit: Kit; lessons: Lesson[]; alone: 
           ))}
       </ul>
       <h2>{text(T.projects)}</h2>
-      <ol className="lessons">
-        {lessons.map((l) => {
-          const missing = started ? missingFor(l) : [];
+      <LessonCards
+        lessons={lessons}
+        note={(l) => {
+          if (!started) return null;
+          const missing = missingFor(l);
           return (
-            <li key={l.id}>
-              <a href={routeHash({ screen: 'lessons', id: l.id })}>
-                <strong>{text(l.title)}</strong>
-                <span>{text(l.summary)}</span>
-                {started && (
-                  <span className={missing.length ? 'missing' : 'complete'}>
-                    <Icon name={missing.length ? 'info' : 'good'} size={16} />
-                    {missing.length ? `${text(T.missing)}: ${missing.join('; ')}` : text(T.haveAll)}
-                  </span>
-                )}
-                <em>{`${l.minutes} ${text(T.minutes)}`}</em>
-              </a>
-            </li>
+            <span className={missing.length ? 'missing' : 'complete'}>
+              <Icon name={missing.length ? 'info' : 'good'} size={16} />
+              {missing.length ? `${text(T.missing)}: ${missing.join('; ')}` : text(T.haveAll)}
+            </span>
           );
-        })}
-      </ol>
+        }}
+      />
     </div>
   );
 }

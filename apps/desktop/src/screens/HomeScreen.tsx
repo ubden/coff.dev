@@ -3,6 +3,7 @@ import type { Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { entries } from 'virtual:catalogue';
 import { hasFaults, hasKits, hasLessons } from '../content.ts';
+import { CircuitThumb } from '../parts/CircuitThumb.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon, type IconName } from '../parts/Icon.tsx';
 import { Button } from '../parts/Button.tsx';
@@ -70,6 +71,7 @@ export function HomeScreen() {
             {(all ? recent : recent.slice(0, FEW)).map((r) => (
               <li key={r.id}>
                 <button type="button" onClick={() => void openProject(r.project, r.id)}>
+                  <CircuitThumb project={r.project} width={92} height={60} />
                   <strong>{r.project.name || text(T.untitled)}</strong>
                   <span>{`${when.format(r.changed)} · ${r.project.items.length} ${text(T.partsWord)}`}</span>
                 </button>

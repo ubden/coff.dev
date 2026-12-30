@@ -1,8 +1,9 @@
 import { needsOf, type Lesson } from '@coff/project';
 import { useEffect, useState } from 'react';
-import { useLessons } from '../content.ts';
+import { useKits, useLessons } from '../content.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
+import { LessonCards } from '../parts/LessonCards.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
 import { loadItem, openProject, routeHash, useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
@@ -10,24 +11,23 @@ import { T } from '../texts.ts';
 export function LessonsScreen({ id }: { id?: string }) {
   const text = useText();
   const lessons = useLessons();
+  const kits = useKits();
   const lesson = lessons.find((l) => l.id === id);
   if (id && lesson) return <LessonPage key={id} lesson={lesson} />;
+  const groups = kits.map((k) => ({ id: k.id, title: k.title, lessons: k.lessons.flatMap((x) => lessons.find((l) => l.id === x) ?? []) }));
+  const rest = lessons.filter((l) => !groups.some((g) => g.lessons.includes(l)));
+  if (kits.length && rest.length) groups.push({ id: 'rest', title: T.otherLessons, lessons: rest });
   return (
-    <div className="page">
+    <div className="page wide">
       <header className="page-head">
         <h1>{text(T.lessons)}</h1>
       </header>
-      <ol className="lessons">
-        {lessons.map((l) => (
-          <li key={l.id}>
-            <a href={routeHash({ screen: 'lessons', id: l.id })}>
-              <strong>{text(l.title)}</strong>
-              <span>{text(l.summary)}</span>
-              <em>{`${l.minutes} ${text(T.minutes)}`}</em>
-            </a>
-          </li>
-        ))}
-      </ol>
+      {groups.map((g) => (
+        <section key={g.id} className="lesson-group">
+          <h2>{text(g.title)}</h2>
+          <LessonCards lessons={g.lessons} />
+        </section>
+      ))}
     </div>
   );
 }

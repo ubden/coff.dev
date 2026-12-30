@@ -16,6 +16,10 @@ describe('the picture of a circuit', () => {
     expect(drawSheet(project, catalogue, { lang: 'en', ground: 'none' }).ops[0]!.op).toBe('group');
   });
 
+  it('can leave the names out', () => {
+    expect(drawSheet(project, catalogue, { lang: 'en', named: false }).ops.filter((o) => o.op === 'text')).toHaveLength(0);
+  });
+
   it('keeps names as text', () => {
     const svg = sheetSvg(drawSheet(project, catalogue, { lang: 'en' }));
     expect(svg).toContain('&lt;b&gt;&amp;&quot;');
