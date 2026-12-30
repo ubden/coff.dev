@@ -87,6 +87,10 @@ export const chip = define<{
   height?: number;
   tone?: string;
   textSize?: number;
+  /** Corner of the dot that marks pin 1. */
+  mark?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'none';
+  /** Diameter of the dot. */
+  dot?: number;
 }>({
   size: (p) => {
     const l = p.lead === 'gull' ? 0.9 : p.lead === 'none' ? 0 : 0.25;
@@ -112,8 +116,10 @@ export const chip = define<{
       }
     }
     pen.block(-p.w / 2, -p.h / 2, p.w, p.h, p.tone ?? CHIP, { r: 0.12 });
-    const dot = Math.min(p.w, p.h) * 0.07;
-    pen.circle(-p.w / 2 + dot * 2.6, -p.h / 2 + dot * 2.6, dot, { fill: '#0f1113', stroke: '#4a4f55', width: dot * 0.3 });
+    const dot = p.dot ? p.dot / 2 : Math.min(p.w, p.h) * 0.07;
+    const inset = Math.max(dot * 1.7, Math.min(p.w, p.h) * 0.07 * 2.6);
+    if (p.mark !== 'none')
+      pen.circle((p.w / 2 - inset) * (p.mark?.endsWith('right') ? 1 : -1), (p.h / 2 - inset) * (p.mark?.startsWith('bottom') ? 1 : -1), dot, { fill: '#0f1113', stroke: '#4a4f55', width: Math.min(dot * 0.3, 0.12) });
     const lines = p.text ?? [];
     const longest = Math.max(1, ...lines.map((s) => s.length));
     const size = p.textSize ?? Math.min((p.w * 1.45) / longest, (p.h * 0.62) / Math.max(1, lines.length), 1.7);
@@ -207,7 +213,7 @@ export const crystal = define<{ w: number; h: number; text?: string }>({
 });
 
 /** Small light on a board. */
-export const ledChip = define<{ color: LedColor; size?: '0603' | '0805'; light?: LightSignal }>({
+export const ledChip = define<{ color: LedColor; size?: '0402' | '0603' | '0805' | '1206'; light?: LightSignal }>({
   size: (p) => [...PASSIVE[p.size ?? '0805']],
   draw: (pen, p) => {
     const [w, h] = PASSIVE[p.size ?? '0805'];
@@ -225,8 +231,43 @@ export const ledChip = define<{ color: LedColor; size?: '0603' | '0805'; light?:
   lights: (p) => [{ at: [0, 0], r: 0.8, color: LED_COLORS[p.color], signal: p.light }],
 });
 
+/** Three small lights in one case, each on its own pin. */
+export const rgbChip = define<{ w: number; h: number; tone?: string; red?: LightSignal; green?: LightSignal; blue?: LightSignal }>({
+  size: (p) => [p.w, p.h],
+  draw: (pen, p) => {
+    const [x, y, t] = [-p.w / 2, -p.h / 2, Math.min(p.w, p.h) * 0.3];
+    for (const [cx, cy] of [[x, y], [-x - t, y], [x, -y - t], [-x - t, -y - t]] as const) gold(pen, cx, cy, t, t);
+    pen.rect(x + p.w * 0.07, y + p.h * 0.07, p.w * 0.86, p.h * 0.86, { r: Math.min(p.w, p.h) * 0.08, fill: { linear: [x, y, -x, -y], stops: [[0, lighter(p.tone ?? '#e9ecea', 0.3)], [1, darker(p.tone ?? '#e9ecea', 0.1)]] }, stroke: darker(p.tone ?? '#e9ecea', 0.3), width: 0.05 });
+    const s = Math.min(p.w, p.h) * 0.17;
+    (['red', 'green', 'blue'] as const).forEach((c, i) => pen.rect((i - 1) * p.w * 0.26 - s / 2, -s / 2, s, s, { r: s * 0.2, fill: darker(LED_COLORS[c], 0.25) }));
+  },
+  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, 0.6], material: p.tone ? paint(p.tone) : 'led-white' }],
+  lights: (p) => (['red', 'green', 'blue'] as const).map((c, i) => ({ at: [(i - 1) * p.w * 0.12, 0], r: 0.8, color: LED_COLORS[c], signal: p[c] })),
+});
+
+/** Small ceramic antenna with a metal cap at both ends, lying left to right. */
+export const chipAntenna = define<{ w: number; h: number; tone?: string; height?: number }>({
+  size: (p) => [p.w, p.h],
+  draw: (pen, p) => {
+    const cap = Math.min(p.w * 0.16, 0.6);
+    pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 0.05, p.height ?? 0.8);
+    tin(pen, -p.w / 2, -p.h / 2, p.w, p.h);
+    pen.block(-p.w / 2 + cap, -p.h / 2, p.w - 2 * cap, p.h, p.tone ?? '#e9e3d4', { r: 0.05, depth: 0.08 });
+    const t = (p.w - 2 * cap) / 5;
+    for (let i = 1; i < 5; i++) pen.line([[-p.w / 2 + cap + i * t, -p.h * 0.36], [-p.w / 2 + cap + i * t - t * 0.4, p.h * 0.36]], darker(p.tone ?? '#e9e3d4', 0.35), 0.12, 0.5);
+  },
+  solids: (p) => {
+    const cap = Math.min(p.w * 0.16, 0.6);
+    const z = p.height ?? 0.8;
+    return [
+      { body: 'box', at: [0, 0], size: [p.w, p.h * 0.98], z: [0, z * 0.98], material: 'metal' },
+      { body: 'box', at: [0, 0], size: [p.w - 2 * cap, p.h], z: [0, z], material: paint(p.tone ?? '#e9e3d4') },
+    ];
+  },
+});
+
 /** Addressable colour light (WS2812 and similar). */
-export const rgbLed = define<{ size?: number }>({
+export const rgbLed = define<{ size?: number; light?: LightSignal }>({
   size: (p) => [p.size ?? 5, p.size ?? 5],
   draw: (pen, p) => {
     const s = p.size ?? 5;
@@ -243,7 +284,7 @@ export const rgbLed = define<{ size?: number }>({
     { body: 'box', at: [0, 0], size: [p.size ?? 5, p.size ?? 5], z: [0, 1.4], material: 'plastic-white' },
     { body: 'cylinder', at: [0, 0], r: (p.size ?? 5) * 0.36, z: [1.4, 1.45], material: 'led-white' },
   ],
-  lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: undefined }],
+  lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: p.light }],
 });
 
 export const button = define<{ w: number; h: number; cap?: 'round' | 'square' | 'oval'; capSize?: number; capColor?: string; body?: 'metal' | 'black' }>({
@@ -381,6 +422,8 @@ export const radioModule = define<{
   pitch?: number;
   /** Part of the shield that is left free at the sides. */
   margin?: number;
+  /** Colour of the antenna track; dark when it lies below the black paint. */
+  track?: string;
 }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
@@ -407,8 +450,9 @@ export const radioModule = define<{
       cx += 2 * step;
     }
     line.push([right, top], [right, y + a * 0.94]);
-    pen.line(line, '#454b51', a * 0.1);
-    pen.line([[cx + p.w * 0.075, top], [cx + p.w * 0.075, y + a * 0.94]], '#454b51', a * 0.1);
+    const track = p.track ?? '#454b51';
+    pen.line(line, track, a * 0.1);
+    pen.line([[cx + p.w * 0.075, top], [cx + p.w * 0.075, y + a * 0.94]], track, a * 0.1);
 
     // Contacts
     const padTop = p.h / 2 - m * 0.9 - (side - 1) * pitch - (p.h - a - (side - 1) * pitch) * 0.12;

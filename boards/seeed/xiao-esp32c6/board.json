@@ -55,7 +55,7 @@
     {"use": "passive", "kind": "l", "size": "0201", "at": [7.39, 20.61], "rot": 90},
     {"use": "passive", "kind": "c", "size": "0201", "at": [7.13, 21.35]},
     {"use": "pads", "at": [12.01, 21.35], "cols": 2, "rows": 1, "pitch": [5.4, 1], "size": [1, 2], "tone": "tin"},
-    {"use": "block", "id": "antenna", "at": [12.01, 21.35], "w": 4.4, "h": 2, "tone": "#a9a488", "r": 0.08, "height": 1.1, "title": {"tr": "Seramik anten", "en": "Ceramic antenna"}, "info": {"tr": "WiFi, Bluetooth, Zigbee ve Thread bu küçük parçadan yayın yapar. Kart açılınca bu anten kullanılır. Üstünü metalle ya da elinle kapatırsan mesafe kısalır.", "en": "WiFi, Bluetooth, Zigbee and Thread send and receive through this small part. The board uses it after start-up. Covering it with metal or with your hand shortens the range."}},
+    {"use": "chip-antenna", "id": "antenna", "at": [12.01, 21.35], "w": 4.4, "h": 2, "tone": "#a9a488", "height": 1.1, "title": {"tr": "Seramik anten", "en": "Ceramic antenna"}, "info": {"tr": "WiFi, Bluetooth, Zigbee ve Thread bu küçük parçadan yayın yapar. Kart açılınca bu anten kullanılır. Üstünü metalle ya da elinle kapatırsan mesafe kısalır.", "en": "WiFi, Bluetooth, Zigbee and Thread send and receive through this small part. The board uses it after start-up. Covering it with metal or with your hand shortens the range."}},
     {"use": "silk-frame", "at": [10.75, 21.35], "w": 0.5, "h": 0.5, "r": 0.05, "width": 0.12, "color": "#7d785f"}
   ],
   "limits": {

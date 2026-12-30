@@ -19,6 +19,8 @@ export const SYMBOLS = {
   crystal: board.crystal,
   'led-chip': board.ledChip,
   'rgb-led': board.rgbLed,
+  'rgb-chip': board.rgbChip,
+  'chip-antenna': board.chipAntenna,
   button: board.button,
   usb: board.usb,
   'barrel-jack': board.barrelJack,
