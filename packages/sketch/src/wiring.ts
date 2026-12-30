@@ -4,6 +4,7 @@ import type { Board } from './board.ts';
 import { pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
 import { Ws2812 } from './devices/lights.ts';
+import { Tap, type Message } from './tap.ts';
 import { Ear } from './uart.ts';
 
 /** Pins that carry SPI. `select`: given when the library selects the part itself for this one exchange. */
@@ -16,12 +17,14 @@ export interface SpiLines {
 
 /** The parts that a program can talk to. Fast lines are not worked out as volts: the bytes go straight to the part. */
 export interface Bus {
-  /** I2C: bytes for an address. 0: they arrived, 2: nobody answers, 3: the part refuses them. */
-  send(data: number, clock: number, address: number, bytes: readonly number[]): 0 | 2 | 3;
+  /** I2C: bytes for an address. 0: they arrived, 2: nobody answers, 3: the part refuses them. `hertz` is only for people who listen, here and below. */
+  send(data: number, clock: number, address: number, bytes: readonly number[], hertz?: number): 0 | 2 | 3;
   /** I2C: asks an address for bytes. Undefined when nobody answers. */
-  ask(data: number, clock: number, address: number, count: number): number[] | undefined;
+  ask(data: number, clock: number, address: number, count: number, hertz?: number): number[] | undefined;
   /** SPI: sends bytes to everything that is selected and gives back what comes in meanwhile. */
-  swap(lines: SpiLines, bytes: ArrayLike<number>): number[];
+  swap(lines: SpiLines, bytes: ArrayLike<number>, hertz?: number): number[];
+  /** SPI: bytes of a picture that went to these parts directly. */
+  pass?(lines: SpiLines, to: readonly Device[], count: number, hertz: number): void;
   /** Parts with power on the wire of a pin. */
   at(pin: number): readonly Contact[];
   /** Something hangs on the wire of a pin. */
@@ -137,6 +140,8 @@ export class Wiring {
   bench: Bench;
   /** Second at which the program is that talks right now. It may be ahead of the circuit. */
   now = 0;
+  /** Somebody who writes down what is said. */
+  tap: Tap | undefined;
   private readonly places = new Map<string, { place: Place; device: Device }>();
   private readonly known = new Map<string, Contact[]>();
   private version = -1;
@@ -257,7 +262,13 @@ export class Wiring {
 
   /** Bytes go over the wire of a pin to everybody who listens there. */
   say(uid: string, pin: string, bytes: string, baud: number, at: number): void {
-    for (const [other, id] of this.bench.reach(uid, pin)) {
+    const others = this.bench.reach(uid, pin);
+    if (this.tap && bytes) {
+      const to = [...new Set(others.filter(([other, id]) => other !== uid && (this.ears.has(`${other} ${id}`) || this.places.has(other))).map(([other]) => other))];
+      const time = (10 * bytes.length) / baud;
+      this.tap.add({ at, bus: 'uart', from: uid, pins: { TX: pin }, to, hertz: baud }, Array.from(bytes, (c) => c.charCodeAt(0) & 255), [], 20 / baud, at + time);
+    }
+    for (const [other, id] of others) {
       this.ears.get(`${other} ${id}`)?.hear(bytes, baud, at);
       const entry = this.places.get(other);
       if (entry && !(entry.place instanceof Aboard) && this.awake(entry)) entry.device.hear(id, bytes, baud, at);
@@ -274,6 +285,7 @@ export class Wiring {
       const now = hand === 'high' ? 1 : hand === 'low' ? 0 : isPulse(hand) ? hand.duty : isFlat(hand) ? Number(hand.volts > 1.5) : undefined;
       if (now === undefined) told.delete(c.pin);
       else told.set(c.pin, now);
+      if (!quiet && now !== before) this.tap?.cut();
       if (!quiet && now !== before && this.awake(entry)) c.device.edge(c.pin, (now ?? entry.place.level(c.pin) ?? 1) > 0.5);
     }
   }
@@ -360,23 +372,43 @@ export class Lines implements Bus {
     return this.i2c(data, clock).find((d) => this.wiring.device(d.site.uid) && addressOf(d) === address);
   }
 
-  send(data: number, clock: number, address: number, bytes: readonly number[]): 0 | 2 | 3 {
+  send(data: number, clock: number, address: number, bytes: readonly number[], hertz?: number): 0 | 2 | 3 {
     const device = this.find(data, clock, address);
     // A program that only looks who is there gets no advice.
-    if (!device) {
-      if (bytes.length) this.explain(data, clock, address);
-      return 2;
-    }
-    return !bytes.length || device.receive(bytes) ? 0 : 3;
+    if (!device && bytes.length) this.explain(data, clock, address);
+    const answer = !device ? 2 : !bytes.length || device.receive(bytes) ? 0 : 3;
+    this.wiring.tap?.note({ ...this.head('i2c', { SDA: data, SCL: clock }, device ? [device] : [], hertz), address, asks: false, answer }, bytes);
+    return answer;
   }
 
-  ask(data: number, clock: number, address: number, count: number): number[] | undefined {
+  /** What a listener writes at the top of a message of this board. */
+  private head(bus: Message['bus'], lines: Record<string, number | undefined>, to: readonly Device[], hertz: number | undefined) {
+    const pins = Object.fromEntries(Object.entries(lines).flatMap(([what, n]) => (n === undefined ? [] : [[what, this.board.ids.get(n)?.[0] ?? String(n)]])));
+    return { at: this.now(), bus, from: this.uid, pins, to: to.map((d) => d.site.uid), hertz };
+  }
+
+  ask(data: number, clock: number, address: number, count: number, hertz?: number): number[] | undefined {
     const device = this.find(data, clock, address);
     if (!device) this.explain(data, clock, address);
-    return device?.request(count);
+    const back = device?.request(count);
+    this.wiring.tap?.note({ ...this.head('i2c', { SDA: data, SCL: clock }, device ? [device] : [], hertz), address, asks: true, answer: back ? 0 : 2 }, [], back);
+    return back;
   }
 
-  swap(lines: SpiLines, bytes: ArrayLike<number>): number[] {
+  pass(lines: SpiLines, to: readonly Device[], count: number, hertz: number): void {
+    this.listenTo(lines, to, [], [], count, hertz);
+  }
+
+  /** Bytes over SPI for whoever listens. */
+  private listenTo(lines: SpiLines, to: readonly Device[], sent: ArrayLike<number>, back: ArrayLike<number>, count: number, hertz = 4e6): void {
+    const { tap } = this.wiring;
+    if (!tap) return;
+    const head = this.head('spi', { SCK: lines.clock, MOSI: lines.out, MISO: lines.in, CS: lines.select }, to, hertz);
+    // Programs need a while between two bytes.
+    tap.add(head, sent, back, 1e-4, head.at + (8 * count) / hertz, count);
+  }
+
+  swap(lines: SpiLines, bytes: ArrayLike<number>, hertz?: number): number[] {
     this.wiring.now = this.now();
     for (const [n, name] of [[lines.clock, 'SPI SCK'], [lines.out, 'SPI MOSI'], [lines.in, 'SPI MISO']] as const) if (n !== undefined) this.carries.set(n, name);
     const outs = lines.out === undefined ? [] : this.reach(lines.out);
@@ -401,6 +433,10 @@ export class Lines implements Bus {
       return back;
     });
     if (asked) for (const { device, port } of listeners) if (port.select !== undefined) device.edge(port.select, true);
+    if (this.wiring.tap) {
+      if (asked) this.wiring.tap.cut();
+      this.listenTo(lines, listeners.filter((l) => l.hears || l.speaks).map((l) => l.device), bytes, back, bytes.length, hertz);
+    }
     return back;
   }
 

@@ -50,7 +50,7 @@ export class Spi {
 
 /** Sends bytes over any pins, the way that libraries do which move the pins themselves. */
 export function shift(m: Machine, lines: SpiLines, bytes: ArrayLike<number>, hertz: number): number[] {
-  const back = m.world.bus.swap(lines, bytes);
+  const back = m.world.bus.swap(lines, bytes, hertz);
   m.time += (bytes.length * 8e6) / hertz;
   takes(m, 2 + bytes.length * 0.6, 0.4 + bytes.length * 0.02);
   return back;

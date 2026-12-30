@@ -1,0 +1,38 @@
+/* What the board and the parts tell each other, in the place of the oscilloscope. */
+.messages { grid-column: 1 / -1; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.15fr) minmax(0, 1fr); gap: 4px 16px; min-height: 0; padding: 2px 14px 10px; }
+.messages-bar { grid-column: 1; display: flex; align-items: center; gap: 6px; min-height: 30px; }
+.messages-bar .chip { flex: none; padding: 4px 11px; white-space: nowrap; }
+.messages-bar .live { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+.messages-bar .button { margin-left: auto; padding: 4px; }
+.messages ol { grid-column: 1; min-height: 0; margin: 0; padding: 0; overflow: hidden auto; list-style: none; border-radius: 8px; background: var(--deep); }
+.messages li button { display: grid; grid-template-columns: 58px 30px minmax(0, 1.1fr) minmax(0, 1fr); align-items: baseline; gap: 9px; width: 100%; padding: 3px 10px 3px 6px; text-align: left; font-size: 13.5px; }
+.messages li button:hover { background: var(--raised); }
+.messages li button[aria-pressed='true'] { background: var(--edge); }
+.messages time { color: var(--soft); text-align: right; font-variant-numeric: tabular-nums; }
+.messages li b { font-weight: 600; font-size: 12.5px; }
+.messages li span, .messages li code, .messages li q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.messages li code { font-size: 12.5px; }
+.messages li em { color: var(--soft); font-style: normal; }
+.messages li em.bad { color: var(--caution); }
+.messages > .quiet { grid-column: 1; align-self: center; margin: 0; padding: 12px; text-align: center; }
+.message { grid-column: 2; grid-row: 1 / -1; min-width: 0; min-height: 0; overflow: hidden auto; }
+.message p { margin: 0; }
+.message .quiet { font-size: 13px; line-height: 1.4; }
+.message-head { padding: 3px 0 6px; font-size: 13.5px; line-height: 1.4; color: var(--soft); font-variant-numeric: tabular-nums; }
+.message-head strong { display: block; color: var(--text); }
+.bits { margin: 0 0 6px; overflow: auto hidden; border-radius: 8px; background: var(--deep); padding: 6px 8px; }
+.bits svg { display: block; }
+.bits path { fill: none; stroke: var(--ok); stroke-width: 1.8; stroke-linejoin: round; }
+.bits text { fill: var(--text); font: 600 11.5px var(--mono); text-anchor: middle; }
+.bits .wire { fill: var(--soft); font: 500 12px var(--sans); text-anchor: start; }
+.bits rect { fill: var(--raised); }
+.bits .data rect { fill: var(--edge); }
+.bits .no rect { fill: var(--alarm); }
+.leads .talks { display: block; }
+.meter header .switch { margin: 0; }
+.meter header [hidden] { display: none; }
+@container (max-width: 660px) {
+  .messages { grid-template: auto minmax(0, 1fr) minmax(0, auto) / minmax(0, 1fr); }
+  .message { grid-column: 1; grid-row: 3; max-height: 104px; }
+  .messages li button { grid-template-columns: 66px 34px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; padding: 3px 6px; }
+}

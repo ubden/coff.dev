@@ -1,11 +1,14 @@
-import { nameOf, waveOf, type End, type Items, type Project, type Trace, type Wave } from '@coff/project';
+import { nameOf, toCsv, waveOf, type End, type Items, type Project, type Trace, type Wave } from '@coff/project';
 import { useEffect, useRef, useState } from 'react';
+import { fileName, handOver } from '../files.ts';
 import { touch, type Leads } from '../leads.ts';
 import type { Run } from '../run.ts';
 import { sheetOf, spanOf, stepOf } from '../scale.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
+import { M } from '../texts-messages.ts';
 import { Icon } from './Icon.tsx';
+import { Messages } from './Messages.tsx';
 import { useNumber, usePercent } from './Pins.tsx';
 
 /**
@@ -57,9 +60,11 @@ interface Props {
   onClose: () => void;
 }
 
-/** Voltmeter and oscilloscope in one: the leads sit on pins of the drawing. */
+/** Voltmeter and oscilloscope in one, whose leads sit on pins of the drawing. The other side lists the messages. */
 export function Meter({ run, leads, project, items, blackNext, setBlackNext, setLeads, onClose }: Props) {
   const text = useText();
+  const lang = useApp((s) => s.lang);
+  const [talks, setTalks] = useState(false);
   const look = useApp((s) => s.look);
   const number = useNumber();
   const percent = usePercent();
@@ -119,9 +124,9 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
   useEffect(draw);
   useEffect(() => {
     const size = new ResizeObserver(draw);
-    size.observe(canvas.current!);
+    if (canvas.current) size.observe(canvas.current);
     return () => size.disconnect();
-  }, []);
+  }, [talks]);
 
   const step = (by: number) => setChosen(SPANS[Math.max(0, Math.min(SPANS.length - 1, SPANS.indexOf(nice(span)) + by))]!);
   const hover = (x: number | null) => {
@@ -129,12 +134,37 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
     draw();
   };
 
+  /** The first lead on a line of messages: the drawing knows their bytes, not their volts. */
+  const spoken = channels.find(({ end: [uid, pin] }) => {
+    const c = run.controller(uid);
+    return c && c.carries.has(c.board.numbers.get(pin) ?? -1);
+  })?.end[1];
+
+  /** Everything that is on the screen now, as a table. */
+  const saveRecording = () => {
+    if (!trace) return;
+    const lines = shown.flatMap((c) => {
+      const read = run.reader(c.end, black);
+      return read ? [{ name: `${c.letter} ${endName(c.end, project, items, text)} (V)`, read }] : [];
+    });
+    const first = Math.max(0, trace.find(run.time - span) - 1);
+    const rows = Array.from({ length: trace.length - first }, (_, i) => [Number(trace.time(first + i).toFixed(9)), ...lines.map((l) => Number(l.read(first + i).toFixed(4)))]);
+    handOver(new Blob([toCsv([['s', ...lines.map((l) => l.name)], ...rows], lang)], { type: 'text/csv' }), `${fileName(project.name || text(T.untitled))} - ${text(T.meter)}.csv`);
+  };
+
   return (
     <section className="meter" aria-label={text(T.meter)}>
       <header>
-        <strong>{text(T.meter)}</strong>
+        <div className="switch" role="group">
+          <button type="button" aria-pressed={!talks} title={text(T.meterHint)} onClick={() => setTalks(false)}>
+            {text(M.volts)}
+          </button>
+          <button type="button" aria-pressed={talks} title={text(M.hint)} onClick={() => setTalks(true)}>
+            {text(M.messages)}
+          </button>
+        </div>
         <TimeSwitch run={run} />
-        <div className="spans" role="group" aria-label={text(T.span)}>
+        <div className="spans" role="group" aria-label={text(T.span)} hidden={talks}>
           <button type="button" className="button plain" aria-label={text(T.spanLess)} title={text(T.spanLess)} onClick={() => step(-1)}>
             <Icon name="minus" />
           </button>
@@ -144,43 +174,61 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
           <button type="button" className="button plain" aria-label={text(T.spanMore)} title={text(T.spanMore)} onClick={() => step(1)}>
             <Icon name="plus" />
           </button>
+          {shown.length > 0 && (
+            <button type="button" className="button plain" aria-label={text(M.recording)} title={text(M.recording)} onClick={saveRecording}>
+              <Icon name="save" />
+            </button>
+          )}
         </div>
         <button type="button" className="button plain" aria-label={text(T.close)} title={text(T.close)} onClick={onClose}>
           <Icon name="close" />
         </button>
       </header>
-      <div className="scope">
-        <canvas ref={canvas} role="img" aria-label={text(T.scope)} onPointerMove={(e) => hover(e.nativeEvent.offsetX)} onPointerLeave={() => hover(null)} />
-        {!channels.length && <p>{text(T.meterEmpty)}</p>}
-      </div>
-      <ul className="leads">
-        {channels.map((c) => {
-          const wave = waves.get(c.place);
-          const volts = run.solved.volts(...c.end);
-          const zero = black ? run.solved.volts(...black) : 0;
-          const known = volts !== undefined && zero !== undefined;
-          const facts = known && wave ? [...(wave.hertz ? [hertzText(wave.hertz, number), percent(wave.duty!)] : []), ...(wave.high - wave.low > 0.05 ? [`${tidy(wave.low, number)} ${wave.low < 0 ? '…' : '–'} ${tidy(wave.high, number)} V`] : [])] : [];
-          return (
-            <li key={c.place}>
-              <i style={{ background: c.color }}>{c.letter}</i>
-              <span>
-                <b>{known ? `${tidy(wave?.hertz ? wave.mean : volts - zero, number)} V` : text(T.pinFloats)}</b>
-                <em>{facts.length ? facts.join(' · ') : endName(c.end, project, items, text)}</em>
-              </span>
-              <button type="button" className="button plain" aria-label={`${text(T.leadOff)}: ${endName(c.end, project, items, text)}`} title={text(T.leadOff)} onClick={() => setLeads(touch(leads, c.end, false))}>
-                <Icon name="close" size={14} />
+      {talks ? (
+        <Messages run={run} project={project} items={items} />
+      ) : (
+        <>
+          <div className="scope">
+            <canvas ref={canvas} role="img" aria-label={text(T.scope)} onPointerMove={(e) => hover(e.nativeEvent.offsetX)} onPointerLeave={() => hover(null)} />
+            {!channels.length && <p>{text(T.meterEmpty)}</p>}
+          </div>
+          <ul className="leads">
+            {channels.map((c) => {
+              const wave = waves.get(c.place);
+              const volts = run.solved.volts(...c.end);
+              const zero = black ? run.solved.volts(...black) : 0;
+              const known = volts !== undefined && zero !== undefined;
+              const facts = known && wave ? [...(wave.hertz ? [hertzText(wave.hertz, number), percent(wave.duty!)] : []), ...(wave.high - wave.low > 0.05 ? [`${tidy(wave.low, number)} ${wave.low < 0 ? '…' : '–'} ${tidy(wave.high, number)} V`] : [])] : [];
+              return (
+                <li key={c.place}>
+                  <i style={{ background: c.color }}>{c.letter}</i>
+                  <span>
+                    <b>{known ? `${tidy(wave?.hertz ? wave.mean : volts - zero, number)} V` : text(T.pinFloats)}</b>
+                    <em>{facts.length ? facts.join(' · ') : endName(c.end, project, items, text)}</em>
+                  </span>
+                  <button type="button" className="button plain" aria-label={`${text(T.leadOff)}: ${endName(c.end, project, items, text)}`} title={text(T.leadOff)} onClick={() => setLeads(touch(leads, c.end, false))}>
+                    <Icon name="close" size={14} />
+                  </button>
+                </li>
+              );
+            })}
+            {spoken && (
+              <li className="talks">
+                <button type="button" className="chip" onClick={() => setTalks(true)}>
+                  {text(M.here).replace('{}', spoken)}
+                </button>
+              </li>
+            )}
+            <li className="black">
+              <button type="button" className="chip" aria-pressed={blackNext} onClick={() => (black ? setLeads({ ...leads, black: null }) : setBlackNext(!blackNext))}>
+                <i />
+                {black ? endName(black, project, items, text) : blackNext ? text(T.blackNext) : text(T.blackGround)}
+                {black && <Icon name="close" size={14} />}
               </button>
             </li>
-          );
-        })}
-        <li className="black">
-          <button type="button" className="chip" aria-pressed={blackNext} onClick={() => (black ? setLeads({ ...leads, black: null }) : setBlackNext(!blackNext))}>
-            <i />
-            {black ? endName(black, project, items, text) : blackNext ? text(T.blackNext) : text(T.blackGround)}
-            {black && <Icon name="close" size={14} />}
-          </button>
-        </li>
-      </ul>
+          </ul>
+        </>
+      )}
     </section>
   );
 }

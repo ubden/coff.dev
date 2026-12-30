@@ -116,7 +116,7 @@ export function toCsv(rows: (string | number)[][], lang: Lang): string {
   const cut = lang === 'tr' ? ';' : ',';
   const cell = (v: string | number): string => {
     // A cell that starts like a formula must stay text.
-    const s = typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v);
+    const s = typeof v === 'number' ? (lang === 'tr' ? String(v).replace('.', ',') : String(v)) : /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
     return /["\n\r;,]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
   };
   return `\ufeff${rows.map((r) => r.map(cell).join(cut)).join('\r\n')}\r\n`;

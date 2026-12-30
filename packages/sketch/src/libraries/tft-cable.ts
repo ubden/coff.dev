@@ -121,6 +121,11 @@ export class Cable {
     return this.found;
   }
 
+  /** Tells a listener that bytes of a picture went by. */
+  private pass(m: Machine, bytes: number): void {
+    m.world.bus.pass?.(this.lines(m), this.found, bytes, this.speed(m));
+  }
+
   private panels(m: Machine): Panel[] {
     return this.screens(m).filter((s) => s instanceof Panel);
   }
@@ -134,6 +139,7 @@ export class Cable {
   /** Chooses the window for the colors that follow. */
   area(m: Machine, x0: number, y0: number, x1: number, y1: number): void {
     for (const p of this.panels(m)) p.window(x0, y0, x1, y1);
+    this.pass(m, 11);
     this.spend(m, 11);
     takes(m, 8, 3);
   }
@@ -141,11 +147,13 @@ export class Cable {
   /** `count` times the same color. */
   flood(m: Machine, color: number, count: number): void {
     for (const p of this.panels(m)) p.flood(color, count);
+    this.pass(m, 2 * count);
     this.spend(m, 2 * count);
   }
 
   pour(m: Machine, colors: ArrayLike<number>, count: number): void {
     for (const p of this.panels(m)) p.pour(colors, count);
+    this.pass(m, 2 * count);
     this.spend(m, 2 * count);
   }
 

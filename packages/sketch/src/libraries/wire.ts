@@ -55,7 +55,7 @@ export class TwoWire {
   send(m: Machine, address: number, bytes: readonly number[]): 0 | 2 | 3 | 4 {
     const s = this.ready(m);
     if (!s) return 4;
-    const answer = m.world.bus.send(s.sda, s.scl, address, bytes);
+    const answer = m.world.bus.send(s.sda, s.scl, address, bytes, s.hertz);
     // Nine bits for the address and for each byte, one more at both ends.
     m.time += (((answer === 2 ? 1 : bytes.length + 1) * 9 + 2) * 1e6) / s.hertz;
     takes(m, 12 + bytes.length * 2, 8);
@@ -66,7 +66,7 @@ export class TwoWire {
   ask(m: Machine, address: number, count: number): number[] {
     const s = this.ready(m);
     if (!s) return [];
-    const bytes = m.world.bus.ask(s.sda, s.scl, address, count) ?? [];
+    const bytes = m.world.bus.ask(s.sda, s.scl, address, count, s.hertz) ?? [];
     m.time += (((bytes.length + 1) * 9 + 2) * 1e6) / s.hertz;
     takes(m, 12 + bytes.length * 2, 8);
     return bytes;

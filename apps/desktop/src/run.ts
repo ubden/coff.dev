@@ -1,7 +1,7 @@
 import { KNOB_DEGREES, type Item, type SenseName } from '@coff/catalog';
 import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
-import { build, Rig, runsSketches, type Built, type Controller, type Device, type Language, type Net, type Talk } from '@coff/sketch';
+import { build, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
 
@@ -130,6 +130,22 @@ export class Run {
   /** Parts and programs that a phone can talk to. */
   get talks(): { uid: string; talk: Talk }[] {
     return this.rig.talks;
+  }
+
+  /** Writes down from now on what the boards and parts tell each other, or stops doing it. */
+  listenTo(on: boolean): void {
+    const { wiring } = this.rig;
+    if (!on) wiring.tap = undefined;
+    else wiring.tap ??= new Tap();
+  }
+
+  /** What was said since somebody listens. */
+  get messages(): readonly Message[] {
+    return this.rig.wiring.tap?.messages ?? [];
+  }
+
+  forgetMessages(): void {
+    this.rig.wiring.tap?.clear();
   }
 
   /** The chip of a part, when it has power and understands messages. */

@@ -1,0 +1,32 @@
+import { t } from './texts.ts';
+
+/** Words of the list of messages. */
+export const M = {
+  volts: t('Gerilim', 'Voltage'),
+  messages: t('Mesajlar', 'Messages'),
+  hint: t('Kart ile parçalar birbirine ne diyor? I2C, SPI ve seri hattaki her mesaj', 'What do the board and the parts tell each other? Every message over I2C, SPI and serial lines'),
+  empty: t('Henüz mesaj yok. Program bir ekranla, sensörle ya da seri hatla konuşunca burada görünür.', 'No message yet. They show up here once the program talks to a display, a sensor or over a serial line.'),
+  noProgram: t('Kartta çalışan program yok, bu yüzden kimse konuşmuyor.', 'No program runs on a board, so nobody talks.'),
+  all: t('Hepsi', 'All'),
+  uart: t('Seri', 'Serial'),
+  live: t('Canlı izle', 'Watch live'),
+  clear: t('Listeyi boşalt', 'Empty the list'),
+  nobody: t('cevap yok', 'no answer'),
+  refused: t('reddetti', 'refused'),
+  noEar: t('kimse dinlemiyor', 'nobody listens'),
+  probe: t('orada mısın?', 'are you there?'),
+  bytes: t('{} bayt', '{} bytes'),
+  oneByte: t('1 bayt', '1 byte'),
+  reads: t('okuma', 'read'),
+  writes: t('yazma', 'write'),
+  pick: t('Bir mesaja tıkla: hattaki bitlerini ve anlamlarını gör.', 'Click a message to see its bits on the wire and what they mean.'),
+  more: t('… {} bayt daha', '… {} more bytes'),
+  picture: t('Resmin renkleri, tek tek yazılmadı.', 'Colours of a picture, not written down one by one.'),
+  drawn: t('Baytlardan bu hattın kuralına göre çizildi, ölçülmedi.', 'Drawn from the bytes by the rule of this line, not measured.'),
+  legendI2c: t('Önce adres, sonra baytlar. W: kart yazıyor, R: kart okuyor. ACK: karşı taraf "aldım" dedi. NACK: cevap yok ya da "bu kadar yeter".', 'First the address, then the bytes. W: the board writes, R: it reads. ACK: the other side says "got it". NACK: no answer, or "that is enough".'),
+  legendSpi: t('CS 0 iken bu parçayla konuşulur. SCK her 1 olduğunda bir bit okunur; MOSI karttan parçaya, MISO parçadan karta gider.', 'While CS is 0 this part is spoken to. One bit is read each time SCK becomes 1; MOSI goes from the board to the part, MISO back.'),
+  legendUart: t('Hat boşken 1\'dir. 0 baytın başladığını söyler, sonra en küçük bitten başlayarak 8 bit gelir, 1 ile biter.', 'The line rests at 1. A 0 says that a byte begins, then come 8 bits with the smallest one first, and a 1 ends it.'),
+  here: t('{} pininde mesaj var', 'There are messages on {}'),
+  letters: t('Yazı olarak', 'As text'),
+  recording: t('Kaydı indir (CSV)', 'Save the recording (CSV)'),
+} as const;
