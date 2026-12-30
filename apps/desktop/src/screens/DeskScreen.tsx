@@ -1,7 +1,7 @@
 import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/canvas';
 import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withoutItems, writeProject, type AllHands, type End, type Placed } from '@coff/project';
 import type { World } from '@coff/world3d';
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Entry } from 'virtual:catalogue';
 import { fileName, handOver, MOD } from '../files.ts';
 import { Button } from '../parts/Button.tsx';
@@ -14,22 +14,9 @@ import { Shelf } from '../parts/Shelf.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
 import { endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
 import { clicked } from '../power.ts';
-import { Run } from '../run.ts';
 import { app, circuitIn, edit, loadItem, redoStep, undoStep, useApp, useProjectReady, useText } from '../store.ts';
 import { T } from '../texts.ts';
-
-/** The circuit that runs while the power is on. */
-function useRun(on: boolean, project: Run['project'], items: Run['items'], hands: AllHands): Run | null {
-  const [, show] = useReducer((n: number) => n + 1, 0);
-  const run = useRef<Run>(null);
-  if (!on) {
-    run.current?.stop();
-    run.current = null;
-  } else if (run.current) run.current.follow(project, items, hands);
-  else run.current = new Run(project, items, hands, show);
-  useEffect(() => () => run.current?.stop(), []);
-  return run.current;
-}
+import { useRun } from '../use-run.ts';
 
 export function DeskScreen() {
   const text = useText();

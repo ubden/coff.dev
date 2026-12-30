@@ -1,0 +1,349 @@
+{
+ "id": "dark-light",
+ "order": 3,
+ "minutes": 20,
+ "title": {
+  "tr": "Karanlıkta yanan ışık",
+  "en": "A light for the dark"
+ },
+ "summary": {
+  "tr": "Işığı gören bir direnç ve bir transistör: oda kararınca LED kendiliğinden yanar.",
+  "en": "A resistor that sees light and a transistor: when the room gets dark, the LED comes on by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light for the dark",
+  "items": [
+   {
+    "uid": "pil",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     106.73,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "ldr",
+    "item": "generic/ldr-5mm",
+    "at": [
+     116.21,
+     24.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/bc547b",
+    "at": [
+     132.42,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     147.37,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     156.5,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pil",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pil",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+4"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+18"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı ölçen iki direnç",
+    "en": "Two resistors that measure light"
+   },
+   "text": {
+    "tr": "100 kΩ direnci 5. sütundan 9. sütuna, ışığa duyarlı direnci (LDR) 9. ve 10. sütunlara tak. 5. sütunu artı raya, 10. sütunu eksi raya bağla. LDR aydınlıkta birkaç bin ohm, karanlıkta bir milyon ohma yakındır. Bu yüzden 9. sütunun gerilimi karanlıkta yükselir.",
+    "en": "The 100 kΩ resistor goes from column 5 to column 9, the light dependent resistor (LDR) into columns 9 and 10. Connect column 5 to the plus rail and column 10 to the minus rail. In the light an LDR has a few thousand ohms, in the dark close to a million. That is why the voltage of column 9 goes up in the dark."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "ldr",
+     "1"
+    ],
+    [
+     "ldr",
+     "2"
+    ],
+    [
+     "bb",
+     "L+4"
+    ],
+    [
+     "bb",
+     "a5"
+    ],
+    [
+     "bb",
+     "a10"
+    ],
+    [
+     "bb",
+     "L-8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Transistörü tak",
+    "en": "Plug in the transistor"
+   },
+   "text": {
+    "tr": "BC547'nin düz yüzü sana baksın: soldan sağa C, B, E bacakları 15, 16 ve 17. sütunlara gelir. 17'yi eksi raya bağla, 9. sütundan 16. sütuna sarı bir kablo çek. B'ye giren küçücük akım, C'den E'ye en az yüz kat büyüğünün geçmesine izin verir.",
+    "en": "Hold the BC547 with its flat side towards you: from left to right C, B and E go into columns 15, 16 and 17. Connect 17 to the minus rail and run a yellow wire from column 9 to column 16. A tiny current into B lets a current at least a hundred times bigger flow from C to E."
+   },
+   "pins": [
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "bb",
+     "b9"
+    ],
+    [
+     "bb",
+     "b16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'i bağla",
+    "en": "Connect the LED"
+   },
+   "text": {
+    "tr": "Artı raydan 21. sütuna kırmızı kablo, 21'den 25'e 330 Ω direnç, 25 ve 26'ya LED. 26. sütundan 15. sütuna yeşil bir kablo çek. LED'in akımı artık transistörden geçerek eksiye döner.",
+    "en": "A red wire from the plus rail to column 21, the 330 Ω resistor from 21 to 25, the LED into 25 and 26. Run a green wire from column 26 to column 15. The current of the LED now returns to minus through the transistor."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "bb",
+     "a26"
+    ],
+    [
+     "bb",
+     "a15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Elektrik ver ve LDR'nin kaydırıcısını \"Karanlık\"tan \"Aydınlık oda\"ya çek. Loş odada LED zayıf yanar, aydınlıkta söner. Gerçek devrede LDR'yi elinle kapat. LED'i LDR'nin yanına koyma, kendi ışığını görür.",
+    "en": "Turn the power on and move the slider of the LDR from \"Dark\" to \"Bright room\". In a dim room the LED glows weakly, in a bright one it is off. In a real circuit cover the LDR with your hand. Do not put the LED next to the LDR, or it sees its own light."
+   },
+   "pins": [
+    [
+     "ldr",
+     "1"
+    ],
+    [
+     "ldr",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "LED'i neden doğrudan LDR ile yakmıyoruz?",
+    "en": "Why not light the LED with the LDR directly?"
+   },
+   "answer": {
+    "tr": "LDR karanlıkta akımı neredeyse hiç geçirmez, tam da ışığın gerektiği anda. Aydınlıkta bile geçirdiği akım bir LED için azdır. Transistör küçük akımı büyük akıma çevirir ve işi tersine döndürür.",
+    "en": "In the dark, just when light is needed, an LDR lets almost no current through. Even in the light it is little for an LED. The transistor turns a small current into a big one and turns the behaviour round."
+   }
+  },
+  {
+   "ask": {
+    "tr": "LED daha hava kararmadan yanıyor. Hangi parçayı değiştirirsin?",
+    "en": "The LED comes on before it is really dark. Which part do you change?"
+   },
+   "answer": {
+    "tr": "100 kΩ direnci büyüt, örneğin 220 kΩ yap. Transistörün açılması için LDR'nin direnci daha çok yükselmeli, yani daha karanlık olmalı.",
+    "en": "Make the 100 kΩ resistor bigger, for example 220 kΩ. The LDR then has to reach a higher resistance to open the transistor, so it has to be darker."
+   }
+  }
+ ]
+}

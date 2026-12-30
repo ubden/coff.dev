@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { buildNets, solveCircuit, validateKit, validateLesson, type Hands, type Kit, type Lesson } from '../src/index.ts';
+import { Bench, buildNets, solveCircuit, validateKit, validateLesson, waveOf, type Hands, type Kit, type Lesson } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -48,7 +48,7 @@ describe('every lesson', () => {
 
   it('checks a MicroPython program by its own rules', () => {
     const lesson = lessons.find((l) => l.lesson.language === 'python')!.lesson;
-    const sketch = lessons.find((l) => !l.lesson.language)!.lesson.code;
+    const sketch = lessons.find((l) => l.lesson.code && !l.lesson.language)!.lesson.code!;
     expect(validateLesson({ ...lesson, code: sketch }, items).join()).toMatch(/while True/);
     const { language: _, ...unmarked } = lesson;
     expect(validateLesson(unmarked, items).join()).toMatch(/setup\(\)/);
@@ -61,7 +61,105 @@ describe('every lesson', () => {
     expect(check('while True:\n    print("#", n)\n', 'while True:\n    print("#", led)\n').join()).toMatch(/differ/);
     expect(check("while True:\n    print('Merhaba')  # selam\n", "while True:\n    print('Hello')\n")).toEqual([]);
   });
+  it('needs a program only where there is a board', () => {
+    const lesson = lessons.find((l) => l.lesson.id === 'first-light')!.lesson;
+    const { code: _, ...without } = lesson;
+    expect(validateLesson(without, items)).toEqual(['first-light: has a board and needs a program for it']);
+    expect(lessons.find((l) => l.lesson.id === 'battery-light')!.lesson.code).toBeUndefined();
+  });
   it('has its own place in the list', () => expect(new Set(lessons.map((l) => l.lesson.order)).size).toBe(lessons.length));
+});
+
+describe('circuits without a program do what their lesson says', () => {
+  const start = (id: string) => {
+    const bench = new Bench(lessons.find((l) => l.lesson.id === id)!.lesson.project, items, new Map());
+    const now = () => (bench.look(), bench.look());
+    return {
+      run: (seconds: number) => bench.run(seconds),
+      hold: (hands: Record<string, Hands>) => bench.setHands(new Map(Object.entries(hands))),
+      now,
+      milliamps: (led: string) => (now().light(led, 'A') ?? 0) * 1000,
+      hertz: (uid: string, pin: string, seconds: number) => {
+        const [trace, from] = [bench.record([[uid, pin]]), bench.time];
+        bench.run(seconds);
+        return waveOf(trace, (i) => trace.volts(0, i), from, bench.time)?.hertz;
+      },
+    };
+  };
+  const pressed: Hands = { closed: [0] };
+
+  it('battery-light: 12 mA while the button is held', () => {
+    const c = start('battery-light');
+    expect(c.milliamps('led')).toBe(0);
+    c.hold({ b1: pressed });
+    c.run(0.01);
+    expect(c.milliamps('led')).toBeCloseTo(12.3, 0);
+  });
+  it('fading-light: about five seconds until it is dark', () => {
+    const c = start('fading-light');
+    c.hold({ b1: pressed });
+    c.run(1e-4);
+    expect(c.now().amps('b1', '1') * 1000).toBeLessThan(27.3);
+    c.run(1);
+    expect(c.milliamps('led')).toBeGreaterThan(3);
+    c.hold({});
+    c.run(2);
+    expect(c.milliamps('led')).toBeGreaterThan(0.4);
+    c.run(3);
+    expect(c.milliamps('led')).toBeLessThan(0.1);
+  });
+  it('dark-light: on in the dark, weak in a dim room, off in the light', () => {
+    const c = start('dark-light');
+    const at = (turned: number) => (c.hold({ ldr: { turned } }), c.run(0.01), c.milliamps('led'));
+    expect(at(0)).toBeGreaterThan(5);
+    expect(at(0.5)).toBeGreaterThan(0.1);
+    expect(at(0.5)).toBeLessThan(1);
+    expect(at(1)).toBeLessThan(0.001);
+  });
+  it('stairs-light: 5 seconds after a touch', () => {
+    const c = start('stairs-light');
+    c.run(1);
+    expect(c.milliamps('led')).toBeLessThan(0.01);
+    c.hold({ b1: pressed });
+    c.run(0.1);
+    c.hold({});
+    c.run(4.7);
+    expect(c.milliamps('led')).toBeGreaterThan(5);
+    c.run(0.7);
+    expect(c.milliamps('led')).toBeLessThan(0.01);
+  });
+  it('police-lights: from less than once to close to 50 times a second, one at a time', () => {
+    const c = start('police-lights');
+    c.hold({ pot: { turned: 1 } });
+    expect(c.hertz('ic', 'OUT', 6)).toBeCloseTo(0.7, 1);
+    for (let i = 0; i < 8; i++) {
+      c.run(0.2);
+      expect([c.milliamps('red'), c.milliamps('blue')].filter((x) => x > 1)).toHaveLength(1);
+    }
+    c.hold({ pot: { turned: 0 } });
+    expect(c.hertz('ic', 'OUT', 0.5)).toBeGreaterThan(40);
+    expect(c.hertz('ic', 'OUT', 0.5)).toBeLessThan(50);
+  });
+  it('walking-light: six lights in order, one at a time', () => {
+    const c = start('walking-light');
+    const seen: number[] = [];
+    for (let i = 0; i < 400 && seen.length < 13; i++) {
+      c.run(0.01);
+      const on = [1, 2, 3, 4, 5, 6].filter((n) => c.milliamps(`led${n}`) > 1);
+      expect(on.length).toBeLessThan(2);
+      if (on.length && on[0] !== seen.at(-1)) seen.push(on[0]!);
+    }
+    expect(seen).toHaveLength(13);
+    for (let i = 1; i < seen.length; i++) expect(seen[i]).toBe((seen[i - 1]! % 6) + 1);
+  });
+  it('both-ways: about 4 V one way or the other, nothing with both buttons', () => {
+    const c = start('both-ways');
+    const turn = (hands: Record<string, Hands>) => (c.hold(hands), c.run(0.01), c.now().amps('motor', 'M1') * 1000);
+    expect(turn({})).toBeCloseTo(0, 3);
+    expect(turn({ b1: pressed })).toBeCloseTo(-176, -1);
+    expect(turn({ b2: pressed })).toBeCloseTo(176, -1);
+    expect(turn({ b1: pressed, b2: pressed })).toBeCloseTo(0, 3);
+  });
 });
 
 describe('every kit', () => {

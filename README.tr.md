@@ -25,7 +25,7 @@ npm run dev
 - **Yanında götür.** Devreni PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
 - **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu ve resmi ekran koduna çeviren dönüştürücü.
-- **Dört kitte 26 ders** (Arduino Uno, ESP32 ve Raspberry Pi Pico). Devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython içindir.
+- **Beş kitte 33 ders.** Yedisi kart da program da istemez, ders sayfasında çalışır: yavaş sönen ışık, merdiven ışığı, yürüyen ışık, iki yöne dönen motor. Ötekiler Arduino Uno, ESP32 ve Raspberry Pi Pico içindir; devreleri kablo denetiminden geçer, programları Arduino IDE ya da MicroPython ile yüklenir.
 - **Birine sor.** Devreni sınırları ve uyarılarıyla birlikte yazı olarak kopyala, bir arkadaşına ya da yapay zekâya yapıştır.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 

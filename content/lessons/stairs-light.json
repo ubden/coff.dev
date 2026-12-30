@@ -1,0 +1,473 @@
+{
+ "id": "stairs-light",
+ "order": 4,
+ "minutes": 25,
+ "title": {
+  "tr": "Merdiven ışığı",
+  "en": "The stairs light"
+ },
+ "summary": {
+  "tr": "Düğmeye bir kez dokun, ışık beş saniye yanıp kendiliğinden söner. Süreyi 555 adlı zamanlayıcı çip tutar.",
+  "en": "Touch the button once and the light stays on for five seconds, then goes out by itself. A timer chip called 555 keeps the time."
+ },
+ "project": {
+  "format": 1,
+  "name": "The stairs light",
+  "items": [
+   {
+    "uid": "pil",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ic",
+    "item": "texas-instruments/ne555p",
+    "at": [
+     124.71,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     116.89,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "b1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     104.19,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     129.59,
+     18.42
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     144,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     152.45,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     161.58,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pil",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pil",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L+5"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "g13"
+    ],
+    "to": [
+     "bb",
+     "g14"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi tak",
+    "en": "Plug in the chip"
+   },
+   "text": {
+    "tr": "NE555'in üstündeki çentik sola baksın. Alt sıradaki GND, TRIG, OUT, RESET 12, 13, 14 ve 15. sütunlara gelir. GND'yi eksi raya, RESET'i artı raya bağla. Üst sırada 12. sütundaki VCC'yi üst artı raya bağla, üst rayı da sağdaki kırmızı kabloyla alt artı raya.",
+    "en": "Turn the notch of the NE555 to the left. GND, TRIG, OUT and RESET in the lower row land in columns 12, 13, 14 and 15. Connect GND to the minus rail and RESET to the plus rail. VCC sits in column 12 of the upper row: connect it to the upper plus rail, and that rail to the lower one with the red wire on the right."
+   },
+   "pins": [
+    [
+     "ic",
+     "GND"
+    ],
+    [
+     "ic",
+     "RESET"
+    ],
+    [
+     "ic",
+     "VCC"
+    ],
+    [
+     "bb",
+     "L+24"
+    ],
+    [
+     "bb",
+     "R+24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başlatan düğme",
+    "en": "The button that starts it"
+   },
+   "text": {
+    "tr": "10 kΩ direnç 13. sütunu (TRIG) artı raya bağlar, yani TRIG normalde 6 V'tadır. Düğmenin bir yanı sarı kabloyla 13. sütuna, öbür yanı eksi raya gider. Basınca TRIG 0 V olur ve çip süreyi başlatır.",
+    "en": "The 10 kΩ resistor ties column 13 (TRIG) to the plus rail, so TRIG normally sits at 6 V. One side of the button goes to column 13 with the yellow wire, the other to the minus rail. A press pulls TRIG to 0 V and the chip starts the time."
+   },
+   "pins": [
+    [
+     "ic",
+     "TRIG"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "b1",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Süreyi tutan ikili",
+    "en": "The pair that keeps the time"
+   },
+   "text": {
+    "tr": "470 kΩ direnç ile 10 µF kondansatör süreyi belirler. DISCH ve THRES (üst sıra, 13 ve 14) turuncu kablolarla kondansatörün + bacağına bağlanır. Kondansatör direnç üzerinden yavaşça dolar; 4 V'a, yani 6 V'un üçte ikisine varınca çip ışığı söndürür ve kondansatörü boşaltır.",
+    "en": "The 470 kΩ resistor and the 10 µF capacitor set the time. DISCH and THRES (upper row, 13 and 14) go to the + leg of the capacitor with the orange wires. The capacitor fills slowly through the resistor; when it reaches 4 V, two thirds of 6 V, the chip turns the light off and empties the capacitor."
+   },
+   "pins": [
+    [
+     "ic",
+     "DISCH"
+    ],
+    [
+     "ic",
+     "THRES"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "c1",
+     "-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığı bağla",
+    "en": "Connect the light"
+   },
+   "text": {
+    "tr": "OUT (14. sütun) yeşil kabloyla 23. sütuna, oradan 330 Ω dirençle 27. sütuna ve LED'e gider. 28. sütunu eksi raya bağla.",
+    "en": "OUT (column 14) goes to column 23 with the green wire, from there through the 330 Ω resistor to column 27 and the LED. Connect column 28 to the minus rail."
+   },
+   "pins": [
+    [
+     "ic",
+     "OUT"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Elektrik ver, düğmeye tıkla ve hemen yeniden tıklayıp bırak. Işık yaklaşık 5 saniye yanar. Hesabı: 1,1 × 470 000 Ω × 0,00001 F = 5,2 saniye.",
+    "en": "Turn the power on, click the button and click again at once to let go. The light stays on for about 5 seconds. The sum: 1.1 × 470,000 Ω × 0.00001 F = 5.2 seconds."
+   },
+   "pins": [
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Işığın 10 saniye yanması için neyi değiştirirsin?",
+    "en": "What do you change to keep the light on for 10 seconds?"
+   },
+   "answer": {
+    "tr": "Direnci ya da kondansatörü iki katına çıkar: 1 MΩ ya da 22 µF. Süre ikisinin çarpımıyla büyür.",
+    "en": "Double the resistor or the capacitor: about 1 MΩ or 22 µF. The time grows with the product of the two."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Düğmeye beş saniyeden uzun basarsan ne olur?",
+    "en": "What happens if you hold the button for more than five seconds?"
+   },
+   "answer": {
+    "tr": "Işık sen bırakana kadar yanık kalır. TRIG 0 V'ta durdukça çip çıkışı açık tutar.",
+    "en": "The light stays on until you let go. As long as TRIG is at 0 V, the chip keeps its output on."
+   }
+  }
+ ]
+}

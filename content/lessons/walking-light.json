@@ -1,0 +1,773 @@
+{
+ "id": "walking-light",
+ "order": 6,
+ "minutes": 45,
+ "title": {
+  "tr": "Programsız yürüyen ışık",
+  "en": "A running light without a program"
+ },
+ "summary": {
+  "tr": "Bir çip vuruş üretir, öbürü sayar: altı ışık sırayla yanıp başa döner. Kartsız, programsız.",
+  "en": "One chip makes the beat, another counts it: six lights come on one after the other and start again. No board, no program."
+ },
+ "project": {
+  "format": 1,
+  "name": "A running light without a program",
+  "items": [
+   {
+    "uid": "pil",
+    "item": "generic/battery-aa-4",
+    "at": [
+     6,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     70
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ic1",
+    "item": "texas-instruments/ne555p",
+    "at": [
+     26.27,
+     92.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     18.45,
+     84.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "pot",
+    "item": "generic/potentiometer",
+    "at": [
+     41.29,
+     87.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     46.39,
+     104.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     55.72,
+     89.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 2.2
+    }
+   },
+   {
+    "uid": "ic2",
+    "item": "texas-instruments/cd4017be",
+    "at": [
+     77.07,
+     87.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     101.24,
+     89.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     108.86,
+     89.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     116.48,
+     89.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "led4",
+    "item": "generic/led-5mm",
+    "at": [
+     124.1,
+     89.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "led5",
+    "item": "generic/led-5mm",
+    "at": [
+     131.72,
+     89.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "led6",
+    "item": "generic/led-5mm",
+    "at": [
+     139.34,
+     89.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     142.91,
+     104.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pil",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pil",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+48"
+    ],
+    "to": [
+     "bb",
+     "R+48"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-49"
+    ],
+    "to": [
+     "bb",
+     "R-49"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "g11"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "g12"
+    ],
+    "to": [
+     "bb",
+     "b22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L-28"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j31"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "bb",
+     "g30"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "d32"
+    ],
+    "to": [
+     "bb",
+     "g29"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b30"
+    ],
+    "to": [
+     "bb",
+     "b40"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "b29"
+    ],
+    "to": [
+     "bb",
+     "b43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "a44"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "b31"
+    ],
+    "to": [
+     "bb",
+     "b46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "b44"
+    ],
+    "to": [
+     "bb",
+     "b47"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "b34"
+    ],
+    "to": [
+     "bb",
+     "b49"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a47"
+    ],
+    "to": [
+     "bb",
+     "a50"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "g34"
+    ],
+    "to": [
+     "bb",
+     "b52"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "b50"
+    ],
+    "to": [
+     "bb",
+     "b53"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "b28"
+    ],
+    "to": [
+     "bb",
+     "b55"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "a53"
+    ],
+    "to": [
+     "bb",
+     "a56"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "a60"
+    ],
+    "to": [
+     "bb",
+     "L-49"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Vuruşu kur",
+    "en": "Build the beat"
+   },
+   "text": {
+    "tr": "Soldaki NE555, \"Sırayla yanan iki ışık\" dersindeki devrenin aynısıdır, yalnız kondansatör 2,2 µF: beş kat hızlı sayar. Çıkışı OUT 12. sütundadır.",
+    "en": "The NE555 on the left is the circuit of the lesson \"Two lights take turns\", only with a 2.2 µF capacitor: it counts about five times as fast. Its output OUT is in column 12."
+   },
+   "pins": [
+    [
+     "ic1",
+     "GND"
+    ],
+    [
+     "ic1",
+     "VCC"
+    ],
+    [
+     "ic1",
+     "OUT"
+    ],
+    [
+     "pot",
+     "1"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayacı tak",
+    "en": "Plug in the counter"
+   },
+   "text": {
+    "tr": "CD4017'nin çentiği sola baksın, bacakları 28–35. sütunlara gelsin. VDD (üst sıra, 28) artıya, VSS (alt sıra, 35) eksiye, CLOCK INHIBIT (üst sıra, 31) eksiye. Üst rayları sağdaki iki kabloyla alt raylara bağla.",
+    "en": "Turn the notch of the CD4017 to the left so that its legs land in columns 28 to 35. VDD (upper row, 28) goes to plus, VSS (lower row, 35) to minus and CLOCK INHIBIT (upper row, 31) to minus. Join the upper rails to the lower ones with the two wires on the right."
+   },
+   "pins": [
+    [
+     "ic2",
+     "VDD"
+    ],
+    [
+     "ic2",
+     "VSS"
+    ],
+    [
+     "ic2",
+     "CLOCK INHIBIT"
+    ],
+    [
+     "bb",
+     "L+48"
+    ],
+    [
+     "bb",
+     "R+48"
+    ],
+    [
+     "bb",
+     "L-49"
+    ],
+    [
+     "bb",
+     "R-49"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Vuruşu sayaca ver",
+    "en": "Send the beat to the counter"
+   },
+   "text": {
+    "tr": "Yeşil kablo 555'in OUT'unu 4017'nin CLOCK bacağına götürür. Her vuruşta 4017 bir sonraki çıkışını 1 yapar, ötekileri 0. Mor kablo 6 numaralı çıkışı RESET'e bağlar: sıra ona gelince sayaç başa döner, böylece 0'dan 5'e altı adım kalır.",
+    "en": "The green wire takes OUT of the 555 to the CLOCK pin of the 4017. With each beat the 4017 sets its next output to 1 and the others to 0. The purple wire connects output 6 to RESET: when its turn comes the counter starts again, which leaves six steps, 0 to 5."
+   },
+   "pins": [
+    [
+     "ic1",
+     "OUT"
+    ],
+    [
+     "ic2",
+     "CLOCK"
+    ],
+    [
+     "ic2",
+     "6"
+    ],
+    [
+     "ic2",
+     "RESET"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Altı ışık",
+    "en": "Six lights"
+   },
+   "text": {
+    "tr": "Altı LED'in uzun bacakları 40, 43, 46, 49, 52 ve 55. sütunlardadır. Mavi kablolar 0, 1, 2, 3, 4 ve 5 numaralı çıkışlardan sırayla gelir. Dikkat: çıkışlar çipin üstünde sıralı durmaz, her bacağın adını çizimden oku.",
+    "en": "The long legs of the six LEDs are in columns 40, 43, 46, 49, 52 and 55. The blue wires come from outputs 0, 1, 2, 3, 4 and 5 in this order. Careful: the outputs are not in order on the chip, read the name of each leg in the drawing."
+   },
+   "pins": [
+    [
+     "ic2",
+     "0"
+    ],
+    [
+     "ic2",
+     "1"
+    ],
+    [
+     "ic2",
+     "2"
+    ],
+    [
+     "ic2",
+     "3"
+    ],
+    [
+     "ic2",
+     "4"
+    ],
+    [
+     "ic2",
+     "5"
+    ],
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led2",
+     "A"
+    ],
+    [
+     "led3",
+     "A"
+    ],
+    [
+     "led4",
+     "A"
+    ],
+    [
+     "led5",
+     "A"
+    ],
+    [
+     "led6",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek direnç yeter",
+    "en": "One resistor is enough"
+   },
+   "text": {
+    "tr": "Kısa bacakları beyaz kablolarla birbirine, sonuncusunu 330 Ω dirençle eksi raya bağla. Aynı anda yalnız bir LED yandığı için hepsi aynı direnci kullanabilir.",
+    "en": "Join the short legs with the white wires, and the last one to the minus rail through the 330 Ω resistor. Only one LED is on at a time, so they can all share the same resistor."
+   },
+   "pins": [
+    [
+     "led1",
+     "K"
+    ],
+    [
+     "led6",
+     "K"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r3",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Elektrik ver: ışık soldan sağa yürür ve başa döner. Potansiyometreyle hızını değiştir. \"1/10\" ile her adımı tek tek izle.",
+    "en": "Turn the power on: the light runs from left to right and starts again. Change the speed with the potentiometer. Follow every single step with \"1/10\"."
+   },
+   "pins": [
+    [
+     "pot",
+     "2"
+    ],
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led6",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Mor kabloyu 6 yerine 4 numaralı çıkıştan alsan ne olur?",
+    "en": "What happens if the purple wire comes from output 4 instead of 6?"
+   },
+   "answer": {
+    "tr": "Sayaç dördüncü çıkışa gelince başa döner. Yalnız ilk dört ışık yürür, son ikisi hiç yanmaz.",
+    "en": "The counter starts again when it reaches output 4. Only the first four lights run, the last two never come on."
+   }
+  },
+  {
+   "ask": {
+    "tr": "İki LED aynı anda yansaydı tek direnç neden sorun olurdu?",
+    "en": "Why would one resistor be a problem if two LEDs were on at the same time?"
+   },
+   "answer": {
+    "tr": "Dirençten geçen akım ikisine bölünür, ikisi de sönük yanar. Biri biraz farklıysa akımın çoğunu o alır ve ışıkları eşit olmaz.",
+    "en": "The current through the resistor would be split between them, and both would be dimmer. If one differs a little it takes most of the current, and they do not shine equally."
+   }
+  }
+ ]
+}

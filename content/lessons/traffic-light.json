@@ -1,6 +1,6 @@
 {
  "id": "traffic-light",
- "order": 2,
+ "order": 9,
  "minutes": 25,
  "title": {
   "tr": "Trafik ışığı",

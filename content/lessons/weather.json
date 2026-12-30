@@ -1,6 +1,6 @@
 {
  "id": "weather",
- "order": 16,
+ "order": 23,
  "minutes": 30,
  "title": {
   "tr": "Hava istasyonu",

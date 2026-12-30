@@ -30,11 +30,13 @@ function KitCard({ kit, lessons }: { kit: Kit; lessons: Lesson[] }) {
   const text = useText();
   const ids = [...new Set(lessons.flatMap((l) => l.project.items.map((i) => i.item)))];
   const board = ids.find((id) => entries.find((e) => e.id === id)?.kind === 'board');
-  const parts = ids.filter((id) => id !== board);
+  /** What the picture shows: the board, or what feeds a kit without one. */
+  const face = board ?? ids[0];
+  const parts = ids.filter((id) => id !== face);
   return (
     <li>
       <a href={routeHash({ screen: 'kits', id: kit.id })}>
-        {board && <Thumb id={board} width={210} height={190} />}
+        {face && <Thumb id={face} width={210} height={190} />}
         <strong>{text(kit.title)}</strong>
         <span>{text(kit.summary)}</span>
         <em>{`${kit.lessons.length} ${text(T.projectsWord)} · ${ids.length} ${text(T.partsWord)}`}</em>
@@ -65,7 +67,7 @@ function KitPage({ kit, lessons, alone }: { kit: Kit; lessons: Lesson[]; alone: 
 
   const extras = [
     { key: WIRES, name: text(T.jumpers), count: wires },
-    { key: CABLE, name: text(T.usbCable), count: 1 },
+    ...(wanted.some((id) => items.get(id)?.kind === 'board') ? [{ key: CABLE, name: text(T.usbCable), count: 1 }] : []),
   ];
   const have = (n: Need) => box.some((b) => owned.has(needKey(b)) && sameUse(b, n));
   const missingFor = (l: Lesson): string[] => [

@@ -1,6 +1,6 @@
 {
   "id": "pico",
-  "order": 3,
+  "order": 4,
   "title": { "tr": "Pico kiti", "en": "Pico kit" },
   "summary": { "tr": "Python öğrenmenin elle tutulur yolu: Raspberry Pi Pico ile iki kişilik oyun, dijital zar, oda termometresi ve sıcaklık günlüğü.", "en": "A hands-on way to learn Python: a game for two, a digital die, a room thermometer and a temperature diary with a Raspberry Pi Pico." },
   "lessons": ["pico-light", "pico-duel", "pico-dice", "pico-thermometer", "pico-diary"]

@@ -125,6 +125,9 @@ export const T = {
   // Power on
   powerOn: t('Elektrik ver', 'Power on'),
   powerHint: t('Devrendeki gerilim ve akımları hesaplar (E)', 'Works out the voltages and currents in your circuit (E)'),
+  powerHintLesson: t('Devreyi burada çalıştır', 'Run the circuit right here'),
+  powerLesson: t('Düğmelere çizimde de tıklayabilirsin.', 'You can also click the buttons in the drawing.'),
+  powerLessonCode: t('Program burada çalışmaz; pinleri onun yerine sen aç.', 'The program does not run here; set the pins in its place.'),
   powerNote: t('Kartta program yok. Pinleri sağdan sen aç, düğmelere çizimde tıkla.', 'There is no program on the board. Set the pins on the right and click buttons in the drawing.'),
   powerShort: t('Kısa devre, elektriği kestik: {} pini ile GND arasında akımı sınırlayan bir şey yok.', 'Short circuit, the power is cut: nothing limits the current between pin {} and GND.'),
   powerLost: t('Bu devrenin durağan hâli bulunamadı, değerler gösterilmiyor.', 'No steady state was found for this circuit, so no values are shown.'),

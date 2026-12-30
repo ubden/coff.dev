@@ -1,0 +1,491 @@
+{
+ "id": "both-ways",
+ "order": 7,
+ "minutes": 30,
+ "title": {
+  "tr": "İki yöne dönen motor",
+  "en": "A motor that turns both ways"
+ },
+ "summary": {
+  "tr": "İki düğme, bir motor sürücü: sol düğme motoru bir yöne, sağ düğme öbür yöne döndürür.",
+  "en": "Two buttons and a motor driver: the left button turns the motor one way, the right button the other."
+ },
+ "project": {
+  "format": 1,
+  "name": "A motor that turns both ways",
+  "items": [
+   {
+    "uid": "pil",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ic",
+    "item": "stmicroelectronics/l293d",
+    "at": [
+     124.71,
+     20.99
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "b1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     101.65,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     106.73,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "b2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     147.37,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     147.37,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "motor",
+    "item": "generic/dc-motor-130",
+    "at": [
+     118,
+     72
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pil",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pil",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "R+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b5"
+    ],
+    "to": [
+     "bb",
+     "b11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "b21"
+    ],
+    "to": [
+     "bb",
+     "b16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "d12"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "d15"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sürücüyü tak",
+    "en": "Plug in the driver"
+   },
+   "text": {
+    "tr": "L293D'nin çentiği sola baksın, bacakları 10–17. sütunlara gelsin. ENABLE1 (alt, 10), VSS (üst, 10) ve VS (alt, 17) artıya gider: VSS çipin kendisini, VS motoru besler. Ortadaki dört GND bacağının dördünü de eksiye bağla; çip ısısını da onlardan atar.",
+    "en": "Turn the notch of the L293D to the left so that its legs land in columns 10 to 17. ENABLE1 (lower row, 10), VSS (upper row, 10) and VS (lower row, 17) go to plus: VSS feeds the chip itself, VS the motor. Connect all four GND legs in the middle to minus; the chip also gets rid of its heat through them."
+   },
+   "pins": [
+    [
+     "ic",
+     "ENABLE1"
+    ],
+    [
+     "ic",
+     "VSS"
+    ],
+    [
+     "ic",
+     "VS"
+    ],
+    [
+     "ic",
+     "GND1"
+    ],
+    [
+     "ic",
+     "GND2"
+    ],
+    [
+     "ic",
+     "GND3"
+    ],
+    [
+     "ic",
+     "GND4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki düğme",
+    "en": "Two buttons"
+   },
+   "text": {
+    "tr": "Her düğmenin bir yanı artı rayda. Sol düğmenin öbür yanı sarı kabloyla INPUT1'e, sağ düğmeninki INPUT2'ye gider. 10 kΩ dirençler, düğmeye basılmadığında girişi 0 V'ta tutar; boşta kalan bir giriş rastgele davranır.",
+    "en": "One side of each button is at the plus rail. The other side of the left button goes to INPUT1 with a yellow wire, that of the right one to INPUT2. The 10 kΩ resistors hold the inputs at 0 V while nobody presses; an input that hangs in the air does what it likes."
+   },
+   "pins": [
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "b1",
+     "3"
+    ],
+    [
+     "b2",
+     "1"
+    ],
+    [
+     "b2",
+     "3"
+    ],
+    [
+     "ic",
+     "INPUT1"
+    ],
+    [
+     "ic",
+     "INPUT2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motoru bağla",
+    "en": "Connect the motor"
+   },
+   "text": {
+    "tr": "Motorun iki ucu OUTPUT1 ve OUTPUT2'ye gider. Motor hiçbir raya doğrudan bağlı değildir: hangi ucunun artı olacağına çip karar verir.",
+    "en": "The two ends of the motor go to OUTPUT1 and OUTPUT2. The motor is not connected to any rail: the chip decides which of its ends is plus."
+   },
+   "pins": [
+    [
+     "ic",
+     "OUTPUT1"
+    ],
+    [
+     "ic",
+     "OUTPUT2"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Elektrik ver ve sol düğmeye tıkla: motor döner, akım kabloda bir yöne yürür. Bırak, sağ düğmeye tıkla: akım ters yönde yürür, motor da öbür yöne döner. İkisine birden basınca iki uç da artıda kalır ve motor durur.",
+    "en": "Turn the power on and click the left button: the motor turns and you see the current move one way through its wires. Let go and click the right one: the current moves the other way, and so does the motor. Press both and both ends are at plus, so the motor stands still."
+   },
+   "pins": [
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "b2",
+     "1"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pil 6 V, motora neden yalnız 4 V kadar ulaşıyor?",
+    "en": "The battery has 6 V. Why does the motor get only about 4 V?"
+   },
+   "answer": {
+    "tr": "Akım çipin içinde iki transistörden geçer ve her biri yaklaşık 1 V tutar. Bu gerilim ısıya dönüşür. DRV8833 gibi yeni sürücüler çok daha az kaybeder.",
+    "en": "Inside the chip the current passes two transistors, and each takes about 1 V. That voltage turns into heat. Newer drivers such as the DRV8833 lose much less."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Motoru neden doğrudan düğmelerle bağlamıyoruz?",
+    "en": "Why not connect the motor to the buttons directly?"
+   },
+   "answer": {
+    "tr": "Motor yaklaşık 180 mA ister, bu küçük düğme en çok 50 mA taşır. Çip büyük akımı üstüne alır, düğmeler yalnız ona ne yapacağını söyler. Yarın düğmelerin yerine bir kartın pinlerini bağlarsan aynı devre bir robotun tekerleğini sürer.",
+    "en": "The motor needs about 180 mA, this small button carries 50 mA at most. The chip handles the big current, the buttons only tell it what to do. Put the pins of a board in place of the buttons and the same circuit drives the wheel of a robot."
+   }
+  }
+ ]
+}

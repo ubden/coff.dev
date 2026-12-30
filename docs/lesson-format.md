@@ -12,7 +12,7 @@ A lesson is one file, `content/lessons/<id>.json`. A kit is a list of lessons fo
 | `minutes` | Time a beginner needs, building included |
 | `project` | The finished circuit, the same format the app saves |
 | `steps` | `title`, `text` and, if the step talks about pins, `pins` as `[["uno", "D8"], ["led", "A"]]`. The drawing points at them |
-| `code` | The program, once with Turkish and once with English comments |
+| `code` | The program, once with Turkish and once with English comments. Left out for a circuit without a board |
 | `language` | Left out for an Arduino sketch, `python` for MicroPython |
 | `questions` | `ask` and `answer`: something to think about, not a test |
 
@@ -27,6 +27,7 @@ The easiest way to get `project`: build the circuit in the app, save it, and cop
 - a part is not connected;
 - the wiring check has a warning about the circuit;
 - the two programs differ in more than comments and texts on a screen;
+- there is a board but no program;
 - an Arduino program has no `setup()` or no `loop()`, a MicroPython program no `while True:`.
 
 ### How to write one
@@ -47,4 +48,4 @@ The easiest way to get `project`: build the circuit in the app, save it, and cop
 | `id`, `order`, `title`, `summary` | As in a lesson |
 | `lessons` | Lesson ids in the order to do them |
 
-A kit uses one board. The app adds up the parts of its lessons, so there is no part list to write.
+A kit uses one board, or none. The app adds up the parts of its lessons, so there is no part list to write.

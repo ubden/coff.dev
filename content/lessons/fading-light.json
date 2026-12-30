@@ -1,0 +1,308 @@
+{
+ "id": "fading-light",
+ "order": 2,
+ "minutes": 15,
+ "title": {
+  "tr": "Yavaş sönen ışık",
+  "en": "A light that fades"
+ },
+ "summary": {
+  "tr": "Bir kondansatör küçük bir pil gibi dolar. Düğmeyi bırakınca ışık birden sönmez, yavaşça kaybolur.",
+  "en": "A capacitor fills up like a tiny battery. When you let go of the button, the light does not go out at once, it fades away."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light that fades",
+  "items": [
+   {
+    "uid": "pil",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "b1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     106.73,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     111.81,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     121.14,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     121.97,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     131.1,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pil",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pil",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+4"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğme ve ilk direnç",
+    "en": "Button and first resistor"
+   },
+   "text": {
+    "tr": "Düğmeyi 5. ve 7. sütunlara tak, artı raydan 5. sütuna kırmızı kablo çek. 220 Ω direnci 7. sütundan 11. sütuna tak. Bu direnç, kondansatör dolarken düğmeden geçen akımı 27 mA'in altında tutar.",
+    "en": "Put the button into columns 5 and 7 and run a red wire from the plus rail to column 5. The 220 Ω resistor goes from column 7 to column 11. It keeps the current through the button below about 27 mA while the capacitor fills."
+   },
+   "pins": [
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "b1",
+     "3"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kondansatörü tak",
+    "en": "Plug in the capacitor"
+   },
+   "text": {
+    "tr": "1000 µF kondansatörün uzun bacağı (artı) 11. sütuna, kısa bacağı 12. sütuna gelir. Gövdesindeki açık renkli şerit eksi tarafı gösterir. Yönü önemlidir: ters takılan kondansatör ısınır, patlayabilir. 12. sütunu eksi raya bağla.",
+    "en": "The long leg (plus) of the 1000 µF capacitor goes into column 11, the short one into column 12. The light stripe on its body marks the minus side. The direction matters: a capacitor the wrong way round gets hot and can burst. Connect column 12 to the minus rail."
+   },
+   "pins": [
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "c1",
+     "-"
+    ],
+    [
+     "bb",
+     "a12"
+    ],
+    [
+     "bb",
+     "L-10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işığı ekle",
+    "en": "Add the light"
+   },
+   "text": {
+    "tr": "1000 Ω direnci 11. sütundan 15. sütuna, LED'i 15. ve 16. sütunlara tak. 16. sütunu eksi raya bağla. LED artık pilden değil, kondansatörden beslenir.",
+    "en": "The 1000 Ω resistor goes from column 11 to column 15, the LED into columns 15 and 16. Connect column 16 to the minus rail. The LED is now fed by the capacitor, not by the battery."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "bb",
+     "a16"
+    ],
+    [
+     "bb",
+     "L-13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Elektrik ver, düğmeye bir saniye bas ve bırak. Işık yaklaşık beş saniyede söner: kondansatör boşaldıkça gerilimi düşer, akım azalır.",
+    "en": "Turn the power on, press the button for a second and let go. The light takes about five seconds to fade: as the capacitor empties, its voltage drops and less current flows."
+   },
+   "pins": [
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sönüşü çiz",
+    "en": "Draw the fading"
+   },
+   "text": {
+    "tr": "Devreyi kendi masanda aç, \"Ölçü aleti\"ne bas ve bir ucu kondansatörün + bacağına tak. Dolarken hızla yükselen, boşalırken gittikçe yavaşlayan bir eğri görürsün.",
+    "en": "Open the circuit on your own desk, press \"Meter\" and put a lead on the + leg of the capacitor. You see a curve that shoots up while it fills and gets slower and slower while it empties."
+   },
+   "pins": [
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Işık neden sonuna kadar aynı hızla sönmez?",
+    "en": "Why does the light not fade at the same speed all the way?"
+   },
+   "answer": {
+    "tr": "Akımı iten, kondansatörün gerilimidir. Boşaldıkça gerilim düşer, akım azalır, boşalma da yavaşlar.",
+    "en": "It is the voltage of the capacitor that pushes the current. As it empties the voltage drops, less current flows, and so it empties more slowly."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Işığın iki kat uzun sürmesi için ne yaparsın?",
+    "en": "How do you make the light last twice as long?"
+   },
+   "answer": {
+    "tr": "İki yol var: 2000 µF (iki tane 1000 µF yan yana) ya da 2000 Ω direnç. Büyük direnç akımı azalttığı için ışık daha sönük olur.",
+    "en": "There are two ways: 2000 µF (two of 1000 µF side by side) or a resistor of 2000 Ω. The bigger resistor lets less current through, so the light is weaker."
+   }
+  }
+ ]
+}

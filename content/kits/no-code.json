@@ -1,0 +1,7 @@
+{
+  "id": "no-code",
+  "order": 1,
+  "title": { "tr": "Programsız kit", "en": "No-code kit" },
+  "summary": { "tr": "Kart da program da istemez: dört pil, breadboard, birkaç ucuz parça ve üç çip. Yedi devrenin hepsine burada elektrik verip çalıştırabilirsin.", "en": "No board and no program: four batteries, a breadboard, a few cheap parts and three chips. You can turn the power on and run all seven circuits right here." },
+  "lessons": ["battery-light", "fading-light", "dark-light", "stairs-light", "police-lights", "walking-light", "both-ways"]
+}

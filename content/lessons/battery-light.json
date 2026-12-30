@@ -1,0 +1,268 @@
+{
+ "id": "battery-light",
+ "order": 1,
+ "minutes": 10,
+ "title": {
+  "tr": "Pille ilk ışık",
+  "en": "A light from a battery"
+ },
+ "summary": {
+  "tr": "Dört pil, bir düğme, bir direnç, bir LED. Düğmeye basınca ışık yanar; kart da program da gerekmez.",
+  "en": "Four batteries, a button, a resistor and an LED. Press the button and the light comes on, without a board or a program."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light from a battery",
+  "items": [
+   {
+    "uid": "pil",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "b1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     106.73,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     111.81,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     120.94,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pil",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pil",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+4"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Rayları besle",
+    "en": "Feed the rails"
+   },
+   "text": {
+    "tr": "Pil yuvasının kırmızı kablosunu breadboard'un artı rayına (kırmızı çizgi), siyah kablosunu eksi rayına (mavi çizgi) tak. Bir ray baştan sona tek bir uzun kablo gibidir. Dört pil arka arkaya 4 × 1,5 V = 6 V verir. Gerçek devrede pilleri en son, her şeyi kontrol edince tak.",
+    "en": "Put the red wire of the battery holder into the plus rail of the breadboard (red line) and the black one into the minus rail (blue line). A rail is like one long wire from end to end. Four batteries in a row give 4 × 1.5 V = 6 V. In a real circuit put the batteries in last, after you have checked everything."
+   },
+   "pins": [
+    [
+     "pil",
+     "+"
+    ],
+    [
+     "pil",
+     "-"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi tak",
+    "en": "Plug in the button"
+   },
+   "text": {
+    "tr": "Düğmeyi ortadaki boşluğun üstüne, 5. ve 7. sütunlara gelecek biçimde tak. Artı raydan 5. sütuna kırmızı bir kablo çek. Düğmeye basmadıkça 5 ile 7 arasında yol yoktur.",
+    "en": "Put the button across the gap in the middle so that its legs land in columns 5 and 7. Run a red wire from the plus rail to column 5. As long as nobody presses, there is no path between 5 and 7."
+   },
+   "pins": [
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "b1",
+     "3"
+    ],
+    [
+     "bb",
+     "L+4"
+    ],
+    [
+     "bb",
+     "a5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Direnci tak",
+    "en": "Plug in the resistor"
+   },
+   "text": {
+    "tr": "330 Ω direncin bir bacağı 7. sütuna, öbürü 11. sütuna gelir. Direnç akımı sınırlar; o olmadan LED'den çok fazla akım geçer ve LED bozulur.",
+    "en": "One leg of the 330 Ω resistor goes into column 7, the other into column 11. The resistor limits the current; without it far too much would flow and destroy the LED."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'i tak",
+    "en": "Plug in the LED"
+   },
+   "text": {
+    "tr": "Uzun bacak (artı) 11. sütuna, kısa bacak (eksi) 12. sütuna. 12. sütundan eksi raya siyah bir kablo çek. Yol tamam: pilin artısı, düğme, direnç, LED, pilin eksisi.",
+    "en": "The long leg (plus) goes into column 11, the short one (minus) into column 12. Run a black wire from column 12 to the minus rail. The path is complete: plus of the battery, button, resistor, LED, minus of the battery."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "bb",
+     "a12"
+    ],
+    [
+     "bb",
+     "L-10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "\"Elektrik ver\" düğmesine bas, sonra çizimdeki düğmeye tıkla. Işık yanar ve kablolarda akım yürür: yaklaşık 12 mA. Düğmeye yeniden tıklayınca bırakılır ve ışık söner.",
+    "en": "Press \"Power on\", then click the button in the drawing. The light comes on and you see the current move through the wires: about 12 mA. Click the button again to let go, and the light goes out."
+   },
+   "pins": [
+    [
+     "b1",
+     "1"
+    ],
+    [
+     "b1",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Direnci LED'in öbür yanına, eksi raya giden yola taksan ne değişir?",
+    "en": "What changes if you put the resistor on the other side of the LED, on the way to the minus rail?"
+   },
+   "answer": {
+    "tr": "Hiçbir şey. Akımın tek bir yolu var ve o yolun her yerinde aynı akım geçer. Direnç nerede olursa olsun onu sınırlar.",
+    "en": "Nothing. There is a single path for the current, and the same current flows everywhere along it. The resistor limits it wherever it sits."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Dört pil yerine 9 V pil takarsan direnç kaç ohm olmalı?",
+    "en": "What resistor do you need with a 9 V battery instead of the four batteries?"
+   },
+   "answer": {
+    "tr": "LED yaklaşık 2 V tutar, dirence 7 V kalır. 12 mA için 7 V ÷ 0,012 A = 583 Ω. En yakın hazır değer 560 Ω.",
+    "en": "The LED takes about 2 V, which leaves 7 V for the resistor. For 12 mA that is 7 V ÷ 0.012 A = 583 Ω. The nearest value you can buy is 560 Ω."
+   }
+  }
+ ]
+}

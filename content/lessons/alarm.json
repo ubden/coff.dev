@@ -1,6 +1,6 @@
 {
  "id": "alarm",
- "order": 9,
+ "order": 16,
  "minutes": 35,
  "title": {
   "tr": "Hareket alarmı",

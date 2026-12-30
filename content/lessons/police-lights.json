@@ -1,0 +1,520 @@
+{
+ "id": "police-lights",
+ "order": 5,
+ "minutes": 25,
+ "title": {
+  "tr": "Sırayla yanan iki ışık",
+  "en": "Two lights take turns"
+ },
+ "summary": {
+  "tr": "555 bu kez hiç durmadan sayar: kırmızı ve mavi LED sırayla yanar, hızı bir düğmeyi çevirerek ayarlarsın.",
+  "en": "This time the 555 never stops: a red and a blue LED take turns, and you set the speed by turning a knob."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two lights take turns",
+  "items": [
+   {
+    "uid": "pil",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ic",
+    "item": "texas-instruments/ne555p",
+    "at": [
+     137.41,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     129.59,
+     18.42
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "pot",
+    "item": "generic/potentiometer",
+    "at": [
+     152.43,
+     21.66
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     157.53,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     166.86,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     109.27,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     108.24,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     119.43,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "blue",
+    "item": "generic/led-5mm",
+    "at": [
+     126.02,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pil",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pil",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "g18"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "g19"
+    ],
+    "to": [
+     "bb",
+     "b29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L+11"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Çipi tak",
+    "en": "Plug in the chip"
+   },
+   "text": {
+    "tr": "NE555'i çentiği sola bakacak biçimde 17–20. sütunlara tak. GND'yi (17) eksi raya, RESET'i (20) artı raya, üst sıradaki VCC'yi üst artı raya bağla.",
+    "en": "Put the NE555 into columns 17 to 20 with its notch to the left. Connect GND (17) to the minus rail, RESET (20) to the plus rail and VCC in the upper row to the upper plus rail."
+   },
+   "pins": [
+    [
+     "ic",
+     "GND"
+    ],
+    [
+     "ic",
+     "RESET"
+    ],
+    [
+     "ic",
+     "VCC"
+    ],
+    [
+     "bb",
+     "L+24"
+    ],
+    [
+     "bb",
+     "R+24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızı veren parçalar",
+    "en": "The parts that set the speed"
+   },
+   "text": {
+    "tr": "Akım artıdan 1 kΩ dirençle DISCH'e, oradan potansiyometre ve ikinci 1 kΩ dirençle 10 µF kondansatöre gider. TRIG ve THRES sarı kablolarla kondansatöre bakar: 4 V'a dolunca çip onu boşaltır, 2 V'a inince yeniden doldurur. Potansiyometrenin direnci büyüdükçe bu yavaşlar.",
+    "en": "From plus the current runs through a 1 kΩ resistor to DISCH, then through the potentiometer and a second 1 kΩ resistor to the 10 µF capacitor. TRIG and THRES watch the capacitor through the yellow wires: when it has filled to 4 V the chip empties it, at 2 V it lets it fill again. The more resistance the potentiometer has, the slower this goes."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "pot",
+     "1"
+    ],
+    [
+     "pot",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "c1",
+     "+"
+    ],
+    [
+     "ic",
+     "TRIG"
+    ],
+    [
+     "ic",
+     "THRES"
+    ],
+    [
+     "ic",
+     "DISCH"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kırmızı ışık",
+    "en": "The red light"
+   },
+   "text": {
+    "tr": "OUT (19. sütun) yeşil kabloyla 10. sütuna gelir. Oradan 330 Ω direnç 6. sütuna, LED 6 ve 7'ye, 7'den eksi raya. OUT 1 olunca kırmızı yanar.",
+    "en": "OUT (column 19) goes to column 10 with the green wire. From there the 330 Ω resistor leads to column 6, the LED sits in 6 and 7, and 7 goes to the minus rail. When OUT is 1, the red light is on."
+   },
+   "pins": [
+    [
+     "ic",
+     "OUT"
+    ],
+    [
+     "bb",
+     "a19"
+    ],
+    [
+     "bb",
+     "a10"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "red",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Mavi ışık",
+    "en": "The blue light"
+   },
+   "text": {
+    "tr": "Mavi LED'in uzun bacağı 13. sütunda, artı raya bağlıdır; kısa bacağı 14'ten 330 Ω dirençle OUT'a döner. Yani akım bu kez çipin içine girer. OUT 0 olunca mavi yanar.",
+    "en": "The long leg of the blue LED sits in column 13 and goes to the plus rail; its short leg returns from 14 through a 330 Ω resistor to OUT. This time the current flows into the chip. When OUT is 0, the blue light is on."
+   },
+   "pins": [
+    [
+     "blue",
+     "A"
+    ],
+    [
+     "blue",
+     "K"
+    ],
+    [
+     "r4",
+     "1"
+    ],
+    [
+     "r4",
+     "2"
+    ],
+    [
+     "bb",
+     "a13"
+    ],
+    [
+     "bb",
+     "L+11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Elektrik ver ve potansiyometreyi kaydır. Bir uçta ışıklar saniyede bir kereden az değişir, öbür uçta saniyede 50 kereye yaklaşır ve göz ikisini de hep yanıyor sanır. \"1/10\" ile zamanı yavaşlatınca yine sırayla yandıklarını görürsün.",
+    "en": "Turn the power on and move the slider of the potentiometer. At one end the lights change less than once a second, at the other close to 50 times a second, and to the eye both seem to be on all the time. Slow the time down with \"1/10\" and you see them take turns again."
+   },
+   "pins": [
+    [
+     "pot",
+     "2"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "blue",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Potansiyometreden sonra neden bir 1 kΩ direnç daha var?",
+    "en": "Why is there another 1 kΩ resistor after the potentiometer?"
+   },
+   "answer": {
+    "tr": "Potansiyometre sonuna kadar çevrilince direnci 0 olur. O zaman kondansatör anında boşalır, çip düzgün sayamaz ve çok hızlı çalışır. 1 kΩ en yüksek hızı sınırlar.",
+    "en": "Turned all the way, the potentiometer has no resistance. The capacitor would then empty in an instant and the chip could not count properly. The 1 kΩ resistor limits the highest speed."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Bu devreyle bir ses çıkarabilir misin?",
+    "en": "Can you make a sound with this circuit?"
+   },
+   "answer": {
+    "tr": "Evet. 10 µF yerine 100 nF takarsan 100 kat hızlanır, saniyede yüzlerce kez değişir. LED'in yerine pasif bir buzzer bağlarsan bunu ton olarak duyarsın.",
+    "en": "Yes. With 100 nF instead of 10 µF it runs 100 times faster and changes hundreds of times a second. Put a passive buzzer in place of an LED and you hear it as a tone."
+   }
+  }
+ ]
+}

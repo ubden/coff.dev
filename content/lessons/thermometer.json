@@ -1,6 +1,6 @@
 {
  "id": "thermometer",
- "order": 8,
+ "order": 15,
  "minutes": 45,
  "title": {
   "tr": "Masa termometresi",

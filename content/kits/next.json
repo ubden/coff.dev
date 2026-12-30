@@ -1,6 +1,6 @@
 {
   "id": "next",
-  "order": 4,
+  "order": 5,
   "title": { "tr": "İleri kit", "en": "Next steps kit" },
   "summary": { "tr": "Başlangıç kitini bitirenlere, aynı Uno ile: yürüyen ışık, masa saati, atan kalp ve kumandalı döner tabla.", "en": "For those who finished the starter kit, with the same Uno: a running light, a desk clock, a beating heart and a turntable with a joystick." },
   "lessons": ["running-light", "clock", "heart", "turntable"]

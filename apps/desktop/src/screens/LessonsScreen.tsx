@@ -1,12 +1,17 @@
-import { needsOf, type Lesson } from '@coff/project';
+import type { Target } from '@coff/canvas';
+import { hasContacts, needsOf, type AllHands, type Lesson } from '@coff/project';
 import { useEffect, useState } from 'react';
 import { useKits, useLessons } from '../content.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
+import { Icon } from '../parts/Icon.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
+import { PowerPanel } from '../parts/Power.tsx';
+import { clicked } from '../power.ts';
 import { loadItem, openProject, routeHash, useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
+import { useRun } from '../use-run.ts';
 
 export function LessonsScreen({ id }: { id?: string }) {
   const text = useText();
@@ -41,9 +46,34 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   useEffect(() => wanted.forEach((i) => void loadItem(i)), [lesson]);
   const ready = wanted.every((i) => items.has(i));
   const nameOfNeed = useNeedName();
+  const { project, code } = lesson;
+  const [on, setOn] = useState(false);
+  const [hands, setHands] = useState<AllHands>(new Map());
+  const [picked, setPicked] = useState<Target | null>(null);
+  const run = useRun(on && ready, project, items, hands);
+  const hints = [...(code ? [text(T.powerLessonCode)] : []), ...(project.items.some((i) => items.has(i.item) && hasContacts(items.get(i.item)!)) ? [text(T.powerLesson)] : [])];
+  /** Buttons are pressed in the drawing. */
+  const press = (t: Target | null) => {
+    const placed = run && (t?.type === 'item' || t?.type === 'symbol') ? project.items.find((i) => i.uid === t.uid) : undefined;
+    if (placed) setHands(clicked(hands, placed, items.get(placed.item)!));
+  };
   return (
     <div className="item lesson">
-      <section className="item-drawing">{ready && <DeskView project={lesson.project} items={items} picked={null} pointed={lesson.steps[step]?.pins ?? []} locked fitKey={lesson.id} />}</section>
+      <section className={`item-drawing ${run ? 'running' : ''}`}>
+        {ready && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onPick={press} locked fitKey={`${lesson.id}${on}`} />}
+        {ready && (
+          <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHintLesson)} onClick={() => (setOn(!on), setPicked(null))}>
+            <Icon name="bolt" />
+            {text(T.powerOn)}
+          </button>
+        )}
+        {run && (
+          <div className="lesson-power">
+            <PowerPanel hands={hands} setHands={setHands} solved={run.solved} run={run} metering={false} project={project} items={items} onPick={setPicked} />
+            {hints.length > 0 && <p className="quiet">{hints.join(' ')}</p>}
+          </div>
+        )}
+      </section>
       <section className="item-text">
         <Button look="plain" icon="back" label={text(T.lessons)} onClick={() => (location.hash = routeHash({ screen: 'lessons' }))} />
         <h1>{text(lesson.title)}</h1>
@@ -67,12 +97,16 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
             </li>
           ))}
         </ol>
-        <h2>{text(T.code)}</h2>
-        <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
-        <pre className="code">
-          <code>{lesson.code[lang]}</code>
-        </pre>
-        <CopyButton label={text(T.copyCode)} words={() => lesson.code[lang]} />
+        {code && (
+          <>
+            <h2>{text(T.code)}</h2>
+            <p className="quiet">{text(lesson.language === 'python' ? T.codeNotePython : T.codeNote)}</p>
+            <pre className="code">
+              <code>{code[lang]}</code>
+            </pre>
+            <CopyButton label={text(T.copyCode)} words={() => code[lang]} />
+          </>
+        )}
         {lesson.questions.map((q) => (
           <details key={q.ask.en} className="question">
             <summary>{text(q.ask)}</summary>

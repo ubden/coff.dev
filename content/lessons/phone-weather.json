@@ -1,6 +1,6 @@
 {
  "id": "phone-weather",
- "order": 17,
+ "order": 24,
  "minutes": 25,
  "title": {
   "tr": "Hava durumu telefonunda",

@@ -1,6 +1,6 @@
 {
  "id": "button",
- "order": 3,
+ "order": 10,
  "minutes": 20,
  "title": {
   "tr": "Düğmeyle yak",

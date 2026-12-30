@@ -10,7 +10,7 @@ export interface LessonStep {
   pins?: End[];
 }
 
-/** A lesson: a finished circuit, steps that explain it and a program to try. */
+/** A lesson: a finished circuit, steps that explain it and, if it has a board, a program to try. */
 export interface Lesson {
   id: string;
   /** Position in the list. */
@@ -22,8 +22,8 @@ export interface Lesson {
   steps: LessonStep[];
   /** What the program is written in: an Arduino sketch, unless it says `python` (MicroPython). */
   language?: 'python';
-  /** The program with comments in both languages. */
-  code: Record<'tr' | 'en', string>;
+  /** The program with comments in both languages. Left out where there is no board to run it. */
+  code?: Record<'tr' | 'en', string>;
   /** Questions to think about, with the answer. */
   questions: { ask: Text; answer: Text }[];
 }
@@ -55,18 +55,8 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
     text(`question ${i + 1}`, q.ask);
     text(`answer ${i + 1}`, q.answer);
   });
-  if (lesson.language && lesson.language !== 'python') bad(`has the unknown language "${lesson.language}"`);
-  const python = lesson.language === 'python';
-  for (const lang of ['tr', 'en'] as const) {
-    const code = lesson.code[lang] ?? '';
-    if (python ? !/^while True:/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
-  }
-  // In Python the spaces at the start of a line belong to the program, and a # inside a text is no comment.
-  const strip = (code: string) =>
-    python
-      ? code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|#.*$/gm, (s) => (s[0] === '#' ? '' : '""')).split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n')
-      : code.replace(/\/\/.*$/gm, '').replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/\s+/g, ' ').trim();
-  if (strip(lesson.code.tr) !== strip(lesson.code.en)) bad('the two programs differ in more than comments and texts');
+  if (lesson.code) checkCode(lesson.code, lesson.language, bad);
+  else if (lesson.language || lesson.project.items.some((i) => items.get(i.item)?.kind === 'board')) bad('has a board and needs a program for it');
   if (problems.length) return problems;
 
   // Every loose part has to be connected, and nothing may be wrong with the wiring.
@@ -74,4 +64,19 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   for (const i of lesson.project.items) if (!items.get(i.item)!.pins.some((p) => nets.of(i.uid, p.id))) bad(`"${i.uid}" is not connected`);
   for (const f of checkProject(lesson.project, items)) if (f.level !== 'info') bad(`the circuit has the warning "${f.rule}": ${f.text.en}`);
   return problems;
+}
+
+function checkCode(program: Record<'tr' | 'en', string>, language: string | undefined, bad: (what: string) => void): void {
+  if (language && language !== 'python') bad(`has the unknown language "${language}"`);
+  const python = language === 'python';
+  for (const lang of ['tr', 'en'] as const) {
+    const code = program[lang] ?? '';
+    if (python ? !/^while True:/m.test(code) || /\t|\bvoid\b/.test(code) : !/void setup\(\)[\s\S]*void loop\(\)/.test(code)) bad(python ? `the ${lang} program needs "while True:" and spaces instead of tabs` : `the ${lang} program needs setup() and loop()`);
+  }
+  // In Python the spaces at the start of a line belong to the program, and a # inside a text is no comment.
+  const strip = (code: string) =>
+    python
+      ? code.replace(/"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|#.*$/gm, (s) => (s[0] === '#' ? '' : '""')).split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n')
+      : code.replace(/\/\/.*$/gm, '').replace(/"(?:[^"\\]|\\.)*"/g, '""').replace(/\s+/g, ' ').trim();
+  if (strip(program.tr) !== strip(program.en)) bad('the two programs differ in more than comments and texts');
 }
