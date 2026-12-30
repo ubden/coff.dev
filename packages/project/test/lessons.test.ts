@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { validateKit, validateLesson, type Kit, type Lesson } from '../src/index.ts';
+import { buildNets, solveCircuit, validateKit, validateLesson, type Hands, type Kit, type Lesson } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -22,6 +22,29 @@ describe('every lesson', () => {
       expect(validateLesson(lesson, items)).toEqual([]);
     });
   }
+
+  it('keeps every limit with power on, whatever its pins and buttons do', () => {
+    for (const { lesson } of lessons) {
+      const { project } = lesson;
+      const nets = buildNets(project, items);
+      for (const state of [undefined, 'high', 'low'] as const) {
+        for (const pressed of [false, true]) {
+          const hands = new Map<string, Hands>();
+          for (const { uid, item: id } of project.items) {
+            const item = items.get(id)!;
+            // An output that a button, a sensor or a second pin works against is a mistake in the program, not in the circuit.
+            const free = item.pins.filter((p) => {
+              const others = (nets.of(uid, p.id)?.contacts ?? []).filter((c) => c.placed.uid !== uid);
+              return p.kind === 'io' && others.length > 0 && others.every((c) => !c.item.contacts && c.pin.kind !== 'output' && c.pin.kind !== 'rail');
+            });
+            hands.set(uid, { ...(state && item.kind === 'board' ? { pins: Object.fromEntries(free.map((p) => [p.id, state])) } : {}), ...(pressed && item.category === 'switch' ? { closed: [0] } : {}) });
+          }
+          const solved = solveCircuit(project, items, hands);
+          expect([lesson.id, state, solved.settled, solved.short, solved.overloads]).toEqual([lesson.id, state, true, undefined, []]);
+        }
+      }
+    }
+  });
 
   it('checks a MicroPython program by its own rules', () => {
     const lesson = lessons.find((l) => l.lesson.language === 'python')!.lesson;

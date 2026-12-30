@@ -4,7 +4,7 @@ An open source electronics lab for Windows, macOS and Linux. Place real boards a
 
 [Türkçe](README.tr.md)
 
-> **Status: early development.** There is nothing to download yet, and nothing is simulated yet. "What works today" is honest; everything under "What we are building" is still ahead.
+> **Status: early development.** There is nothing to download yet, and programs do not run yet. "What works today" is honest; everything under "What we are building" is still ahead.
 
 ## What works today
 
@@ -17,8 +17,9 @@ npm run dev
 
 - **Desk.** Place boards and parts, plug legs into a breadboard, pull wires, undo, save to a file. The same circuit as a drawing or in 3D, on a dark or a light page.
 - **Wiring check.** Short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current: found from the values in the datasheets, while you wire.
+- **Power on.** Voltages and currents of the whole circuit are worked out: set the pins of the board yourself, press the buttons, turn the knobs, and watch LEDs shine and the current move through the wires. An LED without a resistor or a short circuit shows up in numbers.
 - **Parts that explain themselves.** Every pin and chip of a drawing can be clicked. Limits come with their source; what nobody confirmed says "unknown".
-- **Compatibility and power budget** for each part and board.
+- **Compatibility and power budget** for each part and board, and boards side by side in one table.
 - **Take it with you.** A circuit as PNG, SVG, PDF or a page that opens in every browser, with a parts list and a wiring table for spreadsheets.
 - **Open Wokwi circuits** from a `diagram.json` or the downloaded archive.
 - **Tools for the bench:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, and a converter that turns a picture into code for a display.
@@ -26,7 +27,7 @@ npm run dev
 - **Ask somebody.** Copy a circuit as text with its limits and warnings and paste it into a chat with a friend or an assistant.
 - **Fault dictionary.** Paste the message you got and read what to do.
 
-Programs are not compiled or run yet. "Sample values" shows made up values and says so.
+Programs are not compiled or run yet, and outputs of chips and sensors are not worked out; the screen names the parts this concerns.
 
 ## What we are building
 

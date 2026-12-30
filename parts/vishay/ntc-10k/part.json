@@ -13,6 +13,15 @@
     {"id": "1", "at": [0.63, 10.7], "kind": "passive", "style": "lead", "side": "bottom"},
     {"id": "2", "at": [3.17, 10.7], "kind": "passive", "style": "lead", "side": "bottom"}
   ],
+  "varies": {
+    "what": {"tr": "Sıcaklık", "en": "Temperature"},
+    "steps": [
+      {"label": {"tr": "0 °C", "en": "0 °C"}, "ohms": 32650},
+      {"label": {"tr": "25 °C", "en": "25 °C"}, "ohms": 10000},
+      {"label": {"tr": "50 °C", "en": "50 °C"}, "ohms": 3600}
+    ],
+    "source": "datasheet"
+  },
   "drawing": [
     {"use": "leg", "at": [0.63, 5.4], "to": [0, 5.3], "width": 0.6},
     {"use": "leg", "at": [3.17, 5.4], "to": [0, 5.3], "width": 0.6},

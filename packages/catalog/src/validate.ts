@@ -10,7 +10,7 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'leds', 'drawing', 'limits', 'features', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'leds', 'drawing', 'limits', 'features', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
@@ -141,6 +141,14 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   for (const pair of item.contacts ?? []) {
     if (pair.length !== 2 || pair[0] === pair[1]) bad('contacts', 'each entry needs two different pins');
     for (const id of pair) if (!pins.has(id)) bad('contacts', `pin "${id}" does not exist`);
+  }
+  if (item.varies) {
+    const { what, steps, source } = item.varies;
+    text('varies.what', what);
+    if (!(steps?.length >= 2) || steps.some((s) => !(s.ohms > 0))) bad('varies', 'needs two steps or more, each with its ohms');
+    for (const s of steps ?? []) text('varies.steps', s.label);
+    if (!item.sources.some((s) => s.id === source)) bad('varies', `source "${source}" does not exist`);
+    if (item.pins.length !== 2) bad('varies', 'only works for a part with two legs');
   }
   if (item.category === 'switch' && !item.contacts) bad('contacts', 'say which pins the switch connects');
 

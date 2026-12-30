@@ -4,7 +4,7 @@ Windows, macOS ve Linux için açık kaynak elektronik laboratuvarı. Gerçek ka
 
 [English](README.md)
 
-> **Durum: geliştirmenin başındayız.** Henüz indirilecek bir şey yok ve simülasyon başlamadı. "Bugün ne çalışıyor" bölümü gerçek durumu yazar; "Ne yapıyoruz" bölümündekiler daha yapılacak.
+> **Durum: geliştirmenin başındayız.** Henüz indirilecek bir şey yok ve programlar daha çalıştırılmıyor. "Bugün ne çalışıyor" bölümü gerçek durumu yazar; "Ne yapıyoruz" bölümündekiler daha yapılacak.
 
 ## Bugün ne çalışıyor
 
@@ -17,8 +17,9 @@ npm run dev
 
 - **Masa.** Kart ve parça yerleştir, bacakları breadboard'a tak, kablo çek, geri al, dosyaya kaydet. Aynı devre çizim olarak ya da 3D, koyu ya da açık renkte görünür.
 - **Kablo denetimi.** Kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım: sen kablo çekerken veri sayfalarındaki değerlerden bulunur.
+- **Elektrik ver.** Bütün devrenin gerilim ve akımları hesaplanır: kartın pinlerini kendin aç, düğmelere bas, potansiyometreyi çevir; LED'ler yansın, akım kablolarda aksın. Dirençsiz LED ve kısa devre sayılarla görünür.
 - **Kendini anlatan parçalar.** Çizimdeki her pin ve entegre tıklanır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
-- Her parça ve kart için **uyumluluk ve güç bütçesi**.
+- Her parça ve kart için **uyumluluk ve güç bütçesi**, kartlar tek tabloda yan yana.
 - **Yanında götür.** Devreni PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
 - **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu ve resmi ekran koduna çeviren dönüştürücü.
@@ -26,7 +27,7 @@ npm run dev
 - **Birine sor.** Devreni sınırları ve uyarılarıyla birlikte yazı olarak kopyala, bir arkadaşına ya da yapay zekâya yapıştır.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 
-Programlar henüz derlenmez ve çalıştırılmaz. "Örnek değerler" uydurma değer gösterir ve bunu yazar.
+Programlar henüz derlenmez ve çalıştırılmaz; çiplerin ve sensörlerin çıkışı hesaplanmaz. Ekran hangi parçalarda böyle olduğunu yazar.
 
 ## Ne yapıyoruz
 

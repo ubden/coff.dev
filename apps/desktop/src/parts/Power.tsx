@@ -1,0 +1,290 @@
+import type { Item } from '@coff/catalog';
+import { buildNets, hasContacts, isKnob, isTwoWay, nameOf, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
+import type { Target } from '@coff/canvas';
+import { useText } from '../store.ts';
+import { fedVolts, isFed, pinsToSet, withContact, withHands, withPin, type AllHands } from '../power.ts';
+import { OVERLOAD, T } from '../texts.ts';
+import { Icon } from './Icon.tsx';
+import { useNumber } from './Pins.tsx';
+
+export interface PowerState {
+  hands: AllHands;
+  setHands: (hands: AllHands) => void;
+  solved: Solved;
+}
+
+interface Place extends PowerState {
+  placed: Placed;
+  item: Item;
+}
+
+/** Three digits are as many as the sum is worth. */
+const useRound = () => {
+  const number = useNumber();
+  return (v: number) => number(Math.abs(v) < 5e-4 ? 0 : Number(v.toPrecision(3)));
+};
+
+/** A pin of a board: input, 0 or 1. */
+export function PinSwitch({ hands, setHands, placed, pin }: Pick<Place, 'hands' | 'setHands' | 'placed'> & { pin: string }) {
+  const text = useText();
+  const state = hands.get(placed.uid)?.pins?.[pin];
+  const options = [
+    [undefined, text(T.pinIn)],
+    ['low', '0'],
+    ['high', '1'],
+  ] as const;
+  return (
+    <div className="switch" role="group" aria-label={pin}>
+      {options.map(([value, label]) => (
+        <button key={label} type="button" aria-pressed={value === state || (!value && state === 'up')} onClick={() => setHands(withPin(hands, placed.uid, pin, value))}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Voltage and current of a pin, and the switch for it on a board. */
+export function PinNow({ hands, setHands, solved, placed, item, pin }: Place & { pin: string }) {
+  const text = useText();
+  const round = useRound();
+  const p = item.pins.find((x) => x.id === pin);
+  const state = hands.get(placed.uid)?.pins?.[pin];
+  const volts = solved.volts(placed.uid, pin);
+  const amps = Math.abs(solved.amps(placed.uid, pin));
+  const isIo = item.kind === 'board' && p?.kind === 'io';
+  return (
+    <section className="now">
+      <h3>{text(T.powerNow)}</h3>
+      {isIo && <PinSwitch hands={hands} setHands={setHands} placed={placed} pin={pin} />}
+      {isIo && (!state || state === 'up') && (
+        <label className="check">
+          <input type="checkbox" checked={state === 'up'} onChange={(e) => setHands(withPin(hands, placed.uid, pin, e.target.checked ? 'up' : undefined))} />
+          {text(T.pinUp)}
+        </label>
+      )}
+      <dl>
+        <Fact name={text(T.volts)} value={volts === undefined ? text(T.pinFloats) : `${round(volts)} V`} />
+        <Fact name={text(T.current)} value={amps > 5e-7 ? `${round(amps * 1000)} mA` : text(T.noCurrent)} />
+      </dl>
+      {volts === undefined && isIo && !state && <p className="quiet">{text(T.pinFloatsText)}</p>}
+    </section>
+  );
+}
+
+const Fact = ({ name, value }: { name: string; value: string }) => (
+  <div>
+    <dt>{name}</dt>
+    <dd>{value}</dd>
+  </div>
+);
+
+/** Button, switch, knob or light: what a hand does to a part. */
+export function ItemHands({ hands, setHands, placed, item }: Pick<Place, 'hands' | 'setHands' | 'placed' | 'item'>) {
+  const text = useText();
+  const round = useRound();
+  const hand = hands.get(placed.uid);
+  if (isKnob(item) || item.varies) {
+    const at = hand?.turned ?? 0.5;
+    const steps = item.varies?.steps;
+    const ohms = steps && variedOhms(steps, at);
+    return (
+      <label className="turn">
+        <span>
+          {text(item.varies?.what ?? T.knob)}
+          {ohms !== undefined && <b>{ohms >= 1e6 ? `${round(ohms / 1e6)} MΩ` : ohms >= 1000 ? `${round(ohms / 1000)} kΩ` : `${round(ohms)} Ω`}</b>}
+        </span>
+        <input type="range" min={0} max={1} step={0.005} value={at} onChange={(e) => setHands(withHands(hands, placed.uid, { turned: e.target.valueAsNumber }))} />
+        {steps && (
+          <span className="ends">
+            <em>{text(steps[0]!.label)}</em>
+            <em>{text(steps.at(-1)!.label)}</em>
+          </span>
+        )}
+      </label>
+    );
+  }
+  if (!hasContacts(item)) return null;
+  const contacts = item.contacts!;
+  const closed = (i: number) => !!hand?.closed?.includes(i);
+  if (isTwoWay(item))
+    return (
+      <div className="switch" role="group" aria-label={text(T.way)}>
+        {contacts.map((pair, i) => (
+          <button key={pair.join()} type="button" aria-pressed={closed(1) === (i === 1)} onClick={() => setHands(withContact(hands, placed.uid, 1, i === 1))}>
+            {pair.join(' – ')}
+          </button>
+        ))}
+      </div>
+    );
+  return (
+    <div className="presses">
+      {contacts.map((pair, i) => (
+        <button key={pair.join()} type="button" className={`press ${closed(i) ? 'down' : ''}`} aria-pressed={contacts.length > 1 ? closed(i) : undefined} onClick={() => setHands(withContact(hands, placed.uid, i, !closed(i)))}>
+          {contacts.length === 1 ? text(closed(i) ? T.release : T.press) : item.category === 'switch' && item.pins.some((p) => p.id === pair[1] && p.kind === 'ground') ? pair[0] : pair.join(' – ')}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** What flows through a part right now. */
+export function ItemNow(props: Place) {
+  const { placed, item, solved } = props;
+  const text = useText();
+  const facts = useFacts(item, placed.uid, solved);
+  return (
+    <section className="now">
+      <h3>{text(T.powerNow)}</h3>
+      <ItemHands {...props} />
+      <Overloads {...props} uid={placed.uid} />
+      {facts.length > 0 && (
+        <dl>
+          {facts.map(([name, value]) => (
+            <Fact key={name} name={name} value={value} />
+          ))}
+        </dl>
+      )}
+    </section>
+  );
+}
+
+function useFacts(item: Item, uid: string, solved: Solved): [string, string][] {
+  const text = useText();
+  const round = useRound();
+  const milliamps = (amps: number) => (Math.abs(amps) > 5e-7 ? `${round(Math.abs(amps) * 1000)} mA` : text(T.noCurrent));
+  const out: [string, string][] = [];
+  const lamps = item.leds ?? (item.category === 'led' ? [['A', 'K'] as [string, string]] : []);
+  for (const pair of lamps) {
+    const pin = pair.find((p) => solved.light(uid, p) !== undefined);
+    const amps = pin && solved.light(uid, pin);
+    if (typeof amps !== 'number') continue;
+    const how = amps > 5e-4 ? T.lampOn : amps > 2e-5 ? T.lampDim : T.lampOff;
+    out.push([lamps.length > 1 ? pin! : text(T.lamp), amps > 2e-5 ? `${text(how)} · ${milliamps(amps)}` : text(how)]);
+  }
+  if (item.kind === 'board') {
+    for (const p of item.pins) {
+      const amps = -solved.amps(uid, p.id);
+      if (p.kind === 'rail' && amps > 5e-7) out.push([p.id, milliamps(amps)]);
+    }
+    return out;
+  }
+  if (lamps.length > 1) return out;
+  const [a, b] = item.pins;
+  if (item.pins.length === 2 && a && b && item.pins.every((p) => p.kind === 'passive')) {
+    const [x, y] = [solved.volts(uid, a.id), solved.volts(uid, b.id)];
+    if (x !== undefined && y !== undefined) out.push([text(T.across), `${round(Math.abs(x - y))} V`]);
+    if (!lamps.length) out.push([text(T.current), milliamps(solved.amps(uid, a.id))]);
+    if (item.category === 'motor') {
+      const volts = x === undefined || y === undefined ? 0 : Math.abs(x - y);
+      const least = item.limits.supplyVoltsMin?.value ?? 0;
+      out.push([text(T.motor), text(volts < 0.3 ? T.motorStands : volts < least * 0.9 ? T.motorWeak : T.motorTurns)]);
+    }
+  } else {
+    const fed = fedVolts(item, uid, solved);
+    const plus = item.pins.filter((p) => p.kind === 'supply').reduce((sum, p) => sum + solved.amps(uid, p.id), 0);
+    if (fed !== undefined) out.push([text(T.gets), `${round(fed)} V`], [text(T.current), milliamps(plus)]);
+    for (const p of item.pins) {
+      if (p.kind === 'rail' && solved.volts(uid, p.id) !== undefined) out.push([p.id, `${round(solved.volts(uid, p.id)!)} V · ${milliamps(solved.amps(uid, p.id))}`]);
+      else if (p.functions?.some((f) => f === 'SINK' || f === 'BASE' || f === 'GATE')) out.push([p.id, `${solved.volts(uid, p.id) === undefined ? text(T.pinFloats) : `${round(solved.volts(uid, p.id)!)} V`} · ${milliamps(solved.amps(uid, p.id))}`]);
+    }
+  }
+  const watts = wattsOf(item, uid, solved);
+  if (watts !== undefined && watts > 5e-4 && item.category !== 'motor') out.push([text(T.heat), `${round(watts)} W`]);
+  return out;
+}
+
+/** Everything that carries too much, or only what concerns one item. */
+export function Overloads({ solved, uid, project, items, onPick }: PowerState & { uid?: string; project?: Project; items?: Items; onPick?: (t: Target) => void }) {
+  const text = useText();
+  const round = useRound();
+  const say = (o: Overload) => text(OVERLOAD[o.kind]).replace('{0}', o.pin ?? '').replace('{1}', round(o.value)).replace('{2}', round(o.max));
+  const list = solved.overloads.filter((o) => !uid || o.uid === uid);
+  if (!list.length) return null;
+  return (
+    <ul className="findings">
+      {list.map((o) => {
+        const placed = project?.items.find((i) => i.uid === o.uid);
+        const item = placed && items?.get(placed.item);
+        return (
+          <li key={o.uid + o.kind + (o.pin ?? '')}>
+            <button type="button" className="finding danger" onClick={() => onPick?.({ type: 'item', uid: o.uid })}>
+              <Icon name="danger" />
+              <span>
+                {placed && item && <strong>{text(nameOf(placed, item))}</strong>}
+                {say(o)}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Everything a person can switch in this circuit, in one place. */
+export function PowerPanel(props: PowerState & { project: Project; items: Items; onPick: (t: Target) => void }) {
+  const { project, items, solved, hands, onPick } = props;
+  const text = useText();
+  const round = useRound();
+  const nets = buildNets(project, items);
+  const present = project.items.flatMap((placed) => {
+    const item = items.get(placed.item);
+    return item ? [{ placed, item }] : [];
+  });
+  const boards = present.filter(({ item }) => item.kind === 'board');
+  const movable = present.filter(({ item }) => item.kind === 'part' && (hasContacts(item) || isKnob(item) || item.varies));
+  const skipped = present.filter(({ placed, item }) => solved.skipped.includes(placed.uid) && isFed(item, placed.uid, solved));
+  if (!solved.settled) return <p className="note caution"><Icon name="warn" /><span>{text(T.powerLost)}</span></p>;
+  if (!boards.length && !present.some(({ item }) => item.category === 'power')) return <p className="quiet">{text(T.powerNoBoard)}</p>;
+  return (
+    <>
+      {solved.short && (
+        <button type="button" className="finding danger" onClick={() => onPick({ type: 'pin', uid: solved.short!.uid, pin: solved.short!.pin })}>
+          <Icon name="danger" />
+          <span>{text(T.powerShort).replace('{}', solved.short.pin)}</span>
+        </button>
+      )}
+      <Overloads {...props} />
+      {boards.map(({ placed, item }) => {
+        const pins = pinsToSet(item, (pin) => !!nets.of(placed.uid, pin));
+        return (
+          pins.length > 0 && (
+            <section key={placed.uid} className="now">
+              <h3>{boards.length > 1 ? text(nameOf(placed, item)) : text(T.powerPins)}</h3>
+              <ul className="set-pins">
+                {pins.map((pin) => {
+                  const volts = solved.volts(placed.uid, pin);
+                  const asked = hands.get(placed.uid)?.pins?.[pin];
+                  return (
+                    <li key={pin}>
+                      <button type="button" className="pin-name" onClick={() => item.pins.some((p) => p.id === pin) && onPick({ type: 'pin', uid: placed.uid, pin })}>
+                        <code>{pin}</code>
+                        <em>{volts !== undefined ? `${round(volts)} V` : asked || solved.short ? '' : text(T.pinFloats)}</em>
+                      </button>
+                      <PinSwitch {...props} placed={placed} pin={pin} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )
+        );
+      })}
+      {movable.length > 0 && (
+        <section className="now">
+          <h3>{text(T.powerHands)}</h3>
+          {movable.map(({ placed, item }) => (
+            <div key={placed.uid} className="hand">
+              <button type="button" className="pin-name" onClick={() => onPick({ type: 'item', uid: placed.uid })}>
+                {text(nameOf(placed, item))}
+              </button>
+              <ItemHands {...props} placed={placed} item={item} />
+            </div>
+          ))}
+        </section>
+      )}
+      {skipped.length > 0 && <p className="quiet">{`${text(T.powerSkipped)} ${skipped.map(({ placed, item }) => text(nameOf(placed, item))).join(', ')}.`}</p>}
+    </>
+  );
+}

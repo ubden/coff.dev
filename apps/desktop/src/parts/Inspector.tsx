@@ -8,6 +8,7 @@ import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
 import { LimitTable, PinFacts, PropFields, useNumber } from './Pins.tsx';
+import { ItemNow, PinNow, PowerPanel, type PowerState } from './Power.tsx';
 
 interface Props {
   project: Project;
@@ -16,6 +17,8 @@ interface Props {
   onPick: (t: Target | null) => void;
   onPoint: (pins: End[]) => void;
   onWire: (from: End) => void;
+  /** Only while the power is on. */
+  power?: PowerState | null;
 }
 
 /** Right side of the desk: what is picked, or how the circuit is doing. */
@@ -58,7 +61,7 @@ function Head({ over, title, onClose }: { over?: string | undefined; title: stri
   );
 }
 
-function CircuitCard({ project, items, onPoint, onPick }: Props) {
+function CircuitCard({ project, items, onPoint, onPick, power }: Props) {
   const text = useText();
   const number = useNumber();
   const findings = useMemo(() => checkProject(project, items), [project, items]);
@@ -66,6 +69,7 @@ function CircuitCard({ project, items, onPoint, onPick }: Props) {
   return (
     <>
       <Head title={text(T.circuit)} />
+      {power && <PowerPanel {...power} project={project} items={items} onPick={onPick} />}
       {!project.wires.length && !findings.length ? (
         <p className="quiet">{text(T.circuitEmpty)}</p>
       ) : findings.length ? (
@@ -142,12 +146,12 @@ function CircuitCard({ project, items, onPoint, onPick }: Props) {
           ))}
         </dl>
       </details>
-      <p className="quiet foot">{text(T.noSimulation)}</p>
+      <p className="quiet foot">{text(power ? T.powerAssumed : T.noSimulation)}</p>
     </>
   );
 }
 
-function PinCard({ project, items, placed, item, pin: id, onPick, onWire }: Props & { placed: Placed; item: Item; pin: string }) {
+function PinCard({ project, items, placed, item, pin: id, onPick, onWire, power }: Props & { placed: Placed; item: Item; pin: string }) {
   const text = useText();
   const nets = useMemo(() => buildNets(project, items), [project, items]);
   const pin = item.pins.find((p) => p.id === id);
@@ -156,6 +160,7 @@ function PinCard({ project, items, placed, item, pin: id, onPick, onWire }: Prop
   return (
     <>
       <Head over={text(nameOf(placed, item))} title={pin.id} onClose={() => onPick(null)} />
+      {power && item.category !== 'breadboard' && <PinNow {...power} placed={placed} item={item} pin={id} />}
       <PinFacts item={item} pin={pin} />
       <h3>{text(T.connectedTo)}</h3>
       {others.length ? (
@@ -241,7 +246,7 @@ function PlacedList({ project, items, uids, onPick }: Pick<Props, 'project' | 'i
 }
 
 function ItemCard(props: Props & { placed: Placed; item: Item }) {
-  const { project, items, placed, item, onPick, onPoint } = props;
+  const { project, items, placed, item, onPick, onPoint, power } = props;
   const text = useText();
   const change = (next: Partial<Placed>, group = '') => edit({ ...project, items: project.items.map((i) => (i.uid === placed.uid ? { ...i, ...next } : i)) }, group);
   const rename = (name: string) => {
@@ -251,6 +256,7 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
   return (
     <>
       <Head over={brandOf(item)} title={text(nameOf(placed, item))} onClose={() => onPick(null)} />
+      {power && item.category !== 'breadboard' && <ItemNow {...power} placed={placed} item={item} />}
       <p className="lead">{text(item.summary)}</p>
       <div className="actions">
         <ItemButtons {...props} uids={[placed.uid]} />
@@ -368,8 +374,10 @@ export function Rest({ pins }: { pins: string[] }) {
   return <p className="quiet">{`${text(T.byHand)} ${pins.join(', ')}`}</p>;
 }
 
-function WireCard({ project, items, wire, onPick }: Props & { wire: Wire }) {
+function WireCard({ project, items, wire, onPick, power }: Props & { wire: Wire }) {
   const text = useText();
+  const number = useNumber();
+  const milliamps = Math.abs(power?.solved.wire(wire.id) ?? 0) * 1000;
   const side = ([uid, pin]: End) => {
     const placed = project.items.find((i) => i.uid === uid);
     const item = placed && items.get(placed.item);
@@ -386,6 +394,17 @@ function WireCard({ project, items, wire, onPick }: Props & { wire: Wire }) {
         <li>{side(wire.from)}</li>
         <li>{side(wire.to)}</li>
       </ul>
+      {power && (
+        <section className="now">
+          <h3>{text(T.powerNow)}</h3>
+          <dl>
+            <div>
+              <dt>{text(T.current)}</dt>
+              <dd>{milliamps > 5e-4 ? `${number(Number(milliamps.toPrecision(3)))} mA` : text(T.noCurrent)}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
       <h3>{text(T.color)}</h3>
       <div className="colors">
         {WIRE_COLORS.map((c) => (

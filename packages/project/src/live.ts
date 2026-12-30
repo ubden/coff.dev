@@ -2,6 +2,8 @@
 export interface PinState {
   /** Digital level: lit or dark. */
   on?: boolean;
+  /** Brightness of a light, 0 to 1. Left out: full. */
+  level?: number;
   volts?: number;
 }
 
@@ -13,6 +15,8 @@ export interface PinState {
 export interface PinSource {
   readonly kind: 'sample' | 'simulation' | 'usb' | 'network';
   read(uid: string, pin: string): PinState | undefined;
+  /** Amperes in a wire from its first end to the second, for sources that know them. */
+  wire?(id: string): number | undefined;
   /** Calls back after values changed. Returns a function that ends it. */
   subscribe(changed: () => void): () => void;
 }

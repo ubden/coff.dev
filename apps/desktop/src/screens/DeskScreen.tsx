@@ -1,5 +1,5 @@
 import { itemsTarget, uidsOf, type Desk, type Target } from '@coff/canvas';
-import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withoutItems, writeProject, type End, type Placed } from '@coff/project';
+import { beside, freshId, moveItems, onlyItems, snap, solveCircuit, turnItems, withCopy, withoutItems, writeProject, type End, type Placed } from '@coff/project';
 import type { World } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Entry } from 'virtual:catalogue';
@@ -11,7 +11,7 @@ import { duplicate, Inspector } from '../parts/Inspector.tsx';
 import { SheetDialog } from '../parts/SheetDialog.tsx';
 import { Shelf } from '../parts/Shelf.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
-import { SampleSource } from '../sample.ts';
+import { clicked, powerSource, type AllHands } from '../power.ts';
 import { app, circuitIn, edit, loadItem, redoStep, undoStep, useApp, useProjectReady, useText } from '../store.ts';
 import { T } from '../texts.ts';
 
@@ -31,7 +31,8 @@ export function DeskScreen() {
   /** Pin a wire should start at once the drawing is there. */
   const [wireFrom, setWireFrom] = useState<End | null>(null);
   const [solid, setSolid] = useState(false);
-  const [sample, setSample] = useState(false);
+  const [on, setOn] = useState(false);
+  const [hands, setHands] = useState<AllHands>(new Map());
   const [tip, setTip] = useState<{ x: number; y: number; title: string; note: string } | null>(null);
   const [sheet, setSheet] = useState(false);
   const [shelf, setShelf] = useState(() => window.innerWidth > 820);
@@ -40,10 +41,11 @@ export function DeskScreen() {
   const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : uidsOf(picked).every((uid) => project.items.some((i) => i.uid === uid)));
   const current = alive ? picked : null;
   useEffect(() => setPointed([]), [current, project]);
-  useEffect(() => setPicked(null), [id]);
+  useEffect(() => (setPicked(null), setOn(false), setHands(new Map())), [id]);
 
-  const source = useMemo(() => (sample ? new SampleSource() : null), [sample]);
-  useEffect(() => source?.show(project, items), [source, project, items]);
+  const solved = useMemo(() => (on ? solveCircuit(project, items, hands) : null), [on, project, items, hands]);
+  const source = useMemo(() => solved && powerSource(project, items, hands, solved), [solved]);
+  const power = solved && { hands, setHands, solved };
 
   const take = async (entry: Entry, at: { x: number; y: number } | null) => {
     const item = await loadItem(entry.id);
@@ -70,6 +72,14 @@ export function DeskScreen() {
     setPicked(t);
   };
 
+  /** A click in the drawing also presses buttons while the power is on. */
+  const click = (t: Target | null) => {
+    const placed = on && (t?.type === 'item' || t?.type === 'symbol') ? project.items.find((i) => i.uid === t.uid) : undefined;
+    const item = placed && items.get(placed.item);
+    if (item) setHands(clicked(hands, placed, item));
+    pick(t);
+  };
+
   const save = () => {
     // A number that is still being typed counts too.
     (document.activeElement as HTMLElement | null)?.blur();
@@ -93,6 +103,7 @@ export function DeskScreen() {
       if (mod && low === 'y') return act(redoStep);
       if (e.key === 'Escape') return act(() => (desk.current?.cancel() ? undefined : setPicked(null)));
       if (!mod && low === 'f') return act(() => (solid ? world.current?.fit() : desk.current?.fit()));
+      if (!mod && low === 'e') return act(() => setOn(!on));
       if (mod && low === 'a') return act(() => setPicked(itemsTarget(project.items.map((i) => i.uid))));
       if (!current) return;
       const uids = uidsOf(current);
@@ -173,17 +184,17 @@ export function DeskScreen() {
             {text(T.solid)}
           </button>
         </div>
-        <button type="button" className="toggle" aria-pressed={sample} title={text(T.sampleHint)} onClick={() => setSample(!sample)}>
-          <Icon name="pulse" />
-          {text(T.sample)}
+        <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHint)} onClick={() => setOn(!on)}>
+          <Icon name="bolt" />
+          {text(T.powerOn)}
         </button>
       </div>
       {shelf && <Shelf onTake={(e, at) => void take(e, at)} />}
       <div className="stage" onPointerLeave={() => setTip(null)}>
         {solid ? (
-          <WorldView world={world} project={project} items={items} picked={current} live={source} onPick={setPicked} />
+          <WorldView world={world} project={project} items={items} picked={current} live={source} onPick={click} />
         ) : (
-          <DeskView desk={desk} project={project} items={items} picked={current} pointed={pointed} live={source} fitKey={`${id}${ready}`} onPick={setPicked} onEdit={(p) => edit(p)} onHover={show} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
+          <DeskView desk={desk} project={project} items={items} picked={current} pointed={pointed} live={source} fitKey={`${id}${ready}`} onPick={click} onEdit={(p) => edit(p)} onHover={show} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
         )}
         {!project.items.length && (
           <div className="empty">
@@ -191,7 +202,7 @@ export function DeskScreen() {
             {text(T.emptyDeskText)}
           </div>
         )}
-        {sample && <p className="ribbon">{text(T.sampleNote)}</p>}
+        {solved && (solved.short ? <p className="ribbon short">{text(T.powerShort).replace('{}', solved.short.pin)}</p> : <p className="ribbon">{text(T.powerNote)}</p>)}
         {wiring && <p className="ribbon low">{text(T.wiringHint)}</p>}
         <div className="zoom">
           <Button look="plain" icon="plus" label={text(T.zoomIn)} onClick={() => (solid ? world.current?.zoomBy(1.35) : desk.current?.zoomBy(1.5))} />
@@ -206,7 +217,7 @@ export function DeskScreen() {
         )}
       </div>
       {sheet && <SheetDialog project={project} items={items} onClose={() => setSheet(false)} />}
-      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setSolid(false), setWireFrom(e))} />
+      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setSolid(false), setWireFrom(e))} power={power} />
     </div>
   );
 }

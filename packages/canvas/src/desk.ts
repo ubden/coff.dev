@@ -21,7 +21,7 @@ import {
 } from '@coff/project';
 import { Application, CanvasSource, Container, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import { Pictures } from './raster.ts';
-import { distanceTo, WIRE_TONES, wirePoints } from './wire.ts';
+import { along, distanceTo, WIRE_TONES, wirePoints } from './wire.ts';
 
 /** Units of the scene per millimetre. Pixi rounds curves too coarsely when a circle is only one unit wide. */
 const U = 10;
@@ -31,12 +31,16 @@ const MAX_ZOOM = 60;
 export type Look = 'dark' | 'light';
 
 const LIVE = 0x2fd86f;
+/** Below this current, in amperes, no movement is shown in a wire. */
+const FLOWS = 5e-5;
 /** Everything that lies directly on the page. */
 const TONES = {
   dark: { picked: 0x6fd8ff, hover: 0xbfd0d6, off: 0x9fb0b6, name: 0x91a2a9, known: 0xc3cfd3, on: 0xffffff, value: 0xb9c6cb, back: 0x0f191e, shine: 'add', rim: 0x8df3b5 },
   light: { picked: 0x1296c8, hover: 0x3d5964, off: 0x5d7179, name: 0x50636b, known: 0x2f434b, on: 0x0a5a2a, value: 0x33474f, back: 0xf4f8f9, shine: 'normal', rim: 0x12823d },
 } as const;
 const EDGE = 0x0a1418;
+const PRESSED = 0xffc531;
+const FLOW = 0xfff3c4;
 const MONO = 'JetBrains Mono, Consolas, monospace';
 const SANS = 'Instrument Sans Variable, Segoe UI, sans-serif';
 
@@ -114,6 +118,7 @@ export class Desk {
   private readonly labelLayer = new Container();
   private readonly marks = new Graphics();
   private readonly draft = new Graphics();
+  private readonly flow = new Graphics();
   private readonly pictures = new Pictures();
   private readonly views = new Map<string, View>();
   private readonly wires = new Map<string, WireView>();
@@ -129,6 +134,9 @@ export class Desk {
   private pointed: End[] = [];
   private live: PinSource | null = null;
   private stopLive: (() => void) | null = null;
+  /** Wires that carry current: dots move along them, so many millimetres in a second. */
+  private flowing: { points: Point[]; speed: number }[] = [];
+  private flowTimer = 0;
   private lang: Lang = 'tr';
   private tone: (typeof TONES)[Look] = TONES.dark;
   private zoom = 6;
@@ -161,7 +169,7 @@ export class Desk {
   private begin(): void {
     const { app, world } = this;
     app.stage.addChild(world);
-    world.addChild(this.itemLayer, this.marks, this.wireLayer, this.glowLayer, this.dotLayer, this.draft, this.labelLayer);
+    world.addChild(this.itemLayer, this.marks, this.wireLayer, this.flow, this.glowLayer, this.dotLayer, this.draft, this.labelLayer);
     app.stage.eventMode = 'none';
     this.glowTexture = glowPicture();
     this.host.append(app.canvas);
@@ -192,6 +200,7 @@ export class Desk {
     this.stopLive?.();
     cancelAnimationFrame(this.frame);
     clearTimeout(this.sharpen);
+    clearTimeout(this.flowTimer);
     if (!this.ready) return;
     this.pictures.destroy();
     this.app.destroy(true, { children: true });
@@ -677,13 +686,16 @@ export class Desk {
         for (const light of itemLights(item, placed.props)) {
           const signal = light.signal;
           const pin = signal?.slice(signal.indexOf(':') + 1);
-          const state = pin && this.live.read(placed.uid, pin)?.on;
-          const lit = signal?.startsWith('pin-low:') ? state === false : state;
+          const state = pin ? this.live.read(placed.uid, pin) : undefined;
+          const lit = signal?.startsWith('pin-low:') ? state?.on === false : state?.on;
           if (!lit) continue;
+          const level = state?.level ?? 1;
           const color = Number.parseInt(light.color.slice(1), 16);
-          shine(light.at, light.r * 3.6, color, 0.85);
-          shine(light.at, light.r * 1.5, 0xffffff, 0.55);
+          shine(light.at, light.r * 3.6 * (0.6 + 0.4 * level), color, 0.85 * (0.25 + 0.75 * level));
+          shine(light.at, light.r * 1.5, 0xffffff, 0.55 * level);
         }
+        // A switch that is pressed.
+        if (this.live.read(placed.uid, 'closed')?.on) shine(middle, Math.max(3, Math.min(...item.size) * 0.7), PRESSED, 0.6);
       }
       for (const row of view.labels?.children ?? []) {
         const state = this.live?.read(placed.uid, row.label);
@@ -705,7 +717,27 @@ export class Desk {
       }
     }
     this.arrangeLabels();
+    this.flowing = [...this.wires.values()].flatMap(({ wire, points }) => {
+      const amps = this.live?.wire?.(wire.id) ?? 0;
+      return Math.abs(amps) < FLOWS ? [] : [{ points: amps > 0 ? points : [...points].reverse(), speed: 5 + 7 * Math.log10(1 + Math.abs(amps) * 1000) }];
+    });
+    this.drawFlow();
     this.invalidate();
+  }
+
+  /** Dots that move from plus to minus. The timer only runs while there is current, and rests in a hidden window. */
+  private drawFlow(): void {
+    clearTimeout(this.flowTimer);
+    this.flow.clear();
+    if (!this.flowing.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!document.hidden) {
+      const now = performance.now() / 1000;
+      const [r, gap] = [Math.max(0.3, Math.min(0.55, 2.6 / this.zoom)), 6];
+      for (const { points, speed } of this.flowing) for (const [x, y] of along(points, gap, (now * speed) % gap)) this.flow.circle(x * U, y * U, r * U);
+      this.flow.fill(FLOW).stroke({ width: 0.12 * U, color: EDGE, alpha: 0.7 });
+      this.invalidate();
+    }
+    this.flowTimer = window.setTimeout(() => this.drawFlow(), document.hidden ? 500 : 33);
   }
 
   /** Boards and modules that lie on an item. Small parts leave enough of the holes to see. */

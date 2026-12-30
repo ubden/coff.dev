@@ -2,11 +2,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import type { Item } from '@coff/catalog';
-import type { Items, Project } from '@coff/project';
+import { solveCircuit, type Items, type Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { readText } from '../src/files.ts';
 import { readNumber } from '../src/number.ts';
 import { parseRoute, routeHash, type Route } from '../src/route.ts';
+import { clicked, pinsToSet, powerSource, withPin, type AllHands } from '../src/power.ts';
 import { SampleSource } from '../src/sample.ts';
 import * as texts from '../src/texts.ts';
 
@@ -79,6 +80,42 @@ describe('sample values', () => {
     const volts = board.pins.flatMap((p) => live.read('b', p.id)?.volts ?? []);
     expect(volts.length).toBe(2);
     expect(Math.max(...volts)).toBeLessThanOrEqual(3.3);
+  });
+});
+
+describe('power on', () => {
+  const read = (path: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, '../../..', path), 'utf8')) as Item;
+  const uno = read('boards/arduino/uno-r3/board.json');
+  const button = read('parts/generic/push-button-6mm/part.json');
+  const items: Items = new Map([uno, button].map((i) => [i.id, i]));
+  const project: Project = {
+    format: 1,
+    name: '',
+    items: [{ uid: 'u', item: uno.id, at: [0, 0], rot: 0 }, { uid: 'b', item: button.id, at: [100, 0], rot: 0 }],
+    wires: [{ id: 'w1', from: ['u', 'D2'], to: ['b', '1'], color: 'green' }, { id: 'w2', from: ['b', '4'], to: ['u', uno.pins.find((p) => p.kind === 'ground')!.id], color: 'black' }],
+  };
+  const live = (hands: AllHands) => powerSource(project, items, hands, solveCircuit(project, items, hands));
+
+  it('offers the pins that do something', () => {
+    expect(pinsToSet(uno, (p) => p === 'D2')).toEqual(['D2', 'D13']);
+    expect(pinsToSet(read('boards/raspberry-pi/pico/board.json'), () => false)).toEqual(['GP25']);
+  });
+
+  it('presses a button with a click in the drawing', () => {
+    let hands: AllHands = withPin(new Map(), 'u', 'D2', 'up');
+    expect(live(hands).read('u', 'D2')).toMatchObject({ on: true });
+    expect(live(hands).read('b', 'closed')).toEqual({ on: false });
+    hands = clicked(hands, project.items[1]!, button);
+    expect(live(hands).read('u', 'D2')).toMatchObject({ on: false });
+    expect(live(hands).read('b', 'closed')).toEqual({ on: true });
+    expect(live(hands).wire!('w1')! * 1000).toBeCloseTo(0.111, 2);
+    expect(live(clicked(hands, project.items[1]!, button)).read('u', 'D2')).toMatchObject({ on: true });
+  });
+
+  it('lets a pin without a wire do what was asked of it', () => {
+    expect(live(new Map()).read('u', 'D13')).toBeUndefined();
+    expect(live(withPin(new Map(), 'u', 'D13', 'high')).read('u', 'D13')).toEqual({ on: true, volts: 5 });
+    expect(live(new Map()).read('u', 'power')).toEqual({ on: true });
   });
 });
 

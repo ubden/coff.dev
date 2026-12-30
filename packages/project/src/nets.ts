@@ -51,8 +51,11 @@ export function buildNets(project: Project, items: Items): Nets {
   return last.nets;
 }
 
+/** What is one piece of metal without any wire: rows of a breadboard with the legs in them, joined pins. */
+export const buildPieces = (project: Project, items: Items): Nets => follow({ ...project, wires: [] }, items, true);
+
 /** Runs on every change, so pins are plain numbers here: first pin of the item plus its position in it. */
-function follow(project: Project, items: Items): Nets {
+function follow(project: Project, items: Items, all = false): Nets {
   const present: { placed: Placed; item: Item; first: number; layout: Layout; box: readonly number[] }[] = [];
   const byUid = new Map<string, (typeof present)[number]>();
   let count = 0;
@@ -101,7 +104,7 @@ function follow(project: Project, items: Items): Nets {
   // Wires inside an item only matter where something is connected to it.
   for (const { first, layout } of present) {
     for (const group of layout.joined) {
-      const used = group.find((i) => parent[first + i]);
+      const used = all ? group[0] : group.find((i) => parent[first + i]);
       if (used !== undefined) for (const i of group) join(first + used, first + i);
     }
   }

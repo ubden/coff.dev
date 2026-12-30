@@ -1,5 +1,5 @@
 import type { Category, PinKind, Text } from '@coff/catalog';
-import type { Band, FitLevel, WireColor } from '@coff/project';
+import type { Band, FitLevel, WireColor, Trouble } from '@coff/project';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
 
@@ -74,8 +74,6 @@ export const T = {
   zoomOut: t('Uzaklaştır', 'Zoom out'),
   fit: t('Hepsini göster', 'Show everything'),
   sample: t('Örnek değerler', 'Sample values'),
-  sampleNote: t('Örnek değerler gösteriliyor, gerçek ölçüm değil', 'Showing sample values, not real measurements'),
-  sampleHint: t('Canlı ekranın nasıl görüneceğini uydurma değerlerle gösterir.', 'Shows with made up values how the live screen looks.'),
   search: t('Ara', 'Search'),
   searchParts: t('Kart ya da parça ara', 'Search boards and parts'),
   nothingFound: t('Bununla eşleşen bir şey yok.', 'Nothing matches this.'),
@@ -123,7 +121,41 @@ export const T = {
   open: t('Sayfasını aç', 'Open its page'),
   autoWire: t('Kabloları benim için çek', 'Wire it for me'),
   autoWireDone: t('bağlandı', 'connected'),
-  noSimulation: t('Bu sürümde devre denetlenir ama program çalıştırılmaz. Simülasyon sonraki önizlemede.', 'This version checks the circuit but does not run programs. Simulation comes with a later preview.'),
+  noSimulation: t('Bu sürüm devreyi denetler ve hesaplar ama program çalıştırmaz. O, sonraki önizlemede gelecek.', 'This version checks and works out the circuit but does not run programs. That comes with a later preview.'),
+  // Power on
+  powerOn: t('Elektrik ver', 'Power on'),
+  powerHint: t('Devrendeki gerilim ve akımları hesaplar (E)', 'Works out the voltages and currents in your circuit (E)'),
+  powerNote: t('Kartta program yok. Pinleri sağdan sen aç, düğmelere çizimde tıkla.', 'There is no program on the board. Set the pins on the right and click buttons in the drawing.'),
+  powerShort: t('Kısa devre, elektriği kestik: {} pini ile GND arasında akımı sınırlayan bir şey yok.', 'Short circuit, the power is cut: nothing limits the current between pin {} and GND.'),
+  powerLost: t('Bu devrenin durağan hâli bulunamadı, değerler gösterilmiyor.', 'No steady state was found for this circuit, so no values are shown.'),
+  powerNow: t('Şu anda', 'Right now'),
+  powerPins: t('Kartın pinleri', 'Pins of the board'),
+  powerHands: t('Senin elinde', 'In your hands'),
+  powerSkipped: t('Bu parçaların çıkışı hesaplanmaz, yalnız çektikleri akım sayılır:', 'The outputs of these parts are not worked out, only the current they need counts:'),
+  powerNoBoard: t('Masada kart ya da pil yok, elektrik gelecek yer bulunamadı.', 'There is no board or battery on the desk, so nothing gives power.'),
+  powerAssumed: t('Kart USB ile besleniyor sayılır. Transistörün 100 kat yükselttiği ve pinlerin gerilimi düşürmediği varsayılır; gerçek devrede sayılar biraz farklı çıkar.', 'The board is taken to run on USB. A transistor is taken to amplify 100 times and pins to hold their voltage; in a real circuit the numbers differ a little.'),
+  pinIn: t('giriş', 'input'),
+  pinUp: t('İçindeki direnci aç (INPUT_PULLUP)', 'Switch on its inner resistor (INPUT_PULLUP)'),
+  pinFloats: t('boşta', 'floating'),
+  pinFloatsText: t('Bu uç hiçbir yere tutunmuyor. Gerçek kartta rastgele 0 ya da 1 okunur.', 'Nothing holds this end. A real board reads 0 or 1 by chance.'),
+  press: t('Bas', 'Press'),
+  release: t('Bırak', 'Let go'),
+  way: t('Yönü', 'Position'),
+  knob: t('Çevir', 'Turn'),
+  current: t('Akım', 'Current'),
+  heat: t('Isı', 'Heat'),
+  across: t('Üzerindeki gerilim', 'Voltage across it'),
+  gets: t('Aldığı gerilim', 'Voltage it gets'),
+  resistance: t('Direnci', 'Its resistance'),
+  lamp: t('Işık', 'Light'),
+  lampOn: t('yanıyor', 'on'),
+  lampDim: t('çok sönük', 'very dim'),
+  lampOff: t('sönük', 'off'),
+  motor: t('Motor', 'Motor'),
+  motorTurns: t('dönüyor', 'turning'),
+  motorWeak: t('gerilim az, dönmeyebilir', 'too few volts, it may not turn'),
+  motorStands: t('duruyor', 'standing still'),
+  noCurrent: t('Akım yok', 'No current'),
   // Item page
   overview: t('Tanıtım', 'Overview'),
   pins: t('Pinler', 'Pins'),
@@ -263,8 +295,19 @@ export const KEYS: [string, Text][] = [
   ['←↑↓→', t('bir delik kaydır, Shift ile beş delik', 'move by one hole, with Shift by five')],
   ['Delete', t('sil', 'remove')],
   ['F', t('hepsini ekrana sığdır', 'show everything')],
+  ['E', t('elektriği aç ya da kes', 'power on or off')],
   ['Esc', t('vazgeç', 'cancel')],
 ];
+
+/** What the currents break. {} stand for the place, the value and the limit. */
+export const OVERLOAD: Record<Trouble, Text> = {
+  light: t('LED yanar: içinden {1} mA geçiyor, en çok {2} mA dayanır. Önüne direnç koy ya da direnci büyüt.', 'The LED burns out: {1} mA flow through it, it survives {2} mA. Put a resistor in front of it or use a larger one.'),
+  pin: t('{0} pinine çok yük bindi: {1} mA, sınırı {2} mA.', 'Pin {0} carries too much: {1} mA, its limit is {2} mA.'),
+  rail: t('{0} hattı yetmiyor: {1} mA isteniyor, en çok {2} mA verir.', 'The {0} line is too weak: {1} mA are needed, it gives {2} mA at most.'),
+  heat: t('Fazla ısınıyor: {1} W, sınırı {2} W.', 'It gets too hot: {1} W, its limit is {2} W.'),
+  switch: t('{0} bacağından {1} mA geçiyor, en çok {2} mA dayanır.', '{1} mA flow through leg {0}, it survives {2} mA.'),
+  volts: t('Gerilim fazla: {1} V geliyor, en çok {2} V ister.', 'Too many volts: it gets {1} V and takes {2} V at most.'),
+};
 
 /** Plain words for functions the user meets on pins. */
 export const FUNCTION_HELP: [RegExp, Text][] = [

@@ -35,6 +35,19 @@ export function wirePoints(from: Point, to: Point, outFrom?: number, outTo?: num
   });
 }
 
+/** Points on a line, `gap` apart, the first one `start` after its beginning. */
+export function along(points: readonly Point[], gap: number, start: number): Point[] {
+  const out: Point[] = [];
+  let next = start;
+  for (let i = 1; i < points.length; i++) {
+    const [a, b] = [points[i - 1]!, points[i]!];
+    const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (; next <= long; next += gap) out.push([a[0] + ((b[0] - a[0]) * next) / (long || 1), a[1] + ((b[1] - a[1]) * next) / (long || 1)]);
+    next -= long;
+  }
+  return out;
+}
+
 /** Shortest distance from a point to a line through several points. */
 export function distanceTo(points: readonly Point[], [x, y]: Point): number {
   let best = Infinity;
