@@ -1,0 +1,176 @@
+import type { Shape } from './symbols/index.ts';
+
+/** Every text a user can read exists in both languages. */
+export interface Text {
+  tr: string;
+  en: string;
+}
+
+export type Lang = keyof Text;
+
+/** Millimetres. The origin is the top left corner of the item, y grows downwards. */
+export type Point = [x: number, y: number];
+
+export type PinKind =
+  | 'io' // digital input and output
+  | 'input' // input only
+  | 'output' // output only
+  | 'control' // reset, enable, boot
+  | 'supply' // power goes in here
+  | 'rail' // power comes out here
+  | 'ground'
+  | 'passive' // no direction: resistor lead, switch contact
+  | 'nc'; // not connected
+
+export type PinStyle =
+  | 'header' // hole with a header pin in it
+  | 'hole' // bare plated hole
+  | 'castellated' // half hole on the board edge
+  | 'socket' // black female header
+  | 'lead' // the wire leg of a loose part
+  | 'contact'; // breadboard contact
+
+export type Side = 'left' | 'right' | 'top' | 'bottom';
+
+export interface PinNote {
+  level: 'info' | 'caution' | 'danger';
+  text: Text;
+  source: string;
+}
+
+export interface Pin {
+  /** Unique in the item. On boards this is the name used in the maker's documents. */
+  id: string;
+  /** What is printed next to the pin. Left out when it equals the id. */
+  label?: string;
+  at: Point;
+  kind: PinKind;
+  style?: PinStyle;
+  /** Side on which the outside label stands. */
+  side?: Side;
+  /** Nominal voltage of a rail or supply pin. */
+  volts?: number;
+  /**
+   * Other jobs of the pin. The rules understand the words in BUS_FUNCTIONS and any name that starts
+   * with "ADC"; everything else is the maker's name and only shown.
+   */
+  functions?: string[];
+  notes?: PinNote[];
+}
+
+/** Fixed units per name, see LIMITS in limits.ts. */
+export interface Limit {
+  value: number;
+  /** Id of an entry in sources. */
+  source: string;
+  /** Page, table or section in that source. */
+  where?: string;
+  /** Condition under which the value holds. */
+  when?: Text;
+}
+
+export interface Source {
+  id: string;
+  title: string;
+  url: string;
+  /** Day the page was read, YYYY-MM-DD. */
+  accessed: string;
+}
+
+export type Outline =
+  | { shape: 'rect'; radius: number }
+  /** SVG path in millimetres. */
+  | { shape: 'path'; d: string };
+
+export type PcbColor = 'black' | 'blue' | 'green' | 'red' | 'white' | 'purple' | 'teal';
+
+/** A value the user can change on the placed item, for example the resistance. */
+export type Prop =
+  | { type: 'number'; label: Text; unit: string; default: number; min: number; max: number }
+  | { type: 'choice'; label: Text; default: string; options: { value: string; label: Text }[] };
+
+export type Category =
+  | 'board'
+  | 'breadboard'
+  | 'passive'
+  | 'led'
+  | 'switch'
+  | 'sensor'
+  | 'display'
+  | 'motor'
+  | 'sound'
+  | 'driver'
+  | 'module'
+  | 'power';
+
+export interface Review {
+  /** "checked": a second reader compared pins and limits with the sources. */
+  state: 'draft' | 'checked';
+  date: string;
+  /** What is still open. */
+  open?: string;
+}
+
+export interface GuideStep {
+  text: Text;
+  /** Pins this step talks about; the drawing highlights them. */
+  pins?: string[];
+}
+
+/** Words in `functions` that the wiring rules understand, the same on boards and on parts. */
+export const BUS_FUNCTIONS = [
+  'I2C SDA',
+  'I2C SCL',
+  'SPI MOSI',
+  'SPI MISO',
+  'SPI SCK',
+  'SPI CS',
+  'UART TX',
+  'UART RX',
+  'PWM',
+  /** Output voltage of a sensor that has to be measured. */
+  'ANALOG OUT',
+] as const;
+
+/** Contents of a board.json or part.json. One file feeds the 2D drawing, the 3D body and the rules. */
+export interface Item {
+  format: 1;
+  /** "<brand>/<model>", equal to the folder. */
+  id: string;
+  kind: 'board' | 'part';
+  brand: string;
+  name: string;
+  category: Category;
+  summary: Text;
+  /** Main chip of a board or module. */
+  chip?: string;
+  /** Extra words the search should find. */
+  aliases?: string[];
+  size: [width: number, height: number];
+  /** Circuit board under the drawing. Loose parts have none. */
+  pcb?: {
+    outline: Outline;
+    color: PcbColor;
+    /**
+     * Printed pin names. `size`: letter size (2), `gap`: distance from the pin (1.5), `max`: room for the
+     * name, longer names are printed smaller. `null`: the drawing prints them itself.
+     */
+    pinText?: { size?: number; gap?: number; max?: number } | null;
+  };
+  props?: Record<string, Prop>;
+  pins: Pin[];
+  /** Groups of pins that are one wire inside the item. */
+  joined?: string[][];
+  drawing: Shape[];
+  limits: Record<string, Limit>;
+  /** Addresses a part can have on the I2C bus, the one it is delivered with first: ["0x76", "0x77"]. */
+  i2c?: { addresses: string[]; source: string };
+  /** Behaviour model in the simulation. Missing: the item can be drawn and wired only. */
+  behaviour?: string;
+  /** Short wiring instructions. */
+  guide?: GuideStep[];
+  sources: Source[];
+  /** Where the outline and positions come from. */
+  drawingSource: string;
+  review: Review;
+}

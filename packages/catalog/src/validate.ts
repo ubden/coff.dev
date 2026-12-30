@@ -1,0 +1,179 @@
+import { isLimitName } from './limits.ts';
+import { BLEED, drawItem, defaultProps, symbolBoxes } from './compose.ts';
+import { SYMBOLS } from './symbols/index.ts';
+import type { Item, Text } from './types.ts';
+
+const KINDS = ['board', 'part'];
+const CATEGORIES = ['board', 'breadboard', 'passive', 'led', 'switch', 'sensor', 'display', 'motor', 'sound', 'driver', 'module', 'power'];
+const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground', 'passive', 'nc'];
+const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'];
+const SIDES = ['left', 'right', 'top', 'bottom'];
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'joined', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];
+const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes'];
+
+/** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
+export function validateItem(data: unknown, folder?: string): string[] {
+  const problems: string[] = [];
+  const bad = (where: string, what: string) => problems.push(`${where}: ${what}`);
+  if (typeof data !== 'object' || data === null) return ['the file is not an object'];
+  const item = data as Item;
+
+  const text = (where: string, t: Text | undefined) => {
+    if (!t || typeof t !== 'object') return bad(where, 'text is missing');
+    for (const lang of ['tr', 'en'] as const) {
+      const s = t[lang];
+      if (typeof s !== 'string' || !s.trim()) bad(where, `"${lang}" text is missing`);
+      else if (s !== s.trim()) bad(where, `"${lang}" text has spaces at the ends`);
+    }
+  };
+  const point = (where: string, p: unknown) => {
+    if (!Array.isArray(p) || p.length !== 2 || !p.every((v) => typeof v === 'number' && Number.isFinite(v))) {
+      bad(where, 'needs two numbers');
+      return false;
+    }
+    return true;
+  };
+
+  for (const key of Object.keys(item)) if (!ITEM_KEYS.includes(key)) bad(key, 'unknown field');
+  if (item.format !== 1) bad('format', 'must be 1');
+  if (!/^[a-z0-9][a-z0-9-]*\/[a-z0-9][a-z0-9-]*$/.test(item.id ?? '')) bad('id', 'must look like "brand/model" in small letters');
+  if (folder !== undefined && item.id !== folder) bad('id', `is "${item.id}" but the folder is "${folder}"`);
+  if (!KINDS.includes(item.kind)) bad('kind', 'must be board or part');
+  if (!CATEGORIES.includes(item.category)) bad('category', `unknown category "${item.category}"`);
+  if ((item.kind === 'board') !== (item.category === 'board')) bad('category', 'boards and only boards use the category "board"');
+  if (!item.brand) bad('brand', 'is missing');
+  if (!item.name) bad('name', 'is missing');
+  text('summary', item.summary);
+  if (!point('size', item.size)) return problems;
+
+  // Sources
+  const sources = new Set<string>();
+  if (!item.sources?.length) bad('sources', 'at least one source is needed');
+  for (const s of item.sources ?? []) {
+    if (sources.has(s.id)) bad(`source ${s.id}`, 'appears twice');
+    sources.add(s.id);
+    if (!s.title) bad(`source ${s.id}`, 'title is missing');
+    if (!/^https:\/\/\S+$/.test(s.url ?? '')) bad(`source ${s.id}`, 'needs an https address');
+    if (!DAY.test(s.accessed ?? '')) bad(`source ${s.id}`, 'needs the day it was read');
+  }
+  const cites = (where: string, id: string | undefined) => {
+    if (!id || !sources.has(id)) bad(where, `source "${id}" is not in the list of sources`);
+  };
+
+  // Pins
+  const pins = new Set<string>();
+  const spots = new Map<string, string>();
+  const [w, h] = item.size;
+  if (!Array.isArray(item.pins)) return [...problems, 'pins: is missing'];
+  for (const p of item.pins) {
+    const where = `pin ${p.id}`;
+    for (const key of Object.keys(p)) if (!PIN_KEYS.includes(key)) bad(where, `unknown field "${key}"`);
+    if (!p.id) bad(where, 'id is missing');
+    if (pins.has(p.id)) bad(where, 'id appears twice');
+    pins.add(p.id);
+    if (!PIN_KINDS.includes(p.kind)) bad(where, `unknown kind "${p.kind}"`);
+    if (p.style !== undefined && !PIN_STYLES.includes(p.style)) bad(where, `unknown style "${p.style}"`);
+    if (p.side !== undefined && !SIDES.includes(p.side)) bad(where, `unknown side "${p.side}"`);
+    if ((p.kind === 'rail' || p.kind === 'supply') && item.kind === 'board' && p.volts === undefined) bad(where, 'a power pin of a board needs "volts"');
+    if (point(where, p.at)) {
+      const [x, y] = p.at;
+      if (x < -0.01 || y < -0.01 || x > w + 0.01 || y > h + 0.01) bad(where, `stands outside the item (${x}, ${y})`);
+      const spot = `${x.toFixed(2)},${y.toFixed(2)}`;
+      if (spots.has(spot)) bad(where, `stands on the same spot as ${spots.get(spot)}`);
+      spots.set(spot, p.id);
+    }
+    for (const note of p.notes ?? []) {
+      if (!['info', 'caution', 'danger'].includes(note.level)) bad(where, `unknown note level "${note.level}"`);
+      text(`${where} note`, note.text);
+      cites(`${where} note`, note.source);
+    }
+  }
+  const joinedPins = new Set<string>();
+  for (const group of item.joined ?? []) {
+    if (group.length < 2) bad('joined', 'a group needs two pins or more');
+    for (const id of group) {
+      if (!pins.has(id)) bad('joined', `pin "${id}" does not exist`);
+      if (joinedPins.has(id)) bad('joined', `pin "${id}" is in two groups`);
+      joinedPins.add(id);
+    }
+  }
+
+  // Limits
+  for (const [name, limit] of Object.entries(item.limits ?? {})) {
+    const where = `limit ${name}`;
+    if (!isLimitName(name)) bad(where, 'unknown name');
+    if (typeof limit.value !== 'number' || !Number.isFinite(limit.value)) bad(where, 'value must be a number');
+    cites(where, limit.source);
+    if (limit.when) text(`${where} condition`, limit.when);
+  }
+  const low = item.limits?.supplyVoltsMin?.value;
+  const high = item.limits?.supplyVoltsMax?.value;
+  if (low !== undefined && high !== undefined && low > high) bad('limits', 'the lowest supply voltage is above the highest');
+
+  if (item.i2c) {
+    if (!item.i2c.addresses?.length) bad('i2c', 'needs an address');
+    for (const a of item.i2c.addresses ?? []) if (!/^0x[0-7][0-9a-f]$/.test(a)) bad('i2c', `"${a}" is not a 7-bit address like 0x3c`);
+    cites('i2c', item.i2c.source);
+    for (const f of ['I2C SDA', 'I2C SCL']) if (!item.pins.some((p) => p.functions?.includes(f))) bad('i2c', `no pin has the function "${f}"`);
+  }
+
+  // Props
+  for (const [name, p] of Object.entries(item.props ?? {})) {
+    text(`prop ${name}`, p.label);
+    if (p.type === 'choice') {
+      if (!p.options.some((o) => o.value === p.default)) bad(`prop ${name}`, 'the default is not one of the options');
+      for (const o of p.options) text(`prop ${name} option ${o.value}`, o.label);
+    } else if (p.type === 'number') {
+      if (p.default < p.min || p.default > p.max) bad(`prop ${name}`, 'the default is outside min and max');
+    } else bad(`prop ${name}`, 'unknown type');
+  }
+
+  // Drawing
+  const ids = new Set<string>();
+  for (const [i, s] of (item.drawing ?? []).entries()) {
+    const where = `drawing ${i} (${s.use})`;
+    if (!Object.hasOwn(SYMBOLS, s.use)) {
+      bad(where, 'unknown symbol');
+      continue;
+    }
+    point(where, s.at);
+    for (const [key, v] of Object.entries(s)) {
+      if (typeof v === 'string' && v.startsWith('$') && !Object.hasOwn(item.props ?? {}, v.slice(1))) bad(where, `"${key}" uses the unknown prop ${v}`);
+      if (key === 'light' && typeof v === 'string' && v.startsWith('pin')) {
+        const pin = v.slice(v.indexOf(':') + 1);
+        if (!pins.has(pin)) bad(where, `the light follows the unknown pin "${pin}"`);
+      }
+    }
+    if (s.id !== undefined) {
+      if (ids.has(s.id)) bad(where, `id "${s.id}" appears twice`);
+      if (pins.has(s.id)) bad(where, `id "${s.id}" is also a pin`);
+      ids.add(s.id);
+      text(`${where} title`, s.title);
+      text(`${where} info`, s.info);
+    }
+  }
+  if (!item.drawing?.length) bad('drawing', 'is empty');
+  if (!item.drawingSource?.trim()) bad('drawingSource', 'say where the shape and positions come from');
+
+  for (const [i, step] of (item.guide ?? []).entries()) {
+    text(`guide step ${i + 1}`, step.text);
+    for (const id of step.pins ?? []) if (!pins.has(id)) bad(`guide step ${i + 1}`, `pin "${id}" does not exist`);
+  }
+  if (!item.review || !['draft', 'checked'].includes(item.review.state) || !DAY.test(item.review.date ?? '')) bad('review', 'needs a state and a day');
+
+  // The drawing itself must work and stay near the item.
+  if (!problems.length) {
+    try {
+      const svg = JSON.stringify(drawItem(item, defaultProps(item)));
+      if (/NaN|Infinity|undefined/.test(svg)) bad('drawing', 'contains a broken number');
+      for (const { name, box } of symbolBoxes(item)) {
+        const [x, y, bw, bh] = box;
+        if (x < -BLEED || y < -BLEED || x + bw > w + BLEED || y + bh > h + BLEED) bad(`drawing ${name}`, 'reaches too far outside the item and would be cut off');
+      }
+    } catch (e) {
+      bad('drawing', `cannot be drawn: ${(e as Error).message}`);
+    }
+  }
+  return problems;
+}

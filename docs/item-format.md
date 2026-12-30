@@ -1,0 +1,55 @@
+# Writing a board or a part
+
+One JSON file describes a board or part completely: pins, limits, drawing, 3D body and texts.
+
+```
+boards/<brand>/<model>/board.json
+parts/<brand>/<model>/part.json      brand "generic" for things without a brand, such as a resistor
+```
+
+The types with all fields are in [types.ts](../packages/catalog/src/types.ts). Check a file and look at it:
+
+```
+node tools/check-items.ts --svg out <part of the folder name>     then open out/gallery.html
+```
+
+## Rules
+
+1. **Every number has a source.** Read the maker's datasheet or manual and write its address, the day you read it, and the page, table or section. A number without a source stays out; a gap is better than a guess.
+2. **Every text exists in Turkish and in English.** Write for somebody who sees the word for the first time: short sentences, what it does, what to watch out for.
+3. **Draw it yourself.** Take sizes from datasheets and mechanical drawings. Do not copy artwork (Fritzing pictures, pinout posters, photos). Do not draw brand logos; the model name in plain letters is fine.
+4. New files start with `"review": { "state": "draft", ... }`. It becomes `checked` when a second person has compared pins and limits with the sources.
+
+## Size and position
+
+- Everything is in millimetres. The origin is the top left corner, y grows downwards.
+- `size` covers the whole item including parts that stick out, for example a USB socket over the board edge or the antenna of a module. If the circuit board is smaller than that, give its `outline` as a path.
+- Put boards upright when their two long sides carry the pins (DevKitC, Nano, Pico) and as they are usually shown otherwise (Uno, Mega).
+- Header pins stand on a 2.54 mm grid relative to each other.
+
+## Pins
+
+- `id` is the name in the maker's documents (`GPIO33`, `D13`, `SDA`). If a name exists more than once, number it (`GND1`, `GND2`) and put the printed name in `label`.
+- `kind`: `io`, `input`, `output`, `control` (reset, enable), `supply` (power goes in), `rail` (power comes out), `ground`, `passive` (no direction: resistor leg, switch contact), `nc`.
+- A signal pin of a sensor is seen from the sensor: the echo pin of an ultrasonic sensor is an `output`.
+- `style`: `header` (default, hole with a pin), `hole` (bare hole), `castellated`, `socket` (female header; draw the strip with the `header` symbol), `lead` (leg of a loose part; draw it with `leg`), `contact` (breadboard).
+- `side`: where the label stands outside the item.
+- `functions`: the rules understand `I2C SDA`, `I2C SCL`, `SPI MOSI`, `SPI MISO`, `SPI SCK`, `SPI CS`, `UART TX`, `UART RX`, `PWM`, `ANALOG OUT` (sensor output that must be measured), and every name that starts with `ADC` (board pin that can measure). Other names are only shown.
+- `notes`: things a beginner would trip over. `danger` can damage something, `caution` causes wrong behaviour, `info` is good to know.
+- `joined`: pins that are the same wire inside the item, for example all GND pins.
+
+## Limits
+
+Only the names in [limits.ts](../packages/catalog/src/limits.ts) are allowed; the unit belongs to the name. `where` says where in the source the number stands, `when` under which condition it holds.
+
+## Drawing
+
+`drawing` is a list of symbols, first is lowest. `use` names the symbol, `at` is the middle of it, `rot` turns it clockwise in degrees. The symbols and their parameters are in [board.ts](../packages/catalog/src/symbols/board.ts) (things soldered on a board) and [loose.ts](../packages/catalog/src/symbols/loose.ts) (loose parts and bigger bodies); the JSON name of each is in [index.ts](../packages/catalog/src/symbols/index.ts).
+
+- Pads and printed pin names are drawn automatically from `pins`. `pcb.pinText` sets letter size and distance; `max` is the room for a name.
+- Give a symbol an `id`, `title` and `info` when it is worth clicking: main chip, regulator, connector, button, light. The info text says what it does in one to three sentences.
+- `"$name"` takes the value from `props`, for example the colour of an LED.
+- `light` connects a light to a signal: `power`, `pin:D13` (on while high) or `pin-low:D13` (on while low).
+- The 3D body comes from the same symbols, nothing else has to be drawn.
+
+[ESP32-DevKitC V4](../boards/espressif/esp32-devkitc-v4/board.json) is a complete example.

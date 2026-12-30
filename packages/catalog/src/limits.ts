@@ -1,0 +1,113 @@
+import type { Text } from './types.ts';
+
+export interface LimitInfo {
+  unit: string;
+  label: Text;
+  /** One plain sentence for somebody who sees the word for the first time. */
+  plain: Text;
+}
+
+/** The only names allowed in "limits". The unit is fixed so values can be compared. */
+export const LIMITS = {
+  supplyVoltsMin: {
+    unit: 'V',
+    label: { tr: 'En az besleme gerilimi', en: 'Lowest supply voltage' },
+    plain: { tr: 'Bundan azı verilirse çalışması beklenmez.', en: 'Below this it is not expected to work.' },
+  },
+  supplyVoltsMax: {
+    unit: 'V',
+    label: { tr: 'En çok besleme gerilimi', en: 'Highest supply voltage' },
+    plain: { tr: 'Bundan fazlası parçayı bozabilir.', en: 'More than this can damage it.' },
+  },
+  supplyMilliamps: {
+    unit: 'mA',
+    label: { tr: 'Çektiği akım', en: 'Current it draws' },
+    plain: { tr: 'Çalışırken kaynaktan çektiği akım.', en: 'Current it takes from the supply while working.' },
+  },
+  supplyMilliampsPeak: {
+    unit: 'mA',
+    label: { tr: 'Kısa süreli en yüksek akım', en: 'Short peak current' },
+    plain: { tr: 'Kaynak bu akımı da verebilmeli.', en: 'The supply must be able to deliver this too.' },
+  },
+  railMilliampsMax: {
+    unit: 'mA',
+    label: { tr: 'Kartın dışarı verebileceği akım', en: 'Current the board can supply' },
+    plain: { tr: 'Güç pininden bağlı parçalara giden toplam akım bunu geçmemeli.', en: 'Everything fed from the power pin together must stay below this.' },
+  },
+  logicVolts: {
+    unit: 'V',
+    label: { tr: 'Sinyal gerilimi', en: 'Signal voltage' },
+    plain: { tr: 'Pin "1" olduğunda çıkan gerilim.', en: 'Voltage on a pin that is "1".' },
+  },
+  ioVoltsMax: {
+    unit: 'V',
+    label: { tr: 'Pine verilebilecek en çok gerilim', en: 'Highest voltage on a pin' },
+    plain: { tr: 'Pine bundan fazlası gelirse yonga bozulabilir.', en: 'More than this on a pin can damage the chip.' },
+  },
+  inputHighVoltsMin: {
+    unit: 'V',
+    label: { tr: '"1" sayılan en az gerilim', en: 'Lowest voltage read as "1"' },
+    plain: { tr: 'Sinyal bunun altındaysa "1" olarak okunmayabilir.', en: 'A lower signal may not be read as "1".' },
+  },
+  ioMilliampsMax: {
+    unit: 'mA',
+    label: { tr: 'Bir pinden en çok akım (kesin sınır)', en: 'Most current from one pin (absolute limit)' },
+    plain: { tr: 'Bu sınıra hiç gelinmemeli.', en: 'Never design up to this value.' },
+  },
+  ioMilliampsSafe: {
+    unit: 'mA',
+    label: { tr: 'Bir pinden önerilen akım', en: 'Recommended current from one pin' },
+    plain: { tr: 'Rahatça kullanabileceğin akım.', en: 'Current you can use without worry.' },
+  },
+  ioMilliampsTotal: {
+    unit: 'mA',
+    label: { tr: 'Bütün pinlerden toplam akım', en: 'Current of all pins together' },
+    plain: { tr: 'Pinlerin hepsi birlikte bunu geçmemeli.', en: 'All pins together must stay below this.' },
+  },
+  adcVoltsMax: {
+    unit: 'V',
+    label: { tr: 'Ölçülebilen en çok gerilim', en: 'Highest voltage it can measure' },
+    plain: { tr: 'Analog pin bunun üstünü ayırt edemez.', en: 'An analog pin cannot tell higher voltages apart.' },
+  },
+  forwardVolts: {
+    unit: 'V',
+    label: { tr: 'Yanarken üstünde kalan gerilim', en: 'Voltage across it while lit' },
+    plain: { tr: 'Direnç hesabında bu gerilim çıkarılır.', en: 'Subtract this when you work out the resistor.' },
+  },
+  forwardMilliampsMax: {
+    unit: 'mA',
+    label: { tr: 'Sürekli en çok akım', en: 'Highest continuous current' },
+    plain: { tr: 'Bundan fazlası LED\'i yakar.', en: 'More than this burns the LED out.' },
+  },
+  reverseVoltsMax: {
+    unit: 'V',
+    label: { tr: 'Ters yönde en çok gerilim', en: 'Highest reverse voltage' },
+    plain: { tr: 'Ters bağlanınca dayanabildiği gerilim.', en: 'Voltage it survives when connected backwards.' },
+  },
+  powerWattsMax: {
+    unit: 'W',
+    label: { tr: 'Harcayabileceği en çok güç', en: 'Most power it can handle' },
+    plain: { tr: 'Bundan fazlası parçayı aşırı ısıtır.', en: 'More than this overheats it.' },
+  },
+  switchVoltsMax: {
+    unit: 'V',
+    label: { tr: 'Anahtarlayabileceği en çok gerilim', en: 'Highest voltage it can switch' },
+    plain: { tr: 'Kontaklara bundan fazlası verilmemeli.', en: 'Do not put more than this on the contacts.' },
+  },
+  switchMilliampsMax: {
+    unit: 'mA',
+    label: { tr: 'Anahtarlayabileceği en çok akım', en: 'Most current it can switch' },
+    plain: { tr: 'Kontaklardan bundan fazla akım geçmemeli.', en: 'Do not pass more than this through the contacts.' },
+  },
+  capacityMilliampHours: {
+    unit: 'mAh',
+    label: { tr: 'Pil kapasitesi', en: 'Battery capacity' },
+    plain: { tr: 'Akıma bölersen kabaca kaç saat gittiğini bulursun.', en: 'Divide it by the current to estimate the hours it lasts.' },
+  },
+} as const satisfies Record<string, LimitInfo>;
+
+export type LimitName = keyof typeof LIMITS;
+
+export function isLimitName(name: string): name is LimitName {
+  return Object.hasOwn(LIMITS, name);
+}
