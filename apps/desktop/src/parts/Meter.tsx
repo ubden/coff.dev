@@ -1,0 +1,381 @@
+import { nameOf, waveOf, type End, type Items, type Project, type Trace, type Wave } from '@coff/project';
+import { useEffect, useRef, useState } from 'react';
+import { touch, type Leads } from '../leads.ts';
+import type { Run } from '../run.ts';
+import { useApp, useText } from '../store.ts';
+import { T } from '../texts.ts';
+import { Icon } from './Icon.tsx';
+import { useNumber, usePercent } from './Pins.tsx';
+
+/**
+ * Colours of the red leads, checked against both backgrounds and for colour blindness. Three is as many
+ * as everybody can tell apart; the letters say it again.
+ */
+export const LEADS = [
+  { letter: 'A', dark: '#338ced', light: '#257de0' },
+  { letter: 'B', dark: '#e76624', light: '#f47230' },
+  { letter: 'C', dark: '#00a888', light: '#00b894' },
+] as const;
+
+/** Seconds that fit on the screen. */
+const SPANS = [1, 2, 5].flatMap((n) => [-6, -5, -4, -3, -2, -1, 0, 1].map((e) => n * 10 ** e)).sort((a, b) => a - b).slice(2, 23);
+/** Moments that are looked at for a frequency. */
+const MOMENTS = 20_000;
+/** Below this the wave stands still on the screen, above it moves with the time. */
+const STANDS = 0.6;
+
+const nice = (least: number) => SPANS.find((s) => s >= least * 0.999) ?? SPANS.at(-1)!;
+
+interface Channel {
+  place: number;
+  letter: string;
+  color: string;
+  end: End;
+}
+
+/** A channel with its recorded volts. */
+interface Line extends Channel {
+  read: (i: number) => number;
+}
+
+interface Screen {
+  from: number;
+  span: number;
+  low: number;
+  high: number;
+}
+
+interface Props {
+  run: Run;
+  leads: Leads;
+  project: Project;
+  items: Items;
+  blackNext: boolean;
+  setBlackNext: (next: boolean) => void;
+  setLeads: (leads: Leads) => void;
+  onClose: () => void;
+}
+
+/** Voltmeter and oscilloscope in one: the leads sit on pins of the drawing. */
+export function Meter({ run, leads, project, items, blackNext, setBlackNext, setLeads, onClose }: Props) {
+  const text = useText();
+  const look = useApp((s) => s.look);
+  const number = useNumber();
+  const percent = usePercent();
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [chosen, setChosen] = useState<number | null>(null);
+  const over = useRef<number | null>(null);
+
+  const black = leads.black;
+  const channels: Channel[] = leads.red.flatMap((end, place) => {
+    if (!end) return [];
+    const { letter, dark, light } = LEADS[place]!;
+    return [{ place, letter, color: look === 'light' ? light : dark, end }];
+  });
+
+  const trace = run.trace;
+  const waves = new Map<number, Wave>();
+  if (trace)
+    for (const c of channels) {
+      const read = run.reader(c.end, black);
+      if (!read) continue;
+      const oldest = trace.time(Math.max(0, trace.length - MOMENTS));
+      const look = (span: number) => waveOf(trace, read, Math.max(run.time - span, oldest), run.time);
+      // A short look follows a change at once, slow waves need a longer one.
+      const wave = [1, 20].map((s) => look(s * run.pace)).find((w) => w?.hertz) ?? look(chosen ?? 5 * run.pace);
+      if (wave) waves.set(c.place, wave);
+    }
+  const first = channels.map((c) => waves.get(c.place)).find((w) => w?.hertz);
+  const span = chosen ?? nice(first?.hertz ? 3 / first.hertz : 5 * run.pace);
+  const floats = (c: Channel) => run.solved.volts(...c.end) === undefined || (black && run.solved.volts(...black) === undefined);
+  const shown = channels.filter((c) => !floats(c));
+
+  const state = { shown, span, black, hertz: first?.hertz, lead: first && channels.find((c) => waves.get(c.place) === first) };
+  const latest = useRef(state);
+  latest.current = state;
+  const scale = useRef<{ low: number; high: number }>({ low: 0, high: 5 });
+
+  const draw = () => {
+    const c = canvas.current;
+    if (!c) return;
+    const { shown, span, black, hertz, lead } = latest.current;
+    const lines = shown.flatMap((s): Line[] => {
+      const read = run.reader(s.end, black);
+      return read ? [{ ...s, read }] : [];
+    });
+    const trace = run.trace;
+    let from = run.time - span;
+    const guide = lead && run.reader(lead.end, black);
+    if (trace && guide && hertz && span * hertz >= 1 && span <= STANDS * run.pace) {
+      const wave = waveOf(trace, guide, Math.max(from - 2.2 / hertz, trace.time(0)), run.time);
+      const start = wave?.rises.findLast((t) => t + 0.9 * span <= run.time);
+      if (start !== undefined) from = start - 0.1 * span;
+    }
+    scale.current = fitScale(trace, lines, from, span, scale.current);
+    paint(c, trace, lines, { from, span, ...scale.current }, over.current, { text, number });
+  };
+  useEffect(() => run.source.subscribe(draw), [run]);
+  useEffect(draw);
+  useEffect(() => {
+    const size = new ResizeObserver(draw);
+    size.observe(canvas.current!);
+    return () => size.disconnect();
+  }, []);
+
+  const step = (by: number) => setChosen(SPANS[Math.max(0, Math.min(SPANS.length - 1, SPANS.indexOf(nice(span)) + by))]!);
+  const hover = (x: number | null) => {
+    over.current = x;
+    draw();
+  };
+
+  return (
+    <section className="meter" aria-label={text(T.meter)}>
+      <header>
+        <strong>{text(T.meter)}</strong>
+        <TimeSwitch run={run} />
+        <div className="spans" role="group" aria-label={text(T.span)}>
+          <button type="button" className="button plain" aria-label={text(T.spanLess)} title={text(T.spanLess)} onClick={() => step(-1)}>
+            <Icon name="minus" />
+          </button>
+          <button type="button" className="chip" aria-pressed={chosen === null} title={text(T.spanAuto)} onClick={() => setChosen(chosen === null ? span : null)}>
+            {seconds(span, number)}
+          </button>
+          <button type="button" className="button plain" aria-label={text(T.spanMore)} title={text(T.spanMore)} onClick={() => step(1)}>
+            <Icon name="plus" />
+          </button>
+        </div>
+        <button type="button" className="button plain" aria-label={text(T.close)} title={text(T.close)} onClick={onClose}>
+          <Icon name="close" />
+        </button>
+      </header>
+      <div className="scope">
+        <canvas ref={canvas} role="img" aria-label={text(T.scope)} onPointerMove={(e) => hover(e.nativeEvent.offsetX)} onPointerLeave={() => hover(null)} />
+        {!channels.length && <p>{text(T.meterEmpty)}</p>}
+      </div>
+      <ul className="leads">
+        {channels.map((c) => {
+          const wave = waves.get(c.place);
+          const volts = run.solved.volts(...c.end);
+          const zero = black ? run.solved.volts(...black) : 0;
+          const known = volts !== undefined && zero !== undefined;
+          const facts = known && wave ? [...(wave.hertz ? [hertzText(wave.hertz, number), percent(wave.duty!)] : []), ...(wave.high - wave.low > 0.05 ? [`${tidy(wave.low, number)} ${wave.low < 0 ? '…' : '–'} ${tidy(wave.high, number)} V`] : [])] : [];
+          return (
+            <li key={c.place}>
+              <i style={{ background: c.color }}>{c.letter}</i>
+              <span>
+                <b>{known ? `${tidy(wave?.hertz ? wave.mean : volts - zero, number)} V` : text(T.pinFloats)}</b>
+                <em>{facts.length ? facts.join(' · ') : endName(c.end, project, items, text)}</em>
+              </span>
+              <button type="button" className="button plain" aria-label={`${text(T.leadOff)}: ${endName(c.end, project, items, text)}`} title={text(T.leadOff)} onClick={() => setLeads(touch(leads, c.end, false))}>
+                <Icon name="close" size={14} />
+              </button>
+            </li>
+          );
+        })}
+        <li className="black">
+          <button type="button" className="chip" aria-pressed={blackNext} onClick={() => (black ? setLeads({ ...leads, black: null }) : setBlackNext(!blackNext))}>
+            <i />
+            {black ? endName(black, project, items, text) : blackNext ? text(T.blackNext) : text(T.blackGround)}
+            {black && <Icon name="close" size={14} />}
+          </button>
+        </li>
+      </ul>
+    </section>
+  );
+}
+
+const PACES = [1, 0.1, 0.01, 0.001];
+
+/** Lets the time run slower, or stops it. */
+export function TimeSwitch({ run }: { run: Run }) {
+  const text = useText();
+  return (
+    <div className="times">
+      <button type="button" className="button plain" aria-label={text(run.paused ? T.timeGo : T.timeStop)} title={text(run.paused ? T.timeGo : T.timeStop)} aria-pressed={run.paused} onClick={() => run.setPaused(!run.paused)}>
+        <Icon name={run.paused ? 'play' : 'pause'} />
+      </button>
+      <div className="switch" role="group" aria-label={text(T.pace)}>
+        {PACES.map((pace) => (
+          <button key={pace} type="button" aria-pressed={run.pace === pace} title={pace === 1 ? text(T.paceReal) : text(T.paceSlow).replace('{}', String(1 / pace))} onClick={() => run.setPace(pace)}>
+            {pace === 1 ? '1×' : `1/${1 / pace}`}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type Say = ReturnType<typeof useText>;
+type Digits = (n: number) => string;
+
+function endName([uid, pin]: End, project: Project, items: Items, text: Say): string {
+  const placed = project.items.find((i) => i.uid === uid);
+  const item = placed && items.get(placed.item);
+  return item ? `${item.kind === 'board' ? '' : `${text(nameOf(placed, item))} `}${pin}`.trim() : pin;
+}
+
+/** Three digits, and nothing below a millivolt. */
+const tidy = (v: number, number: Digits) => number(Math.abs(v) < 5e-4 ? 0 : Math.abs(v) < 1 ? Math.round(v * 1000) / 1000 : Number(v.toPrecision(3)));
+
+function seconds(s: number, number: Digits): string {
+  const [size, unit] = s >= 1 ? [1, 's'] : s >= 1e-3 ? [1e-3, 'ms'] : [1e-6, 'µs'];
+  return `${number(Number((s / size).toPrecision(3)))} ${unit}`;
+}
+
+const hertzText = (hz: number, number: Digits) => (hz >= 1000 ? `${number(Number((hz / 1000).toPrecision(3)))} kHz` : `${number(Number(hz.toPrecision(3)))} Hz`);
+
+/** Steps of 1, 2 or 5 that part the height into two to six. */
+function stepOf(height: number): number {
+  const ten = 10 ** Math.floor(Math.log10(height / 3));
+  return [1, 2, 5, 10].map((n) => n * ten).find((s) => height / s <= 6) ?? 10 * ten;
+}
+
+/** Volts from the bottom to the top of the screen. It stays as it is while everything fits well. */
+function fitScale(trace: Trace | undefined, shown: Line[], from: number, span: number, now: { low: number; high: number }): { low: number; high: number } {
+  if (!trace?.length || !shown.length) return now;
+  let [low, high] = [0, 0];
+  const last = Math.min(trace.length - 1, trace.find(from + span));
+  for (const c of shown)
+    for (let i = Math.max(0, trace.find(from) - 1); i <= last; i++) {
+      const v = c.read(i);
+      if (v < low) low = v;
+      if (v > high) high = v;
+    }
+  const height = Math.max(high - low, 0.5);
+  if (low >= now.low - 1e-9 && high <= now.high + 1e-9 && height > (now.high - now.low) * 0.45) return now;
+  const step = stepOf(height);
+  return { low: Math.floor(low / step + 0.02) * step, high: Math.max(Math.ceil(high / step - 0.02), 1) * step };
+}
+
+function paint(canvas: HTMLCanvasElement, trace: Trace | undefined, shown: Line[], { from, span, low, high }: Screen, over: number | null, { text, number }: { text: Say; number: Digits }): void {
+  const [w, h] = [canvas.clientWidth, canvas.clientHeight];
+  const ratio = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) [canvas.width, canvas.height] = [Math.round(w * ratio), Math.round(h * ratio)];
+  const g = canvas.getContext('2d')!;
+  const style = getComputedStyle(canvas);
+  const ink = (name: string) => style.getPropertyValue(name).trim();
+  g.setTransform(ratio, 0, 0, ratio, 0, 0);
+  g.clearRect(0, 0, w, h);
+  if (w < 80 || h < 40) return;
+  const [left, right, top, bottom] = [44, w - 26, 12, h - 22];
+  const x = (t: number) => left + ((t - from) / span) * (right - left);
+  const y = (v: number) => bottom - ((v - low) / (high - low)) * (bottom - top);
+
+  g.font = `400 12px ${ink('--sans')}`;
+  g.lineWidth = 1;
+  const step = stepOf(high - low);
+  g.textAlign = 'right';
+  g.textBaseline = 'middle';
+  for (let v = Math.ceil(low / step - 1e-6) * step; v <= high + step * 1e-6; v += step) {
+    g.strokeStyle = ink(Math.abs(v) < step * 1e-6 ? '--edge-strong' : '--edge');
+    g.beginPath();
+    g.moveTo(left, Math.round(y(v)) + 0.5);
+    g.lineTo(right, Math.round(y(v)) + 0.5);
+    g.stroke();
+    g.fillStyle = ink('--soft');
+    g.fillText(`${number(Number(v.toFixed(3)))} V`, left - 6, y(v));
+  }
+  g.strokeStyle = ink('--edge');
+  g.beginPath();
+  for (let i = 0; i <= 5; i++) {
+    const at = Math.round(left + ((right - left) * i) / 5) + 0.5;
+    g.moveTo(at, top);
+    g.lineTo(at, bottom);
+  }
+  g.stroke();
+  g.fillStyle = ink('--soft');
+  g.textBaseline = 'alphabetic';
+  g.textAlign = 'center';
+  g.fillText(text(T.perBox).replace('{}', seconds(span / 5, number)), (left + right) / 2, h - 5);
+  if (!trace?.length) return;
+
+  const first = Math.max(0, trace.find(from) - 1);
+  const last = Math.min(trace.length - 1, trace.find(from + span));
+  g.save();
+  g.beginPath();
+  g.rect(left, top - 4, right - left, bottom - top + 8);
+  g.clip();
+  g.lineWidth = 2;
+  g.lineJoin = 'round';
+  for (const c of shown) {
+    g.strokeStyle = c.color;
+    g.beginPath();
+    // Many moments share one column of the screen: its lowest and its highest point are enough.
+    let column = Number.NaN;
+    let [least, most, end] = [0, 0, 0];
+    const close = () => {
+      if (Number.isNaN(column)) return;
+      if (most - least > 0.5) {
+        g.lineTo(column, least);
+        g.lineTo(column, most);
+      }
+      g.lineTo(column, end);
+    };
+    for (let i = first; i <= last; i++) {
+      const at = Math.round(x(trace.time(i)) * 2) / 2;
+      const high = y(c.read(i));
+      if (at !== column) {
+        close();
+        g.lineTo(at, high);
+        [column, least, most] = [at, high, high];
+      }
+      [least, most, end] = [Math.min(least, high), Math.max(most, high), high];
+    }
+    close();
+    g.stroke();
+  }
+  g.restore();
+
+  // Letters at the ends, moved apart where the lines meet.
+  let taken = -Infinity;
+  g.font = `600 13px ${ink('--sans')}`;
+  g.textAlign = 'left';
+  g.textBaseline = 'middle';
+  for (const { c, at } of shown.map((c) => ({ c, at: y(c.read(last)) })).sort((a, b) => a.at - b.at)) {
+    const place = Math.min(Math.max(at, taken + 14, top + 2), bottom);
+    taken = place;
+    g.fillStyle = c.color;
+    g.fillRect(right + 4, place - 6, 3, 12);
+    g.fillStyle = ink('--text');
+    g.fillText(c.letter, right + 11, place);
+  }
+
+  if (over === null || over < left || over > right || !shown.length) return;
+  const time = from + ((over - left) / (right - left)) * span;
+  if (time < trace.time(0)) return;
+  const i = Math.max(0, trace.find(time) - 1);
+  g.strokeStyle = ink('--soft');
+  g.lineWidth = 1;
+  g.beginPath();
+  g.moveTo(Math.round(over) + 0.5, top);
+  g.lineTo(Math.round(over) + 0.5, bottom);
+  g.stroke();
+  g.font = `500 13px ${ink('--sans')}`;
+  const rows = shown.map((c) => ({ c, words: `${tidy(between(trace, c, i, time), number)} V` }));
+  const wide = Math.max(...rows.map((r) => g.measureText(r.words).width)) + 38;
+  const tall = rows.length * 19 + 10;
+  const box = over + 12 + wide > right ? over - 12 - wide : over + 12;
+  g.fillStyle = ink('--panel');
+  g.strokeStyle = ink('--edge-strong');
+  g.beginPath();
+  g.roundRect(box, top + 6, wide, tall, 8);
+  g.fill();
+  g.stroke();
+  rows.forEach(({ c, words }, n) => {
+    const line = top + 6 + 14 + n * 19;
+    g.fillStyle = c.color;
+    g.fillRect(box + 9, line - 6, 3, 12);
+    g.fillStyle = ink('--soft');
+    g.fillText(c.letter, box + 16, line);
+    g.fillStyle = ink('--text');
+    g.fillText(words, box + 30, line);
+  });
+}
+
+/** The voltage between two recorded moments. */
+function between(trace: Trace, c: Line, i: number, time: number): number {
+  const next = Math.min(i + 1, trace.length - 1);
+  const [a, b] = [trace.time(i), trace.time(next)];
+  const [from, to] = [c.read(i), c.read(next)];
+  return b > a ? from + (to - from) * Math.min(1, Math.max(0, (time - a) / (b - a))) : to;
+}

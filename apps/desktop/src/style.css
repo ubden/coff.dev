@@ -184,11 +184,59 @@ select { height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid va
 .shelf-hint { padding: 8px 12px; border-top: 1px solid var(--edge); color: var(--soft); font-size: 13px; }
 .thumb { display: grid; place-items: center; pointer-events: none; }
 .ghost { position: fixed; z-index: 20; translate: -50% -50%; pointer-events: none; opacity: .9; }
-.stage { grid-row: 2; grid-column: 2; position: relative; min-width: 0; overflow: hidden; }
+.stage { grid-row: 2; grid-column: 2; position: relative; min-width: 0; overflow: hidden; container-type: inline-size; }
 .drawing { position: absolute; inset: 0; overflow: hidden; }
 .drawing canvas { display: block; outline: 0; }
 .empty { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; display: grid; justify-items: center; gap: 4px; color: var(--soft); pointer-events: none; text-align: center; padding: 20px; }
 .empty strong { color: var(--text); font-size: 20px; font-weight: 600; }
+/* The meter takes its place from the drawing, so that it hides nothing. */
+.stage.metering { display: grid; grid-template-rows: minmax(0, 1fr) 232px; }
+.stage.metering .drawing { position: relative; inset: auto; }
+.stage.metering .zoom, .stage.metering .ribbon.low { bottom: 244px; }
+.stage.metering .empty { bottom: 232px; }
+.meter { grid-row: 2; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 266px; min-height: 0; background: var(--panel); border-top: 1px solid var(--edge); }
+.meter header { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px 16px; padding: 6px 8px 0 14px; }
+.meter header strong { font-weight: 600; white-space: nowrap; }
+.meter header .button:last-child { margin-left: auto; }
+.spans { display: flex; align-items: center; gap: 2px; }
+.spans .chip { min-width: 74px; font-variant-numeric: tabular-nums; }
+.scope { position: relative; min-width: 0; min-height: 0; margin: 4px 0 8px 14px; }
+.scope canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 8px; background: var(--deep); cursor: crosshair; }
+.scope p { position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content; max-width: 34ch; padding: 6px 12px; border-radius: 8px; background: var(--deep); color: var(--soft); text-align: center; pointer-events: none; }
+.leads { display: grid; align-content: start; gap: 4px; padding: 2px 8px 8px 14px; overflow-y: auto; }
+.leads li { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: 10px; }
+.leads i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; color: #0a1418; font: 600 13px var(--sans); }
+.leads span { display: grid; line-height: 1.25; }
+.leads b { font-size: 19px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.leads em { font-style: normal; color: var(--soft); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.leads li > .button { position: absolute; top: 0; right: 0; padding: 4px; }
+.leads .black { display: block; margin-top: 4px; }
+.leads .black .chip { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; }
+.leads .black i { width: 10px; height: 10px; border-radius: 50%; background: #2a3338; box-shadow: 0 0 0 1.5px var(--soft); }
+.times { display: flex; align-items: center; gap: 4px; }
+.times .switch { margin: 0; }
+.times .switch button { padding: 3px 9px; font-size: 14px; font-variant-numeric: tabular-nums; }
+@container (max-width: 660px) {
+  .meter { grid-template-columns: minmax(0, 1fr) 226px; }
+  .meter header { gap: 4px; }
+  .meter header strong { display: none; }
+  .leads li { gap: 7px; }
+  .leads em { font-size: 12.5px; }
+}
+@container (max-width: 500px) {
+  .stage.metering .zoom { display: none; }
+  .meter { grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .meter header { overflow-x: auto; scrollbar-width: none; }
+  .times .switch button { padding: 3px 6px; }
+  .spans .chip { min-width: 60px; padding: 4px 8px; }
+  .scope { margin-right: 14px; }
+  .leads { display: flex; align-items: center; gap: 12px; overflow: auto hidden; scrollbar-width: none; }
+  .leads li { flex: none; }
+  .leads em { display: none; }
+  .leads span + .button { position: static; }
+  .leads li { grid-template-columns: 22px auto auto; }
+  .leads .black { margin: 0; }
+}
 .zoom { position: absolute; right: 12px; bottom: 12px; display: grid; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 2px; }
 .ribbon { position: absolute; top: 12px; left: 50%; translate: -50% 0; padding: 5px 14px; border-radius: 99px; background: var(--warm); color: var(--on-warm); font-size: 14px; white-space: nowrap; pointer-events: none; }
 .ribbon.short { background: #bd2f26; color: #fff; }
@@ -277,6 +325,14 @@ meter::-webkit-meter-suboptimum-value { background: var(--caution); }
 .pin-name:hover { color: var(--pick); }
 .pin-name em { color: var(--soft); font-style: normal; font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .hand { display: grid; gap: 6px; margin-top: 10px; }
+.set-pins li { flex-wrap: wrap; }
+.set-pins .switch button, .now > .switch button { padding: 4px 9px; }
+.set-pins .pulse { flex: 1 0 100%; padding: 2px 0 8px; }
+.turn.pulse { gap: 8px; }
+.now > .pulse { margin-top: 10px; }
+.pulse > em { color: var(--soft); }
+.speeds { display: flex; flex-wrap: wrap; gap: 5px; }
+.speeds .chip { font-variant-numeric: tabular-nums; }
 .turn { display: grid; gap: 2px; }
 .turn span { display: flex; justify-content: space-between; color: var(--soft); font-size: 14px; }
 .turn b { font-weight: 500; color: var(--text); }
@@ -526,6 +582,11 @@ code, .code { font-variant-ligatures: none; }
   .sum { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
+  .toolbar { gap: 0; padding: 0 6px; }
+  .toolbar .button { padding-inline: 6px; }
+  .toolbar .switch button { padding: 4px 8px; }
+  .toolbar .title { margin: 0 2px; }
+  .toggle { margin-left: 4px; padding: 0 8px; }
   .kits a { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 18px; }
   .kits a > .thumb { grid-row: auto; justify-self: center; }
   .bar { gap: 6px; }

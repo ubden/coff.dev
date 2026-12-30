@@ -39,6 +39,31 @@ export interface Solved {
   skipped: string[];
 }
 
+/** The mean of stretches of time of the same length, the latest one last. */
+export function meanOf(list: readonly Solved[]): Solved {
+  const last = list.at(-1)!;
+  if (list.length < 2 || !last.settled || last.short) return last;
+  const mean = (read: (s: Solved) => number | undefined): number | undefined => {
+    const known = list.map(read).filter((x) => x !== undefined);
+    return read(last) === undefined && known.length < list.length / 2 ? undefined : known.reduce((a, b) => a + b, 0) / known.length;
+  };
+  const worst = new Map<string, Overload>();
+  for (const o of list.flatMap((s) => s.overloads)) {
+    const key = `${o.uid} ${o.kind} ${o.pin ?? ''}`;
+    if (!(worst.get(key)?.value! >= o.value)) worst.set(key, o);
+  }
+  return {
+    ...last,
+    volts: (uid, pin) => mean((s) => s.volts(uid, pin)),
+    amps: (uid, pin) => mean((s) => s.amps(uid, pin))!,
+    most: (uid, pin) => Math.max(...list.map((s) => s.most(uid, pin))),
+    wire: (id) => mean((s) => s.wire(id))!,
+    light: (uid, pin) => mean((s) => s.light(uid, pin)),
+    watts: (uid) => mean((s) => s.watts(uid))!,
+    overloads: [...worst.values()],
+  };
+}
+
 /** Limits that the currents break. */
 export function overloadsOf(present: { placed: Placed; item: Item }[], solved: Solved): Overload[] {
   const out: Overload[] = [];

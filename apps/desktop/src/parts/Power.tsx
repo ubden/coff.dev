@@ -1,16 +1,21 @@
 import type { Item } from '@coff/catalog';
-import { buildNets, hasContacts, isKnob, isTwoWay, nameOf, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
+import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, nameOf, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
 import { useText } from '../store.ts';
-import { fedVolts, isFed, pinsToSet, withContact, withHands, withPin, type AllHands } from '../power.ts';
+import { fedVolts, isFed, isPulse, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin } from '../power.ts';
+import type { Run } from '../run.ts';
 import { OVERLOAD, T } from '../texts.ts';
 import { Icon } from './Icon.tsx';
-import { useNumber } from './Pins.tsx';
+import { TimeSwitch } from './Meter.tsx';
+import { useNumber, usePercent } from './Pins.tsx';
 
 export interface PowerState {
   hands: AllHands;
   setHands: (hands: AllHands) => void;
   solved: Solved;
+  run: Run;
+  /** The meter is open and has the switch for the time. */
+  metering: boolean;
 }
 
 interface Place extends PowerState {
@@ -24,8 +29,12 @@ const useRound = () => {
   return (v: number) => number(Math.abs(v) < 5e-4 ? 0 : Number(v.toPrecision(3)));
 };
 
-/** A pin of a board: input, 0 or 1. */
-export function PinSwitch({ hands, setHands, placed, pin }: Pick<Place, 'hands' | 'setHands' | 'placed'> & { pin: string }) {
+type Setting = Pick<Place, 'hands' | 'setHands' | 'placed' | 'item'> & { pin: string };
+
+const canPulse = (item: Item, pin: string): boolean => !!item.pins.find((p) => p.id === pin)?.functions?.includes('PWM');
+
+/** A pin of a board: input, 0, 1 or switching by itself. */
+export function PinSwitch({ hands, setHands, placed, item, pin }: Setting) {
   const text = useText();
   const state = hands.get(placed.uid)?.pins?.[pin];
   const options = [
@@ -40,6 +49,44 @@ export function PinSwitch({ hands, setHands, placed, pin }: Pick<Place, 'hands' 
           {label}
         </button>
       ))}
+      {canPulse(item, pin) && (
+        <button type="button" aria-pressed={isPulse(state)} onClick={() => isPulse(state) || setHands(withPin(hands, placed.uid, pin, { duty: 128 / 255, hertz: pulseHertz(item, pin) }))}>
+          PWM
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** How long a switching pin is on, and how fast it switches. */
+export function PinPulse({ hands, setHands, placed, item, pin }: Setting) {
+  const text = useText();
+  const number = useNumber();
+  const percent = usePercent();
+  const state = hands.get(placed.uid)?.pins?.[pin];
+  if (!isPulse(state)) return null;
+  const usual = pulseHertz(item, pin);
+  const speeds = [1, 10, usual, 5000];
+  return (
+    <div className="turn pulse">
+      <label>
+        <span>
+          {text(T.pinShare)}
+          <b>{percent(state.duty)}</b>
+        </span>
+        <input type="range" min={0} max={255} step={1} value={Math.round(state.duty * 255)} onChange={(e) => setHands(withPin(hands, placed.uid, pin, { ...state, duty: e.target.valueAsNumber / 255 }))} />
+      </label>
+      <div className="speeds" role="group" aria-label={text(T.pinSpeed)}>
+        {speeds.map((hertz) => (
+          <button key={hertz} type="button" className="chip" aria-pressed={state.hertz === hertz} onClick={() => setHands(withPin(hands, placed.uid, pin, { ...state, hertz }))}>
+            {hertz >= 1000 ? `${number(hertz / 1000)} kHz` : `${number(hertz)} Hz`}
+          </button>
+        ))}
+      </div>
+      <em>
+        {text(T.pinWrite).split('{}')[0]}
+        <code>{`analogWrite(${pinInProgram(item, pin)}, ${Math.round(state.duty * 255)});`}</code>
+      </em>
     </div>
   );
 }
@@ -56,7 +103,8 @@ export function PinNow({ hands, setHands, solved, placed, item, pin }: Place & {
   return (
     <section className="now">
       <h3>{text(T.powerNow)}</h3>
-      {isIo && <PinSwitch hands={hands} setHands={setHands} placed={placed} pin={pin} />}
+      {isIo && <PinSwitch hands={hands} setHands={setHands} placed={placed} item={item} pin={pin} />}
+      {isIo && <PinPulse hands={hands} setHands={setHands} placed={placed} item={item} pin={pin} />}
       {isIo && (!state || state === 'up') && (
         <label className="check">
           <input type="checkbox" checked={state === 'up'} onChange={(e) => setHands(withPin(hands, placed.uid, pin, e.target.checked ? 'up' : undefined))} />
@@ -178,7 +226,8 @@ function useFacts(item: Item, uid: string, solved: Solved): [string, string][] {
     if (item.category === 'motor') {
       const volts = x === undefined || y === undefined ? 0 : Math.abs(x - y);
       const least = item.limits.supplyVoltsMin?.value ?? 0;
-      out.push([text(T.motor), text(volts < 0.3 ? T.motorStands : volts < least * 0.9 ? T.motorWeak : T.motorTurns)]);
+      const back = x !== undefined && y !== undefined && x < y;
+      out.push([text(T.motor), text(volts < 0.3 ? T.motorStands : volts < least * 0.9 ? T.motorWeak : back ? T.motorBack : T.motorTurns)]);
     }
   } else {
     const fed = fedVolts(item, uid, solved);
@@ -246,6 +295,12 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
         </button>
       )}
       <Overloads {...props} />
+      {!props.metering && (
+        <section className="now">
+          <h3>{text(T.pace)}</h3>
+          <TimeSwitch run={props.run} />
+        </section>
+      )}
       {boards.map(({ placed, item }) => {
         const pins = pinsToSet(item, (pin) => !!nets.of(placed.uid, pin));
         return (
@@ -262,7 +317,8 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
                         <code>{pin}</code>
                         <em>{volts !== undefined ? `${round(volts)} V` : asked || solved.short ? '' : text(T.pinFloats)}</em>
                       </button>
-                      <PinSwitch {...props} placed={placed} pin={pin} />
+                      <PinSwitch {...props} placed={placed} item={item} pin={pin} />
+                      <PinPulse {...props} placed={placed} item={item} pin={pin} />
                     </li>
                   );
                 })}

@@ -1,4 +1,4 @@
-import { Desk, type DeskEvents, type Target } from '@coff/canvas';
+import { Desk, type DeskEvents, type Probe, type Target } from '@coff/canvas';
 import type { End, Items, PinSource, Project } from '@coff/project';
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { useApp, useText } from '../store.ts';
@@ -10,6 +10,8 @@ interface Props {
   picked: Target | null;
   pointed?: End[];
   live?: PinSource | null;
+  /** Leads of the meter. */
+  probes?: Probe[];
   locked?: boolean;
   /** Changes when the view should show everything again. */
   fitKey?: string;
@@ -24,10 +26,11 @@ interface Props {
 }
 
 const NONE: End[] = [];
+const NO_PROBES: Probe[] = [];
 
 /** React shell around the drawing. */
 export function DeskView(props: Props) {
-  const { project, items, picked, pointed = NONE, live = null, locked = false, fitKey = '', wireFrom = null } = props;
+  const { project, items, picked, pointed = NONE, live = null, probes = NO_PROBES, locked = false, fitKey = '', wireFrom = null } = props;
   const host = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
   latest.current = props;
@@ -68,6 +71,7 @@ export function DeskView(props: Props) {
   useEffect(() => desk?.setLive(live), [desk, live, lang]);
   useEffect(() => desk?.pick(picked), [desk, picked]);
   useEffect(() => desk?.point(pointed), [desk, pointed]);
+  useEffect(() => desk?.probe(probes), [desk, probes]);
   useEffect(() => desk?.fit(undefined, true), [desk, fitKey]);
   useEffect(() => {
     if (!desk || !wireFrom) return;

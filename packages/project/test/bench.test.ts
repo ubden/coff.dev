@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Bench, type Hands } from '../src/index.ts';
+import { Bench, meanOf, waveOf, type Hands, type Trace } from '../src/index.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const ohms = (value: number) => ({ item: 'resistor', props: { ohms: value } });
@@ -105,5 +105,54 @@ describe('Bench', () => {
     const s = bench({ u: 'uno', p: 'press' }, 'u.5V-p.1 p.3-u.GND1', { p: { closed: [0] } });
     s.run(0.05);
     expect(s.look().short).toEqual({ uid: 'u', pin: '5V' });
+  });
+});
+
+describe('waveOf', () => {
+  const seen = (trace: Trace, from: number, to: number) => waveOf(trace, (i) => trace.volts(0, i), from, to)!;
+
+  it('reads the frequency and the share of a pin that switches', () => {
+    const b = bench({ u: 'uno', r: ohms(220), d: 'led' }, 'u.D3-r.1 r.2-d.A d.K-u.GND1', { u: { pins: { D3: { duty: 0.25, hertz: 490 } } } });
+    const trace = b.record([['u', 'D3']]);
+    b.run(0.1);
+    const w = seen(trace, 0, b.time);
+    expect(w.hertz).toBeCloseTo(490, 0);
+    expect(w.duty).toBeCloseTo(0.25, 2);
+    expect(w.mean).toBeCloseTo(1.25, 1);
+    expect([w.low, w.high].map(Math.round)).toEqual([0, 5]);
+    // A new frequency counts at once, without the old one.
+    b.setHands(new Map([['u', { pins: { D3: { duty: 0.5, hertz: 100 } } }]]));
+    b.run(0.1);
+    expect(seen(trace, 0, b.time).hertz).toBeCloseTo(100, 0);
+    // One that has stopped has none.
+    b.setHands(new Map([['u', { pins: { D3: 'low' } }]]));
+    b.run(0.1);
+    expect(seen(trace, 0, b.time).hertz).toBeUndefined();
+  });
+
+  it('sees no wave in a steady voltage or in one that only rises', () => {
+    const b = bench({ u: 'uno', r: ohms(10_000), c: farads(10e-6) }, 'u.5V-r.1 r.2-c.+ c.--u.GND1');
+    const trace = b.record([['c', '+'], ['u', '5V']]);
+    b.run(1);
+    expect(seen(trace, 0, 1).hertz).toBeUndefined();
+    expect(seen(trace, 0, 1).high).toBeCloseTo(5, 1);
+    expect(waveOf(trace, (i) => trace.volts(1, i), 0.001, 1)).toMatchObject({ rises: [] });
+  });
+});
+
+describe('meanOf', () => {
+  it('joins the numbers of several looks', () => {
+    const b = bench({ u: 'uno', r: ohms(220), d: 'led' }, 'u.D3-r.1 r.2-d.A d.K-u.GND1', { u: { pins: { D3: { duty: 0.5, hertz: 10 } } } });
+    // Each look sees either the light or the dark half.
+    const looks = [0, 1, 2, 3].map(() => (b.run(0.05), b.look()));
+    expect(looks.map((s) => Math.round(s.volts('u', 'D3')!))).toEqual([5, 0, 5, 0]);
+    expect(meanOf(looks).volts('u', 'D3')).toBeCloseTo(2.5, 1);
+    expect(meanOf(looks).light('d', 'A')).toBeCloseTo(looks[0]!.light('d', 'A')! / 2, 4);
+  });
+
+  it('keeps an overload that only one of them saw', () => {
+    const b = bench({ u: 'uno', d: 'led' }, 'u.D3-d.A d.K-u.GND1', { u: { pins: { D3: { duty: 0.5, hertz: 10 } } } });
+    const looks = [0, 1].map(() => (b.run(0.05), b.look()));
+    expect(meanOf(looks).overloads.map((o) => o.kind)).toContain('light');
   });
 });

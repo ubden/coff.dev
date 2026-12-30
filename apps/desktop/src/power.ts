@@ -1,37 +1,47 @@
 import { itemLights, limitOf, type Item } from '@coff/catalog';
-import { hasContacts, isTwoWay, type Hands, type Items, type PinSource, type PinState, type Placed, type Project, type Solved } from '@coff/project';
-
-export type AllHands = ReadonlyMap<string, Hands>;
+import { hasContacts, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Placed, type Project, type Pulse, type Solved } from '@coff/project';
 
 /** Volts from which a pin counts as 1 where the maker names no level. */
 const HIGH_VOLTS = 2;
 
-/** What the circuit does with power on, for the drawing. Everything is worked out, nothing is made up. */
-export function powerSource(project: Project, items: Items, hands: AllHands, solved: Solved): PinSource {
+/** Slower than this the eye sees the light go on and off. */
+const FLICKERS = 25;
+
+export const isPulse = (hand: PinHand | undefined): hand is Pulse => typeof hand === 'object';
+
+/**
+ * What the circuit does with power on, for the drawing. Everything is worked out, nothing is made up.
+ * Lights follow `solved`, the numbers `mean`, which stays calm while a pin switches.
+ */
+export function powerSource(project: Project, items: Items, hands: AllHands, solved: Solved, mean = solved): PinSource {
   const placed = new Map(project.items.map((p) => [p.uid, p]));
-  const on = solved.settled && !solved.short;
+  const works = solved.settled && !solved.short;
   const read = (uid: string, pin: string): PinState | undefined => {
     const item = items.get(placed.get(uid)?.item ?? '');
     if (!item) return undefined;
     if (pin === 'closed') return { on: hasContacts(item) && solved.closed(uid).length > 0 };
-    if (!on) return undefined;
+    if (!works) return undefined;
     if (pin === 'power') return { on: item.kind === 'board' || isFed(item, uid, solved) };
     const amps = solved.light(uid, pin === 'lit' ? 'A' : pin);
-    if (amps !== undefined) return { on: amps > 1e-4, level: Math.min(1, Math.sqrt(Math.max(0, amps) / 0.01)), ...voltsOf(solved.volts(uid, pin)) };
+    if (amps !== undefined) return { on: amps > 1e-4, level: Math.min(1, Math.sqrt(Math.max(0, amps) / 0.01)), ...voltsOf(mean.volts(uid, pin)) };
     const p = item.pins.find((x) => x.id === pin);
     const volts = solved.volts(uid, pin);
+    const asked = hands.get(uid)?.pins?.[pin];
     if (volts === undefined) {
       // Pins without a wire do what was asked of them, there is nothing to work out.
       if (item.kind !== 'board') return undefined;
-      const asked = hands.get(uid)?.pins?.[pin];
       const logic = limitOf(item, 'logicVolts', p ? { pin: p } : {})?.value;
+      if (isPulse(asked)) return { on: asked.duty > 0, level: Math.sqrt(asked.duty), ...voltsOf(logic && logic * asked.duty) };
       if (asked) return { on: asked !== 'low', ...voltsOf(asked === 'low' ? 0 : logic) };
       return p?.kind === 'rail' && p.volts !== undefined ? { on: true, volts: p.volts } : undefined;
     }
     const least = p && (p.kind === 'io' || p.kind === 'input') ? limitOf(item, 'inputHighVoltsMin', { pin: p })?.value : undefined;
-    return { on: volts >= (least ?? HIGH_VOLTS), volts: Math.abs(volts) < 5e-4 ? 0 : volts };
+    const shown = mean.volts(uid, pin) ?? volts;
+    // A pin that switches too fast to see is on, however low its mean is.
+    const on = isPulse(asked) && asked.hertz > FLICKERS ? asked.duty > 0 : volts >= (least ?? HIGH_VOLTS);
+    return { on, volts: Math.abs(shown) < 5e-4 ? 0 : shown };
   };
-  return { kind: 'simulation', read, wire: (id) => (on ? solved.wire(id) : undefined), subscribe: () => () => undefined };
+  return { kind: 'simulation', read, wire: (id) => (works ? mean.wire(id) : undefined), subscribe: () => () => undefined };
 }
 
 const voltsOf = (volts: number | undefined): { volts?: number } => (volts === undefined ? {} : { volts });
@@ -50,10 +60,19 @@ export function fedVolts(item: Item, uid: string, solved: Solved): number | unde
 
 export const withHands = (hands: AllHands, uid: string, change: Partial<Hands>): AllHands => new Map(hands).set(uid, { ...hands.get(uid), ...change });
 
-export function withPin(hands: AllHands, uid: string, pin: string, state: 'high' | 'low' | 'up' | undefined): AllHands {
+export function withPin(hands: AllHands, uid: string, pin: string, state: PinHand | undefined): AllHands {
   const { [pin]: _, ...rest } = hands.get(uid)?.pins ?? {};
   return withHands(hands, uid, { pins: state ? { ...rest, [pin]: state } : rest });
 }
+
+/** Speed of `analogWrite` on this pin when the program sets none. */
+export const pulseHertz = (item: Item, pin: string): number => {
+  const p = item.pins.find((x) => x.id === pin);
+  return limitOf(item, 'pwmHertz', p ? { pin: p } : {})?.value ?? 1000;
+};
+
+/** The pin as a program names it. Where D1 is not pin 1, the core of the board knows the name D1. */
+export const pinInProgram = (item: Item, pin: string): string => pin.replace(/^(arduino|sparkfun)\//.test(item.id) ? /^D(?=\d)/ : /^(GPIO|IO|GP)(?=\d)/, '');
 
 export function withContact(hands: AllHands, uid: string, contact: number, closed: boolean): AllHands {
   const rest = (hands.get(uid)?.closed ?? []).filter((c) => c !== contact);

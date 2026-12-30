@@ -44,6 +44,12 @@ const FLOW = 0xfff3c4;
 const MONO = 'JetBrains Mono, Consolas, monospace';
 const SANS = 'Instrument Sans Variable, Segoe UI, sans-serif';
 
+/** A lead of a meter that sits on a pin. */
+export interface Probe {
+  end: End;
+  color: number;
+}
+
 export type Target =
   | { type: 'pin'; uid: string; pin: string }
   | { type: 'symbol'; uid: string; id: string }
@@ -132,6 +138,7 @@ export class Desk {
   private picked: Target | null = null;
   private hovered: Target | null = null;
   private pointed: End[] = [];
+  private probes: readonly Probe[] = [];
   private live: PinSource | null = null;
   private stopLive: (() => void) | null = null;
   /** Wires that carry current: dots move along them, so many millimetres in a second. */
@@ -245,6 +252,12 @@ export class Desk {
   /** Draws attention to pins, for example those named in a warning or a wiring step. */
   point(pins: End[]): void {
     this.pointed = pins;
+    this.drawMarks();
+  }
+
+  /** Shows the leads of a meter on their pins. */
+  probe(probes: readonly Probe[]): void {
+    this.probes = probes;
     this.drawMarks();
   }
 
@@ -801,6 +814,20 @@ export class Desk {
     for (const e of this.pointed) {
       ring(e, 0xffc531, 1.5);
       ring(e, 0xffc531, 2.2, 0.35);
+    }
+    for (const { end, color } of this.probes) {
+      const at = this.spot(end);
+      if (!at) continue;
+      // A steel tip on the pin, a coloured handle that leans to the right.
+      const along = (d: number, side = 0): [number, number] => [(at[0] + d * 0.6 + side * 0.8) * U, (at[1] - d * 0.8 + side * 0.6) * U];
+      const bar = (from: number, to: number, width: number, ink: number) => {
+        g.moveTo(...along(from)).lineTo(...along(to)).stroke({ width: (width + 0.36) * U, color: EDGE, alpha: 0.8, cap: 'round' });
+        g.moveTo(...along(from)).lineTo(...along(to)).stroke({ width: width * U, color: ink, cap: 'round' });
+      };
+      bar(0.1, 4, 0.34, 0xd6dee1);
+      bar(4, 14, 1.9, color);
+      g.moveTo(...along(4.6)).lineTo(...along(5)).stroke({ width: 2.9 * U, color, cap: 'round' });
+      g.moveTo(...along(6.4, -0.4)).lineTo(...along(13.6, -0.4)).stroke({ width: 0.3 * U, color: 0xffffff, alpha: 0.45, cap: 'round' });
     }
     this.invalidate();
   }

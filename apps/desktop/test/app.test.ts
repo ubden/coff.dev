@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import type { Item } from '@coff/catalog';
-import { solveCircuit, type Items, type Project } from '@coff/project';
+import { solveCircuit, type AllHands, type Items, type Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { readText } from '../src/files.ts';
 import { readNumber } from '../src/number.ts';
 import { parseRoute, routeHash, type Route } from '../src/route.ts';
-import { clicked, pinsToSet, powerSource, withPin, type AllHands } from '../src/power.ts';
+import { clicked, pinsToSet, powerSource, withPin } from '../src/power.ts';
 import { SampleSource } from '../src/sample.ts';
 import * as texts from '../src/texts.ts';
 

@@ -737,6 +737,8 @@ export class Bench {
       this.advance(end);
       if (i % 16 === 0 && performance.now() > stop) break;
     }
+    // Without anything that moves a short does not need time to show.
+    if (!this.caps.length && !this.pulses.size && !this.short && !this.lost) this.checkShort();
     this.still = !!this.short || this.lost || (!this.sudden && !this.pulses.size && this.caps.every((c) => Math.abs(c.amps[0]!) < CREEP * c.farads));
     return this.time - start;
   }
@@ -744,9 +746,13 @@ export class Bench {
   /** Everything after it has settled, without going there step by step: capacitors are full and let nothing through. */
   rest(): Solved {
     this.jump(true);
+    this.checkShort();
+    return this.look();
+  }
+
+  private checkShort(): void {
     const shorted = this.supplies.find((s) => Math.abs(s.part.amps[0]!) > SHORT_AMPS);
     if (shorted) this.short = { uid: shorted.uid, pin: shorted.pin };
-    return this.look();
   }
 
   /** Records the voltages of these pins from now on. */

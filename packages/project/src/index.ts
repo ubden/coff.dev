@@ -13,3 +13,4 @@ export * from './calc.ts';
 export * from './tell.ts';
 export * from './solved.ts';
 export * from './bench.ts';
+export * from './wave.ts';

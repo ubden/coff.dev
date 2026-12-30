@@ -18,6 +18,8 @@ npm run dev
 - **Masa.** Kart ve parça yerleştir, bacakları breadboard'a tak, kablo çek, geri al, dosyaya kaydet. Aynı devre çizim olarak ya da 3D, koyu ya da açık renkte görünür.
 - **Kablo denetimi.** Kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım: sen kablo çekerken veri sayfalarındaki değerlerden bulunur.
 - **Elektrik ver.** Bütün devrenin gerilim ve akımları hesaplanır: kartın pinlerini kendin aç, düğmelere bas, potansiyometreyi çevir; LED'ler yansın, akım kablolarda aksın. Dirençsiz LED ve kısa devre sayılarla görünür.
+- **Zaman akar.** Kondansatör dolar, pin `analogWrite` gibi açılıp kapanır, 555 yanıp söner, 4017 sayar, motor sürücü motoru iki yöne döndürür. Zamanı bin kat yavaşlatabilir ya da durdurabilirsin.
+- **Ölçü aleti ve osiloskop.** Çizimdeki pinlere en çok üç uç tak; gerilimi, dalga şeklini, frekansı ve doluluk oranını gör.
 - **Kendini anlatan parçalar.** Çizimdeki her pin ve entegre tıklanır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - Her parça ve kart için **uyumluluk ve güç bütçesi**, kartlar tek tabloda yan yana.
 - **Yanında götür.** Devreni PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
@@ -27,7 +29,7 @@ npm run dev
 - **Birine sor.** Devreni sınırları ve uyarılarıyla birlikte yazı olarak kopyala, bir arkadaşına ya da yapay zekâya yapıştır.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 
-Programlar henüz derlenmez ve çalıştırılmaz; çiplerin ve sensörlerin çıkışı hesaplanmaz. Ekran hangi parçalarda böyle olduğunu yazar.
+Programlar henüz derlenmez ve çalıştırılmaz. Katalogdaki yirmi çip işini yapar; ötekilerin ve sensörlerin çıkışı hesaplanmaz. Ekran hangi parçalarda böyle olduğunu yazar.
 
 ## Ne yapıyoruz
 
