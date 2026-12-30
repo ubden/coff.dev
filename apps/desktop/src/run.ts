@@ -1,5 +1,5 @@
 import { KNOB_DEGREES, type Item, type SenseName } from '@coff/catalog';
-import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Trace } from '@coff/project';
+import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Trace } from '@coff/project';
 import { build, Rig, runsSketches, type Built, type Controller } from '@coff/sketch';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
@@ -40,6 +40,10 @@ export class Run {
   private readonly overloads = new Map<string, { overload: Overload; until: number }>();
   private readonly drawings = new Set<() => void>();
   private readonly numbers: () => void;
+  /** What the buzzers and speakers sound like. At a slower pace their tones get lower, as those of a slow tape do. */
+  sounds: ReadonlyMap<string, Sound> = new Map();
+  /** Called whenever that may have changed. */
+  onSound: ((sounds: ReadonlyMap<string, Sound>) => void) | undefined;
   private frame = 0;
   private last = 0;
   private drawn = 0;
@@ -57,7 +61,11 @@ export class Run {
     this.rig = new Rig(this.bench);
     this.source = {
       kind: 'simulation',
-      read: (uid, pin) => this.glow(uid, pin) ?? this.now.read(uid, pin),
+      read: (uid, pin) => {
+        if (pin !== 'sound') return this.glow(uid, pin) ?? this.now.read(uid, pin);
+        const sound = this.sounds.get(uid);
+        return sound && { on: true, level: sound.volume };
+      },
       screen: (uid) => this.rig.wiring.device(uid)?.picture(),
       turn: (uid) => this.turnOf(uid),
       lean: (uid) => (this.senses(uid, 'across') ? [this.bench.sense(uid, 'across') / 100, this.bench.sense(uid, 'along') / 100] : undefined),
@@ -210,6 +218,7 @@ export class Run {
   setPaused(paused: boolean): void {
     this.paused = paused;
     this.rush = false;
+    this.listen();
     if (!paused) for (const c of this.rig.controllers) c.machine.goOn();
     this.go();
     this.numbers();
@@ -218,6 +227,23 @@ export class Run {
   stop(): void {
     cancelAnimationFrame(this.frame);
     this.frame = 0;
+    this.listen(true);
+  }
+
+  /** Can something in this circuit be heard? */
+  get hasSound(): boolean {
+    return this.bench.sounding.length > 0;
+  }
+
+  private listen(silent = this.paused): void {
+    const heard = new Map<string, Sound>();
+    for (const uid of silent ? [] : this.bench.sounding) {
+      const sound = this.bench.sound(uid);
+      if (sound) heard.set(uid, sound.hertz === undefined ? sound : { ...sound, hertz: sound.hertz * this.pace });
+    }
+    if (heard.size || this.sounds.size) this.onSound?.(heard);
+    // A click is over at once.
+    this.sounds = new Map([...heard].filter(([, sound]) => sound.hertz !== undefined));
   }
 
   /** Something changed: the new values are there at once, the time goes on afterwards. */
@@ -249,6 +275,7 @@ export class Run {
       this.paused = true;
       this.rush = false;
     }
+    this.listen();
     // A circuit in which nothing moves needs no time. A measurement goes on, as the paper of a plotter does.
     const rests = this.bench.still && !this.traced && !this.rig.busy;
     if ((rests && !this.fading) || this.paused || at - this.drawn >= DRAW) {

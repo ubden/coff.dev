@@ -28,6 +28,8 @@ interface State {
   recent: SavedProject[];
   /** Parts the user ticked as their own, by `needKey`. */
   owned: ReadonlySet<string>;
+  /** Buzzers and speakers can be heard. */
+  sound: boolean;
   notice: Notice | null;
 }
 
@@ -37,7 +39,7 @@ export interface Notice {
   act?: { label: Text; run: () => void };
 }
 
-const KEY = { lang: 'coff.lang', look: 'coff.look', recent: 'coff.projects', open: 'coff.open', owned: 'coff.owned' };
+const KEY = { lang: 'coff.lang', look: 'coff.look', recent: 'coff.projects', open: 'coff.open', owned: 'coff.owned', sound: 'coff.sound' };
 
 function stored<T>(key: string, fallback: T): T {
   try {
@@ -87,6 +89,7 @@ let state: State = {
   history: startHistory(before?.project ?? emptyProject('')),
   recent: storedProjects(),
   owned: storedOwned(),
+  sound: stored<unknown>(KEY.sound, true) !== false,
   notice: null,
 };
 const listeners = new Set<() => void>();
@@ -125,6 +128,11 @@ export function setLang(lang: Lang): void {
   keep(KEY.lang, lang);
   document.documentElement.lang = lang;
   set({ lang });
+}
+
+export function setSound(sound: boolean): void {
+  keep(KEY.sound, sound);
+  set({ sound });
 }
 
 export function setLook(look: Look): void {

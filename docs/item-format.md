@@ -66,7 +66,7 @@ Inputs of many chips follow their own supply: they read "1" from 0.7 x VCC on an
 "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet"}
 ```
 
-Some chips are strong towards GND and weak towards plus. `ioMilliampsSafe` then holds towards GND and `ioMilliampsUp` for a pin that is 1. A speaker or a buzzer with a coil gets `coilOhms`, a Zener diode `zenerVolts`.
+Some chips are strong towards GND and weak towards plus. `ioMilliampsSafe` then holds towards GND and `ioMilliampsUp` for a pin that is 1. A speaker or a buzzer with a coil gets `coilOhms` and is heard as fast as its voltage changes; one that beeps by itself gets `toneHertz`. A Zener diode gets `zenerVolts`.
 
 `pwmHertz` is the speed of PWM on a board when a program sets nothing else. Pins with another speed get their own.
 

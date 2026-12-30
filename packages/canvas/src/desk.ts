@@ -43,6 +43,8 @@ const TONES = {
 } as const;
 const EDGE = 0x0a1418;
 const PRESSED = 0xffc531;
+/** Waves around a buzzer or a speaker. */
+const SOUND = 0x5cc8ff;
 const FLOW = 0xfff3c4;
 const MONO = 'JetBrains Mono, Consolas, monospace';
 const SANS = 'Instrument Sans Variable, Segoe UI, sans-serif';
@@ -779,6 +781,14 @@ export class Desk {
         }
         // Buttons that are pressed. What moves shows itself how it stands.
         for (const grip of view.grips) if (grip.does === 'press' && this.live.read(placed.uid, `closed:${grip.pin ?? grip.contact}`)?.on) shine(grip.at, Math.max(2, Math.min(...grip.size) * 0.7), PRESSED, 0.6);
+        const sound = item.category === 'sound' ? this.live.read(placed.uid, 'sound') : undefined;
+        if (sound?.on) {
+          const [r, t] = [Math.min(...item.size) / 2, performance.now() / 600];
+          for (let i = 0; i < 3; i++) {
+            const far = (i + (t % 1)) / 3;
+            marks.circle(...at(middle), r * (0.5 + 0.9 * far) * U).stroke({ width: 0.3 * U, color: SOUND, alpha: (1 - far) * (0.35 + 0.65 * (sound.level ?? 1)) });
+          }
+        }
         if (!view.grips.length && this.live.read(placed.uid, 'closed')?.on) shine(middle, Math.max(3, Math.min(...item.size) * 0.7), PRESSED, 0.6);
       }
       for (let i = shines; i < glow.children.length; i++) glow.children[i]!.visible = false;

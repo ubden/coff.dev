@@ -12,6 +12,7 @@ import { duplicate, Inspector } from '../parts/Inspector.tsx';
 import { LEADS, Meter } from '../parts/Meter.tsx';
 import { SheetDialog } from '../parts/SheetDialog.tsx';
 import { Shelf } from '../parts/Shelf.tsx';
+import { SoundSwitch } from '../parts/SoundSwitch.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
 import { endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
 import { holdWith } from '../grasp.ts';
@@ -248,6 +249,7 @@ export function DeskScreen() {
           <Icon name="bolt" />
           {text(T.powerOn)}
         </button>
+        <SoundSwitch run={run} />
         <button type="button" className="toggle meter-toggle" aria-pressed={metering} title={text(T.meterHint)} onClick={() => switchMeter(!metering)}>
           <Icon name="probe" />
           {text(T.meter)}

@@ -353,6 +353,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
           );
         // Small parts such as a buzzer may hang on a pin if they draw little enough.
         else if (onSignal && feedsOn(item)) load(onSignal, true, placed.uid, feedsOn(item)!, me, false, [placed.uid, p.id]);
+        // A buzzer with a coil may also hang on the pin through a resistor.
+        else if (k && item.limits.coilOhms && pick(circuit.walk(k, placed.uid, 'up'), (other) => other.rails.length > 0, placed.uid)?.pin) continue;
         // A transistor or a diode on the way hides the supply.
         else if (supplies.length === 1 && !near.some((s) => s.k.real.some((c) => c.item.category === 'semiconductor' || c.pin.kind === 'rail')))
           add('no-supply', 'caution', t('Beslemesi eksik', 'No supply'), t(`${me.tr} için ${p.label ?? p.id} pini bir güç pinine bağlı değil.`, `${p.label ?? p.id} of ${me.en} is not connected to a power pin.`), [[placed.uid, p.id]]);

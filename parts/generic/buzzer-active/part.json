@@ -21,7 +21,8 @@
   "limits": {
     "supplyVoltsMin": {"value": 4, "source": "datasheet", "where": "page 1, Specifications, operating voltage"},
     "supplyVoltsMax": {"value": 7, "source": "datasheet", "where": "page 1, Specifications, operating voltage"},
-    "supplyMilliamps": {"value": 30, "source": "datasheet", "where": "page 1, Specifications, current consumption, maximum", "when": {"tr": "5 V ile.", "en": "At 5 V."}}
+    "supplyMilliamps": {"value": 30, "source": "datasheet", "where": "page 1, Specifications, current consumption, maximum", "when": {"tr": "5 V ile.", "en": "At 5 V."}},
+    "toneHertz": {"value": 2300, "source": "datasheet", "where": "page 1, Specifications, rated frequency, typical", "when": {"tr": "Tek tek ürünlerde 2000 ile 2600 Hz arasında değişir.", "en": "Between 2000 and 2600 Hz from one piece to another."}}
   },
   "guide": [
     {"text": {"tr": "Hangi bacağın nereye gittiği önemlidir. Uzun bacak ve üstteki + işareti artıyı gösterir. Kısa bacağı GND'ye bağla.", "en": "It matters which leg goes where. The long leg and the + sign on top mark plus. Connect the short leg to GND."}, "pins": ["+", "-"]},

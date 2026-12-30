@@ -13,6 +13,7 @@ describe('checkProject', () => {
     expect(rules({ u: 'uno', g: 'gate' }, 'u.5V-g.VCC u.GND1-g.GND u.D2-g.IN')).toEqual([]);
   });
   it('lets a small part hang on a pin', () => expect(rules({ u: 'uno', b: 'bme' }, 'u.D2-b.VCC u.GND1-b.GND')).not.toContain('pin-current'));
+  it('lets a buzzer with a coil hang on a pin through a resistor', () => expect(rules({ u: 'uno', r: 'resistor', b: 'buzzer' }, 'u.D2-r.1 r.2-b.+ b.--u.GND1')).not.toContain('no-supply'));
   it('has nothing to say about an empty desk or loose parts', () => expect(rules({ u: 'uno', s: 'sonar', d: 'led' })).toEqual([]));
 
   const cases: [string, Parameters<typeof build>[0], string][] = [

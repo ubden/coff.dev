@@ -12,6 +12,7 @@ import { Icon } from '../parts/Icon.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
 import { PowerPanel } from '../parts/Power.tsx';
+import { SoundSwitch } from '../parts/SoundSwitch.tsx';
 import { loadItem, openProject, routeHash, useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
@@ -71,10 +72,13 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
       <section className={`item-drawing ${run ? 'running' : ''}`}>
         {ready && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onHold={holdWith(run, items, hands, setHands)} locked fitKey={`${lesson.id}${on}`} />}
         {ready && (
-          <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHintLesson)} onClick={() => (setOn(!on), setPicked(null))}>
-            <Icon name="bolt" />
-            {text(T.powerOn)}
-          </button>
+          <div className="corner">
+            <SoundSwitch run={run} />
+            <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHintLesson)} onClick={() => (setOn(!on), setPicked(null))}>
+              <Icon name="bolt" />
+              {text(T.powerOn)}
+            </button>
+          </div>
         )}
         {run && (
           <div className="lesson-power">

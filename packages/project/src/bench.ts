@@ -1,6 +1,7 @@
 import { isDevice, jobOf, limitOf, propOf, senseOf, type Item } from '@coff/catalog';
 import { buildChip, type Chip, type Turn } from './chips.ts';
 import { isDiode, ledLimit, ledsOf } from './circuit.ts';
+import { earOf, type Ear, type Sound } from './ears.ts';
 import { buttonsOf } from './grips.ts';
 import { Block, Capacitor, Curve, junction, Line, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
@@ -154,6 +155,8 @@ export class Bench {
   private readonly loads = new Map<string, { amps: number }>();
   private readonly supplies: { part: Line; uid: string; pin: string; heavy: number }[] = [];
   private readonly skipped: string[] = [];
+  /** Parts that make a sound, with the nodes of their two ends. */
+  private readonly ears = new Map<string, { ear: Ear; plus: number; minus: number }>();
   private readonly relays = new Map<string, () => readonly number[]>();
   private readonly pulses = new Map<Line, Pulse & { on: boolean; begin: number; next: number; volts: number }>();
   /** Where an island of the circuit can have its zero, the first ones first. */
@@ -522,6 +525,8 @@ export class Bench {
       return;
     }
     const coil = limit('coilOhms');
+    const heard = earOf(item);
+    if (heard && wired(heard.plus) && wired(heard.minus)) this.ears.set(uid, { ear: heard.ear, plus: this.nodeOf(uid, heard.plus), minus: this.nodeOf(uid, heard.minus) });
     if (item.leds && has('SINK') && leg('C') && leg('E')) {
       const lit = item.leds[0]!;
       const pass = junction((limit('forwardVolts') ?? 1.2) - 0.01 * LED_OHMS, 0.01, 0.05);
@@ -809,6 +814,7 @@ export class Bench {
     if (!this.caps.length) {
       // Nothing moves between two edges.
       this.measure(most, false);
+      this.hear(most);
       this.time = Math.min(end, edge);
       this.trace?.add(this.time, this.v);
       if (edge <= end) this.edges();
@@ -846,6 +852,7 @@ export class Bench {
     this.accept();
     for (const c of this.caps) c.charge = c.across(this.v);
     this.measure(h, true, old);
+    this.hear(h);
     this.time = h === most ? Math.min(end, edge) : this.time + h;
     this.soft = false;
     this.trace?.add(this.time, this.v);
@@ -869,6 +876,20 @@ export class Bench {
         if (share < 0.999 && (first === undefined || share < first)) first = share;
       });
     return first;
+  }
+
+  private hear(h: number): void {
+    for (const { ear, plus, minus } of this.ears.values()) ear.hear(this.time, this.time + h, this.v[plus]! - this.v[minus]!);
+  }
+
+  /** What a buzzer or a speaker sounds like now. Undefined while it is silent. */
+  sound(uid: string): Sound | undefined {
+    return this.short || this.lost ? undefined : this.ears.get(uid)?.ear.sound(this.time);
+  }
+
+  /** The parts that can make a sound. */
+  get sounding(): string[] {
+    return [...this.ears.keys()];
   }
 
   /** Adds the step to the averages. `moved`: the currents changed from `before` to now. */

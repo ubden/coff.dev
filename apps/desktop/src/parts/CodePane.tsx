@@ -4,12 +4,14 @@ import { build, runsSketches, showVariable, type Controller, type Problem } from
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { COMMANDS } from '../commands.ts';
 import { MOD } from '../files.ts';
+import { readPlot } from '../plot.ts';
 import type { Loaded, Run } from '../run.ts';
 import { useApp, useText } from '../store.ts';
 import { STARTER, T } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';
 import { Editor, type EditorHandle, type Help } from './Editor.tsx';
 import { Icon } from './Icon.tsx';
+import { Plotter } from './Plotter.tsx';
 
 interface Props {
   project: Project;
@@ -188,7 +190,7 @@ function useCheck(source: string, item: Item, loaded: Loaded | undefined): { pro
 /** What the program writes, what it is told, and the values of its variables. */
 export function Monitor({ controller, variables }: { controller: Controller | undefined; variables?: Loaded | undefined }) {
   const text = useText();
-  const [side, setSide] = useState<'serial' | 'values'>('serial');
+  const [side, setSide] = useState<'serial' | 'plot' | 'values'>('serial');
   const [line, setLine] = useState('');
   const paper = useRef<HTMLPreElement>(null);
   const low = useRef(true);
@@ -198,19 +200,25 @@ export function Monitor({ controller, variables }: { controller: Controller | un
     const p = paper.current;
     if (p && low.current) p.scrollTop = p.scrollHeight;
   }, [words, side]);
-  const showing = side === 'values' && list.length ? 'values' : 'serial';
+  const plots = controller && (side === 'plot' || readPlot(words, 1).rows.length > 0);
+  const showing = side === 'values' && list.length ? 'values' : side === 'plot' && plots ? 'plot' : 'serial';
   return (
     <div className="monitor">
       <header>
         <button type="button" aria-pressed={showing === 'serial'} onClick={() => setSide('serial')}>
           {text(T.monitor)}
         </button>
+        {plots && (
+          <button type="button" aria-pressed={showing === 'plot'} title={text(T.plotterHint)} onClick={() => setSide('plot')}>
+            {text(T.plotter)}
+          </button>
+        )}
         {list.length > 0 && (
           <button type="button" aria-pressed={showing === 'values'} onClick={() => setSide('values')}>
             {text(T.values)}
           </button>
         )}
-        {showing === 'serial' && words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => controller!.clear()} />}
+        {showing !== 'values' && words && <Button look="plain" icon="trash" label={text(T.monitorClear)} onClick={() => controller!.clear()} />}
       </header>
       {showing === 'values' ? (
         <dl className="values">
@@ -221,6 +229,8 @@ export function Monitor({ controller, variables }: { controller: Controller | un
             </div>
           ))}
         </dl>
+      ) : showing === 'plot' ? (
+        <Plotter controller={controller!} />
       ) : (
         <>
           <pre

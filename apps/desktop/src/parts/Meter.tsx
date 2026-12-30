@@ -2,6 +2,7 @@ import { nameOf, waveOf, type End, type Items, type Project, type Trace, type Wa
 import { useEffect, useRef, useState } from 'react';
 import { touch, type Leads } from '../leads.ts';
 import type { Run } from '../run.ts';
+import { sheetOf, spanOf, stepOf } from '../scale.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { Icon } from './Icon.tsx';
@@ -224,12 +225,6 @@ function seconds(s: number, number: Digits): string {
 
 const hertzText = (hz: number, number: Digits) => (hz >= 1000 ? `${number(Number((hz / 1000).toPrecision(3)))} kHz` : `${number(Number(hz.toPrecision(3)))} Hz`);
 
-/** Steps of 1, 2 or 5 that part the height into two to six. */
-function stepOf(height: number): number {
-  const ten = 10 ** Math.floor(Math.log10(height / 3));
-  return [1, 2, 5, 10].map((n) => n * ten).find((s) => height / s <= 6) ?? 10 * ten;
-}
-
 /** Volts from the bottom to the top of the screen. It stays as it is while everything fits well. */
 function fitScale(trace: Trace | undefined, shown: Line[], from: number, span: number, now: { low: number; high: number }): { low: number; high: number } {
   if (!trace?.length || !shown.length) return now;
@@ -241,22 +236,13 @@ function fitScale(trace: Trace | undefined, shown: Line[], from: number, span: n
       if (v < low) low = v;
       if (v > high) high = v;
     }
-  const height = Math.max(high - low, 0.5);
-  if (low >= now.low - 1e-9 && high <= now.high + 1e-9 && height > (now.high - now.low) * 0.45) return now;
-  const step = stepOf(height);
-  return { low: Math.floor(low / step + 0.02) * step, high: Math.max(Math.ceil(high / step - 0.02), 1) * step };
+  return spanOf(low, high, 0.5, now);
 }
 
 function paint(canvas: HTMLCanvasElement, trace: Trace | undefined, shown: Line[], { from, span, low, high }: Screen, over: number | null, { text, number }: { text: Say; number: Digits }): void {
-  const [w, h] = [canvas.clientWidth, canvas.clientHeight];
-  const ratio = window.devicePixelRatio || 1;
-  if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) [canvas.width, canvas.height] = [Math.round(w * ratio), Math.round(h * ratio)];
-  const g = canvas.getContext('2d')!;
-  const style = getComputedStyle(canvas);
-  const ink = (name: string) => style.getPropertyValue(name).trim();
-  g.setTransform(ratio, 0, 0, ratio, 0, 0);
-  g.clearRect(0, 0, w, h);
-  if (w < 80 || h < 40) return;
+  const sheet = sheetOf(canvas);
+  if (!sheet) return;
+  const { g, w, h, ink } = sheet;
   const [left, right, top, bottom] = [44, w - 26, 12, h - 22];
   const x = (t: number) => left + ((t - from) / span) * (right - left);
   const y = (v: number) => bottom - ((v - low) / (high - low)) * (bottom - top);

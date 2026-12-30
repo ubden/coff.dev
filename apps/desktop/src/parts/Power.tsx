@@ -1,5 +1,5 @@
 import { senseOf, type Item, type Sense } from '@coff/catalog';
-import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, itemGrips, nameOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
+import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, itemGrips, nameOf, noteOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
 import { useReducer } from 'react';
 import { useText } from '../store.ts';
@@ -277,9 +277,13 @@ const byPins = (item: Item, pair: readonly string[]): string => (item.category =
 export function ItemNow(props: Place) {
   const { placed, item, solved, run } = props;
   const text = useText();
+  const number = useNumber();
   const facts = useFacts(item, placed.uid, solved);
   const stands = run.stands(placed.uid);
   if (stands !== undefined) facts.push([text(T.stands), `${Math.round(stands)}°`]);
+  const hertz = run.sounds.get(placed.uid)?.hertz;
+  const note = hertz && noteOf(hertz);
+  if (hertz) facts.push([text(T.sound), `${number(Math.round(hertz))} Hz${note ? ` (${text(note)})` : ''}`]);
   return (
     <section className="now">
       <h3>{text(T.powerNow)}</h3>

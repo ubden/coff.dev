@@ -105,6 +105,11 @@ export const LIMITS = {
     label: { tr: 'Bobin direnci', en: 'Resistance of the coil' },
     plain: { tr: 'Ne kadar küçükse o kadar çok akım çeker. Pinin gücü çoğu zaman yetmez.', en: 'The smaller it is, the more current it takes. A pin is mostly too weak for it.' },
   },
+  toneHertz: {
+    unit: 'Hz',
+    label: { tr: 'Kendi tonu', en: 'Its own tone' },
+    plain: { tr: 'Gerilim alınca kendiliğinden çaldığı ton. Büyük sayı ince ses demektir.', en: 'The tone it plays by itself when it has voltage. A bigger number is a higher sound.' },
+  },
   zenerVolts: {
     unit: 'V',
     label: { tr: 'Tuttuğu gerilim', en: 'Voltage it holds' },
