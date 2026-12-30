@@ -1,4 +1,4 @@
-import { limitOf, propOf, type Item, type Pin } from '@coff/catalog';
+import { jobOf, limitOf, propOf, type Item, type Pin } from '@coff/catalog';
 import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
 import type { Items, Placed, Project } from './project.ts';
 
@@ -28,7 +28,7 @@ interface Way {
   /** Two resistors side by side are one way. */
   uids: string[];
   to: Known;
-  kind: 'resistor' | 'track' | 'contact' | 'knob' | 'unknown' | 'diode';
+  kind: 'resistor' | 'track' | 'contact' | 'knob' | 'unknown' | 'diode' | 'shunt';
   ohms: number;
   /** Volts a diode takes for itself. */
   drop: number;
@@ -183,6 +183,8 @@ export class Circuit {
     for (const light of ledsOf(item)) join(...light, 'diode', 0, ledLimit(item, 'forwardVolts', placed, light) ?? 0);
     const ohms = propOf(item, placed.props, 'ohms');
     const [first, second] = item.pins as [Pin, Pin];
+    // The current it measures goes through 0.1 Ω, as good as a wire.
+    if (item.works?.as === 'ina219') return join(jobOf(item.works, 'plus')[0]!, jobOf(item.works, 'minus')[0]!, 'shunt');
     if (item.contacts) {
       const knob = typeof ohms === 'number';
       for (const [a, b] of item.contacts) join(a, b, knob ? 'knob' : 'contact', knob ? ohms / 2 : 0);
@@ -232,8 +234,8 @@ export class Circuit {
     for (const step of done) {
       if (step.k !== from && (step.k.rails.length || step.k.grounds.length)) continue;
       for (const w of step.k.ways) {
-        if (!(w.kind === 'contact' || (knobs && w.kind === 'knob')) || w.uids.some((u) => step.used.includes(u)) || done.some((d) => d.k === w.to)) continue;
-        done.push({ k: w.to, ohms: 0, drop: 0, how: worse(step.how, w.kind === 'knob' ? 'turned' : 'closed'), used: [...step.used, ...w.uids], last: w.uids.join('+') });
+        if (!(w.kind === 'contact' || w.kind === 'shunt' || (knobs && w.kind === 'knob')) || w.uids.some((u) => step.used.includes(u)) || done.some((d) => d.k === w.to)) continue;
+        done.push({ k: w.to, ohms: 0, drop: 0, how: worse(step.how, w.kind === 'knob' ? 'turned' : w.kind === 'shunt' ? 'wire' : 'closed'), used: [...step.used, ...w.uids], last: w.uids.join('+') });
       }
     }
     return done;

@@ -66,7 +66,7 @@ export class Run {
         const sound = this.sounds.get(uid);
         return sound && { on: true, level: sound.volume };
       },
-      screen: (uid) => this.rig.wiring.device(uid)?.picture(),
+      screen: (uid) => this.rig.wiring.picture(uid),
       turn: (uid) => this.turnOf(uid),
       lean: (uid) => (this.senses(uid, 'across') ? [this.bench.sense(uid, 'across') / 100, this.bench.sense(uid, 'along') / 100] : undefined),
       wire: (id) => this.now.wire!(id),

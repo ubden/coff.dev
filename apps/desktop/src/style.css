@@ -340,6 +340,7 @@ select { height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid va
 .note.danger, .finding.danger { background: var(--alarm); }
 .note.danger .icon, .finding.danger .icon { color: var(--danger); }
 .note.good .icon { color: var(--ok); }
+.finding { white-space: pre-line; }
 .finding strong { display: block; }
 .finding:hover { box-shadow: inset 0 0 0 1px var(--edge-strong); }
 .findings { display: grid; }
@@ -424,6 +425,9 @@ meter::-webkit-meter-suboptimum-value { background: var(--caution); }
 .turn input { width: 100%; accent-color: var(--live); }
 .presses { display: flex; flex-wrap: wrap; gap: 6px; }
 .press { padding: 5px 14px; border-radius: 8px; background: var(--raised); border: 1px solid var(--edge); }
+.remote { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 220px; }
+.remote span { grid-column: 1 / -1; }
+.remote .press { padding: 7px 0; text-align: center; font-size: 14px; user-select: none; touch-action: none; }
 .press.down { background: var(--warm); border-color: var(--warm); color: var(--on-warm); }
 .colors { display: flex; gap: 8px; }
 .colors button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--edge-strong); }

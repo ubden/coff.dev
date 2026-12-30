@@ -548,7 +548,11 @@ export class Bench {
 
     // The current that this one measures goes through a small resistor on it.
     if (item.works?.as === 'ina219') line(uid, jobOf(item.works, 'plus')[0]!, jobOf(item.works, 'minus')[0]!, 0.1);
-    if (item.works && isDevice(item.works) && ground) for (const id of jobOf(item.works, 'out')) if (wired(id)) this.pin(uid, id, ground.id, 5);
+    if (item.works && isDevice(item.works) && ground) {
+      const out = jobOf(item.works, 'out');
+      // Its pins are open until the chip answers on them. Those of I2C are carried as whole messages.
+      for (const p of item.pins) if (wired(p.id) && (out.includes(p.id) || p.kind === 'output' || (p.kind === 'io' && !item.i2c))) this.pin(uid, p.id, ground.id, 5);
+    }
     if (item.works) {
       const chip = buildChip(item.works, {
         uid,

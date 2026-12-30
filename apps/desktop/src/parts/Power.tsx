@@ -1,7 +1,7 @@
 import { senseOf, type Item, type Sense } from '@coff/catalog';
 import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, itemGrips, nameOf, noteOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
-import { useReducer } from 'react';
+import { useReducer, useRef } from 'react';
 import { useText } from '../store.ts';
 import { fedVolts, isFed, isPulse, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
 import type { Run } from '../run.ts';
@@ -173,13 +173,50 @@ export function ItemHands(props: Handed) {
   );
 }
 
+/** A remote control. A button is held down as long as a finger or a key is on it, but long enough for one message. */
+function Remote({ title, buttons, value, set }: { title: string; buttons: readonly string[]; value: number; set: (v: number) => void }) {
+  const change = useRef(set);
+  change.current = set;
+  const since = useRef(0);
+  const down = (i: number) => {
+    since.current = performance.now();
+    set(i + 1);
+  };
+  const up = () => {
+    if (value) setTimeout(() => change.current(0), Math.max(0, 100 - (performance.now() - since.current)));
+  };
+  return (
+    <div className="remote" role="group" aria-label={title}>
+      <span>{title}</span>
+      {buttons.map((label, i) => (
+        <button
+          key={label}
+          type="button"
+          className={`press ${value === i + 1 ? 'down' : ''}`}
+          aria-pressed={value === i + 1}
+          onPointerDown={() => down(i)}
+          onPointerUp={up}
+          onPointerLeave={up}
+          onPointerCancel={up}
+          onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && down(i)}
+          onKeyUp={up}
+          onBlur={up}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** What a sensor feels. */
 function Around({ hands, setHands, placed, sense }: Handed & { sense: Sense }) {
   const text = useText();
   const number = useNumber();
-  const { id, title, unit, min, max, start, step, wide, flips } = senseOf(sense);
+  const { id, title, unit, min, max, start, step, wide, flips, buttons } = senseOf(sense);
   const value = hands.get(placed.uid)?.sense?.[id] ?? start;
   const set = (v: number) => setHands(withHands(hands, placed.uid, { sense: { ...hands.get(placed.uid)?.sense, [id]: v } }));
+  if (buttons) return <Remote title={text(title)} buttons={buttons} value={value} set={set} />;
   if (flips)
     return (
       <button type="button" className={`press ${value ? 'down' : ''}`} aria-pressed={value > 0} onClick={() => set(value ? 0 : 1)}>

@@ -63,10 +63,22 @@ export abstract class Device {
     this.site = site;
   }
 
+  /** Address that a program has given it, -1 while it is switched off. Undefined: the one of the catalogue. */
+  get ownAddress(): number | undefined {
+    return undefined;
+  }
+
+  /** What people still see on it when the power is gone. */
+  remains(): Picture | undefined {
+    return undefined;
+  }
+
   /** The power came on. What it knew is gone. */
   start(): void {}
   /** The person changed something around it or in the circuit. Also called after `start`. For parts that act on their own. */
   feel(): void {}
+  /** Called again and again while it has power, for parts that do something at a moment of their own. */
+  act?(): void;
   /** Bytes that came over I2C to its address. False: it refuses them. */
   receive(_bytes: readonly number[]): boolean {
     return true;

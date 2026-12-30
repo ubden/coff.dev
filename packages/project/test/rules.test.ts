@@ -1,8 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import { checkProject, fitPart, powerBudget } from '../src/index.ts';
+import { build as desk } from './desk.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const rules = (...args: Parameters<typeof build>) => checkProject(build(...args), catalogue).map((f) => f.rule);
+
+describe('a part that measures the current of another', () => {
+  const rules = (parts: Parameters<typeof desk>[0], wires: string[]) => {
+    const { project, items } = desk(parts, wires);
+    return checkProject(project, items).map((f) => f.rule);
+  };
+  const meter = ['u:5V m:VCC', 'u:GND1 m:GND', 'u:A4 m:SDA', 'u:A5 m:SCL', 'u:5V m:VIN+'];
+  it('is as good as a wire', () => {
+    expect(rules({ u: 'arduino/uno-r3', m: 'adafruit/ina219-breakout', s: 'generic/hc-sr04' }, [...meter, 'm:VIN- s:VCC', 'u:GND1 s:GND', 'u:D2 s:Trig', 'u:D3 s:Echo'])).toEqual([]);
+    expect(rules({ u: 'arduino/uno-r3', m: 'adafruit/ina219-breakout' }, [...meter, 'm:VIN- u:GND2'])).toContain('short');
+    expect(rules({ u: 'arduino/uno-r3', m: 'adafruit/ina219-breakout', d: 'generic/led-5mm' }, [...meter, 'm:VIN- d:A', 'd:K u:GND2'])).toContain('led-no-resistor');
+  });
+});
 
 describe('checkProject', () => {
   it('has nothing to say about a correct light', () => expect(rules({ u: 'uno', r: 'resistor', d: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1')).toEqual([]));

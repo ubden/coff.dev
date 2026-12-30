@@ -141,6 +141,7 @@ export const DEVICES = {
   // Sensors
   dht: { data: 'one' },
   ds18b20: { data: 'one' },
+  mcp3008: { in: 'many', reference: 'one' },
   bme280: {},
   bmp280: {},
   aht20: {},
@@ -155,7 +156,7 @@ export const DEVICES = {
   ina219: { plus: 'one', minus: 'one' },
   hx711: { data: 'one', clock: 'one' },
   // Clocks, storage, more pins and the rest
-  ds3231: {},
+  ds3231: { out: 'maybe' },
   pca9685: { out: 'many', off: 'maybe' },
   mfrc522: { select: 'one', reset: 'maybe' },
   'ir-receiver': { out: 'one' },

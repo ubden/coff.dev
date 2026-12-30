@@ -171,7 +171,10 @@ function read(item: Item): Board | undefined {
   for (const word of ['SDA', 'SCL', 'MOSI', 'MISO', 'SCK', 'SS'] as const) if (names[word] !== undefined) lines[word.toLowerCase() as keyof Chip['lines']] = names[word];
 
   const adc = family === 'avr' || family === 'esp8266' ? (limitOf(item, 'adcVoltsMax')?.value ?? volts) : volts;
-  const macros: Record<string, string> = { ...MACROS };
+  const now = new Date();
+  const [date, year, time] = [now.toLocaleDateString('en-US', { month: 'short' }), now.getFullYear(), now.toTimeString().slice(0, 8)];
+  // As every compiler writes them: a day below 10 has a space in front.
+  const macros: Record<string, string> = { ...MACROS, __DATE__: `"${date} ${String(now.getDate()).padStart(2)} ${year}"`, __TIME__: `"${time}"`, __FILE__: '"sketch.ino"' };
   if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1' });
   if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' });
   if (family === 'esp8266') Object.assign(macros, { ESP8266: '1', ARDUINO_ARCH_ESP8266: '1' });

@@ -7,4 +7,7 @@ export const MACROS: Record<string, string> = {
   'bitWrite(v, n, b)': '((b) ? ((v) |= (1UL << (n))) : ((v) &= ~(1UL << (n))))',
   '_BV(n)': '(1 << (n))',
   'ISR(v)': 'void v()',
+  'EVERY_N_MILLISECONDS(n)': 'if (every_n_(n))',
+  'EVERY_N_MILLIS(n)': 'if (every_n_(n))',
+  'EVERY_N_SECONDS(n)': 'if (every_n_((n) * 1000UL))',
 };

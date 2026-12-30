@@ -41,7 +41,7 @@ export class Trial {
     return [...this.board.notes.values()].map((n) => n.text.en);
   }
   screen(uid: string): Picture | undefined {
-    return this.rig.wiring.device(uid)?.picture();
+    return this.rig.wiring.picture(uid);
   }
   /** A part of the picture as text, a sign for each dot. */
   dots(uid: string, x = 0, y = 0, w = Infinity, h = Infinity): string[] {

@@ -1,5 +1,5 @@
-import { limitOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
-import type { Bench, PinHand } from '@coff/project';
+import { limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
+import type { Bench, Picture, PinHand } from '@coff/project';
 import type { Board } from './board.ts';
 import { pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
@@ -124,6 +124,12 @@ export class Wiring {
     return entry && this.awake(entry) ? entry.device : undefined;
   }
 
+  /** What its display shows. */
+  picture(uid: string): Picture | undefined {
+    const device = this.device(uid);
+    return device ? device.picture() : this.places.get(uid)?.device.remains();
+  }
+
   has = (uid: string): boolean => this.places.has(uid);
 
   private awake({ place, device }: { place: Place; device: Device }): boolean {
@@ -145,7 +151,11 @@ export class Wiring {
     if (!this.places.size) return;
     const changed = this.version !== this.bench.version;
     this.now = this.bench.time;
-    for (const entry of this.places.values()) if (this.awake(entry) && changed) entry.device.feel();
+    for (const entry of this.places.values()) {
+      if (!this.awake(entry)) continue;
+      if (changed) entry.device.feel();
+      entry.device.act?.();
+    }
   }
 
   /** Contacts and resistors may have changed under the hands of the person. */
@@ -196,8 +206,11 @@ export class Wiring {
 }
 
 /** The address of a part: the first one unless pins on it choose another. */
-export function addressOf({ site }: Device): number {
+export function addressOf({ site, ownAddress }: Device): number {
+  if (ownAddress !== undefined) return ownAddress;
   const { addresses, legs } = site.item.i2c!;
+  const chosen = propOf(site.item, site.props, 'address');
+  if (!legs && chosen !== undefined) return Number(chosen);
   const place = (legs ?? []).reduce((sum, leg, i) => sum + ((site.level(leg) ?? 0) > 0.5 ? 2 ** i : 0), 0);
   return Number(addresses[Math.min(place, addresses.length - 1)]);
 }
@@ -235,9 +248,11 @@ export class Lines implements Bus {
   /** Parts whose I2C pins hang on these two. */
   private i2c(data: number, clock: number): Device[] {
     const clocks = this.reach(clock);
-    return this.reach(data)
+    const here = this.reach(data)
       .filter(({ device, pin }) => device.site.item.i2c && pinWith(device.site.item, 'I2C SDA')?.id === pin && clocks.some((c) => c.device === device && c.pin === pinWith(device.site.item, 'I2C SCL')?.id))
       .map(({ device }) => device);
+    // A board may have two holes for the same wire, as the Uno has A4 and SDA.
+    return [...new Set(here)];
   }
 
   private find(data: number, clock: number, address: number): Device | undefined {

@@ -42,7 +42,7 @@ export interface Signature {
 
 /** Reads how a function is written. */
 export function signature(text: string, native: Native, types: ReadonlyMap<string, Type>): Signature {
-  const m = /^(.*?)(\w+|operator[^\w\s(]+)?\s*\((.*)\)$/.exec(text)!;
+  const m = /^(.*?)((?:\w+::)?\w+|operator[^\w\s(]+)?\s*\((.*)\)$/.exec(text)!;
   const params: Signature['params'] = [];
   let open = false;
   for (const part of m[3] ? m[3].split(/,\s*/) : []) {

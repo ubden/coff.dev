@@ -12,6 +12,8 @@ interface SenseKind {
   wide?: true;
   /** Only there or not there. */
   flips?: true;
+  /** Labels of buttons, three in a row. The value is the number of the button that is held down, from 1, or 0. */
+  buttons?: readonly string[];
 }
 
 /** What a person can change around a sensor while the power is on. */
@@ -42,6 +44,8 @@ export const SENSES = {
   across: { title: { tr: 'Kol: sola ya da sağa', en: 'Stick: left or right' }, unit: '%', min: -100, max: 100, start: 0, step: 1 },
   along: { title: { tr: 'Kol: ileri ya da geri', en: 'Stick: up or down' }, unit: '%', min: -100, max: 100, start: 0, step: 1 },
   notches: { title: { tr: 'Düğmenin dönüşü', en: 'Turn of the knob' }, unit: '', min: -60, max: 60, start: 0, step: 1 },
+  /** The small remote control that comes with most kits. */
+  remote: { title: { tr: 'Kumandada basılan düğme', en: 'Button pressed on the remote' }, unit: '', min: 0, max: 21, start: 0, step: 1, buttons: ['CH−', 'CH', 'CH+', '|<<', '>>|', '>||', '−', '+', 'EQ', '0', '100+', '200+', '1', '2', '3', '4', '5', '6', '7', '8', '9'] },
   card: { title: { tr: 'Kart okuyucunun üstünde', en: 'A card lies on the reader' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },
 } as const satisfies Record<string, SenseKind>;
 

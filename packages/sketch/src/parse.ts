@@ -14,7 +14,7 @@ export interface Program {
 }
 
 /** Words that change nothing here. */
-const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'RTC_DATA_ATTR', 'ISR_ATTR', 'explicit', 'noexcept', 'override', 'final']);
+const IGNORED = new Set(['volatile', 'inline', 'register', 'mutable', 'PROGMEM', 'U8X8_PROGMEM', 'IRAM_ATTR', 'ICACHE_RAM_ATTR', 'DRAM_ATTR', 'RTC_DATA_ATTR', 'ISR_ATTR', 'explicit', 'noexcept', 'override', 'final']);
 const NOT_YET = new Set(['template', 'namespace', 'virtual', 'operator', 'union', 'friend', 'try', 'throw', 'goto', 'asm', 'dynamic_cast', 'typename', 'concept', 'co_await']);
 const WORDS = new Set(['if', 'else', 'while', 'do', 'for', 'switch', 'case', 'default', 'break', 'continue', 'return', 'struct', 'class', 'enum', 'typedef', 'using', 'sizeof', 'new', 'delete', 'this', 'true', 'false', 'nullptr', 'NULL', 'const', 'constexpr', 'static', 'extern', 'unsigned', 'signed', 'public', 'private', 'protected', ...NOT_YET]);
 const RANK: Record<string, number> = { '||': 3, '&&': 4, '|': 5, '^': 6, '&': 7, '==': 8, '!=': 8, '<': 9, '>': 9, '<=': 9, '>=': 9, '<<': 10, '>>': 10, '+': 11, '-': 11, '*': 12, '/': 12, '%': 12 };
@@ -129,9 +129,13 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
 
   // Types
 
+  /** `MFRC522::MIFARE_Key`: the name before `::` only says where the type comes from. `Robot::Robot(` is no type. */
+  const scoped = (n = 0): boolean => peek(n).kind === 'name' && is('::', n + 1) && types.has(peek(n + 2).text) && !is('(', n + 3);
+
   const typeStart = (n = 0): boolean => {
     const t = peek(n);
     if (t.kind !== 'name') return false;
+    if (scoped(n)) return typeStart(n + 2);
     if (['const', 'constexpr', 'static', 'unsigned', 'signed', 'struct', 'enum', 'class', 'extern', 'union'].includes(t.text) || IGNORED.has(t.text)) return true;
     if (!types.has(t.text)) return false;
     // `void (*done)(int)`
@@ -164,7 +168,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         if (type) break;
         type = enumeration();
       } else if (!type && ['short', 'long', 'int', 'char', 'double'].includes(t.text) && !(words.includes('int') && t.text === 'int')) words.push(take().text);
-      else if (!type && !words.length && !sign && types.has(t.text)) {
+      else if (!type && !words.length && !sign && scoped()) {
+        take();
+        take();
+      } else if (!type && !words.length && !sign && types.has(t.text)) {
         type = types.get(take().text)!;
         // `StaticJsonDocument<200>`: the size does not matter here.
         if (type.k === 'lib' && is('<')) for (let depth = 0; ; ) {
@@ -395,7 +402,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       return { at, type: wrap(outer), isFn: true };
     }
     const at = nameToken(['bir değişken', 'variable']);
-    return { at, type: dimension(type) };
+    const whole = dimension(type);
+    // `const byte heart[] PROGMEM = { … }`
+    while (IGNORED.has(cur().text)) take();
+    return { at, type: whole };
   };
 
   /** From the bracket of the parameters to the end of a function. */
@@ -644,6 +654,12 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         const e = expression();
         want(')');
         return { k: 'cast', to: type, args: [e], at: t };
+      }
+      // `Bounce2::Button()` makes a new one.
+      if (is('::', 1) && types.has(peek(2).text) && is('(', 3)) {
+        take();
+        take();
+        return primary();
       }
       if ((types.has(t.text) || t.text === 'unsigned') && (is('(', 1) || is('{', 1) || t.text === 'unsigned')) {
         const type = base().type;

@@ -450,6 +450,8 @@ class Compiler {
         return list.fields[i]!.type;
       }
       case 'index': {
+        const own = this.indexed(e);
+        if (own) return this.typeOf(own);
         const t = this.typeOf(e.of);
         if (t.k === 'array') return t.of;
         if (t.k === 'ptr') return t.to;
@@ -490,8 +492,9 @@ class Compiler {
     return fail(e.at, `"${e.op}" ${named(a).tr} ile ${named(b).tr} arasında çalışmaz.${wrong.k === 'string' ? ' Sayıya çevirmek için .toInt() yaz.' : ''}`, `"${e.op}" does not work between ${named(a).en} and ${named(b).en}.${wrong.k === 'string' ? ' Write .toInt() to get a number.' : ''}`);
   }
 
-  /** `now + span` between objects of a library. */
+  /** `now + span` between objects of a library, `red + blue` between its structs. */
   private operator(e: Extract<Expr, { k: 'binary' }>, a: Type): Signature | undefined {
+    if (a.k === 'struct') return this.pick(this.libFunctions.get(`operator${e.op}`) ?? [], [e.a, e.b]);
     const list = a.k === 'lib' ? this.methods.get(a.name)?.get(`operator${e.op}`) : undefined;
     return list && this.pick(list, [e.b]);
   }
@@ -611,6 +614,7 @@ class Compiler {
           this.native(stringAt, 2);
           return type;
         }
+        if (this.indexed(e)) return this.value(this.indexed(e)!);
         return this.load(this.place(e));
       case 'unary':
         return this.unary(e, type);
@@ -688,6 +692,13 @@ class Compiler {
     this.emit(Op.GET);
   }
 
+  /** `EEPROM[5]`: a library object with square brackets of its own. */
+  private indexed(e: Extract<Expr, { k: 'index' }>): Expr | undefined {
+    const t = this.typeOf(e.of);
+    if (t.k !== 'lib' || !this.methods.get(t.name)?.has('operator[]')) return undefined;
+    return { k: 'call', of: { k: 'member', of: e.of, name: 'operator[]', arrow: false, at: e.at }, args: [e.i], at: e.at };
+  }
+
   /** The place where the value of an expression lies. Undefined for a value that lies nowhere. */
   private tryPlace(e: Expr): Place | undefined {
     if (e.k === 'name') {
@@ -714,6 +725,8 @@ class Compiler {
       return { k: 'at', type: list.fields[i]!.type };
     }
     if (e.k === 'index') {
+      const own = this.indexed(e);
+      if (own) return this.tryPlace(own);
       const t = this.typeOf(e.of);
       if (t.k === 'string') return undefined;
       this.value(e.of);
@@ -748,7 +761,7 @@ class Compiler {
   private hasPlace(e: Expr): boolean {
     if (e.k === 'name') return !!this.find(e.name) || this.field(e.name) >= 0;
     if (e.k === 'member') return !this.libField(e);
-    if (e.k === 'index') return this.typeOf(e.of).k !== 'string';
+    if (e.k === 'index') return this.indexed(e) ? this.hasPlace(this.indexed(e)!) : this.typeOf(e.of).k !== 'string';
     if (e.k === 'unary') return e.op === '*' ? this.typeOf(e.of).k !== 'fn' : e.op === '++' || e.op === '--';
     return e.k === 'call' && this.callRet(e).k === 'ref';
   }
@@ -973,8 +986,9 @@ class Compiler {
     }
     const own = this.operator(e, this.typeOf(e.a));
     if (own) {
-      this.value(e.a);
-      this.callNative(own, [e.b], false, 1);
+      const both = own.params.length > 1;
+      if (!both) this.value(e.a);
+      this.callNative(own, both ? [e.a, e.b] : [e.b], false, both ? 0 : 1);
       return own.ret;
     }
     if (op === '&&' || op === '||') {
@@ -1089,7 +1103,13 @@ class Compiler {
       }
       if (to.k === 'array') fail(e.to.at, e.from.k === 'list' ? 'Bir listeye { } yalnız tanımlarken verilir.' : e.from.k === 'text' ? 'Bir char listesine sonradan metin verilmez. strcpy(…) ya da String kullan.' : 'Bir liste "=" ile kopyalanmaz. Öğeleri bir döngüyle tek tek kopyala.', e.from.k === 'list' ? 'A list takes { } only where it is declared.' : e.from.k === 'text' ? 'A list of characters takes no text later on. Use strcpy(…) or String.' : 'A list is not copied with "=". Copy its items one by one in a loop.');
       if (to.k === 'struct') {
-        if (e.op) fail(e.at, `"${e.op}=" bir "${to.name}" ile çalışmaz.`, `"${e.op}=" does not work with a "${to.name}".`);
+        if (e.op) {
+          const own = this.pick(this.libFunctions.get(`operator${e.op}=`) ?? [], [e.to, e.from]);
+          if (!own) return fail(e.at, `"${e.op}=" bir "${to.name}" ile çalışmaz.`, `"${e.op}=" does not work with a "${to.name}".`);
+          this.callNative(own, [e.to, e.from], true);
+          if (keep) this.value(e.to);
+          return;
+        }
         this.value(e.to);
         if (keep) this.emit(Op.DUP);
         this.into(e.from, to);
@@ -1568,6 +1588,7 @@ class Compiler {
       }
       const type = this.typeOf(e);
       this.callNative(c.s, e.args, drop, c.self ? 1 : 0, c.s.ret.k === 'any' ? type : undefined);
+      if (c.s.ret.k === 'ref' && !drop && !address) this.emit(Op.OPEN, Op.GET);
     });
   }
 

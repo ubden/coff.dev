@@ -150,9 +150,9 @@ export function checkProject(project: Project, items: Items): Finding[] {
       const hit = circuit.near(k, true).find((s) => s.k !== k && s.k.grounds.length);
       if (hit)
         add(
-          'short-closed',
+          hit.how === 'wire' ? 'short' : 'short-closed',
           'danger',
-          hit.how === 'turned' ? t('Potansiyometre kısa devre yapabilir', 'The potentiometer can make a short circuit') : t('Anahtar kapanınca kısa devre olur', 'Closing the switch makes a short circuit'),
+          hit.how === 'wire' ? t('Kısa devre', 'Short circuit') : hit.how === 'turned' ? t('Potansiyometre kısa devre yapabilir', 'The potentiometer can make a short circuit') : t('Anahtar kapanınca kısa devre olur', 'Closing the switch makes a short circuit'),
           t(`${WHEN[hit.how].tr}${name(k.rails[0]!).tr} ${k.rails[0]!.pin.id} doğrudan GND'ye bağlanır. Araya akımı sınırlayan bir parça koy ya da bir ucu başka yere bağla.`, `${WHEN[hit.how].en}${k.rails[0]!.pin.id} of ${name(k.rails[0]!).en} is joined straight with GND. Put something in between that limits the current, or connect one end elsewhere.`),
           [end(k.rails[0]!), end(hit.k.grounds[0]!)],
         );
