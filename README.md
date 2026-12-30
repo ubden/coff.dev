@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-- **Desk.** Place boards and parts, plug legs into a breadboard, pull wires, undo, save to a file. The same circuit as a drawing or in 3D.
+- **Desk.** Place boards and parts, plug legs into a breadboard, pull wires, undo, save to a file. The same circuit as a drawing or in 3D, on a dark or a light page.
 - **Wiring check.** Short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current: found from the values in the datasheets, while you wire.
 - **Parts that explain themselves.** Every pin and chip of a drawing can be clicked. Limits come with their source; what nobody confirmed says "unknown".
 - **Compatibility and power budget** for each part and board.

@@ -27,8 +27,15 @@ import { distanceTo, WIRE_TONES, wirePoints } from './wire.ts';
 const U = 10;
 const MIN_ZOOM = 1.1;
 const MAX_ZOOM = 60;
+/** A dark or a light page under the drawing. */
+export type Look = 'dark' | 'light';
+
 const LIVE = 0x2fd86f;
-const PICKED = 0x6fd8ff;
+/** Everything that lies directly on the page. */
+const TONES = {
+  dark: { picked: 0x6fd8ff, hover: 0xbfd0d6, off: 0x9fb0b6, name: 0x91a2a9, known: 0xc3cfd3, on: 0xffffff, value: 0xb9c6cb, back: 0x0f191e, shine: 'add', rim: 0x8df3b5 },
+  light: { picked: 0x1296c8, hover: 0x3d5964, off: 0x5d7179, name: 0x5b6e76, known: 0x2f434b, on: 0x0a5a2a, value: 0x33474f, back: 0xf4f8f9, shine: 'normal', rim: 0x12823d },
+} as const;
 const EDGE = 0x0a1418;
 const MONO = 'JetBrains Mono, Consolas, monospace';
 const SANS = 'Instrument Sans Variable, Segoe UI, sans-serif';
@@ -123,6 +130,7 @@ export class Desk {
   private live: PinSource | null = null;
   private stopLive: (() => void) | null = null;
   private lang: Lang = 'tr';
+  private tone: (typeof TONES)[Look] = TONES.dark;
   private zoom = 6;
   private center: Point = [0, 0];
   private gesture: Gesture | null = null;
@@ -204,6 +212,13 @@ export class Desk {
 
   setLang(lang: Lang): void {
     this.lang = lang;
+  }
+
+  setLook(look: Look): void {
+    if (TONES[look] === this.tone) return;
+    this.tone = TONES[look];
+    this.drawLive();
+    this.drawMarks();
   }
 
   /** Looking only: nothing can be moved or wired. */
@@ -562,7 +577,7 @@ export class Desk {
           row.visible = shown;
           back.clear();
           if (shown) fresh.push(box);
-          if (shown && covered) back.roundRect((dir < 0 ? 0.6 - long : -0.6) * U, -0.95 * U, long * U, 1.9 * U, 0.5 * U).fill({ color: 0x0f191e, alpha: 0.88 });
+          if (shown && covered) back.roundRect((dir < 0 ? 0.6 - long : -0.6) * U, -0.95 * U, long * U, 1.9 * U, 0.5 * U).fill({ color: this.tone.back, alpha: 0.88 });
         }
       }
       taken.push(...fresh);
@@ -593,12 +608,12 @@ export class Desk {
       if (pin.side === 'bottom') row.position.set(x, h / 2 * U + gap);
       const back = new Graphics();
       back.label = 'back';
-      const dot = new Graphics().circle(0, 0, 0.34 * U).stroke({ width: 0.12 * U, color: 0x9fb0b6 });
+      const dot = new Graphics();
       dot.label = 'dot';
       dot.visible = false;
-      const name = new Text({ text: pin.id, style: { fontFamily: MONO, fontSize: 14, fontWeight: '500', fill: 0x91a2a9 } });
+      const name = new Text({ text: pin.id, style: { fontFamily: MONO, fontSize: 14, fontWeight: '500', fill: this.tone.name } });
       name.label = 'name';
-      const value = new Text({ text: '', style: { fontFamily: SANS, fontSize: 14, fontWeight: '500', fill: 0xb9c6cb } });
+      const value = new Text({ text: '', style: { fontFamily: SANS, fontSize: 14, fontWeight: '500', fill: this.tone.value } });
       value.label = 'value';
       // Names grow away from the board. On a turned board some would stand on their head.
       const dir = pin.side === 'left' || pin.side === 'top' ? -1 : 1;
@@ -645,7 +660,7 @@ export class Desk {
           s.width = s.height = r * 2 * U;
           s.tint = color;
           s.alpha = alpha;
-          s.blendMode = 'add';
+          s.blendMode = this.tone.shine;
           glow.addChild(s);
         };
         // Holes under a board or a module cannot be seen.
@@ -657,7 +672,7 @@ export class Desk {
             if (above.some((b) => meet(b, [x, y, 0, 0]))) continue;
           }
           shine(pin.at, 2.7, LIVE, 0.55);
-          dots.circle(...at(pin.at), 0.94 * U).fill(LIVE).stroke({ width: 0.1 * U, color: 0x8df3b5, alpha: 0.8 });
+          dots.circle(...at(pin.at), 0.94 * U).fill(LIVE).stroke({ width: 0.1 * U, color: this.tone.rim, alpha: 0.8 });
         }
         for (const light of itemLights(item, placed.props)) {
           const signal = light.signal;
@@ -680,12 +695,13 @@ export class Desk {
         if (known) {
           dot.clear();
           if (state.on) dot.circle(0, 0, 0.4 * U).fill(LIVE);
-          else dot.circle(0, 0, 0.34 * U).stroke({ width: 0.12 * U, color: 0x9fb0b6 });
+          else dot.circle(0, 0, 0.34 * U).stroke({ width: 0.12 * U, color: this.tone.off });
         }
         const text = state?.volts === undefined ? '' : `${number.format(state.volts * 1000)} mV`;
         if (value.text !== text) value.text = text;
-        const color = state?.on ? 0xffffff : known || text ? 0xc3cfd3 : 0x91a2a9;
+        const color = state?.on ? this.tone.on : known || text ? this.tone.known : this.tone.name;
         if (name.style.fill !== color) name.style.fill = color;
+        if (value.style.fill !== this.tone.value) value.style.fill = this.tone.value;
       }
     }
     this.arrangeLabels();
@@ -725,7 +741,7 @@ export class Desk {
     };
     const mark = (t: Target | null, strong: boolean) => {
       if (!t) return;
-      const color = strong ? PICKED : 0xbfd0d6;
+      const color = strong ? this.tone.picked : this.tone.hover;
       if (t.type === 'pin') {
         ring([t.uid, t.pin], color, 1.32, strong ? 1 : 0.8);
         if (!strong) return;
@@ -741,11 +757,11 @@ export class Desk {
       } else if (t.type !== 'wire') {
         for (const uid of strong ? uidsOf(t) : []) {
           const view = this.views.get(uid);
-          if (view) frame(uid, [-1.2, -1.2, view.item.size[0] + 2.4, view.item.size[1] + 2.4], PICKED, 0.8, 0.22);
+          if (view) frame(uid, [-1.2, -1.2, view.item.size[0] + 2.4, view.item.size[1] + 2.4], this.tone.picked, 0.8, 0.22);
         }
       } else {
         const view = this.wires.get(t.id);
-        if (view) line(g, view.points, 2, strong ? PICKED : 0xffffff, strong ? 0.7 : 0.3);
+        if (view) line(g, view.points, 2, strong ? this.tone.picked : this.tone.hover, strong ? 0.7 : 0.3);
       }
     };
     mark(this.hovered, false);
@@ -894,7 +910,7 @@ export class Desk {
       this.drawMarks();
     } else if (g.kind === 'frame') {
       const [x, y, w, h] = boxOf(g.start, at);
-      this.draft.clear().rect(x * U, y * U, w * U, h * U).fill({ color: PICKED, alpha: 0.1 }).stroke({ width: (1.5 / this.zoom) * U, color: PICKED });
+      this.draft.clear().rect(x * U, y * U, w * U, h * U).fill({ color: this.tone.picked, alpha: 0.1 }).stroke({ width: (1.5 / this.zoom) * U, color: this.tone.picked });
       this.invalidate();
     } else {
       if (!g.moved && Math.hypot(at[0] - g.at[0], at[1] - g.at[1]) * this.zoom < 6) return;

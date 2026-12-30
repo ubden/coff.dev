@@ -1,3 +1,4 @@
+import type { Look } from '@coff/canvas';
 import type { Item, Lang, Text } from '@coff/catalog';
 import { emptyProject, fromWokwi, readProject, readWokwi, record, redo, startHistory, undo, wokwiItems, writeProject, type History, type Items, type Project, type WokwiDiagram } from '@coff/project';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
@@ -17,6 +18,7 @@ export interface SavedProject {
 
 interface State {
   lang: Lang;
+  look: Look;
   route: Route;
   items: Items;
   /** Project on the desk and its undo steps. */
@@ -34,7 +36,7 @@ export interface Notice {
   act?: { label: Text; run: () => void };
 }
 
-const KEY = { lang: 'coff.lang', recent: 'coff.projects', open: 'coff.open', owned: 'coff.owned' };
+const KEY = { lang: 'coff.lang', look: 'coff.look', recent: 'coff.projects', open: 'coff.open', owned: 'coff.owned' };
 
 function stored<T>(key: string, fallback: T): T {
   try {
@@ -77,6 +79,7 @@ const newId = (): string => crypto.randomUUID().slice(0, 8);
 const before = leftOpen();
 let state: State = {
   lang: stored<Lang | null>(KEY.lang, null) ?? (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'),
+  look: stored<unknown>(KEY.look, null) === 'light' ? 'light' : 'dark',
   route: parseRoute(location.hash),
   items: new Map(),
   id: before?.id ?? newId(),
@@ -111,6 +114,7 @@ export function useText(): (t: Text) => string {
 
 window.addEventListener('hashchange', () => set({ route: parseRoute(location.hash), notice: null }));
 document.documentElement.lang = state.lang;
+document.documentElement.dataset.look = state.look;
 
 export const go = (route: Route): void => {
   location.hash = routeHash(route);
@@ -120,6 +124,12 @@ export function setLang(lang: Lang): void {
   keep(KEY.lang, lang);
   document.documentElement.lang = lang;
   set({ lang });
+}
+
+export function setLook(look: Look): void {
+  keep(KEY.look, look);
+  document.documentElement.dataset.look = look;
+  set({ look });
 }
 
 export const say = (text: Text | null, act?: Notice['act']): void => set({ notice: text && { text, ...(act ? { act } : {}) } });

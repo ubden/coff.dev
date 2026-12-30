@@ -28,6 +28,8 @@ export const T = {
   lessons: t('Dersler', 'Lessons'),
   about: t('Hakkında', 'About'),
   language: t('English', 'Türkçe'),
+  lookLight: t('Açık renge geç', 'Switch to light colours'),
+  lookDark: t('Koyu renge geç', 'Switch to dark colours'),
   back: t('Geri', 'Back'),
   close: t('Kapat', 'Close'),
   // Desk

@@ -2,7 +2,7 @@ import type { Target } from '@coff/canvas';
 import type { Items, PinSource, Project } from '@coff/project';
 import type { World } from '@coff/world3d';
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { useText } from '../store.ts';
+import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 
 interface Props {
@@ -22,6 +22,7 @@ export function WorldView(props: Props) {
   latest.current = props;
   const [world, setWorld] = useState<World | null>(null);
   const [failed, setFailed] = useState(false);
+  const look = useApp((s) => s.look);
   const text = useText();
 
   useEffect(() => {
@@ -40,6 +41,7 @@ export function WorldView(props: Props) {
     };
   }, []);
 
+  useEffect(() => world?.setLook(look), [world, look]);
   useEffect(() => world?.show(project, items), [world, project, items]);
   useEffect(() => world?.setLive(live), [world, live]);
   useEffect(() => world?.pick(picked), [world, picked]);

@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-- **Masa.** Kart ve parça yerleştir, bacakları breadboard'a tak, kablo çek, geri al, dosyaya kaydet. Aynı devre çizim olarak ya da 3D görünür.
+- **Masa.** Kart ve parça yerleştir, bacakları breadboard'a tak, kablo çek, geri al, dosyaya kaydet. Aynı devre çizim olarak ya da 3D, koyu ya da açık renkte görünür.
 - **Kablo denetimi.** Kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım: sen kablo çekerken veri sayfalarındaki değerlerden bulunur.
 - **Kendini anlatan parçalar.** Çizimdeki her pin ve entegre tıklanır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - Her parça ve kart için **uyumluluk ve güç bütçesi**.

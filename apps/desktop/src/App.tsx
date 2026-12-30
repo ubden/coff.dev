@@ -10,13 +10,14 @@ import { KitsScreen } from './screens/KitsScreen.tsx';
 import { LessonsScreen } from './screens/LessonsScreen.tsx';
 import { PartsScreen } from './screens/PartsScreen.tsx';
 import { ToolsScreen } from './screens/ToolsScreen.tsx';
-import { app, go, routeHash, say, setLang, useApp, useText, type Route } from './store.ts';
+import { app, go, routeHash, say, setLang, setLook, useApp, useText, type Route } from './store.ts';
 import { T, TOOL } from './texts.ts';
 
 export function App() {
   const route = useApp((s) => s.route);
   const notice = useApp((s) => s.notice);
   const lang = useApp((s) => s.lang);
+  const look = useApp((s) => s.look);
   const text = useText();
 
   let screen: ReactNode;
@@ -51,6 +52,7 @@ export function App() {
           {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
           {link({ screen: 'about' }, text(T.about))}
         </div>
+        <Button look="plain" icon={look === 'dark' ? 'sun' : 'moon'} label={text(look === 'dark' ? T.lookLight : T.lookDark)} onClick={() => setLook(look === 'dark' ? 'light' : 'dark')} />
         <button type="button" className="lang" lang={lang === 'tr' ? 'en' : 'tr'} onClick={() => setLang(lang === 'tr' ? 'en' : 'tr')}>
           {text(T.language)}
         </button>

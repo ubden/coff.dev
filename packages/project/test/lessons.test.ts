@@ -27,7 +27,8 @@ describe('every lesson', () => {
     const lesson = lessons.find((l) => l.lesson.language === 'python')!.lesson;
     const sketch = lessons.find((l) => !l.lesson.language)!.lesson.code;
     expect(validateLesson({ ...lesson, code: sketch }, items).join()).toMatch(/while True/);
-    expect(validateLesson({ ...lesson, language: undefined }, items).join()).toMatch(/setup\(\)/);
+    const { language: _, ...unmarked } = lesson;
+    expect(validateLesson(unmarked, items).join()).toMatch(/setup\(\)/);
   });
   it('has its own place in the list', () => expect(new Set(lessons.map((l) => l.lesson.order)).size).toBe(lessons.length));
 });

@@ -1,5 +1,5 @@
 import { hitBoxes, itemLights, PCB_THICKNESS, type Item, type Point } from '@coff/catalog';
-import { sameTarget, uidsOf, WIRE_TONES, wirePoints, type Target } from '@coff/canvas';
+import { sameTarget, uidsOf, WIRE_TONES, wirePoints, type Look, type Target } from '@coff/canvas';
 import { deskBox, pinDirection, pluggedHoles, toDesk, toItem, type End, type Items, type PinSource, type Placed, type Project } from '@coff/project';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -38,11 +38,14 @@ export class World {
   private readonly kinds = new Map<string, Kind>();
   private readonly bodies = new THREE.Group();
   private readonly glow = new Glow();
+  private readonly sky = new THREE.HemisphereLight('#cfe6ef', '#0c1216', 0.5);
   private readonly materials = new Materials();
   private readonly views = new Map<string, View>();
   private readonly wires = new THREE.Group();
   private readonly marks = new THREE.Group();
   private readonly table = new THREE.Group();
+  private readonly pool = new THREE.Mesh(new THREE.CircleGeometry(900, 64), new THREE.MeshBasicMaterial({ map: tableTexture('dark'), transparent: true, depthWrite: false, toneMapped: false }));
+  private readonly shade = new THREE.Mesh(new THREE.PlaneGeometry(1800, 1800), new THREE.ShadowMaterial({ opacity: 0.5 }));
   private readonly end = new AbortController();
   private readonly host: HTMLElement;
   private readonly onPick: (target: Target | null) => void;
@@ -72,15 +75,14 @@ export class World {
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.radius = 5;
     sun.shadow.bias = -0.0006;
-    scene.add(sun, sun.target, new THREE.HemisphereLight('#cfe6ef', '#0c1216', 0.5), this.bodies, this.wires, this.marks, this.glow.points);
+    scene.add(sun, sun.target, this.sky, this.bodies, this.wires, this.marks, this.glow.points);
 
     // The table is a pool of light on the background of the page and catches the shadows.
-    const table = new THREE.Mesh(new THREE.CircleGeometry(900, 64), new THREE.MeshBasicMaterial({ map: tableTexture(), transparent: true, depthWrite: false, toneMapped: false }));
-    const shade = new THREE.Mesh(new THREE.PlaneGeometry(1800, 1800), new THREE.ShadowMaterial({ opacity: 0.5 }));
+    const { pool, shade } = this;
     shade.receiveShadow = true;
     shade.position.y = 0.02;
-    for (const m of [table, shade]) m.rotation.x = -Math.PI / 2;
-    this.table.add(table, shade);
+    for (const m of [pool, shade]) m.rotation.x = -Math.PI / 2;
+    this.table.add(pool, shade);
     scene.add(this.table);
 
     camera.position.set(0, 220, 220);
@@ -118,6 +120,17 @@ export class World {
     );
     this.watchDensity();
     this.resize();
+  }
+
+  /** The page behind the scene is dark or light. */
+  setLook(look: Look): void {
+    this.pool.material.map?.dispose();
+    this.pool.material.map = tableTexture(look);
+    this.shade.material.opacity = look === 'dark' ? 0.5 : 0.26;
+    this.sky.groundColor.set(look === 'dark' ? '#0c1216' : '#8b9da5');
+    // Added light cannot be seen on white.
+    this.glow.points.material.blending = look === 'dark' ? THREE.AdditiveBlending : THREE.NormalBlending;
+    this.invalidate();
   }
 
   /** Reflections of a bright room, painted once by the graphics card. */
@@ -471,15 +484,17 @@ export class World {
 }
 
 /** Soft light in the middle that fades into the page. */
-function tableTexture(): THREE.Texture {
+const TABLE = {
+  dark: ['rgba(62,92,104,.55)', 'rgba(44,68,78,.38)', 'rgba(28,44,51,.14)', 'rgba(20,34,41,0)'],
+  light: ['rgba(255,255,255,.95)', 'rgba(255,255,255,.7)', 'rgba(255,255,255,.25)', 'rgba(255,255,255,0)'],
+} as const;
+
+function tableTexture(look: Look): THREE.Texture {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 512;
   const ctx = canvas.getContext('2d')!;
   const g = ctx.createRadialGradient(256, 256, 0, 256, 256, 256);
-  g.addColorStop(0, 'rgba(62,92,104,.55)');
-  g.addColorStop(0.3, 'rgba(44,68,78,.38)');
-  g.addColorStop(0.65, 'rgba(28,44,51,.14)');
-  g.addColorStop(1, 'rgba(20,34,41,0)');
+  TABLE[look].forEach((c, i) => g.addColorStop([0, 0.3, 0.65, 1][i]!, c));
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 512, 512);
   const t = new THREE.CanvasTexture(canvas);

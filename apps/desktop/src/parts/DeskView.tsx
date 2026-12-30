@@ -34,6 +34,7 @@ export function DeskView(props: Props) {
   const [desk, setDesk] = useState<Desk | null>(null);
   const [failed, setFailed] = useState(false);
   const lang = useApp((s) => s.lang);
+  const look = useApp((s) => s.look);
   const text = useText();
 
   useEffect(() => {
@@ -61,6 +62,7 @@ export function DeskView(props: Props) {
   }, []);
 
   useEffect(() => desk?.setLang(lang), [desk, lang]);
+  useEffect(() => desk?.setLook(look), [desk, look]);
   useEffect(() => desk?.setLocked(locked), [desk, locked]);
   useEffect(() => desk?.show(project, items), [desk, project, items]);
   useEffect(() => desk?.setLive(live), [desk, live, lang]);
