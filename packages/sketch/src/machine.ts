@@ -1,4 +1,6 @@
 import type { PinHand } from '@coff/project';
+import type { Net } from './net.ts';
+import type { Talk } from './talk.ts';
 import type { Bus } from './wiring.ts';
 import { fail, SketchError, type Problem } from './problem.ts';
 
@@ -63,6 +65,10 @@ export interface World {
   volts(pin: number): number | undefined;
   /** The parts it can talk to. */
   readonly bus: Bus;
+  /** The network it can join. */
+  readonly net: Net;
+  /** What a phone can say to it over Bluetooth. A program that offers such a line puts it here. */
+  readonly talks: Talk[];
   /** Bytes for the computer. */
   print(bytes: string): void;
   /** Bytes from the computer that the program has not read yet. */
@@ -91,8 +97,16 @@ export interface Chip {
   adcVolts: number;
   /** Pins of I2C and SPI when the program names none. */
   lines: { sda?: number; scl?: number; mosi?: number; miso?: number; sck?: number; ss?: number };
+  /** Pins of its serial lines by their number. The first one is there when `Serial` also goes over pins, not only over USB. */
+  uarts: readonly (SerialPins | undefined)[];
   /** The ESP32 has a second number for the pin of its colour light: digitalWrite with it makes the light white. */
   rgb?: { alias: number; pin: number; order?: 'RGB' | undefined } | undefined;
+}
+
+/** Numbers of the pins of a serial line. */
+export interface SerialPins {
+  rx: number;
+  tx: number;
 }
 
 export interface ChipPin {
@@ -264,6 +278,11 @@ export class Machine {
 
   get asks(): number {
     return this.asked.length;
+  }
+
+  /** Does nothing more. */
+  rest(): void {
+    this.wait = { until: Infinity };
   }
 
   /** Goes on after a stop. `step`: only up to the next line. */

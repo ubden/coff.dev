@@ -1,8 +1,9 @@
 import { charsText, decimals } from './compile.ts';
 import { Ws2812 } from './devices/lights.ts';
 import type { Functions, Library } from './library.ts';
-import { FnRef, Ref, type Machine } from './machine.ts';
+import { FnRef, Ref, type Machine, type SerialPins } from './machine.ts';
 import { isChars, isNum, type Type } from './types.ts';
+import type { Ear } from './uart.ts';
 
 /** Lets the circuit go on for a while. The program goes on with what `then` gives. */
 export function after(m: Machine, us: number, then: () => unknown): number {
@@ -101,29 +102,87 @@ const real = (text: string): number => {
   return m ? Number(m[1]) : 0;
 };
 
-/** The serial line to the computer. */
+/** A serial line: to the computer, over two pins of the board, or both. */
 export class SerialLine {
   baud = 0;
   timeout = 1000;
   /** Moment at which the last byte has left. */
   private done = 0;
+  /** Number of the line on its chip. The first one goes to the computer. */
+  protected readonly number: number;
+  protected pins: SerialPins | undefined;
+  protected ear: Ear | undefined;
 
-  begin(baud: number): void {
+  constructor(number = 0, pins?: SerialPins) {
+    this.number = number;
+    this.pins = pins;
+  }
+
+  /** As the program calls it. */
+  protected get name(): string {
+    return this.number ? `Serial${this.number}` : 'Serial';
+  }
+
+  /** `pins`: other ones than the usual pins of this line. */
+  begin(m: Machine, baud: number, pins?: SerialPins): void {
+    const { bus, chip } = m.world;
     this.baud = baud;
+    this.done = m.time;
+    this.pins = pins ?? this.pins ?? chip.uarts[this.number];
+    if (this.number && !this.pins) m.world.note(`serial pins ${this.number}`, `${this.name} için pinleri de yaz: ${this.name}.begin(${baud}, SERIAL_8N1, RX, TX);`, `${this.name} needs its pins as well: ${this.name}.begin(${baud}, SERIAL_8N1, RX, TX);`);
+    if (!this.pins) return;
+    const { rx, tx } = this.pins;
+    this.ear = bus.listen(rx, baud, this.room(m));
+    // The line rests at 1.
+    if (bus.wired(tx)) m.world.drive(tx, 'high');
+  }
+
+  end(m: Machine): void {
+    if (this.pins && this.ear) m.world.bus.leave(this.pins.rx);
+    this.baud = 0;
+    this.ear = undefined;
+  }
+
+  /** Bytes that wait for the program at most. */
+  protected room(m: Machine): number {
+    return m.world.chip.kind === 'avr' ? 64 : 256;
   }
 
   write(m: Machine, bytes: string): number {
     if (!this.baud) {
-      m.world.note('begin', 'Serial.begin(9600); yazılmadığı için hiçbir yazı bilgisayara gitmiyor.', 'Nothing reaches the computer because Serial.begin(9600); is missing.');
+      if (this.number) m.world.note(`begin ${this.name}`, `${this.name}.begin(9600); yazılmadığı için hiçbir şey gönderilmiyor.`, `Nothing is sent because ${this.name}.begin(9600); is missing.`);
+      else m.world.note('begin', 'Serial.begin(9600); yazılmadığı için hiçbir yazı bilgisayara gitmiyor.', 'Nothing reaches the computer because Serial.begin(9600); is missing.');
       return bytes.length;
     }
     takes(m, 2 + bytes.length * 1.5);
     // 64 bytes wait on their own. More than that, and the program has to wait too.
     const each = 1e7 / this.baud;
-    this.done = Math.max(this.done, m.time) + bytes.length * each;
-    m.time = Math.max(m.time, this.done - 64 * each);
-    m.world.print(bytes);
+    const from = Math.max(this.done, m.time);
+    if (this.pins) m.world.bus.say(this.pins.tx, bytes, this.baud, (from - m.time) / 1e6);
+    this.done = from + bytes.length * each;
+    m.time = Math.max(m.time, this.done - this.ahead(m) * each);
+    if (!this.number) m.world.print(bytes);
     return bytes.length;
+  }
+
+  /** Bytes that leave on their own while the program goes on. */
+  protected ahead(_m: Machine): number {
+    return 64;
+  }
+
+  /** Bytes that the program has not read yet. What it reads it takes out of the list. */
+  inbox(m: Machine): number[] {
+    const { world } = m;
+    const { ear } = this;
+    if (!ear) return this.number ? [] : world.inbox;
+    const bytes = ear.bytes();
+    if (ear.odd !== undefined) {
+      const [mine, other] = [this.baud, ear.odd];
+      world.note(`speed ${this.name}`, `Karşı taraf ${other} hızında konuşuyor, ${this.name} ise ${mine} hızında dinliyor: harfler bozuk gelir. İki hız aynı olmalı.`, `The other side talks at ${other} baud, but ${this.name} listens at ${mine}: the letters come out wrong. Both need the same speed.`);
+    }
+    if (this.number) return bytes;
+    world.inbox.push(...bytes.splice(0));
+    return world.inbox;
   }
 
   flush(m: Machine): void {
@@ -133,9 +192,8 @@ export class SerialLine {
 
 /** Reads what the computer sent until `enough` says so or the time is over. */
 function gather(m: Machine, line: SerialLine, enough: (bytes: number[]) => unknown): void {
-  const { inbox } = m.world;
-  m.wait = { until: m.time + line.timeout * 1000, each: 1000, test: () => enough(inbox) };
-  const now = enough(inbox);
+  m.wait = { until: m.time + line.timeout * 1000, each: 1000, test: () => enough(line.inbox(m)) };
+  const now = enough(line.inbox(m));
   if (now !== undefined) {
     const value = now;
     m.wait = { until: m.time, test: () => value };
@@ -164,6 +222,8 @@ interface PinMemory {
   seed: number | undefined;
   /** Pins whose PWM a library took away for its own use, with the name of the library. */
   taken: Map<number, string>;
+  /** The software serial line that listens. */
+  listening?: SerialLine | undefined;
 }
 const memories = new WeakMap<Machine, PinMemory>();
 export function memory(m: Machine): PinMemory {
@@ -349,6 +409,47 @@ export const printing = <T>(write: (m: Machine, self: T, bytes: string) => numbe
 /** The first bytes of a list. */
 export const listed = (r: Ref, n: number): number[] => (r.at.slice(r.i, r.i + n) as number[]).map((x) => x & 255);
 
+/** What a program can do with a serial line of any kind. */
+export const SERIAL_METHODS: Functions = {
+  'bool truth()': () => 1,
+  ...printing<SerialLine>((m, s, bytes) => s.write(m, bytes)),
+  'int available()': (m: Machine, s: SerialLine) => (takes(m, 0.8, 0.1), s.inbox(m).length),
+  'int availableForWrite()': () => 63,
+  'int read()': (m: Machine, s: SerialLine) => (takes(m, 1, 0.1), s.inbox(m).shift() ?? -1),
+  'int peek()': (m: Machine, s: SerialLine) => s.inbox(m)[0] ?? -1,
+  'void flush()': (m: Machine, s: SerialLine) => s.flush(m),
+  'void setTimeout(unsigned long ms)': (_m: Machine, s: SerialLine, ms: number) => void (s.timeout = ms),
+  // Without an end sign the board waits for the whole time: that is why readString feels slow.
+  'String readString()': (m: Machine, s: SerialLine) => {
+    let [count, since] = [-1, m.time];
+    m.wait = {
+      until: Infinity,
+      each: 1000,
+      test: () => {
+        const box = s.inbox(m);
+        if (box.length !== count) [count, since] = [box.length, m.time];
+        return m.time - since >= s.timeout * 1000 ? letters(box.splice(0)) : undefined;
+      },
+    };
+  },
+  'String readStringUntil(char end)': (m: Machine, s: SerialLine, end: number) => {
+    const code = end & 255;
+    gather(m, s, (box) => {
+      const i = box.indexOf(code);
+      if (i < 0) return undefined;
+      const text = letters(box.splice(0, i + 1).slice(0, -1));
+      return text;
+    });
+    if (m.wait) {
+      const { test } = m.wait;
+      const until = m.wait.until;
+      m.wait.test = () => test!() ?? (m.time >= until ? letters(s.inbox(m).splice(0)) : undefined);
+    }
+  },
+  'long parseInt()': (m: Machine, s: SerialLine) => parseNumber(m, s, /-?\d+/),
+  'float parseFloat()': (m: Machine, s: SerialLine) => parseNumber(m, s, /-?\d*\.?\d+/),
+};
+
 export const CORE: Library = {
   functions: {
     'void pinMode(uint8_t pin, int mode)': (m: Machine, n: number, v: number) => mode(m, n, v === 1 || v === 3 ? 'out' : v === 2 || v === 5 ? 'up' : v === 9 || v === 10 ? 'down' : 'in'),
@@ -507,46 +608,11 @@ export const CORE: Library = {
   },
   classes: {
     HardwareSerial: {
-      make: { '(int number = 0)': () => new SerialLine() },
+      make: { '(int number = 0)': (_m: Machine, number: number) => new SerialLine(number), '(int rx, int tx)': (_m: Machine, rx: number, tx: number) => new SerialLine(1, { rx, tx }) },
       methods: {
-        'void begin(unsigned long baud, unsigned long config = 0, int rx = -1, int tx = -1)': (_m: Machine, s: SerialLine, baud: number) => s.begin(baud),
-        'void end()': (_m: Machine, s: SerialLine) => s.begin(0),
-        'bool truth()': () => 1,
-        ...printing<SerialLine>((m, s, bytes) => s.write(m, bytes)),
-        'int available()': (m: Machine) => (takes(m, 0.8, 0.1), m.world.inbox.length),
-        'int availableForWrite()': () => 63,
-        'int read()': (m: Machine) => (takes(m, 1, 0.1), m.world.inbox.shift() ?? -1),
-        'int peek()': (m: Machine) => m.world.inbox[0] ?? -1,
-        'void flush()': (m: Machine, s: SerialLine) => s.flush(m),
-        'void setTimeout(unsigned long ms)': (_m: Machine, s: SerialLine, ms: number) => void (s.timeout = ms),
-        // Without an end sign the board waits for the whole time: that is why readString feels slow.
-        'String readString()': (m: Machine, s: SerialLine) => {
-          let [count, since] = [-1, m.time];
-          m.wait = {
-            until: Infinity,
-            each: 1000,
-            test: () => {
-              if (m.world.inbox.length !== count) [count, since] = [m.world.inbox.length, m.time];
-              return m.time - since >= s.timeout * 1000 ? letters(m.world.inbox.splice(0)) : undefined;
-            },
-          };
-        },
-        'String readStringUntil(char end)': (m: Machine, s: SerialLine, end: number) => {
-          const code = end & 255;
-          gather(m, s, (box) => {
-            const i = box.indexOf(code);
-            if (i < 0) return undefined;
-            const text = letters(box.splice(0, i + 1).slice(0, -1));
-            return text;
-          });
-          if (m.wait) {
-            const { test } = m.wait;
-            const until = m.wait.until;
-            m.wait.test = () => test!() ?? (m.time >= until ? letters(m.world.inbox.splice(0)) : undefined);
-          }
-        },
-        'long parseInt()': (m: Machine, s: SerialLine) => parseNumber(m, s, /-?\d+/),
-        'float parseFloat()': (m: Machine, s: SerialLine) => parseNumber(m, s, /-?\d*\.?\d+/),
+        ...SERIAL_METHODS,
+        'void begin(unsigned long baud, unsigned long config = 0, int rx = -1, int tx = -1)': (m: Machine, s: SerialLine, baud: number, _config: number, rx: number, tx: number) => s.begin(m, baud, rx >= 0 && tx >= 0 ? { rx, tx } : undefined),
+        'void end()': (m: Machine, s: SerialLine) => s.end(m),
       },
     },
     // A String is a plain text here. Its methods get the place where it lies.
@@ -639,7 +705,7 @@ function parseNumber(m: Machine, s: SerialLine, pattern: RegExp): void {
     until: Infinity,
     each: 1000,
     test: () => {
-      const { inbox } = m.world;
+      const inbox = s.inbox(m);
       const text = letters(inbox);
       const found = new RegExp(`(${pattern.source})(?=[^\\d.])`).exec(text);
       if (inbox.length !== count) [count, since] = [inbox.length, m.time];

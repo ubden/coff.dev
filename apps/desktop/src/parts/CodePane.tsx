@@ -1,6 +1,6 @@
 import type { Item } from '@coff/catalog';
 import { nameOf, type Items, type Placed, type Project } from '@coff/project';
-import { build, runsSketches, showVariable, type Controller, type Problem } from '@coff/sketch';
+import { build, runsSketches, type Controller, type Problem } from '@coff/sketch';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { COMMANDS } from '../commands.ts';
 import { MOD } from '../files.ts';
@@ -173,8 +173,8 @@ function Message({ problem, level, onGo }: { problem: Problem; level: 'danger' |
 }
 
 /** Reads the program while it is written, a moment after the last key. */
-function useCheck(source: string, item: Item, loaded: Loaded | undefined): { problem: Problem | undefined; warnings: Problem[] } {
-  const [state, setState] = useState<{ source: string; problem: Problem | undefined; warnings: Problem[] }>({ source: '', problem: undefined, warnings: [] });
+function useCheck(source: string, item: Item, loaded: Loaded | undefined): { problem: Problem | undefined; warnings: readonly Problem[] } {
+  const [state, setState] = useState<{ source: string; problem: Problem | undefined; warnings: readonly Problem[] }>({ source: '', problem: undefined, warnings: [] });
   const known = useMemo(() => loaded && { problem: loaded.problem, warnings: loaded.program?.warnings ?? [] }, [loaded]);
   useEffect(() => {
     if (known) return;
@@ -195,7 +195,7 @@ export function Monitor({ controller, variables }: { controller: Controller | un
   const paper = useRef<HTMLPreElement>(null);
   const low = useRef(true);
   const words = controller?.text ?? '';
-  const list = variables?.program?.variables ?? [];
+  const list = variables?.program?.values(controller?.machine) ?? [];
   useEffect(() => {
     const p = paper.current;
     if (p && low.current) p.scrollTop = p.scrollHeight;
@@ -225,7 +225,7 @@ export function Monitor({ controller, variables }: { controller: Controller | un
           {list.map((v) => (
             <div key={v.name}>
               <dt>{v.name}</dt>
-              <dd>{controller ? showVariable(controller.machine, v) : '–'}</dd>
+              <dd>{controller ? v.value : '–'}</dd>
             </div>
           ))}
         </dl>

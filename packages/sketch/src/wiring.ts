@@ -4,6 +4,7 @@ import type { Board } from './board.ts';
 import { pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
 import { Ws2812 } from './devices/lights.ts';
+import { Ear } from './uart.ts';
 
 /** Pins that carry SPI. `select`: given when the library selects the part itself for this one exchange. */
 export interface SpiLines {
@@ -23,6 +24,14 @@ export interface Bus {
   swap(lines: SpiLines, bytes: ArrayLike<number>): number[];
   /** Parts with power on the wire of a pin. */
   at(pin: number): readonly Contact[];
+  /** Something hangs on the wire of a pin. */
+  wired(pin: number): boolean;
+  /** Serial line: the pin listens from now on. `room`: bytes that wait for the program at most. */
+  listen(pin: number, baud: number, room: number): Ear;
+  /** Serial line: the pin does not listen any more. */
+  leave(pin: number): void;
+  /** Serial line: sends bytes over a pin, one after the other. The first one starts in `later` seconds. */
+  say(pin: number, bytes: string, baud: number, later: number): void;
 }
 
 /** Volts that surely count as 1 where the maker names no level. */
@@ -73,6 +82,14 @@ class Place implements Site {
 
   others(pin: string): readonly Contact[] {
     return this.wiring.contacts(this.uid, pin);
+  }
+
+  say(pin: string, bytes: string, baud: number, at = this.now()): void {
+    this.wiring.say(this.uid, pin, bytes, baud, at);
+  }
+
+  near<T extends Device>(kind: abstract new (...values: never[]) => T): T[] {
+    return [...this.wiring.all()].flatMap(({ device, on }) => (on && device instanceof kind ? [device] : []));
   }
 
   /** Whether the supply is high enough to work. */
@@ -224,6 +241,29 @@ export class Wiring {
     return list;
   }
 
+  /** Pins of boards that listen to a serial line. */
+  private readonly ears = new Map<string, Ear>();
+
+  /** A pin of a board listens from now on. Undefined: it stops. */
+  listen(uid: string, pin: string, ear: Ear | undefined): void {
+    if (ear) this.ears.set(`${uid} ${pin}`, ear);
+    else this.ears.delete(`${uid} ${pin}`);
+  }
+
+  /** The program of a board starts again and has not opened any line yet. */
+  deafen(uid: string): void {
+    for (const key of this.ears.keys()) if (key.startsWith(`${uid} `)) this.ears.delete(key);
+  }
+
+  /** Bytes go over the wire of a pin to everybody who listens there. */
+  say(uid: string, pin: string, bytes: string, baud: number, at: number): void {
+    for (const [other, id] of this.bench.reach(uid, pin)) {
+      this.ears.get(`${other} ${id}`)?.hear(bytes, baud, at);
+      const entry = this.places.get(other);
+      if (entry && !(entry.place instanceof Aboard) && this.awake(entry)) entry.device.hear(id, bytes, baud, at);
+    }
+  }
+
   /** A program does something with a pin. `quiet`: it did so before, nothing changes now. */
   tell(uid: string, pin: string, hand: PinHand | undefined, quiet = false): void {
     for (const c of this.contacts(uid, pin)) {
@@ -277,6 +317,26 @@ export class Lines implements Bus {
   at(pin: number): readonly Contact[] {
     this.wiring.now = this.now();
     return this.reach(pin).filter((c) => this.wiring.device(c.device.site.uid));
+  }
+
+  wired(pin: number): boolean {
+    return (this.board.ids.get(pin) ?? []).some((id) => this.wiring.bench.reach(this.uid, id).length > 0);
+  }
+
+  listen(pin: number, baud: number, room: number): Ear {
+    const ear = new Ear(baud, room, this.now);
+    for (const id of this.board.ids.get(pin) ?? []) this.wiring.listen(this.uid, id, ear);
+    this.carries.set(pin, 'UART RX');
+    return ear;
+  }
+
+  leave(pin: number): void {
+    for (const id of this.board.ids.get(pin) ?? []) this.wiring.listen(this.uid, id, undefined);
+  }
+
+  say(pin: number, bytes: string, baud: number, later: number): void {
+    this.carries.set(pin, 'UART TX');
+    for (const id of this.board.ids.get(pin) ?? []) this.wiring.say(this.uid, id, bytes, baud, this.now() + later);
   }
 
   private reach(pin: number): readonly Contact[] {

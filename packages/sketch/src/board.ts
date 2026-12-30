@@ -1,5 +1,6 @@
 import { colorLight, limitOf, type Item, type Pin } from '@coff/catalog';
 import { buttonsOf } from '@coff/project';
+import { SerialLine } from './core.ts';
 import { ESP32, ESP8266 } from './esp.ts';
 import type { Library } from './library.ts';
 import type { Chip, ChipPin } from './machine.ts';
@@ -59,6 +60,17 @@ const LIGHT: Record<string, number> = {
   'sparkfun/pro-micro-5v': 17,
 };
 
+/** Boards whose `Serial` goes over a USB chip that hangs on two pins of the board. */
+const SHARED = /^(arduino\/(uno-r3|nano|mega-2560-rev3)|espressif|doit|ai-thinker|deneyap|dfrobot|nodemcu|wemos\/d1-mini|stmicroelectronics|weact|generic\/blue-pill)/;
+/** Pins of more serial lines, as receive and send. */
+const MORE: Record<string, readonly (readonly [rx: number, tx: number])[]> = {
+  'arduino/mega-2560-rev3': [[19, 18], [17, 16], [15, 14]],
+  'espressif/esp32-devkitc-v4': [[9, 10], [16, 17]],
+  'doit/esp32-devkit-v1': [[9, 10], [16, 17]],
+  'dfrobot/firebeetle-2-esp32-e': [[9, 10], [16, 17]],
+  'espressif/esp32-s3-devkitc-1': [[18, 17]],
+};
+
 /** Pin of the colour light as the Arduino core has it, and the number of pins of the chip. RGB_BUILTIN is the sum. */
 const RGB: Record<string, readonly [pin: number, count: number]> = {
   'adafruit/feather-esp32-s3': [33, 49],
@@ -98,6 +110,9 @@ const modelOf = (chip: string): string => /^ESP32-(?:S[23]|C[356]|H2|P4)/.exec(c
 
 /** Whether a board is programmed with Arduino sketches. A Raspberry Pi with Linux is not. */
 export const runsSketches = (item: Item): boolean => item.kind === 'board' && !!boardOf(item);
+
+/** Serial1, Serial2 and Serial3 where the chip has them. */
+const serials = (uarts: Chip['uarts']): Library => ({ objects: Object.fromEntries(uarts.flatMap((_, i) => (i ? [[`Serial${i}`, ['HardwareSerial', () => new SerialLine(i)]]] : []))) });
 
 const boards = new WeakMap<Item, { board: Board | undefined }>();
 
@@ -192,6 +207,10 @@ function read(item: Item): Board | undefined {
   if (light !== undefined && pins.has(light)) names['LED_BUILTIN'] = light;
   else if (rgb) names['LED_BUILTIN'] = rgb.alias;
 
+  const main = names['RX'] !== undefined && names['TX'] !== undefined ? { rx: names['RX'], tx: names['TX'] } : undefined;
+  const more = (MORE[item.id] ?? (family === 'rp2040' && pins.has(9) && pins.has(8) ? [[9, 8]] : [])).map(([rx, tx]) => ({ rx, tx }));
+  const uarts = SHARED.test(item.id) ? [main, ...more] : [undefined, ...(main ? [main] : []), ...more];
+
   const lines: Chip['lines'] = {};
   for (const word of ['SDA', 'SCL', 'MOSI', 'MISO', 'SCK', 'SS'] as const) if (names[word] !== undefined) lines[word.toLowerCase() as keyof Chip['lines']] = names[word];
 
@@ -210,11 +229,11 @@ function read(item: Item): Board | undefined {
   if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
 
   return {
-    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, lines, rgb },
+    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, lines, uarts, rgb },
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,
-    always: family === 'esp32' ? [ESP32] : family === 'esp8266' ? [ESP8266] : [],
+    always: [serials(uarts), ...(family === 'esp32' ? [ESP32] : family === 'esp8266' ? [ESP8266] : [])],
     ids,
     numbers,
     high: limitOf(item, 'inputHighVoltsMin')?.value ?? 0.6 * volts,

@@ -1,0 +1,38 @@
+import type { World } from './machine.ts';
+import type { Problem } from './problem.ts';
+
+/** Languages in which a board can be programmed. */
+export type Language = 'arduino' | 'python';
+
+/** A program at work on the chip of a board. */
+export interface Engine {
+  /** Microseconds since it started. */
+  readonly time: number;
+  /** Why it had to stop. */
+  readonly problem?: Problem | undefined;
+  /** It stands in front of a line until somebody lets it go on. */
+  readonly halted: boolean;
+  /** The line it works on. */
+  readonly line: number;
+  /** Lines in front of which it stops. */
+  stops: ReadonlySet<number>;
+  /** Goes on until this moment, at most for `work` milliseconds of computing. */
+  run(until: number, work?: number): void;
+  /** Goes on after a stop. `step`: only up to the next line. */
+  goOn(step?: boolean): void;
+  /** Where it is now. */
+  spot(): { line: number; col: number; length: number };
+  /** Does nothing more, because the board is about to start again. */
+  rest(): void;
+}
+
+/** A program that was read and can be started as often as one likes. */
+export interface Program {
+  readonly language: Language;
+  readonly warnings: readonly Problem[];
+  /** Lines at which it can stop. */
+  readonly lines: ReadonlySet<number>;
+  start(world: World): Engine;
+  /** Its variables and what is in them now. Without an engine only their names. */
+  values(engine?: Engine): { name: string; value: string }[];
+}

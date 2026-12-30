@@ -1,6 +1,7 @@
 import type { DeviceName, Item, Pin, PropValues, SenseName } from '@coff/catalog';
 import { jobOf } from '@coff/catalog';
 import type { Picture, PinHand } from '@coff/project';
+import type { Talk } from '../talk.ts';
 
 /** A pin of a part that understands messages. */
 export interface Contact {
@@ -29,6 +30,10 @@ export interface Site {
   drive(pin: string, hand: PinHand | undefined, volts?: number): void;
   /** Pins of other parts on the same wire. */
   others(pin: string): readonly Contact[];
+  /** Sends bytes over a serial line. They leave one after the other, starting now or at the second `at`. */
+  say(pin: string, bytes: string, baud: number, at?: number): void;
+  /** Every part of this kind on the desk that has power, wherever it lies. For parts that talk by radio. */
+  near<T extends Device>(kind: abstract new (...values: never[]) => T): T[];
 }
 
 /** The pins of a part that belong to one SPI connection. */
@@ -87,6 +92,10 @@ export abstract class Device {
   request(count: number): number[] {
     return new Array<number>(count).fill(255);
   }
+  /** Bytes over a serial line at one of its pins. The first one starts at the second `at`. */
+  hear(_pin: string, _bytes: string, _baud: number, _at: number): void {}
+  /** What a phone can say to it, for parts that talk to one. */
+  readonly phone?: Talk;
   /** A byte over SPI while the part is selected. Gives the one that goes back; undefined: it has nothing to say. */
   swap(_byte: number, _port: Port): number | undefined {
     return undefined;

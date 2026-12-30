@@ -1,26 +1,40 @@
 import type { Item } from '@coff/catalog';
 import type { Bench, PinHand } from '@coff/project';
 import { boardOf, type Board } from './board.ts';
-import { compile, type Compiled } from './compile.ts';
+import { compile, showVariable } from './compile.ts';
 import { CORE, watch } from './core.ts';
+import type { Engine, Language, Program } from './engine.ts';
 import { fromBytes, toBytes } from './lex.ts';
 import { HEADERS } from './libraries/index.ts';
 import type { Library } from './library.ts';
 import { Machine, type Chip, type World } from './machine.ts';
+import { Net } from './net.ts';
+import { readPython } from './python/index.ts';
 import { SketchError, type Problem } from './problem.ts';
+import type { Talk } from './talk.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
 export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {} };
 
-export type Built = { program: Compiled; problem?: undefined } | { program?: undefined; problem: Problem };
+export type Built = { program: Program; problem?: undefined } | { program?: undefined; problem: Problem };
 
 /** Reads a program for a board. */
-export function build(source: string, item: Item): Built {
+export function build(source: string, item: Item, language: Language = 'arduino'): Built {
   const board = boardOf(item);
   if (!board) throw new Error(`${item.id} runs no sketches`);
   try {
-    return { program: compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always }) };
+    if (language === 'python') return { program: readPython(source, board.chip) };
+    const { code, warnings, lines, variables } = compile(source, { sizes: board.sizes, family: board.chip.family, libraries: LIBRARIES, names: board.names, macros: board.macros, always: board.always });
+    return {
+      program: {
+        language,
+        warnings,
+        lines,
+        start: (world) => new Machine(code, world, board.chip.kind),
+        values: (engine) => variables.map((v) => ({ name: v.name, value: engine instanceof Machine ? showVariable(engine, v) : '–' })),
+      },
+    };
   } catch (e) {
     if (e instanceof SketchError) return { problem: e.problem };
     throw e;
@@ -40,8 +54,8 @@ export class Controller implements World {
   readonly item: Item;
   readonly board: Board;
   readonly chip: Chip;
-  readonly program: Compiled;
-  machine: Machine;
+  readonly program: Program;
+  machine: Engine;
   watching = false;
   inbox: number[] = [];
   /** What the program told its pins, for the drawing. */
@@ -52,6 +66,8 @@ export class Controller implements World {
   received = 0;
   readonly notes = new Map<string, Problem>();
   readonly bus: Bus;
+  readonly net: Net;
+  talks: Talk[] = [];
   /** Pins that carry messages, with the name of the line, for example "I2C SDA". */
   readonly carries = new Map<number, string>();
   private readonly rig: Rig;
@@ -68,15 +84,16 @@ export class Controller implements World {
   private readonly last = new Map<number, 0 | 1>();
   private seed = 1;
 
-  constructor(rig: Rig, uid: string, item: Item, program: Compiled) {
+  constructor(rig: Rig, uid: string, item: Item, program: Program) {
     this.rig = rig;
     this.uid = uid;
     this.item = item;
     this.board = boardOf(item)!;
     this.chip = this.board.chip;
     this.program = program;
+    this.net = rig.net;
     this.bus = new Lines(rig.wiring, uid, this.board, () => this.at, (key, tr, en) => this.note(key, tr, en), this.carries);
-    this.machine = new Machine(program.code, this, this.chip.kind);
+    this.machine = program.start(this);
     this.reset();
   }
 
@@ -88,8 +105,10 @@ export class Controller implements World {
     this.used.clear();
     this.notes.clear();
     this.inbox = [];
+    this.talks = [];
     this.watching = this.again = false;
-    this.machine = new Machine(this.program.code, this, this.chip.kind);
+    this.rig.wiring.deafen(this.uid);
+    this.machine = this.program.start(this);
     this.machine.stops = this.stops;
     this.start = this.rig.bench.time;
   }
@@ -139,7 +158,7 @@ export class Controller implements World {
   }
 
   check(): void {
-    watch(this.machine);
+    if (this.machine instanceof Machine) watch(this.machine);
   }
 
   drive(pin: number, hand: PinHand | undefined): void {
@@ -206,7 +225,7 @@ export class Controller implements World {
 
   restart(): void {
     this.again = true;
-    this.machine.wait = { until: Infinity };
+    this.machine.rest();
   }
 
   note(key: string, tr: string, en: string): void {
@@ -222,16 +241,17 @@ export class Rig {
   changes = 0;
   /** The parts that understand messages. */
   readonly wiring: Wiring;
+  readonly net = new Net();
   private off = false;
 
-  constructor(bench: Bench, programs: ReadonlyMap<string, Compiled> = new Map()) {
+  constructor(bench: Bench, programs: ReadonlyMap<string, Program> = new Map()) {
     this.bench = bench;
     this.wiring = new Wiring(bench, () => this.controllers);
     for (const [uid, program] of programs) this.load(uid, program);
   }
 
   /** Puts a program on a board, which starts it. Without one the person sets the pins. */
-  load(uid: string, program: Compiled | undefined): void {
+  load(uid: string, program: Program | undefined): void {
     this.controllers = this.controllers.filter((c) => c.uid !== uid);
     this.bench.release(uid);
     const placed = this.bench.project.items.find((p) => p.uid === uid);
@@ -244,6 +264,12 @@ export class Rig {
     this.bench = bench;
     this.wiring.move(bench);
     this.controllers = this.controllers.filter((c) => bench.project.items.some((p) => p.uid === c.uid));
+  }
+
+  /** Everything on the desk that a phone can talk to right now. */
+  get talks(): { uid: string; talk: Talk }[] {
+    const parts = [...this.wiring.all()].flatMap(({ device, on }) => (on && device.phone ? [{ uid: device.site.uid, talk: device.phone }] : []));
+    return [...parts, ...this.controllers.flatMap((c) => (c.problem ? [] : c.talks.map((talk) => ({ uid: c.uid, talk }))))];
   }
 
   /** At least one program still runs. */

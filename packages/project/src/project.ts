@@ -13,8 +13,10 @@ export interface Placed {
   /** Name given by the user. */
   name?: string;
   props?: PropValues;
-  /** Program of a board: an Arduino sketch. */
+  /** Program of a board. */
   code?: string;
+  /** Language of the program. Without it, it is an Arduino sketch. */
+  language?: 'python';
 }
 
 export type End = [uid: string, pin: string];
@@ -172,6 +174,7 @@ export function readProject(text: string): Project {
     if (typeof i.uid !== 'string' || typeof i.item !== 'string' || !Array.isArray(i.at) || !number(i.at[0]) || !number(i.at[1])) throw new Error('structure');
     if (![0, 90, 180, 270].includes(i.rot) || uids.has(i.uid)) throw new Error('structure');
     for (const words of [i.name, i.code]) if (words !== undefined && typeof words !== 'string') throw new Error('structure');
+    if (i.language !== undefined && i.language !== 'python') throw new Error('structure');
     if (i.props !== undefined && (typeof i.props !== 'object' || i.props === null || Array.isArray(i.props))) throw new Error('structure');
     uids.add(i.uid);
   }
