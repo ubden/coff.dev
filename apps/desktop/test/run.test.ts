@@ -37,6 +37,38 @@ describe('a running circuit', () => {
     }
   };
 
+  it('burns an LED without a resistor, until somebody puts in a new one', () => {
+    const bare: Project = { ...project, wires: [wire('a', ['u', '5V'], ['d', 'A']), wire('c', ['d', 'K'], ['u', 'GND1'])] };
+    const run = new Run(bare, items, new Map(), () => undefined);
+    expect(run.solved.overloads.map((o) => o.kind)).toContain('light');
+    frames(10);
+    expect(run.burnt.has('d')).toBe(false);
+    frames(120);
+    expect(run.burnt.get('d')?.overload.kind).toBe('light');
+    expect(run.source.burnt!('d')).toBe(true);
+    expect(run.solved.wire('a')).toBe(0);
+    expect(run.solved.overloads).toEqual([]);
+    // Nothing moves any more, so the time stands still again.
+    expect(next).toBeUndefined();
+    run.replace('d');
+    expect(run.burnt.size).toBe(0);
+    expect(Math.abs(run.solved.wire('a'))).toBeGreaterThan(0.05);
+    // A part that is taken away takes its fate with it.
+    frames(130);
+    expect(run.burnt.size).toBe(1);
+    run.follow({ ...bare, items: bare.items.slice(0, 1), wires: [] }, items, new Map());
+    expect(run.burnt.size).toBe(0);
+  });
+
+  it('measures a pin on which nothing is but the lead of the meter', () => {
+    const run = new Run(project, items, new Map([['u', { pins: { D7: 'high' } }]]), () => undefined);
+    expect(run.solved.volts('u', 'D7')).toBeUndefined();
+    run.measure([['u', 'D7']]);
+    frames(20);
+    expect(run.solved.volts('u', 'D7')).toBeCloseTo(5, 1);
+    expect(run.reader(['u', 'D7'], null)!(run.trace!.length - 1)).toBeCloseTo(5, 1);
+  });
+
   it('rests while nothing moves, and goes on when a pin starts to switch', () => {
     const run = new Run(project, items, new Map(), () => undefined);
     frames(20);

@@ -1,9 +1,9 @@
-import { distortionOf, nameOf, spectrumOf, toCsv, toVcd, waveOf, type End, type Items, type Project, type Trace, type Wave } from '@coff/project';
+import { crossingOf, distortionOf, nameOf, spectrumOf, toCsv, toVcd, waveOf, type End, type Items, type Project, type Trace, type Wave } from '@coff/project';
 import { useEffect, useRef, useState } from 'react';
 import { fileName } from '../files.ts';
 import { Frequencies, ViewSwitch, type View } from './Frequencies.tsx';
 import { handOver } from '../save.ts';
-import { touch, type Leads } from '../leads.ts';
+import { clampOn, touch, type Leads } from '../leads.ts';
 import type { Run } from '../run.ts';
 import { sheetOf, spanOf, stepOf } from '../scale.ts';
 import { useApp, useText } from '../store.ts';
@@ -12,10 +12,12 @@ import { F } from '../texts-frequency.ts';
 import { M } from '../texts-messages.ts';
 import { O } from '../texts-meter.ts';
 import { useAnswer } from './answer.ts';
+import { Currents } from './Currents.tsx';
 import { Icon } from './Icon.tsx';
 import { Messages } from './Messages.tsx';
 import { useNumber, usePercent } from './Pins.tsx';
 import { Resistances } from './Resistances.tsx';
+import { TriggerBar, type Watch } from './TriggerBar.tsx';
 import { paintSpectrum, type Band } from './spectrum.ts';
 
 /**
@@ -57,6 +59,8 @@ interface Screen {
   span: number;
   low: number;
   high: number;
+  /** The level somebody waits for, in the colour of its lead, and the moment at which it was crossed. */
+  trigger?: { level: number; color: string; at: number | undefined } | undefined;
 }
 
 interface Props {
@@ -67,18 +71,32 @@ interface Props {
   blackNext: boolean;
   setBlackNext: (next: boolean) => void;
   setLeads: (leads: Leads) => void;
+  /** Wires with the ammeter in them. */
+  clamps: readonly string[];
+  setClamps: (clamps: string[]) => void;
   onClose: () => void;
 }
 
 /** Voltmeter and oscilloscope in one, whose leads sit on pins of the drawing. The other side lists the messages. */
-export function Meter({ run, leads, project, items, blackNext, setBlackNext, setLeads, onClose }: Props) {
+export function Meter({ run, leads, project, items, blackNext, setBlackNext, setLeads, clamps, setClamps, onClose }: Props) {
   const text = useText();
   const lang = useApp((s) => s.lang);
-  const [side, setSide] = useState<'volts' | 'ohms' | 'talks' | 'waves'>('volts');
+  const [side, setSide] = useState<'volts' | 'amps' | 'ohms' | 'talks' | 'waves'>(clamps.length ? 'amps' : 'volts');
   const [apart, setApart] = useState(false);
   const [view, setView] = useState<View>('times');
   const volts = side === 'volts';
+  // A click on a wire asks for its current, one on a pin for its voltage.
+  const before = useRef({ clamps: clamps.length, leads });
+  useEffect(() => {
+    if (clamps.length > before.current.clamps) setSide('amps');
+    else if (leads !== before.current.leads) setSide((now) => (now === 'amps' ? 'volts' : now));
+    before.current = { clamps: clamps.length, leads };
+  }, [clamps, leads]);
   const [loose, setLoose] = useState(false);
+  const [watch, setWatch] = useState<Watch | null>(null);
+  /** With `once`: when somebody began to wait, and the moment that came. */
+  const once = useRef<{ since: number; caught?: number; stopped?: boolean }>({ since: 0 });
+  const [caught, setCaught] = useState(false);
   const look = useApp((s) => s.look);
   const number = useNumber();
   const percent = usePercent();
@@ -113,16 +131,18 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
   const floats = (c: Channel) => run.solved.volts(...c.end) === undefined || (black && run.solved.volts(...black) === undefined);
   const shown = channels.filter((c) => !floats(c));
 
-  const state = { shown, span, black, apart, hertz: first?.hertz, lead: first && channels.find((c) => waves.get(c.place) === first) };
+  const watched = watch && !apart ? (shown.find((c) => c.place === watch.place) ?? shown[0]) : undefined;
+  const state = { shown, span, black, apart, watch, watched, hertz: first?.hertz, lead: first && channels.find((c) => waves.get(c.place) === first) };
   const latest = useRef(state);
   latest.current = state;
   const scale = useRef<{ low: number; high: number }>({ low: 0, high: 5 });
+  const levels = useRef({ low: 0, high: 5 });
   const spectrum = useRef<{ due: number; bands: Band[]; for: string }>({ due: 0, bands: [], for: '' });
 
   const draw = () => {
     const c = canvas.current;
     if (!c) return;
-    const { shown, span, black, apart, hertz, lead } = latest.current;
+    const { shown, span, black, apart, hertz, lead, watch, watched } = latest.current;
     const lines = shown.flatMap((s): Line[] => {
       const read = run.reader(s.end, black);
       return read ? [{ ...s, read }] : [];
@@ -145,13 +165,37 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
       return paintSpectrum(c, spectrum.current.bands, over.current, { hertz: (hz) => hertzText(hz, number), volts: (v) => voltsText(v, number) });
     }
     const guide = lead && run.reader(lead.end, black);
-    if (trace && guide && hertz && span * hertz >= 1 && span <= STANDS * run.pace) {
+    const waited = watched && run.reader(watched.end, black);
+    let at: number | undefined;
+    if (trace && watch && waited) {
+      // The crossing stands a tenth from the left. The rest of the screen has to be there before it counts.
+      const [oldest, due] = [trace.time(0), run.time - 0.9 * span];
+      if (!watch.once) at = crossingOf(trace, waited, watch, Math.max(oldest, due - Math.max(span * 20, run.pace)), due);
+      else {
+        // The time goes on again: wait for the next one.
+        if (once.current.stopped && !run.paused) {
+          once.current = { since: run.time };
+          queueMicrotask(() => setCaught(false));
+        }
+        const { since } = once.current;
+        if (once.current.caught === undefined && run.time > since) {
+          const seen = crossingOf(trace, waited, watch, Math.max(oldest, since), due);
+          if (seen !== undefined) {
+            once.current = { since, caught: seen };
+            queueMicrotask(() => (run.setPaused(true), (once.current.stopped = true), setCaught(true)));
+          }
+        }
+        at = once.current.caught;
+      }
+      if (at !== undefined) from = at - 0.1 * span;
+    } else if (trace && guide && hertz && span * hertz >= 1 && span <= STANDS * run.pace) {
       const wave = waveOf(trace, guide, Math.max(from - 2.2 / hertz, trace.time(0)), run.time);
       const start = wave?.rises.findLast((t) => t + 0.9 * span <= run.time);
       if (start !== undefined) from = start - 0.1 * span;
     }
     scale.current = fitScale(trace, lines, from, span, scale.current);
-    paint(c, trace, lines, { from, span, ...scale.current }, over.current, { text, number });
+    levels.current = { ...scale.current };
+    paint(c, trace, lines, { from, span, ...scale.current, ...(watch && watched && { trigger: { level: watch.level, color: watched.color, at } }) }, over.current, { text, number });
   };
   useEffect(() => run.source.subscribe(draw), [run]);
   useEffect(draw);
@@ -165,6 +209,24 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
   const hover = (x: number | null) => {
     over.current = x;
     draw();
+  };
+
+  const wait = (next: Watch | null) => {
+    if (next?.once) {
+      once.current = { since: run.time };
+      setCaught(false);
+      if (run.paused) run.setPaused(false);
+    } else if (watch?.once && caught && run.paused) run.setPaused(false);
+    setWatch(next);
+  };
+  /** A click on the screen chooses the level to wait for. */
+  const aim = (y: number) => {
+    const c = canvas.current;
+    if (!c || !watch || apart) return;
+    const { low, high } = levels.current;
+    const [top, bottom] = [TOP, c.clientHeight - BOTTOM];
+    const level = low + ((bottom - Math.max(top, Math.min(bottom, y))) / (bottom - top)) * (high - low);
+    wait({ ...watch, level: Number(level.toPrecision(2)) });
   };
 
   /** The first lead on a line of messages: the drawing knows their bytes, not their volts. */
@@ -201,7 +263,21 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
       )}
       {volts && shown.length > 0 && (
         <>
-          <button type="button" className="chip" aria-pressed={apart} title={text(O.spectrumHint)} onClick={() => setApart(!apart)}>
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={!!watch}
+            title={text(O.triggerHint)}
+            onClick={() => {
+              const c = shown[0]!;
+              const wave = waves.get(c.place);
+              setApart(false);
+              wait(watch ? null : { place: c.place, falls: false, once: false, level: wave ? Number(((wave.low + wave.high) / 2).toPrecision(2)) : 1.5 });
+            }}
+          >
+            {text(O.trigger)}
+          </button>
+          <button type="button" className="chip" aria-pressed={apart} title={text(O.spectrumHint)} onClick={() => (setWatch(null), setApart(!apart))}>
             {text(O.spectrum)}
           </button>
           {(['csv', 'vcd'] as const).map((as) => (
@@ -220,6 +296,9 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
         <div className="switch" role="group">
           <button type="button" aria-pressed={volts} title={text(T.meterHint)} onClick={() => setSide('volts')}>
             {text(M.volts)}
+          </button>
+          <button type="button" aria-pressed={side === 'amps'} title={text(O.ampsHint)} onClick={() => setSide('amps')}>
+            {text(O.amps)}
           </button>
           <button type="button" aria-pressed={side === 'ohms'} title={text(O.hint)} onClick={() => setSide('ohms')}>
             {text(O.ohms)}
@@ -251,6 +330,8 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
         <Resistances run={run} channels={channels} black={black} project={project} items={items} onOff={(end) => setLeads(touch(leads, end, false))}>
           {foot}
         </Resistances>
+      ) : side === 'amps' ? (
+        <Currents run={run} wires={clamps.flatMap((id) => project.wires.find((w) => w.id === id) ?? [])} project={project} items={items} onOff={(id) => setClamps(clampOn(clamps, id))} />
       ) : side === 'talks' ? (
         <Messages run={run} project={project} items={items} />
       ) : side === 'waves' ? (
@@ -260,8 +341,9 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
       ) : (
         <>
           <div className="scope">
-            <canvas ref={canvas} role="img" aria-label={text(apart ? O.spectrumChart : T.scope)} onPointerMove={(e) => hover(e.nativeEvent.offsetX)} onPointerLeave={() => hover(null)} />
+            <canvas ref={canvas} role="img" aria-label={text(apart ? O.spectrumChart : T.scope)} onPointerMove={(e) => hover(e.nativeEvent.offsetX)} onPointerLeave={() => hover(null)} onClick={(e) => aim(e.nativeEvent.offsetY)} />
             {!channels.length && <p>{text(T.meterEmpty)}</p>}
+            {watch && watched && <TriggerBar watch={{ ...watch, place: watched.place }} channels={shown} caught={caught} onChange={wait} />}
           </div>
           <ul className="leads">
             {channels.map((c, i) => {
@@ -377,11 +459,15 @@ function fitScale(trace: Trace | undefined, shown: Line[], from: number, span: n
   return spanOf(low, high, 0.5, now);
 }
 
-function paint(canvas: HTMLCanvasElement, trace: Trace | undefined, shown: Line[], { from, span, low, high }: Screen, over: number | null, { text, number }: { text: Say; number: Digits }): void {
+/** Room above and below the lines, in pixels. */
+const TOP = 12;
+const BOTTOM = 22;
+
+function paint(canvas: HTMLCanvasElement, trace: Trace | undefined, shown: Line[], { from, span, low, high, trigger }: Screen, over: number | null, { text, number }: { text: Say; number: Digits }): void {
   const sheet = sheetOf(canvas);
   if (!sheet) return;
   const { g, w, h, ink } = sheet;
-  const [left, right, top, bottom] = [44, w - 26, 12, h - 22];
+  const [left, right, top, bottom] = [44, w - 26, TOP, h - BOTTOM];
   const x = (t: number) => left + ((t - from) / span) * (right - left);
   const y = (v: number) => bottom - ((v - low) / (high - low)) * (bottom - top);
 
@@ -449,6 +535,27 @@ function paint(canvas: HTMLCanvasElement, trace: Trace | undefined, shown: Line[
     g.stroke();
   }
   g.restore();
+
+  if (trigger && trigger.level >= low && trigger.level <= high) {
+    const at = Math.round(y(trigger.level)) + 0.5;
+    g.strokeStyle = g.fillStyle = trigger.color;
+    g.lineWidth = 1;
+    g.setLineDash([5, 5]);
+    g.beginPath();
+    g.moveTo(left, at);
+    g.lineTo(right, at);
+    if (trigger.at !== undefined) {
+      g.moveTo(Math.round(x(trigger.at)) + 0.5, top);
+      g.lineTo(Math.round(x(trigger.at)) + 0.5, bottom);
+    }
+    g.stroke();
+    g.setLineDash([]);
+    g.beginPath();
+    g.moveTo(left, at - 6);
+    g.lineTo(left + 8, at);
+    g.lineTo(left, at + 6);
+    g.fill();
+  }
 
   // Letters at the ends, moved apart where the lines meet.
   let taken = -Infinity;

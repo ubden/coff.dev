@@ -18,6 +18,8 @@ export interface Placed {
   code?: string;
   /** Language of the program. Without it, it is an Arduino sketch. */
   language?: 'python';
+  /** Keys of the keyboard that press its buttons while the power is on, by the place a hand holds: { 'press:0': 'a' }. */
+  keys?: Record<string, string>;
 }
 
 export type End = [uid: string, pin: string];
@@ -160,6 +162,18 @@ export function snap(p: Placed, item: Item, project: Project, items: Items): Poi
 
 export const round = (v: number): number => Math.round(v * 1000) / 1000;
 
+/** Ends a new wire on another one: a joint cuts that one in two at this place, and all three meet there. */
+export function joinWires(project: Project, joint: Item, from: End, onto: string, at: Point): Project {
+  const wire = project.wires.find((w) => w.id === onto);
+  const pin = joint.pins[0];
+  if (!wire || !pin) return project;
+  const uid = freshId(project, 'i');
+  const placed: Placed = { uid, item: joint.id, at: [round(at[0] - pin.at[0]), round(at[1] - pin.at[1])], rot: 0 };
+  let next: Project = { ...project, items: [...project.items, placed], wires: project.wires.map((w) => (w === wire ? { ...w, to: [uid, pin.id] } : w)) };
+  for (const end of [wire.to, from]) next = { ...next, wires: [...next.wires, { id: freshId(next, 'w'), from: [uid, pin.id], to: end, color: wire.color }] };
+  return next;
+}
+
 /** Short id that is not used in the project yet. */
 export function freshId(project: Project, prefix: string): string {
   const used = new Set([...project.items.map((i) => i.uid), ...project.wires.map((w) => w.id)]);
@@ -185,6 +199,7 @@ export function readProject(text: string): Project {
     for (const words of [i.name, i.code]) if (words !== undefined && typeof words !== 'string') throw new Error('structure');
     if (i.language !== undefined && i.language !== 'python') throw new Error('structure');
     if (i.props !== undefined && (typeof i.props !== 'object' || i.props === null || Array.isArray(i.props))) throw new Error('structure');
+    if (i.keys !== undefined && (typeof i.keys !== 'object' || i.keys === null || Object.values(i.keys).some((k) => typeof k !== 'string'))) throw new Error('structure');
     uids.add(i.uid);
   }
   const wires = data.wires.filter((w) => {

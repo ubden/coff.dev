@@ -57,6 +57,7 @@ describe('files', () => {
     expect(() => readProject(with_({ name: {} }))).toThrow();
     expect(() => readProject(with_({ props: [] }))).toThrow();
     expect(() => readProject(with_({ props: null }))).toThrow();
+    for (const keys of [null, 'a', { 'press:0': 5 }]) expect(() => readProject(with_({ keys }))).toThrow();
     expect(readProject(with_({ props: { color: 'pink' } })).items).toHaveLength(1);
     expect(() => readProject(with_({ code: 5 }))).toThrow();
     expect(readProject(with_({ code: 'void loop() {}' })).items[0]!.code).toBe('void loop() {}');

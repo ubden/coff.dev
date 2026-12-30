@@ -1,4 +1,5 @@
 import { place, type Item, type Point, type PropValues } from '@coff/catalog';
+import { keyName, keysOf } from './grips.ts';
 import { deskBox, freshId, round, snap, toDesk, WIRE_COLORS, type End, type Items, type Placed, type Project, type Turn, type Wire, type WireColor } from './project.ts';
 
 /**
@@ -192,7 +193,9 @@ export function fromWokwi(d: WokwiDiagram, items: Items, name = ''): Brought {
     if (uids.has(p.id)) continue;
     const props = known.props?.(p.attrs ?? {});
     const label = typeof p.attrs?.label === 'string' ? p.attrs.label.trim() : '';
-    const placed: Placed = { uid: freshId(project, 'i'), item: known.item, ...where(p, known, item), ...(props && { props }), ...(label && { name: label }) };
+    // `"key": "a"` on a push button
+    const key = typeof p.attrs?.key === 'string' && p.attrs.key ? keyName(p.attrs.key) : undefined;
+    const placed: Placed = { uid: freshId(project, 'i'), item: known.item, ...where(p, known, item), ...(props && { props }), ...(label && { name: label }), ...(key && keysOf(item, props).length === 1 && { keys: { [keysOf(item, props)[0]!.hand]: key } }) };
     project.items.push(placed);
     uids.set(p.id, { placed, item });
   }

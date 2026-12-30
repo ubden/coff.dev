@@ -49,3 +49,9 @@ export function pressed(item: Item): number[] {
 
 /** Pins that buttons on a board connect to ground, and whether a resistor next to them pulls them up. With `high` it is the other way round. */
 export const buttonsOf = (item: Item): { pin: string; pulled: boolean; high: boolean }[] => itemGrips(item).flatMap(({ pin, pulled = false, high = false }) => (pin === undefined ? [] : [{ pin, pulled, high }]));
+
+/** What a key of the keyboard can press on an item. */
+export const keysOf = (item: Item, props: PropValues = {}): Grip[] => itemGrips(item, props).filter((g) => g.does === 'press' || g.does === 'flip' || g.does === 'feel');
+
+/** The name of a key, the same for `a` and `A`. */
+export const keyName = (key: string): string => (key.length === 1 ? key.toLowerCase() : key);

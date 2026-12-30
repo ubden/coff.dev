@@ -1,5 +1,6 @@
 import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/canvas';
-import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
+import type { Point } from '@coff/catalog';
+import { beside, freshId, joinWires, keyName, moveItems, onlyItems, snap, turnItems, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import { fitRobot, placeSuiting } from '@coff/robot';
 import type { Floor, Taken, World } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -20,11 +21,13 @@ import { Shelf } from '../parts/Shelf.tsx';
 import { SoundSwitch } from '../parts/SoundSwitch.tsx';
 import { SwapDialog } from '../parts/SwapDialog.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
-import { endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
+import { clampOn, endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
 import { holdWith } from '../grasp.ts';
+import { Fingers, keyOf, keyText, pressedBy } from '../keys.ts';
 import { link, speedIn } from '../link.ts';
 import { app, circuitIn, edit, loadItem, redoStep, say, takeSwap, undoStep, useApp, useProjectReady, useText } from '../store.ts';
 import { LINK } from '../texts-link.ts';
+import { T as K } from '../texts-keys.ts';
 import { R } from '../texts-robot.ts';
 import { GRIPS, T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
@@ -53,6 +56,7 @@ export function DeskScreen() {
   const [hands, setHands] = useState<AllHands>(new Map());
   const [metering, setMetering] = useState(false);
   const [leads, setLeads] = useState<Leads>(NO_LEADS);
+  const [clamps, setClamps] = useState<string[]>([]);
   /** The next pin gets the black lead. */
   const [blackNext, setBlackNext] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; title: string; note: string } | null>(null);
@@ -72,7 +76,7 @@ export function DeskScreen() {
   const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : uidsOf(picked).every((uid) => project.items.some((i) => i.uid === uid)));
   const current = alive ? picked : null;
   useEffect(() => setPointed([]), [current, project]);
-  useEffect(() => (setPicked(null), setOn(false), setMetering(false), setLeads(NO_LEADS), setHands(new Map()), setOnFloor(null), setInking(false), setView(app().history.now.drive ? 'robot' : 'flat')), [id]);
+  useEffect(() => (setPicked(null), setOn(false), setMetering(false), setLeads(NO_LEADS), setClamps([]), setHands(new Map()), setOnFloor(null), setInking(false), setView(app().history.now.drive ? 'robot' : 'flat')), [id]);
   useEffect(() => {
     const board = takeSwap() && project.items.find((i) => items.get(i.item)?.kind === 'board');
     if (board) setSwapping(board.uid);
@@ -167,6 +171,12 @@ export function DeskScreen() {
     if (!at || !now.items.length) requestAnimationFrame(() => (desk.current ?? world.current)?.fit());
   };
 
+  /** A wire that ends on another wire. */
+  const join = async (from: End, onto: string, at: Point) => {
+    const joint = await loadItem('generic/solder-joint');
+    if (joint) edit(joinWires(app().history.now, joint, from, onto, at));
+  };
+
   const pick = (t: Target | null) => {
     // While a wire is being drawn, a pin picked in a list ends it as a click in the drawing would.
     if (wiring && t?.type === 'pin' && desk.current?.finishWire([t.uid, t.pin])) return;
@@ -174,12 +184,15 @@ export function DeskScreen() {
   };
 
   const holding = holdWith(run, items, hands, setHands);
+  const fingers = useRef(new Fingers());
+  useEffect(() => (run ? undefined : fingers.current.liftAll()), [run]);
   /** A click in the drawing also puts the leads of the meter on pins. */
   const click = (t: Target | null) => {
     if (metering && t?.type === 'pin') {
       setBlackNext(false);
       return setLeads(touch(placedLeads, [t.uid, t.pin], blackNext));
     }
+    if (metering && t?.type === 'wire') setClamps(clampOn(clamps, t.id));
     pick(t);
   };
   /** A hand on a button, a knob or a display while the power is on. */
@@ -211,6 +224,8 @@ export function DeskScreen() {
       if ((e.target as HTMLElement).closest('input, textarea, select, dialog')) return;
       if (mod && low === 'z') return act(e.shiftKey ? redoStep : undoStep);
       if (mod && low === 'y') return act(redoStep);
+      const own = run && keyOf(e);
+      if (own && fingers.current.press(own, () => pressedBy(own, project, items).map(({ uid, grip }) => holding(uid, grip, grip.at, false)))) return e.preventDefault();
       if (e.key === 'Escape') return act(() => (desk.current?.cancel() ? undefined : setPicked(null)));
       if (!mod && low === 'f') return act(() => stage()?.fit());
       if (!mod && low === 'e') return act(() => switchOn(!on));
@@ -259,10 +274,16 @@ export function DeskScreen() {
       if (e.type === 'cut') (edit(withoutItems(project, uids)), setPicked(null));
     };
     const clips = ['copy', 'cut', 'paste'] as const;
+    const lift = (e: KeyboardEvent) => fingers.current.lift(keyName(e.key));
+    const liftAll = () => fingers.current.liftAll();
     window.addEventListener('keydown', key);
+    window.addEventListener('keyup', lift);
+    window.addEventListener('blur', liftAll);
     for (const c of clips) window.addEventListener(c, clip);
     return () => {
       window.removeEventListener('keydown', key);
+      window.removeEventListener('keyup', lift);
+      window.removeEventListener('blur', liftAll);
       for (const c of clips) window.removeEventListener(c, clip);
     };
   });
@@ -272,7 +293,8 @@ export function DeskScreen() {
     const item = placed && items.get(placed.item);
     if (item && grip) {
       const [title, note] = GRIPS[grip.does];
-      return setTip({ x, y, title: grip.label ?? text(title), note: note ? text(note) : '' });
+      const key = placed.keys?.[grip.hand];
+      return setTip({ x, y, title: grip.label ?? text(title), note: key ? text(K.key).replace('{}', keyText(key, text)) : note ? text(note) : '' });
     }
     if (!item || (target?.type !== 'pin' && target?.type !== 'symbol')) return setTip(null);
     if (target.type === 'pin') {
@@ -340,7 +362,7 @@ export function DeskScreen() {
         ) : solid ? (
           <WorldView world={world} project={project} items={items} picked={current} live={live} onPick={click} onHold={hold} />
         ) : (
-          <DeskView desk={desk} project={project} items={items} picked={current} pointed={pointed} live={live} probes={probes} fitKey={`${id}${ready}`} onPick={click} onHold={hold} onEdit={(p) => edit(p)} onHover={(t, x, y, grip) => show(t, x, y, linked.open ? undefined : grip)} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
+          <DeskView map desk={desk} project={project} items={items} picked={current} pointed={pointed} live={live} probes={probes} fitKey={`${id}${ready}`} onPick={click} onHold={hold} onJoin={(...what) => void join(...what)} onEdit={(p) => edit(p)} onHover={(t, x, y, grip) => show(t, x, y, linked.open ? undefined : grip)} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
         )}
         {!project.items.length && (
           <div className="empty">
@@ -356,7 +378,7 @@ export function DeskScreen() {
           <Button look="plain" icon="minus" label={text(T.zoomOut)} onClick={() => stage()?.zoomBy(1 / 1.4)} />
           <Button look="plain" icon="fit" label={`${text(T.fit)} (F)`} onClick={() => stage()?.fit()} />
         </div>
-        {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} onClose={() => switchMeter(false)} />}
+        {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} clamps={clamps} setClamps={setClamps} onClose={() => switchMeter(false)} />}
         {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
         {tip && view === 'flat' && !wiring && (
           <div className="tip" style={{ left: tip.x, top: tip.y }}>

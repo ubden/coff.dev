@@ -49,15 +49,22 @@ export function along(points: readonly Point[], gap: number, start: number): Poi
 }
 
 /** Shortest distance from a point to a line through several points. */
-export function distanceTo(points: readonly Point[], [x, y]: Point): number {
-  let best = Infinity;
+export function distanceTo(points: readonly Point[], at: Point): number {
+  const near = nearestOn(points, at);
+  return Math.hypot(near[0] - at[0], near[1] - at[1]);
+}
+
+/** The place on such a line that is closest to a point. */
+export function nearestOn(points: readonly Point[], [x, y]: Point): Point {
+  let [best, near]: [number, Point] = [Infinity, points[0] ?? [Infinity, Infinity]];
   for (let i = 1; i < points.length; i++) {
     const [ax, ay] = points[i - 1]!;
     const [bx, by] = points[i]!;
     const [vx, vy] = [bx - ax, by - ay];
     const len = vx * vx + vy * vy;
     const t = len ? Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / len)) : 0;
-    best = Math.min(best, Math.hypot(x - ax - t * vx, y - ay - t * vy));
+    const far = Math.hypot(x - ax - t * vx, y - ay - t * vy);
+    if (far < best) [best, near] = [far, [ax + t * vx, ay + t * vy]];
   }
-  return best;
+  return near;
 }

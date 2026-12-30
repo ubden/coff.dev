@@ -167,6 +167,13 @@ interface Tester {
   volts: number;
   ohms: number;
 }
+interface Extras {
+  off?: ReadonlyMap<string, number>;
+  tester?: Tester;
+  touched?: ReadonlySet<string>;
+  broken?: ReadonlySet<string>;
+}
+const NOTHING: ReadonlySet<string> = new Set();
 /** It looks with so few volts that no diode opens, and a second time with enough for every light. */
 const FAINT: Omit<Tester, 'ends'> = { volts: 0.1, ohms: 1000 };
 const STRONG: Omit<Tester, 'ends'> = { volts: 3, ohms: 2000 };
@@ -233,6 +240,8 @@ export class Bench {
   private readonly present: { placed: Placed; item: Item }[];
   private readonly nets;
   private readonly loose = new Map<string, number>();
+  private readonly touched: ReadonlySet<string>;
+  private readonly broken: ReadonlySet<string>;
   private count: number;
   private readonly parts: Part[] = [];
   /** Capacitors and coils. */
@@ -317,9 +326,13 @@ export class Bench {
   /**
    * `earlier`: a bench of the same project before a change. Charges, counters and the time stay as they were.
    * `off`: how many times its value a part really has. `tester`: all the power is off, and an ohmmeter looks into the circuit.
+   * `touched`: pins that somebody measures although no wire is on them. The others of a board take no part, that is much quicker.
+   * `broken`: parts that nothing flows through any more.
    */
-  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench, off?: ReadonlyMap<string, number>, tester?: Tester) {
+  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench, { off, tester, touched = NOTHING, broken = NOTHING }: Extras = {}) {
     this.project = project;
+    this.touched = touched;
+    this.broken = broken;
     this.items = items;
     this.dead = !!tester;
     this.nets = buildNets(project, items);
@@ -330,7 +343,7 @@ export class Bench {
     });
     this.hands = hands;
     const wireEnds = new Set(project.wires.flatMap((w) => [pinKey(...w.from), pinKey(...w.to)]));
-    for (const { placed, item } of this.present) this.build(placed, item, wireEnds, off?.get(placed.uid) ?? 1);
+    for (const { placed, item } of this.present) if (!broken.has(placed.uid)) this.build(placed, item, wireEnds, off?.get(placed.uid) ?? 1);
     if (tester) {
       const [a, b] = tester.ends;
       const [from, to] = [this.nodeOf(...a), b ? this.nodeOf(...b) : this.zeros[0]];
@@ -656,7 +669,7 @@ export class Bench {
     const { line } = this;
     const hand = () => this.hands.get(uid) ?? {};
     const limit = (name: Parameters<typeof limitOf>[1]) => limitOf(item, name, placed)?.value;
-    const wired = (id: string) => !!this.nets.of(uid, id);
+    const wired = (id: string) => !!this.nets.of(uid, id) || this.touched.has(pinKey(uid, id));
     const ground = item.pins.find((p) => p.kind === 'ground' && wired(p.id)) ?? item.pins.find((p) => p.kind === 'ground');
 
     // Boards take their power from the USB cable.
@@ -668,6 +681,8 @@ export class Bench {
       const last = (id: string) => Number(!wireEnds.has(pinKey(uid, id)));
       for (const p of [...item.pins].sort((a, b) => last(a.id) - last(b.id))) {
         if (!wired(p.id) || this.dead) continue;
+        // All the grounds of a board are one, also those without a wire.
+        if (p.kind === 'ground' && !this.nets.of(uid, p.id)) this.loose.set(pinKey(uid, p.id), this.nodeOf(uid, ground.id));
         const node = this.nodeOf(uid, p.id);
         if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node)) {
           this.source(uid, p.id, ground.id, p.volts);
@@ -1398,7 +1413,7 @@ export class Bench {
 
   /** The same circuit after everything has settled. `off`: how many times its value a part really has. */
   private calm(off?: ReadonlyMap<string, number>): Bench | undefined {
-    const calm = new Bench(this.project, this.items, this.hands, this, off);
+    const calm = new Bench(this.project, this.items, this.hands, this, { touched: this.touched, broken: this.broken, ...(off && { off }) });
     // A pin that switches holds its mean, as behind a filter.
     for (const [part, p] of calm.pulses) part.volts = p.volts * p.duty;
     calm.pulses.clear();
@@ -1425,7 +1440,7 @@ export class Bench {
    */
   ohms(from: End, to: End | null): Ohms | undefined {
     const look = (how: Omit<Tester, 'ends'>): { volts: number; amps: number; ohms: number } | undefined => {
-      const bench = new Bench(this.project, this.items, this.hands, undefined, undefined, { ends: [from, to], ...how });
+      const bench = new Bench(this.project, this.items, this.hands, undefined, { broken: this.broken, tester: { ends: [from, to], ...how } });
       if (!bench.tester) return undefined;
       bench.rest();
       if (bench.lost) return undefined;
@@ -1502,6 +1517,9 @@ export class Bench {
     const shorted = this.supplies.find((s) => Math.abs(this.flows.amps[s.end]!) > SHORT_AMPS);
     if (shorted) this.short = { uid: shorted.uid, pin: shorted.pin };
   }
+
+  /** False: nothing is on this pin, and nobody told that it is measured. */
+  knows = (uid: string, pin: string): boolean => !!this.nets.of(uid, pin) || this.loose.has(pinKey(uid, pin));
 
   /** Records the voltages of these pins from now on. */
   record(ends: readonly (readonly [uid: string, pin: string])[]): Trace {

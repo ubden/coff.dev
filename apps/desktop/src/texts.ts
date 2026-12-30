@@ -72,6 +72,7 @@ export const T = {
   solid: t('3D', '3D'),
   zoomIn: t('Yakınlaştır', 'Zoom in'),
   zoomOut: t('Uzaklaştır', 'Zoom out'),
+  miniMap: t('Küçük harita: tıkladığın yere gider', 'Small map: goes to where you click'),
   fit: t('Hepsini göster', 'Show everything'),
   sample: t('Örnek değerler', 'Sample values'),
   search: t('Ara', 'Search'),
@@ -84,7 +85,7 @@ export const T = {
   addToDesk: t('Masaya koy', 'Put on the desk'),
   emptyDesk: t('Soldan bir kart sürükle', 'Drag a board from the left'),
   emptyDeskText: t('Sonra bir pinden ötekine çekerek kabloyu bağla.', 'Then drag from one pin to another to wire them.'),
-  wiringHint: t('Kablonun gideceği pine tıkla. Vazgeçmek için Esc.', 'Click the pin the wire goes to. Press Esc to stop.'),
+  wiringHint: t('Kablonun gideceği pine ya da başka bir kabloya tıkla. Vazgeçmek için Esc.', 'Click the pin or the other wire it goes to. Press Esc to stop.'),
   // Side panel
   circuit: t('Devren', 'Your circuit'),
   onDesk: t('Masadakiler', 'On the desk'),
@@ -376,6 +377,7 @@ export const KEYS: [string, Text][] = [
   ['Delete', t('sil', 'remove')],
   ['F', t('hepsini ekrana sığdır', 'show everything')],
   ['E', t('elektriği aç ya da kes. Açıkken düğmelere bas, milleri çevir; Shift ile tıklarsan düğme basılı kalır', 'power on or off. While it is on, press buttons and turn knobs; with Shift and a click a button stays down')],
+  ['A … Z', t('elektrik açıkken bir düğmeye basar: düğmeyi seç, sağdaki panelde ona bir tuş ver', 'presses a button while the power is on: pick the button and give it a key in the panel on the right')],
   ['P', t('programı aç ya da kapat', 'open or close the program')],
   ['Mod+Enter', t('programı çalıştır', 'run the program')],
   ['M', t('ölçü aletini aç ya da kapat', 'open or close the meter')],
@@ -391,6 +393,14 @@ export const GRIPS: Record<Grip['does'], [Text, Text?]> = {
   feel: [t('Parmağını basılı tut', 'Hold your finger on it'), t('Shift ile tıkla: parmak kalır', 'Shift and a click: the finger stays')],
   finger: [t('Ekrana dokun', 'Touch the display')],
   reset: [t('Reset düğmesi', 'Reset button'), t('Programı baştan başlatır', 'Starts the program again')],
+};
+
+/** What broke a part. {1} is what it had to carry, {2} what it survives. */
+export const BURNT = {
+  light: t('Yandı: içinden {1} mA geçti, en çok {2} mA dayanır. Artık akım geçirmez. Önüne direnç koy, sonra yenisini tak.', 'Burnt out: {1} mA flowed through it, it survives {2} mA. No current gets through any more. Put a resistor in front of it, then put in a new one.'),
+  heat: t('Yandı: {1} W ısındı, en çok {2} W dayanır. Artık akım geçirmez.', 'Burnt out: it had to take {1} W and survives {2} W. No current gets through any more.'),
+  again: t('Yenisini tak', 'Put in a new one'),
+  hint: t('Gerçekte bu birkaç saniye ile birkaç dakika sürer, burada hızlıdır.', 'In reality this takes seconds or minutes, here it is quick.'),
 };
 
 /** What the currents break. {} stand for the place, the value and the limit. */

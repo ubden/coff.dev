@@ -8,6 +8,7 @@ import { SWAP } from '../texts-swap.ts';
 import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
+import { Keys } from './Keys.tsx';
 import { LimitTable, PinFacts, PropFields, useNumber } from './Pins.tsx';
 import { ItemNow, PinNow, PowerPanel, type PowerState } from './Power.tsx';
 
@@ -276,6 +277,14 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
           <PropFields props={item.props} values={placed.props ?? {}} onChange={(name, value) => change({ props: { ...placed.props, [name]: value } }, `${placed.uid}.${name}`)} />
         </>
       )}
+      <Keys
+        placed={placed}
+        item={item}
+        onChange={(keys) => {
+          const { keys: _, ...rest } = placed;
+          edit({ ...project, items: project.items.map((i) => (i.uid === placed.uid ? (keys ? { ...rest, keys } : rest) : i)) });
+        }}
+      />
       {!!item.guide?.length && (
         <>
           <h3>{text(T.wiring)}</h3>

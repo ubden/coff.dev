@@ -1,0 +1,10 @@
+/* The whole desk in a corner of the drawing. */
+.mini-map { position: absolute; left: 12px; bottom: 12px; border-radius: 10px; border: 1px solid var(--edge); background: var(--panel); cursor: pointer; touch-action: none; overflow: hidden; }
+.stage.metering .mini-map { bottom: 244px; }
+.mini-map .board { fill: #2f9e94; }
+.mini-map .bread { fill: var(--edge-strong); }
+.mini-map .part { fill: var(--soft); }
+.mini-map .frame { fill: var(--text); fill-opacity: .09; stroke: var(--text); }
+@container (max-width: 500px) {
+  .mini-map { display: none; }
+}

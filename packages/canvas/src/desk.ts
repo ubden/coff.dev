@@ -24,7 +24,7 @@ import {
 } from '@coff/project';
 import { Application, CanvasSource, Container, getMaxFragmentPrecision, Graphics, Sprite, Text, Texture } from 'pixi.js';
 import { Pictures, ScreenPicture } from './raster.ts';
-import { along, distanceTo, WIRE_TONES, wirePoints } from './wire.ts';
+import { along, distanceTo, nearestOn, WIRE_TONES, wirePoints } from './wire.ts';
 
 /** Units of the scene per millimetre. Pixi rounds curves too coarsely when a circle is only one unit wide. */
 const U = 10;
@@ -75,6 +75,8 @@ export interface DeskEvents {
   edit(project: Project): void;
   /** What is under the pointer, for a small tip next to it, and what a hand could do there. */
   hover?(target: Target | null, x: number, y: number, grip?: Grip): void;
+  /** The user ended a wire on another wire. */
+  join?(from: End, onto: string, at: Point): void;
   /** Wiring from a pin began or ended. */
   wiring?(from: End | null): void;
   /** While there are live values: a hand took hold of a button, a knob or a display. `keep`: it should stay when the hand is gone. */
@@ -82,6 +84,12 @@ export interface DeskEvents {
   /** The graphics card let go of the drawing, for example after its driver was reset. A new desk has to take its place. */
   lost?(): void;
 }
+
+/** The tint of a part that burnt out. */
+const CHARRED = 0x57483c;
+
+/** The part of the desk that is on the screen, in millimetres. */
+export type Sight = readonly [x: number, y: number, w: number, h: number];
 
 /** A hand that holds something. Places are in millimetres from the top left corner of the item. */
 export interface Held {
@@ -348,6 +356,32 @@ export class Desk {
     return this.center;
   }
 
+  /** Called with every picture that shows another part of the desk, and once at the start. */
+  watchView(changed: ((view: Sight) => void) | null): void {
+    this.viewer = changed;
+    this.shown = '';
+    this.tellView();
+  }
+  private viewer: ((view: Sight) => void) | null = null;
+  private shown = '';
+  private tellView(): void {
+    if (this.destroyed || !this.viewer) return;
+    const { width, height } = this.app.screen;
+    const [w, h] = [width / this.zoom, height / this.zoom];
+    const view: Sight = [this.center[0] - w / 2, this.center[1] - h / 2, w, h];
+    if (this.shown === view.join()) return;
+    this.shown = view.join();
+    this.viewer(view);
+  }
+
+  /** Brings a place of the desk to the middle. */
+  lookAt(place: Point): void {
+    this.fitted = undefined;
+    this.glide = null;
+    this.center = place;
+    this.changedView();
+  }
+
   zoomBy(factor: number): void {
     this.fitted = undefined;
     this.fly(this.center, this.zoom * factor);
@@ -424,6 +458,7 @@ export class Desk {
       this.world.position.set(width / 2 - this.center[0] * this.zoom, height / 2 - this.center[1] * this.zoom);
       this.labelLayer.visible = namesShown(this.zoom);
       this.app.render();
+      this.tellView();
     });
   }
 
@@ -750,6 +785,7 @@ export class Desk {
       dots.clear();
       marks.clear();
       if (view.pieces.length) this.movePieces(view, at);
+      view.sprite.tint = this.live?.burnt?.(placed.uid) ? CHARRED : 0xffffff;
       const picture = this.live?.screen?.(placed.uid);
       for (const s of view.screens) s.show(picture);
       // Displays have many lights that go on and off all the time, so their pictures are used again.
@@ -1140,11 +1176,12 @@ export class Desk {
       g.moved = true;
       const over = this.pinAt(at, Math.max(1.6, 9 / this.zoom));
       const valid = over && !(over[0] === g.from[0] && over[1] === g.from[1]);
-      this.setHover(valid ? { type: 'pin', uid: over[0], pin: over[1] } : null, e.clientX, e.clientY);
-      const to = valid ? this.spot(over)! : at;
+      const onto = valid ? undefined : this.wireUnder(at, g.from);
+      this.setHover(valid ? { type: 'pin', uid: over[0], pin: over[1] } : onto ? { type: 'wire', id: onto.id } : null, e.clientX, e.clientY);
+      const to = valid ? this.spot(over)! : (onto?.at ?? at);
       const color = this.wireColor(g.from, valid ? over : undefined);
       drawWire(this.draft.clear(), wirePoints(g.at, to, this.direction(g.from), valid ? this.direction(over) : undefined), WIRE_TONES[color]!);
-      this.draft.alpha = valid ? 1 : 0.75;
+      this.draft.alpha = valid || onto ? 1 : 0.75;
       this.invalidate();
     }
   }
@@ -1192,8 +1229,22 @@ export class Desk {
     }
     const over = this.pinAt(at, Math.max(1.6, 9 / this.zoom));
     const { from } = g;
+    const onto = over ? undefined : this.wireUnder(at, from);
     this.stopWire();
     if (over) this.connect(from, over);
+    else if (onto) this.events.join!(from, onto.id, onto.at);
+  }
+
+  /** The wire on which a new one would end here, and the place on it. */
+  private wireUnder(at: Point, from: End): { id: string; at: Point } | undefined {
+    if (!this.events.join) return undefined;
+    const reach = Math.max(1, 6 / this.zoom);
+    for (const { wire, points } of [...this.wires.values()].reverse()) {
+      if ([wire.from, wire.to].some((e) => e[0] === from[0] && e[1] === from[1])) continue;
+      const near = nearestOn(points, at);
+      if (Math.hypot(near[0] - at[0], near[1] - at[1]) <= reach) return { id: wire.id, at: near };
+    }
+    return undefined;
   }
 
   private stopWire(): void {

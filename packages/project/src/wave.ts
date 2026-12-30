@@ -78,3 +78,22 @@ function spread(trace: Trace, volts: (i: number) => number, first: number, last:
   const length = trace.time(last) - trace.time(first);
   return length > 0 ? { low, high, mean: sum / length, rms: Math.sqrt(squares / length) } : { low, high, mean: volts(last), rms: Math.abs(volts(last)) };
 }
+
+/** What an oscilloscope waits for: the voltage crosses a level, upwards or downwards. */
+export interface Trigger {
+  level: number;
+  falls: boolean;
+}
+
+/** The latest moment between two others at which that happened. */
+export function crossingOf(trace: Trace, volts: (i: number) => number, { level, falls }: Trigger, from: number, to: number): number | undefined {
+  const [first, last] = [Math.max(0, trace.find(from) - 1), Math.min(trace.find(to), trace.length - 1)];
+  const over = (v: number): boolean => (falls ? v < level : v > level);
+  for (let i = last; i > first; i--) {
+    const [was, now] = [volts(i - 1), volts(i)];
+    if (over(was) || !over(now)) continue;
+    const at = trace.time(i - 1) + ((level - was) / (now - was)) * (trace.time(i) - trace.time(i - 1));
+    if (at <= to && at >= from) return at;
+  }
+  return undefined;
+}

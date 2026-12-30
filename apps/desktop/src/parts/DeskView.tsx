@@ -3,6 +3,7 @@ import type { End, Items, PinSource, Project } from '@coff/project';
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
+import { MiniMap } from './MiniMap.tsx';
 
 interface Props {
   project: Project;
@@ -13,6 +14,8 @@ interface Props {
   /** Leads of the meter. */
   probes?: Probe[];
   locked?: boolean;
+  /** Shows where on the desk one is, while not everything is on the screen. */
+  map?: boolean;
   /** Changes when the view should show everything again. */
   fitKey?: string;
   /** Pixels at the upper edge where buttons lie over the drawing. */
@@ -25,6 +28,8 @@ interface Props {
   onEdit?: (p: Project) => void;
   onHover?: DeskEvents['hover'];
   onWiring?: DeskEvents['wiring'];
+  /** Has to be there from the start. */
+  onJoin?: NonNullable<DeskEvents['join']>;
   /** Has to be there from the start. */
   onHold?: NonNullable<DeskEvents['hold']>;
 }
@@ -55,6 +60,7 @@ export function DeskView(props: Props) {
         edit: (p) => latest.current.onEdit?.(p),
         hover: (...what) => latest.current.onHover?.(...what),
         wiring: (e) => latest.current.onWiring?.(e),
+        ...(props.onJoin && { join: (...what) => latest.current.onJoin!(...what) }),
         ...(props.onHold && { hold: (...what) => latest.current.onHold!(...what) }),
         lost: () => {
           setDesk(null);
@@ -95,9 +101,12 @@ export function DeskView(props: Props) {
   }, [desk, wireFrom]);
 
   return (
-    <div className="drawing" ref={host} role="img" aria-label={text(T.drawing)}>
-      {failed && <p className="empty">{text(T.noGraphics)}</p>}
-    </div>
+    <>
+      <div className="drawing" ref={host} role="img" aria-label={text(T.drawing)}>
+        {failed && <p className="empty">{text(T.noGraphics)}</p>}
+      </div>
+      {props.map && desk && <MiniMap desk={desk} project={project} items={items} />}
+    </>
   );
 }
 

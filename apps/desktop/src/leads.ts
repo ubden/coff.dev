@@ -29,3 +29,19 @@ export function onDesk(leads: Leads, project: Project): Leads {
 }
 
 export const endsOf = (leads: Leads): End[] => [...leads.red, leads.black].filter((e): e is End => !!e);
+
+/** As many wires as the meter has room for. */
+const MOST = 4;
+
+/** Puts the ammeter into a wire, or takes it out again. The first one leaves when there is no room. */
+export const clampOn = (clamps: readonly string[], wire: string): string[] => (clamps.includes(wire) ? clamps.filter((c) => c !== wire) : [...clamps, wire].slice(-MOST));
+
+/** Less than this is no current for an ammeter. */
+export const LEAST = 5e-8;
+
+/** Three digits: 1.2 A, 15 mA or 40 µA. */
+export function ampsText(amps: number, number: (n: number) => string): string {
+  const [size, unit] = amps >= 0.9995 ? [1, 'A'] : amps >= 0.9995e-3 ? [1e-3, 'mA'] : [1e-6, 'µA'];
+  const n = amps / size;
+  return n < 0.05 ? '0 mA' : `${number(Number(n.toPrecision(3)))} ${unit}`;
+}

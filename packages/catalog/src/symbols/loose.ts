@@ -492,3 +492,18 @@ export const cell = define<{ length: number; d: number; tone?: string; text?: st
     { body: 'rod', from: [p.length / 2 - 1.4, 0, p.d / 2], to: [p.length / 2, 0, p.d / 2], r: p.d * 0.18, material: 'metal' },
   ],
 });
+
+/** Wires that are soldered together, in a ring of heat shrink. */
+export const solderJoint = define<Record<string, never>>({
+  size: () => [5.4, 5.4],
+  draw: (pen) => {
+    pen.shadow(-2.5, -2.5, 5, 5, 2.5, 1.5);
+    pen.circle(0, 0, 2.5, { fill: { radial: [-0.6, -0.8, 3.4], stops: [[0, '#4a5258'], [1, '#1d2226']] }, stroke: '#0d1113', width: 0.12 });
+    pen.circle(0, 0, 1.55, { fill: { radial: [-0.5, -0.6, 2.3], stops: [[0, '#f3f5f6'], [0.55, '#b9bfc4'], [1, '#7a8187']] }, stroke: '#5d646a', width: 0.1 });
+    pen.path('M-0.9 -0.35A0.95 0.95 0 0 1 -0.1 -0.95', { stroke: '#ffffff', width: 0.2, opacity: 0.8, round: true });
+  },
+  solids: () => [
+    { body: 'cylinder', at: [0, 0], r: 2.5, z: [0, 1.6], material: paint('#2a3034') },
+    { body: 'dome', at: [0, 0], r: 1.55, z: 1.6, material: 'metal' },
+  ],
+});

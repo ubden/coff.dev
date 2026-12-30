@@ -86,6 +86,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   if (!item.name) bad('name', 'is missing');
   if (item.title) text('title', item.title);
   text('summary', item.summary);
+  if (typeof item.limits !== 'object' || !item.limits) bad('limits', 'is missing; write {} when nothing is known');
   if (!point('size', item.size)) return;
 
   // Sources

@@ -1,10 +1,11 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
-import { Bench, isKnob, meanOf, type AllHands, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
+import { Bench, isKnob, meanOf, pinKey, type AllHands, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, keepStored, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
 import { signalFace } from './faces.ts';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
+import { canBurn, Wear } from './wear.ts';
 
 /** Milliseconds of computing for one picture. The rest of the 16 belongs to the drawing. */
 const WORK = 9;
@@ -50,10 +51,15 @@ export class Run {
   private last = 0;
   private drawn = 0;
   private count = 0;
+  /** Seconds in the circuit since the wear of the parts was looked at. */
+  private worked = 0;
   /** On the way to the next line: a long delay() is not waited for. */
   private rush = false;
   /** An overload that is over still stands on the screen for a while. */
   private fading = false;
+  private readonly wear = new Wear();
+  /** Parts that carried too much for too long, with what broke them. */
+  readonly burnt = new Map<string, { item: string; overload: Overload }>();
   /** The robot that this circuit is, on its floor. */
   life: Life | undefined;
 
@@ -76,6 +82,7 @@ export class Run {
       turn: (uid) => this.turnOf(uid),
       lean: (uid) => (this.senses(uid, 'across') ? [this.bench.sense(uid, 'across') / 100, this.bench.sense(uid, 'along') / 100] : undefined),
       wire: (id) => this.now.wire!(id),
+      burnt: (uid) => this.burnt.has(uid),
       subscribe: (changed) => {
         this.drawings.add(changed);
         return () => this.drawings.delete(changed);
@@ -221,11 +228,9 @@ export class Run {
     this.hands = hands;
     if (other || elsewhere) this.settle(project, items);
     if (other) {
+      for (const [uid, { item }] of this.burnt) if (project.items.find((i) => i.uid === uid)?.item !== item) this.burnt.delete(uid);
       const known = new Set(this.project.items.map((i) => i.uid));
-      this.bench = new Bench(project, items, this.held, this.bench);
-      this.benches++;
-      this.rig.move(this.bench);
-      this.traced = this.probes.length ? this.bench.record(this.probes) : undefined;
+      this.rebuild(project, items);
       for (const uid of this.programs.keys()) if (!project.items.some((i) => i.uid === uid)) this.programs.delete(uid);
       // A board that comes with a program, for example out of the clipboard, starts it.
       for (const placed of project.items) if (placed.code?.trim() && !known.has(placed.uid)) this.put(placed.uid);
@@ -347,11 +352,38 @@ export class Run {
     return this.items.get(this.project.items.find((p) => p.uid === uid)?.item ?? '');
   }
 
+  /** Puts a new part in the place of a burnt one. */
+  replace(uid: string): void {
+    if (!this.burnt.delete(uid)) return;
+    this.rebuild(this.bench.project, this.bench.items);
+    this.jolt();
+    this.numbers();
+  }
+
+  private burn(broken: readonly Overload[]): void {
+    for (const overload of broken) {
+      this.burnt.set(overload.uid, { item: this.itemOf(overload.uid)!.id, overload });
+      for (const [key, old] of this.overloads) if (old.overload.uid === overload.uid) this.overloads.delete(key);
+    }
+    this.rebuild(this.bench.project, this.bench.items);
+    this.rig.run(1e-6, WORK);
+    this.looks = [this.bench.look()];
+  }
+
+  private rebuild(project: Project, items: Items): void {
+    this.bench = new Bench(project, items, this.held, this.bench, { touched: new Set(this.probes.map((p) => pinKey(...p))), broken: new Set(this.burnt.keys()) });
+    this.benches++;
+    this.rig.move(this.bench);
+    this.traced = this.probes.length ? this.bench.record(this.probes) : undefined;
+  }
+
   /** Records the voltages of these pins. */
   measure(probes: readonly End[]): void {
     if (probes.length === this.probes.length && probes.every((p, i) => p[0] === this.probes[i]![0] && p[1] === this.probes[i]![1])) return;
     this.probes = probes;
-    if (probes.length) this.traced = this.bench.record(probes);
+    // The first lead on a pin without a wire makes it a part of the circuit.
+    if (probes.some((p) => !this.bench.knows(...p))) this.rebuild(this.bench.project, this.bench.items);
+    else if (probes.length) this.traced = this.bench.record(probes);
     else {
       this.bench.stopRecording();
       this.traced = undefined;
@@ -428,18 +460,25 @@ export class Run {
     }
     this.listen();
     // A circuit in which nothing moves needs no time. A measurement goes on, as the paper of a plotter does.
-    const rests = this.bench.still && !this.traced && !this.rig.busy;
+    const rests = this.bench.still && !this.traced && !this.rig.busy && !this.wear.busy;
+    this.worked += wanted;
     if ((rests && !this.fading) || this.paused || at - this.drawn >= DRAW) {
       this.drawn = at;
       this.looks.push(this.bench.look());
       if (this.looks.length > NUMBERS) this.looks.shift();
+      const look = this.looks.at(-1)!;
+      // Short pulses warm a light no more than their mean does.
+      const heating = look.overloads.map((o) => (o.kind === 'light' && o.pin ? { ...o, value: Math.abs(look.light(o.uid, o.pin) ?? 0) * 1000 } : o));
+      const broken = this.wear.step(heating, this.worked, (uid) => canBurn(this.itemOf(uid)!));
+      this.worked = 0;
+      if (broken.length) this.burn(broken);
       if (rests) this.looks = [this.bench.look()];
       const due = rests || this.paused || ++this.count % NUMBERS === 0;
       this.publish(due);
       this.redraw();
       if (due) this.numbers();
     }
-    if ((!rests || this.fading) && !this.paused) this.frame = requestAnimationFrame(this.tick);
+    if ((!rests || this.fading || this.wear.busy) && !this.paused) this.frame = requestAnimationFrame(this.tick);
   };
 
   private redraw(): void {

@@ -58,6 +58,11 @@ describe('circuits from Wokwi', () => {
     expect(lost).toBe(1);
   });
 
+  it('keeps the key of the keyboard that presses a button', () => {
+    const { project } = open([part('b', 'wokwi-pushbutton', { attrs: { key: 'A' } }), part('c', 'wokwi-pushbutton'), part('k', 'wokwi-membrane-keypad', { attrs: { key: '1' } })], []);
+    expect(project.items.map((i) => i.keys)).toEqual([{ 'press:0': 'a' }, undefined, undefined]);
+  });
+
   it('puts legs into the holes they were in', () => {
     const { project } = open(
       [part('bb', 'wokwi-breadboard-half'), part('led', 'wokwi-led', { left: 100, top: 30 })],

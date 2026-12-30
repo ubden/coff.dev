@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "generic/solder-joint",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Solder joint",
+  "title": {"tr": "Kablo eki", "en": "Wire joint"},
+  "category": "passive",
+  "summary": {"tr": "Üç ya da daha çok kabloyu tek noktada birleştirir. Kabloların uçları birbirine sarılıp lehimlenir, üstü makaronla kapatılır.", "en": "Joins three or more wires in one place. Their ends are twisted together, soldered and covered with heat shrink."},
+  "aliases": ["kablo eki", "lehim", "ek", "birleştirme", "düğüm", "splice", "junction", "solder", "knot"],
+  "size": [5.4, 5.4],
+  "pins": [
+    {"id": "J", "label": "J", "at": [2.7, 2.7], "kind": "passive", "style": "lead"}
+  ],
+  "drawing": [
+    {"use": "solder-joint", "id": "joint", "at": [2.7, 2.7], "title": {"tr": "Lehim ve makaron", "en": "Solder and heat shrink"}, "info": {"tr": "Buraya gelen bütün kablolar aynı uçtur: hepsinde aynı gerilim vardır, akım aralarında paylaşılır.", "en": "All wires that meet here are the same end: they have the same voltage, and the current is shared among them."}}
+  ],
+  "limits": {},
+  "guide": [
+    {"text": {"tr": "Masada bir kabloyu başka bir kablonun üstüne bırakınca bu ek kendiliğinden konur.", "en": "On the desk this joint comes by itself when you drop a wire on another wire."}, "pins": ["J"]},
+    {"text": {"tr": "Gerçekte: kabloların ucunu yarım santimetre soy, makaronu önceden kabloya geçir, uçları birbirine sar, lehimle ve makaronu ısıtıp üstünü kapat.", "en": "For real: strip half a centimetre of each wire, put the heat shrink on first, twist the ends together, solder them, then slide the heat shrink over them and warm it up."}, "pins": ["J"]},
+    {"text": {"tr": "Devreden elektriği kesmeden lehim yapma. Havya 300 derecenin üstüne çıkar.", "en": "Never solder while the circuit has power. A soldering iron gets hotter than 300 degrees."}}
+  ],
+  "sources": [
+    {"id": "howto", "title": "Working with Wire: How to Splice Wires, SparkFun", "url": "https://learn.sparkfun.com/tutorials/working-with-wire/how-to-splice-wires", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "No product of its own: a joint of thin wires under a piece of heat shrink, 5 mm wide. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-31"}
+}

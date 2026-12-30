@@ -33,6 +33,8 @@ export interface PinSource {
   turn?(uid: string): number | undefined;
   /** How far a stick is pushed to the right and down, -1 to 1 each. */
   lean?(uid: string): readonly [x: number, y: number] | undefined;
+  /** This part burnt out. */
+  burnt?(uid: string): boolean;
   /** Amperes in a wire from its first end to the second, for sources that know them. */
   wire?(id: string): number | undefined;
   /** Calls back after values changed. Returns a function that ends it. */

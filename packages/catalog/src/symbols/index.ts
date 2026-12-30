@@ -31,6 +31,7 @@ export const SYMBOLS = {
   shield: board.shield,
   pads: board.pads,
   leg: loose.leg,
+  'solder-joint': loose.solderJoint,
   led: loose.led,
   resistor: loose.resistor,
   'cap-disc': loose.capDisc,

@@ -6,7 +6,7 @@ import { useText } from '../store.ts';
 import { fedVolts, isFed, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
 import type { Run } from '../run.ts';
 import { R } from '../texts-robot.ts';
-import { OVERLOAD, T } from '../texts.ts';
+import { BURNT, OVERLOAD, T } from '../texts.ts';
 import { Files } from './Files.tsx';
 import { Icon } from './Icon.tsx';
 import { TimeSwitch } from './Meter.tsx';
@@ -331,6 +331,26 @@ function Lost({ run, uid, onPick }: { run: Run; uid: string; onPick?: () => void
   );
 }
 
+/** A part that carried too much for too long. */
+function Burnt({ run, uid, name }: { run: Run; uid: string; name?: string | undefined }) {
+  const text = useText();
+  const round = useRound();
+  const what = run.burnt.get(uid)?.overload;
+  if (!what) return null;
+  return (
+    <div className="note danger burnt">
+      <Icon name="danger" />
+      <span title={text(BURNT.hint)}>
+        {name && <strong>{name}</strong>}
+        {text(what.kind === 'light' ? BURNT.light : BURNT.heat).replace('{1}', round(what.value)).replace('{2}', round(what.max))}
+        <button type="button" className="chip" onClick={() => run.replace(uid)}>
+          {text(BURNT.again)}
+        </button>
+      </span>
+    </div>
+  );
+}
+
 /** What flows through a part right now. */
 export function ItemNow(props: Place) {
   const { placed, item, solved, run } = props;
@@ -354,6 +374,7 @@ export function ItemNow(props: Place) {
       <Files run={props.run} uid={placed.uid} />
       <Overloads {...props} uid={placed.uid} />
       <Lost run={run} uid={placed.uid} />
+      <Burnt run={run} uid={placed.uid} />
       {facts.length > 0 && (
         <dl>
           {facts.map(([name, value]) => (
@@ -464,6 +485,7 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
       )}
       <Overloads {...props} />
       {present.map(({ placed }) => <Lost key={placed.uid} run={props.run} uid={placed.uid} onPick={() => onPick({ type: 'item', uid: placed.uid })} />)}
+      {present.map(({ placed, item }) => <Burnt key={placed.uid} run={props.run} uid={placed.uid} name={text(nameOf(placed, item))} />)}
       {!props.metering && (
         <section className="now">
           <h3>{text(T.pace)}</h3>

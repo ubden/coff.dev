@@ -300,7 +300,7 @@ select { height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid va
 .times { display: flex; align-items: center; gap: 4px; }
 .times .switch { margin: 0; }
 .times .switch button { padding: 3px 9px; font-size: 14px; font-variant-numeric: tabular-nums; }
-@container (max-width: 760px) {
+@container (max-width: 900px) {
   .meter header { position: relative; flex-wrap: wrap; gap: 4px 12px; padding-right: 48px; }
   .meter header > .button:last-child { position: absolute; top: 6px; right: 8px; }
 }
@@ -347,6 +347,8 @@ select { height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid va
 .note.good .icon { color: var(--ok); }
 .finding { white-space: pre-line; }
 .finding strong { display: block; }
+.burnt strong { display: block; }
+.burnt .chip { display: block; margin-top: 8px; color: var(--text); border-color: var(--soft); }
 .finding:hover { box-shadow: inset 0 0 0 1px var(--edge-strong); }
 .findings { display: grid; }
 .jobs { margin-top: 12px; display: grid; gap: 5px; font-size: 14.5px; color: var(--soft); }
@@ -359,6 +361,11 @@ summary::marker { color: var(--soft); }
 details > .tags { margin-top: 10px; }
 .keys div { display: grid; grid-template-columns: 72px 1fr; gap: 10px; padding: 5px 0; }
 .keys dd { margin: 0; color: var(--soft); }
+.key-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.key-list li { display: grid; grid-template-columns: 1fr auto 28px; align-items: center; gap: 8px; min-height: 30px; }
+.key-list .chip { min-width: 74px; text-align: center; }
+.key-list kbd { font: inherit; font-weight: 600; color: var(--text); }
+.key-list .button { padding: 4px; }
 kbd { font: 500 12px var(--mono, monospace); padding: 2px 6px; border: 1px solid var(--edge); border-radius: 5px; white-space: nowrap; }
 .limits { display: grid; margin-top: 10px; }
 .limits dt { padding-top: 9px; border-top: 1px solid var(--edge); color: var(--soft); font-size: 14px; }
