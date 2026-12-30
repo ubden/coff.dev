@@ -6,7 +6,7 @@ import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
 const KINDS = ['board', 'part'];
 const CATEGORIES = ['board', 'breadboard', 'passive', 'led', 'switch', 'sensor', 'display', 'motor', 'sound', 'driver', 'module', 'semiconductor', 'chip', 'power'];
 const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground', 'passive', 'nc'];
-const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'];
+const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'drawing', 'limits', 'i2c', 'behaviour', 'guide', 'sources', 'drawingSource', 'review'];

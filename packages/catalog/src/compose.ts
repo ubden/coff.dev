@@ -78,6 +78,7 @@ function drawPad(pen: Pen, pin: Pin, [w, h]: Point): void {
       break;
     case 'socket':
     case 'lead':
+    case 'flat':
       break;
   }
 }

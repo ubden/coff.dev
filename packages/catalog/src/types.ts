@@ -28,7 +28,8 @@ export type PinStyle =
   | 'castellated' // half hole on the board edge
   | 'socket' // black female header
   | 'lead' // the wire leg of a loose part
-  | 'contact'; // breadboard contact
+  | 'contact' // breadboard contact
+  | 'flat'; // flat contact on the board: ring for a clip, edge strip, small plug
 
 export type Side = 'left' | 'right' | 'top' | 'bottom';
 
