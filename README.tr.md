@@ -87,7 +87,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Ekranlar, sensörler ve motorlar** bilinen kütüphaneleriyle karşılık verir. Kaydırıcıyla sensörü ısıt, ekrana dokun, kumandaya bas.
 - **Robotlar:** tekerlekli, paletli, iki, dört ve altı bacaklı robotlar, robot kol, el, konveyör ve taret; duvarlı, çizgili, lambalı ve yokuşlu yerlerde.
 - **Lab içinde WiFi.** Kartının sayfasını ekrandaki telefonda aç. Program internete çıkmaz.
-- **Seri ekran, çizici, ölçü aleti ve osiloskop,** masada da sinyal üreteci ve akım sınırlı güç kaynağı.
+- **Seri ekran, çizici, ölçü aleti ve osiloskop,** masada da sinyal üreteci ve akım sınırlı güç kaynağı. Ölçü aleti gerilimi, etkin değeri ve direnci okur, diyotun yönünü söyler; osiloskop dalganın tayfını ve bozulmasını gösterir, kaydı CSV ya da VCD olarak indirir.
 - **Frekans ve gürültü.** Bir ucu girişe, bir ucu çıkışa tak: ölçü aleti her frekansın ne kadarının geçtiğini, ne kadar kaydığını ve en çok hangi parçanın hışırdadığını çizer.
 - **Gerçek parça hiç tam değildir.** Üstünde 1 kΩ yazan direnç 950 Ω çıkabilir. Ölçü aleti sonucun ne kadar oynayabileceğini ve en çok hangi parçanın oynattığını üreticilerin sayılarıyla gösterir.
 

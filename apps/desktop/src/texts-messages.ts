@@ -28,5 +28,4 @@ export const M = {
   legendUart: t('Hat boşken 1\'dir. 0 baytın başladığını söyler, sonra en küçük bitten başlayarak 8 bit gelir, 1 ile biter.', 'The line rests at 1. A 0 says that a byte begins, then come 8 bits with the smallest one first, and a 1 ends it.'),
   here: t('{} pininde mesaj var', 'There are messages on {}'),
   letters: t('Yazı olarak', 'As text'),
-  recording: t('Kaydı indir (CSV)', 'Save the recording (CSV)'),
 } as const;

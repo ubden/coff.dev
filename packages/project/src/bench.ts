@@ -153,6 +153,27 @@ interface State extends Flow {
 const STATES = 1024;
 
 /** How far a voltage can be off because no part is exactly what is printed on it. */
+/** What an ohmmeter shows between two pins. */
+export interface Ohms {
+  /** Infinity: nothing lets a current through. */
+  ohms: number;
+  /** Volts at which the way opens, when it only conducts in this direction and only from a certain voltage on, as a diode does. */
+  opens?: number;
+}
+
+/** The small source of an ohmmeter with the resistance in front of it. The second end is the ground of the circuit when it is missing. */
+interface Tester {
+  ends: readonly [End, End | null];
+  volts: number;
+  ohms: number;
+}
+/** It looks with so few volts that no diode opens, and a second time with enough for every light. */
+const FAINT: Omit<Tester, 'ends'> = { volts: 0.1, ohms: 1000 };
+const STRONG: Omit<Tester, 'ends'> = { volts: 3, ohms: 2000 };
+const LESS: Omit<Tester, 'ends'> = { volts: 2.8, ohms: 2000 };
+/** From here on an ohmmeter shows nothing any more. */
+const MOST_OHMS = 5e7;
+
 export interface Spread {
   /** With parts that are exact. */
   value: number;
@@ -246,6 +267,9 @@ export class Bench {
   private readonly fixed: Uint8Array;
   private readonly follow: (() => void)[] = [];
   private hands: AllHands = new Map();
+  /** Nothing has power. */
+  private readonly dead: boolean;
+  private readonly tester: Line | undefined;
   private v: Float64Array;
   private readonly tried: Float64Array;
   private readonly moved: Float64Array;
@@ -289,11 +313,12 @@ export class Bench {
 
   /**
    * `earlier`: a bench of the same project before a change. Charges, counters and the time stay as they were.
-   * `off`: how many times its value a part really has.
+   * `off`: how many times its value a part really has. `tester`: all the power is off, and an ohmmeter looks into the circuit.
    */
-  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench, off?: ReadonlyMap<string, number>) {
+  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench, off?: ReadonlyMap<string, number>, tester?: Tester) {
     this.project = project;
     this.items = items;
+    this.dead = !!tester;
     this.nets = buildNets(project, items);
     this.count = this.nets.list.length;
     this.present = project.items.flatMap((placed) => {
@@ -303,6 +328,14 @@ export class Bench {
     this.hands = hands;
     const wireEnds = new Set(project.wires.flatMap((w) => [pinKey(...w.from), pinKey(...w.to)]));
     for (const { placed, item } of this.present) this.build(placed, item, wireEnds, off?.get(placed.uid) ?? 1);
+    if (tester) {
+      const [a, b] = tester.ends;
+      const [from, to] = [this.nodeOf(...a), b ? this.nodeOf(...b) : this.zeros[0]];
+      if (to !== undefined) {
+        this.zeros.unshift(to);
+        this.tester = this.add(new Line('', [undefined, undefined], [from, to], 1 / tester.ohms, tester.volts));
+      }
+    }
 
     const n = this.count;
     this.fixed = new Uint8Array(n);
@@ -598,7 +631,7 @@ export class Bench {
       const fed = new Set<number>();
       const last = (id: string) => Number(!wireEnds.has(pinKey(uid, id)));
       for (const p of [...item.pins].sort((a, b) => last(a.id) - last(b.id))) {
-        if (!wired(p.id)) continue;
+        if (!wired(p.id) || this.dead) continue;
         const node = this.nodeOf(uid, p.id);
         if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node)) {
           this.source(uid, p.id, ground.id, p.volts);
@@ -609,7 +642,9 @@ export class Bench {
       for (const { pin, pulled, high } of buttonsOf(item)) {
         if (!wired(pin)) continue;
         const logic = limit('logicVolts') ?? 3.3;
-        if (pulled) line(uid, pin, ground.id, BUTTON_OHMS).volts = high ? 0 : logic;
+        // Without power the way to the supply leads nowhere.
+        if (pulled && (high || !this.dead)) line(uid, pin, ground.id, BUTTON_OHMS).volts = high ? 0 : logic;
+        if (high && this.dead) continue;
         const button = line(uid, pin, ground.id, CONTACT_OHMS);
         if (high) button.volts = logic;
         this.follow.push(() => (button.passes = this.pressed(uid, pin) ? 1 / CONTACT_OHMS : 0));
@@ -627,6 +662,9 @@ export class Bench {
       const into = item.pins.find((o) => o.kind === 'supply');
       if (!into) {
         this.zeros.push(this.nodeOf(uid, base));
+      }
+      if (this.dead) continue;
+      if (!into) {
         const most = currentLimit({ placed, item, pin: p });
         // Above its current it lowers the voltage, and it never takes anything back.
         if (most !== undefined) this.block(uid, [p.id, base], ([o, b]) => ((amps) => [-amps, amps])(Math.max(0, Math.min(most / 1000, (own - (o! - b!)) / SOURCE_OHMS))));
@@ -700,7 +738,7 @@ export class Bench {
 
     // The current that this one measures goes through a small resistor on it.
     if (item.works?.as === 'ina219') line(uid, jobOf(item.works, 'plus')[0]!, jobOf(item.works, 'minus')[0]!, 0.1);
-    if (item.works && isDevice(item.works) && ground) {
+    if (item.works && isDevice(item.works) && ground && !this.dead) {
       const out = jobOf(item.works, 'out');
       // Its pins are open until the chip answers on them. Those of I2C are carried as whole messages.
       for (const p of item.pins) if (wired(p.id) && (out.includes(p.id) || p.kind === 'output' || (p.kind === 'io' && !item.i2c))) this.pin(uid, p.id, ground.id, 5);
@@ -708,11 +746,11 @@ export class Bench {
     if (item.works?.as === 'signal') {
       for (const set of signalsOf(item, placed)) {
         this.zeros.push(this.nodeOf(uid, set.minus));
-        if (wired(set.pin)) this.signals.push(new Signal(line(uid, set.pin, set.minus, item.works.ohms!), set));
+        if (wired(set.pin) && !this.dead) this.signals.push(new Signal(line(uid, set.pin, set.minus, item.works.ohms!), set));
       }
       return;
     }
-    if (item.works) {
+    if (item.works && !(this.dead && item.works.as !== 'stepper')) {
       const chip = buildChip(item.works, {
         uid,
         item,
@@ -811,7 +849,7 @@ export class Bench {
       return;
     }
     const supply = item.pins.find((p) => p.kind === 'supply' && wired(p.id));
-    if (supply && ground && (needs || (item.works && isDevice(item.works)))) {
+    if (supply && ground && !this.dead && (needs || (item.works && isDevice(item.works)))) {
       const least = limit('supplyVoltsMin') ?? 3;
       const load = { amps: (needs ?? 0) / 1000 };
       this.loads.set(uid, load);
@@ -1319,6 +1357,34 @@ export class Bench {
     const look = (at: readonly number[]) => sweepOf(rest, from, zero, outputs.map(node), at);
     const first = look(hertz ?? wide());
     return hertz || typeof first === 'string' ? first : look(closer(first));
+  }
+
+  /**
+   * What an ohmmeter shows between two pins, or between a pin and ground, with the hands as they are now and the power
+   * off. What lies inside of chips is not known and does not count. Undefined: there is no second pin, or no answer.
+   */
+  ohms(from: End, to: End | null): Ohms | undefined {
+    const look = (how: Omit<Tester, 'ends'>): { volts: number; amps: number; ohms: number } | undefined => {
+      const bench = new Bench(this.project, this.items, this.hands, undefined, undefined, { ends: [from, to], ...how });
+      if (!bench.tester) return undefined;
+      bench.rest();
+      if (bench.lost) return undefined;
+      const volts = bench.v[bench.tester.nodes[0]]! - bench.v[bench.tester.nodes[1]]!;
+      const amps = (how.volts - volts) / how.ohms;
+      return { volts, amps, ohms: amps > 1e-12 ? Math.max(0, volts / amps) : Infinity };
+    };
+    const faint = look(FAINT);
+    if (!faint) return undefined;
+    if (faint.ohms < MOST_OHMS / 100) return { ohms: faint.ohms };
+    const strong = look(STRONG);
+    // With more volts far less is in the way: a junction opened.
+    if (strong && strong.ohms < faint.ohms / 20) {
+      // What grows with the current is a resistor behind the junction.
+      const less = look(LESS);
+      const behind = less && strong.amps - less.amps > 1e-9 ? (strong.volts - less.volts) / (strong.amps - less.amps) : 0;
+      return { ohms: Infinity, opens: Math.max(0, strong.volts - strong.amps * behind) };
+    }
+    return { ohms: faint.ohms < MOST_OHMS ? faint.ohms : Infinity };
   }
 
   /** Parts whose maker says how far they may be off, as shares of their value. */

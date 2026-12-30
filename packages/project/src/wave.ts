@@ -5,6 +5,8 @@ export interface Wave {
   low: number;
   high: number;
   mean: number;
+  /** The steady voltage that would heat a resistor just as much (RMS). */
+  rms: number;
   /** Only when it repeats itself. */
   hertz?: number;
   /** Share of the time it is in the upper half, for one that repeats itself. */
@@ -62,14 +64,17 @@ export function waveOf(trace: Trace, volts: (i: number) => number, from: number,
   return { ...wave, ...spread(trace, volts, begin.i, end.i), hertz: (used.length - 1) / length, duty: Math.min(1, above / length) };
 }
 
-function spread(trace: Trace, volts: (i: number) => number, first: number, last: number): { low: number; high: number; mean: number } {
-  let [low, high, sum] = [Infinity, -Infinity, 0];
+function spread(trace: Trace, volts: (i: number) => number, first: number, last: number): { low: number; high: number; mean: number; rms: number } {
+  let [low, high, sum, squares] = [Infinity, -Infinity, 0, 0];
   for (let i = first; i <= last; i++) {
     const v = volts(i);
     low = Math.min(low, v);
     high = Math.max(high, v);
-    if (i > first) sum += ((v + volts(i - 1)) / 2) * (trace.time(i) - trace.time(i - 1));
+    if (i === first) continue;
+    const [was, long] = [volts(i - 1), trace.time(i) - trace.time(i - 1)];
+    sum += ((v + was) / 2) * long;
+    squares += ((v * v + v * was + was * was) / 3) * long;
   }
   const length = trace.time(last) - trace.time(first);
-  return { low, high, mean: length > 0 ? sum / length : volts(last) };
+  return length > 0 ? { low, high, mean: sum / length, rms: Math.sqrt(squares / length) } : { low, high, mean: volts(last), rms: Math.abs(volts(last)) };
 }

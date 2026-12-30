@@ -87,7 +87,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Displays, sensors and motors answer** to their usual libraries. Warm a sensor up with a slider, press on the display, point the remote.
 - **Robots** on wheels, tracks, two, four and six legs, an arm, a hand, a conveyor belt and a turret, in rooms with walls, lines, lamps and hills.
 - **WiFi inside of the lab.** Open the page of your board on a phone on the screen. The program does not reach the internet.
-- **Serial monitor, plotter, meter and oscilloscope,** and on the desk a signal generator and a supply with a current limit.
+- **Serial monitor, plotter, meter and oscilloscope,** and on the desk a signal generator and a supply with a current limit. The meter reads volts, RMS and ohms and says which way a diode sits; the oscilloscope shows the spectrum and the distortion of a wave and saves recordings as CSV or VCD.
 - **Frequency and noise.** Put one lead on the input and one on the output: the meter draws how much of every frequency arrives, how far it shifts, and which part hisses the most.
 - **Real parts are never exact.** A resistor marked 1 kΩ may have 950 Ω. The meter shows how far your result can move and which part moves it the most, with the numbers of the makers.
 

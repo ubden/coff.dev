@@ -1,4 +1,4 @@
-import { nameOf, toCsv, waveOf, type End, type Items, type Project, type Trace, type Wave } from '@coff/project';
+import { distortionOf, nameOf, spectrumOf, toCsv, toVcd, waveOf, type End, type Items, type Project, type Trace, type Wave } from '@coff/project';
 import { useEffect, useRef, useState } from 'react';
 import { fileName } from '../files.ts';
 import { Frequencies, ViewSwitch, type View } from './Frequencies.tsx';
@@ -10,10 +10,13 @@ import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { F } from '../texts-frequency.ts';
 import { M } from '../texts-messages.ts';
+import { O } from '../texts-meter.ts';
 import { useAnswer } from './answer.ts';
 import { Icon } from './Icon.tsx';
 import { Messages } from './Messages.tsx';
 import { useNumber, usePercent } from './Pins.tsx';
+import { Resistances } from './Resistances.tsx';
+import { paintSpectrum, type Band } from './spectrum.ts';
 
 /**
  * Colours of the red leads, checked against both backgrounds and for colour blindness. Three is as many
@@ -29,6 +32,9 @@ export const LEADS = [
 const SPANS = [1, 2, 5].flatMap((n) => [-6, -5, -4, -3, -2, -1, 0, 1].map((e) => n * 10 ** e)).sort((a, b) => a - b).slice(2, 23);
 /** Moments that are looked at for a frequency. */
 const MOMENTS = 20_000;
+/** Periods in a spectrum when nobody chose a time, and milliseconds from one to the next. */
+const PERIODS = 40;
+const SPECTRUM_EVERY = 120;
 /** Below this the wave stands still on the screen, above it moves with the time. */
 const STANDS = 0.6;
 
@@ -68,7 +74,8 @@ interface Props {
 export function Meter({ run, leads, project, items, blackNext, setBlackNext, setLeads, onClose }: Props) {
   const text = useText();
   const lang = useApp((s) => s.lang);
-  const [side, setSide] = useState<'volts' | 'talks' | 'waves'>('volts');
+  const [side, setSide] = useState<'volts' | 'ohms' | 'talks' | 'waves'>('volts');
+  const [apart, setApart] = useState(false);
   const [view, setView] = useState<View>('times');
   const volts = side === 'volts';
   const [loose, setLoose] = useState(false);
@@ -102,25 +109,41 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
       if (wave) waves.set(c.place, wave);
     }
   const first = channels.map((c) => waves.get(c.place)).find((w) => w?.hertz);
-  const span = chosen ?? nice(first?.hertz ? 3 / first.hertz : 5 * run.pace);
+  const span = chosen ?? nice(first?.hertz ? (apart ? PERIODS : 3) / first.hertz : 5 * run.pace);
   const floats = (c: Channel) => run.solved.volts(...c.end) === undefined || (black && run.solved.volts(...black) === undefined);
   const shown = channels.filter((c) => !floats(c));
 
-  const state = { shown, span, black, hertz: first?.hertz, lead: first && channels.find((c) => waves.get(c.place) === first) };
+  const state = { shown, span, black, apart, hertz: first?.hertz, lead: first && channels.find((c) => waves.get(c.place) === first) };
   const latest = useRef(state);
   latest.current = state;
   const scale = useRef<{ low: number; high: number }>({ low: 0, high: 5 });
+  const spectrum = useRef<{ due: number; bands: Band[]; for: string }>({ due: 0, bands: [], for: '' });
 
   const draw = () => {
     const c = canvas.current;
     if (!c) return;
-    const { shown, span, black, hertz, lead } = latest.current;
+    const { shown, span, black, apart, hertz, lead } = latest.current;
     const lines = shown.flatMap((s): Line[] => {
       const read = run.reader(s.end, black);
       return read ? [{ ...s, read }] : [];
     });
     const trace = run.trace;
     let from = run.time - span;
+    if (apart) {
+      const wanted = JSON.stringify([span, black, shown.map((s) => [s.end, s.color])]);
+      if (trace && (spectrum.current.for !== wanted || (!run.paused && performance.now() > spectrum.current.due))) {
+        const start = performance.now();
+        const bands = lines.flatMap((l): Band[] => {
+          const rises = waveOf(trace, l.read, from, run.time)?.rises ?? [];
+          // Whole periods give the sharpest answer.
+          const [begin, end] = rises.length > 4 ? [rises[0]!, rises.at(-1)!] : [from, run.time];
+          const found = spectrumOf(trace, l.read, begin, end);
+          return found ? [{ letter: l.letter, color: l.color, spectrum: found }] : [];
+        });
+        spectrum.current = { bands, for: wanted, due: performance.now() + Math.max(SPECTRUM_EVERY, 10 * (performance.now() - start)) };
+      }
+      return paintSpectrum(c, spectrum.current.bands, over.current, { hertz: (hz) => hertzText(hz, number), volts: (v) => voltsText(v, number) });
+    }
     const guide = lead && run.reader(lead.end, black);
     if (trace && guide && hertz && span * hertz >= 1 && span <= STANDS * run.pace) {
       const wave = waveOf(trace, guide, Math.max(from - 2.2 / hertz, trace.time(0)), run.time);
@@ -151,15 +174,17 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
   })?.end[1];
 
   /** Everything that is on the screen now, as a table. */
-  const saveRecording = () => {
+  const saveRecording = (as: 'csv' | 'vcd') => {
     if (!trace) return;
     const lines = shown.flatMap((c) => {
       const read = run.reader(c.end, black);
-      return read ? [{ name: `${c.letter} ${endName(c.end, project, items, text)} (V)`, read }] : [];
+      return read ? [{ name: `${c.letter} ${endName(c.end, project, items, text)}`, read }] : [];
     });
+    const file = `${fileName(project.name || text(T.untitled))} - ${text(T.meter)}.${as}`;
+    if (as === 'vcd') return handOver(new Blob([toVcd(trace, lines, run.time - span, run.time)], { type: 'text/plain' }), file);
     const first = Math.max(0, trace.find(run.time - span) - 1);
     const rows = Array.from({ length: trace.length - first }, (_, i) => [Number(trace.time(first + i).toFixed(9)), ...lines.map((l) => Number(l.read(first + i).toFixed(4)))]);
-    handOver(new Blob([toCsv([['s', ...lines.map((l) => l.name)], ...rows], lang)], { type: 'text/csv' }), `${fileName(project.name || text(T.untitled))} - ${text(T.meter)}.csv`);
+    handOver(new Blob([toCsv([['s', ...lines.map((l) => `${l.name} (V)`)], ...rows], lang)], { type: 'text/csv' }), file);
   };
 
   const foot = (
@@ -169,10 +194,22 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
         {black ? endName(black, project, items, text) : blackNext ? text(T.blackNext) : text(T.blackGround)}
         {black && <Icon name="close" size={14} />}
       </button>
-      {channels.length > (volts ? 0 : 1) && (
+      {side !== 'ohms' && channels.length > (volts ? 0 : 1) && (
         <button type="button" className="chip" aria-pressed={loose} title={text(F.realHint)} onClick={() => setLoose(!loose)}>
           ± {text(F.real)}
         </button>
+      )}
+      {volts && shown.length > 0 && (
+        <>
+          <button type="button" className="chip" aria-pressed={apart} title={text(O.spectrumHint)} onClick={() => setApart(!apart)}>
+            {text(O.spectrum)}
+          </button>
+          {(['csv', 'vcd'] as const).map((as) => (
+            <button key={as} type="button" className="chip" aria-label={text(O[as])} title={text(O[as])} onClick={() => saveRecording(as)}>
+              <Icon name="save" size={14} /> {as.toUpperCase()}
+            </button>
+          ))}
+        </>
       )}
     </li>
   );
@@ -184,6 +221,9 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
           <button type="button" aria-pressed={volts} title={text(T.meterHint)} onClick={() => setSide('volts')}>
             {text(M.volts)}
           </button>
+          <button type="button" aria-pressed={side === 'ohms'} title={text(O.hint)} onClick={() => setSide('ohms')}>
+            {text(O.ohms)}
+          </button>
           <button type="button" aria-pressed={side === 'talks'} title={text(M.hint)} onClick={() => setSide('talks')}>
             {text(M.messages)}
           </button>
@@ -191,7 +231,7 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
             {text(F.frequency)}
           </button>
         </div>
-        {side === 'waves' ? <ViewSwitch view={view} setView={setView} /> : <TimeSwitch run={run} />}
+        {side === 'waves' ? <ViewSwitch view={view} setView={setView} /> : side !== 'ohms' && <TimeSwitch run={run} />}
         <div className="spans" role="group" aria-label={text(T.span)} hidden={!volts}>
           <button type="button" className="button plain" aria-label={text(T.spanLess)} title={text(T.spanLess)} onClick={() => step(-1)}>
             <Icon name="minus" />
@@ -202,17 +242,16 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
           <button type="button" className="button plain" aria-label={text(T.spanMore)} title={text(T.spanMore)} onClick={() => step(1)}>
             <Icon name="plus" />
           </button>
-          {shown.length > 0 && (
-            <button type="button" className="button plain" aria-label={text(M.recording)} title={text(M.recording)} onClick={saveRecording}>
-              <Icon name="save" />
-            </button>
-          )}
         </div>
         <button type="button" className="button plain" aria-label={text(T.close)} title={text(T.close)} onClick={onClose}>
           <Icon name="close" />
         </button>
       </header>
-      {side === 'talks' ? (
+      {side === 'ohms' ? (
+        <Resistances run={run} channels={channels} black={black} project={project} items={items} onOff={(end) => setLeads(touch(leads, end, false))}>
+          {foot}
+        </Resistances>
+      ) : side === 'talks' ? (
         <Messages run={run} project={project} items={items} />
       ) : side === 'waves' ? (
         <Frequencies view={view} run={run} channels={channels} black={black} project={project} items={items} loose={loose} onOff={(end) => setLeads(touch(leads, end, false))}>
@@ -221,7 +260,7 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
       ) : (
         <>
           <div className="scope">
-            <canvas ref={canvas} role="img" aria-label={text(T.scope)} onPointerMove={(e) => hover(e.nativeEvent.offsetX)} onPointerLeave={() => hover(null)} />
+            <canvas ref={canvas} role="img" aria-label={text(apart ? O.spectrumChart : T.scope)} onPointerMove={(e) => hover(e.nativeEvent.offsetX)} onPointerLeave={() => hover(null)} />
             {!channels.length && <p>{text(T.meterEmpty)}</p>}
           </div>
           <ul className="leads">
@@ -231,6 +270,9 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
               const now = run.solved.volts(...c.end);
               const zero = black ? run.solved.volts(...black) : 0;
               const known = now !== undefined && zero !== undefined;
+              const swings = wave && wave.high - wave.low > 0.05;
+              const read = apart && trace && wave?.hertz ? run.reader(c.end, black) : undefined;
+              const rough = read && distortionOf(trace!, read, wave!.rises);
               const facts = known && wave ? [...(wave.hertz ? [hertzText(wave.hertz, number), percent(wave.duty!)] : []), ...(wave.high - wave.low > 0.05 ? [`${tidy(wave.low, number)} ${wave.low < 0 ? '…' : '–'} ${tidy(wave.high, number)} V`] : [])] : [];
               return (
                 <li key={c.place}>
@@ -238,6 +280,9 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
                   <span>
                     <b>{known ? `${tidy(wave?.hertz ? wave.mean : now - zero, number)} V` : text(T.pinFloats)}</b>
                     <em>{facts.length ? facts.join(' · ') : endName(c.end, project, items, text)}</em>
+                    {known && wave && !apart && swings && <em>{text(O.rms).replace('{}', tidy(wave.rms, number))}</em>}
+                    {rough !== undefined && <em title={text(O.distortionHint)}>{text(O.distortion).replace('{}', percent(rough))}</em>}
+                    {known && apart && wave && !swings && <em>{text(O.steady)}</em>}
                     {known && spread && (
                       <em className="spread">
                         ± {spread.most ? `${text(F.between).replace('{0}', tidy(spread.low, number)).replace('{1}', tidy(spread.high, number))} · ${text(F.maker).replace('{}', partName(spread.most, project, items, text))}` : text(F.steady)}
@@ -311,6 +356,12 @@ function seconds(s: number, number: Digits): string {
 }
 
 export const hertzText = (hz: number, number: Digits) => (hz >= 1e6 ? `${number(Number((hz / 1e6).toPrecision(3)))} MHz` : hz >= 1000 ? `${number(Number((hz / 1000).toPrecision(3)))} kHz` : `${number(Number(hz.toPrecision(3)))} Hz`);
+
+/** 5 V, 20 mV or 3 µV. */
+function voltsText(v: number, number: Digits): string {
+  const [size, unit] = v >= 0.9995 ? [1, 'V'] : v >= 0.9995e-3 ? [1e-3, 'mV'] : [1e-6, 'µV'];
+  return `${number(Number((v / size).toPrecision(3)))} ${unit}`;
+}
 
 /** Volts from the bottom to the top of the screen. It stays as it is while everything fits well. */
 function fitScale(trace: Trace | undefined, shown: Line[], from: number, span: number, now: { low: number; high: number }): { low: number; high: number } {

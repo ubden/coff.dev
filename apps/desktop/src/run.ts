@@ -1,5 +1,5 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
-import { Bench, isKnob, meanOf, type AllHands, type End, type Fan, type Items, type NoSweep, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
+import { Bench, isKnob, meanOf, type AllHands, type End, type Fan, type Items, type NoSweep, type Ohms, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, keepStored, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
 import { signalFace } from './faces.ts';
@@ -192,6 +192,11 @@ export class Run {
     return this.bench.spread(outputs, black);
   }
 
+  /** What an ohmmeter shows between these pins and the black lead. */
+  ohms(ends: readonly End[], black: End | null): (Ohms | undefined)[] {
+    return ends.map((end) => this.bench.ohms(end, black));
+  }
+
   /** The same for the curves of a sweep. */
   sweepSpread(input: End, outputs: readonly End[], black: End | null, sweep: Sweep): (Fan | undefined)[] {
     return this.bench.sweepSpread(input, outputs, black, sweep);
@@ -202,6 +207,11 @@ export class Run {
     return `${this.benches} ${this.bench.mark}`;
   }
   private benches = 0;
+
+  /** Changes with the circuit and with the hands, but not with what a program does. */
+  get setting(): string {
+    return `${this.benches} ${this.bench.version}`;
+  }
 
   /** Takes over what changed on the desk or under the hands. */
   follow(project: Project, items: Items, hands: AllHands): void {

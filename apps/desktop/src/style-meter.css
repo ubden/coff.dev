@@ -1,0 +1,14 @@
+/* The ohmmeter: big numbers in the place of the curve. */
+.readings { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; border-radius: 8px; background: var(--deep); overflow: auto; }
+.readings li { display: grid; align-content: center; gap: 6px; padding: 10px 16px; border-top: 3px solid; border-radius: 8px; }
+.readings strong { font-size: clamp(22px, 3.4cqw, 38px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.readings span { color: var(--soft); font-size: 14px; line-height: 1.35; text-wrap: pretty; }
+@container (max-width: 660px) {
+  .readings { grid-auto-flow: row; grid-auto-rows: auto; align-content: start; gap: 2px; }
+  .readings li { padding: 6px 12px; gap: 2px; border-top: 0; border-left: 3px solid; }
+  .readings span { font-size: 13px; }
+}
+.leads .black { display: flex; flex-wrap: wrap; gap: 5px; }
+@container (max-width: 500px) {
+  .leads .black { flex-wrap: nowrap; }
+}
