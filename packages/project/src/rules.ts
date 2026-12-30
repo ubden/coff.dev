@@ -335,9 +335,11 @@ export function checkProject(project: Project, items: Items): Finding[] {
 
     // Supply of the part
     const supplies = item.pins.filter((p) => p.kind === 'supply');
-    const min = item.limits.supplyVoltsMin?.value;
-    const max = item.limits.supplyVoltsMax?.value;
     for (const p of supplies) {
+      // The range of a board is about its main supply. The coin cell of a clock lies far below it.
+      const aside = item.kind === 'board' && p.volts !== undefined && p.volts < (item.limits.supplyVoltsMin?.value ?? 0);
+      const min = p.limits?.supplyVoltsMin?.value ?? (aside ? undefined : item.limits.supplyVoltsMin?.value);
+      const max = limitOf(item, 'supplyVoltsMax', { pin: p })?.value;
       const k = netOf(placed, p.id);
       const near = k ? circuit.near(k) : [];
       const rail = near.find((s) => s.k.rails.length)?.k.rails[0];
