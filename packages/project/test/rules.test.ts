@@ -7,6 +7,7 @@ const rules = (...args: Parameters<typeof build>) => checkProject(build(...args)
 describe('checkProject', () => {
   it('has nothing to say about a correct light', () => expect(rules({ u: 'uno', r: 'resistor', d: 'led' }, 'u.D2-r.1 r.2-d.A d.K-u.GND1')).toEqual([]));
   it('has nothing to say about a correct sensor', () => expect(rules({ e: 'esp', b: 'bme' }, 'e.3V3-b.VCC e.GND-b.GND e.SDA-b.SDA e.SCL-b.SCL')).toEqual([]));
+  it('lets a sensor with a low output measure on a 3.3 V board', () => expect(rules({ e: 'esp', w: 'warm' }, 'e.5V-w.VCC e.GND-w.GND e.IO4-w.OUT')).toEqual([]));
   it('lets a small part hang on a pin', () => expect(rules({ u: 'uno', b: 'bme' }, 'u.D2-b.VCC u.GND1-b.GND')).not.toContain('pin-current'));
   it('has nothing to say about an empty desk or loose parts', () => expect(rules({ u: 'uno', s: 'sonar', d: 'led' })).toEqual([]));
 
@@ -201,5 +202,15 @@ describe('fitPart', () => {
     expect(f.level).toBe('extra');
     expect(f.wiring).toEqual([['GND', 'GND1'], ['IN', 'D3']]);
   });
+  it('names the pins the reader has to connect', () => {
+    const f = fitPart({ ...get('sonar'), pins: [...get('sonar').pins, { id: 'EN', kind: 'control', at: [9, 9] }, { id: 'INT', kind: 'output', at: [11, 9], optional: true }] }, get('uno'));
+    expect(f.rest).toEqual(['EN']);
+  });
+  it('asks for a battery also when it is not the first supply pin', () => {
+    const f = fitPart({ ...get('sonar'), pins: [...get('sonar').pins, { id: 'VM', kind: 'supply', at: [9, 9], ownSupply: true }] }, get('uno'));
+    expect(f.level).toBe('extra');
+    expect(f.rest).toEqual(['VM']);
+  });
+  it('believes a sensor that stays below its supply voltage', () => expect(fitPart(get('warm'), get('esp'))).toMatchObject({ level: 'ok', wiring: [['VCC', '5V'], ['GND', 'GND'], ['OUT', 'IO4']] }));
   it('leaves pins alone that usually stay empty', () => expect(fitPart(get('bme'), get('esp')).wiring.map(([p]) => p)).not.toContain('INT'));
 });

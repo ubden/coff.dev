@@ -40,6 +40,11 @@ export const LIMITS = {
     label: { tr: 'Sinyal gerilimi', en: 'Signal voltage' },
     plain: { tr: 'Pin "1" olduğunda çıkan gerilim.', en: 'Voltage on a pin that is "1".' },
   },
+  outputVoltsMax: {
+    unit: 'V',
+    label: { tr: 'Çıkışın ulaştığı en yüksek gerilim', en: 'Highest voltage the output reaches' },
+    plain: { tr: 'Ölçülen değer ne olursa olsun çıkış bunun üstüne çıkmaz.', en: 'Whatever it measures, the output stays below this.' },
+  },
   ioVoltsMax: {
     unit: 'V',
     label: { tr: 'Pine verilebilecek en çok gerilim', en: 'Highest voltage on a pin' },

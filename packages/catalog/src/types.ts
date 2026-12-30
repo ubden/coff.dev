@@ -65,7 +65,7 @@ export interface Pin {
 }
 
 /** Limits that can differ from pin to pin. */
-export const PIN_LIMITS = ['railMilliampsMax', 'ioVoltsMax', 'ioMilliampsSafe', 'ioMilliampsMax'] as const;
+export const PIN_LIMITS = ['railMilliampsMax', 'logicVolts', 'outputVoltsMax', 'ioVoltsMax', 'inputHighVoltsMin', 'ioMilliampsSafe', 'ioMilliampsMax'] as const;
 export type PinLimitName = (typeof PIN_LIMITS)[number];
 
 /** Fixed units per name, see LIMITS in limits.ts. */

@@ -268,14 +268,14 @@ function AutoWire({ project, items, placed, item }: { project: Project; items: I
   const fit = fitPart(item, boardItem, busy);
   if (!fit.wiring.length) return null;
   const wired = item.pins.some((p) => nets.of(placed.uid, p.id));
-  const complete = fit.wiring.length >= item.pins.filter((p) => p.kind !== 'nc' && p.kind !== 'passive').length;
   return (
     <section className={`fit ${fit.level}`}>
       <h3>
         {text(nameOf(board, boardItem))}: {text(FIT[fit.level])}
       </h3>
       <Reasons reasons={fit.reasons} />
-      {fit.level === 'ok' && complete && !wired && (
+      <Rest pins={fit.rest} />
+      {fit.level === 'ok' && !fit.rest.length && !wired && (
         <Button
           look="main"
           icon="wire"
@@ -308,6 +308,13 @@ export function Reasons({ reasons }: { reasons: { level: keyof typeof FIT; text:
       ))}
     </ul>
   );
+}
+
+/** Pins the suggested wiring leaves to the reader. */
+export function Rest({ pins }: { pins: string[] }) {
+  const text = useText();
+  if (!pins.length) return null;
+  return <p className="quiet">{`${text(T.byHand)} ${pins.join(', ')}`}</p>;
 }
 
 function WireCard({ project, items, wire, onPick }: Props & { wire: Wire }) {

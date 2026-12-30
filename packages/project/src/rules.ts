@@ -75,7 +75,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
   };
   /** Voltage at which an item drives its signals. */
   const level = (c: Contact): number | undefined => {
-    if (c.item.limits.logicVolts) return c.item.limits.logicVolts.value;
+    const own = limitOf(c.item, 'outputVoltsMax', c) ?? limitOf(c.item, 'logicVolts', c);
+    if (own) return own.value;
     if (c.item.kind === 'board') return undefined;
     const supply = c.item.pins.find((p) => p.kind === 'supply');
     return supply && feed(c.placed, supply.id)?.volts;
@@ -200,8 +201,9 @@ export function checkProject(project: Project, items: Items): Finding[] {
         );
         continue;
       }
-      const high = to.item.limits.inputHighVoltsMin?.value;
-      const best = drivers.filter(({ c }) => isSignal(c))[0];
+      const high = limitOf(to.item, 'inputHighVoltsMin', to)?.value;
+      // A voltage that is measured does not have to reach "1".
+      const best = drivers.filter(({ c }) => isSignal(c) && !has(c, 'ANALOG OUT'))[0];
       if (high !== undefined && best && best.volts < high - 0.001) {
         seen.add(to.placed.uid);
         add(

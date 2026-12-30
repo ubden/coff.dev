@@ -6,7 +6,7 @@ import { entries } from 'virtual:catalogue';
 import { Button } from '../parts/Button.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
-import { Guide, Reasons } from '../parts/Inspector.tsx';
+import { Guide, Reasons, Rest } from '../parts/Inspector.tsx';
 import { LimitTable, PinFacts, PropFields } from '../parts/Pins.tsx';
 import { app, edit, go, loadItem, routeHash, useApp, useBoards, useItem, useText } from '../store.ts';
 import { FIT, PIN_KIND, T } from '../texts.ts';
@@ -112,6 +112,7 @@ function Compat({ item }: { item: Item }) {
   return (
     <>
       <p className="quiet">{text(T.compatText)}</p>
+      <Rest pins={rows[0]?.fit.rest ?? []} />
       <ul className="compat">
         {rows.map(({ board, fit }) => (
           <li key={board.id} className={`fit ${fit.level}`}>

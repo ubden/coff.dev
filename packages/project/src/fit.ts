@@ -13,6 +13,8 @@ export interface Fit {
   reasons: Reason[];
   /** Suggested wiring: pin of the part, pin of the board. */
   wiring: [part: string, board: string][];
+  /** Pins the suggestion leaves out although they matter: chip enable, load side of a relay. The guide says where they go. */
+  rest: string[];
 }
 
 const t = (tr: string, en: string): Text => ({ tr, en });
@@ -47,8 +49,8 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const max = part.limits.supplyVoltsMax?.value;
   const rails = board.pins.filter((p) => p.kind === 'rail' && p.volts !== undefined);
   let volts: number | undefined;
-  if (supply?.ownSupply) add('extra', t(`${supply.label ?? supply.id} için pil ya da adaptör gerekir, karttan beslenmez. GND'leri birleştir.`, `${supply.label ?? supply.id} needs a battery or an adapter, not the board. Connect the grounds.`));
-  else if (supply) {
+  for (const own of part.pins.filter((p) => p.ownSupply)) add('extra', t(`${own.label ?? own.id} için pil ya da adaptör gerekir, karttan beslenmez. GND'leri birleştir.`, `${own.label ?? own.id} needs a battery or an adapter, not the board. Connect the grounds.`));
+  if (supply && !supply.ownSupply) {
     if (min === undefined || max === undefined) add('unknown', t('Besleme gerilimi bilinmiyor.', 'The supply voltage is not known.'));
     else {
       const fits = rails.filter((r) => r.volts! >= min && r.volts! <= max);
@@ -76,22 +78,26 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const boardHigh = board.limits.inputHighVoltsMin?.value;
   const partMax = part.limits.ioVoltsMax?.value;
   const partHigh = part.limits.inputHighVoltsMin?.value;
-  const partLevel = part.limits.logicVolts?.value ?? volts;
   const signals = part.pins.filter((p) => !p.optional && ['io', 'input', 'output'].includes(p.kind));
+  // Highest voltage the part puts on a wire, and the lowest "1" it sends.
+  const levels = signals.filter((p) => p.kind !== 'input').map((p) => ({ analog: p.functions?.includes('ANALOG OUT') ?? false, volts: (limitOf(part, 'outputVoltsMax', { pin: p }) ?? limitOf(part, 'logicVolts', { pin: p }))?.value ?? volts }));
+  const partLevel = levels.some((l) => l.volts === undefined) ? undefined : Math.max(...levels.map((l) => l.volts!));
+  const partOne = Math.min(...levels.filter((l) => !l.analog).map((l) => l.volts ?? Infinity));
   let toPart = false;
   let toBoard = false;
   for (const p of signals) {
     const words = p.functions ?? [];
     const bus = words.find((f) => BUS.includes(f));
     let pin: Pin | undefined;
-    if (bus) pin = take((b) => b.functions?.includes(bus) ?? false, bus !== 'SPI CS');
+    const digital = () => take((b) => (b.kind === 'io' || (b.kind === 'input' && p.kind === 'output')) && !b.functions?.some((f) => RESERVED.includes(f)));
+    if (bus) pin = take((b) => b.functions?.includes(bus) ?? false, bus !== 'SPI CS') ?? (bus === 'SPI CS' ? digital() : undefined);
     else if (words.includes('UART TX')) pin = take((b) => b.functions?.includes('UART RX') ?? false);
     else if (words.includes('UART RX')) pin = take((b) => b.functions?.includes('UART TX') ?? false);
     else if (words.includes('ANALOG OUT')) {
-      pin = take(measures);
+      pin = take((b) => measures(b) && /^A\d/.test(b.label ?? b.id)) ?? take(measures);
       if (!pin) add('no', t('Kartta gerilim ölçebilen pin yok. Ayrı bir ADC gerekir.', 'The board has no pin that can measure a voltage. It needs an extra ADC.'));
     } else if (words.includes('PWM')) pin = take((b) => b.functions?.includes('PWM') ?? false);
-    else pin = take((b) => (b.kind === 'io' || (b.kind === 'input' && p.kind === 'output')) && !b.functions?.some((f) => RESERVED.includes(f)));
+    else pin = digital();
     if (pin) wiring.push([p.id, pin.id]);
     else if (bus) add('unknown', t(`Kartta ${bus} pini işaretli değil.`, `The board has no pin marked ${bus}.`));
     toPart ||= p.kind !== 'output';
@@ -103,7 +109,7 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
     if (partLevel === undefined || boardMax === undefined) add('unknown', t('Parçanın sinyal gerilimi bilinmiyor.', 'The signal voltage of the part is not known.'));
     else if (partLevel > boardMax + 0.001 && pulled) add('extra', t(`Parça hattı ${tr(partLevel)} V'a çeker, kartın sınırı ${tr(boardMax)} V. Çoğu zaman çalışır, güvenli yol iki yönlü seviye çeviricidir.`, `The part pulls the lines up to ${en(partLevel)} V, the limit of the board is ${en(boardMax)} V. It mostly works; the safe way is a two-way level shifter.`));
     else if (partLevel > boardMax + 0.001) add('extra', t(`Sinyali ${tr(partLevel)} V, kart en çok ${tr(boardMax)} V alır. Seviye çevirici ya da gerilim bölücü gerekir.`, `Its signal is ${en(partLevel)} V, the board takes ${en(boardMax)} V at most. It needs a level shifter or a divider.`));
-    else if (boardHigh !== undefined && partLevel < boardHigh - 0.001) add('extra', t(`Sinyali ${tr(partLevel)} V, kart "1" için ${tr(boardHigh)} V bekler. Seviye çevirici gerekir.`, `Its signal is ${en(partLevel)} V, the board expects ${en(boardHigh)} V for "1". It needs a level shifter.`));
+    else if (boardHigh !== undefined && partOne < boardHigh - 0.001) add('extra', t(`Sinyali ${tr(partOne)} V, kart "1" için ${tr(boardHigh)} V bekler. Seviye çevirici gerekir.`, `Its signal is ${en(partOne)} V, the board expects ${en(boardHigh)} V for "1". It needs a level shifter.`));
     else add('ok', t('Sinyalleri kart için güvenli.', 'Its signals are safe for the board.'));
   }
   if (toPart && logic !== undefined) {
@@ -114,8 +120,12 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
     else if (partMax === undefined) add('unknown', t('Parçanın pinlerine verilebilecek en çok gerilim bilinmiyor.', 'The highest voltage for the pins of the part is not known.'));
     else add('ok', t('Kartın sinyalleri parça için güvenli.', 'The signals of the board are safe for the part.'));
   }
-  if (!supply && !signals.length) return { level: 'unknown', reasons: [{ level: 'unknown', text: t('Bu parça tek başına bir karta bağlanmaz; devrenin içinde kullanılır.', 'This part is not connected to a board alone; it is used inside a circuit.') }], wiring: [] };
+  if (!supply && !signals.length) return { level: 'unknown', reasons: [{ level: 'unknown', text: t('Bu parça tek başına bir karta bağlanmaz; devrenin içinde kullanılır.', 'This part is not connected to a board alone; it is used inside a circuit.') }], wiring: [], rest: [] };
+
+  const wired = new Set(wiring.map(([p]) => p));
+  const same = (p: Pin) => part.joined?.some((group) => group.includes(p.id) && group.some((id) => wired.has(id))) ?? false;
+  const rest = part.pins.filter((p) => !p.optional && p.kind !== 'nc' && p.kind !== 'rail' && !wired.has(p.id) && !same(p)).map((p) => p.label ?? p.id);
 
   const has = (l: FitLevel) => reasons.some((r) => r.level === l);
-  return { level: has('no') ? 'no' : has('extra') ? 'extra' : has('unknown') ? 'unknown' : 'ok', reasons, wiring };
+  return { level: has('no') ? 'no' : has('extra') ? 'extra' : has('unknown') ? 'unknown' : 'ok', reasons, wiring, rest };
 }
