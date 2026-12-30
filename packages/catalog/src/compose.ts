@@ -51,7 +51,7 @@ const outlinePath = (item: Item): string => {
   return o.shape === 'rect' ? rectPath(0, 0, item.size[0], item.size[1], o.radius) : o.d;
 };
 
-function drawPad(pen: Pen, pin: Pin): void {
+function drawPad(pen: Pen, pin: Pin, [w, h]: Point): void {
   const [x, y] = pin.at;
   switch (pin.style ?? 'header') {
     case 'header':
@@ -67,6 +67,9 @@ function drawPad(pen: Pen, pin: Pin): void {
       pen.group([x, y], side, (g) => {
         g.rect(-1.27, -0.8, 2.4, 1.6, { r: 0.5, fill: { linear: [-1.2, -0.8, 1.2, 0.8], stops: [[0, '#f0cf7a'], [1, '#b98d35']] } });
         g.circle(0, 0, 0.5, { fill: '#0a0d0f' });
+        // The half hole in the board edge, unless the outline of the board already shows it.
+        const edge = pin.side === 'right' ? w - x : pin.side === 'top' ? y : pin.side === 'bottom' ? h - y : x;
+        if (edge < 1.3) g.path(`M${-edge} -0.32A0.32 0.32 0 0 1 ${-edge} 0.32Z`, { fill: '#0a0d0f' });
       });
       break;
     }
@@ -113,7 +116,7 @@ export function drawItem(item: Item, values: PropValues = {}): Op[] {
   }
   const shapes = resolve(item, values);
   for (const s of shapes) pen.group(s.at, s.rot, (g) => s.def.draw(g, s.params));
-  for (const pin of item.pins) drawPad(pen, pin);
+  for (const pin of item.pins) drawPad(pen, pin, item.size);
   pinText(pen, item);
   return pen.ops;
 }
