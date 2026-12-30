@@ -1,0 +1,329 @@
+{
+ "id": "traffic-light",
+ "order": 2,
+ "minutes": 25,
+ "title": {
+  "tr": "Trafik ışığı",
+  "en": "Traffic light"
+ },
+ "summary": {
+  "tr": "Üç ışığı sırayla yakan küçük bir trafik lambası yap.",
+  "en": "Build a small traffic light that switches three lights in turn."
+ },
+ "project": {
+  "format": 1,
+  "name": "Traffic light",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     120.51,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "yellow",
+    "item": "generic/led-5mm",
+    "at": [
+     129.64,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     138.29,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     147.42,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D7"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kırmızı ışık hazır",
+    "en": "The red light is ready"
+   },
+   "text": {
+    "tr": "\"İlk ışık\" dersindeki devre olduğu gibi kalır. D8 kırmızı ışığı yakar.",
+    "en": "The circuit from \"First light\" stays as it is. D8 switches the red light."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sarı ışığı ekle",
+    "en": "Add the yellow light"
+   },
+   "text": {
+    "tr": "Aynısını sağa bir kez daha kur: direnç 12. sütundan 16. sütuna, LED'in uzun bacağı 16'ya, kısa bacağı 17'ye. 17. sütunu eksi raya, 12. sütunu D7'ye bağla. Her LED'in kendi direnci olmalı; tek direnci paylaşırlarsa parlaklıkları birbirini etkiler.",
+    "en": "Build the same once more to the right: the resistor from column 12 to column 16, the long leg of the LED in 16, the short one in 17. Connect column 17 to the minus rail and column 12 to D7. Every LED needs its own resistor; if they share one, they change each other's brightness."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "yellow",
+     "A"
+    ],
+    [
+     "yellow",
+     "K"
+    ],
+    [
+     "uno",
+     "D7"
+    ],
+    [
+     "bb",
+     "L-14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yeşil ışığı ekle",
+    "en": "Add the green light"
+   },
+   "text": {
+    "tr": "Direnç 19. sütundan 23. sütuna, LED 23 ve 24'e gelir. 24. sütunu eksi raya, 19. sütunu D6'ya bağla.",
+    "en": "The resistor goes from column 19 to column 23, the LED into 23 and 24. Connect column 24 to the minus rail and column 19 to D6."
+   },
+   "pins": [
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r3",
+     "2"
+    ],
+    [
+     "green",
+     "A"
+    ],
+    [
+     "green",
+     "K"
+    ],
+    [
+     "uno",
+     "D6"
+    ],
+    [
+     "bb",
+     "L-20"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Programa kendi komutunu öğret",
+    "en": "Teach the program a new command"
+   },
+   "text": {
+    "tr": "Programda show adında bir komut yazdık. Üç sayı alır: kırmızı, sarı, yeşil. 1 yak, 0 söndür demektir. Böylece aynı üç satırı her seferinde yeniden yazmazsın. Böyle bir komuta fonksiyon denir.",
+    "en": "The program has a command of its own called show. It takes three numbers: red, yellow, green. 1 means on, 0 means off. That way you do not write the same three lines again and again. Such a command is called a function."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int RED_PIN = 8;\nconst int YELLOW_PIN = 7;\nconst int GREEN_PIN = 6;\n\nvoid show(int red, int yellow, int green) {\n  digitalWrite(RED_PIN, red);\n  digitalWrite(YELLOW_PIN, yellow);\n  digitalWrite(GREEN_PIN, green);\n}\n\nvoid setup() {\n  pinMode(RED_PIN, OUTPUT);\n  pinMode(YELLOW_PIN, OUTPUT);\n  pinMode(GREEN_PIN, OUTPUT);\n}\n\nvoid loop() {\n  show(1, 0, 0);  // dur\n  delay(4000);\n  show(1, 1, 0);  // hazırlan\n  delay(1000);\n  show(0, 0, 1);  // geç\n  delay(4000);\n  show(0, 1, 0);  // yavaşla\n  delay(1500);\n}\n",
+  "en": "const int RED_PIN = 8;\nconst int YELLOW_PIN = 7;\nconst int GREEN_PIN = 6;\n\nvoid show(int red, int yellow, int green) {\n  digitalWrite(RED_PIN, red);\n  digitalWrite(YELLOW_PIN, yellow);\n  digitalWrite(GREEN_PIN, green);\n}\n\nvoid setup() {\n  pinMode(RED_PIN, OUTPUT);\n  pinMode(YELLOW_PIN, OUTPUT);\n  pinMode(GREEN_PIN, OUTPUT);\n}\n\nvoid loop() {\n  show(1, 0, 0);  // stop\n  delay(4000);\n  show(1, 1, 0);  // get ready\n  delay(1000);\n  show(0, 0, 1);  // go\n  delay(4000);\n  show(0, 1, 0);  // slow down\n  delay(1500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç ışık birden yanarsa pinlerden toplam kaç mA geçer?",
+    "en": "How many mA do the pins give together when all three lights are on?"
+   },
+   "answer": {
+    "tr": "Yaklaşık 40 mA. Her LED yaklaşık 14 mA alır: (5 V − 1,9 V) ÷ 220 Ω. Yeşilde biraz daha az olur. Her pin kendi sınırı olan 20 mA'in altında kalır.",
+    "en": "About 40 mA. Each LED takes about 14 mA: (5 V − 1.9 V) ÷ 220 Ω, green a little less. Every pin stays below its own limit of 20 mA."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Yayalar için bir düğme eklemek istesen ne yapardın?",
+    "en": "How would you add a button for people who want to cross?"
+   },
+   "answer": {
+    "tr": "Düğmeyi bir pinle GND arasına koy ve INPUT_PULLUP kullan, bir sonraki derste yapacağız. Program beklerken de düğmeye bakmalı; tek uzun delay yerine kısa beklemeleri tekrarla ve her birinde düğmeyi oku.",
+    "en": "Put the button between a pin and GND and use INPUT_PULLUP, as in the next lesson. The program must look at the button while it waits; repeat short waits instead of one long delay and read the button in each of them."
+   }
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "id": "servo",
+ "order": 10,
+ "minutes": 30,
+ "title": {
+  "tr": "Kolu çevir",
+  "en": "Turn the arm"
+ },
+ "summary": {
+  "tr": "Potansiyometreyi çevir, servo motorun kolu da onunla birlikte dönsün.",
+  "en": "Turn a knob and the arm of a servo follows it."
+ },
+ "project": {
+  "format": 1,
+  "name": "Turn the arm",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pot",
+    "item": "generic/potentiometer",
+    "at": [
+     107.79,
+     17.16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     78,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     166,
+     -70
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "servo",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "servo",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "servo",
+     "Signal"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Potansiyometreyi kur",
+    "en": "Build the knob"
+   },
+   "text": {
+    "tr": "Breadboard'u boşalt. Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. Potansiyometrenin soldaki bacağı eksi raya, sağdaki artı raya, ortadaki A0'a gider.",
+    "en": "Clear the breadboard. Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. The left leg of the potentiometer goes to the minus rail, the right one to the plus rail and the middle one to A0."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "pot",
+     "1"
+    ],
+    [
+     "pot",
+     "2"
+    ],
+    [
+     "pot",
+     "3"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden ayrı pil?",
+    "en": "Why a separate battery?"
+   },
+   "text": {
+    "tr": "Servo zorlandığında 2 A'e kadar akım çekebilir. Kartın 5V pini bunu veremez; kart yeniden başlar. Bu yüzden servonun gücü pilden, komutu karttan gelir.",
+    "en": "A servo that has to push hard can draw up to 2 A. The 5V pin of the board cannot give that, and the board restarts. So the servo gets its power from the battery and its orders from the board."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "servo",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servoyu bağla",
+    "en": "Connect the servo"
+   },
+   "text": {
+    "tr": "Servonun fişine üç tane erkek uçlu kablo tak. Kırmızı kablo üstteki artı raya gider; pili sonraki adımda bu raya bağlayacaksın. Alttaki artı rayda kartın 5 V'u var, servoyu oraya bağlama. Kahverengi kablo üstteki eksi raya, turuncu kablo D9'a gider.",
+    "en": "Push three jumper wires into the plug of the servo. Red goes to the upper plus rail; you will connect the battery to that rail in the next step. The lower plus rail has the 5 V of the board, do not connect the servo there. Brown goes to the upper minus rail and orange to D9."
+   },
+   "pins": [
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ],
+    [
+     "servo",
+     "Signal"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pil yuvasını bağla",
+    "en": "Connect the battery holder"
+   },
+   "text": {
+    "tr": "Pilleri en son tak. Kırmızı kablo üstteki artı raya, siyah kablo üstteki eksi raya gider. Uçları birbirine değdirme. Sağdaki siyah kablo iki eksi rayı birleştirir: pil ile kart aynı GND'yi paylaşmazsa sinyal anlaşılmaz. İki artı rayı ise asla birleştirme, birinde 6 V, öbüründe 5 V var.",
+    "en": "Put the batteries in last. The red wire goes to the upper plus rail, the black one to the upper minus rail. Do not let the ends touch. The black wire on the right joins the two minus rails: the signal only makes sense when battery and board share GND. Never join the two plus rails, one has 6 V and the other 5 V."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "bb",
+     "L-25"
+    ],
+    [
+     "bb",
+     "R-25"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kolu tak ve çevir",
+    "en": "Fit the arm and turn"
+   },
+   "text": {
+    "tr": "Programı yükle, potansiyometreyi ortaya getir ve kolu servonun miline tak. Şimdi çevirdikçe kol da döner. Kolu elinle zorla çevirme, içindeki küçük dişliler kırılır. Servo uçta vızıldıyorsa sınırına dayanmıştır: potansiyometreyi biraz geri çevir ve map satırında 0, 180 yerine 15, 165 yaz.",
+    "en": "Upload the program, turn the knob to the middle and push the arm onto the shaft. Now the arm follows the knob. Do not turn the arm by hand, the small gears inside break. If the servo buzzes at one end, it has hit its stop: turn the knob back a little and write 15, 165 instead of 0, 180 in the map line."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Servo.h>\n\nconst int KNOB_PIN = A0;\nconst int SERVO_PIN = 9;\n\nServo arm;\n\nvoid setup() {\n  arm.attach(SERVO_PIN);\n}\n\nvoid loop() {\n  int knob = analogRead(KNOB_PIN);         // 0 ile 1023 arası\n  int angle = map(knob, 0, 1023, 0, 180);  // açı 0 ile 180 derece arası\n  arm.write(angle);\n  delay(15);  // kola dönecek zaman ver\n}\n",
+  "en": "#include <Servo.h>\n\nconst int KNOB_PIN = A0;\nconst int SERVO_PIN = 9;\n\nServo arm;\n\nvoid setup() {\n  arm.attach(SERVO_PIN);\n}\n\nvoid loop() {\n  int knob = analogRead(KNOB_PIN);         // 0 to 1023\n  int angle = map(knob, 0, 1023, 0, 180);  // an angle of 0 to 180 degrees\n  arm.write(angle);\n  delay(15);  // give the arm time to move\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Servo kendi kendine titriyor. Neye bakarsın?",
+    "en": "The servo trembles by itself. What do you check?"
+   },
+   "answer": {
+    "tr": "Önce pillerin zayıflayıp zayıflamadığına, sonra iki eksi rayın birbirine bağlı olup olmadığına bak. İkisi de tamamsa ölçülen sayı biraz oynuyordur; açı en az 2 derece değişmeden write çağırma.",
+    "en": "First check whether the batteries are weak, then whether the two minus rails are joined. If both are fine, the measured number moves a little; only call write when the angle has changed by at least 2 degrees."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Kol yalnız 45 ile 135 derece arasında dönsün istersen ne yazarsın?",
+    "en": "What do you write if the arm should only move between 45 and 135 degrees?"
+   },
+   "answer": {
+    "tr": "map satırının sonundaki 0, 180 yerine 45, 135 yaz. Potansiyometrenin tamamı artık bu aralığa yayılır.",
+    "en": "Write 45, 135 instead of 0, 180 at the end of the map line. The full turn of the knob now covers just that range."
+   }
+  }
+ ]
+}

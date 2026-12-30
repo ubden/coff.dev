@@ -1,0 +1,490 @@
+{
+ "id": "fan",
+ "order": 11,
+ "minutes": 40,
+ "title": {
+  "tr": "Hızı ayarlanan vantilatör",
+  "en": "A fan with speed control"
+ },
+ "summary": {
+  "tr": "Pille dönen bir motorun hızını kartla ayarla.",
+  "en": "Control the speed of a battery powered motor with the board."
+ },
+ "project": {
+  "format": 1,
+  "name": "Fan with speed control",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "infineon/irlz44n",
+    "at": [
+     110.93,
+     6.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     112.89,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4007",
+    "at": [
+     135.75,
+     18.75
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/dc-motor-130",
+    "at": [
+     135,
+     -47
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pot",
+    "item": "generic/potentiometer",
+    "at": [
+     150.97,
+     17.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c10"
+    ],
+    "to": [
+     "bb",
+     "f18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "motor",
+     "M1"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "i22"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Potansiyometreyi kur",
+    "en": "Build the knob"
+   },
+   "text": {
+    "tr": "Önce önceki dersin pillerini yuvadan çıkar, sonra breadboard'u boşalt. Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. Potansiyometreyi en sağa tak: sol bacak eksi raya, sağ bacak artı raya, orta bacak A0'a.",
+    "en": "First take the batteries of the last lesson out of the holder, then clear the breadboard. Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. Plug the potentiometer in on the far right: left leg to the minus rail, right leg to the plus rail, middle leg to A0."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "pot",
+     "1"
+    ],
+    [
+     "pot",
+     "2"
+    ],
+    [
+     "pot",
+     "3"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "MOSFET'i tak",
+    "en": "Plug in the MOSFET"
+   },
+   "text": {
+    "tr": "IRLZ44N büyük akımları açan bir anahtardır. Yazılı yüzü sana bakarken soldan sağa G, D, S bacakları 9, 10, 11. sütunlara gelir. S eksi raya bağlanır. Metal sırtı D bacağına bağlıdır, başka bir kabloya değmesin.",
+    "en": "The IRLZ44N is a switch for large currents. With the printed side towards you, the legs G, D, S go from left to right into columns 9, 10 and 11. S goes to the minus rail. Its metal back is connected to leg D, so keep it away from other wires."
+   },
+   "pins": [
+    [
+     "q1",
+     "G"
+    ],
+    [
+     "q1",
+     "D"
+    ],
+    [
+     "q1",
+     "S"
+    ],
+    [
+     "bb",
+     "L-10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki direnci ekle",
+    "en": "Add the two resistors"
+   },
+   "text": {
+    "tr": "220 Ω, D9 ile G arasına girer ve pinden ani akım çekilmesini önler. 10 kΩ, G'yi eksi raya bağlar: kart açılırken pin henüz boştayken motorun kendi kendine dönmesini engeller.",
+    "en": "The 220 Ω resistor goes between D9 and G and keeps the pin from giving a sudden rush of current. The 10 kΩ resistor connects G to the minus rail: it stops the motor from turning by itself while the board starts and the pin is still open."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "bb",
+     "L-12"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motoru ve diyodu bağla",
+    "en": "Connect the motor and the diode"
+   },
+   "text": {
+    "tr": "Motorun bir kablosu D bacağına, öbürü üstteki artı raya gider; pili sonraki adımda bu raya bağlayacaksın. Alttaki artı raya bağlama, orada kartın 5 V'u var. Diyot iki kablonun arasında durur, çizgili ucu artı tarafa bakar. Ters takarsan motor açılınca pil kısa devre olur; pilleri takmadan önce çizgiye bir daha bak. Motor kapanırken bir anlık yüksek gerilim üretir; diyot onu zararsız hâle getirir.",
+    "en": "One wire of the motor goes to leg D, the other to the upper plus rail; you will connect the battery to that rail in the next step. Do not use the lower plus rail, it has the 5 V of the board. The diode sits between the two wires with its stripe on the plus side. The wrong way round it shorts the battery as soon as the motor is switched on; check the stripe again before you put the batteries in. When the motor is switched off it makes a short burst of high voltage; the diode takes care of it."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ],
+    [
+     "d1",
+     "A"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "bb",
+     "c10"
+    ],
+    [
+     "bb",
+     "f18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pil yuvasını bağla",
+    "en": "Connect the battery holder"
+   },
+   "text": {
+    "tr": "Pilleri en son tak. Kırmızı kablo üstteki artı raya, siyah kablo üstteki eksi raya gider. Uçları birbirine değdirme. Sağdaki siyah kablo iki eksi rayı birleştirir: pil ile kart aynı GND'yi paylaşmazsa sinyal anlaşılmaz. İki artı rayı ise asla birleştirme, birinde 6 V, öbüründe 5 V var.",
+    "en": "Put the batteries in last. The red wire goes to the upper plus rail, the black one to the upper minus rail. Do not let the ends touch. The black wire on the right joins the two minus rails: the signal only makes sense when battery and board share GND. Never join the two plus rails, one has 6 V and the other 5 V."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "bb",
+     "L-25"
+    ],
+    [
+     "bb",
+     "R-25"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pervaneyi tak",
+    "en": "Fit the propeller"
+   },
+   "text": {
+    "tr": "Programı yükle ve potansiyometreyi en sola çevir, motor durmalı. Pervaneyi motor dururken mile tak, sonra potansiyometreyi yavaşça sağa çevir. Motor çok düşük hızda dönmeye başlayamaz, yalnız vızıldar; bu yüzden program 60'ın altını kapalı sayar. Dönen pervaneye dokunma.",
+    "en": "Upload the program and turn the knob fully to the left; the motor must stand still. Push the propeller onto the shaft while the motor stands still, then turn the knob slowly to the right. At a very low speed the motor cannot start and only hums, so the program treats everything below 60 as off. Do not touch the turning propeller."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int KNOB_PIN = A0;\nconst int MOTOR_PIN = 9;\n\nvoid setup() {\n  pinMode(MOTOR_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int knob = analogRead(KNOB_PIN);\n  int speed = map(knob, 0, 1023, 0, 255);\n  if (speed < 60) {\n    speed = 0;  // bu kadar az güçle motor dönmez, yalnız vızıldar\n  }\n  analogWrite(MOTOR_PIN, speed);\n  Serial.println(speed);\n  delay(50);\n}\n",
+  "en": "const int KNOB_PIN = A0;\nconst int MOTOR_PIN = 9;\n\nvoid setup() {\n  pinMode(MOTOR_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  int knob = analogRead(KNOB_PIN);\n  int speed = map(knob, 0, 1023, 0, 255);\n  if (speed < 60) {\n    speed = 0;  // with so little power the motor only hums\n  }\n  analogWrite(MOTOR_PIN, speed);\n  Serial.println(speed);\n  delay(50);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Motoru neden doğrudan D9'a bağlamıyoruz?",
+    "en": "Why do we not connect the motor straight to D9?"
+   },
+   "answer": {
+    "tr": "Bu motor dönerken yaklaşık 250 mA, kalkarken daha fazlasını ister. Bir pin rahatça 20 mA verir. Doğrudan bağlarsan pin yanar.",
+    "en": "This motor takes about 250 mA while it turns and more when it starts. A pin gives 20 mA with ease. Connected directly, it would burn out the pin."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Motor ters yöne dönsün istersen ne yaparsın?",
+    "en": "What do you do to make the motor turn the other way?"
+   },
+   "answer": {
+    "tr": "Motorun iki kablosunun yerini değiştir. Diyoda dokunma, o hep aynı yönde durur. Programla yön değiştirmek için L298N gibi bir motor sürücü gerekir.",
+    "en": "Swap the two wires of the motor. Leave the diode alone, it always points the same way. To change the direction from the program you need a motor driver such as the L298N."
+   }
+  }
+ ]
+}

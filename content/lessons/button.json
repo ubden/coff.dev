@@ -1,6 +1,6 @@
 {
  "id": "button",
- "order": 2,
+ "order": 3,
  "minutes": 20,
  "title": {
   "tr": "Düğmeyle yak",
@@ -136,8 +136,8 @@
     "en": "Build the light"
    },
    "text": {
-    "tr": "Direnç, LED ve D8 kablosu \"İlk ışık\" dersindekiyle aynı.",
-    "en": "The resistor, the LED and the D8 wire are the same as in \"First light\"."
+    "tr": "Önceki dersin öbür parçalarını çıkar. Direnç, LED ve D8 kablosu \"İlk ışık\" dersindekiyle aynı.",
+    "en": "Take out the other parts of the last lesson. The resistor, the LED and the D8 wire are the same as in \"First light\"."
    },
    "pins": [
     [

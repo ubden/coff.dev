@@ -1,0 +1,377 @@
+{
+ "id": "reaction",
+ "order": 6,
+ "minutes": 30,
+ "title": {
+  "tr": "Tepki ölçer",
+  "en": "Reaction timer"
+ },
+ "summary": {
+  "tr": "Işık yanınca düğmeye bas. Kaç milisaniyede bastığın ekranda yazar.",
+  "en": "Press the button when the light comes on. The display shows how many milliseconds you needed."
+ },
+ "project": {
+  "format": 1,
+  "name": "Reaction timer",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     111.86,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "btn",
+    "item": "generic/push-button-6mm",
+    "at": [
+     130.67,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "digits",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     8,
+     -38
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "digits",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "digits",
+     "DIO"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "digits",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "digits",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı ve düğmeyi kur",
+    "en": "Build the light and the button"
+   },
+   "text": {
+    "tr": "Önceki dersin öbür parçalarını çıkar. Işık \"İlk ışık\", düğme \"Düğmeyle yak\" dersindekiyle aynı: LED D8'de, düğme D2'de.",
+    "en": "Take out the other parts of the last lesson. The light is the same as in \"First light\" and the button the same as in \"Light with a button\": the LED on D8, the button on D2."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "btn",
+     "1"
+    ],
+    [
+     "btn",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Raylara güç ver",
+    "en": "Power the rails"
+   },
+   "text": {
+    "tr": "Kartın 5V pinini alttaki artı raya bağla. Sağdaki iki kablo 5 V'u ve GND'yi üstteki raylara taşır.",
+    "en": "Connect the 5V pin of the board to the lower plus rail. The two wires on the right carry 5 V and GND to the upper rails."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "bb",
+     "L+25"
+    ],
+    [
+     "bb",
+     "R+25"
+    ],
+    [
+     "bb",
+     "L-24"
+    ],
+    [
+     "bb",
+     "R-24"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayı ekranını bağla",
+    "en": "Connect the number display"
+   },
+   "text": {
+    "tr": "Bu ekran masada durur, breadboard'a takılmaz. Bir ucu dişi dört kablo kullan. Üstündeki yazılara bak, bacakların sırası modülden modüle değişebilir. CLK D5'e, DIO D6'ya, VCC üstteki artı raya, GND üstteki eksi raya gider.",
+    "en": "This display lies on the desk, it does not go into the breadboard. Use four wires with a socket at one end. Read the print on the module, the order of the pins differs between modules. CLK goes to D5, DIO to D6, VCC to the upper plus rail and GND to the upper minus rail."
+   },
+   "pins": [
+    [
+     "digits",
+     "CLK"
+    ],
+    [
+     "digits",
+     "DIO"
+    ],
+    [
+     "digits",
+     "VCC"
+    ],
+    [
+     "digits",
+     "GND"
+    ],
+    [
+     "uno",
+     "D5"
+    ],
+    [
+     "uno",
+     "D6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kütüphaneyi kur",
+    "en": "Install the library"
+   },
+   "text": {
+    "tr": "Arduino IDE'de Kütüphane Yöneticisi'ni aç, \"TM1637\" ara ve Avishay Orpaz'ın kütüphanesini kur.",
+    "en": "Open the Library Manager in the Arduino IDE, search for \"TM1637\" and install the library by Avishay Orpaz."
+   }
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Düğmeye bir kez bas: oyun başlar ve ekran kararır. Işık ne zaman yanacağını söylemez. Yanınca hemen bas. Ekranda 250 yazarsa saniyenin dörtte birinde basmışsın demektir. Erken basarsan 9999 görürsün.",
+    "en": "Press the button once: the game starts and the display goes dark. The light does not tell you when it will come on. Press as soon as it does. If the display says 250, you needed a quarter of a second. If you press too early, you see 9999."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int BUTTON_PIN = 2;\nconst int CLK_PIN = 5;\nconst int DIO_PIN = 6;\nconst int LED_PIN = 8;\n\nTM1637Display display(CLK_PIN, DIO_PIN);\n\nbool pressed() {\n  return digitalRead(BUTTON_PIN) == LOW;\n}\n\nvoid waitForRelease() {\n  delay(50);  // düğmenin metali basınca kısa süre titrer, onu sayma\n  while (pressed()) {\n  }\n  delay(50);  // bırakınca da titrer\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_PIN, OUTPUT);\n  display.setBrightness(5);\n  display.showNumberDec(0);\n  randomSeed(analogRead(A0));  // boştaki pin rastgele bir sayı okur\n}\n\nvoid loop() {\n  while (!pressed()) {         // oyunu başlatmanı bekler\n  }\n  waitForRelease();\n  display.clear();\n\n  unsigned long waitTime = random(1500, 5000);  // 1,5 ile 5 saniye arası\n  unsigned long waitStart = millis();\n  while (millis() - waitStart < waitTime) {\n    if (pressed()) {           // erken bastın\n      display.showNumberDec(9999);\n      waitForRelease();\n      return;\n    }\n  }\n\n  digitalWrite(LED_PIN, HIGH);\n  unsigned long start = millis();\n  while (!pressed()) {\n  }\n  unsigned long reaction = millis() - start;\n  digitalWrite(LED_PIN, LOW);\n\n  if (reaction > 9999) {\n    reaction = 9999;           // ekranda dört hane var\n  }\n  display.showNumberDec(reaction);\n  waitForRelease();\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int BUTTON_PIN = 2;\nconst int CLK_PIN = 5;\nconst int DIO_PIN = 6;\nconst int LED_PIN = 8;\n\nTM1637Display display(CLK_PIN, DIO_PIN);\n\nbool pressed() {\n  return digitalRead(BUTTON_PIN) == LOW;\n}\n\nvoid waitForRelease() {\n  delay(50);  // the metal of the button bounces for a moment, ignore it\n  while (pressed()) {\n  }\n  delay(50);  // it bounces again when you let go\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_PIN, OUTPUT);\n  display.setBrightness(5);\n  display.showNumberDec(0);\n  randomSeed(analogRead(A0));  // an open pin reads a random number\n}\n\nvoid loop() {\n  while (!pressed()) {         // waits until you start the game\n  }\n  waitForRelease();\n  display.clear();\n\n  unsigned long waitTime = random(1500, 5000);  // between 1.5 and 5 seconds\n  unsigned long waitStart = millis();\n  while (millis() - waitStart < waitTime) {\n    if (pressed()) {           // too early\n      display.showNumberDec(9999);\n      waitForRelease();\n      return;\n    }\n  }\n\n  digitalWrite(LED_PIN, HIGH);\n  unsigned long start = millis();\n  while (!pressed()) {\n  }\n  unsigned long reaction = millis() - start;\n  digitalWrite(LED_PIN, LOW);\n\n  if (reaction > 9999) {\n    reaction = 9999;           // the display has four digits\n  }\n  display.showNumberDec(reaction);\n  waitForRelease();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bekleme süresi neden her seferinde değişiyor?",
+    "en": "Why is the waiting time different every time?"
+   },
+   "answer": {
+    "tr": "Hep aynı olsaydı süreyi ezberler, ışığı görmeden basardın. O zaman tepkini değil, tahminini ölçerdik.",
+    "en": "If it were always the same, you would learn it and press without seeing the light. We would then measure your guess, not your reaction."
+   }
+  },
+  {
+   "ask": {
+    "tr": "millis() ne döndürür?",
+    "en": "What does millis() give back?"
+   },
+   "answer": {
+    "tr": "Programın başladığı andan beri geçen milisaniyeyi. Başlangıçta bir kez, sonunda bir kez okuyup farkını alınca aradaki süre çıkar.",
+    "en": "The milliseconds since the program started. Read it once at the start and once at the end; the difference is the time in between."
+   }
+  }
+ ]
+}

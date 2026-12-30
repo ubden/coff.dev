@@ -1,0 +1,412 @@
+{
+ "id": "keypad-lock",
+ "order": 12,
+ "minutes": 45,
+ "title": {
+  "tr": "Şifreli kilit",
+  "en": "Lock with a code"
+ },
+ "summary": {
+  "tr": "Doğru şifreyi girince kolu çeviren bir kilit yap. Kutunu ya da çekmeceni koru.",
+  "en": "Build a lock that turns its arm when you enter the right code. Protect your box or your drawer."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lock with a code",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     78,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     166,
+     -70
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "keys",
+    "item": "generic/keypad-4x4",
+    "at": [
+     3,
+     -128
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "servo",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "servo",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "servo",
+     "Signal"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "keys",
+     "R1"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "keys",
+     "R2"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "keys",
+     "R3"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "keys",
+     "R4"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "keys",
+     "C1"
+    ],
+    "to": [
+     "uno",
+     "D6"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "keys",
+     "C2"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "keys",
+     "C3"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "keys",
+     "C4"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tuş takımını bağla",
+    "en": "Connect the keypad"
+   },
+   "text": {
+    "tr": "Önce önceki dersin pillerini yuvadan çıkar, sonra breadboard'u ve kartın pinlerini boşalt. Tuşlar sana bakarken en soldaki uç D10'a gider, sonrakiler sırayla D9, D8, D7, D6, D5, D4 ve D3'e. On altı tuş için on altı kablo gerekmez: tuşlar dört satır ve dört sütun hâlinde bağlıdır. Kart sütunları tek tek yoklar ve hangi satırın cevap verdiğine bakar.",
+    "en": "First take the batteries of the last lesson out of the holder, then clear the breadboard and the pins of the board. With the keys facing you, the contact on the far left goes to D10, the next ones to D9, D8, D7, D6, D5, D4 and D3 in turn. Sixteen keys do not need sixteen wires: they are connected in four rows and four columns. The board asks one column after the other and looks which row answers."
+   },
+   "pins": [
+    [
+     "keys",
+     "R1"
+    ],
+    [
+     "keys",
+     "R2"
+    ],
+    [
+     "keys",
+     "R3"
+    ],
+    [
+     "keys",
+     "R4"
+    ],
+    [
+     "keys",
+     "C1"
+    ],
+    [
+     "keys",
+     "C2"
+    ],
+    [
+     "keys",
+     "C3"
+    ],
+    [
+     "keys",
+     "C4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servoyu bağla",
+    "en": "Connect the servo"
+   },
+   "text": {
+    "tr": "Servonun fişine üç tane erkek uçlu kablo tak. Kırmızı kablo üstteki artı raya gider; pili sonraki adımda bu raya bağlayacaksın. Kahverengi kablo üstteki eksi raya, turuncu kablo D2'ye gider.",
+    "en": "Push three jumper wires into the plug of the servo. Red goes to the upper plus rail; you will connect the battery to that rail in the next step. Brown goes to the upper minus rail and orange to D2."
+   },
+   "pins": [
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ],
+    [
+     "servo",
+     "Signal"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Pili ve GND'yi bağla",
+    "en": "Connect the battery and GND"
+   },
+   "text": {
+    "tr": "Kartın GND pinini alttaki eksi raya bağla. Pilleri en son tak. Kırmızı kablo üstteki artı raya, siyah kablo üstteki eksi raya gider. Uçları birbirine değdirme. Sağdaki siyah kablo iki eksi rayı birleştirir: pil ile kart aynı GND'yi paylaşmazsa sinyal anlaşılmaz.",
+    "en": "Connect a GND pin of the board to the lower minus rail. Put the batteries in last. The red wire goes to the upper plus rail, the black one to the upper minus rail. Do not let the ends touch. The black wire on the right joins the two minus rails: the signal only makes sense when battery and board share GND."
+   },
+   "pins": [
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "bb",
+     "L-1"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "bb",
+     "L-25"
+    ],
+    [
+     "bb",
+     "R-25"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kütüphaneyi kur",
+    "en": "Install the library"
+   },
+   "text": {
+    "tr": "Kütüphane Yöneticisi'nde \"Keypad\" ara ve Mark Stanley ile Alexander Brevig'in kütüphanesini kur. Servo kütüphanesi Arduino IDE ile birlikte gelir.",
+    "en": "Search for \"Keypad\" in the Library Manager and install the library by Mark Stanley and Alexander Brevig. The Servo library comes with the Arduino IDE."
+   }
+  },
+  {
+   "title": {
+    "tr": "Şifreni seç",
+    "en": "Choose your code"
+   },
+   "text": {
+    "tr": "Programdaki 2580 yerine kendi şifreni yaz. Rakam ve büyük A, B, C, D kullanabilirsin; * ve # şifreye giremez. Şifreyi girip # tuşuna basınca kilit açılır, * tuşuyla kapanır. Yanlış girersen karttaki küçük ışık üç kez yanıp söner. Kilit kapalıyken servo vızıldıyorsa sınırına dayanmıştır; CLOSED_ANGLE sayısını biraz büyüt.",
+    "en": "Write your own code instead of 2580 in the program. You can use digits and the capital letters A, B, C, D; * and # cannot be part of the code. Type it and press # to open the lock, press * to close it. If the code is wrong, the small light on the board blinks three times. If the servo buzzes while the lock is closed, it has hit its stop; make the number CLOSED_ANGLE a little larger."
+   }
+  }
+ ],
+ "code": {
+  "tr": "#include <Keypad.h>\n#include <Servo.h>\n\nconst byte ROWS = 4;\nconst byte COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\nbyte rowPins[ROWS] = {10, 9, 8, 7};\nbyte colPins[COLS] = {6, 5, 4, 3};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\n\nconst int SERVO_PIN = 2;\nconst int CLOSED_ANGLE = 20;  // kapalıyken kolun açısı\nconst int OPEN_ANGLE = 110;   // açıkken\nconst String CODE = \"2580\";\n\nServo arm;\nString typed = \"\";\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n  arm.attach(SERVO_PIN);\n  arm.write(CLOSED_ANGLE);\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (!key) {\n    return;             // hiçbir tuşa basılmadı\n  }\n\n  if (key == '*') {     // kapat ve baştan başla\n    arm.write(CLOSED_ANGLE);\n    typed = \"\";\n  } else if (key == '#') {\n    if (typed == CODE) {\n      arm.write(OPEN_ANGLE);\n    } else {\n      wrongCode();\n    }\n    typed = \"\";\n  } else {\n    typed += key;       // basılan tuşu sona ekle\n  }\n}\n\nvoid wrongCode() {\n  for (int i = 0; i < 3; i++) {\n    digitalWrite(LED_BUILTIN, HIGH);\n    delay(150);\n    digitalWrite(LED_BUILTIN, LOW);\n    delay(150);\n  }\n}\n",
+  "en": "#include <Keypad.h>\n#include <Servo.h>\n\nconst byte ROWS = 4;\nconst byte COLS = 4;\nchar keys[ROWS][COLS] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\nbyte rowPins[ROWS] = {10, 9, 8, 7};\nbyte colPins[COLS] = {6, 5, 4, 3};\nKeypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);\n\nconst int SERVO_PIN = 2;\nconst int CLOSED_ANGLE = 20;  // angle of the arm when closed\nconst int OPEN_ANGLE = 110;   // when open\nconst String CODE = \"2580\";\n\nServo arm;\nString typed = \"\";\n\nvoid setup() {\n  pinMode(LED_BUILTIN, OUTPUT);\n  arm.attach(SERVO_PIN);\n  arm.write(CLOSED_ANGLE);\n}\n\nvoid loop() {\n  char key = keypad.getKey();\n  if (!key) {\n    return;             // no key was pressed\n  }\n\n  if (key == '*') {     // close and start again\n    arm.write(CLOSED_ANGLE);\n    typed = \"\";\n  } else if (key == '#') {\n    if (typed == CODE) {\n      arm.write(OPEN_ANGLE);\n    } else {\n      wrongCode();\n    }\n    typed = \"\";\n  } else {\n    typed += key;       // add the key to the end\n  }\n}\n\nvoid wrongCode() {\n  for (int i = 0; i < 3; i++) {\n    digitalWrite(LED_BUILTIN, HIGH);\n    delay(150);\n    digitalWrite(LED_BUILTIN, LOW);\n    delay(150);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dört haneli bir şifrede kaç farklı olasılık vardır?",
+    "en": "How many different codes with four digits are there?"
+   },
+   "answer": {
+    "tr": "Yalnız rakam kullanırsan 10 × 10 × 10 × 10 = 10.000. A, B, C ve D'yi de katarsan 14 × 14 × 14 × 14 = 38.416.",
+    "en": "With digits only 10 × 10 × 10 × 10 = 10,000. If you also use A, B, C and D it is 14 × 14 × 14 × 14 = 38,416."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Birinin bütün şifreleri tek tek denemesini nasıl zorlaştırırsın?",
+    "en": "How do you make it harder to try all the codes one by one?"
+   },
+   "answer": {
+    "tr": "Yanlış girişleri say ve üç yanlıştan sonra programı bir dakika beklet. Telefonlar da yanlış girişlerden sonra bekletir; banka kartı ise üç yanlıştan sonra bloke olur.",
+    "en": "Count the wrong tries and make the program wait for a minute after three of them. Phones also make you wait after wrong tries; a bank card is blocked after three."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Kart kapanıp açılırsa kilit ne olur?",
+    "en": "What happens to the lock when the board is switched off and on?"
+   },
+   "answer": {
+    "tr": "Program baştan başlar ve kolu kapalı konuma getirir. Elektrik yokken servo kolu tutmaz; bu kilit bir oyuncaktır, değerli bir şeyi koruyamaz.",
+    "en": "The program starts again and turns the arm to the closed position. Without power the servo does not hold the arm; this lock is a toy and cannot protect anything valuable."
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import type { Text } from '@coff/catalog';
 import { buildNets } from './nets.ts';
-import type { End, Items, Project } from './project.ts';
+import { WIRE_COLORS, type End, type Items, type Project } from './project.ts';
 import { checkProject } from './rules.ts';
 
 export interface LessonStep {
@@ -41,6 +41,7 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
     return placed && items.get(placed.item)?.pins.some((p) => p.id === id);
   };
   for (const i of lesson.project.items) if (!items.has(i.item)) bad(`the catalogue has no "${i.item}"`);
+  for (const w of lesson.project.wires) if (!WIRE_COLORS.includes(w.color)) bad(`wire ${w.id} has the unknown colour "${w.color}"`);
   for (const w of lesson.project.wires) for (const e of [w.from, w.to]) if (!pin(e)) bad(`wire ${w.id} ends at the unknown pin ${e.join(' ')}`);
   if (!lesson.steps.length) bad('has no steps');
   lesson.steps.forEach((s, i) => {

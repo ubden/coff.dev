@@ -1,0 +1,368 @@
+{
+ "id": "alarm",
+ "order": 9,
+ "minutes": 35,
+ "title": {
+  "tr": "Hareket alarmı",
+  "en": "Motion alarm"
+ },
+ "summary": {
+  "tr": "Biri yaklaşınca öten bir alarm kur. Transistörle ilk tanışman.",
+  "en": "Build an alarm that beeps when somebody comes near. You also meet your first transistor."
+ },
+ "project": {
+  "format": 1,
+  "name": "Motion alarm",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/bc547b",
+    "at": [
+     110.64,
+     18.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-active",
+    "at": [
+     123.85,
+     13.46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pir",
+    "item": "generic/hc-sr501",
+    "at": [
+     138.13,
+     -9.82
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b8"
+    ],
+    "to": [
+     "bb",
+     "b17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "f24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "f25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "f26"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Rayları bağla",
+    "en": "Connect the rails"
+   },
+   "text": {
+    "tr": "Breadboard'u boşalt. Kartın 5V pinini artı raya, GND pinini eksi raya bağla.",
+    "en": "Clear the breadboard. Connect the 5V pin of the board to the plus rail and GND to the minus rail."
+   },
+   "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden transistör?",
+    "en": "Why a transistor?"
+   },
+   "text": {
+    "tr": "Buzzer 30 mA'e kadar akım ister, kartın bir pini ise rahatça 20 mA verir. Transistör burada elektrikle açılan bir düğmedir: pin ona küçük bir akım verir, o da buzzer'ın büyük akımını açar.",
+    "en": "The buzzer wants up to 30 mA, but a pin of the board gives only 20 mA with ease. The transistor is a button that works with electricity: the pin gives it a small current, and it switches the larger current of the buzzer."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "q1",
+     "E"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Transistörü tak",
+    "en": "Plug in the transistor"
+   },
+   "text": {
+    "tr": "BC547'nin düz yüzü sana baksın. Soldan sağa bacaklar C, B, E olur ve 8, 9, 10. sütunlara gelir. B ile D8 arasına 1 kΩ direnç koy; direnç olmazsa pin ve transistör zarar görebilir. E eksi raya gider.",
+    "en": "Turn the flat side of the BC547 towards you. From left to right the legs are C, B, E and go into columns 8, 9 and 10. Put the 1 kΩ resistor between B and D8; without it the pin and the transistor can be damaged. E goes to the minus rail."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "q1",
+     "E"
+    ],
+    [
+     "bb",
+     "L-9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer'ı bağla",
+    "en": "Connect the buzzer"
+   },
+   "text": {
+    "tr": "Buzzer'ın artı bacağı (uzun olan) artı raya, eksi bacağı transistörün C bacağına gider. Transistör açılınca akım buzzer'dan geçip GND'ye iner.",
+    "en": "The plus leg of the buzzer (the long one) goes to the plus rail, the minus leg to leg C of the transistor. When the transistor opens, the current flows through the buzzer down to GND."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "buzzer",
+     "-"
+    ],
+    [
+     "bb",
+     "b8"
+    ],
+    [
+     "bb",
+     "b17"
+    ],
+    [
+     "bb",
+     "L+12"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hareket sensörünü tak",
+    "en": "Plug in the motion sensor"
+   },
+   "text": {
+    "tr": "Mercek kapağını çek ve altındaki yazılara bak: VCC, OUT, GND. Ortadaki algılayıcıya dokunma, okuduktan sonra kapağı yerine tak. VCC artı raya, GND eksi raya, OUT D2'ye gider. Sensör hareketi değil, hareket eden ısıyı görür: insanlar, kediler, köpekler.",
+    "en": "Pull off the lens and read the print below it: VCC, OUT, GND. Do not touch the sensing part in the middle and put the lens back after reading. VCC goes to the plus rail, GND to the minus rail and OUT to D2. The sensor does not see movement as such, it sees warmth that moves: people, cats and dogs."
+   },
+   "pins": [
+    [
+     "pir",
+     "VCC"
+    ],
+    [
+     "pir",
+     "OUT"
+    ],
+    [
+     "pir",
+     "GND"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir dakika bekle",
+    "en": "Wait a minute"
+   },
+   "text": {
+    "tr": "Sensör açılınca yaklaşık bir dakika ısınır ve bu sürede yanlış haber verebilir. Program bu yüzden başta bekler. Beklerken önünde durma.",
+    "en": "After power on the sensor warms up for about a minute and can report nonsense. That is why the program waits first. Do not stand in front of it while it waits."
+   }
+  }
+ ],
+ "code": {
+  "tr": "const int SENSOR_PIN = 2;\nconst int BUZZER_PIN = 8;\n\nvoid setup() {\n  pinMode(SENSOR_PIN, INPUT);\n  pinMode(BUZZER_PIN, OUTPUT);\n  delay(60000);  // sensör ısınsın: 60 saniye\n  digitalWrite(BUZZER_PIN, HIGH);  // kısa bir bip: hazır\n  delay(50);\n  digitalWrite(BUZZER_PIN, LOW);\n}\n\nvoid loop() {\n  if (digitalRead(SENSOR_PIN) == HIGH) {\n    digitalWrite(BUZZER_PIN, HIGH);\n    delay(200);\n    digitalWrite(BUZZER_PIN, LOW);\n    delay(200);\n  }\n}\n",
+  "en": "const int SENSOR_PIN = 2;\nconst int BUZZER_PIN = 8;\n\nvoid setup() {\n  pinMode(SENSOR_PIN, INPUT);\n  pinMode(BUZZER_PIN, OUTPUT);\n  delay(60000);  // let the sensor warm up: 60 seconds\n  digitalWrite(BUZZER_PIN, HIGH);  // a short beep: ready\n  delay(50);\n  digitalWrite(BUZZER_PIN, LOW);\n}\n\nvoid loop() {\n  if (digitalRead(SENSOR_PIN) == HIGH) {\n    digitalWrite(BUZZER_PIN, HIGH);\n    delay(200);\n    digitalWrite(BUZZER_PIN, LOW);\n    delay(200);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hareket bittikten sonra alarm neden hemen susmuyor?",
+    "en": "Why does the alarm not stop at once when the movement ends?"
+   },
+   "answer": {
+    "tr": "Sensör OUT pinini bir süre 1 tutar. Bu süreyi modülün üstündeki iki küçük ayardan biriyle değiştirebilirsin; öbürü ne kadar uzağı gördüğünü ayarlar.",
+    "en": "The sensor keeps OUT at 1 for a while. You can change this time with one of the two small knobs on the module; the other sets how far it sees."
+   }
+  },
+  {
+   "ask": {
+    "tr": "Alarmı ışıkla da haber verecek hâle nasıl getirirsin?",
+    "en": "How do you make the alarm flash a light as well?"
+   },
+   "answer": {
+    "tr": "Boş bir pine, örneğin D7'ye, 220 Ω direnç ve LED ekle. setup içinde bu pini de OUTPUT yap. Programda buzzer'ı açtığın yerde LED'i de aç, kapattığın yerde kapat. LED az akım ister, transistöre gerek yoktur.",
+    "en": "Add a 220 Ω resistor and an LED to a free pin, for example D7. Set this pin to OUTPUT in setup as well. Switch the LED on where the program switches on the buzzer, and off where it switches it off. An LED needs little current, so it does not need a transistor."
+   }
+  }
+ ]
+}
