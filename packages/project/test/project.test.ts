@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest';
+import { buildNets, emptyProject, freshId, readProject, record, redo, snap, startHistory, toDesk, toItem, undo, writeProject, type Placed, type Turn } from '../src/index.ts';
+import { build, catalogue } from './fixtures.ts';
+
+const get = (id: string) => catalogue.get(id)!;
+
+describe('places on the desk', () => {
+  it('turns a point there and back', () => {
+    for (const rot of [0, 90, 180, 270] as Turn[]) {
+      const p: Placed = { uid: 'a', item: 'led', at: [12, 34], rot };
+      const [x, y] = toItem(p, get('led'), toDesk(p, get('led'), [1.23, 8]));
+      expect(x).toBeCloseTo(1.23);
+      expect(y).toBeCloseTo(8);
+    }
+  });
+
+  it('drops a part into the holes of a breadboard', () => {
+    const project = build({ b: { item: 'board', at: [0, 100] } });
+    const p: Placed = { uid: 'd', item: 'led', at: [2.54 * 3 - 1.23 + 0.9, 100 + 2.54 * 2 - 8 - 0.8], rot: 0 };
+    const at = snap(p, get('led'), project, catalogue);
+    const nets = buildNets({ ...project, items: [...project.items, { ...p, at }] }, catalogue);
+    expect(nets.of('d', 'A')).toBe(nets.of('b', 'a3'));
+    expect(nets.of('d', 'K')).toBe(nets.of('b', 'e4'));
+    expect(nets.of('d', 'A')).not.toBe(nets.of('d', 'K'));
+  });
+
+  it('uses the grid elsewhere', () => expect(snap({ uid: 'd', item: 'led', at: [1.4, 2.4], rot: 0 }, get('led'), emptyProject(''), catalogue)).toEqual([1.27, 2.54]));
+});
+
+describe('buildNets', () => {
+  it('follows wires and the wires inside an item', () => {
+    const nets = buildNets(build({ u: 'uno', r: 'resistor' }, 'u.GND1-r.1'), catalogue);
+    expect(nets.of('u', 'GND2')).toBe(nets.of('r', '1'));
+    expect(nets.of('r', '2')).toBeUndefined();
+  });
+  it('ignores wires to pins that do not exist', () => expect(buildNets(build({ u: 'uno', r: 'resistor' }, 'u.D99-r.1'), catalogue).list).toEqual([]));
+});
+
+describe('files', () => {
+  it('reads what it wrote', () => {
+    const p = build({ u: 'uno', r: { item: 'resistor', props: { ohms: 330 }, rot: 90 } }, 'u.D2-r.1');
+    expect(readProject(writeProject(p))).toEqual(p);
+  });
+  it('refuses other files', () => {
+    for (const bad of ['{}', '[]', 'null', '{"format":2}', '{"format":1,"name":"a","items":[{"uid":"a"}],"wires":[]}']) expect(() => readProject(bad), bad).toThrow();
+  });
+  it('drops wires that lead nowhere', () => {
+    const p = build({ u: 'uno' }, 'u.D2-x.1');
+    expect(readProject(writeProject(p)).wires).toEqual([]);
+  });
+});
+
+describe('history', () => {
+  it('goes back and forth', () => {
+    let h = record(record(startHistory(1), 2), 3);
+    h = undo(undo(h));
+    expect(h.now).toBe(1);
+    expect(undo(h)).toBe(h);
+    h = redo(h);
+    expect(h.now).toBe(2);
+    expect(redo(record(h, 9)).now).toBe(9);
+  });
+});
+
+it('gives ids that are free', () => expect(freshId(build({ i1: 'uno', i3: 'led' }), 'i')).toBe('i2'));

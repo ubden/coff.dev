@@ -1,0 +1,426 @@
+import type { Item, Text } from '@coff/catalog';
+import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
+import type { End, Items, Placed, Project } from './project.ts';
+
+export interface Finding {
+  rule: string;
+  level: 'danger' | 'caution' | 'info';
+  title: Text;
+  text: Text;
+  /** Pins to point at. */
+  pins: End[];
+}
+
+export interface PowerUse {
+  uid: string;
+  name: string;
+  milliamps?: number;
+  peak?: number;
+}
+
+export interface PowerBudget {
+  uid: string;
+  pin: string;
+  name: string;
+  volts: number;
+  /** Known only when the maker states it. */
+  max?: number;
+  uses: PowerUse[];
+  total: number;
+  /** Items whose current the catalogue does not know. */
+  unknown: number;
+}
+
+const t = (tr: string, en: string): Text => ({ tr, en });
+const v = (n: number, lang: 'tr' | 'en'): string => (Math.round(n * 100) / 100).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
+const end = (c: Contact): End => [c.placed.uid, c.pin.id];
+export const nameOf = (p: Placed, item: Item): string => p.name ?? item.name;
+const name = (c: Contact): string => nameOf(c.placed, c.item);
+const has = (c: Contact, f: string): boolean => c.pin.functions?.includes(f) ?? false;
+const canMeasure = (c: Contact): boolean => c.pin.functions?.some((f) => f.startsWith('ADC')) ?? false;
+
+const isBreadboard = (c: Contact): boolean => c.item.category === 'breadboard';
+const isSignal = (c: Contact): boolean => c.pin.kind === 'io' || c.pin.kind === 'input' || c.pin.kind === 'output';
+const isResistor = (item: Item): boolean => item.category === 'passive' && item.props?.ohms !== undefined && item.pins.length === 2;
+
+interface Known {
+  net: Net;
+  real: Contact[];
+  rails: Contact[];
+  grounds: Contact[];
+  volts: number | undefined;
+}
+
+/** Everything the rules need to know about the circuit, worked out once. */
+function study(project: Project, items: Items): { nets: Nets; known: Map<Net, Known> } {
+  const nets = buildNets(project, items);
+  const known = new Map<Net, Known>();
+  for (const net of nets.list) {
+    const real = net.contacts.filter((c) => !isBreadboard(c));
+    const rails = real.filter((c) => c.pin.kind === 'rail' && c.pin.volts !== undefined);
+    const grounds = real.filter((c) => c.pin.kind === 'ground');
+    known.set(net, { net, real, rails, grounds, volts: rails.length ? Math.max(...rails.map((c) => c.pin.volts!)) : undefined });
+  }
+  return { nets, known };
+}
+
+const items2 = (project: Project, items: Items): { placed: Placed; item: Item }[] =>
+  project.items.flatMap((placed) => {
+    const item = items.get(placed.item);
+    return item && item.category !== 'breadboard' ? [{ placed, item }] : [];
+  });
+
+/** A source of ground is a board or a battery, not the ground pin of a sensor. */
+const givesPower = (item: Item): boolean => item.kind === 'board' || item.pins.some((p) => p.kind === 'rail' && p.volts !== undefined);
+
+/** Checks the wiring. Works without any program: it only looks at how things are connected. */
+export function checkProject(project: Project, items: Items): Finding[] {
+  const { nets, known } = study(project, items);
+  const all = items2(project, items);
+  const found: Finding[] = [];
+  const add = (rule: string, level: Finding['level'], title: Text, text: Text, pins: End[]) => found.push({ rule, level, title, text, pins });
+  const netOf = (p: Placed, pin: string): Known | undefined => {
+    const net = nets.of(p.uid, pin);
+    return net && known.get(net);
+  };
+
+  /** Voltage at which an item drives its signals. */
+  const level = (c: Contact): number | undefined => {
+    if (c.item.limits.logicVolts) return c.item.limits.logicVolts.value;
+    if (c.item.kind === 'board') return undefined;
+    const supply = c.item.pins.find((p) => p.kind === 'supply');
+    return supply && netOf(c.placed, supply.id)?.volts;
+  };
+
+  for (const k of known.values()) {
+    // Supply touches ground
+    if (k.rails.length && k.grounds.length) {
+      const r = k.rails[0]!;
+      add(
+        'short',
+        'danger',
+        t('Kısa devre', 'Short circuit'),
+        t(
+          `${name(r)} üzerindeki ${r.pin.id} doğrudan GND'ye bağlı. Kartı takma; önce bu bağlantıyı ayır.`,
+          `${r.pin.id} of ${name(r)} is connected straight to GND. Do not plug the board in; take this connection apart first.`,
+        ),
+        [end(r), end(k.grounds[0]!)],
+      );
+      continue;
+    }
+    // Two different supplies on one wire
+    const other = k.rails.find((c) => c.pin.volts !== k.rails[0]?.pin.volts);
+    if (other) {
+      const a = k.rails[0]!;
+      add(
+        'two-supplies',
+        'danger',
+        t('İki farklı gerilim birbirine bağlı', 'Two different voltages are connected'),
+        t(
+          `${a.pin.id} (${v(a.pin.volts!, 'tr')} V) ile ${other.pin.id} (${v(other.pin.volts!, 'tr')} V) aynı hatta. İkisini ayır.`,
+          `${a.pin.id} (${v(a.pin.volts!, 'en')} V) and ${other.pin.id} (${v(other.pin.volts!, 'en')} V) are on the same wire. Separate them.`,
+        ),
+        [end(a), end(other)],
+      );
+    }
+    // Voltage on signal pins
+    const seen = new Set<string>();
+    for (const to of k.real) {
+      if (!isSignal(to) || to.pin.kind === 'output') continue;
+      const max = to.item.limits.ioVoltsMax?.value;
+      const drivers = [
+        ...k.rails.map((c) => ({ c, volts: c.pin.volts! })),
+        ...k.real.flatMap((c) => {
+          const volts = isSignal(c) && c.pin.kind !== 'input' ? level(c) : undefined;
+          return volts === undefined ? [] : [{ c, volts }];
+        }),
+      ].filter(({ c }) => c.placed.uid !== to.placed.uid);
+      const worst = drivers.sort((a, b) => b.volts - a.volts)[0];
+      if (!worst || seen.has(to.placed.uid)) continue;
+      const fromSignal = isSignal(worst.c);
+      if (max !== undefined && worst.volts > max + 0.001) {
+        seen.add(to.placed.uid);
+        add(
+          'too-many-volts',
+          'danger',
+          t('Pine fazla gerilim geliyor', 'Too much voltage on a pin'),
+          t(
+            `${name(worst.c)} ${worst.c.pin.id} pininden ${v(worst.volts, 'tr')} V geliyor. ${name(to)} ${to.pin.id} en çok ${v(max, 'tr')} V'a dayanır. ${fromSignal ? 'Araya seviye çevirici ya da iki dirençli gerilim bölücü koy.' : 'Bu pini daha düşük gerilime bağla.'}`,
+            `${worst.c.pin.id} of ${name(worst.c)} gives ${v(worst.volts, 'en')} V. ${to.pin.id} of ${name(to)} survives ${v(max, 'en')} V at most. ${fromSignal ? 'Put a level shifter or a divider made of two resistors in between.' : 'Connect this pin to a lower voltage.'}`,
+          ),
+          [end(worst.c), end(to)],
+        );
+        continue;
+      }
+      const high = to.item.limits.inputHighVoltsMin?.value;
+      const best = drivers.filter(({ c }) => isSignal(c))[0];
+      if (high !== undefined && best && best.volts < high - 0.001) {
+        seen.add(to.placed.uid);
+        add(
+          'weak-signal',
+          'caution',
+          t('Sinyal zayıf kalabilir', 'The signal may be too weak'),
+          t(
+            `${name(best.c)} ${v(best.volts, 'tr')} V verir, ${name(to)} ise ancak ${v(high, 'tr')} V'tan sonrasını kesin olarak "1" sayar. Bazen çalışır, bazen çalışmaz.`,
+            `${name(best.c)} gives ${v(best.volts, 'en')} V, but ${name(to)} only counts ${v(high, 'en')} V and more as "1" for certain. It may work one day and fail the next.`,
+          ),
+          [end(best.c), end(to)],
+        );
+      }
+    }
+    // Buses
+    const boards = k.real.filter((c) => c.item.kind === 'board' && isSignal(c));
+    const parts = k.real.filter((c) => c.item.kind === 'part');
+    for (const part of parts) {
+      for (const [a, b] of [['I2C SDA', 'I2C SCL'], ['I2C SCL', 'I2C SDA']] as const) {
+        const wrong = has(part, a) && boards.find((c) => has(c, b) && !has(c, a));
+        if (wrong)
+          add(
+            'swapped-i2c',
+            'caution',
+            t('SDA ile SCL yer değiştirmiş', 'SDA and SCL are swapped'),
+            t(`${name(part)} ${part.pin.id}, kartın ${b.slice(4)} pinine gidiyor. İki kabloyu yer değiştir.`, `${part.pin.id} of ${name(part)} goes to the ${b.slice(4)} pin of the board. Swap the two wires.`),
+            [end(part), end(wrong)],
+          );
+      }
+      for (const f of ['UART TX', 'UART RX'] as const) {
+        const other = f === 'UART TX' ? 'UART RX' : 'UART TX';
+        const same = has(part, f) && boards.find((c) => has(c, f) && !has(c, other));
+        if (same)
+          add(
+            'swapped-uart',
+            'caution',
+            t('TX ile RX çapraz bağlanmalı', 'TX and RX must cross over'),
+            t(`${name(part)} ${part.pin.id}, kartın aynı adlı pinine gidiyor. TX karşı tarafın RX'ine, RX de TX'ine bağlanır.`, `${part.pin.id} of ${name(part)} goes to the pin with the same name. TX belongs to the RX of the other side and the other way round.`),
+            [end(part), end(same)],
+          );
+      }
+      const digital = has(part, 'ANALOG OUT') && boards.length > 0 && !boards.some(canMeasure) && boards[0]!;
+      if (digital)
+        add(
+          'not-analog',
+          'caution',
+          t('Bu pin gerilim ölçemez', 'This pin cannot measure a voltage'),
+          t(`${name(part)} bir gerilim veriyor, ama ${digital.pin.id} yalnız 0 ve 1 okur. Analog bir pin seç.`, `${name(part)} gives a voltage, but ${digital.pin.id} only reads 0 and 1. Choose an analog pin.`),
+          [end(part), end(digital)],
+        );
+    }
+    // Two parts with one address
+    const bus = parts.filter((c) => has(c, 'I2C SDA') && c.item.i2c);
+    const byAddress = new Map<string, Contact>();
+    for (const c of bus) {
+      const address = String(c.placed.props?.address ?? c.item.i2c!.addresses[0]);
+      const first = byAddress.get(address);
+      if (first)
+        add(
+          'same-address',
+          'caution',
+          t('İki parçanın adresi aynı', 'Two parts have the same address'),
+          t(
+            `${name(first)} ile ${name(c)} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${c.item.i2c!.addresses.length > 1 ? ` Birinin adresini ${c.item.i2c!.addresses[1]} yap.` : ''}`,
+            `${name(first)} and ${name(c)} both use the address ${address} on this bus, so the board cannot tell them apart.${c.item.i2c!.addresses.length > 1 ? ` Set one of them to ${c.item.i2c!.addresses[1]}.` : ''}`,
+          ),
+          [end(first), end(c)],
+        );
+      else byAddress.set(address, c);
+    }
+    // What the maker says about the pins in use
+    if (k.real.length > 1 && !k.rails.length && !k.grounds.length)
+      for (const c of boards)
+        for (const note of c.pin.notes ?? [])
+          if (note.level !== 'info') add('pin-note', note.level === 'danger' ? 'caution' : 'info', t(`${c.pin.id} hakkında`, `About ${c.pin.id}`), note.text, [end(c)]);
+  }
+
+  for (const { placed, item } of all) {
+    const wired = item.pins.filter((p) => nets.of(placed.uid, p.id));
+    if (!wired.length || item.kind === 'board') continue;
+    const me = nameOf(placed, item);
+
+    // Supply of the part
+    const supplies = item.pins.filter((p) => p.kind === 'supply');
+    const min = item.limits.supplyVoltsMin?.value;
+    const max = item.limits.supplyVoltsMax?.value;
+    for (const p of supplies) {
+      const k = netOf(placed, p.id);
+      const volts = k?.volts;
+      if (volts === undefined) {
+        const onSignal = k?.real.find((c) => c.item.kind === 'board' && isSignal(c));
+        if (onSignal && item.category === 'motor')
+          add(
+            'motor-on-pin',
+            'danger',
+            t('Motor pinden beslenmez', 'A pin cannot feed a motor'),
+            t(`${me} ${onSignal.pin.id} pininden besleniyor. Motor pinin verebileceğinden çok akım çeker; ayrı besleme kullan ve GND'leri birleştir.`, `${me} is fed from ${onSignal.pin.id}. A motor draws far more than a pin can give; use a separate supply and connect the grounds.`),
+            [[placed.uid, p.id], end(onSignal)],
+          );
+        else if (supplies.length === 1)
+          add('no-supply', 'caution', t('Beslemesi eksik', 'No supply'), t(`${me} için ${p.label ?? p.id} pini bir güç pinine bağlı değil.`, `${p.label ?? p.id} of ${me} is not connected to a power pin.`), [[placed.uid, p.id]]);
+      } else if (max !== undefined && volts > max + 0.001)
+        add(
+          'supply-high',
+          'danger',
+          t('Besleme gerilimi fazla', 'Supply voltage too high'),
+          t(`${me} en çok ${v(max, 'tr')} V ister, ${v(volts, 'tr')} V geliyor.`, `${me} takes ${v(max, 'en')} V at most, but gets ${v(volts, 'en')} V.`),
+          [[placed.uid, p.id], end(k!.rails[0]!)],
+        );
+      else if (min !== undefined && volts < min - 0.001)
+        add(
+          'supply-low',
+          'caution',
+          t('Besleme gerilimi az', 'Supply voltage too low'),
+          t(`${me} en az ${v(min, 'tr')} V ister, ${v(volts, 'tr')} V geliyor. Hiç çalışmayabilir ya da yanlış ölçebilir.`, `${me} needs ${v(min, 'en')} V at least, but gets ${v(volts, 'en')} V. It may not start or may measure wrongly.`),
+          [[placed.uid, p.id], end(k!.rails[0]!)],
+        );
+    }
+
+    // Ground of the part
+    const grounds = item.pins.filter((p) => p.kind === 'ground');
+    if (grounds.length && !givesPower(item) && !grounds.some((p) => netOf(placed, p.id)?.grounds.some((c) => c.placed.uid !== placed.uid && givesPower(c.item))))
+      add('no-ground', 'caution', t('GND bağlı değil', 'GND is not connected'), t(`${me} için GND pini kartın GND'sine gitmiyor. GND olmadan akım geri dönemez.`, `The GND pin of ${me} does not reach the GND of the board. Without it the current has no way back.`), [[placed.uid, grounds[0]!.id]]);
+
+    // Small motor straight on a pin
+    if (item.category === 'motor' && !supplies.length) {
+      const on = item.pins.flatMap((p) => netOf(placed, p.id)?.real.filter((c) => c.item.kind === 'board' && isSignal(c)) ?? [])[0];
+      if (on)
+        add(
+          'motor-on-pin',
+          'danger',
+          t('Motor pinden beslenmez', 'A pin cannot feed a motor'),
+          t(`${me} doğrudan ${on.pin.id} pinine bağlı. Pin bozulabilir; araya motor sürücü ya da transistör koy.`, `${me} is connected straight to ${on.pin.id}. The pin can be damaged; put a motor driver or a transistor in between.`),
+          [end(on)],
+        );
+    }
+
+    if (item.category === 'led') checkLed(placed, item, me);
+  }
+
+  /** A light needs a resistor in its way and the right direction. */
+  function checkLed(placed: Placed, item: Item, me: string): void {
+    const plus = item.pins.find((p) => p.id === 'A');
+    const minus = item.pins.find((p) => p.id === 'K');
+    if (!plus || !minus) return;
+    const a = reach(placed, plus.id);
+    const k = reach(placed, minus.id);
+    if (!a || !k) return;
+    const ends: End[] = [[placed.uid, plus.id], [placed.uid, minus.id]];
+    if (a.ground && (k.volts ?? 0) > 0 && !k.ground) {
+      add('led-reversed', 'caution', t('LED ters bağlı', 'The LED is the wrong way round'), t(`${me} için uzun bacak (A) artı tarafa, kısa bacak (K) GND tarafına gelmeli.`, `The long leg (A) of ${me} belongs to the plus side, the short leg (K) to GND.`), ends);
+      return;
+    }
+    if (a.volts === undefined || !k.ground) return;
+    const ohms = a.ohms + k.ohms;
+    const drop = item.limits.forwardVolts?.value;
+    const limit = item.limits.forwardMilliampsMax?.value;
+    if (ohms <= 0) {
+      add(
+        'led-no-resistor',
+        'danger',
+        t('LED dirençsiz bağlı', 'LED without a resistor'),
+        t(`${me} ile kart arasında direnç yok; akımı sınırlayan bir şey olmadığı için LED ya da pin yanabilir. Araya 220 Ω koy.`, `There is no resistor between ${me} and the board. Nothing limits the current, so the LED or the pin can burn out. Add 220 Ω.`),
+        ends,
+      );
+      return;
+    }
+    if (drop === undefined || a.volts <= drop) return;
+    const milliamps = ((a.volts - drop) / ohms) * 1000;
+    const safe = a.pin?.item.limits.ioMilliampsSafe?.value;
+    if (limit !== undefined && milliamps > limit)
+      add('led-current', 'danger', t('LED\'den fazla akım geçiyor', 'Too much current through the LED'), t(`Yaklaşık ${v(Math.round(milliamps), 'tr')} mA geçer, LED en çok ${v(limit, 'tr')} mA'e dayanır. Daha büyük bir direnç kullan.`, `About ${v(Math.round(milliamps), 'en')} mA flow, the LED survives ${v(limit, 'en')} mA. Use a larger resistor.`), ends);
+    else if (safe !== undefined && milliamps > safe)
+      add('pin-current', 'caution', t('Pinden fazla akım çekiliyor', 'Too much current from a pin'), t(`${a.pin!.pin.id} pininden yaklaşık ${v(Math.round(milliamps), 'tr')} mA çekilir, önerilen en çok ${v(safe, 'tr')} mA. Daha büyük bir direnç kullan.`, `About ${v(Math.round(milliamps), 'en')} mA come from ${a.pin!.pin.id}, the recommended maximum is ${v(safe, 'en')} mA. Use a larger resistor.`), ends);
+  }
+
+  /** Follows resistors from a pin until it meets ground, a supply or a signal pin that can drive. */
+  function reach(from: Placed, pin: string): { ground: boolean; volts: number | undefined; ohms: number; pin?: Contact } | undefined {
+    const start = netOf(from, pin);
+    if (!start) return undefined;
+    const queue: { k: Known; ohms: number }[] = [{ k: start, ohms: 0 }];
+    const visited = new Set<Net>([start.net]);
+    for (let step = queue.shift(); step; step = queue.shift()) {
+      const { k, ohms } = step;
+      if (k.grounds.length) return { ground: true, volts: undefined, ohms };
+      if (k.rails.length) return { ground: false, volts: k.volts, ohms };
+      const drive = k.real.find((c) => c.item.kind === 'board' && (c.pin.kind === 'io' || c.pin.kind === 'output'));
+      if (drive) return { ground: false, volts: drive.item.limits.logicVolts?.value, ohms, pin: drive };
+      for (const c of k.real) {
+        if (!isResistor(c.item) || c.placed.uid === from.uid) continue;
+        const far = c.item.pins.find((p) => p.id !== c.pin.id)!;
+        const next = netOf(c.placed, far.id);
+        if (!next || visited.has(next.net)) continue;
+        visited.add(next.net);
+        queue.push({ k: next, ohms: ohms + Number(c.placed.props?.ohms ?? c.item.props!.ohms!.default) });
+      }
+    }
+    return { ground: false, volts: undefined, ohms: 0 };
+  }
+
+  // Two supplies without a common ground
+  const sources = all.filter(({ placed, item }) => givesPower(item) && item.pins.some((p) => nets.of(placed.uid, p.id)));
+  if (sources.length > 1) {
+    const groundOf = (s: { placed: Placed; item: Item }) => new Set(s.item.pins.filter((p) => p.kind === 'ground').flatMap((p) => netOf(s.placed, p.id)?.net ?? []));
+    const [first, ...rest] = sources;
+    const base = groundOf(first!);
+    for (const s of rest)
+      if (![...groundOf(s)].some((n) => base.has(n)))
+        add(
+          'no-common-ground',
+          'caution',
+          t('GND\'ler birleşik değil', 'The grounds are not connected'),
+          t(`${nameOf(first!.placed, first!.item)} ile ${nameOf(s.placed, s.item)} arasında GND bağlantısı yok. Aralarındaki sinyaller anlamsız kalır.`, `${nameOf(first!.placed, first!.item)} and ${nameOf(s.placed, s.item)} do not share GND. Signals between them have no meaning.`),
+          [first!, s].flatMap(({ placed, item }) => item.pins.filter((p) => p.kind === 'ground').slice(0, 1).map((p): End => [placed.uid, p.id])),
+        );
+  }
+
+  for (const b of powerBudget(project, items)) {
+    if (b.max === undefined || b.total <= b.max) continue;
+    add(
+      'power',
+      'danger',
+      t('Besleme yetmez', 'The supply is too weak'),
+      t(`${b.name} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(b.total, 'tr')} mA ister. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name} gives ${v(b.max, 'en')} mA at most, the parts want ${v(b.total, 'en')} mA. Use a separate supply.`),
+      [[b.uid, b.pin]],
+    );
+  }
+
+  const order = { danger: 0, caution: 1, info: 2 };
+  return unique(found).sort((a, b) => order[a.level] - order[b.level]);
+}
+
+function unique(list: Finding[]): Finding[] {
+  const seen = new Set<string>();
+  return list.filter((f) => {
+    const k = `${f.rule}|${f.text.en}`;
+    return !seen.has(k) && seen.add(k);
+  });
+}
+
+/** What hangs on every power pin in use, and how much current it takes. */
+export function powerBudget(project: Project, items: Items): PowerBudget[] {
+  const { known } = study(project, items);
+  const out: PowerBudget[] = [];
+  for (const k of known.values()) {
+    const rail = k.rails[0];
+    if (!rail || k.grounds.length) continue;
+    const uses = new Map<string, PowerUse>();
+    for (const c of k.real) {
+      if (c.pin.kind !== 'supply' || c.item.kind === 'board') continue;
+      const typical = c.item.limits.supplyMilliamps?.value;
+      const peak = c.item.limits.supplyMilliampsPeak?.value;
+      uses.set(c.placed.uid, { uid: c.placed.uid, name: name(c), ...(typical === undefined ? {} : { milliamps: typical }), ...(peak === undefined ? {} : { peak }) });
+    }
+    if (!uses.size) continue;
+    const list = [...uses.values()];
+    const max = rail.item.limits.railMilliampsMax?.value;
+    out.push({
+      uid: rail.placed.uid,
+      pin: rail.pin.id,
+      name: name(rail),
+      volts: rail.pin.volts!,
+      ...(max === undefined ? {} : { max }),
+      uses: list,
+      total: Math.round(list.reduce((s, u) => s + (u.peak ?? u.milliamps ?? 0), 0) * 100) / 100,
+      unknown: list.filter((u) => u.peak === undefined && u.milliamps === undefined).length,
+    });
+  }
+  return out;
+}

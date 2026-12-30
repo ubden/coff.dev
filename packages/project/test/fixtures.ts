@@ -1,0 +1,52 @@
+import type { Item, Pin, PinKind } from '@coff/catalog';
+import type { Items, Placed, Project, Wire } from '../src/index.ts';
+
+const source = { id: 's', title: 'test', url: 'https://example.org', accessed: '2026-12-30' };
+const text = { tr: 'x', en: 'x' };
+
+export function item(id: string, over: Partial<Item> & { pins: Pin[]; volts?: Record<string, number> }): Item {
+  const { volts, ...rest } = over;
+  return {
+    format: 1, id, kind: 'part', brand: 'Test', name: id, category: 'sensor', summary: text, size: [20, 10], drawing: [],
+    limits: Object.fromEntries(Object.entries(volts ?? {}).map(([k, value]) => [k, { value, source: 's' }])),
+    sources: [source], drawingSource: 'test', review: { state: 'draft', date: '2026-12-30' }, ...rest,
+  };
+}
+export const pin = (id: string, kind: PinKind, at: [number, number], more: Partial<Pin> = {}): Pin => ({ id, kind, at, ...more });
+
+const holes = Array.from({ length: 5 }, (_, r) => Array.from({ length: 10 }, (_, c) => pin(`${'abcde'[r]}${c + 1}`, 'passive', [2.54 * (c + 1), 2.54 * (r + 1)], { style: 'contact' }))).flat();
+
+export const catalogue: Items = new Map(
+  [
+    item('uno', {
+      kind: 'board', category: 'board', size: [60, 50], volts: { logicVolts: 5, ioVoltsMax: 5.5, inputHighVoltsMin: 3, ioMilliampsSafe: 20, railMilliampsMax: 400 },
+      pins: [pin('5V', 'rail', [1, 1], { volts: 5 }), pin('3V3', 'rail', [1, 4], { volts: 3.3 }), pin('GND1', 'ground', [1, 7]), pin('GND2', 'ground', [1, 10]), pin('D2', 'io', [1, 13]), pin('D3', 'io', [1, 16], { functions: ['PWM'] }), pin('A4', 'io', [1, 19], { functions: ['ADC4', 'I2C SDA'] }), pin('A5', 'io', [1, 22], { functions: ['ADC5', 'I2C SCL'] }), pin('A0', 'io', [1, 25], { functions: ['ADC0'] })],
+      joined: [['GND1', 'GND2']],
+    }),
+    item('esp', {
+      kind: 'board', category: 'board', size: [30, 50], volts: { logicVolts: 3.3, ioVoltsMax: 3.6, inputHighVoltsMin: 2.475, ioMilliampsSafe: 20 },
+      pins: [pin('5V', 'rail', [1, 1], { volts: 5 }), pin('3V3', 'rail', [1, 4], { volts: 3.3 }), pin('GND', 'ground', [1, 7]), pin('IO4', 'io', [1, 10], { functions: ['ADC0', 'PWM'] }), pin('IO5', 'io', [1, 13], { functions: ['PWM'], notes: [{ level: 'danger', text: { tr: 'tehlike', en: 'danger' }, source: 's' }] }), pin('SDA', 'io', [1, 16], { functions: ['I2C SDA'] }), pin('SCL', 'io', [1, 19], { functions: ['I2C SCL'] })],
+    }),
+    item('led', { category: 'led', size: [5, 10], volts: { forwardVolts: 2, forwardMilliampsMax: 30 }, pins: [pin('A', 'passive', [1.23, 8], { style: 'lead' }), pin('K', 'passive', [3.77, 8], { style: 'lead' })] }),
+    item('resistor', { category: 'passive', size: [12, 3], pins: [pin('1', 'passive', [0.92, 1.5], { style: 'lead' }), pin('2', 'passive', [11.08, 1.5], { style: 'lead' })], props: { ohms: { type: 'number', label: text, unit: 'Ω', default: 220, min: 1, max: 1e6 } } }),
+    item('sonar', { volts: { supplyVoltsMin: 4.5, supplyVoltsMax: 5.5, supplyMilliamps: 15 }, pins: [pin('VCC', 'supply', [1, 9]), pin('TRIG', 'input', [3, 9]), pin('ECHO', 'output', [5, 9]), pin('GND', 'ground', [7, 9])] }),
+    item('bme', { volts: { supplyVoltsMin: 1.71, supplyVoltsMax: 3.6, supplyMilliamps: 1, ioVoltsMax: 3.6 }, i2c: { addresses: ['0x76', '0x77'], source: 's' }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('SCL', 'input', [5, 9], { functions: ['I2C SCL'] }), pin('SDA', 'io', [7, 9], { functions: ['I2C SDA'] })] }),
+    item('servo', { category: 'motor', volts: { supplyVoltsMin: 4.8, supplyVoltsMax: 6, supplyMilliampsPeak: 700 }, pins: [pin('GND', 'ground', [1, 9]), pin('VCC', 'supply', [3, 9]), pin('SIG', 'input', [5, 9], { functions: ['PWM'] })] }),
+    item('motor', { category: 'motor', pins: [pin('1', 'passive', [1, 9]), pin('2', 'passive', [3, 9])] }),
+    item('battery', { category: 'power', pins: [pin('PLUS', 'rail', [1, 9], { volts: 6 }), pin('MINUS', 'ground', [3, 9])] }),
+    item('board', { category: 'breadboard', size: [30, 15], pins: holes, joined: Array.from({ length: 10 }, (_, c) => [...'abcde'].map((r) => `${r}${c + 1}`)) }),
+  ].map((i) => [i.id, i]),
+);
+
+/** Items far apart, and wires written as "u1.D2-r1.1". */
+export function build(parts: Record<string, string | (Partial<Placed> & { item: string })>, wires = ''): Project {
+  return {
+    format: 1,
+    name: 'test',
+    items: Object.entries(parts).map(([uid, p], i): Placed => ({ uid, at: [i * 100, 0], rot: 0, ...(typeof p === 'string' ? { item: p } : p) })),
+    wires: wires.split(/\s+/).filter(Boolean).map((w, i): Wire => {
+      const [a, b] = w.split('-').map((e) => e.split('.') as [string, string]);
+      return { id: `w${i + 1}`, from: a!, to: b!, color: 'green' };
+    }),
+  };
+}

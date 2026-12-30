@@ -1,0 +1,179 @@
+import { place, type Item, type Pin, type Point, type PropValues } from '@coff/catalog';
+
+export type Turn = 0 | 90 | 180 | 270;
+
+/** An item standing on the desk. */
+export interface Placed {
+  uid: string;
+  /** Id in the catalogue. */
+  item: string;
+  /** Top left corner of the unturned item, in millimetres on the desk. The item turns around its middle. */
+  at: Point;
+  rot: Turn;
+  /** Name given by the user. */
+  name?: string;
+  props?: PropValues;
+}
+
+export type End = [uid: string, pin: string];
+
+export interface Wire {
+  id: string;
+  from: End;
+  to: End;
+  color: WireColor;
+}
+
+export const WIRE_COLORS = ['red', 'black', 'yellow', 'green', 'blue', 'orange', 'purple', 'white'] as const;
+export type WireColor = (typeof WIRE_COLORS)[number];
+
+/** Contents of a .coff file. */
+export interface Project {
+  format: 1;
+  name: string;
+  items: Placed[];
+  wires: Wire[];
+}
+
+/** Items by catalogue id. */
+export type Items = ReadonlyMap<string, Item>;
+
+export const emptyProject = (name: string): Project => ({ format: 1, name, items: [], wires: [] });
+
+/** Grid of breadboards and pin headers. */
+export const GRID = 2.54;
+
+/** Turns a point of the item into desk coordinates. */
+export function toDesk(p: Placed, item: Item, [x, y]: Point): Point {
+  const [w, h] = item.size;
+  return place([x - w / 2, y - h / 2], [p.at[0] + w / 2, p.at[1] + h / 2], p.rot);
+}
+
+/** Turns a desk point into coordinates of the item. */
+export function toItem(p: Placed, item: Item, [x, y]: Point): Point {
+  const [w, h] = item.size;
+  const [u, v] = place([x - p.at[0] - w / 2, y - p.at[1] - h / 2], [0, 0], -p.rot);
+  return [u + w / 2, v + h / 2];
+}
+
+/** Area on the desk: x, y, width, height. */
+export function deskBox(p: Placed, item: Item): [number, number, number, number] {
+  const [w, h] = item.size;
+  const [cx, cy] = [p.at[0] + w / 2, p.at[1] + h / 2];
+  const [bw, bh] = p.rot % 180 ? [h, w] : [w, h];
+  return [cx - bw / 2, cy - bh / 2, bw, bh];
+}
+
+const SIDE = { right: 0, bottom: 90, left: 180, top: 270 } as const;
+
+/** Direction in which a wire leaves a pin, in degrees on the desk; undefined when the pin has no side. */
+export const pinDirection = (p: Placed, pin: Pin): number | undefined => (pin.side ? (SIDE[pin.side] + p.rot) % 360 : undefined);
+
+const plugs = (pin: Pin): boolean => pin.style === undefined || pin.style === 'header' || pin.style === 'lead';
+
+/** Breadboard holes under the pins of an item: [pin of the item, hole]. */
+export function pluggedHoles(p: Placed, item: Item, board: Placed, boardItem: Item): [string, string][] {
+  const holes = holeIndex(boardItem);
+  if (!holes || p.uid === board.uid) return [];
+  const out: [string, string][] = [];
+  for (const pin of item.pins) {
+    if (!plugs(pin)) continue;
+    const hole = holes.near(toItem(board, boardItem, toDesk(p, item, pin.at)));
+    if (hole) out.push([pin.id, hole]);
+  }
+  return out;
+}
+
+interface HoleIndex {
+  near(at: Point): string | undefined;
+  /** Middle of the closest hole within a reach. */
+  closest(at: Point, reach: number): Point | undefined;
+}
+
+const indexes = new WeakMap<Item, HoleIndex | null>();
+
+function holeIndex(item: Item): HoleIndex | null {
+  const known = indexes.get(item);
+  if (known !== undefined) return known;
+  const holes = item.pins.filter((p) => p.style === 'contact');
+  if (!holes.length) {
+    indexes.set(item, null);
+    return null;
+  }
+  const cells = new Map<string, Pin[]>();
+  const key = (x: number, y: number) => `${Math.floor(x / GRID)},${Math.floor(y / GRID)}`;
+  for (const p of holes) {
+    const k = key(...p.at);
+    const list = cells.get(k);
+    if (list) list.push(p);
+    else cells.set(k, [p]);
+  }
+  const find = ([x, y]: Point, reach: number): Pin | undefined => {
+    let best: Pin | undefined;
+    let bestD = reach;
+    for (const dx of [-GRID, 0, GRID])
+      for (const dy of [-GRID, 0, GRID])
+        for (const p of cells.get(key(x + dx, y + dy)) ?? []) {
+          const d = Math.hypot(p.at[0] - x, p.at[1] - y);
+          if (d <= bestD) {
+            bestD = d;
+            best = p;
+          }
+        }
+    return best;
+  };
+  const index: HoleIndex = { near: (at) => find(at, 0.7)?.id, closest: (at, reach) => find(at, reach)?.at };
+  indexes.set(item, index);
+  return index;
+}
+
+/**
+ * Where an item comes to rest when it is dropped: in the holes of a breadboard when its pins are close
+ * to some, otherwise on the half grid.
+ */
+export function snap(p: Placed, item: Item, project: Project, items: Items): Point {
+  const lead = item.pins.filter(plugs);
+  for (const other of project.items) {
+    const board = items.get(other.item);
+    const holes = board && holeIndex(board);
+    if (!board || !holes || other.uid === p.uid || !lead.length) continue;
+    for (const pin of lead) {
+      const here = toDesk(p, item, pin.at);
+      const hole = holes.closest(toItem(other, board, here), GRID * 0.75);
+      if (!hole) continue;
+      const there = toDesk(other, board, hole);
+      return [round(p.at[0] + there[0] - here[0]), round(p.at[1] + there[1] - here[1])];
+    }
+  }
+  const step = GRID / 2;
+  return [round(Math.round(p.at[0] / step) * step), round(Math.round(p.at[1] / step) * step)];
+}
+
+const round = (v: number): number => Math.round(v * 1000) / 1000;
+
+/** Short id that is not used in the project yet. */
+export function freshId(project: Project, prefix: string): string {
+  const used = new Set([...project.items.map((i) => i.uid), ...project.wires.map((w) => w.id)]);
+  for (let i = 1; ; i++) if (!used.has(`${prefix}${i}`)) return `${prefix}${i}`;
+}
+
+/** Reads a .coff file. Throws an Error whose message names the problem. */
+export function readProject(text: string): Project {
+  const data = JSON.parse(text) as Project;
+  if (typeof data !== 'object' || data === null || data.format !== 1) throw new Error('format');
+  if (typeof data.name !== 'string' || !Array.isArray(data.items) || !Array.isArray(data.wires)) throw new Error('structure');
+  const number = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+  const uids = new Set<string>();
+  for (const i of data.items) {
+    if (typeof i.uid !== 'string' || typeof i.item !== 'string' || !Array.isArray(i.at) || !number(i.at[0]) || !number(i.at[1])) throw new Error('structure');
+    if (![0, 90, 180, 270].includes(i.rot) || uids.has(i.uid)) throw new Error('structure');
+    uids.add(i.uid);
+  }
+  const wires = data.wires.filter((w) => {
+    if (!Array.isArray(w.from) || !Array.isArray(w.to)) throw new Error('structure');
+    return uids.has(w.from[0]) && uids.has(w.to[0]);
+  });
+  return { format: 1, name: data.name, items: data.items, wires: wires.map((w) => (WIRE_COLORS.includes(w.color) ? w : { ...w, color: 'green' })) };
+}
+
+export const writeProject = (p: Project): string => `${JSON.stringify(p, null, 1)}\n`;
