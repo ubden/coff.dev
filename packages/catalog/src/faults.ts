@@ -56,18 +56,24 @@ export function validateFaults(data: unknown): string[] {
   return problems;
 }
 
+/** Text as it is compared in a search: "DİRENÇ", "direnç" and "direnc" are all the same. */
+export const fold = (s: string): string => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replaceAll('ı', 'i');
+
 /** Entries that fit a pasted message or a typed word, best first. */
 export function findFaults(faults: Fault[], query: string): Fault[] {
-  const q = query.trim().toLocaleLowerCase('en');
+  const q = fold(query.trim());
   if (!q) return faults;
-  const words = q.split(/\s+/);
+  const begins = (part: string) => new RegExp(`(?<![\\p{L}\\p{N}])${part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u');
+  const whole = begins(q);
+  const words = q.split(/\s+/).map(begins);
   const score = (f: Fault): number => {
     if (f.match?.some((m) => new RegExp(m, 'i').test(query))) return 100;
-    if (f.codes.some((c) => c.length > 3 && q.includes(c.toLocaleLowerCase('en')))) return 90;
-    if (f.codes.some((c) => c.toLocaleLowerCase('en').includes(q))) return 80;
-    const all = [f.title.tr, f.title.en, f.meaning.tr, f.meaning.en, ...f.codes, ...f.family].join(' ').toLocaleLowerCase('tr');
-    const low = query.trim().toLocaleLowerCase('tr').split(/\s+/);
-    return low.every((w) => all.includes(w)) || words.every((w) => all.includes(w)) ? 50 : 0;
+    const codes = f.codes.map(fold);
+    if (codes.some((c) => c.length > 3 && q.includes(c))) return 90;
+    if (whole.test(fold(f.title.tr)) || whole.test(fold(f.title.en))) return 85;
+    if (codes.some((c) => whole.test(c))) return 80;
+    const all = fold([f.title.tr, f.title.en, f.meaning.tr, f.meaning.en, ...f.codes, ...f.family].join(' '));
+    return words.every((w) => w.test(all)) ? 50 : 0;
   };
   return faults
     .map((f) => [score(f), f] as const)

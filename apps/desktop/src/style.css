@@ -171,6 +171,9 @@ details > .tags { margin-top: 10px; }
 .links { display: grid; gap: 2px; }
 .links button { width: 100%; padding: 6px 8px; margin: 0 -8px; border-radius: 7px; }
 .links button:hover { background: var(--raised); }
+.pin-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.pin-buttons button { font: 500 12.5px var(--mono); padding: 4px 7px; border-radius: 6px; background: var(--raised); color: var(--text); }
+.pin-buttons button:hover { color: var(--pick); }
 .budget { margin-bottom: 14px; }
 .budget p { display: flex; flex-wrap: wrap; gap: 0 6px; }
 .budget em { margin-left: auto; font-style: normal; color: var(--soft); }

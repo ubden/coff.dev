@@ -14,6 +14,9 @@ interface Props {
   /** Changes when the view should show everything again. */
   fitKey?: string;
   desk?: Ref<Desk | null>;
+  /** Starts a wire at this pin as soon as the drawing is there. */
+  wireFrom?: End | null;
+  onWireStarted?: () => void;
   onPick?: (t: Target | null) => void;
   onEdit?: (p: Project) => void;
   onHover?: DeskEvents['hover'];
@@ -24,7 +27,7 @@ const NONE: End[] = [];
 
 /** React shell around the drawing. */
 export function DeskView(props: Props) {
-  const { project, items, picked, pointed = NONE, live = null, locked = false, fitKey = '' } = props;
+  const { project, items, picked, pointed = NONE, live = null, locked = false, fitKey = '', wireFrom = null } = props;
   const host = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
   latest.current = props;
@@ -64,9 +67,14 @@ export function DeskView(props: Props) {
   useEffect(() => desk?.pick(picked), [desk, picked]);
   useEffect(() => desk?.point(pointed), [desk, pointed]);
   useEffect(() => desk?.fit(undefined, true), [desk, fitKey]);
+  useEffect(() => {
+    if (!desk || !wireFrom) return;
+    desk.startWire(wireFrom);
+    latest.current.onWireStarted?.();
+  }, [desk, wireFrom]);
 
   return (
-    <div className="drawing" ref={host}>
+    <div className="drawing" ref={host} role="img" aria-label={text(T.drawing)}>
       {failed && <p className="empty">{text(T.noGraphics)}</p>}
     </div>
   );

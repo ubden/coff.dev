@@ -123,9 +123,9 @@
     ],
     "to": [
      "bb",
-     "L+13"
+     "L-13"
     ],
-    "color": "red"
+    "color": "black"
    },
    {
     "id": "w6",
@@ -147,9 +147,9 @@
     ],
     "to": [
      "bb",
-     "L-15"
+     "L+15"
     ],
-    "color": "black"
+    "color": "red"
    }
   ]
  },
@@ -160,8 +160,8 @@
     "en": "Connect the light to D9"
    },
    "text": {
-    "tr": "Devre öncekiyle aynı, yalnız kablo D8 yerine D9'a gider. D9 PWM yapabilir: ışığı saniyede yüzlerce kez açıp kapatır, gözün bunu daha az ışık olarak görür.",
-    "en": "The circuit is the same as before, only the wire goes to D9 instead of D8. D9 can do PWM: it switches the light on and off hundreds of times a second, and your eye sees that as less light."
+    "tr": "Işık \"İlk ışık\" dersindekiyle aynı, yalnız kablo D8 yerine D9'a gider. Önceki dersten kalan düğmeyi ve iki kablosunu çıkar. D9 PWM yapabilir: ışığı saniyede yüzlerce kez açıp kapatır, gözün bunu daha az ışık olarak görür.",
+    "en": "The light is the same as in \"First light\", only the wire goes to D9 instead of D8. Take out the button of the last lesson and its two wires. D9 can do PWM: it switches the light on and off hundreds of times a second, and your eye sees that as less light."
    },
    "pins": [
     [
@@ -180,10 +180,18 @@
     "en": "Plug in the potentiometer"
    },
    "text": {
-    "tr": "İki dış bacak 5 V'a ve GND'ye gider. Orta bacak, çevirdikçe 0 V ile 5 V arasında değişen bir gerilim verir.",
-    "en": "The two outer legs go to 5 V and GND. The middle leg gives a voltage between 0 V and 5 V that changes as you turn the knob."
+    "tr": "Kartın 5V pininden artı raya kırmızı bir kablo çek. Potansiyometrenin soldaki bacağı eksi raya, sağdaki bacağı artı raya gider. Orta bacak, çevirdikçe 0 V ile 5 V arasında değişen bir gerilim verir.",
+    "en": "Run a red wire from the 5V pin of the board to the plus rail. The left leg of the potentiometer goes to the minus rail, the right leg to the plus rail. The middle leg gives a voltage between 0 V and 5 V that changes as you turn the knob."
    },
    "pins": [
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
     [
      "pot",
      "1"
@@ -224,8 +232,8 @@
     "en": "Watch the numbers"
    },
    "text": {
-    "tr": "Programı yükledikten sonra Arduino IDE'de seri ekranı aç. Düğmeyi çevirdikçe okunan sayıların değiştiğini görürsün.",
-    "en": "After uploading, open the serial monitor in the Arduino IDE. You will see the numbers change while you turn the knob."
+    "tr": "Programı yükledikten sonra Arduino IDE'de seri ekranı aç. Potansiyometreyi sağa çevirdikçe sayı büyür, ışık parlaklaşır.",
+    "en": "After uploading, open the serial monitor in the Arduino IDE. Turn the knob to the right and the number grows and the light gets brighter."
    }
   }
  ],
@@ -246,11 +254,11 @@
   },
   {
    "ask": {
-    "tr": "Düğme ters yönde çalışıyorsa ne yaparsın?",
+    "tr": "Potansiyometre ters yönde çalışıyorsa ne yaparsın?",
     "en": "What do you do if the knob works the wrong way round?"
    },
    "answer": {
-    "tr": "Dış bacaklardaki kırmızı ve siyah kabloyu yer değiştir ya da map satırına 0, 255 yerine 255, 0 yaz.",
+    "tr": "Dış bacaklardaki kırmızı ve siyah kablonun yerini değiştir ya da map satırına 0, 255 yerine 255, 0 yaz.",
     "en": "Swap the red and the black wire on the outer legs, or write 255, 0 instead of 0, 255 in the map line."
    }
   }

@@ -40,6 +40,11 @@ describe('addresses', () => {
   it('fall back to the start page', () => {
     expect(parseRoute('#/nowhere')).toEqual({ screen: 'home' });
     expect(parseRoute('')).toEqual({ screen: 'home' });
+    expect(parseRoute('#/parts/%')).toEqual({ screen: 'home' });
+  });
+  it('can hold half a character', () => {
+    expect(parseRoute(routeHash({ screen: 'faults', query: 'a\ud83d' }))).toEqual({ screen: 'faults', query: 'a' });
+    expect(parseRoute(routeHash({ screen: 'faults', query: '\u{1f600}' }))).toEqual({ screen: 'faults', query: '\u{1f600}' });
   });
 });
 

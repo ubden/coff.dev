@@ -1,8 +1,9 @@
 import type { Item, Lang, Text } from '@coff/catalog';
-import { emptyProject, readProject, record, redo, startHistory, undo, type History, type Items, type Project } from '@coff/project';
+import { emptyProject, readProject, record, redo, startHistory, undo, writeProject, type History, type Items, type Project } from '@coff/project';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { entries, load } from 'virtual:catalogue';
 import { parseRoute, routeHash, type Route } from './route.ts';
+import { T } from './texts.ts';
 
 export { routeHash, type Route };
 
@@ -21,11 +22,16 @@ interface State {
   id: string;
   history: History<Project>;
   recent: SavedProject[];
-  notice: Text | null;
+  notice: Notice | null;
 }
 
-const KEEP = 24;
-const KEY = { lang: 'coff.lang', recent: 'coff.projects' };
+export interface Notice {
+  text: Text;
+  /** Something the user can do about it. */
+  act?: { label: Text; run: () => void };
+}
+
+const KEY = { lang: 'coff.lang', recent: 'coff.projects', open: 'coff.open' };
 
 function stored<T>(key: string, fallback: T): T {
   try {
@@ -35,23 +41,39 @@ function stored<T>(key: string, fallback: T): T {
   }
 }
 
-function keep(key: string, value: unknown): void {
+/** Says whether it worked: storage can be full or switched off. */
+function keep(key: string, value: unknown): boolean {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    // Storage is full or switched off; the project itself is still open.
+    return false;
+  }
+}
+
+/** Read again each time, because a second window may have saved something meanwhile. */
+const storedProjects = (): SavedProject[] => stored<SavedProject[]>(KEY.recent, []).filter((p) => Array.isArray(p?.project?.items));
+
+/** The project that was on the desk before this window was loaded again. */
+function leftOpen(): { id: string; project: Project } | null {
+  try {
+    const { id, project } = JSON.parse(sessionStorage.getItem(KEY.open) ?? 'null') as { id: string; project: Project };
+    return typeof id === 'string' ? { id, project: readProject(JSON.stringify(project)) } : null;
+  } catch {
+    return null;
   }
 }
 
 const newId = (): string => crypto.randomUUID().slice(0, 8);
 
+const before = leftOpen();
 let state: State = {
   lang: stored<Lang | null>(KEY.lang, null) ?? (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'),
   route: parseRoute(location.hash),
   items: new Map(),
-  id: newId(),
-  history: startHistory(emptyProject('')),
-  recent: stored<SavedProject[]>(KEY.recent, []).filter((p) => Array.isArray(p?.project?.items)),
+  id: before?.id ?? newId(),
+  history: startHistory(before?.project ?? emptyProject('')),
+  recent: storedProjects(),
   notice: null,
 };
 const listeners = new Set<() => void>();
@@ -91,7 +113,7 @@ export function setLang(lang: Lang): void {
   set({ lang });
 }
 
-export const say = (notice: Text | null): void => set({ notice });
+export const say = (text: Text | null, act?: Notice['act']): void => set({ notice: text && { text, ...(act ? { act } : {}) } });
 
 // Catalogue
 
@@ -127,8 +149,11 @@ export function useBoards(): Item[] {
 
 // Projects
 
-/** Changes the project. Steps with the same `group` in a row become one undo step. */
 let lastGroup = '';
+/** Something was changed since the project was opened. Only such projects are worth keeping. */
+let dirty = false;
+
+/** Changes the project. Steps with the same `group` in a row become one undo step. */
 export function edit(project: Project, group = ''): void {
   if (project === state.history.now) return;
   const joinsLast = group !== '' && group === lastGroup;
@@ -150,6 +175,7 @@ export const redoStep = (): void => {
 
 let timer = 0;
 function saveSoon(): void {
+  dirty = true;
   clearTimeout(timer);
   timer = window.setTimeout(saveNow, 400);
 }
@@ -157,12 +183,20 @@ function saveSoon(): void {
 function saveNow(): void {
   clearTimeout(timer);
   const project = state.history.now;
-  if (!project.items.length && !state.recent.some((r) => r.id === state.id)) return;
-  const recent = [{ id: state.id, changed: Date.now(), project }, ...state.recent.filter((r) => r.id !== state.id)].slice(0, KEEP);
-  keep(KEY.recent, recent);
+  try {
+    sessionStorage.setItem(KEY.open, JSON.stringify({ id: state.id, project }));
+  } catch {
+    // Only needed when the window is loaded again.
+  }
+  const known = storedProjects();
+  if (!dirty || (!project.items.length && !known.some((r) => r.id === state.id))) return;
+  const recent = [{ id: state.id, changed: Date.now(), project }, ...known.filter((r) => r.id !== state.id)];
+  if (keep(KEY.recent, recent)) dirty = false;
+  else say(T.notSaved);
   set({ recent });
 }
 window.addEventListener('pagehide', saveNow);
+window.addEventListener('storage', (e) => e.key === KEY.recent && set({ recent: storedProjects() }));
 
 export async function openProject(project: Project, id = newId()): Promise<void> {
   saveNow();
@@ -171,6 +205,7 @@ export async function openProject(project: Project, id = newId()): Promise<void>
   const found = await Promise.all(wanted.map(loadItem));
   const missing = wanted.filter((_, i) => !found[i]);
   set({ id, history: startHistory(project) });
+  dirty = false;
   go({ screen: 'desk' });
   if (missing.length) setTimeout(() => say({ tr: `Bu projedeki bazı parçalar katalogda yok: ${missing.join(', ')}`, en: `Some parts of this project are not in the catalogue: ${missing.join(', ')}` }), 50);
 }
@@ -178,18 +213,40 @@ export async function openProject(project: Project, id = newId()): Promise<void>
 export const newProject = (): Promise<void> => openProject(emptyProject(''));
 
 export async function openFile(file: File): Promise<boolean> {
+  let project: Project;
   try {
-    await openProject(readProject(await file.text()));
-    return true;
+    project = readProject(await file.text());
   } catch {
     return false;
   }
+  // The same file opened again is the same project.
+  const text = writeProject(project);
+  const same = storedProjects().find((r) => writeProject(r.project) === text);
+  await openProject(project, same?.id);
+  if (!same) saveSoon();
+  return true;
 }
 
 export function forget(id: string): void {
-  const recent = state.recent.filter((r) => r.id !== id);
+  const known = storedProjects();
+  const gone = known.find((r) => r.id === id);
+  const recent = known.filter((r) => r.id !== id);
   keep(KEY.recent, recent);
+  if (id === state.id) {
+    clearTimeout(timer);
+    dirty = false;
+    set({ id: newId(), history: startHistory(emptyProject('')) });
+  }
   set({ recent });
+  if (gone)
+    say(T.projectRemoved, {
+      label: T.undo,
+      run: () => {
+        const back = [...storedProjects(), gone].sort((a, b) => b.changed - a.changed);
+        keep(KEY.recent, back);
+        set({ recent: back, notice: null });
+      },
+    });
 }
 
 /** Loads whatever the project needs and says when all of it is there. */

@@ -168,12 +168,52 @@
  "steps": [
   {
    "title": {
+    "tr": "Işığı kur",
+    "en": "Build the light"
+   },
+   "text": {
+    "tr": "Önceki dersin öbür parçalarını çıkar. Direnç, LED ve D8 kablosu \"İlk ışık\" dersindekiyle aynı. Kartın 5V pininden artı raya kırmızı, GND pininden eksi raya siyah bir kablo çek.",
+    "en": "Take out the other parts of the last lesson. The resistor, the LED and the D8 wire are the same as in \"First light\". Run a red wire from the 5V pin of the board to the plus rail and a black one from GND to the minus rail."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
     "tr": "Işığa duyarlı direnci tak",
     "en": "Plug in the light sensor"
    },
    "text": {
-    "tr": "LDR, ışık arttıkça direnci düşen bir parçadır. Aydınlıkta birkaç bin ohm, karanlıkta yüz binlerce ohm olur. Yönü yoktur.",
-    "en": "An LDR is a resistor that gets smaller when more light falls on it: a few thousand ohms in a bright room, hundreds of thousands in the dark. It has no direction."
+    "tr": "LDR, ışık arttıkça direnci düşen bir parçadır. Aydınlıkta birkaç bin ohm, karanlıkta yüz binlerce ohm olur. Yönü yoktur. Bir bacağını artı raya bağla.",
+    "en": "An LDR is a resistor that gets smaller when more light falls on it: a few thousand ohms in a bright room, hundreds of thousands in the dark. It has no direction. Connect one leg to the plus rail."
    },
    "pins": [
     [
@@ -183,6 +223,14 @@
     [
      "ldr",
      "2"
+    ],
+    [
+     "bb",
+     "a17"
+    ],
+    [
+     "bb",
+     "L+14"
     ]
    ]
   },
@@ -192,8 +240,8 @@
     "en": "Add the 10 kΩ resistor"
    },
    "text": {
-    "tr": "Kart direnç ölçemez, gerilim ölçer. LDR ile 10 kΩ direnç arka arkaya bağlanınca 5 V'u aralarında paylaşırlar. Ortalarındaki gerilim ışığa göre değişir. Buna gerilim bölücü denir.",
-    "en": "The board cannot measure a resistance, only a voltage. The LDR and the 10 kΩ resistor in a row share the 5 V between them, and the voltage in the middle follows the light. This is called a voltage divider."
+    "tr": "Direncin bir bacağı LDR'nin boştaki bacağıyla aynı sütuna, öbür bacağı eksi raya gider. Kart direnç ölçemez, gerilim ölçer. LDR ile 10 kΩ direnç arka arkaya bağlanınca 5 V'u aralarında paylaşırlar. Ortalarındaki gerilim ışığa göre değişir. Buna gerilim bölücü denir.",
+    "en": "One leg of the resistor goes into the column of the free leg of the LDR, the other leg goes to the minus rail. The board cannot measure a resistance, only a voltage. The LDR and the 10 kΩ resistor in a row share the 5 V between them, and the voltage in the middle follows the light. This is called a voltage divider."
    },
    "pins": [
     [
@@ -206,7 +254,11 @@
     ],
     [
      "bb",
-     "a18"
+     "a22"
+    ],
+    [
+     "bb",
+     "L-19"
     ]
    ]
   },
@@ -258,7 +310,7 @@
   },
   {
    "ask": {
-    "tr": "LDR ile 10 kΩ direnci yer değiştirirsen ne olur?",
+    "tr": "LDR ile 10 kΩ direncin yerini değiştirirsen ne olur?",
     "en": "What happens if you swap the LDR and the 10 kΩ resistor?"
    },
    "answer": {

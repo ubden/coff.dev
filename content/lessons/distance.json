@@ -168,6 +168,46 @@
  "steps": [
   {
    "title": {
+    "tr": "Işığı kur",
+    "en": "Build the light"
+   },
+   "text": {
+    "tr": "Önceki dersin öbür parçalarını çıkar. Direnç, LED ve D8 kablosu \"İlk ışık\" dersindekiyle aynı. Kartın 5V pininden artı raya kırmızı, GND pininden eksi raya siyah bir kablo çek.",
+    "en": "Take out the other parts of the last lesson. The resistor, the LED and the D8 wire are the same as in \"First light\". Run a red wire from the 5V pin of the board to the plus rail and a black one from GND to the minus rail."
+   },
+   "pins": [
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "bb",
+     "L+1"
+    ],
+    [
+     "uno",
+     "GND2"
+    ],
+    [
+     "bb",
+     "L-1"
+    ]
+   ]
+  },
+  {
+   "title": {
     "tr": "Sensörü tak",
     "en": "Plug in the sensor"
    },
@@ -278,7 +318,7 @@
   },
   {
    "ask": {
-    "tr": "Sensör yastığa tutunca neden yanlış ölçer?",
+    "tr": "Sensörü yastığa tutunca neden yanlış ölçer?",
     "en": "Why does the sensor measure wrongly when you point it at a pillow?"
    },
    "answer": {

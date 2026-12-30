@@ -1,5 +1,6 @@
 import { brandOf } from '@coff/catalog';
-import { useMemo, useRef, useState } from 'react';
+import type { Project } from '@coff/project';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { entries } from 'virtual:catalogue';
 import { hasFaults, hasLessons } from '../content.ts';
 import { DeskView } from '../parts/DeskView.tsx';
@@ -8,10 +9,10 @@ import { Button } from '../parts/Button.tsx';
 import { SampleSource } from '../sample.ts';
 import { forget, go, newProject, openFile, openProject, say, useApp, useItem, useText } from '../store.ts';
 import { T } from '../texts.ts';
-import type { Project } from '@coff/project';
-import { useEffect } from 'react';
 
 const SHOWN = 'espressif/esp32-devkitc-v4';
+/** Projects shown before the user asks for all of them. */
+const FEW = 6;
 const HERO: Project = { format: 1, name: '', items: [{ uid: 'hero', item: SHOWN, at: [0, 0], rot: 0 }], wires: [] };
 
 export function HomeScreen() {
@@ -19,6 +20,7 @@ export function HomeScreen() {
   const lang = useApp((s) => s.lang);
   const recent = useApp((s) => s.recent);
   const items = useApp((s) => s.items);
+  const [all, setAll] = useState(false);
   const file = useRef<HTMLInputElement>(null);
   const hero = useItem(SHOWN);
   const [live] = useState(() => new SampleSource());
@@ -64,7 +66,7 @@ export function HomeScreen() {
             />
           </header>
           <ul>
-            {recent.slice(0, 6).map((r) => (
+            {(all ? recent : recent.slice(0, FEW)).map((r) => (
               <li key={r.id}>
                 <button type="button" onClick={() => void openProject(r.project, r.id)}>
                   <strong>{r.project.name || text(T.untitled)}</strong>
@@ -74,6 +76,7 @@ export function HomeScreen() {
               </li>
             ))}
           </ul>
+          {!all && recent.length > FEW && <Button look="soft" icon="plus" label={`${text(T.showAll)} (${recent.length})`} onClick={() => setAll(true)} />}
         </div>
       </section>
       <section className="home-board" aria-hidden="true">

@@ -1,11 +1,11 @@
-import { hitBoxes, itemLights, type Item, type Point } from '@coff/catalog';
+import { hitBoxes, itemLights, PCB_THICKNESS, type Item, type Point } from '@coff/catalog';
 import { sameTarget, WIRE_TONES, wirePoints, type Target } from '@coff/canvas';
 import { deskBox, pinDirection, pluggedHoles, toDesk, toItem, type End, type Items, type PinSource, type Placed, type Project } from '@coff/project';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { itemHeight, makeBody, pinTop, standing, type Body } from './body.ts';
+import { itemHeight, makeBody, Materials, pinTop, standing, type Body } from './body.ts';
 import { Glow } from './glow.ts';
 
 interface View {
@@ -38,6 +38,7 @@ export class World {
   private readonly kinds = new Map<string, Kind>();
   private readonly bodies = new THREE.Group();
   private readonly glow = new Glow();
+  private readonly materials = new Materials();
   private readonly views = new Map<string, View>();
   private readonly wires = new THREE.Group();
   private readonly marks = new THREE.Group();
@@ -56,7 +57,6 @@ export class World {
     this.host = host;
     this.onPick = onPick;
     const { renderer, scene, camera, sun } = this;
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 0.9;
     renderer.shadowMap.enabled = true;
@@ -66,10 +66,8 @@ export class World {
     renderer.domElement.style.cssText = 'display:block;touch-action:none;outline:none';
     host.append(renderer.domElement);
 
-    const room = new THREE.PMREMGenerator(renderer);
-    scene.environment = room.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.lightRoom();
     scene.environmentIntensity = 0.55;
-    room.dispose();
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     sun.shadow.radius = 5;
@@ -108,7 +106,26 @@ export class World {
     const size = new ResizeObserver(() => this.resize());
     size.observe(host);
     signal.addEventListener('abort', () => size.disconnect());
+    // After the graphics driver was reset everything that was only drawn once is gone.
+    renderer.domElement.addEventListener(
+      'webglcontextrestored',
+      () => {
+        this.lightRoom();
+        renderer.shadowMap.needsUpdate = true;
+        this.invalidate();
+      },
+      { signal },
+    );
+    this.watchDensity();
     this.resize();
+  }
+
+  /** Reflections of a bright room, painted once by the graphics card. */
+  private lightRoom(): void {
+    this.scene.environment?.dispose();
+    const room = new THREE.PMREMGenerator(this.renderer);
+    this.scene.environment = room.fromScene(new RoomEnvironment(), 0.04).texture;
+    room.dispose();
   }
 
   destroy(): void {
@@ -120,8 +137,11 @@ export class World {
     this.clear(this.wires);
     this.clear(this.marks);
     this.glow.dispose();
+    this.materials.dispose();
     this.scene.environment?.dispose();
     this.renderer.dispose();
+    // Frees the memory of the graphics card now and not when the browser gets round to it.
+    this.renderer.forceContextLoss();
     this.renderer.domElement.remove();
   }
 
@@ -148,7 +168,7 @@ export class World {
     }
     for (const [key, group] of groups) {
       let kind = this.kinds.get(key);
-      if (!kind) this.kinds.set(key, (kind = { body: makeBody(group[0]!.item, group[0]!.placed.props), meshes: [], uids: [] }));
+      if (!kind) this.kinds.set(key, (kind = { body: makeBody(group[0]!.item, group[0]!.placed.props, this.materials), meshes: [], uids: [] }));
       if (kind.uids.length !== group.length) this.populate(kind, group.length);
       kind.uids = group.map((v) => v.placed.uid);
       group.forEach((view, i) => {
@@ -164,8 +184,8 @@ export class World {
     this.drawWires();
     this.drawLive();
     this.drawMarks();
-    if (first && this.views.size) this.fit();
-    this.renderer.shadowMap.needsUpdate = true;
+    this.light();
+    if (first) this.fit();
     this.invalidate();
   }
 
@@ -204,32 +224,46 @@ export class World {
     this.drawMarks();
   }
 
-  fit(): void {
+  /** Middle and size of everything on the table. */
+  private extent(): { middle: THREE.Vector3; radius: number } | undefined {
     const boxes = [...this.views.values()].map((v) => deskBox(v.placed, v.item));
-    if (!boxes.length) return;
+    if (!boxes.length) return undefined;
     const x0 = Math.min(...boxes.map((b) => b[0]));
     const y0 = Math.min(...boxes.map((b) => b[1]));
     const x1 = Math.max(...boxes.map((b) => b[0] + b[2]));
     const y1 = Math.max(...boxes.map((b) => b[1] + b[3]));
-    const middle = new THREE.Vector3((x0 + x1) / 2, 4, (y0 + y1) / 2);
-    const radius = Math.max(24, Math.hypot(x1 - x0, y1 - y0) / 2);
+    return { middle: new THREE.Vector3((x0 + x1) / 2, 4, (y0 + y1) / 2), radius: Math.max(24, Math.hypot(x1 - x0, y1 - y0) / 2) };
+  }
+
+  /** Brings everything into view. */
+  fit(): void {
+    const extent = this.extent();
+    if (!extent) return;
+    const { middle, radius } = extent;
     const half = Math.atan(Math.tan((this.camera.fov * Math.PI) / 360) * Math.min(1, this.camera.aspect));
     const far = (radius / Math.sin(half)) * 0.92;
     this.controls.target.copy(middle);
+    this.camera.position.copy(middle).add(new THREE.Vector3(0.18, 0.82, 0.72).normalize().multiplyScalar(far));
+    this.controls.update();
+    this.invalidate();
+  }
+
+  /** Puts the table under everything and lets the shadows cover all of it. */
+  private light(): void {
+    this.renderer.shadowMap.needsUpdate = true;
+    const extent = this.extent();
+    if (!extent) return;
+    const { middle, radius } = extent;
     this.table.position.set(middle.x, 0, middle.z);
     this.table.scale.set(radius / 160, 1, radius / 160);
-    this.camera.position.copy(middle).add(new THREE.Vector3(0.18, 0.82, 0.72).normalize().multiplyScalar(far));
     this.sun.target.position.copy(middle);
     this.sun.position.copy(middle).add(new THREE.Vector3(-0.55, 1.2, -0.35).multiplyScalar(radius * 2.2));
-    this.renderer.shadowMap.needsUpdate = true;
     const c = this.sun.shadow.camera;
     c.left = c.bottom = -radius * 1.25;
     c.right = c.top = radius * 1.25;
     c.near = 1;
     c.far = radius * 6;
     c.updateProjectionMatrix();
-    this.controls.update();
-    this.invalidate();
   }
 
   zoomBy(factor: number): void {
@@ -339,7 +373,7 @@ export class World {
     if (!t || t.type === 'wire') return this.invalidate();
     const view = this.views.get(t.uid);
     if (!view) return this.invalidate();
-    const color = new THREE.MeshBasicMaterial({ color: t.type === 'item' ? '#6fd8ff' : '#ffffff' });
+    const color = new THREE.MeshBasicMaterial({ color: '#35b8ee' });
     if (t.type === 'pin') {
       const spot = this.spot([t.uid, t.pin]);
       if (spot) {
@@ -351,16 +385,26 @@ export class World {
     } else {
       const hit = t.type === 'symbol' ? hitBoxes(view.item, view.placed.props).find((b) => b.id === t.id)?.box : undefined;
       const [x, y, w, h] = hit ?? [0, 0, ...view.item.size];
-      const height = hit ? view.base + itemHeight(view.item) + 0.4 : view.base + 0.3;
+      const top = view.base + (hit && t.type === 'symbol' ? itemHeight(view.item, view.placed.props, t.id) + 0.4 : 0.3);
+      const foot = view.base + (view.item.pcb ? standing(view.item) + PCB_THICKNESS : 0) + 0.2;
+      // Something tall gets a cage around it, everything else a flat frame.
+      const heights = hit && top - foot > 3 ? [foot, top] : [top];
       const grow = hit ? 0.5 : 1.6;
       const corners = ([[x - grow, y - grow], [x + w + grow, y - grow], [x + w + grow, y + h + grow], [x - grow, y + h + grow]] as Point[]).map((c) => toDesk(view.placed, view.item, c));
+      const thick = hit ? 0.22 : 0.3;
       corners.forEach(([ax, ay], i) => {
         const [bx, by] = corners[(i + 1) % 4]!;
         const length = Math.hypot(bx - ax, by - ay);
-        const bar = new THREE.Mesh(new THREE.BoxGeometry(length + 0.3, 0.3, 0.3), color);
-        bar.position.set((ax + bx) / 2, height, (ay + by) / 2);
-        bar.rotation.y = -Math.atan2(by - ay, bx - ax);
-        this.marks.add(bar);
+        for (const height of heights) {
+          const bar = new THREE.Mesh(new THREE.BoxGeometry(length + thick, thick, thick), color);
+          bar.position.set((ax + bx) / 2, height, (ay + by) / 2);
+          bar.rotation.y = -Math.atan2(by - ay, bx - ax);
+          this.marks.add(bar);
+        }
+        if (heights.length < 2) return;
+        const post = new THREE.Mesh(new THREE.BoxGeometry(thick, top - foot, thick), color);
+        post.position.set(ax, (top + foot) / 2, ay);
+        this.marks.add(post);
       });
     }
     this.invalidate();
@@ -394,9 +438,20 @@ export class World {
     }
   }
 
+  /** The window can move to a screen with other pixels while its size stays the same. */
+  private watchDensity(): void {
+    const { signal } = this.end;
+    const changed = () => {
+      this.resize();
+      this.watchDensity();
+    };
+    matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', changed, { signal, once: true });
+  }
+
   private resize(): void {
     const { clientWidth: w, clientHeight: h } = this.host;
     if (!w || !h) return;
+    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();

@@ -18,6 +18,7 @@ export const T = {
   doorLessonsText: t('Hazır kurulu devrelerle adım adım öğren.', 'Learn step by step with circuits that are ready to use.'),
   doorOpen: t('Dosyadan aç', 'Open a file'),
   recent: t('Son projeler', 'Recent projects'),
+  showAll: t('Hepsini göster', 'Show all'),
   // Navigation
   home: t('Başlangıç', 'Start'),
   parts: t('Parçalar', 'Parts'),
@@ -54,6 +55,8 @@ export const T = {
   wiringHint: t('Kablonun gideceği pine tıkla. Vazgeçmek için Esc.', 'Click the pin the wire goes to. Press Esc to stop.'),
   // Side panel
   circuit: t('Devren', 'Your circuit'),
+  onDesk: t('Masadakiler', 'On the desk'),
+  drawing: t('Devrenin çizimi', 'Drawing of the circuit'),
   circuitGood: t('Sorun görünmüyor', 'No problems found'),
   circuitGoodText: t('Kablolar denetlendi: kısa devre, yanlış gerilim ya da eksik GND yok.', 'The wiring was checked: no short circuit, wrong voltage or missing GND.'),
   circuitEmpty: t('Kablo çekince burada denetlenir.', 'Once you add wires, they are checked here.'),
@@ -133,6 +136,10 @@ export const T = {
   missingItems: t('Bu projedeki bazı parçalar katalogda yok', 'Some parts of this project are not in the catalogue'),
   noGraphics: t('Ekran kartı bu çizimi açamadı. Sürücünü güncelleyip yeniden dene.', 'The graphics card could not open this drawing. Update its driver and try again.'),
   loading: t('Açılıyor', 'Opening'),
+  notSaved: t('Bu bilgisayarda yer kalmadığı için proje saklanamadı. Kaybetmemek için dosyaya kaydet.', 'There is no room left to keep this project on this computer. Save it to a file so that you do not lose it.'),
+  projectRemoved: t('Proje silindi.', 'The project was removed.'),
+  crashed: t('Bu ekran açılamadı', 'This screen could not be opened'),
+  crashedText: t('Projen duruyor. Başlangıca dönüp yeniden dene; yine olursa aşağıdaki metni support@ubden.com adresine gönder.', 'Your project is still there. Go back to the start and try again; if it happens again, send the text below to support@ubden.com.'),
 } as const;
 
 export const CATEGORY: Record<Category, Text> = {

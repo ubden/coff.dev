@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { Component, type ReactNode } from 'react';
 import { hasFaults, hasLessons } from './content.ts';
 import { Button } from './parts/Button.tsx';
 import { AboutScreen } from './screens/AboutScreen.tsx';
@@ -8,7 +8,7 @@ import { HomeScreen } from './screens/HomeScreen.tsx';
 import { ItemScreen } from './screens/ItemScreen.tsx';
 import { LessonsScreen } from './screens/LessonsScreen.tsx';
 import { PartsScreen } from './screens/PartsScreen.tsx';
-import { app, routeHash, say, setLang, useApp, useText, type Route } from './store.ts';
+import { app, go, routeHash, say, setLang, useApp, useText, type Route } from './store.ts';
 import { T } from './texts.ts';
 
 export function App() {
@@ -51,14 +51,42 @@ export function App() {
       </nav>
       {notice && (
         <div className="notice" role="alert">
-          <span>{text(notice)}</span>
+          <span>{text(notice.text)}</span>
+          {notice.act && <Button label={text(notice.act.label)} onClick={notice.act.run} />}
           <Button look="plain" icon="close" label={text(T.close)} onClick={() => say(null)} />
         </div>
       )}
       <main key={route.screen} className={route.screen === 'desk' ? 'screen still' : 'screen'}>
-        {screen}
+        <Guard key={routeHash(route)}>{screen}</Guard>
       </main>
     </>
+  );
+}
+
+/** Keeps the rest of the window alive when one screen fails. */
+class Guard extends Component<{ children: ReactNode }, { error: string | null }> {
+  override state = { error: null as string | null };
+
+  static getDerivedStateFromError(e: unknown): { error: string } {
+    return { error: e instanceof Error ? `${e.name}: ${e.message}` : String(e) };
+  }
+
+  override render(): ReactNode {
+    return this.state.error === null ? this.props.children : <Crashed error={this.state.error} />;
+  }
+}
+
+function Crashed({ error }: { error: string }) {
+  const text = useText();
+  return (
+    <div className="page">
+      <h1>{text(T.crashed)}</h1>
+      <p className="lead">{text(T.crashedText)}</p>
+      <pre className="code">{error}</pre>
+      <div className="actions">
+        <Button look="main" label={text(T.home)} onClick={() => go({ screen: 'home' })} />
+      </div>
+    </div>
   );
 }
 

@@ -369,7 +369,11 @@ export const ldr = define<{ d?: number }>({
     }
     pen.line(line, '#b2452f', w * 0.05);
   },
-  solids: (p) => [{ body: 'cylinder', at: [0, 0], r: (p.d ?? 5) / 2, z: [1.5, 3.6], material: 'ceramic' }],
+  solids: (p) => {
+    const w = p.d ?? 5;
+    const h = w * 0.86;
+    return [{ body: 'box', at: [0, 0], size: [w, h], z: [1.5, 3.6], radius: h * 0.45, material: 'ceramic' }];
+  },
 });
 
 /** Solderless breadboard body. The contacts come from the pin list. */

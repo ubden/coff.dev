@@ -15,7 +15,7 @@ export function FaultsScreen({ query: start }: { query: string }) {
   const later = useDeferredValue(query);
   const found = useMemo(() => findFaults(faults, later).filter((f) => !stage || f.stage === stage), [faults, later, stage]);
   // Keeps the search in the address, so that "back" returns to it.
-  useEffect(() => history.replaceState(null, '', routeHash({ screen: 'faults', query: later.slice(0, 200) })), [later]);
+  useEffect(() => history.replaceState(null, '', routeHash({ screen: 'faults', query: [...later].slice(0, 200).join('') })), [later]);
 
   return (
     <div className="page">

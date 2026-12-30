@@ -160,8 +160,8 @@
     "en": "Put the button across the middle"
    },
    "text": {
-    "tr": "Düğme breadboard'un ortasındaki boşluğun üstüne oturur. Aynı yandaki iki bacak içeriden hep bağlıdır. Düğmeye basınca sol taraf ile sağ taraf birleşir.",
-    "en": "The button sits across the gap in the middle of the breadboard. The two legs on the same side are always connected inside. Pressing the button joins the left side and the right side."
+    "tr": "Düğme breadboard'un ortasındaki boşluğun üstüne oturur. Boşluğun iki yanında karşılıklı duran iki bacak içeriden hep bağlıdır. Düğmeye basınca soldaki çift ile sağdaki çift birleşir.",
+    "en": "The button sits across the gap in the middle of the breadboard. Two legs that face each other across the gap are always connected inside. Pressing the button joins the left pair and the right pair."
    },
    "pins": [
     [
@@ -188,8 +188,8 @@
     "en": "Connect the button"
    },
    "text": {
-    "tr": "Bir tarafı D2'ye, öbür tarafı eksi raya bağla. Düğmeye basınca D2, GND'ye değer ve 0 okunur.",
-    "en": "Connect one side to D2 and the other side to the minus rail. When you press the button, D2 touches GND and reads 0."
+    "tr": "Soldaki çifti D2'ye, sağdaki çifti eksi raya bağla. Düğmeye basınca D2, GND'ye değer ve 0 okunur.",
+    "en": "Connect the left pair to D2 and the right pair to the minus rail. When you press the button, D2 touches GND and reads 0."
    },
    "pins": [
     [

@@ -1,6 +1,6 @@
 import type { Target } from '@coff/canvas';
 import { brandOf, titleOf, type Item } from '@coff/catalog';
-import { buildNets, checkProject, fitPart, freshId, nameOf, pinKey, powerBudget, snap, WIRE_COLORS, type End, type Items, type Placed, type Project, type Turn, type Wire } from '@coff/project';
+import { buildNets, checkProject, fitPart, freshId, nameOf, pinKey, powerBudget, snap, turnItem, WIRE_COLORS, withoutItem, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
 import { WIRE_TONES } from '@coff/canvas';
 import { useMemo } from 'react';
 import { app, edit, go, useApp, useText } from '../store.ts';
@@ -117,6 +117,25 @@ function CircuitCard({ project, items, onPoint, onPick }: Props) {
           ))}
         </>
       )}
+      {project.items.length > 0 && (
+        <>
+          <h3>{text(T.onDesk)}</h3>
+          <ul className="links">
+            {project.items.map((placed) => {
+              const item = items.get(placed.item);
+              return (
+                item && (
+                  <li key={placed.uid}>
+                    <button type="button" onClick={() => onPick({ type: 'item', uid: placed.uid })}>
+                      {text(nameOf(placed, item))}
+                    </button>
+                  </li>
+                )
+              );
+            })}
+          </ul>
+        </>
+      )}
       <p className="quiet foot">{text(T.noSimulation)}</p>
     </>
   );
@@ -181,9 +200,9 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
       <Head over={brandOf(item)} title={text(nameOf(placed, item))} onClose={() => onPick(null)} />
       <p className="lead">{text(item.summary)}</p>
       <div className="actions">
-        <Button icon="turn" label={text(T.turn)} onClick={() => change({ rot: ((placed.rot + 90) % 360) as Turn })} />
+        <Button icon="turn" label={text(T.turn)} onClick={() => edit(turnItem(project, items, placed.uid))} />
         <Button icon="copy" label={text(T.copy)} onClick={() => onPick({ type: 'item', uid: duplicate(project, placed, item) })} />
-        <Button icon="trash" label={text(T.remove)} onClick={() => (removeTarget(project, { type: 'item', uid: placed.uid }), onPick(null))} />
+        <Button icon="trash" label={text(T.remove)} onClick={() => (edit(withoutItem(project, placed.uid)), onPick(null))} />
       </div>
       {item.kind === 'part' && item.category !== 'breadboard' && <AutoWire project={project} items={items} placed={placed} item={item} />}
       {item.props && (
@@ -196,6 +215,18 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
         <>
           <h3>{text(T.wiring)}</h3>
           <Guide item={item} onPoint={(pins) => onPoint(pins.map((p) => [placed.uid, p]))} />
+        </>
+      )}
+      {item.category !== 'breadboard' && (
+        <>
+          <h3>{text(T.pins)}</h3>
+          <div className="pin-buttons">
+            {item.pins.map((p) => (
+              <button key={p.id} type="button" onPointerEnter={() => onPoint([[placed.uid, p.id]])} onPointerLeave={() => onPoint([])} onClick={() => onPick({ type: 'pin', uid: placed.uid, pin: p.id })}>
+                {p.id}
+              </button>
+            ))}
+          </div>
         </>
       )}
       <details>
@@ -305,7 +336,7 @@ function WireCard({ project, items, wire, onPick }: Props & { wire: Wire }) {
         ))}
       </div>
       <div className="actions">
-        <Button icon="trash" label={text(T.remove)} onClick={() => (removeTarget(project, { type: 'wire', id: wire.id }), onPick(null))} />
+        <Button icon="trash" label={text(T.remove)} onClick={() => (edit({ ...project, wires: project.wires.filter((w) => w.id !== wire.id) }), onPick(null))} />
       </div>
     </>
   );
@@ -321,12 +352,6 @@ const COLOR_NAMES = {
   purple: { tr: 'Mor', en: 'Purple' },
   white: { tr: 'Beyaz', en: 'White' },
 } as const;
-
-/** Removes a wire, or an item with its wires. */
-export function removeTarget(project: Project, target: Target): void {
-  if (target.type === 'wire') return edit({ ...project, wires: project.wires.filter((w) => w.id !== target.id) });
-  edit({ ...project, items: project.items.filter((i) => i.uid !== target.uid), wires: project.wires.filter((w) => w.from[0] !== target.uid && w.to[0] !== target.uid) });
-}
 
 export function duplicate(project: Project, placed: Placed, item: Item): string {
   const uid = freshId(project, 'i');

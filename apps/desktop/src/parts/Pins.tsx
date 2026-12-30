@@ -110,8 +110,11 @@ export function PropFields({ props, values, onChange }: { props: Record<string, 
               step="any"
               defaultValue={Number(values[name] ?? p.default)}
               onBlur={(e) => {
-                const v = e.target.valueAsNumber;
-                if (Number.isFinite(v)) onChange(name, Math.max(p.min, Math.min(p.max, v)));
+                const now = Number(values[name] ?? p.default);
+                const typed = e.target.valueAsNumber;
+                const next = Number.isFinite(typed) ? Math.max(p.min, Math.min(p.max, typed)) : now;
+                e.target.value = String(next);
+                if (next !== now) onChange(name, next);
               }}
               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             />

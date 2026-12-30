@@ -217,8 +217,8 @@
     "en": "Connect the rails"
    },
    "text": {
-    "tr": "5 V alttaki artı raya, GND alttaki eksi raya gider. Sağdaki iki kablo gücü üstteki raylara da taşır.",
-    "en": "5 V goes to the lower plus rail, GND to the lower minus rail. The two wires on the right carry the power to the upper rails too."
+    "tr": "Breadboard'u boşalt. 5 V alttaki artı raya, GND alttaki eksi raya gider. Sağdaki iki kablo gücü üstteki raylara da taşır.",
+    "en": "Clear the breadboard. 5 V goes to the lower plus rail, GND to the lower minus rail. The two wires on the right carry the power to the upper rails too."
    },
    "pins": [
     [
@@ -289,8 +289,8 @@
     "en": "Plug in the sensor"
    },
    "text": {
-    "tr": "DHT22'nin ızgaralı yüzü sana baksın. Soldan sağa: besleme, veri, boş, GND. Üçüncü bacak kullanılmaz.",
-    "en": "Turn the DHT22 so that its grille faces you. From left to right: supply, data, unused, GND. The third leg stays empty."
+    "tr": "DHT22'nin ızgaralı yüzü sana baksın. Soldan sağa: besleme, veri, boş, GND. Besleme artı raya, veri D3'e, GND eksi raya gider. Üçüncü bacak kullanılmaz.",
+    "en": "Turn the DHT22 so that its grille faces you. From left to right: supply, data, unused, GND. The supply goes to the plus rail, the data leg to D3 and GND to the minus rail. The third leg stays empty."
    },
    "pins": [
     [
@@ -304,6 +304,10 @@
     [
      "dht",
      "GND"
+    ],
+    [
+     "uno",
+     "D3"
     ]
    ]
   },
@@ -339,8 +343,8 @@
   }
  ],
  "code": {
-  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <DHT.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nDHT sensor(3, DHT22);  // veri bacağı D3'te\n\nvoid setup() {\n  Serial.begin(9600);\n  sensor.begin();\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    Serial.println(\"Ekran bulunamadi\");\n    while (true) {\n    }\n  }\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  float temperature = sensor.readTemperature();\n  float humidity = sensor.readHumidity();\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 8);\n  if (isnan(temperature) || isnan(humidity)) {\n    screen.print(\"Sensor yok\");  // ekranın yazı tipinde Türkçe harf yok\n  } else {\n    screen.print(temperature, 1);\n    screen.print(\" C\");\n    screen.setCursor(0, 36);\n    screen.print(\"Nem %\");\n    screen.print(humidity, 0);\n  }\n  screen.display();\n  delay(2000);  // DHT22 iki saniyede bir yeni değer verir\n}\n",
-  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <DHT.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nDHT sensor(3, DHT22);  // data leg on D3\n\nvoid setup() {\n  Serial.begin(9600);\n  sensor.begin();\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    Serial.println(\"Screen not found\");\n    while (true) {\n    }\n  }\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  float temperature = sensor.readTemperature();\n  float humidity = sensor.readHumidity();\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 8);\n  if (isnan(temperature) || isnan(humidity)) {\n    screen.print(\"No sensor\");  // check the wires of the sensor\n  } else {\n    screen.print(temperature, 1);\n    screen.print(\" C\");\n    screen.setCursor(0, 36);\n    screen.print(\"RH %\");\n    screen.print(humidity, 0);\n  }\n  screen.display();\n  delay(2000);  // the DHT22 has a new value every two seconds\n}\n"
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <DHT.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nDHT sensor(3, DHT22);  // veri bacağı D3'te\n\nvoid setup() {\n  Serial.begin(9600);\n  sensor.begin();\n\n  Wire.begin();\n  Wire.beginTransmission(0x3C);  // ekran bu adreste cevap veriyor mu?\n  if (Wire.endTransmission() != 0) {\n    Serial.println(\"Ekran bulunamadi\");\n    while (true) {\n    }\n  }\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    Serial.println(\"Ekran icin bellek yetmedi\");\n    while (true) {\n    }\n  }\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  float temperature = sensor.readTemperature();\n  float humidity = sensor.readHumidity();\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 8);\n  if (isnan(temperature) || isnan(humidity)) {\n    screen.print(\"Sensor yok\");  // ekranın yazı tipinde Türkçe harf yok\n  } else {\n    screen.print(temperature, 1);\n    screen.print(\" C\");\n    screen.setCursor(0, 36);\n    screen.print(\"Nem %\");\n    screen.print(humidity, 0);\n  }\n  screen.display();\n  delay(2000);  // DHT22 iki saniyede bir yeni değer verir\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n#include <DHT.h>\n\nAdafruit_SSD1306 screen(128, 64, &Wire, -1);\nDHT sensor(3, DHT22);  // data leg on D3\n\nvoid setup() {\n  Serial.begin(9600);\n  sensor.begin();\n\n  Wire.begin();\n  Wire.beginTransmission(0x3C);  // does the screen answer at this address?\n  if (Wire.endTransmission() != 0) {\n    Serial.println(\"Screen not found\");\n    while (true) {\n    }\n  }\n  if (!screen.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {\n    Serial.println(\"Not enough memory for the screen\");\n    while (true) {\n    }\n  }\n  screen.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  float temperature = sensor.readTemperature();\n  float humidity = sensor.readHumidity();\n\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 8);\n  if (isnan(temperature) || isnan(humidity)) {\n    screen.print(\"No sensor\");  // check the wires of the sensor\n  } else {\n    screen.print(temperature, 1);\n    screen.print(\" C\");\n    screen.setCursor(0, 36);\n    screen.print(\"RH %\");\n    screen.print(humidity, 0);\n  }\n  screen.display();\n  delay(2000);  // the DHT22 has a new value every two seconds\n}\n"
  },
  "questions": [
   {
@@ -349,8 +353,8 @@
     "en": "The screen stays dark. What do you check first?"
    },
    "answer": {
-    "tr": "Önce GND ve VCC'nin yeri doğru mu, sonra SDA ile SCL yer değiştirmiş mi diye bak. İkisi de doğruysa modülün adresi 0x3D olabilir; programda 0x3C yerine onu dene.",
-    "en": "First check that GND and VCC are the right way round, then that SDA and SCL are not swapped. If both are right, the module may use the address 0x3D; try that instead of 0x3C."
+    "tr": "Önce GND ve VCC'nin yeri doğru mu, sonra SDA ile SCL yer değiştirmiş mi diye bak. İkisi de doğruysa modülün adresi 0x3D olabilir; programda iki yerde geçen 0x3C yerine onu dene.",
+    "en": "First check that GND and VCC are the right way round, then that SDA and SCL are not swapped. If both are right, the module may use the address 0x3D; try that in both places where the program says 0x3C."
    }
   },
   {

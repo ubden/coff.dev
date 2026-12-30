@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildNets, emptyProject, freshId, readProject, record, redo, snap, startHistory, toDesk, toItem, undo, writeProject, type Placed, type Turn } from '../src/index.ts';
+import { buildNets, emptyProject, freshId, pluggedHoles, readProject, record, redo, snap, startHistory, toDesk, toItem, undo, writeProject, type Placed, type Turn } from '../src/index.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const get = (id: string) => catalogue.get(id)!;
@@ -22,6 +22,14 @@ describe('places on the desk', () => {
     expect(nets.of('d', 'A')).toBe(nets.of('b', 'a3'));
     expect(nets.of('d', 'K')).toBe(nets.of('b', 'e4'));
     expect(nets.of('d', 'A')).not.toBe(nets.of('d', 'K'));
+  });
+
+  it('finds the hole although the position is off by a rounding error', () => {
+    const project = build({ b: { item: 'board', at: [0, 100] } });
+    for (const by of [-1e-9, 0, 1e-9]) {
+      const p: Placed = { uid: 'd', item: 'led', at: [2.54 * 3 - 1.23 + by, 100 + 2.54 - 8 + by], rot: 0 };
+      expect(pluggedHoles(p, get('led'), project.items[0]!, get('board'))).toEqual([['A', 'a3'], ['K', 'a4']]);
+    }
   });
 
   it('uses the grid elsewhere', () => expect(snap({ uid: 'd', item: 'led', at: [1.4, 2.4], rot: 0 }, get('led'), emptyProject(''), catalogue)).toEqual([1.27, 2.54]));

@@ -1,4 +1,5 @@
 export * from './project.ts';
+export * from './arrange.ts';
 export * from './nets.ts';
 export * from './rules.ts';
 export * from './fit.ts';

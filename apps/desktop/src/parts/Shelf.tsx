@@ -1,4 +1,4 @@
-import { titleOf, type Category } from '@coff/catalog';
+import { fold, titleOf, type Category } from '@coff/catalog';
 import { useDeferredValue, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
 import { useApp, useText } from '../store.ts';
@@ -10,13 +10,12 @@ const ORDER = Object.keys(CATEGORY) as Category[];
 
 /** Entries that hold every typed word somewhere in their name, brand, chip or description. */
 export function searchEntries(query: string, category: Category | null, lang: 'tr' | 'en'): Entry[] {
-  const low = (s: string) => s.toLocaleLowerCase(lang === 'tr' ? 'tr' : 'en');
-  const words = low(query).split(/\s+/).filter(Boolean);
+  const words = fold(query).split(/\s+/).filter(Boolean);
   return entries
     .filter((e) => !category || e.category === category)
     .map((e) => {
-      const name = low(`${e.brand} ${e.name} ${titleOf(e)[lang]}`);
-      const all = [name, name.toLowerCase(), low(e.id), low(e.chip ?? ''), ...(e.aliases ?? []).map(low), low(e.summary[lang]), low(CATEGORY[e.category][lang])].join(' ');
+      const name = fold(`${e.brand} ${e.name} ${titleOf(e)[lang]}`);
+      const all = [name, fold(e.id), fold(e.chip ?? ''), ...(e.aliases ?? []).map(fold), fold(e.summary[lang]), fold(CATEGORY[e.category][lang])].join(' ');
       if (!words.every((w) => all.includes(w))) return null;
       return { e, rank: words.length && words.every((w) => name.includes(w)) ? 0 : 1 };
     })
@@ -79,6 +78,8 @@ export function Shelf({ onTake }: { onTake: (entry: Entry, at: { x: number; y: n
       window.removeEventListener('pointerup', stop);
       window.removeEventListener('pointercancel', stop);
       setGhost(null);
+      // The click that belongs to this press comes right after it and must not count; later ones do.
+      setTimeout(() => (dragged.current = false));
       if (moved && e.type === 'pointerup') onTake(entry, { x: e.clientX, y: e.clientY });
     };
     window.addEventListener('pointermove', move);

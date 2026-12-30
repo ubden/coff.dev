@@ -1,6 +1,6 @@
 import type { Target } from '@coff/canvas';
 import { brandOf, titleOf, type Item, type PropValues } from '@coff/catalog';
-import { deskBox, emptyProject, fitPart, freshId, type End, type Project } from '@coff/project';
+import { beside, fitPart, freshId, type End, type Placed, type Project } from '@coff/project';
 import { useMemo, useState } from 'react';
 import { entries } from 'virtual:catalogue';
 import { Button } from '../parts/Button.tsx';
@@ -8,7 +8,7 @@ import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { Guide, Reasons } from '../parts/Inspector.tsx';
 import { LimitTable, PinFacts, PropFields } from '../parts/Pins.tsx';
-import { app, edit, go, loadItem, openProject, routeHash, useApp, useBoards, useItem, useText } from '../store.ts';
+import { app, edit, go, loadItem, routeHash, useApp, useBoards, useItem, useText } from '../store.ts';
 import { FIT, PIN_KIND, T } from '../texts.ts';
 
 const TABS = ['overview', 'pins', 'wiring', 'compat', 'sources'] as const;
@@ -48,7 +48,7 @@ function Page({ item }: { item: Item }) {
         <h1>{text(titleOf(item))}</h1>
         <p className="lead">{text(item.summary)}</p>
         <div className="actions">
-          <Button look="main" icon="plus" label={text(T.addToDesk)} onClick={() => void place(item)} />
+          <Button look="main" icon="plus" label={text(T.addToDesk)} onClick={() => void place(item, props)} />
         </div>
         {pin && (
           <div className="card">
@@ -158,17 +158,11 @@ function Sources({ item }: { item: Item }) {
 }
 
 /** Puts the item next to what is on the desk and goes there. */
-async function place(item: Item): Promise<void> {
-  const { history, items, id } = app();
+async function place(item: Item, props: PropValues): Promise<void> {
+  await Promise.all(app().history.now.items.map((i) => loadItem(i.item)));
+  const { history, items } = app();
   const now = history.now;
-  if (!now.items.length) return openProject({ ...emptyProject(now.name), items: [{ uid: 'i1', item: item.id, at: [0, 0], rot: 0 }] }, id);
-  await Promise.all(now.items.map((i) => loadItem(i.item)));
-  const boxes = now.items.flatMap((i) => {
-    const known = items.get(i.item);
-    return known ? [deskBox(i, known)] : [];
-  });
-  const right = Math.max(0, ...boxes.map((b) => b[0] + b[2]));
-  const top = Math.min(...boxes.map((b) => b[1]), Infinity);
-  edit({ ...now, items: [...now.items, { uid: freshId(now, 'i'), item: item.id, at: [right + 20, Number.isFinite(top) ? top : 0], rot: 0 }] });
+  const placed: Placed = { uid: freshId(now, 'i'), item: item.id, at: [0, 0], rot: 0, ...(Object.keys(props).length ? { props } : {}) };
+  edit({ ...now, items: [...now.items, beside(placed, now, items)] });
   go({ screen: 'desk' });
 }

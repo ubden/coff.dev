@@ -5,8 +5,8 @@ import {
   freshId,
   GRID,
   pinDirection,
-  pluggedHoles,
   snap,
+  together,
   toDesk,
   toItem,
   WIRE_COLORS,
@@ -28,6 +28,8 @@ const U = 10;
 const MIN_ZOOM = 1.1;
 const MAX_ZOOM = 60;
 const LIVE = 0x2fd86f;
+const PICKED = 0x6fd8ff;
+const EDGE = 0x0a1418;
 const MONO = 'JetBrains Mono, Consolas, monospace';
 const SANS = 'Instrument Sans Variable, Segoe UI, sans-serif';
 
@@ -71,7 +73,8 @@ interface WireView {
 }
 
 type Gesture =
-  | { kind: 'pan'; x: number; y: number; moved: boolean; keep: boolean }
+  /** `target`: what a click picks; undefined for buttons that only move the view. */
+  | { kind: 'pan'; x: number; y: number; moved: boolean; target: Target | null | undefined }
   | { kind: 'item'; uid: string; start: Point; moved: boolean; origin: Map<string, Point>; target: Target }
   | { kind: 'wire'; from: End; at: Point; moved: boolean; sticky: boolean }
   | { kind: 'pinch'; distance: number; middle: Point };
@@ -153,6 +156,7 @@ export class Desk {
     const size = new ResizeObserver(() => this.resize());
     size.observe(this.host);
     signal.addEventListener('abort', () => size.disconnect());
+    this.watchDensity();
     this.resize();
     this.sync();
   }
@@ -227,6 +231,15 @@ export class Desk {
     return true;
   }
 
+  /** Ends the wire at a pin that was picked elsewhere, for example in a list. */
+  finishWire(to: End): boolean {
+    if (this.gesture?.kind !== 'wire') return false;
+    const { from } = this.gesture;
+    this.stopWire();
+    this.connect(from, to);
+    return true;
+  }
+
   // View
 
   toWorld(clientX: number, clientY: number): Point {
@@ -275,6 +288,16 @@ export class Desk {
     this.invalidate();
   }
 
+  /** The window can move to a screen with other pixels while its size stays the same. */
+  private watchDensity(): void {
+    const { signal } = this.end;
+    const changed = () => {
+      this.resize();
+      this.watchDensity();
+    };
+    matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', changed, { signal, once: true });
+  }
+
   private resize(): void {
     const { clientWidth: w, clientHeight: h } = this.host;
     if (!w || !h) return;
@@ -314,6 +337,13 @@ export class Desk {
 
   private sync(): void {
     if (!this.ready) return;
+    const uids = new Set(this.project.items.map((i) => i.uid));
+    // What is being dragged stays under the pointer, whatever else changes meanwhile.
+    let held: ReadonlyMap<string, Point> | undefined;
+    if (this.gesture?.kind === 'item') {
+      if ([...this.gesture.origin.keys()].some((uid) => !uids.has(uid))) this.gesture = null;
+      else if (this.gesture.moved) held = this.gesture.origin;
+    }
     const present = new Set<string>();
     const moved = new Set<string>();
     this.project.items.forEach((placed) => {
@@ -327,7 +357,7 @@ export class Desk {
         this.itemLayer.addChild(view.sprite);
         this.glowLayer.addChild(view.glow);
         this.dotLayer.addChild(view.dots);
-      } else if (view.placed === placed && view.item === item) return;
+      } else if ((view.placed === placed || held?.has(placed.uid)) && view.item === item) return;
       moved.add(placed.uid);
       const redraw = view.item !== item || view.placed.props !== placed.props;
       if (redraw || view.placed.rot !== placed.rot) this.dropLabels(view);
@@ -351,6 +381,7 @@ export class Desk {
       view.labels?.destroy({ children: true });
       this.views.delete(uid);
     }
+    if (this.gesture?.kind === 'wire' && !this.views.has(this.gesture.from[0])) this.stopWire();
     this.syncWires(moved);
     this.syncLabels();
     this.drawMarks();
@@ -592,9 +623,14 @@ export class Desk {
   private drawMarks(): void {
     if (!this.ready) return;
     const g = this.marks.clear();
+    // Every mark has a dark edge, so that it can be seen on a white breadboard as well as on a dark board.
+    const stroke = (shape: () => Graphics, width: number, color: number, alpha: number) => {
+      shape().stroke({ width: (width + 0.22) * U, color: EDGE, alpha: alpha * 0.55 });
+      shape().stroke({ width: width * U, color, alpha });
+    };
     const ring = (end: End, color: number, r = 1.32, alpha = 1) => {
       const at = this.spot(end);
-      if (at) g.circle(at[0] * U, at[1] * U, r * U).stroke({ width: 0.24 * U, color, alpha });
+      if (at) stroke(() => g.circle(at[0] * U, at[1] * U, r * U), 0.24, color, alpha);
     };
     const frame = (uid: string, box: readonly [number, number, number, number], color: number, alpha: number, width: number) => {
       const view = this.views.get(uid);
@@ -603,11 +639,11 @@ export class Desk {
       const corners = ([[x, y], [x + w, y], [x + w, y + h], [x, y + h]] as Point[]).map((c) => toDesk(view.placed, view.item, c));
       const xs = corners.map((c) => c[0]);
       const ys = corners.map((c) => c[1]);
-      g.roundRect(Math.min(...xs) * U, Math.min(...ys) * U, (Math.max(...xs) - Math.min(...xs)) * U, (Math.max(...ys) - Math.min(...ys)) * U, 0.7 * U).stroke({ width: width * U, color, alpha });
+      stroke(() => g.roundRect(Math.min(...xs) * U, Math.min(...ys) * U, (Math.max(...xs) - Math.min(...xs)) * U, (Math.max(...ys) - Math.min(...ys)) * U, 0.7 * U), width, color, alpha);
     };
     const mark = (t: Target | null, strong: boolean) => {
       if (!t) return;
-      const color = strong ? 0xffffff : 0xbfd0d6;
+      const color = strong ? PICKED : 0xbfd0d6;
       if (t.type === 'pin') {
         ring([t.uid, t.pin], color, 1.32, strong ? 1 : 0.8);
         if (!strong) return;
@@ -622,10 +658,10 @@ export class Desk {
         if (hit) frame(t.uid, [hit.box[0] - 0.35, hit.box[1] - 0.35, hit.box[2] + 0.7, hit.box[3] + 0.7], color, strong ? 0.95 : 0.6, 0.2);
       } else if (t.type === 'item') {
         const view = this.views.get(t.uid);
-        if (view && strong) frame(t.uid, [-1.2, -1.2, view.item.size[0] + 2.4, view.item.size[1] + 2.4], 0x6fd8ff, 0.8, 0.22);
+        if (view && strong) frame(t.uid, [-1.2, -1.2, view.item.size[0] + 2.4, view.item.size[1] + 2.4], PICKED, 0.8, 0.22);
       } else {
         const view = this.wires.get(t.id);
-        if (view) line(g, view.points, 2, strong ? 0x6fd8ff : 0xffffff, strong ? 0.7 : 0.3);
+        if (view) line(g, view.points, 2, strong ? PICKED : 0xffffff, strong ? 0.7 : 0.3);
       }
     };
     mark(this.hovered, false);
@@ -655,7 +691,9 @@ export class Desk {
           best = [view.placed.uid, pin.id];
         }
       }
-      if (best && view.item.category !== 'breadboard') break;
+      // Holes under a part cannot be reached through it.
+      const [w0, h0] = view.item.size;
+      if (view.item.category !== 'breadboard' && (best || (u >= 0 && v >= 0 && u <= w0 && v <= h0))) break;
     }
     return best;
   }
@@ -694,13 +732,16 @@ export class Desk {
     if (this.pointers.size === 2) {
       const [a, b] = [...this.pointers.values()] as [Point, Point];
       this.stopWire();
+      const held = this.gesture?.kind === 'item' && this.gesture.moved;
       this.gesture = { kind: 'pinch', distance: Math.hypot(a[0] - b[0], a[1] - b[1]), middle: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
+      // The first finger only started to drag something: put it back.
+      if (held) this.sync();
       return;
     }
     const at = this.toWorld(e.clientX, e.clientY);
     if (this.gesture?.kind === 'wire' && this.gesture.sticky) return;
     if (e.button === 1 || e.button === 2) {
-      this.gesture = { kind: 'pan', x: e.clientX, y: e.clientY, moved: false, keep: true };
+      this.gesture = { kind: 'pan', x: e.clientX, y: e.clientY, moved: false, target: undefined };
       return;
     }
     const target = this.targetAt(at);
@@ -708,18 +749,10 @@ export class Desk {
       const end: End = [target.uid, target.pin];
       this.gesture = { kind: 'wire', from: end, at: this.spot(end)!, moved: false, sticky: false };
     } else if ((target?.type === 'item' || target?.type === 'symbol') && !this.onlyShow) {
-      const origin = new Map<string, Point>();
-      const view = this.views.get(target.uid)!;
-      origin.set(target.uid, view.placed.at);
-      // Parts in a breadboard travel with it.
-      if (view.item.category === 'breadboard')
-        for (const other of this.views.values()) if (other !== view && other.item.category !== 'breadboard' && pluggedHoles(other.placed, other.item, view.placed, view.item).length) origin.set(other.placed.uid, other.placed.at);
+      const along = [...together(this.project, this.items, target.uid)];
+      const origin = new Map(along.map((uid) => [uid, this.views.get(uid)!.placed.at]));
       this.gesture = { kind: 'item', uid: target.uid, start: at, moved: false, origin, target };
-    } else {
-      this.gesture = { kind: 'pan', x: e.clientX, y: e.clientY, moved: false, keep: false };
-      if (target) this.gesture.keep = true;
-      if (target) this.events.pick(target);
-    }
+    } else this.gesture = { kind: 'pan', x: e.clientX, y: e.clientY, moved: false, target };
   }
 
   private move(e: PointerEvent): void {
@@ -791,7 +824,7 @@ export class Desk {
     }
     if (g.kind === 'pan') {
       this.gesture = null;
-      if (!g.moved && !g.keep) this.events.pick(null);
+      if (!g.moved && g.target !== undefined) this.events.pick(g.target);
       return;
     }
     if (g.kind === 'item') {

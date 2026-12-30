@@ -8,7 +8,7 @@
       "fatal error: KeyboardController.h: No such file or directory"
     ],
     "match": [
-      "fatal error: [^\\s:]+\\.(h|hpp|hh): No such file or directory"
+      "[^\\s:]+\\.(h|hpp|hh): No such file or directory"
     ],
     "meaning": {
       "tr": "Programın #include satırında adı geçen dosya bilgisayarında yok. Çoğu zaman o parçanın kütüphanesi kurulmamıştır.",

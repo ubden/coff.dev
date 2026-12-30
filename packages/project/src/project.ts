@@ -102,9 +102,9 @@ function holeIndex(item: Item): HoleIndex | null {
     return null;
   }
   const cells = new Map<string, Pin[]>();
-  const key = (x: number, y: number) => `${Math.floor(x / GRID)},${Math.floor(y / GRID)}`;
+  const cell = (v: number) => Math.floor(v / GRID);
   for (const p of holes) {
-    const k = key(...p.at);
+    const k = `${cell(p.at[0])},${cell(p.at[1])}`;
     const list = cells.get(k);
     if (list) list.push(p);
     else cells.set(k, [p]);
@@ -112,9 +112,10 @@ function holeIndex(item: Item): HoleIndex | null {
   const find = ([x, y]: Point, reach: number): Pin | undefined => {
     let best: Pin | undefined;
     let bestD = reach;
-    for (const dx of [-GRID, 0, GRID])
-      for (const dy of [-GRID, 0, GRID])
-        for (const p of cells.get(key(x + dx, y + dy)) ?? []) {
+    // Neighbours are counted in whole cells: adding millimetres could step over one by a rounding error.
+    for (const dx of [-1, 0, 1])
+      for (const dy of [-1, 0, 1])
+        for (const p of cells.get(`${cell(x) + dx},${cell(y) + dy}`) ?? []) {
           const d = Math.hypot(p.at[0] - x, p.at[1] - y);
           if (d <= bestD) {
             bestD = d;
@@ -150,7 +151,7 @@ export function snap(p: Placed, item: Item, project: Project, items: Items): Poi
   return [round(Math.round(p.at[0] / step) * step), round(Math.round(p.at[1] / step) * step)];
 }
 
-const round = (v: number): number => Math.round(v * 1000) / 1000;
+export const round = (v: number): number => Math.round(v * 1000) / 1000;
 
 /** Short id that is not used in the project yet. */
 export function freshId(project: Project, prefix: string): string {

@@ -1,4 +1,4 @@
-import { BLEED, itemSolids, paintItem, PCB_THICKNESS, pcbMaterial, rectPath, type Item, type Material, type PlacedSolid, type PropValues } from '@coff/catalog';
+import { BLEED, itemSolids, paintItem, PCB_THICKNESS, pcbMaterial, rectPath, type Item, type Material, type PlacedSolid, type PropValues, type Solid } from '@coff/catalog';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -41,16 +41,25 @@ const LOOK: Record<Exclude<Material, `#${string}`>, Look> = {
 
 const look = (m: Material): Look => (m.startsWith('#') ? { color: m, rough: 0.5 } : LOOK[m as keyof typeof LOOK]);
 
-const plain = new Map<Material, THREE.Material>();
-const material = (m: Material): THREE.Material => {
-  let made = plain.get(m);
-  if (!made) {
-    const l = look(m);
-    made = new THREE.MeshStandardMaterial({ color: l.color, metalness: l.metal ?? 0, roughness: l.rough ?? 0.62, ...(l.glass ? { transparent: true, opacity: 0.86 } : {}) });
-    plain.set(m, made);
+/** Materials of one view. A renderer stays in memory for as long as a material it has drawn is not disposed. */
+export class Materials {
+  private readonly made = new Map<Material, THREE.Material>();
+
+  get(m: Material): THREE.Material {
+    let material = this.made.get(m);
+    if (!material) {
+      const l = look(m);
+      material = new THREE.MeshStandardMaterial({ color: l.color, metalness: l.metal ?? 0, roughness: l.rough ?? 0.62, ...(l.glass ? { transparent: true, opacity: 0.86 } : {}) });
+      this.made.set(m, material);
+    }
+    return material;
   }
-  return made;
-};
+
+  dispose(): void {
+    for (const m of this.made.values()) m.dispose();
+    this.made.clear();
+  }
+}
 
 /** How far the board stands above the surface it is placed on. */
 export function standing(item: Item): number {
@@ -71,13 +80,13 @@ export function pinTop(item: Item, style: string | undefined): number {
   return style === 'socket' ? board + 8.5 : board + 0.9;
 }
 
-export function itemHeight(item: Item, props?: PropValues): number {
-  let top = item.pcb ? standing(item) + PCB_THICKNESS : 0;
-  const base = top;
-  for (const { solid } of itemSolids(item, props)) {
-    if (solid.body === 'box' || solid.body === 'cylinder') top = Math.max(top, base + solid.z[1]);
-  }
-  return top;
+const topOf = (s: Solid): number => (s.body === 'dome' ? s.z + s.r : s.body === 'rod' ? Math.max(s.from[2], s.to[2]) + s.r : s.z[1]);
+
+/** Height of the whole item, or of one symbol on it, above the surface the item stands on. */
+export function itemHeight(item: Item, props?: PropValues, owner?: string): number {
+  const base = item.pcb ? standing(item) + PCB_THICKNESS : 0;
+  const solids = itemSolids(item, props).filter((s) => owner === undefined || s.owner === owner);
+  return Math.max(base, ...solids.map((s) => base + topOf(s.solid)));
 }
 
 function shapesOf(d: string): THREE.Shape[] {
@@ -119,11 +128,11 @@ function build(s: PlacedSolid, base: number): { side: THREE.BufferGeometry; top?
   }
   const [z0, z1] = [base + o.z[0], base + o.z[1]];
   if (o.body === 'cylinder') {
-    const side = new THREE.CylinderGeometry(o.r, o.r, z1 - z0, 40, 1, true);
+    const side = new THREE.CylinderGeometry(o.r, o.r, z1 - z0, 40);
     side.translate(x, (z0 + z1) / 2, y);
     const top = new THREE.CircleGeometry(o.r, 40);
     top.rotateX(-Math.PI / 2);
-    top.translate(x, z1, y);
+    top.translate(x, z1 + 0.004, y);
     return { side, top };
   }
   const [w, h] = o.size;
@@ -186,7 +195,7 @@ export interface Body {
 }
 
 /** Builds the body of an item once. Everything of one material becomes one mesh. */
-export function makeBody(item: Item, props: PropValues | undefined): Body {
+export function makeBody(item: Item, props: PropValues | undefined, materials: Materials): Body {
   const groups = new Map<Material, THREE.BufferGeometry[]>();
   const lids: THREE.BufferGeometry[] = [];
   const put = (m: Material, g: THREE.BufferGeometry) => {
@@ -226,7 +235,7 @@ export function makeBody(item: Item, props: PropValues | undefined): Body {
   }
 
   const parts: Body['parts'] = [];
-  for (const [m, list] of groups) parts.push({ geometry: mergeGeometries(list), material: material(m) });
+  for (const [m, list] of groups) parts.push({ geometry: mergeGeometries(list), material: materials.get(m) });
   const step = Math.min(14, 2048 / Math.max(item.size[0] + 2 * BLEED, item.size[1] + 2 * BLEED));
   const texture = new THREE.CanvasTexture(paintItem(item, props, step));
   texture.colorSpace = THREE.SRGBColorSpace;
