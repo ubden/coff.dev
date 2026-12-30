@@ -1,12 +1,14 @@
 import type { Desk, Target } from '@coff/canvas';
-import { beside, freshId, moveItem, snap, turnItem, withoutItem, writeProject, type End, type Placed, type Project } from '@coff/project';
+import { beside, freshId, moveItem, snap, turnItem, withoutItem, writeProject, type End, type Placed } from '@coff/project';
 import type { World } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Entry } from 'virtual:catalogue';
+import { fileName, handOver } from '../files.ts';
 import { Button } from '../parts/Button.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
+import { SheetDialog } from '../parts/SheetDialog.tsx';
 import { Shelf } from '../parts/Shelf.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
 import { SampleSource } from '../sample.ts';
@@ -31,6 +33,7 @@ export function DeskScreen() {
   const [solid, setSolid] = useState(false);
   const [sample, setSample] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; title: string; note: string } | null>(null);
+  const [sheet, setSheet] = useState(false);
   const [shelf, setShelf] = useState(() => window.innerWidth > 820);
 
   // Forget what is picked when it is gone, for example after an undo step.
@@ -71,7 +74,9 @@ export function DeskScreen() {
     // A number that is still being typed counts too.
     (document.activeElement as HTMLElement | null)?.blur();
     const now = app().history.now;
-    if (now.items.length) saveFile(now, text(T.untitled));
+    if (!now.items.length) return;
+    const name = now.name || text(T.untitled);
+    handOver(new Blob([writeProject({ ...now, name })], { type: 'application/json' }), `${fileName(name)}.coff`);
   };
 
   useEffect(() => {
@@ -130,6 +135,7 @@ export function DeskScreen() {
         <Button look="plain" icon="undo" label={`${text(T.undo)} (Ctrl+Z)`} disabled={!canUndo} onClick={undoStep} />
         <Button look="plain" icon="redo" label={`${text(T.redo)} (Ctrl+Y)`} disabled={!canRedo} onClick={redoStep} />
         <Button look="plain" icon="save" label={`${text(T.save)} (Ctrl+S)`} disabled={!project.items.length} onClick={save} />
+        <Button look="plain" icon="picture" label={text(T.takeOut)} disabled={!project.items.length} onClick={() => setSheet(true)} />
         <div className="switch" role="group">
           <button type="button" aria-pressed={!solid} onClick={() => setSolid(false)}>
             {text(T.flat)}
@@ -170,15 +176,8 @@ export function DeskScreen() {
           </div>
         )}
       </div>
+      {sheet && <SheetDialog project={project} items={items} onClose={() => setSheet(false)} />}
       <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setSolid(false), setWireFrom(e))} />
     </div>
   );
-}
-
-function saveFile(project: Project, fallback: string): void {
-  const name = project.name || fallback;
-  const url = URL.createObjectURL(new Blob([writeProject({ ...project, name })], { type: 'application/json' }));
-  const link = Object.assign(document.createElement('a'), { href: url, download: `${name.replace(/[\\/:*?"<>|]+/g, ' ').trim()}.coff` });
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

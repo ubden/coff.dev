@@ -1,5 +1,5 @@
 import type { Category, PinKind, Text } from '@coff/catalog';
-import type { FitLevel } from '@coff/project';
+import type { FitLevel, WireColor } from '@coff/project';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
 
@@ -36,6 +36,30 @@ export const T = {
   undo: t('Geri al', 'Undo'),
   redo: t('Yinele', 'Redo'),
   save: t('Dosyaya kaydet', 'Save to a file'),
+  // Taking the circuit out: picture, lists, paper
+  takeOut: t('Resim, liste ve yazdırma', 'Picture, lists and printing'),
+  groundWord: t('Zemin', 'Background'),
+  groundDark: t('Koyu', 'Dark'),
+  groundWhite: t('Beyaz', 'White'),
+  groundNone: t('Saydam', 'Clear'),
+  savePng: t('Resim kaydet (PNG)', 'Save a picture (PNG)'),
+  saveSvg: t('Çizim kaydet (SVG)', 'Save a drawing (SVG)'),
+  print: t('Yazdır ya da PDF yap', 'Print or make a PDF'),
+  partsListWord: t('Malzemeler', 'Parts'),
+  wireListWord: t('Bağlantılar', 'Connections'),
+  seatListWord: t('Breadboard’a takılanlar', 'Parts in the breadboard'),
+  part: t('Parça', 'Part'),
+  breadboard: t('Breadboard', 'Breadboard'),
+  holes: t('Bacak ve delik', 'Leg and hole'),
+  saveCsv: t('Tablo kaydet (CSV)', 'Save as a table (CSV)'),
+  count: t('Adet', 'Count'),
+  value: t('Değer', 'Value'),
+  brand: t('Marka', 'Brand'),
+  model: t('Model', 'Model'),
+  document: t('Belgesi', 'Document'),
+  from: t('Buradan', 'From'),
+  to: t('Buraya', 'To'),
+  // Views
   flat: t('Çizim', 'Drawing'),
   solid: t('3D', '3D'),
   zoomIn: t('Yakınlaştır', 'Zoom in'),
@@ -170,6 +194,17 @@ export const CATEGORY: Record<Category, Text> = {
   semiconductor: t('Transistör ve diyot', 'Transistors and diodes'),
   chip: t('Entegre', 'Chips'),
   power: t('Pil ve güç', 'Batteries and power'),
+};
+
+export const WIRE_COLOR: Record<WireColor, Text> = {
+  red: t('Kırmızı', 'Red'),
+  black: t('Siyah', 'Black'),
+  yellow: t('Sarı', 'Yellow'),
+  green: t('Yeşil', 'Green'),
+  blue: t('Mavi', 'Blue'),
+  orange: t('Turuncu', 'Orange'),
+  purple: t('Mor', 'Purple'),
+  white: t('Beyaz', 'White'),
 };
 
 export const PIN_KIND: Record<PinKind, Text> = {

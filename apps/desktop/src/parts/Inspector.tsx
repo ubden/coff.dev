@@ -3,8 +3,8 @@ import { brandOf, titleOf, type Item } from '@coff/catalog';
 import { buildNets, checkProject, fitPart, freshId, nameOf, pinKey, powerBudget, snap, turnItem, WIRE_COLORS, withoutItem, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
 import { WIRE_TONES } from '@coff/canvas';
 import { useMemo } from 'react';
-import { app, edit, go, useApp, useText } from '../store.ts';
-import { FIT, T } from '../texts.ts';
+import { app, edit, go, useText } from '../store.ts';
+import { FIT, T, WIRE_COLOR } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
 import { LimitTable, PinFacts, PropFields, useNumber } from './Pins.tsx';
@@ -319,7 +319,6 @@ export function Rest({ pins }: { pins: string[] }) {
 
 function WireCard({ project, items, wire, onPick }: Props & { wire: Wire }) {
   const text = useText();
-  const lang = useApp((s) => s.lang);
   const side = ([uid, pin]: End) => {
     const placed = project.items.find((i) => i.uid === uid);
     const item = placed && items.get(placed.item);
@@ -339,7 +338,7 @@ function WireCard({ project, items, wire, onPick }: Props & { wire: Wire }) {
       <h3>{text(T.color)}</h3>
       <div className="colors">
         {WIRE_COLORS.map((c) => (
-          <button key={c} type="button" aria-label={COLOR_NAMES[c][lang]} title={COLOR_NAMES[c][lang]} aria-pressed={wire.color === c} style={{ background: WIRE_TONES[c] }} onClick={() => edit({ ...project, wires: project.wires.map((w) => (w.id === wire.id ? { ...w, color: c } : w)) })} />
+          <button key={c} type="button" aria-label={text(WIRE_COLOR[c])} title={text(WIRE_COLOR[c])} aria-pressed={wire.color === c} style={{ background: WIRE_TONES[c] }} onClick={() => edit({ ...project, wires: project.wires.map((w) => (w.id === wire.id ? { ...w, color: c } : w)) })} />
         ))}
       </div>
       <div className="actions">
@@ -348,17 +347,6 @@ function WireCard({ project, items, wire, onPick }: Props & { wire: Wire }) {
     </>
   );
 }
-
-const COLOR_NAMES = {
-  red: { tr: 'Kırmızı', en: 'Red' },
-  black: { tr: 'Siyah', en: 'Black' },
-  yellow: { tr: 'Sarı', en: 'Yellow' },
-  green: { tr: 'Yeşil', en: 'Green' },
-  blue: { tr: 'Mavi', en: 'Blue' },
-  orange: { tr: 'Turuncu', en: 'Orange' },
-  purple: { tr: 'Mor', en: 'Purple' },
-  white: { tr: 'Beyaz', en: 'White' },
-} as const;
 
 export function duplicate(project: Project, placed: Placed, item: Item): string {
   const uid = freshId(project, 'i');

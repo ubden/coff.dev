@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest';
+import { namesOf, partsList, seatList, standsIn, toCsv, wireList } from '../src/index.ts';
+import { build, catalogue } from './fixtures.ts';
+
+const project = build({ u: 'uno', a: 'led', b: 'led', c: { item: 'led', props: { color: 'blue' } }, d: { item: 'led', name: 'Kapı' }, r: { item: 'resistor', props: { ohms: 4700 } } }, 'u.D2-r.1 r.2-a.A u.GND-a.K');
+
+describe('lists of a circuit', () => {
+  it('gives things of the same kind a number and leaves the others alone', () => {
+    const names = [...namesOf(project, catalogue, 'en').values()];
+    expect(new Set(names).size).toBe(names.length);
+    expect(names.filter((n) => n.endsWith('(1)') || n.endsWith('(2)'))).toHaveLength(2);
+    expect(names).toContain('Kapı');
+  });
+
+  it('counts parts with their value and adds the wires at the end', () => {
+    const lines = partsList(project, catalogue, 'tr');
+    expect(lines.find((l) => l.value === '4,7 kΩ')?.count).toBe(1);
+    expect(lines.at(-1)).toMatchObject({ count: 3, name: 'Jumper kablo' });
+    expect(partsList(project, catalogue, 'en').find((l) => l.value === '4.7 kΩ')).toBeDefined();
+  });
+
+  it('writes each wire with both ends', () => {
+    const wires = wireList(project, catalogue, 'en');
+    expect(wires).toHaveLength(3);
+    expect(wires[0]!.from).toMatch(/ D2$/);
+  });
+
+  it('knows what stands in a breadboard', () => {
+    const free = build({ b: { item: 'board', at: [0, 0] }, r: { item: 'resistor', at: [200, 200] } });
+    expect(seatList(free, catalogue, 'en')).toEqual([]);
+    const hole = catalogue.get('board')!.pins.find((p) => p.id === 'a3')!.at;
+    const leg = catalogue.get('resistor')!.pins[0]!.at;
+    const p = build({ b: { item: 'board', at: [0, 0] }, r: { item: 'resistor', at: [hole[0] - leg[0], hole[1] - leg[1]] } });
+    expect(standsIn(p.items[1]!, p, catalogue)?.holes[0]).toEqual([catalogue.get('resistor')!.pins[0]!.id, 'a3']);
+    expect(seatList(p, catalogue, 'en')[0]!.holes).toContain('→ a3');
+  });
+
+  it('writes tables that a spreadsheet opens without running anything', () => {
+    const file = toCsv([['a', 'b'], [2, '=1+1'], ['x;y', 'say "hi"']], 'tr');
+    expect(file.startsWith('\ufeff')).toBe(true);
+    expect(file.slice(1).split('\r\n')).toEqual(['a;b', "2;'=1+1", '"x;y";"say ""hi"""', '']);
+    expect(toCsv([['1,5', 2]], 'en')).toBe('\ufeff"1,5",2\r\n');
+  });
+});

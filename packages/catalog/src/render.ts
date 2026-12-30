@@ -14,7 +14,7 @@ export function toSvg(ops: Op[], box: [x: number, y: number, w: number, h: numbe
   const defs: string[] = [];
 
   const paint = (p: Paint): string => {
-    if (typeof p === 'string') return p;
+    if (typeof p === 'string') return escape(p);
     const id = `${prefix}${defs.length}`;
     const stops = p.stops.map(([o, c]) => `<stop offset="${n(o)}" stop-color="${c}"/>`).join('');
     if ('linear' in p) {
@@ -40,11 +40,11 @@ export function toSvg(ops: Op[], box: [x: number, y: number, w: number, h: numbe
           const turn = o.rot ? ` transform="rotate(${n(o.rot)} ${n(o.x)} ${n(o.y)})"` : '';
           return (
             `<text x="${n(o.x)}" y="${n(o.y + o.size * MIDDLE)}" font-family="${escape(o.mono ? MONO : SANS)}" font-size="${n(o.size)}"` +
-            ` font-weight="${o.weight}" fill="${o.color}" text-anchor="${anchor}"${turn}${opacity}>${escape(o.text)}</text>`
+            ` font-weight="${o.weight}" fill="${escape(o.color)}" text-anchor="${anchor}"${turn}${opacity}>${escape(o.text)}</text>`
           );
         }
         const fill = o.fill === undefined ? 'none' : paint(o.fill);
-        const stroke = o.stroke ? ` stroke="${o.stroke}" stroke-width="${n(o.width ?? 0.1)}"` : '';
+        const stroke = o.stroke ? ` stroke="${escape(o.stroke)}" stroke-width="${n(o.width ?? 0.1)}"` : '';
         const round = o.round ? ' stroke-linecap="round" stroke-linejoin="round"' : '';
         return `<path d="${o.d}" fill="${fill}"${stroke}${round}${opacity}/>`;
       })

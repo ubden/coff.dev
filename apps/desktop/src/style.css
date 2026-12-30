@@ -306,6 +306,43 @@ code, .code { font-variant-ligatures: none; }
 .licences summary code { float: right; color: var(--soft); }
 .licences pre { margin: 10px 0; padding: 14px; background: var(--deep); border-radius: 10px; white-space: pre-wrap; font: 400 12.5px/1.6 var(--mono); max-height: 320px; overflow: auto; }
 
+/* Picture, lists and paper */
+.sheet { width: min(980px, 100% - 32px); max-height: calc(100% - 32px); padding: 0; border: 1px solid var(--edge-strong); border-radius: 16px; background: var(--panel); color: var(--text); overflow: auto; }
+.sheet::backdrop { background: #060a0cb8; }
+.sheet-body { padding: 18px 22px 26px; }
+.sheet header, .sheet-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheet-frame { margin: 14px 0; display: grid; place-items: center; border-radius: 12px; min-height: 200px; }
+.sheet-frame img { display: block; max-width: 100%; max-height: 52vh; border-radius: 12px; box-shadow: 0 0 0 1px var(--edge); }
+.sheet-frame.none img { background: repeating-conic-gradient(#e4e9eb 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sheet-actions .switch { margin: 0 auto 0 0; }
+.sheet section { margin-top: 22px; }
+.sheet-title h3 { margin: 0; font-size: 16px; }
+.sheet table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 14.5px; }
+.sheet th { text-align: start; font-weight: 500; color: var(--soft); font-size: 13.5px; }
+.sheet th, .sheet td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--edge); vertical-align: top; }
+.sheet td:first-child { font-variant-numeric: tabular-nums; }
+.wire-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; box-shadow: 0 0 0 1px #0006; }
+@media print {
+  @page { margin: 14mm; }
+  html, body, #root { height: auto; }
+  body { background: #fff; }
+  #root > *:not(:has(.sheet)), .screen > *:not(:has(.sheet)), .desk > *:not(.sheet) { display: none !important; }
+  #root, .screen, .screen > .desk { display: block !important; overflow: visible; background: none; }
+  .sheet { position: absolute; inset: 0 auto auto 0; margin: 0; display: block; width: 100%; height: auto; max-width: none; max-height: none; border: 0; background: #fff; color: #16242a; overflow: visible; }
+  .sheet::backdrop, .sheet .button, .sheet-actions { display: none; }
+  .sheet-body { padding: 0; }
+  .sheet-frame { min-height: 0; }
+  .sheet-frame img { max-height: 110mm; border-radius: 0; box-shadow: none; }
+  .sheet table { font-size: 9.5pt; }
+  .sheet section { margin-top: 12px; }
+  .sheet-title { break-after: avoid; }
+  .sheet th { color: #55676f; }
+  .sheet th, .sheet td { border-color: #ccd5d9; padding-block: 2px; }
+  .sheet tr { break-inside: avoid; }
+  .wire-dot { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
 @media (max-width: 1080px) {
   .screen > .desk { grid-template-columns: 208px minmax(0, 1fr) 280px; }
   .screen > .desk.no-shelf { grid-template-columns: 0 minmax(0, 1fr) 280px; }
