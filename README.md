@@ -77,7 +77,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 ## What it can do
 
 **Build**
-- **80 boards and 310 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
+- **80 boards and 312 parts** of real products: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO and others. Every pin and chip can be clicked and explains itself. Limits come with their source; what nobody confirmed says "unknown".
 - **Another board in one step.** Put an ESP32 in the place of an Arduino: wires move to pins that can do the same work, the program follows, and a 5 V signal gets two resistors where the new board needs them.
 - **Mistakes are found while you wire:** short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current.
 
@@ -87,7 +87,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Displays, sensors and motors answer** to their usual libraries. Warm a sensor up with a slider, press on the display, point the remote.
 - **Robots** on wheels, tracks, two, four and six legs, an arm, a hand, a conveyor belt and a turret, in rooms with walls, lines, lamps and hills.
 - **WiFi inside of the lab.** Open the page of your board on a phone on the screen. The program does not reach the internet.
-- **Serial monitor, plotter, meter and oscilloscope.**
+- **Serial monitor, plotter, meter and oscilloscope,** and on the desk a signal generator and a supply with a current limit.
 - **Frequency and noise.** Put one lead on the input and one on the output: the meter draws how much of every frequency arrives, how far it shifts, and which part hisses the most.
 - **Real parts are never exact.** A resistor marked 1 kΩ may have 950 Ω. The meter shows how far your result can move and which part moves it the most, with the numbers of the makers.
 
@@ -109,7 +109,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. Templates, namespaces, classes built on other classes, destructors, unions and own operators do not work yet; the program tells you the line.
 - MicroPython behaves like version 1.25 and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
 - The Raspberry Pi 3, 4, 5 and Zero 2 W can be wired and checked, but run no program yet.
-- 192 of the 310 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
+- 193 of the 312 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing.
 - Bluetooth Low Energy, camera pictures and direct access to registers such as `PORTB` are not there yet.
 - Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.

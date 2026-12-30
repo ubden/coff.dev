@@ -1,4 +1,5 @@
 import { itemLights, limitOf, type Item } from '@coff/catalog';
+import { supplyLight } from './faces.ts';
 import { hasContacts, isFlat, isPulse, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Solved } from '@coff/project';
 
 /** Volts from which a pin counts as 1 where the maker names no level. */
@@ -22,6 +23,10 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
     if (pin.startsWith('closed:')) return { on: isClosed(hands.get(uid), item, pin.slice(7)) };
     if (!works) return undefined;
     if (pin === 'power') return { on: item.kind === 'board' || isFed(item, uid, solved) };
+    if (item.category === 'power') {
+      const light = supplyLight(item, placed.get(uid)!, pin, mean);
+      if (light) return light;
+    }
     const amps = solved.light(uid, pin === 'lit' ? 'A' : pin);
     if (amps !== undefined) return { on: amps > 1e-4, level: Math.min(1, Math.sqrt(Math.max(0, amps) / 0.01)), ...voltsOf(mean.volts(uid, pin)) };
     const p = item.pins.find((x) => x.id === pin);

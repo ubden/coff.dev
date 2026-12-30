@@ -62,8 +62,11 @@ export interface Pin {
   notes?: PinNote[];
   /** Stays empty in ordinary use, so no wire is suggested for it: interrupt outputs, extra buses. */
   optional?: true;
-  /** A `rail` whose voltage the user sets: with the setting `prop`, or with two resistors at the leg `pin`, which `volts` keeps at. */
-  adjustable?: { prop: string } | { pin: string; volts: number };
+  /**
+   * A `rail` whose voltage the user sets: with the setting `prop`, or with two resistors at the leg `pin`, which `volts`
+   * keeps at. `most`: the setting with the milliamperes that it never gives more of.
+   */
+  adjustable?: { prop: string; most?: string } | { pin: string; volts: number };
   /** Power input that never comes from a board, for example the motor supply of a driver. */
   ownSupply?: true;
   /** Limits of this pin where they differ from those of the whole item. */

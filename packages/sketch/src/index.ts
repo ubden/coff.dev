@@ -6,6 +6,7 @@ export * from './core.ts';
 export * from './engine.ts';
 export * from './net.ts';
 export { Disk, diskAt, PYTHON_KEYWORDS, speaksPython, wordsForPython } from './python/index.ts';
+export { FONT } from './libraries/font.ts';
 export { Talk } from './talk.ts';
 export { Ear } from './uart.ts';
 export * from './esp.ts';

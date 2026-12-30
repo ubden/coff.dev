@@ -29,10 +29,11 @@ export interface Works {
   until?: number;
   /** For "amplifiers" with a fixed amplification. The output rests at half the supply or at `reference`. */
   gain?: number;
-  /** For "shunt": the volts it holds between `reference` and `anode`. */
+  /** For "shunt": the volts it holds between `reference` and `anode`. For "signal": the most volts above or below zero that it can give. */
   volts?: number;
-  /** For "current-sensor": the share of the supply that its output moves for each ampere, and the resistance on the way of the current. */
+  /** For "current-sensor": the share of the supply that its output moves for each ampere. */
   perAmp?: number;
+  /** For "current-sensor" the resistance on the way of the current, for "signal" the one at its output. */
   ohms?: number;
   /** Share of the supply at which an input turns to 1 and back to 0, or fixed volts. Without it both are at half the supply. */
   levels?: { up: number; down: number; of?: 'supply' | 'volts' };
@@ -181,6 +182,11 @@ export const WORKS = {
   switches: { on: 'many', one: 'many', other: 'many' },
   /** Shows what it measures as a voltage, see `gives`. */
   sensor: {},
+  /**
+   * A signal generator with the resistance `ohms` at each output. Its settings are `shape`, `hertz`, `volts` from the
+   * lowest to the highest point, and `middle`. Those of a second output have a 2 at the end.
+   */
+  signal: { out: 'many', minus: 'many' },
   /** Shows the current from `plus` to `minus` as a voltage around half the supply, see `perAmp` and `ohms`: ACS712. */
   'current-sensor': { plus: 'many', minus: 'many', out: 'one' },
   /** A pulse at `trigger` sends a sound, and `echo` is 1 for as long as the sound is under way. */
@@ -313,8 +319,9 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   if ((works.until !== undefined) !== (works.as === 'one-shots') || (works.until !== undefined && !(works.until > 0.1 && works.until < 1))) bad('"until" belongs to "one-shots" and is a share between 0.1 and 1');
   if (works.gain !== undefined && (works.as !== 'amplifiers' || !(works.gain > 0))) bad('"gain" belongs to "amplifiers" and is above 0');
   if (jobOf(works, 'reference').length && works.as === 'amplifiers' && !works.gain) bad('"reference" needs a "gain"');
-  if (works.as === 'current-sensor' ? !works.perAmp || !(works.ohms! > 0) : works.perAmp !== undefined || works.ohms !== undefined) bad('"perAmp" and "ohms" belong to the behaviour "current-sensor"');
-  if ((works.as === 'shunt') !== !!works.volts) bad('"volts" belongs to the behaviour "shunt"');
+  if ((works.as === 'current-sensor') !== !!works.perAmp) bad('"perAmp" belongs to the behaviour "current-sensor"');
+  if (works.as === 'current-sensor' || works.as === 'signal' ? !(works.ohms! > 0) : works.ohms !== undefined) bad('"ohms" belongs to the behaviours "current-sensor" and "signal"');
+  if (['shunt', 'signal'].includes(works.as) !== !!works.volts) bad('"volts" belongs to the behaviours "shunt" and "signal"');
   if (works.tails && !['digit-driver', 'digit-counter'].includes(works.as)) bad('"tails" belongs to a digit');
   if (works.levels) {
     const { up, down, of } = works.levels;
@@ -415,4 +422,5 @@ const SIDE_BY_SIDE: Partial<Record<WorksName, string[]>> = {
   'half-bridges': ['in', 'on', 'out'],
   'h-bridges': ['in', 'out'],
   'level-shifter': ['high', 'low'],
+  signal: ['out', 'minus'],
 };

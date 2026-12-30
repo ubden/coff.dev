@@ -1,10 +1,11 @@
-import { limitOf, type Item } from '@coff/catalog';
-import { ledLimit, ledsOf } from './circuit.ts';
+import { limitOf, propOf, type Item } from '@coff/catalog';
+import { currentLimit, ledLimit, ledsOf } from './circuit.ts';
 import { Equations } from './math.ts';
 import { buildNets, buildPieces, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 
-export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil';
+/** `limited`: a supply that holds its current and lowers its voltage. `value` and `max` are the volts it gives and the ones it should. */
+export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited';
 
 export interface Overload {
   kind: Trouble;
@@ -83,7 +84,13 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
     }
     let together = 0;
     for (const p of item.pins) {
-      if (p.kind === 'rail') check('rail', uid, milliamps(p.id), limitOf(item, 'railMilliampsMax', { pin: p })?.value, p.id);
+      const most = currentLimit({ placed, item, pin: p });
+      if (most !== undefined && p.adjustable && 'prop' in p.adjustable) {
+        const volts = propOf(item, placed.props, p.adjustable.prop) as number;
+        const minus = item.pins.find((o) => o.kind === 'ground');
+        const now = (solved.volts(uid, p.id) ?? 0) - ((minus && solved.volts(uid, minus.id)) ?? 0);
+        if (Math.abs(solved.amps(uid, p.id)) * 1000 > most * 0.98 && now < volts * 0.98) out.push({ kind: 'limited', uid, value: now, max: volts, pin: p.id });
+      } else if (p.kind === 'rail') check('rail', uid, milliamps(p.id), limitOf(item, 'railMilliampsMax', { pin: p })?.value, p.id);
       else if (item.kind === 'board' && p.kind === 'io') {
         const value = milliamps(p.id);
         together += value;

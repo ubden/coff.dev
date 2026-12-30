@@ -1,12 +1,13 @@
 import { isDevice, jobOf, limitOf, propOf, senseOf, type Item } from '@coff/catalog';
 import { buildChip, type Chip, type Turn } from './chips.ts';
-import { isDiode, ledLimit, ledsOf } from './circuit.ts';
+import { currentLimit, isDiode, ledLimit, ledsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import { buttonsOf } from './grips.ts';
 import { Block, Brake, Capacitor, Coil, Contact, Curve, junction, Line, Reader, Store, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
+import { signalsOf, Signal } from './signal.ts';
 import { overloadsOf, wireAmps, type Solved } from './solved.ts';
 import { closer, fanOf, GRAINS, HEAT, sweepOf, wide, type Fan, type NoSweep, type Sweep } from './sweep.ts';
 
@@ -216,6 +217,8 @@ export class Bench {
   /** Capacitors and coils. */
   private readonly stores: Store[] = [];
   private coils = 0;
+  /** Signal generators. */
+  private readonly signals: Signal[] = [];
   private readonly chips: Chip[] = [];
   /** Nodes whose number is no voltage but how hard an amplifier pulls, from -1 to 1. */
   private readonly pulls: number[] = [];
@@ -324,6 +327,7 @@ export class Bench {
     [this.flows, this.before] = [flow(), flow()];
     [this.slow, this.heavy] = [new Float64Array(all), new Float64Array(all)];
     if (earlier) this.inherit(earlier);
+    for (const s of this.signals) s.go(this.time);
     this.setHands(hands);
   }
 
@@ -621,7 +625,10 @@ export class Bench {
       const into = item.pins.find((o) => o.kind === 'supply');
       if (!into) {
         this.zeros.push(this.nodeOf(uid, base));
-        this.source(uid, p.id, base, own);
+        const most = currentLimit({ placed, item, pin: p });
+        // Above its current it lowers the voltage, and it never takes anything back.
+        if (most !== undefined) this.block(uid, [p.id, base], ([o, b]) => ((amps) => [-amps, amps])(Math.max(0, Math.min(most / 1000, (own - (o! - b!)) / SOURCE_OHMS))));
+        else this.source(uid, p.id, base, own);
         continue;
       }
       // It takes from its input what it gives. One that switches turns volts into amperes instead of heat.
@@ -695,6 +702,13 @@ export class Bench {
       const out = jobOf(item.works, 'out');
       // Its pins are open until the chip answers on them. Those of I2C are carried as whole messages.
       for (const p of item.pins) if (wired(p.id) && (out.includes(p.id) || p.kind === 'output' || (p.kind === 'io' && !item.i2c))) this.pin(uid, p.id, ground.id, 5);
+    }
+    if (item.works?.as === 'signal') {
+      for (const set of signalsOf(item, placed)) {
+        this.zeros.push(this.nodeOf(uid, set.minus));
+        if (wired(set.pin)) this.signals.push(new Signal(line(uid, set.pin, set.minus, item.works.ohms!), set));
+      }
+      return;
     }
     if (item.works) {
       const chip = buildChip(item.works, {
@@ -980,7 +994,7 @@ export class Bench {
 
   /** Works out the very moment after something switched. Chips that answer switch again. */
   private jump(rest = false): void {
-    const steady = !this.stores.length;
+    const steady = !this.stores.length && this.slope === Infinity;
     const seen: string[] = [];
     for (let round = 0; ; round++) {
       for (const s of this.stores) rest ? s.rest() : s.hold();
@@ -1019,6 +1033,7 @@ export class Bench {
   private key(): string {
     let key = this.scene;
     for (const [part, p] of this.pulses) if (p.on) key += `^${part.nodes[0]}`;
+    for (const s of this.signals) key += `~${s.line.volts}`;
     for (const c of this.chips) {
       let bits = 0;
       for (const b of c.bits) bits = 2 * bits + (b ? 1 : 0);
@@ -1094,6 +1109,7 @@ export class Bench {
   private nextEdge(): number {
     let next = Infinity;
     for (const p of this.pulses.values()) next = Math.min(next, p.next);
+    for (const s of this.signals) next = Math.min(next, s.next);
     for (const c of this.chips) next = Math.min(next, c.alarm);
     for (const until of this.naps.values()) if (until) next = Math.min(next, until);
     return next;
@@ -1109,6 +1125,7 @@ export class Bench {
       }
       part.volts = p.on ? p.volts : 0;
     }
+    for (const s of this.signals) if (s.next <= this.time + 1e-12) s.go(this.time);
     for (const c of this.chips) {
       if (c.alarm > this.time + 1e-12) continue;
       c.alarm = Infinity;
@@ -1116,6 +1133,13 @@ export class Bench {
     }
     for (const [c, until] of this.naps) if (until <= this.time + 1e-12) this.naps.set(c, 0);
     this.sudden = true;
+  }
+
+  /** The longest step with which the signals still look round. Infinity: none of them moves between two edges. */
+  private get slope(): number {
+    let step = Infinity;
+    for (const s of this.signals) step = Math.min(step, s.step);
+    return step;
   }
 
   /** Goes on for one step, at most to `end`. */
@@ -1129,7 +1153,8 @@ export class Bench {
       if (edge <= this.time + 1e-12) this.edges();
       return;
     }
-    if (!this.stores.length) {
+    const slowest = this.slope;
+    if (!this.stores.length && slowest === Infinity) {
       // Nothing moves between two edges.
       this.measure(most, false);
       this.hear(most);
@@ -1140,10 +1165,11 @@ export class Bench {
     }
     // Where the last state was hard to find, the next one is too, and shorter steps do not help.
     const hurry = !this.slowly;
-    let h = Math.min(this.step, most);
+    let h = Math.min(this.step, most, slowest);
     let far = 0;
     for (let tries = 0; ; tries++) {
       for (const s of this.stores) s.step(h, this.soft);
+      for (const s of this.signals) s.line.volts = s.at(this.time + h);
       // Where the circuit is about to flip over, a short step finds the moment faster than a long search.
       if (!this.settle(this.v, hurry && h > FLIP)) {
         if (h < 1e-10) return void (this.lost = true);
@@ -1248,7 +1274,7 @@ export class Bench {
       if (i % 16 === 0 && performance.now() > stop) break;
     }
     // Without anything that moves a short does not need time to show.
-    const waits = this.pulses.size > 0 || this.naps.size > 0 || this.chips.some((c) => c.alarm < Infinity);
+    const waits = this.pulses.size > 0 || this.naps.size > 0 || this.signals.some((s) => s.shape !== 'flat') || this.chips.some((c) => c.alarm < Infinity);
     if (!this.stores.length && !waits && !this.short && !this.lost) this.checkShort();
     this.still = !!this.short || this.lost || (!this.sudden && !waits && this.stores.every((s) => s.settled));
     return this.time - start;
@@ -1276,6 +1302,8 @@ export class Bench {
     // A pin that switches holds its mean, as behind a filter.
     for (const [part, p] of calm.pulses) part.volts = p.volts * p.duty;
     calm.pulses.clear();
+    // A signal generator is only the voltage around which it swings.
+    for (const s of calm.signals.splice(0)) s.rest();
     calm.rest();
     return calm.short || calm.lost ? undefined : calm;
   }

@@ -77,7 +77,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 ## Neler yapar
 
 **Kur**
-- **80 kart ve 310 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
+- **80 kart ve 312 parça**, hepsi gerçek ürün: Arduino, ESP32, Raspberry Pi, Pico, STM32, Teensy, micro:bit, Deneyap Kart, XIAO ve başkaları. Her pin ve entegre tıklanır, kendini anlatır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - **Tek adımda başka kart.** Arduino'nun yerine ESP32 koy: kablolar aynı işi yapan pinlere geçer, program uyar, yeni kart istiyorsa 5 V'luk sinyale iki direnç eklenir.
 - **Hatalar sen kablo çekerken bulunur:** kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım.
 
@@ -87,7 +87,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Ekranlar, sensörler ve motorlar** bilinen kütüphaneleriyle karşılık verir. Kaydırıcıyla sensörü ısıt, ekrana dokun, kumandaya bas.
 - **Robotlar:** tekerlekli, paletli, iki, dört ve altı bacaklı robotlar, robot kol, el, konveyör ve taret; duvarlı, çizgili, lambalı ve yokuşlu yerlerde.
 - **Lab içinde WiFi.** Kartının sayfasını ekrandaki telefonda aç. Program internete çıkmaz.
-- **Seri ekran, çizici, ölçü aleti ve osiloskop.**
+- **Seri ekran, çizici, ölçü aleti ve osiloskop,** masada da sinyal üreteci ve akım sınırlı güç kaynağı.
 - **Frekans ve gürültü.** Bir ucu girişe, bir ucu çıkışa tak: ölçü aleti her frekansın ne kadarının geçtiğini, ne kadar kaydığını ve en çok hangi parçanın hışırdadığını çizer.
 - **Gerçek parça hiç tam değildir.** Üstünde 1 kΩ yazan direnç 950 Ω çıkabilir. Ölçü aleti sonucun ne kadar oynayabileceğini ve en çok hangi parçanın oynattığını üreticilerin sayılarıyla gösterir.
 
@@ -109,7 +109,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Şablonlar, isim alanları, başka sınıftan türeyen sınıflar, yıkıcılar, union ve kendi işleçlerin henüz çalışmaz; program hangi satır olduğunu söyler.
 - MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
 - Raspberry Pi 3, 4, 5 ve Zero 2 W kablolanır ve denetlenir ama henüz program çalıştırmaz.
-- 310 parçanın 192'sinde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
+- 312 parçanın 193'ünde çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
 - Bluetooth Low Energy, kamera görüntüsü ve `PORTB` gibi kayıtlara doğrudan erişim henüz yok.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.

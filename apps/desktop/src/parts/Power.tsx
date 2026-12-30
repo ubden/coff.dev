@@ -425,8 +425,8 @@ export function Overloads({ solved, uid, project, items, onPick }: PowerState & 
         const item = placed && items?.get(placed.item);
         return (
           <li key={o.uid + o.kind + (o.pin ?? '')}>
-            <button type="button" className="finding danger" onClick={() => onPick?.({ type: 'item', uid: o.uid })}>
-              <Icon name="danger" />
+            <button type="button" className={`finding ${o.kind === 'limited' ? 'caution' : 'danger'}`} onClick={() => onPick?.({ type: 'item', uid: o.uid })}>
+              <Icon name={o.kind === 'limited' ? 'warn' : 'danger'} />
               <span>
                 {placed && item && <strong>{text(nameOf(placed, item))}</strong>}
                 {say(o)}

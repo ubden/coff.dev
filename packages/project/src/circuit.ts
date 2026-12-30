@@ -70,8 +70,15 @@ export function sideOf(c: Contact): string {
 
 const isPower = (item: Item): boolean => item.category === 'power';
 
-/** A source is a board or a battery. A regulator gives a voltage too, but lives on another source. */
-export const givesPower = (item: Item): boolean => item.kind === 'board' || (item.pins.some((p) => p.kind === 'rail' && (p.volts !== undefined || p.adjustable)) && !item.pins.some((p) => p.kind === 'supply'));
+/** The most milliamperes that a supply gives at this pin, where a person sets them. */
+export function currentLimit({ item, placed, pin }: Contact): number | undefined {
+  const set = pin.adjustable;
+  const most = set && 'prop' in set && set.most ? propOf(item, placed.props, set.most) : undefined;
+  return typeof most === 'number' ? most : undefined;
+}
+
+/** A source is a board, a battery or a signal generator. A regulator gives a voltage too, but lives on another source. */
+export const givesPower = (item: Item): boolean => item.kind === 'board' || item.works?.as === 'signal' || (item.pins.some((p) => p.kind === 'rail' && (p.volts !== undefined || p.adjustable)) && !item.pins.some((p) => p.kind === 'supply'));
 
 const worse = (a: How, b: How): How => (a === 'turned' || b === 'turned' ? 'turned' : a === 'closed' || b === 'closed' ? 'closed' : 'wire');
 export const worst = (...list: How[]): How => list.reduce(worse, 'wire');

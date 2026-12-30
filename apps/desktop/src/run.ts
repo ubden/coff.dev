@@ -2,6 +2,7 @@ import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catal
 import { Bench, isKnob, meanOf, type AllHands, type End, type Fan, type Items, type NoSweep, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, keepStored, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
+import { signalFace } from './faces.ts';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
 
@@ -71,7 +72,7 @@ export class Run {
         const sound = this.sounds.get(uid);
         return sound && { on: true, level: sound.volume };
       },
-      screen: (uid) => this.rig.wiring.picture(uid),
+      screen: (uid) => this.rig.wiring.picture(uid) ?? signalFace(this.itemOf(uid), this.project.items.find((i) => i.uid === uid)),
       turn: (uid) => this.turnOf(uid),
       lean: (uid) => (this.senses(uid, 'across') ? [this.bench.sense(uid, 'across') / 100, this.bench.sense(uid, 'along') / 100] : undefined),
       wire: (id) => this.now.wire!(id),

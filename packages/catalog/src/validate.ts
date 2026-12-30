@@ -4,7 +4,7 @@ import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { checkSenses } from './senses.ts';
 import { SYMBOLS, type Shape } from './symbols/index.ts';
 import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
-import { checkWorks } from './works.ts';
+import { checkWorks, jobOf } from './works.ts';
 
 const KINDS = ['board', 'part'];
 const CATEGORIES = ['board', 'breadboard', 'passive', 'led', 'switch', 'sensor', 'display', 'motor', 'sound', 'driver', 'module', 'semiconductor', 'chip', 'power'];
@@ -16,7 +16,7 @@ const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
-const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper', 'motor', 'photodiode', 'shunt']);
+const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper', 'motor', 'photodiode', 'shunt', 'signal']);
 
 /** Limits that only mean something next to others: each one needs all of the names behind it. */
 const NEEDS: Partial<Record<LimitName, readonly LimitName[]>> = {
@@ -138,6 +138,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     if (p.adjustable) {
       if (p.kind !== 'rail') bad(where, '"adjustable" only makes sense for a rail');
       if ('prop' in p.adjustable ? item.props?.[p.adjustable.prop]?.type !== 'number' : !item.pins.some((o) => o.id === (p.adjustable as { pin: string }).pin) || !(p.adjustable.volts > 0)) bad(where, '"adjustable" needs a prop with a number, or another pin and its volts');
+      if ('most' in p.adjustable && item.props?.[p.adjustable.most!]?.type !== 'number') bad(where, '"most" needs a prop with a number');
     }
     if (p.ownSupply && p.kind !== 'supply') bad(where, '"ownSupply" only makes sense for a supply pin');
     if (point(where, p.at)) {
@@ -220,6 +221,13 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   checkSenses(item, (what) => bad('senses', what));
   if (item.works) {
     checkWorks(item.works, pins, new Set(item.senses?.map((s) => s.id)), (what) => bad('works', what));
+    if (item.works.as === 'signal')
+      jobOf(item.works, 'out').forEach((_, i) => {
+        for (const [word, type] of [['shape', 'choice'], ['hertz', 'number'], ['volts', 'number'], ['middle', 'number']] as const) {
+          const name = i ? `${word}${i + 1}` : word;
+          if (item.props?.[name]?.type !== type) bad('works', `"signal" needs the prop "${name}" (${type})`);
+        }
+      });
     cites('works', item.works.source);
     for (const kind of ['supply', 'ground']) if (!NO_SUPPLY.has(item.works.as) && !item.pins.some((p) => p.kind === kind)) bad('works', `needs a pin of the kind "${kind}"`);
   }

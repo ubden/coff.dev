@@ -277,9 +277,9 @@ const RED = '#ff3b2e';
 /**
  * Digits made of seven bars, dark until something lights them. `points: false` leaves out the dot behind each digit.
  * `by`: what lights the bars. "pin": the legs a to g and DP of a single digit. "light": the chip on the part, which
- * calls them "0a" to "3g", "0dp" and "colon".
+ * calls them "0a" to "3g", "0dp" and "colon". With a `name`, for a part with several of them, they are "name:0a".
  */
-export const digits = define<{ count: number; w: number; h: number; digit: [w: number, h: number]; pitch: number; colon?: boolean; points?: boolean; tone?: string; off?: string; height?: number; by?: 'pin' | 'light'; color?: string }>({
+export const digits = define<{ count: number; w: number; h: number; digit: [w: number, h: number]; pitch: number; colon?: boolean; points?: boolean; tone?: string; off?: string; height?: number; by?: 'pin' | 'light'; name?: string; color?: string }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 0.3, p.height ?? 7);
@@ -298,11 +298,12 @@ export const digits = define<{ count: number; w: number; h: number; digit: [w: n
     if (!p.by) return [];
     const { t, bars: all, dot } = bars(p.digit);
     const color = p.color ?? RED;
+    const own = p.name ? `${p.name}:` : '';
     const list: Light[] = [];
     for (let i = 0; i < p.count; i++) {
       const dx = (i - (p.count - 1) / 2) * p.pitch;
-      for (const [name, [from, to]] of Object.entries(all)) list.push({ at: [from[0] + dx, from[1]], to: [to[0] + dx, to[1]], r: t / 2, color, signal: p.by === 'pin' ? `pin:${name}` : `light:${i}${name}` });
-      if (p.points !== false) list.push({ at: [dot[0] + dx, dot[1]], r: t * 0.5, color, signal: p.by === 'pin' ? 'pin:DP' : `light:${i}dp` });
+      for (const [name, [from, to]] of Object.entries(all)) list.push({ at: [from[0] + dx, from[1]], to: [to[0] + dx, to[1]], r: t / 2, color, signal: p.by === 'pin' ? `pin:${name}` : `light:${own}${i}${name}` });
+      if (p.points !== false) list.push({ at: [dot[0] + dx, dot[1]], r: t * 0.5, color, signal: p.by === 'pin' ? 'pin:DP' : `light:${own}${i}dp` });
     }
     if (p.colon) for (const at of colon(p.digit[1])) list.push({ at, r: t / 2, color, signal: 'light:colon' });
     return list;

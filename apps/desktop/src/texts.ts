@@ -402,6 +402,7 @@ export const OVERLOAD: Record<Trouble, Text> = {
   switch: t('{0} bacağından {1} mA geçiyor, en çok {2} mA dayanır.', '{1} mA flow through leg {0}, it survives {2} mA.'),
   coil: t('Motor ısınır: {0} ucundan {1} mA geçiyor, bobini {2} mA için. Sürücünün akım ayarını düşür.', 'The motor gets hot: {1} mA flow through {0}, its coil is made for {2} mA. Turn the current of the driver down.'),
   volts: t('Gerilim fazla: {1} V geliyor, en çok {2} V ister.', 'Too many volts: it gets {1} V and takes {2} V at most.'),
+  limited: t('Akım sınırında: devre daha çok istiyor, bu yüzden {2} V yerine {1} V veriyor. Kısa devre yoksa sınırı büyüt.', 'At its current limit: the circuit wants more, so it gives {1} V instead of {2} V. If nothing is shorted, raise the limit.'),
 };
 
 /** Plain words for functions the user meets on pins. */

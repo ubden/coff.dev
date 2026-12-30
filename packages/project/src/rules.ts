@@ -1,8 +1,9 @@
 import { limitOf, titleOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
-import { Circuit, givesPower, isDiode, isSignal, ledLimit, ledsOf, sideOf, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
+import { Circuit, currentLimit, givesPower, isDiode, isSignal, ledLimit, ledsOf, sideOf, worst, type How, type Known, type Rail, type Stop } from './circuit.ts';
 import { shopOhms } from './calc.ts';
 import type { Contact } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
+import { signalsOf } from './signal.ts';
 
 export interface Finding {
   rule: string;
@@ -96,6 +97,8 @@ export function checkProject(project: Project, items: Items): Finding[] {
   const limitAt = (c: Contact, which: LimitName): number | undefined => limitOf(c.item, which, { ...c, volts: fedWith(c) })?.value;
   /** Voltage at which an item drives its signals. */
   const level = (c: Contact): number | undefined => {
+    const signal = signalsOf(c.item, c.placed).find((s) => s.pin === c.pin.id);
+    if (signal) return signal.middle + signal.reach;
     const own = limitOf(c.item, 'outputVoltsMax', c) ?? limitOf(c.item, 'logicVolts', c);
     if (own) return own.value;
     return c.item.kind === 'board' ? undefined : fedWith(c);
@@ -183,6 +186,36 @@ export function checkProject(project: Project, items: Items): Finding[] {
         [end(a), end(other)],
       );
     }
+    // A signal generator that gives a chip less than zero volts
+    for (const c of k.real)
+      for (const signal of signalsOf(c.item, c.placed)) {
+        const lowest = signal.middle - signal.reach;
+        if (signal.pin !== c.pin.id) continue;
+        if (signal.tooMuch)
+          add(
+            'signal-range',
+            'caution',
+            t('Üreteç bu kadar gerilim veremez', 'The generator cannot give that many volts'),
+            t(
+              `${name(c).tr} ${c.pin.id} en çok ${v(c.item.works!.volts!, 'tr')} V ile −${v(c.item.works!.volts!, 'tr')} V arasında kalır. Ortası ${v(signal.middle, 'tr')} V iken tepeden tepeye en çok ${v(signal.reach * 2, 'tr')} V verir. Gerilimi küçült ya da ortasını sıfıra yaklaştır.`,
+              `${c.pin.id} of ${name(c).en} stays between ${v(c.item.works!.volts!, 'en')} V and −${v(c.item.works!.volts!, 'en')} V. With its middle at ${v(signal.middle, 'en')} V it gives ${v(signal.reach * 2, 'en')} V from peak to peak at most. Lower the voltage or move the middle closer to zero.`,
+            ),
+            [end(c)],
+          );
+        // Most chips allow about 0.3 V below their ground.
+        const to = lowest < -0.3 ? k.real.find((o) => isSignal(o) && o.placed.uid !== c.placed.uid && (o.item.kind === 'board' || (o.item.category === 'chip' && limitAt(o, 'ioVoltsMax') !== undefined))) : undefined;
+        if (to)
+          add(
+            'below-zero',
+            'danger',
+            t('Sinyal sıfırın altına iniyor', 'The signal goes below zero'),
+            t(
+              `${name(c).tr} ${c.pin.id} en düşük ${v(lowest, 'tr')} V veriyor. ${name(to).tr} ${to.pin.id} pini eksi gerilime dayanmaz. Sinyalin ortasını en az ${v(signal.reach, 'tr')} V yap ya da araya direnç ve koruma diyodu koy.`,
+              `${c.pin.id} of ${name(c).en} goes down to ${v(lowest, 'en')} V. Pin ${to.pin.id} of ${name(to).en} does not survive a voltage below zero. Set the middle of the signal to ${v(signal.reach, 'en')} V or more, or put a resistor and a protection diode in between.`,
+            ),
+            [end(c), end(to)],
+          );
+      }
     // Voltage on signal pins
     const seen = new Set<string>();
     for (const to of k.real) {
@@ -593,6 +626,9 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const silence = () => pins.forEach(({ pin }) => told.add(end(pin).join(' ')));
     if (ohms <= 0) {
       silence();
+      // A bench supply can hold the current as well as a resistor.
+      const held = plus.pin ? undefined : plus.stop.k.rails.map(currentLimit).find((most) => most !== undefined);
+      if (held !== undefined && limit !== undefined && held <= limit) return;
       add(
         'led-no-resistor',
         'danger',
@@ -815,7 +851,7 @@ function budgetOf(circuit: Circuit): PowerBudget[] {
   return [...byRail].map(([k, uses]) => {
     const rail = k.rails[0]!;
     const list = [...uses.values()];
-    const max = limitOf(rail.item, 'railMilliampsMax', rail)?.value;
+    const max = currentLimit(rail) ?? limitOf(rail.item, 'railMilliampsMax', rail)?.value;
     const sum = (of: (u: PowerUse) => number | undefined) => Math.round(list.reduce((s, u) => s + (of(u) ?? 0), 0) * 100) / 100;
     return {
       uid: rail.placed.uid,
