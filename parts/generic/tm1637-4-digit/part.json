@@ -22,7 +22,7 @@
     {"use": "mounting-hole", "at": [39.8, 2.2], "d": 2.2},
     {"use": "mounting-hole", "at": [2.2, 21.8], "d": 2.2},
     {"use": "mounting-hole", "at": [39.8, 21.8], "d": 2.2},
-    {"use": "digits", "id": "display", "at": [19.6, 11.2], "count": 4, "w": 30, "h": 14, "digit": [4.7, 9.14], "pitch": 7.4, "colon": true, "points": false, "tone": "#17191b", "off": "#c3c7c6", "height": 8, "title": {"tr": "Rakam ekranı", "en": "Digit display"}, "info": {"tr": "Her rakam yedi ince çubuktan oluşur. Bir rakamı göstermek için gereken çubuklar yanar. Ortadaki iki nokta saat ile dakikayı ayırır.", "en": "Each digit is made of seven thin bars. The bars needed for a number light up. The two dots in the middle separate hours and minutes."}},
+    {"use": "digits", "id": "display", "at": [19.6, 11.2], "count": 4, "w": 30, "h": 14, "digit": [4.7, 9.14], "pitch": 7.4, "colon": true, "points": false, "by": "light", "tone": "#17191b", "off": "#858a88", "height": 8, "title": {"tr": "Rakam ekranı", "en": "Digit display"}, "info": {"tr": "Her rakam yedi ince çubuktan oluşur. Bir rakamı göstermek için gereken çubuklar yanar. Ortadaki iki nokta saat ile dakikayı ayırır.", "en": "Each digit is made of seven thin bars. The bars needed for a number light up. The two dots in the middle separate hours and minutes."}},
     {"use": "silk-text", "at": [19.6, 20.6], "text": "4-Digit Display", "size": 1.6, "weight": 600},
     {"use": "block", "at": [39.4, 11.4], "w": 2.5, "h": 10.16, "tone": "#1d2023", "r": 0.2, "height": 2.5},
     {"use": "leg", "at": [39.4, 7.59], "to": [6, 0], "width": 0.64},
@@ -35,6 +35,7 @@
     "supplyVoltsMax": {"value": 5, "source": "proto", "where": "Technical specifications, Vcc: 3.3 or 5 VDC", "when": {"tr": "Normal çalışma. Çip belgesindeki 7 V bir dayanma sınırıdır (s. 9), çalışma değeri değildir.", "en": "Normal use. The 7 V in the chip document (p. 9) is the edge the chip survives, not a working value."}},
     "supplyMilliampsPeak": {"value": 80, "source": "proto", "where": "Technical specifications, Imax: 80 mA", "when": {"tr": "En çok. Kaç çubuk yanıyorsa ve ne kadar parlaksa akım ona göre değişir.", "en": "At most. The current depends on how many bars are lit and how bright they are."}}
   },
+  "works": {"as": "tm1637", "pins": {"clock": "CLK", "data": "DIO"}, "source": "chip", "where": "Interface interpretation, Data command, Address command setting, Display control"},
   "guide": [
     {"text": {"tr": "GND pinini kartın GND pinine bağla. VCC pinini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta (ESP32, Pico) 3,3 V pinine bağla.", "en": "Connect GND to GND of the board. Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board (ESP32, Pico)."}, "pins": ["GND", "VCC"]},
     {"text": {"tr": "CLK ve DIO pinlerini kartın iki dijital pinine bağla. Hangi pinler olduğunu programda yazacaksın.", "en": "Connect CLK and DIO to two digital pins of the board. You will name these pins in the program."}, "pins": ["CLK", "DIO"]},
