@@ -1,5 +1,5 @@
 import type { Category, PinKind, Text } from '@coff/catalog';
-import type { Band, FitLevel, WireColor, Trouble } from '@coff/project';
+import type { Band, FitLevel, Grip, WireColor, Trouble } from '@coff/project';
 
 const t = (tr: string, en: string): Text => ({ tr, en });
 
@@ -126,7 +126,7 @@ export const T = {
   powerOn: t('Elektrik ver', 'Power on'),
   powerHint: t('Devrendeki gerilim ve akımları hesaplar (E)', 'Works out the voltages and currents in your circuit (E)'),
   powerHintLesson: t('Devreyi burada çalıştır', 'Run the circuit right here'),
-  powerLesson: t('Düğmelere çizimde de tıklayabilirsin.', 'You can also click the buttons in the drawing.'),
+  powerLesson: t('Çizimdeki düğmeyi basılı tutabilirsin. Shift ile tıklarsan basılı kalır.', 'You can hold the buttons in the drawing down. With Shift and a click they stay down.'),
   powerLessonCode: t('Bu programı burada çalıştıramıyoruz; pinleri onun yerine sen aç.', 'We cannot run this program here; set the pins in its place.'),
   powerNote: t('Kartta program yok. Pinleri sağdan sen aç, düğmelere çizimde tıkla.', 'There is no program on the board. Set the pins on the right and click buttons in the drawing.'),
   powerShort: t('Kısa devre, elektriği kestik: {} pini ile GND arasında akımı sınırlayan bir şey yok.', 'Short circuit, the power is cut: nothing limits the current between pin {} and GND.'),
@@ -356,12 +356,23 @@ export const KEYS: [string, Text][] = [
   ['←↑↓→', t('bir delik kaydır, Shift ile beş delik', 'move by one hole, with Shift by five')],
   ['Delete', t('sil', 'remove')],
   ['F', t('hepsini ekrana sığdır', 'show everything')],
-  ['E', t('elektriği aç ya da kes', 'power on or off')],
+  ['E', t('elektriği aç ya da kes. Açıkken düğmelere bas, milleri çevir; Shift ile tıklarsan düğme basılı kalır', 'power on or off. While it is on, press buttons and turn knobs; with Shift and a click a button stays down')],
   ['P', t('programı aç ya da kapat', 'open or close the program')],
   ['Mod+Enter', t('programı çalıştır', 'run the program')],
   ['M', t('ölçü aletini aç ya da kapat', 'open or close the meter')],
   ['Esc', t('vazgeç', 'cancel')],
 ];
+
+/** What a hand can do in the drawing while the power is on, and what helps with it. */
+export const GRIPS: Record<Grip['does'], [Text, Text?]> = {
+  press: [t('Basılı tut', 'Hold it down'), t('Shift ile tıkla: basılı kalır', 'Shift and a click: it stays down')],
+  flip: [t('Tıkla: yer değiştirir', 'Click: it changes over')],
+  turn: [t('Tut ve çevir', 'Hold it and turn')],
+  stick: [t('Tut ve it', 'Hold it and push'), t('Tıklarsan düğmesine basılır', 'A click presses its button')],
+  feel: [t('Parmağını basılı tut', 'Hold your finger on it'), t('Shift ile tıkla: parmak kalır', 'Shift and a click: the finger stays')],
+  finger: [t('Ekrana dokun', 'Touch the display')],
+  reset: [t('Reset düğmesi', 'Reset button'), t('Programı baştan başlatır', 'Starts the program again')],
+};
 
 /** What the currents break. {} stand for the place, the value and the limit. */
 export const OVERLOAD: Record<Trouble, Text> = {

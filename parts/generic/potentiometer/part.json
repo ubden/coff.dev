@@ -30,7 +30,7 @@
     {"use": "silk-path", "at": [2.6, 1.43], "w": 1.34, "h": 1.34, "d": "M-0.67 0A0.67 0.67 0 1 0 0.67 0A0.67 0.67 0 1 0 -0.67 0z", "fill": true, "color": "#1f2225"},
     {"use": "silk-path", "at": [8.8, 9.97], "w": 1.34, "h": 1.34, "d": "M-0.67 0A0.67 0.67 0 1 0 0.67 0A0.67 0.67 0 1 0 -0.67 0z", "fill": true, "color": "#1f2225"},
     {"use": "disc", "at": [5.7, 5.7], "d": 6.8, "tone": "#8f959b", "height": 7, "material": "metal"},
-    {"use": "knob", "id": "shaft", "at": [5.7, 5.7], "d": 6, "tone": "#3a3f44", "title": {"tr": "Çevirme mili", "en": "Turning shaft"}, "info": {"tr": "Baştan sona yaklaşık 280 derece döner, tam tur atmaz. Sonuna gelince zorlama.", "en": "It turns about 280 degrees from end to end, not a full circle. Do not force it at the ends."}}
+    {"use": "knob", "id": "shaft", "hand": "turn", "at": [5.7, 5.7], "d": 6, "tone": "#3a3f44", "title": {"tr": "Çevirme mili", "en": "Turning shaft"}, "info": {"tr": "Baştan sona yaklaşık 280 derece döner, tam tur atmaz. Sonuna gelince zorlama.", "en": "It turns about 280 degrees from end to end, not a full circle. Do not force it at the ends."}}
   ],
   "limits": {
     "supplyVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Maximum Operating Voltage: 20 VDC", "when": {"tr": "1 ve 3 numaralı bacaklar arasında.", "en": "Between legs 1 and 3."}},

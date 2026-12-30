@@ -44,7 +44,7 @@
     {"id": "GPIO16", "label": "D11", "at": [24.13, 53.71], "style": "hole", "side": "right", "kind": "io", "functions": ["PWM", "UART RX", "U2RXD"]},
     {"id": "GPIO17", "label": "D10", "at": [24.13, 56.25], "style": "hole", "side": "right", "kind": "io", "functions": ["PWM", "UART TX", "U2TXD"]}
   ],
-  "internal": ["GPIO5"],
+  "internal": ["GPIO5", "GPIO27"],
   "joined": [
     ["GND_1", "GND_2"],
     ["3V3_1", "3V3_2"],
@@ -128,8 +128,8 @@
     {"use": "silk-path", "at": [16.5, 12.33], "d": "M0 -.38V.38", "w": 0.3, "h": 0.8, "width": 0.32},
     {"use": "silk-path", "at": [19.68, 5.92], "d": "M-.52 -.92H.52V1.05H-.52zM-.2 -1.2H.2M.25 -.6L-.28 .12H.28L-.22 .75", "w": 1.2, "h": 2.5, "width": 0.13},
     {"use": "usb", "id": "usb", "at": [12.7, 3.65], "rot": 180, "type": "c", "title": {"tr": "USB-C girişi", "en": "USB-C port"}, "info": {"tr": "Kartı besler, programı yükler ve takılı pili doldurur. Kablo veri de taşımalı; yalnız şarj eden kabloyla program yüklenmez.", "en": "It powers the board, loads your program and charges the battery. The cable must carry data; a charge-only cable cannot load a program."}},
-    {"use": "side-button", "id": "reset", "at": [1.75, 8.28], "rot": 90, "w": 4.7, "h": 3.5, "height": 1.8, "capColor": "#e6ddc4", "title": {"tr": "RST düğmesi", "en": "RST button"}, "info": {"tr": "Yandan basılır. Kart yeniden başlar ve program baştan çalışır. Yüklü program silinmez.", "en": "You press it from the side. The board restarts and the program begins again. It does not delete the program."}},
-    {"use": "side-button", "id": "user", "at": [23.65, 8.28], "rot": 270, "w": 4.7, "h": 3.5, "height": 1.8, "capColor": "#e6ddc4", "title": {"tr": "27 düğmesi", "en": "27 button"}, "info": {"tr": "GPIO27'ye bağlı, programda D4 diye yazılır. Basınca düşük (0) okunur; pini INPUT_PULLUP yap.", "en": "Wired to GPIO27, called D4 in a program. While pressed it reads low (0); set the pin to INPUT_PULLUP."}},
+    {"use": "side-button", "id": "reset", "hand": "reset", "at": [1.75, 8.28], "rot": 90, "w": 4.7, "h": 3.5, "height": 1.8, "capColor": "#e6ddc4", "title": {"tr": "RST düğmesi", "en": "RST button"}, "info": {"tr": "Yandan basılır. Kart yeniden başlar ve program baştan çalışır. Yüklü program silinmez.", "en": "You press it from the side. The board restarts and the program begins again. It does not delete the program."}},
+    {"use": "side-button", "id": "user", "hand": "press:GPIO27", "at": [23.65, 8.28], "rot": 270, "w": 4.7, "h": 3.5, "height": 1.8, "capColor": "#e6ddc4", "title": {"tr": "27 düğmesi", "en": "27 button"}, "info": {"tr": "GPIO27'ye bağlı, programda D4 diye yazılır. Basınca düşük (0) okunur; pini INPUT_PULLUP yap.", "en": "Wired to GPIO27, called D4 in a program. While pressed it reads low (0); set the pin to INPUT_PULLUP."}},
     {"use": "passive", "kind": "r", "size": "0603", "at": [4.19, 3.2], "rot": 90},
     {"use": "passive", "kind": "r", "size": "0603", "at": [7.07, 3.2], "rot": 90},
     {"use": "passive", "kind": "r", "size": "0603", "at": [18.26, 3.2], "rot": 90},

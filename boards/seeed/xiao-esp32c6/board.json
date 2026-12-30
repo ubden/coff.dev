@@ -26,15 +26,15 @@
     {"id": "D8", "at": [16.51, 17.17], "kind": "io", "style": "castellated", "side": "right", "functions": ["GPIO19", "PWM", "SPI SCK"]},
     {"id": "D7", "at": [16.51, 19.71], "kind": "io", "style": "castellated", "side": "right", "functions": ["GPIO17", "PWM", "UART RX", "U0RXD"]}
   ],
-  "internal": ["GPIO15"],
+  "internal": ["GPIO15", "GPIO9"],
   "drawing": [
     {"use": "silk-text", "at": [3.0, 4.32], "text": "R", "size": 1, "weight": 700},
     {"use": "silk-text", "at": [14.7, 4.32], "text": "B", "size": 1, "weight": 700},
     {"use": "pads", "at": [2.31, 2.63], "cols": 2, "rows": 2, "pitch": [2.62, 0.75], "size": [0.66, 0.5], "tone": "gold"},
-    {"use": "button", "id": "reset", "at": [2.31, 2.63], "w": 2.6, "h": 1.6, "cap": "round", "capSize": 0.95, "capColor": "#d3d7db", "body": "black", "title": {"tr": "R düğmesi (yeniden başlat)", "en": "R button (restart)"}, "info": {"tr": "Reset düğmesi. Basınca kart yeniden başlar ve program baştan çalışır. Yüklü program silinmez.", "en": "The reset button. Press it and the board restarts; the program begins again. It does not delete the program."}},
+    {"use": "button", "id": "reset", "hand": "reset", "at": [2.31, 2.63], "w": 2.6, "h": 1.6, "cap": "round", "capSize": 0.95, "capColor": "#d3d7db", "body": "black", "title": {"tr": "R düğmesi (yeniden başlat)", "en": "R button (restart)"}, "info": {"tr": "Reset düğmesi. Basınca kart yeniden başlar ve program baştan çalışır. Yüklü program silinmez.", "en": "The reset button. Press it and the board restarts; the program begins again. It does not delete the program."}},
     {"use": "disc", "at": [2.31, 2.63], "d": 0.4, "tone": "#1b1d20", "height": 2.25},
     {"use": "pads", "at": [15.47, 2.63], "cols": 2, "rows": 2, "pitch": [2.62, 0.75], "size": [0.66, 0.5], "tone": "gold"},
-    {"use": "button", "id": "boot", "at": [15.47, 2.63], "w": 2.6, "h": 1.6, "cap": "round", "capSize": 0.95, "capColor": "#d3d7db", "body": "black", "title": {"tr": "B düğmesi (Boot)", "en": "B button (Boot)"}, "info": {"tr": "Kart bilgisayarda görünmezse B'yi basılı tut, USB kablosunu tak, sonra bırak: kart yeni program bekler.", "en": "If the computer does not find the board, hold B, plug in the USB cable, then let go: the board waits for a new program."}},
+    {"use": "button", "id": "boot", "hand": "press:GPIO9", "at": [15.47, 2.63], "w": 2.6, "h": 1.6, "cap": "round", "capSize": 0.95, "capColor": "#d3d7db", "body": "black", "title": {"tr": "B düğmesi (Boot)", "en": "B button (Boot)"}, "info": {"tr": "Kart bilgisayarda görünmezse B'yi basılı tut, USB kablosunu tak, sonra bırak: kart yeni program bekler.", "en": "If the computer does not find the board, hold B, plug in the USB cable, then let go: the board waits for a new program."}},
     {"use": "disc", "at": [15.47, 2.63], "d": 0.4, "tone": "#1b1d20", "height": 2.25},
     {"use": "silk-frame", "at": [3.02, 6.0], "w": 1.05, "h": 1.95, "r": 0.2, "width": 0.12},
     {"use": "led-chip", "id": "charge-led", "at": [3.02, 6.0], "rot": 90, "color": "red", "size": "0603", "title": {"tr": "Şarj ışığı", "en": "Charge light"}, "info": {"tr": "Kartın arkasındaki BAT uçlarına bağlı pilin dolumunu gösterir: pil dolarken yanıp söner, dolunca söner. Pil yokken USB takınca yanar ve 30 saniye sonra söner. Bu uçlara yalnız tek hücreli, koruma devreli 3,7 V lityum pil bağlanır. Artı ile eksi ters bağlanırsa kart bozulabilir.", "en": "It shows the charging of a battery on the BAT pads at the back: it blinks while the battery charges and goes dark when it is full. Without a battery it comes on when you plug in USB and goes dark after 30 seconds. Only a single-cell 3.7 V lithium battery with a protection circuit belongs on these pads. Swapping plus and minus can destroy the board."}},

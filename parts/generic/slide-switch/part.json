@@ -24,7 +24,7 @@
     {"use": "silk-path", "at": [0.4, 2], "w": 0.5, "h": 3, "d": "M-0.25 -1.5h0.5v3h-0.5z", "fill": true, "color": "#1b1d20"},
     {"use": "silk-path", "at": [11.2, 2], "w": 0.5, "h": 3, "d": "M-0.25 -1.5h0.5v3h-0.5z", "fill": true, "color": "#1b1d20"},
     {"use": "silk-path", "at": [5.8, 2], "w": 4.5, "h": 2.5, "d": "M-2.25 -1.25h4.5v2.5h-4.5z", "fill": true, "color": "#08090a"},
-    {"use": "block", "id": "slider", "at": [4.55, 2], "w": 2, "h": 2, "tone": "#6b727a", "r": 0.12, "height": 7.4, "title": {"tr": "Sürgü", "en": "Slider"}, "info": {"tr": "Sürgü hangi taraftaysa ortadaki bacak o taraftaki bacağa bağlıdır. Tam ortadayken hiçbirine bağlı değildir.", "en": "The middle leg is connected to the leg on the side where the slider stands. Exactly in the middle it touches neither."}}
+    {"use": "block", "id": "slider", "hand": "flip", "at": [4.55, 2], "w": 2, "h": 2, "tone": "#6b727a", "r": 0.12, "height": 7.4, "title": {"tr": "Sürgü", "en": "Slider"}, "info": {"tr": "Sürgü hangi taraftaysa ortadaki bacak o taraftaki bacağa bağlıdır. Tam ortadayken hiçbirine bağlı değildir.", "en": "The middle leg is connected to the leg on the side where the slider stands. Exactly in the middle it touches neither."}}
   ],
   "limits": {
     "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "drawing P040040, note 4: 0.2 A @ 30 VDC"},

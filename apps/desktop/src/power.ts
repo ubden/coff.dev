@@ -1,5 +1,5 @@
 import { itemLights, limitOf, type Item } from '@coff/catalog';
-import { hasContacts, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Placed, type Project, type Pulse, type Solved } from '@coff/project';
+import { hasContacts, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Pulse, type Solved } from '@coff/project';
 
 /** Volts from which a pin counts as 1 where the maker names no level. */
 const HIGH_VOLTS = 2;
@@ -20,6 +20,7 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
     const item = items.get(placed.get(uid)?.item ?? '');
     if (!item) return undefined;
     if (pin === 'closed') return { on: hasContacts(item) && solved.closed(uid).length > 0 };
+    if (pin.startsWith('closed:')) return { on: isClosed(hands.get(uid), item, pin.slice(7)) };
     if (!works) return undefined;
     if (pin === 'power') return { on: item.kind === 'board' || isFed(item, uid, solved) };
     const amps = solved.light(uid, pin === 'lit' ? 'A' : pin);
@@ -42,6 +43,13 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
     return { on, volts: Math.abs(shown) < 5e-4 ? 0 : shown };
   };
   return { kind: 'simulation', read, wire: (id) => (works ? mean.wire(id) : undefined), subscribe: () => () => undefined };
+}
+
+/** Whether a contact is closed or the button of a pin on a board is held down. `name`: place in the list of contacts, or the pin. */
+function isClosed(hand: Hands | undefined, item: Item, name: string): boolean {
+  if (item.kind === 'board') return !!hand?.pressed?.includes(name);
+  const closed = hand?.closed ?? [];
+  return isTwoWay(item) ? (closed.length > 0) === (name === '1') : closed.includes(Number(name));
 }
 
 const voltsOf = (volts: number | undefined): { volts?: number } => (volts === undefined ? {} : { volts });
@@ -79,11 +87,10 @@ export function withContact(hands: AllHands, uid: string, contact: number, close
   return withHands(hands, uid, { closed: closed ? [...rest, contact] : rest });
 }
 
-/** What a click on a part in the drawing does: a button or a switch changes over. */
-export function clicked(hands: AllHands, placed: Placed, item: Item): AllHands {
-  if (!hasContacts(item) || (item.contacts!.length > 1 && !isTwoWay(item))) return hands;
-  const contact = isTwoWay(item) ? 1 : 0;
-  return withContact(hands, placed.uid, contact, !hands.get(placed.uid)?.closed?.includes(contact));
+/** Holds the button of a pin on a board down or lets go of it. */
+export function withPressed(hands: AllHands, uid: string, pin: string, down: boolean): AllHands {
+  const rest = (hands.get(uid)?.pressed ?? []).filter((p) => p !== pin);
+  return withHands(hands, uid, { pressed: down ? [...rest, pin] : rest });
 }
 
 /** Pins of a board a person wants to switch: those with a wire, and those that a light on the board follows. */

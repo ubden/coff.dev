@@ -23,6 +23,8 @@ interface Props {
   onEdit?: (p: Project) => void;
   onHover?: DeskEvents['hover'];
   onWiring?: DeskEvents['wiring'];
+  /** Has to be there from the start. */
+  onHold?: NonNullable<DeskEvents['hold']>;
 }
 
 const NONE: End[] = [];
@@ -46,8 +48,9 @@ export function DeskView(props: Props) {
     Desk.create(host.current!, {
       pick: (t) => latest.current.onPick?.(t),
       edit: (p) => latest.current.onEdit?.(p),
-      hover: (t, x, y) => latest.current.onHover?.(t, x, y),
+      hover: (...what) => latest.current.onHover?.(...what),
       wiring: (e) => latest.current.onWiring?.(e),
+      ...(props.onHold && { hold: (...what) => latest.current.onHold!(...what) }),
     }).then(
       (d) => {
         if (gone) return d.destroy();

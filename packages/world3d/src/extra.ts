@@ -1,4 +1,4 @@
-import { itemLights, itemScreens, itemSolids, itemTurning, PCB_THICKNESS, type Item, type Light, type PropValues } from '@coff/catalog';
+import { itemLights, itemScreens, itemSolids, itemTurning, PCB_THICKNESS, type Item, type Light, type PropValues, type Turning } from '@coff/catalog';
 import type { Picture, PinSource, Placed } from '@coff/project';
 import * as THREE from 'three';
 import { itemHeight, makePiece, standing, type Body, type Materials } from './body.ts';
@@ -15,8 +15,7 @@ export class Extra {
   readonly group = new THREE.Group();
   readonly key: string;
   private readonly uid: string;
-  private turned = 0;
-  private readonly pieces: { body: Body; start: number; node: THREE.Group }[];
+  private readonly pieces: { body: Body; turning: Turning; node: THREE.Group }[];
   private readonly screens: Screen[];
   private readonly bars: { light: Light; mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshBasicMaterial> }[];
 
@@ -40,7 +39,7 @@ export class Extra {
         node.add(mesh);
       }
       this.group.add(node);
-      return { body, start: turning.start, node };
+      return { body, turning, node };
     });
 
     // The picture lies on the glass, which is a thin body of its own.
@@ -68,12 +67,20 @@ export class Extra {
     });
   }
 
-  /** True when a piece has turned. */
+  /** True when a piece has turned or moved. */
   show(live: PinSource | null): boolean {
     const turn = live?.turn?.(this.uid) ?? 0;
-    const turned = this.pieces.length > 0 && Math.abs(turn - this.turned) > 0.2;
-    if (turned) this.turned = turn;
-    for (const { node, start } of this.pieces) node.rotation.y = (-(start + turn) * Math.PI) / 180;
+    const lean = live?.lean?.(this.uid) ?? [0, 0];
+    let moved = false;
+    for (const { node, turning } of this.pieces) {
+      const { at, start, slides, leans = 0 } = turning;
+      const by = slides && live?.read(this.uid, `closed:${slides.contact}`)?.on ? slides.by : [lean[0] * leans, lean[1] * leans];
+      const [x, z, angle] = [at[0] + by[0]!, at[1] + by[1]!, (-(start + turn) * Math.PI) / 180];
+      if (Math.abs(node.position.x - x) + Math.abs(node.position.z - z) + Math.abs(node.rotation.y - angle) < 3e-3) continue;
+      node.position.set(x, 0, z);
+      node.rotation.y = angle;
+      moved = true;
+    }
     const picture = live?.screen?.(this.uid);
     for (const s of this.screens) this.paint(s, picture);
     for (const { light, mesh } of this.bars) {
@@ -81,7 +88,7 @@ export class Extra {
       mesh.visible = !!state?.on;
       if (state?.on) mesh.material.color.set(state.color ?? light.color).multiplyScalar(0.35 + 0.65 * (state.level ?? 1));
     }
-    return turned;
+    return moved;
   }
 
   private paint(s: Screen, dots: Picture | undefined): void {

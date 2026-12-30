@@ -29,8 +29,10 @@ export interface PinSource {
   read(uid: string, pin: string): PinState | undefined;
   /** The picture on a display that is on. */
   screen?(uid: string): Picture | undefined;
-  /** How far the piece of a motor has turned that turns, in degrees clockwise. */
+  /** How far the piece of a motor or a knob has turned that turns, in degrees clockwise. */
   turn?(uid: string): number | undefined;
+  /** How far a stick is pushed to the right and down, -1 to 1 each. */
+  lean?(uid: string): readonly [x: number, y: number] | undefined;
   /** Amperes in a wire from its first end to the second, for sources that know them. */
   wire?(id: string): number | undefined;
   /** Calls back after values changed. Returns a function that ends it. */

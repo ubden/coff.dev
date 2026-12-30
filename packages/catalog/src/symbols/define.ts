@@ -29,6 +29,10 @@ export interface Turning {
   /** Drawing and bodies around the axis, at 0 degrees. */
   draw(pen: Pen): void;
   solids: Solid[];
+  /** It moves by this many millimetres when a contact changes over, as the lever of a switch does. */
+  slides?: { by: [number, number]; contact: number };
+  /** It leans this many millimetres to every side, as a stick does. */
+  leans?: number;
 }
 
 export interface SymbolDef<P> {
@@ -41,6 +45,8 @@ export interface SymbolDef<P> {
   screen?(p: P): Screen;
   /** `draw` and `solids` leave this piece out. */
   turns?(p: P): Turning;
+  /** Middle and size of each key, in the order of the contacts. */
+  keys?(p: P): { at: [number, number]; size: [number, number]; label: string }[];
 }
 
 export const define = <P>(def: SymbolDef<P>): SymbolDef<P> => def;

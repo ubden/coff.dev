@@ -1,4 +1,5 @@
 import { limitOf, type Item, type Pin } from '@coff/catalog';
+import { buttonsOf } from '@coff/project';
 import { ESP32, ESP8266 } from './esp.ts';
 import type { Library } from './library.ts';
 import type { Chip, ChipPin } from './machine.ts';
@@ -22,6 +23,8 @@ export interface Board {
   high: number;
   low: number;
   ground: string | undefined;
+  /** Pins that a resistor on the board pulls up, next to a button. */
+  pulled: ReadonlySet<string>;
 }
 
 /** Numbers that the Arduino core gives to lights without a pin of their own. */
@@ -187,5 +190,6 @@ function read(item: Item): Board | undefined {
     high: limitOf(item, 'inputHighVoltsMin')?.value ?? 0.6 * volts,
     low: 0.3 * volts,
     ground: item.pins.find((p) => p.kind === 'ground')?.id,
+    pulled: new Set(buttonsOf(item).flatMap((b) => (b.pulled ? [b.pin] : []))),
   };
 }

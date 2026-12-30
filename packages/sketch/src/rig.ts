@@ -169,8 +169,9 @@ export class Controller implements World {
       const v = bench.probe(this.uid, id, this.board.ground);
       if (v !== undefined) return v;
     }
+    if (ids.some((id) => bench.pressed(this.uid, id))) return 0;
     const hand = this.hands.get(ids[0]!);
-    if (hand === undefined) return undefined;
+    if (hand === undefined) return ids.some((id) => this.board.pulled.has(id)) ? this.chip.volts : undefined;
     if (typeof hand === 'object') return (bench.time * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
     return hand === 'high' || hand === 'up' ? this.chip.volts : 0;
   }

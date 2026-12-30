@@ -134,7 +134,10 @@ A radio counts only when the board as it is sold can use it.
 - Give a symbol an `id`, `title` and `info` when it is worth clicking: main chip, regulator, connector, button, light. The info text says what it does in one to three sentences.
 - `"$name"` takes the value from `props`, for example the colour of an LED.
 - `light` connects a light to a signal: `power`, `pin:D13` (on while high), `pin-low:D13` (on while low) or `lit` (current flows through the part; loose LEDs have this on their own).
-- `internal` lists pins of the main chip that do not reach the edge of the board but drive a light on it, for example `["GP25"]` on the Pico. Only `light` can use them.
+- `internal` lists pins of the main chip that do not reach the edge of the board but drive a light on it or hang on a button, for example `["GP25"]` on the Pico. Only `light` and `hand` can use them.
+- `hand` says what a person can do at this place while the power is on, in the drawing and in 3D: `press:0` holds the first of the `contacts` closed, `press:GPIO0` holds the button of a pin on a board down (the pin is then at ground), `flip:0` changes a contact over with each click, `keys` makes one button of each key of a keypad, `turn` turns a knob and `turn:notches` a sensor that counts turns, `stick` pushes a joystick, `feel:touch` holds a finger on a sensor, `finger` touches a display, `reset` starts the program again. A part with a single button or switch needs none: the whole part is the place.
+- `pulled` next to `press:` on a board says that a resistor on the board holds the pin at 1 while nobody presses. Leave it out when no source shows the resistor.
+- `moves` next to `flip` is how far the lever slides when the contact changes, in millimetres to the right and down.
 - The 3D body comes from the same symbols, nothing else has to be drawn.
 
 [ESP32-DevKitC V4](../boards/espressif/esp32-devkitc-v4/board.json) is a complete example.

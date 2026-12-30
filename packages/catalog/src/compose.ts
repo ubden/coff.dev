@@ -1,6 +1,6 @@
 import { darker, lighter, n, Pen, rectPath, type Material, type Op, type Solid } from './pen.ts';
 import { allProps, type PropValues } from './props.ts';
-import { SYMBOLS, type Light, type Screen, type Shape, type SymbolDef, type SymbolName, type Turning } from './symbols/index.ts';
+import { SYMBOLS, type HandSpot, type Light, type Screen, type Shape, type SymbolDef, type SymbolName, type Turning } from './symbols/index.ts';
 import type { Item, PcbColor, Pin, Point, Text } from './types.ts';
 
 const PCB: Record<PcbColor, string> = {
@@ -120,7 +120,7 @@ export function drawItem(item: Item, values: PropValues = {}, still = false): Op
   }
   const shapes = resolve(item, values);
   for (const s of shapes)
-    pen.group(s.at, s.rot, (g) => {
+    if (!still || !s.shape.moves) pen.group(s.at, s.rot, (g) => {
       s.def.draw(g, s.params);
       const t = still ? undefined : s.def.turns?.(s.params);
       if (t) g.group(t.at, t.start, (inner) => t.draw(inner));
@@ -148,13 +148,15 @@ export const pcbMaterial = (c: PcbColor): Material => `pcb-${c}`;
 /** Bodies for the 3D scene. Board surfaces are at z = 0, the board itself lies below. */
 export function itemSolids(item: Item, values: PropValues = {}): PlacedSolid[] {
   return resolve(item, values).flatMap((s) =>
-    (s.def.solids?.(s.params) ?? []).map((solid) => ({ solid, at: s.at, rot: s.rot, ...(s.shape.id ? { owner: s.shape.id } : {}) })),
+    (s.shape.moves ? [] : (s.def.solids?.(s.params) ?? [])).map((solid) => ({ solid, at: s.at, rot: s.rot, ...(s.shape.id ? { owner: s.shape.id } : {}) })),
   );
 }
 
-/** The pieces that turn. `at` is the axis on the item, `start` counts from the item. */
+/** The pieces that turn or move. `at` is the axis on the item, `start` counts from the item. */
 export function itemTurning(item: Item, values: PropValues = {}): Turning[] {
   return resolve(item, values).flatMap((s) => {
+    const { moves, hand } = s.shape;
+    if (moves) return [{ at: s.at, start: s.rot, reach: Math.max(...s.def.size(s.params)) * 0.75, draw: (pen) => void s.def.draw(pen, s.params), solids: s.def.solids?.(s.params) ?? [], slides: { by: moves, contact: contactOf(hand) ?? 1 } } satisfies Turning];
     const t = s.def.turns?.(s.params);
     return t ? [{ ...t, at: place(t.at, s.at, s.rot), start: t.start + s.rot }] : [];
   });
@@ -176,6 +178,39 @@ export function itemScreens(item: Item, values: PropValues = {}): (Screen & { ro
     const screen = s.def.screen?.(s.params);
     return screen ? [{ ...screen, at: place(screen.at, s.at, s.rot), rot: s.rot }] : [];
   });
+}
+
+/** The contact in "press:2" and "flip:2". */
+const contactOf = (hand: HandSpot | undefined): number | undefined => {
+  const n = /^(?:press|flip):(\d+)$/.exec(hand ?? '')?.[1];
+  return n === undefined ? undefined : Number(n);
+};
+
+/** A place on an item where a hand can do something. */
+export interface HandPlace {
+  hand: HandSpot;
+  at: Point;
+  size: Point;
+  rot: number;
+  /** The clickable symbol it belongs to. */
+  id?: string;
+  /** What is printed on the key. */
+  label?: string;
+  /** The pin of the button has a resistor to plus on the board. */
+  pulled?: boolean;
+}
+
+/** Topmost first. Every key of a keypad is a place of its own. */
+export function itemHands(item: Item, values: PropValues = {}): HandPlace[] {
+  return resolve(item, values)
+    .flatMap((s): HandPlace[] => {
+      const { hand, id } = s.shape;
+      if (!hand) return [];
+      const own = { rot: s.rot, ...(id !== undefined && { id }) };
+      if (hand === 'keys') return (s.def.keys?.(s.params) ?? []).map((k, i) => ({ ...own, hand: `press:${i}`, at: place(k.at, s.at, s.rot), size: k.size, label: k.label }));
+      return [{ ...own, ...(s.shape.pulled && { pulled: true }), hand, at: s.at, size: s.def.size(s.params) }];
+    })
+    .reverse();
 }
 
 export interface HitBox {

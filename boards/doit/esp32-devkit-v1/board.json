@@ -42,6 +42,7 @@
     {"id": "GND2", "label": "GND", "at": [26.87, 39.02], "kind": "ground", "side": "right"},
     {"id": "3V3", "at": [26.87, 41.56], "kind": "rail", "side": "right", "volts": 3.3, "functions": ["3.3 V"]}
   ],
+  "internal": ["GPIO0"],
   "joined": [
     ["GND1", "GND2"]
   ],
@@ -124,8 +125,8 @@
     {"use": "passive", "kind": "r", "size": "0603", "at": [22.15, 43.7]},
     {"use": "pads", "at": [6.0, 48.4], "cols": 1, "rows": 2, "pitch": [1, 4.6], "size": [1.5, 0.95], "tone": "tin"},
     {"use": "pads", "at": [22.3, 48.4], "cols": 1, "rows": 2, "pitch": [1, 4.6], "size": [1.5, 0.95], "tone": "tin"},
-    {"use": "button", "id": "en", "at": [6.0, 48.4], "w": 3.0, "h": 3.7, "cap": "round", "capSize": 1.8, "capColor": "#3a3d41", "title": {"tr": "EN düğmesi (yeniden başlat)", "en": "EN button (restart)"}, "info": {"tr": "Basınca kart yeniden başlar ve program baştan çalışır. Yüklü program silinmez.", "en": "Press it and the board restarts; the program begins again. It does not delete the program."}},
-    {"use": "button", "id": "boot", "at": [22.3, 48.4], "w": 3.0, "h": 3.7, "cap": "round", "capSize": 1.8, "capColor": "#3a3d41", "title": {"tr": "BOOT düğmesi", "en": "BOOT button"}, "info": {"tr": "Basılı tutup EN'e basarsan kart yeni program bekler. Program çalışırken GPIO0'a bağlı sıradan bir düğmedir; GPIO0'ın bu kartta pini yoktur.", "en": "Hold it and press EN, and the board waits for a new program. While a program runs it is an ordinary button on GPIO0; this board has no pin for GPIO0."}},
+    {"use": "button", "id": "en", "hand": "reset", "at": [6.0, 48.4], "w": 3.0, "h": 3.7, "cap": "round", "capSize": 1.8, "capColor": "#3a3d41", "title": {"tr": "EN düğmesi (yeniden başlat)", "en": "EN button (restart)"}, "info": {"tr": "Basınca kart yeniden başlar ve program baştan çalışır. Yüklü program silinmez.", "en": "Press it and the board restarts; the program begins again. It does not delete the program."}},
+    {"use": "button", "id": "boot", "hand": "press:GPIO0", "at": [22.3, 48.4], "w": 3.0, "h": 3.7, "cap": "round", "capSize": 1.8, "capColor": "#3a3d41", "title": {"tr": "BOOT düğmesi", "en": "BOOT button"}, "info": {"tr": "Basılı tutup EN'e basarsan kart yeni program bekler. Program çalışırken GPIO0'a bağlı sıradan bir düğmedir; GPIO0'ın bu kartta pini yoktur.", "en": "Hold it and press EN, and the board waits for a new program. While a program runs it is an ordinary button on GPIO0; this board has no pin for GPIO0."}},
     {"use": "silk-text", "at": [8.7, 48.4], "rot": 270, "text": "EN", "size": 1.35, "weight": 800},
     {"use": "silk-text", "at": [19.45, 48.4], "rot": 270, "text": "BOOT", "size": 1.35, "weight": 800},
     {"use": "usb", "id": "usb", "at": [14.05, 49.1], "type": "micro", "title": {"tr": "Micro USB girişi", "en": "Micro USB port"}, "info": {"tr": "Karta güç verir, program yükler ve seri ekranı taşır. Kablonun yalnız şarj kablosu olmadığından emin ol.", "en": "Powers the board, uploads programs and carries the serial monitor. Make sure the cable is not a charge-only cable."}}

@@ -333,17 +333,28 @@ export const dots = define<{ cols: number; rows: number; w: number; h: number; p
 export const stick = define<{ d?: number; tone?: string }>({
   size: (p) => [p.d ?? 18, p.d ?? 18],
   draw: (pen, p) => {
-    const r = (p.d ?? 18) / 2;
-    const t = p.tone ?? '#26292d';
-    pen.shadow(-r, -r, 2 * r, 2 * r, r, 10);
-    pen.circle(0, 0, r, { fill: { linear: [-r, -r, r, r], stops: [[0, lighter(t, 0.28)], [0.6, t], [1, darker(t, 0.35)]] }, stroke: darker(t, 0.5), width: 0.2 });
-    pen.circle(0, 0, r * 0.74, { fill: { linear: [-r, -r, r, r], stops: [[0, darker(t, 0.4)], [1, lighter(t, 0.16)]] }, stroke: darker(t, 0.35), width: 0.16 });
+    // The ball around which it leans.
+    const r = (p.d ?? 18) * 0.62;
+    pen.shadow(-r, -r, 2 * r, 2 * r, r, 4);
+    pen.circle(0, 0, r, { fill: { radial: [-r * 0.3, -r * 0.35, r * 1.4], stops: [[0, '#4a5056'], [0.6, '#24282c'], [1, '#131517']] }, stroke: '#0c0d0e', width: 0.16 });
   },
-  solids: (p) => [
-    { body: 'dome', at: [0, 0], r: (p.d ?? 18) * 0.62, z: 4, material: 'plastic-black' },
-    { body: 'cylinder', at: [0, 0], r: (p.d ?? 18) / 2, z: [17, 21], material: paint(p.tone ?? '#26292d') },
-  ],
+  solids: (p) => [{ body: 'dome', at: [0, 0], r: (p.d ?? 18) * 0.62, z: 4, material: 'plastic-black' }],
+  turns: (p) => ({ at: [0, 0], start: 0, reach: (p.d ?? 18) * 0.7, leans: (p.d ?? 18) * 0.22, draw: (pen) => stickCap(pen, p), solids: [{ body: 'cylinder', at: [0, 0], r: (p.d ?? 18) / 2, z: [17, 21], material: paint(p.tone ?? '#26292d') }] }),
 });
+
+function stickCap(pen: Pen, p: { d?: number; tone?: string }): void {
+  const r = (p.d ?? 18) / 2;
+  const t = p.tone ?? '#26292d';
+  pen.shadow(-r, -r, 2 * r, 2 * r, r, 10);
+  pen.circle(0, 0, r, { fill: { linear: [-r, -r, r, r], stops: [[0, lighter(t, 0.28)], [0.6, t], [1, darker(t, 0.35)]] }, stroke: darker(t, 0.5), width: 0.2 });
+  pen.circle(0, 0, r * 0.74, { fill: { linear: [-r, -r, r, r], stops: [[0, darker(t, 0.4)], [1, lighter(t, 0.16)]] }, stroke: darker(t, 0.35), width: 0.16 });
+}
+
+const keySize = (p: { w: number; h: number; cols: number; rows: number }): [cw: number, ch: number, key: number] => {
+  const [cw, ch] = [(p.w * 0.92) / p.cols, (p.h * 0.92) / p.rows];
+  return [cw, ch, Math.min(cw, ch) * 0.78];
+};
+const keyAt = (p: { cols: number; rows: number }, i: number, cw: number, ch: number): [number, number] => [((i % p.cols) - (p.cols - 1) / 2) * cw, (Math.floor(i / p.cols) - (p.rows - 1) / 2) * ch];
 
 /** Flat keypad; `keys` lists the labels row by row. */
 export const keypad = define<{ w: number; h: number; cols: number; rows: number; keys: string[]; tone?: string; keyTone?: string; height?: number }>({
@@ -351,15 +362,17 @@ export const keypad = define<{ w: number; h: number; cols: number; rows: number;
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 1.5, p.height ?? 1);
     pen.block(-p.w / 2, -p.h / 2, p.w, p.h, p.tone ?? '#2b2f34', { r: 1.5, depth: 0.05 });
-    const [cw, ch] = [(p.w * 0.92) / p.cols, (p.h * 0.92) / p.rows];
-    const s = Math.min(cw, ch) * 0.78;
+    const [cw, ch, s] = keySize(p);
     p.keys.forEach((key, i) => {
-      const x = ((i % p.cols) - (p.cols - 1) / 2) * cw;
-      const y = (Math.floor(i / p.cols) - (p.rows - 1) / 2) * ch;
+      const [x, y] = keyAt(p, i, cw, ch);
       const t = /^[0-9]$/.test(key) ? (p.keyTone ?? '#2a62b5') : '#b8323a';
       pen.block(x - s / 2, y - s / 2, s, s, t, { r: s * 0.16, depth: 0.12 });
       pen.text(x, y, key, { size: s * 0.52, color: '#ffffff', weight: 700 });
     });
   },
   solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 1], material: paint(p.tone ?? '#2b2f34'), radius: 1.5 }],
+  keys: (p) => {
+    const [cw, ch, s] = keySize(p);
+    return p.keys.map((label, i) => ({ at: keyAt(p, i, cw, ch), size: [s, s], label }));
+  },
 });

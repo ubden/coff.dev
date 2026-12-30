@@ -1,6 +1,6 @@
 import { hitBoxes, itemLights, PCB_THICKNESS, type Item, type Point } from '@coff/catalog';
-import { sameTarget, uidsOf, WIRE_TONES, wirePoints, type Look, type Target } from '@coff/canvas';
-import { deskBox, pinDirection, pluggedHoles, toDesk, toItem, type End, type Items, type PinSource, type Placed, type Project } from '@coff/project';
+import { sameTarget, uidsOf, WIRE_TONES, wirePoints, type DeskEvents, type Look, type Target } from '@coff/canvas';
+import { deskBox, gripAt, itemGrips, pinDirection, pluggedHoles, toDesk, toItem, type End, type Items, type PinSource, type Placed, type Project } from '@coff/project';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -51,16 +51,19 @@ export class World {
   private readonly end = new AbortController();
   private readonly host: HTMLElement;
   private readonly onPick: (target: Target | null) => void;
+  private readonly onHold: DeskEvents['hold'];
   private project: Project = { format: 1, name: '', items: [], wires: [] };
   private items: Items = new Map();
   private live: PinSource | null = null;
+  private hand: { pointer: number; move: (e: PointerEvent) => void; up: () => void } | undefined;
   private stopLive: (() => void) | null = null;
   private picked: Target | null = null;
   private frame = 0;
 
-  constructor(host: HTMLElement, onPick: (target: Target | null) => void) {
+  constructor(host: HTMLElement, onPick: (target: Target | null) => void, onHold?: DeskEvents['hold']) {
     this.host = host;
     this.onPick = onPick;
+    this.onHold = onHold;
     const { renderer, scene, camera, sun } = this;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 0.9;
@@ -98,6 +101,23 @@ export class World {
 
     const { signal } = this.end;
     let press: Point | null = null;
+    // Before the camera hears of it: a hand on a button does not turn the scene.
+    host.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (e.button || this.hand || !this.takeHold(e)) return;
+        e.stopPropagation();
+        renderer.domElement.setPointerCapture(e.pointerId);
+      },
+      { signal, capture: true },
+    );
+    const goes = (e: PointerEvent) => {
+      if (e.pointerId !== this.hand?.pointer) return;
+      e.stopPropagation();
+      if (e.type === 'pointermove') this.hand.move(e);
+      else this.letGo();
+    };
+    for (const type of ['pointermove', 'pointerup', 'pointercancel'] as const) host.addEventListener(type, goes, { signal, capture: true });
     renderer.domElement.addEventListener('pointerdown', (e) => (press = [e.clientX, e.clientY]), { signal });
     renderer.domElement.addEventListener(
       'pointerup',
@@ -144,6 +164,7 @@ export class World {
   }
 
   destroy(): void {
+    this.letGo();
     this.end.abort();
     this.stopLive?.();
     cancelAnimationFrame(this.frame);
@@ -394,6 +415,7 @@ export class World {
       if (item.category === 'breadboard') continue;
       for (const pin of item.pins) if (live!.read(placed.uid, pin.id)?.on && pin.kind !== 'rail' && pin.kind !== 'supply') shine(pin.at, pinTop(item, pin.style) + 0.6, 6, '#2fd86f', 0.9);
       const top = itemHeight(item, placed.props);
+      for (const grip of itemGrips(item, placed.props)) if (grip.does === 'press' && live!.read(placed.uid, `closed:${grip.pin ?? grip.contact}`)?.on) shine(grip.at, top + 0.8, Math.max(6, Math.min(...grip.size) * 1.6), '#ffb23e', 0.8);
       for (const light of itemLights(item, placed.props)) {
         const pin = light.signal?.slice(light.signal.indexOf(':') + 1);
         const { on, level = 1, color } = live!.read(placed.uid, pin ?? '') ?? {};
@@ -453,16 +475,57 @@ export class World {
     this.invalidate();
   }
 
-  private targetAt(clientX: number, clientY: number): Target | null {
+  private rayAt(clientX: number, clientY: number): THREE.Raycaster {
     const box = this.renderer.domElement.getBoundingClientRect();
     const ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2(((clientX - box.left) / box.width) * 2 - 1, 1 - ((clientY - box.top) / box.height) * 2), this.camera);
-    const [hit] = ray.intersectObjects([this.bodies, this.wires], true);
-    if (!hit) return null;
+    return ray;
+  }
+
+  /** The first thing on the way from the eye. */
+  private hitAt(ray: THREE.Raycaster): { hit: THREE.Intersection; view: View | undefined } | undefined {
+    const [hit] = ray.intersectObjects([this.bodies, this.wires, ...[...this.extras.values()].map((e) => e.group)], true);
+    if (!hit) return undefined;
+    const extra = [...this.extras].find(([, e]) => e.group === hit.object.parent || e.group === hit.object.parent?.parent);
+    const kind = [...this.kinds.values()].find((k) => k.meshes.includes(hit.object as THREE.InstancedMesh));
+    return { hit, view: this.views.get(extra?.[0] ?? kind?.uids[hit.instanceId ?? -1] ?? '') };
+  }
+
+  /** Starts to hold what a hand can hold at this place. */
+  private takeHold(e: PointerEvent): boolean {
+    if (!this.live || !this.onHold) return false;
+    const found = this.hitAt(this.rayAt(e.clientX, e.clientY));
+    if (!found?.view) return false;
+    const { placed, item } = found.view;
+    const { x, y, z } = found.hit.point;
+    const grip = gripAt(itemGrips(item, placed.props), toItem(placed, item, [x, z]), 1);
+    if (!grip) return false;
+    // The hand moves on the height at which it took hold.
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -y);
+    const held = this.onHold(placed.uid, grip, toItem(placed, item, [x, z]), e.shiftKey);
+    this.hand = {
+      pointer: e.pointerId,
+      up: () => held.up(),
+      move: (to) => {
+        const at = this.rayAt(to.clientX, to.clientY).ray.intersectPlane(plane, new THREE.Vector3());
+        if (at) held.move(toItem(placed, item, [at.x, at.z]));
+      },
+    };
+    return true;
+  }
+
+  private letGo(): void {
+    const { hand } = this;
+    this.hand = undefined;
+    hand?.up();
+  }
+
+  private targetAt(clientX: number, clientY: number): Target | null {
+    const found = this.hitAt(this.rayAt(clientX, clientY));
+    if (!found) return null;
+    const { hit, view } = found;
     const ids = hit.object.userData.ids as string[] | undefined;
     if (ids) return { type: 'wire', id: ids[hit.instanceId ?? Math.floor(hit.faceIndex! / (TUBE[0] * TUBE[1] * 2))]! };
-    const kind = [...this.kinds.values()].find((k) => k.meshes.includes(hit.object as THREE.InstancedMesh));
-    const view = this.views.get(kind?.uids[hit.instanceId ?? -1] ?? '');
     if (!view) return null;
     const [u, v] = toItem(view.placed, view.item, [hit.point.x, hit.point.z]);
     const pin = view.item.pins.map((p) => ({ p, d: Math.hypot(p.at[0] - u, p.at[1] - v) })).sort((a, b) => a.d - b.d)[0];

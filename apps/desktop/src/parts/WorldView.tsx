@@ -1,4 +1,4 @@
-import type { Target } from '@coff/canvas';
+import type { DeskEvents, Target } from '@coff/canvas';
 import type { Items, PinSource, Project } from '@coff/project';
 import type { World } from '@coff/world3d';
 import { useEffect, useRef, useState, type RefObject } from 'react';
@@ -12,6 +12,7 @@ interface Props {
   live: PinSource | null;
   world?: RefObject<World | null>;
   onPick: (t: Target | null) => void;
+  onHold: NonNullable<DeskEvents['hold']>;
 }
 
 /** React shell around the 3D scene. three.js is only loaded when somebody opens it. */
@@ -30,7 +31,7 @@ export function WorldView(props: Props) {
     let made: World | null = null;
     Promise.all([import('@coff/world3d'), document.fonts.ready]).then(([{ World }]) => {
       if (gone) return;
-      made = new World(host.current!, (t) => latest.current.onPick(t));
+      made = new World(host.current!, (t) => latest.current.onPick(t), (...what) => latest.current.onHold(...what));
       if (latest.current.world) latest.current.world.current = made;
       setWorld(made);
     }).catch(() => !gone && setFailed(true));

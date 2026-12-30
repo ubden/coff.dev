@@ -433,8 +433,8 @@
     "en": "Try it"
    },
    "text": {
-    "tr": "Elektrik ver, düğmeye tıkla ve hemen yeniden tıklayıp bırak. Işık yaklaşık 5 saniye yanar. Hesabı: 1,1 × 470 000 Ω × 0,00001 F = 5,2 saniye.",
-    "en": "Turn the power on, click the button and click again at once to let go. The light stays on for about 5 seconds. The sum: 1.1 × 470,000 Ω × 0.00001 F = 5.2 seconds."
+    "tr": "Elektrik ver ve düğmeye bir kez tıkla. Işık yaklaşık 5 saniye yanar. Hesabı: 1,1 × 470 000 Ω × 0,00001 F = 5,2 saniye.",
+    "en": "Turn the power on and click the button once. The light stays on for about 5 seconds. The sum: 1.1 × 470,000 Ω × 0.00001 F = 5.2 seconds."
    },
    "pins": [
     [

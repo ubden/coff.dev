@@ -1,5 +1,5 @@
 import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/canvas';
-import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withoutItems, writeProject, type AllHands, type End, type Placed } from '@coff/project';
+import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import type { World } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Entry } from 'virtual:catalogue';
@@ -14,9 +14,9 @@ import { SheetDialog } from '../parts/SheetDialog.tsx';
 import { Shelf } from '../parts/Shelf.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
 import { endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
-import { clicked } from '../power.ts';
+import { holdWith } from '../grasp.ts';
 import { app, circuitIn, edit, loadItem, redoStep, undoStep, useApp, useProjectReady, useText } from '../store.ts';
-import { T } from '../texts.ts';
+import { GRIPS, T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
 
 export function DeskScreen() {
@@ -113,16 +113,20 @@ export function DeskScreen() {
     setPicked(t);
   };
 
-  /** A click in the drawing also presses buttons while the power is on, and puts the leads of the meter on pins. */
+  const holding = holdWith(run, items, hands, setHands);
+  /** A click in the drawing also puts the leads of the meter on pins. */
   const click = (t: Target | null) => {
     if (metering && t?.type === 'pin') {
       setBlackNext(false);
       return setLeads(touch(placedLeads, [t.uid, t.pin], blackNext));
     }
-    const placed = on && (t?.type === 'item' || t?.type === 'symbol') ? project.items.find((i) => i.uid === t.uid) : undefined;
-    const item = placed && items.get(placed.item);
-    if (item) setHands(clicked(hands, placed, item));
     pick(t);
+  };
+  /** A hand on a button, a knob or a display while the power is on. */
+  const hold: typeof holding = (uid, grip, at, keep) => {
+    setTip(null);
+    if (!metering && window.innerWidth > 820) setPicked({ type: 'item', uid });
+    return holding(uid, grip, at, keep);
   };
 
   const save = () => {
@@ -203,9 +207,13 @@ export function DeskScreen() {
     };
   });
 
-  const show = (target: Target | null, x: number, y: number) => {
+  const show = (target: Target | null, x: number, y: number, grip?: Grip) => {
     const placed = target && 'uid' in target ? project.items.find((i) => i.uid === target.uid) : undefined;
     const item = placed && items.get(placed.item);
+    if (item && grip) {
+      const [title, note] = GRIPS[grip.does];
+      return setTip({ x, y, title: grip.label ?? text(title), note: note ? text(note) : '' });
+    }
     if (!item || (target?.type !== 'pin' && target?.type !== 'symbol')) return setTip(null);
     if (target.type === 'pin') {
       const pin = item.pins.find((p) => p.id === target.pin);
@@ -259,9 +267,9 @@ export function DeskScreen() {
       )}
       <div className={`stage ${metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
         {solid ? (
-          <WorldView world={world} project={project} items={items} picked={current} live={run?.source ?? null} onPick={click} />
+          <WorldView world={world} project={project} items={items} picked={current} live={run?.source ?? null} onPick={click} onHold={hold} />
         ) : (
-          <DeskView desk={desk} project={project} items={items} picked={current} pointed={pointed} live={run?.source ?? null} probes={probes} fitKey={`${id}${ready}`} onPick={click} onEdit={(p) => edit(p)} onHover={show} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
+          <DeskView desk={desk} project={project} items={items} picked={current} pointed={pointed} live={run?.source ?? null} probes={probes} fitKey={`${id}${ready}`} onPick={click} onHold={hold} onEdit={(p) => edit(p)} onHover={show} onWiring={(f) => setWiring(!!f)} wireFrom={wireFrom} onWireStarted={() => setWireFrom(null)} />
         )}
         {!project.items.length && (
           <div className="empty">

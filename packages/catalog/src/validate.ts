@@ -2,7 +2,7 @@ import { isFeatureName } from './features.ts';
 import { isLimitName } from './limits.ts';
 import { BLEED, drawItem, symbolBoxes } from './compose.ts';
 import { checkSenses } from './senses.ts';
-import { SYMBOLS } from './symbols/index.ts';
+import { SYMBOLS, type Shape } from './symbols/index.ts';
 import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
 import { checkWorks } from './works.ts';
 
@@ -224,6 +224,11 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
         if (!pins.has(pin) && !item.internal?.includes(pin)) bad(where, `the light follows the unknown pin "${pin}"`);
       }
     }
+    if (s.hand !== undefined) checkHand(item, s, pins, (what) => bad(where, what));
+    if (s.moves !== undefined) {
+      point(where, s.moves);
+      if (!/^(press|flip)/.test(s.hand ?? '')) bad(where, '"moves" needs a "hand" that presses or flips a contact');
+    }
     if (s.id !== undefined) {
       if (ids.has(s.id)) bad(where, `id "${s.id}" appears twice`);
       if (pins.has(s.id)) bad(where, `id "${s.id}" is also a pin`);
@@ -254,4 +259,34 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
       bad('drawing', `cannot be drawn: ${(e as Error).message}`);
     }
   }
+}
+
+/** What a hand can do at a shape has to fit the contacts, senses and pins of the item. */
+function checkHand(item: Item, shape: Shape, pins: ReadonlySet<string>, bad: (what: string) => void): void {
+  const [does, what] = (shape.hand ?? '').split(/:(.*)/s) as [string, string | undefined];
+  const contacts = item.contacts?.length ?? 0;
+  const senses = (item.senses ?? []).map((s): string => s.id);
+  if ((does === 'press' || does === 'flip') && what !== undefined && /^\d+$/.test(what)) {
+    if (Number(what) >= contacts) bad(`"hand" names contact ${what}, there are ${contacts}`);
+  } else if (does === 'press' && what !== undefined) {
+    if (item.kind !== 'board') bad('"hand" can only press a pin on a board; a part names one of its contacts');
+    else if (!pins.has(what) && !item.internal?.includes(what)) bad(`"hand" presses the unknown pin "${what}"`);
+  } else if (does === 'flip' && what === undefined) {
+    if (contacts !== 2) bad('"hand": "flip" is for a switch with two contacts');
+  } else if (does === 'keys') {
+    const keys = SYMBOLS[shape.use].keys;
+    const count = (keys as ((p: unknown) => unknown[]) | undefined)?.(shape).length;
+    if (count === undefined) bad(`"${shape.use}" has no keys`);
+    else if (count !== contacts) bad(`has ${count} keys for ${contacts} contacts`);
+  } else if (does === 'turn' && what === undefined) {
+    if (contacts !== 2 || item.props?.ohms?.type !== 'number') bad('"hand": "turn" is for a potentiometer; "turn:notches" names a sense');
+  } else if (does === 'turn' || does === 'feel') {
+    if (what === undefined || !senses.includes(what)) bad(`"hand" needs the name of one of the senses of the item, "${what}" is none`);
+  } else if (does === 'stick') {
+    if (!senses.includes('across') || !senses.includes('along')) bad('"hand": "stick" needs the senses "across" and "along"');
+  } else if (does === 'finger') {
+    if (!SYMBOLS[shape.use].screen) bad('"hand": "finger" is for a display');
+  } else if (does === 'reset') {
+    if (item.kind !== 'board') bad('"hand": "reset" is for a button on a board');
+  } else bad(`unknown "hand" "${shape.hand}"`);
 }

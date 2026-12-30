@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { readSketch, readText } from '../src/files.ts';
 import { readNumber } from '../src/number.ts';
 import { parseRoute, routeHash, type Route } from '../src/route.ts';
-import { clicked, pinsToSet, powerSource, withPin } from '../src/power.ts';
+import { pinsToSet, powerSource, withContact, withPin } from '../src/power.ts';
 import { SampleSource } from '../src/sample.ts';
 import * as texts from '../src/texts.ts';
 
@@ -101,15 +101,15 @@ describe('power on', () => {
     expect(pinsToSet(read('boards/raspberry-pi/pico/board.json'), () => false)).toEqual(['GP25']);
   });
 
-  it('presses a button with a click in the drawing', () => {
+  it('shows a pressed button', () => {
     let hands: AllHands = withPin(new Map(), 'u', 'D2', 'up');
     expect(live(hands).read('u', 'D2')).toMatchObject({ on: true });
     expect(live(hands).read('b', 'closed')).toEqual({ on: false });
-    hands = clicked(hands, project.items[1]!, button);
+    hands = withContact(hands, 'b', 0, true);
     expect(live(hands).read('u', 'D2')).toMatchObject({ on: false });
     expect(live(hands).read('b', 'closed')).toEqual({ on: true });
     expect(live(hands).wire!('w1')! * 1000).toBeCloseTo(0.111, 2);
-    expect(live(clicked(hands, project.items[1]!, button)).read('u', 'D2')).toMatchObject({ on: true });
+    expect(live(withContact(hands, 'b', 0, false)).read('u', 'D2')).toMatchObject({ on: true });
   });
 
   it('lets a pin without a wire do what was asked of it', () => {

@@ -135,6 +135,9 @@ export const slideSwitch = define<{ w: number; h: number }>({
   ],
 });
 
+/** From one end of a potentiometer to the other. */
+export const KNOB_DEGREES = 280;
+
 /** Potentiometer with a turning knob. `turn` runs from 0 to 1. */
 export const knob = define<{ d: number; tone?: string; turn?: number }>({
   size: (p) => [p.d, p.d],
@@ -148,9 +151,15 @@ export const knob = define<{ d: number; tone?: string; turn?: number }>({
       pen.line([[Math.cos(a) * r * 0.86, Math.sin(a) * r * 0.86], [Math.cos(a) * r * 0.97, Math.sin(a) * r * 0.97]], darker(t, 0.4), 0.18, 0.6);
     }
     pen.circle(0, 0, r * 0.7, { fill: { linear: [-r, -r, r, r], stops: [[0, lighter(t, 0.42)], [1, darker(t, 0.12)]] } });
-    pen.group([0, 0], -135 + 270 * (p.turn ?? 0.5), (g) => g.line([[0, -r * 0.2], [0, -r * 0.62]], '#ffffff', r * 0.11));
   },
   solids: (p) => [{ body: 'cylinder', at: [0, 0], r: p.d / 2, z: [4, 14], material: paint(p.tone ?? '#2f7fd0') }],
+  turns: (p) => ({
+    at: [0, 0],
+    start: -KNOB_DEGREES / 2 + KNOB_DEGREES * (p.turn ?? 0.5),
+    reach: p.d / 2,
+    draw: (pen) => pen.line([[0, -p.d * 0.1], [0, -p.d * 0.31]], '#ffffff', p.d * 0.055),
+    solids: [{ body: 'box', at: [0, -p.d * 0.27], size: [p.d * 0.09, p.d * 0.4], z: [14, 14.06], material: 'plastic-white' }],
+  }),
 });
 
 export const buzzer = define<{ d: number }>({
@@ -304,9 +313,9 @@ export const servo = define<{ w: number; h: number; tone?: string; angle?: numbe
 
 /**
  * The shaft of a motor from above. `arm`: a white arm of this length sits on it, otherwise a small red mark
- * shows how it turns. `flat`: how wide the shaft is where it is filed off.
+ * shows how it turns. `flat`: how wide the shaft is where it is filed off. `cut`: how much is filed off one side only.
  */
-export const shaft = define<{ d: number; from?: number; height: number; tone?: string; flat?: number; arm?: number }>({
+export const shaft = define<{ d: number; from?: number; height: number; tone?: string; flat?: number; cut?: number; arm?: number }>({
   size: (p) => [p.d, p.d],
   draw: () => undefined,
   turns: (p) => {
@@ -321,6 +330,10 @@ export const shaft = define<{ d: number; from?: number; height: number; tone?: s
         pen.shadow(-r, -r, p.d, p.d, r, 2);
         if (x > 0.05) pen.path(`M${-x} ${-f}H${x}A${r} ${r} 0 0 1 ${x} ${f}H${-x}A${r} ${r} 0 0 1 ${-x} ${-f}z`, { fill, stroke: darker(tone, 0.5), width: 0.12 });
         else pen.circle(0, 0, r, { fill, stroke: darker(tone, 0.5), width: 0.12 });
+        if (p.cut) {
+          const [cx, cy] = [r - p.cut, Math.sqrt(r * r - (r - p.cut) ** 2)];
+          pen.path(`M${cx} ${-cy}A${r} ${r} 0 0 1 ${cx} ${cy}z`, { fill: darker(tone, 0.45) });
+        }
         if (p.arm) arm(pen, p.arm);
         else pen.line([[0, -r * 0.86], [0, 0]], '#e0352b', Math.max(0.35, r * 0.26));
       },

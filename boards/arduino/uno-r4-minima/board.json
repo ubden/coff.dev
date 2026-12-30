@@ -120,7 +120,7 @@
     {"use": "mounting-hole", "at": [16.27, 50.8], "d": 3.2},
     {"use": "pads", "at": [8.65, 3.94], "cols": 2, "rows": 2, "pitch": [8.4, 4.4], "size": [1.6, 1.1], "tone": "tin"},
     {"use": "pads", "at": [12.85, 3.94], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.6, 1.1], "tone": "tin"},
-    {"use": "button", "id": "reset", "at": [8.65, 3.94], "w": 6.2, "h": 6.2, "capSize": 3, "capColor": "#e9ebed", "body": "black", "title": {"tr": "Reset düğmesi", "en": "Reset button"}, "info": {"tr": "Basınca program baştan başlar. Kart bilgisayarda görünmüyorsa hızla iki kez bas: program yüklemeyi bekler, L ışığı yavaşça yanıp söner.", "en": "Press it and the program starts again from the beginning. If the computer does not find the board, press it twice quickly: it then waits for an upload and the L light pulses slowly."}},
+    {"use": "button", "id": "reset", "hand": "reset", "at": [8.65, 3.94], "w": 6.2, "h": 6.2, "capSize": 3, "capColor": "#e9ebed", "body": "black", "title": {"tr": "Reset düğmesi", "en": "Reset button"}, "info": {"tr": "Basınca program baştan başlar. Kart bilgisayarda görünmüyorsa hızla iki kez bas: program yüklemeyi bekler, L ışığı yavaşça yanıp söner.", "en": "Press it and the program starts again from the beginning. If the computer does not find the board, press it twice quickly: it then waits for an upload and the L light pulses slowly."}},
     {"use": "pads", "at": [14.74, 6.17], "rot": 90, "cols": 2, "rows": 1, "pitch": [0.95, 1], "size": [0.5, 0.55], "tone": "tin"},
     {"use": "passive", "at": [15.74, 6.17], "rot": 90, "kind": "r", "size": "0402"},
     {"use": "passive", "at": [32.72, 11.18], "kind": "r", "size": "0402"},

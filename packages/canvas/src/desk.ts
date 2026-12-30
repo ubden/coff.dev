@@ -4,6 +4,8 @@ import {
   deskBox,
   freshId,
   GRID,
+  gripAt,
+  itemGrips,
   pinDirection,
   snap,
   together,
@@ -11,6 +13,7 @@ import {
   toItem,
   WIRE_COLORS,
   type End,
+  type Grip,
   type Items,
   type Nets,
   type PinSource,
@@ -68,10 +71,18 @@ export interface DeskEvents {
   pick(target: Target | null): void;
   /** The user moved or wired something. */
   edit(project: Project): void;
-  /** What is under the pointer, for a small tip next to it. */
-  hover?(target: Target | null, x: number, y: number): void;
+  /** What is under the pointer, for a small tip next to it, and what a hand could do there. */
+  hover?(target: Target | null, x: number, y: number, grip?: Grip): void;
   /** Wiring from a pin began or ended. */
   wiring?(from: End | null): void;
+  /** While there are live values: a hand took hold of a button, a knob or a display. `keep`: it should stay when the hand is gone. */
+  hold?(uid: string, grip: Grip, at: Point, keep: boolean): Held;
+}
+
+/** A hand that holds something. Places are in millimetres from the top left corner of the item. */
+export interface Held {
+  move(at: Point): void;
+  up(): void;
 }
 
 type Box = readonly [x: number, y: number, w: number, h: number];
@@ -93,6 +104,8 @@ interface View {
   /** What moves or lights up on top of the picture: arms, displays, the segments of digits. */
   over: Container;
   pieces: { turning: Turning; sprite: Sprite }[];
+  /** Places that a hand can hold. */
+  grips: Grip[];
   screens: ScreenPicture[];
   /** Lights that are drawn as they are and not only as a shine. */
   marks: Graphics;
@@ -114,6 +127,7 @@ type Gesture =
   | { kind: 'pan'; x: number; y: number; moved: boolean; target: Target | null | undefined }
   | { kind: 'item'; uid: string; start: Point; moved: boolean; origin: Map<string, Point>; target: Target }
   | { kind: 'wire'; from: End; at: Point; moved: boolean; sticky: boolean }
+  | { kind: 'hand'; uid: string; held: Held }
   /** A frame drawn with Shift; items whose middle lies in it are added to `before`. */
   | { kind: 'frame'; start: Point; before: string[] }
   | { kind: 'pinch'; distance: number; middle: Point };
@@ -135,6 +149,8 @@ export class Desk {
   private readonly views = new Map<string, View>();
   private readonly wires = new Map<string, WireView>();
   private readonly pointers = new Map<number, Point>();
+  /** What a hand could do under the pointer. */
+  private gripped: string | undefined;
   private readonly end = new AbortController();
   private readonly host: HTMLElement;
   private readonly events: DeskEvents;
@@ -268,6 +284,7 @@ export class Desk {
   }
 
   setLive(source: PinSource | null): void {
+    if (!source) this.letGo();
     this.stopLive?.();
     this.live = source;
     this.stopLive = source?.subscribe(() => this.drawLive()) ?? null;
@@ -417,7 +434,7 @@ export class Desk {
       present.add(placed.uid);
       let view = this.views.get(placed.uid);
       if (!view) {
-        view = { placed, item, sprite: new Sprite(), over: new Container(), pieces: [], screens: [], marks: new Graphics(), glow: new Container(), dots: new Graphics(), labels: null, step: 0 };
+        view = { placed, item, sprite: new Sprite(), over: new Container(), pieces: [], grips: [], screens: [], marks: new Graphics(), glow: new Container(), dots: new Graphics(), labels: null, step: 0 };
         this.views.set(placed.uid, view);
         this.itemLayer.addChild(view.sprite, view.over);
         view.over.addChild(view.marks);
@@ -453,6 +470,7 @@ export class Desk {
       this.views.delete(uid);
     }
     if (this.gesture?.kind === 'wire' && !this.views.has(this.gesture.from[0])) this.stopWire();
+    if (this.gesture?.kind === 'hand' && !this.views.has(this.gesture.uid)) this.letGo();
     this.syncWires(moved);
     this.syncLabels();
     this.drawMarks();
@@ -475,6 +493,7 @@ export class Desk {
       over.addChild(picture.sprite);
       return picture;
     });
+    view.grips = itemGrips(item, placed.props);
     view.pieces = itemTurning(item, placed.props).map((turning) => {
       const sprite = new Sprite();
       sprite.anchor.set(0.5);
@@ -713,8 +732,7 @@ export class Desk {
       const at = (p: Point): Point => [(p[0] - middle[0]) * U, (p[1] - middle[1]) * U];
       dots.clear();
       marks.clear();
-      const turn = this.live?.turn?.(placed.uid) ?? 0;
-      for (const p of view.pieces) p.sprite.angle = p.turning.start + turn;
+      if (view.pieces.length) this.movePieces(view, at);
       const picture = this.live?.screen?.(placed.uid);
       for (const s of view.screens) s.show(picture);
       // Displays have many lights that go on and off all the time, so their pictures are used again.
@@ -759,8 +777,9 @@ export class Desk {
           const color = state?.color ?? Number.parseInt(light.color.slice(1), 16);
           this.lightUp(light, color, level, at, marks, shine);
         }
-        // A switch that is pressed.
-        if (this.live.read(placed.uid, 'closed')?.on) shine(middle, Math.max(3, Math.min(...item.size) * 0.7), PRESSED, 0.6);
+        // Buttons that are pressed. What moves shows itself how it stands.
+        for (const grip of view.grips) if (grip.does === 'press' && this.live.read(placed.uid, `closed:${grip.pin ?? grip.contact}`)?.on) shine(grip.at, Math.max(2, Math.min(...grip.size) * 0.7), PRESSED, 0.6);
+        if (!view.grips.length && this.live.read(placed.uid, 'closed')?.on) shine(middle, Math.max(3, Math.min(...item.size) * 0.7), PRESSED, 0.6);
       }
       for (let i = shines; i < glow.children.length; i++) glow.children[i]!.visible = false;
       for (const row of view.labels?.children ?? []) {
@@ -789,6 +808,19 @@ export class Desk {
     });
     this.drawFlow();
     this.invalidate();
+  }
+
+  /** Turns and moves what turns and moves: arms, knobs, levers, sticks. */
+  private movePieces({ pieces, placed: { uid } }: View, at: (p: Point) => Point): void {
+    const turn = this.live?.turn?.(uid) ?? 0;
+    const lean = this.live?.lean?.(uid) ?? [0, 0];
+    for (const { turning, sprite } of pieces) {
+      sprite.angle = turning.start + turn;
+      const { slides, leans = 0 } = turning;
+      if (!slides && !leans) continue;
+      const by = slides && this.live?.read(uid, `closed:${slides.contact}`)?.on ? slides.by : [lean[0] * leans, lean[1] * leans];
+      sprite.position.set(...at([turning.at[0] + by[0]!, turning.at[1] + by[1]!]));
+    }
   }
 
   /** A lamp shines around itself. The bar of a digit is seen as a bar first. */
@@ -937,14 +969,36 @@ export class Desk {
     return null;
   }
 
-  private setHover(target: Target | null, x: number, y: number): void {
-    const changed = !sameTarget(target, this.hovered);
+  /** What a hand could hold here. Pins that somebody aims at come first. */
+  private gripAt(at: Point): { view: View; grip: Grip } | undefined {
+    if (!this.live || !this.events.hold || this.pinAt(at, 0.7)) return undefined;
+    for (const view of [...this.views.values()].sort((a, b) => b.sprite.zIndex - a.sprite.zIndex)) {
+      const [u, v] = toItem(view.placed, view.item, at);
+      const [w, h] = view.item.size;
+      if (u < 0 || v < 0 || u > w || v > h) continue;
+      const grip = gripAt(view.grips, [u, v], 8 / this.zoom);
+      return grip && { view, grip };
+    }
+    return undefined;
+  }
+
+  private letGo(): void {
+    if (this.gesture?.kind !== 'hand') return;
+    const { held } = this.gesture;
+    this.gesture = null;
+    this.gripped = undefined;
+    held.up();
+  }
+
+  private setHover(target: Target | null, x: number, y: number, grip?: Grip): void {
+    const changed = !sameTarget(target, this.hovered) || grip?.hand !== this.gripped;
     this.hovered = target;
+    this.gripped = grip?.hand;
     if (changed) {
-      if (this.gesture?.kind !== 'wire') this.host.style.cursor = target?.type === 'pin' ? (this.onlyShow ? 'pointer' : 'crosshair') : target ? 'pointer' : '';
+      if (this.gesture?.kind !== 'wire') this.host.style.cursor = grip ? (grip.does === 'turn' || grip.does === 'stick' ? 'grab' : 'pointer') : target?.type === 'pin' ? (this.onlyShow ? 'pointer' : 'crosshair') : target ? 'pointer' : '';
       this.drawMarks();
     }
-    if (changed || target) this.events.hover?.(target, x, y);
+    if (changed || target) this.events.hover?.(target, x, y, grip);
   }
 
   // Pointer
@@ -956,6 +1010,7 @@ export class Desk {
     if (this.pointers.size === 2) {
       const [a, b] = [...this.pointers.values()] as [Point, Point];
       this.stopWire();
+      this.letGo();
       const held = this.gesture?.kind === 'item' && this.gesture.moved;
       this.gesture = { kind: 'pinch', distance: Math.hypot(a[0] - b[0], a[1] - b[1]), middle: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
       // The first finger only started to drag something: put it back.
@@ -966,6 +1021,13 @@ export class Desk {
     if (this.gesture?.kind === 'wire' && this.gesture.sticky) return;
     if (e.button === 1 || e.button === 2) {
       this.gesture = { kind: 'pan', x: e.clientX, y: e.clientY, moved: false, target: undefined };
+      return;
+    }
+    const hand = this.gripAt(at);
+    if (hand) {
+      const { uid } = hand.view.placed;
+      this.gesture = { kind: 'hand', uid, held: this.events.hold!(uid, hand.grip, toItem(hand.view.placed, hand.view.item, at), e.shiftKey) };
+      if (hand.grip.does === 'turn' || hand.grip.does === 'stick') this.host.style.cursor = 'grabbing';
       return;
     }
     const target = this.targetAt(at);
@@ -993,7 +1055,14 @@ export class Desk {
     const at = this.toWorld(e.clientX, e.clientY);
     const g = this.gesture;
     if (!g) {
-      if (e.pointerType !== 'touch') this.setHover(this.targetAt(at), e.clientX, e.clientY);
+      if (e.pointerType === 'touch') return;
+      const hand = this.gripAt(at);
+      this.setHover(hand ? { type: 'item', uid: hand.view.placed.uid } : this.targetAt(at), e.clientX, e.clientY, hand?.grip);
+      return;
+    }
+    if (g.kind === 'hand') {
+      const view = this.views.get(g.uid);
+      if (view) g.held.move(toItem(view.placed, view.item, at));
       return;
     }
     if (g.kind === 'pinch') {
@@ -1056,6 +1125,7 @@ export class Desk {
     const g = this.gesture;
     if (!g) return;
     this.host.style.cursor = '';
+    if (g.kind === 'hand') return this.letGo();
     if (g.kind === 'pinch') {
       if (!this.pointers.size) this.gesture = null;
       return;

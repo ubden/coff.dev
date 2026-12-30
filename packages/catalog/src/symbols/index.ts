@@ -1,3 +1,4 @@
+import type { SenseName } from '../senses.ts';
 import type { Point, Text } from '../types.ts';
 import * as board from './board.ts';
 import type { SymbolDef } from './define.ts';
@@ -79,6 +80,16 @@ export type SymbolName = keyof typeof SYMBOLS;
 
 type ParamsOf<K extends SymbolName> = (typeof SYMBOLS)[K] extends SymbolDef<infer P> ? P : never;
 
+/**
+ * What a hand does at this place while the power is on:
+ * - `press:0` holds the first contact closed, `press:GPIO0` connects this pin of a board to ground, `keys` has a contact for each key;
+ * - `flip:0` changes a contact over, `flip` a switch with two ways;
+ * - `turn` turns the knob of a potentiometer, `turn:notches` one that a chip counts;
+ * - `stick` pushes a stick to the side or down, `feel:touch` lays a finger on a sensor, `finger` one on a display;
+ * - `reset` starts the program of the board again.
+ */
+export type HandSpot = 'keys' | 'flip' | 'turn' | 'stick' | 'finger' | 'reset' | `press:${string}` | `flip:${number}` | `turn:${SenseName}` | `feel:${SenseName}`;
+
 interface Placed {
   at: Point;
   /** Degrees, clockwise. */
@@ -87,6 +98,11 @@ interface Placed {
   id?: string;
   title?: Text;
   info?: Text;
+  hand?: HandSpot;
+  /** A button on a board whose pin has a resistor to plus next to it. */
+  pulled?: boolean;
+  /** Millimetres that the shape moves when the contact named in "hand" changes over. */
+  moves?: Point;
 }
 
 /** A parameter may be "$name": the value of that prop on the placed item. */
@@ -96,4 +112,4 @@ export type Shape = { [K in SymbolName]: Placed & { use: K } & Bound<ParamsOf<K>
 
 export type { Light, Screen, SymbolDef, Turning } from './define.ts';
 export { LED_COLORS, type LedColor, type LightSignal } from './board.ts';
-export { resistorBands } from './loose.ts';
+export { KNOB_DEGREES, resistorBands } from './loose.ts';

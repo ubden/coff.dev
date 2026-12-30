@@ -2,6 +2,7 @@ import type { Target } from '@coff/canvas';
 import { hasContacts, needsOf, type AllHands, type Items, type Lesson, type Project } from '@coff/project';
 import { useEffect, useMemo, useState } from 'react';
 import { useKits, useLessons } from '../content.ts';
+import { holdWith } from '../grasp.ts';
 import { highlight } from '../highlight.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
 import { Monitor } from '../parts/CodePane.tsx';
@@ -11,7 +12,6 @@ import { Icon } from '../parts/Icon.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
 import { PowerPanel } from '../parts/Power.tsx';
-import { clicked } from '../power.ts';
 import { loadItem, openProject, routeHash, useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
@@ -66,15 +66,10 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   const board = run && project.items.find((i) => run.programs.has(i.uid))?.uid;
   const controller = board && run ? run.controller(board) : undefined;
   const hints = [...(code && run && !controller ? [text(T.powerLessonCode)] : []), ...(project.items.some((i) => items.has(i.item) && hasContacts(items.get(i.item)!)) ? [text(T.powerLesson)] : [])];
-  /** Buttons are pressed in the drawing. */
-  const press = (t: Target | null) => {
-    const placed = run && (t?.type === 'item' || t?.type === 'symbol') ? project.items.find((i) => i.uid === t.uid) : undefined;
-    if (placed) setHands(clicked(hands, placed, items.get(placed.item)!));
-  };
   return (
     <div className="item lesson">
       <section className={`item-drawing ${run ? 'running' : ''}`}>
-        {ready && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onPick={press} locked fitKey={`${lesson.id}${on}`} />}
+        {ready && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onHold={holdWith(run, items, hands, setHands)} locked fitKey={`${lesson.id}${on}`} />}
         {ready && (
           <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHintLesson)} onClick={() => (setOn(!on), setPicked(null))}>
             <Icon name="bolt" />

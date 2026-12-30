@@ -39,7 +39,7 @@
     {"use": "disc", "at": [24.6, 4.4], "d": 1.2, "tone": "#7f858c", "height": 10.6},
     {"use": "disc", "at": [10.2, 18.8], "d": 1.2, "tone": "#7f858c", "height": 10.6},
     {"use": "disc", "at": [24.6, 18.8], "d": 1.2, "tone": "#7f858c", "height": 10.6},
-    {"use": "stick", "id": "stick", "at": [17.4, 11.6], "d": 17, "title": {"tr": "Kol", "en": "Stick"}, "info": {"tr": "Bırakınca içindeki yaylar onu ortaya geri getirir. Ortada tam 512 okumayabilirsin; programda ortaya yakın sayıları da orta say.", "en": "Springs bring it back to the middle when you let go. You may not read exactly 512 there, so let the program treat numbers close to the middle as the middle."}},
+    {"use": "stick", "id": "stick", "hand": "stick", "at": [17.4, 11.6], "d": 17, "title": {"tr": "Kol", "en": "Stick"}, "info": {"tr": "Bırakınca içindeki yaylar onu ortaya geri getirir. Ortada tam 512 okumayabilirsin; programda ortaya yakın sayıları da orta say.", "en": "Springs bring it back to the middle when you let go. You may not read exactly 512 there, so let the program treat numbers close to the middle as the middle."}},
     {"use": "silk-frame", "at": [25.8, 23.4], "w": 4.2, "h": 2.4, "width": 0.2},
     {"use": "pads", "at": [25.8, 23.4], "cols": 2, "rows": 1, "pitch": [1.9, 1], "size": [1.2, 1.5], "tone": "tin"},
     {"use": "silk-text", "at": [25.8, 21.3], "text": "R5", "size": 1.4, "weight": 600}

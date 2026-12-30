@@ -443,8 +443,8 @@
     "en": "Try it"
    },
    "text": {
-    "tr": "Elektrik ver ve sol düğmeye tıkla: motor döner, akım kabloda bir yöne yürür. Bırak, sağ düğmeye tıkla: akım ters yönde yürür, motor da öbür yöne döner. İkisine birden basınca iki uç da artıda kalır ve motor durur.",
-    "en": "Turn the power on and click the left button: the motor turns and you see the current move one way through its wires. Let go and click the right one: the current moves the other way, and so does the motor. Press both and both ends are at plus, so the motor stands still."
+    "tr": "Elektrik ver ve sol düğmeyi basılı tut: motor döner, akım kabloda bir yöne yürür. Bırak, sağ düğmeyi basılı tut: akım ters yönde yürür, motor da öbür yöne döner. Shift ile tıkladığın düğme basılı kalır; ikisine birden basınca iki uç da artıda kalır ve motor durur.",
+    "en": "Turn the power on and hold the left button down: the motor turns and you see the current move one way through its wires. Let go and hold the right one: the current moves the other way, and so does the motor. A button you click with Shift stays down; press both that way and both ends are at plus, so the motor stands still."
    },
    "pins": [
     [

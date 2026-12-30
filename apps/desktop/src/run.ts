@@ -1,6 +1,7 @@
-import type { Item } from '@coff/catalog';
-import { Bench, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Trace } from '@coff/project';
+import { KNOB_DEGREES, type Item, type SenseName } from '@coff/catalog';
+import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Trace } from '@coff/project';
 import { build, Rig, runsSketches, type Built, type Controller } from '@coff/sketch';
+import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
 
 /** Milliseconds of computing for one picture. The rest of the 16 belongs to the drawing. */
@@ -58,7 +59,8 @@ export class Run {
       kind: 'simulation',
       read: (uid, pin) => this.glow(uid, pin) ?? this.now.read(uid, pin),
       screen: (uid) => this.rig.wiring.device(uid)?.picture(),
-      turn: (uid) => this.bench.turn(uid)?.turn,
+      turn: (uid) => this.turnOf(uid),
+      lean: (uid) => (this.senses(uid, 'across') ? [this.bench.sense(uid, 'across') / 100, this.bench.sense(uid, 'along') / 100] : undefined),
       wire: (id) => this.now.wire!(id),
       subscribe: (changed) => {
         this.drawings.add(changed);
@@ -91,6 +93,17 @@ export class Run {
     const light = this.rig.wiring.device(uid)?.light(name);
     return light && { on: light.level > 0.004, level: light.level, ...(light.color !== undefined && { color: light.color }) };
   }
+
+  /** Degrees by which something is turned: a motor by the circuit, a knob by the person. */
+  private turnOf(uid: string): number | undefined {
+    const turn = this.bench.turn(uid)?.turn;
+    if (turn !== undefined) return turn;
+    const item = this.itemOf(uid);
+    if (item && isKnob(item)) return ((this.hands.get(uid)?.turned ?? 0.5) - 0.5) * KNOB_DEGREES;
+    return this.senses(uid, 'notches') ? this.bench.sense(uid, 'notches') * NOTCH_DEGREES : undefined;
+  }
+
+  private senses = (uid: string, sense: SenseName): boolean => !!this.itemOf(uid)?.senses?.some((s) => s.id === sense);
 
   /** How a motor stands or how far a knob was turned, in degrees, as the maker counts them. */
   stands(uid: string): number | undefined {

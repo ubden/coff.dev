@@ -124,7 +124,7 @@
     {"use": "block", "at": [11.56, 48.1], "w": 0.75, "h": 1.3, "tone": "#c4c8cc", "r": 0.05, "height": 0.4, "material": "metal"},
     {"use": "block", "at": [9.31, 41.4], "w": 0.75, "h": 1.3, "tone": "#c4c8cc", "r": 0.05, "height": 0.4, "material": "metal"},
     {"use": "block", "at": [13.81, 41.4], "w": 0.75, "h": 1.3, "tone": "#c4c8cc", "r": 0.05, "height": 0.4, "material": "metal"},
-    {"use": "button", "id": "reset", "at": [11.56, 44.75], "rot": 90, "w": 5.7, "h": 4, "capSize": 2.4, "capColor": "#e4ddcf", "title": {"tr": "Reset düğmesi", "en": "Reset button"}, "info": {"tr": "Basınca program baştan başlar. Yüklü program silinmez.", "en": "Press it and the program starts again from the beginning. It does not erase your program."}},
+    {"use": "button", "id": "reset", "hand": "reset", "at": [11.56, 44.75], "rot": 90, "w": 5.7, "h": 4, "capSize": 2.4, "capColor": "#e4ddcf", "title": {"tr": "Reset düğmesi", "en": "Reset button"}, "info": {"tr": "Basınca program baştan başlar. Yüklü program silinmez.", "en": "Press it and the program starts again from the beginning. It does not erase your program."}},
     {"use": "silk-text", "at": [11.56, 39.75], "text": "RESET", "size": 0.95, "weight": 600},
     {"use": "header", "id": "icsp", "at": [5.08, 44.88], "rot": 90, "cols": 3, "rows": 2, "kind": "male", "title": {"tr": "ICSP pinleri", "en": "ICSP pins"}, "info": {"tr": "Ana çipe USB yerine özel bir programlayıcıyla program yüklemek için kullanılır. MISO, SCK, MOSI, RESET, 5 V ve GND burada da vardır.", "en": "Used to load a program into the main chip with a special programmer instead of USB. MISO, SCK, MOSI, RESET, 5 V and GND are here too."}},
     {"use": "silk-text", "at": [5.08, 40.46], "text": "ICSP", "size": 0.95, "weight": 600}

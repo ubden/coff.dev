@@ -1,9 +1,9 @@
 import { senseOf, type Item, type Sense } from '@coff/catalog';
-import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, nameOf, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
+import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, itemGrips, nameOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
 import { useReducer } from 'react';
 import { useText } from '../store.ts';
-import { fedVolts, isFed, isPulse, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin } from '../power.ts';
+import { fedVolts, isFed, isPulse, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
 import type { Run } from '../run.ts';
 import { OVERLOAD, T } from '../texts.ts';
 import { Icon } from './Icon.tsx';
@@ -160,7 +160,7 @@ const Fact = ({ name, value }: { name: string; value: string }) => (
 type Handed = Pick<Place, 'hands' | 'setHands' | 'placed' | 'item'>;
 
 /** Can a person do something with this part while the power is on? */
-const isMovable = (item: Item): boolean => hasContacts(item) || isKnob(item) || !!item.varies || !!item.senses?.length;
+const isMovable = (item: Item): boolean => hasContacts(item) || (item.kind === 'board' && itemGrips(item).some((g) => g.pin !== undefined)) || isKnob(item) || !!item.varies || !!item.senses?.length;
 
 /** Button, switch, knob, light or the warmth around a sensor: what a hand does to a part. */
 export function ItemHands(props: Handed) {
@@ -193,7 +193,7 @@ function Around({ hands, setHands, placed, sense }: Handed & { sense: Sense }) {
     <label className="turn">
       <span>
         {text(title)}
-        <b>{unit === '%' ? text({ tr: `%${number(value)}`, en: `${number(value)}%` }) : `${number(value)}${unit === '°' ? '' : ' '}${unit}`}</b>
+        <b>{unit === '%' ? text({ tr: `${value < 0 ? '-' : ''}%${number(Math.abs(value))}`, en: `${number(value)}%` }) : `${number(value)}${unit === '°' ? '' : ' '}${unit}`}</b>
       </span>
       <input type="range" min={wide ? 0 : min} max={wide ? 1 : max} step={wide ? 0.005 : step} value={at} onChange={(e) => set(from(e.target.valueAsNumber))} />
     </label>
@@ -230,13 +230,29 @@ function Turned({ hands, setHands, placed, item }: Handed) {
 function Contacts({ hands, setHands, placed, item }: Handed) {
   const text = useText();
   const hand = hands.get(placed.uid);
+  const buttons = item.kind === 'board' ? itemGrips(item).filter((g) => g.pin !== undefined) : [];
+  if (buttons.length)
+    return (
+      <div className="presses">
+        {buttons.map(({ id, pin }) => {
+          const down = !!hand?.pressed?.includes(pin!);
+          return (
+            <button key={pin} type="button" className={`press ${down ? 'down' : ''}`} aria-pressed={down} onClick={() => setHands(withPressed(hands, placed.uid, pin!, !down))}>
+              {text(item.drawing.find((s) => s.id === id)!.title!)}
+            </button>
+          );
+        })}
+      </div>
+    );
   if (!hasContacts(item)) return null;
-  const contacts = item.contacts!;
+  const contacts = pressed(item).map((i) => [item.contacts![i]!, i] as const);
+  const keys = itemGrips(item, placed.props).filter((k) => k.label);
+  const columns = new Set(keys.map((k) => k.at[0])).size;
   const closed = (i: number) => !!hand?.closed?.includes(i);
   if (isTwoWay(item))
     return (
       <div className="switch" role="group" aria-label={text(T.way)}>
-        {contacts.map((pair, i) => (
+        {item.contacts!.map((pair, i) => (
           <button key={pair.join()} type="button" aria-pressed={closed(1) === (i === 1)} onClick={() => setHands(withContact(hands, placed.uid, 1, i === 1))}>
             {pair.join(' – ')}
           </button>
@@ -244,15 +260,18 @@ function Contacts({ hands, setHands, placed, item }: Handed) {
       </div>
     );
   return (
-    <div className="presses">
-      {contacts.map((pair, i) => (
+    <div className="presses" style={keys.length ? { display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)` } : undefined}>
+      {contacts.map(([pair, i]) => (
         <button key={pair.join()} type="button" className={`press ${closed(i) ? 'down' : ''}`} aria-pressed={contacts.length > 1 ? closed(i) : undefined} onClick={() => setHands(withContact(hands, placed.uid, i, !closed(i)))}>
-          {contacts.length === 1 ? text(closed(i) ? T.release : T.press) : item.category === 'switch' && item.pins.some((p) => p.id === pair[1] && p.kind === 'ground') ? pair[0] : pair.join(' – ')}
+          {contacts.length === 1 ? text(closed(i) ? T.release : T.press) : (keys.find((k) => k.contact === i)?.label ?? byPins(item, pair))}
         </button>
       ))}
     </div>
   );
 }
+
+/** A contact without a name of its own: its pins, or the one that is not ground. */
+const byPins = (item: Item, pair: readonly string[]): string => (item.category === 'switch' && item.pins.some((p) => p.id === pair[1] && p.kind === 'ground') ? pair[0]! : pair.join(' – '));
 
 /** What flows through a part right now. */
 export function ItemNow(props: Place) {
@@ -362,7 +381,7 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
     return item ? [{ placed, item }] : [];
   });
   const boards = present.filter(({ item }) => item.kind === 'board');
-  const movable = present.filter(({ item }) => item.kind === 'part' && isMovable(item));
+  const movable = present.filter(({ placed, item }) => isMovable(item) && (item.kind === 'part' || props.run.programs.has(placed.uid)));
   const skipped = present.filter(({ placed, item }) => solved.skipped.includes(placed.uid) && isFed(item, placed.uid, solved));
   if (!solved.settled) return <p className="note caution"><Icon name="warn" /><span>{text(T.powerLost)}</span></p>;
   if (!boards.length && !present.some(({ item }) => item.category === 'power')) return <p className="quiet">{text(T.powerNoBoard)}</p>;

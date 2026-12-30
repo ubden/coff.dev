@@ -228,8 +228,8 @@
     "en": "Try it"
    },
    "text": {
-    "tr": "\"Elektrik ver\" düğmesine bas, sonra çizimdeki düğmeye tıkla. Işık yanar ve kablolarda akım yürür: yaklaşık 12 mA. Düğmeye yeniden tıklayınca bırakılır ve ışık söner.",
-    "en": "Press \"Power on\", then click the button in the drawing. The light comes on and you see the current move through the wires: about 12 mA. Click the button again to let go, and the light goes out."
+    "tr": "\"Elektrik ver\" düğmesine bas, sonra çizimdeki düğmeyi fareyle basılı tut. Işık yanar ve kablolarda akım yürür: yaklaşık 12 mA. Bırakınca ışık söner.",
+    "en": "Press \"Power on\", then hold the button in the drawing down with the mouse. The light comes on and you see the current move through the wires: about 12 mA. Let go, and the light goes out."
    },
    "pins": [
     [

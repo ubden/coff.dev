@@ -1,6 +1,7 @@
 import { isDevice, jobOf, limitOf, propOf, senseOf, type Item } from '@coff/catalog';
 import { buildChip, type Chip, type Turn } from './chips.ts';
 import { isDiode, ledLimit, ledsOf } from './circuit.ts';
+import { buttonsOf } from './grips.ts';
 import { Block, Capacitor, Curve, junction, Line, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
@@ -27,6 +28,8 @@ export interface Hands {
   sense?: Record<string, number>;
   /** Where a finger presses on a display: 0 to 1 from the left and from the top of the picture. */
   finger?: readonly [x: number, y: number];
+  /** Pins of a board whose button is held down, which connects them to ground. */
+  pressed?: string[];
 }
 
 export type AllHands = ReadonlyMap<string, Hands>;
@@ -35,6 +38,8 @@ const SOURCE_OHMS = 0.05;
 const CONTACT_OHMS = 0.05;
 /** The resistor to plus inside a chip; 20 to 50 kΩ in an ATmega328P, 45 kΩ in an ESP32, 50 to 80 kΩ in an RP2040. */
 const PULL_OHMS = 45_000;
+/** Usual resistor to plus next to a button on a board. */
+const BUTTON_OHMS = 10_000;
 /** Resistance of the crystal and the bond wires of a small LED. */
 const LED_OHMS = 10;
 /** Typical, the catalogue has no number for it: how much more current a transistor passes than its base gets. */
@@ -343,6 +348,9 @@ export class Bench {
   /** Where a finger presses on a display. */
   finger = (uid: string): readonly [x: number, y: number] | undefined => this.hands.get(uid)?.finger;
 
+  /** The button of this pin on the board is held down. */
+  pressed = (uid: string, pin: string): boolean => !!this.hands.get(uid)?.pressed?.includes(pin);
+
   /** The program of a board is gone: its pins are in the hands of the person again. */
   release(uid: string): void {
     for (const key of [...this.driven.keys()]) if (key.startsWith(pinKey(uid, ''))) this.driven.delete(key);
@@ -450,6 +458,12 @@ export class Bench {
         if (p.kind === 'rail' && p.volts !== undefined && !fed.has(node)) this.source(uid, p.id, ground.id, p.volts);
         fed.add(node);
         if (p.kind === 'io') this.pin(uid, p.id, ground.id, limitOf(item, 'logicVolts', { pin: p })?.value);
+      }
+      for (const { pin, pulled } of buttonsOf(item)) {
+        if (!wired(pin)) continue;
+        if (pulled) line(uid, pin, ground.id, BUTTON_OHMS).volts = limit('logicVolts') ?? 3.3;
+        const button = line(uid, pin, ground.id, CONTACT_OHMS);
+        this.follow.push(() => (button.passes = this.pressed(uid, pin) ? 1 / CONTACT_OHMS : 0));
       }
       return;
     }
