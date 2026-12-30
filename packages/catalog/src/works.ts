@@ -8,8 +8,29 @@ export interface Works {
   as: WorksName;
   /** Pin or pins for each job, see WORKS. */
   pins?: Record<string, string | string[]>;
-  /** For "gates": what each output shows of its inputs, for example {"1Y": ["nand", "1A", "1B"]}. */
+  /**
+   * What an output shows of the inputs, for example {"1Y": ["nand", "1A", "1B"]}. Goes with every chip that switches.
+   * A name with a dot in front, ".x", is a wire inside the chip: later gates and `pins` can use it like an input.
+   */
   gates?: Record<string, [GateName, ...string[]]>;
+  /** Pins that work the other way round: inputs that count as 1 while they are at ground, and outputs that show the opposite. */
+  inverts?: string[];
+  /** Outputs that let go while an input is 1, for example {"OE": ["1Y", "2Y"]}. */
+  frees?: Record<string, string[]>;
+  /** For "counter": inputs that only do something at the next clock. */
+  waits?: string[];
+  /** For "counter": how many numbers it counts through, one for all or one for each clock. Without it as many as its outputs can show. */
+  counts?: number | number[];
+  /** For "counter": the bit that each output shows, lowest is 0, where a counter does not bring out all of them. */
+  places?: number[];
+  /** For "digit-driver" and "digit-counter": 6 and 9 have their tails. */
+  tails?: true;
+  /** For "one-shots": the pulse ends when the capacitor has this share of the supply. */
+  until?: number;
+  /** For "amplifiers" with a fixed amplification. The output rests at half the supply or at `reference`. */
+  gain?: number;
+  /** For "shunt": the volts it holds between `reference` and `anode`. */
+  volts?: number;
   /** Share of the supply at which an input turns to 1 and back to 0, or fixed volts. Without it both are at half the supply. */
   levels?: { up: number; down: number; of?: 'supply' | 'volts' };
   /** Inputs that something inside keeps at 1 while nothing is connected, for example a jumper on the module. */
@@ -89,26 +110,55 @@ type Job = 'one' | 'many' | 'maybe' | 'some';
 export const WORKS = {
   /** Logic gates, see `gates`. */
   gates: {},
-  /** The 555 timer. */
-  timer: { trigger: 'one', threshold: 'one', control: 'one', reset: 'one', discharge: 'one', out: 'one' },
+  /** The 555 timer. A 556 has two of them. */
+  timer: { trigger: 'many', threshold: 'many', control: 'many', reset: 'many', discharge: 'many', out: 'many' },
   /** One output after the other is 1, for example CD4017. */
   'ring-counter': { clock: 'one', stop: 'maybe', reset: 'maybe', out: 'many', carry: 'maybe' },
-  /** Bits go in one after the other and come out side by side, for example 74HC595. */
-  'shift-out': { data: 'one', clock: 'one', latch: 'one', clear: 'maybe', off: 'maybe', out: 'many', next: 'maybe' },
+  /**
+   * Bits go in one after the other and come out side by side, for example 74HC595. The outputs change when `latch`
+   * rises, or all the time while `follow` is 1. With neither of them every clock shows, as in a 74HC164. The bit that
+   * goes in is 1 when all pins of `data` are. `clear` works at 0.
+   */
+  'shift-out': { data: 'many', clock: 'one', latch: 'maybe', follow: 'maybe', clear: 'maybe', off: 'maybe', out: 'many', next: 'maybe' },
   /** Bits go in side by side and come out one after the other, for example 74HC165. The first pin of `in` comes out last. */
   'shift-in': { load: 'one', clock: 'one', stop: 'maybe', data: 'maybe', in: 'many', out: 'one', inverse: 'maybe' },
   /** The number at `select` (lowest bit first) pulls one output to 0, for example 74HC138. */
   decoder: { select: 'many', on: 'some', off: 'some', out: 'many' },
   /** Shows a digit on seven segments, for example CD4511. `in`: lowest bit first; `out`: a to g. */
   'digit-driver': { in: 'many', test: 'maybe', blank: 'maybe', hold: 'maybe', out: 'many' },
-  /** Takes over its data input at a rising clock, for example 74HC74. `set` and `clear` work at 0. */
+  /** Shows how often its clock has risen since `clear` was 1, as a digit on seven segments: CD4026. `carry` is 1 for the first five. */
+  'digit-counter': { clock: 'one', stop: 'maybe', clear: 'maybe', on: 'maybe', out: 'many', carry: 'maybe' },
+  /** Takes over its data input at a rising clock, for example 74HC74. `set` and `clear` work at 0. One clock for all is named once for each. */
   'flip-flops': { data: 'many', clock: 'many', set: 'some', clear: 'some', out: 'many', inverse: 'some' },
+  /** At a rising clock `j` sets it, `k` clears it, and both together change it over: CD4027. `set` and `clear` work at 0. */
+  'jk-flip-flops': { j: 'many', k: 'many', clock: 'many', set: 'some', clear: 'some', out: 'many', inverse: 'some' },
+  /** Its outputs follow `data` while `open` is 1 and keep what they had after that: 74HC573. Or `set` and `clear` change them at 1: CD4043. */
+  latches: { data: 'some', open: 'some', set: 'some', clear: 'some', out: 'many', inverse: 'some' },
+  /**
+   * Counts the rising clocks, one counter for each pin of `clock`. The other lists have the pins of the first counter
+   * first. It counts while all of `on` are 1 and all of `stop` are 0, backwards while `down` is 1, and `back` is a second
+   * clock that always counts backwards. `clear` works at 1, `load` takes over `in` at 1. `carry` is 1 at the last number
+   * while the last pin of `on` is 1. With `back` the first `carry` belongs to `clock`, the second to `back`, and they
+   * wait until that clock is 0.
+   */
+  counter: { clock: 'many', back: 'maybe', on: 'some', stop: 'some', clear: 'some', load: 'maybe', in: 'some', down: 'maybe', out: 'many', carry: 'some' },
+  /** Shows the input that `select` names (lowest bit first), or 0 while `off` is 1. `in` has all ways of the first output first: 74HC157. */
+  'data-selector': { select: 'many', off: 'some', in: 'many', out: 'many', inverse: 'some' },
+  /**
+   * A pulse whose length a resistor and a capacitor set, for example CD4538. `start` begins it by rising, again and
+   * again if it likes, `clear` ends it at 1. The chip empties the capacitor at `timing`; the pulse ends when it is back at `until`.
+   */
+  'one-shots': { start: 'many', clear: 'some', timing: 'many', out: 'many', inverse: 'some' },
   /** Pulls its output to ground while plus is lower than minus. */
   comparators: { plus: 'many', minus: 'many', out: 'many' },
-  /** Operational amplifiers. */
-  amplifiers: { plus: 'many', minus: 'many', out: 'many' },
+  /** Operational amplifiers, or with `gain` amplifiers that are finished inside. */
+  amplifiers: { plus: 'many', minus: 'many', out: 'many', reference: 'some' },
+  /** Lets just as much through from `cathode` to `anode` as it takes to hold `volts` at `reference`: TL431. */
+  shunt: { cathode: 'one', anode: 'one', reference: 'one' },
   /** Pulls its output to ground while the input is 1, with a diode to `common`: ULN2003. */
   'pull-downs': { in: 'many', out: 'many', common: 'maybe' },
+  /** Connects its output to `power` while the input is 1, with a diode to ground: UDN2981. */
+  'pull-ups': { in: 'many', out: 'many', power: 'one' },
   /** Connects each output to plus or to ground. `power`: the pin that feeds the outputs; `on`: one enable pin for each output. */
   'half-bridges': { in: 'many', on: 'some', power: 'one', out: 'many' },
   /**
@@ -116,8 +166,12 @@ export const WORKS = {
    * go, twice 1 brakes. `speed`: one pin for each bridge that brakes at 0; `on`: lets go of everything at 0.
    */
   'h-bridges': { in: 'many', out: 'many', speed: 'some', on: 'maybe', power: 'one' },
-  /** Connects one of `ways` with `common`, chosen by the number at `select` (lowest bit first). `drive` gives the resistance. */
-  selector: { select: 'many', off: 'maybe', common: 'one', ways: 'many' },
+  /** Connects one of `ways` with `common`, chosen by the number at `select` (lowest bit first). `drive` gives the resistance. Several `common` share the ways. */
+  selector: { select: 'many', off: 'maybe', common: 'many', ways: 'many' },
+  /** Each `select` has a contact of its own: `common` is joined with `rest` while it is 0 and with `way` while it is 1. CD4053. `drive` gives the resistance. */
+  changeovers: { select: 'many', off: 'maybe', common: 'many', rest: 'many', way: 'many' },
+  /** Joins `one` with `other` while `on` is 1, for example CD4066. `drive` gives the resistance. */
+  switches: { on: 'many', one: 'many', other: 'many' },
   /** Shows what it measures as a voltage, see `gives`. */
   sensor: {},
   /** A pulse at `trigger` sends a sound, and `echo` is 1 for as long as the sound is under way. */
@@ -214,25 +268,41 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'volts', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
     if (count === 'one' && list.length !== 1) bad(`needs one pin for "${job}"`);
     if (count === 'many' && !list.length) bad(`needs pins for "${job}"`);
     if (count === 'maybe' && list.length > 1) bad(`"${job}" is one pin`);
-    for (const id of list) if (!pins.has(id)) bad(`pin "${id}" does not exist`);
+    for (const id of list) if (!pins.has(id) && !(id.startsWith('.') && works.gates?.[id])) bad(`pin "${id}" does not exist`);
   }
   const lists = (SIDE_BY_SIDE[works.as] ?? []).map((job) => [job, jobOf(works, job).length] as const).filter(([, count]) => count);
   if (lists.some(([, count]) => count !== lists[0]![1])) bad(`these need the same number of pins: ${lists.map(([job]) => job).join(', ')}`);
   const wide = jobOf(works, 'select').length;
-  if (wide && jobOf(works, works.as === 'selector' ? 'ways' : 'out').length > 2 ** wide) bad('there are more outputs than "select" can count');
-  if ((works.as === 'gates') !== !!works.gates) bad('"gates" belongs to the behaviour "gates"');
+  if (works.as === 'decoder' && jobOf(works, 'out').length > 2 ** wide) bad('there are more outputs than "select" can count');
+  for (const [ways, ends] of [['ways', 'common'], ['in', 'out']] as const) {
+    if (works.as !== (ways === 'ways' ? 'selector' : 'data-selector')) continue;
+    const each = jobOf(works, ways).length / jobOf(works, ends).length;
+    if (each % 1 || each > 2 ** wide) bad(`"${ways}" needs the same number of pins for each of "${ends}", and not more than "select" can count`);
+  }
+  checkCounter(works, bad);
+  if (works.as === 'gates' && !works.gates) bad('"gates" is missing');
+  if (works.gates && !SWITCHES.has(works.as)) bad(`"${works.as}" cannot have "gates"`);
+  const inside = new Set<string>();
   for (const [out, [gate, ...inputs]] of Object.entries(works.gates ?? {})) {
     if (!(GATES as readonly string[]).includes(gate)) bad(`unknown gate "${gate}"`);
     if (gate === 'not' || gate === 'copy' ? inputs.length !== 1 : inputs.length < 2) bad(`the gate at "${out}" has the wrong number of inputs`);
-    for (const id of [out, ...inputs]) if (!pins.has(id)) bad(`pin "${id}" does not exist`);
+    for (const id of inputs) if (id.startsWith('.') ? !inside.has(id) : !pins.has(id)) bad(id.startsWith('.') ? `the wire "${id}" is used before its own line` : `pin "${id}" does not exist`);
+    if (out.startsWith('.')) inside.add(out);
+    else if (!pins.has(out)) bad(`pin "${out}" does not exist`);
   }
+  for (const id of [...(works.inverts ?? []), ...(works.waits ?? []), ...Object.entries(works.frees ?? {}).flat(2)]) if (!pins.has(id) && !inside.has(id)) bad(`pin "${id}" does not exist`);
+  if ((works.until !== undefined) !== (works.as === 'one-shots') || (works.until !== undefined && !(works.until > 0.1 && works.until < 1))) bad('"until" belongs to "one-shots" and is a share between 0.1 and 1');
+  if (works.gain !== undefined && (works.as !== 'amplifiers' || !(works.gain > 0))) bad('"gain" belongs to "amplifiers" and is above 0');
+  if (jobOf(works, 'reference').length && works.as === 'amplifiers' && !works.gain) bad('"reference" needs a "gain"');
+  if ((works.as === 'shunt') !== !!works.volts) bad('"volts" belongs to the behaviour "shunt"');
+  if (works.tails && !['digit-driver', 'digit-counter'].includes(works.as)) bad('"tails" belongs to a digit');
   if (works.levels) {
     const { up, down, of } = works.levels;
     if (!(up > 0) || !(down > 0) || down > up || (of !== 'volts' && up >= 1)) bad('"levels" needs "up" and a smaller "down"');
@@ -273,18 +343,50 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   }
 }
 
+function checkCounter(works: Works, bad: (what: string) => void): void {
+  if (works.as !== 'counter') {
+    for (const key of ['waits', 'counts', 'places'] as const) if (works[key]) bad(`"${key}" belongs to the behaviour "counter"`);
+    return;
+  }
+  const count = jobOf(works, 'clock').length;
+  for (const job of ['on', 'stop', 'clear', 'carry'] as const) if (jobOf(works, job).length % count) bad(`"${job}" needs the same number of pins for each clock`);
+  if (count > 1 && ['back', 'load', 'in', 'down'].some((job) => jobOf(works, job).length)) bad('only a single counter can load or count backwards');
+  if (Array.isArray(works.counts) && works.counts.length !== count) bad('"counts" needs one number for each clock');
+  const out = jobOf(works, 'out').length;
+  if (counterWidths(works).reduce((sum, w) => sum + w, 0) !== out) bad('the outputs do not fit the numbers in "counts"');
+  if (works.places && works.places.length * count !== out) bad('"places" needs one bit for each output of a counter');
+  if (jobOf(works, 'load').length ? jobOf(works, 'in').length !== out : jobOf(works, 'in').length) bad('"load" needs one pin in "in" for each output');
+}
+
+/** Number of outputs of each counter in the chip. */
+export function counterWidths(works: Works): number[] {
+  const clocks = jobOf(works, 'clock').length;
+  return Array.from({ length: clocks }, (_, i) => (Array.isArray(works.counts) ? Math.ceil(Math.log2(works.counts[i]!)) : jobOf(works, 'out').length / clocks));
+}
+
+/** Behaviours of chips that switch between 0 and 1, which can have some gates more. */
+const SWITCHES: ReadonlySet<string> = new Set(['gates', 'timer', 'ring-counter', 'shift-out', 'shift-in', 'decoder', 'digit-driver', 'digit-counter', 'flip-flops', 'jk-flip-flops', 'latches', 'counter', 'data-selector', 'one-shots', 'comparators', 'pull-downs', 'pull-ups', 'half-bridges', 'h-bridges', 'selector', 'changeovers', 'switches']);
+
 /** Both numbers of each pair are larger than those of the pair before. */
 const rises = (pairs: readonly (readonly [number, number])[]): boolean => pairs.every(([x, y], i) => x >= 0 && y >= 0 && (i === 0 || (x > pairs[i - 1]![0] && y > pairs[i - 1]![1])));
 
 /** Behaviours that make no sense without the strength of their outputs. */
-const NEEDS_DRIVE: ReadonlySet<string> = new Set(['gates', 'timer', 'ring-counter', 'shift-out', 'shift-in', 'decoder', 'digit-driver', 'flip-flops', 'comparators', 'amplifiers', 'pull-downs', 'half-bridges', 'h-bridges', 'selector', 'step-driver']);
+const NEEDS_DRIVE: ReadonlySet<string> = new Set([...SWITCHES, 'amplifiers', 'step-driver']);
 
 /** Jobs whose lists belong together: the first pin of one goes with the first pin of the others. */
 const SIDE_BY_SIDE: Partial<Record<WorksName, string[]>> = {
+  timer: ['trigger', 'threshold', 'control', 'reset', 'discharge', 'out'],
   'flip-flops': ['data', 'clock', 'set', 'clear', 'out', 'inverse'],
+  'jk-flip-flops': ['j', 'k', 'clock', 'set', 'clear', 'out', 'inverse'],
+  latches: ['data', 'open', 'set', 'clear', 'out', 'inverse'],
+  'data-selector': ['off', 'out', 'inverse'],
+  'one-shots': ['start', 'clear', 'timing', 'out', 'inverse'],
   comparators: ['plus', 'minus', 'out'],
-  amplifiers: ['plus', 'minus', 'out'],
+  amplifiers: ['plus', 'minus', 'out', 'reference'],
+  changeovers: ['select', 'common', 'rest', 'way'],
+  switches: ['on', 'one', 'other'],
   'pull-downs': ['in', 'out'],
+  'pull-ups': ['in', 'out'],
   'half-bridges': ['in', 'on', 'out'],
   'h-bridges': ['in', 'out'],
   'level-shifter': ['high', 'low'],

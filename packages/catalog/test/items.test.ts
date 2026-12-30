@@ -66,5 +66,5 @@ describe('checkWorks', () => {
     const works = { as: 'comparators', pins: { plus: ['A', 'B'], minus: ['Z'], out: ['Y'] }, drive: good.drive, source: 'datasheet' } as const;
     expect(check({ ...works, gates: undefined })).toContain('the same number of pins');
   });
-  it('finds a missing job', () => expect(check({ as: 'timer', gates: undefined })).toContain('needs one pin for "trigger"'));
+  it('finds a missing job', () => expect(check({ as: 'timer', gates: undefined })).toContain('needs pins for "trigger"'));
 });

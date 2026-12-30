@@ -3,7 +3,10 @@ import { existsSync, readFileSync } from 'node:fs';
 import { Bench, type Hands, type PinHand, type Placed, type Project, type Solved } from '../src/index.ts';
 
 const root = new URL('../../../', import.meta.url);
+/** Items of a test that are not in the catalogue. */
+export const made = new Map<string, Item>();
 export const load = (id: string): Item => {
+  if (made.has(id)) return made.get(id)!;
   const part = new URL(`parts/${id}/part.json`, root);
   return JSON.parse(readFileSync(existsSync(part) ? part : new URL(`boards/${id}/board.json`, root), 'utf8')) as Item;
 };

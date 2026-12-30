@@ -1,4 +1,4 @@
-import { isDevice, jobOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
+import { counterWidths, isDevice, jobOf, type Drive, type GateName, type Item, type Works } from '@coff/catalog';
 import { Block, Line, type Part } from './flow.ts';
 import { above, clamp } from './math.ts';
 import { buildMover } from './movers.ts';
@@ -94,6 +94,19 @@ const gate: Record<GateName, (x: boolean[]) => boolean> = {
 
 /** Segments a to g of the digits 0 to 9, lowest bit is a. The CD4511 draws 6 and 9 without their tails. */
 const DIGITS = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7c, 0x07, 0x7f, 0x67];
+const digit = (n: number, tails = false): number => (DIGITS[n] ?? 0) | (tails ? (n === 6 ? 1 : n === 9 ? 8 : 0) : 0);
+
+/** The same gates for voltages: how far each input is above the line where it counts as 1. */
+const analog: Record<GateName, (x: number[]) => number> = {
+  not: ([a]) => -a!,
+  copy: ([a]) => a!,
+  and: (x) => Math.min(...x),
+  nand: (x) => -Math.min(...x),
+  or: (x) => Math.max(...x),
+  nor: (x) => -Math.max(...x),
+  xor: (x) => x.reduce((a, b) => (a > 0 === b > 0 ? -1 : 1) * Math.min(Math.abs(a), Math.abs(b))),
+  xnor: (x) => -analog.xor(x),
+};
 
 const number = (bits: boolean[]): number => bits.reduce((sum, bit, i) => sum + (bit ? 2 ** i : 0), 0);
 
@@ -128,19 +141,35 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
   const [high, low] = [strength(works.drive ?? [], 'high'), strength(works.drive ?? [], 'low')];
   const levels = works.levels ?? { up: 0.5, down: 0.48 };
 
+  if (works.as === 'shunt') {
+    const [reference, cathode, anode] = ['reference', 'cathode', 'anode'].map((job) => list(job)[0]!) as [string, string, string];
+    add(
+      new Block(uid, [reference, cathode, anode], [node(reference), node(cathode), node(anode)], ([r, k, a]) => {
+        // It needs a little voltage of its own to work.
+        const amps = 2 * above(r! - a! - works.volts!, 0.001) * clamp((k! - a! - 1.2) / 0.5);
+        return [0, amps, -amps];
+      }),
+    );
+    return undefined;
+  }
+
   if (works.as === 'amplifiers') {
     list('out').forEach((out, i) => {
       const [p, m] = [list('plus')[i]!, list('minus')[i]!];
+      const { gain } = works;
+      const rest = list('reference')[i];
       add(
         // The last node is not a pin: how hard the output pulls, from -1 to 1. Next to nothing between the inputs moves it, but only as far as that.
-        new Block(uid, [out, p, m, plus, minus, undefined], [node(out), node(p), node(m), vcc, gnd, socket.inner()], ([o, a, b, up, down, u]) => {
+        new Block(uid, [out, p, m, plus, minus, undefined, ...(rest ? [rest] : [])], [node(out), node(p), node(m), vcc, gnd, socket.inner(), ...(rest ? [node(rest)] : [])], ([o, a, b, up, down, u, middle]) => {
           const supply = up! - down!;
-          const rule = u! / GAIN + 10 * (above(u! - 1, 0.02) - above(-u! - 1, 0.02)) - (a! - b!);
-          if (supply < 1) return [0, 0, 0, 0, 0, u!];
+          // With a fixed amplification the output is what the inputs differ, that many times.
+          const back = gain ? (o! - (middle ?? (up! + down!) / 2)) / gain : 0;
+          const rule = u! / GAIN + 10 * (above(u! - 1, 0.02) - above(-u! - 1, 0.02)) - (a! - b!) + back;
+          if (supply < 1) return [0, 0, 0, 0, 0, u!, ...(rest ? [0] : [])];
           const pull = u! - above(u! - 1, 0.02) + above(-u! - 1, 0.02);
           const gives = pull > 0 ? pull * high(up! - o!, supply) : 0;
           const takes = pull < 0 ? -pull * low(o! - down!, supply) : 0;
-          return [takes - gives, 0, 0, gives, -takes, rule];
+          return [takes - gives, 0, 0, gives, -takes, rule, ...(rest ? [0] : [])];
         }),
       );
     });
@@ -154,20 +183,32 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
   // Without a supply pin it works on its input signals alone.
   else watch(() => 1);
 
+  const inverts = new Set(works.inverts ?? []);
   /** An input. Gives the place of its bit. */
   const input = (pin: string): number => {
-    if (works.open?.includes(pin) && !socket.wired(pin)) return watch(() => 1);
+    const sign = inverts.has(pin) ? -1 : 1;
+    // A wire inside the chip: a gate that looks at the voltages itself, so its bit can change like that of a pin.
+    if (pin.startsWith('.')) {
+      const [name, ...from] = works.gates![pin]!;
+      const places = from.map(input);
+      const line = analog[name];
+      return watch((v) => sign * line(places.map((i) => chip.watch[i]!(v, chip.bits[i]!))));
+    }
+    if (works.open?.includes(pin) && !socket.wired(pin)) return watch(() => sign);
     const at = node(pin);
     const line = (v: Float64Array, now: boolean) => (now ? levels.down : levels.up) * (levels.of === 'volts' ? 1 : v[vcc]! - v[gnd]!);
-    return watch((v, now) => v[at]! - v[gnd]! - line(v, now));
+    return watch((v, now) => sign * (v[at]! - v[gnd]! - line(v, sign > 0 ? now : !now)));
   };
   const inputs = (job: string) => list(job).map(input);
   const bit = (i: number | undefined, missing = false): boolean => (i === undefined ? missing : chip.bits[i]!);
   if (buildMover({ works, socket, chip, list, vcc, gnd, plus, minus, watch, input, inputs, bit })) return chip;
 
+  const frees = Object.entries(works.frees ?? {}).map(([pin, outs]) => ({ at: input(pin), outs }));
   /** An output with its strength. `power`: pin that feeds it. */
   const output = (pin: string, power = plus): ((level: Level) => void) => {
     let level: Level;
+    const free = frees.filter((f) => f.outs.includes(pin)).map((f) => f.at);
+    const upside = inverts.has(pin);
     add(
       new Block(uid, power ? [pin, power, minus] : [pin, minus], power ? [node(pin), node(power), gnd] : [node(pin), gnd], (at) => {
         const [o, up, down] = power ? at : [at[0]!, 0, at[1]!];
@@ -177,10 +218,28 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
         return power ? [takes - gives, gives, -takes] : [takes, -takes];
       }),
     );
-    return (to) => (level = chip.bits[0] ? to : undefined);
+    return (to) => (level = chip.bits[0] && !free.some((i) => chip.bits[i]) ? (to === undefined ? to : to !== upside) : undefined);
   };
   const outputs = (job: string, power?: string) => list(job).map((pin) => output(pin, power));
   const { memory } = chip;
+  /** Contacts between pins, open for now. Their resistance is what the first pair of `drive` says. */
+  const contacts = (from: string[], to: string[]) => {
+    const [volts, milliamps] = works.drive![0]!.high?.[0] ?? works.drive![0]!.low![0]!;
+    const lines = to.map((pin, i) => add(new Line(uid, [from[i]!, pin], [node(from[i]!), node(pin)], 0)));
+    return (i: number, on: boolean) => (lines[i]!.passes = on ? milliamps / volts / 1000 : 0);
+  };
+  /** The gates of the chip. `inner` keeps the wires inside, which later gates use. */
+  const gates = () => {
+    const places = new Map<string, number>();
+    const inner = new Map<string, boolean>();
+    const place = (pin: string) => places.get(pin) ?? (places.set(pin, input(pin)), places.get(pin)!);
+    const all = Object.entries(works.gates!).map(([out, [name, ...from]]) => ({
+      set: out.startsWith('.') ? (to: boolean) => inner.set(out, to !== inverts.has(out)) : output(out),
+      from: from.map((pin) => (pin.startsWith('.') ? pin : place(pin))),
+      work: gate[name],
+    }));
+    return () => all.forEach((g) => g.set(g.work(g.from.map((i) => (typeof i === 'string' ? !!inner.get(i) : bit(i))))));
+  };
 
   /** Diodes to both rails take the kick of a motor. */
   const kick = (pin: string, power: string) => {
@@ -189,30 +248,29 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
 
   switch (works.as) {
     case 'gates': {
-      const places = new Map<string, number>();
-      const place = (pin: string) => places.get(pin) ?? (places.set(pin, input(pin)), places.get(pin)!);
-      const all = Object.entries(works.gates!).map(([out, [name, ...from]]) => ({ set: output(out), from: from.map(place), work: gate[name] }));
-      chip.react = () => all.forEach((g) => g.set(g.work(g.from.map((i) => bit(i)))));
-      break;
+      chip.react = gates();
+      return chip;
     }
     case 'timer': {
-      const control = node(list('control')[0]!);
-      // Three equal resistors between plus and ground set the two lines.
-      add(new Line(uid, [plus, list('control')[0]], [vcc, control], 1 / 5000));
-      add(new Line(uid, [list('control')[0], minus], [control, gnd], 1 / 10_000));
-      const [trigger, threshold, reset] = ['trigger', 'threshold', 'reset'].map((job) => node(list(job)[0]!)) as [number, number, number];
-      const started = watch((v) => (v[control]! - v[gnd]!) / 2 - (v[trigger]! - v[gnd]!));
-      const full = watch((v) => v[threshold]! - v[control]!);
-      const stopped = watch((v, now) => (now ? 0.75 : 0.65) - (v[reset]! - v[gnd]!));
-      const [out, discharge] = [output(list('out')[0]!), output(list('discharge')[0]!)];
-      memory[0] = 0;
-      chip.react = () => {
-        if (bit(stopped)) memory[0] = 0;
-        else if (bit(started)) memory[0] = 1;
-        else if (bit(full)) memory[0] = 0;
-        out(!!memory[0]);
-        discharge(memory[0] ? undefined : false);
-      };
+      const all = list('out').map((pin, i) => {
+        const [middle, trigger, threshold, reset] = ['control', 'trigger', 'threshold', 'reset'].map((job) => node(list(job)[i]!)) as [number, number, number, number];
+        // Three equal resistors between plus and ground set the two lines.
+        add(new Line(uid, [plus, list('control')[i]], [vcc, middle], 1 / 5000));
+        add(new Line(uid, [list('control')[i], minus], [middle, gnd], 1 / 10_000));
+        const started = watch((v) => (v[middle]! - v[gnd]!) / 2 - (v[trigger]! - v[gnd]!));
+        const full = watch((v) => v[threshold]! - v[middle]!);
+        const stopped = watch((v, now) => (now ? 0.75 : 0.65) - (v[reset]! - v[gnd]!));
+        const [out, discharge] = [output(pin), output(list('discharge')[i]!)];
+        memory[i] = 0;
+        return () => {
+          if (bit(stopped)) memory[i] = 0;
+          else if (bit(started)) memory[i] = 1;
+          else if (bit(full)) memory[i] = 0;
+          out(!!memory[i]);
+          discharge(memory[i] ? undefined : false);
+        };
+      });
+      chip.react = () => all.forEach((f) => f());
       break;
     }
     case 'ring-counter': {
@@ -231,17 +289,18 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
       break;
     }
     case 'shift-out': {
-      const [data, clock, latch, clear, off] = [inputs('data')[0]!, inputs('clock')[0]!, inputs('latch')[0]!, inputs('clear')[0], inputs('off')[0]];
+      const [data, clock, latch, follow, clear, off] = [inputs('data'), inputs('clock')[0]!, inputs('latch')[0], inputs('follow')[0], inputs('clear')[0], inputs('off')[0]];
       const out = outputs('out');
       const next = outputs('next')[0];
       memory[0] = memory[1] = 0;
       chip.react = (before, awake) => {
-        const rises = (i: number) => bit(i) && !before[i] && awake;
+        const rises = (i: number | undefined) => i !== undefined && bit(i) && !before[i] && awake;
         // Both clocks at once: the outputs take what was there before the shift.
         if (rises(latch)) memory[1] = memory[0]!;
         if (!bit(0) || !bit(clear, true)) memory[0] = 0;
-        else if (rises(clock)) memory[0] = ((memory[0]! << 1) | (before[data] ? 1 : 0)) & (2 ** out.length - 1);
+        else if (rises(clock)) memory[0] = ((memory[0]! << 1) | (data.every((i) => before[i]) ? 1 : 0)) & (2 ** out.length - 1);
         if (!bit(0)) memory[1] = 0;
+        else if (latch === undefined && (follow === undefined || bit(follow))) memory[1] = memory[0]!;
         out.forEach((set, i) => set(bit(off) ? undefined : !!((memory[1]! >> i) & 1)));
         next?.(!!((memory[0]! >> (out.length - 1)) & 1));
       };
@@ -279,8 +338,131 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
       memory[0] = 0;
       chip.react = () => {
         if (!bit(hold)) memory[0] = number(from.map((i) => bit(i)));
-        const shows = !bit(test, true) ? 0x7f : !bit(blank, true) ? 0 : (DIGITS[memory[0]!] ?? 0);
+        const shows = !bit(test, true) ? 0x7f : !bit(blank, true) ? 0 : digit(memory[0]!, works.tails);
         out.forEach((set, i) => set(!!((shows >> i) & 1)));
+      };
+      break;
+    }
+    case 'digit-counter': {
+      const [clock, stop, clear, on] = [inputs('clock')[0]!, inputs('stop')[0], inputs('clear')[0], inputs('on')[0]];
+      const out = outputs('out');
+      const carry = outputs('carry')[0];
+      memory[0] = 0;
+      chip.react = (before, awake) => {
+        const runs = (bits: readonly boolean[]) => bits[clock]! && !(stop !== undefined && bits[stop]);
+        if (!bit(0) || bit(clear)) memory[0] = 0;
+        else if (runs(chip.bits) && !runs(before) && awake) memory[0] = (memory[0]! + 1) % 10;
+        const shows = bit(on, true) ? digit(memory[0]!, works.tails) : 0;
+        out.forEach((set, i) => set(!!((shows >> i) & 1)));
+        carry?.(memory[0]! < 5);
+      };
+      break;
+    }
+    case 'counter': {
+      const clocks = inputs('clock');
+      const [back, load, down] = [inputs('back')[0], inputs('load')[0], inputs('down')[0]];
+      const [on, stop, clear, from] = [inputs('on'), inputs('stop'), inputs('clear'), inputs('in')];
+      const [out, carry] = [outputs('out'), outputs('carry')];
+      const waits = (job: string) => list(job).some((pin) => works.waits?.includes(pin));
+      const [clearWaits, loadWaits] = [waits('clear'), waits('load')];
+      const widths = counterWidths(works);
+      const [stops, clears] = [stop, clear].map((x) => clocks.map((_, i) => x.slice((i * x.length) / clocks.length, ((i + 1) * x.length) / clocks.length))) as [number[][], number[][]];
+      const ons = clocks.map((_, i) => on.slice((i * on.length) / clocks.length, ((i + 1) * on.length) / clocks.length));
+      clocks.forEach((_, i) => (memory[i] = 0));
+      chip.react = (before, awake) => {
+        let first = 0;
+        clocks.forEach((clock, i) => {
+          const width = widths[i]!;
+          const places = works.places ?? Array.from({ length: width }, (_, n) => n);
+          const count = (Array.isArray(works.counts) ? works.counts[i] : works.counts) ?? 2 ** (Math.max(...places) + 1);
+          const rises = (at: number | undefined) => at !== undefined && awake && bit(at) && !before[at];
+          const tick = rises(clock);
+          const zero = clears[i]!.some((n) => (clearWaits ? before[n] : bit(n)));
+          const takes = load !== undefined && (loadWaits ? before[load]! : bit(load));
+          const step = (by: number) => (memory[i] = memory[i]! >= count ? (memory[i]! + by) % 2 ** width : (memory[i]! + by + count) % count);
+          if (!bit(0)) memory[i] = 0;
+          else if (zero && (tick || !clearWaits)) memory[i] = 0;
+          else if (takes && (tick || !loadWaits)) memory[i] = number(from.map((n) => (loadWaits ? before[n]! : bit(n))));
+          else if (!zero && !takes && ons[i]!.every((n) => before[n]) && !stops[i]!.some((n) => before[n])) {
+            if (tick) step(down !== undefined && before[down] ? -1 : 1);
+            else if (rises(back)) step(-1);
+          }
+          places.forEach((n, k) => out[first + k]!(!!((memory[i]! >> n) & 1)));
+          const most = memory[i] === count - 1;
+          if (back === undefined) carry[i]?.((down !== undefined && bit(down) ? memory[i] === 0 : most) && bit(ons[i]!.at(-1), true));
+          else (carry[0]?.(most && !bit(clock)), carry[1]?.(memory[i] === 0 && !bit(back)));
+          first += places.length;
+        });
+      };
+      break;
+    }
+    case 'data-selector': {
+      const [select, off, from] = [inputs('select'), inputs('off'), inputs('in')];
+      const [out, inverse] = [outputs('out'), outputs('inverse')];
+      const ways = from.length / out.length;
+      chip.react = () => {
+        const chosen = number(select.map((i) => bit(i)));
+        out.forEach((set, i) => {
+          const shows = !bit(off[i]) && chosen < ways && bit(from[i * ways + chosen]);
+          set(shows);
+          inverse[i]?.(!shows);
+        });
+      };
+      break;
+    }
+    case 'latches': {
+      const [data, open, set, clear] = [inputs('data'), inputs('open'), inputs('set'), inputs('clear')];
+      const [out, inverse] = [outputs('out'), outputs('inverse')];
+      out.forEach((_, i) => (memory[i] = 0));
+      chip.react = () => {
+        out.forEach((show, i) => {
+          if (!bit(0)) memory[i] = 0;
+          else if (bit(set[i])) memory[i] = 1;
+          else if (bit(clear[i])) memory[i] = 0;
+          else if (data.length && bit(open[i], true)) memory[i] = bit(data[i]) ? 1 : 0;
+          show(!!memory[i]);
+          inverse[i]?.(!memory[i]);
+        });
+      };
+      break;
+    }
+    case 'jk-flip-flops': {
+      const [j, k, clock, set, clear] = [inputs('j'), inputs('k'), inputs('clock'), inputs('set'), inputs('clear')];
+      const [out, inverse] = [outputs('out'), outputs('inverse')];
+      out.forEach((_, i) => (memory[i] = 0));
+      chip.react = (before, awake) => {
+        out.forEach((show, i) => {
+          const [s, c] = [!bit(set[i], true), !bit(clear[i], true)];
+          if (!bit(0)) memory[i] = 0;
+          else if (s) memory[i] = 1;
+          else if (c) memory[i] = 0;
+          else if (bit(clock[i]) && !before[clock[i]!] && awake) memory[i] = before[j[i]!] ? (before[k[i]!] ? 1 - memory[i]! : 1) : before[k[i]!] ? 0 : memory[i]!;
+          show(!!memory[i]);
+          inverse[i]?.(!memory[i] || (s && c));
+        });
+      };
+      break;
+    }
+    case 'one-shots': {
+      const [start, clear] = [inputs('start'), inputs('clear')];
+      const [out, inverse, empties] = [outputs('out'), outputs('inverse'), outputs('timing')];
+      const lines = list('timing').map((pin) => {
+        const at = node(pin);
+        const share = (part: number, v: Float64Array) => part * (v[vcc]! - v[gnd]!);
+        return { empty: watch((v) => share(0.1, v) - (v[at]! - v[gnd]!)), full: watch((v) => v[at]! - v[gnd]! - share(works.until!, v)) };
+      });
+      // 0: waits, 1: empties the capacitor, 2: the resistor fills it again.
+      out.forEach((_, i) => (memory[i] = 0));
+      chip.react = (before, awake) => {
+        out.forEach((show, i) => {
+          if (!bit(0) || bit(clear[i])) memory[i] = 0;
+          else if (bit(start[i]) && !before[start[i]!] && awake) memory[i] = 1;
+          if (memory[i] === 1 && bit(lines[i]!.empty)) memory[i] = 2;
+          else if (memory[i] === 2 && bit(lines[i]!.full)) memory[i] = 0;
+          empties[i]!(memory[i] === 1 ? false : undefined);
+          show(!!memory[i]);
+          inverse[i]?.(!memory[i]);
+        });
       };
       break;
     }
@@ -323,6 +505,13 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
       chip.react = () => sets.forEach((set, i) => set(bit(from[i]) ? false : undefined));
       break;
     }
+    case 'pull-ups': {
+      const from = inputs('in');
+      const power = list('power')[0]!;
+      const sets = list('out').map((pin) => (kick(pin, power), output(pin, power)));
+      chip.react = () => sets.forEach((set, i) => set(bit(from[i]) ? true : undefined));
+      break;
+    }
     case 'half-bridges': {
       const [from, on] = [inputs('in'), inputs('on')];
       const power = list('power')[0]!;
@@ -349,16 +538,35 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
     }
     case 'selector': {
       const [select, off] = [inputs('select'), inputs('off')[0]];
-      const common = list('common')[0]!;
-      const lines = list('ways').map((pin) => add(new Line(uid, [common, pin], [node(common), node(pin)], 0)));
-      // The resistance is what the first pair says.
-      const [volts, milliamps] = works.drive![0]!.high?.[0] ?? works.drive![0]!.low![0]!;
+      const ways = list('ways');
+      const each = ways.length / list('common').length;
+      const join = contacts(ways.map((_, i) => list('common')[Math.floor(i / each)]!), ways);
       chip.react = () => {
         const chosen = number(select.map((i) => bit(i)));
-        lines.forEach((l, i) => (l.passes = bit(0) && !bit(off) && i === chosen ? milliamps / volts / 1000 : 0));
+        ways.forEach((_, i) => join(i, bit(0) && !bit(off) && i % each === chosen));
       };
       break;
     }
+    case 'changeovers': {
+      const [select, off] = [inputs('select'), inputs('off')[0]];
+      const [rest, way] = [contacts(list('common'), list('rest')), contacts(list('common'), list('way'))];
+      chip.react = () =>
+        select.forEach((s, i) => {
+          rest(i, bit(0) && !bit(off) && !bit(s));
+          way(i, bit(0) && !bit(off) && bit(s));
+        });
+      break;
+    }
+    case 'switches': {
+      const on = inputs('on');
+      const join = contacts(list('one'), list('other'));
+      chip.react = () => on.forEach((s, i) => join(i, bit(0) && bit(s)));
+      break;
+    }
+  }
+  if (works.gates) {
+    const [own, more] = [chip.react, gates()];
+    chip.react = (before, awake) => (own(before, awake), more());
   }
   return chip;
 }
