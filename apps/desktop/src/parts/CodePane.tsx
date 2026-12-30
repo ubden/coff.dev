@@ -1,13 +1,13 @@
 import type { Item } from '@coff/catalog';
 import { nameOf, type Items, type Placed, type Project } from '@coff/project';
-import { build, runsSketches, type Controller, type Problem } from '@coff/sketch';
+import { build, runsSketches, speaksPython, type Controller, type Language, type Problem } from '@coff/sketch';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { COMMANDS } from '../commands.ts';
 import { MOD } from '../files.ts';
 import { readPlot } from '../plot.ts';
 import type { Loaded, Run } from '../run.ts';
 import { useApp, useText } from '../store.ts';
-import { STARTER, T } from '../texts.ts';
+import { STARTER, STARTER_PYTHON, T } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';
 import { Editor, type EditorHandle, type Help } from './Editor.tsx';
 import { Icon } from './Icon.tsx';
@@ -20,6 +20,7 @@ interface Props {
   /** Board that was picked in the drawing. */
   picked: string | undefined;
   onCode: (uid: string, code: string) => void;
+  onLanguage: (uid: string, language: Language, code: string) => void;
   /** Switches the power on or off. */
   onPower: (on: boolean) => void;
   onClose: () => void;
@@ -69,18 +70,22 @@ export function CodePane(props: Props) {
   );
 }
 
-function BoardCode({ placed, item, run, onCode, onPower, onClose, children }: Props & { placed: Placed; item: Item; children: React.ReactNode }) {
+function BoardCode({ placed, item, run, onCode, onLanguage, onPower, onClose, children }: Props & { placed: Placed; item: Item; children: React.ReactNode }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const { uid } = placed;
-  const value = placed.code ?? STARTER[lang];
+  const language = placed.language ?? 'arduino';
+  const starter = (l: Language) => (l === 'python' ? STARTER_PYTHON : STARTER)[lang];
+  const value = placed.code ?? starter(language);
+  /** What was written in the other language, for the way back. */
+  const other = useRef<string>(undefined);
   const editor = useRef<EditorHandle>(null);
   const [help, setHelp] = useState<Help | null>(null);
   const [stops, setStops] = useState(NO_STOPS);
   const loaded = run?.programs.get(uid);
   const controller = run?.controller(uid);
-  const fresh = loaded?.source === value;
-  const check = useCheck(value, item, fresh ? loaded : undefined);
+  const fresh = loaded?.source === value && loaded.language === language;
+  const check = useCheck(value, item, language, fresh ? loaded : undefined);
   const crashed = fresh ? controller?.problem : undefined;
   const problem = crashed ?? check.problem;
   const notes = fresh && controller ? [...controller.notes.values()] : [];
@@ -89,9 +94,9 @@ function BoardCode({ placed, item, run, onCode, onPower, onClose, children }: Pr
 
   const start = () => {
     if (placed.code === undefined) onCode(uid, value);
-    const { problem } = build(value, item);
+    const { problem } = build(value, item, language);
     if (problem) editor.current?.go(problem.line, problem.col);
-    if (run) run.start(uid, value);
+    if (run) run.start(uid, value, language);
     else onPower(true);
   };
   const running = !!controller && !controller.problem;
@@ -101,6 +106,21 @@ function BoardCode({ placed, item, run, onCode, onPower, onClose, children }: Pr
     <>
       <header>
         {children}
+        {speaksPython(item) && (
+          <select
+            aria-label={text(T.programLanguage)}
+            value={language}
+            onChange={(e) => {
+              const wanted = e.target.value as Language;
+              const written = other.current ?? starter(wanted);
+              other.current = value;
+              onLanguage(uid, wanted, written);
+            }}
+          >
+            <option value="arduino">Arduino</option>
+            <option value="python">MicroPython</option>
+          </select>
+        )}
         <CopyButton label={text(T.copyCode)} words={() => value} plain />
         <Button look="plain" icon="close" label={text(T.close)} onClick={onClose} />
       </header>
@@ -115,6 +135,7 @@ function BoardCode({ placed, item, run, onCode, onPower, onClose, children }: Pr
         <Editor
           handle={editor}
           item={item}
+          language={language}
           value={value}
           onChange={(code) => onCode(uid, code)}
           problem={problem}
@@ -123,7 +144,7 @@ function BoardCode({ placed, item, run, onCode, onPower, onClose, children }: Pr
           stops={stops}
           onStop={(line) => {
             // An empty line or a brace does nothing: the next line that does something is meant.
-            const lines = build(value, item).program?.lines;
+            const lines = build(value, item, language).program?.lines;
             const at = stops.has(line) || !lines ? line : Math.min(...[...lines].filter((l) => l >= line));
             if (Number.isFinite(at)) setStops(new Set(stops.has(at) ? [...stops].filter((l) => l !== at) : [...stops, at]));
           }}
@@ -173,17 +194,17 @@ function Message({ problem, level, onGo }: { problem: Problem; level: 'danger' |
 }
 
 /** Reads the program while it is written, a moment after the last key. */
-function useCheck(source: string, item: Item, loaded: Loaded | undefined): { problem: Problem | undefined; warnings: readonly Problem[] } {
+function useCheck(source: string, item: Item, language: Language, loaded: Loaded | undefined): { problem: Problem | undefined; warnings: readonly Problem[] } {
   const [state, setState] = useState<{ source: string; problem: Problem | undefined; warnings: readonly Problem[] }>({ source: '', problem: undefined, warnings: [] });
   const known = useMemo(() => loaded && { problem: loaded.problem, warnings: loaded.program?.warnings ?? [] }, [loaded]);
   useEffect(() => {
     if (known) return;
     const timer = setTimeout(() => {
-      const { problem, program } = build(source, item);
+      const { problem, program } = build(source, item, language);
       setState({ source, problem, warnings: program?.warnings ?? [] });
     }, 700);
     return () => clearTimeout(timer);
-  }, [source, item, known]);
+  }, [source, item, language, known]);
   return known ?? (state.source === source ? state : { problem: undefined, warnings: [] });
 }
 

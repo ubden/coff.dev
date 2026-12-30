@@ -395,7 +395,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     if (is('(') && is('*', 1)) {
       i += 2;
       const at = nameToken(['bir değişken', 'variable']);
-      const outer = dimension({ k: 'void' } as Type);
+      const outer = dimension(INT);
       want(')');
       const fn: Type = { k: 'fn', ret: type, params: params().map((p) => p.type) };
       const wrap = (t: Type): Type => (t.k === 'array' ? { ...t, of: wrap(t.of) } : fn);

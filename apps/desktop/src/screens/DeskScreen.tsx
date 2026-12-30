@@ -1,5 +1,5 @@
 import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/canvas';
-import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
+import { beside, freshId, moveItems, onlyItems, snap, turnItems, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import type { World } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Entry } from 'virtual:catalogue';
@@ -263,6 +263,7 @@ export function DeskScreen() {
           run={run}
           picked={current && 'uid' in current ? current.uid : undefined}
           onCode={(uid, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? { ...i, code } : i)) }, `code.${uid}`)}
+          onLanguage={(uid, language, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? withLanguage({ ...i, code }, language) : i)) })}
           onPower={switchOn}
           onClose={() => setCoding(false)}
         />

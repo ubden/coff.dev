@@ -23,6 +23,8 @@ export interface Library {
   objects?: Record<string, [cls: string, make: () => unknown]>;
   /** Structs and small functions in C++. In native functions a struct is the list of its fields. */
   code?: string;
+  /** Second names of fields, for each struct from `code`: `{ CRGB: { red: 'r' } }`. */
+  aliases?: Record<string, Record<string, string>>;
   /** What the header includes itself. */
   needs?: string[];
   /** Boards that have no such library, and the one they use in its place. */

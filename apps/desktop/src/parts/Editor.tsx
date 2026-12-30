@@ -1,5 +1,5 @@
 import type { Item } from '@coff/catalog';
-import { wordsFor, type Problem, type Word, type Words } from '@coff/sketch';
+import { wordsFor, type Language, type Problem, type Word, type Words } from '@coff/sketch';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from 'react';
 import { COMMANDS } from '../commands.ts';
 import { highlight, plainWay } from '../highlight.ts';
@@ -20,6 +20,7 @@ interface Props {
   value: string;
   onChange: (value: string) => void;
   item: Item;
+  language: Language;
   /** Places to underline. */
   problem?: Problem | undefined;
   warnings?: readonly Problem[];
@@ -38,14 +39,14 @@ export interface Help {
 }
 
 /** A text field that colours the program, counts the lines and knows the commands. */
-export function Editor({ value, onChange, item, problem, warnings = [], here, stops, onStop, onHelp, handle }: Props) {
+export function Editor({ value, onChange, item, language, problem, warnings = [], here, stops, onStop, onHelp, handle }: Props) {
   const text = useText();
   const field = useRef<HTMLTextAreaElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const [caret, setCaret] = useState(0);
   /** Which suggestion is marked. Null while the list is closed. */
   const [choice, setChoice] = useState<number | null>(null);
-  const pieces = useMemo(() => highlight(value), [value]);
+  const pieces = useMemo(() => highlight(value, language === 'python'), [value, language]);
   const lines = useMemo(() => value.split('\n'), [value]);
   const words = useMemo(() => wordsFor(item, value), [item, value]);
   const start = useMemo(() => wordStart(value, caret), [value, caret]);

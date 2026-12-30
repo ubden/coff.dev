@@ -8,10 +8,12 @@ const way = (degrees: number): number => ((((degrees + 180) % 360) + 360) % 360)
 
 /** Value at `x` on a line through these points, flat outside of them. */
 export function between(points: readonly (readonly [number, number])[], x: number): number {
-  const next = points.findIndex(([at]) => at >= x);
-  if (next < 0) return points.at(-1)![1];
+  let next = 0;
+  while (next < points.length && points[next]![0] < x) next++;
+  if (next === points.length) return points[next - 1]![1];
   if (next === 0) return points[0]![1];
-  const [[a, from], [b, to]] = [points[next - 1]!, points[next]!];
+  const [a, from] = points[next - 1]!;
+  const [b, to] = points[next]!;
   return from + ((to - from) * (x - a)) / (b - a);
 }
 

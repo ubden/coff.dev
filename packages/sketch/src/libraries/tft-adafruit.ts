@@ -2,6 +2,7 @@ import { listed, takes } from '../core.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { Cable, type Pins } from './tft-cable.ts';
+import { CANVASES } from './tft-canvas.ts';
 import { color565, ColorGfx } from './tft-color.ts';
 import { drawing } from './gfx.ts';
 import { SPI_OBJECT, type Spi } from './spi.ts';
@@ -227,6 +228,7 @@ const make41 = (way: Way, cs: number, dc: number, rst: number) => new Display('i
 
 export const ILI9341: Library = {
   classes: {
+    ...CANVASES,
     Adafruit_ILI9341: {
       make: {
         '(int8_t cs, int8_t dc, int8_t rst = -1)': (_m: Machine, cs: number, dc: number, rst: number) => make41(SPI_OBJECT, cs, dc, rst),

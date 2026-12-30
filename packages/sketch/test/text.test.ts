@@ -100,6 +100,13 @@ void loop() {}`).run(0.3);
     expect(t.notes).toEqual([]);
   });
 
+  it('takes own letters before it is started, and says when it is never started', () => {
+    const early = lcd('byte bar[8] = {31, 31, 31, 31, 31, 31, 31, 31};\nvoid setup() { lcd.createChar(1, bar); lcd.begin(16, 2); lcd.print("ok"); }\nvoid loop() {}').run(0.3);
+    expect([lines(early)[0]!.trim(), early.notes]).toEqual(['ok', []]);
+    const never = lcd('void setup() { lcd.print("ok"); }\nvoid loop() {}').run(0.3);
+    expect(never.notes).toEqual([expect.stringContaining('lcd.begin(16, 2)')]);
+  });
+
   it('moves, hides and writes backwards', () => {
     const t = lcd(`
 void setup() {
@@ -414,6 +421,29 @@ void loop() {}`).run(0.6);
     expect(plain.notes[1]).toBe('Signs such as ş, é or ° need u8g2.enableUTF8Print(); before print, and u8g2.drawUTF8(…) in place of drawStr.');
     const poor = oled(FULL, 'u8g2.drawUTF8(0, 10, "24°");', 'u8g2.setFont(u8g2_font_ncenB14_tr);').run(0.6);
     expect(poor.notes[1]).toBe('The font u8g2_font_ncenB14_tr has no °, so nothing is drawn there. The font u8g2_font_ncenB14_tf has.');
+  });
+
+  it('works with wires that the library moves itself, only slower', () => {
+    const t = new Trial({ u: 'arduino/nano', d: 'generic/ssd1306-128x64-i2c' }, ['u:5V d:VCC', 'u:GND1 d:GND', 'u:D6 d:SDA', 'u:D7 d:SCL'], `
+#include <U8g2lib.h>
+U8G2_SSD1306_128X64_NONAME_F_SW_I2C u8g2(U8G2_R0, /* clock=*/ 7, /* data=*/ 6, /* reset=*/ U8X8_PIN_NONE);
+void setup() { Serial.begin(9600); u8g2.begin(); u8g2.setColorIndex(1); u8g2.drawFrame(0, 0, u8g2.getWidth(), u8g2.getHeight()); unsigned long a = millis(); u8g2.sendBuffer(); Serial.print(millis() - a); }
+void loop() {}`).run(1);
+    expect(t.dots('d', 0, 0, 4, 2)).toEqual(['####', '#...']);
+    expect(Number(t.text)).toBeGreaterThan(200);
+    expect(t.notes).toEqual([]);
+  });
+
+  it('draws the weather, and a box for pictures it does not have', () => {
+    const body = 'u8g2.setFont(u8g2_font_open_iconic_weather_4x_t); u8g2.drawGlyph(0, 32, 69); u8g2.setFont(u8g2_font_unifont_t_symbols); u8g2.drawGlyph(40, 20, 0x2665); u8g2.drawStr(80, 20, "24");';
+    const known = oled(FULL, body).run(0.6);
+    // The disc of the sun is full in the middle, and four rays go to the corners.
+    expect(known.dots('d', 0, 0, 32, 32).filter((_, i) => i % 4 === 0).map((row) => row.replace(/(.)\1{3}/g, '$1'))).toEqual(['#..##..#', '.#....#.', '..####..', '#.####.#', '#.####.#', '..####..', '.#....#.', '#..##..#']);
+    expect(known.dots('d', 80, 8, 16, 12).join('')).toContain('#');
+    expect(known.notes).toEqual([]);
+    const other = oled(FULL, 'u8g2.setFont(u8g2_font_unifont_t_symbols); u8g2.drawGlyph(0, 20, 0x2603);').run(0.6);
+    expect(other.notes).toEqual([expect.stringContaining('an empty box stands in their place')]);
+    expect(other.dots('d').join('')).toContain('#');
   });
 
   it('says what is missing', () => {

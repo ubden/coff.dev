@@ -503,6 +503,7 @@ export const CORE: Library = {
     'void sei()': (m: Machine) => void (m.masked = 0),
     'void noInterrupts()': (m: Machine) => void (m.masked = 1),
     'void cli()': (m: Machine) => void (m.masked = 1),
+    'long random()': (m: Machine) => (takes(m, 45, 0.5), random(m)),
     'long random(long end)': (m: Machine, end: number) => (takes(m, 45, 0.5), end > 0 ? random(m) % end : 0),
     'long random(long start, long end)': (m: Machine, start: number, end: number) => (takes(m, 45, 0.5), end > start ? start + (random(m) % (end - start)) : start),
     'void randomSeed(unsigned long seed)': (m: Machine, s: number) => void (s && (memory(m).seed = s % 2147483647 || 1)),

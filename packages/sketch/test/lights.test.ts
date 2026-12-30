@@ -39,6 +39,8 @@ void loop() { ${loop} }`);
       ['showNumberDec(7, true)', '0007'],
       ['showNumberDec(-12)', ' -12'],
       ['showNumberDec(1234)', '1234'],
+      // The sign stands right before the number, with the zeros left of it.
+      ['showNumberDec(-5, true)', '00-5'],
       ['showNumberDec(5, true, 2, 1)', ' 05 '],
       ['showNumberDecEx(1234, 0b01000000, true)', '12:34'],
       ['showNumberDecEx(905, 0x40, true)', '09:05'],
@@ -81,6 +83,16 @@ void loop() {}`).run(0.1);
     ).run(0.3);
     expect(digits(t)).toBe('d0?E');
     expect(digits(t.run(0.5))).toBe('   4');
+  });
+
+  it('makes bars from single digits without an object', () => {
+    const t = show('uint8_t bars[4]; for (int i = 0; i < 4; i++) bars[i] = TM1637Display::encodeDigit(i + 3); display.setBrightness(3); display.setSegments(bars);').run(0.1);
+    expect(digits(t)).toBe('3456');
+  });
+
+  it('may be cleared before its brightness is set', () => {
+    const t = show('display.clear(); display.setBrightness(7); display.showNumberDec(8);').run(0.1);
+    expect([digits(t), t.notes]).toEqual(['   8', []]);
   });
 
   it('gets darker, takes less current and can be switched off', () => {
@@ -288,7 +300,7 @@ void loop() {}`).run(0.05);
 describe('colored lights with Adafruit_NeoPixel', () => {
   const wires = ['u:5V d:5V', 'u:GND1 d:GND', 'u:D6 d:DIN'];
   const stick = { u: 'arduino/uno-r3', d: 'adafruit/neopixel-stick-8' } as const;
-  const show = (setup: string, loop = '', more = wires) =>
+  const show = (setup: string, loop = '', more = wires, head = '', kind = 'NEO_GRB + NEO_KHZ800') =>
     new Trial(stick, more, `
 #include <Adafruit_NeoPixel.h>
 #ifdef __AVR__
@@ -296,7 +308,8 @@ describe('colored lights with Adafruit_NeoPixel', () => {
 #endif
 #define PIN 6
 #define NUMPIXELS 8
-Adafruit_NeoPixel pixels(NUMPIXELS, PIN, NEO_GRB + NEO_KHZ800);
+Adafruit_NeoPixel pixels(NUMPIXELS, PIN, ${kind});
+${head}
 void setup() { Serial.begin(115200); pixels.begin(); ${setup} }
 void loop() { ${loop} }`);
 
@@ -361,6 +374,19 @@ void loop() {}`).run(0.05);
     const ring = colors(t, 16, 'e');
     expect([ring[0], ring[1], ring[15]]).toEqual(['ff0000', '000000', 'ffff00']);
     expect(t.notes).toEqual([]);
+  });
+
+  it('mixes colors before there is a strip', () => {
+    const t = show('for (int i = 0; i < 2; i++) pixels.setPixelColor(i, list[i]); pixels.show();', '', wires, 'const uint32_t list[] = { Adafruit_NeoPixel::Color(9, 8, 7), Adafruit_NeoPixel::ColorHSV(21845) };').run(0.05);
+    expect(colors(t).slice(0, 2)).toEqual(['090807', '00ff00']);
+  });
+
+  it('knows a wrong order of colors and a forgotten show()', () => {
+    const red = show('pixels.fill(pixels.Color(255, 0, 0)); pixels.show();', '', wires, '', 'NEO_RGB + NEO_KHZ800').run(0.05);
+    expect(colors(red)[0]).toBe('00ff00');
+    expect(red.notes).toEqual([expect.stringContaining('NEO_GRB')]);
+    const never = show('', 'pixels.setPixelColor(0, 255, 0, 0); delay(500);').run(1.6);
+    expect(never.notes).toEqual(['The colors were set but not sent to the lights. Write show() behind the lines with setPixelColor.']);
   });
 
   it('says why the lights stay dark', () => {
@@ -455,6 +481,29 @@ void loop() { ${loop} }`);
     expect(t.text.replace(/a/g, '').length).toBeLessThan(3);
   });
 
+  it('takes its colors from a palette', () => {
+    // From the example ColorPalette: a palette of two colors, one of the finished ones, and one from the flash memory.
+    const t = show(`now = CRGBPalette16(CRGB::Red, CRGB::Blue); leds[0] = ColorFromPalette(now, 0); leds[1] = ColorFromPalette(now, 255, 255, NOBLEND); leds[2] = ColorFromPalette(now, 0, 127);
+      now = flag; leds[3] = ColorFromPalette(now, 16, 255, LINEARBLEND); leds[4] = ColorFromPalette(now, 24, 255, LINEARBLEND);
+      now = HeatColors_p; leds[5] = ColorFromPalette(now, 0); leds[6] = ColorFromPalette(now, 240); leds[7] = HeatColor(240); FastLED.show();`, '', `
+CRGBPalette16 now;
+const TProgmemPalette16 flag PROGMEM = { CRGB::Red, CRGB::White, CRGB::Black, CRGB::Black, CRGB::Red, CRGB::White, CRGB::Black, CRGB::Black, CRGB::Red, CRGB::Red, CRGB::White, CRGB::White, CRGB::Black, CRGB::Black, CRGB::Black, CRGB::Black };`).run(0.05);
+    const [first, last, dark, white, half, cold, hot] = colors(t);
+    expect([first, last, white, cold, hot]).toEqual(['ff0000', '0000ff', 'ffffff', '000000', 'ffffff']);
+    expect(dark).toMatch(/^(7f|80)0000$/);
+    // Halfway between white and black.
+    expect(half).toMatch(/^(7f|80)\1\1$/);
+    expect(t.notes).toEqual([]);
+  });
+
+  it('fills with a course of colors and shrinks colors with signs', () => {
+    const t = show('fill_gradient_RGB(leds, 5, CRGB(0, 0, 0), CRGB(200, 100, 40)); leds[5] = CRGB(200, 100, 50); leds[5] /= 2; leds[6] = CRGB(200, 100, 50); leds[6] %= 128; leds[7] = CRGB(200, 100, 50); leds[7] *= 2; FastLED.show();').run(0.05);
+    const near = (color: string, r: number, g: number, b: number) => [r, g, b].every((v, i) => Math.abs(parseInt(color.slice(i * 2, i * 2 + 2), 16) - v) <= 2);
+    const seen = colors(t);
+    expect([near(seen[0]!, 0, 0, 0), near(seen[2]!, 100, 50, 20), near(seen[4]!, 200, 100, 40)], seen.join()).toEqual([true, true, true]);
+    expect([near(seen[5]!, 100, 50, 25), near(seen[6]!, 100, 50, 25), seen[7]], seen.join()).toEqual([true, true, 'ffc864']);
+  });
+
   it('runs a moving light on an ESP32', () => {
     const t = new Trial({ u: 'espressif/esp32-devkitc-v4', d: 'adafruit/neopixel-ring-16' }, ['u:5V d:V+', 'u:GND1 d:G', 'u:GPIO5 d:IN'], `
 #include <FastLED.h>
@@ -482,6 +531,19 @@ void loop() {
     expect(colors(t, 16).slice(0, 3)).toEqual(['7f5200', 'ffa500', '000000']);
     expect(colors(t, 16)[8]).toBe('0000ff');
     expect(t.notes).toEqual([]);
+  });
+
+  it('knows palettes by number, long names of colours and lists of patterns', () => {
+    const t = new Trial({ u: 'arduino/uno-r3', d: 'adafruit/neopixel-stick-8' }, wires, `#include <FastLED.h>
+CRGB leds[8];
+CRGBPalette16 palette;
+int pick = 0;
+void red() { leds[0].red = 255; }
+void mixed() { palette[2] = CRGB(9, 8, 7); leds[0] = palette[2]; leds[1].green = palette[2].red; CHSV c(1, 2, 3); leds[2].blue = c.hue + c.val; random16_add_entropy(random()); FastLED.show(); }
+void (*patterns[])() = {red, mixed};
+void setup() { FastLED.addLeds<WS2812B, 6, GRB>(leds, 8); pick = 1; patterns[pick](); }
+void loop() {}`).run(0.05);
+    expect(colors(t).slice(0, 3)).toEqual(['090807', '000900', '000004']);
   });
 
   it('says what is missing', () => {

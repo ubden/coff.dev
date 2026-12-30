@@ -169,6 +169,7 @@ class Compiler {
   private readonly natives: Native[] = [];
   private readonly nativePlaces = new Map<Native, number>();
   private readonly libFunctions = new Map<string, Signature[]>();
+  private readonly aliases = new Map<string, string>();
   private readonly methods = new Map<string, Map<string, Signature[]>>();
   private readonly makers = new Map<string, Signature[]>();
   private readonly libFields = new Map<string, Map<string, { type: Type; native: Native }>>();
@@ -194,6 +195,7 @@ class Compiler {
     const { types } = program;
     for (const [name, value] of Object.entries(setting.names ?? {})) this.libNames.set(name, { type: types.get('uint8_t')!, value });
     for (const lib of used) {
+      for (const [struct, names] of Object.entries(lib.aliases ?? {})) for (const [second, first] of Object.entries(names)) this.aliases.set(`${struct}.${second}`, first);
       for (const [text, native] of Object.entries(lib.functions ?? {})) this.enlist(this.libFunctions, signature(text, native, types));
       for (const [name, c] of Object.entries(lib.constants ?? {})) this.libNames.set(name, typeof c === 'number' ? { type: types.get('int')!, value: c } : { type: types.get(c[0])!, value: c[1] });
       for (const [name, [cls, make]] of Object.entries(lib.objects ?? {})) this.libNames.set(name, once(types.get(cls) ?? { k: 'lib', name: cls }, make));
@@ -533,7 +535,8 @@ class Compiler {
       t = t.to;
     } else if (t.k === 'ptr' && (t.to.k === 'struct' || t.to.k === 'lib')) fail(e.at, `Bu bir adres: "." yerine "->" yaz.`, `This is an address: write "->" instead of ".".`);
     if (t.k !== 'struct') return fail(e.at, `${sentence(named(t).tr)}, içinde "${e.name}" yok.`, `This is ${named(t).en} and has no "${e.name}".`);
-    const i = t.fields.findIndex((f) => f.name === e.name);
+    const name = this.aliases.get(`${t.name}.${e.name}`) ?? e.name;
+    const i = t.fields.findIndex((f) => f.name === name);
     if (i >= 0) return { list: t, i };
     if (t.methods.some((f) => f.name === e.name)) fail(e.at, `"${e.name}" bir fonksiyon: parantezleri eksik.`, `"${e.name}" is a function: its brackets are missing.`);
     const near = closest(e.name, [...t.fields.map((f) => f.name), ...t.methods.map((f) => f.name)]);
@@ -706,6 +709,8 @@ class Compiler {
   /** `EEPROM[5]`: a library object with square brackets of its own. */
   private indexed(e: Extract<Expr, { k: 'index' }>): Expr | undefined {
     const t = this.typeOf(e.of);
+    // `palette[3]`: a struct that comes with a library.
+    if (t.k === 'struct' && this.pick(this.libFunctions.get('operator[]') ?? [], [e.of, e.i])) return { k: 'call', of: { k: 'name', name: 'operator[]', at: e.at }, args: [e.of, e.i], at: e.at };
     if (t.k !== 'lib' || !this.methods.get(t.name)?.has('operator[]')) return undefined;
     return { k: 'call', of: { k: 'member', of: e.of, name: 'operator[]', arrow: false, at: e.at }, args: [e.i], at: e.at };
   }

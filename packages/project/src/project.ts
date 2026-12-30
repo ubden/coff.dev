@@ -164,6 +164,12 @@ export function freshId(project: Project, prefix: string): string {
 }
 
 /** Reads a .coff file. Throws an Error whose message names the problem. */
+/** The same board with a program in this language. */
+export function withLanguage(placed: Placed, language: 'arduino' | 'python'): Placed {
+  const { language: _, ...rest } = placed;
+  return language === 'python' ? { ...rest, language } : rest;
+}
+
 export function readProject(text: string): Project {
   const data = JSON.parse(text) as Project;
   if (typeof data !== 'object' || data === null || data.format !== 1) throw new Error('format');

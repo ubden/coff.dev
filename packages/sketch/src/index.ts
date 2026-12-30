@@ -5,6 +5,7 @@ export { compile, showVariable, type Compiled, type Setting, type Variable } fro
 export * from './core.ts';
 export * from './engine.ts';
 export * from './net.ts';
+export { speaksPython } from './python/index.ts';
 export { Talk } from './talk.ts';
 export { Ear } from './uart.ts';
 export * from './esp.ts';

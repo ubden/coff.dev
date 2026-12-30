@@ -1,6 +1,6 @@
 import { KNOB_DEGREES, type Item, type SenseName } from '@coff/catalog';
 import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Trace } from '@coff/project';
-import { build, Rig, runsSketches, type Built, type Controller } from '@coff/sketch';
+import { build, Rig, runsSketches, type Built, type Controller, type Device, type Language, type Net, type Talk } from '@coff/sketch';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
 
@@ -13,7 +13,7 @@ const NUMBERS = 6;
 const HOLD = 2500;
 
 /** The program on a board, as it was when it was put there. */
-export type Loaded = Built & { source: string };
+export type Loaded = Built & { source: string; language: Language };
 
 /**
  * A circuit whose time goes on with the clock on the wall. The drawing follows about 30 times a second,
@@ -118,6 +118,28 @@ export class Run {
     return this.bench.turn(uid);
   }
 
+  /** The network around the desk. */
+  get net(): Net {
+    return this.rig.net;
+  }
+
+  /** Parts and programs that a phone can talk to. */
+  get talks(): { uid: string; talk: Talk }[] {
+    return this.rig.talks;
+  }
+
+  /** The chip of a part, when it has power and understands messages. */
+  device(uid: string): Device | undefined {
+    return this.rig.wiring.has(uid) ? this.rig.wiring.device(uid) : undefined;
+  }
+
+  /** The person does something to a phone, a card or a part. The circuit follows at once. */
+  act(what: () => void): void {
+    what();
+    this.jolt();
+    this.numbers();
+  }
+
   /** The board at work on its program. */
   controller(uid: string): Controller | undefined {
     return this.rig.controllers.find((c) => c.uid === uid);
@@ -149,8 +171,8 @@ export class Run {
   }
 
   /** Puts the program on its board and starts it. */
-  start(uid: string, source: string): void {
-    this.put(uid, source);
+  start(uid: string, source: string, language: Language = 'arduino'): void {
+    this.put(uid, source, language);
     this.paused = false;
     this.jolt();
     this.numbers();
@@ -184,11 +206,14 @@ export class Run {
     this.numbers();
   }
 
-  private put(uid: string, source = this.project.items.find((p) => p.uid === uid)?.code ?? ''): void {
+  private put(uid: string, source?: string, language?: Language): void {
+    const placed = this.project.items.find((p) => p.uid === uid);
     const item = this.itemOf(uid);
     if (!item || !runsSketches(item)) return;
-    const built = build(source, item);
-    this.programs.set(uid, { ...built, source });
+    source ??= placed?.code ?? '';
+    language ??= placed?.language ?? 'arduino';
+    const built = build(source, item, language);
+    this.programs.set(uid, { ...built, source, language });
     this.rig.load(uid, built.program);
   }
 

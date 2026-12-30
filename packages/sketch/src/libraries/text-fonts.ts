@@ -14,8 +14,8 @@ export interface Letters {
   cell?: number | undefined;
   /** Narrower or wider than the classic letters. */
   narrow: number;
-  /** f: 32 to 255, r: 32 to 127, n: digits and what belongs to a date, e: also ş, ğ, ı and others. */
-  set: 'f' | 'r' | 'n' | 'e';
+  /** f: 32 to 255, r: 32 to 127, n: digits and what belongs to a date, e: also ş, ğ, ı and others, s: small pictures. */
+  set: 'f' | 'r' | 'n' | 'e' | 's';
 }
 
 /** A letter as rectangles: from the left edge and up from the line on which it stands. */
@@ -74,8 +74,13 @@ family('inb', 'mn', square(equal(57, 63)));
 family('inr', FIXED, square({ ...equal(16, 19, 27, 30, 33, 42, 46, 49, 53), 21: 22, 24: 25, 38: 39 }));
 family('inr', 'mn', square({ 57: 57, 62: 61 }));
 
+// Fonts with small pictures in place of letters, or behind them.
+const pictures = (name: string, tall: number, cell: number): void => void (FONTS as Map<string, Letters>).set(name, { name, tall, cell, narrow: 1, set: 's' });
+for (const group of 'all app arrow check email embedded gui human mime other play text thing weather www'.split(' ')) for (const n of [1, 2, 4, 6, 8]) pictures(`u8g2_font_open_iconic_${group}_${n}x_t`, n * 8, n * 8);
+for (const group of ['symbols', 'emoticons', 'extended']) pictures(`u8g2_font_unifont_t_${group}`, 10, 8);
+
 /** Whether a font has this sign. */
-export const has = ({ set }: Letters, code: number): boolean => code >= 32 && (set === 'r' ? code < 128 : set === 'f' ? code < 256 : set === 'e' ? code < 0x2be : code === 32 || (code > 41 && code < 59));
+export const has = ({ set }: Letters, code: number): boolean => code >= 32 && (set === 's' || (set === 'r' ? code < 128 : set === 'f' ? code < 256 : set === 'e' ? code < 0x2be : code === 32 || (code > 41 && code < 59)));
 
 /** Order of the upper signs in the classic font. */
 const UPPER = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»';
@@ -188,6 +193,33 @@ export function glyph(font: Letters, code: number): Glyph {
   return g;
 }
 
+/** Our own small pictures, eight rows of eight dots from top to bottom. */
+const PICTURES = {
+  cloud: '........ ..##.... .####... .#####.. #######. ######## .######. ........',
+  sunCloud: '....##.# ...####. ..#####. .##..### ####..#. ######.. ######.. ........',
+  moon: '..###... .##..... ##...... ##...... ##.....# .##...## ..#####. ........',
+  rain: '..###... .#####.. ######## ######## ........ .#.#.#.. #.#.#... ........',
+  star: '...##... ...##... ######## .######. ..####.. .##..##. .#....#. ........',
+  sun: '#..##..# .#....#. ..####.. #.####.# #.####.# ..####.. .#....#. #..##..#',
+  flash: '...###.. ..###... ..##.... .######. ....##.. ...##... ..##.... ..#.....',
+  heart: '.##..##. ######## ######## ######## .######. ..####.. ...##... ........',
+};
+/** Where the best known ones stand in their fonts. */
+const SIGNS: Record<string, keyof typeof PICTURES> = { weather64: 'cloud', weather65: 'sunCloud', weather66: 'moon', weather67: 'rain', weather68: 'star', weather69: 'sun', embedded67: 'flash', symbols9728: 'sun', symbols9729: 'cloud', symbols9733: 'star', symbols9789: 'moon', symbols9790: 'moon', symbols9829: 'heart', symbols9889: 'flash' };
+const signOf = ({ name }: Letters, code: number): keyof typeof PICTURES | undefined => SIGNS[`${/([a-z]+)(_\dx_t)?$/.exec(name)![1]}${code}`];
+/** False for a small picture that is not drawn here. A box stands in its place. */
+export const drawable = (font: Letters, code: number): boolean => font.set !== 's' || (code < 256 && font.cell! < font.tall) || code === 32 || signOf(font, code) !== undefined;
+
+function picture(font: Letters, code: number): Glyph {
+  const size = Math.max(16, font.cell === font.tall ? font.tall : 16) / (font.tall === 8 ? 2 : 1);
+  const n = size / 8;
+  const sign = signOf(font, code);
+  const boxes: Glyph['boxes'] = sign
+    ? PICTURES[sign].split(' ').flatMap((row, y) => Array.from(row).flatMap((c, x): Glyph['boxes'] => (c === '#' ? [[x * n, (7 - y) * n, n, n]] : [])))
+    : [[1, 1, size - 2, 1], [1, size - 2, size - 2, 1], [1, 1, 1, size - 2], [size - 2, 1, 1, size - 2]];
+  return { width: size, boxes: code === 32 ? [] : boxes, left: 0, right: size, top: size, bottom: 0 };
+}
+
 /** Which of our own faces comes nearest to a font. */
 function faceOf(name: string): string {
   const begin = name.slice('u8g2_font_'.length);
@@ -210,6 +242,7 @@ function big({ name, tall, cell, narrow }: Letters, sign: string): Glyph {
 function draw(font: Letters, code: number): Glyph {
   const { tall, cell, narrow } = font;
   const sign = String.fromCodePoint(code);
+  if (font.set === 's' && (code > 255 || cell === tall)) return picture(font, code);
   if (tall > 9 && (sign === ' ' || drawn(sign))) return big(font, sign);
   const rows = dots(code, tall);
   const above = rows.length - 1;

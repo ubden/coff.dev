@@ -143,6 +143,7 @@ const CHIPS = { NEOPIXEL, WS2811: 2, WS2812: 3, WS2812B: 4, WS2813: 5, WS2815: 6
 const ORDERS = { RGB: 0o012, RBG: 0o021, GRB: 0o102, GBR: 0o120, BRG: 0o201, BGR: 0o210 };
 
 export const FASTLED: Library = {
+  aliases: { CRGB: { red: 'r', green: 'g', blue: 'b' }, CHSV: { hue: 'h', sat: 's', saturation: 's', val: 'v', value: 'v' } },
   // `CRGB::Red` is a number. The first way to make a CRGB is the one for "=", so numbers have to go through a CHSV as well: it carries them along.
   code: `
 typedef uint8_t fract8; typedef uint16_t fract16; typedef uint16_t accum88; typedef int8_t sfract7; typedef int16_t sfract15;

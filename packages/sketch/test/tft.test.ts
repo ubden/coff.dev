@@ -121,6 +121,18 @@ describe('ST7735', () => {
     expect([row(0), row(1)]).toEqual([[RED, BLACK, RED, GREEN, RED, GREEN], [RED, BLACK, BLUE, WHITE, BLUE, WHITE]]);
   });
 
+  it('puts a picture on the glass that was drawn in memory first', () => {
+    const t = st7735('tft.fillScreen(ST77XX_BLACK); small.fillScreen(0); small.setCursor(2, 1); small.print("Hi"); tft.drawBitmap(0, 0, small.getBuffer(), 16, 9, ST77XX_YELLOW, ST77XX_BLUE); Serial.print(small.getPixel(2, 1)); Serial.print(small.getPixel(0, 0)); tiny.drawPixel(3, 1, ST77XX_RED); tft.drawRGBBitmap(20, 0, tiny.getBuffer(), 4, 2);', { make: 'tft(TFT_CS, TFT_DC, TFT_RST);\nGFXcanvas1 small(16, 9);\nGFXcanvas16 tiny(4, 2)' }).run(1.5);
+    expect(Array.from({ length: 9 }, (_, y) => Array.from({ length: 16 }, (_, x) => (dot(t, x, y) === YELLOW ? '#' : dot(t, x, y) === BLUE ? '.' : '?')).join(''))).toEqual(HI);
+    expect([dot(t, 23, 1), dot(t, 22, 1)]).toEqual([RED, BLACK]);
+    expect([t.text, t.notes]).toEqual(['10', []]);
+  });
+
+  it('has no room on an Uno for a picture as large as the glass', () => {
+    const t = st7735('big.fillScreen(1); tft.drawBitmap(0, 0, big.getBuffer(), 128, 160, ST77XX_WHITE);', { make: 'tft(TFT_CS, TFT_DC, TFT_RST);\nGFXcanvas1 big(128, 160)' }).run(1.2);
+    expect(t.notes).toEqual([expect.stringContaining('128 x 160 dots need 2560 bytes')]);
+  });
+
   it('inverts, switches off and sleeps', () => {
     const t = st7735('tft.fillScreen(ST77XX_RED);', { loop: 'delay(100); tft.invertDisplay(true); delay(100); tft.enableDisplay(false); delay(100); tft.enableDisplay(true); tft.invertDisplay(false); while (true);' }).run(1.25);
     const seen = [0, 1, 2, 3].map(() => {
@@ -318,6 +330,11 @@ describe('TFT_eSPI', () => {
     const t = espi('spr.createSprite(40, 20); spr.fillSprite(TFT_BLACK); spr.fillCircle(10, 10, 8, TFT_RED); spr.pushSprite(5, 5); tft.fillRect(50, 0, 40, 20, TFT_BLUE); spr.pushSprite(50, 0, TFT_BLACK); Serial.print(big.createSprite(240, 320) != nullptr);', { top: 'TFT_eSprite spr = TFT_eSprite(&tft);\nTFT_eSprite big = TFT_eSprite(&tft);' }).run(0.7);
     expect([dot(t, 15, 15), dot(t, 5, 5), dot(t, 60, 10), dot(t, 50, 0)]).toEqual([RED, BLACK, RED, BLUE]);
     expect([t.text, t.notes[1]]).toEqual(['0', expect.stringContaining('There is no room for this sprite: 240 x 320 dots need 153600 bytes')]);
+  });
+
+  it('says only once that a sprite is too large', () => {
+    const t = espi('big.createSprite(240, 320); big.fillSprite(TFT_RED); big.pushSprite(0, 0);', { top: 'TFT_eSprite big = TFT_eSprite(&tft);' }).run(0.7);
+    expect(t.notes.slice(1)).toEqual([expect.stringContaining('There is no room for this sprite')]);
   });
 
   it('reads the touch layer', () => {

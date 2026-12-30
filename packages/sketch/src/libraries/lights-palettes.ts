@@ -60,6 +60,7 @@ function pick(m: Machine, palette: Ref, place: number, bright: number, blend: nu
 }
 
 export const PALETTES: Functions = {
+  'CRGB& operator[](CRGBPalette16& p, int i)': (_m: Machine, p: Ref, i: number) => new Ref((p.at[p.i] as unknown[][])[0]!, i & 15),
   'CRGB ColorFromPalette(const CRGBPalette16& palette, uint8_t place, uint8_t bright = 255, int blend = 1)': pick,
   'void fill_palette(CRGB* leds, uint16_t count, uint8_t place, uint8_t step, const CRGBPalette16& palette, uint8_t bright = 255, int blend = 1)': (m: Machine, leds: Ref, count: number, place: number, step: number, palette: Ref, bright: number, blend: number) => each(m, leds, count, (_, i) => pick(m, palette, (place + i * step) & 255, bright, blend)),
   'void fill_solid(CRGBPalette16& palette, int count, CRGB color)': (m: Machine, palette: Ref, count: number, color: Color) => each(m, new Ref((palette.at[palette.i] as Palette)[0], 0), count, () => color),

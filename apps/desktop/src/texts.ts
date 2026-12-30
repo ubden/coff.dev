@@ -1,7 +1,7 @@
 import type { Category, PinKind, Text } from '@coff/catalog';
 import type { Band, FitLevel, Grip, WireColor, Trouble } from '@coff/project';
 
-const t = (tr: string, en: string): Text => ({ tr, en });
+export const t = (tr: string, en: string): Text => ({ tr, en });
 
 /** Every word of the interface in both languages. */
 export const T = {
@@ -140,6 +140,7 @@ export const T = {
   program: t('Program', 'Program'),
   programHintKey: t('Kartın programını yaz ve çalıştır (P)', 'Write the program of the board and run it (P)'),
   programOf: t('Hangi kartın programı', 'Program of which board'),
+  programLanguage: t('Programlama dili', 'Programming language'),
   programRun: t('Çalıştır', 'Run'),
   programAgain: t('Baştan başlat', 'Start again'),
   programStop: t('Elektriği kes', 'Power off'),
@@ -353,6 +354,11 @@ export const STAGE = {
 export const STARTER = {
   tr: 'void setup() {\n  // Buradaki komutlar kart açılınca bir kez çalışır.\n\n}\n\nvoid loop() {\n  // Buradakiler durmadan tekrarlanır.\n\n}\n',
   en: 'void setup() {\n  // These commands run once when the board starts.\n\n}\n\nvoid loop() {\n  // These run again and again.\n\n}\n',
+};
+
+export const STARTER_PYTHON = {
+  tr: 'from machine import Pin\nfrom time import sleep\n\n# Buradaki komutlar yukarıdan aşağıya bir kez çalışır.\n\nwhile True:\n    # Buradakiler durmadan tekrarlanır.\n    sleep(1)\n',
+  en: 'from machine import Pin\nfrom time import sleep\n\n# These commands run once, from top to bottom.\n\nwhile True:\n    # These run again and again.\n    sleep(1)\n',
 };
 
 /** `Mod` is Ctrl, or the Command key of a Mac. */

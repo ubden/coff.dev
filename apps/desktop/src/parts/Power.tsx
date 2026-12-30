@@ -6,8 +6,10 @@ import { useText } from '../store.ts';
 import { fedVolts, isFed, isPulse, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
 import type { Run } from '../run.ts';
 import { OVERLOAD, T } from '../texts.ts';
+import { Files } from './Files.tsx';
 import { Icon } from './Icon.tsx';
 import { TimeSwitch } from './Meter.tsx';
+import { Phone } from './Phone.tsx';
 import { useNumber, usePercent } from './Pins.tsx';
 
 export interface PowerState {
@@ -329,6 +331,8 @@ export function ItemNow(props: Place) {
     <section className="now">
       <h3>{text(T.powerNow)}</h3>
       <ItemHands {...props} />
+      <Phone run={props.run} uid={placed.uid} />
+      <Files run={props.run} uid={placed.uid} />
       <Overloads {...props} uid={placed.uid} />
       {facts.length > 0 && (
         <dl>
@@ -493,6 +497,7 @@ export function PowerPanel(props: PowerState & { project: Project; items: Items;
           ))}
         </section>
       )}
+      <Phone run={props.run} />
       {skipped.length > 0 && <p className="quiet">{`${text(T.powerSkipped)} ${skipped.map(({ placed, item }) => text(nameOf(placed, item))).join(', ')}.`}</p>}
     </>
   );

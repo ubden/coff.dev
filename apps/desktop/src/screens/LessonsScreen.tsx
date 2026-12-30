@@ -1,4 +1,5 @@
 import type { Target } from '@coff/canvas';
+import { speaksPython } from '@coff/sketch';
 import { hasContacts, needsOf, type AllHands, type Items, type Lesson, type Project } from '@coff/project';
 import { useEffect, useMemo, useState } from 'react';
 import { useKits, useLessons } from '../content.ts';
@@ -43,9 +44,9 @@ export function LessonsScreen({ id }: { id?: string }) {
 
 function withProgram(lesson: Lesson, lang: 'tr' | 'en', items: Items): Project {
   const { project, code, language } = lesson;
-  if (!code || language) return project;
   const board = project.items.find((i) => items.get(i.item)?.kind === 'board');
-  return { ...project, items: project.items.map((i) => (i === board ? { ...i, code: code[lang] } : i)) };
+  if (!code || (language && !(board && speaksPython(items.get(board.item)!)))) return project;
+  return { ...project, items: project.items.map((i) => (i === board ? { ...i, code: code[lang], ...(language && { language }) } : i)) };
 }
 
 function LessonPage({ lesson }: { lesson: Lesson }) {
@@ -83,7 +84,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
         {run && (
           <div className="lesson-power">
             <PowerPanel hands={hands} setHands={setHands} solved={run.solved} run={run} metering={false} project={project} items={items} onPick={setPicked} />
-            {controller && board && run && (run.programs.get(board)!.source.includes('Serial.') || !!run.programs.get(board)?.program?.values().length) && <Monitor controller={controller} variables={run.programs.get(board)} />}
+            {controller && board && run && (/Serial\.|print\(/.test(run.programs.get(board)!.source) || !!run.programs.get(board)?.program?.values().length) && <Monitor controller={controller} variables={run.programs.get(board)} />}
             {hints.length > 0 && <p className="quiet">{hints.join(' ')}</p>}
           </div>
         )}

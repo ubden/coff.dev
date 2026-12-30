@@ -362,6 +362,8 @@ class Sprite extends Paint {
   bits = 16;
   private size: readonly [number, number] = [0, 0];
   private dots = new Uint16Array(0);
+  /** The board had no room for it, and the program has been told so. */
+  private refused = false;
   /** The point around which `pushRotated` turns, here and on the display. */
   pivot: readonly [number, number] | undefined;
 
@@ -383,8 +385,10 @@ class Sprite extends Paint {
     // The free memory of a plain ESP32 lies in pieces. None of them is longer than about 110 kB.
     if (m.world.chip.model === 'esp32' && bytes > 110_000) {
       m.world.note('sprite room', `Bu sprite için yer yok: ${w} x ${h} nokta ${bytes} bayt ister, ESP32'nin en büyük boş yeri yaklaşık 110 000 bayttır. Daha küçük yap ya da önce setColorDepth(8) yaz.`, `There is no room for this sprite: ${w} x ${h} dots need ${bytes} bytes, and the largest free piece of an ESP32 has about 110,000. Make it smaller or write setColorDepth(8) before.`);
+      this.refused = true;
       return 0;
     }
+    this.refused = false;
     this.size = [Math.max(0, w), Math.max(0, h)];
     this.dots = new Uint16Array(this.width * this.height);
     takes(m, bytes * 0.1, 5 + bytes * 0.005);
@@ -431,6 +435,7 @@ class Sprite extends Paint {
 
   /** Copies it to the display or into another picture. */
   push(m: Machine, to: Paint, x: number, y: number, clear?: number): void {
+    if (!this.made && this.refused) return;
     if (!this.made) return m.world.note('sprite made', 'Bu sprite yok: önce createSprite(genişlik, yükseklik); yaz.', 'This sprite does not exist: write createSprite(width, height); first.');
     to.draw(m, () => to.colors(x, y, this.address, this.width, this.height, false, clear === undefined ? undefined : this.kept(clear)));
   }

@@ -182,6 +182,19 @@ export const DEVICES = {
   pca9685: { out: 'many', off: 'maybe' },
   mfrc522: { select: 'one', reset: 'maybe' },
   'ir-receiver': { out: 'one' },
+  // Memories and chips with more pins
+  '24lc256': { protect: 'maybe' },
+  mcp23017: { out: 'many', reset: 'maybe' },
+  pcf8574: { out: 'many' },
+  'sd-card': { select: 'one' },
+  // Parts with a serial line
+  'hc-05': { out: 'maybe', key: 'maybe' },
+  'hc-12': { set: 'maybe' },
+  gps: {},
+  dfplayer: { out: 'maybe', speaker: 'many' },
+  // Radio
+  nrf24l01: { enable: 'one', out: 'maybe' },
+  sx1278: { reset: 'maybe', out: 'maybe' },
 } as const satisfies Record<string, Record<string, Job>>;
 
 export type DeviceName = keyof typeof DEVICES;

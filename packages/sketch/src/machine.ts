@@ -65,6 +65,8 @@ export interface World {
   volts(pin: number): number | undefined;
   /** The parts it can talk to. */
   readonly bus: Bus;
+  /** Which board on the desk this is. */
+  readonly uid: string;
   /** The network it can join. */
   readonly net: Net;
   /** What a phone can say to it over Bluetooth. A program that offers such a line puts it here. */

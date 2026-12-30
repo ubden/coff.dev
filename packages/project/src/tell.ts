@@ -105,6 +105,6 @@ export function tellCircuit(project: Project, items: Items, lang: Lang): string 
         return `- ${names.get(b.uid) ?? b.name[lang]} ${b.pin} (${number(b.volts)} V): ${drawn}${b.unknown ? `; ${w.unknown(b.unknown)}` : ''}`;
       }),
     );
-  for (const p of project.items) if (p.code?.trim()) lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, '```cpp', p.code.trim(), '```');
+  for (const p of project.items) if (p.code?.trim()) lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, p.language === 'python' ? '```python' : '```cpp', p.code.trim(), '```');
   return [...lines, '', `## ${w.question}`, ''].join('\n');
 }

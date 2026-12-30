@@ -3,8 +3,8 @@ import { fromBytes, toBytes } from '../lex.ts';
 import type { Functions, Library } from '../library.ts';
 import type { Machine, Ref } from '../machine.ts';
 import { Gfx } from './gfx.ts';
-import { FONTS, glyph, has, type Letters } from './text-fonts.ts';
-import { theWire } from './wire.ts';
+import { drawable, FONTS, glyph, has, type Letters } from './text-fonts.ts';
+import { theWire, TwoWire } from './wire.ts';
 
 /** No pin. */
 const NONE = 255;
@@ -29,6 +29,8 @@ class U8g2 extends Gfx {
   private page = 0;
   private address = 0x3c;
   private hertz = 400_000;
+  /** Two wires that the library moves by itself. Without it the ones of Wire are used. */
+  private readonly own: TwoWire | undefined;
   private begun = false;
   private flipped = false;
   private font: Letters | undefined;
@@ -44,12 +46,13 @@ class U8g2 extends Gfx {
   private window: readonly [number, number, number, number] | undefined;
   private told = false;
 
-  constructor(chip: Chip, pages: number, rotation: number, reset: number, clock: number, data: number) {
+  constructor(chip: Chip, pages: number, rotation: number, reset: number, clock: number, data: number, soft = false) {
     super(128, 64);
     this.chip = chip;
     this.pages = pages;
     this.rotation = rotation & 3;
     this.pins = { reset, clock, data };
+    this.own = soft ? new TwoWire(0) : undefined;
     this.color = 1;
   }
 
@@ -90,10 +93,11 @@ class U8g2 extends Gfx {
 
   /** Sends bytes in messages of 24, which fit on every board. `kind`: 0 for commands, 0x40 for the picture. */
   private message(m: Machine, kind: number, bytes: ArrayLike<number>): void {
-    const wire = theWire(m);
+    const wire = this.own ?? theWire(m);
     const state = wire.of(m);
     const before = state.hertz;
-    state.hertz = this.hertz;
+    // Without the I2C part of the chip each bit takes some calls of digitalWrite, about 30 microseconds on the small chips.
+    state.hertz = this.own ? Math.min(this.hertz, m.world.chip.kind === 'avr' ? 33_000 : 100_000) : this.hertz;
     for (let i = 0; i < bytes.length; i += 24) wire.send(m, this.address, [kind, ...Array.prototype.slice.call(bytes, i, i + 24)]);
     state.hertz = before;
   }
@@ -106,8 +110,9 @@ class U8g2 extends Gfx {
 
   start(m: Machine): void {
     const { reset, clock, data } = this.pins;
-    if (clock !== NONE && data !== NONE) theWire(m).begin(m, data, clock);
-    else theWire(m).begin(m);
+    const wire = this.own ?? theWire(m);
+    if (clock !== NONE && data !== NONE) wire.begin(m, data, clock);
+    else wire.begin(m);
     const wired = reset !== NONE && m.world.chip.pins.has(reset);
     if (wired) mode(m, reset, 'out');
     // The library waits a tenth of a second before, during and after the reset, also without a pin for it.
@@ -252,8 +257,9 @@ class U8g2 extends Gfx {
   private advise(m: Machine, font: Letters, bytes: string, utf8: boolean, y: number): void {
     const { note } = m.world;
     const tell = note.bind(m.world);
-    if (!this.told) tell('u8g2 letters', 'U8g2 yazı tiplerinin kendi çizimleri burada yok. Harfler sade bir yazı tipiyle aynı yükseklikte çizilir; gerçek ekranda biçimleri ve genişlikleri biraz başkadır.', 'The fonts of U8g2 are not drawn with their own shapes here. The letters come from a plain font of the same height; on the real display their shape and width are a little different.');
-    this.told = true;
+    if (font.set === 's' && !this.codes(bytes, utf8).every((c) => drawable(font, c))) tell('u8g2 pictures', 'Bu yazı tipinin küçük resimlerinin çoğu burada çizilmiyor, yerlerinde boş bir kutu görünür. Gerçek ekranda resimler çıkar.', 'Most of the small pictures of this font are not drawn here, an empty box stands in their place. A real display shows the pictures.');
+    if (!this.told && font.set !== 's') tell('u8g2 letters', 'U8g2 yazı tiplerinin kendi çizimleri burada yok. Harfler sade bir yazı tipiyle aynı yükseklikte çizilir; gerçek ekranda biçimleri ve genişlikleri biraz başkadır.', 'The fonts of U8g2 are not drawn with their own shapes here. The letters come from a plain font of the same height; on the real display their shape and width are a little different.');
+    this.told ||= font.set !== 's';
     if (y === 0 && this.way === 0 && this.place === 'line') tell('u8g2 line', `Yazı ekranın üstünde kalıyor: y, harflerin alt kenarıdır. En üst satır için y olarak ${font.tall} yaz ya da u8g2.setFontPosTop(); kullan.`, `The text is above the display: y is the lower edge of the letters. For the top row write ${font.tall} for y, or use u8g2.setFontPosTop();.`);
     if (!/[\xc2-\xf4][\x80-\xbf]/.test(bytes)) return;
     if (!utf8) return tell('u8g2 utf8', 'ş, ğ, ° gibi işaretler için print yazmadan önce u8g2.enableUTF8Print(); gerekir, drawStr yerine de u8g2.drawUTF8(…) yazılır.', 'Signs such as ş, é or ° need u8g2.enableUTF8Print(); before print, and u8g2.drawUTF8(…) in place of drawStr.');
@@ -341,6 +347,15 @@ const methods: Functions = {
   'void setBitmapMode(uint8_t transparent)': set((d, on) => (d.clearPictures = on! > 0)),
   'void setDrawColor(uint8_t color)': set((d, color) => (d.color = Math.min(2, color!))),
   'uint8_t getDrawColor()': (...[, d]: Of) => d.color,
+  // Names from the older library U8glib, which U8g2 still knows.
+  'void setColorIndex(uint8_t color)': set((d, color) => (d.color = Math.min(2, color!))),
+  'uint8_t getColorIndex()': (...[, d]: Of) => d.color,
+  'void display()': (...[m, d]: Of) => d.sleep(m, false),
+  'void noDisplay()': (...[m, d]: Of) => d.sleep(m, true),
+  'void sleepOn()': (...[m, d]: Of) => d.sleep(m, true),
+  'void sleepOff()': (...[m, d]: Of) => d.sleep(m, false),
+  'uint16_t getWidth()': (...[, d]: Of) => d.width,
+  'uint16_t getHeight()': (...[, d]: Of) => d.height,
   'void setFontDirection(uint8_t direction)': set((d, way) => (d.way = way! & 3)),
   'void setFontPosBaseline()': set((d) => (d.place = 'line')),
   'void setFontPosTop()': set((d) => (d.place = 'top')),
@@ -389,8 +404,12 @@ const methods: Functions = {
   'void setMaxClipWindow()': set((d) => d.free()),
 };
 
-const kind = (chip: Chip, pages: number) => ({
-  make: { [`(uint8_t rotation, uint8_t reset = ${NONE}, uint8_t clock = ${NONE}, uint8_t data = ${NONE})`]: (_m: Machine, rotation: number, reset: number, clock: number, data: number) => new U8g2(chip, pages, rotation, reset, clock, data) },
+/** `way`: HW uses the wires of Wire, SW any two pins. */
+const kind = (chip: Chip, pages: number, way: 'HW' | 'SW') => ({
+  make:
+    way === 'HW'
+      ? { [`(uint8_t rotation, uint8_t reset = ${NONE}, uint8_t clock = ${NONE}, uint8_t data = ${NONE})`]: (_m: Machine, rotation: number, reset: number, clock: number, data: number) => new U8g2(chip, pages, rotation, reset, clock, data) }
+      : { [`(uint8_t rotation, uint8_t clock, uint8_t data, uint8_t reset = ${NONE})`]: (_m: Machine, rotation: number, clock: number, data: number, reset: number) => new U8g2(chip, pages, rotation, reset, clock, data, true) },
   methods,
 });
 
@@ -398,7 +417,7 @@ export const U8G2: Library = {
   classes: {
     // The names of the fonts are objects of this kind.
     u8g2_font_t: { make: {}, methods: {} },
-    ...Object.fromEntries((['ssd1306', 'sh1106'] as const).flatMap((chip) => ([['1', 1], ['2', 2], ['F', 8]] as const).map(([name, pages]) => [`U8G2_${chip.toUpperCase()}_128X64_NONAME_${name}_HW_I2C`, kind(chip, pages)]))),
+    ...Object.fromEntries((['ssd1306', 'sh1106'] as const).flatMap((chip) => ([['1', 1], ['2', 2], ['F', 8]] as const).flatMap(([name, pages]) => (['HW', 'SW'] as const).map((way) => [`U8G2_${chip.toUpperCase()}_128X64_NONAME_${name}_${way}_I2C`, kind(chip, pages, way)])))),
   },
   constants: { U8G2_R0: 0, U8G2_R1: 1, U8G2_R2: 2, U8G2_R3: 3, U8X8_PIN_NONE: NONE, U8G2_DRAW_UPPER_RIGHT: 1, U8G2_DRAW_UPPER_LEFT: 2, U8G2_DRAW_LOWER_LEFT: 4, U8G2_DRAW_LOWER_RIGHT: 8, U8G2_DRAW_ALL: 15 },
   objects: Object.fromEntries([...FONTS].map(([name, font]) => [name, ['u8g2_font_t', () => font] as [string, () => unknown]])),

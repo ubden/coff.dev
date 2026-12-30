@@ -107,7 +107,7 @@ export class Controller implements World {
     this.inbox = [];
     this.talks = [];
     this.watching = this.again = false;
-    this.rig.wiring.deafen(this.uid);
+    this.leave();
     this.machine = this.program.start(this);
     this.machine.stops = this.stops;
     this.start = this.rig.bench.time;
@@ -223,6 +223,12 @@ export class Controller implements World {
     return this.touching.has(pin);
   }
 
+  /** Nothing that its program opened is there any more. */
+  leave(): void {
+    this.rig.wiring.deafen(this.uid);
+    this.net.forget(this);
+  }
+
   restart(): void {
     this.again = true;
     this.machine.rest();
@@ -252,6 +258,7 @@ export class Rig {
 
   /** Puts a program on a board, which starts it. Without one the person sets the pins. */
   load(uid: string, program: Program | undefined): void {
+    this.controllers.find((c) => c.uid === uid)?.leave();
     this.controllers = this.controllers.filter((c) => c.uid !== uid);
     this.bench.release(uid);
     const placed = this.bench.project.items.find((p) => p.uid === uid);
@@ -263,7 +270,9 @@ export class Rig {
   move(bench: Bench): void {
     this.bench = bench;
     this.wiring.move(bench);
-    this.controllers = this.controllers.filter((c) => bench.project.items.some((p) => p.uid === c.uid));
+    const here = new Set(bench.project.items.map((p) => p.uid));
+    for (const c of this.controllers) if (!here.has(c.uid)) c.leave();
+    this.controllers = this.controllers.filter((c) => here.has(c.uid));
   }
 
   /** Everything on the desk that a phone can talk to right now. */
