@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "generic/slide-switch",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Slide switch SPDT",
+  "title": {"tr": "Sürgülü anahtar", "en": "Slide switch"},
+  "category": "switch",
+  "summary": {"tr": "Bıraktığın yerde kalan küçük sürgülü anahtar. Ortadaki bacağı ya sağdaki ya da soldaki bacağa bağlar.", "en": "A small switch that stays where you slide it. It connects the middle leg either to the left or to the right leg."},
+  "aliases": ["sürgülü anahtar", "anahtar", "on/off", "aç kapa", "SPDT", "toggle"],
+  "size": [11.6, 7.6],
+  "pins": [
+    {"id": "1", "at": [3.26, 7.3], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "label": "COM", "at": [5.8, 7.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Ortak bacak. Sürgünün yerine göre 1'e ya da 3'e bağlanır.", "en": "The common leg. It is connected to 1 or to 3, depending on the slider."}, "source": "datasheet"}]},
+    {"id": "3", "at": [8.34, 7.3], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [3.26, 3.4], "to": [0, 3.9], "width": 0.6},
+    {"use": "leg", "at": [5.8, 3.4], "to": [0, 3.9], "width": 0.6},
+    {"use": "leg", "at": [8.34, 3.4], "to": [0, 3.9], "width": 0.6},
+    {"use": "block", "at": [5.8, 2], "w": 4.5, "h": 2.5, "tone": "#0c0d0f", "r": 0.05, "height": 5.45},
+    {"use": "block", "at": [5.8, 2], "w": 11.6, "h": 4, "tone": "#3b4045", "r": 0.2, "height": 5.4},
+    {"use": "silk-path", "at": [0.4, 2], "w": 0.5, "h": 3, "d": "M-0.25 -1.5h0.5v3h-0.5z", "fill": true, "color": "#1b1d20"},
+    {"use": "silk-path", "at": [11.2, 2], "w": 0.5, "h": 3, "d": "M-0.25 -1.5h0.5v3h-0.5z", "fill": true, "color": "#1b1d20"},
+    {"use": "silk-path", "at": [5.8, 2], "w": 4.5, "h": 2.5, "d": "M-2.25 -1.25h4.5v2.5h-4.5z", "fill": true, "color": "#08090a"},
+    {"use": "block", "id": "slider", "at": [4.55, 2], "w": 2, "h": 2, "tone": "#6b727a", "r": 0.12, "height": 7.4, "title": {"tr": "Sürgü", "en": "Slider"}, "info": {"tr": "Sürgü hangi taraftaysa ortadaki bacak o taraftaki bacağa bağlıdır. Tam ortadayken hiçbirine bağlı değildir.", "en": "The middle leg is connected to the leg on the side where the slider stands. Exactly in the middle it touches neither."}}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "drawing P040040, note 4: 0.2 A @ 30 VDC"},
+    "switchMilliampsMax": {"value": 200, "source": "datasheet", "where": "drawing P040040, note 4: 0.2 A @ 30 VDC"}
+  },
+  "guide": [
+    {"text": {"tr": "Üç bacağın ortadakine ortak bacak (COM) denir. Sürgü soldayken COM soldaki bacağa, sağdayken sağdaki bacağa bağlıdır.", "en": "The middle one of the three legs is called common (COM). With the slider on the left, COM is connected to the left leg; on the right, to the right leg."}, "pins": ["1", "2", "3"]},
+    {"text": {"tr": "Açma kapama anahtarı olarak kullanmak için artı kablosunu ikiye ayır: bir ucunu COM'a, öbür ucunu kenardaki bacaklardan birine bağla. Üçüncü bacak boş kalır.", "en": "To use it as an on/off switch, split the plus wire: one end goes to COM, the other end to one of the outer legs. The third leg stays empty."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Kartla okumak için COM'u kartın bir pinine, kenardaki bacaklardan birini 3,3 V'a, öbürünü GND'ye bağla. Pin sürgünün yerine göre 1 ya da 0 okur. 5 V ile çalışan kartta 3,3 V yerine 5 V kullan.", "en": "To read it with a board, connect COM to a board pin, one outer leg to 3.3 V and the other to GND. The pin reads 1 or 0 depending on the slider. On a 5 V board use 5 V instead of 3.3 V."}, "pins": ["1", "2", "3"]},
+    {"text": {"tr": "Motor gibi çok akım çeken parçaları bununla doğrudan açıp kapama. İçindeki kontaklar en çok 200 mA taşır.", "en": "Do not switch parts that draw a lot of current, such as motors, with it directly. The contacts are made for 200 mA at most."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "EG1218 slide switch, drawing P040040, E-Switch", "url": "https://configured-product-images.s3.amazonaws.com/2D/specs/EG1218.pdf", "accessed": "2026-12-30"},
+    {"id": "photo", "title": "EG series subminiature slide switch, product page with photo, E-Switch", "url": "https://e-switch.com/product/eg-series-subminiature-slide-switch", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 11.6 x 4 x 5.4 mm, knob 2 x 2 mm and 2 mm high, travel 2.5 mm, leg width 0.6 mm and leg order: E-Switch drawing P040040; the slot of 4.5 x 2.5 mm is measured in it. Black plastic body and knob: photo on the product page. Both are drawn lighter than the real black so that they can be seen. The real leg pitch is 2.5 mm, here 2.54 mm. The legs stand under the body; they are drawn sticking out below so that they can be seen. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "That the middle leg touches neither side halfway comes from the note TIMING: NON SHORTING in the drawing. Other switches of this shape may look different and may behave differently on the way."}
+}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "generic/push-button-6mm",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Push button 6 x 6 mm",
+  "title": {"tr": "Düğme", "en": "Push button"},
+  "category": "switch",
+  "summary": {"tr": "Basılı tuttuğun sürece akımı geçiren küçük düğme. Bırakınca akım kesilir.", "en": "A small button that lets current through as long as you press it. Let go and the current stops."},
+  "aliases": ["düğme", "buton", "tact switch", "tactile switch", "button"],
+  "size": [6.28, 8.32],
+  "pins": [
+    {"id": "1", "at": [0.6, 7.97], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "2 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 2 inside."}, "source": "datasheet"}]},
+    {"id": "2", "at": [0.6, 0.35], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "1 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 1 inside."}, "source": "datasheet"}]},
+    {"id": "3", "at": [5.68, 7.97], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "4 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 4 inside."}, "source": "datasheet"}]},
+    {"id": "4", "at": [5.68, 0.35], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "3 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 3 inside."}, "source": "datasheet"}]}
+  ],
+  "joined": [
+    ["1", "2"],
+    ["3", "4"]
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.6, 5.6], "to": [0, 2.37], "width": 0.7},
+    {"use": "leg", "at": [0.6, 2.72], "to": [0, -2.37], "width": 0.7},
+    {"use": "leg", "at": [5.68, 5.6], "to": [0, 2.37], "width": 0.7},
+    {"use": "leg", "at": [5.68, 2.72], "to": [0, -2.37], "width": 0.7},
+    {"use": "push-button", "id": "cap", "at": [3.14, 4.16], "title": {"tr": "Düğme başı", "en": "Button cap"}, "info": {"tr": "Basınca içerideki metal parça iki tarafı birbirine bağlar. Bırakınca yaylanıp geri kalkar.", "en": "Pressing it makes a piece of metal inside join the two sides. Let go and it springs back."}}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 24, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Rating (resistive load): 3 to 24 VDC"},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Rating (resistive load): 1 to 50 mA", "when": {"tr": "Direnç gibi sade yükler için. Motoru ya da röleyi bununla doğrudan açma.", "en": "For plain loads such as a resistor. Do not switch a motor or a relay with it directly."}}
+  },
+  "guide": [
+    {"text": {"tr": "Dört bacağı vardır ama aslında yalnız iki ucu vardır. 1 ile 2 içeride hep bağlıdır, 3 ile 4 de öyle. Basınca bu iki uç birleşir.", "en": "It has four legs but really only two ends. 1 and 2 are always connected inside, and so are 3 and 4. Pressing joins the two ends."}, "pins": ["1", "2", "3", "4"]},
+    {"text": {"tr": "Breadboard'un ortasındaki oluğun üstüne tak: iki bacak bir yanda, iki bacak öbür yanda kalsın. Oluğun iki yanında karşılıklı duran bacaklar aynı uçtur.", "en": "Push it into the breadboard over the middle gap, two legs on each side. Legs that face each other across the gap are the same end."}, "pins": ["1", "2", "3", "4"]},
+    {"text": {"tr": "Emin değilsen çapraz iki bacağı kullan, örneğin 1 ile 4. Çapraz bacaklar her zaman ayrı uçlardır.", "en": "If you are not sure, use two legs that are diagonal, for example 1 and 4. Diagonal legs are always different ends."}, "pins": ["1", "4"]},
+    {"text": {"tr": "Bir ucu GND'ye, öbür ucu kartın bir pinine bağla ve programda pini INPUT_PULLUP yap. Düğme boştayken 1, basılıyken 0 okursun.", "en": "Connect one end to GND and the other to a board pin, and set the pin to INPUT_PULLUP in the program. You read 1 while it is free and 0 while it is pressed."}, "pins": ["1", "4"]},
+    {"text": {"tr": "Basınca içerideki metal kısa bir süre titrer, bu düğmede en çok 5 milisaniye. Program bir basışı birkaç basış sanabilir; ilk değişimden sonra biraz bekleyip yeniden oku.", "en": "When pressed, the metal inside bounces for a moment, 5 milliseconds at most in this button. The program may count one press as several; wait a little after the first change and read again."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "B3F tactile switch datasheet, Omron", "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 6 x 6 mm, leg width 0.7 mm and leg numbers: Omron B3F datasheet, page 4, model B3F-1000, turned by 90 degrees. The real legs stand 6.5 x 4.5 mm apart and spread a little when pushed into a breadboard; here they are on the 7.62 x 5.08 mm hole grid. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Leg numbers are those of the Omron datasheet; most buttons have no numbers printed on them."}
+}

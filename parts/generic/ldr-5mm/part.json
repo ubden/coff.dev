@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "generic/ldr-5mm",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Light sensor LDR GL5528",
+  "title": {"tr": "Işık sensörü (LDR)", "en": "Light sensor (LDR)"},
+  "category": "sensor",
+  "summary": {"tr": "Işığa duyarlı direnç. Aydınlıkta direnci düşer, karanlıkta çok yükselir.", "en": "A resistor that reacts to light. Its resistance drops in bright light and rises a lot in the dark."},
+  "aliases": ["LDR", "fotodirenç", "ışık sensörü", "photoresistor", "GL5528", "CdS"],
+  "size": [5.1, 11],
+  "pins": [
+    {"id": "1", "at": [1.28, 10.7], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "at": [3.82, 10.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.85, 3], "to": [0, 3.2], "width": 0.5},
+    {"use": "leg", "at": [0.85, 6.2], "to": [0.43, 1.4], "width": 0.5},
+    {"use": "leg", "at": [1.28, 7.6], "to": [0, 3.1], "width": 0.5},
+    {"use": "leg", "at": [4.25, 3], "to": [0, 3.2], "width": 0.5},
+    {"use": "leg", "at": [4.25, 6.2], "to": [-0.43, 1.4], "width": 0.5},
+    {"use": "leg", "at": [3.82, 7.6], "to": [0, 3.1], "width": 0.5},
+    {"use": "ldr", "id": "face", "at": [2.55, 2.2], "d": 5.1, "title": {"tr": "Işığı gören yüz", "en": "Face that sees the light"}, "info": {"tr": "Kıvrımlı çizgi ışığa duyarlı kısımdır. Bu yüzü ışığın geldiği yöne çevir.", "en": "The winding line is the part that reacts to light. Turn this face towards the light."}}
+  ],
+  "limits": {
+    "powerWattsMax": {"value": 0.1, "source": "datasheet", "where": "page 1, Power Dissipation: 100 mW", "when": {"tr": "Çevresindeki hava 25 °C iken.", "en": "With the air around it at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "LDR'nin yönü yoktur, iki bacağı aynıdır. Kart direnci doğrudan ölçemez; bu yüzden yanına 10 kΩ'luk bir direnç gerekir.", "en": "An LDR has no direction, both legs are the same. A board cannot measure resistance directly, so it needs a 10 kΩ resistor next to it."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Bir bacağı kartın 3,3 V pinine bağla. 5 V ile çalışan kartta 5 V kullan.", "en": "Connect one leg to the 3.3 V pin of the board. On a 5 V board use 5 V."}, "pins": ["1"]},
+    {"text": {"tr": "Öbür bacağı analog ölçüm yapabilen bir pine bağla. 10 kΩ direnci de bu noktayla GND arasına bağla.", "en": "Connect the other leg to a pin that can measure analog voltage. Put the 10 kΩ resistor between this point and GND."}, "pins": ["2"]},
+    {"text": {"tr": "Işık arttıkça okunan değer büyür. Loş ışıkta (10 lüks) LDR 8 ile 20 kΩ arasındadır, karanlıkta 1 MΩ'un (bir milyon ohm) üstüne çıkar.", "en": "More light gives a bigger reading. In dim light (10 lux) the LDR is between 8 and 20 kΩ, in the dark it rises above 1 MΩ (one million ohms)."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "GL5528 CdS photoconductive cell datasheet, Nanyang Lida", "url": "https://pi.gate.ac.uk/pages/airpi-files/PD0001.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 5.1 x 4.3 mm (drawn 4.4 mm high), legs 0.5 mm: outline drawing in the Nanyang Lida datasheet. The legs leave the body 3.4 mm apart and are bent to 2.54 mm for the breadboard; they are drawn shorter than they are (36 mm). Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The datasheet is a copy on a university server; the maker's own page was not opened. The highest voltage of 150 V has no fitting limit name."}
+}

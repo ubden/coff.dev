@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "generic/battery-aa-4",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Battery holder 4 x AA",
+  "title": {"tr": "4 x AA pil yuvası", "en": "4 x AA battery holder"},
+  "category": "power",
+  "summary": {"tr": "Dört AA pili arka arkaya bağlayan yuva. Yeni alkalin pillerle yaklaşık 6 V verir. Projen bilgisayara bağlı olmadan çalışır.", "en": "A holder that connects four AA cells one after the other. With fresh alkaline cells it gives about 6 V and runs your project away from the computer."},
+  "aliases": ["pil", "pil yuvası", "batarya", "AA", "LR6", "6V", "battery"],
+  "size": [77.5, 61.72],
+  "pins": [
+    {"id": "+", "at": [77.2, 48.74], "kind": "rail", "style": "lead", "side": "right", "volts": 6, "notes": [{"level": "danger", "text": {"tr": "Kırmızı ve siyah kablonun uçlarını birbirine değdirme. Kısa devre olur; piller çok ısınır ya da içlerindeki sıvı dışarı sızar.", "en": "Never let the ends of the red and black wire touch. That is a short circuit; the cells get very hot or leak."}, "source": "care"}, {"level": "danger", "text": {"tr": "6 V verir. Kartın 3,3 V ya da 5 V pinine bağlama, kart bozulabilir. Kartının 6 V kabul eden girişini kullan.", "en": "It gives 6 V. Do not connect it to the 3.3 V or 5 V pin of a board, it can damage the board. Use the input of your board that accepts 6 V."}, "source": "cell"}]},
+    {"id": "-", "label": "−", "at": [77.2, 43.66], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Siyah kablo. Kartın GND'sine bağlanır.", "en": "The black wire. It goes to GND of the board."}, "source": "holder"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [55, 43.9], "to": [22.2, -0.24], "width": 0.6},
+    {"use": "leg", "at": [55, 48.5], "to": [22.2, 0.24], "width": 0.6},
+    {"use": "silk-path", "at": [63.6, 43.78], "w": 17, "h": 1.5, "d": "M-8.5 0.12L8.5 -0.06", "width": 1.5, "color": "#121416"},
+    {"use": "silk-path", "at": [63.6, 48.62], "w": 17, "h": 1.5, "d": "M-8.5 -0.12L8.5 0.06", "width": 1.5, "color": "#d0332a"},
+    {"use": "block", "at": [28.57, 30.86], "w": 57.15, "h": 61.72, "tone": "#24272a", "r": 1, "height": 1.5},
+    {"use": "block", "at": [2.57, 8.16], "w": 1.4, "h": 6, "tone": "#c8ccd1", "height": 11, "material": "metal"},
+    {"use": "block", "at": [54.58, 8.16], "w": 1.4, "h": 9, "tone": "#c8ccd1", "height": 11, "material": "metal"},
+    {"use": "block", "at": [54.58, 23.29], "w": 1.4, "h": 6, "tone": "#c8ccd1", "height": 11, "material": "metal"},
+    {"use": "block", "at": [2.57, 23.29], "w": 1.4, "h": 9, "tone": "#c8ccd1", "height": 11, "material": "metal"},
+    {"use": "block", "at": [2.57, 38.43], "w": 1.4, "h": 6, "tone": "#c8ccd1", "height": 11, "material": "metal"},
+    {"use": "block", "at": [54.58, 38.43], "w": 1.4, "h": 9, "tone": "#c8ccd1", "height": 11, "material": "metal"},
+    {"use": "block", "at": [54.58, 53.56], "w": 1.4, "h": 6, "tone": "#c8ccd1", "height": 11, "material": "metal"},
+    {"use": "block", "at": [2.57, 53.56], "w": 1.4, "h": 9, "tone": "#c8ccd1", "height": 11, "material": "metal"},
+    {"use": "cell", "id": "cells", "at": [28.57, 8.16], "rot": 180, "length": 50.5, "d": 14.5, "title": {"tr": "Dört adet AA pil", "en": "Four AA cells"}, "info": {"tr": "Piller arka arkaya bağlıdır, her biri 1,5 V ekler: 4 × 1,5 V = 6 V. Bu yüzden komşu pillerin yönü birbirine terstir.", "en": "The cells are connected one after the other and each adds 1.5 V: 4 × 1.5 V = 6 V. That is why neighbouring cells point in opposite directions."}},
+    {"use": "cell", "at": [28.57, 23.29], "length": 50.5, "d": 14.5},
+    {"use": "cell", "at": [28.57, 38.43], "length": 50.5, "d": 14.5, "rot": 180},
+    {"use": "cell", "at": [28.57, 53.56], "length": 50.5, "d": 14.5},
+    {"use": "silk-text", "at": [32.58, 8.16], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [9.77, 8.16], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [50.08, 8.16], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [24.57, 23.29], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [47.38, 23.29], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [7.07, 23.29], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [32.58, 38.43], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [9.77, 38.43], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [50.08, 38.43], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [24.57, 53.56], "text": "AA 1.5 V", "size": 4.4, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [47.38, 53.56], "text": "+", "size": 6.5, "weight": 700, "color": "#1c1a19"},
+    {"use": "silk-text", "at": [7.07, 53.56], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [1.1, 30.86], "w": 2.2, "h": 61.72, "tone": "#2b2f33", "r": 0.6, "height": 15.88},
+    {"use": "block", "at": [56.05, 30.86], "w": 2.2, "h": 61.72, "tone": "#2b2f33", "r": 0.6, "height": 15.88}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 2610, "source": "cell", "where": "page 1, Typical Capacities (at 20 °C), 50 mA to 1.0 V: 2.61 Ah", "when": {"tr": "Yeni alkalin pillerle, 50 mA çekerken. 250 mA çekersen 2340 mAh olur.", "en": "Fresh alkaline cells, 50 mA. If you draw 250 mA it is 2340 mAh."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilleri yuvadaki + ve − işaretlerine göre tak. Dördü de aynı tür ve aynı yaşta olsun; eski ile yeniyi karıştırma, pillerden sıvı sızabilir.", "en": "Insert the cells as the + and − signs in the holder show. Use four of the same type and age; do not mix old and new ones, they can leak."}},
+    {"text": {"tr": "Kırmızı kablo artı, siyah kablo eksidir. Önce siyahı kartın GND'sine bağla.", "en": "The red wire is plus, the black wire is minus. Connect the black one to GND of the board first."}, "pins": ["-"]},
+    {"text": {"tr": "Kırmızı kabloyu kartın 6 V kabul eden güç girişine bağla. Hangi giriş olduğunu kartın bilgilerinden kontrol et; 3,3 V pinine asla bağlama.", "en": "Connect the red wire to the power input of your board that accepts 6 V. Check the board's details to find it; never use the 3.3 V pin."}, "pins": ["+"]},
+    {"text": {"tr": "Ne kadar dayanır: kapasite ÷ akım. Devren 50 mA çekiyorsa 2610 ÷ 50 = yaklaşık 52 saat. Pilleri arka arkaya bağlamak gerilimi artırır, kapasiteyi artırmaz.", "en": "How long it lasts: capacity ÷ current. If your circuit draws 50 mA it is 2610 ÷ 50 = about 52 hours. Connecting cells one after the other raises the voltage, not the capacity."}},
+    {"text": {"tr": "İşin bitince kabloyu çıkar ve uçları birbirine değmeyecek şekilde bırak.", "en": "When you are done, unplug the wires and leave the ends so that they cannot touch."}, "pins": ["+", "-"]}
+  ],
+  "sources": [
+    {"id": "holder", "title": "BH4AAW battery holder, drawing BH4AA-W, Memory Protection Devices", "url": "https://batteryholders.com/uploads/parts/BH4AAW/datasheets/BH4AAW-datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "cell", "title": "Industrial PRO 4006 (LR6, AA) datasheet, Varta", "url": "https://docs.rs-online.com/fb41/0900766b812c4101.pdf", "accessed": "2026-12-30"},
+    {"id": "care", "title": "Battery Do's and Don'ts, Energizer", "url": "https://energizer.com/about-batteries/battery-care/", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Holder 61.72 x 57.15 x 15.88 mm, cell directions and wire exit: MPD drawing BH4AA-W. Cells 14.5 x 50.5 mm: Varta datasheet. The wires are 152 mm long in reality and are drawn short; their ends stand 5.08 mm apart so that they fit a breadboard. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "6 V is the nominal voltage, four times 1.5 V; it falls while the cells empty. A limit for the largest current is missing because the cell datasheet gives none."}
+}
