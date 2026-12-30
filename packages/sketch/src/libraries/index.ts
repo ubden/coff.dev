@@ -1,5 +1,6 @@
 import type { Library } from '../library.ts';
 import { CLIMATE } from './climate.ts';
+import { FONT_HEADERS } from './gfx-fonts.ts';
 import { GFX } from './gfx.ts';
 import { LIGHTS } from './lights.ts';
 import { MEASURE } from './measure.ts';
@@ -20,6 +21,7 @@ export const HEADERS: Record<string, Library> = {
   'Adafruit_GFX.h': GFX,
   'Adafruit_SSD1306.h': SSD1306,
   'Adafruit_SH110X.h': SH1106,
+  ...FONT_HEADERS,
   ...LIGHTS,
   ...TEXT,
   ...TFT,

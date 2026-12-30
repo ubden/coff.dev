@@ -1,28 +1,9 @@
 import { mode, takes } from '../core.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
+import { byte, colors, each, hsv, kept, mixed, NAMES, pack, part, scaled, type Color } from './lights-colors.ts';
 import { shine } from './lights-neopixel.ts';
-
-/** Red, green, blue. This is also how a CRGB of the program looks here. */
-type Color = [r: number, g: number, b: number];
-
-const byte = (v: number): number => Math.max(0, Math.min(255, Math.round(v)));
-const pack = ([r, g, b]: Color): number => r * 65536 + g * 256 + b;
-/** A part of a value: 255 leaves it as it is. */
-const part = (v: number, of: number): number => (v * (of + 1)) >> 8;
-/** The same, but what was not dark does not go dark. */
-const kept = (v: number, of: number): number => ((v * of) >> 8) + (v && of ? 1 : 0);
-
-/** Eight colors around the wheel, 32 steps apart. Yellow gets more room here than on a plain wheel, because the eye sees so little of it. */
-const RAINBOW: readonly Color[] = [[255, 0, 0], [171, 85, 0], [171, 170, 0], [0, 255, 0], [0, 171, 85], [0, 0, 255], [85, 0, 171], [170, 0, 85]];
-function hsv(hue: number, saturation: number, value: number): Color {
-  const [a, b] = [RAINBOW[hue >> 5]!, RAINBOW[((hue >> 5) + 1) % 8]!];
-  const way = (hue & 31) / 32;
-  // Saturation and brightness follow the eye, so half the number is about a quarter of the light.
-  const white = ((255 - saturation) / 255) ** 2;
-  const light = (value / 255) ** 2;
-  return a.map((v, i) => byte(((v + (b[i]! - v) * way) * (1 - white) + 255 * white) * light)) as Color;
-}
+import { NOISE, PALETTE_CODE, PALETTES, PRESETS } from './lights-palettes.ts';
 
 interface Strip {
   pin: number;
@@ -46,24 +27,13 @@ class Show {
   /** Microsecond at which the last byte was out. */
   done = -Infinity;
   seed = 1;
+  /** When the last pictures began, for getFPS. */
+  times: number[] = [];
   /** When each EVERY_N… of the program was due the last time, by its place in the program. */
   due = new Map<number, number>();
 }
 const shows = new WeakMap<Machine, Show>();
 const the = (m: Machine): Show => shows.get(m) ?? shows.set(m, new Show()).get(m)!;
-
-/** The colors in a list of the program. */
-function colors(m: Machine, leds: Ref, count: number): Color[] {
-  const room = leds.at.length - leds.i;
-  if (count > room) m.stop(`Listede ${room} ışık için yer var, ${count} ışık istendi.`, `The list has room for ${room} lights, but ${count} were asked for.`);
-  return leds.at.slice(leds.i, leds.i + Math.max(0, count)) as Color[];
-}
-/** Changes the colors in a list of the program. */
-function each(m: Machine, leds: Ref, count: number, f: (c: Color, i: number) => readonly number[]): void {
-  for (const [i, c] of colors(m, leds, count).entries()) [c[0], c[1], c[2]] = f(c, i) as Color;
-  takes(m, count * 3);
-}
-const scaled = (m: Machine, leds: Ref, count: number, to: number): void => each(m, leds, count, (c) => c.map((v) => part(v, to)));
 
 function add(m: Machine, chip: number, pin: number, order: number, leds: Ref, from: number, count: number): Strip {
   const s = the(m);
@@ -78,6 +48,7 @@ function show(m: Machine, bright = the(m).bright): void {
   if (!s.strips.length) return m.world.note('fastled leds', 'Işıklar yanmıyor, çünkü setup içinde FastLED.addLeds<…>(…) yok.', 'The lights stay dark because FastLED.addLeds<…>(…) is missing in setup.');
   m.time = Math.max(m.time, s.started + s.pause, s.done + 300);
   s.started = m.time;
+  s.times = [...s.times.slice(-25), m.time];
   const lists = s.strips.map((strip) => colors(m, strip.leds, strip.count));
   // How much the lights would take at full brightness, with the numbers the library reckons with.
   const need = 125 + lists.flat().reduce((sum, [r, g, b]) => sum + 5 + (r * 80 + g * 55 + b * 75) / 256, 0);
@@ -106,8 +77,6 @@ const sine8 = (x: number): number => Math.round(128 + 127 * Math.sin((x / 128) *
 const triangle = (x: number): number => (x < 128 ? x : 255 - x) * 2;
 const square = (x: number): number => byte(x < 128 ? (2 * x * x) / 255 : 255 - (2 * (255 - x) ** 2) / 255);
 const cubic = (x: number): number => byte(255 * (3 * (x / 255) ** 2 - 2 * (x / 255) ** 3));
-const mixed = (a: Color, b: Color, amount: number): Color => a.map((v, i) => Math.round(v + ((b[i]! - v) * amount) / 255)) as Color;
-
 /** Colors from one to the next, spread over the list. */
 function spread(m: Machine, leds: Ref, count: number, ...stops: Color[]): void {
   const sides = stops.length - 1;
@@ -155,6 +124,9 @@ const MATHS: Functions = {
 /** What stands behind `leds[i] += CRGB(20, 0, 0)` and the like: each of the three colors for itself. */
 const together = (f: (a: number, b: number) => number) => (m: Machine, to: Ref, by: Color) => each(m, to, 1, (c) => c.map((v, i) => f(v, by[i]!)));
 const SUMS: Functions = {
+  'void operator*=(CRGB& to, uint8_t by)': (m: Machine, to: Ref, by: number) => each(m, to, 1, (c) => c.map((v) => Math.min(255, v * by))),
+  'void operator/=(CRGB& to, uint8_t by)': (m: Machine, to: Ref, by: number) => each(m, to, 1, (c) => c.map((v) => (by ? Math.floor(v / by) : 255))),
+  'void operator%=(CRGB& to, uint8_t by)': (m: Machine, to: Ref, by: number) => each(m, to, 1, (c) => c.map((v) => kept(v, by))),
   'void operator+=(CRGB& to, CRGB by)': together((a, b) => Math.min(255, a + b)),
   'void operator-=(CRGB& to, CRGB by)': together((a, b) => Math.max(0, a - b)),
   'void operator|=(CRGB& to, CRGB by)': together(Math.max),
@@ -170,28 +142,10 @@ const NEOPIXEL = 1;
 const CHIPS = { NEOPIXEL, WS2811: 2, WS2812: 3, WS2812B: 4, WS2813: 5, WS2815: 6, WS2852: 7, SK6812: 8 };
 const ORDERS = { RGB: 0o012, RBG: 0o021, GRB: 0o102, GBR: 0o120, BRG: 0o201, BGR: 0o210 };
 
-/** The names that colors have on web pages. Green there is only half as bright as Lime. */
-const NAMES = `
-AliceBlue f0f8ff, AntiqueWhite faebd7, Aqua 00ffff, Aquamarine 7fffd4, Azure f0ffff, Beige f5f5dc, Bisque ffe4c4, Black 000000, BlanchedAlmond ffebcd, Blue 0000ff
-BlueViolet 8a2be2, Brown a52a2a, BurlyWood deb887, CadetBlue 5f9ea0, Chartreuse 7fff00, Chocolate d2691e, Coral ff7f50, CornflowerBlue 6495ed, Cornsilk fff8dc
-Crimson dc143c, Cyan 00ffff, DarkBlue 00008b, DarkCyan 008b8b, DarkGoldenrod b8860b, DarkGray a9a9a9, DarkGrey a9a9a9, DarkGreen 006400, DarkKhaki bdb76b
-DarkMagenta 8b008b, DarkOliveGreen 556b2f, DarkOrange ff8c00, DarkOrchid 9932cc, DarkRed 8b0000, DarkSalmon e9967a, DarkSeaGreen 8fbc8f, DarkSlateBlue 483d8b
-DarkSlateGray 2f4f4f, DarkSlateGrey 2f4f4f, DarkTurquoise 00ced1, DarkViolet 9400d3, DeepPink ff1493, DeepSkyBlue 00bfff, DimGray 696969, DimGrey 696969
-DodgerBlue 1e90ff, FireBrick b22222, FloralWhite fffaf0, ForestGreen 228b22, Fuchsia ff00ff, Gainsboro dcdcdc, GhostWhite f8f8ff, Gold ffd700, Goldenrod daa520
-Gray 808080, Grey 808080, Green 008000, GreenYellow adff2f, Honeydew f0fff0, HotPink ff69b4, IndianRed cd5c5c, Indigo 4b0082, Ivory fffff0, Khaki f0e68c, Lavender e6e6fa
-LavenderBlush fff0f5, LawnGreen 7cfc00, LemonChiffon fffacd, LightBlue add8e6, LightCoral f08080, LightCyan e0ffff, LightGoldenrodYellow fafad2, LightGreen 90ee90
-LightGrey d3d3d3, LightPink ffb6c1, LightSalmon ffa07a, LightSeaGreen 20b2aa, LightSkyBlue 87cefa, LightSlateGray 778899, LightSlateGrey 778899, LightSteelBlue b0c4de
-LightYellow ffffe0, Lime 00ff00, LimeGreen 32cd32, Linen faf0e6, Magenta ff00ff, Maroon 800000, MediumAquamarine 66cdaa, MediumBlue 0000cd, MediumOrchid ba55d3
-MediumPurple 9370db, MediumSeaGreen 3cb371, MediumSlateBlue 7b68ee, MediumSpringGreen 00fa9a, MediumTurquoise 48d1cc, MediumVioletRed c71585, MidnightBlue 191970
-MintCream f5fffa, MistyRose ffe4e1, Moccasin ffe4b5, NavajoWhite ffdead, Navy 000080, OldLace fdf5e6, Olive 808000, OliveDrab 6b8e23, Orange ffa500, OrangeRed ff4500
-Orchid da70d6, PaleGoldenrod eee8aa, PaleGreen 98fb98, PaleTurquoise afeeee, PaleVioletRed db7093, PapayaWhip ffefd5, PeachPuff ffdab9, Peru cd853f, Pink ffc0cb
-Plum dda0dd, PowderBlue b0e0e6, Purple 800080, Red ff0000, RosyBrown bc8f8f, RoyalBlue 4169e1, SaddleBrown 8b4513, Salmon fa8072, SandyBrown f4a460, SeaGreen 2e8b57
-Seashell fff5ee, Sienna a0522d, Silver c0c0c0, SkyBlue 87ceeb, SlateBlue 6a5acd, SlateGray 708090, SlateGrey 708090, Snow fffafa, SpringGreen 00ff7f, SteelBlue 4682b4
-Tan d2b48c, Teal 008080, Thistle d8bfd8, Tomato ff6347, Turquoise 40e0d0, Violet ee82ee, Wheat f5deb3, White ffffff, WhiteSmoke f5f5f5, Yellow ffff00, YellowGreen 9acd32`;
-
 export const FASTLED: Library = {
   // `CRGB::Red` is a number. The first way to make a CRGB is the one for "=", so numbers have to go through a CHSV as well: it carries them along.
   code: `
+typedef uint8_t fract8; typedef uint16_t fract16; typedef uint16_t accum88; typedef int8_t sfract7; typedef int16_t sfract15;
 struct CHSV {
   uint8_t h; uint8_t s; uint8_t v;
   bool ready_; uint32_t code_;
@@ -222,20 +176,39 @@ struct CRGB {
   uint8_t getAverageLight() { return scale8(r, 85) + scale8(g, 85) + scale8(b, 85); }
   CRGB lerp8(CRGB other, uint8_t amount) { return blend(CRGB(r, g, b), other, amount); }
 };
-CRGB nblend(CRGB& color, CRGB other, uint8_t amount) { color = blend(color, other, amount); return color; }`,
+CRGB nblend(CRGB& color, CRGB other, uint8_t amount) { color = blend(color, other, amount); return color; }
+${PALETTE_CODE}`,
   functions: {
     ...MATHS,
     ...SUMS,
+    ...PALETTES,
+    ...NOISE,
     'uint32_t hsv_code_(uint8_t h, uint8_t s, uint8_t v)': (m: Machine, h: number, s: number, v: number) => (takes(m, 10), pack(hsv(h, s, v))),
     'void hsv2rgb_rainbow(CHSV color, CRGB& to)': (m: Machine, [h, s, v]: number[], to: Ref) => each(m, to, 1, () => hsv(h!, s!, v!)),
     'void fill_solid(CRGB* leds, int count, CRGB color)': (m: Machine, leds: Ref, count: number, color: Color) => each(m, leds, count, () => color),
     'void fill_rainbow(CRGB* leds, int count, uint8_t hue, uint8_t step = 5)': (m: Machine, leds: Ref, count: number, hue: number, step: number) => (takes(m, count * 10), each(m, leds, count, (_, i) => hsv((hue + i * step) & 255, 240, 255))),
+    'void fill_rainbow_circular(CRGB* leds, int count, uint8_t hue, bool back = false)': (m: Machine, leds: Ref, count: number, hue: number, back: number) => (takes(m, count * 10), each(m, leds, count, (_, i) => hsv((hue + Math.floor(((back ? -i : i) * 256) / count)) & 255, 240, 255))),
     'void fill_gradient_RGB(CRGB* leds, uint16_t count, CRGB a, CRGB b)': (m: Machine, leds: Ref, count: number, a: Color, b: Color) => spread(m, leds, count, a, b),
     'void fill_gradient_RGB(CRGB* leds, uint16_t count, CRGB a, CRGB b, CRGB c)': (m: Machine, leds: Ref, count: number, a: Color, b: Color, c: Color) => spread(m, leds, count, a, b, c),
+    'void fill_gradient_RGB(CRGB* leds, uint16_t count, CRGB a, CRGB b, CRGB c, CRGB d)': (m: Machine, leds: Ref, count: number, a: Color, b: Color, c: Color, d: Color) => spread(m, leds, count, a, b, c, d),
+    'void fill_gradient(CRGB* leds, uint16_t count, CHSV a, CHSV b, int way = 2)': (m: Machine, leds: Ref, count: number, a: number[], b: number[], way: number) => {
+      // Around the wheel of colors there are two ways from one hue to the other.
+      const up = (b[0]! - a[0]!) & 255;
+      const rise = way === 0 || (way === 2 && up <= 128) || (way === 3 && up > 128);
+      const steps = [rise ? up : up - 256, b[1]! - a[1]!, b[2]! - a[2]!];
+      takes(m, count * 10);
+      each(m, leds, count, (_, i) => hsv(...(steps.map((by, k) => Math.round(a[k]! + (count < 2 ? 0 : (by * i) / (count - 1))) & 255) as Color)));
+    },
     'void fadeToBlackBy(CRGB* leds, uint16_t count, uint8_t amount)': (m: Machine, leds: Ref, count: number, amount: number) => scaled(m, leds, count, 255 - amount),
     'void fadeLightBy(CRGB* leds, uint16_t count, uint8_t amount)': (m: Machine, leds: Ref, count: number, amount: number) => each(m, leds, count, (c) => c.map((v) => kept(v, 255 - amount))),
     'void nscale8(CRGB* leds, uint16_t count, uint8_t scale)': scaled,
     'void nscale8_video(CRGB* leds, uint16_t count, uint8_t scale)': (m: Machine, leds: Ref, count: number, scale: number) => each(m, leds, count, (c) => c.map((v) => kept(v, scale))),
+    'void blur1d(CRGB* leds, uint16_t count, uint8_t amount)': (m: Machine, leds: Ref, count: number, amount: number) => {
+      const before = colors(m, leds, count).map((c) => [...c]);
+      // Every light keeps a part and gives half of the rest to each of its neighbors.
+      each(m, leds, count, (c, i) => c.map((v, k) => Math.min(255, part(v, 255 - amount) + part(before[i - 1]?.[k] ?? 0, amount >> 1) + part(before[i + 1]?.[k] ?? 0, amount >> 1))));
+      takes(m, count * 6);
+    },
     'CRGB blend(CRGB a, CRGB b, uint8_t amount)': (m: Machine, a: Color, b: Color, amount: number) => (takes(m, 3), mixed(a, b, amount)),
     // From black over red and yellow to white, as something that gets hot.
     'CRGB HeatColor(uint8_t heat)': (m: Machine, heat: number) => (takes(m, 2), [0, 1, 2].map((i) => byte(heat * 3 - i * 255))),
@@ -299,21 +272,20 @@ CRGB nblend(CRGB& color, CRGB other, uint8_t amount) { color = blend(color, othe
           const pause = times ? 1e6 / times : 0;
           if (!only || pause > the(m).pause) the(m).pause = pause;
         },
+        'uint16_t getFPS()': (m: Machine) => {
+          const { times } = the(m);
+          return times.length > 1 ? Math.floor(((times.length - 1) * 1e6) / (times.at(-1)! - times[0]!)) : 0;
+        },
         'int count()': (m: Machine) => the(m).strips.length,
         'int size()': (m: Machine) => the(m).strips[0]?.count ?? 0,
       },
     },
   },
-  objects: { FastLED: ['CFastLED', () => ({})] },
+  objects: { FastLED: ['CFastLED', () => ({})], ...PRESETS },
   constants: {
     ...CHIPS,
     ...ORDERS,
-    ...Object.fromEntries(
-      NAMES.trim()
-        .split(/,\s*|\n/)
-        .map((c) => c.split(' ') as [string, string])
-        .map(([name, code]) => [`CRGB::${name}`, ['uint32_t', parseInt(code, 16)] as [string, number]]),
-    ),
+    ...Object.fromEntries([...NAMES].map(([name, code]) => [`CRGB::${name}`, ['uint32_t', code] as [string, number]])),
     ...Object.fromEntries(['RED', 'ORANGE', 'YELLOW', 'GREEN', 'AQUA', 'BLUE', 'PURPLE', 'PINK'].map((name, i) => [`HUE_${name}`, i * 32])),
     UncorrectedColor: ['uint32_t', 0xffffff],
     TypicalLEDStrip: ['uint32_t', 0xffb0f0],
@@ -330,6 +302,10 @@ CRGB nblend(CRGB& color, CRGB other, uint8_t amount) { color = blend(color, othe
     DirectSunlight: ['uint32_t', 0xffffff],
     OvercastSky: ['uint32_t', 0xc9e2ff],
     ClearBlueSky: ['uint32_t', 0x409cff],
+    FORWARD_HUES: 0,
+    BACKWARD_HUES: 1,
+    SHORTEST_HUES: 2,
+    LONGEST_HUES: 3,
     DISABLE_DITHER: 0,
     BINARY_DITHER: 1,
   },

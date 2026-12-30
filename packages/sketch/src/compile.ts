@@ -119,6 +119,17 @@ export function compile(source: string, setting: Setting): Compiled {
   return new Compiler(program, setting, used, classes).all();
 }
 
+/** An object of a library that is made when the program first asks for it. */
+const once = (type: Type, make: () => unknown): { type: Type; value: unknown } => {
+  let made: { value: unknown } | undefined;
+  return {
+    type,
+    get value() {
+      return (made ??= { value: make() }).value;
+    },
+  };
+};
+
 const canShow = (t: Type): boolean => isNum(t) || t.k === 'string' || (t.k === 'array' && canShow(t.of));
 
 /** The value of a variable as the program would write it. */
@@ -185,7 +196,7 @@ class Compiler {
     for (const lib of used) {
       for (const [text, native] of Object.entries(lib.functions ?? {})) this.enlist(this.libFunctions, signature(text, native, types));
       for (const [name, c] of Object.entries(lib.constants ?? {})) this.libNames.set(name, typeof c === 'number' ? { type: types.get('int')!, value: c } : { type: types.get(c[0])!, value: c[1] });
-      for (const [name, [cls, make]] of Object.entries(lib.objects ?? {})) this.libNames.set(name, { type: { k: 'lib', name: cls }, value: make() });
+      for (const [name, [cls, make]] of Object.entries(lib.objects ?? {})) this.libNames.set(name, once(types.get(cls) ?? { k: 'lib', name: cls }, make));
     }
     for (const [name, c] of classes) {
       this.makers.set(name, Object.entries(c.make).map(([text, native]) => signature(text, native, types)));
@@ -928,6 +939,7 @@ class Compiler {
         if (t.k === 'fn') this.value(e.of);
         else if (this.hasPlace(e.of)) this.address(this.place(e.of));
         else if (t.k === 'lib') this.reference(e.of, t);
+        else if (t.k === 'struct' && e.of.k === 'name') this.push(new Ref([this.libNames.get(e.of.name)!.value], 0));
         else fail(e.at, '"&" bir değişkenin adresini verir, burada değişken yok.', '"&" gives the address of a variable, but there is none here.');
         return type;
       }

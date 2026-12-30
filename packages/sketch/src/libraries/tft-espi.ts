@@ -5,6 +5,7 @@ import type { Device } from '../devices/device.ts';
 import { Panel } from '../devices/tft-panel.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
+import { fontObjects, letterOf, lineOf, reach, READY } from './gfx-fonts.ts';
 import { drawing } from './gfx.ts';
 import { Spi } from './spi.ts';
 import { Cable } from './tft-cable.ts';
@@ -34,8 +35,13 @@ abstract class Paint extends ColorGfx {
 
   abstract look(x: number, y: number): number;
 
+  /** A font that stands in place of the small one. */
+  private get free(): Ref | undefined {
+    return this.font === 1 ? this.face : undefined;
+  }
+
   get tallness(): number {
-    return heightOf(this.font).tall * this.sizeX;
+    return (this.free ? lineOf(this.free) : heightOf(this.font).tall) * this.sizeX;
   }
 
   letterWide(c: number): number {
@@ -43,8 +49,15 @@ abstract class Paint extends ColorGfx {
   }
 
   span(words: string): number {
+    const { free } = this;
     let sum = 0;
-    for (let i = 0; i < words.length; i++) sum += this.letterWide(words.charCodeAt(i));
+    for (let i = 0; i < words.length; i++) {
+      const c = words.charCodeAt(i);
+      const g = free && letterOf(free, c);
+      // Behind the last letter there is nothing any more, but digits keep their place so that numbers do not jump.
+      if (g) sum += (i < words.length - 1 || (c > 47 && c < 58) ? g.step : g.left + g.w) * this.sizeX;
+      else if (!free) sum += this.letterWide(c);
+    }
     return sum;
   }
 
@@ -62,6 +75,7 @@ abstract class Paint extends ColorGfx {
   }
 
   override text(bytes: string): void {
+    if (this.free) return super.text(bytes);
     for (let i = 0; i < bytes.length; i++) {
       const c = bytes.charCodeAt(i);
       if (c === 13) continue;
@@ -74,6 +88,8 @@ abstract class Paint extends ColorGfx {
   /** Draws words at a place that `datum` explains. Gives their width. */
   words(text: string, x: number, y: number, datum = this.datum): number {
     const wide = this.span(text);
+    const { free } = this;
+    if (free) return this.freeWords(free, text, x, y, datum, wide);
     const { base } = heightOf(this.font);
     const [column, line] = datum > 8 ? [datum - 9, 3] : [datum % 3, Math.trunc(datum / 3)];
     const left = x - (column === 1 ? wide >> 1 : column === 2 ? wide : 0);
@@ -86,6 +102,25 @@ abstract class Paint extends ColorGfx {
       const before = column === 0 ? 0 : column === 1 ? more >> 1 : more;
       if (before) this.rect(left - before, top, before, this.tallness, this.ground);
       if (more - before) this.rect(left + wide, top, more - before, this.tallness, this.ground);
+    }
+    return wide;
+  }
+
+  /** The same with a font whose letters stand on a line. */
+  private freeWords(face: Ref, text: string, x: number, y: number, datum: number, wide: number): number {
+    const { sizeX: size, color, ground } = this;
+    const { up, down } = reach(face);
+    const [column, line] = datum > 8 ? [datum - 9, 3] : [datum % 3, Math.trunc(datum / 3)];
+    const left = x - (column === 1 ? wide >> 1 : column === 2 ? wide : 0);
+    const foot = y + [up * size, up * size - ((up * size) >> 1), -down * size, 0][line]!;
+    if (ground !== color) {
+      const room = Math.max(wide, this.padding);
+      this.rect(left - (column === 1 ? (room - wide) >> 1 : column === 2 ? room - wide : 0), foot - up * size, room, (up + down) * size, ground);
+    }
+    let at = left;
+    for (let i = 0; i < text.length; i++) {
+      this.faceLetter(face, at, foot, text.charCodeAt(i), color, size, size);
+      at += (letterOf(face, text.charCodeAt(i))?.step ?? 0) * size;
     }
     return wide;
   }
@@ -491,7 +526,8 @@ const paint: Functions = {
   'void setCursor(int16_t x, int16_t y, uint8_t font)': (_m: Machine, p: Paint, x: number, y: number, font: number) => void Object.assign(p, { x, y, font }),
   'void setTextColor(uint16_t color, uint16_t back, bool fill)': (_m: Machine, p: Paint, c: number, b: number) => void ([p.color, p.ground] = [c, b]),
   'void setTextWrap(bool across, bool down)': (_m: Machine, p: Paint, on: number) => void (p.wrap = !!on),
-  'void setTextFont(uint8_t font)': (_m: Machine, p: Paint, font: number) => void (p.font = font),
+  'void setTextFont(uint8_t font)': (_m: Machine, p: Paint, font: number) => void Object.assign(p, { font: Math.max(1, font), face: undefined }),
+  'void setFreeFont(const GFXfont* font = 0)': (_m: Machine, p: Paint, font: unknown) => void Object.assign(p, { font: 1, face: font instanceof Ref ? font : undefined }),
   'void setTextDatum(uint8_t datum)': (_m: Machine, p: Paint, datum: number) => void (p.datum = Math.min(11, datum)),
   'uint8_t getTextDatum()': (_m: Machine, p: Paint) => p.datum,
   'void setTextPadding(uint16_t width)': (_m: Machine, p: Paint, w: number) => void (p.padding = w),
@@ -608,8 +644,10 @@ export const TFT_ESPI: Library = {
       },
     },
   },
-  constants: { ...Object.fromEntries(Object.entries(COLORS).map(([k, v]) => [`TFT_${k}`, ['uint16_t', v] as [string, number]])), ...PLACES },
-  needs: ['SPI.h'],
+  constants: { ...Object.fromEntries(Object.entries(COLORS).map(([k, v]) => [`TFT_${k}`, ['uint16_t', v] as [string, number]])), ...PLACES, GFXFF: 1 },
+  // This library brings the fonts itself.
+  objects: fontObjects(Object.keys(READY).filter((name) => !/^(Org|Pico)/.test(name))),
+  needs: ['SPI.h', 'Adafruit_GFX.h'],
   // The library is written for boards with a chip of 32 bits.
   instead: { avr: 'Adafruit_ILI9341.h' },
 };

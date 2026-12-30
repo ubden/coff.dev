@@ -2,6 +2,7 @@ import { printing, takes } from '../core.ts';
 import type { Functions, Library } from '../library.ts';
 import { Ref, type Machine } from '../machine.ts';
 import { FONT } from './font.ts';
+import { FONT_CODE, letterOf, lineOf } from './gfx-fonts.ts';
 
 /**
  * Lines, circles and letters on a display, dot for dot as the Adafruit GFX library draws them. A display
@@ -20,6 +21,8 @@ export abstract class Gfx {
   ground = 0xffff;
   wrap = true;
   fixed = false;
+  /** A font of its own. Without it the letters are the classic ones. */
+  face: Ref | undefined;
   /** The program that draws right now. */
   protected m!: Machine;
   /** Dots that were worked out since the last count, for the time it takes. */
@@ -216,6 +219,12 @@ export abstract class Gfx {
     return v;
   }
 
+  /** One letter in the font that is chosen. */
+  sign(x: number, y: number, c: number, color: number, back: number, sx: number, sy: number): void {
+    if (this.face) this.faceLetter(this.face, x, y, c, color, sx, sy);
+    else this.letter(x, y, c, color, back, sx, sy);
+  }
+
   letter(x: number, y: number, c: number, color: number, back: number, sx: number, sy: number): void {
     if (x >= this.width || y >= this.height || x + 6 * sx - 1 < 0 || y + 8 * sy - 1 < 0) return;
     // An old mistake of the library that many programs count on: the upper characters are off by one.
@@ -231,10 +240,40 @@ export abstract class Gfx {
     }
   }
 
+  /** Chooses a font. Its letters stand on the line of the cursor, the classic ones hang below it. */
+  useFace(face: Ref | undefined): void {
+    if (!face !== !this.face) this.y += face ? 6 : -6;
+    this.face = face;
+  }
+
+  /** A letter of such a font. What lies behind it stays, whatever the color of the ground is. */
+  faceLetter(face: Ref, x: number, y: number, c: number, color: number, sx: number, sy: number): void {
+    const g = letterOf(face, c);
+    if (!g) return;
+    const lit = (i: number, j: number): boolean => {
+      const bit = j * g.w + i;
+      return i < g.w && ((this.byte(g.bits, g.offset + (bit >> 3)) >> (7 - (bit & 7))) & 1) === 1;
+    };
+    for (let j = 0; j < g.h; j++)
+      for (let i = 0; i < g.w; i++) {
+        const from = i;
+        while (lit(i, j)) i++;
+        if (i > from) this.rect(x + (g.left + from) * sx, y + (g.top + j) * sy, (i - from) * sx, sy, color);
+      }
+  }
+
   text(bytes: string): void {
+    const { face } = this;
     for (let i = 0; i < bytes.length; i++) {
       const c = bytes.charCodeAt(i) & 255;
-      if (c === 10) [this.x, this.y] = [0, this.y + 8 * this.sizeY];
+      if (face) {
+        if (c === 10) [this.x, this.y] = [0, this.y + lineOf(face) * this.sizeY];
+        const g = c === 10 || c === 13 ? undefined : letterOf(face, c);
+        if (!g) continue;
+        if (g.w && this.wrap && this.x + this.sizeX * (g.left + g.w) > this.width) [this.x, this.y] = [0, this.y + lineOf(face) * this.sizeY];
+        this.faceLetter(face, this.x, this.y, c, this.color, this.sizeX, this.sizeY);
+        this.x += g.step * this.sizeX;
+      } else if (c === 10) [this.x, this.y] = [0, this.y + 8 * this.sizeY];
       else if (c !== 13) {
         if (this.wrap && this.x + 6 * this.sizeX > this.width) [this.x, this.y] = [0, this.y + 8 * this.sizeY];
         this.letter(this.x, this.y, c, this.color, this.ground, this.sizeX, this.sizeY);
@@ -245,10 +284,20 @@ export abstract class Gfx {
 
   /** Smallest rectangle around a text. */
   bounds(text: string, x: number, y: number): [x: number, y: number, w: number, h: number] {
-    let [left, top, right, bottom] = [32767, 32767, -1, -1];
+    let [left, top, right, bottom] = [32767, 32767, -32768, -32768];
+    const { face } = this;
     for (let i = 0; i < text.length; i++) {
       const c = text.charCodeAt(i);
-      if (c === 10) [x, y] = [0, y + 8 * this.sizeY];
+      if (face) {
+        if (c === 10) [x, y] = [0, y + lineOf(face) * this.sizeY];
+        const g = c === 10 || c === 13 ? undefined : letterOf(face, c);
+        if (!g) continue;
+        if (this.wrap && x + (g.left + g.w) * this.sizeX > this.width) [x, y] = [0, y + lineOf(face) * this.sizeY];
+        const [i0, j0] = [x + g.left * this.sizeX, y + g.top * this.sizeY];
+        [left, top] = [Math.min(left, i0), Math.min(top, j0)];
+        [right, bottom] = [Math.max(right, i0 + g.w * this.sizeX - 1), Math.max(bottom, j0 + g.h * this.sizeY - 1)];
+        x += g.step * this.sizeX;
+      } else if (c === 10) [x, y] = [0, y + 8 * this.sizeY];
       else if (c !== 13) {
         if (this.wrap && x + 6 * this.sizeX > this.width) [x, y] = [0, y + 8 * this.sizeY];
         [left, top] = [Math.min(left, x), Math.min(top, y)];
@@ -288,8 +337,8 @@ export const drawing: Functions = {
   'void drawBitmap(int16_t x, int16_t y, const uint8_t* bitmap, int16_t w, int16_t h, uint16_t color, uint16_t back)': (m: Machine, g: Gfx, x: number, y: number, r: Ref, w: number, h: number, c: number, b: number) => g.draw(m, () => g.bitmap(x, y, r, w, h, c, b)),
   'void drawXBitmap(int16_t x, int16_t y, const uint8_t* bitmap, int16_t w, int16_t h, uint16_t color)': (m: Machine, g: Gfx, x: number, y: number, r: Ref, w: number, h: number, c: number) => g.draw(m, () => g.bitmap(x, y, r, w, h, c, undefined, true)),
   'void drawRGBBitmap(int16_t x, int16_t y, const uint16_t* bitmap, int16_t w, int16_t h)': (m: Machine, g: Gfx, x: number, y: number, r: Ref, w: number, h: number) => g.draw(m, () => g.colors(x, y, r, w, h)),
-  'void drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color, uint16_t back, uint8_t size)': (m: Machine, g: Gfx, x: number, y: number, c: number, color: number, back: number, size: number) => g.draw(m, () => g.letter(x, y, c, color, back, size, size)),
-  'void drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color, uint16_t back, uint8_t sizeX, uint8_t sizeY)': (m: Machine, g: Gfx, x: number, y: number, c: number, color: number, back: number, sx: number, sy: number) => g.draw(m, () => g.letter(x, y, c, color, back, sx, sy)),
+  'void drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color, uint16_t back, uint8_t size)': (m: Machine, g: Gfx, x: number, y: number, c: number, color: number, back: number, size: number) => g.draw(m, () => g.sign(x, y, c, color, back, size, size)),
+  'void drawChar(int16_t x, int16_t y, unsigned char c, uint16_t color, uint16_t back, uint8_t sizeX, uint8_t sizeY)': (m: Machine, g: Gfx, x: number, y: number, c: number, color: number, back: number, sx: number, sy: number) => g.draw(m, () => g.sign(x, y, c, color, back, sx, sy)),
   'void setCursor(int16_t x, int16_t y)': (_m: Machine, g: Gfx, x: number, y: number) => void ([g.x, g.y] = [x, y]),
   'int16_t getCursorX()': (_m: Machine, g: Gfx) => g.x,
   'int16_t getCursorY()': (_m: Machine, g: Gfx) => g.y,
@@ -308,8 +357,7 @@ export const drawing: Functions = {
     const box = g.bounds(text, x, y);
     [a, b, c, d].forEach((to, i) => put(to, box[i]!));
   },
-  // Without arguments the real library goes back to the letters that are used here anyway.
-  'void setFont()': () => 0,
+  'void setFont(const GFXfont* font = 0)': (_m: Machine, g: Gfx, font: unknown) => g.useFace(font instanceof Ref ? font : undefined),
 };
 
-export const GFX: Library = {};
+export const GFX: Library = { code: FONT_CODE };

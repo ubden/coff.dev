@@ -19,7 +19,7 @@ export interface Library {
   classes?: Record<string, LibClass>;
   /** Numbers with a name. The type is int unless it is given. */
   constants?: Record<string, number | [type: string, value: number]>;
-  /** Objects that exist without being declared, such as Serial. */
+  /** Objects that exist without being declared, such as Serial. `cls` is a class of a library or a struct from `code`. */
   objects?: Record<string, [cls: string, make: () => unknown]>;
   /** Structs and small functions in C++. In native functions a struct is the list of its fields. */
   code?: string;

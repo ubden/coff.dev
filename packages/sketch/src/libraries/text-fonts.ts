@@ -1,8 +1,10 @@
+import { FACES, letterIn } from './faces.ts';
 import { FONT } from './font.ts';
+import { drawn } from './strokes.ts';
 
 /**
  * A font of U8g2 by its name. The dots of those fonts have licences of their own, so only their names and
- * sizes are known here. The letters come from the classic 5x7 font, stretched to the size of the real ones.
+ * sizes are known here. Small letters come from the classic 5x7 font, big ones from our own faces.
  */
 export interface Letters {
   name: string;
@@ -186,7 +188,29 @@ export function glyph(font: Letters, code: number): Glyph {
   return g;
 }
 
-function draw({ tall, cell, narrow }: Letters, code: number): Glyph {
+/** Which of our own faces comes nearest to a font. */
+function faceOf(name: string): string {
+  const begin = name.slice('u8g2_font_'.length);
+  const italic = /^lub?B?I/.test(begin);
+  const bold = /^(helv|cour|ncen|tim|lub?)B|^(fub|inb)|^\d+x\d+B/.test(begin);
+  if (begin.startsWith('cour')) return bold ? 'FreeMonoBold' : 'FreeMono';
+  if (/^(ncen|tim|lub)/.test(begin)) return `FreeSerif${bold ? 'Bold' : ''}${italic ? 'Italic' : ''}`;
+  return `FreeSans${bold ? 'Bold' : ''}${italic ? 'Oblique' : ''}`;
+}
+
+/** Big letters are drawn with a pen. */
+function big({ name, tall, cell, narrow }: Letters, sign: string): Glyph {
+  const face = FACES[faceOf(name)]!;
+  const { step, runs } = letterIn(face, sign, (tall / face.tall) * narrow, tall, cell);
+  const boxes = runs.map(([x, up, n]): [number, number, number, number] => [x, up, n, 1]);
+  if (!boxes.length) return { width: step, boxes, left: 0, right: step, top: 0, bottom: 0 };
+  return { width: step, boxes, left: Math.min(...boxes.map((b) => b[0])), right: Math.max(...boxes.map((b) => b[0] + b[2])), top: Math.max(...boxes.map((b) => b[1] + 1)), bottom: Math.min(...boxes.map((b) => b[1])) };
+}
+
+function draw(font: Letters, code: number): Glyph {
+  const { tall, cell, narrow } = font;
+  const sign = String.fromCodePoint(code);
+  if (tall > 9 && (sign === ' ' || drawn(sign))) return big(font, sign);
   const rows = dots(code, tall);
   const above = rows.length - 1;
   const small = above < 7;

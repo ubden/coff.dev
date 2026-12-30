@@ -311,7 +311,7 @@ describe('TFT_eSPI', () => {
     const lit = (x: number, y: number, w: number, h: number) => signs(t, w, h, x, y).join('').includes('#');
     expect([lit(66, 136, 108, 48), lit(0, 130, 66, 60), lit(174, 130, 60, 60)]).toEqual([true, false, false]);
     // The H of font 2: ten lines high and six columns wide.
-    expect(signs(t, 7, 12, 0, 42)).toEqual(['.......', ...Array<string>(4).fill('#....#.'), '######.', '######.', ...Array<string>(4).fill('#....#.'), '.......']);
+    expect(signs(t, 8, 12, 0, 42)).toEqual(['........', ...Array<string>(4).fill('.#....#.'), '.######.', ...Array<string>(5).fill('.#....#.'), '........']);
   });
 
   it('draws into a sprite first', () => {

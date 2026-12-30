@@ -1,4 +1,4 @@
-import { FONT } from './font.ts';
+import { FACES, letterIn } from './faces.ts';
 
 /** A letter as pieces of its lines: left, top and length. */
 export interface Glyph {
@@ -14,24 +14,22 @@ interface Shape {
   base: number;
   /** Height of the big letters. */
   cap: number;
-  /** Columns of a digit with the gap behind it, columns of the digit alone, and thickness of the lines. */
+  /** Columns of a digit with the gap behind it. */
   digit: number;
-  ink: number;
-  thick: number;
   /** The only characters in it. */
   only?: string;
 }
 
 /**
- * The numbered fonts of TFT_eSPI with their heights and the widths of their digits. The letters are drawn
- * here from the small font by joining its dots with thick lines, so they look a little different.
+ * The numbered fonts of TFT_eSPI with their heights and the widths of their digits. The letters are our own,
+ * so they look a little different.
  */
 const SHAPES: Record<number, Shape> = {
-  2: { tall: 16, base: 13, cap: 10, digit: 8, ink: 6.4, thick: 1.4 },
-  4: { tall: 26, base: 19, cap: 18, digit: 14, ink: 12, thick: 2.6 },
-  6: { tall: 48, base: 36, cap: 35, digit: 27, ink: 23, thick: 4.6, only: ' 0123456789:-.apm' },
-  7: { tall: 48, base: 47, cap: 46, digit: 32, ink: 28, thick: 6, only: ' 0123456789:-.' },
-  8: { tall: 75, base: 73, cap: 72, digit: 55, ink: 47, thick: 9, only: ' 0123456789:-.' },
+  2: { tall: 16, base: 13, cap: 10, digit: 8 },
+  4: { tall: 26, base: 19, cap: 18, digit: 14 },
+  6: { tall: 48, base: 36, cap: 35, digit: 27, only: ' 0123456789:-.apm' },
+  7: { tall: 48, base: 47, cap: 46, digit: 32, only: ' 0123456789:-.' },
+  8: { tall: 75, base: 73, cap: 72, digit: 55, only: ' 0123456789:-.' },
 };
 
 /** Height of a font and the line on which its letters stand. Unknown numbers mean the small font. */
@@ -54,31 +52,11 @@ function make(font: number, c: number): Glyph {
   const s = SHAPES[font]!;
   if (c < 32 || c > 126 || (s.only && !s.only.includes(String.fromCharCode(c)))) return { wide: 0, runs: [] };
   if (font === 7) return segments(s, c);
-  const step = (s.ink - s.thick) / 4;
-  if (c === 32) return { wide: Math.round(s.digit * 0.6), runs: [] };
-  const lit = (x: number, y: number) => x >= 0 && x < 5 && y >= 0 && y < 8 && ((FONT[c * 5 + x]! >> y) & 1) === 1;
-  const columns = [0, 1, 2, 3, 4].filter((x) => FONT[c * 5 + x]);
-  const [first, last] = [columns[0]!, columns.at(-1)!];
-  const digit = c >= 48 && c <= 57;
-  const own = s.thick + step * (last - first);
-  const wide = digit ? s.digit : Math.max(2, Math.round(own + s.digit - s.ink));
-  const left = digit ? (s.digit - (s.digit - s.ink) - own) / 2 : 0;
-  const across = (x: number) => left + s.thick / 2 + (x - first) * step;
-  const along = (y: number) => s.base - s.thick / 2 - ((6 - y) * (s.cap - s.thick)) / 6;
-  const strokes: Stroke[] = [];
-  for (let y = 0; y < 8; y++)
-    for (let x = 0; x < 5; x++) {
-      if (!lit(x, y)) continue;
-      const to = (i: number, j: number) => strokes.push([across(x), along(y), across(i), along(j)]);
-      to(x, y);
-      if (lit(x + 1, y)) to(x + 1, y);
-      if (lit(x, y + 1)) to(x, y + 1);
-      // Slanted lines only where no corner already joins the dots.
-      if (lit(x + 1, y + 1) && !lit(x + 1, y) && !lit(x, y + 1)) to(x + 1, y + 1);
-      if (lit(x - 1, y + 1) && !lit(x - 1, y) && !lit(x, y + 1)) to(x - 1, y + 1);
-    }
-  const near = s.thick / 2;
-  return { wide, runs: runs(wide, s.tall, (x, y) => strokes.some((l) => distance(x, y, l) <= near)) };
+  const sign = String.fromCharCode(c);
+  // The letters of the smallest one are hardly wider than its digits.
+  const cell = font === 2 && /[A-Z@#%&]/.test(sign) ? (sign === 'I' ? 4 : /[MW@%]/.test(sign) ? 10 : 8) : undefined;
+  const { step, runs } = letterIn(FACES['FreeSans']!, sign, s.digit / 0.556, s.cap, cell);
+  return { wide: step, runs: runs.map(([x, up, n]) => [x, s.base - 1 - up, n] as const).filter(([, y]) => y < s.tall) };
 }
 
 /** How far a point is from a line between two points. */
@@ -105,7 +83,7 @@ const BARS = [0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x07, 0x7f, 0x6f];
 
 function segments(s: Shape, c: number): Glyph {
   if (c === 32) return { wide: 12, runs: [] };
-  const [half, right, middle, bottom] = [s.thick / 2, s.ink, s.tall / 2, s.tall - 1];
+  const [half, right, middle, bottom] = [3, 28, s.tall / 2, s.tall - 1];
   if (c === 58 || c === 46) {
     const dots = c === 46 ? [bottom - half] : [15, 33];
     return { wide: 12, runs: runs(12, s.tall, (x, y) => dots.some((d) => Math.abs(y - d) <= half && Math.abs(x - 6) <= half)) };
