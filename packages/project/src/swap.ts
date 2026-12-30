@@ -1,4 +1,5 @@
 import { limitOf, type Item, type Pin, type Point } from '@coff/catalog';
+import { buttonsOf } from './grips.ts';
 import { buildNets, type Contact } from './nets.ts';
 import { deskBox, freshId, GRID, pluggedHoles, round, toDesk, type End, type Items, type Placed, type Project, type Turn, type Wire, type WireColor } from './project.ts';
 
@@ -26,7 +27,7 @@ export interface LostPin {
 
 export interface Swap {
   project: Project;
-  /** Pin of the old board, pin of the new one: those with a wire and those the program names. */
+  /** Pin of the old board, pin of the new one: those with a wire and those the program names, also inside at a button. */
   pins: [from: string, to: string][];
   lost: LostPin[];
   /** Wires that now start at the weaker supply, because their parts send their voltage back to the board. */
@@ -90,7 +91,10 @@ export function swapBoard(project: Project, items: Items, uid: string, to: Item,
   for (const pin of inner) if (!ends.has(pin)) ends.set(pin, []);
 
   const around = (id: string): Contact[] => (nets.of(uid, id)?.contacts ?? []).filter((c) => c.placed.uid !== uid);
-  const inUse = from.pins.filter((p) => ends.has(p.id) || uses.has(p.id));
+  // A button on the board itself that the program reads: the new board may have one as well, on a pin of its own.
+  const [mine, theirs] = [from, to].map((i) => buttonsOf(i).map((b) => b.pin)) as [string[], string[]];
+  const presses = new Map(mine.filter((id) => uses.has(id) && !ends.has(id)).flatMap((id, i) => (theirs[i] ? [[id, theirs[i]] as const] : [])));
+  const inUse = from.pins.filter((p) => ends.has(p.id) || (uses.has(p.id) && !presses.has(p.id)));
   const sockets = inUse.filter((p) => signals(p));
 
   /** Two pins of the old board that are one inside stay one. */
@@ -163,7 +167,7 @@ export function swapBoard(project: Project, items: Items, uid: string, to: Item,
     const pin = to.pins.find((r) => r.kind === 'supply' && !/^(VBAT|VRTC)/.test(r.id));
     return pin && least !== undefined && most !== undefined && volts >= least - 0.05 && volts <= most + 0.05 ? pin : undefined;
   };
-  const fixed = new Map<string, string>();
+  const fixed = new Map<string, string>(presses);
   const lost: LostPin[] = [];
   for (const p of feeds) {
     const pin = p.kind === 'rail' && fed(p) === undefined ? rail(p) : input(p);
@@ -249,7 +253,7 @@ export function swapBoard(project: Project, items: Items, uid: string, to: Item,
     });
     const divided = divide(next, put, map);
     const order = new Map(from.pins.map((p, i) => [p.id, i]));
-    return { project: next, calmed: [...calmed.keys()], divided, pins: [...map].sort((a, b) => order.get(a[0])! - order.get(b[0])!), lost };
+    return { project: next, calmed: [...calmed.keys()], divided, pins: [...map].sort((a, b) => (order.get(a[0]) ?? 999) - (order.get(b[0]) ?? 999)), lost };
   }
 
   /** Two resistors for every signal that is too strong: one in the wire, one from the pin to ground. */

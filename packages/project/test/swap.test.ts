@@ -33,6 +33,17 @@ describe('another board in the place of one', () => {
     expect(next.items[0]).toMatchObject({ uid: 'u', item: ESP32, name: 'Beyin', code: 'void loop() {}' });
   });
 
+  it('puts a button of the old board on the button of the new one', () => {
+    const wires = ['u:D9 r:1', 'r:2 l:A', 'l:K u:GND1'];
+    const parts = { u: 'doit/esp32-devkit-v1', r: 'generic/resistor', l: 'generic/led-5mm' };
+    const uses = { GPIO0: { drives: true }, D4: { drives: true } };
+    const pin = (to: string) => swap(parts, wires.map((w) => w.replace('D9', 'D4')), to, uses).pins.find(([a]) => a === 'GPIO0')?.[1];
+    expect([ESP32, 'espressif/esp32-c3-devkitm-1', D1, 'generic/blue-pill-f103c8'].map(pin)).toEqual(['GPIO0', 'GPIO9', undefined, undefined]);
+    // A wire on that pin counts more than the button.
+    const wired = swap({ u: ESP32, b: 'generic/push-button-6mm' }, ['u:GPIO0 b:1', 'b:3 u:GND1'], 'espressif/esp32-c3-devkitm-1', { GPIO0: { drives: true } });
+    expect(wired.at('b', '1')).toHaveLength(1);
+  });
+
   it('finds a pin that can do the same work', () => {
     const wires = ['u:A0 p:2', 'u:D9 r:1', 'r:2 l:A', 'l:K u:GND1', 'u:D2 b:1', 'b:2 u:GND2'];
     const uses = { A0: { reads: true }, D9: { pulses: true, drives: true }, D2: { wakes: true } };

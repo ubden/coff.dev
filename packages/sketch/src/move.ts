@@ -1,5 +1,5 @@
 import type { Item, Text } from '@coff/catalog';
-import type { PinUse } from '@coff/project';
+import { buttonsOf, type PinUse } from '@coff/project';
 import { boardOf, type Board } from './board.ts';
 import { HEADERS } from './libraries/index.ts';
 import type { Library } from './library.ts';
@@ -598,7 +598,7 @@ export function pinsUsed(code: string, item: Item, language?: 'python'): Map<str
   const out = new Map<string, PinUse>();
   if (!board || !code.trim()) return out;
   const { uses } = find(code, item, language === 'python');
-  for (const [pin, how] of uses) for (const id of board.ids.get(pin) ?? []) if (item.pins.some((p) => p.id === id)) out.set(id, how);
+  for (const [pin, how] of uses) for (const id of board.ids.get(pin) ?? []) if (item.pins.some((p) => p.id === id) || buttonsOf(item).some((b) => b.pin === id)) out.set(id, how);
   if (language !== 'python')
     for (const bus of buses(code)) for (const p of item.pins) if (p.functions?.includes(bus) && !out.has(p.id) && p.kind === 'io') out.set(p.id, { bus });
   return out;
