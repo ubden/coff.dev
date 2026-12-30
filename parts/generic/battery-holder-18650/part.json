@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "generic/battery-holder-18650",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Battery holder 1 x 18650",
+  "title": {"tr": "18650 pil yuvası (tek pil)", "en": "18650 battery holder (one cell)"},
+  "category": "power",
+  "summary": {"tr": "Bir tane 18650 lityum iyon pil için yuva. Dolu pil 4,2 V, boş pil yaklaşık 3 V verir. Şarj edilebilir ve güçlüdür, bu yüzden dikkatli kullanmak gerekir.", "en": "A holder for one 18650 lithium-ion cell. A full cell gives 4.2 V, an empty one about 3 V. It can be recharged and is powerful, so it needs care."},
+  "aliases": ["18650", "18650 pil", "lityum iyon pil", "Li-ion", "lithium ion", "pil yuvası", "battery holder", "3.7V", "3,7 V", "şarjlı pil", "rechargeable"],
+  "size": [83.7, 38],
+  "pins": [
+    {"id": "-", "label": "−", "at": [39.31, 37.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Pilin eksisi. Yuvanın − işaretli tarafından çıkar ve kartın GND pinine bağlanır.", "en": "The minus of the cell. It comes from the side of the holder marked − and goes to GND of the board."}, "source": "holder"}]},
+    {"id": "+", "at": [44.39, 37.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.7, "notes": [{"level": "danger", "text": {"tr": "Kabloların uçlarını birbirine değdirme. Kısa devrede çok büyük akım geçer; pil aşırı ısınır, yanabilir ya da patlayabilir.", "en": "Never let the ends of the wires touch. In a short circuit a very large current flows; the cell overheats and can burn or burst."}, "source": "care"}, {"level": "danger", "text": {"tr": "Gerilim 4,2 V'a kadar çıkar. Kartın 3,3 V pinine bağlama. Kartının pil girişini kullan ya da araya gerilim çeviren bir modül koy.", "en": "The voltage goes up to 4.2 V. Do not connect it to the 3.3 V pin of a board. Use the battery input of your board or put a voltage converter in between."}, "source": "cell"}, {"level": "caution", "text": {"tr": "3 V'a düşünce kullanmayı bırak ve pili şarj et. Çok boşalan lityum pil bozulabilir. Koruma devreli bir pil çok boşalmadan kendini kapatır.", "en": "Stop at 3 V and charge the cell. A lithium cell that is emptied too far can be damaged. A cell with a protection circuit switches itself off before that."}, "source": "care"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [39.31, 31.5], "to": [0, 6.2], "width": 0.6},
+    {"use": "leg", "at": [44.39, 31.5], "to": [0, 6.2], "width": 0.6},
+    {"use": "cable", "at": [20.11, 21.48], "color": "#1f2326", "width": 1.5, "z": 2, "points": [[-16.11, -11.03], [-16.27, -11.03], [-17.03, -10.93], [-17.74, -10.64], [-18.35, -10.17], [-18.82, -9.56], [-19.11, -8.85], [-19.21, -8.09], [-19.21, -1.28], [-19.07, -0.24], [-18.67, 0.72], [-18.04, 1.55], [-17.21, 2.18], [-16.25, 2.58], [-15.21, 2.72], [15.2, 2.72], [16.24, 2.86], [17.2, 3.26], [18.03, 3.89], [18.66, 4.72], [19.06, 5.68], [19.2, 6.72], [19.2, 11.02]]},
+    {"use": "cable", "at": [63.59, 21.48], "color": "#d0332a", "width": 1.5, "z": 2, "points": [[16.11, -11.03], [16.27, -11.03], [17.03, -10.93], [17.74, -10.64], [18.35, -10.17], [18.82, -9.56], [19.11, -8.85], [19.21, -8.09], [19.21, -1.28], [19.07, -0.24], [18.67, 0.72], [18.04, 1.55], [17.21, 2.18], [16.25, 2.58], [15.21, 2.72], [-15.2, 2.72], [-16.24, 2.86], [-17.2, 3.26], [-18.03, 3.89], [-18.66, 4.72], [-19.06, 5.68], [-19.2, 6.72], [-19.2, 11.02]]},
+    {"use": "cable", "at": [41.85, 10.45], "color": "#2c9a8c", "width": 18.2, "z": 10.8, "points": [[-23.25, 0.0], [23.25, 0.0]]},
+    {"use": "block", "at": [41.85, 10.45], "w": 77.7, "h": 20.9, "tone": "#1d2023", "r": 0.8, "height": 1.5},
+    {"use": "block", "at": [7.2, 10.45], "w": 1.5, "h": 10, "tone": "#c8ccd1", "height": 15, "material": "metal"},
+    {"use": "block", "at": [76.5, 10.45], "w": 1.5, "h": 10, "tone": "#c8ccd1", "height": 15, "material": "metal"},
+    {"use": "block", "at": [74.6, 10.45], "w": 2.4, "h": 6.4, "tone": "#d3d6d9", "r": 0.3, "height": 1.6, "material": "metal"},
+    {"use": "block", "id": "cell", "at": [41.1, 10.45], "w": 65, "h": 18.2, "tone": "#2c9a8c", "r": 0.9, "height": 1.7, "title": {"tr": "18650 lityum iyon pil", "en": "18650 lithium-ion cell"}, "info": {"tr": "Adı ölçüsünden gelir: yaklaşık 18 mm kalın, 65 mm uzun. Kabı yırtık, ezik ya da şişmiş pili kullanma, toplama kutusuna götür. Pili cebinde anahtar ya da bozuk para ile taşıma.", "en": "The name comes from its size: about 18 mm thick and 65 mm long. Do not use a cell that is dented, swollen or has a torn sleeve; take it to a collection box. Do not carry a cell in your pocket with keys or coins."}},
+    {"use": "silk-path", "at": [41.1, 5.6], "w": 64, "h": 3, "fill": true, "color": "#5cc3b5", "d": "M-32 -1.5H32V1.5H-32Z"},
+    {"use": "silk-path", "at": [41.1, 17.6], "w": 64, "h": 3, "fill": true, "color": "#1d6f65", "d": "M-32 -1.5H32V1.5H-32Z"},
+    {"use": "silk-path", "at": [71.6, 10.45], "w": 1, "h": 18, "width": 0.5, "color": "#d9efec", "d": "M0 -8.8V8.8"},
+    {"use": "silk-text", "at": [39.5, 10.6], "text": "18650   3.7 V   Li-ion", "size": 4.2, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [67.3, 10.6], "text": "+", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [12.6, 10.6], "text": "−", "size": 6.5, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "at": [41.85, 0.65], "w": 77.7, "h": 1.3, "tone": "#33373b", "r": 0.3, "height": 16},
+    {"use": "block", "at": [41.85, 20.25], "w": 77.7, "h": 1.3, "tone": "#33373b", "r": 0.3, "height": 16},
+    {"use": "block", "at": [3.9, 10.45], "w": 1.8, "h": 20.9, "tone": "#33373b", "r": 0.3, "height": 21.3},
+    {"use": "block", "at": [79.8, 10.45], "w": 1.8, "h": 20.9, "tone": "#33373b", "r": 0.3, "height": 21.3}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 2600, "source": "cell", "where": "section 3.1, nominal capacity 2600 mAh (0.2C, 2.75 V discharge)", "when": {"tr": "Samsung ICR18650-26F pil örneği, 520 mA çekerken. Başka pillerde değer farklıdır, pilin üstünde yazar.", "en": "For the Samsung ICR18650-26F cell as an example, at 520 mA. Other cells have other values; it is printed on the cell."}}
+  },
+  "guide": [
+    {"text": {"tr": "Koruma devresi olan (protected) bir pil al. Koruması olmayan pili yalnız TP4056 gibi korumalı bir modülle kullan. Kabı yırtık ya da ezik pili kullanma.", "en": "Buy a cell with a protection circuit (protected). Use a cell without one only together with a module that protects it, such as the TP4056. Do not use a cell with a torn sleeve or a dent."}},
+    {"text": {"tr": "Pili takmadan önce yönüne bak: artı ucu yuvanın + tarafına gelir. Çoğu pilde artı uç çıkıntılıdır, bazılarında düzdür; emin değilsen multimetreyle ölç. Ters takılan pil devreni bozabilir.", "en": "Check the direction before you insert the cell: its plus end goes to the side marked +. On many cells the plus end sticks out, on some it is flat; measure with a multimeter if you are not sure. A cell put in the wrong way round can destroy your circuit."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Önce eksi kabloyu kartın GND pinine, sonra artı kabloyu kartın pil girişine ya da bir gerilim çeviriciye bağla.", "en": "First connect the minus wire to GND of the board, then the plus wire to the battery input of the board or to a voltage converter."}, "pins": ["-", "+"]},
+    {"text": {"tr": "Pili yalnız lityum iyon şarj aletiyle ya da TP4056 gibi bir modülle şarj et ve şarj olurken yanından ayrılma.", "en": "Charge the cell only with a lithium-ion charger or a module such as the TP4056, and stay with it while it charges."}},
+    {"text": {"tr": "Ne kadar dayanır: kapasite ÷ akım. Devren 100 mA çekiyorsa 2600 ÷ 100 = yaklaşık 26 saat.", "en": "How long it lasts: capacity ÷ current. If your circuit draws 100 mA it is 2600 ÷ 100 = about 26 hours."}},
+    {"text": {"tr": "İşin bitince pili yuvadan çıkar ve kutusunda sakla. Kabloların uçları açıkta kalmasın.", "en": "When you are done, take the cell out and keep it in a case. Do not leave the ends of the wires bare."}, "pins": ["+", "-"]}
+  ],
+  "sources": [
+    {"id": "holder", "title": "BH-18650-W, one 18650 Li-ion cell holder, drawing, Memory Protection Devices", "url": "https://www.memoryprotectiondevices.com/datasheets/BH-18650-W/BH-18650-W-datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "cell", "title": "Specification of product ICR18650-26F, version 1.0, Samsung SDI (copy at Battery Junction)", "url": "https://files.batteryjunction.com/frontend/files/samsung/datasheet/SAMSUNG-26F-FLAT-Datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "care", "title": "Li-Ion & LiPoly Batteries, Adafruit Learning System", "url": "https://learn.adafruit.com/li-ion-and-lipoly-batteries?view=all", "accessed": "2026-12-30"},
+    {"id": "charge", "title": "Lithium Ion Cylindrical Battery 3.7V 2200mAh, product 1781, Adafruit (safety notes)", "url": "https://www.adafruit.com/product/1781", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Holder 77.7 x 20.9 x 21.3 mm with one wire at each end, minus left and plus right: MPD drawing BH-18650-W. Cell 18.4 x 65 mm: Samsung data sheet. The wires are 150 mm long in reality and are drawn short; their ends stand 5.08 mm apart so that they fit a breadboard. The colour of the cell is free. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The holder drawing does not name the colours of the wires, so follow the signs on the holder. The lowest voltage and the largest current depend on the cell: Samsung names 2.75 V and 5200 mA for this one; 3 V is used here. The holder is made for cells with a protection circuit."}
+}

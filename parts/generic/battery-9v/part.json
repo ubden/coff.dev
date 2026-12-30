@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "generic/battery-9v",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "9 V block battery with clip",
+  "title": {"tr": "9 V pil ve klipsi (6LR61)", "en": "9 V battery with clip (6LR61)"},
+  "category": "power",
+  "summary": {"tr": "Kutu biçimli küçük pil; \"kare pil\" de denir. Gerilimi yüksektir ama içinde az enerji vardır. Az akım çeken devrelere uyar, motor ve servo için uygun değildir.", "en": "A small block-shaped battery. Its voltage is high but it holds little energy. It suits circuits that draw little current; it is a bad choice for motors and servos."},
+  "aliases": ["9V", "9 V pil", "9 volt", "kare pil", "block battery", "6LR61", "6LF22", "PP3", "1604A", "pil klipsi", "pil başlığı", "battery clip", "battery snap"],
+  "size": [41, 64],
+  "pins": [
+    {"id": "-", "label": "−", "at": [33.52, 63.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Siyah kablo. Kartın GND pinine bağlanır.", "en": "The black wire. It goes to GND of the board."}, "source": "clip"}]},
+    {"id": "+", "at": [38.6, 63.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 9, "notes": [{"level": "danger", "text": {"tr": "9 V verir. Kartın 3,3 V ya da 5 V pinine bağlama, kart bozulabilir. Kartının 9 V kabul eden girişini kullan.", "en": "It gives 9 V. Do not connect it to the 3.3 V or 5 V pin of a board, it can destroy the board. Use the input of your board that accepts 9 V."}, "source": "battery"}, {"level": "danger", "text": {"tr": "Kırmızı ve siyah kablonun uçlarını birbirine değdirme. Kısa devrede pil çok ısınabilir, içindeki sıvı dışarı sızabilir.", "en": "Never let the ends of the red and black wire touch. In a short circuit the battery can get very hot or leak."}, "source": "care"}, {"level": "caution", "text": {"tr": "Motor ve servo için kullanma. Çok akım verince pil çabuk biter ve gerilimi düşer; kart yeniden başlayabilir. Onun yerine 4 tane AA pil kullan.", "en": "Do not use it for motors or servos. When a lot of current is drawn the battery is soon empty and its voltage drops; the board may restart. Use four AA cells instead."}, "source": "battery"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [33.52, 57.5], "to": [0, 6.2], "width": 0.6},
+    {"use": "leg", "at": [38.6, 57.5], "to": [0, 6.2], "width": 0.6},
+    {"use": "cable", "at": [28.76, 32.55], "color": "#1f2326", "width": 1.4, "z": 6, "points": [[-4.76, -25.95], [-1.24, -25.95], [-0.2, -25.86], [0.81, -25.59], [1.76, -25.15], [2.62, -24.55], [3.36, -23.81], [3.96, -22.95], [4.4, -22], [4.67, -20.99], [4.76, -19.95], [4.76, 25.95]]},
+    {"use": "cable", "at": [31.3, 31.35], "color": "#d0332a", "width": 1.4, "z": 6, "points": [[-7.3, -27.15], [-1.7, -27.15], [-0.14, -27.01], [1.38, -26.61], [2.8, -25.94], [4.09, -25.04], [5.19, -23.94], [6.09, -22.65], [6.76, -21.23], [7.16, -19.71], [7.3, -18.15], [7.3, 27.15]]},
+    {"use": "block", "id": "battery", "at": [13.25, 33.3], "w": 26.5, "h": 46.4, "tone": "#c4c8cc", "r": 1.1, "height": 17.5, "title": {"tr": "9 V alkalin pil", "en": "9 V alkaline battery"}, "info": {"tr": "Kutbunun küçük ve yuvarlak olanı artı, büyük ve altıgen olanı eksidir. Üstünde şarj edilebilir yazmıyorsa şarj etme; sızabilir ya da patlayabilir. Cebinde metal eşyayla taşıma.", "en": "Of its two contacts the small round one is plus and the large six-sided one is minus. Do not recharge it unless it says rechargeable; it can leak or burst. Do not carry it in a pocket with metal things."}},
+    {"use": "block", "at": [13.25, 18.4], "w": 26.5, "h": 16.6, "tone": "#212428", "r": 1.1, "height": 17.6},
+    {"use": "silk-path", "at": [13.25, 26.8], "w": 26.4, "h": 1, "width": 0.7, "color": "#d29a35", "d": "M-13.1 0H13.1"},
+    {"use": "block", "at": [13.25, 9.75], "w": 25.6, "h": 1.3, "tone": "#8f959a", "r": 0.3, "height": 17, "material": "metal"},
+    {"use": "silk-text", "at": [13.25, 18.4], "text": "9 V", "size": 8.6, "weight": 700, "color": "#f4f5f6"},
+    {"use": "silk-text", "at": [13.25, 34.5], "text": "6LR61", "size": 5, "weight": 700, "color": "#33383d"},
+    {"use": "silk-text", "at": [13.25, 41.5], "text": "ALKALINE", "size": 3.6, "weight": 700, "color": "#33383d"},
+    {"use": "silk-text", "at": [13.25, 50], "text": "1604A", "size": 2.8, "weight": 700, "color": "#5b6166"},
+    {"use": "block", "id": "clip", "at": [13.25, 4.85], "w": 25, "h": 8.5, "tone": "#17191c", "r": 1.4, "height": 13, "title": {"tr": "Pil klipsi", "en": "Battery clip"}, "info": {"tr": "Pilin iki kutbuna basılarak takılır. Ters çevirince de bir an değebilir; takmadan önce küçük kutbun büyük yuvaya geldiğini kontrol et.", "en": "It is pressed onto the two contacts of the battery. Turned round it can still touch for a moment, so first check that the small contact meets the large socket."}},
+    {"use": "silk-path", "at": [13.25, 4.85], "w": 22, "h": 6, "width": 0.3, "color": "#34393e", "d": "M-10.6 -2.6H10.6M-10.6 2.6H10.6"}
+  ],
+  "limits": {
+    "capacityMilliampHours": {"value": 440, "source": "battery", "where": "page 1, chart Milliamp-Hours Capacity, continuous discharge to 4.8 V at 21 °C, bar for 50 mA (read from the chart)", "when": {"tr": "50 mA çekerken, grafikten okunan yaklaşık değer. 10 mA çekersen yaklaşık 600 mAh olur.", "en": "At 50 mA, roughly, read from the chart. At 10 mA it is about 600 mAh."}}
+  },
+  "guide": [
+    {"text": {"tr": "Klipsi pile bastırıp tak. Pildeki küçük yuvarlak kutup klipsteki büyük yuvaya girer; klipsteki küçük kutup da pildeki büyük kutba girer.", "en": "Press the clip onto the battery. The small round contact of the battery goes into the large socket of the clip, and the small stud of the clip goes into the large contact of the battery."}},
+    {"text": {"tr": "Önce siyah kabloyu kartın GND pinine bağla.", "en": "First connect the black wire to GND of the board."}, "pins": ["-"]},
+    {"text": {"tr": "Kırmızı kabloyu kartın 9 V kabul eden girişine bağla, örneğin Arduino Uno'da VIN. 5 V ve 3,3 V pinlerine bağlama.", "en": "Connect the red wire to the input of the board that accepts 9 V, for example VIN on an Arduino Uno. Do not use the 5 V and 3.3 V pins."}, "pins": ["+"]},
+    {"text": {"tr": "Ne kadar dayanır: kapasite ÷ akım. Devren 50 mA çekiyorsa 440 ÷ 50 = yaklaşık 9 saat.", "en": "How long it lasts: capacity ÷ current. If your circuit draws 50 mA it is 440 ÷ 50 = about 9 hours."}},
+    {"text": {"tr": "Motor, servo ya da çok sayıda LED için 4 tane AA pil ya da bir adaptör kullan.", "en": "For motors, servos or many LEDs use four AA cells or an adapter."}},
+    {"text": {"tr": "İşin bitince klipsi çıkar. Takılı kalan devre pili boşaltır.", "en": "Take the clip off when you are done. A circuit that stays connected empties the battery."}}
+  ],
+  "sources": [
+    {"id": "battery", "title": "Energizer 522 (9 V, 6LR61) product datasheet, Energizer", "url": "https://data.energizer.com/pdfs/522.pdf", "accessed": "2026-12-30"},
+    {"id": "clip", "title": "9 V battery snaps, series 84, catalogue M65 page 30, Keystone Electronics (copy at Farnell)", "url": "https://www.farnell.com/datasheets/2720408.pdf", "accessed": "2026-12-30"},
+    {"id": "care", "title": "Battery Do's and Don'ts, Energizer", "url": "https://energizer.com/about-batteries/battery-care/", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Battery 26.5 x 17.5 mm and 46.4 mm high without the contacts, place and kind of the contacts: Energizer 522 data sheet. Clip 25 x 13 x 8.5 mm with both wires at one end: Keystone catalogue. The wires are drawn short; their ends stand 5.08 mm apart so that they fit a breadboard. Colours of the battery are free. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The capacity was read from the bars of a chart, so it is only good to about 20 mAh. The data sheet names no largest current. The voltage falls from about 9 V to below 6 V while the battery empties."}
+}

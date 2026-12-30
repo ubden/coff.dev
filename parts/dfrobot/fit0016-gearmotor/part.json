@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "dfrobot/fit0016-gearmotor",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "FIT0016 TT geared motor with back shaft",
+  "title": {"tr": "Dişli kutulu sarı motor (TT motor)", "en": "Yellow gear motor (TT motor)"},
+  "category": "motor",
+  "summary": {"tr": "Robot arabaların sarı motoru. İçindeki dişliler hızı düşürür, kuvveti artırır; tekerlek beyaz mile takılır. Karta motor sürücü ile bağlanır.", "en": "The yellow motor of robot cars. The gears inside make it slower and stronger; the wheel goes onto the white shaft. It is connected to a board through a motor driver."},
+  "aliases": ["FIT0016", "TT motor", "sarı motor", "yellow motor", "robot araba motoru", "robot car motor", "redüktörlü motor", "dişli motor", "gear motor", "geared motor", "tekerlek", "wheel", "DC motor", "1:120"],
+  "size": [48.3, 73.5],
+  "pins": [
+    {"id": "M1", "at": [31.31, 73.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Mil dönemeyince motor 2,8 A'e kadar akım çeker; kartın pini bunun ancak çok küçük bir kısmını verebilir ve bozulabilir. Araya motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. When the shaft is blocked the motor draws up to 2.8 A; a pin can give only a tiny part of that and may be damaged. Put a motor driver in between."}, "source": "product"}, {"level": "info", "text": {"tr": "Kırmızı kablo. İki kablo yer değiştirirse motor ters döner, bozulmaz.", "en": "The red wire. If the two wires are swapped the motor turns the other way; nothing breaks."}, "source": "product"}]},
+    {"id": "M2", "at": [36.39, 73.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Mil dönemeyince motor 2,8 A'e kadar akım çeker; kartın pini bunun ancak çok küçük bir kısmını verebilir ve bozulabilir. Araya motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. When the shaft is blocked the motor draws up to 2.8 A; a pin can give only a tiny part of that and may be damaged. Put a motor driver in between."}, "source": "product"}, {"level": "info", "text": {"tr": "Siyah kablo. İki kablo yer değiştirirse motor ters döner, bozulmaz.", "en": "The black wire. If the two wires are swapped the motor turns the other way; nothing breaks."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [33.85, 55.3], "color": "#b9bec3", "width": 1.9, "z": 11.5, "points": [[0.0, -2.3], [0.0, 2.3]]},
+    {"use": "leg", "at": [31.31, 67], "to": [0, 6.2], "width": 0.6},
+    {"use": "leg", "at": [36.39, 67], "to": [0, 6.2], "width": 0.6},
+    {"use": "cable", "at": [11.7, 18.5], "color": "#e9e8df", "width": 5, "z": 11.5, "points": [[0.0, -14.5], [0.0, 14.5]]},
+    {"use": "block", "at": [11.7, 4.7], "w": 5.3, "h": 9.4, "tone": "#efeee6", "r": 0.4, "height": 14.2, "material": "plastic-white"},
+    {"use": "block", "id": "shaft", "at": [11.7, 31.2], "w": 5.3, "h": 11.4, "tone": "#efeee6", "r": 0.4, "height": 14.2, "material": "plastic-white", "title": {"tr": "Tekerlek mili", "en": "Wheel shaft"}, "info": {"tr": "Beyaz plastik mil gövdenin iki yanından çıkar. Tekerlek iki yandan birine bastırılarak takılır. 6 V verilip boşta dönerken dakikada 160 tur atar.", "en": "The white plastic shaft comes out on both sides of the body. The wheel is pushed onto either side. With 6 V and no load it makes 160 turns per minute."}},
+    {"use": "block", "at": [23.4, 8.4], "w": 3.4, "h": 2.6, "tone": "#eabf14", "r": 0.3, "height": 16},
+    {"use": "block", "at": [11.3, 24.6], "w": 6.4, "h": 2.8, "tone": "#eabf14", "r": 0.3, "height": 17},
+    {"use": "block", "at": [23.2, 25.6], "w": 6.2, "h": 5.2, "tone": "#eabf14", "r": 0.3, "height": 17},
+    {"use": "block", "at": [45.6, 25.6], "w": 5.2, "h": 5.2, "tone": "#ffd823", "r": 0.5, "height": 6},
+    {"use": "block", "at": [35, 46.2], "w": 21.2, "h": 17.6, "tone": "#dfe3e3", "r": 2.6, "height": 21, "material": "plastic-white"},
+    {"use": "block", "id": "motor", "at": [34.5, 43.4], "w": 15.8, "h": 9, "tone": "#a9afb4", "r": 0.4, "height": 21.2, "material": "metal", "title": {"tr": "Küçük DC motor", "en": "Small DC motor"}, "info": {"tr": "130 tipi motor yarı saydam bir plastik kapağın içinde durur. Boşta en çok 0,17 A çeker, mili tutulursa 2,8 A'e kadar çıkar.", "en": "A type 130 motor sits in a half-transparent plastic cap. Running free it draws 0.17 A at most, with the shaft blocked up to 2.8 A."}},
+    {"use": "block", "at": [34.5, 51], "w": 15.8, "h": 5.4, "tone": "#eef0ee", "r": 0.8, "height": 21.2, "material": "plastic-white"},
+    {"use": "block", "at": [34.7, 31.4], "w": 17.8, "h": 16, "tone": "#ffd823", "r": 0.4, "height": 21.4},
+    {"use": "block", "at": [35, 37.2], "w": 21.2, "h": 1.8, "tone": "#dfe3e3", "r": 0.5, "height": 21.6, "material": "plastic-white"},
+    {"use": "block", "id": "gearbox", "at": [21.95, 16.3], "w": 43.9, "h": 14.2, "tone": "#ffd823", "r": 0.6, "height": 23, "title": {"tr": "Dişli kutusu", "en": "Gearbox"}, "info": {"tr": "İçindeki dişliler sayesinde mil motordan 120 kat yavaş ama daha kuvvetli döner. Dönen mili elinle durdurma, dişliler ve motor zarar görebilir.", "en": "The gears inside make the shaft turn 120 times slower than the motor but with more force. Do not stop the turning shaft by hand, it can harm the gears and the motor."}},
+    {"use": "silk-path", "at": [21.95, 16.4], "w": 43, "h": 1, "width": 0.25, "color": "#c9a40e", "d": "M-21.6 0H21.6"},
+    {"use": "cable", "at": [26.8, 58.5], "color": "#d0332a", "width": 1.6, "z": 12, "points": [[-1.5, -9.5], [-2.9, -9.1], [-3.9, -8.1], [-4.4, -6.5], [-4.5, -4.0], [-4.0, -1.5], [-2.9, 0.7], [-1.2, 2.4], [1.0, 3.7], [2.8, 4.7], [4.0, 5.9], [4.51, 7.5], [4.51, 9.5]]},
+    {"use": "cable", "at": [41.84, 58.5], "color": "#1f2326", "width": 1.6, "z": 12, "points": [[2.86, -9.5], [4.16, -9.1], [5.06, -8.1], [5.46, -6.5], [5.46, -4.0], [4.96, -1.5], [3.76, 0.7], [1.76, 2.4], [-1.24, 3.6], [-3.54, 4.7], [-4.94, 5.9], [-5.45, 7.5], [-5.45, 9.5]]},
+    {"use": "disc", "at": [25.3, 49], "d": 1.7, "tone": "#c9cdd0", "height": 14, "material": "metal"},
+    {"use": "disc", "at": [44.7, 49], "d": 1.7, "tone": "#c9cdd0", "height": 14, "material": "metal"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "product", "where": "Specification, operating voltage range 3~7.5V"},
+    "supplyVoltsMax": {"value": 7.5, "source": "product", "where": "Specification, operating voltage range 3~7.5V", "when": {"tr": "Üst sınır. Motorun asıl çalışma gerilimi 6 V.", "en": "The upper edge. The motor is made for 6 V."}},
+    "supplyMilliamps": {"value": 170, "source": "product", "where": "Specification, max. no-load current (6V) 170 mA", "when": {"tr": "6 V ile boşta dönerken en çok. Arabayı çekerken daha çok akım çeker.", "en": "At most, at 6 V and running free. Moving a car it draws more."}},
+    "supplyMilliampsPeak": {"value": 2800, "source": "product", "where": "Specification, max. stall current 2.8 A", "when": {"tr": "Mil dönemediğinde. Motor sürücünü buna göre seç ve tekerleği elle durdurma.", "en": "When the shaft cannot turn. Choose your motor driver for it and do not stop the wheel by hand."}}
+  },
+  "guide": [
+    {"text": {"tr": "Motorun iki kablosunu motor sürücünün bir motor çıkışına bağla, örneğin L298N kartında OUT1 ve OUT2'ye.", "en": "Connect the two wires of the motor to one motor output of a driver, for example OUT1 and OUT2 of an L298N board."}, "pins": ["M1", "M2"]},
+    {"text": {"tr": "Sürücüye motorlar için ayrı bir pil bağla; 4 tane AA pil 6 V verir. Pilin eksisini kartın GND pinine de bağla.", "en": "Give the driver a separate battery for the motors; four AA cells give 6 V. Also connect the minus of the battery to GND of the board."}},
+    {"text": {"tr": "İki motorlu arabada motorlar karşılıklı durduğu için biri ters döner. O motorun iki kablosunu yer değiştir.", "en": "In a car with two motors they face each other, so one turns the wrong way. Swap the two wires of that motor."}, "pins": ["M1", "M2"]},
+    {"text": {"tr": "Hızı sürücünün PWM pini ile ayarla. Çok düşük değerde motor vızıldar ama dönmez; değeri biraz artır.", "en": "Set the speed with the PWM pin of the driver. At a very low value the motor hums but does not turn; use a slightly higher one."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "TT Geared Motor with Back Shaft (160rpm 6v L Shape), SKU FIT0016, DFRobot", "url": "https://www.dfrobot.com/product-100.html", "accessed": "2026-12-30"},
+    {"id": "forum", "title": "Torque and stall current for Micro DC Geared Motor with Back Shaft (FIT0016), DFRobot Forum (quotes the size and replies of the maker)", "url": "https://www.dfrobot.com/forum/topic/1195", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outer size 55 x 48.3 x 23 mm: old data list of the maker, quoted in the DFRobot forum. Shaft 5.4 mm: product page. Proportions, colours and wires: measured by eye on the side photo of the product page. The wires are drawn short with ends 5.08 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "An older data list of the maker named a much smaller blocked current (0.26 A at 3 V, 0.47 A at 6 V); the product page now says 2.8 A and this value is used. The outer size comes only from a forum quote of that older list. Yellow motors of other makers have other gears and currents."}
+}

@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "stepperonline/17hs13-0404s1",
+  "kind": "part",
+  "brand": "StepperOnline",
+  "name": "17HS13-0404S1",
+  "title": {"tr": "Step motor, NEMA 17 (17HS13-0404S1)", "en": "Stepper motor, NEMA 17 (17HS13-0404S1)"},
+  "category": "motor",
+  "summary": {"tr": "Adım adım dönen ve durduğu yerde kalan motor. 200 adımda bir tur atar. 3D yazıcılarda ve küçük tezgâhlarda bu boy motorlar kullanılır. Çalışması için step motor sürücü gerekir.", "en": "A motor that turns step by step and holds its place. 200 steps make one turn. Motors of this size are used in 3D printers and small machines. It needs a stepper driver."},
+  "aliases": ["NEMA 17", "NEMA17", "step motor", "stepper motor", "adım motoru", "bipolar", "42 mm", "3D yazıcı motoru", "3D printer motor", "CNC", "17HS13", "1.8 derece"],
+  "size": [42.3, 72],
+  "pins": [
+    {"id": "A+", "at": [17.34, 69.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo. Yeşil kabloyla aynı bobinin ucudur ve sürücüde onunla aynı çifte, örneğin 1A ve 1B pinlerine gider.", "en": "The black wire. It belongs to the same coil as the green wire and goes to the same pair on the driver, for example 1A and 1B."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 400 mA çeker; bir pin bu kadar akım veremez, bozulabilir. Araya A4988 gibi bir step motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 400 mA; a pin cannot give that much and may be damaged. Put a stepper driver such as an A4988 in between."}, "source": "sheet"}]},
+    {"id": "A-", "label": "A−", "at": [19.88, 69.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "Yeşil kablo. Siyah kabloyla aynı bobinin ucudur ve sürücüde onunla aynı çifte, örneğin 1A ve 1B pinlerine gider.", "en": "The green wire. It belongs to the same coil as the black wire and goes to the same pair on the driver, for example 1A and 1B."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 400 mA çeker; bir pin bu kadar akım veremez, bozulabilir. Araya A4988 gibi bir step motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 400 mA; a pin cannot give that much and may be damaged. Put a stepper driver such as an A4988 in between."}, "source": "sheet"}]},
+    {"id": "B+", "at": [22.42, 69.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo. Mavi kabloyla aynı bobinin ucudur ve sürücüde onunla aynı çifte, örneğin 2A ve 2B pinlerine gider.", "en": "The red wire. It belongs to the same coil as the blue wire and goes to the same pair on the driver, for example 2A and 2B."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 400 mA çeker; bir pin bu kadar akım veremez, bozulabilir. Araya A4988 gibi bir step motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 400 mA; a pin cannot give that much and may be damaged. Put a stepper driver such as an A4988 in between."}, "source": "sheet"}]},
+    {"id": "B-", "label": "B−", "at": [24.96, 69.8], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "Mavi kablo. Kırmızı kabloyla aynı bobinin ucudur ve sürücüde onunla aynı çifte, örneğin 2A ve 2B pinlerine gider.", "en": "The blue wire. It belongs to the same coil as the red wire and goes to the same pair on the driver, for example 2A and 2B."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 400 mA çeker; bir pin bu kadar akım veremez, bozulabilir. Araya A4988 gibi bir step motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 400 mA; a pin cannot give that much and may be damaged. Put a stepper driver such as an A4988 in between."}, "source": "sheet"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [18.16, 49.75], "color": "#23272b", "width": 1.35, "z": 3, "points": [[0.81, -8.25], [0.81, -2.75], [-0.82, 3.25], [-0.82, 8.25]]},
+    {"use": "cable", "at": [20.15, 49.75], "color": "#2f9e4f", "width": 1.35, "z": 3, "points": [[0.27, -8.25], [0.27, -2.75], [-0.27, 3.25], [-0.27, 8.25]]},
+    {"use": "cable", "at": [22.15, 49.75], "color": "#d0332a", "width": 1.35, "z": 3, "points": [[-0.27, -8.25], [-0.27, -2.75], [0.27, 3.25], [0.27, 8.25]]},
+    {"use": "cable", "at": [24.14, 49.75], "color": "#2f5fd0", "width": 1.35, "z": 3, "points": [[-0.82, -8.25], [-0.82, -2.75], [0.82, 3.25], [0.82, 8.25]]},
+    {"use": "block", "at": [21.15, 43], "w": 7, "h": 2.4, "tone": "#e9e6dc", "r": 0.4, "height": 6, "material": "plastic-white"},
+    {"use": "block", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "tone": "#aeb3b7", "r": 9, "height": 34, "material": "metal"},
+    {"use": "silk-path", "id": "body", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "fill": true, "color": "#c6cacd", "d": "M-15.9 -21.15H15.9L21.15 -15.9V15.9L15.9 21.15H-15.9L-21.15 15.9V-15.9Z", "title": {"tr": "Motor gövdesi", "en": "Motor body"}, "info": {"tr": "Kare yüz 42,3 mm kenarlıdır, bu boya NEMA 17 denir. İçinde iki bobin ve dişli bir mıknatıs vardır. Motor dururken de akım çeker ve ısınır; üretici gövdenin ortamdan 80 °C'ye kadar daha sıcak olabileceğini yazar, dokunma.", "en": "The square face is 42.3 mm wide; this size is called NEMA 17. Inside are two coils and a magnet with teeth. The motor draws current and gets hot even while it stands still; the maker states a rise of up to 80 °C above the room, so do not touch it."}},
+    {"use": "silk-path", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "width": 0.35, "color": "#7d8489", "d": "M-15.8 -20.95H15.8L20.95 -15.8V15.8L15.8 20.95H-15.8L-20.95 15.8V-15.8Z"},
+    {"use": "silk-path", "at": [21.15, 21.15], "w": 32, "h": 32, "width": 0.3, "color": "#959b9f", "d": "M-15.8 0A15.8 15.8 0 1 1 15.8 0A15.8 15.8 0 1 1 -15.8 0Z"},
+    {"use": "silk-path", "at": [5.65, 5.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [5.65, 5.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [5.65, 36.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [5.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [36.65, 5.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [36.65, 5.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [36.65, 36.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [36.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "disc", "at": [21.15, 21.15], "d": 22, "tone": "#d3d6d9", "height": 36, "material": "metal"},
+    {"use": "disc", "at": [21.15, 21.15], "d": 9, "tone": "#8d9397", "height": 36.1, "material": "metal"},
+    {"use": "disc", "id": "shaft", "at": [21.15, 21.15], "d": 5, "tone": "#e4e7e9", "height": 54, "material": "steel", "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "5 mm kalınlığında ve 20 mm uzunluğundadır, bir yanı düz kesilmiştir. Kasnağın vidası bu düz yüze sıkılır.", "en": "It is 5 mm thick and 20 mm long, with one flat side. The screw of a pulley is tightened onto this flat side."}},
+    {"use": "silk-path", "at": [21.15, 21.15], "w": 5, "h": 5, "fill": true, "color": "#7b8186", "d": "M-1.5 -2A2.5 2.5 0 0 1 1.5 -2Z"},
+    {"use": "block", "id": "plug", "at": [21.15, 62.4], "w": 10.6, "h": 13, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Motor fişi", "en": "Motor plug"}, "info": {"tr": "Dört delikli dişi fiş. Sürücü kartındaki pinlere ya da jumper kablolara takılır. Kablo renkleri: siyah ve yeşil bir bobin, kırmızı ve mavi öteki bobin.", "en": "A plug with four holes. It fits the pins of a driver board or jumper wires. Wire colours: black and green are one coil, red and blue the other."}},
+    {"use": "header", "at": [21.15, 69.8], "cols": 4, "rows": 1, "kind": "female", "height": 2.5},
+    {"use": "silk-text", "at": [17.34, 66.6], "text": "A+", "size": 1.45, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [19.88, 66.6], "text": "A−", "size": 1.45, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [22.42, 66.6], "text": "B+", "size": 1.45, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [24.96, 66.6], "text": "B−", "size": 1.45, "weight": 700, "color": "#e6e9eb"}
+  ],
+  "limits": {
+    "supplyMilliamps": {"value": 400, "source": "sheet", "where": "table, amps/phase 0.40", "when": {"tr": "Her bobin için. Sürücünün akım sınırını bu değere ya da altına ayarla. Motor dururken de akım çeker.", "en": "For each coil. Set the current limit of the driver to this value or lower. The motor draws current while it stands still too."}}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah ile yeşil kablo bir bobin, kırmızı ile mavi kablo öteki bobindir. Emin olmak için ölç: aynı bobinin iki ucu arasında yaklaşık 30 Ω vardır.", "en": "The black and green wires are one coil, the red and blue wires the other. To be sure, measure: there are about 30 Ω between the two ends of one coil."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "Güç kapalıyken A4988 sürücüde siyahı 1A, yeşili 1B, kırmızıyı 2A, maviyi 2B pinine bağla.", "en": "With the power off connect black to 1A, green to 1B, red to 2A and blue to 2B of an A4988 driver."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "Sürücünün akım sınırını 0,4 A yap. Pololu A4988 kartında VREF bunun için yaklaşık 0,22 V olur.", "en": "Set the current limit of the driver to 0.4 A. On the Pololu A4988 board VREF is then about 0.22 V."}},
+    {"text": {"tr": "Sürücüye 12 V bir adaptör bağla. 30 Ω bobinden 0,4 A geçmesi için 12 V gerekir (30 × 0,4 = 12).", "en": "Give the driver a 12 V adapter. It takes 12 V to push 0.4 A through a coil of 30 Ω (30 × 0.4 = 12)."}},
+    {"text": {"tr": "Motor ters dönüyorsa yalnız bir bobinin iki kablosunu yer değiştir. Titriyor ama dönmüyorsa kablolar yanlış eşleşmiş olabilir; bobinleri yeniden ölç.", "en": "If the motor turns the wrong way, swap the two wires of one coil only. If it shakes but does not turn, the wires may be paired wrongly; measure the coils again."}, "pins": ["A+", "A-"]}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "17HS13-0404S1 stepper motor, data sheet and dimension drawing, StepperOnline", "url": "https://www.stepperonline.co.uk/download/17HS13-0404S1.pdf", "accessed": "2026-12-30"},
+    {"id": "a4988", "title": "A4988 Stepper Motor Driver Carrier, item 1182, Pololu (formula for the current limit)", "url": "https://www.pololu.com/product/1182", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Face 42.3 mm square with cut corners, four M3 holes 31 mm apart, centre ring 22 mm, shaft 5 mm wide and 20 mm long, body 34 mm deep, wires at the lower edge, four-way plug and wire colours: StepperOnline data sheet. The wires are 1 m long in reality and are drawn short. Colour of the metal: judged by eye. The letters on the plug are only in this drawing. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The data sheet gives the order of the four wires but not from which side of the plug it is counted; trust the colours, not the place. It names no highest supply voltage, so none is given. Other NEMA 17 motors use other colours and up to several times the current."}
+}

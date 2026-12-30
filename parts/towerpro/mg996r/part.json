@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "towerpro/mg996r",
+  "kind": "part",
+  "brand": "Tower Pro",
+  "name": "MG996R",
+  "title": {"tr": "Güçlü servo motor (MG996R)", "en": "Strong servo motor (MG996R)"},
+  "category": "motor",
+  "summary": {"tr": "SG90'ın büyük kardeşi: söylediğin açıya döner ve orada durur. Metal dişlileri vardır ve çok daha kuvvetlidir, ama ayrı bir 5 V ile 6 V kaynak ister.", "en": "The big brother of the SG90: it turns to the angle you tell it and stays there. It has metal gears and is much stronger, but it needs its own 5 V to 6 V supply."},
+  "aliases": ["MG996R", "MG996", "servo", "servo motor", "metal dişli servo", "metal gear servo", "büyük servo", "robot kol", "robot arm", "55g", "TowerPro"],
+  "size": [24, 76],
+  "pins": [
+    {"id": "GND", "at": [9.46, 74.4], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır.", "en": "The brown wire. It goes to the minus of the servo supply and also to GND of the board."}, "source": "product"}]},
+    {"id": "VCC", "at": [12, 74.4], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8-6.6 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Servo zorlanıp dönemeyince 1,4 A çeker. Kartın 5 V pininden besleme, kart yeniden başlayabilir ya da zarar görebilir. Ayrı bir 5 V ile 6 V kaynak kullan.", "en": "The red wire. When the servo is blocked it draws 1.4 A. Do not feed it from the 5 V pin of the board: the board may restart or be damaged. Use a separate supply of 5 V to 6 V."}, "source": "product"}]},
+    {"id": "Signal", "at": [14.54, 74.4], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Sarı ya da turuncu kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler.", "en": "The yellow or orange wire. The board sends short pulses here, and the length of the pulse sets the angle."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [10.7, 58.7], "color": "#7b4a2b", "width": 1.35, "z": 5, "points": [[0.0, -4.3], [0.0, 4.3]]},
+    {"use": "cable", "at": [12.0, 58.7], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0.0, -4.3], [0.0, 4.3]]},
+    {"use": "cable", "at": [13.3, 58.7], "color": "#e9a62a", "width": 1.35, "z": 5, "points": [[0.0, -4.3], [0.0, 4.3]]},
+    {"use": "cable", "at": [3.95, 3.8], "color": "#2a2d31", "width": 1.7, "z": 27.5, "points": [[0.0, -1.6], [0.0, 1.6]]},
+    {"use": "cable", "at": [10.6, 3.8], "color": "#2a2d31", "width": 2.6, "z": 27.5, "points": [[0.0, -1.6], [0.0, 1.6]]},
+    {"use": "cable", "at": [13.4, 3.8], "color": "#2a2d31", "width": 2.6, "z": 27.5, "points": [[0.0, -1.6], [0.0, 1.6]]},
+    {"use": "cable", "at": [20.05, 3.8], "color": "#2a2d31", "width": 1.7, "z": 27.5, "points": [[0.0, -1.6], [0.0, 1.6]]},
+    {"use": "cable", "at": [3.95, 50.2], "color": "#2a2d31", "width": 1.7, "z": 27.5, "points": [[0.0, -1.6], [0.0, 1.6]]},
+    {"use": "cable", "at": [10.6, 50.2], "color": "#2a2d31", "width": 2.6, "z": 27.5, "points": [[0.0, -1.6], [0.0, 1.6]]},
+    {"use": "cable", "at": [13.4, 50.2], "color": "#2a2d31", "width": 2.6, "z": 27.5, "points": [[0.0, -1.6], [0.0, 1.6]]},
+    {"use": "cable", "at": [20.05, 50.2], "color": "#2a2d31", "width": 1.7, "z": 27.5, "points": [[0.0, -1.6], [0.0, 1.6]]},
+    {"use": "silk-path", "at": [12, 3.28], "w": 18, "h": 6.6, "fill": true, "color": "#464b51", "d": "M-9 3.3V-3.28H-6.1V-2.2A2.2 2.2 0 1 0 -3.9 -2.2V-3.28H3.9V-2.2A2.2 2.2 0 1 0 6.1 -2.2V-3.28H9V3.3Z"},
+    {"use": "silk-path", "at": [12, 50.72], "w": 18, "h": 6.6, "fill": true, "color": "#464b51", "d": "M-9 3.3V-3.28H-6.1V-2.2A2.2 2.2 0 1 0 -3.9 -2.2V-3.28H3.9V-2.2A2.2 2.2 0 1 0 6.1 -2.2V-3.28H9V3.3Z", "rot": 180},
+    {"use": "block", "id": "body", "at": [12, 27], "w": 20, "h": 40.9, "tone": "#2a2d31", "r": 0.9, "height": 34, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "İçinde bir motor, metal dişliler ve milin açısını ölçen bir parça vardır. 6 V ile 60 dereceyi 0,15 saniyede döner. Mili elinle zorla çevirme.", "en": "Inside are a motor, metal gears and a part that measures the angle of the shaft. At 6 V it turns 60 degrees in 0.15 seconds. Do not force the shaft by hand."}},
+    {"use": "block", "at": [12, 34], "w": 17.4, "h": 25, "tone": "#303439", "r": 3, "height": 37},
+    {"use": "disc", "at": [12, 37.05], "d": 18.4, "tone": "#33373c", "height": 37.4},
+    {"use": "disc", "at": [12, 37.05], "d": 11, "tone": "#2b2f33", "height": 38.4},
+    {"use": "disc", "id": "shaft", "at": [12, 37.05], "d": 5.9, "tone": "#cdd1d4", "height": 42.7, "material": "metal", "title": {"tr": "Dişli mil", "en": "Toothed shaft"}, "info": {"tr": "Servo kolu bu metal mile takılır ve ortadaki deliğe giren vidayla tutturulur. Üretici dönüş aralığını 0 ile 159 derece olarak yazar.", "en": "The servo arm goes onto this metal shaft and is held by a screw in the hole in the middle. The maker names a range of 0 to 159 degrees."}},
+    {"use": "silk-path", "at": [12, 37.05], "w": 6, "h": 6, "width": 0.22, "color": "#8a9095", "d": "M2.05 0L2.8 0M1.45 1.45L1.98 1.98M0 2.05V2.8M-1.45 1.45L-1.98 1.98M-2.05 0H-2.8M-1.45 -1.45L-1.98 -1.98M0 -2.05V-2.8M1.45 -1.45L1.98 -1.98M1.89 0.78L2.59 1.07M0.78 1.89L1.07 2.59M-0.78 1.89L-1.07 2.59M-1.89 0.78L-2.59 1.07M-1.89 -0.78L-2.59 -1.07M-0.78 -1.89L-1.07 -2.59M0.78 -1.89L1.07 -2.59M1.89 -0.78L2.59 -1.07"},
+    {"use": "disc", "at": [12, 37.05], "d": 2.6, "tone": "#3a3f44", "height": 42.75},
+    {"use": "block", "at": [12, 16.6], "w": 15.4, "h": 12, "tone": "#6b2f92", "r": 0.3, "height": 37.2},
+    {"use": "silk-frame", "at": [12, 16.6], "w": 14.2, "h": 10.8, "r": 0.2, "width": 0.22, "color": "#e9dff1"},
+    {"use": "silk-path", "at": [12, 16.6], "w": 13.6, "h": 3.8, "fill": true, "color": "#1b1d20", "d": "M-6.8 -1.9H6.8V1.9H-6.8Z"},
+    {"use": "silk-text", "at": [12, 20.2], "rot": 180, "text": "Tower Pro", "size": 2.1, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [12, 16.6], "rot": 180, "text": "MG996R", "size": 2.9, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [12, 13], "rot": 180, "text": "DIGI HI TORQUE", "size": 1.45, "weight": 700, "color": "#ffffff"},
+    {"use": "block", "id": "plug", "at": [12, 67.8], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [12, 74.4], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "product", "where": "Specification, operating voltage 4.8~6.6v"},
+    "supplyVoltsMax": {"value": 6.6, "source": "product", "where": "Specification, operating voltage 4.8~6.6v", "when": {"tr": "Üst sınır. 5 V ya da 6 V bir kaynak uygundur; 9 V pil ve 7,4 V pil paketi fazladır.", "en": "The upper edge. A supply of 5 V or 6 V is fine; a 9 V battery or a 7.4 V pack is too much."}},
+    "supplyMilliamps": {"value": 170, "source": "product", "where": "Specification, no load operating current draw 170mA", "when": {"tr": "Yük olmadan dönerken. Hiç dönmeden beklerken 10 mA.", "en": "While it turns without a load. Waiting without turning it is 10 mA."}},
+    "supplyMilliampsPeak": {"value": 1400, "source": "product", "where": "Specification, stall current draw 1400mA", "when": {"tr": "Servo zorlanıp dönemediğinde. Kaynağını buna göre seç.", "en": "When the servo is blocked and cannot turn. Choose your supply for it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu en az 1,5 A verebilen ayrı bir 5 V ile 6 V kaynağın artısına, kahverengi kabloyu aynı kaynağın eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply that can give at least 1.5 A, and the brown wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Sarı ya da turuncu kabloyu kartın PWM verebilen bir pinine bağla. 3,3 V ile çalışan kartta servo titriyorsa bu kabloya 5 V yapan bir seviye çevirici koy.", "en": "Connect the yellow or orange wire to a pin of the board that can give PWM. If the servo jitters on a 3.3 V board, put a level shifter that makes 5 V into this wire."}, "pins": ["Signal"]},
+    {"text": {"tr": "Programda servo kütüphanesini kullan ve önce 90 derece ver. Uçlarda vızıldıyorsa sınıra dayanmıştır, açıyı biraz azalt.", "en": "Use the servo library in the program and start with 90 degrees. If it buzzes near the ends it has hit its limit; use a slightly smaller range."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kuvveti büyüktür. Kol dönerken parmağını araya sokma ve kolun bir yere dayanıp kalmasına izin verme.", "en": "It is strong. Keep your fingers away while the arm turns, and do not let the arm stay pressed against something."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "MG996R, Tower Pro (product page with data, dimension table and replies of the maker)", "url": "https://towerpro.com.tw/product/mg996r/", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body 40.9 x 20 mm, 54 mm over the ears, 42.7 mm high with the shaft: dimension table on the Tower Pro page. Shaft, ears with four open slots, label and wire colours: judged from the photo there. The cable is 32 cm long in reality and is drawn short; the arm is left out. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The lowest and highest signal voltage are not stated by the maker and are left out. The maker warns of many copies; their current can differ from these values."}
+}
