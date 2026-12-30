@@ -25,6 +25,8 @@ export interface Library {
   code?: string;
   /** Second names of fields, for each struct from `code`: `{ CRGB: { red: 'r' } }`. */
   aliases?: Record<string, Record<string, string>>;
+  /** Numbers that lie inside of the chip, under a name: its registers. Each function gets this name. */
+  registers?: { types: Record<string, string>; read: Native; write: Native; at: Native };
   /** What the header includes itself. */
   needs?: string[];
   /** Boards that have no such library, and the one they use in its place. */

@@ -1,5 +1,6 @@
 import type { Item } from '@coff/catalog';
 import { isFlat, isPulse, type Bench, type PinHand } from '@coff/project';
+import { wakeUp } from './avr.ts';
 import { boardOf, type Board } from './board.ts';
 import { compile, showVariable } from './compile.ts';
 import { CORE, watch } from './core.ts';
@@ -31,7 +32,11 @@ export function build(source: string, item: Item, language: Language = 'arduino'
         language,
         warnings,
         lines,
-        start: (world) => new Machine(code, world, board.chip.kind),
+        start: (world) => {
+          const machine = new Machine(code, world, board.chip.kind);
+          wakeUp(machine);
+          return machine;
+        },
         values: (engine) => variables.map((v) => ({ name: v.name, value: engine instanceof Machine ? showVariable(engine, v) : '–' })),
       },
     };
@@ -195,6 +200,11 @@ export class Controller implements World {
     if (isFlat(hand)) return hand.volts;
     if (isPulse(hand)) return (bench.time * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
     return hand === 'high' || hand === 'up' ? this.chip.volts : 0;
+  }
+
+  reference(): number | undefined {
+    const { ground } = this.board;
+    return ground && this.item.pins.some((p) => p.id === 'AREF') ? this.rig.bench.probe(this.uid, 'AREF', ground) : undefined;
   }
 
   level(pin: number): 0 | 1 {

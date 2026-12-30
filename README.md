@@ -106,12 +106,13 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <details>
 <summary><b>What does not work yet</b></summary>
 
-- Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. Exceptions (`try`), templates with any number of types (`typename...`) and the names of registers such as `PORTB` do not work yet; the program tells you the line.
+- Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. Exceptions (`try`) and templates with any number of types (`typename...`) do not work yet; the program tells you the line.
+- Registers such as `PORTB`, `TCCR1A` and `ISR(...)` work on boards with an ATmega328P, ATmega2560, ATmega32U4 or ATtiny85. Those for I2C and the EEPROM, and the registers of all other chips, do not yet.
 - MicroPython behaves like version 1.25 and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.
 - The large boards of Raspberry Pi (1 to 5 and the Zero family) can be wired and checked, but run no program yet.
 - 309 of the 497 parts have a chip, sensor or motor that does its work. The screen names the parts that do not yet.
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing.
-- Bluetooth Low Energy, camera pictures and direct access to registers such as `PORTB` are not there yet.
+- Bluetooth Low Energy and camera pictures are not there yet.
 - Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.
 - A program cannot be uploaded to a real board from Coff.dev yet.
 

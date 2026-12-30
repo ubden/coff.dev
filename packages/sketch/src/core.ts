@@ -280,12 +280,41 @@ interface PinMemory {
   taken: Map<number, string>;
   /** The software serial line that listens. */
   listening?: SerialLine | undefined;
+  /** On the small chips: what analogWrite gave to each pin, until the program works with their timers itself. */
+  waves: Map<number, number>;
+  timers?: PinTimers;
+  /** Volts that analogRead takes for the largest number. `pin`: those on AREF. */
+  against?: number | 'pin' | undefined;
+  /** Microseconds of one measurement, and whether the converter is on. */
+  converter?: { us: number; on: boolean };
+  /** How fast millis() counts, when the program changed the timer behind it. */
+  clock?: { at: number; was: number; pace: number };
+}
+/** The timers of a small chip behind its PWM pins. */
+export interface PinTimers {
+  /** analogWrite: false when the pin has no timer. */
+  give(n: number, value: number): boolean;
+  /** digitalWrite takes the pin back. */
+  free(n: number): void;
+  /** The pin has become an output. */
+  renew(n: number): void;
 }
 const memories = new WeakMap<Machine, PinMemory>();
 export function memory(m: Machine): PinMemory {
   let k = memories.get(m);
-  if (!k) memories.set(m, (k = { mode: new Map(), high: new Map(), writeBits: 8, interrupts: new Map(), tones: new Map(), seed: undefined, taken: new Map() }));
+  if (!k) memories.set(m, (k = { mode: new Map(), high: new Map(), writeBits: 8, interrupts: new Map(), tones: new Map(), seed: undefined, taken: new Map(), waves: new Map() }));
   return k;
+}
+
+/** Microseconds as millis() and micros() count them. */
+export function counted(m: Machine): number {
+  const { clock } = memory(m);
+  return clock ? clock.was + (m.time - clock.at) * clock.pace : m.time;
+}
+/** From now on they count this much faster than the time really goes by. */
+export function setPace(m: Machine, pace: number): void {
+  const k = memory(m);
+  if ((k.clock?.pace ?? 1) !== pace) k.clock = { was: counted(m), at: m.time, pace };
 }
 
 /** Sends one colour to the light on a pin. False when there is none with power. */
@@ -302,7 +331,10 @@ export function mode(m: Machine, n: number, to: PinWay): void {
   if (!pin(m, n)) return;
   const k = memory(m);
   k.mode.set(n, to);
-  if (to === 'out') m.world.drive(n, k.high.get(n) ? 'high' : 'low');
+  if (to === 'out') {
+    m.world.drive(n, k.high.get(n) ? 'high' : 'low');
+    k.timers?.renew(n);
+  }
   else if (to === 'drain') m.world.drive(n, k.high.get(n) ? undefined : 'low');
   else {
     m.world.drive(n, to === 'in' ? undefined : to);
@@ -317,6 +349,8 @@ export function write(m: Machine, n: number, v: number): void {
   if (!pin(m, n)) return;
   const k = memory(m);
   k.high.set(n, v ? 1 : 0);
+  k.waves.delete(n);
+  k.timers?.free(n);
   if (k.mode.get(n) === 'out') return m.world.drive(n, v ? 'high' : 'low');
   if (k.mode.get(n) === 'drain') return m.world.drive(n, v ? undefined : 'low');
   // Without pinMode a 1 only switches the weak resistor on. The light glows a little, and everybody wonders why.
@@ -352,7 +386,8 @@ export function analogRead(m: Machine, n: number): number {
   const { chip } = m.world;
   // analogRead(0) means A0 on the small boards.
   if (chip.family === 'avr' && n < 14 && chip.pins.get(14)?.analog) n += 14;
-  takes(m, 112, 40);
+  const k = memory(m);
+  takes(m, 8 + (k.converter?.us ?? 104), 40);
   const p = pin(m, n);
   if (!p) return 0;
   if (!p.analog) {
@@ -363,12 +398,25 @@ export function analogRead(m: Machine, n: number): number {
     m.world.note(`analog wifi ${n}`, `WiFi açıkken ${p.id} gerilim ölçemez, çünkü WiFi aynı ölçüm birimini (ADC2) kullanır. Kabloyu GPIO32 ile GPIO39 arasındaki bir pine tak.`, `${p.id} cannot measure volts while WiFi is on, because WiFi uses the same converter (ADC2). Move the wire to a pin from GPIO32 to GPIO39.`);
     return 0;
   }
-  const bits = memory(m).readBits ?? chip.adcBits;
-  const v = m.world.volts(n);
-  const top = 2 ** bits;
+  if (k.converter && !k.converter.on) {
+    m.world.note('converter off', 'analogRead çalışmıyor: program ölçüm birimini kapattı (ADCSRA içinde ADEN 0). Açmak için ADCSRA |= _BV(ADEN); yaz.', 'analogRead does not work: the program switched the converter off (ADEN in ADCSRA is 0). Write ADCSRA |= _BV(ADEN); to switch it on.');
+    return 0;
+  }
+  return measure(m, m.world.volts(n), k.against, 2 ** (k.readBits ?? chip.adcBits));
+}
+
+/** The number that the converter makes of these volts. */
+export function measure(m: Machine, v: number | undefined, against: number | 'pin' | undefined, top = 1024): number {
+  const { world } = m;
   // Nothing is connected: the pin picks up whatever is in the air.
-  if (v === undefined) return Math.floor(top * (0.3 + 0.12 * Math.sin(m.time * 3.14159e-4) + 0.1 * m.world.chance()));
-  return Math.max(0, Math.min(top - 1, Math.floor((v / chip.adcVolts) * top)));
+  if (v === undefined) return Math.floor(top * (0.3 + 0.12 * Math.sin(m.time * 3.14159e-4) + 0.1 * world.chance()));
+  let most = typeof against === 'number' ? against : world.chip.adcVolts;
+  if (against === 'pin') {
+    const own = world.reference?.();
+    if (own === undefined) world.note('aref', 'analogReference(EXTERNAL) yazılmış ama AREF pinine bir gerilim bağlı değil: ölçülen sayılar anlamsız olur.', 'The program says analogReference(EXTERNAL), but no voltage is wired to the pin AREF: the numbers mean nothing.');
+    most = own ?? most;
+  }
+  return Math.max(0, Math.min(top - 1, Math.floor((v / Math.max(0.01, most)) * top)));
 }
 
 /** Switches a pin with this share of a 1. */
@@ -399,7 +447,8 @@ function attachInterrupt(m: Machine, number: number, fn: FnRef, how: number): vo
   }
   const n = own ? own[number]! : number;
   if (!pin(m, n)) return;
-  memory(m).interrupts.set(n, { fn, mode: how, last: m.world.level(n) });
+  // LOW means: again and again, as long as the pin is low.
+  memory(m).interrupts.set(n, { fn, mode: how === 0 && !m.world.chip.family.startsWith('esp') ? 4 : how, last: m.world.level(n) });
   m.world.watching = true;
 }
 
@@ -407,19 +456,30 @@ function analogWrite(m: Machine, n: number, v: number): void {
   takes(m, 7, 0.5);
   const p = pin(m, n);
   if (!p) return;
-  const top = 2 ** memory(m).writeBits - 1;
+  const k = memory(m);
+  const top = 2 ** k.writeBits - 1;
   if (p.dac) {
-    memory(m).mode.set(n, 'out');
+    k.mode.set(n, 'out');
     return m.world.drive(n, { volts: (Math.max(0, Math.min(v, top)) / top) * m.world.chip.volts });
   }
   if (!p.pwm) {
     m.world.note(`pwm ${n}`, `${p.id} pini PWM yapamaz: analogWrite yalnız açar ya da kapatır. Üzerinde ~ ya da PWM yazan bir pin seç.`, `Pin ${p.id} cannot do PWM: analogWrite only switches it on or off. Choose a pin marked with ~ or PWM.`);
     return pulse(m, n, v * 2 > top ? 1 : 0);
   }
-  const taken = memory(m).taken.get(n);
+  const taken = k.taken.get(n);
   if (taken) {
     m.world.note(`taken ${n}`, `${taken} kütüphanesi ${n} numaralı pinin PWM sayacını kullanıyor: analogWrite burada yalnız açar ya da kapatır.`, `The library ${taken} uses the timer behind the PWM of pin ${n}: analogWrite only switches it on or off here.`);
     return pulse(m, n, v * 2 > top ? 1 : 0);
+  }
+  // 0 and 255 are no waves: the pin just stays where it is.
+  const still = v <= 0 || v >= top;
+  if (m.world.chip.family === 'avr') {
+    if (still) k.waves.delete(n);
+    else k.waves.set(n, v);
+    if (still) {
+      k.high.set(n, v > 0 ? 1 : 0);
+      k.timers?.free(n);
+    } else if (k.timers?.give(n, v)) return;
   }
   pulse(m, n, v / top);
 }
@@ -445,6 +505,7 @@ export function watch(m: Machine): void {
   for (const [n, until] of k.tones) if (m.time >= until) noTone(m, n);
   for (const [n, i] of k.interrupts) {
     const now = m.world.level(n);
+    if (i.mode === 4 && !now && !m.asks) m.call(i.fn);
     if (now === i.last) continue;
     i.last = now;
     // 1: any change, 2: from 1 to 0, 3: from 0 to 1.
@@ -486,6 +547,14 @@ const random = (m: Machine): number => {
 const wait = (m: Machine, us: number): number => {
   m.wait = { until: m.time + Math.max(0, us) };
   return 0;
+};
+
+/** delay() watches the same timer as millis(). */
+const pause = (m: Machine, us: number): number => {
+  const pace = memory(m).clock?.pace ?? 1;
+  if (pace > 0) return wait(m, us / pace);
+  m.world.note('delay stands', 'delay() ve millis() çalışmıyor: program Timer0 sayacını durdurdu, ikisi de onunla sayar. Bekleme burada hiç bitmez.', 'delay() and millis() stand still: the program stopped Timer0, and both count with it. This waiting never ends.');
+  return wait(m, Infinity);
 };
 
 /** The functions of everything that takes text: `write` gets the bytes. */
@@ -545,14 +614,18 @@ export const CORE: Library = {
     'int digitalRead(uint8_t pin)': digital,
     'int analogRead(uint8_t pin)': analogRead,
     'void analogWrite(uint8_t pin, int value)': analogWrite,
-    'void analogReference(uint8_t mode)': () => 0,
+    'void analogReference(uint8_t mode)': (m: Machine, mode: number) => {
+      const { family, model } = m.world.chip;
+      // The Mega has two voltages of its own, the others have one.
+      if (family === 'avr') memory(m).against = mode === 0 ? 'pin' : mode === 1 ? undefined : mode === 2 || model !== 'atmega2560' ? (model === 'atmega32u4' ? 2.56 : 1.1) : 2.56;
+    },
     'void analogReadResolution(int bits)': (m: Machine, n: number) => (memory(m).readBits = Math.max(1, Math.min(16, n))),
     'void analogWriteResolution(int bits)': (m: Machine, n: number) => (memory(m).writeBits = Math.max(1, Math.min(16, n))),
     // Even `delay(0)` looks at the clock once.
-    'void delay(unsigned long ms)': (m: Machine, ms: number) => (ms || takes(m, 4, 2), wait(m, ms * 1000)),
+    'void delay(unsigned long ms)': (m: Machine, ms: number) => (ms || takes(m, 4, 2), pause(m, ms * 1000)),
     'void delayMicroseconds(unsigned int us)': (m: Machine, us: number) => wait(m, us),
-    'unsigned long millis()': (m: Machine) => (takes(m, 1.5, 0.3), Math.floor(m.time / 1000) >>> 0),
-    'unsigned long micros()': (m: Machine) => (takes(m, 3.5, 0.2), (m.world.chip.kind === 'avr' ? Math.floor(m.time / 4) * 4 : Math.floor(m.time)) >>> 0),
+    'unsigned long millis()': (m: Machine) => (takes(m, 1.5, 0.3), Math.floor(counted(m) / 1000) >>> 0),
+    'unsigned long micros()': (m: Machine) => (takes(m, 3.5, 0.2), (m.world.chip.kind === 'avr' ? Math.floor(counted(m) / 4) * 4 : Math.floor(m.time)) >>> 0),
     'void yield()': (m: Machine) => takes(m, 0.5, 0.5),
     'void tone(uint8_t pin, unsigned int hertz, unsigned long ms = 0)': tone,
     'void noTone(uint8_t pin)': noTone,

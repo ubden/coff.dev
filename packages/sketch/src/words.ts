@@ -52,6 +52,7 @@ export function wordsFor(item: Item, source: string): Words {
   for (const lib of used) {
     functions(lib.functions, all);
     for (const name of Object.keys(lib.constants ?? {})) all.set(name, { name, kind: 'constant', ways: [] });
+    for (const name of Object.keys(lib.registers?.types ?? {})) all.set(name, { name, kind: 'constant', ways: [] });
     for (const [name, c] of Object.entries(lib.classes ?? {})) {
       all.set(name, { name, kind: 'class', ways: Object.keys(c.make).map((m) => `${name}${m}`) });
       methods.set(name, functions(c.methods, new Map()));

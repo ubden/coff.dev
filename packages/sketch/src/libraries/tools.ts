@@ -1,4 +1,5 @@
 import type { Library } from '../library.ts';
+import { AVR_POWER, AVR_SLEEP, AVR_WDT, LOW_POWER, UTIL_ATOMIC, UTIL_DELAY } from './avr.ts';
 import { BOUNCE2, EZ_BUTTON, ONE_BUTTON } from './tools-buttons.ts';
 import { MFRC522 } from './tools-card.ts';
 import { RTCLIB } from './tools-clock.ts';
@@ -34,4 +35,10 @@ export const TOOLS: Record<string, Library> = {
   'TimeLib.h': TIME_LIB,
   'Ultrasonic.h': ULTRASONIC,
   'HCSR04.h': HCSR04,
+  'avr/wdt.h': AVR_WDT,
+  'avr/sleep.h': AVR_SLEEP,
+  'avr/power.h': AVR_POWER,
+  'util/delay.h': UTIL_DELAY,
+  'util/atomic.h': UTIL_ATOMIC,
+  'LowPower.h': LOW_POWER,
 };

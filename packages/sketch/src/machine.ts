@@ -84,6 +84,8 @@ export interface World {
   level(pin: number): 0 | 1;
   /** Volts on a pin. Undefined when nothing holds it. */
   volts(pin: number): number | undefined;
+  /** Volts on the pin AREF, on the boards that have one. */
+  reference?(): number | undefined;
   /** The parts it can talk to. */
   readonly bus: Bus;
   /** Which board on the desk this is. */
@@ -281,6 +283,15 @@ export class Machine {
   private fn = -1;
   /** Interrupts wait while this is above zero. */
   masked = 0;
+  /** The next moment at which something inside of the chip is due, and what happens then. It sets the moment after that. */
+  alarm = Infinity;
+  bell: (() => void) | undefined;
+  /** Something may want to interrupt the program. */
+  waits = false;
+  /** How often that has happened. */
+  served = 0;
+  /** What the chip itself wants to call now, if anything. */
+  source: (() => FnRef | undefined) | undefined;
   /** Lines at which the program stops, and whether it does so at the very next one. */
   stops: ReadonlySet<number> = new Set();
   stepping = false;
@@ -299,6 +310,7 @@ export class Machine {
   /** Has the program call one of its functions as soon as it can. */
   call(fn: FnRef, ...values: unknown[]): void {
     this.asked.push({ fn: fn.fn, values });
+    this.waits = true;
   }
 
   get asks(): number {
@@ -338,8 +350,9 @@ export class Machine {
           if (performance.now() > stop) return;
           if (this.wait) continue;
         }
-        if (this.asked.length && !this.masked) this.enter();
-        this.steps(this.world.watching ? Math.min(until, this.time + LOOK) : until);
+        if (this.waits && !this.masked) this.enter();
+        this.steps(Math.min(until, this.alarm, this.world.watching ? this.time + LOOK : Infinity));
+        this.ring();
         if (this.world.watching) this.world.check?.();
         if (performance.now() > stop) return;
       }
@@ -350,18 +363,22 @@ export class Machine {
     }
   }
 
+  private ring(): void {
+    if (this.time < this.alarm) return;
+    this.alarm = Infinity;
+    this.bell?.();
+  }
+
   /** Lets the time pass while the program waits. False when nothing more is to do before `until`. */
   private waiting(until: number): boolean {
     const w = this.wait!;
     const each = w.each ?? Infinity;
     const step = this.world.watching ? Math.min(each, 50) : each;
-    this.time = Math.min(until, w.until, this.time + step);
+    this.time = Math.max(this.time, Math.min(until, w.until, this.time + step, this.alarm));
     this.world.sync(this.time);
+    this.ring();
     if (this.world.watching) this.world.check?.();
-    if (this.asked.length && !this.masked) {
-      this.enter();
-      return true;
-    }
+    if (this.waits && !this.masked && this.enter()) return true;
     const found = w.test?.();
     if (found !== undefined || this.time >= w.until) {
       this.wait = undefined;
@@ -370,10 +387,15 @@ export class Machine {
     return true;
   }
 
-  /** Starts a function that was asked for from outside. */
-  private enter(): void {
-    const { fn, values } = this.asked.shift()!;
+  /** Starts a function that was asked for from outside. False when nobody wants anything. */
+  private enter(): boolean {
+    const own = this.asked.length ? undefined : this.source?.();
+    const next = own ? { fn: own.fn, values: [] } : this.asked.shift();
+    this.waits = !!next;
+    if (!next) return false;
+    const { fn, values } = next;
     const info = this.code.functions[fn]!;
+    if (this.frames.length >= this.depth) return this.stop(`Bellek bitti: "${info.name}" kendi kendini durmadan kesiyor.`, `Out of memory: "${info.name}" keeps interrupting itself.`);
     this.frames.push({ pc: this.pc, fp: this.fp, fn: this.fn, wait: this.wait, aside: true });
     this.wait = undefined;
     this.masked++;
@@ -382,6 +404,8 @@ export class Machine {
     this.sp = this.fp + info.locals;
     this.fn = fn;
     this.pc = info.start;
+    this.served++;
+    return true;
   }
 
   private leave(gives: boolean): void {
@@ -394,7 +418,8 @@ export class Machine {
     this.fp = frame.fp;
     this.fn = frame.fn;
     if (frame.aside) {
-      this.masked--;
+      // The function may have let others in itself.
+      this.masked = Math.max(0, this.masked - 1);
       this.wait = frame.wait;
     }
   }
@@ -704,6 +729,8 @@ export class Machine {
             this.leave(op === Op.RETV);
             ({ pc, sp, fp } = this);
             if (this.wait) return;
+            // The next one that waits comes soon, but the program itself has to get on as well.
+            if (this.waits && !this.masked) until = Math.min(until, time + 1);
             break;
           case Op.NATIVE:
           case Op.NATIVEV: {
@@ -718,7 +745,7 @@ export class Machine {
               return;
             }
             if (op === Op.NATIVE) stack[sp++] = v ?? 0;
-            if (this.asked.length && !this.masked) return;
+            if ((this.waits && !this.masked) || this.alarm < until) return;
             break;
           }
           case Op.MAKE:

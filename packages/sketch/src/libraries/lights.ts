@@ -9,6 +9,4 @@ export const LIGHTS: Record<string, Library> = {
   'LedControl.h': LED_CONTROL,
   'Adafruit_NeoPixel.h': NEOPIXEL,
   'FastLED.h': FASTLED,
-  // The examples of Adafruit_NeoPixel include it, but only a small chip without a board of its own uses it.
-  'avr/power.h': {},
 };

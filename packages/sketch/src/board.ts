@@ -1,5 +1,6 @@
 import { colorLight, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buttonsOf } from '@coff/project';
+import { coreOf, ELSEWHERE, macrosOf, strangers } from './avr.ts';
 import { SerialLine, WAYS } from './core.ts';
 import { ESP32, ESP8266 } from './esp.ts';
 import type { Library } from './library.ts';
@@ -368,7 +369,7 @@ const modelOf = (chip: string): string => /^ESP32-(?:S[23]|C[356]|H2|P4)/.exec(c
 
 /** What to say about names that this board does not have, although many others do. */
 function hintsFor(family: Chip['family'], alone: SerialPins | undefined, item: Item, ids: ReadonlyMap<number, readonly string[]>): Record<string, Text> {
-  const hints: Record<string, Text> = {};
+  const hints: Record<string, Text> = coreOf(modelOf(item.chip!)).length ? { ...ELSEWHERE } : strangers();
   if (!('INPUT_PULLDOWN' in WAYS[family])) hints['INPUT_PULLDOWN'] = { tr: 'Bu kartın çipinde aşağı çeken direnç yok. Düğmeyi GND\'ye bağla ve INPUT_PULLUP yaz; ya da INPUT yaz ve pinle GND arasına 10 kΩ direnç koy.', en: 'The chip of this board has no resistor to ground. Wire the button to GND and write INPUT_PULLUP, or write INPUT and put a resistor of 10 kΩ between the pin and GND.' };
   if (alone) {
     const [rx, tx] = [alone.rx, alone.tx].map((n) => item.pins.find((p) => p.id === ids.get(n)?.[0])?.id);
@@ -525,7 +526,7 @@ function read(item: Item): Board | undefined {
   // As every compiler writes them: a day below 10 has a space in front.
   const macros: Record<string, string> = { ...MACROS, __DATE__: `"${date} ${String(now.getDate()).padStart(2)} ${year}"`, __TIME__: `"${time}"`, __FILE__: '"sketch.ino"' };
   // The macro of the small boards gives a whole number, the function of the others does not.
-  if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1', 'round(x)': 'lround(x)' });
+  if (family === 'avr') Object.assign(macros, { ARDUINO_ARCH_AVR: '1', __AVR__: '1', 'round(x)': 'lround(x)' }, macrosOf(modelOf(item.chip!)));
   if (BOARDS[item.id]) macros[BOARDS[item.id]!] = '1';
   if (family === 'esp32') Object.assign(macros, { ESP32: '1', ARDUINO_ARCH_ESP32: '1' });
   // Only the first ESP32 has the Bluetooth of phones and headsets. Programs ask for it before they start.
@@ -546,7 +547,7 @@ function read(item: Item): Board | undefined {
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,
-    always: [serials(uarts, zero), { constants: WAYS[family] }, ...(family === 'esp32' ? [ESP32] : family === 'esp8266' ? [ESP8266] : [])],
+    always: [serials(uarts, zero), { constants: WAYS[family] }, ...coreOf(modelOf(item.chip!)), ...(family === 'esp32' ? [ESP32] : family === 'esp8266' ? [ESP8266] : [])],
     ids,
     numbers,
     high: limitOf(item, 'inputHighVoltsMin')?.value ?? 0.6 * volts,

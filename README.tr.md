@@ -106,12 +106,13 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <details>
 <summary><b>Henüz çalışmayanlar</b></summary>
 
-- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Hata yakalama (`try`), istediğin kadar tür alan şablonlar (`typename...`) ve `PORTB` gibi yazmaç adları henüz çalışmaz; program hangi satır olduğunu söyler.
+- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Hata yakalama (`try`) ve istediğin kadar tür alan şablonlar (`typename...`) henüz çalışmaz; program hangi satır olduğunu söyler.
+- `PORTB`, `TCCR1A` ve `ISR(...)` gibi yazmaçlar ATmega328P, ATmega2560, ATmega32U4 ve ATtiny85 çipli kartlarda çalışır. I2C ve EEPROM yazmaçları ile öteki çiplerin yazmaçları henüz yok.
 - MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
 - Büyük Raspberry Pi kartları (1'den 5'e ve Zero ailesi) kablolanır ve denetlenir ama henüz program çalıştırmaz.
 - 497 parçanın 309'unda çip, sensör ya da motor işini yapar. Henüz yapmayanları ekran yazar.
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
-- Bluetooth Low Energy, kamera görüntüsü ve `PORTB` gibi kayıtlara doğrudan erişim henüz yok.
+- Bluetooth Low Energy ve kamera görüntüsü henüz yok.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.
 - Coff.dev henüz gerçek karta program yükleyemiyor.
 

@@ -80,7 +80,13 @@ interface Taken {
 }
 
 /** Where a value lies. `at`: its list and its index are on the stack. */
-type Place = { k: 'local' | 'global'; slot: number; type: Type } | { k: 'at'; type: Type };
+type Place = { k: 'local' | 'global'; slot: number; type: Type } | { k: 'at'; type: Type } | ({ k: 'register' } & Register);
+/** A number inside of the chip. */
+interface Register {
+  name: string;
+  type: Type;
+  how: NonNullable<Library['registers']>;
+}
 
 const WRAPS = [Op.I8, Op.U8, Op.I16, Op.U16, Op.I32, Op.U32];
 const kindOf = (t: Num): number => (t.size === 1 ? 0 : t.size === 2 ? 2 : 4) + (t.signed ? 0 : 1);
@@ -304,6 +310,7 @@ class Compiler {
   private readonly makers = new Map<string, Signature[]>();
   private readonly libFields = new Map<string, Map<string, { type: Type; native: Native }>>();
   private readonly libNames = new Map<string, { type: Type; value: unknown }>();
+  private readonly registers = new Map<string, Register>();
   private readonly typesOf = new Map<Expr, Type>();
   private readonly lines = new Set<number>();
   private globals = 0;
@@ -345,6 +352,7 @@ class Compiler {
       for (const [text, native] of Object.entries(lib.functions ?? {})) this.enlist(this.libFunctions, signature(text, native, types));
       for (const [name, c] of Object.entries(lib.constants ?? {})) this.libNames.set(name, typeof c === 'number' ? { type: types.get('int')!, value: c } : { type: types.get(c[0])!, value: c[1] });
       for (const [name, [cls, make]] of Object.entries(lib.objects ?? {})) this.libNames.set(name, once(types.get(cls) ?? { k: 'lib', name: cls }, make));
+      for (const [name, type] of Object.entries(lib.registers?.types ?? {})) this.registers.set(name, { name, type: types.get(type)!, how: lib.registers! });
     }
     for (const [name, c] of classes) {
       this.makers.set(name, Object.entries(c.make).map(([text, native]) => signature(text, native, types)));
@@ -724,6 +732,7 @@ class Compiler {
       yield* this.program.functions.map((f) => f.name);
       yield* this.libFunctions.keys();
       yield* this.libNames.keys();
+      yield* this.registers.keys();
       yield* this.program.names.keys();
       yield* this.program.templates.keys();
       for (const c of this.home ? line(this.home) : []) yield* [...c.fields, ...c.methods].map((f) => f.name);
@@ -804,7 +813,7 @@ class Compiler {
         if (own) return own.type;
         const fn = this.fnOf(e);
         if (fn) return { k: 'fn', ret: fn.ret, params: fn.params.map((p) => p.type), ...(fn.of && { self: fn.of }) };
-        const lib = this.libNames.get(e.name);
+        const lib = this.libNames.get(e.name) ?? this.registers.get(e.name);
         if (lib) return lib.type;
         if (this.libFunctions.has(e.name)) fail(e.at, `"${e.name}" bir fonksiyon: parantezleri eksik.`, `"${e.name}" is a function: its brackets are missing.`);
         return this.unknown(e.name, e.at, false);
@@ -1145,7 +1154,9 @@ class Compiler {
         const v = this.find(e.name);
         if (v || this.field(e.name)) return this.load(this.place(e));
         const fn = this.fnOf(e);
+        const register = this.registers.get(e.name);
         if (fn) this.push(this.fnRef(fn));
+        else if (register) this.load({ k: 'register', ...register });
         else this.push(this.libNames.get(e.name)!.value);
         return type;
       }
@@ -1559,7 +1570,10 @@ class Compiler {
         return { k: 'at', type: v.type.to };
       }
       const f = this.field(e.name);
-      if (!f) return undefined;
+      if (!f) {
+        const register = this.fnOf(e) ? undefined : this.registers.get(e.name);
+        return register && { k: 'register', ...register };
+      }
       this.self();
       return this.reach(f);
     }
@@ -1639,7 +1653,7 @@ class Compiler {
     if (meant) return this.hasPlace(meant);
     if (e.k === 'name') {
       const v = this.find(e.name);
-      return v ? !v.bare : !!this.field(e.name);
+      return v ? !v.bare : !!this.field(e.name) || (this.registers.has(e.name) && !this.fnOf(e));
     }
     if (e.k === 'member') return !this.libField(e);
     if (e.k === 'index') return this.indexed(e) ? this.hasPlace(this.indexed(e)!) : this.typeOf(e.of).k !== 'string';
@@ -1674,19 +1688,29 @@ class Compiler {
 
   private load(p: Place): Type {
     if (p.k === 'at') this.emit(Op.GET);
-    else this.emit(p.k === 'local' ? Op.LOAD : Op.GLOAD, p.slot);
+    else if (p.k === 'register') {
+      this.push(p.name);
+      this.native(p.how.read, 1);
+    } else this.emit(p.k === 'local' ? Op.LOAD : Op.GLOAD, p.slot);
     return p.type;
   }
 
   private store(p: Place, keep = false): void {
     if (p.k === 'at') return this.emit(keep ? Op.SETK : Op.SET);
     if (keep) this.emit(Op.DUP);
+    if (p.k === 'register') {
+      this.push(p.name);
+      return this.native(p.how.write, 2, true);
+    }
     this.emit(p.k === 'local' ? Op.STORE : Op.GSTORE, p.slot);
   }
 
   private address(p: Place): void {
     if (p.k === 'at') this.emit(Op.MAKEREF);
-    else this.emit(p.k === 'local' ? Op.REF : Op.GREF, p.slot);
+    else if (p.k === 'register') {
+      this.push(p.name);
+      this.native(p.how.at, 1);
+    } else this.emit(p.k === 'local' ? Op.REF : Op.GREF, p.slot);
   }
 
   /** A whole number, for an index or a shift. */
