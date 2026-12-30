@@ -1,36 +1,6 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import type { Item } from '@coff/catalog';
-import { Bench, type Lesson } from '@coff/project';
-import { Arm, Balancer, Belt, Biped, degrees, fitRobot, Hand, Legs, Life, LOOK, placeFor, type Rover, type Sign, Turret } from '@coff/robot';
-import { build, Rig } from '@coff/sketch';
+import { Arm, Balancer, Belt, Biped, degrees, Hand, Legs, LOOK, type Rover, type Sign, Turret } from '@coff/robot';
 import { describe, expect, it } from 'vitest';
-
-const read = (path: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, '../../..', path), 'utf8'));
-
-const file = (id: string, name: string) => resolve(import.meta.dirname, '../../..', name === 'board' ? 'boards' : 'parts', id, `${name}.json`);
-
-/** Drives the robot of a lesson with its own program. `look` sees every moment. */
-function drive(id: string, seconds: number, look: (life: Life, bench: Bench, rig: Rig) => void = () => undefined): Life {
-  const { project, code } = read(`content/lessons/${id}.json`) as Lesson;
-  const items = new Map<string, Item>(project.items.map(({ item }) => [item, JSON.parse(readFileSync(file(item, existsSync(file(item, 'board')) ? 'board' : 'part'), 'utf8')) as Item]));
-  const board = project.items.find((i) => items.get(i.item)!.kind === 'board')!;
-  const life = new Life(fitRobot(project, items)!, placeFor(project.drive));
-  const bench = new Bench(project, items, life.hands(new Map()));
-  const rig = new Rig(bench);
-  const { program, problem } = build(code!.en, items.get(board.item)!);
-  expect(problem).toBeUndefined();
-  rig.load(board.uid, program);
-  while (bench.time < seconds) {
-    // A program that talks to a chip can go a little further than asked.
-    const went = rig.run(LOOK);
-    expect(went).toBeGreaterThan(0);
-    if (life.follow(bench, went)) bench.setHands(life.hands(new Map()));
-    look(life, bench, rig);
-  }
-  expect([bench.short, rig.controllers[0]!.problem]).toEqual([undefined, undefined]);
-  return life;
-}
+import { drive } from './drive.ts';
 
 // A robot that drives for half a minute takes its time on a busy computer.
 describe('the robots of the lessons', { timeout: 120_000 }, () => {
