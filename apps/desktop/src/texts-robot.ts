@@ -127,7 +127,7 @@ export const R = {
   assumedHand: t('Servo 20 derecedeyken parmak düzdür, 160 derecede avuca kapanır. Parmaklar bir şey tutmaz; ipin esnemesi ve servoların gücü hesaba katılmaz.', 'A finger is straight with its servo at 20 degrees and lies in the palm at 160. The fingers hold nothing; that the string gives a little and the strength of the servos are not taken into account.'),
   assumedBelt: t('Tambur 32 mm. Bandın kaymadığı, küplerin ağırlığının motoru yavaşlatmadığı varsayılır. Küpler 32 cm arayla banda gelir; kutular dolunca boşaltılır ve küpler yeniden sıraya girer. Kol 90 derecede bandın yanında durur, 45 derecede bandın üstüne uzanır.', 'The roller is 32 mm. The belt is taken not to slip, and the weight of the cubes not to slow the motor down. Cubes come onto the belt 32 cm apart; when all are sorted the boxes are emptied and the cubes line up again. An arm lies beside the belt at 90 degrees and across it at 45.'),
   assumedTurret: t('90 derecede baş tam öne, namlu yere paralel bakar. Namlu -15 ile 50 derece arasında oynar. Lastik, sünger topu saniyede 4 metre hızla atar; gerçek oyuncaklarda bu hız değişir. İtici 60 derecenin altında geri çekilir, 120 dereceye gelince topu bırakır.', 'At 90 degrees the head looks straight ahead and the barrel is level. The barrel moves between -15 and 50 degrees. The rubber band throws a foam ball at 4 metres a second; with real toys that differs. The pusher is drawn back below 60 degrees and lets the ball go at 120.'),
-  leave: t('Robottan çık, sensörleri elle ayarla', 'Leave the robot and set the sensors by hand'),
+  leave: t('Sensörleri elle ayarla', 'Set the sensors by hand'),
   free: t('Serbest', 'Free'),
   follow: t('Robotu izle', 'Follow'),
   top: t('Üstten', 'From above'),

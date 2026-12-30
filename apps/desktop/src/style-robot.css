@@ -1,4 +1,4 @@
-.sights { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.sights { position: absolute; left: 16px; right: 68px; bottom: 16px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
 .sights > * { pointer-events: auto; }
 .sights .switch { margin: 0; border: 1px solid var(--edge); }
 .sights .apart { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--panel); font-size: 14px; }

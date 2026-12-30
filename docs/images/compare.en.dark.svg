@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 630" width="1120" height="630" font-family="'Segoe UI', system-ui, -apple-system, 'Noto Sans', sans-serif" font-size="15">
+<rect x=".5" y=".5" width="1119" height="629" rx="14" fill="#111a1f" stroke="#22323a"/>
+<rect x="918" y="12" width="176" height="564" rx="12" fill="#16382a" stroke="#2fd86f"/>
+<text x="392" y="45" fill="#a3b4bb" font-weight="600" font-size="14">Simulators in the browser</text>
+<text x="572" y="45" fill="#a3b4bb" font-weight="600" font-size="14">Drawing programs</text>
+<text x="752" y="45" fill="#a3b4bb" font-weight="600" font-size="14">SPICE programs</text>
+<text x="932" y="45" fill="#e8eef0" font-weight="600" font-size="18">Coff.dev</text>
+<path d="M24 72H918" stroke="#22323a"/>
+<text x="24" y="100" fill="#e8eef0">Works without the internet and an account</text>
+<circle cx="401" cy="95" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="418" y="100" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="581" cy="95" r="9" fill="#2fd86f"/><path d="M577 95l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="598" y="100" fill="#e8eef0" font-size="14">Yes</text>
+<circle cx="761" cy="95" r="9" fill="#2fd86f"/><path d="M757 95l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="778" y="100" fill="#e8eef0" font-size="14">Yes</text>
+<circle cx="941" cy="95" r="9" fill="#2fd86f"/><path d="M937 95l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="100" fill="#e8eef0" font-size="14" font-weight="600">Yes</text>
+<path d="M24 118H918" stroke="#22323a"/>
+<text x="24" y="146" fill="#e8eef0">Your program runs inside of the drawing</text>
+<circle cx="401" cy="141" r="9" fill="#2fd86f"/><path d="M397 141l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="418" y="146" fill="#e8eef0" font-size="14">Yes</text>
+<circle cx="581" cy="141" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="598" y="146" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="761" cy="141" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="778" y="146" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="941" cy="141" r="9" fill="#2fd86f"/><path d="M937 141l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="146" fill="#e8eef0" font-size="14" font-weight="600">Yes</text>
+<path d="M24 164H918" stroke="#22323a"/>
+<text x="24" y="192" fill="#e8eef0">Real voltages and currents</text>
+<circle cx="401" cy="187" r="8" fill="none" stroke="#ffc04d" stroke-width="2"/><path d="M401 179a8 8 0 0 0 0 16z" fill="#ffc04d"/>
+<text x="418" y="192" fill="#a3b4bb" font-size="14">Some do</text>
+<circle cx="581" cy="187" r="8" fill="none" stroke="#ffc04d" stroke-width="2"/><path d="M581 179a8 8 0 0 0 0 16z" fill="#ffc04d"/>
+<text x="598" y="192" fill="#a3b4bb" font-size="14">Some do</text>
+<circle cx="761" cy="187" r="9" fill="#2fd86f"/><path d="M757 187l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="778" y="192" fill="#e8eef0" font-size="14">Yes</text>
+<circle cx="941" cy="187" r="9" fill="#2fd86f"/><path d="M937 187l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="192" fill="#e8eef0" font-size="14" font-weight="600">Yes</text>
+<path d="M24 210H918" stroke="#22323a"/>
+<text x="24" y="238" fill="#e8eef0">Finds wiring mistakes and says why</text>
+<circle cx="401" cy="233" r="8" fill="none" stroke="#ffc04d" stroke-width="2"/><path d="M401 225a8 8 0 0 0 0 16z" fill="#ffc04d"/>
+<text x="418" y="238" fill="#a3b4bb" font-size="14">Some do</text>
+<circle cx="581" cy="233" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="598" y="238" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="761" cy="233" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="778" y="238" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="941" cy="233" r="9" fill="#2fd86f"/><path d="M937 233l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="238" fill="#e8eef0" font-size="14" font-weight="600">Yes</text>
+<path d="M24 256H918" stroke="#22323a"/>
+<text x="24" y="284" fill="#e8eef0">Pins show their limits and the source</text>
+<circle cx="401" cy="279" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="418" y="284" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="581" cy="279" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="598" y="284" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="761" cy="279" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="778" y="284" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="941" cy="279" r="9" fill="#2fd86f"/><path d="M937 279l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="284" fill="#e8eef0" font-size="14" font-weight="600">Yes</text>
+<path d="M24 302H918" stroke="#22323a"/>
+<text x="24" y="330" fill="#e8eef0">Displays, sensors and motors answer</text>
+<circle cx="401" cy="325" r="9" fill="#2fd86f"/><path d="M397 325l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="418" y="330" fill="#e8eef0" font-size="14">Yes</text>
+<circle cx="581" cy="325" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="598" y="330" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="761" cy="325" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="778" y="330" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="941" cy="325" r="9" fill="#2fd86f"/><path d="M937 325l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="330" fill="#e8eef0" font-size="14" font-weight="600">Yes</text>
+<path d="M24 348H918" stroke="#22323a"/>
+<text x="24" y="376" fill="#e8eef0">Robots drive, walk and carry in 3D</text>
+<circle cx="401" cy="371" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="418" y="376" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="581" cy="371" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="598" y="376" fill="#a3b4bb" font-size="14">No</text>
+<circle cx="761" cy="371" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="778" y="376" fill="#a3b4bb" font-size="14">No</text>
+<circle cx="941" cy="371" r="9" fill="#2fd86f"/><path d="M937 371l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="376" fill="#e8eef0" font-size="14" font-weight="600">Yes</text>
+<path d="M24 394H918" stroke="#22323a"/>
+<text x="24" y="422" fill="#e8eef0">Another board: wires and code follow</text>
+<circle cx="401" cy="417" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="418" y="422" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="581" cy="417" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="598" y="422" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="761" cy="417" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="778" y="422" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="941" cy="417" r="9" fill="#2fd86f"/><path d="M937 417l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="958" y="422" fill="#e8eef0" font-size="14" font-weight="600">Yes</text>
+<path d="M24 440H918" stroke="#22323a"/>
+<text x="24" y="468" fill="#e8eef0">Pins of your real board light up</text>
+<circle cx="401" cy="463" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="418" y="468" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="581" cy="463" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="598" y="468" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="761" cy="463" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="778" y="468" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="941" cy="463" r="8" fill="none" stroke="#ffc04d" stroke-width="2"/><path d="M941 455a8 8 0 0 0 0 16z" fill="#ffc04d"/>
+<text x="958" y="468" fill="#e8eef0" font-size="13">Written, untried</text>
+<path d="M24 486H918" stroke="#22323a"/>
+<text x="24" y="514" fill="#e8eef0">Frequency and noise analysis</text>
+<circle cx="401" cy="509" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="418" y="514" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="581" cy="509" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="598" y="514" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="761" cy="509" r="9" fill="#2fd86f"/><path d="M757 509l3 3.2 5.2-6" fill="none" stroke="#111a1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="778" y="514" fill="#e8eef0" font-size="14">Yes</text>
+<circle cx="941" cy="509" r="8" fill="none" stroke="#ffc04d" stroke-width="2" stroke-dasharray="3.2 3"/>
+<text x="958" y="514" fill="#e8eef0" font-size="14">Planned</text>
+<path d="M24 532H918" stroke="#22323a"/>
+<text x="24" y="560" fill="#e8eef0">Printed circuit boards</text>
+<circle cx="401" cy="555" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="418" y="560" fill="#a3b4bb" font-size="14">Rarely</text>
+<circle cx="581" cy="555" r="8" fill="none" stroke="#ffc04d" stroke-width="2"/><path d="M581 547a8 8 0 0 0 0 16z" fill="#ffc04d"/>
+<text x="598" y="560" fill="#a3b4bb" font-size="14">Some do</text>
+<circle cx="761" cy="555" r="8" fill="none" stroke="#ffc04d" stroke-width="2"/><path d="M761 547a8 8 0 0 0 0 16z" fill="#ffc04d"/>
+<text x="778" y="560" fill="#a3b4bb" font-size="14">Some do</text>
+<circle cx="941" cy="555" r="8" fill="none" stroke="#5d717b" stroke-width="2"/>
+<text x="958" y="560" fill="#e8eef0" font-size="14">No</text>
+<text x="24" y="610" fill="#a3b4bb" font-size="13">What is usual for each kind of tool in December 2026. Single programs can differ.</text></svg>
