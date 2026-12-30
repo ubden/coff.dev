@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { deflateRawSync } from 'node:zlib';
 import type { Item } from '@coff/catalog';
 import type { Items, Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
+import { readText } from '../src/files.ts';
 import { parseRoute, routeHash, type Route } from '../src/route.ts';
 import { SampleSource } from '../src/sample.ts';
 import * as texts from '../src/texts.ts';
@@ -72,5 +74,37 @@ describe('sample values', () => {
     const volts = board.pins.flatMap((p) => live.read('b', p.id)?.volts ?? []);
     expect(volts.length).toBe(2);
     expect(Math.max(...volts)).toBeLessThanOrEqual(3.3);
+  });
+});
+
+describe('files from outside', () => {
+  const zip = (name: string, data: Uint8Array, method: number): Blob => {
+    const bytes = new TextEncoder().encode(name);
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(26, bytes.length, true);
+    const central = new DataView(new ArrayBuffer(46));
+    central.setUint32(0, 0x02014b50, true);
+    central.setUint16(10, method, true);
+    central.setUint32(20, data.length, true);
+    central.setUint16(28, bytes.length, true);
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(10, 1, true);
+    end.setUint32(16, 30 + bytes.length + data.length, true);
+    return new Blob([local, bytes, data as Uint8Array<ArrayBuffer>, central, bytes, end]);
+  };
+
+  it('are read as text, also out of an archive', async () => {
+    const text = '{"parts":[],"connections":[]} ğ';
+    expect(await readText(new Blob([text]))).toBe(text);
+    expect(await readText(zip('demo/diagram.json', new TextEncoder().encode(text), 0))).toBe(text);
+    expect(await readText(zip('diagram.json', deflateRawSync(text), 8))).toBe(text);
+  });
+
+  it('are refused when nothing useful or far too much is inside', async () => {
+    await expect(readText(zip('sketch.ino', new Uint8Array(3), 0))).rejects.toThrow();
+    await expect(readText(new Blob(['PK\u0003\u0004 broken']))).rejects.toThrow();
+    await expect(readText(zip('diagram.json', deflateRawSync(new Uint8Array(20_000_000)), 8))).rejects.toThrow('too big');
   });
 });

@@ -19,6 +19,8 @@ npm run dev
 - **Kablo denetimi.** Kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım: sen kablo çekerken veri sayfalarındaki değerlerden bulunur.
 - **Kendini anlatan parçalar.** Çizimdeki her pin ve entegre tıklanır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
 - Her parça ve kart için **uyumluluk ve güç bütçesi**.
+- **Yanında götür.** Devreni PNG, SVG ya da PDF olarak al; malzeme listesi ve bağlantı tablosu hesap tablosunda açılır.
+- **Wokwi devrelerini aç:** `diagram.json` dosyası ya da indirilen arşiv.
 - **Dersler ve bir kit.** Devreleri kablo denetiminden geçer, programları Arduino IDE içindir.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 

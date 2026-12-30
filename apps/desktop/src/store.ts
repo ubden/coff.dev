@@ -1,7 +1,8 @@
 import type { Item, Lang, Text } from '@coff/catalog';
-import { emptyProject, readProject, record, redo, startHistory, undo, writeProject, type History, type Items, type Project } from '@coff/project';
+import { emptyProject, fromWokwi, readProject, readWokwi, record, redo, startHistory, undo, wokwiItems, writeProject, type History, type Items, type Project, type WokwiDiagram } from '@coff/project';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { entries, load } from 'virtual:catalogue';
+import { readText } from './files.ts';
 import { parseRoute, routeHash, type Route } from './route.ts';
 import { T } from './texts.ts';
 
@@ -217,7 +218,8 @@ window.addEventListener('storage', (e) => {
   if (e.key === KEY.owned) set({ owned: storedOwned() });
 });
 
-export async function openProject(project: Project, id = newId()): Promise<void> {
+/** `note` is shown once the desk is there, because a change of page clears the last one. */
+export async function openProject(project: Project, id = newId(), note?: Text): Promise<void> {
   saveNow();
   lastGroup = '';
   const wanted = [...new Set(project.items.map((i) => i.item))];
@@ -226,7 +228,8 @@ export async function openProject(project: Project, id = newId()): Promise<void>
   set({ id, history: startHistory(project) });
   dirty = false;
   go({ screen: 'desk' });
-  if (missing.length) setTimeout(() => say({ tr: `Bu projedeki bazı parçalar katalogda yok: ${missing.join(', ')}`, en: `Some parts of this project are not in the catalogue: ${missing.join(', ')}` }), 50);
+  if (missing.length) note = { tr: `${T.missingItems.tr}: ${missing.join(', ')}`, en: `${T.missingItems.en}: ${missing.join(', ')}` };
+  if (note) setTimeout(say, 50, note);
 }
 
 export const newProject = (): Promise<void> => openProject(emptyProject(''));
@@ -234,7 +237,13 @@ export const newProject = (): Promise<void> => openProject(emptyProject(''));
 export async function openFile(file: File): Promise<boolean> {
   let project: Project;
   try {
-    project = readProject(await file.text());
+    const text = await readText(file);
+    const diagram = readWokwi(text);
+    if (diagram) {
+      await openWokwi(diagram, file.name.replace(/\.[^.]*$/, ''));
+      return true;
+    }
+    project = readProject(text);
   } catch {
     return false;
   }
@@ -244,6 +253,16 @@ export async function openFile(file: File): Promise<boolean> {
   await openProject(project, same?.id);
   if (!same) saveSoon();
   return true;
+}
+
+async function openWokwi(diagram: WokwiDiagram, name: string): Promise<void> {
+  await Promise.all(wokwiItems(diagram).map(loadItem));
+  const { project, unknown, lost } = fromWokwi(diagram, state.items, name === 'diagram' ? 'Wokwi' : name);
+  if (!project.items.length) return say(T.wokwiNothing);
+  const names = unknown.map((type) => type.replace(/^(wokwi|board|chip)-/, '')).join(', ');
+  const parts = (lang: Lang) => [T.wokwiOpened[lang], ...(names ? [`${T.wokwiUnknown[lang]}: ${names}.`] : []), ...(lost ? [`${T.wokwiLost[lang]}: ${lost}.`] : []), T.wokwiProgram[lang]].join(' ');
+  await openProject(project, newId(), { tr: parts('tr'), en: parts('en') });
+  saveSoon();
 }
 
 export function forget(id: string): void {

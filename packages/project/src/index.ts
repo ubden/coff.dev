@@ -8,3 +8,4 @@ export * from './live.ts';
 export * from './lesson.ts';
 export * from './kit.ts';
 export * from './list.ts';
+export * from './wokwi.ts';

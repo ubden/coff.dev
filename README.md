@@ -19,6 +19,8 @@ npm run dev
 - **Wiring check.** Short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current: found from the values in the datasheets, while you wire.
 - **Parts that explain themselves.** Every pin and chip of a drawing can be clicked. Limits come with their source; what nobody confirmed says "unknown".
 - **Compatibility and power budget** for each part and board.
+- **Take it with you.** A circuit as PNG, SVG or PDF, with a parts list and a wiring table for spreadsheets.
+- **Open Wokwi circuits** from a `diagram.json` or the downloaded archive.
 - **Lessons and a kit**, with circuits that pass the wiring check and programs for the Arduino IDE.
 - **Fault dictionary.** Paste the message you got and read what to do.
 

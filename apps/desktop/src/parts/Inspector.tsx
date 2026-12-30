@@ -108,8 +108,12 @@ function CircuitCard({ project, items, onPoint, onPick }: Props) {
           {budget.map((b) => (
             <div key={b.uid + b.pin} className="budget">
               <p>
-                {text(b.name)} <code>{b.pin}</code> <strong>{number(b.total)} mA</strong> {text(T.draws)}
-                {b.max === undefined ? <em>{text(T.powerLimitUnknown)}</em> : <em>{`${text(T.of)} ${number(b.max)} mA`}</em>}
+                {text(b.name)} <code>{b.pin}</code>
+                <em>{text(b.max === undefined ? T.powerLimitUnknown : T.gives).replace('{}', number(b.max ?? 0))}</em>
+              </p>
+              <p>
+                <strong>{text(T.draws).replace('{}', number(b.steady))}</strong>
+                {b.total > b.steady && <span>{text(T.drawsPeak).replace('{}', number(b.total))}</span>}
               </p>
               {b.max !== undefined && <meter min={0} max={b.max} high={b.max * 0.8} optimum={0} value={Math.min(b.total, b.max)} aria-label={text(T.power)} />}
               {b.unknown > 0 && <p className="quiet">{`${text(T.powerUnknown)}: ${b.unknown}`}</p>}

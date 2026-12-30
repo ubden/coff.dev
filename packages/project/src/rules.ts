@@ -27,6 +27,8 @@ export interface PowerBudget {
   /** Known only when the maker states it. */
   max?: number;
   uses: PowerUse[];
+  /** While everything runs, and at most for a moment. */
+  steady: number;
   total: number;
   /** Items whose current the catalogue does not know. */
   unknown: number;
@@ -610,13 +612,12 @@ export function checkProject(project: Project, items: Items): Finding[] {
   for (const b of budgetOf(circuit)) {
     if (b.max === undefined || b.total <= b.max) continue;
     // Enough while it runs, but not for the short peaks: that is a warning, not a fault.
-    const steady = b.uses.reduce((sum, u) => sum + (u.milliamps ?? u.peak ?? 0), 0);
-    if (steady > b.max)
+    if (b.steady > b.max)
       add(
         'power',
         'danger',
         t('Besleme yetmez', 'The supply is too weak'),
-        t(`${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(steady, 'tr')} mA çeker. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most, the parts draw ${v(steady, 'en')} mA. Use a separate supply.`),
+        t(`${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(b.steady, 'tr')} mA çeker. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most, the parts draw ${v(b.steady, 'en')} mA. Use a separate supply.`),
         [[b.uid, b.pin]],
       );
     else
@@ -663,6 +664,7 @@ function budgetOf(circuit: Circuit): PowerBudget[] {
     const rail = k.rails[0]!;
     const list = [...uses.values()];
     const max = limitOf(rail.item, 'railMilliampsMax', rail)?.value;
+    const sum = (of: (u: PowerUse) => number | undefined) => Math.round(list.reduce((s, u) => s + (of(u) ?? 0), 0) * 100) / 100;
     return {
       uid: rail.placed.uid,
       pin: rail.pin.id,
@@ -670,7 +672,8 @@ function budgetOf(circuit: Circuit): PowerBudget[] {
       volts: rail.volts,
       ...(max === undefined ? {} : { max }),
       uses: list,
-      total: Math.round(list.reduce((s, u) => s + (u.peak ?? u.milliamps ?? 0), 0) * 100) / 100,
+      steady: sum((u) => u.milliamps ?? u.peak),
+      total: sum((u) => u.peak ?? u.milliamps),
       unknown: list.filter((u) => u.peak === undefined && u.milliamps === undefined).length,
     };
   });
