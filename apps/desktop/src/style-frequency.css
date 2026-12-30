@@ -1,6 +1,6 @@
 /* What a circuit does to signals of every frequency, beside the curve. */
 .leads .wave span { padding-right: 24px; }
-.leads .wave em { white-space: normal; }
+.leads .wave em, .leads .spread { white-space: normal; }
 .leads .words b { font-size: 15px; letter-spacing: 0; line-height: 1.25; }
 .leads .note { display: block; padding: 7px 9px; border-radius: 8px; background: var(--deep); color: var(--soft); font-size: 13px; line-height: 1.35; }
 .leads .save { display: block; }

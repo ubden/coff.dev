@@ -1,6 +1,6 @@
 import '../style-frequency.css';
-import { bandOf, decibels, nameOf, toCsv, type Curve, type End, type Items, type NoSweep, type PassBand, type Project, type Sweep } from '@coff/project';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { bandOf, decibels, toCsv, type Curve, type End, type Fan, type Items, type PassBand, type Project } from '@coff/project';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { fileName } from '../files.ts';
 import type { Run } from '../run.ts';
 import { handOver } from '../save.ts';
@@ -8,16 +8,15 @@ import { sheetOf } from '../scale.ts';
 import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { F } from '../texts-frequency.ts';
+import { useAnswer } from './answer.ts';
 import { Icon } from './Icon.tsx';
-import { endName, hertzText, type Channel } from './Meter.tsx';
+import { endName, hertzText, partName, type Channel } from './Meter.tsx';
 import { useNumber, usePercent } from './Pins.tsx';
 
 /** How much arrives, how far it shifts, and what the circuit hisses by itself. */
 export type View = 'times' | 'degrees' | 'noise';
 const VIEWS = ['times', 'degrees', 'noise'] as const satisfies readonly View[];
 
-/** At most this share of the time of the computer goes into working it out again and again. */
-const SHARE = 0.06;
 /** Decibels from the top to the bottom of the chart at most. What is weaker is as good as gone. */
 const DEEP = 100;
 
@@ -27,6 +26,8 @@ const signed = (n: number, number: Digits) => number(n + 0).replace('-', '−');
 interface Shown extends Channel {
   curve: Curve;
   band: PassBand | undefined;
+  /** Where the curve can lie with real parts. */
+  fan: Fan | undefined;
 }
 
 export function ViewSwitch({ view, setView }: { view: View; setView: (view: View) => void }) {
@@ -50,12 +51,14 @@ interface Props {
   black: End | null;
   project: Project;
   items: Items;
+  /** Shows how far real parts can move the curve. */
+  loose: boolean;
   onOff: (end: End) => void;
   children: ReactNode;
 }
 
 /** What the circuit does to signals of every frequency, as a curve. */
-export function Frequencies({ view, run, channels, black, project, items, onOff, children }: Props) {
+export function Frequencies({ view, run, channels, black, project, items, loose, onOff, children }: Props) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const number = useNumber();
@@ -63,11 +66,15 @@ export function Frequencies({ view, run, channels, black, project, items, onOff,
   const canvas = useRef<HTMLCanvasElement>(null);
   const over = useRef<number | null>(null);
   const [input, ...outputs] = channels;
-  const answer = useSweep(run, input, outputs, black);
-  const sweep = typeof answer === 'object' ? answer : undefined;
+  const ends = outputs.map((o) => o.end);
+  const answer = useAnswer(input && ends.length ? JSON.stringify([run.mark, input.end, ends, black, loose]) : '', () => {
+    const sweep = run.sweep(input!.end, ends, black);
+    return { sweep, fans: loose && typeof sweep === 'object' ? run.sweepSpread(input!.end, ends, black, sweep) : undefined };
+  });
+  const sweep = typeof answer?.sweep === 'object' ? answer.sweep : undefined;
   const shown = outputs.flatMap((c, i): Shown[] => {
     const curve = sweep?.curves[i];
-    return curve ? [{ ...c, curve, band: bandOf(sweep.hertz, curve.times) }] : [];
+    return curve ? [{ ...c, curve, band: bandOf(sweep.hertz, curve.times), fan: answer?.fans?.[i] }] : [];
   });
 
   const draw = () => {
@@ -82,14 +89,10 @@ export function Frequencies({ view, run, channels, black, project, items, onOff,
     return () => size.disconnect();
   }, []);
 
-  const uidName = (uid: string) => {
-    const placed = project.items.find((i) => i.uid === uid);
-    const item = placed && items.get(placed.item);
-    return item ? text(nameOf(placed, item)) : uid;
-  };
+  const uidName = (uid: string) => partName(uid, project, items, text);
   const notes = [...(sweep?.stuck ?? []).map((uid) => ({ uid, words: F.stuck })), ...(sweep?.gaps ?? []).filter((g) => (g.what === 'noise') === (view === 'noise')).map((g) => ({ uid: g.uid, words: g.what === 'noise' ? F.noiseless : F.speedless }))];
   const seen = new Set<string>();
-  const empty = !input ? F.none : !outputs.length ? F.one : typeof answer === 'string' ? F[answer] : undefined;
+  const empty = !input ? F.none : !outputs.length ? F.one : typeof answer?.sweep === 'string' ? F[answer.sweep] : undefined;
 
   const words = ({ curve, band }: Shown): [string, string] => {
     if (view === 'noise') {
@@ -102,6 +105,12 @@ export function Frequencies({ view, run, channels, black, project, items, onOff,
     if (view === 'times') return [range, text(F.most).replace('{}', `${timesText(band.top, number)} (${dbText(band.top, number)})`)];
     const at = corner ?? sweep!.hertz.at(-1)!;
     return [`${signed(Math.round(curve.degrees[nearest(sweep!.hertz, at)]!), number)}°`, hertzText(at, number)];
+  };
+
+  /** Where the corners can lie with real parts. */
+  const moves = ({ fan }: Shown): string => {
+    const at = view === 'times' ? [fan?.from, fan?.to].flatMap((range) => (range ? [range.map((f) => hertzText(f, number)).join(' – ')] : [])) : [];
+    return at.length ? `± ${at.join(', ')}${fan!.most ? ` · ${text(F.maker).replace('{}', uidName(fan!.most))}` : ''}` : '';
   };
 
   const save = () => {
@@ -130,6 +139,7 @@ export function Frequencies({ view, run, channels, black, project, items, onOff,
               <span>
                 <b>{bold || endName(c.end, project, items, text)}</b>
                 <em>{small || (bold && endName(c.end, project, items, text))}</em>
+                {own && moves(own) && <em className="spread">{moves(own)}</em>}
               </span>
               <button type="button" className="button plain" aria-label={`${text(T.leadOff)}: ${endName(c.end, project, items, text)}`} title={text(T.leadOff)} onClick={() => onOff(c.end)}>
                 <Icon name="close" size={14} />
@@ -156,29 +166,6 @@ export function Frequencies({ view, run, channels, black, project, items, onOff,
       </ul>
     </>
   );
-}
-
-/** Works it out again whenever the circuit or a lead changed, but never so often that the drawing would falter. */
-function useSweep(run: Run, input: Channel | undefined, outputs: readonly Channel[], black: End | null): Sweep | NoSweep | undefined {
-  const [answer, setAnswer] = useState<Sweep | NoSweep>();
-  const known = useRef('');
-  const due = useRef(0);
-  const wanted = input && outputs.length ? JSON.stringify([run.mark, input.end, outputs.map((o) => o.end), black]) : '';
-  useEffect(() => {
-    if (wanted === known.current) return;
-    if (!wanted) {
-      known.current = '';
-      return setAnswer(undefined);
-    }
-    const timer = setTimeout(() => {
-      const start = performance.now();
-      setAnswer(run.sweep(input!.end, outputs.map((o) => o.end), black));
-      known.current = wanted;
-      due.current = performance.now() + (performance.now() - start) / SHARE;
-    }, Math.max(0, due.current - performance.now()));
-    return () => clearTimeout(timer);
-  });
-  return wanted ? answer : undefined;
 }
 
 const nearest = (hertz: readonly number[], f: number): number => {
@@ -266,6 +253,19 @@ function paint(canvas: HTMLCanvasElement, view: View, hertz: readonly number[], 
   g.clip();
   g.lineWidth = 2;
   g.lineJoin = 'round';
+  // Where the curves can lie with real parts.
+  if (view === 'times')
+    for (const { fan, color } of shown) {
+      if (!fan) continue;
+      const at = (times: number) => y(decibels(Math.max(times, 1e-12)));
+      g.beginPath();
+      hertz.forEach((f, i) => g.lineTo(x(f), at(fan.high[i]!)));
+      hertz.forEach((_, i) => g.lineTo(x(hertz[hertz.length - 1 - i]!), at(fan.low[hertz.length - 1 - i]!)));
+      g.fillStyle = color;
+      g.globalAlpha = 0.28;
+      g.fill();
+      g.globalAlpha = 1;
+    }
   for (const c of shown) {
     g.strokeStyle = c.color;
     g.beginPath();

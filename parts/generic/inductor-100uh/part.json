@@ -27,6 +27,7 @@
     {"use": "silk-text", "at": [4.75, 6.1], "text": "101", "size": 2.1, "weight": 600, "color": "#dfe3e6"}
   ],
   "limits": {
+    "tolerancePercent": {"value": 10, "source": "datasheet", "where": "Electrical Characteristics - RLB0914 Series, inductance, RLB0914-101KL"},
     "inductanceMicrohenries": {"value": 100, "source": "datasheet", "where": "Electrical Characteristics - RLB0914 Series, inductance, RLB0914-101KL"},
     "selfResonanceMegahertz": {"value": 3.5, "source": "datasheet", "where": "Electrical Characteristics - RLB0914 Series, SRF, minimum, RLB0914-101KL"}
   },

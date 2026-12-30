@@ -8,7 +8,7 @@ import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 import { overloadsOf, wireAmps, type Solved } from './solved.ts';
-import { closer, GRAINS, HEAT, sweepOf, wide, type NoSweep, type Sweep } from './sweep.ts';
+import { closer, fanOf, GRAINS, HEAT, sweepOf, wide, type Fan, type NoSweep, type Sweep } from './sweep.ts';
 
 /** A pin that switches on and off by itself: `duty` is the share of the time it is 1. */
 export interface Pulse {
@@ -151,6 +151,16 @@ interface State extends Flow {
 /** Number of states that are kept. */
 const STATES = 1024;
 
+/** How far a voltage can be off because no part is exactly what is printed on it. */
+export interface Spread {
+  /** With parts that are exact. */
+  value: number;
+  low: number;
+  high: number;
+  /** The part that moves it the most. */
+  most?: string;
+}
+
 /** Voltages of some places over time. */
 export class Trace {
   readonly nodes: readonly (number | undefined)[];
@@ -274,8 +284,11 @@ export class Bench {
   private seen = -1;
   private readonly holds: Uint8Array;
 
-  /** `earlier`: a bench of the same project before a change. Charges, counters and the time stay as they were. */
-  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench) {
+  /**
+   * `earlier`: a bench of the same project before a change. Charges, counters and the time stay as they were.
+   * `off`: how many times its value a part really has.
+   */
+  constructor(project: Project, items: Items, hands: AllHands = new Map(), earlier?: Bench, off?: ReadonlyMap<string, number>) {
     this.project = project;
     this.items = items;
     this.nets = buildNets(project, items);
@@ -286,7 +299,7 @@ export class Bench {
     });
     this.hands = hands;
     const wireEnds = new Set(project.wires.flatMap((w) => [pinKey(...w.from), pinKey(...w.to)]));
-    for (const { placed, item } of this.present) this.build(placed, item, wireEnds);
+    for (const { placed, item } of this.present) this.build(placed, item, wireEnds, off?.get(placed.uid) ?? 1);
 
     const n = this.count;
     this.fixed = new Uint8Array(n);
@@ -565,7 +578,7 @@ export class Bench {
   /** The pin hangs on a wire, a leg in a breadboard or something else that conducts. */
   wired = (uid: string, pin: string): boolean => !!this.nets.of(uid, pin);
 
-  private build(placed: Placed, item: Item, wireEnds: ReadonlySet<string>): void {
+  private build(placed: Placed, item: Item, wireEnds: ReadonlySet<string>, off: number): void {
     const { uid } = placed;
     const { line } = this;
     const hand = () => this.hands.get(uid) ?? {};
@@ -642,7 +655,7 @@ export class Bench {
     const [first, second] = item.pins;
     if (isKnob(item)) {
       const [[middle, one], [, two]] = item.contacts as [[string, string], [string, string]];
-      const ohms = propOf(item, placed.props, 'ohms') as number;
+      const ohms = off * (propOf(item, placed.props, 'ohms') as number);
       const [a, b] = [line(uid, one, middle, ohms), line(uid, middle, two, ohms)];
       this.follow.push(() => {
         const at = clamp(hand().turned ?? 0.5);
@@ -714,7 +727,7 @@ export class Bench {
       const forward = junction(limit('forwardVolts') ?? 0.8, (limit('forwardMilliamps') ?? limit('forwardMilliampsMax') ?? 200) / 1000, 0.052, 2);
       const zener = limit('zenerVolts');
       const amps = (limit('zenerMilliamps') ?? ZENER_MILLIAMPS) / 1000;
-      const back = zener === undefined ? undefined : junction(zener, amps, amps * (limit('zenerOhms') ?? ZENER_OHMS));
+      const back = zener === undefined ? undefined : junction(off * zener, amps, amps * (limit('zenerOhms') ?? ZENER_OHMS));
       return void this.diode(uid, 'A', 'K', back ? (v) => forward(v) - back(-v) : forward);
     }
     if (item.category === 'semiconductor') {
@@ -775,10 +788,10 @@ export class Bench {
         const [henries, swings] = [micros * 1e-6, 2 * Math.PI * 1e6 * (limit('selfResonanceMegahertz') ?? 0)];
         const between = swings ? 1 / (swings ** 2 * henries) : TURNS_FARADS;
         const nodes = [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)] as const;
-        this.stores.push(this.add(new Coil(uid, [first.id, second.id], nodes, Math.max(ohms, 0.01), henries, between)));
+        this.stores.push(this.add(new Coil(uid, [first.id, second.id], nodes, Math.max(ohms, 0.01), off * henries, between)));
         this.add(new Brake(uid, [first.id, second.id], nodes, Math.sqrt(between / henries)));
-      } else if (typeof ohms === 'number') line(uid, first.id, second.id, Math.max(ohms, 0.01));
-      else if (farads > 0) this.stores.push(this.add(new Capacitor(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], farads * unlike(uid))));
+      } else if (typeof ohms === 'number') line(uid, first.id, second.id, Math.max(off * ohms, 0.01));
+      else if (farads > 0) this.stores.push(this.add(new Capacitor(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], off * farads * unlike(uid))));
       return;
     }
     const supply = item.pins.find((p) => p.kind === 'supply' && wired(p.id));
@@ -1254,19 +1267,74 @@ export class Bench {
    * it shows the frequencies at which something happens.
    */
   sweep(input: End, outputs: readonly End[], black: End | null, hertz?: readonly number[]): Sweep | NoSweep {
-    const calm = new Bench(this.project, this.items, this.hands, this);
+    return this.calm()?.waves(input, outputs, black, hertz) ?? 'unsettled';
+  }
+
+  /** The same circuit after everything has settled. `off`: how many times its value a part really has. */
+  private calm(off?: ReadonlyMap<string, number>): Bench | undefined {
+    const calm = new Bench(this.project, this.items, this.hands, this, off);
     // A pin that switches holds its mean, as behind a filter.
     for (const [part, p] of calm.pulses) part.volts = p.volts * p.duty;
     calm.pulses.clear();
     calm.rest();
-    if (calm.short || calm.lost) return 'unsettled';
-    const node = ([uid, pin]: End) => calm.nets.of(uid, pin)?.id ?? calm.loose.get(pinKey(uid, pin));
+    return calm.short || calm.lost ? undefined : calm;
+  }
+
+  /** The sweep of a circuit that is at rest. */
+  private waves(input: End, outputs: readonly End[], black: End | null, hertz?: readonly number[]): Sweep | NoSweep {
+    const node = ([uid, pin]: End) => this.nets.of(uid, pin)?.id ?? this.loose.get(pinKey(uid, pin));
     const [from, zero] = [node(input), black ? node(black) : undefined];
     if (from === undefined || (black && zero === undefined)) return 'loose';
-    const rest = { parts: calm.parts, v: calm.v, nodes: calm.count, coils: calm.coils, leak: LEAK, fixed: calm.fixed, grounded: (n: number) => calm.zeroOf.has(calm.island.root(n)) };
+    const rest = { parts: this.parts, v: this.v, nodes: this.count, coils: this.coils, leak: LEAK, fixed: this.fixed, grounded: (n: number) => this.zeroOf.has(this.island.root(n)) };
     const look = (at: readonly number[]) => sweepOf(rest, from, zero, outputs.map(node), at);
     const first = look(hertz ?? wide());
     return hertz || typeof first === 'string' ? first : look(closer(first));
+  }
+
+  /** Parts whose maker says how far they may be off, as shares of their value. */
+  private get loosely(): [uid: string, share: number][] {
+    return this.present.flatMap(({ placed, item }): [string, number][] => {
+      const percent = limitOf(item, 'tolerancePercent', placed)?.value;
+      return percent && item.pins.some((p) => this.wired(placed.uid, p.id)) ? [[placed.uid, percent / 100]] : [];
+    });
+  }
+
+  /**
+   * Between which volts these pins can rest when every part is as far off as its maker allows. First each part alone
+   * says in which direction it pulls, then all of them pull in the same one.
+   */
+  spread(outputs: readonly End[], black: End | null): (Spread | undefined)[] {
+    const volts = (off?: ReadonlyMap<string, number>): (number | undefined)[] => {
+      const seen = this.calm(off)?.look();
+      const zero = black ? seen?.volts(...black) : 0;
+      return outputs.map((end) => {
+        const v = seen?.volts(...end);
+        return v === undefined || zero === undefined ? undefined : v - zero;
+      });
+    };
+    const usual = volts();
+    const parts = this.loosely;
+    const alone = parts.map(([uid, share]) => volts(new Map([[uid, 1 + share]])));
+    return outputs.map((_, i) => {
+      const value = usual[i];
+      if (value === undefined) return undefined;
+      const pulls = alone.map((v) => (v[i] ?? value) - value);
+      const all = (way: 1 | -1) => volts(new Map(parts.map(([uid, share], j) => [uid, 1 + way * Math.sign(pulls[j]!) * share])))[i] ?? value;
+      const [low, high] = [all(-1), all(1)].sort((a, b) => a - b) as [number, number];
+      const most = Math.max(...pulls.map(Math.abs));
+      return { value, low: Math.min(low, value), high: Math.max(high, value), ...(most > 5e-4 ? { most: parts[pulls.findIndex((p) => Math.abs(p) === most)]![0] } : {}) };
+    });
+  }
+
+  /** The same for the curves of a sweep, at its frequencies. */
+  sweepSpread(input: End, outputs: readonly End[], black: End | null, sweep: Sweep): (Fan | undefined)[] {
+    const parts = this.loosely;
+    const alone = parts.map(([uid, share]) => this.calm(new Map([[uid, 1 + share]]))?.waves(input, outputs, black, sweep.hertz));
+    return sweep.curves.map((curve, i) => {
+      if (!curve) return undefined;
+      const others = alone.map((s) => (typeof s === 'object' ? s.curves[i] : undefined));
+      return fanOf(sweep.hertz, curve, others, parts.map(([uid]) => uid));
+    });
   }
 
   /** Changes with everything that a sweep depends on. */

@@ -123,6 +123,44 @@ export interface Resting {
   leak: number;
 }
 
+/** Between which lines a curve can lie because no part is exactly what is printed on it. */
+export interface Fan {
+  low: Float64Array;
+  high: Float64Array;
+  /** Where the corners of the pass band can lie. */
+  from?: readonly [low: number, high: number];
+  to?: readonly [low: number, high: number];
+  /** The part that moves the corners the most. */
+  most?: string;
+}
+
+/**
+ * `others`: the curve with one part after the other as far off as it may be. What they do together is, near enough,
+ * what each does alone, multiplied.
+ */
+export function fanOf(hertz: readonly number[], { times }: Curve, others: readonly (Curve | undefined)[], uids: readonly string[]): Fan {
+  const [low, high] = [new Float64Array(times.length), new Float64Array(times.length)];
+  for (let k = 0; k < times.length; k++) {
+    let far = 0;
+    for (const o of others) if (o && times[k]! > 0 && o.times[k]! > 0) far += Math.abs(Math.log(o.times[k]! / times[k]!));
+    low[k] = times[k]! * Math.exp(-far);
+    high[k] = times[k]! * Math.exp(far);
+  }
+  const band = bandOf(hertz, times);
+  const moves = others.map((o) => o && bandOf(hertz, o.times));
+  const corner = (side: 'from' | 'to') => {
+    const at = band?.[side];
+    if (at === undefined) return undefined;
+    const pulls = moves.map((m) => (m?.[side] === undefined ? 0 : Math.abs(Math.log(m[side] / at))));
+    const far = Math.exp(pulls.reduce((a, b) => a + b, 0));
+    return { range: [at / far, at * far] as const, pulls };
+  };
+  const [from, to] = [corner('from'), corner('to')];
+  const pulls = uids.map((_, i) => (from?.pulls[i] ?? 0) + (to?.pulls[i] ?? 0));
+  const most = Math.max(0, ...pulls);
+  return { low, high, ...(from ? { from: from.range } : {}), ...(to ? { to: to.range } : {}), ...(most > 1e-6 ? { most: uids[pulls.indexOf(most)]! } : {}) };
+}
+
 /** Points on a scale on which every step multiplies, `each` for each ten times. */
 export function decades(from: number, to: number, each: number): number[] {
   const steps = Math.round(Math.log10(to / from) * each);

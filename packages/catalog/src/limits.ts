@@ -175,6 +175,11 @@ export const LIMITS = {
     label: { tr: 'Endüktansı', en: 'Inductance' },
     plain: { tr: 'Ne kadar büyükse akımın değişmesine o kadar karşı koyar.', en: 'The larger it is, the more it holds against changes of the current.' },
   },
+  tolerancePercent: {
+    unit: '%',
+    label: { tr: 'Yazan değerden sapabileceği', en: 'May be off by' },
+    plain: { tr: 'Gerçek parça üstünde yazan değerden iki yöne de bu kadar sapabilir.', en: 'The real part can be this much above or below the printed value.' },
+  },
   selfResonanceMegahertz: {
     unit: 'MHz',
     label: { tr: 'Kendi kendine salındığı frekans', en: 'Swings by itself at' },

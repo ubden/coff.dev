@@ -10,6 +10,7 @@ import { useApp, useText } from '../store.ts';
 import { T } from '../texts.ts';
 import { F } from '../texts-frequency.ts';
 import { M } from '../texts-messages.ts';
+import { useAnswer } from './answer.ts';
 import { Icon } from './Icon.tsx';
 import { Messages } from './Messages.tsx';
 import { useNumber, usePercent } from './Pins.tsx';
@@ -70,6 +71,7 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
   const [side, setSide] = useState<'volts' | 'talks' | 'waves'>('volts');
   const [view, setView] = useState<View>('times');
   const volts = side === 'volts';
+  const [loose, setLoose] = useState(false);
   const look = useApp((s) => s.look);
   const number = useNumber();
   const percent = usePercent();
@@ -83,6 +85,9 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
     const { letter, dark, light } = LEADS[place]!;
     return [{ place, letter, color: look === 'light' ? light : dark, end }];
   });
+
+  const ends = channels.map((c) => c.end);
+  const spreads = useAnswer(loose && volts && ends.length ? JSON.stringify([run.mark, ends, black]) : '', () => run.spread(ends, black));
 
   const trace = run.trace;
   const waves = new Map<number, Wave>();
@@ -157,13 +162,18 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
     handOver(new Blob([toCsv([['s', ...lines.map((l) => l.name)], ...rows], lang)], { type: 'text/csv' }), `${fileName(project.name || text(T.untitled))} - ${text(T.meter)}.csv`);
   };
 
-  const blackLead = (
+  const foot = (
     <li className="black">
       <button type="button" className="chip" aria-pressed={blackNext} onClick={() => (black ? setLeads({ ...leads, black: null }) : setBlackNext(!blackNext))}>
         <i />
         {black ? endName(black, project, items, text) : blackNext ? text(T.blackNext) : text(T.blackGround)}
         {black && <Icon name="close" size={14} />}
       </button>
+      {channels.length > (volts ? 0 : 1) && (
+        <button type="button" className="chip" aria-pressed={loose} title={text(F.realHint)} onClick={() => setLoose(!loose)}>
+          ± {text(F.real)}
+        </button>
+      )}
     </li>
   );
 
@@ -205,8 +215,8 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
       {side === 'talks' ? (
         <Messages run={run} project={project} items={items} />
       ) : side === 'waves' ? (
-        <Frequencies view={view} run={run} channels={channels} black={black} project={project} items={items} onOff={(end) => setLeads(touch(leads, end, false))}>
-          {blackLead}
+        <Frequencies view={view} run={run} channels={channels} black={black} project={project} items={items} loose={loose} onOff={(end) => setLeads(touch(leads, end, false))}>
+          {foot}
         </Frequencies>
       ) : (
         <>
@@ -215,8 +225,9 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
             {!channels.length && <p>{text(T.meterEmpty)}</p>}
           </div>
           <ul className="leads">
-            {channels.map((c) => {
+            {channels.map((c, i) => {
               const wave = waves.get(c.place);
+              const spread = spreads?.[i];
               const now = run.solved.volts(...c.end);
               const zero = black ? run.solved.volts(...black) : 0;
               const known = now !== undefined && zero !== undefined;
@@ -227,6 +238,11 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
                   <span>
                     <b>{known ? `${tidy(wave?.hertz ? wave.mean : now - zero, number)} V` : text(T.pinFloats)}</b>
                     <em>{facts.length ? facts.join(' · ') : endName(c.end, project, items, text)}</em>
+                    {known && spread && (
+                      <em className="spread">
+                        ± {spread.most ? `${text(F.between).replace('{0}', tidy(spread.low, number)).replace('{1}', tidy(spread.high, number))} · ${text(F.maker).replace('{}', partName(spread.most, project, items, text))}` : text(F.steady)}
+                      </em>
+                    )}
                   </span>
                   <button type="button" className="button plain" aria-label={`${text(T.leadOff)}: ${endName(c.end, project, items, text)}`} title={text(T.leadOff)} onClick={() => setLeads(touch(leads, c.end, false))}>
                     <Icon name="close" size={14} />
@@ -241,7 +257,7 @@ export function Meter({ run, leads, project, items, blackNext, setBlackNext, set
                 </button>
               </li>
             )}
-            {blackLead}
+            {foot}
           </ul>
         </>
       )}
@@ -272,6 +288,13 @@ export function TimeSwitch({ run }: { run: Run }) {
 
 type Say = ReturnType<typeof useText>;
 type Digits = (n: number) => string;
+
+/** What a part is called in this project. */
+export function partName(uid: string, project: Project, items: Items, text: Say): string {
+  const placed = project.items.find((i) => i.uid === uid);
+  const item = placed && items.get(placed.item);
+  return item ? text(nameOf(placed, item)) : uid;
+}
 
 export function endName([uid, pin]: End, project: Project, items: Items, text: Say): string {
   const placed = project.items.find((i) => i.uid === uid);

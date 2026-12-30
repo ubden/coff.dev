@@ -33,6 +33,7 @@
     {"use": "knob", "id": "shaft", "hand": "turn", "at": [5.7, 5.7], "d": 6, "tone": "#3a3f44", "title": {"tr": "Çevirme mili", "en": "Turning shaft"}, "info": {"tr": "Baştan sona yaklaşık 280 derece döner, tam tur atmaz. Sonuna gelince zorlama.", "en": "It turns about 280 degrees from end to end, not a full circle. Do not force it at the ends."}}
   ],
   "limits": {
+    "tolerancePercent": {"value": 20, "source": "datasheet", "where": "page 1, Electrical Characteristics, Standard Resistance Tolerance"},
     "supplyVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Maximum Operating Voltage: 20 VDC", "when": {"tr": "1 ve 3 numaralı bacaklar arasında.", "en": "Between legs 1 and 3."}},
     "powerWattsMax": {"value": 0.05, "source": "datasheet", "where": "page 1, Power Rating (Linear and Audio); page 4, Derating Curve: full power up to 50 °C", "when": {"tr": "Çevresindeki hava 50 °C'yi geçmediği sürece.", "en": "As long as the air around it is not hotter than 50 °C."}}
   },

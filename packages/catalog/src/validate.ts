@@ -37,7 +37,7 @@ function checkCurve(item: Item, bad: (where: string, what: string) => void): voi
   for (const [name, others] of Object.entries(NEEDS)) {
     if (value(name as LimitName) !== undefined) for (const other of others) if (value(other) === undefined) bad(`limit ${name}`, `needs "${other}"`);
   }
-  for (const name of [...Object.keys(NEEDS), 'currentGain', 'baseVolts', 'transferPercent', ...ONLY_AMPLIFIERS, 'inductanceMicrohenries', 'selfResonanceMegahertz'] as LimitName[]) if (value(name)! <= 0) bad(`limit ${name}`, 'must be above zero');
+  for (const name of [...Object.keys(NEEDS), 'currentGain', 'baseVolts', 'transferPercent', ...ONLY_AMPLIFIERS, 'inductanceMicrohenries', 'selfResonanceMegahertz', 'tolerancePercent'] as LimitName[]) if (value(name)! <= 0) bad(`limit ${name}`, 'must be above zero');
   for (const name of ONLY_AMPLIFIERS) if (value(name) !== undefined && item.works?.as !== 'amplifiers') bad(`limit ${name}`, 'belongs to an amplifier');
   if (value('thresholdVolts')! >= value('turnOnVolts')!) bad('limit thresholdVolts', 'it starts to open below the voltage that opens it fully');
   if (value('forwardMilliamps')! > value('forwardMilliampsMax')!) bad('limit forwardMilliamps', 'is above the highest current');

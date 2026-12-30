@@ -38,6 +38,7 @@
     {"use": "block", "id": "lever", "at": [32, 4.7], "hand": "turn", "w": 4, "h": 1.2, "tone": "#e3e7ea", "r": 0.15, "height": 21.5, "material": "metal", "title": {"tr": "Kol", "en": "Lever"}, "info": {"tr": "Baştan sona 45 mm kayar. Üstüne plastik bir düğme takılabilir. Uçlardaki durağa zorla bastırma.", "en": "It slides 45 mm from end to end. A plastic knob fits on top. Do not press hard against the stops at the ends."}}
   ],
   "limits": {
+    "tolerancePercent": {"value": 20, "source": "datasheet", "where": "page 1, Electrical Characteristics, Standard Resistance Tolerance, 1 kΩ < R < 1 MΩ"},
     "supplyVoltsMax": {"value": 50, "source": "datasheet", "where": "page 1, Power Rating, Linear, 45 mm: 0.25 W; with 10 kΩ the 0.25 W are reached at 50 V (maximum operating voltage 200 V DC)", "when": {"tr": "1 ve 3 arasında, 10 kΩ için kesin üst sınırdır. Kartının kendi gerilimini kullan.", "en": "Between 1 and 3, the absolute upper edge for 10 kΩ. Use the voltage of your board."}},
     "powerWattsMax": {"value": 0.25, "source": "datasheet", "where": "page 1, Power Rating, Linear, 45 mm: 0.25 W", "when": {"tr": "Kesin üst sınırdır.", "en": "The absolute upper edge."}}
   },

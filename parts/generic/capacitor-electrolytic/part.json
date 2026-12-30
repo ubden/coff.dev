@@ -25,6 +25,7 @@
     {"use": "cap-radial", "id": "body", "at": [2.7, 2.7], "d": 5, "height": 11, "tone": "#1e2126", "title": {"tr": "Kondansatör gövdesi", "en": "Capacitor body"}, "info": {"tr": "Yukarıdan görünüşü. Açık renkli şerit eksi bacağın tarafındadır. Kapasite ve dayandığı gerilim gövdenin yanında yazar, örneğin 100 µF 25 V.", "en": "Seen from above. The light stripe is on the side of the minus leg. The capacitance and the voltage it survives are printed on the side of the body, for example 100 µF 25 V."}}
   ],
   "limits": {
+    "tolerancePercent": {"value": 20, "source": "rubycon", "where": "page 1, Specifications, Capacitance Tolerance"},
     "voltsMax": {"value": 25, "source": "rubycon", "where": "page 2, Standard Size, column 25 V, row 100 µF (5 x 11 mm)", "when": {"tr": "Üstünde 25 V yazan tip için. Bu üst sınırdır. 6,3 V'luk olanlar da vardır; her zaman gövdedeki sayıya bak.", "en": "For a type marked 25 V. This is the upper edge. There are also types for 6.3 V, so always read the number on the body."}}
   },
   "guide": [

@@ -89,6 +89,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Lab içinde WiFi.** Kartının sayfasını ekrandaki telefonda aç. Program internete çıkmaz.
 - **Seri ekran, çizici, ölçü aleti ve osiloskop.**
 - **Frekans ve gürültü.** Bir ucu girişe, bir ucu çıkışa tak: ölçü aleti her frekansın ne kadarının geçtiğini, ne kadar kaydığını ve en çok hangi parçanın hışırdadığını çizer.
+- **Gerçek parça hiç tam değildir.** Üstünde 1 kΩ yazan direnç 950 Ω çıkabilir. Ölçü aleti sonucun ne kadar oynayabileceğini ve en çok hangi parçanın oynattığını üreticilerin sayılarıyla gösterir.
 
 **Kendi kartın**
 - **Terminal:** hattın hızını kendi bulur.

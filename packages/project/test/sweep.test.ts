@@ -221,3 +221,45 @@ it('a circuit with many parts takes no time to speak of', () => {
   expect(performance.now() - start).toBeLessThan(500);
   made.clear();
 });
+
+describe('real parts, which are never exactly what is printed on them', () => {
+  it('moves a divider as far as the worst case by hand', () => {
+    const b = wire({ u: uno, r: ohms(1000), s: ohms(2000) }, ['u:5V r:1', 'r:2 s:1', 's:2 u:GND1']);
+    const [s] = b.spread([['r', '2']], null);
+    const volts = (r: number, t: number) => (5 * t) / (r + t);
+    expect(s!.value).toBeCloseTo(volts(1000, 2000), 2);
+    expect(s!.low).toBeCloseTo(volts(1050, 1900), 2);
+    expect(s!.high).toBeCloseTo(volts(950, 2100), 2);
+    expect(['r', 's']).toContain(s!.most);
+  });
+
+  it('knows a voltage that no part can move, and a pin that hangs on nothing', () => {
+    const b = wire({ u: uno, r: ohms(1000) }, ['u:5V r:1', 'r:2 u:GND1']);
+    const [fixed, loose] = b.spread([['r', '1'], ['u', 'D3']], null);
+    expect(fixed!.high - fixed!.low).toBeLessThan(1e-3);
+    expect(fixed!.most).toBeUndefined();
+    expect(loose).toBeUndefined();
+  });
+
+  it('leaves the circuit itself as it was', () => {
+    const b = wire({ u: uno, r: ohms(1000), s: ohms(2000) }, ['u:5V r:1', 'r:2 s:1', 's:2 u:GND1']);
+    const before = b.look().volts('r', '2');
+    b.spread([['r', '2']], null);
+    expect(b.look().volts('r', '2')).toBe(before);
+  });
+
+  it('moves the corner of a filter by what its resistor and its capacitor may be off', () => {
+    const b = wire({ u: uno, r: ohms(1600), c: nano(100) }, ['u:D9 r:1', 'r:2 c:1', 'c:2 u:GND1']);
+    const s = sweep(b, ['r', '1'], [['r', '2']]);
+    const [fan] = b.sweepSpread(['r', '1'], [['r', '2']], null, s);
+    const corner = 1 / (2 * Math.PI * 1600 * 100e-9);
+    expect(fan!.to![0] / (corner / (1.05 * 1.1))).toBeCloseTo(1, 2);
+    expect(fan!.to![1] / (corner * 1.05 * 1.1)).toBeCloseTo(1, 2);
+    expect(fan!.from).toBeUndefined();
+    expect(fan!.most).toBe('c');
+    s.curves[0]!.times.forEach((t, i) => {
+      expect(fan!.low[i]!).toBeLessThanOrEqual(t);
+      expect(fan!.high[i]!).toBeGreaterThanOrEqual(t);
+    });
+  });
+});

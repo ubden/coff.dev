@@ -33,6 +33,7 @@
     {"use": "silk-text", "at": [7.34, 9.95], "text": "1", "size": 1.35, "weight": 600, "color": "#0a2c57"}
   ],
   "limits": {
+    "tolerancePercent": {"value": 10, "source": "datasheet", "where": "page 1, Electrical Characteristics, Resistance Tolerance"},
     "supplyVoltsMax": {"value": 70, "source": "datasheet", "where": "page 1, Power Rating 0.5 W at 70 °C (300 V max): with 10 kΩ the 0.5 W are reached at about 70 V", "when": {"tr": "1 ve 3 arasında, 10 kΩ için kesin üst sınırdır. Daha küçük dirençte sınır daha düşüktür. Kartının kendi gerilimini kullan.", "en": "Between 1 and 3, the absolute upper edge for 10 kΩ. It is lower for a smaller resistance. Use the voltage of your board."}},
     "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Power Rating, 70 °C: 0.5 watt", "when": {"tr": "Kesin üst sınırdır, çevresindeki hava 70 °C'yi geçmediği sürece.", "en": "The absolute upper edge, as long as the air around it is not hotter than 70 °C."}}
   },

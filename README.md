@@ -89,6 +89,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **WiFi inside of the lab.** Open the page of your board on a phone on the screen. The program does not reach the internet.
 - **Serial monitor, plotter, meter and oscilloscope.**
 - **Frequency and noise.** Put one lead on the input and one on the output: the meter draws how much of every frequency arrives, how far it shifts, and which part hisses the most.
+- **Real parts are never exact.** A resistor marked 1 kΩ may have 950 Ω. The meter shows how far your result can move and which part moves it the most, with the numbers of the makers.
 
 **Your own board**
 - **A terminal** that finds the speed of the line by itself.

@@ -1,5 +1,5 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
-import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type NoSweep, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Sweep, type Trace } from '@coff/project';
+import { Bench, isKnob, meanOf, type AllHands, type End, type Fan, type Items, type NoSweep, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Spread, type Sweep, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
 import { build, keepStored, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
 import { NOTCH_DEGREES } from './grasp.ts';
@@ -184,6 +184,16 @@ export class Run {
   /** What becomes of signals of every frequency on their way from one pin to others. The time does not go on for that. */
   sweep(input: End, outputs: readonly End[], black: End | null): Sweep | NoSweep {
     return this.bench.sweep(input, outputs, black);
+  }
+
+  /** Between which voltages these pins can rest with real parts, which are never exactly what is printed on them. */
+  spread(outputs: readonly End[], black: End | null): (Spread | undefined)[] {
+    return this.bench.spread(outputs, black);
+  }
+
+  /** The same for the curves of a sweep. */
+  sweepSpread(input: End, outputs: readonly End[], black: End | null, sweep: Sweep): (Fan | undefined)[] {
+    return this.bench.sweepSpread(input, outputs, black, sweep);
   }
 
   /** Changes with everything that a sweep depends on. */
