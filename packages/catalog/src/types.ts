@@ -113,6 +113,8 @@ export type Category =
   | 'sound'
   | 'driver'
   | 'module'
+  | 'semiconductor'
+  | 'chip'
   | 'power';
 
 export interface Review {
@@ -142,6 +144,11 @@ export const BUS_FUNCTIONS = [
   'PWM',
   /** Output voltage of a sensor that has to be measured. */
   'ANALOG OUT',
+  /** Control leg of a transistor (current) and of a MOSFET (voltage). */
+  'BASE',
+  'GATE',
+  /** Connects a load to ground when it is on: collector, drain, open output of a driver. */
+  'SINK',
 ] as const;
 
 /** Contents of a board.json or part.json. One file feeds the 2D drawing, the 3D body and the rules. */

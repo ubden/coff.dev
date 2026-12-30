@@ -138,7 +138,7 @@ export const T = {
 export const CATEGORY: Record<Category, Text> = {
   board: t('Kartlar', 'Boards'),
   breadboard: t('Breadboard', 'Breadboards'),
-  passive: t('Direnç ve benzeri', 'Resistors and such'),
+  passive: t('Direnç ve kondansatör', 'Resistors and capacitors'),
   led: t('Işık', 'Lights'),
   switch: t('Düğme ve anahtar', 'Buttons and switches'),
   sensor: t('Sensör', 'Sensors'),
@@ -147,6 +147,8 @@ export const CATEGORY: Record<Category, Text> = {
   sound: t('Ses', 'Sound'),
   driver: t('Sürücü', 'Drivers'),
   module: t('Modül', 'Modules'),
+  semiconductor: t('Transistör ve diyot', 'Transistors and diodes'),
+  chip: t('Entegre', 'Chips'),
   power: t('Pil ve güç', 'Batteries and power'),
 };
 
@@ -187,4 +189,7 @@ export const FUNCTION_HELP: [RegExp, Text][] = [
   [/^ADC/, t('gerilim ölçebilir', 'can measure a voltage')],
   [/^DAC/, t('ayarlanabilir gerilim üretebilir', 'can produce an adjustable voltage')],
   [/^TOUCH/, t('parmağın dokunuşunu algılayabilir', 'can feel the touch of a finger')],
+  [/^BASE$/, t('küçük bir akım verince transistörü açar; araya direnç konur', 'a small current here switches the transistor on; it needs a resistor')],
+  [/^GATE$/, t('gerilim verince MOSFET\'i açar', 'a voltage here switches the MOSFET on')],
+  [/^SINK$/, t('açılınca kendisine bağlı parçayı GND\'ye bağlar', 'connects the part to GND when it is switched on')],
 ];

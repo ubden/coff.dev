@@ -46,6 +46,7 @@ const isI2C = (c: Contact): boolean => has(c, 'I2C SDA') || has(c, 'I2C SCL');
 
 const isBreadboard = (c: Contact): boolean => c.item.category === 'breadboard';
 const isSignal = (c: Contact): boolean => c.pin.kind === 'io' || c.pin.kind === 'input' || c.pin.kind === 'output';
+const isDiode = (item: Item): boolean => item.category === 'semiconductor' && item.pins.length === 2 && item.pins.some((p) => p.id === 'A') && item.pins.some((p) => p.id === 'K');
 const isResistor = (item: Item): boolean => item.category === 'passive' && item.props?.ohms !== undefined && item.pins.length === 2;
 
 interface Known {
@@ -187,6 +188,27 @@ export function checkProject(project: Project, items: Items): Finding[] {
         );
       }
     }
+    // Control leg of a transistor
+    const control = k.real.find((c) => has(c, 'BASE') || has(c, 'GATE'));
+    const driver = control && k.real.find((c) => c.placed.uid !== control.placed.uid && (c.pin.kind === 'io' || c.pin.kind === 'output' || (has(control, 'BASE') && c.pin.kind === 'rail')));
+    if (control && driver && has(control, 'BASE'))
+      add(
+        'base-no-resistor',
+        'danger',
+        t('Transistörün tabanında direnç yok', 'The transistor has no base resistor'),
+        t(`${name(control).tr} ${control.pin.id} bacağı doğrudan ${driver.pin.id} pinine bağlı. Akımı sınırlayan bir şey olmadığı için pin ya da transistör yanabilir. Araya 1 kΩ koy.`, `Leg ${control.pin.id} of ${name(control).en} is connected straight to ${driver.pin.id}. Nothing limits the current, so the pin or the transistor can burn out. Add 1 kΩ.`),
+        [end(control), end(driver)],
+      );
+    const opens = control && has(control, 'GATE') ? control.item.limits.turnOnVolts?.value : undefined;
+    const push = opens !== undefined && driver ? level(driver) : undefined;
+    if (opens !== undefined && push !== undefined && push < opens - 0.001)
+      add(
+        'gate-weak',
+        'caution',
+        t('MOSFET tam açılmaz', 'The MOSFET does not open fully'),
+        t(`${name(control!).tr} tam açılmak için ${v(opens, 'tr')} V ister, ${driver!.pin.id} pini ${v(push, 'tr')} V verir. Yarım açılır ve ısınır; düşük gerilimle açılan bir MOSFET seç.`, `${name(control!).en} needs ${v(opens, 'en')} V to open fully, ${driver!.pin.id} gives ${v(push, 'en')} V. It opens half way and gets hot; choose a MOSFET that opens at a lower voltage.`),
+        [end(control!), end(driver!)],
+      );
     // Buses
     const boards = k.real.filter((c) => c.item.kind === 'board' && isSignal(c));
     const parts = k.real.filter((c) => c.item.kind === 'part');
@@ -352,6 +374,42 @@ export function checkProject(project: Project, items: Items): Finding[] {
     }
 
     if (item.category === 'led') checkLed(placed, item, me);
+    if (item.category === 'passive') checkCapacitor(placed, item, me);
+    if (isDiode(item)) {
+      const [a, k] = [netOf(placed, 'A'), netOf(placed, 'K')];
+      if (a?.rails.length && k?.grounds.length)
+        add('diode-short', 'danger', t('Diyot kısa devre yapıyor', 'The diode makes a short circuit'), t(`${me.tr} artı ile GND arasında ve akımı geçiren yönde duruyor. Diyodu çevir: çizgili ucu (K) artı tarafa gelmeli.`, `${me.en} sits between plus and GND in the direction that lets current through. Turn it round: the end with the ring (K) belongs to the plus side.`), [[placed.uid, 'A'], [placed.uid, 'K']]);
+    }
+    if (item.category === 'motor' && !supplies.length && item.pins.length === 2) checkCoil(placed, item, me);
+  }
+
+  /** A capacitor with a plus leg must not be turned round, and none may see more volts than it survives. */
+  function checkCapacitor(placed: Placed, item: Item, me: Text): void {
+    if (item.pins.length !== 2 || !item.limits.voltsMax) return;
+    const [plus, minus] = item.pins as [Pin, Pin];
+    const [a, b] = [netOf(placed, plus.id), netOf(placed, minus.id)];
+    if (!a || !b || a === b) return;
+    const ends: End[] = [[placed.uid, plus.id], [placed.uid, minus.id]];
+    const volts = a.volts !== undefined && b.grounds.length ? a.volts : b.volts !== undefined && a.grounds.length ? b.volts : undefined;
+    if (volts === undefined) return;
+    if (plus.id === '+' && a.grounds.length) {
+      add('cap-reversed', 'danger', t('Kondansatör ters bağlı', 'The capacitor is the wrong way round'), t(`${me.tr} için uzun bacak (+) artı tarafa, çizgili taraftaki kısa bacak (−) GND'ye gelmeli. Ters bağlanırsa ısınır ve patlayabilir.`, `The long leg (+) of ${me.en} belongs to the plus side, the short leg next to the stripe (−) to GND. The wrong way round it gets hot and can burst.`), ends);
+      return;
+    }
+    const max = limitOf(item, 'voltsMax', placed)!.value;
+    if (volts > max + 0.001)
+      add('cap-volts', 'danger', t('Kondansatöre fazla gerilim geliyor', 'Too many volts on the capacitor'), t(`${me.tr} en çok ${v(max, 'tr')} V'a dayanır, burada ${v(volts, 'tr')} V var. Daha yüksek gerilimli bir kondansatör kullan.`, `${me.en} survives ${v(max, 'en')} V, there are ${v(volts, 'en')} V here. Use a capacitor for a higher voltage.`), ends);
+  }
+
+  /** A motor that a transistor switches off pushes back a high voltage. A diode across it takes that away. */
+  function checkCoil(placed: Placed, item: Item, me: Text): void {
+    const [a, b] = item.pins.map((p) => netOf(placed, p.id));
+    if (!a || !b || a === b) return;
+    const sink = [...a.real, ...b.real].find((c) => has(c, 'SINK') && c.item.category === 'semiconductor');
+    if (!sink) return;
+    const across = all.some(({ placed: p, item: i }) => isDiode(i) && [netOf(p, 'A'), netOf(p, 'K')].every((n) => n === a || n === b));
+    if (!across)
+      add('no-flyback', 'caution', t('Motorun koruma diyodu yok', 'The motor has no protection diode'), t(`${me.tr} kapanırken ters yönde yüksek gerilim üretir ve ${name(sink).tr} bozulabilir. Motorun iki ucu arasına bir diyot koy; çizgili ucu artı tarafa gelsin.`, `When ${me.en} switches off it pushes back a high voltage that can damage ${name(sink).en}. Put a diode across the motor, with the ring on the plus side.`), [[placed.uid, item.pins[0]!.id], end(sink)]);
   }
 
   /** A light needs a resistor in its way and the right direction. */
@@ -402,10 +460,10 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const visited = new Set<Net>([start.net]);
     for (let step = queue.shift(); step; step = queue.shift()) {
       const { k, ohms } = step;
-      if (k.grounds.length) return { ground: true, volts: undefined, ohms };
+      if (k.grounds.length || k.real.some((c) => c.placed.uid !== from.uid && has(c, 'SINK'))) return { ground: true, volts: undefined, ohms };
       if (k.rails.length) return { ground: false, volts: k.volts, ohms };
-      const drive = k.real.find((c) => c.item.kind === 'board' && (c.pin.kind === 'io' || c.pin.kind === 'output'));
-      if (drive) return { ground: false, volts: drive.item.limits.logicVolts?.value, ohms, pin: drive };
+      const drive = k.real.find((c) => (c.item.kind === 'board' && c.pin.kind === 'io') || c.pin.kind === 'output');
+      if (drive) return { ground: false, volts: level(drive), ohms, pin: drive };
       for (const c of k.real) {
         if (!isResistor(c.item) || c.placed.uid === from.uid) continue;
         const far = c.item.pins.find((p) => p.id !== c.pin.id)!;

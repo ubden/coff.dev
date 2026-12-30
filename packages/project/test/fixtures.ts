@@ -37,6 +37,11 @@ export const catalogue: Items = new Map(
     item('pump', { volts: { supplyVoltsMin: 4, supplyVoltsMax: 6, supplyMilliamps: 300, supplyMilliampsPeak: 700 }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9])] }),
     item('servo', { category: 'motor', volts: { supplyVoltsMin: 4.8, supplyVoltsMax: 6, supplyMilliampsPeak: 700 }, pins: [pin('GND', 'ground', [1, 9]), pin('VCC', 'supply', [3, 9]), pin('SIG', 'input', [5, 9], { functions: ['PWM'] })] }),
     item('motor', { category: 'motor', pins: [pin('1', 'passive', [1, 9]), pin('2', 'passive', [3, 9])] }),
+    item('npn', { category: 'semiconductor', volts: { switchMilliampsMax: 600 }, pins: [pin('E', 'passive', [1, 9]), pin('B', 'passive', [3, 9], { functions: ['BASE'] }), pin('C', 'passive', [5, 9], { functions: ['SINK'] })] }),
+    item('mosfet', { category: 'semiconductor', volts: { turnOnVolts: 4.5 }, pins: [pin('G', 'passive', [1, 9], { functions: ['GATE'] }), pin('D', 'passive', [3, 9], { functions: ['SINK'] }), pin('S', 'passive', [5, 9])] }),
+    item('diode', { category: 'semiconductor', pins: [pin('A', 'passive', [1, 9]), pin('K', 'passive', [3, 9])] }),
+    item('elko', { category: 'passive', volts: { voltsMax: 4 }, pins: [pin('+', 'passive', [1, 9]), pin('-', 'passive', [3, 9])] }),
+    item('shift', { category: 'chip', volts: { supplyVoltsMin: 2, supplyVoltsMax: 6 }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('QA', 'output', [5, 9], { optional: true })] }),
     item('battery', { category: 'power', pins: [pin('PLUS', 'rail', [1, 9], { volts: 6 }), pin('MINUS', 'ground', [3, 9])] }),
     item('board', { category: 'breadboard', size: [30, 15], pins: holes, joined: Array.from({ length: 10 }, (_, c) => [...'abcde'].map((r) => `${r}${c + 1}`)) }),
   ].map((i) => [i.id, i]),
@@ -49,8 +54,8 @@ export function build(parts: Record<string, string | (Partial<Placed> & { item: 
     name: 'test',
     items: Object.entries(parts).map(([uid, p], i): Placed => ({ uid, at: [i * 100, 0], rot: 0, ...(typeof p === 'string' ? { item: p } : p) })),
     wires: wires.split(/\s+/).filter(Boolean).map((w, i): Wire => {
-      const [a, b] = w.split('-').map((e) => e.split('.') as [string, string]);
-      return { id: `w${i + 1}`, from: a!, to: b!, color: 'green' };
+      const [, a, pinA, b, pinB] = /^(\w+)\.(.+?)-(\w+)\.(.+)$/.exec(w)!;
+      return { id: `w${i + 1}`, from: [a!, pinA!], to: [b!, pinB!], color: 'green' };
     }),
   };
 }

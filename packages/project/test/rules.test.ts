@@ -34,8 +34,24 @@ describe('checkProject', () => {
     ['pin-note', { e: 'esp', r: 'resistor' }, 'e.IO5-r.1'],
     ['loose-end', { u: 'uno', r: 'resistor', d: 'led' }, 'r.2-d.A d.K-u.GND1'],
     ['same-row', { u: 'uno', d: 'led' }, 'u.D2-d.A d.A-d.K'],
+    ['base-no-resistor', { u: 'uno', q: 'npn' }, 'u.D2-q.B q.E-u.GND1'],
+    ['gate-weak', { e: 'esp', q: 'mosfet' }, 'e.IO4-q.G q.S-e.GND'],
+    ['no-flyback', { u: 'uno', q: 'npn', r: 'resistor', m: 'motor' }, 'u.D2-r.1 r.2-q.B q.E-u.GND1 q.C-m.1 m.2-u.5V'],
+    ['diode-short', { u: 'uno', d: 'diode' }, 'u.5V-d.A d.K-u.GND1'],
+    ['cap-reversed', { u: 'uno', c: 'elko' }, 'u.3V3-c.- c.+-u.GND1'],
+    ['cap-volts', { u: 'uno', c: 'elko' }, 'u.5V-c.+ c.--u.GND1'],
+    ['led-no-resistor', { u: 'uno', q: 'npn', d: 'led' }, 'u.5V-d.A d.K-q.C q.E-u.GND1'],
+    ['led-no-resistor', { u: 'uno', s: 'shift', d: 'led' }, 'u.5V-s.VCC s.GND-u.GND1 s.QA-d.A d.K-u.GND1'],
   ];
   for (const [rule, parts, wires] of cases) it(`finds "${rule}" in ${wires}`, () => expect(rules(parts, wires)).toContain(rule));
+
+  it('has nothing to say about a motor with a transistor, a resistor and a diode', () =>
+    expect(rules({ u: 'uno', q: 'npn', r: 'resistor', m: 'motor', d: 'diode' }, 'u.D2-r.1 r.2-q.B q.E-u.GND1 q.C-m.1 m.2-u.5V d.K-u.5V d.A-q.C')).toEqual([]));
+
+  it('accepts a MOSFET that the board can open, and a capacitor that fits', () => {
+    expect(rules({ u: 'uno', q: 'mosfet' }, 'u.D2-q.G q.S-u.GND1')).toEqual([]);
+    expect(rules({ u: 'uno', c: 'elko' }, 'u.3V3-c.+ c.--u.GND1')).toEqual([]);
+  });
 
   it('is quiet when the second sensor has another address', () => {
     const wires = 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL a.VCC-b.VCC a.GND-b.GND a.SDA-b.SDA a.SCL-b.SCL';

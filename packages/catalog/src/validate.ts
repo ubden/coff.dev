@@ -4,7 +4,7 @@ import { SYMBOLS } from './symbols/index.ts';
 import { PIN_LIMITS, type Item, type Limit, type Text } from './types.ts';
 
 const KINDS = ['board', 'part'];
-const CATEGORIES = ['board', 'breadboard', 'passive', 'led', 'switch', 'sensor', 'display', 'motor', 'sound', 'driver', 'module', 'power'];
+const CATEGORIES = ['board', 'breadboard', 'passive', 'led', 'switch', 'sensor', 'display', 'motor', 'sound', 'driver', 'module', 'semiconductor', 'chip', 'power'];
 const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground', 'passive', 'nc'];
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'];
 const SIDES = ['left', 'right', 'top', 'bottom'];

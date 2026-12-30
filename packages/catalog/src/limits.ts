@@ -32,7 +32,7 @@ export const LIMITS = {
   },
   railMilliampsMax: {
     unit: 'mA',
-    label: { tr: 'Kartın dışarı verebileceği akım', en: 'Current the board can supply' },
+    label: { tr: 'Dışarı verebileceği akım', en: 'Current it can supply' },
     plain: { tr: 'Güç pininden bağlı parçalara giden toplam akım bunu geçmemeli.', en: 'Everything fed from the power pin together must stay below this.' },
   },
   logicVolts: {
@@ -43,7 +43,7 @@ export const LIMITS = {
   ioVoltsMax: {
     unit: 'V',
     label: { tr: 'Pine verilebilecek en çok gerilim', en: 'Highest voltage on a pin' },
-    plain: { tr: 'Pine bundan fazlası gelirse yonga bozulabilir.', en: 'More than this on a pin can damage the chip.' },
+    plain: { tr: 'Pine bundan fazlası gelirse çip bozulabilir.', en: 'More than this on a pin can damage the chip.' },
   },
   inputHighVoltsMin: {
     unit: 'V',
@@ -78,7 +78,7 @@ export const LIMITS = {
   forwardMilliampsMax: {
     unit: 'mA',
     label: { tr: 'Sürekli en çok akım', en: 'Highest continuous current' },
-    plain: { tr: 'Bundan fazlası LED\'i yakar.', en: 'More than this burns the LED out.' },
+    plain: { tr: 'Bundan fazlası parçayı yakar.', en: 'More than this burns it out.' },
   },
   reverseVoltsMax: {
     unit: 'V',
@@ -99,6 +99,21 @@ export const LIMITS = {
     unit: 'mA',
     label: { tr: 'Anahtarlayabileceği en çok akım', en: 'Most current it can switch' },
     plain: { tr: 'Kontaklardan bundan fazla akım geçmemeli.', en: 'Do not pass more than this through the contacts.' },
+  },
+  voltsMax: {
+    unit: 'V',
+    label: { tr: 'Dayanabileceği en çok gerilim', en: 'Highest voltage it survives' },
+    plain: { tr: 'İki ucu arasında bundan fazlası olmamalı.', en: 'There must never be more than this between its ends.' },
+  },
+  turnOnVolts: {
+    unit: 'V',
+    label: { tr: 'Tam açılması için gereken gerilim', en: 'Voltage that opens it fully' },
+    plain: { tr: 'Kontrol pinine bundan azı gelirse yarım açılır ve ısınır.', en: 'With less on the control pin it opens only half way and gets hot.' },
+  },
+  dropoutVolts: {
+    unit: 'V',
+    label: { tr: 'Girişte istediği gerilim payı', en: 'Extra voltage it needs at the input' },
+    plain: { tr: 'Giriş, çıkıştan en az bu kadar yüksek olmalı.', en: 'The input must be at least this much higher than the output.' },
   },
   capacityMilliampHours: {
     unit: 'mAh',
