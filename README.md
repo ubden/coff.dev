@@ -4,7 +4,25 @@ An open source electronics lab for Windows, macOS and Linux. Place real boards a
 
 [Türkçe](README.tr.md)
 
-> **Status: early development.** There is nothing to download yet. The list below is what we are building, not what works today.
+> **Status: early development.** There is nothing to download yet, and nothing is simulated yet. "What works today" is honest; everything under "What we are building" is still ahead.
+
+## What works today
+
+Run it from the source and open it in a browser:
+
+```sh
+npm ci
+npm run dev
+```
+
+- **Desk.** Place boards and parts, plug legs into a breadboard, pull wires, undo, save to a file. The same circuit as a drawing or in 3D.
+- **Wiring check.** Short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current: found from the values in the datasheets, while you wire.
+- **Parts that explain themselves.** Every pin and chip of a drawing can be clicked. Limits come with their source; what nobody confirmed says "unknown".
+- **Compatibility and power budget** for each part and board.
+- **Lessons and a kit**, with circuits that pass the wiring check and programs for the Arduino IDE.
+- **Fault dictionary.** Paste the message you got and read what to do.
+
+Programs are not compiled or run yet. "Sample values" shows made up values and says so.
 
 ## What we are building
 
@@ -18,16 +36,23 @@ An open source electronics lab for Windows, macOS and Linux. Place real boards a
 
 ## How it is built
 
-The simulation engine is written in Rust. The interface uses Tauri, React and TypeScript. Several open source microcontroller engines sit behind one interface, so each board family can use the one that fits it best.
+The interface uses React and TypeScript, PixiJS for the drawing and three.js for 3D. The simulation engine will be written in Rust and the window will use Tauri. Several open source microcontroller engines will sit behind one interface, so each board family can use the one that fits it best.
 
 ## Repository
 
 | Path | Contents |
 |---|---|
+| `apps/desktop/` | The interface |
+| `packages/catalog/` | Item format, drawing, checks for items, fault search |
+| `packages/project/` | Circuits: nets, wiring rules, power budget, lessons, kits |
+| `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D |
+| `boards/`, `parts/` | One folder per product: values, sources, drawing |
+| `content/` | Lessons, kits, fault dictionary |
+| `docs/` | [How an item file is written](docs/item-format.md) |
 | `data/` | Candidate boards and parts, not yet verified |
 | `tools/` | Repository rules and helper scripts |
 
-More folders appear as the work reaches them.
+`npm test`, `npm run typecheck` and `npm run items` are the checks CI runs.
 
 ## Contributing
 

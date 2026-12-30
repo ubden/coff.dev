@@ -4,7 +4,25 @@ Windows, macOS ve Linux için açık kaynak elektronik laboratuvarı. Gerçek ka
 
 [English](README.md)
 
-> **Durum: geliştirmenin başındayız.** Henüz indirilecek bir şey yok. Aşağıdaki liste bugün çalışanı değil, yaptığımız işi anlatır.
+> **Durum: geliştirmenin başındayız.** Henüz indirilecek bir şey yok ve simülasyon başlamadı. "Bugün ne çalışıyor" bölümü gerçek durumu yazar; "Ne yapıyoruz" bölümündekiler daha yapılacak.
+
+## Bugün ne çalışıyor
+
+Kaynaktan çalıştır ve tarayıcıda aç:
+
+```sh
+npm ci
+npm run dev
+```
+
+- **Masa.** Kart ve parça yerleştir, bacakları breadboard'a tak, kablo çek, geri al, dosyaya kaydet. Aynı devre çizim olarak ya da 3D görünür.
+- **Kablo denetimi.** Kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım: sen kablo çekerken veri sayfalarındaki değerlerden bulunur.
+- **Kendini anlatan parçalar.** Çizimdeki her pin ve entegre tıklanır. Sınırlar kaynağıyla yazar; doğrulanmayan değer "bilinmiyor" görünür.
+- Her parça ve kart için **uyumluluk ve güç bütçesi**.
+- **Dersler ve bir kit.** Devreleri kablo denetiminden geçer, programları Arduino IDE içindir.
+- **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
+
+Programlar henüz derlenmez ve çalıştırılmaz. "Örnek değerler" uydurma değer gösterir ve bunu yazar.
 
 ## Ne yapıyoruz
 
@@ -18,16 +36,23 @@ Windows, macOS ve Linux için açık kaynak elektronik laboratuvarı. Gerçek ka
 
 ## Nasıl yapılıyor
 
-Simülasyon motoru Rust ile yazılıyor. Arayüz Tauri, React ve TypeScript kullanıyor. Birkaç açık kaynak mikrodenetleyici motoru tek bir arayüzün arkasında duruyor; her kart ailesi kendisine en uygun olanı kullanıyor.
+Arayüz React ve TypeScript ile yazılıyor; çizim PixiJS, 3D three.js kullanıyor. Simülasyon motoru Rust ile yazılacak, pencere Tauri ile açılacak. Birkaç açık kaynak mikrodenetleyici motoru tek bir arayüzün arkasında duracak; her kart ailesi kendisine en uygun olanı kullanacak.
 
 ## Depo
 
 | Yol | İçinde |
 |---|---|
+| `apps/desktop/` | Arayüz |
+| `packages/catalog/` | Parça biçimi, çizim, parça denetimi, arıza araması |
+| `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, dersler, kitler |
+| `packages/canvas/`, `packages/world3d/` | Masa, çizim olarak ve 3D |
+| `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
+| `content/` | Dersler, kitler, arıza sözlüğü |
+| `docs/` | [Parça dosyası nasıl yazılır](docs/item-format.md) (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `tools/` | Depo kuralları ve yardımcı betikler |
 
-Diğer klasörler iş ilerledikçe eklenecek.
+CI'ın koştuğu denetimler: `npm test`, `npm run typecheck` ve `npm run items`.
 
 ## Katkı
 
