@@ -65,6 +65,8 @@
     "inputHighVoltsMin": {"value": 2.31, "source": "chip", "where": "Section 14, Table 153, input HIGH voltage, min 0.7 x VDD(PVDD)", "when": {"tr": "Modül 3,3 V ile beslenirken.", "en": "While the module runs on 3.3 V."}},
     "ioVoltsMax": {"value": 3.8, "source": "chip", "where": "Section 11, Table 150, input voltage max VDD(PVDD) + 0.5 V", "when": {"tr": "Modül 3,3 V ile beslenirken dayandığı en üst uç. Normalde 3,3 V sinyal ver.", "en": "The very edge it survives while the module runs on 3.3 V. Normally give it 3.3 V signals."}}
   },
+  "senses": [{"id": "card"}],
+  "works": {"as": "mfrc522", "pins": {"select": "SDA", "reset": "RST"}, "source": "chip", "where": "Section 9, MFRC522 registers; section 10, MFRC522 command set"},
   "guide": [
     {"text": {"tr": "3.3V pinini kontrol kartının 3,3 V pinine, GND pinini GND pinine bağla. 5 V pinine bağlama.", "en": "Connect 3.3V to the 3.3 V pin of the board and GND to GND. Do not use the 5 V pin."}, "pins": ["3.3V", "GND"]},
     {"text": {"tr": "SCK, MOSI ve MISO pinlerini kontrol kartının aynı adlı SPI pinlerine bağla. Uno kartında bunlar 13, 11 ve 12 numaralı pinlerdir.", "en": "Connect SCK, MOSI and MISO to the SPI pins with the same names on the board. On an Uno these are pins 13, 11 and 12."}, "pins": ["SCK", "MOSI", "MISO"]},

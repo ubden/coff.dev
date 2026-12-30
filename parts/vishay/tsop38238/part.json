@@ -36,6 +36,8 @@
     "supplyMilliamps": {"value": 0.45, "source": "datasheet", "where": "page 3, Electrical and Optical Characteristics, supply current, max", "when": {"tr": "Karanlıkta ve 3,3 V ile çekebileceği en yüksek akım.", "en": "The most it draws in the dark with 3.3 V."}},
     "ioMilliampsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output current", "when": {"tr": "Bozulmadan dayandığı en üst uç. OUT yalnız sinyal içindir; LED ya da röle bağlama.", "en": "The very edge it survives. OUT is for signals only; do not connect an LED or a relay to it."}}
   },
+  "senses": [{"id": "remote"}],
+  "works": {"as": "ir-receiver", "pins": {"out": "OUT"}, "source": "datasheet", "where": "page 1, block diagram: 30 kΩ to VS and a transistor to GND"},
   "guide": [
     {"text": {"tr": "Kubbeli yüzü kendine çevir. Soldaki bacak OUT, ortadaki GND, sağdaki VS'dir.", "en": "Turn the side with the dome towards you. The left leg is OUT, the middle one GND, the right one VS."}, "pins": ["OUT", "GND", "VS"]},
     {"text": {"tr": "GND bacağını GND pinine, VS bacağını kontrol kartının sinyal gerilimine bağla: ESP32 ve Pico'da 3,3 V, Uno'da 5 V.", "en": "Connect GND to GND and VS to the signal voltage of your control board: 3.3 V on ESP32 and Pico, 5 V on an Uno."}, "pins": ["GND", "VS"]},

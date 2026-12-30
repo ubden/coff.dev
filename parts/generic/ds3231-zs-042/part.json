@@ -70,6 +70,8 @@
     "supplyVoltsMax": {"value": 5.5, "source": "chip", "where": "Recommended operating conditions, supply voltage VCC, max; the memory chip has the same maximum", "when": {"tr": "En üst uç. Yalnız 5 V ile çalışan kartta 5 V ver, 3,3 V kartta 3,3 V kullan.", "en": "The upper edge. Give it 5 V only with a 5 V board; with a 3.3 V board use 3.3 V."}}
   },
   "i2c": {"addresses": ["0x68"], "source": "chip"},
+  "senses": [{"id": "celsius"}],
+  "works": {"as": "ds3231", "pins": {"out": "SQW"}, "source": "chip", "where": "Figure 1, Timekeeping Registers; Control Register and Status Register; Temperature Registers"},
   "guide": [
     {"text": {"tr": "Arka yüzdeki yuvaya pili tak, artı yüzü sana baksın. Pil CR2032 ise önce 200 Ω direnç sökülmüş mü diye bak.", "en": "Put the battery into the holder on the back with the plus side facing you. If it is a CR2032, first check that the 200 Ω resistor has been removed."}},
     {"text": {"tr": "GND pinini kartın GND pinine bağla. VCC pinini 5 V kartta 5 V pinine, 3,3 V kartta (ESP32, Pico) 3,3 V pinine bağla.", "en": "Connect GND to GND of the board. Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board (ESP32, Pico)."}, "pins": ["GND", "VCC"]},
