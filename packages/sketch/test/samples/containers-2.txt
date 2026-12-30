@@ -1,0 +1,65 @@
+button=2
+fan=0
+led=6
+relay=7
+1
+1
+3
+relay 14
+1
+led
+0
+1
+names: Ada Bora Can
+names: Zoe Ada
+ZoeAda
+Ada!
+4
+2468
+cba
+9731
+1379
+four: 1 2 3 4
+4
+14
+set: 1 3 5
+1
+set: 1 2 3
+1
+3
+deque: 0 1 2
+1
+list: 9 1 2
+list: 9 2
+34
+8
+6
+3
+1
+6
+squares: 1 4 9 16 25
+back: 16 9 4 1
+0
+2
+half: 8 4 2 0
+more: 8 4 2 0 16 4
+1
+0
+down: 16 8 4 4 2 0
+unique: 16 8 4 2 0
+0,2,4,8,16,
+iota: 10 11 12 13 14
+rotate: 11 12 13 14 10
+8
+3
+10
+24
+two
+no
+7.50
+5
+1
+5
+200
+3
+3

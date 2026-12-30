@@ -364,9 +364,11 @@ export class Machine {
     this.stepping = step;
   }
 
-  /** Where the program is now. */
+  /** Where the program is now. Inside of a library it is the place in the program that called it. */
   spot(pc = this.pc): { line: number; col: number; length: number } {
-    const s = this.code.spots[Math.max(0, pc - 1)] ?? 0;
+    const of = (at: number): number => this.code.spots[Math.max(0, at - 1)] ?? 0;
+    let s = of(pc);
+    for (let i = this.frames.length - 1; !(s >>> 16) && i >= 0; i--) s = of(this.frames[i]!.pc);
     return { line: s >>> 16, col: s & 65535, length: 1 };
   }
 
@@ -480,6 +482,7 @@ export class Machine {
     if (typeof list === 'number' && list) return this.stop(`Bu adres yalnız bir sayı (${list}): orada programın hiçbir değişkeni yok. Adres almak için &ad yaz.`, `This address is only a number (${list}): no variable of the program lies there. Write &name for an address.`);
     if (!Array.isArray(list)) return this.stop('Bu adres hiçbir yeri göstermiyor (nullptr).', 'This address points at nothing (nullptr).');
     const n = list === this.stack || list === this.globals ? 1 : list.length;
+    if (!n) return this.stop(`Liste boş, istenen sıra ${i}. Önce içine bir şey koy ya da .empty() ile boş mu diye bak.`, `The list is empty and number ${i} was asked for. Put something into it first, or ask .empty() before.`);
     return this.stop(`Listenin dışına çıkıldı: ${n} öğesi var, istenen sıra ${i}. Sayma 0'dan başlar, son öğe ${n - 1}.`, `Outside of the list: it has ${n} items and number ${i} was asked for. Counting starts at 0, the last item is ${n - 1}.`);
   }
 

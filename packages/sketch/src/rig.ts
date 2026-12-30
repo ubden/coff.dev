@@ -17,7 +17,7 @@ import type { Talk } from './talk.ts';
 import { Lines, Wiring, type Bus } from './wiring.ts';
 
 /** Every header a program can use. */
-export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp_system.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, 'soc/soc.h': {}, 'soc/rtc_cntl_reg.h': {} };
+export const LIBRARIES: Record<string, Library> = { '': CORE, ...HEADERS, 'Arduino.h': {}, 'avr/pgmspace.h': {}, 'math.h': {}, 'string.h': {}, 'stdio.h': {}, 'stdlib.h': {}, 'stdint.h': {}, 'stdbool.h': {}, 'limits.h': {}, 'float.h': {}, 'stddef.h': {}, 'inttypes.h': {}, 'avr/interrupt.h': {}, 'avr/io.h': {}, 'ctype.h': {}, 'esp_sleep.h': {}, 'esp_system.h': {}, 'driver/rtc_io.h': {}, 'freertos/FreeRTOS.h': {}, 'freertos/task.h': {}, 'freertos/queue.h': {}, 'freertos/semphr.h': {}, 'freertos/timers.h': {}, 'freertos/event_groups.h': {}, 'esp_task_wdt.h': {}, 'Arduino_FreeRTOS.h': SMALL_TASKS, 'task.h': {}, 'queue.h': {}, 'semphr.h': {}, 'timers.h': {}, 'event_groups.h': {}, 'soc/soc.h': {}, 'soc/rtc_cntl_reg.h': {} };
 
 export type Built = { program: Program; problem?: undefined } | { program?: undefined; problem: Problem };
 

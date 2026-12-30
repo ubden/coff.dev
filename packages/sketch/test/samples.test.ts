@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { STD } from '../src/libraries/std.ts';
 import { plain } from './plain.ts';
 
 const folder = join(import.meta.dirname, 'samples');
@@ -10,7 +11,7 @@ describe('a program prints what a real compiler makes of it', () => {
   for (const file of readdirSync(folder).filter((f) => f.endsWith('.ino')))
     it(file, () => {
       const wanted = read(file.replace('.ino', '.txt'));
-      const { out, problem } = plain(read(file), { wide: true, ms: 4000 });
+      const { out, problem } = plain(read(file), { wide: true, ms: 4000, libraries: STD });
       expect(problem).toBeUndefined();
       expect(out.slice(0, wanted.length)).toBe(wanted);
     });

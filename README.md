@@ -106,7 +106,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 <details>
 <summary><b>What does not work yet</b></summary>
 
-- Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. Exceptions (`try`) and the containers of `std::` such as `vector` do not work yet; the program tells you the line.
+- Programs are run by an interpreter. What it runs gives the results of a real board (samples are compared with the output of g++), and the time commands take is about right. `std::vector`, `map`, `set`, `queue`, `string`, `unique_ptr`, `sort` and their relatives work on all boards but the small ones with an AVR chip, whose own compiler has none of them either. Exceptions (`try`), `std::thread`, `std::bind` and streams (`std::cout`) do not work yet; the program tells you the line.
 - Registers such as `PORTB`, `TCCR1A` and `ISR(...)` work on boards with an ATmega328P, ATmega2560, ATmega32U4 or ATtiny85. Those for I2C and the EEPROM, and the registers of all other chips, do not yet.
 - Tasks, queues, semaphores and timers of FreeRTOS run on the ESP32 (on both cores) and on the Uno. Nobody counts the bytes on the stack of a task, so a stack that is a little too small goes unnoticed.
 - MicroPython behaves like version 1.25 and runs on boards with an ESP32, an ESP8266 or a chip of the Pico.

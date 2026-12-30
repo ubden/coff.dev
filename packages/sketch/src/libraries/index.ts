@@ -16,6 +16,7 @@ import { PANELS } from './panels.ts';
 import { RADIO } from './radio.ts';
 import { ESP32_SERVO, SERVO } from './servo.ts';
 import { SPI } from './spi.ts';
+import { STD } from './std.ts';
 import { STORE } from './store.ts';
 import { TALK } from './talk.ts';
 import { TEXT } from './text.ts';
@@ -51,4 +52,5 @@ export const HEADERS: Record<string, Library> = {
   ...GLOW,
   ...PANELS,
   ...BUS,
+  ...STD,
 };

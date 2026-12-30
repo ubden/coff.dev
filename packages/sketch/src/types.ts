@@ -63,6 +63,8 @@ export type Arg = Type | number;
 /** A function that is made anew for every type: `template <typename T> T larger(T a, T b)`. */
 export interface Template {
   name: string;
+  /** A constructor: `template <typename U> Box(const Box<U>& other)`. */
+  maker?: boolean;
   /** `value`: a number, not a type. `pack`: any number of them. */
   params: { name: string; value: boolean; pack?: boolean }[];
   /** The types of what it takes, with holes where its own types belong. `pack`: the last one stands for any number of values. */
@@ -127,7 +129,8 @@ export type Type =
   /** `gone`: `&&`, only for values that nobody needs any more. */
   | { k: 'ref'; to: Type; gone?: boolean }
   /** `self`: `void (Lamp::*)()`, which needs an object. */
-  | { k: 'fn'; ret: Type; params: Type[]; self?: Struct }
+  /** `open`: a lambda with `auto` for what it takes. Its first call says what that is. */
+  | { k: 'fn'; ret: Type; params: Type[]; self?: Struct; open?: Fn }
   /** Only for functions of the libraries: takes anything, and gets to know its type. */
   | { k: 'any' }
   /** Taken from the value behind it. */
@@ -189,12 +192,13 @@ export type Expr = { at: Token } & (
   | { k: 'member'; of: Expr; name: string; arrow: boolean; given?: Arg[] }
   | { k: 'index'; of: Expr; i: Expr }
   /** `tried`: dynamic_cast, which looks whether the object is one. `gone`: `std::move(x)`. */
-  | { k: 'cast'; to: Type; args: Expr[]; tried?: boolean; gone?: boolean }
+  | { k: 'cast'; to: Type; args: Expr[]; tried?: boolean; gone?: boolean; braces?: boolean }
   | { k: 'size'; type?: Type; of?: Expr }
   /** `names`: `{.x = 5}`. */
   | { k: 'list'; items: Expr[]; names?: (string | undefined)[] }
   | { k: 'lambda'; fn: Fn }
-  | { k: 'make'; type: Type; n?: Expr; args: Expr[] }
+  /** `here`: `new (place) Lamp(5)`, which makes it at an address that is there already. */
+  | { k: 'make'; type: Type; n?: Expr; args: Expr[]; here?: Expr }
   /** `delete lamp` and `delete[] lamps`. `here`: `lamp.~Lamp()`, which only ends the object. */
   | { k: 'free'; of: Expr; all: boolean; here?: boolean }
   /** `(lamp.*what)`: a function that waits for its values and has its object already. */
@@ -215,6 +219,8 @@ export interface Decl {
   /** The namespace it stands in. */
   space?: string;
   veil?: Veil;
+  /** `auto [a, b] = pair;`: so many of the next ones are parts of this one. */
+  parts?: number;
 }
 
 export type Stmt = { at: Token } & (
@@ -309,6 +315,7 @@ export function sameType(a: Type, b: Type): boolean {
   if (a.k === 'struct' || a.k === 'lib') return a.name === (b as Struct | Lib).name;
   if (a.k === 'ptr' || a.k === 'ref') return sameType(a.to, (b as { to: Type }).to);
   if (a.k === 'array' && b.k === 'array') return a.n === b.n && sameType(a.of, b.of);
+  if (a.k === 'fn' && b.k === 'fn') return a.open === b.open;
   return true;
 }
 
@@ -354,6 +361,15 @@ function alignOf(t: Type, s: Sizes): number {
   return sizeOf(t, s);
 }
 
+const seen = new WeakMap<Fn, number>();
+let last = 0;
+/** A lambda has no name, so each one gets a number. */
+function numberOf(fn: Fn): number {
+  let n = seen.get(fn);
+  if (n === undefined) seen.set(fn, (n = ++last));
+  return n;
+}
+
 /** The name of a type as it is written in a program. */
 export function typeName(t: Type): string {
   if (t.k === 'num') return t.own ?? t.name;
@@ -362,6 +378,7 @@ export function typeName(t: Type): string {
   if (t.k === 'ptr') return `${typeName(t.to)}*`;
   if (t.k === 'ref') return `${typeName(t.to)}&`;
   if (t.k === 'array') return `${typeName(t.of)}[${t.n}]`;
+  if (t.k === 'fn' && t.open) return `[${numberOf(t.open)}]`;
   if (t.k === 'fn') return `${typeName(t.ret)}(${t.params.map(typeName).join(', ')})`;
   if (t.k === 'hole') return t.name;
   return t.k;

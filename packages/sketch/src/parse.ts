@@ -174,7 +174,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     if (t.line === last.line && t.kind === 'op' && !'})'.includes(t.text)) fail(t, `Burada "${t.text}" olmaz. Bir işaret eksik ya da fazla.`, `"${t.text}" cannot stand here. A sign is missing or there is one too many.`);
     return fail(t.after!, 'Buranın sonunda noktalı virgül (;) eksik.', 'A semicolon (;) is missing here.');
   };
-  const notYet = (t: Token): never => fail(t, `"${t.text}" gerçek kartta çalışır ama burada henüz çalışmıyor.`, `"${t.text}" works on a real board but not here yet.`);
+  const notYet = (t: Token): never => {
+    const name = t.text === 'std' ? `std::${tokens[tokens.indexOf(t) + 2]?.text ?? ''}` : t.text;
+    return fail(t, `"${name}" gerçek kartta çalışır ama burada henüz çalışmıyor.`, `"${name}" works on a real board but not here yet.`);
+  };
 
   // Constants
 
@@ -273,6 +276,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     }
   };
 
+  /** Names of types that stand inside of class templates. */
+  const kinds = new Set<string>();
   /** The type whose name starts here: `Lamp`, `motor::Speed`, `Ring<int, 8>`. `count`: so many words belong to it. */
   const typeAt = (n = 0): { count: number; type?: Type; shape?: Shape } | undefined => {
     if (peek(n).kind !== 'name') return undefined;
@@ -280,8 +285,12 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     for (let [k, name] = [n, '']; ; k += 2) {
       name += peek(k).text;
       const shape = shapes.size && is('<', k + 1) ? seek(shapes, name) : undefined;
-      const end = shape && closing(k + 1);
-      if (shape && end) return { count: end - n + 1, shape };
+      let end = shape && closing(k + 1);
+      if (shape && end) {
+        // `std::vector<int>::iterator`
+        while (is('::', end + 1) && kinds.has(peek(end + 2).text) && !is('(', end + 3)) end += 2;
+        return { count: end - n + 1, shape };
+      }
       const type = look(name);
       if (type) found = { count: k - n + 1, type };
       if (!is('::', k + 1) || peek(k + 2).kind !== 'name') return found;
@@ -370,11 +379,13 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
   };
   /** `Ring<Ring<int>>`: the two signs at the end close one bracket each. */
   const closeAngle = (): void => {
-    if (is('>>')) {
-      const t = cur();
-      tokens.splice(i, 1, { ...t, text: '>', length: 1 }, { ...t, text: '>', length: 1, col: t.col + 1 });
-    }
+    apart();
     want('>');
+  };
+  const apart = (): void => {
+    if (!is('>>')) return;
+    const t = cur();
+    tokens.splice(i, 1, { ...t, text: '>', length: 1 }, { ...t, text: '>', length: 1, col: t.col + 1 });
   };
   const angles = (params: readonly Hole[]): Arg[] => {
     const at = want('<');
@@ -454,11 +465,11 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       let init: Token[] | undefined;
       if (eat('=')) {
         const from = i;
-        for (let depth = 0; depth > 0 || !(is(',') || is('>')); take()) {
+        for (let depth = 0; depth > 0 || !(is(',') || is('>') || is('>>')); take()) {
           if (cur().kind === 'end') return fail(start, 'Bu şablonun ">" işareti eksik.', 'The ">" of this template is missing.');
           if (is('<') || is('(')) depth++;
+          apart();
           if (is('>') || is(')')) depth--;
-          if (is('>>')) depth -= 2;
         }
         init = cut(from, i);
       }
@@ -507,6 +518,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     while (!is('{')) if (take().kind === 'end') return fail(tokens[begin]!, 'Bu sınıfın "{" işareti eksik.', 'The "{" of this class is missing.');
     skipBlock();
     shape.words = cut(begin, i);
+    shape.words.forEach((t, n, all) => {
+      if (n > 2 && ((t.text === '=' && all[n - 2]!.text === 'using') || ['struct', 'class', 'enum', 'union'].includes(all[n - 2]!.text) && t.text === '{')) kinds.add(all[n - 1]!.text);
+      if (t.text === 'typedef') kinds.add(all[all.findIndex((x, m) => m > n && x.text === ';') - 1]!.text);
+    });
     semicolon();
   };
   /** Something of a class template that stands outside of the class. */
@@ -561,6 +576,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     const isOperator = words[at]!.text === 'operator';
     const own = isOperator ? `operator${words[at + 1]!.text}${words[at + 1]!.text === '(' ? ')' : words[at + 1]!.text === '[' ? ']' : ''}` : words[at]!.text;
     if (isOperator) program.operators.add(own.slice(8));
+    const maker = !!of && own === ownName(of) && words.slice(0, at).every((t) => IGNORED.has(t.text));
     const made = new Map<string, Fn>();
     let types_: ReturnType<Template['shape']> | undefined;
     const rest = params.at(-1)?.pack ? params.at(-1)! : undefined;
@@ -573,6 +589,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     };
     const one: Template = {
       name: of ? own : full(own),
+      ...(maker && { maker }),
       params: params.map((p) => ({ name: p.name, value: !!p.value, ...(p.pack && { pack: true }) })),
       shape: () =>
         (types_ ??= elsewhere(rest ? spread(words, new Map([[rest.name, { size: 1, types: !rest.value }]]), true) : words, { ...there, bound: new Map([...there.bound, ...params.filter((p) => !p.value).map((p): [string, Type] => [p.name, { k: 'hole', name: p.name }])]) }, () => {
@@ -589,11 +606,12 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         if (fn) return fn;
         if (made.size > MOST) return fail(words[at]!, `"${own}" kendini durmadan yeniden kuruyor.`, `"${own}" makes itself again and again.`);
         return elsewhere(unpacked(words, params, all.length), filled(there, params, all), () => {
-          const { type, isStatic } = base();
+          const { type, isStatic } = maker ? { type: VOID, isStatic: false } : base();
           const ret = stars(type);
           i = tokens.indexOf(words[bracket]!);
           const place = words[at]!;
-          fn = functionHead(`${own}<${key}>`, place, ret, isStatic ? undefined : of);
+          fn = functionHead(maker ? of.name : `${own}<${key}>`, place, ret, isStatic ? undefined : of);
+          if (maker) fn.role = 'maker';
           if (of && isStatic) fn.within = of;
           // It may call itself.
           made.set(key, fn);
@@ -738,7 +756,8 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     return fail(at, `"${at.text}" listesinin boyu belli değil. Köşeli parantezin içine kaç öğe olacağını yaz.`, `The length of the list "${at.text}" is unknown. Write the number of items between the square brackets.`);
   };
 
-  const paramList = (): Param[] => {
+  /** `free`: a lambda, whose values may be `auto`. */
+  const paramList = (free = false): Param[] => {
     want('(');
     const list: Param[] = [];
     if (is('void') && is(')', 1)) take();
@@ -751,7 +770,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       }
       const at = cur();
       const { type, isConst } = base();
-      if (type.k === 'auto') fail(at, 'Bir fonksiyonun değişkeninde "auto" burada henüz çalışmıyor. Türünü yaz: int', '"auto" for the variable of a function does not work here yet. Write its type: int');
+      if (type.k === 'auto' && !free) fail(at, 'Bir fonksiyonun değişkeninde "auto" burada henüz çalışmıyor. Türünü yaz: int', '"auto" for the variable of a function does not work here yet. Write its type: int');
       list.push({ ...param(stars(type)), ...(isConst && { isConst }) });
     }
     want(')');
@@ -1267,6 +1286,12 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     }
     if (t.text === 'new' && t.kind === 'name') {
       take();
+      let here: Expr | undefined;
+      if (is('(') && !typeAhead(1)) {
+        take();
+        here = expression();
+        want(')');
+      }
       const type = stars(base().type);
       if (eat('[')) {
         const n = expression();
@@ -1274,7 +1299,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         if (eat('(')) want(')');
         return { k: 'make', type, n, args: is('{') ? [list()] : [], at: t };
       }
-      return { k: 'make', type, args: is('(') ? callArgs() : is('{') ? [list()] : [], at: t };
+      return { k: 'make', type, args: is('(') ? callArgs() : is('{') ? [list()] : [], ...(here && { here }), at: t };
     }
     if (t.text === 'delete' && t.kind === 'name') {
       // What nobody uses any more goes by itself here.
@@ -1444,8 +1469,9 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       }
       if (t.text === 'unsigned' || (own && (is('(', own.count) || is('{', own.count)))) {
         const type = base().type;
-        const args = is('{') ? (list() as Extract<Expr, { k: 'list' }>).items : callArgs();
-        return { k: 'cast', to: type, args, at: t };
+        const braces = is('{');
+        const args = braces ? (list() as Extract<Expr, { k: 'list' }>).items : callArgs();
+        return { k: 'cast', to: type, args, at: t, ...(braces && { braces }) };
       }
       // B00001111 is a number with its bits written out.
       if (/^B[01]{1,8}$/.test(t.text) && !known(t.text)) {
@@ -1453,7 +1479,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
         return { k: 'num', value: parseInt(t.text.slice(1), 2), type: INT, at: t };
       }
       if (WORDS.has(t.text)) fail(t, `"${t.text}" burada olmaz.`, `"${t.text}" cannot stand here.`);
-      if (t.text === 'std' && is('::', 1) && STANDARD.has(peek(2).text) && !(is('move', 2) && !is('(', 3))) {
+      if (t.text === 'std' && is('::', 1) && STANDARD.has(peek(2).text) && !(is('move', 2) && !is('(', 3)) && !(program.templates.has(`std::${peek(2).text}`) && is('{', 4))) {
         i += 2;
         // `std::move(x)` only says that nobody needs x any more.
         if (is('move')) {
@@ -1518,7 +1544,7 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
       if (cur().kind === 'end') fail(t, 'Kapatan köşeli parantez "]" eksik.', 'The closing square bracket "]" is missing.');
     }
     take();
-    const list = is('(') ? paramList() : [];
+    const list = is('(') ? paramList(true) : [];
     while (IGNORED.has(cur().text)) if (take().text === 'mutable') taking.mutable = true;
     const ret = eat('->') ? stars(base().type) : ({ k: 'auto' } as Type);
     const fn: Fn = { name: `[${at.line}]`, at, ret, params: list, ...space(owners.at(-1)) };
@@ -1552,6 +1578,23 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     scopes.at(-1)!.set(d.name, { type: d.type, ...(value !== undefined && { value: isWhole(d.type) ? Math.trunc(value) : value }) });
   };
 
+  /** `auto &[key, value] = entry;`: a variable for the whole, and one for each part of it. */
+  const taken = (type: Type, isStatic: boolean): Decl[] => {
+    const at = take();
+    const names: Token[] = [];
+    do names.push(nameToken(['bir değişken', 'variable']));
+    while (eat(','));
+    want(']');
+    let init: Expr | undefined;
+    if (eat('=')) init = value();
+    else if (is('(') || is('{')) init = is('{') ? list() : callArgs()[0]!;
+    else if (!is(':')) want('=');
+    const whole: Decl = { name: ` ${at.line}:${at.col}`, type, at, ...(init && { init }), isStatic, isConst: false, parts: names.length };
+    const parts = names.map((name, n): Decl => ({ name: name.text, type: { k: 'ref', to: { k: 'auto' } }, at: name, init: { k: 'member', of: { k: 'name', name: whole.name, at }, name: ` ${n}`, arrow: false, at: name }, isStatic, isConst: false }));
+    parts.forEach(note);
+    return [whole, ...parts];
+  };
+
   const declaration = (): Decl[] => {
     const first = cur();
     const { type, isStatic, isConst } = base();
@@ -1559,6 +1602,10 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     if (is(';')) return out;
     do {
       const full = stars(type);
+      if (is('[') && (full.k === 'ref' ? full.to : full).k === 'auto') {
+        out.push(...taken(full, isStatic));
+        continue;
+      }
       open = isStatic ? undefined : {};
       const { at, type: t } = declarator(full);
       const { room } = open ?? {};
@@ -1726,13 +1773,14 @@ export function parse(lexed: Lexed, sizes: Sizes, libs: Iterable<string>, before
     if (!is(';')) {
       if (typeStart()) {
         const list = declaration();
-        if (list.length === 1 && is(':')) {
+        if (list.length === (list[0]?.parts ?? 0) + 1 && is(':')) {
           take();
           const of = is('{') ? value() : expression();
           want(')');
           const inner = body('for');
           scopes.pop();
-          return { k: 'each', item: list[0]!, list: of, body: inner, at };
+          const [item, ...parts] = list as [Decl, ...Decl[]];
+          return { k: 'each', item, list: of, body: parts.length ? { k: 'block', list: [{ k: 'decl', list: parts, at }, inner], at, end: at } : inner, at };
         }
         first = { k: 'decl', list, at: start };
       } else first = { k: 'expr', e: expression(), at: start };

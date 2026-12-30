@@ -1,13 +1,14 @@
 import type { Text } from '@coff/catalog';
 import { fromBytes, lex, toBytes } from './lex.ts';
 import { seenAs, united } from './libraries/radio-bytes.ts';
+import { HOMES, STD } from './libraries/std.ts';
 import { signature, typeOf, type LibClass, type Library, type Signature } from './library.ts';
 import { copy, FnRef, Kind, Op, Ref, wrap, type Chip, type Code, type FnInfo, type Machine, type Native } from './machine.ts';
 import { parse, takings, type Program, type Taking } from './parse.ts';
-import { closest, fail, type Problem, type Spot } from './problem.ts';
+import { closest, fail, SketchError, type Problem, type Spot } from './problem.ts';
 import { stay } from './sleep.ts';
 import { facing, serves } from './stream.ts';
-import { ANY, BOOL, isA, isChars, isNum, isText, isWhole, line, methodsOf, route, ownName, sameType, sizeOf, spaceOf, STRING, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Num, type Route, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
+import { ANY, BOOL, isA, isChars, isNum, isText, isWhole, line, methodsOf, route, ownName, sameType, sizeOf, spaceOf, spacesOf, STRING, typeName, VOID, type Arg, type Decl, type Expr, type Fn, type Num, type Route, type Sizes, type Stmt, type Struct, type Template, type Type, type Veil } from './types.ts';
 
 export interface Setting {
   sizes: Sizes;
@@ -117,6 +118,8 @@ const between: Native = (m) => {
   m.round?.();
 };
 const boxed: Native = (_m, v: unknown) => new Ref([v], 0);
+/** Lays a fresh value at an address. */
+const putHere: Native = (_m, r: Ref, v: unknown) => ((r.at[r.i] = v), r);
 /** How many items lie behind an address. */
 const behind: Native = (_m, r: Ref) => r.at.length - r.i;
 /** Keeps the first bits of a number. */
@@ -225,6 +228,7 @@ export function compile(source: string, setting: Setting): Compiled {
   // The libraries
   const used: Library[] = [libraries['']!, ...(setting.always ?? [])];
   const seen = new Set(['']);
+  const hints: Problem[] = [];
   const include = (name: string, at: Spot | undefined): void => {
     if (seen.has(name)) return;
     seen.add(name);
@@ -237,6 +241,7 @@ export function compile(source: string, setting: Setting): Compiled {
     }
     const other = setting.family && lib.instead?.[setting.family];
     // An empty name: this board has no radio, and no other library helps.
+    if (other === '' && at && name in STD) fail(at, `Bu kartın derleyicisinde C++ kitaplığının "${name}" bölümü yok. Dizi (int liste[10];) kullan ya da ESP32 gibi büyük bir kart seç.`, `The compiler for this board comes without "${name}" of the C++ library. Use a plain list (int list[10];) or choose a larger board such as an ESP32.`);
     if (other === '' && at) {
       // Some of the other boards do have WiFi, but the library was made for the chips of Espressif.
       const why = setting.family === 'avr' ? { tr: ": kartın WiFi'si yok", en: ': it has no WiFi' } : { tr: '', en: '' };
@@ -249,12 +254,30 @@ export function compile(source: string, setting: Setting): Compiled {
     used.push(lib);
   };
   for (const { name, at } of lexed.includes) include(name, at);
+  if (libraries['vector']) {
+    // Other headers often bring them along, so the program may work without this line.
+    const { tokens } = lexed;
+    const at = (i: number): string => tokens[i]?.text ?? '';
+    const open = tokens.some((t, i) => t.text === 'using' && at(i + 1) === 'namespace' && at(i + 2) === 'std');
+    const wrote = lexed.includes.some(({ name }) => name in STD);
+    tokens.forEach((t, i) => {
+      const home = t.kind === 'name' && Object.hasOwn(HOMES, t.text) ? HOMES[t.text]! : undefined;
+      if (!home || seen.has(home)) return;
+      const full = at(i - 1) === '::' && at(i - 2) === 'std' && !(/^(min|max)$/.test(t.text) && at(i + 2) !== '{');
+      const bare = open && at(i - 1) !== '.' && (t.text === 'string' ? tokens[i + 1]?.kind === 'name' : at(i + 1) === '<' && KINDS.test(at(i + 2)));
+      if (!full && !bare) return;
+      include(home, setting.family === 'avr' ? { line: t.line, col: t.col, length: t.length } : undefined);
+      // `Arduino.h` of the larger boards comes with these.
+      if (!wrote && !/^(algorithm|functional|utility|initializer_list)$/.test(home)) hints.push({ line: t.line, col: t.col, length: t.length, text: { tr: `En üste #include <${home}> yaz: "${t.text}" oradan gelir.`, en: `Write #include <${home}> at the top: "${t.text}" comes from there.` } });
+    });
+  }
   const classes = new Map<string, LibClass>();
   for (const lib of used) for (const [name, c] of Object.entries(lib.classes ?? {})) classes.set(name, c);
 
   const code = used.map((lib) => lib.code ?? '').join('\n').trim();
   // A String is a type of the language here; the library only brings its methods.
   const program = parse(lexed, sizes, [...classes.keys()].filter((name) => name !== 'String'), code ? lex(code) : undefined);
+  program.warnings.push(...hints);
   return new Compiler(program, setting, used, classes).all();
 }
 
@@ -349,6 +372,8 @@ class Compiler {
     this.sizes = setting.sizes;
     this.warnings = program.warnings;
     const { types } = program;
+    const most = 2 ** (this.sizes.int * 8 - 1);
+    for (const [name, type, value] of [['INT_MAX', 'int', most - 1], ['INT_MIN', 'int', -most], ['UINT_MAX', 'unsigned int', most * 2 - 1]] as const) this.libNames.set(name, { type: types.get(type)!, value });
     for (const [name, value] of Object.entries(setting.names ?? {})) this.libNames.set(name, { type: types.get('uint8_t')!, value });
     for (const lib of used) {
       for (const [struct, names] of Object.entries(lib.aliases ?? {})) for (const [second, first] of Object.entries(names)) this.aliases.set(`${struct}.${second}`, first);
@@ -428,7 +453,7 @@ class Compiler {
     let locals = this.most;
     // Functions of classes and lambdas join the list while others are written.
     const writeAll = () => {
-      for (let f = this.waiting.shift(); f; f = this.waiting.shift()) this.write(f);
+      for (let f = this.waiting.shift(); f; f = this.waiting.shift()) if (!vague(f)) this.write(f);
     };
     writeAll();
     while (done < this.later.length) {
@@ -510,6 +535,7 @@ class Compiler {
   }
 
   private warn(at: Spot, tr: string, en: string): void {
+    if (!at.line) return;
     if (this.warnings.some((w) => w.line === at.line && w.col === at.col && w.text.en === en)) return;
     this.warnings.push({ line: at.line, col: at.col, length: at.length, text: { tr, en } });
   }
@@ -700,7 +726,12 @@ class Compiler {
 
   /** Fills the holes in a type from the value that comes there. */
   private match(shape: Type, e: Expr, found: Map<string, Arg>, fixed: ReadonlySet<string>): boolean {
-    if (e.k === 'list') return true;
+    if (e.k === 'list') {
+      // `largest({3, 9, 4})`
+      const own = plainOf(shape);
+      const item = own.k === 'hole' && isRow(own.of) ? own.args![0]! : undefined;
+      return item === undefined || typeof item === 'number' || e.items.every((x) => this.match(item, x, found, fixed));
+    }
     const set = (name: string, v: Arg): boolean => {
       const old = found.get(name);
       if (old === undefined) found.set(name, v);
@@ -895,6 +926,7 @@ class Compiler {
       case 'list':
         return fail(e.at, '{ } ile verilen değerler burada olmaz.', 'Values in { } cannot stand here.');
       case 'lambda':
+        if (vague(e.fn)) return this.vaguely(e);
         // Written right here, while the variables around it are known. The rest jumps over it.
         this.aside(e.fn);
         return { k: 'fn', ret: e.fn.ret, params: e.fn.params.map((p) => p.type) };
@@ -998,7 +1030,7 @@ class Compiler {
       case 'assign': {
         const t = this.typeOf(e.to);
         // The usual `=` of a class hides the ones of the class below.
-        if (!e.op && (t.k !== 'struct' || !t.methods.some((f) => f.name === 'operator='))) return undefined;
+        if (!e.op && (t.k !== 'struct' || !(t.methods.some((f) => f.name === 'operator=') || t.templates?.some((f) => f.name === 'operator=')))) return undefined;
         return this.signed(`${e.op}=`, at, [e.to, e.from]);
       }
       case 'unary':
@@ -1023,9 +1055,12 @@ class Compiler {
     const plain = args.length > 1 && kinds.every((k) => k && (isNum(k) || this.turn(k, this.basic('double')))) ? kinds.reduce((sum, k) => sum + (!isNum(k!) ? 5 : k.own ? 1 : 0), 0) : Infinity;
     const wins = (fn: Fn | undefined, values: Expr[]): boolean => !!fn && fn.params.reduce((sum, p, i) => sum + (values[i] ? (this.fits(values[i], p.type) ?? 0) : 0), 0) < plain;
     if (t.k === 'struct' && wins(this.chosen(methodsOf(t, name), this.drawnOf(t, name), rest), rest)) return { k: 'call', of: { k: 'member', of: first, name, arrow: false, at }, args: rest, at };
-    // Between two numbers a sign always means what it means.
-    if (!enums && !kinds.some((k) => k && !isNum(k))) return undefined;
-    return wins(this.chosen(this.mine(name), this.drawn(name), args), args) ? { k: 'call', of: { k: 'name', name, at }, args, at } : undefined;
+    // Between numbers and addresses a sign always means what it means.
+    if (!enums && kinds.every((k) => !k || isNum(k) || k.k === 'ptr' || k.k === 'array')) return undefined;
+    // Those that stand next to the class count too: `a + b` finds `std::operator+`.
+    const homes = kinds.flatMap((k) => (k?.k === 'struct' && spacesOf(k).length ? [[...spacesOf(k), name].join('::')] : []));
+    const from = [name, ...homes].find((n) => wins(this.chosen(this.mine(n), this.drawn(n), args), args));
+    return from === undefined ? undefined : { k: 'call', of: { k: 'name', name: from, at }, args, at };
   }
 
   /** What turns an object into this type: its `operator float()`. */
@@ -1063,11 +1098,29 @@ class Compiler {
   /** `lamp.count` where the count belongs to the class as a whole. */
   private shared_(e: Extract<Expr, { k: 'member' }>): Expr | undefined {
     let t = this.typeOf(e.of);
+    if (e.name.startsWith(' ')) return this.part(e, t);
     if (t.k === 'ptr') t = t.to;
     if (t.k !== 'struct' || route(t, e.name)) return undefined;
     const name = line(t).map((c) => `${c.name}::${e.name}`).find((n) => this.scopes[0]!.has(n));
     return name ? { k: 'name', name, at: e.at } : undefined;
   }
+
+  /** `auto [a, b] = pair;`: the first, the second … part of a value. */
+  private part(e: Extract<Expr, { k: 'member' }>, t: Type): Expr {
+    const old = this.parts.get(e);
+    if (old) return old;
+    const n = Number(e.name);
+    const { at } = e;
+    // `std::array` is a struct around a list.
+    const [first, more] = t.k === 'struct' ? t.fields : [];
+    const [list, of]: [Type, Expr] = first?.type.k === 'array' && !more && t.k === 'struct' && t.name.startsWith('std::') ? [first.type, { k: 'member', of: e.of, name: first.name, arrow: false, at }] : [t, e.of];
+    const names = t.k === 'struct' ? t.fields.filter((f) => !f.name.startsWith(' ')) : [];
+    if (list.k === 'array' ? n >= list.n : !names[n]) fail(at, `Bu değerin ${list.k === 'array' ? list.n : names.length} parçası var, köşeli parantezde daha çok ad yazıyor.`, `This value has ${list.k === 'array' ? list.n : names.length} parts, but there are more names between the square brackets.`);
+    const out: Expr = list.k === 'array' ? { k: 'index', of, i: { k: 'num', value: n, type: this.int, at }, at } : { k: 'member', of: e.of, name: names[n]!.name, arrow: false, at };
+    this.parts.set(e, out);
+    return out;
+  }
+  private readonly parts = new Map<Expr, Expr>();
 
   /** `receiver.command`, a value that a class of a library shows. */
   private libField(e: Extract<Expr, { k: 'member' }>): { type: Type; native: Native } | undefined {
@@ -1261,6 +1314,13 @@ class Compiler {
           else this.fresh({ k: 'array', of: e.type, n }, e.at);
           this.push(0);
           this.emit(Op.MAKEREF);
+        } else if (e.here) {
+          this.value(e.here);
+          const [one] = e.args;
+          if (one?.k === 'list' && e.args.length === 1) this.filled(e.type, one);
+          else if (one && e.args.length === 1 && sameType(this.typeOf(one), e.type)) this.into(one, e.type);
+          else this.create(e.type, e.args, e.at);
+          this.native(putHere, 2);
         } else {
           this.emit(Op.MAKE, this.constant(() => [0]));
           this.emit(Op.DUP);
@@ -2060,7 +2120,8 @@ class Compiler {
         this.emit(compares[op]!);
         return type;
       }
-      return fail(e.at, `${sentence(named(a).tr)} ile ${named(b).tr} karşılaştırılamaz.`, `${sentence(named(a).en)} and ${named(b).en} cannot be compared.`);
+      const own = a.k === 'struct' && sameType(a, b) ? ownName(a) : undefined;
+      return fail(e.at, `${sentence(named(a).tr)} ile ${named(b).tr} karşılaştırılamaz.${own ? ` Sınıfın içine bool operator${op}(const ${own}& other) const { … } yaz.` : ''}`, `${sentence(named(a).en)} and ${named(b).en} cannot be compared.${own ? ` Write bool operator${op}(const ${own}& other) const { … } inside of the class.` : ''}`);
     }
     if (isNum(a) && isNum(b)) {
       this.calculate(op, a, b, type as Num, e.at, () => this.value(e.a), () => this.value(e.b));
@@ -2197,6 +2258,7 @@ class Compiler {
       const from = e.args.length === 1 && e.args[0]!.k !== 'list' ? this.typeOf(e.args[0]!) : undefined;
       if (from && sameType(from, to)) return to.k === 'struct' && (this.dies(to) || this.copies(to)) ? this.into(e.args[0]!, to) : void this.value(e.args[0]!);
       if (from && this.turned(from, to)) return this.into(e.args[0]!, to);
+      if (e.braces && to.k === 'struct' && (itemOf(to) || this.rowMaker(to, e.args))) return this.filled(to, { k: 'list', items: e.args, at: e.at });
       return this.create(to, e.args, e.at);
     }
     let [a, ...rest] = e.args;
@@ -2315,13 +2377,23 @@ class Compiler {
       if (!quiet) this.quiet.set(t, (quiet = { ...this.still(t), role: 'maker' }));
       return quiet;
     }
-    const maker = this.choose(t.makers.map((m) => ({ item: m, params: m.params.map((p) => p.type), least: m.params.findIndex((p) => p.init) })), args);
+    const maker = this.chosen(t.makers, makersOf(t), args);
     if (maker) {
       this.open_(maker.veil, `${t.name}()`, at);
       return maker;
     }
     const first = t.makers[0] ?? { params: [] as Fn['params'] };
     return fail(at, `"${t.name}" bu değerlerle başlatılamaz. Beklenen: ${t.name}(${first.params.map((p) => `${typeName(p.type)} ${p.name}`).join(', ')})`, `"${t.name}" cannot start with these values. Expected: ${t.name}(${first.params.map((p) => `${typeName(p.type)} ${p.name}`).join(', ')})`);
+  }
+
+  /** The constructor that takes a `std::initializer_list`, when all of these values fit into one. */
+  private rowMaker(t: Struct, items: readonly Expr[]): Fn | undefined {
+    if (!items.length) return undefined;
+    return t.makers.find((m) => {
+      const [first, ...rest] = m.params;
+      const item = first && itemOf(plainOf(first.type));
+      return item && rest.every((p) => p.init) && items.every((x) => this.fits(x, item) !== undefined);
+    });
   }
 
   /** Constructors of classes that have none but whose fields start with a value. */
@@ -2360,6 +2432,7 @@ class Compiler {
       open = open.filter((i) => i >= t.from!);
       items = items.slice(1);
     }
+    if (!names?.length && items.some((x) => x.k !== 'list')) items = this.gathered(t, open, items);
     if (items.length > open.length) fail(items[open.length]!.at, `"${t.name}" ${open.length} değer alır.`, `"${t.name}" takes ${open.length} values.`);
     const given = new Map<number, Expr>();
     let next = 0;
@@ -2394,6 +2467,22 @@ class Compiler {
     }
   }
 
+  /** `struct Line { int from[2]; int to[2]; } a = {1, 2, 3, 4};`: the inner brackets may be left out. */
+  private gathered(t: Struct, open: readonly number[], items: readonly Expr[]): Expr[] {
+    const rest = [...items];
+    const next = (type: Type): Expr => {
+      const [first] = rest;
+      const inside = type.k === 'array' ? Array.from({ length: type.n }, () => type.of) : type.k === 'struct' && !type.makers.length && !type.base ? type.fields.map((f) => f.type) : [];
+      if (!first || first.k === 'list' || !inside.length || (first.k === 'text' && type.k === 'array') || this.fits(first, type) !== undefined) return rest.shift()!;
+      const part: Expr[] = [];
+      for (const one of inside) if (rest.length) part.push(next(one));
+      return { k: 'list', items: part, at: first.at };
+    };
+    const out: Expr[] = [];
+    for (const i of open) if (rest.length) out.push(next(t.fields[i]!.type));
+    return [...out, ...rest];
+  }
+
   /** The value of `{1, 2, 3}` for this type. */
   private filled(t: Type, e: Extract<Expr, { k: 'list' }>): void {
     if (t.k === 'array') {
@@ -2413,7 +2502,27 @@ class Compiler {
       }
       return;
     }
-    if (t.k === 'struct') return this.create(t, e.items, e.at, e.names);
+    if (t.k === 'struct') {
+      const item = itemOf(t);
+      if (item) {
+        // The values lie in a list of their own, and this one says where.
+        const row: Type = { k: 'array', of: item, n: e.items.length };
+        this.emit(Op.MAKE, this.constant(this.factory(t, e.at)), Op.DUP);
+        this.push(0);
+        this.filled(row, e);
+        if (this.dies(item)) this.remember(row);
+        this.push(0);
+        this.emit(Op.MAKEREF, Op.SET, Op.DUP);
+        this.push(1);
+        this.push(e.items.length);
+        return this.emit(Op.SET);
+      }
+      const maker = this.rowMaker(t, e.items);
+      if (!maker) return this.create(t, e.items, e.at, e.names);
+      this.emit(Op.MAKE, this.constant(this.factory(t, e.at)), Op.DUP);
+      this.hand(maker, [e]);
+      return this.emit(Op.CALL, this.number(maker));
+    }
     if (t.k === 'lib') return this.create(t, e.items, e.at);
     if (e.items.length > 1) fail(e.items[1]!.at, 'Burada tek değer olur.', 'Only one value fits here.');
     if (e.items[0]) this.into(e.items[0], t);
@@ -2462,7 +2571,10 @@ class Compiler {
     } else if (!d.init) {
       this.fresh(t, d.at);
     } else if (d.init.k === 'text' && t.k === 'array') this.chars(t, d.init);
-    else this.into(d.init, t);
+    else if (d.parts && t.k === 'array') {
+      this.value(d.init);
+      this.emit(Op.COPY);
+    } else this.into(d.init, t);
     this.emit(v.where === 'local' ? Op.STORE : Op.GSTORE, v.slot);
   }
 
@@ -2471,7 +2583,7 @@ class Compiler {
     const inner = type.k === 'ref' || type.k === 'ptr' ? type.to : type;
     if (inner.k === 'auto') {
       if (!d.init || d.init.k === 'list') return fail(d.at, '"auto" için hemen bir değer gerekir: auto x = 5;', '"auto" needs a value at once: auto x = 5;');
-      const from = this.decayed(this.typeOf(d.init));
+      const from = d.parts ? this.typeOf(d.init) : this.decayed(this.typeOf(d.init));
       type = type.k === 'ref' ? { k: 'ref', to: this.typeOf(d.init) } : from;
     }
     const v: Var = { where, slot, type, isConst: d.isConst };
@@ -2505,6 +2617,11 @@ class Compiler {
       const inner = this.fits(e, to.to);
       return inner === undefined ? undefined : inner + (stays || to.gone ? 0 : 0.5);
     }
+    if (e.k === 'list' && to.k === 'struct') {
+      const item = itemOf(to);
+      if (item) return e.items.every((x) => this.fits(x, item) !== undefined) ? 1 : undefined;
+      if (this.rowMaker(to, e.items)) return 1;
+    }
     if (e.k === 'list' && to.k === 'struct') return (to.makers.length ? !e.items.length || this.chosen(to.makers, [], e.items) : e.items.length <= to.fields.length) ? 1 : undefined;
     if (e.k === 'list') return to.k === 'array' || to.k === 'struct' || to.k === 'lib' || to.k === 'ptr' ? 1 : e.items.length === 1 ? 2 : undefined;
     const from = this.typeOf(e);
@@ -2535,6 +2652,7 @@ class Compiler {
     if (sameType(from, to)) return 0;
     if (to.k !== 'struct') return undefined;
     if (isA(from, to)) return 0.5;
+    if (from.k === 'struct' && makersOf(to).length && this.chosen([], makersOf(to), [e])) return 4.5;
     if (from.k === 'struct') return to.makers.some((m) => m.params[0] && m.params.slice(1).every((p) => p.init) && !sameType(plainOf(m.params[0].type), to) && isA(from, plainOf(m.params[0].type))) ? 4 : undefined;
     const ways = to.makers.flatMap((m) => {
       const [p, ...rest] = m.params;
@@ -2604,7 +2722,7 @@ class Compiler {
         const still = line(cls).map((c) => this.program.functions.filter((f) => f.name === `${c.name}::${name}`)).find((l) => l.length) ?? [];
         if (list.length || drawn.length || still.length) return own([...list, ...still], drawn, of.of, cut >= 0);
         const field = this.typeOf(of);
-        if (field.k === 'fn') return { k: 'value', type: field };
+        if (field.k === 'fn') return { k: 'value', type: this.meet(field, args) };
         return called(field) ?? fail(of.at, `"${of.name}" bir fonksiyon değil.`, `"${of.name}" is not a function.`);
       }
       const table = t.k === 'lib' ? this.methods.get(t.name) : t.k === 'string' ? this.methods.get('String') : undefined;
@@ -2620,11 +2738,11 @@ class Compiler {
     }
     if (of.k !== 'name') {
       const t = this.typeOf(of);
-      return t.k === 'fn' ? { k: 'value', type: t } : (called(t) ?? fail(of.at, 'Bu bir fonksiyon değil.', 'This is not a function.'));
+      return t.k === 'fn' ? { k: 'value', type: this.meet(t, args) } : (called(t) ?? fail(of.at, 'Bu bir fonksiyon değil.', 'This is not a function.'));
     }
     const v = this.find(of.name);
     const vt = v && (v.type.k === 'ref' ? v.type.to : v.type);
-    if (vt) return vt.k === 'fn' ? { k: 'value', type: vt } : (called(vt) ?? fail(of.at, `"${of.name}" bir değişken, fonksiyon gibi çağrılamaz.`, `"${of.name}" is a variable and cannot be called like a function.`));
+    if (vt) return vt.k === 'fn' ? { k: 'value', type: this.meet(vt, args) } : (called(vt) ?? fail(of.at, `"${of.name}" bir değişken, fonksiyon gibi çağrılamaz.`, `"${of.name}" is a variable and cannot be called like a function.`));
     const { home } = this;
     if (home) {
       // `Animal::speak()`: the one of the class below, whatever the object brings itself.
@@ -2636,7 +2754,7 @@ class Compiler {
         if (mine.length || drawn.length) return own([...mine, ...(line(cls).map((c) => this.program.functions.filter((f) => f.name === `${c.name}::${name}`)).find((l) => l.length) ?? [])], drawn, 'this', cut >= 0);
         const field = cut < 0 ? this.field(name) : undefined;
         const type = field && plainOf(field.list.fields[field.i]!.type);
-        if (type) return type.k === 'fn' ? { k: 'value', type } : (called(type) ?? fail(of.at, `"${name}" bir fonksiyon değil.`, `"${name}" is not a function.`));
+        if (type) return type.k === 'fn' ? { k: 'value', type: this.meet(type, args) } : (called(type) ?? fail(of.at, `"${name}" bir fonksiyon değil.`, `"${name}" is not a function.`));
       }
     }
     const [list, drawn] = [this.mine(of.name), this.drawn(of.name)];
@@ -2844,6 +2962,7 @@ class Compiler {
   private number(fn: Fn): number {
     let id = this.numbers.get(fn);
     if (id === undefined) {
+      if (!fn.at.line) this.wanted.set(fn, this.at.line ? this.at : (this.wanted.get(this.fn!) ?? this.at));
       if (fn.lacks === 'none') return fail(this.at, `"${fn.name}" burada kullanılamaz: "= delete" ile yasaklanmış.`, `"${fn.name}" cannot be used here: it is forbidden with "= delete".`);
       if (!fn.body) return fail(fn.at, `"${fn.name}" fonksiyonunun içi yazılmamış.`, `The function "${fn.name}" has no body.`);
       id = this.functions.push({ name: fn.name.startsWith('[') ? 'işlev' : fn.name, start: 0, params: fn.params.length + (fn.of ? 1 : 0), locals: 0, gives: fn.ret.k !== 'void' && fn.ret.k !== 'auto' }) - 1;
@@ -2872,6 +2991,54 @@ class Compiler {
     Object.assign(this, { scopes, locals, most, breaks, continues, at, fn: outer, around, taken, mortals, temps, breakMarks, continueMarks, last });
   }
 
+  /** `[](auto a, auto b) { … }`: it is written when somebody calls it. What it takes along is settled now. */
+  private vaguely(e: Extract<Expr, { k: 'lambda' }>): Type {
+    const { fn } = e;
+    const how = takings.get(fn)!;
+    const around: Around = { fn: this.fn, scopes: this.scopes.map((m, i) => (i ? new Map(m) : m)), around: this.around, taken: this.taken };
+    this.arounds.set(fn, around);
+    const taken: Taken = { how, slot: -1, list: [] };
+    this.takes.set(fn, taken);
+    this.autos.set(fn, new Set(fn.params.flatMap((p, i) => (plainOf(p.type).k === 'auto' ? [i] : []))));
+    const own = new Set(fn.params.map((p) => p.name));
+    const used = new Set<string>();
+    const walk = (x: unknown): void => {
+      if (Array.isArray(x)) return x.forEach(walk);
+      // Types have no place in the program and are left out.
+      if (!x || typeof x !== 'object' || !('at' in x)) return;
+      const { k, name } = x as { k?: string; name?: string };
+      if (k === 'name') used.add(name!);
+      else if (k === undefined && name) own.add(name);
+      Object.values(x).forEach(walk);
+    };
+    walk(fn.body);
+    if ((how.self || how.all) && this.home) taken.list.push({ name: 'this', ref: false, v: { where: 'taken', slot: 0, type: VOID } });
+    this.from({ fn, scopes: [this.scopes[0]!], around, taken }, () => {
+      for (const name of used) if (!own.has(name)) this.near(name);
+    });
+    return { k: 'fn', ret: fn.ret, params: fn.params.map((p) => p.type), open: fn };
+  }
+  private readonly arounds = new Map<Fn, Around>();
+
+  /** Gives a lambda with `auto` the types of these values. */
+  private meet(t: Type & { k: 'fn' }, args: readonly Expr[]): Type & { k: 'fn' } {
+    const fn = t.open;
+    if (!fn || args.length !== fn.params.length) return t;
+    const first = !this.written.has(fn);
+    fn.params.forEach((p, i) => {
+      const a = args[i]!;
+      const from = plainOf(p.type).k === 'auto' || !first ? (p.type.k === 'ref' ? this.typeOf(a) : this.decayed(this.typeOf(a))) : undefined;
+      if (first && from) p.type = p.type.k === 'ref' ? { ...p.type, to: from } : from;
+      else if (from && this.autos.get(fn)?.has(i) && !sameType(from, plainOf(p.type))) fail(a.at, `Bu işlevin "auto ${p.name}" değeri ilk çağrıda ${typeName(plainOf(p.type))} türündeydi, burada ${typeName(from)}. Burada tek türle çalışır: iki ayrı işlev yaz.`, `The value "auto ${p.name}" of this function was ${typeName(plainOf(p.type))} in its first call and is ${typeName(from)} here. It works with one type only so far: write two functions.`);
+    });
+    if (first) {
+      this.aside(fn);
+      Object.assign(t, { ret: fn.ret, params: fn.params.map((p) => p.type) });
+    }
+    return t;
+  }
+  private readonly autos = new Map<Fn, Set<number>>();
+
   /** The value of a lambda. What it takes along is tied to it now. */
   private lambda(e: Extract<Expr, { k: 'lambda' }>): void {
     this.push(this.fnRef(e.fn));
@@ -2891,14 +3058,26 @@ class Compiler {
   private readonly takes = new Map<Fn, Taken>();
   private readonly written = new Set<Fn>();
 
+  /** Functions of the libraries that are written in C++, with the place where the program needs them first. */
+  private readonly wanted = new Map<Fn, Spot>();
   private write(fn: Fn): void {
     if (this.written.has(fn)) return;
     this.written.add(fn);
+    const from = this.wanted.get(fn);
+    if (!from) return this.writing(fn);
+    try {
+      this.writing(fn);
+    } catch (e) {
+      if (e instanceof SketchError && !e.problem.line) Object.assign(e.problem, { line: from.line, col: from.col, length: from.length });
+      throw e;
+    }
+  }
+  private writing(fn: Fn): void {
     const info = this.functions[this.numbers.get(fn)!]!;
     info.start = this.ops.length;
     this.at = fn.at;
     const how = takings.get(fn);
-    this.around = how && { fn: this.fn, scopes: this.scopes, around: this.around, taken: this.taken };
+    this.around = how && (this.arounds.get(fn) ?? { fn: this.fn, scopes: this.scopes, around: this.around, taken: this.taken });
     this.taken = undefined;
     this.fn = fn;
     this.mortals = [];
@@ -2917,7 +3096,7 @@ class Compiler {
     }
     if (how) {
       const slot = this.slot();
-      this.takes.set(fn, (this.taken = { how, slot, list: [] }));
+      this.takes.set(fn, (this.taken = { how, slot, list: this.takes.get(fn)?.list ?? [] }));
       if (how.all || how.self || how.names.size) {
         this.native(unbundle, 0);
         this.emit(Op.STORE, slot);
@@ -3051,7 +3230,7 @@ class Compiler {
 
   private statement(s: Stmt): void {
     this.at = s.at;
-    if (s.k !== 'block' && s.k !== 'empty') {
+    if (s.k !== 'block' && s.k !== 'empty' && s.at.line) {
       this.emit(Op.LINE, s.at.line);
       this.lines.add(s.at.line);
     }
@@ -3340,6 +3519,16 @@ function fit(v: number, t: Num): number {
   if (t.size === 8) return Math.trunc(v);
   return wrap(v >= 2 ** 53 || v <= -(2 ** 53) ? 0 : v, kindOf(t));
 }
+
+/** What a type begins with, to tell `list<int> a` from `list < 4`. */
+const KINDS = /^(const|bool|char|byte|word|short|int|long|unsigned|signed|float|double|String|string|std|vector|pair|\w+_t)$/;
+/** `std::initializer_list<T>`, and what lies in one of these types. */
+const isRow = (shape: object | undefined): boolean => (shape as { name?: string } | undefined)?.name === 'std::initializer_list';
+const itemOf = (t: Type): Type | undefined => (t.k === 'struct' && isRow(t.made?.from) ? (t.made!.args[0] as Type) : undefined);
+/** Its constructors that are templates. */
+const makersOf = (t: Struct): Template[] => t.templates?.filter((x) => x.maker) ?? [];
+/** Some of what it takes is not known yet. */
+const vague = (fn: Fn): boolean => fn.params.some((p) => plainOf(p.type).k === 'auto');
 
 /** `std::move(x)`: nobody needs the value any more. */
 const isGone = (e: Expr): boolean => e.k === 'cast' && !!e.gone;

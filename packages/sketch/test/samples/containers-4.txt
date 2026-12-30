@@ -1,0 +1,54 @@
++red
+red on
++blue
+-blue
+empty
+5
+red on
+-red
++green
+2
+1
+-green
+7.00
+9.00
+12.00
+2
+0
+-1
+27
+0.75
+5
+4
+8
+3
+2
+0
+2147483647
+255
+-32768
+1
+hello world!
+12
+world
+6
+1
+Hello world!?42
+Hello
+1
+124
+>> Hello
+<Hello
+cake4.00
+tea2.50
+fig
+pear
+apple
+CBA
+CBAx
+a
+bb
+ccc
+8
+three
+15

@@ -106,7 +106,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 <details>
 <summary><b>Henüz çalışmayanlar</b></summary>
 
-- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Hata yakalama (`try`) ve `std::` ile gelen `vector` gibi listeler henüz çalışmaz; program hangi satır olduğunu söyler.
+- Programı bir yorumlayıcı çalıştırır. Çalıştırdığı her şey gerçek karttaki sonucu verir (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. `std::vector`, `map`, `set`, `queue`, `string`, `unique_ptr`, `sort` ve benzerleri AVR çipli küçük kartlar dışında her kartta çalışır; o kartların kendi derleyicisinde de yoktur. Hata yakalama (`try`), `std::thread`, `std::bind` ve akışlar (`std::cout`) henüz çalışmaz; program satırını söyler.
 - `PORTB`, `TCCR1A` ve `ISR(...)` gibi yazmaçlar ATmega328P, ATmega2560, ATmega32U4 ve ATtiny85 çipli kartlarda çalışır. I2C ve EEPROM yazmaçları ile öteki çiplerin yazmaçları henüz yok.
 - FreeRTOS'un görevleri, kuyrukları, semaforları ve zamanlayıcıları ESP32'de (iki çekirdekte) ve Uno'da çalışır. Görevin yığınındaki baytlar sayılmaz; biraz küçük kalan yığın burada fark edilmez.
 - MicroPython, 1.25 sürümü gibi davranır; ESP32, ESP8266 ya da Pico çipi taşıyan kartlarda çalışır.
