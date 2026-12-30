@@ -4,6 +4,7 @@ import { itemsTarget, WIRE_TONES, type Target } from '@coff/canvas';
 import { useMemo, type ReactNode } from 'react';
 import { MOD } from '../files.ts';
 import { edit, go, useText } from '../store.ts';
+import { SWAP } from '../texts-swap.ts';
 import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
@@ -17,6 +18,8 @@ interface Props {
   onPick: (t: Target | null) => void;
   onPoint: (pins: End[]) => void;
   onWire: (from: End) => void;
+  /** Asks for another board in the place of this one. */
+  onSwap: (uid: string) => void;
   /** Only while the power is on. */
   power?: PowerState | null;
   /** Stands here while nothing is picked, in place of the circuit. */
@@ -248,7 +251,7 @@ function PlacedList({ project, items, uids, onPick }: Pick<Props, 'project' | 'i
 }
 
 function ItemCard(props: Props & { placed: Placed; item: Item }) {
-  const { project, items, placed, item, onPick, onPoint, power } = props;
+  const { project, items, placed, item, onPick, onPoint, onSwap, power } = props;
   const text = useText();
   const change = (next: Partial<Placed>, group = '') => edit({ ...project, items: project.items.map((i) => (i.uid === placed.uid ? { ...i, ...next } : i)) }, group);
   const rename = (name: string) => {
@@ -261,6 +264,7 @@ function ItemCard(props: Props & { placed: Placed; item: Item }) {
       {power && item.category !== 'breadboard' && <ItemNow {...power} placed={placed} item={item} />}
       <p className="lead">{text(item.summary)}</p>
       <div className="actions">
+        {item.kind === 'board' && <Button look="main" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(placed.uid)} />}
         <ItemButtons {...props} uids={[placed.uid]} />
       </div>
       {item.kind === 'part' && item.category !== 'breadboard' && <AutoWire project={project} items={items} placed={placed} item={item} />}

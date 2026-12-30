@@ -251,6 +251,18 @@ export async function openProject(project: Project, id = newId(), note?: Text): 
   if (note) setTimeout(say, 50, note);
 }
 
+let swapWanted = false;
+/** The desk asks for another board as soon as the next circuit is open. */
+export const wantSwap = (): void => {
+  swapWanted = true;
+};
+/** Says once whether it should ask. */
+export const takeSwap = (): boolean => {
+  const was = swapWanted;
+  swapWanted = false;
+  return was;
+};
+
 export const newProject = (): Promise<void> => openProject(emptyProject(''));
 
 /** A circuit written as text, ours or Wokwi's, with its items loaded. */

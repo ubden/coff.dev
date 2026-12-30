@@ -8,6 +8,8 @@ const PATHS = {
   minus: 'M5 12h14',
   fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
   turn: 'M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5',
+  swap: 'M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4',
+  to: 'M4 12h15M13 6l6 6-6 6',
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
   wire: 'M4 6v4a4 4 0 0 0 4 4h8a4 4 0 0 1 4 4M4 3v3M20 18v3',

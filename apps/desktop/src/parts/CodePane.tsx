@@ -7,6 +7,7 @@ import { MOD } from '../files.ts';
 import { readPlot } from '../plot.ts';
 import type { Loaded, Run } from '../run.ts';
 import { useApp, useText } from '../store.ts';
+import { SWAP } from '../texts-swap.ts';
 import { STARTER, STARTER_PYTHON, T } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';
 import { Editor, type EditorHandle, type Help } from './Editor.tsx';
@@ -21,6 +22,7 @@ interface Props {
   picked: string | undefined;
   onCode: (uid: string, code: string) => void;
   onLanguage: (uid: string, language: Language, code: string) => void;
+  onSwap: (uid: string) => void;
   /** Switches the power on or off. */
   onPower: (on: boolean) => void;
   onClose: () => void;
@@ -70,7 +72,7 @@ export function CodePane(props: Props) {
   );
 }
 
-function BoardCode({ placed, item, run, onCode, onLanguage, onPower, onClose, children }: Props & { placed: Placed; item: Item; children: React.ReactNode }) {
+function BoardCode({ placed, item, run, onCode, onLanguage, onSwap, onPower, onClose, children }: Props & { placed: Placed; item: Item; children: React.ReactNode }) {
   const text = useText();
   const lang = useApp((s) => s.lang);
   const { uid } = placed;
@@ -106,6 +108,7 @@ function BoardCode({ placed, item, run, onCode, onLanguage, onPower, onClose, ch
     <>
       <header>
         {children}
+        <Button look="plain" icon="swap" label={text(SWAP.title)} onClick={() => onSwap(uid)} />
         {speaksPython(item) && (
           <select
             aria-label={text(T.programLanguage)}

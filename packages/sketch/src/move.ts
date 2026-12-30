@@ -1,0 +1,707 @@
+import type { Item, Text } from '@coff/catalog';
+import type { PinUse } from '@coff/project';
+import { boardOf, type Board } from './board.ts';
+import { HEADERS } from './libraries/index.ts';
+import type { Library } from './library.ts';
+
+/** A line that a person has to look at after the board was changed. */
+export interface Left {
+  line: number;
+  text: Text;
+}
+
+export interface Moved {
+  code: string;
+  /** How many places in the program were changed. */
+  changes: number;
+  left: Left[];
+}
+
+interface Token {
+  t: string;
+  k: 'name' | 'number' | 'op' | 'text';
+  /** Where it stands in the program, -1 for signs that are not in it. */
+  at: number;
+}
+
+interface Fn {
+  name: string;
+  /** Class it belongs to. */
+  of?: string;
+  params: string[];
+  /** Tokens of the name and of the last bracket. */
+  from: number;
+  to: number;
+  /** Fields that a constructor fills before its body: name, tokens of the value. */
+  fills: { name: string; from: number; to: number }[];
+}
+
+/** A loop that counts through pins. */
+interface Loop {
+  /** Token of `for` and of the bracket that closes its head. */
+  from: number;
+  to: number;
+  type: string;
+  name: string;
+  pins: number[];
+}
+
+interface Found {
+  /** Places where a pin is written, and which one. */
+  spots: Map<number, { at: number; length: number; pin: number; interrupt?: boolean }>;
+  uses: Map<number, PinUse>;
+  loops: Loop[];
+  left: Left[];
+  tokens: Token[];
+}
+
+const t = (tr: string, en: string): Text => ({ tr, en });
+const REASONS = {
+  counted: t('Pin burada hesapla bulunuyor. Yeni pine göre elle düzelt.', 'The pin is calculated here. Change it by hand for the new pins.'),
+  register: t('Bu satır yalnız eski kartın çipinde çalışır.', 'This line only works on the chip of the old board.'),
+  noPin: t('Bu pin için yeni kartta uygun yer yok.', 'The new board has no suitable place for this pin.'),
+  bits: t('Eski kart 0 ile 4095 arası ölçüyordu, bu kart 0 ile 1023 arası ölçer. Sayıları dörde böl.', 'The old board measured from 0 to 4095, this one from 0 to 1023. Divide the numbers by four.'),
+};
+
+const OPS = ['<<=', '>>=', '->', '++', '--', '<<', '>>', '<=', '>=', '==', '!=', '&&', '||', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '::'];
+const CLIKE = /\s+|\\\r?\n|\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|(R"([^()\\ ]*)\([\s\S]*?\)\2"|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|([A-Za-z_$][\w$]*)|(\d[\w.']*)|([\s\S])/gy;
+const PYTHON = /[^\S\n]+|\\\r?\n|#[^\n]*|([rbuf]{0,2}"""[\s\S]*?(?:"""|$)|[rbuf]{0,2}'''[\s\S]*?(?:'''|$)|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?)|([A-Za-z_]\w*)|(\d[\w.]*)|([\s\S])/gy;
+
+/** Words, numbers and signs with their places. A `#define` becomes `NAME = value ;` behind the rest. */
+function read(code: string, python: boolean): Token[] {
+  const out: Token[] = [];
+  const defines: Token[] = [];
+  const way = new RegExp(python ? PYTHON : CLIKE);
+  const step = (list: Token[], until = code.length): void => {
+    while (way.lastIndex < until) {
+      const at = way.lastIndex;
+      const m = way.exec(code);
+      if (!m) break;
+      const [text, name, number, sign] = python ? [m[1], m[2], m[3], m[4]] : [m[1], m[3], m[4], m[5]];
+      if (text !== undefined) list.push({ t: m[0], k: 'text', at });
+      else if (name !== undefined) list.push({ t: name, k: 'name', at });
+      else if (number !== undefined) list.push({ t: number, k: 'number', at });
+      else if (sign !== undefined) {
+        if (!python && sign === '#') {
+          directive(at);
+          continue;
+        }
+        const long = OPS.find((o) => code.startsWith(o, at));
+        if (long) way.lastIndex = at + long.length;
+        list.push({ t: long ?? sign, k: 'op', at });
+      }
+    }
+  };
+  const directive = (at: number): void => {
+    let end = at;
+    do end = code.indexOf('\n', end + 1);
+    while (end > 0 && /\\\r?$/.test(code.slice(at, end)));
+    if (end < 0) end = code.length;
+    const m = /^#\s*define\s+([A-Za-z_]\w*)[^\S\n]+/.exec(code.slice(at, end));
+    if (m) {
+      way.lastIndex = at + m[0].length;
+      const body: Token[] = [];
+      step(body, end);
+      if (body.length) defines.push({ t: m[1]!, k: 'name', at: -1 }, { t: '=', k: 'op', at: -1 }, ...body, { t: ';', k: 'op', at: -1 });
+    }
+    way.lastIndex = end;
+  };
+  way.lastIndex = 0;
+  step(out);
+  return [...out, { t: ';', k: 'op', at: -1 }, ...defines];
+}
+
+const INPUT: PinUse = {};
+const OUTPUT: PinUse = { drives: true };
+/** Functions of every board whose first value is a pin. */
+const CORE: Record<string, PinUse> = {
+  digitalWrite: OUTPUT, digitalRead: INPUT, analogRead: { reads: true }, analogReadMilliVolts: { reads: true }, analogWrite: { drives: true, pulses: true }, tone: OUTPUT, noTone: OUTPUT, pulseIn: INPUT, pulseInLong: INPUT, digitalPinToInterrupt: { wakes: true },
+  touchRead: INPUT, dacWrite: OUTPUT, ledcAttach: { drives: true, pulses: true }, ledcAttachPin: { drives: true, pulses: true }, ledcWriteTone: OUTPUT, digitalToggle: OUTPUT,
+};
+/** Names that libraries give to their values when these are pins. */
+const PIN = /^pin\d?$|Pin$|^(?:sda|scl|sck|sclk|miso|mosi|ss|cs|dc|rst|reset|clock|data|select|busy|irq|rs|rw|enable|d[0-7]|rx|tx|dio0|rowPins|columnPins)$/;
+/** Methods that take pins. The others may have values with the same names. */
+const SETTERS = /^(?:begin|attach|setup|setPins|setPin|setReceivePin|setEnablePin)$/;
+/** Chips with pins of their own: these numbers are not pins of the board. */
+const OWN_PINS = /^(?:Adafruit_MCP23|PCF8574|Adafruit_PCF8574|Adafruit_PWMServoDriver|BluetoothSerial)/;
+const REGISTER = /^(?:(?:PORT|DDR|PIN)[A-L]|TCCR\d\w|TCNT\d|OCR\d\w|ICR\d|TIMSK\d?|TIFR\d?|ADCSRA|ADCSRB|ADMUX|ADCH|ADCL|EICRA|EIMSK|PCICR|PCMSK\d|SPCR|SPSR|SPDR|TWBR|UBRR0?|UCSR0\w|ISR)$/;
+const KEYWORDS = /^(?:if|else|while|for|switch|return|case|do|sizeof|new|delete|catch|and|or|not|in|print)$/;
+
+/** Where pins stand in a program, and what it does with them. */
+function find(code: string, from: Item, python: boolean): Found {
+  const board = boardOf(from)!;
+  const tokens = read(code, python);
+  const n = tokens.length;
+  const is = (i: number, text: string) => tokens[i]?.t === text && tokens[i]!.k !== 'text';
+  const lineOf = (i: number): number => {
+    let j = i;
+    while (j > 0 && tokens[j]!.at < 0) j--;
+    return code.slice(0, tokens[j]?.at ?? 0).split('\n').length;
+  };
+
+  // Partners of the brackets
+  const partner = new Map<number, number>();
+  const open: number[] = [];
+  for (let i = 0; i < n; i++) {
+    if (tokens[i]!.k !== 'op') continue;
+    if ('([{'.includes(tokens[i]!.t)) open.push(i);
+    else if (')]}'.includes(tokens[i]!.t)) {
+      const o = open.pop();
+      if (o === undefined) continue;
+      partner.set(o, i);
+      partner.set(i, o);
+    }
+  }
+  const closes = (i: number): number => partner.get(i) ?? n;
+  /** Parts between commas. */
+  const split = (a: number, b: number): [number, number][] => {
+    if (a >= b) return [];
+    const out: [number, number][] = [];
+    let start = a;
+    for (let i = a; i < b; i++) {
+      if (partner.has(i) && closes(i) > i) i = closes(i);
+      else if (is(i, ',')) {
+        out.push([start, i]);
+        start = i + 1;
+      }
+    }
+    if (start < b) out.push([start, b]);
+    return out;
+  };
+  /** Where a value ends that starts here. */
+  const endOf = (a: number): number => {
+    for (let i = a; i < n; i++) {
+      if (partner.has(i) && closes(i) > i) i = closes(i);
+      else if (tokens[i]!.k === 'op' && (/^[;,)\]}]$/.test(tokens[i]!.t) || (python && tokens[i]!.t === '\n'))) return i;
+    }
+    return n;
+  };
+
+  const spots: Found['spots'] = new Map();
+  const uses: Found['uses'] = new Map();
+  const loops: Loop[] = [];
+  const left = new Map<number, Left>();
+  const leave = (i: number, text: Text) => {
+    const line = lineOf(i);
+    if (!left.has(line)) left.set(line, { line, text });
+  };
+
+  // Functions and classes
+  const classes = new Map<string, { from: number; to: number; fields: string[] }>();
+  if (!python)
+    for (let i = 0; i < n; i++) {
+      if (!is(i, 'struct') && !is(i, 'class')) continue;
+      const name = tokens[i + 1];
+      let b = i + 2;
+      while (b < n && !is(b, '{') && !is(b, ';')) b++;
+      if (name?.k !== 'name' || !is(b, '{')) continue;
+      const fields: string[] = [];
+      for (let j = b + 1; j < closes(b); j++) {
+        if (partner.has(j) && closes(j) > j) {
+          j = closes(j);
+          continue;
+        }
+        const next = tokens[j + 1]?.t;
+        if (tokens[j]!.k === 'name' && (next === ';' || next === ',' || next === '=' || next === '[')) {
+          fields.push(tokens[j]!.t);
+          if (next === '=') j = endOf(j + 2) - 1;
+        }
+      }
+      classes.set(name.t, { from: b, to: closes(b), fields });
+    }
+  const classAt = (i: number) => [...classes].find(([, c]) => i > c.from && i < c.to)?.[0];
+  const functions: Fn[] = [];
+  for (let i = 0; i < n; i++) {
+    if (tokens[i]!.k !== 'name' || !is(i + 1, '(') || KEYWORDS.test(tokens[i]!.t)) continue;
+    const end = closes(i + 1);
+    const params = split(i + 2, end).map(([a, b]) => {
+      for (let j = a; j < b; j++) if (is(j, '=') || is(j, '[') || (python && is(j, ':'))) b = j;
+      return tokens[b - 1]?.k === 'name' ? tokens[b - 1]!.t : '';
+    });
+    if (python) {
+      if (!is(i - 1, 'def')) continue;
+      // The body reaches to the next line that is not further in than `def`.
+      const indent = /[^\S\n]*$/.exec(code.slice(0, tokens[i - 1]!.at))![0].length;
+      let j = end;
+      for (; j < n; j++) if (is(j, '\n') && tokens[j + 1] && !is(j + 1, '\n') && tokens[j + 1]!.at >= 0 && /[^\S\n]*$/.exec(code.slice(0, tokens[j + 1]!.at))![0].length <= indent) break;
+      functions.push({ name: tokens[i]!.t, params: params.filter((p) => p !== 'self'), from: i, to: j, fills: [] });
+      continue;
+    }
+    let b = end + 1;
+    while (tokens[b]?.k === 'name' && /^(?:const|override|noexcept|IRAM_ATTR)$/.test(tokens[b]!.t)) b++;
+    const fills: Fn['fills'] = [];
+    if (is(b, ':') && !is(i - 1, '?'))
+      for (b++; tokens[b]?.k === 'name' && (is(b + 1, '(') || is(b + 1, '{')); ) {
+        fills.push({ name: tokens[b]!.t, from: b + 2, to: closes(b + 1) });
+        b = closes(b + 1) + 1;
+        if (!is(b, ',')) break;
+        b++;
+      }
+    if (!is(b, '{')) continue;
+    const of = is(i - 1, '::') ? tokens[i - 2]!.t : classAt(i);
+    functions.push({ name: tokens[i]!.t, ...(of && { of }), params, from: i, to: closes(b), fills });
+  }
+  const functionAt = (i: number): Fn | undefined => functions.find((f) => i > f.from && i < f.to);
+  const defined = (i: number): boolean => functions.some((f) => f.from === i);
+
+  // Libraries: what their classes are called, and which objects are of which class
+  const known = new Map<string, NonNullable<Library['classes']>[string]>();
+  const kinds = new Map<string, string>();
+  const take = (name: string, deep = 0): void => {
+    const lib = HEADERS[name];
+    if (!lib || deep > 4) return;
+    for (const [c, cls] of Object.entries(lib.classes ?? {})) known.set(c, cls);
+    for (const [o, [c]] of Object.entries(lib.objects ?? {})) kinds.set(o, c);
+    for (const more of lib.needs ?? []) take(more, deep + 1);
+  };
+  for (const m of code.matchAll(/^[^\S\n]*#\s*include\s*[<"]([^>"]+)[>"]/gm)) take(m[1]!);
+  const isClass = (name: string) => known.has(name) || classes.has(name);
+  for (let i = 0; i < n; i++) if (tokens[i]!.k === 'name' && isClass(tokens[i]!.t)) for (let j = i + 1; j < n && (tokens[j]!.k === 'name' || /^[*&]$/.test(tokens[j]!.t)); j++) if (tokens[j]!.k === 'name' && !defined(j)) kinds.set(tokens[j]!.t, tokens[i]!.t);
+
+  const use = (pin: number, how: PinUse): void => void uses.set(pin, { ...uses.get(pin), ...how });
+  const place = (i: number, pin: number, how: PinUse, interrupt = false): void => {
+    const { at, t } = tokens[i]!;
+    if (at < 0 || !board.ids.has(pin)) return;
+    spots.set(at, { at, length: t.length, pin, ...(interrupt && { interrupt }) });
+    use(pin, how);
+  };
+
+  /** Follows a value back to the numbers in it. */
+  const mark = (a: number, b: number, how: PinUse): void => {
+    while (a < b && is(a, '(') && closes(a) === b - 1) (a++, b--);
+    // A type in front: (uint8_t)5, uint8_t(5)
+    if (is(a, '(') && closes(a) < b - 1 && split(a + 1, closes(a)).length === 1 && tokens.slice(a + 1, closes(a)).every((x) => x.k === 'name') && !/^[-+*/%<>=?&|]/.test(tokens[closes(a) + 1]!.t)) return mark(closes(a) + 1, b, how);
+    const first = tokens[a];
+    if (!first || a >= b) return;
+    if (b - a === 1) {
+      if (first.k === 'number') {
+        const v = Number(first.t.replace(/[uUlL']+$/g, ''));
+        if (Number.isInteger(v)) place(a, v, how);
+      } else if (first.k === 'name') {
+        const v = first.t === 'LED_BUILTIN' ? undefined : board.names[first.t];
+        if (v !== undefined) place(a, v, how);
+        else follow(first.t, functionAt(a), how);
+      }
+      return;
+    }
+    if (is(a, '-') && tokens[a + 1]?.k === 'number') return;
+    if (is(a, '{') || (python && (is(a, '[') || is(a, '(')) && closes(a) === b - 1)) return void split(a + 1, closes(a)).forEach(([x, y]) => mark(x, y, how));
+    if (first.k === 'name' && is(a + 1, '[') && closes(a + 1) === b - 1) return follow(first.t, functionAt(a), how);
+    if (first.k === 'name' && is(a + 1, '(') && closes(a + 1) === b - 1) {
+      if (first.t === 'digitalPinToInterrupt') return mark(a + 2, b - 1, { ...how, wakes: true });
+      if (/^(?:u?int(?:8|16|32)_t|byte|int|gpio_num_t|tuple|list)$/.test(first.t)) return mark(a + 2, b - 1, how);
+      // Slots of their own: Pin(5) in PWM(Pin(5)).
+      if (python) return;
+    }
+    if (is(b - 2, '.') || is(b - 2, '->')) return field(tokens[b - 1]!.t, how);
+    let depth = 0;
+    for (let i = a; i < b; i++) {
+      if (partner.has(i)) depth += closes(i) > i ? 1 : -1;
+      if (depth || !is(i, '?')) continue;
+      let c = i + 1;
+      while (c < b && !is(c, ':')) c++;
+      mark(i + 1, c, how);
+      mark(c + 1, b, how);
+      return;
+    }
+    // Calculated from names of pins: a person has to look at it.
+    if (tokens.slice(a, b).some((x) => x.k === 'name' || x.k === 'number')) leave(a, REASONS.counted);
+  };
+
+  /** A value in a struct or an object. */
+  const field = (name: string, how: PinUse): void => {
+    follow(name, undefined, how);
+    for (const [cls, { fields }] of classes) {
+      const k = fields.indexOf(name);
+      if (k < 0) continue;
+      for (let i = 0; i < n; i++) {
+        if (!is(i, cls) || tokens[i + 1]?.k !== 'name') continue;
+        let b = i + 2;
+        const list = is(b, '[');
+        if (list) b = closes(b) + 1;
+        if (is(b, '=')) b++;
+        if (!is(b, '{')) continue;
+        const rows = list ? split(b + 1, closes(b)).filter(([x]) => is(x, '{')).map(([x]) => x) : [b];
+        for (const row of rows) {
+          const cell = split(row + 1, closes(row))[k];
+          if (cell) mark(cell[0], cell[1], how);
+        }
+      }
+    }
+  };
+
+  /** What was asked about each name already. */
+  const seen = new Map<string, PinUse>();
+  const follow = (name: string, fn: Fn | undefined, how: PinUse): void => {
+    const local = fn && (fn.params.includes(name) || declared(name, fn.from, fn.to)) ? fn : undefined;
+    const key = `${name}@${local?.from ?? ''}`;
+    const before = seen.get(key);
+    const all = { ...before, ...how };
+    if (before && Object.keys(all).every((k) => k in before)) return;
+    seen.set(key, all);
+    const [a, b] = local ? [local.from, local.to] : [0, n];
+    const heads: [number, number][] = [];
+    if (!python)
+      for (let i = a; i < b; i++) {
+        if (!is(i, 'for') || !is(i + 1, '(')) continue;
+        const end = closes(i + 1);
+        const loop = counts(i, end, name);
+        if (loop === undefined) continue;
+        heads.push([i, end]);
+        if (loop === null) leave(i, REASONS.counted);
+        else {
+          if (!loops.some((l) => l.from === i)) loops.push(loop);
+          for (const pin of loop.pins) use(pin, all);
+        }
+      }
+    for (let i = a; i < b; i++) {
+      const head = heads.find(([x, y]) => i > x && i < y);
+      if (head) i = head[1];
+      if (!is(i, name) || tokens[i]!.k !== 'name') continue;
+      if ((is(i - 1, '.') || is(i - 1, '->')) && !is(i - 2, 'this') && !is(i - 2, 'self')) continue;
+      if (!local && !defined(i)) {
+        // Somewhere else the same name may belong to another value.
+        const inside = functionAt(i);
+        if (inside && inside.params.includes(name) && !is(i - 1, '->') && !is(i - 1, '.')) continue;
+      }
+      if (is(i + 1, '=') && !functions.some((f) => i > f.from && i < closes(f.from + 1))) mark(i + 2, endOf(i + 2), all);
+      else if (is(i + 1, '[')) {
+        let c = closes(i + 1);
+        while (is(c + 1, '[')) c = closes(c + 1);
+        if (is(c + 1, '=')) mark(c + 2, endOf(c + 2), all);
+        else if (is(c + 1, '{')) mark(c + 1, closes(c + 1) + 1, all);
+      } else if (tokens[i - 1]?.k === 'name' && !KEYWORDS.test(tokens[i - 1]!.t) && (is(i + 1, '{') || is(i + 1, '(')) && !defined(i)) mark(i + 2, closes(i + 1), all);
+      else if (/^(?:\+\+|--|\+=|-=)$/.test(tokens[i + 1]?.t ?? '') || is(i - 1, '++') || is(i - 1, '--')) leave(i, REASONS.counted);
+      else if (python && is(i - 1, 'for') && is(i + 1, 'in')) {
+        const from = i + 2;
+        let to = from;
+        while (to < n && !is(to, ':') && !is(to, ']') && !is(to, ')') && !is(to, 'if') && !is(to, '\n')) to = partner.has(to) && closes(to) > to ? closes(to) + 1 : to + 1;
+        if (is(from, 'range')) leave(from, REASONS.counted);
+        else mark(from, to, all);
+      } else if (!python && is(i + 1, ':') && !is(i - 1, '?') && tokens[i - 1]?.k === 'name') {
+        // for (int pin : PINS)
+        const end = tokens.findIndex((x, j) => j > i && x.t === ')');
+        mark(i + 2, end, all);
+      }
+    }
+    for (const f of functions) for (const fill of local ? [] : f.fills) if (fill.name === name) mark(fill.from, fill.to, all);
+    const index = local?.params.indexOf(name) ?? -1;
+    if (local && index >= 0) calls(local, index, all);
+  };
+
+  const declared = (name: string, a: number, b: number): boolean => {
+    for (let i = a + 1; i < b; i++) {
+      if (!is(i, name) || tokens[i]!.k !== 'name') continue;
+      if (python ? is(i + 1, '=') || is(i - 1, 'for') : tokens[i - 1]!.k === 'name' && !KEYWORDS.test(tokens[i - 1]!.t)) return true;
+    }
+    return false;
+  };
+
+  /** Reads `for (int pin = 2; pin <= 7; pin++)`. Null when it counts in another way, undefined when it is not about this name. */
+  const counts = (i: number, end: number, name: string): Loop | null | undefined => {
+    const parts: [number, number][] = [];
+    let start = i + 2;
+    for (let j = i + 2; j <= end; j++)
+      if (is(j, ';') || j === end) {
+        parts.push([start, j]);
+        start = j + 1;
+      }
+    if (parts.length !== 3) return undefined;
+    const [set, test, step] = parts as [[number, number], [number, number], [number, number]];
+    const at = tokens.slice(set[0], set[1]).findIndex((x) => x.t === '=');
+    if (at < 1 || !is(set[0] + at - 1, name)) return undefined;
+    const a = fixed(set[0] + at + 1, set[1]);
+    const b = fixed(test[0] + 2, test[1]);
+    const op = tokens[test[0] + 1]?.t;
+    const words = tokens.slice(step[0], step[1]).map((x) => x.t);
+    const by = words.join('') === `${name}++` || words.join('') === `++${name}` ? 1 : words.join('') === `${name}--` || words.join('') === `--${name}` ? -1 : words[0] === name && words[1] === '+=' ? Number(words[2]) : words[0] === name && words[1] === '-=' ? -Number(words[2]) : NaN;
+    if (a === undefined || b === undefined || !is(test[0], name) || !by || !/^[<>]=?$/.test(op ?? '')) return null;
+    const pins: number[] = [];
+    for (let v = a; pins.length < 80 && (op === '<' ? v < b : op === '<=' ? v <= b : op === '>' ? v > b : v >= b); v += by) pins.push(v);
+    // The number also picks something out of a list: then the order matters.
+    const body = is(end + 1, '{') ? closes(end + 1) : endOf(end + 1);
+    for (let j = end + 1; j < body; j++) if (is(j, name) && (/^[-+*/%]$/.test(tokens[j + 1]?.t ?? '') || /^[-+*/%[]$/.test(tokens[j - 1]?.t ?? ''))) return null;
+    const type = tokens.slice(set[0], set[0] + at - 1).map((x) => x.t).join(' ') || 'int';
+    return { from: i, to: end, type, name, pins };
+  };
+
+  /** A number that is written there, or has a name. */
+  const fixed = (a: number, b: number, deep = 0): number | undefined => {
+    if (b - a !== 1 || deep > 5) return undefined;
+    const x = tokens[a]!;
+    if (x.k === 'number') return Number(x.t.replace(/[uUlL']+$/g, ''));
+    if (x.k !== 'name') return undefined;
+    if (board.names[x.t] !== undefined) return board.names[x.t];
+    const i = tokens.findIndex((y, j) => y.t === x.t && y.k === 'name' && is(j + 1, '='));
+    return i < 0 ? undefined : fixed(i + 2, endOf(i + 2), deep + 1);
+  };
+
+  /** Everything that is handed to this value of an own function. */
+  const calls = (fn: Fn, index: number, how: PinUse): void => {
+    const hand = (o: number) => {
+      const args = split(o + 1, closes(o));
+      const arg = args[index];
+      // In a declaration a type and a name stand there.
+      if (arg && !(arg[1] - arg[0] > 1 && tokens.slice(arg[0], arg[1]).every((x) => x.k === 'name'))) mark(arg[0], arg[1], how);
+    };
+    const makes = fn.of === fn.name;
+    for (let i = 0; i < n; i++) {
+      if (!is(i, fn.name) || tokens[i]!.k !== 'name' || defined(i)) continue;
+      if (makes) {
+        if (is(i + 1, '(')) hand(i + 1);
+        else if (tokens[i + 1]?.k === 'name') {
+          let j = i + 1;
+          for (;;) {
+            if (is(j + 1, '(') || is(j + 1, '{')) hand(j + 1);
+            else if (is(j + 1, '[')) {
+              let b = closes(j + 1) + 1;
+              if (is(b, '=')) b++;
+              if (is(b, '{')) for (const [x] of split(b + 1, closes(b))) if (is(x, '{')) hand(x);
+            }
+            const next = endOf(j + 1);
+            if (!is(next, ',') || tokens[next + 1]?.k !== 'name') break;
+            j = next + 1;
+          }
+        }
+        continue;
+      }
+      if (!is(i + 1, '(')) continue;
+      if (is(i - 1, '.') || is(i - 1, '->')) {
+        const owner = is(i - 2, ']') ? partner.get(i - 2)! - 1 : i - 2;
+        if (fn.of && kinds.get(tokens[owner]?.t ?? '') !== fn.of && !python) continue;
+      } else if (is(i - 1, '::')) continue;
+      hand(i + 1);
+    }
+  };
+
+  /** Values of a library function that are pins. The same name can take more or fewer values. */
+  const pinsOf = (signatures: string[], count: number, cls: string, method: string): number[] => {
+    for (const s of signatures) {
+      const params = /\((.*)\)$/.exec(s)![1]!.split(/,\s*/).filter(Boolean);
+      const least = params.filter((p) => !p.includes('=')).length;
+      if (count < least || count > params.length) continue;
+      const found = params.flatMap((p, k) => {
+        const m = /^(.*?)\s*(\w+)(?:\s*=.*)?$/.exec(p)!;
+        if (/bool|text|float|function/.test(m[1]!)) return [];
+        const chip = (cls === 'FS' && method === 'begin' && (count === 1 ? k === 0 : k === 1 && !/bool|text/.test(m[1]!))) || (cls === 'Encoder' && !method);
+        return PIN.test(m[2]!) || chip ? [k] : [];
+      });
+      return found;
+    }
+    return [];
+  };
+
+  if (python) {
+    for (let i = 0; i < n; i++) {
+      if (tokens[i]!.k !== 'name' || !is(i + 1, '(') || is(i - 1, 'def')) continue;
+      const word = tokens[i]!.t;
+      if (!/^(?:Pin|ADC|PWM|TouchPad|DAC)$/.test(word)) continue;
+      const [first, ...rest] = split(i + 2, closes(i + 1));
+      if (!first || (is(first[0], 'Pin') && word !== 'Pin') || (is(first[0], 'machine') && word !== 'Pin')) continue;
+      const out = rest.some(([a, b]) => tokens.slice(a, b).some((x) => x.t === 'OUT' || x.t === 'PULL_UP' || x.t === 'PULL_DOWN' || x.t === 'OPEN_DRAIN'));
+      const outer = is(i - 1, '(') ? tokens[i - 2]?.t : is(i - 1, '.') && is(i - 3, '(') ? tokens[i - 4]?.t : undefined;
+      const what = word === 'Pin' ? (outer ?? '') : word;
+      mark(first[0], first[1], what === 'ADC' ? { reads: true } : what === 'PWM' || what === 'NeoPixel' ? { drives: true, pulses: true } : out || word === 'DAC' ? OUTPUT : INPUT);
+    }
+    return { spots, uses, loops, left: [...left.values()], tokens };
+  }
+
+  const interrupts = new Map<number, number>();
+  for (const [pin, ids] of board.ids) for (const id of ids) for (const f of from.pins.find((p) => p.id === id)?.functions ?? []) if (/^INT\d+$/.test(f)) interrupts.set(Number(f.slice(3)), pin);
+
+  for (let i = 0; i < n; i++) {
+    const x = tokens[i]!;
+    if (x.k !== 'name') continue;
+    if (REGISTER.test(x.t) && board.chip.family === 'avr') {
+      leave(i, REASONS.register);
+      continue;
+    }
+    const member = is(i - 1, '.') || is(i - 1, '->');
+    // FastLED.addLeds<WS2812B, 6, GRB>(leds, 60)
+    if (member && x.t === 'addLeds' && is(i + 1, '<')) {
+      const end = tokens.findIndex((y, j) => j > i && y.t === '>');
+      const args = split(i + 2, end);
+      for (const [a, b] of args.slice(1, args.length > 3 ? 3 : 2)) mark(a, b, { drives: true });
+      continue;
+    }
+    if (x.t === 'LED_BUILTIN' && board.names['LED_BUILTIN'] !== undefined) {
+      place(i, board.names['LED_BUILTIN'], OUTPUT);
+      continue;
+    }
+    if (!member && is(i + 1, '(') && !defined(i)) {
+      const args = split(i + 2, closes(i + 1));
+      const [first, second, third] = args;
+      if (x.t === 'pinMode' && first) {
+        const how = second ? tokens.slice(second[0], second[1]).map((y) => y.t).join('') : '';
+        mark(first[0], first[1], /^(?:INPUT|0)$/.test(how) ? INPUT : OUTPUT);
+      } else if (x.t === 'attachInterrupt' && first && first[1] - first[0] === 1 && tokens[first[0]]!.k === 'number') {
+        const pin = interrupts.get(Number(tokens[first[0]]!.t));
+        if (pin !== undefined && board.chip.family === 'avr') place(first[0], pin, { wakes: true }, true);
+        else mark(first[0], first[1], { wakes: true });
+      } else if ((x.t === 'shiftOut' || x.t === 'shiftIn') && first && second) {
+        mark(first[0], first[1], x.t === 'shiftIn' ? INPUT : OUTPUT);
+        mark(second[0], second[1], OUTPUT);
+      } else if (x.t === 'ledcAttachPin' || x.t === 'ledcAttach' || (x.t in CORE && first)) {
+        if (first) mark(first[0], first[1], CORE[x.t]!);
+      } else if (known.has(x.t)) library(x.t, i + 1, args);
+      void third;
+      continue;
+    }
+    if (member && is(i + 1, '(')) {
+      const owner = is(i - 2, ']') ? partner.get(i - 2)! - 1 : i - 2;
+      const cls = kinds.get(tokens[owner]?.t ?? '');
+      const made = cls ? known.get(cls) : undefined;
+      if (!made || !SETTERS.test(x.t) || OWN_PINS.test(cls!)) continue;
+      const args = split(i + 2, closes(i + 1));
+      const signatures = Object.keys(made.methods).filter((s) => new RegExp(`(?:^|\\s)${x.t}\\(`).test(s));
+      for (const k of pinsOf(signatures, args.length, cls!, x.t)) mark(args[k]![0], args[k]![1], OUTPUT);
+      continue;
+    }
+    if (!known.has(x.t) || is(i - 1, 'class') || is(i - 1, 'struct')) continue;
+    // An object: LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+    let j = i + 1;
+    while (tokens[j]?.k === 'name') {
+      if ((is(j + 1, '(') || is(j + 1, '{')) && !defined(j)) library(x.t, j + 1, split(j + 2, closes(j + 1)));
+      else if (is(j + 1, '[')) {
+        let b = closes(j + 1) + 1;
+        if (is(b, '=')) b++;
+        if (is(b, '{')) for (const [a, e] of split(b + 1, closes(b))) if (is(a, '{')) library(x.t, a, split(a + 1, closes(a)));
+          else if (e - a === 1) library(x.t, a, [[a, e]]);
+      }
+      const next = endOf(j + 1);
+      if (!is(next, ',')) break;
+      j = next + 1;
+    }
+  }
+
+  function library(cls: string, _open: number, args: [number, number][]): void {
+    const made = known.get(cls);
+    if (!made || !args.length) return;
+    for (const k of pinsOf(Object.keys(made.make), args.length, cls, '')) mark(args[k]![0], args[k]![1], /^(?:IRrecv)$/.test(cls) ? INPUT : OUTPUT);
+  }
+
+  // TFT_eSPI and others take their pins from names alone.
+  for (let i = 0; i < n; i++) if (tokens[i]!.at < 0 && tokens[i]!.k === 'name' && is(i + 1, '=') && /^(?:TFT|TOUCH)_(?:CS|DC|RST|MOSI|MISO|SCLK|BL)$/.test(tokens[i]!.t)) follow(tokens[i]!.t, undefined, OUTPUT);
+
+  return { spots, uses, loops, left: [...left.values()], tokens };
+}
+
+/** Lines of a bus that a program uses without naming the pins, by the headers that bring them. */
+function buses(code: string): string[] {
+  const has = (way: RegExp) => way.test(code);
+  return [...(has(/\bWire\b/) ? ['I2C SDA', 'I2C SCL'] : []), ...(has(/\bSPI\b|<SPI\.h>|<SD\.h>|<MFRC522\.h>|<RF24\.h>|<LoRa\.h>/) ? ['SPI MOSI', 'SPI MISO', 'SPI SCK'] : [])];
+}
+
+/** Which pins of its board a program uses, by their ids in the catalogue, and what for. */
+export function pinsUsed(code: string, item: Item, language?: 'python'): Map<string, PinUse> {
+  const board = boardOf(item);
+  const out = new Map<string, PinUse>();
+  if (!board || !code.trim()) return out;
+  const { uses } = find(code, item, language === 'python');
+  for (const [pin, how] of uses) for (const id of board.ids.get(pin) ?? []) if (item.pins.some((p) => p.id === id)) out.set(id, how);
+  if (language !== 'python')
+    for (const bus of buses(code)) for (const p of item.pins) if (p.functions?.includes(bus) && !out.has(p.id) && p.kind === 'io') out.set(p.id, { bus });
+  return out;
+}
+
+/** How a program writes a pin of this board. */
+function nameOf(board: Board, item: Item, pin: number, python: boolean): string {
+  if (python) return String(pin);
+  const names = Object.entries(board.names).filter(([, v]) => v === pin).map(([k]) => k);
+  const { family } = board.chip;
+  if (family === 'esp32' && !/^(?:seeed|dfrobot|deneyap)/.test(item.id) && item.id !== 'arduino/nano-esp32') return String(pin);
+  if (family === 'rp2040' && !/^seeed/.test(item.id)) return String(pin);
+  if (item.id === 'arduino/nano-esp32' || !/^(?:seeed|dfrobot|deneyap|wemos|nodemcu|stmicroelectronics)/.test(item.id)) return names.find((x) => /^(?:A\d+|P[A-H]\d+)$/.test(x)) ?? String(pin);
+  return names.find((x) => /^D\d+$/.test(x)) ?? names.find((x) => /^(?:A\d+|P[A-H]\d+)$/.test(x)) ?? String(pin);
+}
+
+/**
+ * Writes a program for another board: `pins` says which pin of the new board does the work of which old one.
+ * What cannot be changed safely is not touched, but named in `left`.
+ */
+export function moveProgram(code: string, from: Item, to: Item, pins: readonly (readonly [string, string])[], lang: 'tr' | 'en', language?: 'python'): Moved {
+  const [old, next] = [boardOf(from), boardOf(to)];
+  if (!old || !next || !code.trim()) return { code, changes: 0, left: [] };
+  const python = language === 'python';
+  const { spots, loops, left, tokens } = find(code, from, python);
+  const lineOf = (at: number) => code.slice(0, at).split('\n').length;
+  const map = new Map<number, number>();
+  for (const [a, b] of pins) {
+    const [x, y] = [old.numbers.get(a), next.numbers.get(b)];
+    if (x !== undefined && y !== undefined) map.set(x, y);
+  }
+  const edits: { at: number; length: number; text: string }[] = [];
+  const same = from.chip === to.chip;
+  let notes = same ? left.filter((l) => l.text !== REASONS.register) : [...left];
+  const leave = (at: number, text: Text) => void (notes.some((l) => l.line === lineOf(at)) || notes.push({ line: lineOf(at), text }));
+
+  for (const { at, length, pin, interrupt } of spots.values()) {
+    const is = code.slice(at, at + length);
+    const light = next.names['LED_BUILTIN'];
+    const now = map.get(pin);
+    if (now === undefined) {
+      if (is !== 'LED_BUILTIN' || light === undefined) leave(at, REASONS.noPin);
+      continue;
+    }
+    // The light on the board keeps its name as long as the pin next to it has no wire.
+    const name = is === 'LED_BUILTIN' && now === light ? is : nameOf(next, to, now, python);
+    const text = interrupt ? `digitalPinToInterrupt(${name})` : name;
+    if (text !== is && !(interrupt && same)) edits.push({ at, length, text });
+  }
+
+  for (const loop of loops) {
+    const now = loop.pins.map((p) => map.get(p));
+    const [head, tail] = [tokens[loop.from]!.at, tokens[loop.to]!.at + 1];
+    if (now.some((p) => p === undefined)) {
+      leave(head, REASONS.noPin);
+      continue;
+    }
+    if (now.every((p, i) => p === loop.pins[i])) continue;
+    let list = `${loop.name}s`;
+    while (new RegExp(`\\b${list}\\b`).test(code)) list = `${list}Used`;
+    const start = code.lastIndexOf('\n', head) + 1;
+    const indent = /^[^\S\n]*/.exec(code.slice(start))![0];
+    const type = loop.type.replace(/\bconst\b\s*/, '');
+    const before = code.slice(start, head).trim() ? '' : `const ${type} ${list}[] = {${now.map((p) => nameOf(next, to, p!, python)).join(', ')}};\n${indent}`;
+    if (!before) leave(head, REASONS.counted);
+    else edits.push({ at: head, length: tail - head, text: `${before}for (${type} ${loop.name} : ${list})` });
+  }
+
+  if (!python) {
+    const family = next.chip.family;
+    for (const m of code.matchAll(/^([^\S\n]*#\s*include\s*[<"])([^>"]+)[>"]/gm)) {
+      const lib = HEADERS[m[2]!];
+      const at = m.index + m[1]!.length;
+      const other = lib?.instead?.[family];
+      if (/^(?:avr|util)\//.test(m[2]!) && family !== 'avr') leave(at, REASONS.register);
+      if (other === undefined) continue;
+      const [mine, theirs] = [Object.keys(lib!.classes ?? {}), Object.keys(HEADERS[other]?.classes ?? {})];
+      if (other && mine.length && mine.some((c) => theirs.includes(c))) edits.push({ at, length: m[2]!.length, text: other });
+      else if (other && m[2] === `${mine[0]}.h` && other === `${theirs[0]}.h`) {
+        // The same library under another name: WebServer and ESP8266WebServer.
+        edits.push({ at, length: m[2]!.length, text: other });
+        for (const word of tokens) if (word.k === 'name' && word.t === mine[0] && word.at > at + m[2]!.length) edits.push({ at: word.at, length: word.t.length, text: theirs[0]! });
+      }
+      else leave(at, other ? t(`Bu kartta ${m[2]} yok, yerine ${other} var. Program ona göre değişmeli.`, `This board has no ${m[2]}, it uses ${other}. The program has to change for it.`) : t(`Bu kartta ${m[2]} çalışmaz.`, `${m[2]} does not work on this board.`));
+    }
+    for (const word of ['touchRead', 'dacWrite', 'ledcAttach', 'ledcWrite', 'ledcSetup', 'ledcAttachPin']) {
+      const m = new RegExp(`\\b${word}\\s*\\(`).exec(code);
+      const can = word === 'touchRead' ? [...next.chip.pins.values()].some((p) => p.touch) : word === 'dacWrite' ? to.pins.some((p) => p.functions?.some((f) => f.startsWith('DAC'))) : family === 'esp32';
+      if (m && !can) leave(m.index, t(`Bu kartta ${word} yok.`, `This board has no ${word}.`));
+    }
+    // Other boards measure in finer steps. The numbers in the program stay as they are.
+    if (/\banalogRead\s*\(/.test(code) && old.chip.adcBits !== next.chip.adcBits && !/\banalogReadResolution\s*\(/.test(code)) {
+      const setup = /\bvoid\s+setup\s*\(\s*(?:void)?\s*\)\s*\{/.exec(code);
+      if (next.chip.adcBits > old.chip.adcBits && setup) edits.push({ at: setup.index + setup[0].length, length: 0, text: `\n  analogReadResolution(${old.chip.adcBits});  // ${lang === 'tr' ? 'eski karttaki gibi 0 ile 1023 arası' : 'from 0 to 1023, as on the old board'}` });
+      else if (next.chip.adcBits < old.chip.adcBits && setup && (family === 'rp2040' || family === 'other')) edits.push({ at: setup.index + setup[0].length, length: 0, text: `\n  analogReadResolution(${old.chip.adcBits});  // ${lang === 'tr' ? 'eski karttaki gibi 0 ile 4095 arası' : 'from 0 to 4095, as on the old board'}` });
+      else if (next.chip.adcBits < old.chip.adcBits) leave(/\banalogRead\s*\(/.exec(code)!.index, REASONS.bits);
+    }
+  }
+
+  notes = notes.sort((a, b) => a.line - b.line);
+  let out = code;
+  for (const e of edits.sort((a, b) => b.at - a.at)) out = out.slice(0, e.at) + e.text + out.slice(e.at + e.length);
+  // Lines are named as they stand in the new program.
+  const grown = (line: number) => line + edits.filter((e) => lineOf(e.at) <= line && e.length === 0 && lineOf(e.at) < line).length + edits.filter((e) => e.length > 0 && e.text.includes('\n') && lineOf(e.at) <= line).length;
+  return { code: out, changes: edits.length, left: notes.map((l) => ({ ...l, line: grown(l.line) })) };
+}

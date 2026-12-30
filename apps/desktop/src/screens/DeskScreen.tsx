@@ -16,10 +16,11 @@ import { changed, RobotView, type RobotState } from '../parts/RobotView.tsx';
 import { SheetDialog } from '../parts/SheetDialog.tsx';
 import { Shelf } from '../parts/Shelf.tsx';
 import { SoundSwitch } from '../parts/SoundSwitch.tsx';
+import { SwapDialog } from '../parts/SwapDialog.tsx';
 import { WorldView } from '../parts/WorldView.tsx';
 import { endsOf, NO_LEADS, onDesk, touch, type Leads } from '../leads.ts';
 import { holdWith } from '../grasp.ts';
-import { app, circuitIn, edit, loadItem, redoStep, undoStep, useApp, useProjectReady, useText } from '../store.ts';
+import { app, circuitIn, edit, loadItem, redoStep, takeSwap, undoStep, useApp, useProjectReady, useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
 import { GRIPS, T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
@@ -52,6 +53,8 @@ export function DeskScreen() {
   const [blackNext, setBlackNext] = useState(false);
   const [tip, setTip] = useState<{ x: number; y: number; title: string; note: string } | null>(null);
   const [sheet, setSheet] = useState(false);
+  /** Board that gets another one in its place. */
+  const [swapping, setSwapping] = useState<string | null>(null);
   /** The left column holds the parts or the program. */
   const [side, setSide] = useState<'parts' | 'program' | null>(() => (window.innerWidth <= 820 ? null : project.items.some((i) => i.code) ? 'program' : 'parts'));
   const shelf = side === 'parts';
@@ -64,6 +67,10 @@ export function DeskScreen() {
   const current = alive ? picked : null;
   useEffect(() => setPointed([]), [current, project]);
   useEffect(() => (setPicked(null), setOn(false), setMetering(false), setLeads(NO_LEADS), setHands(new Map()), setOnFloor(null), setInking(false), setView(app().history.now.drive ? 'robot' : 'flat')), [id]);
+  useEffect(() => {
+    const board = takeSwap() && project.items.find((i) => items.get(i.item)?.kind === 'board');
+    if (board) setSwapping(board.uid);
+  }, [id]);
   // A circuit that comes with a program shows it.
   useEffect(() => {
     if (window.innerWidth > 820 && project.items.some((i) => i.code)) setSide('program');
@@ -302,6 +309,7 @@ export function DeskScreen() {
           picked={current && 'uid' in current ? current.uid : undefined}
           onCode={(uid, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? { ...i, code } : i)) }, `code.${uid}`)}
           onLanguage={(uid, language, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? withLanguage({ ...i, code }, language) : i)) })}
+          onSwap={setSwapping}
           onPower={switchOn}
           onClose={() => setCoding(false)}
         />
@@ -336,7 +344,20 @@ export function DeskScreen() {
         )}
       </div>
       {sheet && <SheetDialog project={project} items={items} onClose={() => setSheet(false)} />}
-      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} power={power}>
+      {swapping && project.items.some((i) => i.uid === swapping) && (
+        <SwapDialog
+          project={project}
+          items={items}
+          uid={swapping}
+          onClose={() => setSwapping(null)}
+          onSwap={(next) => {
+            edit(next);
+            setPicked({ type: 'item', uid: swapping });
+            requestAnimationFrame(() => stage()?.fit());
+          }}
+        />
+      )}
+      <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} power={power}>
         {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
       </Inspector>
     </div>

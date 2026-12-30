@@ -17,7 +17,8 @@ import { useNeedName } from '../parts/Needs.tsx';
 import { PowerPanel } from '../parts/Power.tsx';
 import { changed, RobotView } from '../parts/RobotView.tsx';
 import { SoundSwitch } from '../parts/SoundSwitch.tsx';
-import { loadItem, openProject, routeHash, useApp, useText } from '../store.ts';
+import { loadItem, openProject, routeHash, useApp, useText, wantSwap } from '../store.ts';
+import { SWAP } from '../texts-swap.ts';
 import { T } from '../texts.ts';
 import { R } from '../texts-robot.ts';
 import { useRun } from '../use-run.ts';
@@ -119,6 +120,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
         <p className="lead">{text(lesson.summary)}</p>
         <div className="actions">
           <Button look="main" icon="wire" label={text(T.startLesson)} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
+          {code && <Button icon="swap" label={text(SWAP.lesson)} onClick={() => (wantSwap(), void openProject({ ...structuredClone(project), name: text(lesson.title) }))} />}
         </div>
         {ready && (
           <p className="need-line">
