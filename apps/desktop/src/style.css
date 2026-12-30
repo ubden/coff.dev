@@ -49,8 +49,8 @@
   --edge-strong: #9fb2ba;
   --text: #13232a;
   --soft: #4a606a;
-  --gold: #87620a;
-  --pick: #0a7299;
+  --gold: #7a5808;
+  --pick: #086488;
   --caution: #925c00;
   --danger: #bd2f26;
   --sky: #d3e0e5;
@@ -438,7 +438,7 @@ code, .code { font-variant-ligatures: none; }
 .schematic .hot { fill: #e0483f; }
 .schematic .live { fill: var(--live); }
 .schematic text { fill: var(--text); font: 500 15px var(--sans); }
-.schematic text.live { font-size: 19px; font-weight: 600; }
+.schematic text.live { font-size: 19px; font-weight: 600; fill: var(--ok); }
 .pixels { display: block; width: 100%; max-height: 360px; object-fit: contain; image-rendering: pixelated; margin-bottom: 14px; border-radius: 6px; background: #06090c; }
 
 /* Picture, lists and paper */

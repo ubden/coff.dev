@@ -28,6 +28,18 @@ describe('a saved page', () => {
     expect(joined.every((p) => p.net === data.wires[0]!.net)).toBe(true);
   });
 
+  it('lists every pin for those who use no mouse', () => {
+    const data = JSON.parse(/id="data">(.*?)<\/script>/s.exec(page)![1]!) as { pins: unknown[] };
+    expect(page.match(/<button type="button" aria-pressed="false" data-pin=/g)).toHaveLength(data.pins.length);
+  });
+
+  it('is dark on light when it is printed', () => {
+    // The names in the drawing carry the colour that the print style replaces.
+    const replaced = /svg text\[fill="(#\w+)"\]/.exec(page)![1]!;
+    expect(page).toContain(`<text `);
+    expect(page.match(/<text [^>]*fill="(#\w+)"[^>]*>&lt;\/script/)![1]).toBe(replaced);
+  });
+
   it('needs nothing from outside', () => {
     expect(page).toContain("default-src 'none'");
     expect(page).not.toMatch(/(?:src|href)=/);

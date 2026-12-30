@@ -12,6 +12,15 @@ describe('the picture of a circuit', () => {
     expect(ops).toHaveLength(1 + 2 + 8 + 2);
   });
 
+  it('keeps long names inside its edges', () => {
+    const { ops, box } = drawSheet(build({ l: { item: 'led', name: 'A name much wider than the light it belongs to' } }), catalogue, { lang: 'en' });
+    const name = ops.find((o) => o.op === 'text');
+    if (name?.op !== 'text') throw new Error('no name');
+    const half = (name.text.length * name.size * 0.56) / 2;
+    expect(name.x - half).toBeGreaterThan(box[0]);
+    expect(name.x + half).toBeLessThan(box[0] + box[2]);
+  });
+
   it('has no ground when none is wanted', () => {
     expect(drawSheet(project, catalogue, { lang: 'en', ground: 'none' }).ops[0]!.op).toBe('group');
   });

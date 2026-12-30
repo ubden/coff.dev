@@ -22,6 +22,8 @@ export interface Sheet {
 }
 
 const MARGIN = 9;
+/** Colour of the names. The print style of a saved page swaps the light one for the dark one. */
+export const INK = { dark: '#e8eef0', light: '#1c2a30' };
 
 /** The whole desk as a still picture: items, wires and the names of what stands alone. */
 export function drawSheet(project: Project, items: Items, { lang, ground = 'dark', dark = ground === 'dark', named = true }: SheetOptions): Sheet {
@@ -33,7 +35,7 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
   if (!boxes.length) return { ops: [], box: [0, 0, 100, 60], wires };
 
   const ops: Op[] = [];
-  const ink = dark ? '#e8eef0' : '#1c2a30';
+  const ink = dark ? INK.dark : INK.light;
   // Breadboards lie below everything that stands in them.
   const order = [...project.items].sort((a, b) => Number(items.get(b.item)?.category === 'breadboard') - Number(items.get(a.item)?.category === 'breadboard'));
   for (const p of order) {
@@ -75,9 +77,9 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
     ops.push({ op: 'text', x: at.x, y: at.y, text, size, color: ink, align: 'center', weight: 600, mono: false, rot: 0, opacity: 1 });
   }
 
-  const left = Math.min(...boxes.map((b) => b[0]), ...reach.map((p) => p[0])) - MARGIN;
+  const left = Math.min(...boxes.map((b) => b[0]), ...reach.map((p) => p[0]), ...told.map((p) => p[0])) - MARGIN;
   const top = Math.min(...boxes.map((b) => b[1]), ...reach.map((p) => p[1]), ...high) - MARGIN;
-  const right = Math.max(...boxes.map((b) => b[0] + b[2]), ...reach.map((p) => p[0])) + MARGIN;
+  const right = Math.max(...boxes.map((b) => b[0] + b[2]), ...reach.map((p) => p[0]), ...told.map((p) => p[0])) + MARGIN;
   const bottom = Math.max(...boxes.map((b) => b[1] + b[3]), ...reach.map((p) => p[1]), ...low) + MARGIN;
   const box: Sheet['box'] = [left, top, right - left, bottom - top];
   const area = `M${left} ${top}H${right}V${bottom}H${left}z`;

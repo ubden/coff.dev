@@ -34,7 +34,7 @@ const LIVE = 0x2fd86f;
 /** Everything that lies directly on the page. */
 const TONES = {
   dark: { picked: 0x6fd8ff, hover: 0xbfd0d6, off: 0x9fb0b6, name: 0x91a2a9, known: 0xc3cfd3, on: 0xffffff, value: 0xb9c6cb, back: 0x0f191e, shine: 'add', rim: 0x8df3b5 },
-  light: { picked: 0x1296c8, hover: 0x3d5964, off: 0x5d7179, name: 0x5b6e76, known: 0x2f434b, on: 0x0a5a2a, value: 0x33474f, back: 0xf4f8f9, shine: 'normal', rim: 0x12823d },
+  light: { picked: 0x1296c8, hover: 0x3d5964, off: 0x5d7179, name: 0x50636b, known: 0x2f434b, on: 0x0a5a2a, value: 0x33474f, back: 0xf4f8f9, shine: 'normal', rim: 0x12823d },
 } as const;
 const EDGE = 0x0a1418;
 const MONO = 'JetBrains Mono, Consolas, monospace';

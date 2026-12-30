@@ -1,7 +1,7 @@
 import { toSvg, type Point } from '@coff/catalog';
 import { buildNets, namesOf, partsList, toDesk, wireList, writeProject, type Items, type Project } from '@coff/project';
 import type { Look } from './desk.ts';
-import { drawSheet } from './sheet.ts';
+import { drawSheet, INK } from './sheet.ts';
 import { WIRE_TONES } from './wire.ts';
 
 export interface PageOptions {
@@ -60,6 +60,8 @@ export function sheetPage(project: Project, items: Items, { lang, look, title, b
     .map((p) => `<tr><td>${p.count}</td><td>${esc(p.name)}${p.value ? `<i>${esc(p.value)}</i>` : ''}</td></tr>`)
     .join('');
   const list = wires.map((w, i) => `<li><button type="button" aria-pressed="false" data-wire="${i}"><b style="background:${w.tone}"></b><span>${esc(w.from)}</span><span>${esc(w.to)}</span></button></li>`).join('');
+  // For the keyboard, and for joints without a wire: the drawing itself only answers to a pointer.
+  const pinList = pins.map((p, i) => `<li><button type="button" aria-pressed="false" data-pin="${i}"><b></b><span>${esc(p.pin)}</span><span>${esc(p.of)}</span></button></li>`).join('');
   const words = { start: t('Bir pine ya da kabloya tıkla, nereye gittiğini gör.', 'Click a pin or a wire to see where it goes.'), joined: t('Bağlı olduğu yerler', 'Connected to'), free: t('Hiçbir yere bağlı değil.', 'Not connected to anything.'), wire: t('Kablo', 'Wire') };
 
   return `<!doctype html>
@@ -79,6 +81,7 @@ export function sheetPage(project: Project, items: Items, { lang, look, title, b
 <h2>${t('Malzemeler', 'Parts')}</h2>
 <table>${parts}</table>
 ${list && `<h2>${t('Bağlantılar', 'Connections')}</h2>\n<ul class="wires">${list}</ul>`}
+${pinList && `<details><summary>${t('Bütün pinler', 'All pins')}</summary>\n<ul class="wires">${pinList}</ul></details>`}
 <footer>${t(`${esc(brand)} ile yapıldı. Bu dosyayı ${esc(brand)} ile açarsan devreyi değiştirebilirsin.`, `Made with ${esc(brand)}. Open this file with ${esc(brand)} to change the circuit.`)}</footer>
 </aside>
 ${PROJECT}${writeProject(project).replaceAll('<', '\\u003c')}</script>
@@ -96,7 +99,7 @@ const STYLE = `
 html,body{height:100%;margin:0}
 body{display:grid;grid-template-columns:minmax(0,1fr) 340px;font:400 15px/1.5 "Instrument Sans","Segoe UI",system-ui,sans-serif;color:var(--text);background:linear-gradient(170deg,var(--sky),var(--page) 70%) fixed}
 main{position:relative;min-height:0;overflow:hidden}
-svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 svg.moving{cursor:grabbing}
 #hits *{cursor:pointer}
 #marks *{pointer-events:none}
@@ -109,6 +112,7 @@ aside{overflow:auto;padding:22px 20px;background:var(--panel);border-left:1px so
 h1{margin:0 0 14px;font-size:24px;line-height:1.2}
 h2{margin:26px 0 8px;font-size:15px}
 h3{margin:12px 0 2px;font-size:14px}
+summary{margin-top:26px;font-weight:700;cursor:pointer}
 p{margin:0}
 #card{padding:14px 16px;border-radius:12px;background:var(--card);overflow-wrap:anywhere}
 #card strong{display:block;font-size:18px}
@@ -123,7 +127,7 @@ td i{display:block;font-style:normal;color:var(--soft);font-size:13.5px}
 .wires b{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1px #0004}
 footer{margin-top:26px;color:var(--soft);font-size:13px}
 @media (max-width:760px){body{display:block;overflow:auto}main{height:62vh}aside{border-left:0;border-top:1px solid var(--edge)}}
-@media print{body{display:block;background:none;color:#13232a}main{height:auto}.zoom,#card,footer{display:none}aside{border:0;padding:0;background:none}}
+@media print{:root[data-look]{color-scheme:light;--text:#13232a;--soft:#4a606a;--edge:#d3dee2}body{display:block;background:none}main{height:auto}svg{height:auto;max-height:150mm}svg text[fill="${INK.dark}"]{fill:${INK.light}}.wires b{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,li{break-inside:avoid}.zoom,#card,#marks,footer,details{display:none}aside{border:0;padding:0;background:none}}
 `;
 
 /** Runs in the saved page, so it is plain JavaScript without any help from outside. */
@@ -149,7 +153,7 @@ const SCRIPT = `
   };
   const tell = (what, i) => {
     card.replaceChildren();
-    for (const b of document.querySelectorAll('.wires button')) b.setAttribute('aria-pressed', what === 'wire' && +b.dataset.wire === i);
+    for (const b of document.querySelectorAll('.wires button')) b.setAttribute('aria-pressed', !!what && b.dataset[what] === String(i));
     if (!what) return say('p', words.start, card);
     if (what === 'wire') { say('strong', words.wire, card); say('p', wires[i].from, card); say('p', wires[i].to, card); return; }
     const p = pins[i];
@@ -167,7 +171,11 @@ const SCRIPT = `
 
   // The part of the drawing that can be seen.
   let [x, y, w, h] = box;
-  const show = () => svg.setAttribute('viewBox', [x, y, w, h].join(' '));
+  const show = () => {
+    // The middle of the window stays on the drawing, so that it cannot get lost.
+    x = Math.min(box[0] + box[2], Math.max(box[0], x + w / 2)) - w / 2; y = Math.min(box[1] + box[3], Math.max(box[1], y + h / 2)) - h / 2;
+    svg.setAttribute('viewBox', [x, y, w, h].join(' '));
+  };
   const scale = () => Math.min(svg.clientWidth / w, svg.clientHeight / h);
   const at = (cx, cy) => { const r = svg.getBoundingClientRect(), s = scale(); return [x + w / 2 + (cx - r.left - r.width / 2) / s, y + h / 2 + (cy - r.top - r.height / 2) / s]; };
   const zoom = (f, cx, cy) => {
@@ -177,22 +185,27 @@ const SCRIPT = `
   const down = new Map();
   let moved = false;
   svg.addEventListener('wheel', (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0016), e.clientX, e.clientY); }, { passive: false });
-  svg.addEventListener('pointerdown', (e) => { down.set(e.pointerId, [e.clientX, e.clientY]); if (down.size === 1) moved = false; });
+  svg.addEventListener('pointerdown', (e) => { if (e.button) return; down.set(e.pointerId, [e.clientX, e.clientY]); if (down.size === 1) moved = false; });
   addEventListener('pointermove', (e) => {
     const from = down.get(e.pointerId);
     if (!from) { if (e.pointerType === 'mouse' && svg.contains(e.target)) { const [what, i] = of(e); mark(...(what ? [what, i] : chosen)); } return; }
-    const to = [e.clientX, e.clientY];
+    // The button was let go where nobody told us.
+    if (e.pointerType === 'mouse' && !e.buttons) return up(e);
+    const to = [e.clientX, e.clientY], s = scale();
     if (!moved && Math.hypot(to[0] - from[0], to[1] - from[1]) < 5) return;
     moved = true; svg.classList.add('moving');
     const other = [...down].find(([id]) => id !== e.pointerId)?.[1];
-    if (other) zoom(Math.hypot(to[0] - other[0], to[1] - other[1]) / Math.max(1, Math.hypot(from[0] - other[0], from[1] - other[1])), (to[0] + other[0]) / 2, (to[1] + other[1]) / 2);
-    else { const s = scale(); x -= (to[0] - from[0]) / s; y -= (to[1] - from[1]) / s; show(); }
+    if (other) {
+      x -= (to[0] - from[0]) / 2 / s; y -= (to[1] - from[1]) / 2 / s;
+      zoom(Math.hypot(to[0] - other[0], to[1] - other[1]) / Math.max(1, Math.hypot(from[0] - other[0], from[1] - other[1])), (to[0] + other[0]) / 2, (to[1] + other[1]) / 2);
+    } else { x -= (to[0] - from[0]) / s; y -= (to[1] - from[1]) / s; show(); }
     down.set(e.pointerId, to);
   });
+  svg.addEventListener('pointerleave', () => { if (!down.size) mark(...chosen); });
   const up = (e) => { if (down.delete(e.pointerId) && !down.size) svg.classList.remove('moving'); };
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   svg.addEventListener('click', (e) => { if (!moved) pick(...of(e)); });
-  for (const b of document.querySelectorAll('.wires button')) b.addEventListener('click', () => pick('wire', +b.dataset.wire));
+  for (const b of document.querySelectorAll('.wires button')) b.addEventListener('click', () => { pick(...of({ target: b })); if (picked) svg.scrollIntoView({ block: 'nearest' }); });
   for (const b of document.querySelectorAll('[data-zoom]')) b.addEventListener('click', () => {
     const r = svg.getBoundingClientRect();
     if (+b.dataset.zoom) zoom(+b.dataset.zoom, r.left + r.width / 2, r.top + r.height / 2); else { [x, y, w, h] = box; show(); }

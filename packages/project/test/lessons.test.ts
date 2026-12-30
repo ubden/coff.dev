@@ -30,6 +30,14 @@ describe('every lesson', () => {
     const { language: _, ...unmarked } = lesson;
     expect(validateLesson(unmarked, items).join()).toMatch(/setup\(\)/);
   });
+  it('compares the indentation and the texts of MicroPython programs', () => {
+    const lesson = lessons.find((l) => l.lesson.language === 'python')!.lesson;
+    const check = (tr: string, en: string) => validateLesson({ ...lesson, code: { tr, en } }, items);
+    const tr = 'while True:\n    if n:\n        n = 0\n    go()\n';
+    expect(check(tr, tr.replace('    go()', '        go()')).join()).toMatch(/differ/);
+    expect(check('while True:\n    print("#", n)\n', 'while True:\n    print("#", led)\n').join()).toMatch(/differ/);
+    expect(check("while True:\n    print('Merhaba')  # selam\n", "while True:\n    print('Hello')\n")).toEqual([]);
+  });
   it('has its own place in the list', () => expect(new Set(lessons.map((l) => l.lesson.order)).size).toBe(lessons.length));
 });
 
