@@ -9,7 +9,7 @@
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { createReadStream, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { arch, homedir, platform } from 'node:os';
+import { homedir, platform } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
@@ -73,12 +73,14 @@ const made = (version: string, end: string): string => {
 function feed(): string[] {
   const asked: string[] = [];
   const installer = made(NEW, { win32: '-setup.exe', darwin: '.app.tar.gz', linux: '.AppImage' }[os]);
-  const system = `${{ win32: 'windows', darwin: 'darwin', linux: 'linux' }[os]}-${arch() === 'arm64' ? 'aarch64' : 'x86_64'}`;
+  // A program for the other kind of Mac runs here too, and asks for its own kind.
+  const systems = { win32: ['windows-x86_64'], darwin: ['darwin-aarch64', 'darwin-x86_64'], linux: ['linux-x86_64'] }[os];
+  const place = { signature: readFileSync(`${installer}.sig`, 'utf8'), url: `http://127.0.0.1:${PORT}/${encodeURIComponent(basename(installer))}` };
   const news = JSON.stringify({
     version: NEW,
     notes: '## Türkçe\n\n- Deneme sürümü.\n\n## English\n\n- A version to try.',
     pub_date: new Date().toISOString(),
-    platforms: { [system]: { signature: readFileSync(`${installer}.sig`, 'utf8'), url: `http://127.0.0.1:${PORT}/${encodeURIComponent(basename(installer))}` } },
+    platforms: Object.fromEntries(systems.map((s) => [s, place])),
   });
   createServer((q, a) => {
     const path = decodeURIComponent(q.url!.slice(1));
@@ -205,9 +207,11 @@ async function windows(): Promise<void> {
   const version = () => powershell(`(Get-Item '${exe}').VersionInfo.ProductVersion`);
   const running = () => powershell(`(Get-Process coff -ErrorAction SilentlyContinue | Measure-Object).Count`) !== '0';
   const start = async () => {
-    spawn(exe, [], { detached: true, stdio: 'ignore', env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9222' } }).unref();
+    spawn(exe, [], { detached: true, stdio: 'ignore' }).unref();
     return until('the window', 60, () => edge(9222));
   };
+  // Everything runs as administrator here. The web view then ignores the variable WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS.
+  powershell(`$place = 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments'; New-Item $place -Force | Out-Null; Set-ItemProperty $place coff.exe '--remote-debugging-port=9222'`);
   say('installs');
   sh(made(OLD, '-setup.exe'), ['/S']);
   say(`installed ${version()}: ${readdirSync(home).join(', ')}`);
@@ -245,12 +249,12 @@ async function linux(): Promise<void> {
   try {
     say('installs the package for Debian and Ubuntu');
     sh('sudo', ['apt-get', 'install', '-y', '-qq', made(OLD, '.deb')]);
-    say(read('dpkg', ['-L', 'coff.dev']).split('\n').filter((f) => /bin|rules|desktop$/.test(f)).join(', '));
+    say(read('dpkg', ['-L', 'coff-dev']).split('\n').filter((f) => /bin|rules|desktop$/.test(f)).join(', '));
     let page = await open('/usr/bin/coff');
     await look(page, OLD);
     await lesson(page);
     await page.close();
-    sh('sudo', ['apt-get', 'remove', '-y', '-qq', 'coff.dev']);
+    sh('sudo', ['apt-get', 'remove', '-y', '-qq', 'coff-dev']);
     say(`rpm: ${read('rpm', ['-qlp', made(OLD, '.rpm')]).split('\n').filter((f) => /bin|rules/.test(f)).join(', ')}`);
 
     const image = join(homedir(), 'Coff.dev.AppImage');

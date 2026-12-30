@@ -4,6 +4,7 @@ interface Tauri {
     invoke<T>(command: string, args?: Record<string, unknown>): Promise<T>;
     Channel: new <T>() => { onmessage: (message: T) => void };
   };
+  window?: { getCurrentWindow(): { setTheme(theme: 'light' | 'dark'): Promise<void> } };
 }
 
 const tauri = (): Tauri | undefined => (globalThis as { __TAURI__?: Tauri }).__TAURI__;
@@ -22,6 +23,11 @@ export function channel<T>(heard: (message: T) => void): unknown {
   const line = new (tauri()!.core.Channel)<T>();
   line.onmessage = heard;
   return line;
+}
+
+/** The bar with the title is drawn by the system. It should look like the rest. */
+export function dressWindow(look: 'light' | 'dark'): void {
+  void tauri()?.window?.getCurrentWindow().setTheme(look).catch(() => undefined);
 }
 
 export interface About {

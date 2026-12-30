@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { entries, load } from 'virtual:catalogue';
 import { readSketch, readText } from './files.ts';
 import { parseRoute, routeHash, type Route } from './route.ts';
+import { dressWindow } from './shell.ts';
 import { T } from './texts.ts';
 
 export { routeHash, type Route };
@@ -133,6 +134,7 @@ export function useText(): (t: Text) => string {
 window.addEventListener('hashchange', () => set({ route: parseRoute(location.hash), notice: null }));
 document.documentElement.lang = state.lang;
 document.documentElement.dataset.look = state.look;
+dressWindow(state.look);
 
 export const go = (route: Route): void => {
   location.hash = routeHash(route);
@@ -152,6 +154,7 @@ export function setSound(sound: boolean): void {
 export function setLook(look: Look): void {
   keep(KEY.look, look);
   document.documentElement.dataset.look = look;
+  dressWindow(look);
   set({ look });
 }
 

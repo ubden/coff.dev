@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "main",
-  "description": "The page may call the commands in src/lib.rs, make itself bigger or smaller and print. Everything else of the shell stays closed to it.",
+  "description": "The page may call the commands in src/lib.rs, make itself bigger or smaller, ask for a light or dark title bar and print. Everything else of the shell stays closed to it.",
   "windows": ["main"],
-  "permissions": ["core:webview:allow-print", "core:webview:allow-set-webview-zoom"]
+  "permissions": ["core:webview:allow-print", "core:webview:allow-set-webview-zoom", "core:window:allow-set-theme"]
 }

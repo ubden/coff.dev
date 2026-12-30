@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LineError, Link } from '../src/link.ts';
 import { listPorts, portName, PortTransport, usualPort, type Port } from '../src/ports.ts';
-import { ask, installed } from '../src/shell.ts';
+import { ask, dressWindow, installed } from '../src/shell.ts';
 import { newsIn, Updates } from '../src/update.ts';
 
 /** Plays `src-tauri`: the test says what each command answers. */
@@ -263,5 +263,17 @@ describe('a board on a port of the computer', () => {
     };
     expect(await trouble('busy')).toBe('busy');
     expect(await trouble('rights')).toBe('rights');
+  });
+});
+
+describe('the bar with the title', () => {
+  it('goes along with the look, and a page in a browser has none', () => {
+    const setTheme = vi.fn(async () => undefined);
+    expect(() => dressWindow('dark')).not.toThrow();
+    vi.stubGlobal('__TAURI__', { core: {}, window: { getCurrentWindow: () => ({ setTheme }) } });
+    dressWindow('light');
+    expect(setTheme).toHaveBeenCalledWith('light');
+    vi.unstubAllGlobals();
+    expect(() => dressWindow('light')).not.toThrow();
   });
 });
