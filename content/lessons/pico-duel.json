@@ -197,8 +197,8 @@
     "en": "Button of player one"
    },
    "text": {
-    "tr": "Düğmeyi 40. sütundan 42. sütuna, ortadaki boşluğun üstüne tak. 19. sütundan (GP14) 40. sütuna sarı, 42. sütundan eksi raya siyah bir kablo çek.",
-    "en": "Put a button across the gap in the middle, from column 40 to column 42. Run a yellow wire from column 19 (GP14) to column 40 and a black one from column 42 to the minus rail."
+    "tr": "Düğmeyi 40. sütundan 42. sütuna, ortadaki boşluğun üstüne tak. 19. sütundan (GP14) 40. sütuna sarı, 42. sütundan eksi raya siyah bir kablo çek. Tahtandaki mavi çizgi ortada kesikse ray da orada kesiktir: iki yarısını siyah bir kabloyla birleştir.",
+    "en": "Put a button across the gap in the middle, from column 40 to column 42. Run a yellow wire from column 19 (GP14) to column 40 and a black one from column 42 to the minus rail. If the blue line on your breadboard has a gap in the middle, the rail is cut there too: join the two halves with a black wire."
    },
    "pins": [
     [
@@ -253,14 +253,14 @@
     "en": "Play"
    },
    "text": {
-    "tr": "Programı çalıştır. Yazılar Thonny'nin altındaki Kabuk bölümünde çıkar. İki ile altı saniye arasında, ne zaman olacağını kimsenin bilmediği bir anda ışık yanar. Işık yanmadan basan o turu kaybeder.",
+    "tr": "Programı çalıştır. Yazılar Thonny'nin altındaki Konsol bölümünde çıkar. İki ile altı saniye arasında, ne zaman olacağını kimsenin bilmediği bir anda ışık yanar. Işık yanmadan basan o turu kaybeder.",
     "en": "Run the program. Its messages appear in the Shell at the bottom of Thonny. After two to six seconds, nobody knows when, the light comes on. Press before that and you lose the round."
    }
   }
  ],
  "code": {
-  "tr": "from machine import Pin\nfrom random import uniform\nfrom time import sleep\n\nled = Pin(15, Pin.OUT)\none = Pin(14, Pin.IN, Pin.PULL_UP)  # basılınca 0 okunur\ntwo = Pin(16, Pin.IN, Pin.PULL_UP)\npoints = [0, 0]\n\n\ndef winner(player):\n    points[player - 1] = points[player - 1] + 1\n    print(\"Kazanan oyuncu:\", player, \"  \", points[0], \"-\", points[1])\n\n\nwhile True:\n    led.off()\n    print(\"Hazır ol...\")\n    sleep(uniform(2, 6))            # 2 ile 6 saniye arası rastgele\n    if one.value() == 0:            # ışıktan önce bastı\n        winner(2)\n    elif two.value() == 0:\n        winner(1)\n    else:\n        led.on()\n        while one.value() == 1 and two.value() == 1:\n            pass                    # biri basana kadar bekle\n        if one.value() == 0:\n            winner(1)\n        else:\n            winner(2)\n    sleep(2)\n",
-  "en": "from machine import Pin\nfrom random import uniform\nfrom time import sleep\n\nled = Pin(15, Pin.OUT)\none = Pin(14, Pin.IN, Pin.PULL_UP)  # reads 0 while pressed\ntwo = Pin(16, Pin.IN, Pin.PULL_UP)\npoints = [0, 0]\n\n\ndef winner(player):\n    points[player - 1] = points[player - 1] + 1\n    print(\"The winner is player\", player, \"  \", points[0], \"-\", points[1])\n\n\nwhile True:\n    led.off()\n    print(\"Get ready...\")\n    sleep(uniform(2, 6))            # a random time from 2 to 6 seconds\n    if one.value() == 0:            # pressed before the light\n        winner(2)\n    elif two.value() == 0:\n        winner(1)\n    else:\n        led.on()\n        while one.value() == 1 and two.value() == 1:\n            pass                    # wait until somebody presses\n        if one.value() == 0:\n            winner(1)\n        else:\n            winner(2)\n    sleep(2)\n"
+  "tr": "from machine import Pin\nfrom random import randint\nfrom time import sleep\n\nled = Pin(15, Pin.OUT)\none = Pin(14, Pin.IN, Pin.PULL_UP)  # basılınca 0 okunur\ntwo = Pin(16, Pin.IN, Pin.PULL_UP)\npoints = [0, 0]\n\n\ndef winner(player):\n    points[player - 1] = points[player - 1] + 1\n    print(\"Kazanan oyuncu:\", player, \"  \", points[0], \"-\", points[1])\n\n\ndef who_pressed():\n    if one.value() == 0:\n        return 1\n    if two.value() == 0:\n        return 2\n    return 0                            # 0: henüz kimse basmadı\n\n\nwhile True:\n    led.off()\n    print(\"Hazır ol...\")\n    player = 0\n    for i in range(randint(200, 600)):  # 2 ile 6 saniye arası rastgele\n        player = who_pressed()\n        if player > 0:                  # ışıktan önce bastı\n            break\n        sleep(0.01)\n    if player > 0:\n        winner(3 - player)              # o zaman öbür oyuncu kazanır\n    else:\n        led.on()\n        while player == 0:              # biri basana kadar bekle\n            player = who_pressed()\n        winner(player)\n    sleep(2)\n",
+  "en": "from machine import Pin\nfrom random import randint\nfrom time import sleep\n\nled = Pin(15, Pin.OUT)\none = Pin(14, Pin.IN, Pin.PULL_UP)  # reads 0 while pressed\ntwo = Pin(16, Pin.IN, Pin.PULL_UP)\npoints = [0, 0]\n\n\ndef winner(player):\n    points[player - 1] = points[player - 1] + 1\n    print(\"The winner is player\", player, \"  \", points[0], \"-\", points[1])\n\n\ndef who_pressed():\n    if one.value() == 0:\n        return 1\n    if two.value() == 0:\n        return 2\n    return 0                            # 0: nobody has pressed yet\n\n\nwhile True:\n    led.off()\n    print(\"Get ready...\")\n    player = 0\n    for i in range(randint(200, 600)):  # a random time from 2 to 6 seconds\n        player = who_pressed()\n        if player > 0:                  # pressed before the light\n            break\n        sleep(0.01)\n    if player > 0:\n        winner(3 - player)              # then the other player wins\n    else:\n        led.on()\n        while player == 0:              # wait until somebody presses\n            player = who_pressed()\n        winner(player)\n    sleep(2)\n"
  },
  "questions": [
   {

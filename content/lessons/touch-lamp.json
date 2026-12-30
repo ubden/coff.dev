@@ -175,8 +175,8 @@
     "en": "Build the light"
    },
    "text": {
-    "tr": "Direnci 40. sütundan 44. sütuna tak. LED'in uzun bacağı 44'e, kısa bacağı 45'e gelir. 45. sütunu eksi raya bağla. Kartın D18 pini 9. sütundadır; oradan 40. sütuna yeşil bir kablo çek.",
-    "en": "Put the resistor from column 40 to column 44. The long leg of the LED goes into 44, the short one into 45. Connect column 45 to the minus rail. Pin D18 of the board sits in column 9; run a green wire from there to column 40."
+    "tr": "Direnci 40. sütundan 44. sütuna tak. LED'in uzun bacağı 44'e, kısa bacağı 45'e gelir. 45. sütunu eksi raya bağla. Tahtandaki mavi çizgi ortada kesikse ray da orada kesiktir: iki yarısını siyah bir kabloyla birleştir. Kartın D18 pini 9. sütundadır; oradan 40. sütuna yeşil bir kablo çek.",
+    "en": "Put the resistor from column 40 to column 44. The long leg of the LED goes into 44, the short one into 45. Connect column 45 to the minus rail. If the blue line on your breadboard has a gap in the middle, the rail is cut there too: join the two halves with a black wire. Pin D18 of the board sits in column 9; run a green wire from there to column 40."
    },
    "pins": [
     [

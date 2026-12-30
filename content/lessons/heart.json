@@ -127,8 +127,8 @@
     "en": "Add five wires"
    },
    "text": {
-    "tr": "VCC 5V'a, GND GND'ye gider. DIN D12'ye, CS D10'a, CLK D11'e bağlanır. Bir ucu dişi beş kablo yeter, breadboard gerekmez.",
-    "en": "VCC goes to 5V and GND to GND. DIN is connected to D12, CS to D10 and CLK to D11. Five wires with a socket at one end are enough, no breadboard needed."
+    "tr": "Önce saat dersinin kablolarını karttan sök. VCC 5V'a, GND GND'ye gider. DIN D12'ye, CS D10'a, CLK D11'e bağlanır. Bir ucu dişi beş kablo yeter, breadboard gerekmez.",
+    "en": "First take the wires of the clock lesson off the board. VCC goes to 5V and GND to GND. DIN is connected to D12, CS to D10 and CLK to D11. Five wires with a socket at one end are enough, no breadboard needed."
    },
    "pins": [
     [

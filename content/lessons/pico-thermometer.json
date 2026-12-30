@@ -241,8 +241,8 @@
     "en": "Plug in the sensor"
    },
    "text": {
-    "tr": "DS18B20'nin düz yüzü sana baksın. Soldan sağa bacakları GND, DQ ve VDD'dir; 28, 29 ve 30. sütunlara gelir. 28'i eksi raya, 30'u artı raya bağla. Ters takarsan çok ısınır: parmağını yakacak gibi olursa hemen USB'yi çek.",
-    "en": "Turn the flat side of the DS18B20 towards you. From left to right its legs are GND, DQ and VDD; they go into columns 28, 29 and 30. Connect 28 to the minus rail and 30 to the plus rail. The wrong way round it gets very hot: if that happens, pull out the USB cable at once."
+    "tr": "DS18B20'nin düz yüzü sana baksın. Soldan sağa bacakları GND, DQ ve VDD'dir; 28, 29 ve 30. sütunlara gelir. 28'i eksi raya, 30'u artı raya bağla. Ters takarsan birkaç saniyede parmağını yakacak kadar ısınır ve bozulabilir. USB'yi takmadan önce yönünü bir daha denetle. Ekranda \"Sensor yok\" yazıyorsa sensöre dokunma, önce USB'yi çek.",
+    "en": "Turn the flat side of the DS18B20 towards you. From left to right its legs are GND, DQ and VDD; they go into columns 28, 29 and 30. Connect 28 to the minus rail and 30 to the plus rail. The wrong way round it gets hot enough within seconds to burn your finger, and it may break. Check its direction once more before you plug in USB. If the display says \"No sensor\", do not touch the sensor, unplug USB first."
    },
    "pins": [
     [
@@ -281,8 +281,8 @@
     "en": "Add the resistor"
    },
    "text": {
-    "tr": "4,7 kΩ direnç 29. sütundan 33. sütuna gelir, 33. sütun da artı raya bağlanır. Sensör ve kart bu hattı yalnız GND'ye bağlayabilir; hattı yeniden yukarı çeken bu dirençtir. O olmazsa sensör bulunmaz.",
-    "en": "The 4.7 kΩ resistor goes from column 29 to column 33, and column 33 is connected to the plus rail. The sensor and the board can only connect this line to GND; the resistor is what pulls it up again. Without it the sensor is not found."
+    "tr": "4,7 kΩ direnç 29. sütundan 33. sütuna gelir, 33. sütun da artı raya bağlanır. Sensör ve kart bu hattı yalnız GND'ye bağlayabilir; hattı yeniden yukarı çeken bu dirençtir. O olmazsa sensör bulunmayabilir ya da cevapları bozulur.",
+    "en": "The 4.7 kΩ resistor goes from column 29 to column 33, and column 33 is connected to the plus rail. The sensor and the board can only connect this line to GND; the resistor is what pulls it up again. Without it the sensor may not be found or its answers may be garbled."
    },
    "pins": [
     [
@@ -333,14 +333,14 @@
     "en": "Measure"
    },
    "text": {
-    "tr": "Programı çalıştır. onewire ve ds18x20 kütüphaneleri MicroPython'un içindedir, yeni bir şey kurmazsın. Sensörü iki parmağınla tut, sayı birkaç saniyede yükselir.",
-    "en": "Run the program. The libraries onewire and ds18x20 are part of MicroPython, there is nothing to install. Hold the sensor between two fingers and the number climbs within seconds."
+    "tr": "Programı çalıştır. onewire ve ds18x20 kütüphaneleri MicroPython'un içindedir, yeni bir şey kurmazsın. Ekranda sıcaklık görününce sensörü iki parmağınla tut, sayı birkaç saniyede yükselir.",
+    "en": "Run the program. The libraries onewire and ds18x20 are part of MicroPython, there is nothing to install. Once the display shows a temperature, hold the sensor between two fingers and the number climbs within seconds."
    }
   }
  ],
  "code": {
-  "tr": "from machine import Pin, I2C\nfrom time import sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n\ndef show(first, second):\n    screen.fill(0)\n    screen.text(first, 0, 16)\n    screen.text(second, 0, 36)\n    screen.show()\n\n\nfound = sensor.scan()               # hatta kim var?\n\nwhile True:\n    if not found:\n        show(\"Sensor yok\", \"Kabloya bak\")\n        found = sensor.scan()\n        sleep_ms(500)\n        continue\n    sensor.convert_temp()           # ölçmeye başla\n    sleep_ms(750)                   # ölçüm bu kadar sürer\n    degrees = sensor.read_temp(found[0])\n    show(\"Sicaklik\", \"{:.1f} C\".format(degrees))\n    print(degrees)\n",
-  "en": "from machine import Pin, I2C\nfrom time import sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n\ndef show(first, second):\n    screen.fill(0)\n    screen.text(first, 0, 16)\n    screen.text(second, 0, 36)\n    screen.show()\n\n\nfound = sensor.scan()               # who is on the wire?\n\nwhile True:\n    if not found:\n        show(\"No sensor\", \"Check the wire\")\n        found = sensor.scan()\n        sleep_ms(500)\n        continue\n    sensor.convert_temp()           # start to measure\n    sleep_ms(750)                   # measuring takes this long\n    degrees = sensor.read_temp(found[0])\n    show(\"Temperature\", \"{:.1f} C\".format(degrees))\n    print(degrees)\n"
+  "tr": "from machine import Pin, I2C\nfrom time import sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n\ndef show(first, second):\n    screen.fill(0)\n    screen.text(first, 0, 16)\n    screen.text(second, 0, 36)\n    screen.show()\n\n\nfound = sensor.scan()               # hatta kim var?\n\nwhile True:\n    if not found:\n        show(\"Sensor yok\", \"Kabloya bak\")\n        found = sensor.scan()\n        sleep_ms(500)\n        continue\n    try:\n        sensor.convert_temp()       # ölçmeye başla\n        sleep_ms(750)               # ölçüm bu kadar sürer\n        degrees = sensor.read_temp(found[0])\n    except Exception:               # kablo çıktı ya da cevap bozuk geldi\n        found = []\n        continue\n    show(\"Sicaklik\", \"{:.1f} C\".format(degrees))\n    print(degrees)\n",
+  "en": "from machine import Pin, I2C\nfrom time import sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\n\n\ndef show(first, second):\n    screen.fill(0)\n    screen.text(first, 0, 16)\n    screen.text(second, 0, 36)\n    screen.show()\n\n\nfound = sensor.scan()               # who is on the wire?\n\nwhile True:\n    if not found:\n        show(\"No sensor\", \"Check the wire\")\n        found = sensor.scan()\n        sleep_ms(500)\n        continue\n    try:\n        sensor.convert_temp()       # start to measure\n        sleep_ms(750)               # measuring takes this long\n        degrees = sensor.read_temp(found[0])\n    except Exception:               # a wire came off or the answer was garbled\n        found = []\n        continue\n    show(\"Temperature\", \"{:.1f} C\".format(degrees))\n    print(degrees)\n"
  },
  "questions": [
   {
@@ -359,8 +359,8 @@
     "en": "Why is the text on the display so plain?"
    },
    "answer": {
-    "tr": "Bu ekran kütüphanesinin harfleri yalnız İngilizce alfabeyi bilir. ı, ş ve ğ harfleri için ekrana kendi çizimini koyman gerekir.",
-    "en": "The letters of this display library only cover the English alphabet, in one size. For other letters or bigger numbers you have to draw your own."
+    "tr": "MicroPython'un ekran harfleri yalnız İngilizce alfabeyi bilir ve tek boydur. ı, ş ve ğ harfleri ya da daha büyük sayılar için kendi çizimini yapman gerekir.",
+    "en": "The letters that MicroPython draws on a display only cover the English alphabet, in one size. For other letters or bigger numbers you have to draw your own."
    }
   }
  ],

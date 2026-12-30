@@ -307,8 +307,8 @@
     "en": "Two separate plus rails"
    },
    "text": {
-    "tr": "Alttaki artı ray kartın 5V pinine, üstteki artı ray pil yatağına bağlanır. İki artıyı birbirine bağlama. Eksi rayları ise birleştir: kart ile pilin eksisi ortak olmazsa sürücü sinyali anlamaz.",
-    "en": "The lower plus rail is connected to the 5V pin of the board, the upper one to the battery holder. Never join the two plus rails. The minus rails do belong together: without a common minus the driver cannot understand the signals of the board."
+    "tr": "Önceki dersin kablolarını karttan sök, breadboard'u boşalt. Pilleri yuvaya henüz takma, onları en son takacaksın. Kırmızı ve siyah kablonun uçları birbirine değmesin. Alttaki artı ray kartın 5V pinine, üstteki artı ray pil yatağına bağlanır. İki artıyı birbirine bağlama. Eksi rayları ise birleştir: kart ile pilin eksisi ortak olmazsa sürücü sinyali anlamaz.",
+    "en": "Take the wires of the last lesson off the board and clear the breadboard. Leave the batteries out of the holder for now, they go in last. Do not let the ends of the red and black wire touch. The lower plus rail is connected to the 5V pin of the board, the upper one to the battery holder. Never join the two plus rails. The minus rails do belong together: without a common minus the driver cannot understand the signals of the board."
    },
    "pins": [
     [
@@ -412,7 +412,7 @@
    },
    "text": {
     "tr": "GND alttaki eksi raya, 5V alttaki artı raya, VRx A0'a gider. Kol iki potansiyometredir: VRx sağ-sol, VRy ileri-geri. Bize şimdilik biri yeter.",
-    "en": "GND goes to the lower minus rail, 5V to the lower plus rail and VRx to A0. The stick is two potentiometers: VRx for left and right, VRy for up and down. One is enough for now."
+    "en": "GND goes to the lower minus rail, 5V to the lower plus rail and VRx to A0. The stick is two potentiometers: VRx for left and right, VRy for forward and back. One is enough for now."
    },
    "pins": [
     [
@@ -439,14 +439,14 @@
     "en": "Turn it"
    },
    "text": {
-    "tr": "Stepper kütüphanesi Arduino IDE ile birlikte gelir. Programı yükle ve kolu it: çok itersen hızlı, az itersen yavaş döner. Motorun miline kartondan bir daire yapıştır, üstüne sergilemek istediğin şeyi koy.",
-    "en": "The Stepper library comes with the Arduino IDE. Upload the program and push the stick: far for fast, a little for slow. Glue a cardboard disc to the shaft and put something on it that you want to show."
+    "tr": "Bütün kabloları bir daha denetle, sonra pilleri tak. Stepper kütüphanesi Arduino IDE ile birlikte gelir. Programı yükle ve kolu it: çok itersen hızlı, az itersen yavaş döner. Motorun miline kartondan bir daire yapıştır, üstüne sergilemek istediğin şeyi koy.",
+    "en": "Check all wires once more, then put the batteries in. The Stepper library comes with the Arduino IDE. Upload the program and push the stick: far for fast, a little for slow. Glue a cardboard disc to the shaft and put something on it that you want to show."
    }
   }
  ],
  "code": {
-  "tr": "#include <Stepper.h>\n\nconst int STICK_PIN = A0;\nconst int STEPS = 2048;               // bir tam tur kaç adım?\nStepper motor(STEPS, 8, 10, 9, 11);   // IN1, IN3, IN2, IN4: ortadaki ikisi yer değiştirir\n\nvoid rest() {                         // akımı kes, motor ısınmasın\n  for (int pin = 8; pin <= 11; pin++) {\n    digitalWrite(pin, LOW);\n  }\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int push = analogRead(STICK_PIN) - 512;  // ortada 0\n  int force = abs(push);\n  if (force < 60) {                        // kol ortada: dur\n    rest();\n    return;\n  }\n  motor.setSpeed(map(force, 60, 512, 2, 14));  // dakikada 2 ile 14 tur\n  if (push > 0) {\n    motor.step(8);\n  } else {\n    motor.step(-8);\n  }\n}\n",
-  "en": "#include <Stepper.h>\n\nconst int STICK_PIN = A0;\nconst int STEPS = 2048;               // how many steps make one turn?\nStepper motor(STEPS, 8, 10, 9, 11);   // IN1, IN3, IN2, IN4: the middle two are swapped\n\nvoid rest() {                         // no current, so the motor stays cool\n  for (int pin = 8; pin <= 11; pin++) {\n    digitalWrite(pin, LOW);\n  }\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int push = analogRead(STICK_PIN) - 512;  // 0 in the middle\n  int force = abs(push);\n  if (force < 60) {                        // stick in the middle: stop\n    rest();\n    return;\n  }\n  motor.setSpeed(map(force, 60, 512, 2, 14));  // 2 to 14 turns a minute\n  if (push > 0) {\n    motor.step(8);\n  } else {\n    motor.step(-8);\n  }\n}\n"
+  "tr": "#include <Stepper.h>\n\nconst int STICK_PIN = A0;\nconst int STEPS = 2048;               // bir tam tur kaç adım?\nStepper motor(STEPS, 8, 10, 9, 11);   // IN1, IN3, IN2, IN4: ortadaki ikisi yer değiştirir\n\nvoid rest() {                         // akımı kes, motor ısınmasın\n  for (int pin = 8; pin <= 11; pin++) {\n    digitalWrite(pin, LOW);\n  }\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int push = analogRead(STICK_PIN) - 512;  // ortada 0\n  int force = abs(push);\n  if (force < 60) {                        // kol ortada: dur\n    rest();\n    return;\n  }\n  motor.setSpeed(map(force, 60, 511, 2, 14));  // dakikada 2 ile 14 tur\n  if (push > 0) {\n    motor.step(8);\n  } else {\n    motor.step(-8);\n  }\n}\n",
+  "en": "#include <Stepper.h>\n\nconst int STICK_PIN = A0;\nconst int STEPS = 2048;               // how many steps make one turn?\nStepper motor(STEPS, 8, 10, 9, 11);   // IN1, IN3, IN2, IN4: the middle two are swapped\n\nvoid rest() {                         // no current, so the motor stays cool\n  for (int pin = 8; pin <= 11; pin++) {\n    digitalWrite(pin, LOW);\n  }\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int push = analogRead(STICK_PIN) - 512;  // 0 in the middle\n  int force = abs(push);\n  if (force < 60) {                        // stick in the middle: stop\n    rest();\n    return;\n  }\n  motor.setSpeed(map(force, 60, 511, 2, 14));  // 2 to 14 turns a minute\n  if (push > 0) {\n    motor.step(8);\n  } else {\n    motor.step(-8);\n  }\n}\n"
  },
  "questions": [
   {
@@ -455,8 +455,8 @@
     "en": "How is this motor different from a servo or a plain motor?"
    },
    "answer": {
-    "tr": "Düz motor durmadan döner, nerede olduğunu bilmez. Servo yarım tur içinde bir açıya gider. Adım motoru istediğin kadar tur atar ve her adımı sayılır: 512 adım tam çeyrek turdur.",
-    "en": "A plain motor just keeps turning and does not know where it is. A servo goes to an angle within half a turn. A stepper turns as far as you like and every step is counted: 512 steps are exactly a quarter turn."
+    "tr": "Düz motor durmadan döner, nerede olduğunu bilmez. Servo yarım tur içinde bir açıya gider. Adım motoru istediğin kadar tur atar ve her adımı sayılır: 512 adım yaklaşık çeyrek tur eder.",
+    "en": "A plain motor just keeps turning and does not know where it is. A servo goes to an angle within half a turn. A stepper turns as far as you like and every step is counted: 512 steps are about a quarter turn."
    }
   },
   {
@@ -465,8 +465,8 @@
     "en": "What happens if you write 30 instead of 14?"
    },
    "answer": {
-    "tr": "Motor titrer ama dönmez. İçindeki dişliler çok küçültür, mil o hıza yetişemez ve adım kaçırır. Bu motor 5 V ile dakikada yaklaşık 15 turun üstüne çıkamaz.",
-    "en": "The motor hums but does not turn. Its gears reduce the speed a lot, the rotor cannot keep up and misses steps. With 5 V this motor cannot go much above 15 turns a minute."
+    "tr": "Motor titrer ama dönmez. İçindeki dişliler hızı yaklaşık 64 kat düşürür. Mil dakikada 30 tur dönsün diye içerideki parçanın yaklaşık 1900 tur dönmesi gerekir; buna yetişemez ve adım kaçırır. Bu motor 5 V ile dakikada yaklaşık 15 turun üstüne çıkamaz.",
+    "en": "The motor hums but does not turn. Its gears make the speed about 64 times smaller. For 30 turns of the shaft a minute, the part inside has to turn about 1900 times; it cannot keep up and misses steps. With 5 V this motor cannot go much above 15 turns a minute."
    }
   }
  ]

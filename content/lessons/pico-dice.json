@@ -201,8 +201,8 @@
     "en": "Power the plus rail"
    },
    "text": {
-    "tr": "Pico'nun 3V3 pini üst sırada 5. sütundadır. Oradan üstteki artı raya kırmızı bir kablo çek. Sonra kartın hemen sağından üst artı rayı alt artı raya bağla. Raylar birbirine kendiliğinden bağlı değildir.",
-    "en": "Pin 3V3 of the Pico is in column 5 of the upper row. Run a red wire from there to the upper plus rail. Then connect the upper plus rail to the lower one just to the right of the board. The rails are not connected to each other by themselves."
+    "tr": "Pico'nun 3V3 pini üst sırada 5. sütundadır. Oradan üstteki artı raya kırmızı bir kablo çek. Sonra kartın hemen sağından üst artı rayı alt artı raya bağla. Raylar birbirine kendiliğinden bağlı değildir. Kırmızı çizgi ortada kesikse alttaki artı rayın iki yarısını da kırmızı bir kabloyla birleştir.",
+    "en": "Pin 3V3 of the Pico is in column 5 of the upper row. Run a red wire from there to the upper plus rail. Then connect the upper plus rail to the lower one just to the right of the board. The rails are not connected to each other by themselves. If the red line has a gap in the middle, join the two halves of the lower plus rail with a red wire too."
    },
    "pins": [
     [
@@ -279,7 +279,7 @@
     "en": "Roll the die"
    },
    "text": {
-    "tr": "Programı çalıştır ve düğmeye bas. Zar önce hızlı, sonra yavaş döner ve durur. Ekran boş kalırsa kabloları denetle; Kabukta EIO yazıyorsa Pico ekranı bulamamıştır, çoğu zaman SDA ile SCL ters takılmıştır.",
+    "tr": "Programı çalıştır ve düğmeye bas. Zar önce hızlı, sonra yavaş döner ve durur. Ekran boş kalırsa kabloları denetle; Konsolda EIO yazıyorsa Pico ekranı bulamamıştır, çoğu zaman SDA ile SCL ters takılmıştır.",
     "en": "Run the program and press the button. The die rolls fast, then slower, then stops. If the display stays dark, check the wires; EIO in the Shell means that the Pico cannot find the display, most often because SDA and SCL are swapped."
    }
   }

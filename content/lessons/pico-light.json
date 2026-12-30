@@ -187,8 +187,8 @@
     "en": "Install MicroPython"
    },
    "text": {
-    "tr": "Bilgisayarına ücretsiz Thonny programını kur. Pico'nun üstündeki BOOTSEL düğmesini basılı tutarken USB kablosunu tak, sonra bırak: bilgisayarda bir bellek gibi görünür. Thonny'nin sağ alt köşesine tıkla, \"Install MicroPython\" seç, kartını (Pico ya da Pico W) işaretle ve kur. Bunu yalnız bir kez yaparsın.",
-    "en": "Install the free Thonny app on your computer. Hold the BOOTSEL button on the Pico while you plug in the USB cable, then let go: the board shows up like a memory stick. Click the lower right corner of Thonny, choose \"Install MicroPython\", pick your board (Pico or Pico W) and install. You do this only once."
+    "tr": "Bilgisayarına ücretsiz Thonny programını kur. Pico'nun üstündeki BOOTSEL düğmesini basılı tutarken USB kablosunu tak, sonra bırak: bilgisayarda bir bellek gibi görünür. Thonny'nin sağ alt köşesine tıkla, \"MicroPython'ı yükle\" (İngilizce menüde \"Install MicroPython\") seç, kartını (Pico ya da Pico W) işaretle ve kur. Bunu yalnız bir kez yaparsın. Pencereyi kapat, sağ alt köşeye yeniden tıkla ve \"MicroPython (Raspberry Pi Pico)\" seç: programlar artık bilgisayarında değil Pico'da çalışır.",
+    "en": "Install the free Thonny app on your computer. Hold the BOOTSEL button on the Pico while you plug in the USB cable, then let go: the board shows up like a memory stick. Click the lower right corner of Thonny, choose \"Install MicroPython\", pick your board (Pico or Pico W) and install. You do this only once. Close the window, click the lower right corner again and choose \"MicroPython (Raspberry Pi Pico)\": from now on programs run on the Pico, not on your computer."
    }
   },
   {
@@ -197,8 +197,8 @@
     "en": "Run the program"
    },
    "text": {
-    "tr": "Programı Thonny'ye yapıştır ve yeşil Çalıştır düğmesine bas. Arduino'daki gibi derleme beklemezsin, ışık hemen yanıp sönmeye başlar. Kapatmak için kırmızı Durdur düğmesine bas.",
-    "en": "Paste the program into Thonny and press the green Run button. There is no waiting for a compiler as with an Arduino, the light starts to blink at once. The red Stop button ends it."
+    "tr": "Programı Thonny'ye yapıştır ve yeşil Çalıştır düğmesine bas. Arduino'daki gibi derleme beklemezsin, ışık hemen yanıp sönmeye başlar. Kırmızı Durdur düğmesi programı bitirir. Işık o anda yanıyorsa yanık kalır; söndürmek için USB'yi çıkar.",
+    "en": "Paste the program into Thonny and press the green Run button. There is no waiting for a compiler as with an Arduino, the light starts to blink at once. The red Stop button ends the program. If the light is on at that moment it stays on; unplug USB to turn it off."
    }
   }
  ],

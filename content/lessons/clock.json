@@ -205,8 +205,8 @@
     "en": "Power the rails"
    },
    "text": {
-    "tr": "Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. İki kısa kabloyla üstteki rayları da alttakilere bağla. Kartta tek bir 5V pini var; raylar onu çoğaltır.",
-    "en": "Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. Join the upper rails to the lower ones with two short wires. The board has only one 5V pin; the rails multiply it."
+    "tr": "Önce eski derslerden kalan pilleri yuvadan çıkar, breadboard'u ve kartın pinlerini boşalt. Kartın 5V pinini alttaki artı raya, GND pinini alttaki eksi raya bağla. İki kısa kabloyla üstteki rayları da alttakilere bağla. Kartta tek bir 5V pini var; raylar onu çoğaltır.",
+    "en": "First take any batteries of earlier lessons out of the holder and clear the breadboard and the pins of the board. Connect the 5V pin of the board to the lower plus rail and GND to the lower minus rail. Join the upper rails to the lower ones with two short wires. The board has only one 5V pin; the rails multiply it."
    },
    "pins": [
     [
@@ -305,8 +305,8 @@
     "en": "Mind the battery"
    },
    "text": {
-    "tr": "Bu modüllerin çoğu takılı pili şarj etmeye çalışır, ama CR2032 şarj edilmez. Modülü sürekli 5 V'a takılı bırakacaksan şarj edilebilen LIR2032 kullan ya da modülün üstünde \"201\" yazan küçük direncin yanındaki diyodu bir büyüğe söktür.",
-    "en": "Most of these modules try to charge the cell, but a CR2032 cannot be charged. If the module stays on 5 V for long, use a rechargeable LIR2032 or have an adult remove the small diode next to the resistor marked \"201\"."
+    "tr": "Bu modüllerin çoğu takılı pili şarj etmeye çalışır, ama CR2032 şarj edilmez: şişebilir, hatta patlayabilir. Modüle 5 V vermeden önce üstünde \"201\" yazan küçük dirence bak. Direnç yerindeyse onu ya da yanındaki diyodu bir büyüğe söktür, pili ondan sonra tak. Şarj edilebilen LIR2032 de çözüm değil: 5 V ile modül onu fazla doldurur.",
+    "en": "Most of these modules try to charge the cell, but a CR2032 must not be charged: it can swell or even burst. Before you give the module 5 V, look for the small resistor marked \"201\". If it is there, have an adult remove it or the diode next to it, and put the cell in only after that. A rechargeable LIR2032 is no way out: on 5 V the module charges it too far."
    }
   },
   {
@@ -315,8 +315,8 @@
     "en": "Install the libraries and upload"
    },
    "text": {
-    "tr": "Kütüphane yöneticisinden RTClib (Adafruit) ve TM1637 (Avishay Orpaz) kütüphanelerini kur. Program ilk yüklendiğinde saati bilgisayarından alır. Ekranda saat ile dakika yazar, ortadaki iki nokta saniyede bir yanıp söner.",
-    "en": "Install the libraries RTClib (Adafruit) and TM1637 (Avishay Orpaz) with the library manager. The first time it runs, the program takes the time from your computer. The display shows hours and minutes and the colon blinks every second."
+    "tr": "Kütüphane yöneticisinden RTClib (Adafruit) ve TM1637 (Avishay Orpaz) kütüphanelerini kur. RTClib yanında Adafruit BusIO'yu da ister, onu da kabul et. Program ilk yüklendiğinde saati bilgisayarından alır. Ekranda saat ile dakika yazar, ortadaki iki nokta bir saniye yanar, bir saniye söner. Ekran boş kalırsa seri ekranı 9600 hızında aç: saat modülü bulunamadıysa orada yazar.",
+    "en": "Install the libraries RTClib (Adafruit) and TM1637 (Avishay Orpaz) with the library manager. RTClib also asks for Adafruit BusIO, accept it too. The first time it runs, the program takes the time from your computer. The display shows hours and minutes; the colon is on for one second and off for the next. If the display stays dark, open the serial monitor at 9600: it says so there if the clock module was not found."
    }
   }
  ],
@@ -337,12 +337,12 @@
   },
   {
    "ask": {
-    "tr": "Yaz saati değişince ne yaparsın?",
-    "en": "What do you do when daylight saving time starts?"
+    "tr": "Saat yanlış gösteriyorsa ne yaparsın?",
+    "en": "What do you do if the clock shows the wrong time?"
    },
    "answer": {
-    "tr": "Programa bir kez rtc.adjust satırını koşulsuz yazıp yüklersin, sonra eski hâlini geri yüklersin. Daha rahatı, bir düğme ekleyip her basışta saati bir ileri almaktır.",
-    "en": "Upload the program once with the rtc.adjust line outside the if, then upload the normal version again. A nicer way is to add a button that moves the clock one hour ahead with every press."
+    "tr": "Program saati yalnız modül onu unutmuşsa ayarlar. rtc.adjust satırını bir kez if'in dışına alıp yükle, sonra eski hâlini geri yükle. Yaz saati uygulanan ülkelerde bir düğme ekleyip her basışta saati bir ileri almak daha rahattır.",
+    "en": "The program sets the time only if the module has forgotten it. Upload it once with the rtc.adjust line outside the if, then upload the normal version again. In countries with daylight saving time a button that moves the clock one hour ahead with every press is handier."
    }
   }
  ]

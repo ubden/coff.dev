@@ -261,8 +261,8 @@
     "en": "Save the program on the board"
    },
    "text": {
-    "tr": "Thonny'de \"Farklı kaydet\" deyip Raspberry Pi Pico'yu seç, adını main.py koy. Artık Pico bilgisayar olmadan da çalışır. USB'den bir telefon şarj aletine tak ve ölçmek istediğin yere bırak: pencerenin önü, dolabın içi, balkon.",
-    "en": "In Thonny choose \"Save as\", pick the Raspberry Pi Pico and name the file main.py. The Pico now works without a computer. Plug it into a phone charger and leave it where you want to measure: by the window, in a cupboard, on the balcony."
+    "tr": "Thonny'de \"Farklı kaydet\" deyip Raspberry Pi Pico'yu seç, adını main.py koy. Artık Pico bilgisayar olmadan da çalışır. USB'den bir telefon şarj aletine tak ve ölçmek istediğin yere bırak: pencerenin önü, dolabın içi, balkonun yağmur almayan kuru bir köşesi. Devre ve şarj aleti ıslanmamalı.",
+    "en": "In Thonny choose \"Save as\", pick the Raspberry Pi Pico and name the file main.py. The Pico now works without a computer. Plug it into a phone charger and leave it where you want to measure: by the window, in a cupboard, in a dry corner of the balcony that gets no rain. The circuit and the charger must not get wet."
    }
   },
   {
@@ -271,8 +271,8 @@
     "en": "Fetch the file"
    },
    "text": {
-    "tr": "Birkaç saat sonra Pico'yu yine bilgisayara bağla ve Thonny'de Durdur düğmesine bas. Görünüm menüsünden Dosyalar'ı aç, diary.csv dosyasına sağ tıkla ve bilgisayarına indir.",
-    "en": "After a few hours connect the Pico to the computer again and press Stop in Thonny. Open Files in the View menu, right-click diary.csv and download it to your computer."
+    "tr": "Birkaç saat sonra Pico'yu yine bilgisayara bağla ve Thonny'de Durdur düğmesine bas. Görünüm menüsünden Dosyalar'ı aç, diary.csv dosyasına sağ tıkla ve bilgisayarına indir. Bilgisayara takınca program baştan başlar ve dosyanın sonuna 0 ile başlayan bir satır daha ekler; tabloda o satırı sil.",
+    "en": "After a few hours connect the Pico to the computer again and press Stop in Thonny. Open Files in the View menu, right-click diary.csv and download it to your computer. When you plug it into the computer the program starts again and adds one more line beginning with 0 at the end; delete that line in the table."
    }
   },
   {
@@ -281,14 +281,14 @@
     "en": "Draw the graph"
    },
    "text": {
-    "tr": "Dosyayı bir tablo programıyla aç. İlk sütun kaçıncı dakika, ikinci sütun sıcaklık. İki sütunu seç ve çizgi grafiği ekle. Pencere ne zaman açıldı, kalorifer ne zaman yandı, çizgiden bulabilir misin?",
-    "en": "Open the file with a spreadsheet. The first column is the minute, the second the temperature. Select both and insert a line chart. Can you find out from the line when the window was opened or the heating came on?"
+    "tr": "Dosyayı bir tablo programıyla aç. İlk sütun kaçıncı dakika, ikinci sütun sıcaklık. Yalnız ikinci sütunu seç ve çizgi grafiği ekle; her nokta bir dakikadır. Pencere ne zaman açıldı, kalorifer ne zaman yandı, çizgiden bulabilir misin?",
+    "en": "Open the file with a spreadsheet. The first column is the minute, the second the temperature. Select only the second column and insert a line chart; every point is one minute. Can you find out from the line when the window was opened or the heating came on?"
    }
   }
  ],
  "code": {
-  "tr": "from machine import Pin, I2C\nfrom time import sleep, sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\nfound = sensor.scan()\nminute = 0\n\nwhile True:\n    sensor.convert_temp()\n    sleep_ms(750)\n    degrees = sensor.read_temp(found[0])\n    with open(\"diary.csv\", \"a\") as file:  # \"a\": dosyanın sonuna ekle\n        file.write(\"{},{:.1f}\\n\".format(minute, degrees))\n    screen.fill(0)\n    screen.text(\"{:.1f} C\".format(degrees), 0, 16)\n    screen.text(\"Satir: \" + str(minute + 1), 0, 36)\n    screen.show()\n    minute = minute + 1\n    sleep(59)                             # bir sonraki dakikayı bekle\n",
-  "en": "from machine import Pin, I2C\nfrom time import sleep, sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\nfound = sensor.scan()\nminute = 0\n\nwhile True:\n    sensor.convert_temp()\n    sleep_ms(750)\n    degrees = sensor.read_temp(found[0])\n    with open(\"diary.csv\", \"a\") as file:  # \"a\": add to the end of the file\n        file.write(\"{},{:.1f}\\n\".format(minute, degrees))\n    screen.fill(0)\n    screen.text(\"{:.1f} C\".format(degrees), 0, 16)\n    screen.text(\"Lines: \" + str(minute + 1), 0, 36)\n    screen.show()\n    minute = minute + 1\n    sleep(59)                             # wait for the next minute\n"
+  "tr": "from machine import Pin, I2C\nfrom time import sleep, sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\nfound = sensor.scan()\nminute = 0\nCOLUMN = \";\"                           # Türkçe tablo programı sütunları bununla ayırır\nPOINT = \",\"                            # ve ondalık sayıyı virgülle yazar\n\nwhile not found:                          # sensör bulunana kadar ara\n    screen.fill(0)\n    screen.text(\"Sensor yok\", 0, 16)\n    screen.show()\n    sleep(1)\n    found = sensor.scan()\n\nwhile True:\n    try:\n        sensor.convert_temp()\n        sleep_ms(750)\n        degrees = sensor.read_temp(found[0])\n    except Exception:                     # cevap bozuk geldi, yeniden dene\n        sleep(1)\n        continue\n    with open(\"diary.csv\", \"a\") as file:  # \"a\": dosyanın sonuna ekle\n        line = \"{}{}{:.1f}\\n\".format(minute, COLUMN, degrees)\n        file.write(line.replace(\".\", POINT))\n    screen.fill(0)\n    screen.text(\"{:.1f} C\".format(degrees), 0, 16)\n    screen.text(\"Satir: \" + str(minute + 1), 0, 36)\n    screen.show()\n    minute = minute + 1\n    sleep(59)                             # bir sonraki dakikayı bekle\n",
+  "en": "from machine import Pin, I2C\nfrom time import sleep, sleep_ms\nfrom onewire import OneWire\nfrom ds18x20 import DS18X20\nfrom ssd1306 import SSD1306_I2C\n\nsensor = DS18X20(OneWire(Pin(15)))\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\nfound = sensor.scan()\nminute = 0\nCOLUMN = \",\"                           # a spreadsheet set to Turkish or German needs \";\"\nPOINT = \".\"                            # and \",\" here\n\nwhile not found:                          # search until the sensor is found\n    screen.fill(0)\n    screen.text(\"No sensor\", 0, 16)\n    screen.show()\n    sleep(1)\n    found = sensor.scan()\n\nwhile True:\n    try:\n        sensor.convert_temp()\n        sleep_ms(750)\n        degrees = sensor.read_temp(found[0])\n    except Exception:                     # the answer was garbled, try again\n        sleep(1)\n        continue\n    with open(\"diary.csv\", \"a\") as file:  # \"a\": add to the end of the file\n        line = \"{}{}{:.1f}\\n\".format(minute, COLUMN, degrees)\n        file.write(line.replace(\".\", POINT))\n    screen.fill(0)\n    screen.text(\"{:.1f} C\".format(degrees), 0, 16)\n    screen.text(\"Lines: \" + str(minute + 1), 0, 36)\n    screen.show()\n    minute = minute + 1\n    sleep(59)                             # wait for the next minute\n"
  },
  "questions": [
   {
@@ -297,8 +297,8 @@
     "en": "How many days fit on the Pico?"
    },
    "answer": {
-    "tr": "Bir satır yaklaşık 10 harf. Günde 1440 dakika olduğuna göre günde 14 kB kadar yer tutar. Pico'da dosyalar için yaklaşık 1,4 MB yer vardır: 100 gün kadar sığar.",
-    "en": "A line has about 10 characters. A day has 1440 minutes, so that is about 14 kB a day. The Pico has about 1.4 MB for files: enough for some 100 days."
+    "tr": "Bir satır yaklaşık 10 harf. Günde 1440 dakika olduğuna göre günde 14 kB kadar yer tutar. Pico'da dosyalar için yaklaşık 1,4 MB yer vardır: 90 gün kadar sığar. Pico W'de yer yaklaşık 0,85 MB'tır: 55 gün kadar.",
+    "en": "A line has about 10 characters. A day has 1440 minutes, so that is about 14 kB a day. The Pico has about 1.4 MB for files: enough for some 90 days. A Pico W has about 0.85 MB: some 55 days."
    }
   },
   {

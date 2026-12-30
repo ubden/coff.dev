@@ -556,8 +556,8 @@
     "en": "Plug in the chip"
    },
    "text": {
-    "tr": "74HC595 çipi ortadaki boşluğun üstüne, 5. ile 12. sütunların arasına gelir. Ucundaki yarım ay çentik sola baksın. Bacakları genişse masaya bastırıp biraz içeri eğ, zorlama.",
-    "en": "The 74HC595 chip goes across the gap in the middle, from column 5 to column 12. The half-moon notch at its end points to the left. If the legs stand too wide, press them against the table to bend them in a little; do not use force."
+    "tr": "Önce eski derslerden kalan pilleri yuvadan çıkar, kartın pinlerini boşalt. 74HC595 çipi ortadaki boşluğun üstüne, 5. ile 12. sütunların arasına gelir. Ucundaki yarım ay çentik sola baksın. Ters takarsan artı ile eksi yer değiştirir, çip çok ısınır ve bozulur; USB'yi takmadan önce çentiğe bir daha bak. Bacakları genişse masaya bastırıp biraz içeri eğ, zorlama.",
+    "en": "First take any batteries of earlier lessons out of the holder and clear the pins of the board. The 74HC595 chip goes across the gap in the middle, from column 5 to column 12. The half-moon notch at its end points to the left. The wrong way round, plus and minus are swapped and the chip gets very hot and breaks; look at the notch again before you plug in USB. If the legs stand too wide, press them against the table to bend them in a little; do not use force."
    },
    "pins": [
     [
@@ -584,8 +584,8 @@
     "en": "Give it power"
    },
    "text": {
-    "tr": "Kartın 5V pini üst artı raya, bir GND pini üst eksi raya, öbür GND pini alt eksi raya gider. Çipin VCC (5. sütun) ve SRCLR (11. sütun) bacakları üst artı raya, OE (8. sütun) üst eksi raya, GND (12. sütun) alt eksi raya bağlanır. OE bacağını boşta bırakırsan ışıklar rastgele yanar ya da hiç yanmaz.",
-    "en": "The 5V pin of the board goes to the upper plus rail, one GND pin to the upper minus rail and another one to the lower minus rail. VCC (column 5) and SRCLR (column 11) of the chip are connected to the upper plus rail, OE (column 8) to the upper minus rail and GND (column 12) to the lower minus rail. If you leave OE open, the lights come on at random or not at all."
+    "tr": "Kartın 5V pini üst artı raya, bir GND pini üst eksi raya, öbür GND pini alt eksi raya gider. Çipin VCC (5. sütun) ve SRCLR (11. sütun) bacakları üst artı raya, OE (8. sütun) üst eksi raya, GND (12. sütun) alt eksi raya bağlanır. OE bacağını boşta bırakırsan ışıklar rastgele yanar ya da hiç yanmaz. Breadboard'un kenarındaki çizgi ortada kesiliyorsa ray da orada kesiktir. O zaman alttaki eksi rayın iki yarısını kısa bir siyah kabloyla birleştir, yoksa 3. ışıktan 8. ışığa kadar hiçbiri yanmaz.",
+    "en": "The 5V pin of the board goes to the upper plus rail, one GND pin to the upper minus rail and another one to the lower minus rail. VCC (column 5) and SRCLR (column 11) of the chip are connected to the upper plus rail, OE (column 8) to the upper minus rail and GND (column 12) to the lower minus rail. If you leave OE open, the lights come on at random or not at all. If the line along the edge of your breadboard is broken in the middle, the rail is broken there too. Then join the two halves of the lower minus rail with a short black wire, or lights 3 to 8 stay dark."
    },
    "pins": [
     [
@@ -660,8 +660,8 @@
     "en": "Build the eight lights"
    },
    "text": {
-    "tr": "Her ışık için aynı üç adım: 1 kΩ direnç, LED'in uzun bacağı direncin ucuna, kısa bacağı eksi raya. Önce birini kur ve dene, sonra öbür yediye geç. Çipin bütün bacakları birlikte en çok 70 mA verebilir. 1 kΩ ile her LED 3 mA kadar çeker, sekizi 25 mA eder.",
-    "en": "The same three steps for every light: a 1 kΩ resistor, the long leg of the LED at the end of the resistor, the short leg to the minus rail. Build one and try it before you do the other seven. All legs of the chip together can give 70 mA at most. With 1 kΩ every LED takes about 3 mA, which makes 25 mA for all eight."
+    "tr": "Birinci ışık: 1 kΩ direnç 16. sütundan 20. sütuna gider, LED'in uzun bacağı 20'ye, kısa bacağı 21'e gelir. 21. sütunu alttaki eksi raya bağla. Öbür yedi ışık aynı düzende altışar sütun sağa kayar: dirençleri 22, 28, 34, 40, 46, 52 ve 58. sütunlarda başlar. Çipin bütün bacakları birlikte en çok 70 mA verebilir. 1 kΩ ile her LED 3 mA kadar çeker, sekizi 25 mA eder.",
+    "en": "The first light: the 1 kΩ resistor goes from column 16 to column 20, the long leg of the LED into 20, the short leg into 21. Connect column 21 to the lower minus rail. The other seven follow the same pattern, six columns further to the right each time: their resistors start in columns 22, 28, 34, 40, 46, 52 and 58. All legs of the chip together can give 70 mA at most. With 1 kΩ every LED takes about 3 mA, which makes 25 mA for all eight."
    },
    "pins": [
     [
@@ -696,8 +696,8 @@
     "en": "Connect the outputs"
    },
    "text": {
-    "tr": "QA birinci ışığa, QB ikinciye, sırayla QH sekizinciye gider. QA üst taraftadır (6. sütun), öbür yedisi altta yan yana durur.",
-    "en": "QA goes to the first light, QB to the second and so on up to QH for the eighth. QA is on the upper side (column 6), the other seven stand next to each other on the lower side."
+    "tr": "QA birinci ışığa, QB ikinciye, sırayla QH sekizinciye gider. QA üst taraftadır (6. sütun), öbür yedisi altta yan yana durur. Önce yalnız QA'yı 16. sütuna bağla ve programı yükle. Birinci ışık ara ara yanıyorsa öbür yediyi de bağla.",
+    "en": "QA goes to the first light, QB to the second and so on up to QH for the eighth. QA is on the upper side (column 6), the other seven stand next to each other on the lower side. First connect only QA to column 16 and upload the program. If the first light flashes now and then, connect the other seven too."
    },
    "pins": [
     [
