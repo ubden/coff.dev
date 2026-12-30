@@ -57,6 +57,13 @@ export interface DeskEvents {
   wiring?(from: End | null): void;
 }
 
+type Box = readonly [x: number, y: number, w: number, h: number];
+
+const meet = (a: Box, b: Box): boolean => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+
+/** Distance of a pin's name from the edge of the item, in millimetres. */
+const NAME_GAP = 3.4;
+
 /** Names beside a board fade in once they are large enough to read. */
 const labelAlpha = (zoom: number): number => Math.max(0, Math.min(1, (zoom * GRID - 11) / 3));
 
@@ -400,7 +407,8 @@ export class Desk {
     this.syncWires(moved);
     this.syncLabels();
     this.drawMarks();
-    // What moved takes its lights along; the source says when values change.
+    // What moved takes its lights along and may cover other holes than before; the source says when values change.
+    if (this.live) for (const [uid, view] of this.views) if (view.item.category === 'breadboard') moved.add(uid);
     this.drawLive(moved);
     this.changedView();
   }
@@ -515,8 +523,50 @@ export class Desk {
       }
     }
     this.drawLive(made);
+    this.arrangeLabels();
     this.sharpenLabels();
     this.invalidate();
+  }
+
+  /** Hides names that would lie on another item or on the names of another board. With live values they stay, on a dark strip. */
+  private arrangeLabels(): void {
+    const views = [...this.views.values()];
+    const uid = this.picked && 'uid' in this.picked ? this.picked.uid : undefined;
+    const taken: Box[] = [];
+    for (const view of views.filter((v) => v.labels).sort((a, b) => Number(b.placed.uid === uid) - Number(a.placed.uid === uid))) {
+      const { placed, item } = view;
+      const [w, h] = item.size;
+      const reach: Box = [placed.at[0] + w / 2 - w - h - 40, placed.at[1] + h / 2 - w - h - 40, 2 * (w + h + 40), 2 * (w + h + 40)];
+      const near = views.filter((v) => v !== view).map((v) => deskBox(v.placed, v.item)).filter((b) => meet(b, reach));
+      const fresh: Box[] = [];
+      const sides = new Map<string, { row: Container; box: Box; long: number; dir: number }[]>();
+      for (const row of view.labels!.children) {
+        const pin = item.pins.find((p) => p.id === row.label)!;
+        const name = row.getChildByLabel('name') as Text;
+        const value = row.getChildByLabel('value') as Text;
+        const dir = pin.side === 'left' || pin.side === 'top' ? -1 : 1;
+        const turned = pin.side === 'top' || pin.side === 'bottom';
+        const long = 2 + (name.width + (value.text ? 0.7 * U + value.width : 0)) / U;
+        const from = (turned ? h : w) / 2 + NAME_GAP - 0.6;
+        const at = (u: number, v: number): Point => toDesk(placed, item, turned ? [pin.at[0] + v, h / 2 + dir * u] : [w / 2 + dir * u, pin.at[1] + v]);
+        const side = sides.get(pin.side!) ?? [];
+        side.push({ row, box: boxOf(at(from, -0.95), at(from + long, 0.95)), long, dir });
+        sides.set(pin.side!, side);
+      }
+      // A side shows all its names or none; a few of them would look like a mistake.
+      for (const side of sides.values()) {
+        const covered = side.some(({ box }) => near.some((n) => meet(n, box)));
+        const shown = (!covered || !!this.live) && !side.some(({ box }) => taken.some((t) => meet(t, box)));
+        for (const { row, box, long, dir } of side) {
+          const back = row.getChildByLabel('back') as Graphics;
+          row.visible = shown;
+          back.clear();
+          if (shown) fresh.push(box);
+          if (shown && covered) back.roundRect((dir < 0 ? 0.6 - long : -0.6) * U, -0.95 * U, long * U, 1.9 * U, 0.5 * U).fill({ color: 0x0f191e, alpha: 0.88 });
+        }
+      }
+      taken.push(...fresh);
+    }
   }
 
   private onScreen(view: View): boolean {
@@ -535,12 +585,14 @@ export class Desk {
       const row = new Container();
       row.label = pin.id;
       const [x, y] = [(pin.at[0] - w / 2) * U, (pin.at[1] - h / 2) * U];
-      const gap = 3.4 * U;
+      const gap = NAME_GAP * U;
       const turned = pin.side === 'top' || pin.side === 'bottom';
       if (pin.side === 'left') row.position.set(-w / 2 * U - gap, y);
       if (pin.side === 'right') row.position.set(w / 2 * U + gap, y);
       if (pin.side === 'top') row.position.set(x, -h / 2 * U - gap);
       if (pin.side === 'bottom') row.position.set(x, h / 2 * U + gap);
+      const back = new Graphics();
+      back.label = 'back';
       const dot = new Graphics().circle(0, 0, 0.34 * U).stroke({ width: 0.12 * U, color: 0x9fb0b6 });
       dot.label = 'dot';
       dot.visible = false;
@@ -559,7 +611,7 @@ export class Desk {
       }
       name.x = dir * 0.95 * U;
       value.x = dir * (0.95 * U + name.width + 0.7 * U);
-      row.addChild(dot, name, value);
+      row.addChild(back, dot, name, value);
       box.addChild(row);
     }
     return box;
@@ -596,8 +648,14 @@ export class Desk {
           s.blendMode = 'add';
           glow.addChild(s);
         };
+        // Holes under a board or a module cannot be seen.
+        const above = this.above(view);
         for (const pin of item.pins) {
           if (!this.live.read(placed.uid, pin.id)?.on || pin.kind === 'rail' || pin.kind === 'supply') continue;
+          if (above.length) {
+            const [x, y] = toDesk(placed, item, pin.at);
+            if (above.some((b) => meet(b, [x, y, 0, 0]))) continue;
+          }
           shine(pin.at, 2.7, LIVE, 0.55);
           dots.circle(...at(pin.at), 0.94 * U).fill(LIVE).stroke({ width: 0.1 * U, color: 0x8df3b5, alpha: 0.8 });
         }
@@ -630,7 +688,16 @@ export class Desk {
         if (name.style.fill !== color) name.style.fill = color;
       }
     }
+    this.arrangeLabels();
     this.invalidate();
+  }
+
+  /** Boards and modules that lie on an item. Small parts leave enough of the holes to see. */
+  private above(view: View): Box[] {
+    const box = deskBox(view.placed, view.item);
+    const boxes: Box[] = [];
+    for (const v of this.views.values()) if (v.sprite.zIndex > view.sprite.zIndex && Math.min(...v.item.size) >= 10) boxes.push(deskBox(v.placed, v.item));
+    return boxes.filter((b) => meet(b, box));
   }
 
   // Marks: what is picked, hovered or pointed at
@@ -822,6 +889,7 @@ export class Desk {
         v.placed = { ...v.placed, at: [from[0] + spot[0] - start[0], from[1] + spot[1] - start[1]] };
         this.seat(v);
       }
+      this.arrangeLabels();
       this.syncWires(new Set(g.origin.keys()));
       this.drawMarks();
     } else if (g.kind === 'frame') {
