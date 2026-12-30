@@ -62,48 +62,135 @@ export class Line implements Part {
   }
 }
 
-/** A coil. For a steady current it is only its wire; the faster the current changes, the more it holds against that. */
-export class Coil extends Line {
-  readonly henries: number;
-  constructor(uid: string, pins: Pair, nodes: readonly [number, number], ohms: number, henries: number) {
-    super(uid, pins, nodes, 1 / ohms);
-    this.henries = henries;
+/** Remembers something from one moment to the next. In between it acts like a resistor with a supply behind it. */
+export abstract class Store extends Line {
+  /** What it remembers: the volts across a capacitor, the amperes through a coil. */
+  charge = 0;
+  /** Farads or henries. */
+  readonly size: number;
+  constructor(uid: string, pins: Pair, nodes: readonly [number, number], size: number) {
+    super(uid, pins, nodes, 0);
+    this.size = size;
   }
-  override small(s: Small): void {
-    const at = s.current(this.nodes[0], this.nodes[1]);
-    s.still.row(at)[at]! -= 1 / this.passes;
-    s.moving.row(at)[at]! -= this.henries;
-    s.hiss(this.uid, at, undefined, HEAT / this.passes);
+  /** For the very moment: it keeps what it remembers, whatever that takes. */
+  abstract hold(): void;
+  /** For a step of `h` seconds. `soft` swallows sudden changes, otherwise the step is more exact. */
+  abstract step(h: number, soft: boolean): void;
+  /** As it is after everything has settled. */
+  abstract rest(): void;
+  /** What it would remember after the step to these voltages. */
+  abstract next(v: Float64Array): number;
+  /** How fast that changes, in units a second, at the voltages of the last step. */
+  abstract readonly speed: number;
+  /** How far it may be off in one step. */
+  abstract fine(next: number): number;
+  /** Changes so slowly that nobody would see it. */
+  abstract readonly settled: boolean;
+  /** The step is done. */
+  take(v: Float64Array): void {
+    this.charge = this.next(v);
   }
+  protected across = (v: Float64Array): number => v[this.nodes[0]]! - v[this.nodes[1]]!;
 }
 
-/** Keeps a charge. Between two moments it acts like a resistor with a supply behind it. */
-export class Capacitor extends Line {
-  /** Volts across it. */
-  charge = 0;
-  readonly farads: number;
-  constructor(uid: string, pins: Pair, nodes: readonly [number, number], farads: number) {
-    super(uid, pins, nodes, 0);
-    this.farads = farads;
-  }
-  /** For the very moment: it holds its voltage, whatever current that takes. */
+/** Volts a capacitor may be off in one step. */
+const FINE = 0.01;
+/** Volts in a second. Slower than this a capacitor counts as settled. */
+const CREEP = 1e-4;
+
+/** Keeps its voltage. */
+export class Capacitor extends Store {
   hold(): void {
     this.passes = 100;
     this.volts = this.charge;
   }
-  /** For a step of `h` seconds. `soft` swallows sudden changes, otherwise the step is more exact. */
   step(h: number, soft: boolean): void {
-    this.passes = (soft ? 1 : 2) * (this.farads / h);
+    this.passes = (soft ? 1 : 2) * (this.size / h);
     this.volts = this.charge + (soft ? 0 : this.amps[0]! / this.passes);
   }
-  /** Nothing passes any more: it is full. */
+  /** It is full, so nothing passes any more. */
   rest(): void {
     this.passes = 0;
   }
-  across = (v: Float64Array): number => v[this.nodes[0]]! - v[this.nodes[1]]!;
-  override small(s: Small): void {
-    s.farads(this.nodes[0], this.nodes[1], this.farads);
+  next(v: Float64Array): number {
+    return this.across(v);
   }
+  get speed(): number {
+    return this.amps[0]! / this.size;
+  }
+  fine(): number {
+    return FINE;
+  }
+  get settled(): boolean {
+    return Math.abs(this.speed) < CREEP;
+  }
+  override small(s: Small): void {
+    s.farads(this.nodes[0], this.nodes[1], this.size);
+  }
+}
+
+/**
+ * Keeps its current. For a steady one it is only its wire; the faster the current changes, the more it holds against that.
+ * `farads`: its turns lie beside each other, which makes it a small capacitor as well.
+ */
+export class Coil extends Store {
+  private readonly ohms: number;
+  private readonly farads: number;
+  /** Volts that change its current. */
+  private pull = 0;
+  constructor(uid: string, pins: Pair, nodes: readonly [number, number], ohms: number, henries: number, farads: number) {
+    super(uid, pins, nodes, henries);
+    this.ohms = ohms;
+    this.farads = farads;
+  }
+  hold(): void {
+    this.passes = 1e-9;
+    this.volts = -this.charge / this.passes;
+  }
+  step(h: number, soft: boolean): void {
+    const swing = this.size / (soft ? h : h / 2);
+    this.passes = 1 / (swing + this.ohms);
+    this.volts = -swing * this.charge - (soft ? 0 : this.pull);
+  }
+  rest(): void {
+    this.passes = 1 / this.ohms;
+    this.volts = 0;
+  }
+  next(v: Float64Array): number {
+    return this.passes * (this.across(v) - this.volts);
+  }
+  override take(v: Float64Array): void {
+    super.take(v);
+    this.pull = this.across(v) - this.ohms * this.charge;
+  }
+  get speed(): number {
+    return this.pull / this.size;
+  }
+  fine(next: number): number {
+    return Math.max(2e-5, 0.005 * Math.abs(next));
+  }
+  get settled(): boolean {
+    return Math.abs(this.pull) < 1e-3;
+  }
+  /** Only its wire gets warm. The rest it gives back. */
+  heat(): number {
+    return this.ohms * this.amps[0]! ** 2;
+  }
+  override small(s: Small): void {
+    const at = s.current(this.nodes[0], this.nodes[1]);
+    s.still.row(at)[at]! -= this.ohms;
+    s.moving.row(at)[at]! -= this.size;
+    s.farads(this.nodes[0], this.nodes[1], this.farads);
+    s.hiss(this.uid, at, undefined, HEAT * this.ohms);
+  }
+}
+
+/**
+ * What stops the swinging of a coil whose current was cut off. A real one swings some million times a second between
+ * its turns; this lets the voltage rise as high as there, and then die down without the swinging.
+ */
+export class Brake extends Line {
+  override small(): void {}
 }
 
 /** A contact inside a chip. How well it conducts depends on the voltage that feeds the chip, between the two nodes of `feed`. */

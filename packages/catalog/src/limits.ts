@@ -175,6 +175,11 @@ export const LIMITS = {
     label: { tr: 'Endüktansı', en: 'Inductance' },
     plain: { tr: 'Ne kadar büyükse akımın değişmesine o kadar karşı koyar.', en: 'The larger it is, the more it holds against changes of the current.' },
   },
+  selfResonanceMegahertz: {
+    unit: 'MHz',
+    label: { tr: 'Kendi kendine salındığı frekans', en: 'Swings by itself at' },
+    plain: { tr: 'Bunun üstünde bobin gibi değil, küçük bir kondansatör gibi davranır.', en: 'Above this it no longer acts as a coil but as a small capacitor.' },
+  },
   voltsMax: {
     unit: 'V',
     label: { tr: 'Dayanabileceği en çok gerilim', en: 'Highest voltage it survives' },

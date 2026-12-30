@@ -3,7 +3,7 @@ import { buildChip, type Chip, type Turn } from './chips.ts';
 import { isDiode, ledLimit, ledsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import { buttonsOf } from './grips.ts';
-import { Block, Capacitor, Coil, Contact, Curve, junction, Line, Reader, type Part } from './flow.ts';
+import { Block, Brake, Capacitor, Coil, Contact, Curve, junction, Line, Reader, Store, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
@@ -70,8 +70,6 @@ const ZENER_MILLIAMPS = 5;
 const ZENER_OHMS = 6;
 const LEAK = 1e-10;
 const SHORT_AMPS = 5;
-/** Volts a capacitor may be off in one step. */
-const FINE = 0.01;
 /** Time a chip needs to answer. Real ones take 5 to 200 ns; it keeps chips that drive themselves from running in place. */
 const ANSWER = 2e-8;
 /** How often chips answer each other in one moment. Those that still want to change after that swing faster than anybody can see. */
@@ -86,8 +84,8 @@ const AWAKE = 1e-5;
 const FLIP = 1e-5;
 /** How far from its old voltage a place starts at most where the circuit has to find its way step by step. */
 const TILT = 1e-3;
-/** Slower than this a capacitor counts as settled. */
-const CREEP = 1e-4;
+/** The turns of a small coil next to each other, where the maker does not say at which frequency it swings by itself. */
+const TURNS_FARADS = 1e-11;
 
 /** Ohms of a part that light or heat changes, between the steps the maker names. */
 export function variedOhms(steps: readonly { ohms: number }[], turned: number): number {
@@ -143,7 +141,7 @@ interface Flow {
   watts: Float64Array;
 }
 
-/** What a circuit without capacitors does in one of its states. Most circuits come back to the same few of them all the time. */
+/** What a circuit without capacitors and coils does in one of its states. Most circuits come back to the same few of them all the time. */
 interface State extends Flow {
   v: Float64Array;
   held: Uint8Array | undefined;
@@ -205,7 +203,8 @@ export class Bench {
   private readonly loose = new Map<string, number>();
   private count: number;
   private readonly parts: Part[] = [];
-  private readonly caps: Capacitor[] = [];
+  /** Capacitors and coils. */
+  private readonly stores: Store[] = [];
   private coils = 0;
   private readonly chips: Chip[] = [];
   /** Nodes whose number is no voltage but how hard an amplifier pulls, from -1 to 1. */
@@ -323,9 +322,9 @@ export class Bench {
       const old = net.contacts.map((c) => earlier.nets.of(c.placed.uid, c.pin.id)).find((n) => n);
       if (old) this.v[net.id] = earlier.v[old.id]!;
     }
-    for (const c of this.caps) {
-      const old = earlier.caps.find((o) => o.uid === c.uid && o.farads === c.farads);
-      if (old) c.charge = old.charge;
+    for (const s of this.stores) {
+      const old = earlier.stores.find((o) => o.uid === s.uid && o.size === s.size);
+      if (old) s.charge = old.charge;
     }
     for (const c of this.chips) {
       const old = earlier.chips.find((o) => o.uid === c.uid && o.watch.length === c.watch.length);
@@ -773,9 +772,13 @@ export class Bench {
       const micros = limit('inductanceMicrohenries');
       if (typeof ohms === 'number' && micros) {
         this.coils++;
-        this.add(new Coil(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], Math.max(ohms, 0.01), micros * 1e-6));
+        const [henries, swings] = [micros * 1e-6, 2 * Math.PI * 1e6 * (limit('selfResonanceMegahertz') ?? 0)];
+        const between = swings ? 1 / (swings ** 2 * henries) : TURNS_FARADS;
+        const nodes = [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)] as const;
+        this.stores.push(this.add(new Coil(uid, [first.id, second.id], nodes, Math.max(ohms, 0.01), henries, between)));
+        this.add(new Brake(uid, [first.id, second.id], nodes, Math.sqrt(between / henries)));
       } else if (typeof ohms === 'number') line(uid, first.id, second.id, Math.max(ohms, 0.01));
-      else if (farads > 0) this.caps.push(this.add(new Capacitor(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], farads * unlike(uid))));
+      else if (farads > 0) this.stores.push(this.add(new Capacitor(uid, [first.id, second.id], [this.nodeOf(uid, first.id), this.nodeOf(uid, second.id)], farads * unlike(uid))));
       return;
     }
     const supply = item.pins.find((p) => p.kind === 'supply' && wired(p.id));
@@ -941,7 +944,7 @@ export class Bench {
         const a = (amps[at + j] = p.amps[j]!);
         heat += a * v[p.nodes[j]!]!;
       }
-      watts[i] = heat;
+      watts[i] = p instanceof Coil ? p.heat() : heat;
     }
   }
 
@@ -964,10 +967,10 @@ export class Bench {
 
   /** Works out the very moment after something switched. Chips that answer switch again. */
   private jump(rest = false): void {
-    const steady = !this.caps.length;
+    const steady = !this.stores.length;
     const seen: string[] = [];
     for (let round = 0; ; round++) {
-      for (const c of this.caps) rest ? c.rest() : c.hold();
+      for (const s of this.stores) rest ? s.rest() : s.hold();
       // Most jumps are over after a round or two, so circles are only looked for after that.
       const key = steady || round > 1 ? this.key() : '';
       const known = steady ? this.known.get(key) : undefined;
@@ -999,7 +1002,7 @@ export class Bench {
     this.soft = true;
   }
 
-  /** Everything that decides the voltages of a circuit without capacitors. */
+  /** Everything that decides the voltages of a circuit without capacitors and coils. */
   private key(): string {
     let key = this.scene;
     for (const [part, p] of this.pulses) if (p.on) key += `^${part.nodes[0]}`;
@@ -1113,7 +1116,7 @@ export class Bench {
       if (edge <= this.time + 1e-12) this.edges();
       return;
     }
-    if (!this.caps.length) {
+    if (!this.stores.length) {
       // Nothing moves between two edges.
       this.measure(most, false);
       this.hear(most);
@@ -1127,7 +1130,7 @@ export class Bench {
     let h = Math.min(this.step, most);
     let far = 0;
     for (let tries = 0; ; tries++) {
-      for (const c of this.caps) c.step(h, this.soft);
+      for (const s of this.stores) s.step(h, this.soft);
       // Where the circuit is about to flip over, a short step finds the moment faster than a long search.
       if (!this.settle(this.v, hurry && h > FLIP)) {
         if (h < 1e-10) return void (this.lost = true);
@@ -1135,11 +1138,11 @@ export class Bench {
         continue;
       }
       if (tries > 30 || h < 1e-10) break;
-      // How far the capacitors are from where they were heading.
+      // How far the capacitors and the coils are from where they were heading.
       far = 0;
-      for (const c of this.caps) {
-        const now = c.across(this.tried);
-        far = Math.max(far, Math.min(Math.abs(now - c.charge - (c.amps[0]! / c.farads) * h), 2 * Math.abs(now - c.charge)) / FINE);
+      for (const s of this.stores) {
+        const now = s.next(this.tried);
+        far = Math.max(far, Math.min(Math.abs(now - s.charge - s.speed * h), 2 * Math.abs(now - s.charge)) / s.fine(now));
       }
       if (this.soft) far *= 4;
       if (far > 1.5) {
@@ -1156,7 +1159,7 @@ export class Bench {
     const old = this.moved;
     old.set(this.v);
     this.accept();
-    for (const c of this.caps) c.charge = c.across(this.v);
+    for (const s of this.stores) s.take(this.v);
     this.measure(h, true, old);
     this.hear(h);
     this.time = h === most ? Math.min(end, edge) : this.time + h;
@@ -1233,12 +1236,12 @@ export class Bench {
     }
     // Without anything that moves a short does not need time to show.
     const waits = this.pulses.size > 0 || this.naps.size > 0 || this.chips.some((c) => c.alarm < Infinity);
-    if (!this.caps.length && !waits && !this.short && !this.lost) this.checkShort();
-    this.still = !!this.short || this.lost || (!this.sudden && !waits && this.caps.every((c) => Math.abs(c.amps[0]!) < CREEP * c.farads));
+    if (!this.stores.length && !waits && !this.short && !this.lost) this.checkShort();
+    this.still = !!this.short || this.lost || (!this.sudden && !waits && this.stores.every((s) => s.settled));
     return this.time - start;
   }
 
-  /** Everything after it has settled, without going there step by step: capacitors are full and let nothing through. */
+  /** Everything after it has settled, without going there step by step: capacitors are full and let nothing through, coils are only their wire. */
   rest(): Solved {
     this.jump(true);
     this.checkShort();
