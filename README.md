@@ -18,6 +18,7 @@ npm run dev
 - **Desk.** Place boards and parts, plug legs into a breadboard, pull wires, undo, save to a file. The same circuit as a drawing or in 3D, on a dark or a light page.
 - **Wiring check.** Short circuits, 5 V on a 3.3 V pin, a forgotten resistor or GND, too much current: found from the values in the datasheets, while you wire.
 - **Programs run.** Write an Arduino sketch next to the drawing, with colours, suggestions and a line of help for each command, and run it in the circuit: pins drive real voltages, `analogRead` reads them, the serial monitor talks to you. Go through it line by line, stop it at a line and watch its variables. Mistakes are explained in plain words.
+- **Displays, sensors and motors work with their usual libraries.** Text and colour displays, touch, electronic paper, colour lights, number displays, climate, motion, distance, light, weight and current sensors, clocks, keypads, card readers, infrared remotes, servos, steppers and small motors. Move a slider to warm a sensor up, point the remote, press on the display, and the program notices.
 - **Power on.** Voltages and currents of the whole circuit are worked out. Without a program you set the pins of the board yourself. Press the buttons, turn the knobs, and watch LEDs shine and the current move through the wires. An LED without a resistor or a short circuit shows up in numbers.
 - **Time passes.** Capacitors fill, a pin can switch as with `analogWrite`, a 555 blinks, a 4017 counts, motor drivers turn the motor both ways. Slow the time down a thousand times or stop it.
 - **Meter and oscilloscope.** Put up to three leads on pins of the drawing and see the voltage, its shape, the frequency and the duty cycle.
@@ -30,7 +31,7 @@ npm run dev
 - **Ask somebody.** Copy a circuit as text with its limits and warnings and paste it into a chat with a friend or an assistant.
 - **Fault dictionary.** Paste the message you got and read what to do.
 
-Sketches are run by an interpreter: results are those of a real board (samples are compared with the output of g++), the time commands take is about right. Libraries for displays, sensors and motors, MicroPython and WiFi are not there yet. Twenty chips of the catalogue do their work; the outputs of the others and of sensors are not worked out, and the screen names the parts this concerns.
+Sketches are run by an interpreter: results are those of a real board (samples are compared with the output of g++), the time commands take is about right. MicroPython, WiFi and Bluetooth are not there yet. Of the 144 parts in the catalogue 78 have a chip, sensor or motor that does its work; the screen names the parts that do not yet. The libraries are written by us after the public functions of the originals, so rarely used functions can be missing.
 
 ## What we are building
 

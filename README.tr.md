@@ -18,6 +18,7 @@ npm run dev
 - **Masa.** Kart ve parça yerleştir, bacakları breadboard'a tak, kablo çek, geri al, dosyaya kaydet. Aynı devre çizim olarak ya da 3D, koyu ya da açık renkte görünür.
 - **Kablo denetimi.** Kısa devre, 3,3 V pine 5 V, unutulan direnç ya da GND, fazla akım: sen kablo çekerken veri sayfalarındaki değerlerden bulunur.
 - **Program çalışır.** Arduino programını çizimin yanında yaz: renkli yazım, öneriler ve her komut için bir satır açıklama var. Çalıştırınca pinler devreye gerçek gerilim verir, `analogRead` onu okur, seri ekran seninle yazışır. Satır satır ilerlet, istediğin satırda durdur, değişkenleri izle. Hatalar sade sözlerle anlatılır.
+- **Ekranlar, sensörler ve motorlar bilinen kütüphaneleriyle çalışır.** Yazı ekranı, renkli ve dokunmatik ekran, e-kâğıt, renkli ışık, sayı göstergesi; sıcaklık, hareket, mesafe, ışık, ağırlık ve akım sensörleri; saat, tuş takımı, kart okuyucu, kumanda, servo, adım motoru ve küçük motorlar. Kaydırıcıyla sensörü ısıt, kumandaya bas, ekrana dokun; program bunu fark eder.
 - **Elektrik ver.** Bütün devrenin gerilim ve akımları hesaplanır. Program yokken kartın pinlerini kendin açarsın. Düğmelere bas, potansiyometreyi çevir; LED'ler yansın, akım kablolarda aksın. Dirençsiz LED ve kısa devre sayılarla görünür.
 - **Zaman akar.** Kondansatör dolar, pin `analogWrite` gibi açılıp kapanır, 555 yanıp söner, 4017 sayar, motor sürücü motoru iki yöne döndürür. Zamanı bin kat yavaşlatabilir ya da durdurabilirsin.
 - **Ölçü aleti ve osiloskop.** Çizimdeki pinlere en çok üç uç tak; gerilimi, dalga şeklini, frekansı ve doluluk oranını gör.
@@ -30,7 +31,7 @@ npm run dev
 - **Birine sor.** Devreni sınırları ve uyarılarıyla birlikte yazı olarak kopyala, bir arkadaşına ya da yapay zekâya yapıştır.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 
-Arduino programını bir yorumlayıcı çalıştırır: sonuçlar gerçek karttakiyle aynıdır (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. Ekran, sensör ve motor kütüphaneleri, MicroPython ve WiFi henüz yok. Katalogdaki yirmi çip işini yapar; ötekilerin ve sensörlerin çıkışı hesaplanmaz. Ekran hangi parçalarda böyle olduğunu yazar.
+Arduino programını bir yorumlayıcı çalıştırır: sonuçlar gerçek karttakiyle aynıdır (örnekler g++ çıktısıyla karşılaştırılır), komutların süresi yaklaşıktır. MicroPython, WiFi ve Bluetooth henüz yok. Katalogdaki 144 parçanın 78'inde çip, sensör ya da motor işini yapar; henüz yapmayanları ekran yazar. Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık; az kullanılan bir fonksiyon eksik olabilir.
 
 ## Ne yapıyoruz
 
