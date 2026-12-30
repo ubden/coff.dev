@@ -1,9 +1,9 @@
 import type { Target } from '@coff/canvas';
 import { brandOf, titleOf, type Item } from '@coff/catalog';
-import { buildNets, checkProject, fitPart, freshId, nameOf, pinKey, powerBudget, WIRE_COLORS, type End, type Items, type Placed, type Project, type Turn, type Wire } from '@coff/project';
+import { buildNets, checkProject, fitPart, freshId, nameOf, pinKey, powerBudget, snap, WIRE_COLORS, type End, type Items, type Placed, type Project, type Turn, type Wire } from '@coff/project';
 import { WIRE_TONES } from '@coff/canvas';
 import { useMemo } from 'react';
-import { edit, go, useApp, useText } from '../store.ts';
+import { app, edit, go, useApp, useText } from '../store.ts';
 import { FIT, T } from '../texts.ts';
 import { Button } from './Button.tsx';
 import { Icon } from './Icon.tsx';
@@ -331,6 +331,7 @@ export function removeTarget(project: Project, target: Target): void {
 export function duplicate(project: Project, placed: Placed, item: Item): string {
   const uid = freshId(project, 'i');
   const { name: _, ...rest } = placed;
-  edit({ ...project, items: [...project.items, { ...rest, uid, at: [placed.at[0] + (placed.rot % 180 ? item.size[1] : item.size[0]) + 5.08, placed.at[1]] }] });
+  const copy: Placed = { ...rest, uid, at: [placed.at[0] + (placed.rot % 180 ? item.size[1] : item.size[0]) + 5.08, placed.at[1]] };
+  edit({ ...project, items: [...project.items, { ...copy, at: snap(copy, item, project, app().items) }] });
   return uid;
 }

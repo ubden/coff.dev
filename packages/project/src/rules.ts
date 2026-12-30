@@ -1,4 +1,4 @@
-import { limitOf, titleOf, type Item, type Text } from '@coff/catalog';
+import { limitOf, titleOf, type Item, type Pin, type Text } from '@coff/catalog';
 import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 
@@ -330,6 +330,25 @@ export function checkProject(project: Project, items: Items): Finding[] {
           t(`${me.tr} doğrudan ${on.pin.id} pinine bağlı. Pin bozulabilir; araya motor sürücü ya da transistör koy.`, `${me.en} is connected straight to ${on.pin.id}. The pin can be damaged; put a motor driver or a transistor in between.`),
           [end(on)],
         );
+    }
+
+    // Two legs: the current has to come in at one and leave at the other
+    if (item.pins.length === 2 && !givesPower(item)) {
+      const [first, second] = item.pins as [Pin, Pin];
+      const [a, b] = [netOf(placed, first.id), netOf(placed, second.id)];
+      const alone = (k: Known | undefined): boolean => !k || k.real.length < 2;
+      if (a && a === b)
+        add(
+          'same-row',
+          'caution',
+          t('İki bacak birbirine bağlı', 'Both legs are joined'),
+          t(`${me.tr} için iki bacak da aynı yere bağlı, bu yüzden akım parçanın içinden geçmez. Bir bacağı breadboard'da başka bir sıraya tak.`, `Both legs of ${me.en} are connected to the same place, so no current flows through it. Move one leg to another row of the breadboard.`),
+          [[placed.uid, first.id], [placed.uid, second.id]],
+        );
+      else if (alone(a) !== alone(b) && !supplies.length && !grounds.length) {
+        const loose = alone(a) ? first : second;
+        add('loose-end', 'info', t('Bir bacak boşta', 'One leg is loose'), t(`${me.tr}: ${loose.label ?? loose.id} ucu bir yere bağlı değil, bu yüzden akım geçmez.`, `${me.en}: end ${loose.label ?? loose.id} is not connected to anything, so no current flows.`), [[placed.uid, loose.id]]);
+      }
     }
 
     if (item.category === 'led') checkLed(placed, item, me);

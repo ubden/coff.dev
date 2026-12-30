@@ -318,6 +318,8 @@ export class World {
         const [x, y] = toDesk(placed, item, at);
         glow.add(x, base + height, y, size, color, alpha);
       };
+      // Lit holes would only wash out the white board; the parts in them show the same.
+      if (item.category === 'breadboard') continue;
       for (const pin of item.pins) if (live!.read(placed.uid, pin.id)?.on && pin.kind !== 'rail' && pin.kind !== 'supply') shine(pin.at, pinTop(item, pin.style) + 0.6, 6, '#2fd86f', 0.9);
       const top = itemHeight(item, placed.props);
       for (const light of itemLights(item, placed.props)) {

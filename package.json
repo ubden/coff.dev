@@ -8,13 +8,14 @@
     "apps/*"
   ],
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "npm run dev -w @coff/desktop",
     "build": "npm run build -w @coff/desktop",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
+    "items": "node tools/check-items.ts",
     "rules": "sh tools/repo-rules.sh range root HEAD"
   },
   "devDependencies": {

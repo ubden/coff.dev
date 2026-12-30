@@ -18,7 +18,8 @@ node tools/check-items.ts --svg out <part of the folder name>     then open out/
 1. **Every number has a source.** Read the maker's datasheet or manual and write its address, the day you read it, and the page, table or section. A number without a source stays out; a gap is better than a guess.
 2. **Every text exists in Turkish and in English.** Write for somebody who sees the word for the first time: short sentences, what it does, what to watch out for.
 3. **Draw it yourself.** Take sizes from datasheets and mechanical drawings. Do not copy artwork (Fritzing pictures, pinout posters, photos). Do not draw brand logos; the model name in plain letters is fine.
-4. New files start with `"review": { "state": "draft", ... }`. It becomes `checked` when a second person has compared pins and limits with the sources.
+4. `name` is the maker's model name and is the same in every language. Things nobody calls by a model name also get a `title`, for example `{"tr": "Direnç", "en": "Resistor"}`.
+5. New files start with `"review": { "state": "draft", ... }`. It becomes `checked` when a second person has compared pins and limits with the sources.
 
 ## Size and position
 
@@ -34,13 +35,23 @@ node tools/check-items.ts --svg out <part of the folder name>     then open out/
 - A signal pin of a sensor is seen from the sensor: the echo pin of an ultrasonic sensor is an `output`.
 - `style`: `header` (default, hole with a pin), `hole` (bare hole), `castellated`, `socket` (female header; draw the strip with the `header` symbol), `lead` (leg of a loose part; draw it with `leg`), `contact` (breadboard).
 - `side`: where the label stands outside the item.
-- `functions`: the rules understand `I2C SDA`, `I2C SCL`, `SPI MOSI`, `SPI MISO`, `SPI SCK`, `SPI CS`, `UART TX`, `UART RX`, `PWM`, `ANALOG OUT` (sensor output that must be measured), and every name that starts with `ADC` (board pin that can measure). Other names are only shown.
+- `functions`: the rules understand `I2C SDA`, `I2C SCL`, `SPI MOSI`, `SPI MISO`, `SPI SCK`, `SPI CS`, `UART TX`, `UART RX`, `PWM`, `ANALOG OUT` (sensor output that must be measured), and every name that starts with `ADC` (board pin that can measure). They must be written exactly like this and stand on the pins the board uses for them by default. Other names, such as `I2C1 SDA`, are only shown.
+- The legs of an item of the category `led` are called `A` (plus) and `K` (minus); the rules find the direction of the light by these names.
+- `limits`: a limit that holds for this pin only, for example 50 mA for the 3.3 V pin while the 5 V pin gives 500 mA. It wins over the limit of the whole item. Allowed are `railMilliampsMax`, `ioVoltsMax`, `ioMilliampsSafe` and `ioMilliampsMax`.
+- `ownSupply`: a `supply` pin that must not be fed from the board, for example the motor supply of a driver.
+- `optional`: a pin that usually stays free, for example the second bus of a sensor. The app does not suggest a wire for it.
 - `notes`: things a beginner would trip over. `danger` can damage something, `caution` causes wrong behaviour, `info` is good to know.
 - `joined`: pins that are the same wire inside the item, for example all GND pins.
 
 ## Limits
 
 Only the names in [limits.ts](../packages/catalog/src/limits.ts) are allowed; the unit belongs to the name. `where` says where in the source the number stands, `when` under which condition it holds.
+
+If a number depends on a setting, `by` names the setting and gives a value for each choice; `value` is used for all others:
+
+```
+"forwardVolts": {"value": 1.9, "by": {"prop": "color", "values": {"blue": 3.3, "white": 3.3}}, "source": "datasheet"}
+```
 
 ## Drawing
 
@@ -49,7 +60,8 @@ Only the names in [limits.ts](../packages/catalog/src/limits.ts) are allowed; th
 - Pads and printed pin names are drawn automatically from `pins`. `pcb.pinText` sets letter size and distance; `max` is the room for a name.
 - Give a symbol an `id`, `title` and `info` when it is worth clicking: main chip, regulator, connector, button, light. The info text says what it does in one to three sentences.
 - `"$name"` takes the value from `props`, for example the colour of an LED.
-- `light` connects a light to a signal: `power`, `pin:D13` (on while high) or `pin-low:D13` (on while low).
+- `light` connects a light to a signal: `power`, `pin:D13` (on while high), `pin-low:D13` (on while low) or `lit` (current flows through the part; loose LEDs have this on their own).
+- `internal` lists pins of the main chip that do not reach the edge of the board but drive a light on it, for example `["GP25"]` on the Pico. Only `light` can use them.
 - The 3D body comes from the same symbols, nothing else has to be drawn.
 
 [ESP32-DevKitC V4](../boards/espressif/esp32-devkitc-v4/board.json) is a complete example.

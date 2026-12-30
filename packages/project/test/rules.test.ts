@@ -32,6 +32,8 @@ describe('checkProject', () => {
     ['swapped-i2c', { e: 'esp', b: 'bme' }, 'e.3V3-b.VCC e.GND-b.GND e.SDA-b.SCL e.SCL-b.SDA'],
     ['same-address', { e: 'esp', a: 'bme', b: 'bme' }, 'e.3V3-a.VCC e.GND-a.GND e.SDA-a.SDA e.SCL-a.SCL a.VCC-b.VCC a.GND-b.GND a.SDA-b.SDA a.SCL-b.SCL'],
     ['pin-note', { e: 'esp', r: 'resistor' }, 'e.IO5-r.1'],
+    ['loose-end', { u: 'uno', r: 'resistor', d: 'led' }, 'r.2-d.A d.K-u.GND1'],
+    ['same-row', { u: 'uno', d: 'led' }, 'u.D2-d.A d.A-d.K'],
   ];
   for (const [rule, parts, wires] of cases) it(`finds "${rule}" in ${wires}`, () => expect(rules(parts, wires)).toContain(rule));
 

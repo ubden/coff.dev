@@ -137,7 +137,7 @@ select { height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid va
 .zoom { position: absolute; right: 12px; bottom: 12px; display: grid; background: var(--panel); border: 1px solid var(--edge); border-radius: 10px; padding: 2px; }
 .ribbon { position: absolute; top: 12px; left: 50%; translate: -50% 0; padding: 5px 14px; border-radius: 99px; background: #3a2c10; color: #ffd890; font-size: 14px; white-space: nowrap; pointer-events: none; }
 .ribbon.low { top: auto; bottom: 16px; background: var(--text); color: var(--deep); }
-.tip { position: absolute; z-index: 5; translate: 14px 18px; display: grid; padding: 5px 10px; border-radius: 8px; background: var(--deep); border: 1px solid var(--edge-strong); pointer-events: none; font-size: 13.5px; line-height: 1.35; max-width: 260px; }
+.tip { position: fixed; z-index: 5; translate: 14px 18px; display: grid; padding: 5px 10px; border-radius: 8px; background: var(--deep); border: 1px solid var(--edge-strong); pointer-events: none; font-size: 13.5px; line-height: 1.35; max-width: 260px; }
 .tip span { color: var(--soft); }
 
 /* Right side */
