@@ -485,7 +485,11 @@ export class Bench {
     const pairs = ledsOf(item);
     for (const pair of pairs) {
       const volts = ledLimit(item, 'forwardVolts', placed, pair) ?? 2;
-      const part = this.diode(uid, ...pair, junction(volts - 0.01 * LED_OHMS, 0.01, 0.05), LED_OHMS);
+      // Datasheets give the voltage of a small light at about 10 mA and that of a strong one at its full current.
+      const full = (ledLimit(item, 'forwardMilliampsMax', placed, pair) ?? 30) / 1000;
+      const amps = full > 0.05 ? full : 0.01;
+      const ohms = (LED_OHMS * 0.01) / amps;
+      const part = this.diode(uid, ...pair, junction(volts - amps * ohms, amps, 0.05), ohms);
       // The leg that only this light has stands for it.
       const others = pairs.filter((o) => o !== pair).flat();
       for (const id of pair) if (!others.includes(id)) this.lights.set(pinKey(uid, id), part);

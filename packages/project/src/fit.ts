@@ -1,4 +1,4 @@
-import { BUS_FUNCTIONS, itemLights, limitOf, type Item, type Pin, type Text } from '@coff/catalog';
+import { BUS_FUNCTIONS, itemLights, limitOf, type Item, type LimitName, type Pin, type Text } from '@coff/catalog';
 
 export type FitLevel = 'ok' | 'extra' | 'no' | 'unknown';
 
@@ -39,7 +39,10 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   const used = new Set<string>();
   // A pin with a light on the board works too, but another one is less confusing.
   const lit = new Set(itemLights(board).map((l) => l.signal?.replace(/^pin(-low)?:/, '')));
-  const cost = (p: Pin) => risky(p) + (lit.has(p.id) ? 0.25 : 0);
+  // Volts that the pin of the part puts on the wire: pins that cannot take them come after the others.
+  let sent = 0;
+  const bears = (p: Pin) => sent <= (limitOf(board, 'ioVoltsMax', { pin: p })?.value ?? Infinity) + 0.001;
+  const cost = (p: Pin) => risky(p) + (lit.has(p.id) ? 0.25 : 0) + (bears(p) ? 0 : 10);
   const take = (match: (p: Pin) => boolean, shared = false): Pin | undefined => {
     const free = board.pins.filter((p) => !used.has(p.id) && (shared || !busy.has(p.id)) && match(p)).sort((a, b) => cost(a) - cost(b));
     const pin = free[0];
@@ -66,7 +69,8 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
     else {
       const fits = rails.filter((r) => r.volts! >= min && r.volts! <= max);
       // The voltage that suits the signals of the board comes first.
-      const rail = fits.sort((a, b) => Math.abs(a.volts! - (board.limits.logicVolts?.value ?? 0)) - Math.abs(b.volts! - (board.limits.logicVolts?.value ?? 0)))[0];
+      const far = (r: Pin) => Math.abs(r.volts! - (board.limits.logicVolts?.value ?? 0));
+      const rail = fits.sort((a, b) => far(a) - far(b) || Number(a.optional ?? false) - Number(b.optional ?? false))[0];
       if (!rail) add('extra', t(`${min === max ? tr(min) : `${tr(min)}–${tr(max)}`} V ister, kartta böyle bir güç pini yok. Ayrı besleme gerekir.`, `It needs ${min === max ? en(min) : `${en(min)}–${en(max)}`} V and the board has no such power pin. It needs its own supply.`));
       else {
         volts = rail.volts!;
@@ -88,23 +92,28 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
   }
 
   // Signals
-  const logic = board.limits.logicVolts?.value;
-  const boardMax = board.limits.ioVoltsMax?.value;
-  const boardHigh = board.limits.inputHighVoltsMin?.value;
   const partMax = limitOf(part, 'ioVoltsMax', { volts })?.value;
   const partHigh = limitOf(part, 'inputHighVoltsMin', { volts })?.value;
   const signals = part.pins.filter((p) => !p.optional && ['io', 'input', 'output'].includes(p.kind));
   // Highest voltage the part puts on a wire, and the lowest "1" it sends.
-  const levels = signals.filter((p) => p.kind !== 'input' && !p.functions?.includes('SINK')).map((p) => ({ analog: p.functions?.includes('ANALOG OUT') ?? false, volts: (limitOf(part, 'outputVoltsMax', { pin: p }) ?? limitOf(part, 'logicVolts', { pin: p }))?.value ?? volts }));
+  const sends = (p: Pin) => p.kind !== 'input' && !p.functions?.includes('SINK');
+  const voltsOf = (p: Pin) => (limitOf(part, 'outputVoltsMax', { pin: p }) ?? limitOf(part, 'logicVolts', { pin: p }))?.value ?? volts;
+  const levels = signals.filter(sends).map((p) => ({ analog: p.functions?.includes('ANALOG OUT') ?? false, volts: voltsOf(p) }));
   const partLevel = levels.some((l) => l.volts === undefined) ? undefined : Math.max(...levels.map((l) => l.volts!));
   const partOne = Math.min(...levels.filter((l) => !l.analog).map((l) => l.volts ?? Infinity));
   let toPart = false;
   let toBoard = false;
+  // Some pins of a board have limits of their own. The weakest pin of the suggestion counts.
+  const ends: { pin: Pin; sends: boolean; hears: boolean }[] = [];
   for (const p of signals) {
+    sent = sends(p) ? (voltsOf(p) ?? 0) : 0;
     const words = p.functions ?? [];
     const bus = words.find((f) => BUS.includes(f));
     let pin: Pin | undefined;
-    const digital = () => take((b) => (b.kind === 'io' || (b.kind === 'input' && p.kind === 'output')) && !b.functions?.some((f) => RESERVED.includes(f)));
+    const plain = (b: Pin) => b.kind === 'io' || (b.kind === 'input' && p.kind === 'output');
+    const good = (b: Pin) => bears(b) && risky(b) < 20;
+    const free = (b: Pin) => plain(b) && !b.functions?.some((f) => RESERVED.includes(f));
+    const digital = () => take((b) => free(b) && good(b)) ?? take((b) => plain(b) && good(b)) ?? take(free);
     if (bus) pin = take((b) => b.functions?.includes(bus) ?? false, bus !== 'SPI CS') ?? (bus === 'SPI CS' ? digital() : undefined);
     else if (words.includes('UART TX')) pin = take((b) => b.functions?.includes('UART RX') ?? false);
     else if (words.includes('UART RX')) pin = take((b) => b.functions?.includes('UART TX') ?? false);
@@ -113,11 +122,21 @@ export function fitPart(part: Item, board: Item, busy: ReadonlySet<string> = new
       if (!pin) add('no', t('Kartta gerilim ölçebilen pin yok. Ayrı bir ADC gerekir.', 'The board has no pin that can measure a voltage. It needs an extra ADC.'));
     } else if (words.includes('PWM')) pin = take((b) => b.functions?.includes('PWM') ?? false);
     else pin = digital();
-    if (pin) wiring.push([p.id, pin.id]);
-    else if (bus) add('unknown', t(`Kartta ${bus} pini işaretli değil.`, `The board has no pin marked ${bus}.`));
+    if (pin) {
+      wiring.push([p.id, pin.id]);
+      ends.push({ pin, sends: p.kind !== 'input', hears: p.kind !== 'output' });
+    } else if (bus) add('unknown', t(`Kartta ${bus} pini işaretli değil.`, `The board has no pin marked ${bus}.`));
     toPart ||= p.kind !== 'output';
     toBoard ||= p.kind !== 'input';
   }
+  const worst = (name: LimitName, of: Pin[], pick: (...n: number[]) => number): number | undefined => {
+    const all = of.map((pin) => limitOf(board, name, { pin })?.value).filter((n) => n !== undefined);
+    return all.length ? pick(...all) : board.limits[name]?.value;
+  };
+  const [heard, driven] = [ends.filter((e) => e.sends).map((e) => e.pin), ends.filter((e) => e.hears).map((e) => e.pin)];
+  const boardMax = worst('ioVoltsMax', heard, Math.min);
+  const boardHigh = worst('inputHighVoltsMin', heard, Math.max);
+  const logic = worst('logicVolts', driven, Math.max);
   // Nothing drives an I2C line high; resistors pull it up, so the current stays small.
   const pulled = signals.length > 0 && signals.every((p) => p.functions?.some((f) => f.startsWith('I2C S')));
   if (toBoard) {

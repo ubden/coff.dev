@@ -129,4 +129,48 @@ describe('chips of the catalogue', () => {
     expect(Math.abs(s.amps('u', 'D8')) * 1000).toBeCloseTo(1.3, 0);
     expect(Math.abs(d.set({ D8: 'low' }).amps('m', 'M1'))).toBeLessThan(1e-4);
   });
+
+  it('CD4511BE shows digits on a display and keeps one', () => {
+    const letters = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+    const parts: Parameters<typeof wire>[0] = { u: uno, c: `${TI}cd4511be`, s: 'kingbright/sc56-11' };
+    const wires = [...fed('c', 'VDD', 'VSS'), 'u:5V c:LT', 'u:5V c:BL', 'u:D6 c:LE', 'u:D2 c:A', 'u:D3 c:B', 'u:D4 c:C', 'u:D5 c:D', 's:K1 u:GND2'];
+    for (const l of letters) {
+      parts[`r${l}`] = ['generic/resistor', { ohms: 330 }];
+      wires.push(`c:${l} r${l}:1`, `r${l}:2 s:${l}`);
+    }
+    const d = new Desk(wire(parts, wires));
+    const show = (n: number, keep = false) => {
+      const s = d.set({ D6: keep ? 'high' : 'low', D2: n & 1 ? 'high' : 'low', D3: n & 2 ? 'high' : 'low', D4: n & 4 ? 'high' : 'low', D5: n & 8 ? 'high' : 'low' });
+      return ones(s, 'c', letters);
+    };
+    // This chip draws the 6 without the bar at the top and the 9 without the one at the bottom.
+    expect([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => show(n))).toEqual(['1111110', '0110000', '1101101', '1111001', '0110011', '1011011', '0011111', '1110000', '1111111', '1110011', '0000000']);
+    show(7);
+    expect(show(2, true)).toBe('1110000');
+    const s = d.set({});
+    expect(Math.abs(s.amps('ra', '1')) * 1000).toBeGreaterThan(5);
+    expect(Math.abs(s.amps('ra', '1')) * 1000).toBeLessThan(9);
+  });
+
+  it('SN74HC74N takes over its input at the rising clock', () => {
+    const d = new Desk(wire({ u: uno, f: `${TI}sn74hc74n` }, [...fed('f'), 'u:D2 f:1D', 'u:D3 f:1CLK', 'u:5V f:1PRE', 'u:D4 f:1CLR']));
+    const out = (change: Parameters<Desk['set']>[0]) => ones(d.set(change), 'f', ['1Q', '1/Q']);
+    out({ D2: 'low', D3: 'low', D4: 'low' });
+    expect(out({ D4: 'high' })).toBe('01');
+    expect(out({ D2: 'high' })).toBe('01');
+    expect(out({ D3: 'high' })).toBe('10');
+    expect(out({ D2: 'low' })).toBe('10');
+    expect(out({ D3: 'low' })).toBe('10');
+    expect(out({ D3: 'high' })).toBe('01');
+    d.set({ D2: 'high', D3: 'low' });
+    expect(out({ D3: 'high' })).toBe('10');
+    expect(out({ D4: 'low' })).toBe('01');
+  });
+
+  it('SN74HC74N halves a clock when it feeds itself', () => {
+    const d = new Desk(wire({ u: uno, f: `${TI}sn74hc74n` }, [...fed('f'), 'f:1/Q f:1D', 'u:D3 f:1CLK', 'u:5V f:1PRE', 'u:5V f:1CLR']));
+    d.set({ D3: 'low' });
+    const seen = [1, 2, 3, 4].map(() => ones(d.pulse('D3'), 'f', ['1Q'])).join('');
+    expect(['0101', '1010']).toContain(seen);
+  });
 });

@@ -290,6 +290,12 @@ describe('fitPart', () => {
     expect(f).toMatchObject({ level: 'extra', wiring: [] });
     expect(f.reasons.at(-1)!.text.en).toContain('119 mA');
   });
+  it('looks at the limits of each pin, not only at those of the board', () => {
+    const strict = { ...get('esp'), pins: get('esp').pins.map((p) => (p.id === 'IO5' ? { ...p, limits: { ioVoltsMax: { value: 5.5, source: 's' } } } : p)) };
+    const f = fitPart(get('sonar'), strict);
+    expect(f.wiring).toContainEqual(['ECHO', 'IO5']);
+    expect(f.level).toBe('ok');
+  });
   it('believes a sensor that stays below its supply voltage', () => expect(fitPart(get('warm'), get('esp'))).toMatchObject({ level: 'ok', wiring: [['VCC', '5V'], ['GND', 'GND'], ['OUT', 'IO4']] }));
   it('leaves pins alone that usually stay empty', () => expect(fitPart(get('bme'), get('esp')).wiring.map(([p]) => p)).not.toContain('INT'));
 });

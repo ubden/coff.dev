@@ -40,6 +40,7 @@ const INSIDE: Record<string, Record<string, number>> = {
 /** The light of LED_BUILTIN where the catalogue does not say it. */
 const LIGHT: Record<string, number> = {
   'adafruit/feather-esp32-s3': 13,
+  'dfrobot/firebeetle-2-esp32-e': 2,
   'digistump/digispark': 1,
   'nodemcu/devkit-v1': 2,
   'raspberry-pi/pico': 25,
