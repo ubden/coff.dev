@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "generic/rotary-encoder-ky-040",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "KY-040 rotary encoder",
+  "title": {"tr": "Döner kodlayıcı (KY-040)", "en": "Rotary encoder (KY-040)"},
+  "category": "switch",
+  "summary": {"tr": "Sonsuza kadar döndürebildiğin bir düğme. Her tıkta hangi yöne döndüğünü bildirir, miline basınca düğme gibi de çalışır.", "en": "A knob you can turn without end. With every click it reports which way it turned, and it also works as a button when you press the shaft."},
+  "aliases": ["KY-040", "encoder", "enkoder", "rotary encoder", "döner düğme", "ayar düğmesi", "menü düğmesi", "volume knob", "ses düğmesi", "EC11"],
+  "size": [25.9, 19.05],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.4}, "color": "black", "pinText": {"size": 1.5, "gap": 1.9, "max": 3}},
+  "pins": [
+    {"id": "CLK", "at": [23.36, 1.78], "kind": "output", "side": "right", "functions": ["Pulse A"], "notes": [{"level": "info", "text": {"tr": "Mili bir tık çevirince bu pin bir kez 1, bir kez 0 olur. Bir tam turda 20 tık vardır.", "en": "When you turn the shaft by one click, this pin goes to 1 and to 0 once. A full turn has 20 clicks."}, "source": "proto"}, {"level": "info", "text": {"tr": "Modülün üzerinde bu hattı + pinine bağlayan 10 kΩ direnç vardır, ayrıca direnç takman gerekmez.", "en": "On the module a 10 kΩ resistor connects this line to the + pin, so you do not need to add one."}, "source": "handson"}]},
+    {"id": "DT", "at": [23.36, 4.32], "kind": "output", "side": "right", "functions": ["Pulse B"], "notes": [{"level": "info", "text": {"tr": "CLK ile aynı değişimi biraz gecikmeyle verir. Program ikisini karşılaştırıp dönüş yönünü bulur.", "en": "Gives the same change as CLK, slightly later. The program compares the two to find the direction."}, "source": "proto"}, {"level": "info", "text": {"tr": "Modülün üzerinde bu hattı + pinine bağlayan 10 kΩ direnç vardır, ayrıca direnç takman gerekmez.", "en": "On the module a 10 kΩ resistor connects this line to the + pin, so you do not need to add one."}, "source": "handson"}]},
+    {"id": "SW", "at": [23.36, 6.86], "kind": "output", "side": "right", "functions": ["Button"], "notes": [{"level": "caution", "text": {"tr": "Mile basınca bu pin GND'ye bağlanır. Bazı modüllerde bu hattın direnci yoktur, o yüzden programda INPUT_PULLUP kullan.", "en": "When you press the shaft, this pin is connected to GND. Some modules have no resistor on this line, so use INPUT_PULLUP in the program."}, "source": "proto"}]},
+    {"id": "VCC", "label": "+", "at": [23.36, 9.4], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "danger", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. 3,3 V ile çalışan karta (ESP32, Pico) bağlıyken 5 V verirsen CLK ve DT 5 V'a çıkar ve kartın pinini bozabilir.", "en": "Give it the same voltage as the signals of your board. With 5 V here on a 3.3 V board (ESP32, Pico) CLK and DT rise to 5 V and can damage the pin of the board."}, "source": "proto"}]},
+    {"id": "GND", "at": [23.36, 11.94], "kind": "ground", "side": "right", "functions": ["GND"]}
+  ],
+  "contacts": [["CLK", "GND"], ["DT", "GND"], ["SW", "GND"]],
+  "drawing": [
+    {"use": "silk-frame", "at": [5.2, 16.4], "w": 4, "h": 4, "r": 2, "width": 0.35},
+    {"use": "mounting-hole", "at": [5.2, 16.4], "d": 3.2},
+    {"use": "silk-text", "at": [2.1, 16.4], "text": "V", "size": 1.7, "weight": 600},
+    {"use": "silk-frame", "at": [19.2, 16.4], "w": 4, "h": 4, "r": 2, "width": 0.35},
+    {"use": "mounting-hole", "at": [19.2, 16.4], "d": 3.2},
+    {"use": "silk-frame", "at": [10.4, 7.6], "w": 14.2, "h": 13, "width": 0.25},
+    {"use": "silk-frame", "at": [23.36, 6.86], "w": 3.1, "h": 13.2, "width": 0.25},
+    {"use": "block", "at": [2.9, 5.6], "w": 2.4, "h": 1, "tone": "#b9bec4", "r": 0.2, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [2.9, 8.1], "w": 2.4, "h": 1, "tone": "#b9bec4", "r": 0.2, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [2.9, 10.6], "w": 2.4, "h": 1, "tone": "#b9bec4", "r": 0.2, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [17, 5.6], "w": 2.4, "h": 1, "tone": "#b9bec4", "r": 0.2, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [17, 10.6], "w": 2.4, "h": 1, "tone": "#b9bec4", "r": 0.2, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [10, 7.6], "w": 12.9, "h": 12.5, "tone": "#2f8f6b", "r": 0.3, "height": 4.5},
+    {"use": "block", "id": "encoder", "at": [10, 7.6], "w": 12.3, "h": 11.9, "tone": "#c6cacc", "r": 0.5, "height": 6.5, "material": "metal", "title": {"tr": "Kodlayıcı", "en": "Encoder"}, "info": {"tr": "İçinde mille birlikte dönen bir disk ve iki kontak vardır. Kontaklar art arda açılıp kapanır. Milin sonu yoktur, konumu değil yalnız kaç tık döndüğünü bildirir.", "en": "Inside are a disc that turns with the shaft and two contacts that open and close one after the other. The shaft has no end stop; it reports the number of clicks, not a position."}},
+    {"use": "disc", "at": [10, 7.6], "d": 8.4, "tone": "#aeb4b8", "height": 8, "material": "metal"},
+    {"use": "disc", "at": [10, 7.6], "d": 7, "tone": "#9aa1a7", "height": 13, "material": "metal"},
+    {"use": "disc", "id": "shaft", "at": [10, 7.6], "d": 6, "tone": "#d3d7d9", "height": 28, "material": "metal", "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "Çevirmek ve basmak içindir. Düz kesilmiş yüzü, üstüne takılan düğme başlığının kaymasını önler.", "en": "For turning and pressing. Its flat side keeps a knob cap from slipping."}},
+    {"use": "silk-path", "at": [10, 7.6], "w": 5.4, "h": 5.4, "d": "M1.1 -2.75A2.96 2.96 0 0 1 1.1 2.75Z", "fill": true, "color": "#7d848a"},
+    {"use": "block", "at": [23.36, 6.86], "w": 2.5, "h": 12.7, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "leg", "at": [23.36, 1.78], "to": [6, 0], "width": 0.64},
+    {"use": "leg", "at": [23.36, 4.32], "to": [6, 0], "width": 0.64},
+    {"use": "leg", "at": [23.36, 6.86], "to": [6, 0], "width": 0.64},
+    {"use": "leg", "at": [23.36, 9.4], "to": [6, 0], "width": 0.64},
+    {"use": "leg", "at": [23.36, 11.94], "to": [6, 0], "width": 0.64}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "proto", "where": "Module Connections, '+' = Vcc (3.3 - 5V)", "when": {"tr": "Handson belgesi yalnız 5 V yazar.", "en": "The Handson document names only 5 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "proto", "where": "Module Connections, '+' = Vcc (3.3 - 5V)", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta en çok 3,3 V ver.", "en": "Only with a 5 V board. With a 3.3 V board give it 3.3 V at most."}},
+    "supplyMilliamps": {"value": 1, "source": "handson", "where": "Page 3, Rotary Encoder Schematic, R2 and R3 10K; calculated as 2 x 5 V / 10 kOhm", "when": {"tr": "5 V ile ve iki kontak da kapalıyken, hesapla bulundu.", "en": "At 5 V with both contacts closed, found by calculation."}}
+  },
+  "guide": [
+    {"text": {"tr": "GND pinini kartın GND pinine bağla. + pinini 5 V kartta 5 V pinine, 3,3 V kartta (ESP32, Pico) 3,3 V pinine bağla.", "en": "Connect GND to GND of the board. Connect + to 5 V on a 5 V board and to 3.3 V on a 3.3 V board (ESP32, Pico)."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "CLK ve DT pinlerini iki dijital pine bağla. Hızlı çevirince tık kaçırmamak için, değişimi programa hemen haber verebilen (interrupt) pinleri seç; Uno kartında bunlar 2 ve 3 numaralı pinlerdir.", "en": "Connect CLK and DT to two digital pins. So that no click is missed when you turn it fast, choose pins that can report a change to the program at once (interrupt); on an Uno these are pins 2 and 3."}, "pins": ["CLK", "DT"]},
+    {"text": {"tr": "SW pinini bir dijital pine bağla ve programda INPUT_PULLUP kullan. ESP32'nin yalnız giriş olan pinlerinde (34, 35, 36, 39) iç direnç yoktur, SW için başka pin seç.", "en": "Connect SW to a digital pin and use INPUT_PULLUP in the program. The input-only pins of the ESP32 (34, 35, 36, 39) have no resistor inside, so choose another pin for SW."}, "pins": ["SW"]},
+    {"text": {"tr": "Sağa çevirince sayı azalıyorsa CLK ile DT kablolarının yerini değiştir.", "en": "If the number goes down when you turn it to the right, swap the wires of CLK and DT."}, "pins": ["CLK", "DT"]}
+  ],
+  "sources": [
+    {"id": "proto", "title": "Rotary Encoder Module, ProtoSupplies (shop page with tests)", "url": "https://protosupplies.com/product/rotary-encoder-module/", "accessed": "2026-12-30"},
+    {"id": "handson", "title": "Rotary Encoder for Arduino/Raspberry (KY-040), Handson Technology", "url": "https://www.handsontec.com/dataspecs/module/Rotary%20Encoder.pdf", "accessed": "2026-12-30"},
+    {"id": "joyit", "title": "KY-040 Rotary encoder, Joy-IT SensorKit", "url": "https://sensorkit.joy-it.net/en/sensors/ky-040", "accessed": "2026-12-30"},
+    {"id": "footprint", "title": "KY-040 KiCad footprint, brianinnes/waterMonitor (open hardware design file)", "url": "https://github.com/brianinnes/waterMonitor/blob/master/pcb/custom.pretty/ky-040-rotary-encoder-module.kicad_mod", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 25.9 x 19.05 mm and pin positions: dimensions read from the open KiCad footprint. Place and size of the encoder, the shaft and the holes: judged from the photo on the ProtoSupplies page, which names 26 x 20 mm and a height of 30 mm. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Generic module, versions differ. Handson writes 30 x 18 x 30 mm, probably with the pins included, and names both 20 and 30 positions per turn in the same document; ProtoSupplies counted 20 clicks. The 10 kOhm on CLK and DT come from the circuit in the Handson document; they were not measured on other versions. The right hole is drawn where the photo shows it; the KiCad footprint puts it about 2 mm further to the pins."}
+}

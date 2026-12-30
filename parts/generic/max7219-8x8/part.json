@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "generic/max7219-8x8",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "MAX7219 8x8 LED matrix",
+  "title": {"tr": "8x8 LED matris", "en": "8x8 LED matrix"},
+  "category": "display",
+  "summary": {"tr": "64 kırmızı ışıktan oluşan küçük bir pano. Harf, sayı ve basit resim çizersin; birkaç tanesini yan yana ekleyip kayan yazı yapabilirsin.", "en": "A small panel of 64 red lights. You can draw letters, numbers and simple pictures, and join several of them for scrolling text."},
+  "chip": "MAX7219",
+  "aliases": ["MAX7219", "dot matrix", "nokta matris", "LED matris", "LED matrix", "kayan yazı", "scrolling text", "8x8", "piksel", "pixel"],
+  "size": [53.6, 32],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 0H49.2A0.8 0.8 0 0 1 50 0.8V31.2A0.8 0.8 0 0 1 49.2 32H0.8A0.8 0.8 0 0 1 0 31.2V0.8A0.8 0.8 0 0 1 0.8 0Z"}, "color": "green", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [1.6, 10.92], "kind": "supply", "side": "left", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Modül 5 V ile çalışır. Bütün ışıklar tam parlaklıkta yanınca 330 mA kadar çeker, parlaklığı programdan kısabilirsin.", "en": "The module runs on 5 V. With all lights on at full brightness it draws about 330 mA; you can lower the brightness from the program."}, "source": "chip"}, {"level": "caution", "text": {"tr": "Eklediğin her modül bir bu kadar akım daha çekebilir. Birden çok modülde 5 V'u karttan değil, ayrı bir adaptörden ver ve bütün GND'leri birleştir.", "en": "Every module you add can draw this much again. With several modules take the 5 V from a separate adapter instead of the board, and connect all grounds."}, "source": "chip"}]},
+    {"id": "GND", "at": [1.6, 13.46], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "DIN", "at": [1.6, 16], "kind": "input", "side": "left", "functions": ["SPI MOSI"], "notes": [{"level": "info", "text": {"tr": "Veri girişi. Hangi ışığın yanacağı bu hattan gelir.", "en": "Data input. This line says which lights go on."}, "source": "sunfounder"}, {"level": "caution", "text": {"tr": "Çip 5 V ile çalışırken bir sinyali ancak 3,5 V'tan sonra kesin olarak 1 sayar. 3,3 V kartın sinyali bunun biraz altında kalır: çalışabilir ama garanti değildir. Güvenli yol seviye çeviricidir.", "en": "While the chip runs on 5 V it only counts a signal as 1 for certain from 3.5 V on. The signal of a 3.3 V board stays a little below that: it may work, but that is not guaranteed. The safe way is a level shifter."}, "source": "chip"}]},
+    {"id": "CS", "at": [1.6, 18.54], "kind": "input", "side": "left", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Çip bu pinin 0'dan 1'e çıktığı anda gelen veriyi ekrana alır. Çipin belgesinde adı LOAD.", "en": "The chip takes the data over to the display at the moment this pin goes from 0 to 1. The chip document calls it LOAD."}, "source": "chip"}]},
+    {"id": "CLK", "at": [1.6, 21.08], "kind": "input", "side": "left", "functions": ["SPI SCK"], "notes": [{"level": "info", "text": {"tr": "Saat hattı. Kart, verinin hızını bu hatla belirler.", "en": "The clock line. The board uses it to set the pace of the data."}, "source": "sunfounder"}]},
+    {"id": "VCC2", "label": "VCC", "optional": true, "at": [52.4, 10.92], "kind": "passive", "style": "lead", "side": "right", "functions": ["VCC out"], "notes": [{"level": "info", "text": {"tr": "Sağdaki pinler sıradaki modül içindir. Tek modülün varsa hepsi boş kalır.", "en": "The pins on the right are for the next module. With a single module all of them stay free."}, "source": "sunfounder"}]},
+    {"id": "GND2", "label": "GND", "optional": true, "at": [52.4, 13.46], "kind": "ground", "style": "lead", "side": "right", "functions": ["GND"]},
+    {"id": "DOUT", "optional": true, "at": [52.4, 16], "kind": "output", "style": "lead", "side": "right", "functions": ["Data out"], "notes": [{"level": "info", "text": {"tr": "Veri çıkışı. Sıradaki modülün DIN pinine gider, karta bağlanmaz.", "en": "Data output. It goes to DIN of the next module, not to the board."}, "source": "chip"}]},
+    {"id": "CS2", "label": "CS", "optional": true, "at": [52.4, 18.54], "kind": "passive", "style": "lead", "side": "right", "functions": ["CS out"], "notes": [{"level": "info", "text": {"tr": "Soldaki CS ile aynı hattır, sıradaki modülün CS pinine gider.", "en": "The same line as CS on the left; it goes to CS of the next module."}, "source": "c101"}]},
+    {"id": "CLK2", "label": "CLK", "optional": true, "at": [52.4, 21.08], "kind": "passive", "style": "lead", "side": "right", "functions": ["CLK out"], "notes": [{"level": "info", "text": {"tr": "Soldaki CLK ile aynı hattır, sıradaki modülün CLK pinine gider.", "en": "The same line as CLK on the left; it goes to CLK of the next module."}, "source": "c101"}]}
+  ],
+  "joined": [["VCC", "VCC2"], ["GND", "GND2"], ["CS", "CS2"], ["CLK", "CLK2"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.7, 2.7], "d": 3.1},
+    {"use": "mounting-hole", "at": [2.7, 29.3], "d": 3.1},
+    {"use": "leg", "at": [48.5, 10.92], "to": [4.6, 0], "width": 0.64},
+    {"use": "leg", "at": [48.5, 13.46], "to": [4.6, 0], "width": 0.64},
+    {"use": "leg", "at": [48.5, 16], "to": [4.6, 0], "width": 0.64},
+    {"use": "leg", "at": [48.5, 18.54], "to": [4.6, 0], "width": 0.64},
+    {"use": "leg", "at": [48.5, 21.08], "to": [4.6, 0], "width": 0.64},
+    {"use": "dip", "id": "chip", "at": [11.9, 16], "pins": 24, "rows": 7.62, "text": ["MAX7219"], "socket": true, "title": {"tr": "MAX7219 çipi", "en": "MAX7219 chip"}, "info": {"tr": "64 ışığı yalnız üç hatla yönetir. Işıkları satır satır, gözün göremeyeceği kadar hızlı yakar. Güç verildiğinde ekran boştur, program çipi uyandırır.", "en": "It runs 64 lights with only three lines. It lights them row by row, faster than the eye can see. After power on the display is blank; the program wakes the chip up."}},
+    {"use": "dots", "id": "matrix", "at": [33.85, 16], "cols": 8, "rows": 8, "w": 32, "h": 32, "pitch": 4, "d": 3, "tone": "#17191b", "off": "#d9d8d2", "height": 13, "title": {"tr": "Işık matrisi", "en": "Light matrix"}, "info": {"tr": "Sekiz satır ve sekiz sütun halinde 64 kırmızı ışık. Harfler yan ya da ters çıkarsa sorun modülde değildir, programdaki yön ayarını değiştir.", "en": "64 red lights in eight rows and eight columns. If the letters lie on their side or are mirrored, the module is fine; change the direction setting in the program."}},
+    {"use": "silk-text", "at": [3.3, 10.92], "text": "VCC", "size": 1.35, "align": "left", "weight": 700},
+    {"use": "silk-text", "at": [3.3, 13.46], "text": "GND", "size": 1.35, "align": "left", "weight": 700},
+    {"use": "silk-text", "at": [3.3, 16], "text": "DIN", "size": 1.35, "align": "left", "weight": 700},
+    {"use": "silk-text", "at": [3.3, 18.54], "text": "CS", "size": 1.35, "align": "left", "weight": 700},
+    {"use": "silk-text", "at": [3.3, 21.08], "text": "CLK", "size": 1.35, "align": "left", "weight": 700},
+    {"use": "block", "at": [1.6, 16], "w": 2.5, "h": 12.7, "tone": "#1d2023", "r": 0.2, "height": 2.5},
+    {"use": "leg", "at": [1.6, 10.92], "to": [-5.3, 0], "width": 0.64},
+    {"use": "leg", "at": [1.6, 13.46], "to": [-5.3, 0], "width": 0.64},
+    {"use": "leg", "at": [1.6, 16], "to": [-5.3, 0], "width": 0.64},
+    {"use": "leg", "at": [1.6, 18.54], "to": [-5.3, 0], "width": 0.64},
+    {"use": "leg", "at": [1.6, 21.08], "to": [-5.3, 0], "width": 0.64}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "handson", "where": "Page 1, Brief Data, Operating voltage: 4.5 ~ 5V", "when": {"tr": "Modül. Çipin kendisi 4 V'tan başlar.", "en": "The module. The chip itself starts at 4 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "handson", "where": "Page 1, Brief Data, Operating voltage: 4.5 ~ 5V", "when": {"tr": "Modül. Çip en çok 5,5 V ile çalışır, 6 V'un üstünde bozulabilir.", "en": "The module. The chip works up to 5.5 V and may be damaged above 6 V."}},
+    "supplyMilliampsPeak": {"value": 330, "source": "chip", "where": "Page 2, Electrical Characteristics, operating supply current, all segments on, typical", "when": {"tr": "64 ışığın hepsi en parlak ayarda yanarken yaklaşık. Işık sayısı ve parlaklık azaldıkça çok daha azı yeter.", "en": "About this much with all 64 lights on at the brightest setting. With fewer or dimmer lights it needs much less."}},
+    "inputHighVoltsMin": {"value": 3.5, "source": "chip", "where": "Page 3, Electrical Characteristics, logic inputs, logic high voltage, min", "when": {"tr": "Çip 5 V ile çalışırken DIN, CS ve CLK pinleri.", "en": "The pins DIN, CS and CLK while the chip runs on 5 V."}},
+    "ioVoltsMax": {"value": 6, "source": "chip", "where": "Page 2, Absolute Maximum Ratings, DIN, CLK, LOAD", "when": {"tr": "Dayandığı en üst uç, çalışma değeri değil. Normalde 5 V sinyal ver.", "en": "The very edge it survives, not a working value. Normally give it 5 V signals."}}
+  },
+  "guide": [
+    {"text": {"tr": "VCC pinini kartın 5 V pinine, GND pinini GND pinine bağla. Girişler, modülün üzerinde DIN yazan taraftadır.", "en": "Connect VCC to 5 V of the board and GND to GND. The inputs are on the side of the module that says DIN."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "DIN pinini kartın MOSI pinine, CLK pinini SCK pinine, CS pinini boş bir dijital pine bağla.", "en": "Connect DIN to MOSI of the board, CLK to SCK and CS to a free digital pin."}, "pins": ["DIN", "CLK", "CS"]},
+    {"text": {"tr": "3,3 V ile çalışan kartta (ESP32, Pico) bu üç hatta 3,3 V'tan 5 V'a seviye çevirici koymak en güvenli yoldur.", "en": "On a 3.3 V board (ESP32, Pico) a level shifter from 3.3 V to 5 V on these three lines is the safest way."}, "pins": ["DIN", "CLK", "CS"]},
+    {"text": {"tr": "İkinci bir modül eklemek için sağdaki beş pini sıradaki modülün soldaki beş pinine bağla. DOUT, onun DIN pinine gider.", "en": "To add a second module connect the five pins on the right to the five pins on the left of the next module. DOUT goes to its DIN."}, "pins": ["VCC2", "GND2", "DOUT", "CS2", "CLK2"]},
+    {"text": {"tr": "Programın başında çipi uyandır ve parlaklığı düşük bir değere ayarla. Kütüphanenin başlatma komutu bunu yapar.", "en": "At the start of the program wake the chip up and set a low brightness. The start command of the library does this."}}
+  ],
+  "sources": [
+    {"id": "chip", "title": "MAX7219/MAX7221 Serially Interfaced, 8-Digit LED Display Drivers, rev 6, Analog Devices (Maxim)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/max7219-max7221.pdf", "accessed": "2026-12-30"},
+    {"id": "handson", "title": "MAX7219 8x8 Dot Matrix Display Module user guide, Handson Technology", "url": "https://www.handsontec.com/dataspecs/display/MAX7219-8x8.pdf", "accessed": "2026-12-30"},
+    {"id": "sunfounder", "title": "LED Matrix Module, SunFounder Raphael Kit documentation", "url": "https://docs.sunfounder.com/projects/raphael-kit/en/latest/_shared/component/cpn_max7219_module.html", "accessed": "2026-12-30"},
+    {"id": "c101", "title": "MAX7219 8x8 LED Matrix Module, Components101 (reference page with pin table)", "url": "https://components101.com/sites/default/files/component_datasheet/max7219-8x8-led-matrix-module-datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Module 50 x 32 x 15 mm: Handson user guide and SunFounder documentation. Order of the pins on both sides, place of the chip, the light matrix and the holes: judged from the photo in the SunFounder documentation, with the pin spacing of 2.54 mm as the scale. The item is entered 3.6 mm wider than the board, because the pins on the right stick out from under the matrix. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Generic module, versions differ: a square blue version of about 30 x 30 mm has the chip under the matrix, and which row of the matrix is the first also changes. The seller names 4.5 to 5 V, Components101 3.7 to 5.3 V for the square version; the narrower range is used. The 330 mA hold for the chip at 40 mA per segment; the resistor that sets this current on the module was not measured. The pins on the right cannot be seen in full on the photo, their names come from the Components101 table."}
+}

@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "generic/keypad-4x4",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "4x4 membrane keypad",
+  "title": {"tr": "4x4 tuş takımı", "en": "4x4 keypad"},
+  "category": "switch",
+  "summary": {"tr": "On altı tuşlu ince bir tuş takımı: 0-9 rakamları, A-D harfleri, * ve #. Tuşlar satır ve sütun halinde bağlı olduğu için on altı tuşa sekiz kablo yeter.", "en": "A thin keypad with sixteen keys: the digits 0-9, the letters A-D, * and #. The keys are wired in rows and columns, so eight wires are enough for sixteen keys."},
+  "aliases": ["keypad", "tuş takımı", "membran tuş takımı", "matrix keypad", "4x4", "şifre", "password", "numara tuşları", "kapı kilidi", "door lock"],
+  "size": [69, 109],
+  "pins": [
+    {"id": "R1", "at": [25.61, 107.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Row 1"], "notes": [{"level": "info", "text": {"tr": "Birinci satır: 1, 2, 3 ve A tuşları.", "en": "First row: the keys 1, 2, 3 and A."}, "source": "parallax"}, {"level": "info", "text": {"tr": "Tuşlara önden bakarken kablonun en solundaki uç budur. Dört satır ucunun olduğu tarafta, siyah bağlantının hemen üstünde koyu bir şerit vardır.", "en": "This is the leftmost end of the ribbon when you look at the keys from the front. A dark strip just above the black connector marks the side of the four rows."}, "source": "proto"}]},
+    {"id": "R2", "at": [28.15, 107.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Row 2"], "notes": [{"level": "info", "text": {"tr": "İkinci satır: 4, 5, 6 ve B tuşları.", "en": "Second row: the keys 4, 5, 6 and B."}, "source": "parallax"}]},
+    {"id": "R3", "at": [30.69, 107.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Row 3"], "notes": [{"level": "info", "text": {"tr": "Üçüncü satır: 7, 8, 9 ve C tuşları.", "en": "Third row: the keys 7, 8, 9 and C."}, "source": "parallax"}]},
+    {"id": "R4", "at": [33.23, 107.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Row 4"], "notes": [{"level": "info", "text": {"tr": "Dördüncü satır: *, 0, # ve D tuşları.", "en": "Fourth row: the keys *, 0, # and D."}, "source": "parallax"}]},
+    {"id": "C1", "at": [35.77, 107.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Column 1"], "notes": [{"level": "info", "text": {"tr": "Birinci sütun: 1, 4, 7 ve * tuşları.", "en": "First column: the keys 1, 4, 7 and *."}, "source": "parallax"}]},
+    {"id": "C2", "at": [38.31, 107.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Column 2"], "notes": [{"level": "info", "text": {"tr": "İkinci sütun: 2, 5, 8 ve 0 tuşları.", "en": "Second column: the keys 2, 5, 8 and 0."}, "source": "parallax"}]},
+    {"id": "C3", "at": [40.85, 107.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Column 3"], "notes": [{"level": "info", "text": {"tr": "Üçüncü sütun: 3, 6, 9 ve # tuşları.", "en": "Third column: the keys 3, 6, 9 and #."}, "source": "parallax"}]},
+    {"id": "C4", "at": [43.39, 107.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Column 4"], "notes": [{"level": "info", "text": {"tr": "Dördüncü sütun: A, B, C ve D tuşları.", "en": "Fourth column: the keys A, B, C and D."}, "source": "parallax"}, {"level": "info", "text": {"tr": "Uçların numarası satıcıya göre değişir. Parallax sağdan sola sayar: 1 numara bu uçtur, 8 numara R1 olur. ProtoSupplies soldan sağa sayar.", "en": "The numbers of the ends depend on the seller. Parallax counts from right to left: number 1 is this end, number 8 is R1. ProtoSupplies counts from left to right."}, "source": "parallax"}]}
+  ],
+  "contacts": [["R1", "C1"], ["R1", "C2"], ["R1", "C3"], ["R1", "C4"], ["R2", "C1"], ["R2", "C2"], ["R2", "C3"], ["R2", "C4"], ["R3", "C1"], ["R3", "C2"], ["R3", "C3"], ["R3", "C4"], ["R4", "C1"], ["R4", "C2"], ["R4", "C3"], ["R4", "C4"]],
+  "drawing": [
+    {"use": "block", "at": [34.5, 86], "w": 20.2, "h": 24, "tone": "#a9adb0", "r": 0.2, "height": 0.4},
+    {"use": "cable", "at": [25.61, 86], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2.2, "z": 0.6},
+    {"use": "cable", "at": [28.15, 86], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2.2, "z": 0.6},
+    {"use": "cable", "at": [30.69, 86], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2.2, "z": 0.6},
+    {"use": "cable", "at": [33.23, 86], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2.2, "z": 0.6},
+    {"use": "cable", "at": [35.77, 86], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2.2, "z": 0.6},
+    {"use": "cable", "at": [38.31, 86], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2.2, "z": 0.6},
+    {"use": "cable", "at": [40.85, 86], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2.2, "z": 0.6},
+    {"use": "cable", "at": [43.39, 86], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2.2, "z": 0.6},
+    {"use": "block", "at": [25.61, 95.1], "w": 1.9, "h": 2.4, "tone": "#2a2d31", "r": 0.1, "height": 0.8},
+    {"use": "block", "at": [28.15, 95.1], "w": 1.9, "h": 2.4, "tone": "#2a2d31", "r": 0.1, "height": 0.8},
+    {"use": "block", "at": [30.69, 95.1], "w": 1.9, "h": 2.4, "tone": "#2a2d31", "r": 0.1, "height": 0.8},
+    {"use": "block", "at": [33.23, 95.1], "w": 1.9, "h": 2.4, "tone": "#2a2d31", "r": 0.1, "height": 0.8},
+    {"use": "keypad", "id": "keys", "at": [34.5, 38], "w": 69, "h": 76, "cols": 4, "rows": 4, "keys": ["1", "2", "3", "A", "4", "5", "6", "B", "7", "8", "9", "C", "*", "0", "#", "D"], "tone": "#25282c", "keyTone": "#3f7fd0", "height": 1, "title": {"tr": "Tuşlar", "en": "Keys"}, "info": {"tr": "Her tuş bir satır ile bir sütunun kesiştiği yerdedir. Basınca o ikisini birbirine bağlar. Örneğin 5 tuşu R2 ile C2 uçlarını birleştirir.", "en": "Each key sits where a row and a column cross. Pressing it connects those two. The key 5 for example joins R2 and C2."}},
+    {"use": "silk-frame", "at": [34.5, 38], "w": 65.4, "h": 72.4, "r": 2.6, "width": 0.7, "color": "#dfe3e6"},
+    {"use": "block", "id": "plug", "at": [34.5, 102.6], "w": 20.6, "h": 12.6, "tone": "#1b1e21", "r": 0.4, "height": 2.5, "title": {"tr": "Kablonun ucu", "en": "End of the ribbon"}, "info": {"tr": "Sekiz delikli dişi bağlantı, delikler 2,54 mm aralıklı. Erkek uçlu kabloyla karta ya da breadboard'a bağlanır.", "en": "A socket with eight holes, 2.54 mm apart. Use wires with male ends to connect it to the board or a breadboard."}},
+    {"use": "silk-text", "at": [25.61, 103.6], "text": "R1", "size": 1.35, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [28.15, 103.6], "text": "R2", "size": 1.35, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [30.69, 103.6], "text": "R3", "size": 1.35, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [33.23, 103.6], "text": "R4", "size": 1.35, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [35.77, 103.6], "text": "C1", "size": 1.35, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [38.31, 103.6], "text": "C2", "size": 1.35, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [40.85, 103.6], "text": "C3", "size": 1.35, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [43.39, 103.6], "text": "C4", "size": 1.35, "weight": 700, "color": "#c9ced3"},
+    {"use": "header", "at": [34.5, 107.4], "cols": 8, "rows": 1, "kind": "female", "height": 2.6}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 24, "source": "parallax", "where": "Page 1, Key Specifications, Maximum Rating: 24 VDC, 30 mA", "when": {"tr": "Tuşların dayandığı en üst değer. Kartla kullanırken tuşlarda en çok 5 V olur.", "en": "The most the keys take. With a board there are 5 V at most on the keys."}},
+    "switchMilliampsMax": {"value": 30, "source": "parallax", "where": "Page 1, Key Specifications, Maximum Rating: 24 VDC, 30 mA", "when": {"tr": "Tuşların dayandığı en üst değer. Motor ya da güçlü ışık bağlama.", "en": "The most the keys take. Do not connect a motor or a strong light."}}
+  },
+  "guide": [
+    {"text": {"tr": "Tuş takımının beslemesi yoktur, GND ya da 5 V bağlanmaz. Sekiz ucun hepsi kartın dijital pinlerine gider.", "en": "The keypad has no supply; neither GND nor 5 V is connected. All eight ends go to digital pins of the board."}},
+    {"text": {"tr": "Ön yüze bakarken soldan sağa R1, R2, R3, R4 uçlarını sırayla dört pine bağla.", "en": "Looking at the front, connect R1, R2, R3, R4 from left to right to four pins, one after the other."}, "pins": ["R1", "R2", "R3", "R4"]},
+    {"text": {"tr": "Ardından C1, C2, C3, C4 uçlarını sonraki dört pine bağla.", "en": "Then connect C1, C2, C3, C4 to the next four pins."}, "pins": ["C1", "C2", "C3", "C4"]},
+    {"text": {"tr": "Programda Keypad kütüphanesine satır ve sütun pinlerini aynı sırayla yaz. ESP32'nin yalnız giriş olan pinlerini (34, 35, 36, 39) kullanma.", "en": "In the program give the row and column pins to the Keypad library in the same order. Do not use the input-only pins of the ESP32 (34, 35, 36, 39)."}, "pins": ["R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4"]},
+    {"text": {"tr": "Yanlış tuşlar okunuyorsa elindeki tuş takımının sırası başka olabilir. Bir tuşu basılı tut, ölçü aletiyle hangi iki ucun birleştiğini bul ve sırayı programda düzelt.", "en": "If the wrong keys are read, your keypad may have a different order. Hold a key down, find with a meter which two ends are joined, and correct the order in the program."}}
+  ],
+  "sources": [
+    {"id": "parallax", "title": "4x4 Matrix Membrane Keypad (#27899) v1.2, Parallax (copy at SparkFun)", "url": "https://cdn.sparkfun.com/assets/f/f/a/5/0/DS-16038.pdf", "accessed": "2026-12-30"},
+    {"id": "proto", "title": "Membrane Keypad 4x4 Matrix, ProtoSupplies (shop page with tests)", "url": "https://protosupplies.com/product/membrane-keypad-4x4-matrix/", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Keypad 69 x 76 mm and ribbon 20 mm wide: Parallax data sheet, page 1. Order of the ends: figure 1 on page 2 of the same document, the ProtoSupplies page agrees. The real ribbon is 88 mm long and is drawn shorter here. Colours: photos in both sources. The names R1 to C4 on the connector are only in this drawing, the real one has no names. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Many makers sell this keypad; ProtoSupplies measured 78 x 70 mm instead of 76 x 69 mm. The rating of 24 V and 30 mA comes from Parallax, other makers may give less. A pressed key still has a resistance of about 60 to 90 ohm (ProtoSupplies), so it is no full connection. In its example ProtoSupplies counts rows and columns from 0 (R0 to R3, C0 to C3). Other orders of the ends were not seen in a source, but there is no standard for them."}
+}
