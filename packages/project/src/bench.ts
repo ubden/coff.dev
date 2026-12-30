@@ -25,6 +25,8 @@ export interface Hands {
   turned?: number;
   /** What there is around a sensor, see `senses` in the catalogue. What is not here is as usual. */
   sense?: Record<string, number>;
+  /** Where a finger presses on a display: 0 to 1 from the left and from the top of the picture. */
+  finger?: readonly [x: number, y: number];
 }
 
 export type AllHands = ReadonlyMap<string, Hands>;
@@ -144,6 +146,7 @@ export class Bench {
   private readonly caps: Capacitor[] = [];
   private readonly chips: Chip[] = [];
   private readonly lights = new Map<string, Part>();
+  private readonly loads = new Map<string, { amps: number }>();
   private readonly supplies: { part: Line; uid: string; pin: string; heavy: number }[] = [];
   private readonly skipped: string[] = [];
   private readonly relays = new Map<string, () => readonly number[]>();
@@ -328,6 +331,18 @@ export class Bench {
     this.still = false;
   }
 
+  /** A part takes more or less current than usual, for example when its lights go on. */
+  load(uid: string, amps: number): void {
+    const load = this.loads.get(uid);
+    if (!load || Math.abs(load.amps - amps) < 1e-5) return;
+    load.amps = amps;
+    this.sudden = true;
+    this.still = false;
+  }
+
+  /** Where a finger presses on a display. */
+  finger = (uid: string): readonly [x: number, y: number] | undefined => this.hands.get(uid)?.finger;
+
   /** The program of a board is gone: its pins are in the hands of the person again. */
   release(uid: string): void {
     for (const key of [...this.driven.keys()]) if (key.startsWith(pinKey(uid, ''))) this.driven.delete(key);
@@ -508,6 +523,8 @@ export class Bench {
       });
     }
 
+    // The current that this one measures goes through a small resistor on it.
+    if (item.works?.as === 'ina219') line(uid, jobOf(item.works, 'plus')[0]!, jobOf(item.works, 'minus')[0]!, 0.1);
     if (item.works && isDevice(item.works) && ground) for (const id of jobOf(item.works, 'out')) if (wired(id)) this.pin(uid, id, ground.id, 5);
     if (item.works) {
       const chip = buildChip(item.works, {
@@ -584,10 +601,12 @@ export class Bench {
       return;
     }
     const supply = item.pins.find((p) => p.kind === 'supply' && wired(p.id));
-    if (supply && ground && needs) {
+    if (supply && ground && (needs || (item.works && isDevice(item.works)))) {
       const least = limit('supplyVoltsMin') ?? 3;
+      const load = { amps: (needs ?? 0) / 1000 };
+      this.loads.set(uid, load);
       this.block(uid, [supply.id, ground.id], ([p, m]) => {
-        const amps = (needs / 1000) * clamp((p! - m!) / least);
+        const amps = load.amps * clamp((p! - m!) / least);
         return [amps, -amps];
       });
     }

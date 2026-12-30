@@ -17,6 +17,10 @@ export interface Site {
   now(): number;
   /** What the person set around it. */
   sense(id: SenseName): number;
+  /** Where a finger presses on its display: 0 to 1 from the left and from the top. */
+  finger(): readonly [x: number, y: number] | undefined;
+  /** Current it takes from its supply from now on, in amperes. Without this it is the usual one of the catalogue. */
+  load(amps: number): void;
   /** Volts between a pin and its ground. Undefined when nothing holds the pin. */
   volts(pin: string): number | undefined;
   /** Share of the time that a pin is 1, for example 0.5 with PWM. Undefined when nothing holds the pin. */

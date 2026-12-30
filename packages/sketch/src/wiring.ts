@@ -51,6 +51,8 @@ class Place implements Site {
 
   now = (): number => Math.max(this.wiring.now, this.wiring.bench.time);
   sense = (id: SenseName): number => this.wiring.bench.sense(this.uid, id);
+  finger = (): readonly [x: number, y: number] | undefined => this.wiring.bench.finger(this.uid);
+  load = (amps: number): void => this.wiring.bench.load(this.uid, amps);
   volts = (pin: string): number | undefined => (this.ground === undefined ? undefined : this.wiring.bench.probe(this.uid, pin, this.ground));
 
   level(pin: string): number | undefined {
