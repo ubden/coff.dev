@@ -1,0 +1,34 @@
+# Golden rule: local assistant files never enter the repository.
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# Reference material that is not cleared for publishing
+/referans/
+
+# Build output
+/target/
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Toolchain packages and firmware built on this machine
+/toolchains/
+/build/
+
+# Secrets and keys
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Operating system and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log

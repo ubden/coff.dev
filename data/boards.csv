@@ -1,0 +1,228 @@
+brand,model,chip,pin_source,drawing_source,source_license,drawing
+Adafruit,Circuit Playground Bluefruit,nRF52840,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Circuit Playground Express,SAMD21,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,CLUE nRF52840,nRF52840,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather ESP32 V2,ESP32,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather ESP32-C6,ESP32-C6,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather ESP32-S2,ESP32-S2,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather ESP32-S3 (4MB/2MB PSRAM),ESP32-S3,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather ESP32-S3 Reverse TFT,ESP32-S3,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather ESP32-S3 TFT,ESP32-S3,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather M0 Adalogger,SAMD21,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather M0 Basic Proto,SAMD21,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather M0 Express,SAMD21,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather M4 Express,SAMD51,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather nRF52840 Express,nRF52840,CircuitPython,Feather şablonu,MIT,auto
+Adafruit,Feather nRF52840 Sense,nRF52840,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather RP2040,RP2040,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather RP2040 Adalogger,RP2040,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather RP2040 SCORPIO,RP2040,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather RP2350,RP2350,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Feather STM32F405 Express,STM32F405,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Fruit Jam,RP2350,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,HUZZAH32 Feather,ESP32,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,ItsyBitsy ESP32,ESP32,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,ItsyBitsy M0 Express,SAMD21,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,ItsyBitsy nRF52840 Express,nRF52840,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,ItsyBitsy RP2040,RP2040,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,KB2040,RP2040,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,MacroPad RP2040,RP2040,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Metro ESP32-S3,ESP32-S3,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Metro M0 Express,SAMD21,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Metro M4 Express,SAMD51,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Metro RP2040,RP2040,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Metro RP2350,RP2350,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,QT Py ESP32-C3,ESP32-C3,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,QT Py ESP32-S2,ESP32-S2,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,QT Py ESP32-S3,ESP32-S3,CircuitPython,Adafruit .brd,MIT; CC BY-SA 3.0,auto
+Adafruit,QT Py M0,SAMD21,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,QT Py RP2040,RP2040,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Adafruit,Trinket M0,SAMD21,CircuitPython,Adafruit .brd,MIT; CC BY-SA,auto
+Arduino,Leonardo,ATmega32U4,TinyGo,Arduino CAD zip (açılmadı),BSD; CC BY-SA 4.0,partial
+Arduino,Mega 2560 Rev3,ATmega2560,TinyGo,wokwi-elements,BSD; CC BY-SA 4.0,auto
+Arduino,Micro,ATmega32U4,elle,Arduino CAD zip (açılmadı),CC BY-SA 4.0,partial
+Arduino,MKR WiFi 1010,SAMD21,TinyGo,pxt-maker koordinatı,BSD,partial
+Arduino,MKR Zero,SAMD21,CircuitPython,elle,MIT,manual
+Arduino,Nano,ATmega328P,TinyGo,wokwi-elements,BSD; CC BY-SA 4.0,auto
+Arduino,Nano 33 BLE,nRF52840,CircuitPython,Arduino CAD zip (açılmadı),MIT; CC BY-SA 4.0,partial
+Arduino,Nano 33 BLE Rev2,nRF52840,CircuitPython,Arduino CAD zip (açılmadı),MIT; CC BY-SA 4.0,partial
+Arduino,Nano 33 BLE Sense,nRF52840,MicroPython,Arduino CAD zip (açılmadı),MIT; CC BY-SA 4.0,partial
+Arduino,Nano 33 IoT,SAMD21,CircuitPython,Arduino CAD zip (açılmadı),MIT; CC BY-SA 4.0,partial
+Arduino,Nano ESP32,ESP32-S3,CircuitPython,Arduino CAD zip (açılmadı),MIT; CC BY-SA 4.0,partial
+Arduino,Nano Every,ATmega4809,KiCad,Arduino CAD zip (açılmadı),CC BY-SA 4.0,partial
+Arduino,Nano R4,RA4M1,Zephyr,Arduino CAD zip (açılmadı),Apache-2.0; CC BY-SA 4.0,partial
+Arduino,Nano RP2040 Connect,RP2040,CircuitPython,wokwi-elements,MIT,auto
+Arduino,UNO Mini Limited Edition,ATmega328P,elle,Arduino CAD zip (açılmadı),CC BY-SA 4.0,partial
+Arduino,UNO R3,ATmega328P,TinyGo,wokwi-elements,BSD; CC BY-SA 4.0,auto
+Arduino,UNO R4 Minima,RA4M1,Zephyr,Arduino CAD zip (açılmadı),Apache-2.0; CC BY-SA 4.0,partial
+Arduino,UNO R4 WiFi,RA4M1 + ESP32-S3,Zephyr,Arduino CAD zip (açılmadı),BSD; CC BY-SA 4.0,partial
+Arduino,Zero,SAMD21,CircuitPython,Arduino CAD zip (açılmadı),MIT; CC BY-SA 4.0,partial
+BBC,micro:bit V1,nRF51822,MicroPython,elle,Apache-2.0,manual
+BBC,micro:bit V2,nRF52833,CircuitPython,elle,MIT,manual
+Cytron,Maker Nano RP2040,RP2040,CircuitPython,Nano şablonu,MIT,auto
+Cytron,Maker Uno RP2040,RP2040,CircuitPython,Uno şablonu,MIT,auto
+Deneyap,Deneyap Kart,ESP32,CircuitPython,elle,MIT,manual
+Deneyap,Deneyap Kart 1A,ESP32,CircuitPython,elle,MIT,manual
+Deneyap,Deneyap Kart 1A v2,ESP32-S3,CircuitPython,elle,MIT,manual
+Deneyap,Deneyap Kart 1A v3,ESP32-S3,Deneyap çekirdeği,elle,LGPL-2.1,manual
+Deneyap,Deneyap Kart G,ESP32-C3,CircuitPython,elle,MIT,manual
+Deneyap,Deneyap Kart v2,ESP32-S3,arduino-esp32 (yalnız pin olgusu),elle,LGPL-2.1,manual
+Deneyap,Deneyap Mini,ESP32-S2,CircuitPython,elle,MIT,manual
+Deneyap,Deneyap Mini v2,ESP32-S2,CircuitPython,elle,MIT,manual
+DFRobot,Beetle BLE (Bluno Beetle),ATmega328P,Uno alt kümesi,elle,kaynak yok,manual
+DFRobot,Beetle ESP32-C3,ESP32-C3,CircuitPython,elle,MIT,manual
+DFRobot,Beetle ESP32-C6,ESP32-C6,arduino-esp32 (yalnız pin olgusu),elle,LGPL-2.1,manual
+DFRobot,Beetle RP2040,RP2040,Zephyr,elle,Apache-2.0,manual
+DFRobot,Beetle RP2350,RP2350,Zephyr,elle,Apache-2.0,manual
+DFRobot,Boson genişletme (micro:bit V2),nRF52833,elle,elle,kaynak yok,manual
+DFRobot,Building Block (micro:bit V2),nRF52833,elle,elle,kaynak yok,manual
+DFRobot,DFRduino Mega2560,ATmega2560,Arduino Mega ile aynı,Mega şablonu + elle,kaynak yok,partial
+DFRobot,DFRduino Nano,ATmega328P,Arduino Nano ile aynı,Nano şablonu + elle,kaynak yok,partial
+DFRobot,DFRduino UNO R3,ATmega328P,Arduino Uno ile aynı,Uno şablonu + elle,kaynak yok,partial
+DFRobot,FireBeetle 2 ESP32-C5,ESP32-C5,arduino-esp32 (yalnız pin olgusu),elle,LGPL-2.1,manual
+DFRobot,FireBeetle 2 ESP32-C6,ESP32-C6,arduino-esp32 (yalnız pin olgusu),elle,LGPL-2.1,manual
+DFRobot,FireBeetle 2 ESP32-E,ESP32,arduino-esp32 (yalnız pin olgusu),elle,LGPL-2.1,manual
+DFRobot,FireBeetle 2 ESP32-P4,ESP32-P4,arduino-esp32 (yalnız pin olgusu),elle,LGPL-2.1,manual
+DFRobot,FireBeetle 2 ESP32-S3,ESP32-S3,CircuitPython,elle,MIT,manual
+DFRobot,IO Extender (micro:bit V2),nRF52833,elle,elle,kaynak yok,manual
+DFRobot,Maqueen Lite (micro:bit V2),nRF52833,elle,elle + 3B gövde,kaynak yok,manual
+DFRobot,Maqueen Lite V5 (micro:bit V2),nRF52833,elle,elle + 3B gövde,kaynak yok,manual
+DFRobot,Maqueen Plus V2 (micro:bit V2),nRF52833,elle,elle + 3B gövde,kaynak yok,manual
+DFRobot,Maqueen Plus V3 (micro:bit V2),nRF52833,elle,elle + 3B gövde,kaynak yok,manual
+DFRobot,micro:Driver (micro:bit V2),nRF52833,elle,elle,kaynak yok,manual
+DFRobot,micro:IO-BOX (micro:bit V2),nRF52833,elle,elle,kaynak yok,manual
+DFRobot,micro:Mate (micro:bit V2),nRF52833,elle,elle,kaynak yok,manual
+DFRobot,Robotics & Power IO Extender (micro:bit V2),nRF52833,elle,elle,kaynak yok,manual
+DFRobot,Romeo BLE,ATmega328P,Uno eşlemesi + elle,elle,kaynak yok,manual
+DFRobot,Romeo BLE mini,ATmega328P,Uno eşlemesi + elle,elle,kaynak yok,manual
+DFRobot,Romeo ESP32-S3,ESP32-S3,arduino-esp32 (yalnız pin olgusu),elle,LGPL-2.1,manual
+DFRobot,UNIHIKER K10,ESP32-S3,elle,elle,Apache-2.0,manual
+DFRobot,UNIHIKER M10,RK3308,elle,elle,kaynak yok,manual
+Digistump,Digispark (ATtiny85),ATtiny85,TinyGo,elle,BSD,manual
+Espressif,ESP-SensAirShuttle,ESP32-C5,Zephyr,elle,Apache-2.0,manual
+Espressif,ESP-VoCat,ESP32-S3,Espressif belgesi,elle,Apache-2.0,manual
+Espressif,ESP32-C3-DevKitC-02,ESP32-C3,Zephyr,Espressif KiCad,Apache-2.0; CC BY-SA 4.0,auto
+Espressif,ESP32-C3-DevKitM-1,ESP32-C3,CircuitPython,Espressif KiCad,MIT; CC BY-SA 4.0,auto
+Espressif,ESP32-C3-LCDkit,ESP32-C3,Espressif belgesi,elle,Apache-2.0,manual
+Espressif,ESP32-C5-DevKitC-1,ESP32-C5,CircuitPython,Espressif KiCad,MIT; CC BY-SA 4.0,auto
+Espressif,ESP32-C6-DevKitC-1,ESP32-C6,CircuitPython,Espressif KiCad,MIT; CC BY-SA 4.0,auto
+Espressif,ESP32-C6-DevKitM-1,ESP32-C6,CircuitPython,Espressif KiCad,MIT; CC BY-SA 4.0,auto
+Espressif,ESP32-DevKitC V4,ESP32,CircuitPython,Espressif KiCad,MIT; CC BY-SA 4.0,auto
+Espressif,ESP32-DevKitM-1,ESP32,Espressif belgesi,Espressif KiCad,Apache-2.0,auto
+Espressif,ESP32-P4 Preview (genel),ESP32-P4,CircuitPython,elle,MIT,manual
+Espressif,ESP32-P4-Function-EV-Board,ESP32-P4,CircuitPython,elle,MIT,manual
+Espressif,ESP32-S2-DevKitC-1,ESP32-S2,CircuitPython,Espressif KiCad,MIT; CC BY-SA 4.0,auto
+Espressif,ESP32-S2-Saola-1,ESP32-S2,CircuitPython,Espressif KiCad,MIT; CC BY-SA 4.0,auto
+Espressif,ESP32-S3-DevKitC-1,ESP32-S3,CircuitPython,Espressif KiCad,MIT; CC BY-SA 4.0,auto
+Espressif,ESP32-S3-EYE,ESP32-S3,CircuitPython,elle,MIT,manual
+Genel,AI-Thinker ESP32-CAM,ESP32,CircuitPython,elle,MIT,manual
+Genel,"CYD ESP32-2432S028R (2.8"")",ESP32,CircuitPython,elle,MIT,manual
+Genel,DOIT ESP32 DevKit V1 (30 pin),ESP32,CircuitPython,wokwi-elements,MIT,auto
+Genel,"ESP32-C3 0.42"" OLED (01Space)",ESP32-C3,CircuitPython,elle,MIT,manual
+Genel,ESP32-C3 SuperMini,ESP32-C3,CircuitPython,elle,MIT,manual
+Genel,ESP32-C6 SuperMini,ESP32-C6,CircuitPython,elle,MIT,manual
+Genel,ESP32-S3 SuperMini,ESP32-S3,CircuitPython,elle,MIT,manual
+Genel,NodeMCU ESP8266 V2 (ESP-12E),ESP8266,TinyGo,NodeMCU deposu (Altium),BSD; MIT,partial
+Genel,NodeMCU-32S (38 pin),ESP32,arduino-esp32 (yalnız pin olgusu),elle,LGPL-2.1,manual
+Genel,Pro Micro nRF52840,nRF52840,Zephyr,Pro Micro şablonu,Apache-2.0,auto
+Genel,VCC-GND YD-ESP32-S3 N16R8,ESP32-S3,CircuitPython,elle,MIT,manual
+Genel,VCC-GND YD-RP2040,RP2040,CircuitPython,Pico şablonu,MIT,auto
+LilyGO,T-Display (ESP32),ESP32,CircuitPython,elle,MIT,manual
+LilyGO,T-Display S3,ESP32-S3,CircuitPython,LilyGO deposu (PCB/STP),MIT,partial
+M5Stack,Atom Lite,ESP32,CircuitPython,M5_Hardware STL,MIT,partial
+M5Stack,Cardputer,ESP32-S3,CircuitPython,M5_Hardware STL,MIT,partial
+M5Stack,Cardputer ADV,ESP32-S3,elle,M5_Hardware STL,MIT,partial
+M5Stack,Core Basic,ESP32,CircuitPython,M5_Hardware STL,MIT,partial
+M5Stack,Stamp C3,ESP32-C3,CircuitPython,M5Stack KiCad,MIT,auto
+M5Stack,Stamp S3,ESP32-S3,CircuitPython,M5Stack KiCad,MIT,auto
+Microchip,ATtiny85 (DIP-8),ATtiny85,TinyGo,elle (basit DIP-8),BSD,manual
+Netduino,Netduino 2,STM32F205RF,elle,Netduino donanım deposu,Apache-2.0,partial
+Netduino,Netduino Plus 2,STM32F405RG,MicroPython,Netduino donanım deposu,MIT; Apache-2.0,partial
+Nice Keyboards,nice!nano,nRF52840,CircuitPython,Pro Micro şablonu,MIT,auto
+Nordic,nRF52840 DK,nRF52840,CircuitPython,Uno R3 başlık şablonu,MIT,auto
+Olimex,ESP32-EVB,ESP32,MicroPython,Olimex deposu (Apache-2.0),Apache-2.0,partial
+Olimex,ESP32-POE,ESP32,MicroPython,Olimex deposu (Apache-2.0),MIT; Apache-2.0,partial
+Olimex,STM32-H405,STM32F405RG,Zephyr,elle,Apache-2.0,manual
+Pimoroni,Badger 2350,RP2350,CircuitPython,elle,MIT,manual
+Pimoroni,Pico LiPo (16MB),RP2040,CircuitPython,Pico şablonu,MIT,auto
+Pimoroni,Pico Plus 2,RP2350B,CircuitPython,Pico şablonu,MIT,auto
+Pimoroni,Pico Plus 2 W,RP2350B,CircuitPython,Pico şablonu,MIT,auto
+Pimoroni,Stellar Unicorn,RP2350,elle,elle,kaynak yok,manual
+Pimoroni,Tiny 2040,RP2040,CircuitPython,elle,MIT,manual
+PJRC,Teensy 4.1,i.MX RT1062,CircuitPython,elle,MIT,manual
+Raspberry Pi,1 Model B+,BCM2835,pinout.xyz (40 pin olgusu),elle,CC BY-SA 4.0,manual
+Raspberry Pi,2 Model B,BCM2836,pinout.xyz (40 pin olgusu),elle,BSD,manual
+Raspberry Pi,3 Model B,BCM2837,pinout.xyz (40 pin olgusu),elle,BSD,manual
+Raspberry Pi,4 Model B,BCM2711,pinout.xyz (40 pin olgusu),elle,Apache-2.0,manual
+Raspberry Pi,5,BCM2712,pinout.xyz (40 pin olgusu),elle,Apache-2.0,manual
+Raspberry Pi,Pico,RP2040,CircuitPython,KiCad ayak izi,MIT; CC BY-SA 4.0,auto
+Raspberry Pi,Pico 2,RP2350,CircuitPython,Pico şablonu,MIT,auto
+Raspberry Pi,Pico 2 W,RP2350,CircuitPython,Pico şablonu,MIT,auto
+Raspberry Pi,Pico W,RP2040 + CYW43439,CircuitPython,KiCad ayak izi,MIT; CC BY-SA 4.0,auto
+Raspberry Pi,Zero,BCM2835,pinout.xyz (40 pin olgusu),elle,BSD; pinout CC BY-SA 4.0,manual
+Raspberry Pi,Zero 2 W,RP3A0,Zephyr,elle,Apache-2.0,manual
+Seeed,"XIAO 0.96"" IPS Display (nRF52840)",nRF52840,Zephyr (taban) + elle,elle,Apache-2.0,manual
+Seeed,"XIAO 1.14"" IPS Display (nRF52840)",nRF52840,Zephyr (taban) + elle,elle,Apache-2.0,manual
+Seeed,"XIAO 1.47"" IPS Touch Display (nRF52840)",nRF52840,Zephyr (taban) + elle,elle,Apache-2.0,manual
+Seeed,XIAO ESP32C3,ESP32-C3,CircuitPython,Seeed KiCad,MIT; CC BY-SA 4.0,auto
+Seeed,XIAO ESP32C5,ESP32-C5,MicroPython,Seeed KiCad,Apache-2.0; CC BY-SA 4.0,auto
+Seeed,XIAO ESP32C6,ESP32-C6,CircuitPython,Seeed KiCad,MIT; CC BY-SA 4.0,auto
+Seeed,XIAO ESP32S3,ESP32-S3,MicroPython,Seeed KiCad,Apache-2.0; CC BY-SA 4.0,auto
+Seeed,XIAO ESP32S3 Sense,ESP32-S3,CircuitPython,Seeed KiCad + kamera elle,MIT; CC BY-SA 4.0,partial
+Seeed,XIAO MG24 Sense,EFR32MG24,Zephyr,Seeed KiCad,Apache-2.0; CC BY-SA 4.0,auto
+Seeed,XIAO nRF52840 Plus,nRF52840,Zephyr,Seeed KiCad,Apache-2.0; CC BY-SA 4.0,auto
+Seeed,XIAO nRF52840 Sense,nRF52840,CircuitPython,Seeed KiCad,MIT; CC BY-SA 4.0,auto
+Seeed,XIAO nRF54L15 Sense,nRF54L15,Zephyr,Seeed KiCad,Apache-2.0; CC BY-SA 4.0,auto
+Seeed,XIAO RA4M1,RA4M1,Zephyr,Seeed KiCad,Apache-2.0; CC BY-SA 4.0,auto
+Seeed,XIAO RP2040,RP2040,CircuitPython,Seeed KiCad,MIT; CC BY-SA 4.0,auto
+Seeed,XIAO RP2350,RP2350,CircuitPython,Seeed KiCad,MIT; CC BY-SA 4.0,auto
+Seeed,XIAO SAMD21,SAMD21,CircuitPython,Seeed KiCad,MIT; CC BY-SA 4.0,auto
+SparkFun,ESP32 Thing,ESP32,arduino-esp32 (yalnız pin olgusu),SparkFun deposu (açılmadı),LGPL-2.1; donanım lisansı kart başına bakılmalı,partial
+SparkFun,Pro Micro ESP32-C3,ESP32-C3,arduino-esp32 (yalnız pin olgusu),SparkFun deposu (açılmadı),LGPL-2.1; CC BY-SA 4.0,partial
+SparkFun,Pro Micro RP2040,RP2040,CircuitPython,SparkFun .brd,MIT; CC BY-SA 4.0,auto
+SparkFun,Pro Micro RP2350,RP2350,CircuitPython,SparkFun deposu (açılmadı),MIT; CC BY-SA 4.0,partial
+SparkFun,RedBoard Turbo,SAMD21,CircuitPython,SparkFun deposu (açılmadı),MIT,partial
+SparkFun,Thing Plus ESP32-C6,ESP32-C6,arduino-esp32 (yalnız pin olgusu),SparkFun deposu (açılmadı),LGPL-2.1; CC BY-SA 4.0,partial
+SparkFun,Thing Plus ESP32-S3,ESP32-S3,arduino-esp32 (yalnız pin olgusu),SparkFun deposu (açılmadı),LGPL-2.1; CC BY-SA 4.0,partial
+SparkFun,Thing Plus RP2040,RP2040,CircuitPython,SparkFun deposu (açılmadı),MIT; CC BY-SA 4.0,partial
+SparkFun,Thing Plus RP2350,RP2350,CircuitPython,SparkFun deposu (açılmadı),MIT; CC BY-SA 4.0,partial
+SparkFun,Thing Plus STM32F405,STM32F405,CircuitPython,SparkFun deposu (açılmadı),MIT; CC BY-SA 4.0,partial
+ST,Nucleo-C031C6,STM32C031C6,Zephyr,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-F103RB,STM32F103RB,Zephyr,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-F401RE,STM32F401RE,MicroPython,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-F411RE,STM32F411RE,MicroPython,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-F446RE,STM32F446RE,CircuitPython,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-F767ZI,STM32F767ZI,CircuitPython,Nucleo-144 şablonu,Apache-2.0,auto
+ST,Nucleo-G071RB,STM32G071RB,Zephyr,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-G431RB,STM32G431RB,Zephyr,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-G474RE,STM32G474RE,MicroPython,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-L432KC,STM32L432KC,MicroPython,Nucleo-32 şablonu,Apache-2.0,auto
+ST,Nucleo-L476RG,STM32L476RG,MicroPython,Nucleo-64 şablonu,Apache-2.0,auto
+ST,Nucleo-U575ZI-Q,STM32U575ZI,Zephyr,Nucleo-144 şablonu,Apache-2.0,auto
+ST,STM32F4 Discovery,STM32F407VG,CircuitPython,elle,Apache-2.0,manual
+Unexpected Maker,FeatherS2,ESP32-S2,CircuitPython,Feather şablonu,MIT,auto
+Unexpected Maker,FeatherS3,ESP32-S3,CircuitPython,Feather şablonu,MIT,auto
+Waveshare,ESP32-C6-LCD-1.47,ESP32-C6,CircuitPython,elle,MIT,manual
+Waveshare,ESP32-S3-Zero,ESP32-S3,CircuitPython,elle,MIT,manual
+Waveshare,RP2040-Plus,RP2040,CircuitPython,Pico şablonu,MIT,auto
+Waveshare,RP2040-Zero,RP2040,CircuitPython,elle,MIT,manual
+Waveshare,RP2350-Plus,RP2350,CircuitPython,Pico şablonu,MIT,auto
+Waveshare,RP2350-Zero,RP2350,CircuitPython,elle,MIT,manual
+WCH,CH32V003F4P6 geliştirme kartı,CH32V003,Zephyr,elle,Apache-2.0,manual
+WeAct/klon,Black F407VE,STM32F407VE,MicroPython,elle,Apache-2.0,manual
+WeAct/klon,Black F407VG,STM32F407VG,elle (F407VE ile sınanır),elle,kaynak yok,manual
+WeAct/klon,Black Pill F103C8,STM32F103C8,STM32duino menüsü,elle,karışık,manual
+WeAct/klon,Black Pill F401CC,STM32F401CC,Zephyr,elle,Apache-2.0,manual
+WeAct/klon,Black Pill F401CE,STM32F401CE,Zephyr,elle,Apache-2.0,manual
+WeAct/klon,Black Pill F411CE,STM32F411CE,CircuitPython,elle,Apache-2.0,manual
+WeAct/klon,Blue Pill (F103C8),STM32F103C8,TinyGo,pxt-maker,BSD; MIT,auto
+WeAct/klon,Blue Pill (F103CB),STM32F103CB,Zephyr,pxt-maker,Apache-2.0,auto
+WeAct/klon,Maple Mini,STM32F103CB,KiCad,KiCad sembol + ayak izi,CC BY-SA 4.0 + istisna,auto
+WeAct/klon,WeAct BluePill Plus CH32V203,CH32V203,Zephyr,elle,Apache-2.0,manual
+WEMOS,D1 mini,ESP8266,ESP8266 çekirdeği (yalnız pin olgusu),KiCad ayak izi,LGPL-2.1; CC BY-SA 4.0,auto
+WEMOS,D1 R32,ESP32,arduino-esp32 (yalnız pin olgusu),Uno şablonu,LGPL-2.1,auto
+WEMOS,LOLIN C3 Mini,ESP32-C3,CircuitPython,KiCad ayak izi,MIT; CC BY-SA 4.0,auto
+WEMOS,LOLIN S2 Mini,ESP32-S2,CircuitPython,elle,MIT,manual
+WEMOS,LOLIN S3 Mini,ESP32-S3,CircuitPython,elle,MIT,manual
+WEMOS,LOLIN32 Lite,ESP32,CircuitPython,elle,MIT,manual
+WIZnet,W5500-EVB-Pico,RP2040 + W5500,CircuitPython,Pico şablonu + elle,MIT,partial

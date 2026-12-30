@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.glb binary
+*.ico binary
+*.icns binary
+*.woff2 binary
+*.wasm binary
+*.elf binary
+*.bin binary
+*.uf2 binary
+
+third_party/** linguist-vendored

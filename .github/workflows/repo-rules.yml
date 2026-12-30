@@ -1,0 +1,52 @@
+name: Repository rules
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: The rules reject what they must reject
+        run: sh tools/repo-rules.test.sh
+
+      # On main the full history is checked, so a rule can never be bypassed once.
+      # Merged outside contributions keep their own author, so main is checked
+      # without the team rule; pull requests from our own branches get it.
+      - name: Check commits
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            if [ "$SAME_REPO" = true ]; then
+              sh tools/repo-rules.sh range "$BASE" "$HEAD" team
+            else
+              sh tools/repo-rules.sh range "$BASE" "$HEAD"
+            fi
+          else
+            sh tools/repo-rules.sh range root "$HEAD"
+          fi
+
+      - name: Check the pull request text
+        if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n\n%s\n' "$TITLE" "$BODY" > "$RUNNER_TEMP/pr.txt"
+          sh tools/repo-rules.sh message "$RUNNER_TEMP/pr.txt"
