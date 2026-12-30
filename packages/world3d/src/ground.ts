@@ -43,7 +43,7 @@ export function lay({ canvas, mesh }: Plane, place: Place, ground: (x: number, y
 export const finenessOf = ({ size }: Place): number => Math.min(3, Math.max(1, 2000 / Math.max(...size)));
 
 export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fine: number): void {
-  const { size: [w, h], stripes, start, open, hills = [], goals = [] } = place;
+  const { size: [w, h], stripes, start, open, hills = [], goals = [], targets = [] } = place;
   const ctx = canvas.getContext('2d')!;
   // Millimetres, with y away from the viewer as on the floor.
   ctx.setTransform(fine, 0, 0, -fine, 0, h * fine);
@@ -79,6 +79,12 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
     ctx.strokeRect(x - size / 2, y - size / 2, size, size);
   }
   ctx.lineCap = ctx.lineJoin = 'round';
+  // The way of a target that goes to and fro.
+  ctx.strokeStyle = 'rgba(40,46,50,.28)';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  for (const { at, to } of targets) if (to) (ctx.moveTo(...at), ctx.lineTo(...to));
+  ctx.stroke();
   ctx.strokeStyle = INK;
   for (const { points, closed, width } of stripes) {
     ctx.lineWidth = width;
@@ -87,7 +93,7 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
     if (closed) ctx.closePath();
     ctx.stroke();
   }
-  if (body !== 'arm' && body !== 'belt') {
+  if (body !== 'arm' && body !== 'belt' && body !== 'turret') {
     // Where it starts and where it looks.
     const { front, back, wide } = PLATES[body];
     const side = body === 'legs' ? 70 : body === 'tracks' ? 40 : 16;

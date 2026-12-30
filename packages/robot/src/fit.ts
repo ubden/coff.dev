@@ -1,4 +1,4 @@
-import type { Item, Point } from '@coff/catalog';
+import { jobOf, type Item, type Point } from '@coff/catalog';
 import type { Items, Placed, Project, Seat } from '@coff/project';
 
 /** The wheels of the usual kits, in millimetres. */
@@ -6,8 +6,8 @@ export const WHEEL = { across: 65, wide: 26 } as const;
 /** From the middle of a left wheel to the middle of a right one. */
 export const TRACK = 135;
 
-/** Rolls, reaches out from where it stands, walks, or carries things past itself on a belt. */
-export type Body = 'wheels' | 'tracks' | 'arm' | 'legs' | 'belt';
+/** Rolls, reaches out from where it stands, walks, carries things past itself on a belt, or turns a head that aims. */
+export type Body = 'wheels' | 'tracks' | 'arm' | 'legs' | 'belt' | 'turret';
 
 /** The plate that carries everything, seen from the middle of the robot. Those that stay where they are have it beside them. */
 export interface Plate {
@@ -26,6 +26,7 @@ export const PLATES: Record<Body, Plate> = {
   arm: { front: -75, back: -235, wide: 150, up: 9 },
   legs: { front: 78, back: -78, wide: 104, up: 14 },
   belt: { front: 150, back: -150, wide: 130, up: 9, aside: 150 },
+  turret: { front: -75, back: -235, wide: 150, up: 9 },
 };
 /** A motor that is quicker than this has no gears and could not move a robot. */
 const QUICKEST = 1000;
@@ -65,8 +66,8 @@ export interface Eye {
   down?: true;
 }
 
-/** What a servo moves: the four joints of an arm, one of the joints of a leg, or an arm across a belt. */
-export type Role = 'base' | 'shoulder' | 'elbow' | 'claw' | 'hip' | 'thigh' | 'knee' | 'gate';
+/** What a servo moves: the four joints of an arm, one of the joints of a leg, an arm across a belt, or the head of a turret. */
+export type Role = 'base' | 'shoulder' | 'elbow' | 'claw' | 'hip' | 'thigh' | 'knee' | 'gate' | 'pan' | 'tilt' | 'push';
 
 export interface Joint {
   uid: string;
@@ -77,6 +78,13 @@ export interface Joint {
   flipped: boolean;
 }
 
+/** Something that shines, and the two pins that feed it. */
+export interface Lamp {
+  uid: string;
+  plus: string;
+  minus: string;
+}
+
 /** How a circuit is put together as a robot. */
 export interface Fit {
   body: Body;
@@ -85,6 +93,9 @@ export interface Fit {
   eyes: Eye[];
   /** The servo that turns the first distance sensor. */
   neck?: string;
+  /** What a turret carries: its laser, and the quick motors whose wheels throw a ball. */
+  laser?: Lamp;
+  throwers?: string[];
 }
 
 export const isWheelMotor = (item: Item): boolean => item.works?.as === 'stepper' || (item.works?.as === 'motor' && (item.works.spins?.at(-1)?.[1] ?? Infinity) <= QUICKEST);
@@ -164,6 +175,30 @@ function beltOf(motor: Placed, servos: Placed[], found: { uid: string; item: Ite
   };
 }
 
+const HEAD: readonly Role[] = ['pan', 'tilt', 'push'];
+
+/** Two or three servos turn and lift a head when it has something to look or to aim with. */
+function turretOf(parts: { placed: Placed; item: Item }[], servos: Placed[], found: { uid: string; item: Item; kind: EyeKind }[], seats: Record<string, Seat>): Fit | undefined {
+  if (servos.length < 2) return undefined;
+  const looking = found.filter(({ kind }) => kind === 'sonar' || kind === 'beam');
+  const light = parts.find((p) => p.item.works?.as === 'laser');
+  const laser: Lamp | undefined = light && { uid: light.placed.uid, plus: jobOf(light.item.works!, 'plus')[0]!, minus: jobOf(light.item.works!, 'minus')[0]! };
+  if (!looking.length && !laser) return undefined;
+  const throwers = parts.filter((p) => p.item.works?.as === 'motor' && !isWheelMotor(p.item)).map((p) => p.placed.uid);
+  return {
+    body: 'turret',
+    wheels: [],
+    joints: servos.slice(0, 3).map(({ uid }, i) => ({ uid, role: HEAD[i]!, flipped: !!seats[uid]?.flipped })),
+    // Two of them look outwards just so far that both can see what is straight ahead, and nothing else.
+    eyes: looking.map((eye, i) => {
+      const share = looking.length === 1 ? 0 : 1 - (2 * i) / (looking.length - 1);
+      return { ...eye, at: seats[eye.uid]?.at ?? [34, 27 * share], turned: seats[eye.uid]?.turned ?? 12 * share };
+    }),
+    ...(laser && { laser }),
+    ...(throwers.length && { throwers }),
+  };
+}
+
 /** Puts a circuit together as a robot. Undefined when it has no motors that could move something and not enough servos for an arm. */
 export function fitRobot(project: Project, items: Items): Fit | undefined {
   // What lies further to the left on the desk also comes to the left on the robot.
@@ -180,6 +215,7 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
     return kind ? [{ uid: placed.uid, item, kind }] : [];
   });
   if (motors.length === 1 && !joints.length) return beltOf(motors[0]!.placed, servos, found, seats);
+  if (!motors.length && !joints.length) return turretOf(parts, servos, found, seats);
   if (motors.length < 2 && !joints.length) return undefined;
   const body: Body = !joints.length ? (project.drive?.tracks ? 'tracks' : 'wheels') : joints.some((j) => j.role === 'hip') ? 'legs' : 'arm';
   // Nothing but its joints moves with an arm; its sensors stay in the hands of the person.
@@ -206,9 +242,10 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
 }
 
 /** The ready place that suits the sensors of a robot. */
-export function placeSuiting({ body, eyes }: Fit): string {
+export function placeSuiting({ body, eyes, joints }: Fit): string {
   if (body === 'arm') return 'table';
   if (body === 'belt') return 'belt';
+  if (body === 'turret') return joints.length > 2 ? 'range' : 'aim';
   if (body === 'legs') return 'walk';
   if (body === 'tracks') return 'corridor';
   const has = (...kinds: EyeKind[]) => eyes.some((e) => kinds.includes(e.kind));

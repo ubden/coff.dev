@@ -22,14 +22,14 @@ npm run dev
 - **Power on.** Voltages and currents of the whole circuit are worked out. Without a program you set the pins of the board yourself. Press the buttons, turn the knobs, and watch LEDs shine and the current move through the wires. An LED without a resistor or a short circuit shows up in numbers.
 - **Time passes.** Capacitors fill, a pin can switch as with `analogWrite`, a 555 blinks, a 4017 counts, motor drivers turn the motor both ways. Slow the time down a thousand times or stop it.
 - **Another board in one step.** Pick a board and put an ESP32, a Pico or any other in its place. The wires move to pins that can do the same work, the pin numbers and the servo library in the program change with them, sensors get the voltage of the new board, and a signal of 5 V gets two resistors. What the program cannot settle is listed line by line. Every lesson opens with another board as well.
-- **Robots.** A circuit with two gear motors gets wheels or tracks and drives through a room with walls, a line to follow, a lamp, a hill. Four servos make an arm that picks up cubes, twelve make a robot that walks on four legs and falls over when it loses its balance. One gear motor moves a conveyor belt, where sensors look at the cubes that go by and servos sort them into boxes. The motors turn as fast as their voltage says, and distance, line, light and flame sensors notice what is around them. Pick the robot up, take it apart with a slider, move the boxes, draw your own track.
+- **Robots.** A circuit with two gear motors gets wheels or tracks and drives through a room with walls, a line to follow, a lamp, a hill. Four servos make an arm that picks up cubes, twelve make a robot that walks on four legs and falls over when it loses its balance. One gear motor moves a conveyor belt, where sensors look at the cubes that go by and servos sort them into boxes. Two or three servos with a distance sensor make a turret that follows a cardboard target with its laser or knocks it over with a foam ball. The motors turn as fast as their voltage says, and distance, line, light and flame sensors notice what is around them. Pick the robot up, take it apart with a slider, move the boxes, draw your own track.
 - **Meter and oscilloscope.** Put up to three leads on pins of the drawing and see the voltage, its shape, the frequency and the duty cycle.
 - **Parts that explain themselves.** Every pin and chip of a drawing can be clicked. Limits come with their source; what nobody confirmed says "unknown".
 - **Compatibility and power budget** for each part and board, and boards side by side in one table.
 - **Take it with you.** A circuit as PNG, SVG, PDF or a page that opens in every browser, with a parts list and a wiring table for spreadsheets.
 - **Open Wokwi circuits** from a `diagram.json` or the downloaded archive.
 - **Tools for the bench:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, and a converter that turns a picture into code for a display.
-- **42 lessons in eight kits.** Seven need no board and no program and run right on the lesson page: a light that fades, a stairs light, a running light, a motor that turns both ways. Five build a robot car, the last one driven from a phone, three a tank, an arm and a robot on legs, and one a conveyor line that sorts by colour. The others are for Arduino Uno, ESP32 and Raspberry Pi Pico, with circuits that pass the wiring check and programs for the Arduino IDE or MicroPython. Those that need no extra library run on their page.
+- **44 lessons in eight kits.** Seven need no board and no program and run right on the lesson page: a light that fades, a stairs light, a running light, a motor that turns both ways. Five build a robot car, the last one driven from a phone, three a tank, an arm and a robot on legs, one a conveyor line that sorts by colour, and two a turret that finds its target. The others are for Arduino Uno, ESP32 and Raspberry Pi Pico, with circuits that pass the wiring check and programs for the Arduino IDE or MicroPython. Those that need no extra library run on their page.
 - **Ask somebody.** Copy a circuit as text with its limits and warnings and paste it into a chat with a friend or an assistant.
 - **Fault dictionary.** Paste the message you got and read what to do.
 
@@ -57,7 +57,7 @@ The interface uses React and TypeScript, PixiJS for the drawing and three.js for
 | `packages/catalog/` | Item format, drawing, checks for items, fault search |
 | `packages/project/` | Circuits: nets, wiring rules, power budget, lessons, kits |
 | `packages/sketch/` | Arduino programs: reads the C++, runs it in the circuit |
-| `packages/robot/` | Robots on wheels, tracks and legs, an arm and a conveyor: how they move and what their sensors notice |
+| `packages/robot/` | Robots on wheels, tracks and legs, an arm, a conveyor and a turret: how they move and what their sensors notice |
 | `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Lessons, kits, fault dictionary |

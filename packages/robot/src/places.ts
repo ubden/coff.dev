@@ -120,6 +120,30 @@ export const PLACES: readonly Place[] = [
   },
   {
     ...base,
+    id: 'aim',
+    title: { tr: 'Gezen hedef', en: 'Moving target' },
+    tip: { tr: 'Başını çeviren taretler için: hedef sağa sola gider, taret onu izler. Hedefi tutup başka yere de koyabilirsin.', en: 'For turrets that turn their head: the target goes to and fro and the turret follows it. You can also take the target and put it somewhere else.' },
+    size: [980, 900],
+    start: [290, 450, 0],
+    open: true,
+    targets: [{ at: [660, 210], to: [660, 690], seconds: 12, size: 110, tall: 150, look: 'red' }],
+  },
+  {
+    ...base,
+    id: 'range',
+    title: { tr: 'Sünger top alanı', en: 'Foam ball range' },
+    tip: { tr: 'Sünger top atan taretler için: üç hedefi bul ve devir. Hepsi devrilince yeniden kalkarlar.', en: 'For turrets that throw foam balls: find three targets and knock them over. When all are down they stand up again.' },
+    size: [1080, 980],
+    start: [290, 490, 0],
+    open: true,
+    targets: [
+      { at: [490, 860], size: 90, tall: 130, look: 'green' },
+      { at: [740, 490], size: 90, tall: 130, look: 'red' },
+      { at: [500, 120], size: 90, tall: 130, look: 'blue' },
+    ],
+  },
+  {
+    ...base,
     id: 'walk',
     title: { tr: 'Yürüyüş parkuru', en: 'Walking course' },
     tip: { tr: 'Bacaklı robotlar için düz bir yer. Çizgilerin arası 10 cm.', en: 'A flat place for robots with legs. The lines are 10 cm apart.' },
@@ -131,7 +155,7 @@ export const PLACES: readonly Place[] = [
 export const placeOf = (id: string | undefined): Place => PLACES.find((p) => p.id === id) ?? PLACES[0]!;
 
 /** What stands on this floor, without what belongs to the room itself. */
-export const thingsOf = ({ walls, stripes, lamps, cubes, goals, hills }: Place): Things => ({ walls, stripes, lamps, ...(cubes && { cubes }), ...(goals && { goals }), ...(hills && { hills }) });
+export const thingsOf = ({ walls, stripes, lamps, cubes, goals, hills, targets }: Place): Things => ({ walls, stripes, lamps, ...(cubes && { cubes }), ...(goals && { goals }), ...(hills && { hills }), ...(targets && { targets }) });
 
 /** The place as the person left it. */
 export const placeFor = (drive: Drive | undefined): Place => {

@@ -1,5 +1,5 @@
 import { senseOf, type Point, type SenseName } from '@coff/catalog';
-import { PLATES, type Eye, type Fit } from './fit.ts';
+import { PLATES, type Eye, type Fit, type Lamp } from './fit.ts';
 import { keep, looseOf, settle, type Loose } from './cubes.ts';
 import { fenceOf, type Place } from './places.ts';
 import { awayFrom, blockOf, degrees, radians, rayAt, type Block, type Hit } from './shapes.ts';
@@ -29,6 +29,8 @@ export interface Motors {
   perMinute(uid: string): number;
   /** Where a servo stands, 90 is the middle. */
   degrees(uid: string): number;
+  /** Whether a lamp has its voltage. */
+  lit?(lamp: Lamp): boolean;
 }
 
 /** An echo from a smooth wall comes back when the sound meets it not too much from the side. */
@@ -150,6 +152,9 @@ export abstract class Robot {
     const loose = this.cubes[index];
     if (loose && !loose.held) Object.assign(loose, { x, y, z: 0, fall: 0 });
   }
+
+  /** Puts a target somewhere else. Only a turret has some. */
+  putTarget(_index: number, _at: Point): void {}
 
   /** How many of the marked squares have a cube on them. */
   get done(): number {

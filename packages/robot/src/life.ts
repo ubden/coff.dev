@@ -6,9 +6,13 @@ import { Legs } from './legs.ts';
 import type { Place } from './places.ts';
 import type { Motors, Reading, Robot } from './robot.ts';
 import { Rover } from './rover.ts';
+import { Turret } from './turret.ts';
 
 /** Seconds between two looks of the sensors. */
 export const LOOK = 5e-3;
+
+/** Volts at which a laser made for 5 V can be seen. */
+const LIT = 2.5;
 
 /** Ties the motors and sensors of a running circuit to a robot on its floor. */
 export class Life {
@@ -21,7 +25,7 @@ export class Life {
   private told = '';
 
   constructor(fit: Fit, place: Place, earlier?: Life) {
-    const Made = fit.body === 'arm' ? Arm : fit.body === 'legs' ? Legs : fit.body === 'belt' ? Belt : Rover;
+    const Made = fit.body === 'arm' ? Arm : fit.body === 'legs' ? Legs : fit.body === 'belt' ? Belt : fit.body === 'turret' ? Turret : Rover;
     this.robot = new Made(fit, place, earlier?.robot);
     if (earlier) {
       for (const [uid, at] of earlier.stood) this.stood.set(uid, at);
@@ -42,6 +46,7 @@ export class Life {
     }
     const motors: Motors = {
       degrees: this.bearing,
+      lit: ({ uid, plus, minus }) => (bench.probe(uid, plus, minus) ?? 0) > LIT,
       perMinute: (uid) => {
         const turn = bench.turn(uid);
         if (turn?.perMinute !== undefined) return turn.perMinute;

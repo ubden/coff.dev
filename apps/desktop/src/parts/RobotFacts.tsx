@@ -1,4 +1,4 @@
-import { Arm, Belt, degrees, Legs, type Robot, type Tally } from '@coff/robot';
+import { Arm, Belt, degrees, Legs, Turret, type Robot, type Tally } from '@coff/robot';
 import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
 import { useNumber } from './Pins.tsx';
@@ -23,6 +23,10 @@ export function RobotFacts({ robot }: { robot: Robot }) {
     const words = (tally: Tally) => (Object.entries(tally) as [keyof Tally, number][]).map(([look, count]) => `${number(count)} ${text(R[`${look}Cube`])}`).join(', ') || text(R.empty);
     facts.push([text(R.beltSpeed), `${round(robot.speed / 10, 0)} cm/s`]);
     robot.tallies.forEach((tally, i) => facts.push([i === robot.outs.length - 1 ? text(R.lastBox) : text(R.sorted).replace('{}', number(i + 1)), words(tally)]));
+  } else if (robot instanceof Turret) {
+    facts.push([text(R.pan), `${round(degrees(robot.yaw), 0)}°`], [text(R.tilt), `${round(degrees(robot.pitch), 0)}°`]);
+    if (robot.fit.laser) facts.push([text(R.laser), text(!robot.beam ? R.laserOff : robot.beam.meets === undefined ? R.laserPast : R.laserOn)]);
+    if (robot.fit.joints.length > 2) facts.push([text(R.ballsLeft), number(robot.left)], [text(R.knocked), number(robot.downs)]);
   } else {
     facts.push([text(R.speed), `${round(Math.abs(robot.pace) / 10, 0)} cm/s`], way);
     if (robot.place.hills?.length) facts.push([text(R.slope), `${round(degrees(Math.acos(Math.min(1, robot.up[2]))), 0)}°`], [text(R.level), `${round(robot.z, 0)} mm`]);

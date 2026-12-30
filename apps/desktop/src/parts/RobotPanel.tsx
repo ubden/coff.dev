@@ -1,5 +1,5 @@
 import { senseOf, type Text } from '@coff/catalog';
-import { nameOf, type Lamp, type Things, type Wall } from '@coff/project';
+import { nameOf, type Lamp, type Target, type Things, type Wall } from '@coff/project';
 import { PLACES, placeFor, placeOf, radians, thingsOf, type Eye, type Fit, type Reading } from '@coff/robot';
 import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
@@ -10,8 +10,8 @@ import { RobotFacts } from './RobotFacts.tsx';
 import { carry, type RobotState } from './RobotView.tsx';
 
 /** Millimetres in front of the robot at which something new appears. An arm has to reach it. */
-const AHEAD = { wheels: 320, tracks: 320, legs: 320, arm: 150, belt: 150 } as const;
-const ASSUMED = { wheels: R.assumed, tracks: R.assumedTracks, arm: R.assumedArm, legs: R.assumedLegs, belt: R.assumedBelt } as const;
+const AHEAD = { wheels: 320, tracks: 320, legs: 320, arm: 150, belt: 150, turret: 360 } as const;
+const ASSUMED = { wheels: R.assumed, tracks: R.assumedTracks, arm: R.assumedArm, legs: R.assumedLegs, belt: R.assumedBelt, turret: R.assumedTurret } as const;
 
 interface Props extends RobotState {
   onPick: (uid: string) => void;
@@ -27,9 +27,10 @@ export function RobotPanel(props: Props) {
   const place = placeFor(drive);
   const ready = placeOf(drive?.place);
   const belt = fit.body === 'belt';
-  /** A belt needs its own table, and nobody else has a use for that. */
-  const places = PLACES.filter((p) => p.id === ready.id || (p.id === 'belt') === belt);
-  const { walls, lamps, stripes, cubes = [], goals = [] } = place;
+  const turret = fit.body === 'turret';
+  /** A belt needs its own table and a turret something to aim at. Nobody else has a use for these. */
+  const places = PLACES.filter((p) => p.id === ready.id || ((p.id === 'belt') === belt && !!p.targets === turret));
+  const { walls, lamps, stripes, cubes = [], goals = [], targets = [] } = place;
   const robot = run?.life?.robot;
   const [sx, sy, sa] = place.start;
   const pose = robot?.pose ?? { x: sx, y: sy, a: radians(sa) };
@@ -49,6 +50,11 @@ export function RobotPanel(props: Props) {
     setThings({ lamps: [...lamps, { ...lamp, at: spot() }] });
     setTaken({ what: 'lamp', index: lamps.length });
   };
+  const addTarget = (more: Partial<Target>) => {
+    const at = spot();
+    setThings({ targets: [...targets, { at, size: 90, tall: 130, look: looks[targets.length % looks.length]!, ...(more.seconds && { to: [at[0], place.size[1] - at[1]] }), ...more }] });
+    setTaken({ what: 'target', index: targets.length });
+  };
   const looks = ['red', 'blue', 'green', 'wood'] as const;
   const placedOf = (uid: string) => project.items.find((p) => p.uid === uid)!;
   const flip = (uid: string, flipped: boolean) => {
@@ -58,6 +64,7 @@ export function RobotPanel(props: Props) {
   const wall = taken?.what === 'wall' ? walls[taken.index] : undefined;
   const lamp = taken?.what === 'lamp' ? lamps[taken.index] : undefined;
   const cube = taken?.what === 'cube' ? cubes[taken.index] : undefined;
+  const target = taken?.what === 'target' ? targets[taken.index] : undefined;
 
   return (
     <div className="robot-panel">
@@ -74,7 +81,7 @@ export function RobotPanel(props: Props) {
         </select>
       )}
       <p className="quiet">{text(ready.tip)}</p>
-      {robot ? <RobotFacts robot={robot} /> : <p className="quiet">{text(belt ? R.beltFirst : R.powerFirst)}</p>}
+      {robot ? <RobotFacts robot={robot} /> : <p className="quiet">{text(belt ? R.beltFirst : turret ? R.turretFirst : R.powerFirst)}</p>}
       <div className="presses">
         <Button label={text(R.left)} onClick={() => carry(props, pose, { a: pose.a + radians(15) })} />
         <Button label={text(R.right)} onClick={() => carry(props, pose, { a: pose.a - radians(15) })} />
@@ -129,9 +136,9 @@ export function RobotPanel(props: Props) {
           </ul>
         </>
       )}
-      {(fit.body === 'arm' || belt) && fit.joints.length > 0 && (
+      {(fit.body === 'arm' || belt || turret) && fit.joints.length > 0 && (
         <>
-          <h3>{text(fit.body === 'arm' ? R.joints : R.gates)}</h3>
+          <h3>{text(belt ? R.gates : R.joints)}</h3>
           <ul className="robot-rows" title={text(R.flipServo)}>
             {fit.joints.map(({ uid, role, flipped }) => (
               <li key={uid}>
@@ -149,19 +156,25 @@ export function RobotPanel(props: Props) {
       )}
       {fit.body === 'legs' && <LegRows fit={fit} at={(uid) => run?.life?.bearing(uid)} onPick={onPick} />}
 
-      {(wall || lamp || cube) && (
+      {(wall || lamp || cube || target) && (
         <>
-          <h3>{`${text(R.picked)}: ${text(cube ? R[`${cube.look}Cube`] : lamp ? (lamp.flame ? R.candle : R.lamp) : wall!.look === 'wall' ? R.wall : R.box)}`}</h3>
+          <h3>{`${text(R.picked)}: ${text(target ? R.target : cube ? R[`${cube.look}Cube`] : lamp ? (lamp.flame ? R.candle : R.lamp) : wall!.look === 'wall' ? R.wall : R.box)}`}</h3>
           <div className="presses">
             {wall && <Button icon="turn" label={text(R.turn)} onClick={() => setThings({ walls: walls.map((w) => (w === wall ? { ...w, turned: ((w.turned ?? 0) + 15) % 360 } : w)) })} />}
-            <Button icon="trash" label={text(R.remove)} onClick={() => (setTaken(null), setThings({ walls: walls.filter((w) => w !== wall), lamps: lamps.filter((l) => l !== lamp), ...(cube && { cubes: cubes.filter((c) => c !== cube) }) }))} />
+            <Button icon="trash" label={text(R.remove)} onClick={() => (setTaken(null), setThings({ walls: walls.filter((w) => w !== wall), lamps: lamps.filter((l) => l !== lamp), ...(cube && { cubes: cubes.filter((c) => c !== cube) }), ...(target && { targets: targets.filter((g) => g !== target) }) }))} />
           </div>
         </>
       )}
       <h3>{text(belt ? R.row : R.floor)}</h3>
       <div className="presses">
-        <Button label={text(R.cube)} onClick={() => setThings({ cubes: [...cubes, { at: spot(), size: 30, look: looks[cubes.length % looks.length]! }] })} />
-        {!belt && (
+        {turret && (
+          <>
+            <Button label={text(R.target)} onClick={() => addTarget({})} />
+            <Button label={text(R.movingTarget)} onClick={() => addTarget({ seconds: 12 })} />
+          </>
+        )}
+        {!turret && <Button label={text(R.cube)} onClick={() => setThings({ cubes: [...cubes, { at: spot(), size: 30, look: looks[cubes.length % looks.length]! }] })} />}
+        {!belt && !turret && (
           <>
             <Button label={text(R.goal)} onClick={() => setThings({ goals: [...goals, { at: spot(), size: 60 }] })} />
             <Button label={text(R.box)} onClick={() => addWall({ size: [160, 160], tall: 120, look: looks[walls.length % looks.length]! })} />

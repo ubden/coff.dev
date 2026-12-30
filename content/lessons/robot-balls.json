@@ -1,0 +1,510 @@
+{
+  "id": "robot-balls",
+  "order": 44,
+  "minutes": 90,
+  "title": {
+    "tr": "Sünger top atan taret",
+    "en": "A turret that throws foam balls"
+  },
+  "summary": {
+    "tr": "Taret çevresini tarar, karton hedefi bulur, uzaklığını ölçer ve sünger topla devirir. Bütün işi üç servo yapar.",
+    "en": "The turret looks around, finds a cardboard target, measures how far away it is and knocks it over with a foam ball. Three servos do all the work."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          -88,
+          -4
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          -34,
+          -4
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pan",
+        "item": "towerpro/sg90",
+        "at": [
+          4,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "tilt",
+        "item": "towerpro/sg90",
+        "at": [
+          38,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "push",
+        "item": "towerpro/sg90",
+        "at": [
+          72,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          118,
+          84
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+17"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "left",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "left",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "left",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D34"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "right",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "right",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "right",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D35"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "pan",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+5"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "pan",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-6"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "pan",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "tilt",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+13"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "tilt",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-14"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "tilt",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "push",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+21"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "push",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-22"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "push",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "orange"
+      }
+    ],
+    "drive": {
+      "place": "range"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Üç servo",
+        "en": "Three servos"
+      },
+      "text": {
+        "tr": "Birinci servo başı sağa sola çevirir (D32), ikincisi namluyu kaldırır (D33), üçüncüsü iticiyi çeker (D25). İtici 40 derecede bir lastiği gerer, 130 derecede bırakır; lastik topu iter. Yalnız yumuşak sünger top kullan, insana ve hayvana atma.",
+        "en": "The first servo turns the head left and right (D32), the second one lifts the barrel (D33), the third one pulls the pusher (D25). At 40 degrees the pusher stretches a rubber band, at 130 it lets go, and the band pushes the ball. Use soft foam balls only and never throw them at people or animals."
+      },
+      "pins": [
+        [
+          "pan",
+          "Signal"
+        ],
+        [
+          "tilt",
+          "Signal"
+        ],
+        [
+          "push",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ],
+        [
+          "esp",
+          "D25"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki göz",
+        "en": "Two eyes"
+      },
+      "text": {
+        "tr": "Sharp GP2Y0A21 önündeki şeyin uzaklığını bir gerilimle söyler: yakında yüksek, uzakta düşük. Çıkışı 3,2 V'u geçmediği için doğrudan ESP32'ye bağlanır: soldaki D34'e, sağdaki D35'e. Sensörler 5 V ister, onu kartın VIN pininden alırlar. İkisini dönen başın önüne yan yana koy, biraz dışa baksınlar.",
+        "en": "A Sharp GP2Y0A21 tells how far away something is by a voltage: high when it is near, low when it is far. Its output stays below 3.2 V, so it can go straight to the ESP32: the left one to D34, the right one to D35. The sensors need 5 V and take it from the VIN pin of the board. Put them side by side on the front of the head that turns, looking a little outwards."
+      },
+      "pins": [
+        [
+          "left",
+          "VO"
+        ],
+        [
+          "right",
+          "VO"
+        ],
+        [
+          "left",
+          "VCC"
+        ],
+        [
+          "right",
+          "VCC"
+        ],
+        [
+          "esp",
+          "D34"
+        ],
+        [
+          "esp",
+          "D35"
+        ],
+        [
+          "esp",
+          "VIN"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Güç",
+        "en": "Power"
+      },
+      "text": {
+        "tr": "Üç servo dört AA pilden beslenir, kart ve sensörler USB'den. İki ayrı artı vardır: breadboard'ın üstündeki kırmızı çizgi 5 V, altındaki pil. Bunları birbirine bağlama. Eksiler ise hep birleşir: iki mavi çizgi, pilin eksisi ve kartın GND'si.",
+        "en": "The three servos run on four AA cells, the board and the sensors on USB. There are two different pluses: the red line at the top of the breadboard is 5 V, the one at the bottom is the battery. Do not join them. All minuses do belong together: both blue lines, the minus of the battery and GND of the board."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "R+17"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "esp",
+          "GND1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Nişan al",
+        "en": "Take aim"
+      },
+      "text": {
+        "tr": "İki sensör de bir şey görünce hedef tam öndedir. Program gerilimden uzaklığı bulur. Top yolda düştüğü için uzak hedefte namlu biraz daha yukarı bakmalıdır: throwBall içindeki hesap bunu yapar.",
+        "en": "When both sensors see something, the target is straight ahead. The program works out its distance from the voltage. The ball falls on its way, so for a target further away the barrel has to look up a little more: the sum in throwBall does that."
+      }
+    },
+    {
+      "title": {
+        "tr": "Hepsini devir",
+        "en": "Knock them all over"
+      },
+      "text": {
+        "tr": "\"Robot\" görünümünü aç ve elektriği ver. Üç hedef de devrilince yeniden kalkarlar. Bir hedefi fareyle öne ya da arkaya al ve topun yine vurup vurmadığına bak. \"Gezen hedef\" ekleyip onu vurmayı da dene.",
+        "en": "Open the view \"Robot\" and switch the power on. When all three targets are down they stand up again. Take a target with the mouse, move it nearer or further away and see whether the ball still hits it. Add a \"Moving target\" as well and try to hit that one."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\nconst int LEFT = 34, RIGHT = 35;\nconst int NEAR = 700;   // yarım metreden yakın bir şey varsa ölçüm bunu geçer\nconst int DRAWN = 40;   // itici geride, lastik gergin\nconst int GONE = 130;   // itici bırakıldı, top fırladı\n\nServo pan, tilt, pusher;\nint angle = 90;\nint way = 1;\n\nvoid setup() {\n  Serial.begin(115200);\n  pan.attach(32, 500, 2400);\n  tilt.attach(33, 500, 2400);\n  pusher.attach(25, 500, 2400);\n  pan.write(angle);\n  tilt.write(90);\n  pusher.write(DRAWN);\n  delay(500);\n}\n\nvoid throwBall(float cm) {\n  // top yolda düşer: uzak hedef için namlu biraz daha yukarı bakar\n  int lift = round(cm * 0.28 - 10);\n  tilt.write(90 + lift);\n  delay(200);\n  pusher.write(GONE);\n  delay(400);\n  pusher.write(DRAWN);\n  delay(400);\n}\n\nvoid loop() {\n  int left = analogRead(LEFT);\n  int right = analogRead(RIGHT);\n  bool seesLeft = left > NEAR;\n  bool seesRight = right > NEAR;\n\n  if (seesLeft && seesRight) {\n    float volts = (left + right) / 2.0 * 3.3 / 4095;\n    float cm = 27.86 * pow(volts, -1.15);\n    Serial.print(\"Hedef \");\n    Serial.print(cm, 0);\n    Serial.println(\" cm\");\n    throwBall(cm);\n    return;\n  }\n  if (seesLeft) way = 1;\n  if (seesRight) way = -1;\n  angle += way;\n  if (angle >= 160 || angle <= 20) way = angle >= 160 ? -1 : 1;\n  pan.write(angle);\n  delay(20);\n}\n",
+    "en": "#include <ESP32Servo.h>\n\nconst int LEFT = 34, RIGHT = 35;\nconst int NEAR = 700;   // with something nearer than half a metre the reading is above this\nconst int DRAWN = 40;   // the pusher is drawn back, the rubber band is tight\nconst int GONE = 130;   // the pusher is let go, the ball flies\n\nServo pan, tilt, pusher;\nint angle = 90;\nint way = 1;\n\nvoid setup() {\n  Serial.begin(115200);\n  pan.attach(32, 500, 2400);\n  tilt.attach(33, 500, 2400);\n  pusher.attach(25, 500, 2400);\n  pan.write(angle);\n  tilt.write(90);\n  pusher.write(DRAWN);\n  delay(500);\n}\n\nvoid throwBall(float cm) {\n  // the ball falls on its way: for a far target the barrel looks up a little\n  int lift = round(cm * 0.28 - 10);\n  tilt.write(90 + lift);\n  delay(200);\n  pusher.write(GONE);\n  delay(400);\n  pusher.write(DRAWN);\n  delay(400);\n}\n\nvoid loop() {\n  int left = analogRead(LEFT);\n  int right = analogRead(RIGHT);\n  bool seesLeft = left > NEAR;\n  bool seesRight = right > NEAR;\n\n  if (seesLeft && seesRight) {\n    float volts = (left + right) / 2.0 * 3.3 / 4095;\n    float cm = 27.86 * pow(volts, -1.15);\n    Serial.print(\"Target \");\n    Serial.print(cm, 0);\n    Serial.println(\" cm\");\n    throwBall(cm);\n    return;\n  }\n  if (seesLeft) way = 1;\n  if (seesRight) way = -1;\n  angle += way;\n  if (angle >= 160 || angle <= 20) way = angle >= 160 ? -1 : 1;\n  pan.write(angle);\n  delay(20);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Top neden düz bir çizgide gitmez?",
+        "en": "Why does the ball not fly in a straight line?"
+      },
+      "answer": {
+        "tr": "Yerçekimi onu uçarken aşağı çeker. Saniyede 4 metre giden bir top 40 cm sonra yaklaşık 5 cm düşmüştür. Bu yüzden namlu biraz yukarı bakar.",
+        "en": "Gravity pulls it down while it flies. A ball at 4 metres a second has dropped about 5 cm after 40 cm. That is why the barrel looks up a little."
+      }
+    },
+    {
+      "ask": {
+        "tr": "İki hedef yan yana durursa taret neden aralarına atabilir?",
+        "en": "Why can the turret throw between two targets that stand side by side?"
+      },
+      "answer": {
+        "tr": "Sol sensör birini, sağ sensör ötekini görür. Program ikisini tek hedef sanır ve ortaya bakar. Hedefleri ayır ya da baş biraz daha dönünce yeniden ölç.",
+        "en": "The left sensor sees one of them, the right sensor the other one. The program takes both for one target and looks at the middle. Move the targets apart, or measure again after the head has turned a little further."
+      }
+    },
+    {
+      "ask": {
+        "tr": "throwBall içindeki delay(200) neden gerekli?",
+        "en": "What is the delay(200) in throwBall for?"
+      },
+      "answer": {
+        "tr": "Servo yeni açıya hemen varamaz. Program beklemezse top, namlu daha dönerken çıkar.",
+        "en": "A servo cannot reach a new angle at once. If the program did not wait, the ball would leave while the barrel is still moving."
+      }
+    }
+  ]
+}

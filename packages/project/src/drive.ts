@@ -54,6 +54,18 @@ export interface Hill {
   tall: number;
 }
 
+/** Something to aim at: it turns its face to who aims and falls over when it is hit. */
+export interface Target {
+  at: Point;
+  /** How wide it is. */
+  size: number;
+  tall: number;
+  look: (typeof WALL_LOOKS)[number];
+  /** It goes from `at` to here and back in so many seconds. */
+  to?: Point;
+  seconds?: number;
+}
+
 /** What stands on the floor. */
 export interface Things {
   walls: readonly Wall[];
@@ -62,6 +74,7 @@ export interface Things {
   cubes?: readonly Cube[];
   goals?: readonly Goal[];
   hills?: readonly Hill[];
+  targets?: readonly Target[];
 }
 
 /** Where a motor or a sensor sits, seen from the middle between the wheels: forward, to the left, degrees to the left. */
@@ -126,6 +139,12 @@ export function readDrive(data: unknown): Drive {
       }),
       ...(t.goals !== undefined && { goals: list(t.goals).map((g) => ({ at: point(record(g).at), size: number(record(g).size) })) }),
       ...(t.hills !== undefined && { hills: list(t.hills).map((h) => ({ at: point(record(h).at), radius: number(record(h).radius), tall: number(record(h).tall) })) }),
+      ...(t.targets !== undefined && {
+        targets: list(t.targets).map((g) => {
+          const { at, size, tall, look, to, seconds } = record(g);
+          return { at: point(at), size: number(size), tall: number(tall), look: WALL_LOOKS.find((l) => l === look) ?? 'red', ...(to !== undefined && { to: point(to) }), ...(seconds !== undefined && { seconds: Math.max(1, number(seconds)) }) };
+        }),
+      }),
     };
   }
   if (tracks === true) drive.tracks = true;

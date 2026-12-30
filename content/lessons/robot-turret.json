@@ -1,0 +1,569 @@
+{
+  "id": "robot-turret",
+  "order": 43,
+  "minutes": 90,
+  "title": {
+    "tr": "Hedefi izleyen taret",
+    "en": "A turret that follows its target"
+  },
+  "summary": {
+    "tr": "İki mesafe sensörü gezen bir hedefi arar. ESP32 bulunca başı ona çevirir ve lazerini tam üstünde tutar.",
+    "en": "Two distance sensors look for a target that moves. When the ESP32 finds it, the head turns after it and keeps its laser right on it."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          66
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "left",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          -88,
+          -4
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "right",
+        "item": "sharp/gp2y0a21yk0f",
+        "at": [
+          -34,
+          -4
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "pan",
+        "item": "towerpro/sg90",
+        "at": [
+          18,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "tilt",
+        "item": "towerpro/sg90",
+        "at": [
+          56,
+          140
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          118,
+          84
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "q",
+        "item": "diotec/2n2222a",
+        "at": [
+          61.58,
+          67.48
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "rb",
+        "item": "generic/resistor",
+        "at": [
+          53.67,
+          85.5
+        ],
+        "rot": 0,
+        "props": {
+          "ohms": 1000
+        }
+      },
+      {
+        "uid": "laser",
+        "item": "generic/laser-module-ky-008",
+        "at": [
+          112,
+          34
+        ],
+        "rot": 0
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "esp",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "R+17"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "esp",
+          "GND1"
+        ],
+        "to": [
+          "bb",
+          "R-16"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "L-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "left",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+2"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "left",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-2"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "left",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D34"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "right",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+4"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "right",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-4"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "right",
+          "VO"
+        ],
+        "to": [
+          "esp",
+          "D35"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "pan",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+7"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "pan",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-8"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "pan",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D32"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "tilt",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "L+18"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "tilt",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-19"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "tilt",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D33"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "esp",
+          "D27"
+        ],
+        "to": [
+          "bb",
+          "i16"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "bb",
+          "i19"
+        ],
+        "to": [
+          "bb",
+          "R-18"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "laser",
+          "S"
+        ],
+        "to": [
+          "bb",
+          "R+24"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "laser",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "i21"
+        ],
+        "color": "purple"
+      }
+    ],
+    "drive": {
+      "place": "aim"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Dönen baş",
+        "en": "The head that turns"
+      },
+      "text": {
+        "tr": "Birinci servo başı sağa sola çevirir, sinyali D32'ye gider. İkincisi lazeri yukarı aşağı oynatır, sinyali D33'e gider. Kollarını takmadan önce iki servoyu da 90 dereceye getir: o zaman taret tam öne bakar.",
+        "en": "The first servo turns the head left and right, its signal goes to D32. The second one moves the laser up and down, its signal goes to D33. Bring both to 90 degrees before you put the arms on: then the turret looks straight ahead."
+      },
+      "pins": [
+        [
+          "pan",
+          "Signal"
+        ],
+        [
+          "tilt",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D32"
+        ],
+        [
+          "esp",
+          "D33"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "İki göz",
+        "en": "Two eyes"
+      },
+      "text": {
+        "tr": "Sharp GP2Y0A21 önündeki şeyin uzaklığını bir gerilimle söyler: yakında yüksek, uzakta düşük. Çıkışı 3,2 V'u geçmediği için doğrudan ESP32'ye bağlanır: soldaki D34'e, sağdaki D35'e. Sensörler 5 V ister, onu kartın VIN pininden alırlar. İkisini dönen başın önüne yan yana koy, biraz dışa baksınlar.",
+        "en": "A Sharp GP2Y0A21 tells how far away something is by a voltage: high when it is near, low when it is far. Its output stays below 3.2 V, so it can go straight to the ESP32: the left one to D34, the right one to D35. The sensors need 5 V and take it from the VIN pin of the board. Put them side by side on the front of the head that turns, looking a little outwards."
+      },
+      "pins": [
+        [
+          "left",
+          "VO"
+        ],
+        [
+          "right",
+          "VO"
+        ],
+        [
+          "left",
+          "VCC"
+        ],
+        [
+          "right",
+          "VCC"
+        ],
+        [
+          "esp",
+          "D34"
+        ],
+        [
+          "esp",
+          "D35"
+        ],
+        [
+          "esp",
+          "VIN"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Lazer",
+        "en": "The laser"
+      },
+      "text": {
+        "tr": "Lazer 40 mA'e kadar akım çeker, bu bir pin için fazladır. Bu yüzden D27 onu bir transistörle açar: 1 kΩ dirençten transistörün tabanına (B) küçük bir akım gelir, lazerin akımı da C'den E'ye geçer. Lazeri asla göze, hayvana ya da aynaya tutma.",
+        "en": "The laser takes up to 40 mA, too much for a pin. So D27 switches it with a transistor: a small current comes through 1 kΩ to its base (B), and the current of the laser flows from C to E. Never point the laser at eyes, animals or mirrors."
+      },
+      "pins": [
+        [
+          "laser",
+          "S"
+        ],
+        [
+          "laser",
+          "GND"
+        ],
+        [
+          "q",
+          "B"
+        ],
+        [
+          "q",
+          "C"
+        ],
+        [
+          "q",
+          "E"
+        ],
+        [
+          "rb",
+          "1"
+        ],
+        [
+          "rb",
+          "2"
+        ],
+        [
+          "esp",
+          "D27"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Güç",
+        "en": "Power"
+      },
+      "text": {
+        "tr": "İki servo dört AA pilden beslenir, kart ve sensörler USB'den. İki ayrı artı vardır: breadboard'ın üstündeki kırmızı çizgi 5 V, altındaki pil. Bunları birbirine bağlama. Eksiler ise hep birleşir: iki mavi çizgi, pilin eksisi ve kartın GND'si.",
+        "en": "The two servos run on four AA cells, the board and the sensors on USB. There are two different pluses: the red line at the top of the breadboard is 5 V, the one at the bottom is the battery. Do not join them. All minuses do belong together: both blue lines, the minus of the battery and GND of the board."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "L+25"
+        ],
+        [
+          "bb",
+          "R+17"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "esp",
+          "GND1"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Hedefi gezdir",
+        "en": "Move the target"
+      },
+      "text": {
+        "tr": "\"Robot\" görünümünü aç ve elektriği ver. Karton hedef gidip gelir, taret onu izler. Hedefi fareyle tutup başka yere koy: baş dönüp onu arar. Sonra programdaki delay(20) yerine delay(60) yaz ve taretin geride kalıp kalmadığına bak.",
+        "en": "Open the view \"Robot\" and switch the power on. The cardboard target goes to and fro and the turret follows it. Take the target with the mouse and put it somewhere else: the head turns to look for it. Then write delay(60) in place of delay(20) and see whether the turret falls behind."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <ESP32Servo.h>\n\nconst int LEFT = 34, RIGHT = 35, LASER = 27;\nconst int NEAR = 700;  // yarım metreden yakın bir şey varsa ölçüm bunu geçer\n\nServo pan, tilt;\nint angle = 90;  // başın yönü: 90 tam öne bakar\nint way = 1;     // hedef yokken bu yöne döner\nbool locked = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pan.attach(32, 500, 2400);\n  tilt.attach(33, 500, 2400);\n  pinMode(LASER, OUTPUT);\n}\n\nvoid loop() {\n  int left = analogRead(LEFT);\n  int right = analogRead(RIGHT);\n  bool seesLeft = left > NEAR;\n  bool seesRight = right > NEAR;\n\n  if (seesLeft && !seesRight) way = 1;\n  if (seesRight && !seesLeft) way = -1;\n  bool centred = seesLeft && seesRight;  // iki göz de görüyorsa hedef tam ortada\n  bool found = seesLeft || seesRight;\n  if (!centred) angle += way;\n  if (angle >= 150 || angle <= 30) way = angle >= 150 ? -1 : 1;\n  pan.write(angle);\n\n  if (centred) {\n    // gerilimden uzaklık, sonra namlunun ne kadar eğileceği\n    float volts = (left + right) / 2.0 * 3.3 / 4095;\n    float cm = 27.86 * pow(volts, -1.15);\n    float down = atan(1.6 / cm) * 180 / PI;\n    tilt.write(90 - round(down));\n  }\n  if (found != locked) {\n    locked = found;\n    digitalWrite(LASER, locked);\n    Serial.println(locked ? \"Hedef bulundu\" : \"Hedef kaçtı\");\n  }\n  delay(20);\n}\n",
+    "en": "#include <ESP32Servo.h>\n\nconst int LEFT = 34, RIGHT = 35, LASER = 27;\nconst int NEAR = 700;  // with something nearer than half a metre the reading is above this\n\nServo pan, tilt;\nint angle = 90;  // where the head looks: 90 is straight ahead\nint way = 1;     // turns this way while there is no target\nbool locked = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  pan.attach(32, 500, 2400);\n  tilt.attach(33, 500, 2400);\n  pinMode(LASER, OUTPUT);\n}\n\nvoid loop() {\n  int left = analogRead(LEFT);\n  int right = analogRead(RIGHT);\n  bool seesLeft = left > NEAR;\n  bool seesRight = right > NEAR;\n\n  if (seesLeft && !seesRight) way = 1;\n  if (seesRight && !seesLeft) way = -1;\n  bool centred = seesLeft && seesRight;  // both eyes see it: the target is in the middle\n  bool found = seesLeft || seesRight;\n  if (!centred) angle += way;\n  if (angle >= 150 || angle <= 30) way = angle >= 150 ? -1 : 1;\n  pan.write(angle);\n\n  if (centred) {\n    // the voltage gives the distance, and that how far the barrel nods\n    float volts = (left + right) / 2.0 * 3.3 / 4095;\n    float cm = 27.86 * pow(volts, -1.15);\n    float down = atan(1.6 / cm) * 180 / PI;\n    tilt.write(90 - round(down));\n  }\n  if (found != locked) {\n    locked = found;\n    digitalWrite(LASER, locked);\n    Serial.println(locked ? \"Target found\" : \"Target lost\");\n  }\n  delay(20);\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Neden bir değil iki sensör var?",
+        "en": "Why are there two sensors and not one?"
+      },
+      "answer": {
+        "tr": "Tek sensör hedefin orada olduğunu söyler, ama hangi yana kaydığını söyleyemez. İki sensörde yalnız soldaki görüyorsa hedef sola kaymıştır.",
+        "en": "A single sensor tells that the target is there, but not to which side it has moved. With two of them, when only the left one sees it, the target has moved to the left."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Hedef uzaklaşınca lazer neden daha az aşağı bakar?",
+        "en": "Why does the laser nod less when the target is further away?"
+      },
+      "answer": {
+        "tr": "Lazer hedefin ortasından biraz yukarıdadır. Aynı yükseklik farkı uzakta daha küçük bir açı eder. Program bu açıyı atan ile hesaplar.",
+        "en": "The laser sits a little higher than the middle of the target. Further away, the same difference in height makes a smaller angle. The program works out this angle with atan."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Hedef 60 cm uzakta durursa ne olur?",
+        "en": "What happens when the target stands 60 cm away?"
+      },
+      "answer": {
+        "tr": "Orada gerilim yaklaşık 0,5 V'tur ve ölçüm 700'ün altında kalır. Taret hedefi yok sayar ve aramayı sürdürür. NEAR sayısını küçültürsen daha uzağı görür, ama arkadaki duvarı da hedef sanabilir.",
+        "en": "There the voltage is about 0.5 V and the reading stays below 700. The turret takes it for nothing and goes on searching. With a smaller NEAR it sees further, but it may take the wall behind for a target."
+      }
+    }
+  ]
+}

@@ -21,7 +21,7 @@ export function loadRobot(project: Project, items: Items, fit: Fit): Load[][] {
   const whole = PLATES[fit.body];
   /** Room on it, to the front and across. */
   const most = [whole.front - whole.back - 2 * GAP, whole.wide - 2 * GAP] as const;
-  const seated = new Set([...fit.wheels.map((w) => w.uid), ...fit.joints.map((j) => j.uid), ...fit.eyes.filter((e) => e.kind !== 'gyro').map((e) => e.uid), fit.neck]);
+  const seated = new Set([...fit.wheels.map((w) => w.uid), ...fit.joints.map((j) => j.uid), ...fit.eyes.filter((e) => e.kind !== 'gyro').map((e) => e.uid), ...(fit.throwers ?? []), fit.laser?.uid, fit.neck]);
   const parts = project.items.flatMap((placed) => {
     const item = items.get(placed.item);
     return item && !seated.has(placed.uid) ? [{ placed, item }] : [];

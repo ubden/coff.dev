@@ -227,6 +227,12 @@ export class Run {
     this.carry({});
   }
 
+  /** A hand puts a target somewhere else. */
+  putTarget(index: number, at: Point): void {
+    this.life?.robot.putTarget(index, at);
+    this.carry({});
+  }
+
   /** The robot goes back to where it started. */
   goHome(): void {
     this.life?.robot.reset();

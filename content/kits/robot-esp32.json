@@ -2,6 +2,6 @@
   "id": "robot-esp32",
   "order": 8,
   "title": { "tr": "ESP32 robot kiti", "en": "ESP32 robot kit" },
-  "summary": { "tr": "Beyni ESP32 olan iki makine: telefonunun tarayıcısından sürülen bir robot araba ve küpleri rengine göre ayıran bir konveyör hattı. İkisini de burada çalıştırabilirsin.", "en": "Two machines with an ESP32 as their brain: a robot car that you drive from the browser of your phone, and a conveyor line that sorts cubes by their colour. You can run both right here." },
-  "lessons": ["robot-phone", "robot-belt"]
+  "summary": { "tr": "Beyni ESP32 olan makineler: telefonunun tarayıcısından sürülen bir robot araba, küpleri rengine göre ayıran bir konveyör hattı, hedefini izleyen bir taret ve sünger top atan bir taret. Hepsini burada çalıştırabilirsin.", "en": "Machines with an ESP32 as their brain: a robot car that you drive from the browser of your phone, a conveyor line that sorts cubes by their colour, a turret that follows its target and one that throws foam balls. You can run all of them right here." },
+  "lessons": ["robot-phone", "robot-belt", "robot-turret", "robot-balls"]
 }

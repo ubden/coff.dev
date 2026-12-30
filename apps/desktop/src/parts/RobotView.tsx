@@ -83,10 +83,22 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
               return;
             }
             if (what.what === 'cube' && run?.life) return run.putCube(what.index, at);
+            if (what.what === 'target' && run?.life) return run.putTarget(what.index, at);
             if (!done) return;
             const moved = <P extends { at: Point }>(list: readonly P[]) => list.map((o, i): P => (i === what.index ? { ...o, at: [tidy(at[0]), tidy(at[1])] } : o));
             const things = thingsOf(place);
             if (what.what === 'cube') setDrive({ things: { ...things, cubes: moved(things.cubes ?? []) } });
+            else if (what.what === 'target')
+              setDrive({
+                things: {
+                  ...things,
+                  targets: (things.targets ?? []).map((g, i) => {
+                    if (i !== what.index) return g;
+                    const by = (p: Point): Point => [tidy(p[0] + at[0] - g.at[0]), tidy(p[1] + at[1] - g.at[1])];
+                    return { ...g, at: by(g.at), ...(g.to && { to: by(g.to) }) };
+                  }),
+                },
+              });
             else if (what.what === 'wall') setDrive({ things: { ...things, walls: moved(things.walls) } });
             else setDrive({ things: { ...things, lamps: moved(things.lamps) } });
           },
