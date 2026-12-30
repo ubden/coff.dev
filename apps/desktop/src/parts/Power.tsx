@@ -222,7 +222,7 @@ function Around({ hands, setHands, placed, sense, run }: Handed & { sense: Sense
   const noticed = run?.noticed(placed.uid)?.sense?.[id];
   const value = noticed ?? hands.get(placed.uid)?.sense?.[id] ?? start;
   const set = (v: number) => setHands(withHands(hands, placed.uid, { sense: { ...hands.get(placed.uid)?.sense, [id]: v } }));
-  if (buttons) return <Remote title={text(title)} buttons={buttons} value={value} set={set} />;
+  if (buttons) return <Remote title={text(title)} buttons={buttons.map((b) => (typeof b === 'string' ? b : text(b)))} value={value} set={set} />;
   if (flips)
     return (
       <button type="button" className={`press ${value ? 'down' : ''}`} aria-pressed={value > 0} onClick={() => set(value ? 0 : 1)}>

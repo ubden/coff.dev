@@ -36,6 +36,9 @@ export function signalsOf(item: Item, placed: Placed): Setting[] {
   });
 }
 
+/** What a chip gives that makes waves on its own. */
+export type Swing = Pick<Setting, 'shape' | 'hertz' | 'reach' | 'middle'>;
+
 /** The voltage of a signal generator. It lies between `middle` - `reach` and `middle` + `reach`. */
 export class Signal {
   readonly line: Line;
@@ -49,7 +52,7 @@ export class Signal {
   private readonly long: number;
   private piece = 0;
 
-  constructor(line: Line, { shape, hertz, reach, middle }: Setting) {
+  constructor(line: Line, { shape, hertz, reach, middle }: Swing) {
     this.line = line;
     this.shape = shape;
     this.hertz = hertz;

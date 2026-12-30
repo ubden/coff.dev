@@ -1,5 +1,5 @@
 import { colorLight, limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
-import { isFlat, isPulse, type Bench, type Picture, type PinHand } from '@coff/project';
+import { isFlat, isPulse, type Bench, type Picture, type PinHand, type Swing } from '@coff/project';
 import type { Board } from './board.ts';
 import { pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
@@ -83,6 +83,14 @@ class Place implements Site {
 
   drive(pin: string, hand: PinHand | undefined, volts?: number): void {
     this.wiring.bench.drive(this.uid, pin, hand, volts);
+  }
+
+  slide(share: number): void {
+    this.wiring.bench.slide(this.uid, share);
+  }
+
+  swing(pin: string, wave: (Swing & { ohms: number }) | undefined): void {
+    this.wiring.bench.swing(this.uid, pin, wave);
   }
 
   others(pin: string): readonly Contact[] {
@@ -311,6 +319,12 @@ export function addressOf({ site, ownAddress }: Device): number {
   return Number(addresses[Math.min(place, addresses.length - 1)]);
 }
 
+/** Parts whose I2C pins hang on these two wires. */
+const between = (data: readonly Contact[], clock: readonly Contact[]): Device[] =>
+  data
+    .filter(({ device, pin }) => device.site.item.i2c && pinWith(device.site.item, 'I2C SDA')?.id === pin && clock.some((c) => c.device === device && c.pin === pinWith(device.site.item, 'I2C SCL')?.id))
+    .map(({ device }) => device);
+
 const hex = (n: number): string => `0x${n.toString(16).toUpperCase().padStart(2, '0')}`;
 
 /** The wires of one board as its program reaches them. */
@@ -372,14 +386,15 @@ export class Lines implements Bus {
     return ids.length === 1 ? this.wiring.contacts(this.uid, ids[0]!) : ids.flatMap((id) => this.wiring.contacts(this.uid, id));
   }
 
-  /** Parts whose I2C pins hang on these two. */
-  private i2c(data: number, clock: number): Device[] {
-    const clocks = this.reach(clock);
-    const here = this.reach(data)
-      .filter(({ device, pin }) => device.site.item.i2c && pinWith(device.site.item, 'I2C SDA')?.id === pin && clocks.some((c) => c.device === device && c.pin === pinWith(device.site.item, 'I2C SCL')?.id))
-      .map(({ device }) => device);
+  /** Parts whose I2C pins hang on these two, and those behind a part that hands the messages on. `closed`: also those it does not let through now. */
+  private i2c(data: number, clock: number, closed = false): Device[] {
     // A board may have two holes for the same wire, as the Uno has A4 and SDA.
-    return [...new Set(here)];
+    const all = new Set(between(this.reach(data), this.reach(clock)));
+    for (const device of all) {
+      if (!device.further.length || !this.wiring.device(device.site.uid)) continue;
+      for (const door of device.further) if (door.open || closed) for (const d of between(this.wiring.contacts(device.site.uid, door.data), this.wiring.contacts(device.site.uid, door.clock))) all.add(d);
+    }
+    return [...all];
   }
 
   private find(data: number, clock: number, address: number): Device | undefined {
@@ -511,6 +526,8 @@ export class Lines implements Bus {
     const on = here.filter((d) => this.wiring.device(d.site.uid));
     const quiet = on.find((d) => d.advice);
     if (quiet) return this.advise(quiet);
+    const behind = this.i2c(data, clock, true).find((d) => !here.includes(d) && addressOf(d) === address);
+    if (behind) return this.note(`behind ${key}`, `${name(behind).tr} çoklayıcının arkasında ve o kanal kapalı. Program önce o kanalı açmalı.`, `${name(behind).en} is behind the multiplexer and that channel is closed. The program has to open that channel first.`);
     const others = on.filter((d) => addressOf(d) >= 0).map((d) => ({ at: hex(addressOf(d)), name: name(d) }));
     if (others.length)
       return this.note(key, `${hex(address)} adresinde kimse cevap vermiyor. Bu hatta şunlar var: ${others.map((o) => `${o.at} (${o.name.tr})`).join(', ')}.`, `Nobody answers at ${hex(address)}. On these wires there are: ${others.map((o) => `${o.at} (${o.name.en})`).join(', ')}.`);

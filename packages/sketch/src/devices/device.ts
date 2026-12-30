@@ -1,6 +1,6 @@
 import type { DeviceName, Item, Pin, PropValues, SenseName, Text } from '@coff/catalog';
 import { jobOf } from '@coff/catalog';
-import type { Picture, PinHand } from '@coff/project';
+import type { Picture, PinHand, Swing } from '@coff/project';
 import type { Talk } from '../talk.ts';
 
 /** A pin of a part that understands messages. */
@@ -28,6 +28,10 @@ export interface Site {
   level(pin: string): number | undefined;
   /** Sets one of its outputs. `volts`: how high a 1 is. */
   drive(pin: string, hand: PinHand | undefined, volts?: number): void;
+  /** Moves the sliding contact of its resistor: 0 at the end `low`, 1 at the end `high`. */
+  slide(share: number): void;
+  /** One of its outputs makes waves from now on, with this many ohms behind it. Undefined: it stops. */
+  swing(pin: string, wave: (Swing & { ohms: number }) | undefined): void;
   /** Pins of other parts on the same wire. */
   others(pin: string): readonly Contact[];
   /** Sends bytes over a serial line. They leave one after the other, starting now or at the second `at`. */
@@ -45,6 +49,13 @@ export interface Port {
   speaks?: string | undefined;
   /** Low while the part is meant. Without it the part always listens. */
   select?: string | undefined;
+}
+
+/** A pair of I2C wires that goes on behind a part. */
+export interface Door {
+  data: string;
+  clock: string;
+  open: boolean;
 }
 
 /** A light that a chip switches. */
@@ -76,6 +87,10 @@ export abstract class Device {
   /** Another chip on the same part that answers at this address, such as the memory next to a clock. */
   beside(_address: number): Device | undefined {
     return undefined;
+  }
+  /** I2C goes on to other parts through these pins. */
+  get further(): readonly Door[] {
+    return [];
   }
   /** Why it did not do what a program asked for, in words for the person. */
   advice: Text | undefined;

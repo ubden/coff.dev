@@ -1,4 +1,4 @@
-import { jobOf, limitOf, propOf, type Item, type Pin } from '@coff/catalog';
+import { limitOf, propOf, shuntsOf, sliderOf, type Item, type Pin } from '@coff/catalog';
 import { buildNets, type Contact, type Net, type Nets } from './nets.ts';
 import type { Items, Placed, Project } from './project.ts';
 
@@ -190,8 +190,15 @@ export class Circuit {
     for (const light of ledsOf(item)) join(...light, 'diode', 0, ledLimit(item, 'forwardVolts', placed, light) ?? 0);
     const ohms = propOf(item, placed.props, 'ohms');
     const [first, second] = item.pins as [Pin, Pin];
-    // The current it measures goes through 0.1 Ω, as good as a wire.
-    if (item.works?.as === 'ina219') return join(jobOf(item.works, 'plus')[0]!, jobOf(item.works, 'minus')[0]!, 'shunt');
+    // The current it measures goes through 0.1 Ω or less, as good as a wire.
+    const shunts = shuntsOf(item.works);
+    if (shunts.length) return shunts.forEach(([a, b]) => join(a, b, 'shunt'));
+    const slider = sliderOf(item.works);
+    if (slider) {
+      join(slider.slide, slider.high, 'knob', slider.ohms / 2);
+      join(slider.slide, slider.low, 'knob', slider.ohms / 2);
+      return join(slider.high, slider.low, 'track', slider.ohms);
+    }
     if (item.contacts) {
       const knob = typeof ohms === 'number';
       for (const [a, b] of item.contacts) join(a, b, knob ? 'knob' : 'contact', knob ? ohms / 2 : 0);

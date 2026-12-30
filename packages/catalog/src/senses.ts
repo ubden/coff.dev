@@ -13,19 +13,25 @@ interface SenseKind {
   /** Only there or not there. */
   flips?: true;
   /** Labels of buttons, three in a row. The value is the number of the button that is held down, from 1, or 0. */
-  buttons?: readonly string[];
+  buttons?: readonly (string | Text)[];
 }
 
 /** What a person can change around a sensor while the power is on. */
 export const SENSES = {
   celsius: { title: { tr: 'Sıcaklık', en: 'Temperature' }, unit: '°C', min: -40, max: 85, start: 22, step: 0.5 },
   humidity: { title: { tr: 'Havadaki nem', en: 'Humidity' }, unit: '%', min: 0, max: 100, start: 45, step: 1 },
+  /** What a sensor on wires touches with its end, or a rod in a stove. */
+  tip: { title: { tr: 'Ucun sıcaklığı', en: 'Temperature of the tip' }, unit: '°C', min: -200, max: 1350, start: 25, step: 1 },
+  /** For sensors that feel warmth from afar. */
+  target: { title: { tr: 'Karşısındaki şeyin sıcaklığı', en: 'Temperature of what it looks at' }, unit: '°C', min: -70, max: 380, start: 36, step: 0.5 },
   hectopascal: { title: { tr: 'Hava basıncı', en: 'Air pressure' }, unit: 'hPa', min: 300, max: 1100, start: 1013, step: 1 },
   lux: { title: { tr: 'Işık', en: 'Light' }, unit: 'lx', min: 1, max: 50_000, start: 300, step: 1, wide: true },
   centimetres: { title: { tr: 'Uzaklık', en: 'Distance' }, unit: 'cm', min: 2, max: 400, start: 30, step: 1 },
   moisture: { title: { tr: 'Topraktaki nem', en: 'Water in the soil' }, unit: '%', min: 0, max: 100, start: 40, step: 1 },
   water: { title: { tr: 'Su yüksekliği', en: 'Water level' }, unit: 'mm', min: 0, max: 40, start: 0, step: 1 },
   gas: { title: { tr: 'Havadaki gaz', en: 'Gas in the air' }, unit: 'ppm', min: 10, max: 10_000, start: 100, step: 1, wide: true },
+  co2: { title: { tr: 'Havadaki karbondioksit', en: 'Carbon dioxide in the air' }, unit: 'ppm', min: 400, max: 5000, start: 600, step: 10 },
+  dust: { title: { tr: 'Havadaki ince toz (PM2,5)', en: 'Fine dust in the air (PM2.5)' }, unit: 'µg/m³', min: 0, max: 500, start: 12, step: 1 },
   flame: { title: { tr: 'Alevin yakınlığı', en: 'How near the flame is' }, unit: '%', min: 0, max: 100, start: 0, step: 1 },
   loudness: { title: { tr: 'Ses', en: 'Sound' }, unit: '%', min: 0, max: 100, start: 5, step: 1 },
   white: { title: { tr: 'Altındaki yüzey: siyahtan beyaza', en: 'Surface below: from black to white' }, unit: '%', min: 0, max: 100, start: 90, step: 1 },
@@ -34,6 +40,21 @@ export const SENSES = {
   magnet: { title: { tr: 'Mıknatısın açısı', en: 'Angle of the magnet' }, unit: '°', min: 0, max: 359, start: 0, step: 1 },
   /** Strength of a magnet at the place where the sensor feels it, above zero for the south pole. */
   field: { title: { tr: 'Mıknatısın gücü', en: 'Strength of the magnet' }, unit: 'mT', min: -100, max: 100, start: 0, step: 0.5 },
+  heading: { title: { tr: 'Baktığı yön: 0 kuzey, 90 doğu', en: 'Where it points: 0 north, 90 east' }, unit: '°', min: 0, max: 359, start: 0, step: 1 },
+  /** A hand that moves in front of the sensor. The first four are in the order of most libraries. */
+  gesture: {
+    title: { tr: 'Elin hareketi', en: 'Movement of the hand' },
+    unit: '',
+    min: 0,
+    max: 9,
+    start: 0,
+    step: 1,
+    buttons: [{ tr: 'Yukarı', en: 'Up' }, { tr: 'Aşağı', en: 'Down' }, { tr: 'Sola', en: 'Left' }, { tr: 'Sağa', en: 'Right' }, { tr: 'Yaklaş', en: 'Nearer' }, { tr: 'Uzaklaş', en: 'Away' }, { tr: 'Saat yönü', en: 'Clockwise' }, { tr: 'Ters yön', en: 'Other way' }, { tr: 'Salla', en: 'Wave' }],
+  },
+  /** Pads for fingers, or fruit on wires. */
+  pads: { title: { tr: 'Dokunulan uç', en: 'Pad that is touched' }, unit: '', min: 0, max: 12, start: 0, step: 1, buttons: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'] },
+  /** Buttons on a module with eight digits. */
+  keys: { title: { tr: 'Basılan düğme', en: 'Button that is pressed' }, unit: '', min: 0, max: 8, start: 0, step: 1, buttons: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'] },
   bend: { title: { tr: 'Bükülme', en: 'Bend' }, unit: '°', min: 0, max: 90, start: 0, step: 1 },
   uv: { title: { tr: 'Morötesi ışık (UV indeksi)', en: 'Ultraviolet light (UV index)' }, unit: '', min: 0, max: 11, start: 0, step: 0.1 },
   shaking: { title: { tr: 'Sallanıyor', en: 'It is shaken' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },

@@ -1,12 +1,18 @@
 import type { Library } from '../library.ts';
+import { AIR } from './air.ts';
+import { BUS } from './bus.ts';
 import { CLIMATE } from './climate.ts';
 import { FONT_HEADERS } from './gfx-fonts.ts';
 import { GFX } from './gfx.ts';
+import { GLOW } from './glow.ts';
+import { HEAT } from './heat.ts';
 import { LIGHTS } from './lights.ts';
 import { LINK } from './link.ts';
 import { MEASURE } from './measure.ts';
+import { MOTION } from './motion.ts';
 import { NET } from './net.ts';
 import { SH1106, SSD1306 } from './oled.ts';
+import { PANELS } from './panels.ts';
 import { RADIO } from './radio.ts';
 import { ESP32_SERVO, SERVO } from './servo.ts';
 import { SPI } from './spi.ts';
@@ -39,4 +45,10 @@ export const HEADERS: Record<string, Library> = {
   ...TALK,
   ...RADIO,
   ...NET,
+  ...AIR,
+  ...HEAT,
+  ...MOTION,
+  ...GLOW,
+  ...PANELS,
+  ...BUS,
 };

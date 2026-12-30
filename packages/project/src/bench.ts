@@ -1,4 +1,4 @@
-import { isDevice, jobOf, limitOf, propOf, senseOf, type Item } from '@coff/catalog';
+import { isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Item } from '@coff/catalog';
 import { buildChip, type Chip, type Turn } from './chips.ts';
 import { currentLimit, isDiode, ledLimit, ledsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
@@ -7,7 +7,7 @@ import { Block, Brake, Capacitor, Coil, Contact, Curve, junction, Line, Reader, 
 import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
-import { signalsOf, Signal } from './signal.ts';
+import { signalsOf, Signal, type Swing } from './signal.ts';
 import { overloadsOf, wireAmps, type Solved } from './solved.ts';
 import { closer, fanOf, GRAINS, HEAT, sweepOf, wide, type Fan, type NoSweep, type Sweep } from './sweep.ts';
 
@@ -304,8 +304,11 @@ export class Bench {
   private here = 0;
   private scene = '';
   /** Pins that a program can set, and what it made of them. */
-  private readonly pins = new Map<string, { set: (hand: PinHand | undefined, volts?: number) => void; state: string }>();
+  private readonly pins = new Map<string, { part: Line; set: (hand: PinHand | undefined, volts?: number) => void; state: string }>();
   private readonly driven = new Map<string, PinHand | undefined>();
+  /** Sliding contacts that a program moves, and outputs that make waves. */
+  private readonly slid = new Map<string, number>();
+  private readonly swings = new Map<string, Swing & { ohms: number }>();
   /** Counts how often the voltages changed, and which nodes were held at the last look of a program. */
   private moves = 0;
   private seen = -1;
@@ -367,6 +370,8 @@ export class Bench {
   private inherit(earlier: Bench): void {
     this.time = earlier.time;
     for (const [key, hand] of earlier.driven) this.driven.set(key, hand);
+    for (const [uid, share] of earlier.slid) this.slid.set(uid, share);
+    for (const [key, wave] of earlier.swings) this.swing(key.slice(0, key.indexOf(' ')), key.slice(key.indexOf(' ') + 1), wave);
     // Transistors that hold each other have no other memory than the voltages.
     for (const net of this.nets.list) {
       const old = net.contacts.map((c) => earlier.nets.of(c.placed.uid, c.pin.id)).find((n) => n);
@@ -411,6 +416,7 @@ export class Bench {
   private sceneOf(): string {
     let scene = `${this.here}`;
     for (const l of this.loads.values()) scene += `,${l.amps}`;
+    for (const share of this.slid.values()) scene += `,${share}`;
     for (const p of this.pins.values()) scene += `,${p.state}`;
     return scene;
   }
@@ -490,8 +496,8 @@ export class Bench {
       if (typeof hand === 'string') part.volts = hand === 'low' || hand === 'down' ? 0 : logic!;
       else part.volts = isFlat(hand) ? hand.volts : hand.duty > 0.5 ? logic! : 0;
     };
-    this.pins.set(pinKey(uid, pin), { set, state: '' });
-    this.follow.push(() => set(this.driven.has(pinKey(uid, pin)) ? this.driven.get(pinKey(uid, pin)) : this.hands.get(uid)?.pins?.[pin]));
+    this.pins.set(pinKey(uid, pin), { part, set, state: '' });
+    this.follow.push(() => this.swings.has(pinKey(uid, pin)) || set(this.driven.has(pinKey(uid, pin)) ? this.driven.get(pinKey(uid, pin)) : this.hands.get(uid)?.pins?.[pin]));
   }
 
   /** A program sets a pin of its board. The rest stays as it is, so this is much quicker than new hands. `volts`: how high a 1 is. */
@@ -502,6 +508,36 @@ export class Bench {
     if (!p) return;
     p.set(hand, volts);
     p.state = wordOf(hand) + (volts === undefined ? '' : volts.toFixed(4));
+    this.scene = this.sceneOf();
+    this.ground();
+    this.sudden = true;
+    this.still = false;
+  }
+
+  /** A part moves the sliding contact of its resistor: 0 at the end `low`, 1 at the end `high`. */
+  slide(uid: string, share: number): void {
+    if (this.slid.get(uid) === clamp(share)) return;
+    this.slid.set(uid, clamp(share));
+    this.setHands(this.hands);
+  }
+
+  /** An output makes waves by itself from now on. Undefined: it stops, and the pin is in the hands of `drive` again. */
+  swing(uid: string, pin: string, wave: (Swing & { ohms: number }) | undefined): void {
+    const key = pinKey(uid, pin);
+    const p = this.pins.get(key);
+    if (wave) this.swings.set(key, wave);
+    else this.swings.delete(key);
+    if (!p) return;
+    const old = this.signals.findIndex((s) => s.line === p.part);
+    if (old >= 0) this.signals.splice(old, 1);
+    if (wave) {
+      this.pulses.delete(p.part);
+      const signal = new Signal(p.part, wave);
+      this.signals.push(signal);
+      p.part.passes = 1 / wave.ohms;
+      signal.go(this.time);
+      p.state = JSON.stringify(wave);
+    } else p.state = '';
     this.scene = this.sceneOf();
     this.ground();
     this.sudden = true;
@@ -737,7 +773,16 @@ export class Bench {
     }
 
     // The current that this one measures goes through a small resistor on it.
-    if (item.works?.as === 'ina219') line(uid, jobOf(item.works, 'plus')[0]!, jobOf(item.works, 'minus')[0]!, 0.1);
+    for (const [plus, minus, ohms] of shuntsOf(item.works)) line(uid, plus, minus, ohms);
+    const slider = sliderOf(item.works);
+    if (slider) {
+      const [above, below] = [line(uid, slider.high, slider.slide, slider.ohms), line(uid, slider.slide, slider.low, slider.ohms)];
+      this.follow.push(() => {
+        const at = this.slid.get(uid) ?? 0.5;
+        above.passes = 1 / Math.max(1, slider.ohms * (1 - at));
+        below.passes = 1 / Math.max(1, slider.ohms * at);
+      });
+    }
     if (item.works && isDevice(item.works) && ground && !this.dead) {
       const out = jobOf(item.works, 'out');
       // Its pins are open until the chip answers on them. Those of I2C are carried as whole messages.

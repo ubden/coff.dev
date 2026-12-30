@@ -13,7 +13,7 @@ export * from './list.ts';
 export * from './wokwi.ts';
 export * from './calc.ts';
 export * from './tell.ts';
-export { SHAPES, signalsOf, type Setting, type Shape } from './signal.ts';
+export { SHAPES, signalsOf, type Setting, type Shape, type Swing } from './signal.ts';
 export * from './solved.ts';
 export * from './bench.ts';
 export * from './grips.ts';

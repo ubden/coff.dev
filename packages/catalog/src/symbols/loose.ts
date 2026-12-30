@@ -243,6 +243,8 @@ export const screen = define<{
   kind: 'oled' | 'lcd-green' | 'lcd-blue' | 'tft' | 'epaper';
   pixels: [number, number];
   height?: number;
+  /** A round glass with the width `w`, as on a watch. */
+  round?: true;
 }>({
   size: (p) => {
     const [l, t, r, b] = p.frame ?? [1.5, 1.5, 1.5, 1.5];
@@ -253,6 +255,13 @@ export const screen = define<{
     const x = -p.w / 2;
     const y = -p.h / 2;
     const metal = p.kind === 'lcd-green' || p.kind === 'lcd-blue';
+    if (p.round) {
+      const rim = p.w / 2 + l;
+      pen.shadow(-rim, -rim, 2 * rim, 2 * rim, rim, p.height ?? 2);
+      pen.circle(0, 0, rim, { fill: '#0f1214', stroke: '#05070a', width: 0.12 });
+      pen.circle(0, 0, p.w / 2, { fill: { linear: [x, y, x + p.w, y + p.h], stops: [[0, '#1b2127'], [1, '#0a0f14']] }, stroke: '#050607', width: 0.12 });
+      return;
+    }
     pen.shadow(x - l, y - t, p.w + l + r, p.h + t + b, 0.4, p.height ?? 2);
     pen.block(x - l, y - t, p.w + l + r, p.h + t + b, metal ? '#1d2022' : p.kind === 'epaper' ? '#dfe1de' : '#0f1214', { r: 0.4, depth: metal ? 0.12 : 0.04 });
     const glass = { oled: '#04070a', 'lcd-green': '#9fbf2f', 'lcd-blue': '#1f46d8', tft: '#0a0f14', epaper: '#eceee9' }[p.kind];
@@ -265,12 +274,17 @@ export const screen = define<{
   solids: (p) => {
     const [l, t, r, b] = p.frame ?? [1.5, 1.5, 1.5, 1.5];
     const z = p.height ?? 2;
+    if (p.round)
+      return [
+        { body: 'cylinder', at: [0, 0], r: p.w / 2 + l, z: [0, z], material: 'plastic-black' },
+        { body: 'cylinder', at: [0, 0], r: p.w / 2, z: [z, z + 0.05], material: 'screen' },
+      ];
     return [
       { body: 'box', at: [(r - l) / 2, (b - t) / 2], size: [p.w + l + r, p.h + t + b], z: [0, z], material: 'plastic-black' },
       { body: 'box', at: [0, 0], size: [p.w, p.h], z: [z, z + 0.05], material: 'screen' },
     ];
   },
-  screen: (p) => ({ at: [0, 0], size: [p.w, p.h], pixels: p.pixels }),
+  screen: (p) => ({ at: [0, 0], size: [p.w, p.h], pixels: p.pixels, ...(p.round && { round: true }) }),
 });
 
 /** The white arm on a servo, pointing up at 0 degrees. */

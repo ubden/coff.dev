@@ -16,6 +16,8 @@ export interface Screen {
   at: [number, number];
   size: [number, number];
   pixels: [number, number];
+  /** Only the dots inside the circle exist. */
+  round?: true;
 }
 
 /** A piece that turns while the power is on: the arm of a servo, the shaft of a motor. */

@@ -131,6 +131,8 @@ A new behaviour is a function in [chips.ts](../packages/project/src/chips.ts) or
 
 Displays, digital sensors and other parts with I2C, SPI or a protocol of their own have the name of their chip as behaviour: `"as": "ssd1306"`. The names are in the list `DEVICES` in the same file. Their pins need the right `functions`, such as `I2C SDA` or `SPI SCK`, because the app follows the wires from there to the board.
 
+`ohms` belongs to chips that measure a current through a small resistor on the module (`ina226`, `ina260`, `ina3221`; the `ina219` has 0.1 Ω without it) and to resistors with a sliding contact that a program moves (`mcp4131`, `x9c103`: the resistance between the two ends).
+
 What the bytes mean is written once for each chip, in [packages/sketch/src/devices](../packages/sketch/src/devices). The libraries that programs use to talk to them are in [packages/sketch/src/libraries](../packages/sketch/src/libraries). A new chip needs a class in the first folder and usually a library in the second, both written by us from the datasheet and the public functions of the library. Do not copy code from libraries under the GPL or LGPL. The test runs a real program against a real part, as in `oled.test.ts`.
 
 ## What a sensor feels
@@ -160,6 +162,7 @@ A radio counts only when the board as it is sold can use it.
 
 `drawing` is a list of symbols, first is lowest. `use` names the symbol, `at` is the middle of it, `rot` turns it clockwise in degrees. The symbols and their parameters are in [board.ts](../packages/catalog/src/symbols/board.ts) (things soldered on a board), [loose.ts](../packages/catalog/src/symbols/loose.ts) (loose parts and bigger bodies) and [through.ts](../packages/catalog/src/symbols/through.ts) (chips with two rows of legs, transistors, diodes, wires, number displays, keypads) and [sockets.ts](../packages/catalog/src/symbols/sockets.ts) (USB-A, HDMI, network, audio and card sockets, flat cable clamps, cameras, antennas, light fields); the JSON name of each is in [index.ts](../packages/catalog/src/symbols/index.ts).
 
+- A `screen` with `"round": true` is a circle with the width `w`, as on the small displays for watches.
 - Pads and printed pin names are drawn automatically from `pins`. `pcb.pinText` sets letter size and distance; `max` is the room for a name.
 - Give a symbol an `id`, `title` and `info` when it is worth clicking: main chip, regulator, connector, button, light. The info text says what it does in one to three sentences.
 - `"$name"` takes the value from `props`, for example the colour of an LED.

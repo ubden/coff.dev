@@ -267,10 +267,112 @@ export const DEVICES = {
   // Radio
   nrf24l01: { enable: 'one', out: 'maybe' },
   sx1278: { reset: 'maybe', out: 'maybe' },
+  // Air. `out` is a pin that tells the program about something new, here and below.
+  sht3x: { reset: 'maybe', out: 'maybe' },
+  sht4x: {},
+  si7021: {},
+  hdc1080: {},
+  bme680: {},
+  bmp388: { out: 'maybe' },
+  dps310: {},
+  lps22hb: { out: 'maybe' },
+  scd4x: {},
+  sgp30: {},
+  sgp40: {},
+  ccs811: { off: 'maybe', reset: 'maybe', out: 'maybe' },
+  ens160: { out: 'maybe' },
+  /** Dust in the air, over a serial line. */
+  pms5003: { off: 'maybe', reset: 'maybe' },
+  'mh-z19': { out: 'maybe' },
+  // Warmth and light
+  max6675: { select: 'one' },
+  max31855: { select: 'one' },
+  max31856: { select: 'one', out: 'many' },
+  max31865: { select: 'one', out: 'maybe' },
+  mcp9808: { out: 'maybe' },
+  tmp102: { out: 'maybe' },
+  tmp117: { out: 'maybe' },
+  lm75: { out: 'maybe' },
+  mlx90614: {},
+  amg8833: { out: 'maybe' },
+  veml7700: {},
+  tsl2561: { out: 'maybe' },
+  tsl2591: { out: 'maybe' },
+  ltr390: { out: 'maybe' },
+  as7341: { out: 'maybe' },
+  // Movement, direction, distance and fingers
+  adxl345: { out: 'many' },
+  lis3dh: { out: 'many' },
+  lsm6ds3: { out: 'many' },
+  mpu9250: { out: 'maybe' },
+  bmi160: { out: 'many' },
+  bno055: { reset: 'maybe', out: 'maybe' },
+  hmc5883l: { out: 'maybe' },
+  qmc5883l: { out: 'maybe' },
+  vl53l1x: { off: 'maybe', out: 'maybe' },
+  vl6180x: { off: 'maybe', out: 'maybe' },
+  'tf-luna': { mode: 'maybe', out: 'maybe' },
+  paj7620: { out: 'maybe' },
+  mpr121: { in: 'many', out: 'maybe' },
+  // More lights and displays
+  ht16k33: {},
+  tm1638: { clock: 'one', data: 'one', select: 'one' },
+  /** Lights in a row with a clock of their own. */
+  apa102: { data: 'one', clock: 'one', next: 'maybe', nextClock: 'maybe' },
+  pcd8544: { command: 'one', select: 'one', reset: 'maybe', light: 'maybe' },
+  st7920: { select: 'one', data: 'one', clock: 'one', reset: 'maybe', mode: 'maybe' },
+  sh1107: {},
+  ssd1327: { command: 'maybe', select: 'maybe', reset: 'maybe' },
+  ssd1351: { command: 'one', select: 'maybe', reset: 'maybe' },
+  gc9a01: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe' },
+  ili9488: { command: 'one', select: 'maybe', reset: 'maybe', light: 'maybe', touchSelect: 'maybe', touchIrq: 'maybe' },
+  /** Electronic paper of other sizes. */
+  ssd1680: { command: 'one', select: 'maybe', reset: 'maybe', busy: 'maybe' },
+  // Clocks, volts and pins
+  ds1307: { out: 'maybe' },
+  pcf8523: { out: 'maybe' },
+  pcf8563: { out: 'maybe' },
+  mcp4725: { out: 'one' },
+  mcp4728: { out: 'many' },
+  pcf8591: { in: 'many', out: 'one', reference: 'maybe' },
+  ads1015: { in: 'many', alert: 'maybe' },
+  mcp3208: { in: 'many', reference: 'one' },
+  ina226: { plus: 'one', minus: 'one', bus: 'maybe', alert: 'maybe' },
+  ina260: { plus: 'one', minus: 'one', alert: 'maybe' },
+  ina3221: { plus: 'many', minus: 'many', alert: 'maybe' },
+  mcp23008: { out: 'many', reset: 'maybe' },
+  mcp23s17: { out: 'many', select: 'one', reset: 'maybe' },
+  /** One wire pair goes on to up to eight others. `data` and `clock` are the pins of the others, side by side. */
+  tca9548a: { data: 'many', clock: 'many', reset: 'maybe' },
+  /** A resistor with a sliding contact that a program moves. */
+  mcp4131: { select: 'one', high: 'one', slide: 'one', low: 'one' },
+  x9c103: { select: 'one', step: 'one', direction: 'one', high: 'one', slide: 'one', low: 'one' },
+  ad9833: { select: 'one', out: 'one' },
+  w25q: { select: 'one', protect: 'maybe', hold: 'maybe' },
+  fram: { protect: 'maybe' },
 } as const satisfies Record<string, Record<string, Job>>;
 
 export type DeviceName = keyof typeof DEVICES;
 export type WorksName = keyof typeof WORKS | DeviceName;
+
+/** Chips that measure the current through a small resistor between their pins `plus` and `minus`. */
+const MEASURED = new Set<string>(['ina219', 'ina226', 'ina260', 'ina3221']);
+/** Chips that move the sliding contact of a resistor. */
+const SLIDERS = new Set<string>(['mcp4131', 'x9c103']);
+
+/** The small resistors through which a part measures a current, with their ohms. */
+export function shuntsOf(works: Works | undefined): [plus: string, minus: string, ohms: number][] {
+  if (!works || !MEASURED.has(works.as)) return [];
+  const others = jobOf(works, 'minus');
+  return jobOf(works, 'plus').map((pin, i) => [pin, others[i]!, works.ohms ?? 0.1]);
+}
+
+/** The resistor whose sliding contact a program moves, with the ohms between its ends. */
+export function sliderOf(works: Works | undefined): { high: string; slide: string; low: string; ohms: number } | undefined {
+  if (!works || !SLIDERS.has(works.as)) return undefined;
+  const [high, slide, low] = ['high', 'slide', 'low'].map((job) => jobOf(works, job)[0]!) as [string, string, string];
+  return { high, slide, low, ohms: works.ohms! };
+}
 
 /** The part understands messages. */
 export const isDevice = (works: Works): works is Works & { as: DeviceName } => Object.hasOwn(DEVICES, works.as);
@@ -320,7 +422,8 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   if (works.gain !== undefined && (works.as !== 'amplifiers' || !(works.gain > 0))) bad('"gain" belongs to "amplifiers" and is above 0');
   if (jobOf(works, 'reference').length && works.as === 'amplifiers' && !works.gain) bad('"reference" needs a "gain"');
   if ((works.as === 'current-sensor') !== !!works.perAmp) bad('"perAmp" belongs to the behaviour "current-sensor"');
-  if (works.as === 'current-sensor' || works.as === 'signal' ? !(works.ohms! > 0) : works.ohms !== undefined) bad('"ohms" belongs to the behaviours "current-sensor" and "signal"');
+  const resists = ['current-sensor', 'signal'].includes(works.as) || SLIDERS.has(works.as) || MEASURED.has(works.as);
+  if (resists ? !(works.ohms! > 0) && works.as !== 'ina219' : works.ohms !== undefined) bad('"ohms" belongs to parts that measure a current, to signal generators and to resistors with a sliding contact');
   if (['shunt', 'signal'].includes(works.as) !== !!works.volts) bad('"volts" belongs to the behaviours "shunt" and "signal"');
   if (works.tails && !['digit-driver', 'digit-counter'].includes(works.as)) bad('"tails" belongs to a digit');
   if (works.levels) {
@@ -415,6 +518,8 @@ const SIDE_BY_SIDE: Partial<Record<WorksName, string[]>> = {
   'one-shots': ['start', 'clear', 'timing', 'out', 'inverse'],
   comparators: ['plus', 'minus', 'out'],
   amplifiers: ['plus', 'minus', 'out', 'reference'],
+  ina3221: ['plus', 'minus'],
+  tca9548a: ['data', 'clock'],
   changeovers: ['select', 'common', 'rest', 'way'],
   switches: ['on', 'one', 'other'],
   'pull-downs': ['in', 'out'],
