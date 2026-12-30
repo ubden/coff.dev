@@ -54,8 +54,6 @@ interface Stand {
  */
 export class Legs extends Robot {
   readonly legs: Leg[];
-  /** Height of the hips above the floor. */
-  high = 0;
   /** Millimetres that the centre of gravity could still move before the robot tips over. */
   balance = 0;
   /** The feet it stands on, in a ring, and the centre of gravity, on the floor. */

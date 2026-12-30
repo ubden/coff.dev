@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { Bench, type Lesson } from '@coff/project';
-import { Arm, degrees, fitRobot, Legs, Life, LOOK, placeFor, type Rover } from '@coff/robot';
+import { Arm, Belt, degrees, fitRobot, Legs, Life, LOOK, placeFor, type Rover } from '@coff/robot';
 import { build, Rig } from '@coff/sketch';
 import { describe, expect, it } from 'vitest';
 
@@ -75,6 +75,13 @@ describe('the robots of the lessons', () => {
     expect(far).toBeGreaterThan(1900);
     expect(highest).toBeGreaterThan(20);
     expect(robot.pose.y).toBeLessThan(1400);
+  });
+
+  it('robot-belt sends every colour into its own box', () => {
+    const { robot } = drive('robot-belt', 17);
+    const { tallies } = robot as Belt;
+    expect(tallies.map((t) => Object.keys(t))).toEqual([['red'], ['blue'], ['green']]);
+    expect(tallies.flatMap((t) => Object.values(t)).reduce((a, b) => a + b)).toBeGreaterThan(5);
   });
 
   it('robot-phone does what the phone says and stops when the phone is gone', () => {

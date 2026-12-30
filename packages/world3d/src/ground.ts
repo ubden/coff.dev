@@ -87,7 +87,7 @@ export function paintFloor({ canvas, mesh }: Plane, place: Place, body: Body, fi
     if (closed) ctx.closePath();
     ctx.stroke();
   }
-  if (body !== 'arm') {
+  if (body !== 'arm' && body !== 'belt') {
     // Where it starts and where it looks.
     const { front, back, wide } = PLATES[body];
     const side = body === 'legs' ? 70 : body === 'tracks' ? 40 : 16;

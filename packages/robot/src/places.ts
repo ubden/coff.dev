@@ -110,6 +110,16 @@ export const PLACES: readonly Place[] = [
   },
   {
     ...base,
+    id: 'belt',
+    title: { tr: 'Konveyör hattı', en: 'Conveyor line' },
+    tip: { tr: 'Bir motorlu bant için: küpler sırayla banda gelir, sensör bakar, servo kolu onları kutulara ayırır.', en: 'For a belt with one motor: cubes come onto it one after the other, a sensor looks at them and the arm of a servo sorts them into boxes.' },
+    size: [1200, 560],
+    start: [690, 290, 0],
+    open: true,
+    cubes: (['red', 'green', 'blue', 'blue', 'red', 'green', 'red', 'blue'] as const).map((look, i) => ({ at: [360 - 32 * i, 290] as Point, size: 30, look })),
+  },
+  {
+    ...base,
     id: 'walk',
     title: { tr: 'Yürüyüş parkuru', en: 'Walking course' },
     tip: { tr: 'Bacaklı robotlar için düz bir yer. Çizgilerin arası 10 cm.', en: 'A flat place for robots with legs. The lines are 10 cm apart.' },

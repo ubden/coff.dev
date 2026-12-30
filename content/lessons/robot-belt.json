@@ -1,0 +1,560 @@
+{
+  "id": "robot-belt",
+  "order": 42,
+  "minutes": 90,
+  "title": {
+    "tr": "Renkleri ayıran konveyör",
+    "en": "A conveyor that sorts by colour"
+  },
+  "summary": {
+    "tr": "Küçük bir fabrika hattı: ESP32 bandı yürütür, renk sensörü geçen küpe bakar, iki servo kol kırmızıları ve mavileri kendi kutusuna iter.",
+    "en": "A small factory line: the ESP32 moves the belt, a colour sensor looks at each cube, and the arms of two servos send the red and the blue ones into their boxes."
+  },
+  "project": {
+    "format": 1,
+    "name": "",
+    "items": [
+      {
+        "uid": "esp",
+        "item": "doit/esp32-devkit-v1",
+        "at": [
+          27,
+          18
+        ],
+        "rot": 270
+      },
+      {
+        "uid": "bb",
+        "item": "generic/breadboard-400",
+        "at": [
+          11,
+          -56
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "red",
+        "item": "towerpro/sg90",
+        "at": [
+          18,
+          -134
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "blue",
+        "item": "towerpro/sg90",
+        "at": [
+          56,
+          -134
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "eye",
+        "item": "adafruit/tcs34725-breakout",
+        "at": [
+          -50,
+          -34
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "driver",
+        "item": "generic/l298n-module",
+        "at": [
+          22,
+          76
+        ],
+        "rot": 180
+      },
+      {
+        "uid": "motor",
+        "item": "dfrobot/fit0016-gearmotor",
+        "at": [
+          -62,
+          72
+        ],
+        "rot": 0
+      },
+      {
+        "uid": "aa",
+        "item": "generic/battery-aa-4",
+        "at": [
+          118,
+          6
+        ],
+        "rot": 180
+      }
+    ],
+    "wires": [
+      {
+        "id": "w1",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "bb",
+          "R+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w2",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "bb",
+          "R-25"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w3",
+        "from": [
+          "aa",
+          "+"
+        ],
+        "to": [
+          "driver",
+          "12V"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w4",
+        "from": [
+          "aa",
+          "-"
+        ],
+        "to": [
+          "driver",
+          "GND"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w5",
+        "from": [
+          "red",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+6"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w6",
+        "from": [
+          "red",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-5"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w7",
+        "from": [
+          "blue",
+          "VCC"
+        ],
+        "to": [
+          "bb",
+          "R+18"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w8",
+        "from": [
+          "blue",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "R-17"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w9",
+        "from": [
+          "bb",
+          "R-1"
+        ],
+        "to": [
+          "bb",
+          "L-1"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w10",
+        "from": [
+          "esp",
+          "3V3"
+        ],
+        "to": [
+          "bb",
+          "L+25"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w11",
+        "from": [
+          "esp",
+          "GND2"
+        ],
+        "to": [
+          "bb",
+          "L-24"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w12",
+        "from": [
+          "eye",
+          "VIN"
+        ],
+        "to": [
+          "bb",
+          "L+3"
+        ],
+        "color": "red"
+      },
+      {
+        "id": "w13",
+        "from": [
+          "eye",
+          "GND"
+        ],
+        "to": [
+          "bb",
+          "L-3"
+        ],
+        "color": "black"
+      },
+      {
+        "id": "w14",
+        "from": [
+          "eye",
+          "SCL"
+        ],
+        "to": [
+          "esp",
+          "D22"
+        ],
+        "color": "yellow"
+      },
+      {
+        "id": "w15",
+        "from": [
+          "eye",
+          "SDA"
+        ],
+        "to": [
+          "esp",
+          "D21"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w16",
+        "from": [
+          "red",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D19"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w17",
+        "from": [
+          "blue",
+          "Signal"
+        ],
+        "to": [
+          "esp",
+          "D18"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w18",
+        "from": [
+          "driver",
+          "ENB"
+        ],
+        "to": [
+          "esp",
+          "D25"
+        ],
+        "color": "purple"
+      },
+      {
+        "id": "w19",
+        "from": [
+          "driver",
+          "IN4"
+        ],
+        "to": [
+          "esp",
+          "D26"
+        ],
+        "color": "green"
+      },
+      {
+        "id": "w20",
+        "from": [
+          "driver",
+          "IN3"
+        ],
+        "to": [
+          "esp",
+          "D27"
+        ],
+        "color": "blue"
+      },
+      {
+        "id": "w21",
+        "from": [
+          "motor",
+          "M1"
+        ],
+        "to": [
+          "driver",
+          "OUT3"
+        ],
+        "color": "orange"
+      },
+      {
+        "id": "w22",
+        "from": [
+          "motor",
+          "M2"
+        ],
+        "to": [
+          "driver",
+          "OUT4"
+        ],
+        "color": "white"
+      }
+    ],
+    "drive": {
+      "place": "belt"
+    }
+  },
+  "steps": [
+    {
+      "title": {
+        "tr": "Bandı yürüten motor",
+        "en": "The motor that moves the belt"
+      },
+      "text": {
+        "tr": "Dişli motorun milini bandın sonundaki tambura tak ve motoru sürücünün OUT3 ile OUT4 vidalarına bağla. ENB D25'e gider ve hızı ayarlar, IN3 D27'ye, IN4 D26'ya gider ve yönü seçer. ENB'deki küçük köprüyü (jumper) çıkar.",
+        "en": "Put the shaft of the gear motor into the roller at the end of the belt and join the motor to the screws OUT3 and OUT4 of the driver. ENB goes to D25 and sets the speed, IN3 goes to D27 and IN4 to D26, they choose the direction. Take the small bridge (jumper) off ENB."
+      },
+      "pins": [
+        [
+          "motor",
+          "M1"
+        ],
+        [
+          "motor",
+          "M2"
+        ],
+        [
+          "driver",
+          "OUT3"
+        ],
+        [
+          "driver",
+          "OUT4"
+        ],
+        [
+          "driver",
+          "ENB"
+        ],
+        [
+          "driver",
+          "IN3"
+        ],
+        [
+          "driver",
+          "IN4"
+        ],
+        [
+          "esp",
+          "D25"
+        ],
+        [
+          "esp",
+          "D26"
+        ],
+        [
+          "esp",
+          "D27"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Renk sensörü",
+        "en": "The colour sensor"
+      },
+      "text": {
+        "tr": "TCS34725 iki telle konuşur: SCL D22'ye, SDA D21'e. Gücünü kartın 3V3 pininden alır. Kartındaki beyaz ışık hep aynı şekilde aydınlatır, bu yüzden odanın ışığı sonucu az değiştirir. Onu bandın yaklaşık 4 cm üstüne, yüzü aşağı bakacak şekilde as.",
+        "en": "The TCS34725 talks over two wires: SCL to D22, SDA to D21. It takes its power from the 3V3 pin of the board. The white light on the module always shines the same way, so the light in the room changes little. Hang it about 4 cm above the belt with its face down."
+      },
+      "pins": [
+        [
+          "eye",
+          "SCL"
+        ],
+        [
+          "eye",
+          "SDA"
+        ],
+        [
+          "eye",
+          "VIN"
+        ],
+        [
+          "eye",
+          "GND"
+        ],
+        [
+          "esp",
+          "D22"
+        ],
+        [
+          "esp",
+          "D21"
+        ],
+        [
+          "esp",
+          "3V3"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Ayırıcı kollar",
+        "en": "The sorting arms"
+      },
+      "text": {
+        "tr": "Soldaki servo kırmızıların kolunu, sağdaki mavilerinkini çevirir. Sinyalleri D19 ve D18'e gider. 90 derecede kol bandın yanında durur. 45 derecede bandın üstüne uzanır; bant küpü kola doğru iter, küp de kol boyunca kayıp kutuya düşer.",
+        "en": "The servo on the left turns the arm for the red cubes, the one on the right that for the blue ones. Their signals go to D19 and D18. At 90 degrees an arm lies beside the belt. At 45 degrees it reaches across: the belt pushes the cube against it, and the cube slides along the arm into its box."
+      },
+      "pins": [
+        [
+          "red",
+          "Signal"
+        ],
+        [
+          "blue",
+          "Signal"
+        ],
+        [
+          "esp",
+          "D19"
+        ],
+        [
+          "esp",
+          "D18"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Güç",
+        "en": "Power"
+      },
+      "text": {
+        "tr": "Servolar ve motor dört AA pilden beslenir, ESP32 USB'den. Pilin eksisi, breadboard'daki iki mavi çizgi ve kartın GND'si birbirine bağlı olmalı: sinyaller ancak ortak eksiyle anlaşılır. Pilin artısını 3V3 çizgisine sakın bağlama.",
+        "en": "The servos and the motor run on four AA cells, the ESP32 on USB. The minus of the battery, both blue lines of the breadboard and GND of the board must be joined: signals only make sense with a common minus. Never join the plus of the battery to the line with 3V3."
+      },
+      "pins": [
+        [
+          "aa",
+          "+"
+        ],
+        [
+          "aa",
+          "-"
+        ],
+        [
+          "bb",
+          "R-1"
+        ],
+        [
+          "bb",
+          "L-1"
+        ],
+        [
+          "esp",
+          "GND2"
+        ]
+      ]
+    },
+    {
+      "title": {
+        "tr": "Fabrikayı çalıştır",
+        "en": "Start the factory"
+      },
+      "text": {
+        "tr": "\"Robot\" görünümünü aç ve elektriği ver. Yandaki kutularda kaç küp olduğunu izle. Bir küpü tutup bandın üstüne kendin de koyabilirsin. Sonra bandı hızlandır (200 yerine 255) ve kolların yetişip yetişmediğine bak.",
+        "en": "Open the view \"Robot\" and switch the power on. Watch how many cubes are in the boxes at the side. You can also take a cube and put it onto the belt yourself. Then make the belt faster (255 in place of 200) and see whether the arms keep up."
+      }
+    }
+  ],
+  "code": {
+    "tr": "#include <Wire.h>\n#include <Adafruit_TCS34725.h>\n#include <ESP32Servo.h>\n\nconst int ENB = 25, IN3 = 27, IN4 = 26;\nconst int OPEN = 45;   // kol bandın üstünde: küp yana kayar\nconst int SHUT = 90;   // kol bandın yanında: küp düz gider\nconst int DARK = 300;  // bundan az ışık: sensörün altında yalnız siyah bant var\n\nAdafruit_TCS34725 eye(TCS34725_INTEGRATIONTIME_24MS, TCS34725_GAIN_4X);\nServo redArm, blueArm;\nbool seen = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  redArm.attach(19, 500, 2400);\n  blueArm.attach(18, 500, 2400);\n  redArm.write(SHUT);\n  blueArm.write(SHUT);\n  if (!eye.begin()) {\n    Serial.println(\"Renk sensörü bulunamadı\");\n    while (true) delay(100);\n  }\n  pinMode(ENB, OUTPUT);\n  pinMode(IN3, OUTPUT);\n  pinMode(IN4, OUTPUT);\n  digitalWrite(IN3, HIGH);\n  digitalWrite(IN4, LOW);\n  analogWrite(ENB, 200);  // bandın hızı, 0 ile 255 arası\n}\n\nvoid loop() {\n  uint16_t r, g, b, all;\n  eye.getRawData(&r, &g, &b, &all);\n  // Serial.println(all);\n  if (all < DARK) {\n    seen = false;\n    return;\n  }\n  if (seen) return;  // bu küpe karar verildi\n  delay(60);         // küp sensörün tam altına gelsin\n  eye.getRawData(&r, &g, &b, &all);\n  seen = true;\n\n  bool isRed = r > g && r > b;\n  bool isBlue = b > r && b > g;\n  redArm.write(isRed ? OPEN : SHUT);\n  blueArm.write(isBlue ? OPEN : SHUT);\n  Serial.println(isRed ? \"kırmızı\" : isBlue ? \"mavi\" : \"yeşil\");\n}\n",
+    "en": "#include <Wire.h>\n#include <Adafruit_TCS34725.h>\n#include <ESP32Servo.h>\n\nconst int ENB = 25, IN3 = 27, IN4 = 26;\nconst int OPEN = 45;   // the arm lies across the belt: the cube slides aside\nconst int SHUT = 90;   // the arm lies beside the belt: the cube goes straight on\nconst int DARK = 300;  // less light than this: only the black belt is below the sensor\n\nAdafruit_TCS34725 eye(TCS34725_INTEGRATIONTIME_24MS, TCS34725_GAIN_4X);\nServo redArm, blueArm;\nbool seen = false;\n\nvoid setup() {\n  Serial.begin(115200);\n  redArm.attach(19, 500, 2400);\n  blueArm.attach(18, 500, 2400);\n  redArm.write(SHUT);\n  blueArm.write(SHUT);\n  if (!eye.begin()) {\n    Serial.println(\"The colour sensor was not found\");\n    while (true) delay(100);\n  }\n  pinMode(ENB, OUTPUT);\n  pinMode(IN3, OUTPUT);\n  pinMode(IN4, OUTPUT);\n  digitalWrite(IN3, HIGH);\n  digitalWrite(IN4, LOW);\n  analogWrite(ENB, 200);  // speed of the belt, from 0 to 255\n}\n\nvoid loop() {\n  uint16_t r, g, b, all;\n  eye.getRawData(&r, &g, &b, &all);\n  // Serial.println(all);\n  if (all < DARK) {\n    seen = false;\n    return;\n  }\n  if (seen) return;  // this cube is decided already\n  delay(60);         // let the cube come right below the sensor\n  eye.getRawData(&r, &g, &b, &all);\n  seen = true;\n\n  bool isRed = r > g && r > b;\n  bool isBlue = b > r && b > g;\n  redArm.write(isRed ? OPEN : SHUT);\n  blueArm.write(isBlue ? OPEN : SHUT);\n  Serial.println(isRed ? \"red\" : isBlue ? \"blue\" : \"green\");\n}\n"
+  },
+  "questions": [
+    {
+      "ask": {
+        "tr": "Yeşil küpler neden bandın sonuna gider?",
+        "en": "Why do the green cubes go to the end of the belt?"
+      },
+      "answer": {
+        "tr": "Program yeşil için hiçbir kolu açmaz. İki kol da bandın yanında kalınca küp düz gider ve sondaki kutuya düşer.",
+        "en": "The program opens no arm for green. With both arms beside the belt the cube goes straight on and drops into the box at the end."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Program neden küpü gördükten sonra 60 milisaniye bekler?",
+        "en": "Why does the program wait 60 milliseconds after it has seen a cube?"
+      },
+      "answer": {
+        "tr": "İlk ölçüm küpün kenarına denk gelir: yarısı siyah bant, yarısı küp olur. Kısa bekleyişten sonra küp sensörün tam altındadır.",
+        "en": "The first measurement meets the edge of the cube: half of it is black belt. After a short wait the cube is right below the sensor."
+      }
+    },
+    {
+      "ask": {
+        "tr": "Küpler birbirine çok yakın gelirse ne olur?",
+        "en": "What happens when the cubes come too close to each other?"
+      },
+      "answer": {
+        "tr": "Kol daha ilk küpü bitirmeden ikincisi için döner ve küp yanlış kutuya gider. Fabrikalarda da bu yüzden küplerin arası ya da her kolun zamanı hesaplanır.",
+        "en": "The arm turns for the second cube before it is done with the first one, and a cube ends up in the wrong box. That is why factories work out the distance between the parts, or the timing of each arm."
+      }
+    }
+  ]
+}

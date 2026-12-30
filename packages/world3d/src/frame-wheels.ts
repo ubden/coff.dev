@@ -7,8 +7,8 @@ const RADIUS = WHEEL.across / 2;
 const YELLOW = '#f0b62c';
 
 /** A gear motor whose shaft comes out at the wheel, `out` is 1 on the right. */
-function motor(shop: Workshop, uid: string, itemOf: ItemOf, x: number, out: number, inner: number): void {
-  const node = shop.loose(shop.group([x, RADIUS, out * inner]), 0, 0, out * 28);
+export function motor(shop: Workshop, uid: string, itemOf: ItemOf, x: number, out: number, inner: number, up = RADIUS): void {
+  const node = shop.loose(shop.group([x, up, out * inner]), 0, 0, out * 28);
   node.userData.uid = uid;
   if (itemOf(uid)?.works?.as === 'stepper') shop.put(new THREE.CylinderGeometry(14, 14, 24, 32).rotateX(Math.PI / 2), '#b9bfc4', [0, 0, out * -15], node, { metalness: 0.7, roughness: 0.4 });
   else {

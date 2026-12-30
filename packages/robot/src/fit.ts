@@ -6,16 +6,18 @@ export const WHEEL = { across: 65, wide: 26 } as const;
 /** From the middle of a left wheel to the middle of a right one. */
 export const TRACK = 135;
 
-/** Rolls, reaches out from where it stands, or walks. */
-export type Body = 'wheels' | 'tracks' | 'arm' | 'legs';
+/** Rolls, reaches out from where it stands, walks, or carries things past itself on a belt. */
+export type Body = 'wheels' | 'tracks' | 'arm' | 'legs' | 'belt';
 
-/** The plate that carries everything, seen from the middle of the robot. That of an arm lies behind it. */
+/** The plate that carries everything, seen from the middle of the robot. Those that stay where they are have it beside them. */
 export interface Plate {
   front: number;
   back: number;
   wide: number;
   /** Height above the floor, or above the hips of one with legs. */
   up: number;
+  /** How far its middle lies to the left. */
+  aside?: number;
 }
 
 export const PLATES: Record<Body, Plate> = {
@@ -23,6 +25,7 @@ export const PLATES: Record<Body, Plate> = {
   tracks: { front: 95, back: -95, wide: 104, up: 62 },
   arm: { front: -75, back: -235, wide: 150, up: 9 },
   legs: { front: 78, back: -78, wide: 104, up: 14 },
+  belt: { front: 150, back: -150, wide: 130, up: 9, aside: 150 },
 };
 /** A motor that is quicker than this has no gears and could not move a robot. */
 const QUICKEST = 1000;
@@ -44,6 +47,8 @@ export type EyeKind =
   | 'floor'
   | 'light'
   | 'flame'
+  /** Tells the colour of what is close to it. */
+  | 'colour'
   /** Feels how it is turned. */
   | 'gyro';
 
@@ -56,10 +61,12 @@ export interface Eye {
   turned: number;
   /** The servo it is mounted on. */
   neck?: string;
+  /** Hangs over a belt and looks down. */
+  down?: true;
 }
 
-/** What a servo moves: the four joints of an arm, or one of the joints of a leg. */
-export type Role = 'base' | 'shoulder' | 'elbow' | 'claw' | 'hip' | 'thigh' | 'knee';
+/** What a servo moves: the four joints of an arm, one of the joints of a leg, or an arm across a belt. */
+export type Role = 'base' | 'shoulder' | 'elbow' | 'claw' | 'hip' | 'thigh' | 'knee' | 'gate';
 
 export interface Joint {
   uid: string;
@@ -85,11 +92,12 @@ export const isWheelMotor = (item: Item): boolean => item.works?.as === 'stepper
 function eyeOf(item: Item): EyeKind | undefined {
   const has = (id: string) => item.senses?.some((s) => s.id === id);
   if (item.works?.as === 'ranger') return 'sonar';
+  if (has('red')) return 'colour';
   if (has('centimetres')) return 'beam';
   if (has('white')) return 'floor';
   if (has('flame')) return 'flame';
   if (has('spin')) return 'gyro';
-  if ((has('lux') && !has('red')) || item.varies?.steps.some((s) => s.lux)) return 'light';
+  if (has('lux') || item.varies?.steps.some((s) => s.lux)) return 'light';
   return undefined;
 }
 
@@ -102,6 +110,7 @@ const SPREAD: Record<EyeKind, (i: number, count: number, plate: Plate) => { at: 
   light: (i, count, plate) => (count === 1 ? { at: [plate.front - 5, 0], turned: 0 } : ahead(i, count, 40, plate)),
   flame: (i, count, plate) => (count === 1 ? { at: [plate.front, 0], turned: 0 } : ahead(i, count, 40, plate)),
   gyro: () => ({ at: [0, 0], turned: 0 }),
+  colour: (i, count, plate) => ({ at: [plate.front - 10, ((count - 1) / 2 - i) * 30], turned: 0 }),
 };
 
 /** Two distance sensors stand side by side and look a little outwards, so that they see everything in front of the wheels. More of them look around. */
@@ -139,7 +148,23 @@ function jointsOf(servos: Placed[], seats: Record<string, Seat>): Joint[] {
   return read.slice(0, legs * each).map(({ uid }, i) => ({ uid, role: LEG[i % each]!, leg: Math.floor(i / each), flipped: flipped(uid) }));
 }
 
-/** Puts a circuit together as a robot. Undefined when it has no two motors that could turn wheels and not enough servos for an arm. */
+/** Along a belt sensors sit this far apart, the last one here. */
+const SENSOR = { first: -90, apart: 55 } as const;
+
+/** One motor that turns slowly moves a belt when there is something to do beside it: sensors that look at it, or servos that sort. */
+function beltOf(motor: Placed, servos: Placed[], found: { uid: string; item: Item; kind: EyeKind }[], seats: Record<string, Seat>): Fit | undefined {
+  const looking = found.filter(({ kind }) => kind === 'colour' || kind === 'sonar' || kind === 'beam' || kind === 'floor');
+  if (!looking.length && !servos.length) return undefined;
+  return {
+    body: 'belt',
+    wheels: [{ uid: motor.uid, side: 'left', x: 0, flipped: !!seats[motor.uid]?.flipped }],
+    joints: servos.slice(0, 2).map(({ uid }) => ({ uid, role: 'gate', flipped: !!seats[uid]?.flipped })),
+    // A switch that light trips looks across the belt, everything else looks down at it.
+    eyes: looking.map((eye, i) => ({ ...eye, at: seats[eye.uid]?.at ?? [SENSOR.first - (looking.length - 1 - i) * SENSOR.apart, 0], turned: 0, ...(!(eye.kind === 'beam' && eye.item.works?.as === 'sensor') && { down: true as const }) })),
+  };
+}
+
+/** Puts a circuit together as a robot. Undefined when it has no motors that could move something and not enough servos for an arm. */
 export function fitRobot(project: Project, items: Items): Fit | undefined {
   // What lies further to the left on the desk also comes to the left on the robot.
   const parts = project.items
@@ -150,6 +175,11 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
   const motors = parts.filter((p) => isWheelMotor(p.item)).slice(0, 4);
   const servos = parts.filter((p) => p.item.works?.as === 'servo').map((p) => p.placed);
   const joints = motors.length < 2 ? jointsOf(servos, seats) : [];
+  const found = parts.flatMap(({ placed, item }) => {
+    const kind = eyeOf(item);
+    return kind ? [{ uid: placed.uid, item, kind }] : [];
+  });
+  if (motors.length === 1 && !joints.length) return beltOf(motors[0]!.placed, servos, found, seats);
   if (motors.length < 2 && !joints.length) return undefined;
   const body: Body = !joints.length ? (project.drive?.tracks ? 'tracks' : 'wheels') : joints.some((j) => j.role === 'hip') ? 'legs' : 'arm';
   // Nothing but its joints moves with an arm; its sensors stay in the hands of the person.
@@ -157,10 +187,6 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
   const plate = PLATES[body];
   const pairs = joints.length ? 0 : Math.floor(motors.length / 2);
   const wheels = motors.slice(0, pairs * 2).map(({ placed: { uid } }, i): Wheel => ({ uid, side: i < pairs ? 'left' : 'right', x: pairs === 1 ? 0 : i % 2 ? -58 : 58, flipped: !!seats[uid]?.flipped }));
-  const found = parts.flatMap(({ placed, item }) => {
-    const kind = eyeOf(item);
-    return kind ? [{ uid: placed.uid, item, kind }] : [];
-  });
   const servo = servos.find((p) => !joints.some((j) => j.uid === p.uid))?.uid;
   const counts = new Map<EyeKind, number>();
   const eyes = found.map(({ uid, item, kind }): Eye => {
@@ -182,6 +208,7 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
 /** The ready place that suits the sensors of a robot. */
 export function placeSuiting({ body, eyes }: Fit): string {
   if (body === 'arm') return 'table';
+  if (body === 'belt') return 'belt';
   if (body === 'legs') return 'walk';
   if (body === 'tracks') return 'corridor';
   const has = (...kinds: EyeKind[]) => eyes.some((e) => kinds.includes(e.kind));

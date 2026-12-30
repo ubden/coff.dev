@@ -1,5 +1,6 @@
 import type { AllHands, Bench } from '@coff/project';
 import { Arm } from './arm.ts';
+import { Belt } from './belt.ts';
 import type { Fit } from './fit.ts';
 import { Legs } from './legs.ts';
 import type { Place } from './places.ts';
@@ -20,7 +21,7 @@ export class Life {
   private told = '';
 
   constructor(fit: Fit, place: Place, earlier?: Life) {
-    const Made = fit.body === 'arm' ? Arm : fit.body === 'legs' ? Legs : Rover;
+    const Made = fit.body === 'arm' ? Arm : fit.body === 'legs' ? Legs : fit.body === 'belt' ? Belt : Rover;
     this.robot = new Made(fit, place, earlier?.robot);
     if (earlier) {
       for (const [uid, at] of earlier.stood) this.stood.set(uid, at);

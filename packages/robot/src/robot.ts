@@ -1,5 +1,5 @@
 import { senseOf, type Point, type SenseName } from '@coff/catalog';
-import type { Eye, Fit } from './fit.ts';
+import { PLATES, type Eye, type Fit } from './fit.ts';
 import { keep, looseOf, settle, type Loose } from './cubes.ts';
 import { fenceOf, type Place } from './places.ts';
 import { awayFrom, blockOf, degrees, radians, rayAt, type Block, type Hit } from './shapes.ts';
@@ -19,6 +19,9 @@ export interface Pose {
 
 /** Forward, to the left and up, seen from the robot. */
 export type Vector = readonly [ahead: number, left: number, up: number];
+
+/** A place in the room: x, y and how high. */
+export type Spot = readonly [x: number, y: number, z: number];
 
 /** What the motors of the circuit do. */
 export interface Motors {
@@ -56,6 +59,8 @@ export abstract class Robot {
   up: Vector = [0, 0, 1];
   /** How far the floor under its middle is above the rest of the floor. */
   z = 0;
+  /** How far legs lift it. */
+  high = 0;
   readonly trail: Point[] = [];
   /** Counts how often the trail changed. */
   marks = 0;
@@ -170,38 +175,58 @@ export abstract class Robot {
 
   /** What the sensors notice where the robot stands now. */
   feel(bearing: (uid: string) => number): Map<string, Reading> {
-    const all = new Map<string, Reading>();
-    for (const eye of this.fit.eyes) {
-      const from = this.eye(eye, bearing);
-      const sense = (id: SenseName, value: number, grain: number): Reading => {
-        const own = eye.item.senses!.find((s) => s.id === id);
-        if (!own) return {};
-        const { min, max } = senseOf(own);
-        return { sense: { [id]: clamp(Math.round(value / grain) / Math.round(1 / grain), min, max) } };
-      };
-      switch (eye.kind) {
-        case 'sonar':
-        case 'beam':
-          all.set(eye.uid, sense('centimetres', this.look(from, eye.kind) / 10, 0.1));
-          break;
-        case 'floor':
-          all.set(eye.uid, sense('white', this.white(from.x, from.y), 1));
-          break;
-        case 'gyro':
-          // Its x looks ahead and its y to the left.
-          all.set(eye.uid, { sense: { ...sense('spin', degrees(this.spin), 0.5).sense, ...sense('pitch', -degrees(Math.asin(clamp(this.up[0], -1, 1))), 0.5).sense, ...sense('roll', degrees(Math.atan2(this.up[1], this.up[2])), 0.5).sense } });
-          break;
-        case 'flame':
-          all.set(eye.uid, sense('flame', 100 * this.shine(from, true), 1));
-          break;
-        case 'light': {
-          const lux = this.place.lux + this.shine(from, false);
-          const { varies } = eye.item;
-          all.set(eye.uid, varies ? { turned: Math.round(shareAt(varies.steps, lux) * 1000) / 1000 } : sense('lux', lux, lux < 20 ? 0.1 : 1));
-        }
-      }
+    return new Map(this.fit.eyes.flatMap((eye) => {
+      const reading = this.notice(eye, bearing);
+      return reading ? [[eye.uid, reading] as const] : [];
+    }));
+  }
+
+  /** Values as fine as `grain`, and only those that the sensor has. */
+  protected sense(eye: Eye, values: Partial<Record<SenseName, number>>, grain: number): Reading {
+    const sense: Partial<Record<SenseName, number>> = {};
+    for (const [id, value] of Object.entries(values) as [SenseName, number][]) {
+      const own = eye.item.senses?.find((s) => s.id === id);
+      if (!own) continue;
+      const { min, max } = senseOf(own);
+      sense[id] = clamp(Math.round(value / grain) / Math.round(1 / grain), min, max);
     }
-    return all;
+    return { sense };
+  }
+
+  protected notice(eye: Eye, bearing: (uid: string) => number): Reading | undefined {
+    const from = this.eye(eye, bearing);
+    switch (eye.kind) {
+      case 'sonar':
+      case 'beam':
+        return this.sense(eye, { centimetres: this.look(from, eye.kind) / 10 }, 0.1);
+      case 'floor':
+        return this.sense(eye, { white: this.white(from.x, from.y) }, 1);
+      case 'gyro':
+        // Its x looks ahead and its y to the left.
+        return this.sense(eye, { spin: degrees(this.spin), pitch: -degrees(Math.asin(clamp(this.up[0], -1, 1))), roll: degrees(Math.atan2(this.up[1], this.up[2])) }, 0.5);
+      case 'flame':
+        return this.sense(eye, { flame: 100 * this.shine(from, true) }, 1);
+      case 'light': {
+        const lux = this.place.lux + this.shine(from, false);
+        const { varies } = eye.item;
+        return varies ? { turned: Math.round(shareAt(varies.steps, lux) * 1000) / 1000 } : this.sense(eye, { lux }, lux < 20 ? 0.1 : 1);
+      }
+      case 'colour':
+        return undefined;
+    }
+  }
+
+  /** What a distance sensor looks at: where it is, then the ends of its rays from the right to the left. */
+  sees(eye: Eye, bearing: (uid: string) => number, rays: number): Spot[] {
+    const kind = eye.kind as 'sonar' | 'beam';
+    const from = this.eye(eye, bearing);
+    const z = this.z + this.high + PLATES[this.fit.body].up + (eye.neck ? 32 : 10);
+    const ends = this.fan(from, kind, rays).map((hit, i): Spot => {
+      const at = from.a + radians(CONE[kind]) * ((2 * i) / (rays - 1) - 1);
+      const far = Math.min(hit?.distance ?? Infinity, 4000);
+      return [from.x + Math.cos(at) * far, from.y + Math.sin(at) * far, z];
+    });
+    return [[from.x, from.y, z], ...ends];
   }
 
   /** Millimetres to the nearest thing. Infinity when nothing comes back. */

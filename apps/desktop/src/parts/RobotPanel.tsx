@@ -10,8 +10,8 @@ import { RobotFacts } from './RobotFacts.tsx';
 import { carry, type RobotState } from './RobotView.tsx';
 
 /** Millimetres in front of the robot at which something new appears. An arm has to reach it. */
-const AHEAD = { wheels: 320, tracks: 320, legs: 320, arm: 150 } as const;
-const ASSUMED = { wheels: R.assumed, tracks: R.assumedTracks, arm: R.assumedArm, legs: R.assumedLegs } as const;
+const AHEAD = { wheels: 320, tracks: 320, legs: 320, arm: 150, belt: 150 } as const;
+const ASSUMED = { wheels: R.assumed, tracks: R.assumedTracks, arm: R.assumedArm, legs: R.assumedLegs, belt: R.assumedBelt } as const;
 
 interface Props extends RobotState {
   onPick: (uid: string) => void;
@@ -26,6 +26,9 @@ export function RobotPanel(props: Props) {
   const { drive } = project;
   const place = placeFor(drive);
   const ready = placeOf(drive?.place);
+  const belt = fit.body === 'belt';
+  /** A belt needs its own table, and nobody else has a use for that. */
+  const places = PLACES.filter((p) => p.id === ready.id || (p.id === 'belt') === belt);
   const { walls, lamps, stripes, cubes = [], goals = [] } = place;
   const robot = run?.life?.robot;
   const [sx, sy, sa] = place.start;
@@ -61,15 +64,17 @@ export function RobotPanel(props: Props) {
       <header className="card-head">
         <h2>{text(R.robot)}</h2>
       </header>
-      <select aria-label={text(R.place)} value={ready.id} onChange={(e) => (setTaken(null), setDrive({ place: e.target.value, start: undefined, things: undefined }))}>
-        {PLACES.map((p) => (
-          <option key={p.id} value={p.id}>
-            {text(p.title)}
-          </option>
-        ))}
-      </select>
+      {places.length > 1 && (
+        <select aria-label={text(R.place)} value={ready.id} onChange={(e) => (setTaken(null), setDrive({ place: e.target.value, start: undefined, things: undefined }))}>
+          {places.map((p) => (
+            <option key={p.id} value={p.id}>
+              {text(p.title)}
+            </option>
+          ))}
+        </select>
+      )}
       <p className="quiet">{text(ready.tip)}</p>
-      {robot ? <RobotFacts robot={robot} /> : <p className="quiet">{text(R.powerFirst)}</p>}
+      {robot ? <RobotFacts robot={robot} /> : <p className="quiet">{text(belt ? R.beltFirst : R.powerFirst)}</p>}
       <div className="presses">
         <Button label={text(R.left)} onClick={() => carry(props, pose, { a: pose.a + radians(15) })} />
         <Button label={text(R.right)} onClick={() => carry(props, pose, { a: pose.a - radians(15) })} />
@@ -97,20 +102,22 @@ export function RobotPanel(props: Props) {
       {fit.wheels.length > 0 && (
         <>
           <h3>{text(R.wheels)}</h3>
-          <div className="switch" role="group" aria-label={text(R.rollsOn)}>
-            {(['wheels', 'tracks'] as const).map((body) => (
-              <button key={body} type="button" aria-pressed={fit.body === body} onClick={() => setDrive({ tracks: body === 'tracks' ? true : undefined })}>
-                {text(body === 'tracks' ? R.tracks : R.rolls)}
-              </button>
-            ))}
-          </div>
+          {!belt && (
+            <div className="switch" role="group" aria-label={text(R.rollsOn)}>
+              {(['wheels', 'tracks'] as const).map((body) => (
+                <button key={body} type="button" aria-pressed={fit.body === body} onClick={() => setDrive({ tracks: body === 'tracks' ? true : undefined })}>
+                  {text(body === 'tracks' ? R.tracks : R.rolls)}
+                </button>
+              ))}
+            </div>
+          )}
           <ul className="robot-rows" title={text(R.flipHint)}>
             {fit.wheels.map(({ uid, side, flipped }) => {
               const speed = run?.stands(uid)?.perMinute;
               return (
                 <li key={uid}>
                   <button type="button" onClick={() => onPick(uid)}>
-                    {text(side === 'left' ? R.leftWheel : R.rightWheel)}: {text(nameOf(placedOf(uid), items.get(placedOf(uid).item)!))}
+                    {belt ? '' : `${text(side === 'left' ? R.leftWheel : R.rightWheel)}: `}{text(nameOf(placedOf(uid), items.get(placedOf(uid).item)!))}
                   </button>
                   {speed !== undefined && <b>{text(R.perMinute).replace('{}', number(Math.round((flipped ? -1 : 1) * speed) || 0))}</b>}
                   <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid, flipped)}>
@@ -122,14 +129,14 @@ export function RobotPanel(props: Props) {
           </ul>
         </>
       )}
-      {fit.body === 'arm' && (
+      {(fit.body === 'arm' || belt) && fit.joints.length > 0 && (
         <>
-          <h3>{text(R.joints)}</h3>
+          <h3>{text(fit.body === 'arm' ? R.joints : R.gates)}</h3>
           <ul className="robot-rows" title={text(R.flipServo)}>
             {fit.joints.map(({ uid, role, flipped }) => (
               <li key={uid}>
                 <button type="button" onClick={() => onPick(uid)}>
-                  {text(R[role])}: {text(nameOf(placedOf(uid), items.get(placedOf(uid).item)!))}
+                  {role === 'gate' ? '' : `${text(R[role])}: `}{text(nameOf(placedOf(uid), items.get(placedOf(uid).item)!))}
                 </button>
                 {run?.life && <b>{number(Math.round(run.life.bearing(uid)))}°</b>}
                 <button type="button" className={`press ${flipped ? 'down' : ''}`} aria-pressed={flipped} onClick={() => flip(uid, flipped)}>
@@ -151,15 +158,19 @@ export function RobotPanel(props: Props) {
           </div>
         </>
       )}
-      <h3>{text(R.floor)}</h3>
+      <h3>{text(belt ? R.row : R.floor)}</h3>
       <div className="presses">
         <Button label={text(R.cube)} onClick={() => setThings({ cubes: [...cubes, { at: spot(), size: 30, look: looks[cubes.length % looks.length]! }] })} />
-        <Button label={text(R.goal)} onClick={() => setThings({ goals: [...goals, { at: spot(), size: 60 }] })} />
-        <Button label={text(R.box)} onClick={() => addWall({ size: [160, 160], tall: 120, look: looks[walls.length % looks.length]! })} />
-        <Button label={text(R.wall)} onClick={() => addWall({ size: [400, 14], tall: 100, look: 'wall', turned: 90 })} />
-        <Button label={text(R.lamp)} onClick={() => addLamp({ candela: 40 })} />
-        <Button label={text(R.candle)} onClick={() => addLamp({ candela: 1, flame: true })} />
-        <Button label={text(R.line)} aria-pressed={inking} onClick={() => setInking(!inking)} />
+        {!belt && (
+          <>
+            <Button label={text(R.goal)} onClick={() => setThings({ goals: [...goals, { at: spot(), size: 60 }] })} />
+            <Button label={text(R.box)} onClick={() => addWall({ size: [160, 160], tall: 120, look: looks[walls.length % looks.length]! })} />
+            <Button label={text(R.wall)} onClick={() => addWall({ size: [400, 14], tall: 100, look: 'wall', turned: 90 })} />
+            <Button label={text(R.lamp)} onClick={() => addLamp({ candela: 40 })} />
+            <Button label={text(R.candle)} onClick={() => addLamp({ candela: 1, flame: true })} />
+            <Button label={text(R.line)} aria-pressed={inking} onClick={() => setInking(!inking)} />
+          </>
+        )}
         {stripes.length > 0 && <Button label={text(R.wipe)} onClick={() => setThings({ stripes: [] })} />}
         {drive?.things && <Button label={text(R.asBefore)} onClick={() => (setTaken(null), setDrive({ things: undefined }))} />}
       </div>
@@ -178,7 +189,7 @@ function LegRows({ fit, at, onPick }: { fit: Fit; at: (uid: string) => number | 
   const text = useText();
   const number = useNumber();
   const legs = [...new Set(fit.joints.map((j) => j.leg!))];
-  const roles = [...new Set(fit.joints.map((j) => j.role))];
+  const roles = [...new Set(fit.joints.map((j) => j.role as 'hip' | 'thigh' | 'knee'))];
   /** Pairs from the front to the back; two pairs have no middle one. */
   const nameOfLeg = (leg: number) => PLACED[leg % 2 ? 'right' : 'left'][legs.length > 4 ? Math.floor(leg / 2) : leg < 2 ? 0 : 2]!;
   return (
@@ -216,6 +227,12 @@ function Seen({ eye, reading }: { eye: Eye; reading: Reading | undefined }) {
   const number = useNumber();
   const percent = usePercent();
   if (reading?.turned !== undefined) return <meter min={0} max={1} value={reading.turned} />;
+  if (eye.kind === 'colour') {
+    const { red = 0, green = 0, blue = 0 } = reading?.sense ?? {};
+    // As bright as it looks to an eye, not as much light as there is.
+    const shade = (share: number) => Math.round(255 * (share / 100) ** 0.45);
+    return <i className="swatch" title={[red, green, blue].map((v) => percent(v / 100)).join(' ')} style={{ background: `rgb(${shade(red)} ${shade(green)} ${shade(blue)})` }} />;
+  }
   const [id, value] = Object.entries(reading?.sense ?? {})[0] ?? [];
   const sense = eye.item.senses?.find((s) => s.id === id);
   if (value === undefined || !sense) return null;

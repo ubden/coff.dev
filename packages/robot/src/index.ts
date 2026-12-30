@@ -5,6 +5,7 @@ export type { Loose } from './cubes.ts';
 export * from './robot.ts';
 export * from './rover.ts';
 export * from './arm.ts';
+export * from './belt.ts';
 export * from './legs.ts';
 export * from './life.ts';
 export * from './deck.ts';

@@ -1,12 +1,13 @@
 import { itemTurning, type Item, type Point } from '@coff/catalog';
 import type { Look } from '@coff/canvas';
 import type { Items, PinSource, Project } from '@coff/project';
-import { CONE, fenceOf, Legs, loadRobot, PLATES, degrees, radians, type Body, type Eye, type Fit, type Life, type Loose, type Place, type Plate } from '@coff/robot';
+import { BELT, fenceOf, Legs, loadRobot, PLATES, degrees, radians, type Body, type Eye, type Fit, type Life, type Loose, type Place, type Plate } from '@coff/robot';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { itemHeight } from './body.ts';
 import { Cast, type Role } from './cast.ts';
 import { armFrame } from './frame-arm.ts';
+import { beltFrame } from './frame-belt.ts';
 import { legFrame } from './frame-legs.ts';
 import { trackFrame, wheelFrame } from './frame-wheels.ts';
 import { block, bulb, candle, canvasPlane, cubeOf, finenessOf, INK, lay, LOOKS, paintFloor, tableTop } from './ground.ts';
@@ -40,14 +41,17 @@ const RAYS = 15;
 /** Millimetres that the upper plates go up when a robot is taken apart. */
 const APART = 70;
 
-const FRAMES: Record<Body, (fit: Fit, itemOf: ItemOf) => Frame> = { wheels: wheelFrame, tracks: trackFrame, arm: armFrame, legs: legFrame };
+const FRAMES: Record<Body, (fit: Fit, itemOf: ItemOf) => Frame> = { wheels: wheelFrame, tracks: trackFrame, arm: armFrame, legs: legFrame, belt: beltFrame };
 /** What the plates are made of. */
 const PLATES_OF: Record<Body, THREE.MeshStandardMaterialParameters> = {
   wheels: { color: '#2f8fa8', transparent: true, opacity: 0.82, roughness: 0.25 },
   tracks: { color: '#5d6d55', roughness: 0.6 },
   arm: { color: '#d8b27d', roughness: 0.75 },
   legs: { color: '#eceef0', roughness: 0.5 },
+  belt: { color: '#d8b27d', roughness: 0.75 },
 };
+/** These stand where they are, with their plate on the table beside them. */
+const stays = (body: Body | undefined): boolean => body === 'arm' || body === 'belt';
 
 const up = new THREE.Vector3(0, 1, 0);
 
@@ -72,7 +76,6 @@ export class Floor extends Stage {
   /** How far the robot is taken apart, 0 to 1. */
   private apart = 0;
   private cubes: readonly Loose[] = [];
-  private plate: Plate = PLATES.wheels;
   private built?: Fit;
   private place?: Place;
   private life: Life | null = null;
@@ -174,9 +177,9 @@ export class Floor extends Stage {
     if (this.sight === 'follow') {
       const { a } = this.life?.robot.pose ?? { a: 0 };
       // From behind and above, as somebody who walks after it.
-      this.frameBall(this.robot.position.clone().setY(this.built?.body === 'arm' ? 90 : 40), 260, new THREE.Vector3(-Math.cos(a) * 0.9, 0.75, Math.sin(a) * 0.9));
+      this.frameBall(this.robot.position.clone().setY(this.built?.body === 'arm' ? 90 : 40), this.built?.body === 'belt' ? 380 : 260, new THREE.Vector3(-Math.cos(a) * 0.9, 0.75, Math.sin(a) * 0.9));
     } else if (this.sight === 'top') this.frameBall(middle, Math.max(w / Math.max(1, this.camera.aspect), h) / 2, new THREE.Vector3(0, 1, 0.0001));
-    else this.frameBall(middle, radius * 0.98, new THREE.Vector3(0, 0.95, 0.75));
+    else this.frameBall(middle, radius * (this.built?.body === 'belt' ? 0.9 : 0.98), new THREE.Vector3(0, this.built?.body === 'belt' ? 0.62 : 0.95, 0.75));
   }
 
   // The floor
@@ -251,7 +254,8 @@ export class Floor extends Stage {
     const item = (uid: string): Item | undefined => items.get(project.items.find((p) => p.uid === uid)?.item ?? '');
     this.mechanics = FRAMES[fit.body](fit, item);
     this.lean.add(this.mechanics.shop.node);
-    const whole = (this.plate = PLATES[fit.body]);
+    const whole: Plate = PLATES[fit.body];
+    const { aside = 0 } = whole;
     const part = (geometry: THREE.BufferGeometry, look: THREE.MeshStandardMaterialParameters, x: number, y: number, z: number) => {
       const mesh = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial(look));
       mesh.position.set(x, y, z);
@@ -260,15 +264,15 @@ export class Floor extends Stage {
     };
     const seats: Role[] = [];
     const [length, middle] = [whole.front - whole.back, (whole.front + whole.back) / 2];
-    const plate = (y: number) => part(plateShape(length, whole.wide), PLATES_OF[fit.body], middle, y - 3, 0);
+    const plate = (y: number) => part(plateShape(length, whole.wide), PLATES_OF[fit.body], middle, y - 3, -aside);
     const posts = (from: number, to: number) => {
-      for (const x of [whole.front - 8, whole.back + 8]) for (const z of [-1, 1]) part(new THREE.CylinderGeometry(2.5, 2.5, to - from, 6), { color: BRASS, ...METAL }, x, (from + to) / 2, z * (whole.wide / 2 - 6));
+      for (const x of [whole.front - 8, whole.back + 8]) for (const z of [-1, 1]) part(new THREE.CylinderGeometry(2.5, 2.5, to - from, 6), { color: BRASS, ...METAL }, x, (from + to) / 2, z * (whole.wide / 2 - 6) - aside);
     };
 
     let height: number = whole.up;
     plate(height);
-    // That of an arm stands on feet beside it, all others are carried by the frame.
-    if (fit.body === 'arm') posts(0, height - 3);
+    // Beside something that stays where it is the plate stands on feet, all others are carried by the frame.
+    if (stays(fit.body)) posts(0, height - 3);
     const loads = loadRobot(project, items, fit);
     loads.forEach((row, i) => {
       if (i) plate(height);
@@ -277,7 +281,7 @@ export class Floor extends Stage {
       for (const { placed, item, at, turned, on } of row) {
         const base = height + (on ? (beds.get(on) ?? 0) : 0);
         // The drawing lies with its top to the front.
-        seats.push({ placed, item, matrix: standOn(item, at, base, radians(turned) - Math.PI / 2) });
+        seats.push({ placed, item, matrix: standOn(item, [at[0], at[1] + aside], base, radians(turned) - Math.PI / 2) });
         tallest = Math.max(tallest, base - height + itemHeight(item, placed.props));
       }
       if (i === loads.length - 1) return;
@@ -300,7 +304,8 @@ export class Floor extends Stage {
         seats.push({ ...servo, matrix });
         this.head.position.set(eye.at[0], base + itemHeight(servo.item) + 2, -eye.at[1]);
         heads.push({ placed, item: eye.item, matrix: lookAhead(eye.item, [0, 0], eye.item.size[1] / 2, 0) });
-      } else if (eye.kind === 'floor') seats.push({ placed, item: eye.item, matrix: lookDown(eye.item, eye.at, eye.turned) });
+      } else if (fit.body === 'belt') seats.push({ placed, item: eye.item, matrix: overBelt(eye) });
+      else if (eye.kind === 'floor') seats.push({ placed, item: eye.item, matrix: lookDown(eye.item, eye.at, eye.turned) });
       else if (eye.kind === 'flame') seats.push({ placed, item: eye.item, matrix: standOn(eye.item, [eye.at[0] - eye.item.size[0] / 2 + 8, eye.at[1]], height, radians(eye.turned)) });
       else seats.push({ placed, item: eye.item, matrix: lookAhead(eye.item, [eye.at[0] + 2, eye.at[1]], whole.up + eye.item.size[1] / 2 + 1, eye.turned) });
     }
@@ -324,7 +329,7 @@ export class Floor extends Stage {
 
   private spreadOut(): void {
     this.mechanics?.shop.apart(this.apart);
-    this.chassis.position.y = this.deck.group.position.y = this.apart * (this.built?.body === 'arm' ? 0 : APART);
+    this.chassis.position.y = this.deck.group.position.y = this.apart * (stays(this.built?.body) ? 0 : APART);
   }
 
   /** Everything that changes while the robot moves. */
@@ -343,7 +348,7 @@ export class Floor extends Stage {
     this.lean.quaternion.copy(stands);
     if (this.mechanics?.show(life.robot)) {
       moved = true;
-      if (this.apart || this.built.body === 'arm') this.mechanics.shop.apart(this.apart);
+      if (this.apart || stays(this.built.body)) this.mechanics.shop.apart(this.apart);
     }
     if (this.moveCubes(life.robot.cubes)) moved = true;
     this.stance.node.visible = !!legs;
@@ -393,16 +398,8 @@ export class Floor extends Stage {
   /** What a distance sensor sees, up to the first thing in its way. */
   private spread(fan: THREE.Mesh, eye: Eye): void {
     const { robot, bearing } = this.life!;
-    const kind = eye.kind as 'sonar' | 'beam';
-    const from = robot.eye(eye, bearing);
     const spots = fan.geometry.getAttribute('position') as THREE.BufferAttribute;
-    const height = this.robot.position.y + this.plate.up + (eye.neck ? 32 : 10);
-    spots.setXYZ(0, from.x, height, -from.y);
-    robot.fan(from, kind, RAYS).forEach((hit, i) => {
-      const at = from.a + radians(CONE[kind]) * ((2 * i) / (RAYS - 1) - 1);
-      const far = Math.min(hit?.distance ?? Infinity, 4000);
-      spots.setXYZ(i + 1, from.x + Math.cos(at) * far, height, -(from.y + Math.sin(at) * far));
-    });
+    robot.sees(eye, bearing, RAYS).forEach(([x, y, z], i) => spots.setXYZ(i, x, z, -y));
     spots.needsUpdate = true;
   }
 
@@ -582,6 +579,17 @@ function lookAhead(item: Item, at: Point, height: number, turned: number): THREE
     .makeTranslation(at[0], height, -at[1])
     .multiply(new THREE.Matrix4().makeRotationY(radians(turned)))
     .multiply(face)
+    .multiply(new THREE.Matrix4().makeTranslation(-item.size[0] / 2, 0, -item.size[1] / 2));
+}
+
+/** Below its bridge with its face to the belt, or behind the belt and looking across it. */
+function overBelt({ item, at, kind, down }: Eye): THREE.Matrix4 {
+  if (!down) return lookAhead(item, [at[0], BELT.aside], BELT.up + 15, -90);
+  const high = BELT.up + (kind === 'sonar' || kind === 'beam' ? BELT.far : BELT.near);
+  return new THREE.Matrix4()
+    .makeTranslation(at[0], high + itemHeight(item) * 0.4, 0)
+    .multiply(new THREE.Matrix4().makeRotationX(Math.PI))
+    .multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2))
     .multiply(new THREE.Matrix4().makeTranslation(-item.size[0] / 2, 0, -item.size[1] / 2));
 }
 
