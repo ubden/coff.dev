@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "bourns/mf-r050",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "MF-R050",
+  "title": {"tr": "Kendini onaran sigorta (MF-R050, 500 mA)", "en": "Resettable fuse (MF-R050, 500 mA)"},
+  "category": "passive",
+  "summary": {"tr": "Fazla akım geçince ısınıp direnci büyüyen ve akımı kısan sigorta. Güç kesilip soğuyunca yeniden çalışır, değiştirmen gerekmez. Pilli projelerde kısa devreye karşı kullanılır.", "en": "A fuse that heats up when too much current flows; its resistance grows and holds the current back. When the power is off and it has cooled down it works again, you do not have to replace it. It protects battery projects against short circuits."},
+  "aliases": ["polyfuse", "PTC", "PPTC", "resettable fuse", "sigorta", "fuse", "kendini onaran sigorta", "sıfırlanabilir sigorta", "multifuse", "500mA", "0.5A", "MF-R050"],
+  "size": [8, 17],
+  "props": {
+    "ohms": {"type": "number", "label": {"tr": "Soğukken direnci", "en": "Resistance when cold"}, "unit": "Ω", "default": 0.77, "min": 0.41, "max": 1.17}
+  },
+  "pins": [
+    {"id": "1", "at": [1.46, 16.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur. Kaynağın artısı ile devrenin artısı arasına, yani artı kablonun içine girer.", "en": "It has no direction. It goes between the plus of the supply and the plus of your circuit, so into the plus wire."}, "source": "datasheet"}]},
+    {"id": "2", "at": [6.54, 16.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Oda sıcaklığında 0,5 A'e kadar akımı geçirir, 1 A'de atar. İkisinin arasında atabilir de atmayabilir de.", "en": "At room temperature it lets up to 0.5 A pass and trips at 1 A. In between it may trip or not."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.46, 6.2], "to": [0, 5.5], "width": 0.51},
+    {"use": "leg", "at": [1.46, 11.7], "to": [0.8, 0.45], "width": 0.51},
+    {"use": "leg", "at": [2.26, 12.15], "to": [0, 0.8], "width": 0.51},
+    {"use": "leg", "at": [2.26, 12.95], "to": [-0.8, 0.45], "width": 0.51},
+    {"use": "leg", "at": [1.46, 13.4], "to": [0, 3.3], "width": 0.51},
+    {"use": "leg", "at": [6.54, 6.2], "to": [0, 5.5], "width": 0.51},
+    {"use": "leg", "at": [6.54, 11.7], "to": [-0.8, 0.45], "width": 0.51},
+    {"use": "leg", "at": [5.74, 12.15], "to": [0, 0.8], "width": 0.51},
+    {"use": "leg", "at": [5.74, 12.95], "to": [0.8, 0.45], "width": 0.51},
+    {"use": "leg", "at": [6.54, 13.4], "to": [0, 3.3], "width": 0.51},
+    {"use": "block", "at": [1.46, 6.9], "w": 1.05, "h": 3.4, "tone": "#d89a12", "r": 0.35, "height": 2.4},
+    {"use": "block", "at": [6.54, 6.9], "w": 1.05, "h": 3.4, "tone": "#d89a12", "r": 0.35, "height": 2.4},
+    {"use": "disc", "id": "body", "at": [4, 4], "d": 7.9, "tone": "#e8a917", "height": 3.1, "title": {"tr": "Sigortanın gövdesi", "en": "Body of the fuse"}, "info": {"tr": "Sarı kaplamanın içinde ısınınca direnci çok büyüyen bir plastik vardır. Atınca akım tamamen kesilmez, küçük bir akım onu sıcak tutar. Kendine gelmesi için gücü kes ve soğumasını bekle.", "en": "Under the yellow coat is a plastic whose resistance grows a lot when it gets warm. When it trips the current does not stop completely; a small current keeps it warm. To reset it switch the power off and let it cool down."}},
+    {"use": "silk-text", "at": [4, 4.1], "text": "R050", "size": 1.7, "weight": 700, "color": "#4a3203"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Electrical Characteristics, Vmax, MF-R050: 60 V", "when": {"tr": "Kesin üst sınır: atmış haldeyken iki bacağı arasında bundan fazlası olmamalı.", "en": "The absolute upper edge: there must not be more than this between its legs while it is tripped."}}
+  },
+  "guide": [
+    {"text": {"tr": "Pilin ya da adaptörün artısını sigortanın bir bacağına, öbür bacağını devrenin artı hattına bağla. Eksi kablo doğrudan gider.", "en": "Connect the plus of the battery or adapter to one leg of the fuse and the other leg to the plus line of your circuit. The minus wire goes straight."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Devren en çok 0,5 A çekiyorsa bu tip uygundur. Sıcak yerde sınır düşer: 40 °C'de 0,41 A, 50 °C'de 0,36 A.", "en": "This type fits when your circuit draws 0.5 A at most. In a warm place the limit is lower: 0.41 A at 40 °C and 0.36 A at 50 °C."}},
+    {"text": {"tr": "Yavaştır: 2,5 A geçerken bile atması 4 saniyeyi bulabilir. Kabloları ve pili korur, çipleri korumaya yetişmez.", "en": "It is slow: even at 2.5 A it can take up to 4 seconds to trip. It protects wires and batteries, it is too slow to save a chip."}},
+    {"text": {"tr": "Attıysa gücü kes, kısa devreyi bul ve düzelt, birkaç dakika bekle, sonra gücü yeniden ver.", "en": "If it has tripped switch the power off, find and remove the short circuit, wait a few minutes and switch the power on again."}},
+    {"text": {"tr": "0,5 A geçerken üstünde 0,2 ile 0,6 V arası kalır. 5 V'luk devrede bunu hesaba kat.", "en": "While 0.5 A flows it keeps 0.2 to 0.6 V for itself. Keep that in mind in a 5 V circuit."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MF-R series PTC resettable fuses datasheet, Bourns (Rev. AR, 09/26), model MF-R050", "url": "https://www.bourns.com/docs/Product-Datasheets/mfr.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Bourns datasheet MF-R, pages 3 and 4, MF-R050: round body of 7.9 mm at most and 3.1 mm thick at most, legs 0.51 mm wide and 5.1 mm apart (here 5.08 mm), coated where they leave the body, with a small bend inwards that ends 13.7 mm at most below the top; colour from the photo on page 1 (it shows a bigger, square type). The legs are drawn shorter than they are. The maker's mark is left out. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The format has no name for hold and trip current, so the 0.5 A and 1 A stand only in the texts and the program does not let the fuse trip. The 0.2 to 0.6 V are worked out from 0.41 to 1.17 Ω. The waiting time of a few minutes is our guess."}
+}

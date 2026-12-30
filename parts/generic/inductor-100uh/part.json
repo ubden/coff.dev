@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "generic/inductor-100uh",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Inductor 100 µH",
+  "title": {"tr": "Bobin (100 µH)", "en": "Inductor (100 µH)"},
+  "category": "passive",
+  "summary": {"tr": "Bir çekirdeğe sarılmış bakır tel. Akımın aniden değişmesine karşı koyar. Gerilim çeviren devrelerde ve beslemedeki paraziti süzmek için kullanılır.", "en": "Copper wire wound on a core. It works against sudden changes of the current. It is used in circuits that change a voltage and to filter noise out of a supply."},
+  "aliases": ["bobin", "endüktör", "inductor", "coil", "choke", "şok bobini", "100uH", "101", "RLB0914-101KL", "RLB0914", "drum inductor", "filtre"],
+  "size": [8.8, 19],
+  "props": {
+    "ohms": {"type": "number", "label": {"tr": "Telinin direnci", "en": "Resistance of its wire"}, "unit": "Ω", "default": 0.28, "min": 0.05, "max": 10}
+  },
+  "pins": [
+    {"id": "1", "at": [1.86, 18.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur, iki bacağı yer değiştirebilir. Bir bacağın daha uzun olması artı demek değildir.", "en": "It has no direction, the two legs can be swapped. The longer leg does not mean plus."}, "source": "datasheet"}]},
+    {"id": "2", "at": [6.94, 18.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Artı ile GND arasına tek başına bağlama. Sabit akım için yalnız bir tel gibidir, bu kısa devre olur.", "en": "Never connect it alone between plus and GND. For a steady current it is just a wire, so that is a short circuit."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.86, 11.8], "to": [0, 6.9], "width": 0.65},
+    {"use": "leg", "at": [6.94, 11.8], "to": [0, 6.9], "width": 0.65},
+    {"use": "block", "at": [4.4, 6.1], "w": 7.7, "h": 8, "tone": "#2b2e33", "r": 0.3, "height": 7.7},
+    {"use": "block", "at": [4.4, 10.55], "w": 8.7, "h": 3, "tone": "#34383e", "r": 0.8, "height": 8.7},
+    {"use": "block", "id": "body", "at": [4.4, 1.65], "w": 8.7, "h": 3, "tone": "#34383e", "r": 0.8, "height": 8.7, "title": {"tr": "Bobinin gövdesi", "en": "Body of the inductor"}, "info": {"tr": "Siyah kılıfın altında makara biçimli bir ferrit çekirdek ve ona sarılı bakır tel vardır. Akım geçerken enerjiyi mıknatıs alanı olarak saklar. 101, 100 µH demektir: 10 ve arkasına bir sıfır. Nokta yalnız sarımın başını gösterir.", "en": "Under the black sleeve is a ferrite core shaped like a spool with copper wire around it. While current flows it stores energy as a magnetic field. 101 means 100 µH: a 10 followed by one zero. The dot only shows where the winding starts."}},
+    {"use": "silk-path", "at": [4.4, 6.1], "w": 7, "h": 5, "width": 0.14, "color": "#4b5057", "d": "M-3.5 -2.3H3.5M-3.5 2.3H3.5"},
+    {"use": "silk-path", "at": [2.15, 6.1], "w": 0.6, "h": 0.6, "d": "M-0.3 0A0.3 0.3 0 1 0 0.3 0A0.3 0.3 0 1 0 -0.3 0z", "fill": true, "color": "#dfe3e6"},
+    {"use": "silk-text", "at": [4.75, 6.1], "text": "101", "size": 2.1, "weight": 600, "color": "#dfe3e6"}
+  ],
+  "limits": {},
+  "guide": [
+    {"text": {"tr": "Yönü yoktur; hangi bacağın nereye geldiği fark etmez.", "en": "It has no direction; it does not matter which leg goes where."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Besleme süzgeci: bobini artı kablonun içine koy. Arkasına, artı ile GND arasına 100 µF bağla. Motorun ya da çeviricinin paraziti böylece azalır.", "en": "Supply filter: put the inductor into the plus wire. Behind it connect 100 µF between plus and GND. This reduces the noise of a motor or a converter."}, "pins": ["1", "2"]},
+    {"text": {"tr": "İçinden sürekli en çok 1,1 A geçir; bu akımda yaklaşık 40 °C ısınır. 2 A civarında çekirdeği daha fazla mıknatıslanamaz ve bobin işini daha kötü yapar.", "en": "Let at most 1.1 A flow through it all the time; at that current it gets about 40 °C warmer. At around 2 A its core cannot be magnetised much further and the inductor does its job less well."}},
+    {"text": {"tr": "İçinden akım geçerken kabloyu çekersen küçük bir kıvılcım ve yüksek gerilim oluşur. Akımı bir transistörle kesiyorsan bobinin iki ucu arasına diyot koy.", "en": "If you pull the wire while current flows there is a small spark and a high voltage. If a transistor switches the current put a diode across the ends of the inductor."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "RLB series radial lead inductors datasheet, Bourns (REV. 02/26), model RLB0914-101KL", "url": "https://www.bourns.com/docs/Product-Datasheets/RLB.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Bourns RLB datasheet, page 1, RLB0914: 8.7 mm wide, 12.0 mm tall, legs 0.65 mm wide and 5.0 mm apart, here 5.08 mm; outline with a waist and dark sleeve from the drawing and the photo; page 2: print. The legs are 18 and 25 mm long and drawn shorter. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Checked for one real part, Bourns RLB0914-101KL: 0.28 Ω at most, 1.1 A and 2.1 A typical (page 6); other 100 µH coils differ a lot. The format has no name for inductance or for the current of a coil, so both stand only in the texts."}
+}

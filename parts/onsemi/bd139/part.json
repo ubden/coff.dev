@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "onsemi/bd139",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BD139",
+  "title": {"tr": "NPN transistör (BD139)", "en": "NPN transistor (BD139)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Orta büyüklükte akımlar için elektronik anahtar ve yükselteç (NPN transistör). Küçük bir motoru, birkaç röleyi ya da güçlü bir LED'i açıp kapatır.", "en": "An electronic switch and amplifier for medium currents (NPN transistor). It switches a small motor, a few relays or a strong LED."},
+  "aliases": ["transistör", "transistor", "NPN", "BD139G", "BD135", "BD137", "BJT", "TO-126", "TO-225", "güç transistörü", "power transistor", "anahtar", "yükselteç", "amplifier"],
+  "size": [7.8, 18.4],
+  "pins": [
+    {"id": "E", "at": [1.36, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her transistörde aynı değildir. Bu parçada yazılı yüze bakınca soldan sağa E, C, B; TIP120'de ise B, C, E.", "en": "The order of the legs is not the same for every transistor. With the printed side facing you this part has E, C, B from left to right, but the TIP120 has B, C, E."}, "source": "tip120"}]},
+    {"id": "C", "at": [3.9, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Gövdenin arkasındaki metal yüzey de C'ye bağlıdır. Başka bir metale değerse kısa devre olabilir.", "en": "The metal surface at the back of the body is connected to C too. If it touches other metal it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "B", "at": [6.44, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.36, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [3.9, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [6.44, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "block", "id": "body", "at": [3.9, 5.7], "w": 7.6, "h": 10.8, "tone": "#2c2f33", "r": 0.35, "height": 2.7, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "Arkasındaki metal yüzeyden ısısını atar. Çok ısınıyorsa ortadaki delikten bir soğutucuya vidalanır.", "en": "It gets rid of its heat through the metal surface at the back. If it gets too hot it is screwed to a heat sink through the hole in the middle."}},
+    {"use": "disc", "at": [3.9, 4.25], "d": 3.7, "tone": "#3b3f44", "height": 2.75},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "d": "M-1.55 0A1.55 1.55 0 1 0 1.55 0A1.55 1.55 0 1 0 -1.55 0z", "fill": true, "color": "#050607"},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "width": 0.14, "color": "#8c9299", "d": "M-1.4 0.45A1.47 1.47 0 0 0 1.4 0.45"},
+    {"use": "silk-text", "at": [3.9, 8.4], "text": "BD139", "size": 1.75, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. Kartın pini doğrudan sürerse çok daha azında kal: 5 V'luk kartta 220 Ω ile yaklaşık 180 mA, 3,3 V'luk kartta 100 mA.", "en": "The absolute upper edge. Driven by a board pin stay far below it: about 180 mA with 220 Ω from a 5 V board, 100 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 80, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BD139", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 1.25, "source": "datasheet", "where": "page 1, Maximum Ratings, total device dissipation at TA = 25 °C", "when": {"tr": "Soğutucu yokken ve çevredeki hava 25 °C iken kesin üst sınırdır. Bu kadar ısıda çok sıcak olur, dokunma.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C. It is very hot then, do not touch it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, C, B.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: E, C, B."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "Kartın pini → 220 Ω direnç → B. 5 V'luk kartta B'ye yaklaşık (5 − 1) ÷ 220 = 18 mA, 3,3 V'luk kartta 10 mA girer. Kartının pini bu kadar veremiyorsa direnci büyüt.", "en": "Board pin → 220 Ω resistor → B. On a 5 V board about (5 − 1) ÷ 220 = 18 mA goes into B, on a 3.3 V board 10 mA. If a pin of your board cannot give that much use a bigger resistor."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Yükü artı besleme ile C arasına koy. Yük bir motor ya da röle bobiniyse iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Put the load between the plus supply and C. If the load is a motor or a relay coil put a 1N4007 across its two ends, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "Ne kadar akım açabilir? B'ye giren akımı 10 ile çarp: 18 mA ile yaklaşık 180 mA'e kadar tam açılır. Daha büyük akımı doğrudan bir pinle açacaksan TIP120 ya da IRLZ44N seç.", "en": "How much current can it switch? Multiply the current into B by 10: with 18 mA it opens fully up to about 180 mA. To switch more straight from a pin choose a TIP120 or an IRLZ44N."}, "pins": ["B", "C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BD135, BD137, BD139 plastic medium-power silicon NPN transistors datasheet, onsemi (BD135/D, Rev. 18, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/bd135-d.pdf", "accessed": "2026-12-30"},
+    {"id": "tip120", "title": "TIP120, TIP121, TIP122, TIP125, TIP126, TIP127 plastic medium-power complementary silicon transistors datasheet, onsemi (TIP120/D, Rev. 10, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet BD135/D, page 4, case 77-09 (TO-225, also called TO-126): 7.4 to 7.8 mm wide, 10.6 to 11.1 mm tall, 2.4 to 3.0 mm thick, hole 2.9 to 3.3 mm wide and about 4 mm below the top edge, legs 14.5 to 16.63 mm long, order emitter, collector, base. The legs are 2.04 to 2.54 mm apart, here 2.54 mm for a breadboard, and are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 180 and 100 mA are worked out: the sheet tests full opening with a tenth of the load current at the base (page 2). The real print is longer. The order of the legs was checked for onsemi only; look at the sheet of your part if it comes from another maker."}
+}

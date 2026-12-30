@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "vishay/tsal6200",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "TSAL6200",
+  "title": {"tr": "Kızılötesi LED (TSAL6200)", "en": "Infrared LED (TSAL6200)"},
+  "category": "led",
+  "summary": {"tr": "Gözle görünmeyen kızılötesi ışık veren LED. Kendi uzaktan kumandanı yapmak için kullanılır; ışığını TSOP38238 gibi bir alıcı görür.", "en": "An LED that gives infrared light, which the eye cannot see. It is used to build your own remote control; a receiver such as the TSOP38238 sees its light."},
+  "aliases": ["IR LED", "IR", "kızılötesi", "kızılötesi verici", "infrared", "infrared emitter", "940 nm", "uzaktan kumanda", "remote control", "kumanda ledi", "TSAL6400", "5 mm"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "A", "label": "+", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. Parça yeniyken uzun olan budur.", "en": "The plus leg. On a new part it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Dirençsiz bağlama. Akımı sınırlayan bir şey kalmaz ve LED bozulur; yanıp yanmadığını gözünle de göremezsin.", "en": "Never connect it without a resistor. Nothing limits the current and the LED breaks; you cannot see with your eyes whether it is on."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. Parça yeniyken kısa olan budur ve gövdenin düz kenarı bu taraftadır.", "en": "The minus leg. On a new part it is the shorter one, and the flat edge of the body is on this side."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [-0.75, 2.4]},
+    {"use": "leg", "at": [0.88, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.88, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.63, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 5.8, "h": 5.8, "d": "M2.55 -1.38A2.9 2.9 0 1 0 2.55 1.38z", "fill": true, "color": "#5d6b80"},
+    {"use": "disc", "id": "lens", "at": [2.9, 2.9], "d": 5, "tone": "#8d9cb3", "height": 8.7, "title": {"tr": "Mavimsi gri gövde", "en": "Blue-gray body"}, "info": {"tr": "Işık buradan, dar bir demet hâlinde öne doğru çıkar. Işığı gözle görünmez, çalışırken de sönük durur. Halkanın düz kenarı eksi bacağı gösterir.", "en": "The light leaves here, in a narrow beam to the front. The eye cannot see it; it looks dark even while it works. The flat edge of the ring shows the minus leg."}},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "d": "M-0.75 -0.8h0.95v1.6h-0.95z", "fill": true, "color": "#53617a"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "d": "M0.45 -1.1h0.6v2.2h-0.6z", "fill": true, "color": "#53617a"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "width": 0.38, "color": "#f3f6fa", "d": "M-1.5 -0.88A1.75 1.75 0 0 1 -0.15 -1.75"}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.35, "source": "datasheet", "where": "page 2, Basic Characteristics, forward voltage at IF = 100 mA, tp = 20 ms: 1.35 V typical, 1.6 V max; page 3, Fig. 4: about 1.2 V at 20 mA", "when": {"tr": "Tipik değer, 100 mA'lik kısa darbede. 20 mA'de yaklaşık 1,2 V'tur.", "en": "Typical value in a short pulse of 100 mA. At 20 mA it is about 1.2 V."}},
+    "forwardMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward current; page 2, Fig. 2", "when": {"tr": "Sürekli yanarken kesin üst sınırdır, çalışma değeri değildir. Hava 60 °C'den sıcaksa daha azdır.", "en": "The absolute upper edge while it is on all the time, not a working value. It is less when the air is hotter than 60 °C."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Ters bağlanırsa dayandığı kesin üst sınır.", "en": "The absolute upper edge it survives when connected backwards."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bacaklar kesilmişse gövdenin düz kenarına bak: eksi bacak o taraftadır.", "en": "The long leg is plus, the short leg is minus. If the legs have been cut, look for the flat edge of the body: the minus leg is on that side."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Denemek için kartın pini → 220 Ω → uzun bacak, kısa bacak → GND. 5 V'luk kartta yaklaşık (5 − 1,35) ÷ 220 = 17 mA, 3,3 V'luk kartta yaklaşık 9 mA geçer. Kartının pini bu kadar veremiyorsa direnci büyüt.", "en": "To try it: board pin → 220 Ω → long leg, short leg → GND. On a 5 V board about (5 − 1.35) ÷ 220 = 17 mA flows, on a 3.3 V board about 9 mA. If a pin of your board cannot give that much use a bigger resistor."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Daha uzağa ulaşmak için bir NPN transistör (2N2222A) kullan: 5V → 68 Ω → uzun bacak, kısa bacak → transistörün C bacağı, E → GND. Kartın pini 1 kΩ ile B'ye gider. LED'den yaklaşık 50 mA geçer.", "en": "To reach further use an NPN transistor (2N2222A): 5V → 68 Ω → long leg, short leg → leg C of the transistor, E → GND. The board pin goes to B through 1 kΩ. About 50 mA flows through the LED."}, "pins": ["A", "K"]},
+    {"text": {"tr": "TSOP38238 alıcısı, saniyede yaklaşık 38 bin kez yanıp sönen ışığı görür. LED'i sürekli yakarsan alıcı bir şey göstermez; kızılötesi kütüphanesi bu yanıp sönmeyi senin yerine yapar.", "en": "The TSOP38238 receiver sees light that blinks about 38 thousand times a second. If the LED is on all the time the receiver shows nothing; an infrared library does the blinking for you."}},
+    {"text": {"tr": "Çalışıp çalışmadığını bazı telefon kameralarıyla görebilirsin: ekranda soluk mor bir ışık belirir. LED güçlü yanarken içine yakından bakma.", "en": "Some phone cameras let you check it: a pale purple light appears on the screen. Do not look into the LED from close up while a strong current flows through it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TSAL6200 high power infrared emitting diode, 940 nm, data sheet, Vishay (document 81010, Rev. 2.4, 13-Mar-14)", "url": "https://www.vishay.com/docs/81010/tsal6200.pdf", "accessed": "2026-12-30"},
+    {"id": "receiver", "title": "TSOP382.., TSOP384.. IR receiver modules for remote control systems, data sheet, Vishay (document 82491, Rev. 2.1, 27-May-2025)", "url": "https://www.vishay.com/docs/82491/tsop382.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay data sheet 81010, page 4: body 5 mm, ring 5.8 mm, 8.7 mm high, legs 2.54 mm apart, flat side at the cathode, longer leg at the anode. Blue-gray plastic: page 1. The legs are drawn shorter than they are (total length about 34 mm); the kink stands for the longer leg. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 1.2 V at 20 mA are read from a curve. The currents in the guide are worked out with 1.35 V, so the real ones are a little higher. That phone cameras show the light is common experience and not in the sheet."}
+}

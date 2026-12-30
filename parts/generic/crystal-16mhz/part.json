@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "generic/crystal-16mhz",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Crystal 16 MHz",
+  "title": {"tr": "Kristal (16 MHz)", "en": "Crystal (16 MHz)"},
+  "category": "passive",
+  "summary": {"tr": "Bir çipe çok düzenli bir saat vuruşu veren kuvars parçası. Saniyede 16 milyon kez titrer. Yanında iki küçük kondansatör ister. Hazır kartların kendi saati zaten vardır.", "en": "A piece of quartz that gives a chip a very even clock beat. It swings 16 million times each second. It needs two small capacitors next to it. Ready-made boards already have their own clock."},
+  "aliases": ["kristal", "crystal", "quartz", "kuvars", "16MHz", "16.000", "osilatör", "HC-49S", "HC49S", "HC49/US", "ABL-16.000MHZ", "XTAL", "saat kristali"],
+  "size": [11.5, 9.6],
+  "pins": [
+    {"id": "1", "at": [3.21, 9.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur. Çipin bir kristal bacağına gider, ATmega328P'de adı XTAL1'dir.", "en": "It has no direction. It goes to one crystal leg of the chip, on the ATmega328P it is called XTAL1."}, "source": "atmega328p"}, {"level": "caution", "text": {"tr": "Bu bacakla GND arasına 22 pF koy.", "en": "Put 22 pF between this leg and GND."}, "source": "atmega328p"}]},
+    {"id": "2", "at": [8.29, 9.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Çipin öbür kristal bacağına gider, ATmega328P'de adı XTAL2'dir.", "en": "It goes to the other crystal leg of the chip, on the ATmega328P it is called XTAL2."}, "source": "atmega328p"}, {"level": "caution", "text": {"tr": "Bu bacakla GND arasına da 22 pF koy. İki kondansatör aynı olmalı.", "en": "Put 22 pF between this leg and GND too. The two capacitors should be the same."}, "source": "atmega328p"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [3.21, 4], "to": [0, 5.3], "width": 0.46},
+    {"use": "leg", "at": [8.29, 4], "to": [0, 5.3], "width": 0.46},
+    {"use": "block", "at": [5.75, 2.5], "w": 11.5, "h": 5, "tone": "#a9afb6", "r": 2.45, "height": 0.5, "material": "metal"},
+    {"use": "crystal", "id": "can", "at": [5.75, 2.5], "w": 10.3, "h": 3.8, "text": "16.000", "title": {"tr": "Metal kutu", "en": "Metal can"}, "info": {"tr": "İçinde ince bir kuvars parçası vardır, gerilim verilince hep aynı hızda titrer. Üstündeki sayı MHz olarak hızıdır. Sert yere düşerse içindeki kuvars çatlayabilir.", "en": "Inside is a thin piece of quartz that always swings at the same speed when it gets a voltage. The number on it is its speed in MHz. If it falls on a hard floor the quartz inside can crack."}}
+  ],
+  "limits": {},
+  "guide": [
+    {"text": {"tr": "Arduino, ESP32 ya da Pico gibi hazır bir kart kullanıyorsan buna gerek yoktur; kartın kendi saati vardır.", "en": "If you use a ready-made board such as an Arduino, an ESP32 or a Pico you do not need this; the board has its own clock."}},
+    {"text": {"tr": "Çıplak bir çip kullanıyorsan iki bacağı çipin iki kristal bacağına bağla. Hangi bacak hangisine gelirse gelsin fark etmez.", "en": "If you use a bare chip connect the two legs to the two crystal legs of the chip. It does not matter which one goes where."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Her bacakla GND arasına 22 pF koy. Kondansatörler yoksa kristal hiç başlamayabilir ya da biraz yanlış hızda çalışır.", "en": "Put 22 pF between each leg and GND. Without the capacitors the crystal may not start at all or run at a slightly wrong speed."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Kristali ve kondansatörleri çipin hemen yanına koy, kabloları kısa tut. Uzun kablolar titreşimi bozar.", "en": "Place the crystal and the capacitors right next to the chip and keep the wires short. Long wires disturb the swinging."}},
+    {"text": {"tr": "Bacaklarına doğrudan 5 V ya da 3,3 V bağlama; titreşimi çip kendisi başlatır.", "en": "Do not connect its legs straight to 5 V or 3.3 V; the chip starts the swinging by itself."}, "pins": ["1", "2"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "ABL series HC/49US (AT49) low profile microprocessor crystal datasheet, Abracon (revised 03-31-23)", "url": "https://abracon.com/Resonators/ABL.pdf", "accessed": "2026-12-30"},
+    {"id": "atmega328p", "title": "ATmega48A/PA/88A/PA/168A/PA/328/P data sheet, Microchip (DS40002061B, 2020), pages 38 to 40: crystal at XTAL1 and XTAL2, both capacitors equal, 12 to 22 pF", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Abracon ABL datasheet, page 4: base plate 11.5 x 5.0 mm at most, can 10.3 x 3.8 mm at most and 3.5 mm high at most, legs 0.46 mm wide and 4.88 mm apart, here 5.08 mm for a breadboard. The crystal is shown from above; the legs, which really stand under the can, are drawn sticking out below so that they can be seen. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The crystal is made for a load of 18 pF. Two times 22 pF, the top of the 12 to 22 pF that Microchip names as a first guide, gives about 16 pF together with the wires, so the speed can be off by a tiny bit. What happens without the capacitors is common experience."}
+}
