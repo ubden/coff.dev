@@ -1,5 +1,5 @@
 /** Things soldered on a circuit board. All sizes in millimetres, the origin is the middle of the symbol. */
-import { darker, lighter, type Pen, type Solid } from '../pen.ts';
+import { darker, lighter, paint, type Pen, type Solid } from '../pen.ts';
 import { define } from './define.ts';
 
 const TIN = '#c8ccd1';
@@ -152,7 +152,7 @@ export const sot23 = define<{ pins?: 3 | 5 | 6 }>({
   solids: () => [{ body: 'box', at: [0, 0], size: [1.5, 2.9], z: [0.1, 1.1], material: 'chip' }],
 });
 
-const PASSIVE = { '0402': [1, 0.5], '0603': [1.6, 0.8], '0805': [2, 1.25], '1206': [3.2, 1.6], tantalum: [3.5, 2.8] } as const;
+const PASSIVE = { '0201': [0.6, 0.3], '0402': [1, 0.5], '0603': [1.6, 0.8], '0805': [2, 1.25], '1206': [3.2, 1.6], '1812': [4.5, 3.2], tantalum: [3.5, 2.8] } as const;
 
 /** Small two-terminal part, lying left to right. */
 export const passive = define<{ kind: 'c' | 'r' | 'l' | 'd' | 'fuse'; size?: keyof typeof PASSIVE }>({
@@ -244,7 +244,7 @@ export const rgbLed = define<{ size?: number }>({
   lights: (p) => [{ at: [0, 0], r: (p.size ?? 5) * 0.4, color: '#ffffff', signal: undefined }],
 });
 
-export const button = define<{ w: number; h: number; cap?: 'round' | 'square'; capSize?: number; capColor?: string; body?: 'metal' | 'black' }>({
+export const button = define<{ w: number; h: number; cap?: 'round' | 'square' | 'oval'; capSize?: number; capColor?: string; body?: 'metal' | 'black' }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     const c = p.capSize ?? Math.min(p.w, p.h) * 0.56;
@@ -252,6 +252,7 @@ export const button = define<{ w: number; h: number; cap?: 'round' | 'square'; c
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, 0.2, 2);
     pen.block(-p.w / 2, -p.h / 2, p.w, p.h, p.body === 'black' ? '#23262a' : '#c3c8cd', { r: 0.25, depth: 0.2 });
     if (p.cap === 'square') pen.block(-c / 2, -c / 2, c, c, cap, { r: 0.3, depth: 0.2 });
+    else if (p.cap === 'oval') pen.block(-c / 2, -c / 4, c, c / 2, cap, { r: c / 4, depth: 0.2 });
     else {
       pen.circle(0, 0, c / 2 + 0.18, { fill: '#7f858c' });
       pen.circle(0, 0, c / 2, { fill: { linear: [-c / 2, -c / 2, c / 2, c / 2], stops: [[0, lighter(cap, 0.28)], [0.6, cap], [1, darker(cap, 0.3)]] } });
@@ -259,9 +260,12 @@ export const button = define<{ w: number; h: number; cap?: 'round' | 'square'; c
   },
   solids: (p) => {
     const c = p.capSize ?? Math.min(p.w, p.h) * 0.56;
+    const cap = p.capColor ?? '#17191b';
     return [
       { body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, 1.6], material: p.body === 'black' ? 'plastic-black' : 'metal' },
-      { body: 'cylinder', at: [0, 0], r: c / 2, z: [1.6, 2.2], material: 'plastic-black' },
+      p.cap === 'square' || p.cap === 'oval'
+        ? { body: 'box', at: [0, 0], size: [c, p.cap === 'oval' ? c / 2 : c], z: [1.6, 2.2], material: paint(cap), radius: p.cap === 'oval' ? c / 4 : 0.3 }
+        : { body: 'cylinder', at: [0, 0], r: c / 2, z: [1.6, 2.2], material: paint(cap) },
     ];
   },
 });

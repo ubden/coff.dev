@@ -9,7 +9,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
  * and contacts of a board appear in 3D without extra work.
  */
 
-const LOOK: Record<Material, { color: string; metal?: number; rough?: number; glass?: boolean }> = {
+interface Look { color: string; metal?: number; rough?: number; glass?: boolean }
+const LOOK: Record<Exclude<Material, `#${string}`>, Look> = {
   'pcb-black': { color: '#17191b' },
   'pcb-blue': { color: '#14549c' },
   'pcb-green': { color: '#1c6b45' },
@@ -38,11 +39,13 @@ const LOOK: Record<Material, { color: string; metal?: number; rough?: number; gl
   'led-white': { color: '#f4f8ff', glass: true, rough: 0.2 },
 };
 
+const look = (m: Material): Look => (m.startsWith('#') ? { color: m, rough: 0.5 } : LOOK[m as keyof typeof LOOK]);
+
 const plain = new Map<Material, THREE.Material>();
 const material = (m: Material): THREE.Material => {
   let made = plain.get(m);
   if (!made) {
-    const l = LOOK[m];
+    const l = look(m);
     made = new THREE.MeshStandardMaterial({ color: l.color, metalness: l.metal ?? 0, roughness: l.rough ?? 0.62, ...(l.glass ? { transparent: true, opacity: 0.86 } : {}) });
     plain.set(m, made);
   }
@@ -219,7 +222,7 @@ export function makeBody(item: Item, props: PropValues | undefined): Body {
   for (const s of itemSolids(item, props)) {
     const { side, top } = build(s, base);
     put(s.solid.material, side);
-    if (top && !LOOK[s.solid.material].glass) lid(top);
+    if (top && !look(s.solid.material).glass) lid(top);
   }
 
   const parts: Body['parts'] = [];
@@ -228,7 +231,8 @@ export function makeBody(item: Item, props: PropValues | undefined): Body {
   const texture = new THREE.CanvasTexture(paintItem(item, props, step));
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
-  const face = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.5, metalness: 0.08 });
+  // The picture lies on faces of the same height; the offset keeps the two from flickering when seen from far away.
+  const face = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.5, metalness: 0.08, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8 });
   if (lids.length) parts.push({ geometry: mergeGeometries(lids), material: face });
   return {
     parts,

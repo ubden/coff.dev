@@ -5,7 +5,7 @@ These two files are the starting point for the catalogue. **They are candidates,
 | File | Rows | Collected |
 |---|---|---|
 | `boards.csv` | 227 boards | 30 December 2026 |
-| `parts.csv` | 4,789 parts: 3,423 components and 1,366 brand modules | 30 December 2026 |
+| `parts.csv` | 4,787 parts: 3,419 components and 1,368 brand modules | 30 December 2026 |
 
 ## Known problems
 

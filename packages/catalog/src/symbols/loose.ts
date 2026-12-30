@@ -1,5 +1,5 @@
 /** Loose parts and the bigger bodies found on modules. Millimetres, origin in the middle. */
-import { darker, lighter, type Pen, type Solid } from '../pen.ts';
+import { darker, lighter, paint, type Pen, type Solid } from '../pen.ts';
 import { LED_COLORS, ledMaterial, type LedColor, type LightSignal } from './board.ts';
 import { define } from './define.ts';
 
@@ -55,6 +55,9 @@ export function resistorBands(ohms: number): string[] {
   return [BANDS[Math.floor(digits / 10)]!, BANDS[digits % 10]!, times ?? '#c3c7cb', '#c9a24a'];
 }
 
+/** Left edge and half height of each colour band. */
+const BAND_AT: [number, number][] = [[-2.65, 1.16], [-1.3, 1], [-0.3, 1], [2.3, 1.13]];
+
 /** Resistor with wires, lying left to right. `span` is the distance between the wire ends. */
 export const resistor = define<{ ohms: number | string; span: number }>({
   size: (p) => [p.span, 2.6],
@@ -66,15 +69,20 @@ export const resistor = define<{ ohms: number | string; span: number }>({
     const d = 'M-3.1 -0.75Q-3.1 -1.2 -2.6 -1.2Q-2 -1.2 -1.7 -1H1.7Q2 -1.2 2.6 -1.2Q3.1 -1.2 3.1 -0.75V0.75Q3.1 1.2 2.6 1.2Q2 1.2 1.7 1H-1.7Q-2 1.2 -2.6 1.2Q-3.1 1.2 -3.1 0.75z';
     pen.path(d, { fill: { linear: [0, -1.2, 0, 1.2], stops: [[0, lighter(body, 0.45)], [0.45, body], [1, darker(body, 0.35)]] }, stroke: darker(body, 0.5), width: 0.1 });
     const bands = resistorBands(Number(p.ohms));
-    const at: [number, number][] = [[-2.65, 1.16], [-1.3, 1], [-0.3, 1], [2.3, 1.13]];
     bands.forEach((c, i) => {
-      const [x, h] = at[bands.length === 1 ? 2 : i]!;
+      const [x, h] = BAND_AT[bands.length === 1 ? 2 : i]!;
       pen.rect(x, -h, 0.5, 2 * h, { fill: { linear: [0, -h, 0, h], stops: [[0, lighter(c, 0.35)], [0.45, c], [1, darker(c, 0.35)]] } });
     });
   },
   solids: (p) => [
     { body: 'rod', from: [-p.span / 2, 0, 1.3], to: [p.span / 2, 0, 1.3], r: 0.28, material: 'metal' },
-    { body: 'rod', from: [-3.1, 0, 1.3], to: [3.1, 0, 1.3], r: 1.15, material: 'ceramic' },
+    { body: 'rod', from: [-1.9, 0, 1.3], to: [1.9, 0, 1.3], r: 1, material: paint('#d9bf93') },
+    { body: 'rod', from: [-3.1, 0, 1.3], to: [-1.8, 0, 1.3], r: 1.17, material: paint('#d9bf93') },
+    { body: 'rod', from: [1.8, 0, 1.3], to: [3.1, 0, 1.3], r: 1.17, material: paint('#d9bf93') },
+    ...resistorBands(Number(p.ohms)).map((c, i, all): Solid => {
+      const [x, h] = BAND_AT[all.length === 1 ? 2 : i]!;
+      return { body: 'rod', from: [x, 0, 1.3], to: [x + 0.5, 0, 1.3], r: h + 0.05, material: paint(c) };
+    }),
   ],
 });
 
@@ -142,7 +150,7 @@ export const knob = define<{ d: number; tone?: string; turn?: number }>({
     pen.circle(0, 0, r * 0.7, { fill: { linear: [-r, -r, r, r], stops: [[0, lighter(t, 0.42)], [1, darker(t, 0.12)]] } });
     pen.group([0, 0], -135 + 270 * (p.turn ?? 0.5), (g) => g.line([[0, -r * 0.2], [0, -r * 0.62]], '#ffffff', r * 0.11));
   },
-  solids: (p) => [{ body: 'cylinder', at: [0, 0], r: p.d / 2, z: [4, 14], material: 'plastic-blue' }],
+  solids: (p) => [{ body: 'cylinder', at: [0, 0], r: p.d / 2, z: [4, 14], material: paint(p.tone ?? '#2f7fd0') }],
 });
 
 export const buzzer = define<{ d: number }>({
@@ -156,8 +164,8 @@ export const buzzer = define<{ d: number }>({
     pen.text(-r * 0.5, -r * 0.48, '+', { size: r * 0.44, color: '#d8dcdf' });
   },
   solids: (p) => [
-    { body: 'cylinder', at: [0, 0], r: p.d / 2, z: [0, 8.5], material: 'plastic-black' },
-    { body: 'cylinder', at: [0, 0], r: p.d * 0.09, z: [8.5, 8.55], material: 'chip' },
+    { body: 'cylinder', at: [0, 0], r: p.d / 2, z: [0, 9.5], material: 'plastic-black' },
+    { body: 'cylinder', at: [0, 0], r: p.d * 0.09, z: [9.5, 9.55], material: 'chip' },
   ],
 });
 
@@ -215,7 +223,7 @@ export const vented = define<{ w: number; h: number; tone: string; height?: numb
       for (let r = 0; r < rows; r++)
         pen.rect(-p.w * 0.4 + c * cw + cw * 0.14, -p.h * 0.4 + r * rh + rh * 0.2, cw * 0.72, rh * 0.6, { r: 0.25, fill: darker(p.tone, 0.72) });
   },
-  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 6], material: p.tone.startsWith('#e') || p.tone.startsWith('#f') ? 'plastic-white' : 'plastic-blue', radius: 0.6 }],
+  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 6], material: paint(p.tone), radius: 0.6 }],
 });
 
 /** Display glass. `w` and `h` are the lit area; the frame is added around it. */
@@ -276,9 +284,9 @@ export const servo = define<{ w: number; h: number; tone?: string; angle?: numbe
     });
   },
   solids: (p) => [
-    { body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, 22.5], material: 'plastic-blue' },
-    { body: 'box', at: [0, 0], size: [p.w, p.h + 9.6], z: [15.5, 18], material: 'plastic-blue' },
-    { body: 'cylinder', at: [0, -p.h / 2 + p.w / 2], r: p.w * 0.46, z: [22.5, 26.5], material: 'plastic-blue' },
+    { body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, 22.5], material: paint(p.tone ?? '#2f6fd0') },
+    { body: 'box', at: [0, 0], size: [p.w, p.h + 9.6], z: [15.5, 18], material: paint(p.tone ?? '#2f6fd0') },
+    { body: 'cylinder', at: [0, -p.h / 2 + p.w / 2], r: p.w * 0.46, z: [22.5, 26.5], material: paint(p.tone ?? '#2f6fd0') },
     { body: 'box', at: [0, -p.h / 2 + p.w / 2 - 6.5], size: [4, 16], z: [27, 28.6], material: 'plastic-white', radius: 1.8 },
   ],
 });
@@ -320,7 +328,7 @@ export const terminal = define<{ ways: number; pitch?: number; tone?: string }>(
       pen.rect(x - t * 0.32, 2.2, t * 0.64, 1.3, { r: 0.15, fill: '#0a0c0e' });
     }
   },
-  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.ways * (p.pitch ?? 5.08), 7.8], z: [0, 9.5], material: 'plastic-blue' }],
+  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.ways * (p.pitch ?? 5.08), 7.8], z: [0, 9.5], material: paint(p.tone ?? '#2f62c4') }],
 });
 
 /** Plain body with rounded corners and printed lines: relay, module, holder. */
@@ -333,7 +341,7 @@ export const block = define<{ w: number; h: number; tone: string; r?: number; te
     const size = p.textSize ?? Math.min((p.w * 1.4) / Math.max(1, ...lines.map((s) => s.length)), (p.h * 0.6) / Math.max(1, lines.length), 3);
     lines.forEach((s, i) => pen.text(0, (i - (lines.length - 1) / 2) * size * 1.25, s, { size, color: p.textColor ?? '#ffffff', weight: 600, opacity: 0.9 }));
   },
-  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 4], material: p.material ?? 'plastic-black', radius: p.r ?? 0.3 }],
+  solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 4], material: p.material ?? paint(p.tone), radius: p.r ?? 0.3 }],
 });
 
 export const disc = define<{ d: number; tone: string; height?: number; material?: Solid['material'] }>({
@@ -343,7 +351,7 @@ export const disc = define<{ d: number; tone: string; height?: number; material?
     pen.shadow(-r, -r, p.d, p.d, r, p.height ?? 2);
     pen.circle(0, 0, r, { fill: { linear: [-r, -r, r, r], stops: [[0, lighter(p.tone, 0.3)], [0.5, p.tone], [1, darker(p.tone, 0.3)]] }, stroke: darker(p.tone, 0.5), width: 0.14 });
   },
-  solids: (p) => [{ body: 'cylinder', at: [0, 0], r: p.d / 2, z: [0, p.height ?? 2], material: p.material ?? 'plastic-black' }],
+  solids: (p) => [{ body: 'cylinder', at: [0, 0], r: p.d / 2, z: [0, p.height ?? 2], material: p.material ?? paint(p.tone) }],
 });
 
 /** Light sensitive resistor from above. */
@@ -394,7 +402,8 @@ export const cell = define<{ length: number; d: number; tone?: string; text?: st
     if (p.text) pen.text(-w * 0.12, 0, p.text, { size: h * 0.3, color: '#ffffff', weight: 700, opacity: 0.9 });
   },
   solids: (p) => [
-    { body: 'rod', from: [-p.length / 2, 0, p.d / 2], to: [p.length / 2 - 1.4, 0, p.d / 2], r: p.d / 2, material: 'plastic-black' },
+    { body: 'rod', from: [-p.length / 2, 0, p.d / 2], to: [p.length / 2 - 12, 0, p.d / 2], r: p.d / 2, material: paint(p.tone ?? '#2f3338') },
+    { body: 'rod', from: [p.length / 2 - 12, 0, p.d / 2], to: [p.length / 2 - 1.4, 0, p.d / 2], r: p.d / 2, material: paint('#cf8f3c') },
     { body: 'rod', from: [p.length / 2 - 1.4, 0, p.d / 2], to: [p.length / 2, 0, p.d / 2], r: p.d * 0.18, material: 'metal' },
   ],
 });

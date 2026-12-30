@@ -2,6 +2,7 @@ import type { Point, Text } from '../types.ts';
 import * as board from './board.ts';
 import type { SymbolDef } from './define.ts';
 import * as loose from './loose.ts';
+import * as through from './through.ts';
 
 /** Names that can stand in the "use" field of a drawing. */
 export const SYMBOLS = {
@@ -45,6 +46,21 @@ export const SYMBOLS = {
   ldr: loose.ldr,
   breadboard: loose.breadboard,
   cell: loose.cell,
+  dip: through.dip,
+  to92: through.to92,
+  to220: through.to220,
+  diode: through.diode,
+  'diode-smd': through.diodeSmd,
+  'cap-radial': through.capRadial,
+  trimmer: through.trimmer,
+  jumper: through.jumper,
+  heatsink: through.heatsink,
+  'resistor-array': through.resistorArray,
+  cable: through.cable,
+  digits: through.digits,
+  dots: through.dots,
+  stick: through.stick,
+  keypad: through.keypad,
 } as const;
 
 export type SymbolName = keyof typeof SYMBOLS;

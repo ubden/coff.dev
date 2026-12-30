@@ -1879,7 +1879,7 @@ Mantık,Texas Instruments,74395,component,mantik_kaydirma,guide,DIP-14/16,https:
 Mantık,Texas Instruments,74398,component,mantik_cozucu,guide,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/74xx.kicad_symdir/74LS398.kicad_sym
 Mantık,Texas Instruments,74399,component,mantik_cozucu,guide,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/74xx.kicad_symdir/74LS399.kicad_sym
 Mantık,Texas Instruments,7440,component,mantik_kapi,guide,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/74xx.kicad_symdir/74LS40.kicad_sym
-Mantık,Texas Instruments,744051,component,mantik_cozucu,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/74xx.kicad_symdir/74HC4051.kicad_sym
+Mantık,Texas Instruments,744051,component,analog_anahtar,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/74xx.kicad_symdir/74HC4051.kicad_sym
 Mantık,Texas Instruments,7442,component,mantik_cozucu,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/74xx.kicad_symdir/74LS42.kicad_sym
 Mantık,Texas Instruments,7446,component,seg7_cozucu,guide,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/74xx.kicad_symdir/74LS46.kicad_sym
 Mantık,Texas Instruments,74469,component,mantik_sayac,guide,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/74xx.kicad_symdir/74469.kicad_sym
@@ -1939,9 +1939,9 @@ Mantık,çoklu/genel,4044,component,mantik_ff,simulate,DIP-14/16,https://github.
 Mantık,çoklu/genel,4046,component,mantik_diger,guide,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4046.kicad_sym
 Mantık,çoklu/genel,4049,component,mantik_tampon,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4049.kicad_sym
 Mantık,çoklu/genel,4050,component,mantik_tampon,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4050.kicad_sym
-Mantık,çoklu/genel,4051,component,mantik_cozucu,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4051.kicad_sym
-Mantık,çoklu/genel,4052,component,mantik_cozucu,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4052.kicad_sym
-Mantık,çoklu/genel,4053,component,mantik_cozucu,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4053.kicad_sym
+Mantık,çoklu/genel,4051,component,analog_anahtar,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4051.kicad_sym
+Mantık,çoklu/genel,4052,component,analog_anahtar,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4052.kicad_sym
+Mantık,çoklu/genel,4053,component,analog_anahtar,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4053.kicad_sym
 Mantık,çoklu/genel,4063,component,mantik_aritmetik,simulate,DIP-14/16,https://github.com/repath-sim/repath/blob/main/web/src/lib/schematic/chip-list.ts
 Mantık,çoklu/genel,4069,component,mantik_kapi,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4069.kicad_sym
 Mantık,çoklu/genel,4070,component,mantik_kapi,simulate,DIP-14/16,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/4xxx.kicad_symdir/4070.kicad_sym
@@ -2165,14 +2165,14 @@ Modül: arayüz,Adafruit,TCA8418 Keypad Matrix and GPIO Expander Breakout (PID 4
 Modül: arayüz,Adafruit,Wiz5500 Ethernet Co-Processor Breakout Board (PID 6348),module,ethernet_spi,guide,modul-8pin,https://www.adafruit.com/product/6348
 Modül: arayüz,DFRobot,2-Channel Level Converter (DFR0911),module,rs232_485,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0911/
 Modül: arayüz,DFRobot,Fermion: LTC4316 I2C Address Shifter Module (DFR1185),module,i2c_coklayici,simulate,modul-4pin,https://wiki.dfrobot.com/dfr1185/
-Modül: arayüz,DFRobot,Fermion: TXS0104E 4-Bit Level Translator (DFR0843),module,rs232_485,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0843/
-Modül: arayüz,DFRobot,Fermion: TXS0108E 8-Bit Level Translator (DFR0844),module,rs232_485,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0844/
+Modül: arayüz,DFRobot,Fermion: TXS0104E 4-Bit Level Translator (DFR0843),module,seviye_cevirici,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0843/
+Modül: arayüz,DFRobot,Fermion: TXS0108E 8-Bit Level Translator (DFR0844),module,seviye_cevirici,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0844/
 Modül: arayüz,DFRobot,"Fermion: URM37 Ultrasonic Distance Sensor Breakout (2～800cm, RS232 / UART) (SEN0001)",module,rs232_485,simulate,modul-4pin,https://wiki.dfrobot.com/sen0001/
 Modül: arayüz,DFRobot,Gravity: Digital 1-to-8 I2C Multiplexer (DFR0576),module,i2c_coklayici,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0576/
 Modül: arayüz,DFRobot,Gravity: I2C to Dual UART Module (DFR0627),module,gpio_genisletici,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0627/
 Modül: arayüz,DFRobot,Gravity: LTC4316 I2C Address Shifter (DFR1193),module,i2c_coklayici,simulate,modul-4pin,https://wiki.dfrobot.com/dfr1193/
 Modül: arayüz,DFRobot,Gravity: Shiftout Module (DFR0072),module,gpio_genisletici,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0072/
-Modül: arayüz,Joy-IT KY,KY-051 voltage level translator,module,rs232_485,simulate,modul-4pin,https://sensorkit.joy-it.net/en/sensors/ky-051
+Modül: arayüz,Joy-IT KY,KY-051 voltage level translator,module,seviye_cevirici,simulate,modul-4pin,https://sensorkit.joy-it.net/en/sensors/ky-051
 Modül: arayüz,M5Stack,Unit CAN,module,can_denetleyici,guide,modul-4pin,https://docs.m5stack.com/en/unit/Unit_CAN
 Modül: arayüz,M5Stack,Unit DMX,module,rs232_485,simulate,modul-4pin,https://docs.m5stack.com/en/unit/Unit_DMX
 Modül: arayüz,M5Stack,Unit EXT.IO2,module,gpio_genisletici,simulate,modul-4pin,https://docs.m5stack.com/en/unit/Unit_EXT.IO2
@@ -2792,7 +2792,7 @@ Modül: motor,DFRobot,Gravity: Haptic Motor Driver for LRA Motors (DRI0056),modu
 Modül: motor,DFRobot,Gravity: MOSFET Power Controller (DFR0457),module,bldc_surucu,guide,modul-6pin,https://wiki.dfrobot.com/dfr0457/
 Modül: motor,DFRobot,Gravity: N20 Micro Metal Gear Motor (DFR1114),module,h_koprusu,simulate,modul-6pin,https://wiki.dfrobot.com/dfr1114/
 Modül: motor,DFRobot,Gravity: Vibration Motor Module For Arduino (DFR0440),module,dc_motor,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0440/
-Modül: motor,DFRobot,MDV 2x2A DC Motor Controller (L298N) (DRI0002),module,bldc_surucu,guide,modul-6pin,https://wiki.dfrobot.com/dri0002/
+Modül: motor,DFRobot,MDV 2x2A DC Motor Controller (L298N) (DRI0002),module,h_koprusu,simulate,modul-6pin,https://wiki.dfrobot.com/dri0002/
 Modül: motor,DFRobot,PPM 2x3A DC Motor Driver (DFR0513),module,h_koprusu,simulate,modul-6pin,https://wiki.dfrobot.com/dfr0513/
 Modül: motor,DFRobot,Sabertooth Dual 32A DC Motor Driver (DRI0004),module,h_koprusu,simulate,modul-6pin,https://wiki.dfrobot.com/dri0004/
 Modül: motor,DFRobot,TB6600 Stepper Motor Driver: Precision & Protection (DRI0043),module,adim_surucu,simulate,modul-16pin,https://wiki.dfrobot.com/dri0043/
@@ -3033,7 +3033,7 @@ Modül: ses,Adafruit,Silicon MEMS Microphone Breakout - SPW2430 (PID 2716),modul
 Modül: ses,Adafruit,STEMMA Piezo Driver Amp - PAM8904 (PID 5791),module,ses_amfi,simulate,modul-4pin,https://www.adafruit.com/product/5791
 Modül: ses,Adafruit,STEMMA Speaker - Plug and Play Audio Amplifier (PID 3885),module,ses_amfi,simulate,modul-4pin,https://www.adafruit.com/product/3885
 Modül: ses,Adafruit,TLV320DAC3100 - I2S DAC with Headphone and Speaker Out (PID 6309),module,ses_i2s_dac,guide,modul-5pin,https://www.adafruit.com/product/6309
-Modül: ses,DFRobot,DFPlayer Pro: Dual Channel MP3 Module w/ 128MB Storage (DFR0768),module,ses_sentez,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0768/
+Modül: ses,DFRobot,DFPlayer Pro: Dual Channel MP3 Module w/ 128MB Storage (DFR0768),module,mp3_uart,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0768/
 Modül: ses,DFRobot,Fermion: MEMS Microphone Module (SEN0487),module,ses_mikrofon_analog,simulate,modul-3pin,https://wiki.dfrobot.com/sen0487/
 Modül: ses,DFRobot,Gravity: 386AMP Audio Amplifier Module (DFR0064),module,ses_amfi,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0064/
 Modül: ses,DFRobot,"Gravity: MP3 Player Module with 8MB Storage (UART, Mono) (DFR0534)",module,ses_sentez,simulate,modul-4pin,https://wiki.dfrobot.com/dfr0534/
@@ -3785,8 +3785,7 @@ Sensör: görüntü,ovti,OV9655,component,kamera,guide,FPC-24,"https://github.co
 Sensör: görüntü,sony,IMX219,component,kamera,guide,FPC-24,"https://github.com/zephyrproject-rtos/zephyr/blob/main/dts/bindings/video/sony,imx219.yaml"
 Sensör: görüntü,çoklu/genel,AR0144,component,kamera,guide,FPC-24,https://www.motorobit.com/ar0144-2mp-stereo-usb-kamera-modulu
 Sensör: görüntü,çoklu/genel,GC0307,component,kamera,guide,FPC-24,https://www.adafruit.com/product/5733
-Sensör: görüntü,çoklu/genel,HUSKYLENS,component,kamera,guide,FPC-24,https://www.robotistan.com/gravity-huskylens-yapay-zekali-goruntu-isleme-sensoru
-Sensör: görüntü,çoklu/genel,HUSKYLENS 2,component,kamera,guide,FPC-24,https://www.robotistan.com/gravity-huskylens-2-yapay-zeka-goruntu-isleme-sensoru-ai-vision
+Modül: görüntü,DFRobot,Gravity: HuskyLens (SEN0305),module,kamera,drawing,modul-4pin,https://wiki.dfrobot.com/sen0305/
 Sensör: görüntü,çoklu/genel,IMX477,component,kamera,guide,FPC-24,https://www.robotistan.com/jetson-nano-imx477-160-123mp-kamera
 Sensör: görüntü,çoklu/genel,LEPTON,component,kamera,guide,TO-39,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/Sensor_Optical.kicad_symdir/Flir_LEPTON.kicad_sym
 Sensör: görüntü,çoklu/genel,OV3660,component,kamera,guide,FPC-24,https://www.robotistan.com/esp32-cam-gelistirme-karti-ov3660
@@ -4506,8 +4505,7 @@ Ses,çoklu/genel,CS8406,component,ses_i2s_dac,guide,TSSOP-20,https://gitlab.com/
 Ses,çoklu/genel,CS8414,component,ses_i2s_dac,guide,SOIC-28W,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/Audio.kicad_symdir/CS8414.kicad_sym
 Ses,çoklu/genel,CS8416,component,ses_i2s_dac,guide,QFN-28-1EP,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/Audio.kicad_symdir/CS8416-xNZ.kicad_sym
 Ses,çoklu/genel,CS8420,component,ses_i2s_dac,guide,SOIC-28W,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/Audio.kicad_symdir/CS8420.kicad_sym
-Ses,çoklu/genel,DFPLAYER MINI,component,mp3_uart,simulate,DIP-16,https://www.sparkfun.com/dfrobot-dfr0768-dfplayer-pro-module.html
-Ses,çoklu/genel,DFPLAYER PRO,component,mp3_uart,simulate,DIP-16,https://github.com/adafruit/CircuitPython_Community_Bundle/tree/main/libraries/drivers/df1201s
+Modül: ses,DFRobot,DFPlayer Mini (DFR0299),module,mp3_uart,simulate,DIP-16,https://wiki.dfrobot.com/dfr0299/
 Ses,çoklu/genel,ES8388,component,ses_i2s_dac,guide,QFN-28-1EP,https://gitlab.com/kicad/libraries/kicad-symbols/-/blob/376356ea02d4656444ba9ed294ebfa28556195c9/Audio.kicad_symdir/ES8388.kicad_sym
 Ses,çoklu/genel,ICS-40180,component,ses_mikrofon_analog,simulate,metal-kapsul,https://www.sparkfun.com/sparkfun-analog-mems-microphone-breakout-ics-40180.html
 Ses,çoklu/genel,IM67D130,component,ses_mikrofon_i2s,guide,LGA-6,https://components101.com/news/high-performance-xensiv-im67d130a-mems-microphone-harsh-automotive-applications

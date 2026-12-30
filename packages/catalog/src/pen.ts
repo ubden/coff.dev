@@ -71,7 +71,9 @@ export type Material =
   | 'led-green'
   | 'led-blue'
   | 'led-yellow'
-  | 'led-white';
+  | 'led-white'
+  /** Plastic or paint of this colour. */
+  | `#${string}`;
 
 export type Solid =
   | { body: 'box'; at: [number, number]; size: [number, number]; z: [from: number, to: number]; material: Material; radius?: number }
@@ -111,6 +113,9 @@ export function mix(a: string, b: string, t: number): string {
       .join('')
   );
 }
+
+/** A 3D body in the same colour as its drawing. */
+export const paint = (color: string): Material => (color.startsWith('#') ? (color as `#${string}`) : 'plastic-black');
 
 export const lighter = (c: string, t: number): string => mix(c, '#ffffff', t);
 export const darker = (c: string, t: number): string => mix(c, '#000000', t);
