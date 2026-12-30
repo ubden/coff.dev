@@ -317,7 +317,11 @@ export function ItemNow(props: Place) {
   const number = useNumber();
   const facts = useFacts(item, placed.uid, solved);
   const stands = run.stands(placed.uid);
-  if (stands !== undefined) facts.push([text(T.stands), `${Math.round(stands)}°`]);
+  if (stands?.perMinute !== undefined) {
+    // Three digits are enough, the rest only flickers.
+    const speed = Math.abs(stands.perMinute);
+    facts.push([text(T.speed), `${number(speed < 1 ? 0 : Number(speed.toPrecision(3)))} ${text(T.perMinute)}`]);
+  } else if (stands) facts.push([text(T.stands), `${Math.round(stands.shows)}°`]);
   const hertz = run.sounds.get(placed.uid)?.hertz;
   const note = hertz && noteOf(hertz);
   if (hertz) facts.push([text(T.sound), `${number(Math.round(hertz))} Hz${note ? ` (${text(note)})` : ''}`]);

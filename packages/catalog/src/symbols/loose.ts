@@ -314,8 +314,10 @@ export const servo = define<{ w: number; h: number; tone?: string; angle?: numbe
 /**
  * The shaft of a motor from above. `arm`: a white arm of this length sits on it, otherwise a small red mark
  * shows how it turns. `flat`: how wide the shaft is where it is filed off. `cut`: how much is filed off one side only.
+ * `cross`: a small wheel with four spokes. It stands for the end of a shaft that lies on its side, as seen from
+ * its front, because from above nobody could see such a shaft turn.
  */
-export const shaft = define<{ d: number; from?: number; height: number; tone?: string; flat?: number; cut?: number; arm?: number }>({
+export const shaft = define<{ d: number; from?: number; height: number; tone?: string; flat?: number; cut?: number; arm?: number; cross?: true }>({
   size: (p) => [p.d, p.d],
   draw: () => undefined,
   turns: (p) => {
@@ -333,6 +335,10 @@ export const shaft = define<{ d: number; from?: number; height: number; tone?: s
         if (p.cut) {
           const [cx, cy] = [r - p.cut, Math.sqrt(r * r - (r - p.cut) ** 2)];
           pen.path(`M${cx} ${-cy}A${r} ${r} 0 0 1 ${cx} ${cy}z`, { fill: darker(tone, 0.45) });
+        }
+        if (p.cross) {
+          pen.circle(0, 0, r * 0.8, { fill: darker(tone, 0.35) });
+          for (const [x, y] of [[r * 0.8, 0], [0, r * 0.8]] as const) pen.line([[-x, -y], [x, y]], tone, r * 0.26);
         }
         if (p.arm) arm(pen, p.arm);
         else pen.line([[0, -r * 0.86], [0, 0]], '#e0352b', Math.max(0.35, r * 0.26));
@@ -385,8 +391,8 @@ export const terminal = define<{ ways: number; pitch?: number; tone?: string }>(
   solids: (p) => [{ body: 'box', at: [0, 0], size: [p.ways * (p.pitch ?? 5.08), 7.8], z: [0, 9.5], material: paint(p.tone ?? '#2f62c4') }],
 });
 
-/** Plain body with rounded corners and printed lines: relay, module, holder. */
-export const block = define<{ w: number; h: number; tone: string; r?: number; text?: string[]; textColor?: string; textSize?: number; height?: number; material?: Solid['material'] }>({
+/** Plain body with rounded corners and printed lines: relay, module, holder. With `light` all of it shines, in the colour `shines`. */
+export const block = define<{ w: number; h: number; tone: string; r?: number; text?: string[]; textColor?: string; textSize?: number; height?: number; material?: Solid['material']; light?: LightSignal; shines?: LedColor }>({
   size: (p) => [p.w, p.h],
   draw: (pen, p) => {
     pen.shadow(-p.w / 2, -p.h / 2, p.w, p.h, p.r ?? 0.3, p.height ?? 4);
@@ -396,6 +402,13 @@ export const block = define<{ w: number; h: number; tone: string; r?: number; te
     lines.forEach((s, i) => pen.text(0, (i - (lines.length - 1) / 2) * size * 1.25, s, { size, color: p.textColor ?? '#ffffff', weight: 600, opacity: 0.9 }));
   },
   solids: (p) => [{ body: 'box', at: [0, 0], size: [p.w, p.h], z: [0, p.height ?? 4], material: p.material ?? paint(p.tone), radius: p.r ?? 0.3 }],
+  lights: (p) => {
+    if (!p.light) return [];
+    // A line from end to end with round ends, as wide as the narrow side.
+    const r = Math.min(p.w, p.h) / 2;
+    const [x, y] = [p.w / 2 - r, p.h / 2 - r];
+    return [{ at: [-x, -y], to: [x, y], r, color: LED_COLORS[p.shines ?? 'white'], signal: p.light }];
+  },
 });
 
 export const disc = define<{ d: number; tone: string; height?: number; material?: Solid['material'] }>({

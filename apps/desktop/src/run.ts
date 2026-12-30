@@ -113,9 +113,9 @@ export class Run {
 
   private senses = (uid: string, sense: SenseName): boolean => !!this.itemOf(uid)?.senses?.some((s) => s.id === sense);
 
-  /** How a motor stands or how far a knob was turned, in degrees, as the maker counts them. */
-  stands(uid: string): number | undefined {
-    return this.bench.turn(uid)?.shows;
+  /** How a motor stands or how far a knob was turned, in degrees as the maker counts them, and how fast it runs. */
+  stands(uid: string): ReturnType<Bench['turn']> {
+    return this.bench.turn(uid);
   }
 
   /** The board at work on its program. */

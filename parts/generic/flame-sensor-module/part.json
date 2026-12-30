@@ -68,6 +68,8 @@
     "supplyVoltsMin": {"value": 3.3, "source": "einstronic", "where": "Product page, operating voltage 3.3 - 5 V"},
     "supplyVoltsMax": {"value": 5, "source": "einstronic", "where": "Product page, operating voltage 3.3 - 5 V", "when": {"tr": "Satıcının modül için verdiği aralığın üst ucu.", "en": "Upper end of the range the shop gives for the module."}}
   },
+  "senses": [{"id": "flame"}],
+  "works": {"as": "sensor", "gives": {"DO": {"of": "flame", "at": [[49, 1], [50, 0]], "share": true, "ohms": 10000, "sinks": 38}, "AO": {"of": "flame", "at": [[0, 1], [100, 0.05]], "share": true, "ohms": 10000}}, "source": "blue3", "where": "DO goes to 0 with a flame and has 10 kΩ to plus. AO near the supply without a flame and lower with it as on the KY-026; its lowest value is an example"},
   "guide": [
     {"text": {"tr": "VCC pinini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "Alev var mı, yok mu bilgisi yetiyorsa DO pinini bir dijital pine bağla.", "en": "If flame or no flame is all you need, connect DO to a digital pin."}, "pins": ["DO"]},

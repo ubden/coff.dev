@@ -42,7 +42,7 @@
     {"use": "silk-frame", "at": [19.1, 8.9], "w": 3, "h": 1.6, "width": 0.15},
     {"use": "silk-text", "at": [7.75, 9.1], "text": "Touch Sensor", "size": 1.95, "weight": 500},
     {"use": "silk-text", "at": [2.4, 11.2], "text": "v1.0", "size": 1.2},
-    {"use": "silk-frame", "id": "pad", "at": [11.5, 16.35], "w": 12, "h": 12, "r": 6, "width": 0.28, "title": {"tr": "Dokunma alanı", "en": "Touch area"}, "info": {"tr": "Parmağını buraya koy. Dokunmayı algılayan bakır yüzey ince bir boyanın altındadır, bu yüzden metale değmen gerekmez.", "en": "Put your finger here. The copper that senses your touch lies under a thin layer of paint, so you do not need to touch metal."}},
+    {"use": "silk-frame", "id": "pad", "hand": "feel:touch", "at": [11.5, 16.35], "w": 12, "h": 12, "r": 6, "width": 0.28, "title": {"tr": "Dokunma alanı", "en": "Touch area"}, "info": {"tr": "Parmağını buraya koy. Dokunmayı algılayan bakır yüzey ince bir boyanın altındadır, bu yüzden metale değmen gerekmez.", "en": "Put your finger here. The copper that senses your touch lies under a thin layer of paint, so you do not need to touch metal."}},
     {"use": "silk-frame", "at": [11.5, 16.35], "w": 11, "h": 11, "r": 5.5, "width": 0.22},
     {"use": "silk-frame", "at": [11.5, 16.35], "w": 9.8, "h": 9.8, "r": 4.9, "width": 0.22},
     {"use": "silk-frame", "at": [11.5, 16.35], "w": 8.2, "h": 8.2, "r": 4.1, "width": 0.22},
@@ -55,6 +55,8 @@
     "supplyVoltsMax": {"value": 5.5, "source": "handson", "where": "Page 1, operating voltage 2.0 ~ 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu. Çipin kesin sınırı da 5,5 V'tur, üstüne çıkma.", "en": "Upper end of the working range. The absolute limit of the chip is 5.5 V as well, so do not go above it."}},
     "ioMilliampsSafe": {"value": 4, "source": "tontek", "where": "Page 3, DC/AC characteristics, output port source current, typical 4 mA at VDD = 3 V, VOH = 2.4 V", "when": {"tr": "Çip 3 V ile çalışırken SIG pininin verdiği tipik akım. Bir LED'i ancak sönük yakar, röle ya da motor çalıştırmaz.", "en": "Typical current SIG gives while the chip runs on 3 V. It lights an LED only dimly and does not run a relay or motor."}}
   },
+  "senses": [{"id": "touch"}],
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "touch", "at": [[0, 0], [1, 1]], "share": true, "ohms": 150}}, "source": "tontek", "where": "Page 3, output current typical 4 mA at VDD 3 V and VOH 2.4 V, which makes 150 Ω"},
   "guide": [
     {"text": {"tr": "VCC pinini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, GND'ye gider.", "en": "Connect VCC to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "SIG pinini istediğin bir dijital pine bağla. Ek direnç gerekmez.", "en": "Connect SIG to any digital pin. No extra resistor is needed."}, "pins": ["SIG"]},

@@ -57,6 +57,8 @@
     "supplyVoltsMax": {"value": 5.5, "source": "wiki", "where": "Specification, operating voltage 3.3 ~ 5.5 VDC"},
     "supplyMilliamps": {"value": 5, "source": "wiki", "where": "Specification, operating current 5 mA"}
   },
+  "senses": [{"id": "moisture"}],
+  "works": {"as": "sensor", "gives": {"A": {"of": "moisture", "at": [[0, 2.54], [100, 1.27]], "ohms": 10000}}, "source": "guide", "where": "Example values on a 5 V Uno: 520 of 1023 in air and 260 in water. The 10 kΩ are R2 in the circuit diagram"},
   "guide": [
     {"text": {"tr": "Kabloyu yuvaya tak. Siyah teli kontrol kartının GND pinine, kırmızı teli 3,3 V ya da 5 V pinine bağla.", "en": "Plug the cable into the socket. Connect the black wire to GND and the red wire to 3.3 V or 5 V of the control board."}, "pins": ["GND", "VCC"]},
     {"text": {"tr": "Sarı teli bir analog girişe bağla: Uno'da A0, ESP32'de 34 gibi bir ADC1 pini. Çıkış en çok 3 V olduğu için ikisine de doğrudan bağlanır.", "en": "Connect the yellow wire to an analog input: A0 on an Uno, an ADC1 pin such as 34 on an ESP32. The output is 3 V at most, so it connects directly to both."}, "pins": ["A"]},

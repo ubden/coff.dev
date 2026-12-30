@@ -20,8 +20,17 @@ export interface Works {
   gives?: Record<string, Gives>;
   /** For motors that go to a place. */
   turns?: Turns;
+  /**
+   * For "motor": turns in a minute without a load at some voltages, small ones first. The first pair is the
+   * voltage at which it just stands still, so it has 0 turns. Above the last pair it goes on along the same line.
+   */
+  spins?: [volts: number, turns: number][];
+  /** For "photodiode": microamperes that light lets through, at some values of `lux`. Flat outside. */
+  light?: [lux: number, microamps: number][];
   /** For "step-driver": the parts of a step by the number at `size`: [1, 2, 4, 8, …]. */
   sizes?: number[];
+  /** For "step-driver": the amperes to which the small knob on the board sets the current of a coil. */
+  amps?: number;
   /** Id of an entry in sources. */
   source: string;
   /** Page, table or section in that source. */
@@ -51,8 +60,14 @@ export interface Gives {
   share?: true;
   /** Resistance of the output. */
   ohms: number;
+  /** Resistance while it pulls to ground, where that is another one: an open collector with a resistor to plus. */
+  sinks?: number;
   /** Seconds that the output keeps its largest value, for example after somebody moved. */
   holds?: number;
+  /** Seconds after `holds` in which it notices nothing. */
+  rests?: number;
+  /** Times in a second that the output goes to its first value and back, as the signal of a microphone does. */
+  swings?: number;
 }
 
 export interface Turns {
@@ -111,8 +126,15 @@ export const WORKS = {
   servo: { signal: 'one' },
   /** The coils in the order of the steps. With `common` they share one leg, otherwise each coil has two ends one after the other. */
   stepper: { coils: 'many', common: 'maybe' },
-  /** Moves the current in two coils on by one step at each pulse. `size`: pins that choose smaller steps, lowest bit first. */
-  'step-driver': { step: 'one', direction: 'one', size: 'some', off: 'maybe', sleep: 'maybe', reset: 'maybe', power: 'one', out: 'many' },
+  /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. */
+  motor: { plus: 'one', minus: 'one' },
+  /** Lets a current through from its cathode to its anode that grows with the light, see `light`. */
+  photodiode: { anode: 'one', cathode: 'one' },
+  /**
+   * Moves the current in two coils on by one step at each pulse. `size`: pins that choose smaller steps, lowest
+   * bit first; `fault`: joined to `sleep` with 10 kΩ on the board, so it is 1 while the driver is awake.
+   */
+  'step-driver': { step: 'one', direction: 'one', size: 'some', off: 'maybe', sleep: 'maybe', reset: 'maybe', fault: 'maybe', power: 'one', out: 'many' },
   /** Two contacts to ground that close one after the other while the knob turns. */
   encoder: { a: 'one', b: 'one' },
   /** Joins each pin of `high` with its partner of `low`, two sides with different voltages. */
@@ -179,7 +201,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'levels', 'open', 'drive', 'gives', 'turns', 'sizes', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -208,7 +230,10 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   for (const [out, g] of Object.entries(works.gives ?? {})) {
     if (!pins.has(out)) bad(`pin "${out}" does not exist`);
     if (!senses.has(g.of)) bad(`"${out}" shows "${g.of}", which is not in "senses"`);
+    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'ohms', 'sinks', 'holds', 'rests', 'swings'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
     if (!(g.ohms > 0)) bad(`"${out}" needs the resistance of the output`);
+    for (const key of ['sinks', 'holds', 'rests', 'swings'] as const) if (g[key] !== undefined && !(g[key] > 0)) bad(`"${key}" at "${out}" has to be larger than 0`);
+    if ((g.rests && !g.holds) || (g.swings && g.holds)) bad(`"${out}" cannot do both: "rests" goes with "holds", and "swings" stands alone`);
     if (!(g.at?.length >= 2) || g.at.some(([x, v], i) => !(v >= 0) || (g.share && v > 1) || (i > 0 && x <= g.at[i - 1]![0]))) bad(`"${out}" needs two pairs or more with rising values`);
   }
   if (['servo', 'stepper'].includes(works.as) !== !!works.turns) bad('"turns" belongs to a servo or a stepper');
@@ -216,6 +241,11 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
     const { pulse, degrees, speed } = works.turns;
     if (!(degrees > 0) || !(speed > 0) || (works.as === 'servo') !== !!pulse || (pulse && !(pulse[0] < pulse[1]))) bad('"turns" needs "degrees", "speed" and for a servo a rising "pulse"');
   }
+  if ((works.as === 'motor') !== !!works.spins) bad('"spins" belongs to the behaviour "motor"');
+  if (works.spins && (works.spins.length < 2 || works.spins[0]![1] !== 0 || !rises(works.spins))) bad('"spins" needs two rising pairs or more, and the first one has 0 turns');
+  if ((works.as === 'photodiode') !== !!works.light) bad('"light" belongs to the behaviour "photodiode"');
+  if (works.light && (works.light.length < 2 || !rises(works.light) || !senses.has('lux'))) bad('"light" needs two rising pairs or more, and "lux" in "senses"');
+  if (works.amps !== undefined && (works.as !== 'step-driver' || !(works.amps > 0))) bad('"amps" is the current of a "step-driver"');
   for (const d of works.drive ?? []) {
     if (!(d.supply > 0)) bad('"drive" needs the supply voltage');
     if (!d.high && !d.low) bad('"drive" needs "high" or "low"');
@@ -229,6 +259,9 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
     }
   }
 }
+
+/** Both numbers of each pair are larger than those of the pair before. */
+const rises = (pairs: readonly (readonly [number, number])[]): boolean => pairs.every(([x, y], i) => x >= 0 && y >= 0 && (i === 0 || (x > pairs[i - 1]![0] && y > pairs[i - 1]![1])));
 
 /** Behaviours that make no sense without the strength of their outputs. */
 const NEEDS_DRIVE: ReadonlySet<string> = new Set(['gates', 'timer', 'ring-counter', 'shift-out', 'shift-in', 'decoder', 'digit-driver', 'flip-flops', 'comparators', 'amplifiers', 'pull-downs', 'half-bridges', 'h-bridges', 'selector', 'step-driver']);

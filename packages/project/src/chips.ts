@@ -44,6 +44,8 @@ export interface Chip {
 export interface Turn {
   turn: number;
   shows: number;
+  /** Real turns in a minute of a motor that runs on, below zero when it runs the other way. */
+  perMinute?: number;
 }
 
 export type Level = boolean | undefined;

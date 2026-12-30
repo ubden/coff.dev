@@ -86,7 +86,7 @@ Boards also name the speed and memory of their main chip: `clockMegahertz`, `fla
 }
 ```
 
-- `as`: one of the behaviours in [works.ts](../packages/catalog/src/works.ts), with a sentence about each: `gates`, `timer`, `ring-counter`, `shift-out`, `shift-in`, `decoder`, `digit-driver`, `flip-flops`, `comparators`, `amplifiers`, `pull-downs`, `half-bridges`, `h-bridges`, `selector`, `sensor`, `ranger`, `servo`, `stepper`, `step-driver`, `encoder` and `level-shifter`.
+- `as`: one of the behaviours in [works.ts](../packages/catalog/src/works.ts), with a sentence about each: `gates`, `timer`, `ring-counter`, `shift-out`, `shift-in`, `decoder`, `digit-driver`, `flip-flops`, `comparators`, `amplifiers`, `pull-downs`, `half-bridges`, `h-bridges`, `selector`, `sensor`, `ranger`, `servo`, `motor`, `stepper`, `step-driver`, `photodiode`, `encoder` and `level-shifter`.
 - `pins`: which pin does which job, one name or a list. The jobs of each behaviour are in the same file. Lists that belong together stand in the same order: the first input belongs to the first output.
 - `drive`: how strong the outputs are. Each pair is the voltage that the output loses and the current in mA that flows then, both rising. `high` counts from the supply down, `low` from ground up. In the example a pin that is 1 loses 0.2 V at 4 mA, so 4.3 V are left of 4.5 V. Take the typical values of the datasheet, not the guaranteed ones: the app shows what usually happens. Give several supplies when the datasheet has them; the app works out the ones in between. A first pair with 0 mA says that nothing flows below that voltage.
 - `levels`: when an input changes to 1 (`up`) and back to 0 (`down`), as a share of the supply or, with `"of": "volts"`, in volts. Needed for Schmitt triggers and for inputs that do not follow the supply. Without it an input changes at half the supply.
@@ -95,6 +95,9 @@ Boards also name the speed and memory of their main chip: `clockMegahertz`, `fla
 - `gives`: for a `sensor`, what each output does for each value of the surroundings, for example 10 mV for each degree. Points in between are worked out.
 - `turns`: for motors, how far and how fast they turn, and which pulse means which angle.
 
+- `spins`: for a `motor`, turns a minute without a load at some voltages. The first pair has 0 turns and is the voltage at which the motor just stands still.
+- `light`: for a `photodiode`, microamperes at some values of lux.
+- `sizes` and `amps`: for a `step-driver`, the parts of a step for each setting of its pins, and the current that the knob on the board is set to.
 A new behaviour is a function in [chips.ts](../packages/project/src/chips.ts) or, for things that move or feel, in [movers.ts](../packages/project/src/movers.ts). It needs a test with a real part from the catalogue.
 
 ### Parts that understand messages

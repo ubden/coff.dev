@@ -16,7 +16,7 @@ const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
-const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper']);
+const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper', 'motor', 'photodiode']);
 
 /** Checks one file. Returns the problems in plain words; an empty list means the file is fine. */
 export function validateItem(data: unknown, folder?: string): string[] {

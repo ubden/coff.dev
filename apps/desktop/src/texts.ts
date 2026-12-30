@@ -210,6 +210,8 @@ export const T = {
   motorWeak: t('gerilim az, dönmeyebilir', 'too few volts, it may not turn'),
   motorStands: t('duruyor', 'standing still'),
   stands: t('Dönüş açısı', 'Turned to'),
+  speed: t('Hız', 'Speed'),
+  perMinute: t('tur/dk', 'turns a minute'),
   sound: t('Ses', 'Sound'),
   soundOn: t('Sesi aç', 'Sound on'),
   soundOff: t('Sesi kapat', 'Sound off'),

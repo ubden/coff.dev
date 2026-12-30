@@ -20,6 +20,7 @@
     {"use": "cable", "at": [11.7, 18.5], "color": "#e9e8df", "width": 5, "z": 11.5, "points": [[0.0, -14.5], [0.0, 14.5]]},
     {"use": "block", "at": [11.7, 4.7], "w": 5.3, "h": 9.4, "tone": "#efeee6", "r": 0.4, "height": 14.2, "material": "plastic-white"},
     {"use": "block", "id": "shaft", "at": [11.7, 31.2], "w": 5.3, "h": 11.4, "tone": "#efeee6", "r": 0.4, "height": 14.2, "material": "plastic-white", "title": {"tr": "Tekerlek mili", "en": "Wheel shaft"}, "info": {"tr": "Beyaz plastik mil gövdenin iki yanından çıkar. Tekerlek iki yandan birine bastırılarak takılır. 6 V verilip boşta dönerken dakikada 160 tur atar.", "en": "The white plastic shaft comes out on both sides of the body. The wheel is pushed onto either side. With 6 V and no load it makes 160 turns per minute."}},
+    {"use": "shaft", "id": "turning", "at": [11.7, 33.9], "d": 5, "tone": "#ffffff", "from": 14.2, "height": 15, "cross": true, "title": {"tr": "Milin dönüşü", "en": "How the shaft turns"}, "info": {"tr": "Bu küçük çark milin ucunu önden gösterir, gerçek motorda yoktur. Mil gerçekte ne kadar hızlı dönüyorsa çark da o kadar hızlı döner.", "en": "This small wheel shows the end of the shaft from the front; the real motor has none. It turns as fast as the shaft really does."}},
     {"use": "block", "at": [23.4, 8.4], "w": 3.4, "h": 2.6, "tone": "#eabf14", "r": 0.3, "height": 16},
     {"use": "block", "at": [11.3, 24.6], "w": 6.4, "h": 2.8, "tone": "#eabf14", "r": 0.3, "height": 17},
     {"use": "block", "at": [23.2, 25.6], "w": 6.2, "h": 5.2, "tone": "#eabf14", "r": 0.3, "height": 17},
@@ -42,6 +43,7 @@
     "supplyMilliamps": {"value": 170, "source": "product", "where": "Specification, max. no-load current (6V) 170 mA", "when": {"tr": "6 V ile boşta dönerken en çok. Arabayı çekerken daha çok akım çeker.", "en": "At most, at 6 V and running free. Moving a car it draws more."}},
     "supplyMilliampsPeak": {"value": 2800, "source": "product", "where": "Specification, max. stall current 2.8 A", "when": {"tr": "Mil dönemediğinde. Motor sürücünü buna göre seç ve tekerleği elle durdurma.", "en": "When the shaft cannot turn. Choose your motor driver for it and do not stop the wheel by hand."}}
   },
+  "works": {"as": "motor", "pins": {"plus": "M1", "minus": "M2"}, "spins": [[0.36, 0], [3, 90], [6, 160]], "source": "product", "where": "Specification, no-load speed 90 turns a minute at 3 V and 160 at 6 V. It stands still below 0.36 V: that is what its 170 mA without a load need, when 2.8 A flow at 6 V with the shaft held"},
   "guide": [
     {"text": {"tr": "Motorun iki kablosunu motor sürücünün bir motor çıkışına bağla, örneğin L298N kartında OUT1 ve OUT2'ye.", "en": "Connect the two wires of the motor to one motor output of a driver, for example OUT1 and OUT2 of an L298N board."}, "pins": ["M1", "M2"]},
     {"text": {"tr": "Sürücüye motorlar için ayrı bir pil bağla; 4 tane AA pil 6 V verir. Pilin eksisini kartın GND pinine de bağla.", "en": "Give the driver a separate battery for the motors; four AA cells give 6 V. Also connect the minus of the battery to GND of the board."}},
@@ -52,6 +54,6 @@
     {"id": "product", "title": "TT Geared Motor with Back Shaft (160rpm 6v L Shape), SKU FIT0016, DFRobot", "url": "https://www.dfrobot.com/product-100.html", "accessed": "2026-12-30"},
     {"id": "forum", "title": "Torque and stall current for Micro DC Geared Motor with Back Shaft (FIT0016), DFRobot Forum (quotes the size and replies of the maker)", "url": "https://www.dfrobot.com/forum/topic/1195", "accessed": "2026-12-30"}
   ],
-  "drawingSource": "Outer size 55 x 48.3 x 23 mm: old data list of the maker, quoted in the DFRobot forum. Shaft 5.4 mm: product page. Proportions, colours and wires: measured by eye on the side photo of the product page. The wires are drawn short with ends 5.08 mm apart. Drawn from scratch.",
+  "drawingSource": "Outer size 55 x 48.3 x 23 mm: old data list of the maker, quoted in the DFRobot forum. Shaft 5.4 mm: product page. Proportions, colours and wires: measured by eye on the side photo of the product page. The wires are drawn short with ends 5.08 mm apart. The small wheel on the shaft is only in this drawing, to show how the shaft turns. Drawn from scratch.",
   "review": {"state": "checked", "date": "2026-12-30", "open": "An older data list of the maker named a much smaller blocked current (0.26 A at 3 V, 0.47 A at 6 V); the product page now says 2.8 A and this value is used. The outer size comes only from a forum quote of that older list. Yellow motors of other makers have other gears and currents."}
 }

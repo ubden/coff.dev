@@ -33,7 +33,7 @@
     ["DP", "K1"]
   ],
   "drawing": [
-    {"use": "digits", "id": "display", "at": [6.35, 9.525], "count": 1, "w": 12.7, "h": 19.05, "digit": [7.4, 14.22], "pitch": 12.7, "tone": "#7d858c", "off": "#f1f2ee", "height": 8, "title": {"tr": "Rakam", "en": "The digit"}, "info": {"tr": "Çubukların harfleri üstten başlar ve saat yönünde gider: a üstte, b ve c sağda, d altta, e ve f solda, g ortada. Örneğin 1 için b ile c, 8 için yedi çubuğun hepsi yanar.", "en": "The letters of the bars start at the top and go clockwise: a at the top, b and c on the right, d at the bottom, e and f on the left, g in the middle. For a 1 the bars b and c light up, for an 8 all seven."}}
+    {"use": "digits", "id": "display", "by": "pin", "at": [6.35, 9.525], "count": 1, "w": 12.7, "h": 19.05, "digit": [7.4, 14.22], "pitch": 12.7, "tone": "#7d858c", "off": "#f1f2ee", "height": 8, "title": {"tr": "Rakam", "en": "The digit"}, "info": {"tr": "Çubukların harfleri üstten başlar ve saat yönünde gider: a üstte, b ve c sağda, d altta, e ve f solda, g ortada. Örneğin 1 için b ile c, 8 için yedi çubuğun hepsi yanar.", "en": "The letters of the bars start at the top and go clockwise: a at the top, b and c on the right, d at the bottom, e and f on the left, g in the middle. For a 1 the bars b and c light up, for an 8 all seven."}}
   ],
   "limits": {
     "forwardVolts": {"value": 1.9, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 10 mA, typical (max 2.3 V)", "when": {"tr": "Her çubuk için tipik değer, 10 mA'de.", "en": "Typical value for each bar at 10 mA."}},

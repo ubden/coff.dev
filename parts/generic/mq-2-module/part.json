@@ -41,6 +41,8 @@
     "supplyMilliamps": {"value": 150, "source": "handson", "where": "Page 1, working current about 150 mA", "when": {"tr": "5 V ile, bütün modül. Neredeyse hepsi ısıtıcıya gider.", "en": "At 5 V, the whole module. Almost all of it goes to the heater."}},
     "supplyMilliampsPeak": {"value": 190, "source": "winsen", "where": "Table 1, heater consumption up to 950 mW, divided by 5 V", "when": {"tr": "Üreticinin ısıtıcı için verdiği en yüksek güçten hesaplandı.", "en": "Worked out from the highest heater power the maker gives."}}
   },
+  "senses": [{"id": "gas", "start": 10}],
+  "works": {"as": "sensor", "gives": {"DO": {"of": "gas", "at": [[999, 1], [1000, 0]], "share": true, "ohms": 10000, "sinks": 38}, "AO": {"of": "gas", "at": [[10, 0.06], [300, 0.34], [500, 0.5], [1000, 0.61], [2000, 0.7], [4000, 0.82], [10000, 0.89]], "share": true, "ohms": 4700}}, "source": "winsen", "where": "Fig. 5, voltage at 4.7 kΩ in propane, read from the curve; clean air 0.3 V as in the data of the module maker"},
   "guide": [
     {"text": {"tr": "VCC pinini kartın 5 V pinine, GND pinini GND'ye bağla. Pin adları kartın öteki yüzünde yazar.", "en": "Connect VCC to the 5 V pin of the board and GND to GND. The names of the pins are printed on the other side."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "AO pinini kartın bir analog pinine bağla. ESP32 ya da Pico kullanıyorsan araya 10 kΩ ve 20 kΩ dirençten bir gerilim bölücü koy.", "en": "Connect AO to an analog pin of the board. With an ESP32 or a Pico put a voltage divider of a 10 kΩ and a 20 kΩ resistor in between."}, "pins": ["AO"]},

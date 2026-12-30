@@ -1,6 +1,6 @@
 import { senseOf } from '@coff/catalog';
 import type { Kit } from './chips.ts';
-import { Block, Line } from './flow.ts';
+import { Block, Curve, junction, Line } from './flow.ts';
 import { above, clamp } from './math.ts';
 
 /** Shortest way from one angle to another, -180 to 180. */
@@ -18,20 +18,44 @@ export function between(points: readonly (readonly [number, number])[], x: numbe
 /** Sound: microseconds for the way to a thing one centimetre away and back, at 20 °C. */
 const ECHO = 58.3;
 
+/** Seconds in which a motor comes about two thirds of the way to a new speed. After three times that it is there. */
+const RUN_UP = 0.12;
+
+/** A motor that turns wants to be looked at again after this many seconds. */
+const LOOK = 0.02;
+
+/** Turns in a second that the eye can still follow when it sees about 30 pictures in that time. */
+const FOLLOWS = 3.5;
+
+/** Reads the voltages every time they have been worked out. Nothing flows through it. */
+class Reader extends Line {
+  private readonly read: (v: Float64Array) => void;
+  constructor(uid: string, pins: readonly [string, string], nodes: readonly [number, number], read: (v: Float64Array) => void) {
+    super(uid, pins, nodes, 0);
+    this.read = read;
+  }
+  override flow(v: Float64Array): void {
+    this.read(v);
+  }
+}
+
 /** Parts that measure, move or take their time. Gives false for behaviours that are none of these. */
 export function buildMover(kit: Kit): boolean {
   const { works, socket, chip, list, vcc, gnd, plus, minus, watch, input, inputs, bit } = kit;
   const { uid, item, node, add } = socket;
   const { memory } = chip;
 
-  /** An output that is held at a voltage through a resistance. `level`: volts above ground for this supply, undefined lets go. */
-  const holds = (pin: string, ohms: number, level: (supply: number) => number | undefined): void => {
+  /**
+   * An output that is held at a voltage through a resistance. `level`: volts above ground for this supply,
+   * undefined lets go. `sinks`: the resistance while it pulls to ground.
+   */
+  const holds = (pin: string, ohms: number, level: (supply: number) => number | undefined, sinks = ohms): void => {
     const pins = plus ? [pin, plus, minus] : [pin, minus];
     add(
       new Block(uid, pins, plus ? [node(pin), vcc, gnd] : [node(pin), gnd], (at) => {
         const [o, up, down] = plus ? at : [at[0]!, 0, at[1]!];
         const volts = level(plus ? up! - down! : 0);
-        const into = volts === undefined ? 0 : (o! - down! - volts) / ohms;
+        const into = volts === undefined ? 0 : (o! - down! - volts) / (volts > 0 ? ohms : sinks);
         // What it gives comes out of the supply, what it takes goes to ground.
         return plus ? [into, Math.max(0, -into), Math.min(0, -into)] : [into, -into];
       }),
@@ -40,21 +64,100 @@ export function buildMover(kit: Kit): boolean {
 
   switch (works.as) {
     case 'sensor': {
-      const outputs = Object.entries(works.gives!);
-      outputs.forEach(([pin, g], i) => {
-        // An output that holds on shows its largest value until the alarm.
-        memory[i] = 0;
-        const top = Math.max(...g.at.map(([, v]) => v));
-        const volts = () => (memory[i] ? top : between(g.at, socket.sense(g.of)));
-        holds(pin, g.ohms, (supply) => (bit(0) ? (g.share ? volts() * supply : Math.min(volts(), supply)) : undefined));
-        if (!g.holds) return;
-        socket.follow(() => {
-          // It starts to count when what it saw is gone.
-          if (between(g.at, socket.sense(g.of)) >= top) [memory[i], chip.alarm] = [1, Infinity];
-          else if (memory[i] && chip.alarm === Infinity) chip.alarm = socket.now() + g.holds!;
-        });
+      // Two numbers for each output: what it does, and when that ends. 0: it shows what it measures, 1: it holds
+      // its largest value or, as the signal of a microphone, is on its way back, 2: it notices nothing.
+      const outputs = Object.entries(works.gives!).map(([pin, g], i) => {
+        const [does, ends] = [2 * i, 2 * i + 1];
+        [memory[does], memory[ends]] = [0, Infinity];
+        const [quiet, most] = [g.at[0]![1], Math.max(...g.at.map(([, v]) => v))];
+        const measured = () => between(g.at, socket.sense(g.of));
+        const volts = () => (memory[does] === 0 ? measured() : memory[does] === 1 && g.holds ? most : quiet);
+        holds(pin, g.ohms, (supply) => (bit(0) ? (g.share ? volts() * supply : Math.min(volts(), supply)) : undefined), g.sinks);
+        /** What it measures has changed. */
+        const look = () => {
+          if (g.swings) {
+            // In silence it does not swing, and there is nothing to work out.
+            if (Math.abs(measured() - quiet) < 1e-3) [memory[does], memory[ends]] = [0, Infinity];
+            else if (memory[ends] === Infinity) memory[ends] = socket.now() + 0.5 / g.swings;
+          } else if (g.holds && memory[does] !== 2) {
+            // It starts to count when what it saw is gone.
+            if (measured() >= most) [memory[does], memory[ends]] = [1, Infinity];
+            else if (memory[does] && memory[ends] === Infinity) memory[ends] = socket.now() + g.holds;
+          }
+        };
+        const end = () => {
+          if (g.swings) [memory[does], memory[ends]] = [1 - memory[does]!, memory[ends]! + 0.5 / g.swings];
+          else if (memory[does] === 1 && g.rests) [memory[does], memory[ends]] = [2, socket.now() + g.rests];
+          else [memory[does], memory[ends]] = [0, Infinity];
+          look();
+        };
+        const stop = () => ([memory[does], memory[ends]] = [0, Infinity]);
+        return { look, end, stop, ends };
       });
-      chip.ring = () => memory.fill(0);
+      const wait = () => (chip.alarm = Math.min(...outputs.map((o) => memory[o.ends]!)));
+      chip.mark = () => outputs.map((o) => memory[o.ends - 1]).join('');
+      chip.react = () => {
+        for (const o of outputs) bit(0) ? o.look() : o.stop();
+        wait();
+      };
+      socket.follow(() => chip.react(chip.bits, true));
+      chip.ring = () => {
+        for (const o of outputs) if (memory[o.ends]! <= socket.now() + 1e-9) o.end();
+        wait();
+      };
+      return true;
+    }
+    case 'photodiode': {
+      const [anode, cathode] = [list('anode')[0]!, list('cathode')[0]!];
+      // In front of the light it is an ordinary junction. The one of the BPW34 has 0.35 V while 47 µA pass.
+      const forward = junction(0.35, 47e-6, 0.026);
+      add(new Curve(uid, [anode, cathode], [node(anode), node(cathode)], (volts) => forward(volts) - between(works.light!, socket.sense('lux')) * 1e-6));
+      return true;
+    }
+    case 'motor': {
+      const ends = [list('plus')[0]!, list('minus')[0]!] as const;
+      const [a, b] = [node(ends[0]), node(ends[1])];
+      const spins = works.spins!;
+      const [[x, y], [last, most]] = spins.slice(-2) as [[number, number], [number, number]];
+      /** Turns in a minute at a steady voltage. */
+      const rounds = (volts: number): number => Math.sign(volts) * (Math.abs(volts) > last ? most + ((most - y) * (Math.abs(volts) - last)) / (last - x) : between(spins, Math.abs(volts)));
+      // Thousands of turns a minute look like nonsense in 30 pictures a second: the shaft would seem to stand still
+      // or to run backwards. So a quick motor is shown slower, always by the same number: at its highest voltage it
+      // is as quick as the eye can follow, and half the speed still looks like half. A slow one is shown as it is.
+      const shown = Math.min(1, (FOLLOWS * 60) / rounds(item.limits.supplyVoltsMax?.value ?? last));
+      // Turns so far, the voltage its speed belongs to by now, when that was, and the volts across it since then.
+      memory.push(0, 0, 0, 0);
+      const place = (): [turns: number, now: number] => {
+        const [turned, was, since, volts] = memory as [number, number, number, number];
+        const seconds = socket.now() - since;
+        if (seconds <= 0 || (!rounds(was) && !rounds(volts))) return [turned, seconds > 0 ? volts + (was - volts) * Math.exp(-seconds / RUN_UP) : was];
+        // The mass of the motor evens out the voltage, so quick pulses act like their mean.
+        const parts = Math.ceil(Math.min(seconds, 1) / 5e-3);
+        const share = Math.exp(-seconds / parts / RUN_UP);
+        let [turns, now] = [turned, was];
+        for (let i = 0; i < parts; i++) {
+          const next = volts + (now - volts) * share;
+          turns += (rounds((now + next) / 2) * seconds) / parts / 60;
+          now = next;
+        }
+        return [turns, now];
+      };
+      add(
+        new Reader(uid, ends, [a, b], (v) => {
+          const [turns, now] = place();
+          const volts = v[a]! - v[b]!;
+          memory.splice(0, 4, turns, now, socket.now(), volts);
+          if (chip.alarm === Infinity && (rounds(now) || rounds(volts))) chip.alarm = socket.now() + LOOK;
+        }),
+      );
+      chip.mark = () => '';
+      // The reader asks for the next look as long as it turns.
+      chip.ring = () => undefined;
+      chip.turn = () => {
+        const [turns, now] = place();
+        const turn = ((turns * shown) % 1) * 360;
+        return { turn, shows: (turn + 360) % 360, perMinute: rounds(now) };
+      };
       return true;
     }
     case 'ranger': {
@@ -130,15 +233,8 @@ export function buildMover(kit: Kit): boolean {
       const common = list('common')[0];
       const { degrees, speed } = works.turns!;
       const ohms = item.limits.coilOhms?.value ?? 50;
-      const least = 0.5 * (item.limits.supplyVoltsMin?.value ?? item.limits.supplyVoltsMax?.value ?? 5);
       const pairs: [string, string][] = common ? coils.map((c) => [common, c]) : [[coils[0]!, coils[1]!], [coils[2]!, coils[3]!]];
       for (const [a, b] of pairs) add(new Line(uid, [a, b], [node(a), node(b)], 1 / ohms));
-      // Each coil pulls the magnet to its side. A coil with two ends can pull both ways.
-      const pulls = pairs.flatMap(([a, b], i) => {
-        const [x, y] = [node(a), node(b)];
-        const one = { at: i * 90, bit: watch((v, now) => v[x]! - v[y]! - least * (now ? 0.8 : 1)) };
-        return common ? [one] : [one, { at: i * 90 + 180, bit: watch((v, now) => v[y]! - v[x]! - least * (now ? 0.8 : 1)) }];
-      });
       // One turn of the magnet is four full steps. How far it has turned, since when, and where it is pulled.
       const quick = (speed / degrees) * 90;
       memory.push(0, 0, 0, 0);
@@ -151,13 +247,29 @@ export function buildMover(kit: Kit): boolean {
         return was + Math.sign(far) * Math.min(Math.abs(far), quick * Math.max(0, socket.now() - since));
       };
       chip.mark = () => '';
-      chip.react = () => {
-        const at = place();
-        const on = pulls.filter((p) => bit(p.bit));
-        const [x, y] = [on.reduce((s, p) => s + Math.cos((p.at * Math.PI) / 180), 0), on.reduce((s, p) => s + Math.sin((p.at * Math.PI) / 180), 0)];
-        const pulled = Math.hypot(x, y) > 0.1;
-        memory.splice(0, 4, at, socket.now(), pulled ? (Math.atan2(y, x) * 180) / Math.PI : 0, pulled ? 1 : 0);
+      const pull = (x: number, y: number, least: number) => {
+        const pulled = Math.hypot(x, y) > least ? 1 : 0;
+        const goal = pulled ? (Math.atan2(y, x) * 180) / Math.PI : 0;
+        if (pulled !== memory[3] || Math.abs(way(goal - memory[2]!)) > 0.01) memory.splice(0, 4, place(), socket.now(), goal, pulled);
       };
+      if (common) {
+        // Each coil pulls the magnet to its side, with all its force or not at all.
+        const least = 0.5 * (item.limits.supplyVoltsMin?.value ?? item.limits.supplyVoltsMax?.value ?? 5);
+        const pulls = pairs.map(([a, b], i) => {
+          const [x, y] = [node(a), node(b)];
+          return { at: (i * Math.PI) / 2, bit: watch((v, now) => v[x]! - v[y]! - least * (now ? 0.8 : 1)) };
+        });
+        chip.react = () => {
+          const on = pulls.filter((p) => bit(p.bit));
+          pull(on.reduce((s, p) => s + Math.cos(p.at), 0), on.reduce((s, p) => s + Math.sin(p.at), 0), 0.1);
+        };
+      } else {
+        // Two coils that pull both ways and as hard as their current: small steps lie in between.
+        const [[a, b], [c, d]] = pairs.map(([p, q]) => [node(p), node(q)]) as [[number, number], [number, number]];
+        // Without a load a quarter of the usual current is enough.
+        const least = (0.25 * (item.limits.supplyMilliamps?.value ?? 400) * ohms) / 1000;
+        add(new Reader(uid, pairs[0]!, [a, b], (v) => pull(v[a]! - v[b]!, v[c]! - v[d]!, least * (memory[3] ? 0.8 : 1))));
+      }
       chip.turn = () => {
         const turn = (place() / 90) * degrees;
         return { turn, shows: turn };
@@ -213,7 +325,14 @@ export function buildMover(kit: Kit): boolean {
       const [size, off, sleep, reset] = [inputs('size'), inputs('off')[0], inputs('sleep')[0], inputs('reset')[0]];
       const power = list('power')[0]!;
       const out = list('out');
-      const most = (item.limits.outputMilliampsMax?.value ?? 1000) / 1000;
+      const most = works.amps ?? (item.limits.outputMilliampsMax?.value ?? item.limits.switchMilliampsMax?.value ?? 1000) / 1000;
+      // The current of a coil goes through one switch on its way in and through another on its way out.
+      const lost = [works.drive![0]!.high, works.drive![0]!.low].reduce((sum, pairs) => sum + (pairs ? (pairs.at(-1)![0] / pairs.at(-1)![1]) * 1000 : 0), 0);
+      // Resistors on the board hold these while no signal does.
+      for (const id of [...list('size'), ...list('off')]) add(new Line(uid, [id, minus], [node(id), gnd], 1 / 100_000));
+      if (plus) for (const id of works.open ?? []) add(new Line(uid, [id, plus], [node(id), vcc], 1 / 100_000));
+      const [fault, wakes] = [list('fault')[0], list('sleep')[0]];
+      if (fault && wakes) add(new Line(uid, [fault, wakes], [node(fault), node(wakes)], 1 / 10_000));
       const runs = () => bit(0) && !bit(off) && bit(sleep, true) && bit(reset, true);
       // Place in the turn of the magnet, in 32nd parts of a step. It starts in the middle between two full steps.
       memory.push(16);
@@ -226,7 +345,7 @@ export function buildMover(kit: Kit): boolean {
             // It switches so fast that the coil gets just the current it should have, as far as the supply can push it.
             const want = most * Math.cos((((memory[0]! / 32) * 90 - shift) * Math.PI) / 180);
             const drop = (x! - y!) * Math.sign(want);
-            const amps = want * clamp((volts - drop) / 0.5);
+            const amps = Math.sign(want) * Math.min(Math.abs(want), Math.max(0, volts - drop) / lost);
             const middle = ((x! + y!) / 2 - (up! + down!) / 2) / 2000;
             const takes = (Math.abs(amps) * Math.max(0, drop)) / volts;
             return [middle - amps, middle + amps, takes, -2 * middle - takes];

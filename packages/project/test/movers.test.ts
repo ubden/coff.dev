@@ -1,6 +1,7 @@
+import { drawTurning, itemLights, itemTurning } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { Bench, type Hands } from '../src/index.ts';
-import { build, Desk, wire } from './desk.ts';
+import { Bench, itemGrips, type Hands, type PinHand } from '../src/index.ts';
+import { build, Desk, load, wire } from './desk.ts';
 
 const uno = 'arduino/uno-r3';
 const hands = (h: Record<string, Hands>) => new Map(Object.entries(h));
@@ -172,4 +173,246 @@ describe('small stepper 28BYJ-48', () => {
     expect(turned(64, 0, 0.002)).toBeCloseTo((-64 * 360) / 4096, 2);
   });
   it('cannot follow when the steps come too fast', () => expect(Math.abs(turned(0, 256, 0.0002))).toBeLessThan(((256 * 360) / 4096) * 0.6));
+});
+
+describe('big servo MG996R', () => {
+  it('has its own pulses and its own speed', () => {
+    const b = wire({ u: uno, s: 'towerpro/mg996r', p: 'generic/battery-aa-4' }, ['p:+ s:VCC', 'p:- s:GND', 'u:GND1 p:-', 'u:D9 s:Signal']);
+    const go = (us: number, seconds: number) => {
+      b.setHands(hands({ u: { pins: { D9: { hertz: 50, duty: us / 20_000 } } } }));
+      b.run(seconds);
+      return b.turn('s')!.shows;
+    };
+    expect(go(1500, 0.3)).toBeCloseTo(90, 0);
+    // 0.19 s for 60 degrees, and up to 20 ms until the first pulse is over.
+    const soon = go(2500, 0.1);
+    expect(soon).toBeGreaterThan(110);
+    expect(soon).toBeLessThan(125);
+    expect(go(2500, 0.4)).toBeCloseTo(180, 0);
+    expect(go(1000, 0.6)).toBeCloseTo(45, 0);
+  });
+});
+
+describe('motors that run', () => {
+  const spin = (b: Bench) => {
+    const { turn, perMinute = 0 } = b.turn('m')!;
+    return { turn, perMinute };
+  };
+
+  describe('small motor 130', () => {
+    const desk = () => wire({ b: 'generic/battery-aa-4', m: 'generic/dc-motor-130', k: 'generic/toggle-switch' }, ['b:+ k:2', 'k:1 m:M1', 'm:M2 b:-']);
+    const on = (b: Bench, yes: boolean, seconds: number) => {
+      b.setHands(hands({ k: { closed: yes ? [] : [1] } }));
+      b.run(seconds);
+      return spin(b).perMinute;
+    };
+
+    it('takes some tenths of a second to run up and to stop', () => {
+      const b = desk();
+      const soon = on(b, true, 0.05);
+      const full = on(b, true, 1);
+      expect(soon).toBeGreaterThan(full * 0.2);
+      expect(soon).toBeLessThan(full * 0.6);
+      // 8300 turns a minute at 3 V without a load, and more than twice as many at 6 V.
+      expect(full).toBeGreaterThan(16_000);
+      expect(full).toBeLessThan(18_000);
+      const slower = on(b, false, 0.1);
+      expect(slower).toBeGreaterThan(0);
+      expect(slower).toBeLessThan(full * 0.6);
+      expect(on(b, false, 1)).toBe(0);
+      // It rests, and there is nothing left to work out.
+      expect(b.still).toBe(true);
+      const at = spin(b).turn;
+      b.run(1);
+      expect(spin(b).turn).toBe(at);
+    });
+
+    it('is shown so slowly that the eye can follow', () => {
+      const b = desk();
+      on(b, true, 2);
+      // Between two pictures it must not turn by half a round or more.
+      let last = spin(b).turn;
+      for (let i = 0; i < 20; i++) {
+        b.run(0.03);
+        const now = spin(b).turn;
+        const far = (((now - last) % 360) + 360) % 360;
+        expect(far).toBeGreaterThan(20);
+        expect(far).toBeLessThan(45);
+        last = now;
+      }
+    });
+
+    it('takes the same current as before it could turn', () => {
+      const b = desk();
+      on(b, true, 1);
+      expect(Math.abs(b.look().amps('m', 'M1')) * 1000).toBeCloseTo(250, -1);
+    });
+  });
+
+  it('a driver turns the gear motor both ways, and half the time gives about half the speed', () => {
+    const d = new Desk(wire({ u: uno, b: 'generic/battery-aa-4', h: 'pololu/tb6612fng-carrier', m: 'dfrobot/fit0016-gearmotor' }, ['b:+ h:VMOT', 'u:5V h:VCC', 'u:GND1 h:GND1', 'u:5V h:STBY', 'b:- u:GND2', 'u:D9 h:PWMA', 'u:D7 h:AIN1', 'u:D8 h:AIN2', 'h:AO1 m:M1', 'h:AO2 m:M2']));
+    const speed = (pins: Record<string, PinHand>) => {
+      d.set(pins);
+      d.bench.run(1);
+      return spin(d.bench).perMinute;
+    };
+    const forward = speed({ D9: 'high', D7: 'high', D8: 'low' });
+    expect(forward).toBeGreaterThan(145);
+    expect(forward).toBeLessThan(165);
+    // What is shown is what it does: 160 turns a minute are 960 degrees a second.
+    const from = spin(d.bench).turn;
+    d.bench.run(0.1);
+    expect((((spin(d.bench).turn - from) % 360) + 360) % 360).toBeCloseTo(forward * 0.6, 0);
+    const half = speed({ D9: { duty: 0.5, hertz: 490 } });
+    expect(half / forward).toBeGreaterThan(0.4);
+    expect(half / forward).toBeLessThan(0.7);
+    expect(speed({ D9: 'high', D7: 'low', D8: 'high' })).toBeCloseTo(-forward, 0);
+    // So little is not enough to start it.
+    expect(speed({ D9: { duty: 0.03, hertz: 490 } })).toBeCloseTo(0, 5);
+  });
+});
+
+describe('step motor 17HS13 with a driver', () => {
+  const boards = {
+    a4988: { id: 'pololu/a4988-carrier', wires: ['u:5V d:VDD', 'd:1A m:A+', 'd:1B m:A-', 'd:2A m:B+', 'd:2B m:B-', 'd:RST d:SLP'], size: ['MS1', 'MS2', 'MS3'] },
+    drv8825: { id: 'pololu/drv8825-carrier', wires: ['d:A1 m:A+', 'd:A2 m:A-', 'd:B1 m:B+', 'd:B2 m:B-', 'u:5V d:RST', 'u:5V d:SLP'], size: ['M0', 'M1', 'M2'] },
+  };
+  type Board = keyof typeof boards;
+  /** `size`: the pins for smaller steps that are tied to plus. 9 V alone could not push the whole 0.4 A through 30 Ω. */
+  const desk = (board: Board, size: string[] = [], more: string[] = []) => {
+    const { id, wires } = boards[board];
+    const d = new Desk(wire({ u: uno, b: 'generic/battery-9v', c: 'generic/battery-9v', d: id, m: 'stepperonline/17hs13-0404s1' }, ['b:+ d:VMOT', 'b:- c:+', 'c:- d:GND1', 'u:GND1 d:GND2', 'u:D3 d:STEP', 'u:D4 d:DIR', ...wires, ...size.map((pin) => `u:5V d:${pin}`), ...more]));
+    d.set({ D3: 'low', D4: 'high' }, 0.02);
+    return d;
+  };
+  const walk = (d: Desk, steps: number, seconds = 0.002) => {
+    const from = d.bench.turn('m')!.turn;
+    for (let i = 0; i < steps; i++) {
+      d.set({ D3: 'high' }, seconds / 2);
+      d.set({ D3: 'low' }, seconds / 2);
+    }
+    return d.bench.turn('m')!.turn - from;
+  };
+
+  it.each(['a4988', 'drv8825'] as const)('%s turns it by 1.8 degrees at each pulse, both ways', (board) => {
+    const d = desk(board);
+    expect(Math.abs(walk(d, 50))).toBeCloseTo(90, 0);
+    const there = walk(d, 10);
+    d.set({ D4: 'low' });
+    expect(walk(d, 10)).toBeCloseTo(-there, 1);
+  });
+
+  it.each([
+    ['a4988', ['MS1'], 2],
+    ['a4988', ['MS2'], 4],
+    ['a4988', ['MS1', 'MS2'], 8],
+    ['a4988', ['MS1', 'MS2', 'MS3'], 16],
+    ['drv8825', ['M0'], 2],
+    ['drv8825', ['M1'], 4],
+    ['drv8825', ['M0', 'M1'], 8],
+    ['drv8825', ['M2'], 16],
+    ['drv8825', ['M0', 'M1', 'M2'], 32],
+  ] as const)('%s makes smaller steps with %s: 1/%i', (board, size, parts) => {
+    const d = desk(board, [...size]);
+    expect(Math.abs(walk(d, 2 * parts))).toBeCloseTo(3.6, 1);
+    // One small step is seen as well.
+    expect(Math.abs(walk(d, 1))).toBeCloseTo(1.8 / parts, 2);
+  });
+
+  it('A4988 stands still when RST and SLP are not joined, and when EN is 1', () => {
+    const wires = boards.a4988.wires.filter((w) => w !== 'd:RST d:SLP');
+    const open = new Desk(wire({ u: uno, b: 'generic/battery-9v', d: 'pololu/a4988-carrier', m: 'stepperonline/17hs13-0404s1' }, ['b:+ d:VMOT', 'b:- d:GND1', 'u:GND1 d:GND2', 'u:D3 d:STEP', 'u:D4 d:DIR', 'u:GND2 d:RST', ...wires]));
+    open.set({ D3: 'low', D4: 'high' });
+    expect(walk(open, 5)).toBe(0);
+    const off = desk('a4988', [], ['u:D5 d:EN']);
+    off.set({ D5: 'high' });
+    expect(walk(off, 5)).toBeCloseTo(0, 5);
+    off.set({ D5: 'low' });
+    expect(Math.abs(walk(off, 5))).toBeGreaterThan(5);
+  });
+
+  it('gives each coil its share of 0.4 A, also while the motor stands', () => {
+    const d = desk('a4988');
+    walk(d, 1);
+    // Between two steps both coils get 71 percent.
+    for (const pin of ['A+', 'B+']) expect(Math.abs(d.bench.look().amps('m', pin)) * 1000).toBeCloseTo(283, -1);
+  });
+
+  it('cannot follow pulses that come too fast', () => expect(Math.abs(walk(desk('a4988'), 200, 0.0002))).toBeLessThan(300));
+});
+
+describe('switches and relays', () => {
+  const ohms = (value: number): [string, { ohms: number }] => ['generic/resistor', { ohms: value }];
+  const lit = (b: Bench, uid: string) => b.look().light(uid, 'A')! > 1e-3;
+
+  it('each slider of the DIP switch joins the two legs that face each other', () => {
+    const b = wire({ u: uno, s: 'generic/dip-switch-8', r: ohms(330), q: ohms(330), l: 'generic/led-5mm', m: 'generic/led-5mm' }, ['u:5V s:1A', 's:1B r:1', 'r:2 l:A', 'l:K u:GND1', 'u:5V s:8A', 's:8B q:1', 'q:2 m:A', 'm:K u:GND2']);
+    const grips = itemGrips(load('generic/dip-switch-8'));
+    expect(grips.map((g) => [g.does, g.contact]).sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7].map((i) => ['flip', i]));
+    const at = (...closed: number[]) => {
+      b.setHands(hands({ s: { closed } }));
+      b.run(0.001);
+      return [lit(b, 'l'), lit(b, 'm')];
+    };
+    expect(at()).toEqual([false, false]);
+    expect(at(0)).toEqual([true, false]);
+    expect(at(1, 7)).toEqual([false, true]);
+    expect(at(0, 7)).toEqual([true, true]);
+  });
+
+  it('the toggle switch chooses one of two ways', () => {
+    const b = wire({ u: uno, s: 'generic/toggle-switch', r: ohms(330), q: ohms(330), l: 'generic/led-5mm', m: 'generic/led-5mm' }, ['u:5V s:2', 's:1 r:1', 'r:2 l:A', 'l:K u:GND1', 's:3 q:1', 'q:2 m:A', 'm:K u:GND2']);
+    expect(itemGrips(load('generic/toggle-switch'))).toMatchObject([{ does: 'flip' }]);
+    const at = (closed: number[]) => {
+      b.setHands(hands({ s: { closed } }));
+      b.run(0.001);
+      return [lit(b, 'l'), lit(b, 'm')];
+    };
+    expect(at([])).toEqual([true, false]);
+    expect(at([1])).toEqual([false, true]);
+  });
+
+  it('the relay module switches a motor when IN is 1, and only while it has its supply', () => {
+    const wires = ['u:GND1 y:DC-', 'u:D8 y:IN', 'b:+ y:COM', 'y:NO m:M1', 'm:M2 b:-'];
+    const parts = { u: uno, y: 'generic/relay-module-5v-1', b: 'generic/battery-aa-4', m: 'generic/dc-motor-130' };
+    const d = new Desk(wire(parts, ['u:5V y:DC+', ...wires]));
+    d.set({ D8: 'high' }, 1);
+    expect(d.bench.turn('m')!.perMinute).toBeGreaterThan(10_000);
+    d.set({ D8: 'low' }, 1);
+    expect(d.bench.turn('m')!.perMinute).toBe(0);
+    const without = new Desk(wire(parts, wires));
+    without.set({ D8: 'high' }, 1);
+    expect(without.bench.turn('m')!.perMinute).toBe(0);
+  });
+});
+
+describe('bars that light by their legs', () => {
+  const ohms = (value: number): [string, { ohms: number }] => ['generic/resistor', { ohms: value }];
+  /** Signals of the bars in the drawing that get a current. */
+  const shines = (b: Bench, uid: string, id: string) => itemLights(load(id)).flatMap(({ signal }) => ((b.look().light(uid, signal!.slice(4)) ?? 0) > 1e-3 ? [signal!] : []));
+
+  it('SC56-11 shows a 1 with the bars b and c', () => {
+    const b = wire({ u: uno, d: 'kingbright/sc56-11', r: ohms(330), q: ohms(330) }, ['u:5V r:1', 'r:2 d:b', 'u:5V q:1', 'q:2 d:c', 'd:K1 u:GND1']);
+    b.run(0.001);
+    expect(shines(b, 'd', 'kingbright/sc56-11')).toEqual(['pin:b', 'pin:c']);
+  });
+
+  it('LED bar: each bar has its own two legs, and lights as a whole', () => {
+    const b = wire({ u: uno, d: 'kingbright/led-bar-10', r: ohms(330), q: ohms(330) }, ['u:5V r:1', 'r:2 d:1', 'd:20 u:GND1', 'u:5V q:1', 'q:2 d:10', 'd:11 u:GND2']);
+    b.run(0.001);
+    expect(shines(b, 'd', 'kingbright/led-bar-10')).toEqual(['pin:1', 'pin:10']);
+    const [first] = itemLights(load('kingbright/led-bar-10'));
+    expect(first!.to![1] - first!.at[1] + 2 * first!.r).toBeCloseTo(5.08, 2);
+  });
+});
+
+describe('shafts that can be seen to turn', () => {
+  it.each(['towerpro/sg90', 'towerpro/mg996r', 'generic/stepper-28byj-48', 'stepperonline/17hs13-0404s1', 'generic/dc-motor-130', 'dfrobot/fit0016-gearmotor', 'generic/rotary-encoder-ky-040'])('%s', (id) => {
+    const item = load(id);
+    const [piece, more] = itemTurning(item);
+    expect(piece?.slides).toBeUndefined();
+    expect(more).toBeUndefined();
+    // Something on it is not round, or nobody would see it turn.
+    expect(drawTurning(piece!).length).toBeGreaterThan(1);
+  });
 });

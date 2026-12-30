@@ -82,6 +82,8 @@
     "supplyVoltsMin": {"value": 3.3, "source": "ky038", "where": "Pinout table, + (VCC): 3.3-5 V", "when": {"tr": "Aynı devreyi kullanan KY-038 için verilen değer. KY-037'nin satış sayfası 3 V yazar.", "en": "Value given for the KY-038, which uses the same circuit. The shop page of the KY-037 names 3 V."}},
     "supplyVoltsMax": {"value": 5, "source": "einstronic", "where": "Product page, wiring table, +: connect to 3 - 5V of system", "when": {"tr": "Satıcının modül için verdiği aralığın üst ucu.", "en": "Upper end of the range the shop gives for the module."}}
   },
+  "senses": [{"id": "loudness"}],
+  "works": {"as": "sensor", "gives": {"AO": {"of": "loudness", "at": [[0, 0.5], [10, 0.5], [20, 0.498], [100, 0.3]], "share": true, "ohms": 10000, "swings": 500}, "DO": {"of": "loudness", "at": [[49, 0], [50, 1]], "share": true, "ohms": 10000, "sinks": 38}}, "source": "ky038", "where": "Louder sound gives less voltage at A0, a voice a count or two, a clap clearly more; D0 has 10 kΩ to plus and is 1 while the sound is above the limit. The size of the swing is an example, the maker gives no number"},
   "guide": [
     {"text": {"tr": "Üstünde + yazan pini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. G pini GND'ye gider.", "en": "Connect the pin marked + to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. The pin G goes to GND."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "Alkışı yakalamak için D0 pinini bir dijital pine bağla.", "en": "To catch a clap, connect D0 to a digital pin."}, "pins": ["DO"]},

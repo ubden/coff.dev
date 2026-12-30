@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "generic/water-level-sensor",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Water level sensor (HW-038)",
+  "title": {"tr": "Su seviyesi sensörü", "en": "Water level sensor"},
+  "category": "sensor",
+  "summary": {"tr": "Bakır yolları suya daldıkça çıkışındaki gerilim yükselir. Bardakta ya da saksı tabağında ne kadar su olduğunu kabaca gösterir.", "en": "The voltage at its output rises the deeper its copper lines are in the water. It shows roughly how much water is in a glass or a plant saucer."},
+  "aliases": ["HW-038", "water sensor", "su sensörü", "su seviye", "yağmur", "rain", "water level", "liquid level", "sıvı seviye", "leak", "kaçak"],
+  "size": [20, 68.5],
+  "pcb": {"outline": {"shape": "path", "d": "M0 6.5H20V11.2L17.7 13.2Q17 13.9 17 14.9V20.6Q17 21.6 17.7 22.2L20 24.2V68.5H0V24.2L1.9 22.2Q2.6 21.6 2.6 20.6V14.9Q2.6 13.9 1.9 13.2L0 11.2z"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [7.46, 0.7], "kind": "output", "style": "lead", "side": "top", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Analog bir pine bağla. Kuruyken 0 V'a yakındır, su yükseldikçe artar ama besleme gerilimine hiç ulaşmaz.", "en": "Connect it to an analog pin. Dry it is close to 0 V, it rises with the water but never reaches the supply voltage."}, "source": "bluegrays"}, {"level": "caution", "text": {"tr": "ESP32 ve Pico gibi 3,3 V ile çalışan kartlarda sensöre 5 V verme. Çok iletken suda S pini 3,3 V'u aşabilir ve kartın pinini bozabilir.", "en": "Do not give the sensor 5 V on boards that work with 3.3 V, such as an ESP32 or Pico. In water that conducts very well S can go above 3.3 V and damage the pin of the board."}, "source": "tinkered"}]},
+    {"id": "+", "at": [10, 0.7], "kind": "supply", "style": "lead", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Sürekli açık bırakma. Islak yollardan hep akım geçerse kaplamaları aşınır (elektroliz) ve ölçüm birkaç hafta içinde bozulmaya başlar. + pinini bir dijital pine bağla ve yalnız ölçerken 1 yap.", "en": "Do not keep it switched on. If current flows through the wet lines all the time, their coating is eaten away (electrolysis) and the readings start to drift within a few weeks. Connect + to a digital pin and set it to 1 only while you measure."}, "source": "bluegrays"}]},
+    {"id": "-", "label": "−", "at": [12.54, 0.7], "kind": "ground", "style": "lead", "side": "top", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [7.46, 7.6], "to": [0, -7.3], "width": 0.64},
+    {"use": "leg", "at": [10, 7.6], "to": [0, -7.3], "width": 0.64},
+    {"use": "leg", "at": [12.54, 7.6], "to": [0, -7.3], "width": 0.64},
+    {"use": "block", "at": [10, 7.75], "w": 7.7, "h": 2.5, "tone": "#1d2023", "r": 0.3, "height": 2.5},
+    {"use": "mounting-hole", "at": [2.6, 9.2], "d": 3.9},
+    {"use": "mounting-hole", "at": [17.4, 9.2], "d": 3.9},
+    {"use": "silk-frame", "at": [10, 10.6], "w": 7.9, "h": 2.7, "width": 0.25},
+    {"use": "silk-path", "at": [10, 10.6], "w": 7.9, "h": 2.7, "width": 0.25, "d": "M-1.27 -1.35V1.35M1.27 -1.35V1.35"},
+    {"use": "silk-text", "at": [7.46, 10.6], "text": "S", "size": 1.9, "weight": 700},
+    {"use": "silk-text", "at": [10, 10.6], "text": "+", "size": 2, "weight": 700},
+    {"use": "silk-text", "at": [12.54, 10.6], "text": "−", "size": 2, "weight": 700},
+    {"use": "silk-text", "at": [6.4, 13.6], "text": "HW-038", "size": 1.2, "weight": 700},
+    {"use": "led-chip", "id": "power-led", "at": [14.2, 14], "rot": 90, "color": "red", "size": "0805", "light": "power", "title": {"tr": "Güç ışığı (Power)", "en": "Power light (Power)"}, "info": {"tr": "+ pinine gerilim geldiğinde yanar. Yalnız ölçüm sırasında güç verirsen kısacık yanıp söner.", "en": "Lights up when + gets a voltage. If you power the sensor only for the measurement it just flashes briefly."}},
+    {"use": "silk-text", "at": [13.4, 16.2], "text": "Power", "size": 1.35, "weight": 700},
+    {"use": "silk-frame", "at": [6.25, 14.95], "w": 0.95, "h": 0.95, "r": 0.47, "width": 0.3, "color": "#c9ccd0"},
+    {"use": "silk-frame", "at": [9.95, 17], "w": 0.95, "h": 0.95, "r": 0.47, "width": 0.3, "color": "#c9ccd0"},
+    {"use": "silk-frame", "at": [4.1, 21.2], "w": 0.95, "h": 0.95, "r": 0.47, "width": 0.3, "color": "#c9ccd0"},
+    {"use": "silk-frame", "at": [9.35, 21.2], "w": 0.95, "h": 0.95, "r": 0.47, "width": 0.3, "color": "#c9ccd0"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [4.3, 18.6], "rot": 90},
+    {"use": "sot23", "pins": 3, "id": "transistor", "at": [7.8, 18.4], "rot": -90, "title": {"tr": "Transistör (S8050)", "en": "Transistor (S8050)"}, "info": {"tr": "Suyun içinden geçen çok küçük akımı büyütür ve S çıkışındaki gerilimi oluşturur. Bu üst bölüm ıslanmamalı.", "en": "It makes the tiny current that flows through the water bigger and forms the voltage at the output S. This upper part must not get wet."}},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [11.4, 18.6], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [14.2, 18.6], "rot": 90},
+    {"use": "silk-path", "id": "traces", "at": [9.5, 46.6], "w": 18, "h": 42, "width": 0.85, "color": "#c9ccd0", "d": "M-8.42 -20.6V20.6M-6.55 -20.6V20.6M-4.68 -20.6V20.6M-2.81 -20.6V20.6M-0.94 -20.6V20.6M0.94 -20.6V20.6M2.81 -20.6V20.6M4.68 -20.6V20.6M6.55 -20.6V20.6M8.42 -20.6V20.6", "title": {"tr": "On bakır yol", "en": "Ten copper lines"}, "info": {"tr": "Beş yol + ucuna, aralarındaki beş yol transistöre gider. Su aralarında köprü olur: yolların ne kadar uzun bir parçası ıslanırsa o kadar çok akım geçer. Suya yalnız bu bölüm girer.", "en": "Five lines go to +, the five between them to the transistor. Water forms a bridge between them: the longer the wet part of the lines, the more current flows. Only this part goes into the water."}},
+    {"use": "silk-frame", "at": [2.95, 26], "w": 1.3, "h": 1.3, "r": 0.65, "width": 0.42, "color": "#c9ccd0"},
+    {"use": "silk-frame", "at": [6.69, 26], "w": 1.3, "h": 1.3, "r": 0.65, "width": 0.42, "color": "#c9ccd0"},
+    {"use": "silk-frame", "at": [10.44, 26], "w": 1.3, "h": 1.3, "r": 0.65, "width": 0.42, "color": "#c9ccd0"},
+    {"use": "silk-frame", "at": [14.18, 26], "w": 1.3, "h": 1.3, "r": 0.65, "width": 0.42, "color": "#c9ccd0"},
+    {"use": "silk-frame", "at": [17.92, 26], "w": 1.3, "h": 1.3, "r": 0.65, "width": 0.42, "color": "#c9ccd0"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "bluegrays", "where": "Technical table, operating voltage 3.3-5 V DC"},
+    "supplyVoltsMax": {"value": 5, "source": "bluegrays", "where": "Technical table, operating voltage 3.3-5 V DC"},
+    "supplyMilliamps": {"value": 20, "source": "bluegrays", "where": "Technical table, current less than 20 mA, highest when fully wet", "when": {"tr": "Tamamen ıslakken en çok. Tuzlu suda daha çok akım çekebilir.", "en": "At most, when fully wet. In salty water it can draw more."}}
+  },
+  "senses": [{"id": "water"}],
+  "works": {"as": "sensor", "gives": {"S": {"of": "water", "at": [[0, 0], [10, 0.323], [20, 0.43], [30, 0.479], [40, 0.508]], "share": true, "ohms": 100}}, "source": "bluegrays", "where": "Example calibration in tap water on a 5 V Uno: 0, 330, 440, 490 and 520 of 1023 at 0, 10, 20, 30 and 40 mm"},
+  "guide": [
+    {"text": {"tr": "S pinini analog bir pine bağla: Uno'da A0. − pini GND'ye gider.", "en": "Connect S to an analog pin: A0 on an Uno. − goes to GND."}, "pins": ["S", "-"]},
+    {"text": {"tr": "+ pinini 5 V'a değil, boş bir dijital pine bağla. Program ölçmeden önce o pini 1 yapar, 10 milisaniye bekler, ölçer ve yeniden 0 yapar.", "en": "Connect + to a free digital pin instead of 5 V. Before measuring the program sets that pin to 1, waits 10 milliseconds, measures and sets it back to 0."}, "pins": ["+"]},
+    {"text": {"tr": "Uno'nun ya da ESP32'nin bir pini bu akımı verebilir. Pico'nun pini daha az verir, orada ölçülen sayılar biraz küçülür. Tuzlu suda + pinini bir transistörle aç.", "en": "A pin of an Uno or an ESP32 can give this current. A pin of a Pico gives less, so its readings get a little smaller. In salty water switch + with a transistor."}, "pins": ["+"]},
+    {"text": {"tr": "Suya yalnız çizgili bölümü daldır. Transistörün, ışığın ve pinlerin olduğu üst bölüm kuru kalmalı.", "en": "Dip only the part with the lines into the water. The upper part with the transistor, the light and the pins has to stay dry."}},
+    {"text": {"tr": "Kuru, yarım ve dolu durumda çıkan sayıları not et ve sınırlarını onlara göre seç. Sayılar suyun cinsine göre değişir.", "en": "Write down the numbers for dry, half and full and choose your limits from them. The numbers change with the kind of water."}, "pins": ["S"]}
+  ],
+  "sources": [
+    {"id": "bluegrays", "title": "Water level sensor with Arduino: calibration and corrosion, Blue Grays (shop guide)", "url": "https://bluegrays.com/en/blog/water-level-sensor-arduino", "accessed": "2026-12-30"},
+    {"id": "tinkered", "title": "HW-038 water level sensor: pinout, wiring and code, Tinkered", "url": "https://tinkered.ai/components/water-level-sensor-hw-038", "accessed": "2026-12-30"},
+    {"id": "getstarted", "title": "Arduino water sensor, ArduinoGetStarted (photo of the front and advice against constant power)", "url": "https://arduinogetstarted.com/tutorials/arduino-water-sensor", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 62 x 20 mm: guide of the shop. Outline, holes, pins, lines and small parts were measured in the front photo on ArduinoGetStarted, so they can be off by about half a millimetre. Drawn from scratch, without the sticker of the seller.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "No maker document was found, so all values come from two guides. No source gives a fixed highest voltage at S; one saw up to about 650 of 1023 on an Uno. For salty water one guide says tens of milliamps, without a measurement. The colour of the power light is assumed."}
+}

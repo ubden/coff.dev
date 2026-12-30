@@ -35,8 +35,7 @@
     {"use": "silk-path", "at": [36.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
     {"use": "disc", "at": [21.15, 21.15], "d": 22, "tone": "#d3d6d9", "height": 36, "material": "metal"},
     {"use": "disc", "at": [21.15, 21.15], "d": 9, "tone": "#8d9397", "height": 36.1, "material": "metal"},
-    {"use": "disc", "id": "shaft", "at": [21.15, 21.15], "d": 5, "tone": "#e4e7e9", "height": 54, "material": "steel", "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "5 mm kalınlığında ve 20 mm uzunluğundadır, bir yanı düz kesilmiştir. Kasnağın vidası bu düz yüze sıkılır.", "en": "It is 5 mm thick and 20 mm long, with one flat side. The screw of a pulley is tightened onto this flat side."}},
-    {"use": "silk-path", "at": [21.15, 21.15], "w": 5, "h": 5, "fill": true, "color": "#7b8186", "d": "M-1.5 -2A2.5 2.5 0 0 1 1.5 -2Z"},
+    {"use": "shaft", "id": "shaft", "at": [21.15, 21.15], "d": 5, "tone": "#e4e7e9", "from": 36.1, "height": 54, "cut": 0.5, "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "5 mm kalınlığında ve 20 mm uzunluğundadır, bir yanı düz kesilmiştir. Kasnağın vidası bu düz yüze sıkılır.", "en": "It is 5 mm thick and 20 mm long, with one flat side. The screw of a pulley is tightened onto this flat side."}},
     {"use": "block", "id": "plug", "at": [21.15, 62.4], "w": 10.6, "h": 13, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Motor fişi", "en": "Motor plug"}, "info": {"tr": "Dört delikli dişi fiş. Sürücü kartındaki pinlere ya da jumper kablolara takılır. Kablo renkleri: siyah ve yeşil bir bobin, kırmızı ve mavi öteki bobin.", "en": "A plug with four holes. It fits the pins of a driver board or jumper wires. Wire colours: black and green are one coil, red and blue the other."}},
     {"use": "header", "at": [21.15, 69.8], "cols": 4, "rows": 1, "kind": "female", "height": 2.5},
     {"use": "silk-text", "at": [17.34, 66.6], "text": "A+", "size": 1.45, "weight": 700, "color": "#e6e9eb"},
@@ -45,8 +44,10 @@
     {"use": "silk-text", "at": [24.96, 66.6], "text": "B−", "size": 1.45, "weight": 700, "color": "#e6e9eb"}
   ],
   "limits": {
+    "coilOhms": {"value": 30, "source": "sheet", "where": "table, resistance/phase 30.00 Ω ±10 %"},
     "supplyMilliamps": {"value": 400, "source": "sheet", "where": "table, amps/phase 0.40", "when": {"tr": "Her bobin için. Sürücünün akım sınırını bu değere ya da altına ayarla. Motor dururken de akım çeker.", "en": "For each coil. Set the current limit of the driver to this value or lower. The motor draws current while it stands still too."}}
   },
+  "works": {"as": "stepper", "pins": {"coils": ["A+", "A-", "B+", "B-"]}, "turns": {"degrees": 1.8, "speed": 1500}, "source": "sheet", "where": "Step angle 1.8°; table \"facing mounting end\", order of the steps. The speed is worked out from 0.26 Nm, 0.4 A and 12 V: at about 830 steps in a second the motor itself makes as much voltage as the supply"},
   "guide": [
     {"text": {"tr": "Siyah ile yeşil kablo bir bobin, kırmızı ile mavi kablo öteki bobindir. Emin olmak için ölç: aynı bobinin iki ucu arasında yaklaşık 30 Ω vardır.", "en": "The black and green wires are one coil, the red and blue wires the other. To be sure, measure: there are about 30 Ω between the two ends of one coil."}, "pins": ["A+", "A-", "B+", "B-"]},
     {"text": {"tr": "Güç kapalıyken A4988 sürücüde siyahı 1A, yeşili 1B, kırmızıyı 2A, maviyi 2B pinine bağla.", "en": "With the power off connect black to 1A, green to 1B, red to 2A and blue to 2B of an A4988 driver."}, "pins": ["A+", "A-", "B+", "B-"]},

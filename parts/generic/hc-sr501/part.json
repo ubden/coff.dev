@@ -28,6 +28,8 @@
     "supplyVoltsMax": {"value": 20, "source": "handson", "where": "Specifications, operating voltage 5 to 20 V DC"},
     "logicVolts": {"value": 3.3, "source": "handson", "where": "Specifications, output: high 3.3 V, low 0 V", "when": {"tr": "OUT pini, hareket varken.", "en": "OUT pin while there is movement."}}
   },
+  "senses": [{"id": "motion"}],
+  "works": {"as": "sensor", "gives": {"OUT": {"of": "motion", "at": [[0, 0], [1, 3.3]], "ohms": 1000, "holds": 3, "rests": 3}}, "source": "handson", "where": "Specifications, output 3.3 V or 0 V; time knob at its shortest, about 3 seconds; then about 3 seconds without looking; circuit diagram, 1 kΩ in front of the output; jumper at H"},
   "guide": [
     {"text": {"tr": "VCC pinini kartın 5 V veren pinine, GND pinini GND pinine bağla. Bu, 3,3 V ile çalışan kartta da böyledir: ESP32 ve Pico kartlarında USB geriliminin çıktığı 5 V pinini kullan.", "en": "Connect VCC to the pin of the board that gives 5 V and GND to GND. This is the same on a 3.3 V board: on an ESP32 or Pico use the pin that carries the 5 V of the USB port."}, "pins": ["VCC", "GND"]},
     {"text": {"tr": "OUT pinini kartın bir giriş pinine doğrudan bağla. 3,3 V verdiği için 5 V kartta da 3,3 V kartta da araya parça gerekmez.", "en": "Connect OUT straight to an input pin of the board. It gives 3.3 V, so neither a 5 V board nor a 3.3 V board needs anything in between."}, "pins": ["OUT"]},
