@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/ne5532n",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "NE5532N",
+  "title": {"tr": "Ses için güçlü ikili yükselteç (NE5532)", "en": "Strong dual op amp for sound (NE5532)"},
+  "category": "chip",
+  "summary": {"tr": "Az hışırtılı ve çıkışı güçlü ikili yükselteç. Uzun bir ses kablosunu ya da büyük bir kulaklığı sürer. Karşılaştırıcı olarak kullanılmaz, çünkü iki girişi arasında diyotlar vardır.", "en": "A dual amplifier with little hiss and a strong output. It drives a long sound cable or a large pair of headphones. It is not for use as a comparator, because there are diodes between its two inputs."},
+  "aliases": ["NE5532", "NE5532P", "5532", "SA5532", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "ses", "audio", "kulaklık", "headphone", "low noise", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "OUTA", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7,5 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7.5 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "-INA", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A yükseltecinin eksi girişi. Doğrudan OUTA'ya bağlarsan çıkış girişi aynen izler, ama daha güçlüdür.", "en": "The minus input of amplifier A. If you join it with OUTA the output follows the input exactly, but with more strength."}, "source": "datasheet"}]},
+    {"id": "+INA", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "A yükseltecinin artı girişi, ses buraya gelir. İki giriş arasındaki fark 0,5 V'u geçmemeli; 0,6 V'tan sonra içerideki diyotlardan çok akım geçer.", "en": "The plus input of amplifier A, the sound goes here. The two inputs must not differ by more than 0.5 V; above 0.6 V a large current flows through the diodes inside."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "+INB", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B yükseltecinin artı girişi. Bu yükselteci kullanmıyorsan burayı GND'ye, -INB bacağını OUTB'ye bağla.", "en": "The plus input of amplifier B. If you do not use this amplifier connect this leg to GND and -INB to OUTB."}, "source": "datasheet"}]},
+    {"id": "-INB", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B yükseltecinin eksi girişi.", "en": "The minus input of amplifier B."}, "source": "datasheet"}]},
+    {"id": "OUTB", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7,5 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7.5 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Beslemenin toplamı en az 6 V olmalı; 5 V yetmez. İki 9 V pille (±9 V) rahat çalışır.", "en": "The supply must be at least 6 V in total; 5 V are not enough. It is comfortable with two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["NE5532N"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Sesi yükseltmese bile işe yarar: uzun kabloyu ya da kulaklığı zayıf kaynağın yerine o besler. Küçük bir çocuğun çantasını güçlü bir arkadaşının taşıması gibi.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is useful even when it does not make the sound louder: it feeds a long cable or the headphones in place of a weak source, like a strong friend who carries the bag of a small child."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 2 of the file, features: large supply voltage range ±3 to ±20 V", "when": {"tr": "V+ ile V- arasında, yani ±3 V.", "en": "Between V+ and V-, that is ±3 V."}},
+    "supplyVoltsMax": {"value": 40, "source": "datasheet", "where": "page 2 of the file, features: large supply voltage range ±3 to ±20 V", "when": {"tr": "V+ ile V- arasında, yani ±20 V. ±22 V'un üstü çipi bozabilir.", "en": "Between V+ and V-, that is ±20 V. More than ±22 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 16, "source": "datasheet", "where": "page 4 of the file, DC Electrical Characteristics, supply current, NE5532, no load, max (8 mA typical)", "when": {"tr": "İki yükselteç birlikte, ±15 V'ta en çok; tipik olarak 8 mA. Küçük 9 V pili çabuk bitirir.", "en": "Both amplifiers together, at most, at ±15 V; 8 mA are typical. It empties a small 9 V battery quickly."}},
+    "ioVoltsMax": {"value": 44, "ofSupply": 1, "source": "datasheet", "where": "page 3 of the file, Maximum Ratings, input voltage ±VSUPPLY", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage."}}
+  },
+  "works": {"as": "amplifiers", "pins": {"plus": ["+INA", "+INB"], "minus": ["-INA", "-INB"], "out": ["OUTA", "OUTB"]}, "drive": [{"supply": 30, "high": [[1.5, 0], [1.51, 6.75], [2, 21.7], [15, 38]], "low": [[1.5, 0], [1.51, 6.75], [2, 21.7], [15, 38]]}], "source": "datasheet", "where": "DC Electrical Characteristics: ±13.5 V at 2 kΩ, ±13 V at 600 Ω, short circuit current 38 mA, typical at ±15 V"},
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Ses kaynağını +INA ile GND arasına bağla, aynı yere 47 kΩ koy; böylece kaynak takılı değilken de giriş 0 V'ta kalır. OUTA'yı -INA ile birleştir. Kazanç 1 olur: gerilim aynı kalır, güç artar.", "en": "Connect the sound source between +INA and GND and put 47 kΩ in the same place; it keeps the input at 0 V even without a source. Join OUTA with -INA. The gain is 1: the voltage stays the same, the strength grows."}, "pins": ["+INA", "-INA", "OUTA"]},
+    {"text": {"tr": "OUTA → 100 Ω → kulaklık → GND. Sesi önce en kısık yerden başlat.", "en": "OUTA → 100 Ω → headphones → GND. Start with the sound at its lowest."}, "pins": ["OUTA"]},
+    {"text": {"tr": "Sesi büyütmek için OUTA ile -INA arasına 10 kΩ, -INA ile GND arasına 4,7 kΩ koy; kazanç yaklaşık 3 olur.", "en": "To make the sound louder put 10 kΩ between OUTA and -INA and 4.7 kΩ between -INA and GND; the gain is about 3."}, "pins": ["OUTA", "-INA"]},
+    {"text": {"tr": "Sağ kanal için B yükselteciyle aynı devreyi kur.", "en": "Build the same circuit with amplifier B for the right channel."}, "pins": ["+INB", "-INB", "OUTB"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "NE5532, SA5532, SE5532, NE5532A, SE5532A internally compensated dual low noise operational amplifier datasheet, onsemi (NE5532/D, Rev. 2, September 2013)", "url": "https://www.onsemi.com/download/data-sheet/pdf/ne5532-d.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet NE5532/D, page 2 of the file (pin connections, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 7.5 V at ±9 V use the loss of 1.5 V at ±15 V (page 4). The calculation does not know the diodes between the inputs. The 47 kΩ at the input and the 100 Ω in front of the headphones are usual choices, not from the sheet. NE5532P of other makers was not compared."}
+}

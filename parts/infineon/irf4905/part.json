@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "infineon/irf4905",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRF4905",
+  "title": {"tr": "P kanal MOSFET (IRF4905)", "en": "P-channel MOSFET (IRF4905)"},
+  "category": "semiconductor",
+  "summary": {"tr": "12 V'luk büyük yüklerin artı tarafını açıp kapatan elektronik anahtar (P kanallı MOSFET). IRF9540N ile aynı işi yapar ama direnci altı kat daha azdır, bu yüzden daha az ısınır. Kartın pini tek başına yetmez.", "en": "An electronic switch for the plus side of big 12 V loads (P-channel MOSFET). It does the same job as the IRF9540N, but its resistance is six times lower, so it stays cooler. A board pin alone is not enough."},
+  "aliases": ["MOSFET", "transistör", "transistor", "P-channel", "P kanal", "PMOS", "IRF4905PbF", "IRF9540N", "TO-220", "high side switch", "artı taraf anahtarı", "anahtar", "12 V"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. S 12 V'tayken pin 5 V verse bile G, S'den 7 V aşağıda kalır ve MOSFET kapanmaz. G ile S arasındaki direnç 12 V'u pine de taşır, pin bozulabilir.", "en": "Do not connect it straight to a board pin. With S at 12 V even a pin at 5 V leaves G 7 V below S and the MOSFET does not switch off. The resistor between G and S also carries the 12 V to the pin, which can destroy it."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir. MOSFET açılınca akım S'den girer, buradan çıkar.", "en": "The plus end of the load goes here, its minus end to GND. When the MOSFET opens the current enters at S and leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün kaynağının artısına bağlanır, örneğin 12 V'a. G'nin gerilimi bu bacağa göre sayılır.", "en": "It goes to the plus of the load supply, for example 12 V. The voltage at G is counted from this leg."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "N kanallı MOSFET'in tersidir: orada S GND'ye gelir, burada artıya. D ile S yer değiştirirse yük hiç kapanmaz.", "en": "It is the other way round than an N-channel MOSFET: there S goes to GND, here to plus. If D and S are swapped the load never switches off."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRF4905"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Görünüşü N kanallı MOSFET'lerle aynıdır ama ters yönde çalışır; üstündeki yazıyı okumadan takma. Metal sırt D bacağına bağlıdır, büyük akımda buraya soğutucu vidalanır.", "en": "It looks the same as the N-channel MOSFETs but works the other way round, so read the print before you use it. The metal back is connected to leg D; for big currents a heat sink is screwed on here."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance, 0.02 Ω max at VGS = -10 V, ID = -38 A", "when": {"tr": "G, S'den 10 V aşağıdayken direnci en çok 0,02 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With G 10 V below S its resistance is 0.02 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 52000, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 100 °C, VGS at -10 V", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa. Soğutucusuz birkaç amperi geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less. Without a heat sink stay at a few amps."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, -55 V min", "when": {"tr": "S ile D arasında, MOSFET kapalıyken. Kesin üst sınırdır; G ile S arasındaki 20 V sınırı bundan önce gelir.", "en": "Between S and D while the MOSFET is off. The absolute upper edge; the 20 V limit between G and S comes first."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "S'yi yükün kaynağının artısına (12 V) bağla. Yükün artı ucu D'ye, eksi ucu GND'ye gelir. Kaynağın eksisi ile kartın GND'si birleşmeli.", "en": "Connect S to the plus of the load supply (12 V). The plus end of the load goes to D, its minus end to GND. The minus of the supply and the GND of the board must be joined."}, "pins": ["S", "D"]},
+    {"text": {"tr": "G ile S arasına 10 kΩ koy, MOSFET kapalı kalsın. G'yi bir 2N2222A'nın C'sine bağla; E'si → GND, kartın pini → 1 kΩ → B'si. Pin 1 olunca yük çalışır, 0 olunca durur.", "en": "Put 10 kΩ between G and S, so that the MOSFET stays off. Connect G to C of a 2N2222A; its E → GND, board pin → 1 kΩ → its B. When the pin is 1 the load runs, when it is 0 the load stops."}, "pins": ["G", "S"]},
+    {"text": {"tr": "Motor ya da bobinde D ile GND arasına bir 1N4007 koy; çizgili ucu D tarafına gelsin.", "en": "With a motor or a coil put a 1N4007 between D and GND, with the line towards D."}, "pins": ["D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,02. 5 A'de 0,5 W eder; IRF9540N aynı akımda 2,9 W'a kadar ısı üretir ve soğutucu ister.", "en": "Work out the heat: current × current × 0.02. At 5 A it is 0.5 W; an IRF9540N makes up to 2.9 W at the same current and needs a heat sink."}, "pins": ["S", "D"]},
+    {"text": {"tr": "G ile S arasına 20 V'tan fazla gelmemeli. 24 V'luk devrede bu parçayı böyle bağlama; G ile S arasına 1N4742A gibi 12 V'luk bir zener diyot, G ile 2N2222A'nın C'si arasına da 1 kΩ gerekir.", "en": "There must not be more than 20 V between G and S. Do not wire it like this in a 24 V circuit; there it needs a 12 V Zener diode such as the 1N4742A between G and S, and 1 kΩ between G and C of the 2N2222A."}, "pins": ["G", "S"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRF4905PbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.2, 2026-07-23)", "url": "https://www.infineon.com/dgdl/irf4905pbf.pdf", "accessed": "2026-12-30"},
+    {"id": "irf9540n", "title": "IRF9540NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-17)", "url": "https://www.infineon.com/dgdl/irf9540npbf.pdf?fileId=5546d462533600a4015355e611051985", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (P-channel symbol, leg order gate, drain, source, tab = drain) and page 8 (TO-220: legs 2.54 mm apart). Same case as the IRLZ44N. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The maker writes the values with a minus sign, here they stand without it. The 0.117 Ω of the IRF9540N are from page 2 of its sheet. The heat is worked out for a cool MOSFET. The 10 kΩ, the NPN and the Zener diode are common practice."}
+}

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lp2950cz-3-3",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LP2950CZ-3.3",
+  "title": {"tr": "Küçük 3,3 V regülatör (LP2950CZ-3.3)", "en": "Small 3.3 V regulator (LP2950CZ-3.3)"},
+  "category": "power",
+  "summary": {"tr": "9 V'luk pilden bile sabit 3,3 V yapabilen küçük regülatör. En çok 100 mA verir; birkaç sensör ya da küçük bir mikrodenetleyici için yeter. Bacak sırası 7805'in tersidir.", "en": "A small regulator that makes a steady 3.3 V even from a 9 V battery. It gives 100 mA at most, enough for a few sensors or a small microcontroller. Its leg order is the reverse of a 7805."},
+  "aliases": ["LP2950", "2950", "LP2950-33", "LP2950-N", "LDO", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "3.3V", "3V3", "9V pil", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUT", "at": [0.31, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "info", "text": {"tr": "3,3 V çıkışı. OUT ile GND arasına en az 2,2 µF koy; bu olmadan çıkış titrer.", "en": "The 3.3 V output. Put at least 2.2 µF between OUT and GND; without it the output swings."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Çıkış soldaki bacaktır. MCP1700'de aynı yerde GND durur, 7805'te giriş.", "en": "The output is the left leg. An MCP1700 has GND in this place and a 7805 its input."}, "source": "mcp1700"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Pilin eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the battery and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "4,3 V ile 30 V arasında çalışır. 5 V ve 9 V pil uygundur.", "en": "It works from 4.3 V to 30 V. 5 V and a 9 V battery are fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa ya da pilse IN ile GND arasına 1 µF koy.", "en": "Put 1 µF between IN and GND if the supply is far away or a battery."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LP2950", "CZ-3.3"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Gövdesi küçük olduğu için ısısını zor atar. 9 V'tan 3,3 V yaparken aradaki 5,7 V burada ısıya dönüşür.", "en": "Its body is small, so it has trouble getting rid of heat. While it makes 3.3 V from 9 V the 5.7 V in between turn into heat here."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.3, "source": "datasheet", "where": "page 7, Electrical Characteristics, line regulation, (VONOM + 1) V ≤ VIN ≤ 30 V", "when": {"tr": "Çıkışın 3,3 V'ta garanti edildiği aralığın alt ucu.", "en": "The low end of the range in which the output is guaranteed to stay at 3.3 V."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 5, section 6.3, Recommended Operating Conditions, maximum input supply voltage; also section 6.1, Absolute Maximum Ratings", "when": {"tr": "Hem önerilen hem kesin üst sınırdır. 12 V'un altında kal, yoksa az akımda bile ısınır.", "en": "Both the recommended and the absolute upper edge. Stay below 12 V, or it gets warm even with a small current."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "page 7, Electrical Characteristics, ground current at IL = 100 mA, max (8 mA typical; 75 µA typical at 100 µA)", "when": {"tr": "100 mA verirken en çok. Az akım verirken yaklaşık 0,1 mA.", "en": "At most, while it gives 100 mA. With a small load about 0.1 mA."}},
+    "dropoutVolts": {"value": 0.38, "source": "datasheet", "where": "page 7, Electrical Characteristics, dropout voltage at IL = 100 mA, typical (450 mV max at 25 °C)", "when": {"tr": "Tipik değer, 100 mA çekilirken.", "en": "Typical value while 100 mA are drawn."}},
+    "railMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, features: 100-mA output; page 7, IL = 100 µA to 100 mA", "when": {"tr": "5 V girişle. 9 V pille yaklaşık 60 mA'de kal; çip o zaman çevredeki havadan 54 °C daha sıcak olur.", "en": "With 5 V at the input. With a 9 V battery stay at about 60 mA; the chip is then 54 °C hotter than the air around it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: OUT, GND, IN.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: OUT, GND, IN."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "9 V pilin artısını IN'e, eksisini GND'ye bağla. Gövdeyi ters takarsan giriş ile çıkış yer değiştirir; önce yönü kontrol et.", "en": "Connect the plus of a 9 V battery to IN and its minus to GND. If you put the body in backwards input and output swap places, so check the direction first."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 10 µF elektrolitik kondansatör koy, eksi bacağı GND'ye gelsin. IN ile GND arasına 1 µF ekle.", "en": "Put a 10 µF electrolytic capacitor between OUT and GND with its minus leg at GND. Add 1 µF between IN and GND."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "Sensörleri OUT ile GND arasına bağla. Wi-Fi'lı bir kart için kullanma; öyle kartlar 100 mA'den çok daha fazlasını çeker.", "en": "Connect the sensors between OUT and GND. Do not use it for a board with Wi-Fi; such boards draw much more than 100 mA."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 9 V ve 0,03 A için 5,7 × 0,03 = 0,17 W eder; çip yaklaşık 27 °C ısınır.", "en": "Work out the heat: (input − 3.3) × current. For 9 V and 0.03 A it is 5.7 × 0.03 = 0.17 W; the chip gets about 27 °C hotter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LP295x-N series of adjustable micropower voltage regulators datasheet, Texas Instruments (SNVS764R, revised December 2026)", "url": "https://www.ti.com/lit/ds/symlink/lp2950-n.pdf", "accessed": "2026-12-30"},
+    {"id": "mcp1700", "title": "MCP1700 low quiescent current LDO datasheet, Microchip (DS20001826F)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Data-Sheet-20001826F.pdf", "accessed": "2026-12-30"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNVS764R, page 4, Figure 5-1 and Table 5-1 (package LP: OUT 1, GND 2, IN 3). Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The heat is worked out from 157.4 °C/W (page 5) and holds for a part soldered to a board. The 2.2 µF for 3.3 V are on page 20, the 1 µF at the input on page 22. That Wi-Fi boards draw more than 100 mA is general knowledge, not from the sheet."}
+}

@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "infineon/irfz44n",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRFZ44N",
+  "title": {"tr": "N kanal MOSFET (IRFZ44N)", "en": "N-channel MOSFET (IRFZ44N)"},
+  "category": "semiconductor",
+  "summary": {"tr": "12 V'luk devrelerde büyük yükleri açan elektronik anahtar (N kanallı MOSFET). IRLZ44N ile karıştırılır: ona 5 V yeter, IRFZ44N ise tam açılmak için yaklaşık 10 V ister.", "en": "An electronic switch for big loads in 12 V circuits (N-channel MOSFET). It is mixed up with the IRLZ44N: that one is happy with 5 V, but the IRFZ44N wants about 10 V to open fully."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "IRFZ44", "Z44", "IRFZ44NPbF", "IRLZ44N", "TO-220", "anahtar", "switch", "motor", "12 V"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "Kartın 3,3 V ya da 5 V'luk pini tam açmaya yetmez. Üretici direncini yalnız 10 V için verir; IRLZ44N'de ise 5 V için de verir.", "en": "A 3.3 V or 5 V board pin is not enough to open it fully. The maker gives its resistance only for 10 V; for the IRLZ44N it is given for 5 V too."}, "source": "irlz44n"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRFZ44N"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Adı IRLZ44N'den yalnız bir harf farklıdır: F yerine L. Kılıfları aynıdır, bu yüzden üstündeki yazıyı oku. Metal sırt D bacağına bağlıdır.", "en": "Its name differs from the IRLZ44N by one letter only: F instead of L. The cases are the same, so read the print. The metal back is connected to leg D."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance, 17.5 mΩ max at VGS = 10 V, ID = 25 A", "when": {"tr": "G'de 10 V varken direnci en çok 0,0175 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With 10 V at G its resistance is 0.0175 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 35000, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 100 °C, VGS at 10 V", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa ve G'de 10 V varsa. Soğutucusuz birkaç amperi geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less and with 10 V at G. Without a heat sink stay at a few amps."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 55 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "Kartsız kullan: küçük bir butonla 12 V'luk büyük bir yükü aç. 12 V → buton → G; G ile S arasına 10 kΩ koy. Butona basınca yük çalışır, bırakınca durur.", "en": "Use it without a board: switch a big 12 V load with a small button. 12 V → button → G; put 10 kΩ between G and S. The load runs while you press and stops when you let go."}, "pins": ["G", "S"]},
+    {"text": {"tr": "Butondan neredeyse hiç akım geçmez; yükün akımı D'den S'ye gider. Bu yüzden küçük buton yanmaz.", "en": "Almost no current flows through the button; the current of the load goes from D to S. That is why the small button does not burn out."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motor ya da bobinin iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Put a 1N4007 across the two ends of a motor or a coil, with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Kartla sürmek istersen G'ye bir 2N2222A üzerinden 12 V ver: 12 V → 10 kΩ → G, C → G, E → GND, pin → 1 kΩ → B. O zaman pin 0 iken yük çalışır.", "en": "To drive it from a board give G its 12 V through a 2N2222A: 12 V → 10 kΩ → G, C → G, E → GND, pin → 1 kΩ → B. The load then runs while the pin is 0."}, "pins": ["G"]},
+    {"text": {"tr": "5 V'luk kartın pinine doğrudan bağlayacaksan IRLZ44N al; siparişte L harfine dikkat et.", "en": "To connect it straight to a pin of a 5 V board buy an IRLZ44N; mind the letter L when you order."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRFZ44NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-08-11)", "url": "https://www.infineon.com/dgdl/irfz44npbf.pdf", "accessed": "2026-12-30"},
+    {"id": "irlz44n", "title": "IRLZ44NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-08-12)", "url": "https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (leg order 1 gate, 2 drain, 3 source, tab = drain) and page 8 (TO-220: legs 2.54 mm apart). Same case as the IRLZ44N. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The gate threshold may be as high as 4 V (page 2). At 5 V a typical part already carries some 20 A (page 3, Fig. 1), but the sheet promises nothing there. The circuits with a button and with an NPN are common practice."}
+}

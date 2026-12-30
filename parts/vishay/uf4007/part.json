@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "vishay/uf4007",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "UF4007",
+  "title": {"tr": "Hızlı diyot (UF4007)", "en": "Fast diode (UF4007)"},
+  "category": "semiconductor",
+  "summary": {"tr": "1N4007'nin hızlı kardeşi. Akım yön değiştirince neredeyse anında kapanır; bu yüzden saniyede binlerce kez açılıp kapanan bobinlerde ve güç kaynaklarında kullanılır.", "en": "The fast brother of the 1N4007. When the current turns round it closes almost at once, so it is used with coils and power supplies that switch thousands of times a second."},
+  "aliases": ["diyot", "diode", "hızlı diyot", "ultrafast diode", "fast recovery", "UF400x", "UF4001", "1N4007", "PWM", "flyback", "DO-41"],
+  "size": [11.36, 3.1],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.55], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.55], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.55], "span": 10.16, "kind": "small", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "Akımı çizginin olduğu tarafa doğru geçirir, geri yönde durdurur. 1N4007 ile aynı görünür; UF yazısı hızlı olduğunu gösterir.", "en": "It lets current flow towards the line and stops it the other way. It looks the same as a 1N4007; the letters UF show that it is the fast one."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.7, "source": "datasheet", "where": "page 2, Electrical Characteristics, maximum instantaneous forward voltage, UF4005 to UF4007, at 1.0 A", "when": {"tr": "İçinden 1 A geçerken en çok. 1N4007'de bu en çok 1,1 V'tur.", "en": "At most, while 1 A flows. For a 1N4007 it is 1.1 V at most."}},
+    "forwardMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, Maximum Ratings, average forward rectified current (legs 9.5 mm long, air at 55 °C)", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 1000, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum DC blocking voltage, UF4007", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "PWM ile hızı ayarlanan motorda diyodu iki ucu arasına koy: K artı uca, A öbür uca. PWM motoru sürekli açıp kapatır, diyot her seferinde hemen kapanmalıdır.", "en": "For a motor whose speed is set with PWM put the diode across its two ends: K to the plus end, A to the other end. PWM switches the motor on and off all the time, and the diode must close at once each time."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Ne kadar hızlı? Üreticiye göre en çok 75 ns'de kapanır. Sıradan bir 1N4007 için bu süre tipik olarak 1500 ns'dir, yani yirmi kat uzun.", "en": "How fast? The maker says it closes within 75 ns at most. For an ordinary 1N4007 this time is typically 1500 ns, twenty times as long."}},
+    {"text": {"tr": "Hızın bedeli gerilimdir: 1 A'de kendine 1,7 V'a kadar ayırır ve daha çok ısınır. Pilin ters takılmasına karşı kullanma; orada 1N5817 daha iyidir.", "en": "The price for the speed is voltage: at 1 A it keeps up to 1.7 V for itself and gets hotter. Do not use it against a battery put in backwards; a 1N5817 is better there."}, "pins": ["A", "K"]},
+    {"text": {"tr": "40 V'un altındaki hızlı devrelerde 1N5819 gibi bir Schottky de olur ve daha az ısınır. UF4007 daha yüksek gerilimler içindir.", "en": "In fast circuits below 40 V a Schottky such as the 1N5819 works too and stays cooler. The UF4007 is for higher voltages."}},
+    {"text": {"tr": "1000 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 1000 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "UF4001 to UF4007 ultrafast plastic rectifier datasheet, Vishay (document 88755, 06-Apr-2020)", "url": "https://www.vishay.com/docs/88755/uf4001.pdf", "accessed": "2026-12-30"},
+    {"id": "1n4007", "title": "1N4001 to 1N4007 general purpose plastic rectifier datasheet, Vishay (document 88503, 29-Apr-2020)", "url": "https://www.vishay.com/docs/88503/1n4001.pdf", "accessed": "2026-12-30"},
+    {"id": "diotec", "title": "1N4001 to 1N4007 standard recovery rectifier diodes datasheet, Diotec Semiconductor (version 2026-03-19)", "url": "https://diotec.com/request/datasheet/1n4001.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (DO-41, colour band at the cathode) and page 4 (body 4.1 to 5.2 mm long and 2.0 to 2.7 mm thick, wire 0.71 to 0.86 mm). The legs are drawn 10.16 mm apart (four breadboard holes), in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 75 ns are on page 2 of the sheet, the 1500 ns on page 2 of the Diotec 1N4007 sheet, measured with the same currents. The recovery time has no limit name, so the app cannot tell this diode from a slow one. The light band is what these black diodes usually have."}
+}

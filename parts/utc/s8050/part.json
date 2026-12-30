@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "utc/s8050",
+  "kind": "part",
+  "brand": "UTC",
+  "name": "S8050",
+  "title": {"tr": "NPN transistör (S8050)", "en": "NPN transistor (S8050)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Başlangıç kitlerinden çok çıkan, küçük ve ucuz elektronik anahtar (NPN transistör). 5 V'luk buzzer, küçük röle ya da birkaç LED için uygundur. 2N2222A'dan daha düşük gerilime dayanır.", "en": "A small and cheap electronic switch that often comes in starter kits (NPN transistor). It suits a 5 V buzzer, a small relay or a few LEDs. It survives less voltage than a 2N2222A."},
+  "aliases": ["transistör", "transistor", "NPN", "8050", "S8050D", "SS8050", "8050S", "BJT", "TO-92", "anahtar", "switch", "buzzer"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "E", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası üreticiye göre değişir. UTC S8050'de soldan sağa E, B, C; JCET 8050S'de ise E, C, B. Takmadan önce kendi parçanın veri sayfasına bak.", "en": "The order of the legs depends on the maker. The UTC S8050 has E, B, C from left to right, but the JCET 8050S has E, C, B. Look at the data sheet of your own part before you use it."}, "source": "jcet"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["S8050"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. Sipariş numarasındaki C, D ya da E harfi akımı ne kadar güçlendirdiğini gösterir; E en güçlüsüdür. PNP eşi S8550'dir.", "en": "The printed side is flat, the back is round. The letter C, D or E in the order number tells how much it amplifies the current; E is the strongest. Its PNP partner is the S8550."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 700, "source": "datasheet", "where": "page 2, Absolute maximum ratings, collector current", "when": {"tr": "Kesin üst sınırdır. B'de 1 kΩ varken 5 V'luk kartta yaklaşık 40 mA'e, 3,3 V'luk kartta 25 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 1 kΩ at B it switches on fully up to about 40 mA from a 5 V board and 25 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 20, "source": "datasheet", "where": "page 2, Absolute maximum ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 1, "source": "datasheet", "where": "page 2, Absolute maximum ratings, collector dissipation at TA = 25 °C", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, B, C.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: E, B, C."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B.", "en": "Board pin → 1 kΩ resistor → B."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Yükü artı besleme ile C arasına koy. Aktif buzzer için: artı → buzzer'ın + bacağı, öbür bacağı → C. Röle bobininin iki ucu arasına bir de 1N4007 ekle; çizgili ucu artı tarafa gelsin.", "en": "Put the load between the plus supply and C. For an active buzzer: plus → the + leg of the buzzer, its other leg → C. Across the two ends of a relay coil add a 1N4007 too, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "Yalnız 20 V'a dayanır. 5 V ve 12 V'luk yüklerde kullan, 24 V'ta kullanma; orada 2N2222A seç.", "en": "It survives only 20 V. Use it with 5 V and 12 V loads but not with 24 V; choose a 2N2222A there."}, "pins": ["C", "E"]},
+    {"text": {"tr": "8050 yazan her parça aynı değildir: UTC S8050 en çok 700 mA, JCET 8050S 500 mA, onsemi SS8050 ise 1,5 A taşır.", "en": "Not every part that says 8050 is the same: the UTC S8050 carries 700 mA at most, the JCET 8050S 500 mA and the onsemi SS8050 1.5 A."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "S8050 low voltage high current small signal NPN transistor datasheet, Unisonic Technologies UTC (QW-R201-013.E, 2021)", "url": "https://www.unisonic.com.tw/uploadfiles/836/part_no_pdf/S8050.pdf", "accessed": "2026-12-30"},
+    {"id": "jcet", "title": "8050S NPN transistor datasheet, Jiangsu Changjiang Electronics JCET (C, December 2015)", "url": "https://atta.szlcsc.com/upload/public/pdf/source/20170310/1489116291278.pdf", "accessed": "2026-12-30"},
+    {"id": "ss8050", "title": "SS8050 NPN epitaxial silicon transistor datasheet, onsemi (SS8050/D, Rev. 2, February 2022)", "url": "https://www.onsemi.com/pdf/datasheet/ss8050-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "UTC datasheet: page 1 (TO-92, leg order 1 E, 2 B, 3 C). The sheet has no measures; the size is the usual TO-92 body (4.32 to 5.20 mm wide, 4.32 to 5.33 mm tall, page 4 of the onsemi SS8050 sheet) with the legs bent to 2.54 mm. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 40 and 25 mA are worked out: the sheet tests full opening with a tenth of the load current at the base (page 2). The real print of UTC has more lines (page 1). That it often comes in starter kits has no source. The JCET sheet is a copy at a distributor."}
+}

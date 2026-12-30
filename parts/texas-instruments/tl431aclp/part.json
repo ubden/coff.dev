@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tl431aclp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TL431ACLP",
+  "title": {"tr": "Ayarlanabilir gerilim referansı (TL431)", "en": "Adjustable voltage reference (TL431)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Çok kesin 2,5 V tutan üç bacaklı parça. İki dirençle 2,5 V ile 36 V arasında başka bir değere ayarlanır. Ölçümlerini karşılaştıracağın sağlam bir gerilim verir. Önünde her zaman bir direnç ister.", "en": "A part with three legs that holds a very exact 2.5 V. Two resistors set it to another value between 2.5 V and 36 V. It gives you a firm voltage to compare your measurements with. It always needs a resistor in front of it."},
+  "aliases": ["TL431", "TL431A", "431", "KA431", "gerilim referansı", "voltage reference", "shunt regulator", "zener", "ayarlı zener", "adjustable zener", "2.5V", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "REF", "at": [0.31, 11.7], "kind": "input", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Ölçme bacağı. Buradaki gerilim 2,5 V'u geçince CATHODE akım geçirmeye başlar. 2,5 V için doğrudan CATHODE'a bağla.", "en": "The measuring leg. When the voltage here goes above 2.5 V, CATHODE starts to pass current. For 2.5 V connect it straight to CATHODE."}, "source": "datasheet"}]},
+    {"id": "ANODE", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "It connects to GND."}, "source": "datasheet"}]},
+    {"id": "CATHODE", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve parça yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the part burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tutulan gerilim burada durur. Düzgün çalışması için içinden en az 1 mA geçmeli.", "en": "The held voltage is found here. For it to work well at least 1 mA has to flow through it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["TL431", "ACLP"], "reach": 4, "title": {"tr": "Gövde (düz yüz)", "en": "Body (flat side)"}, "info": {"tr": "Bir barajın taşma kapağı gibidir: su, ayarladığın düzeye gelince kapak açılır ve fazlasını bırakır. Baraj gölünü dolduran ırmak dardır; o darlık senin direncindir.", "en": "It works like the overflow gate of a dam: when the water reaches the level you set, the gate opens and lets the rest go. The river that fills the lake is narrow; that narrow place is your resistor."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 36, "source": "datasheet", "where": "page 5, Recommended Operating Conditions, cathode-to-anode voltage, max", "when": {"tr": "CATHODE ile ANODE arasında, önerilen aralığın üst ucu. 37 V kesin üst sınırdır.", "en": "Between CATHODE and ANODE, the top end of the recommended range. 37 V is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 5, Recommended Operating Conditions, continuous cathode current range, max", "when": {"tr": "CATHODE'dan geçen akım, önerilen aralığın üst ucu. En az 1 mA geçmeli.", "en": "The current through CATHODE, the top end of the recommended range. At least 1 mA has to flow."}}
+  },
+  "works": {"as": "shunt", "pins": {"cathode": "CATHODE", "anode": "ANODE", "reference": "REF"}, "volts": 2.495, "source": "datasheet", "where": "page 9, section 6.8 (TL431AC), reference voltage at VKA = Vref, IKA = 10 mA, typical"},
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: REF, ANODE, CATHODE. TL432'nin sırası başkadır.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: REF, ANODE, CATHODE. A TL432 has another order."}, "pins": ["REF", "ANODE", "CATHODE"]},
+    {"text": {"tr": "2,5 V için: 5 V → 1 kΩ → CATHODE, REF doğrudan CATHODE'a, ANODE GND'ye. Dirençten 2,5 mA geçer.", "en": "For 2.5 V: 5 V → 1 kΩ → CATHODE, REF straight to CATHODE, ANODE to GND. 2.5 mA flow through the resistor."}, "pins": ["CATHODE", "REF", "ANODE"]},
+    {"text": {"tr": "CATHODE'u kartın analog bir pinine bağla. Bu pin her zaman 2,5 V okumalı; başka bir değer okuyorsan ölçümünü buna göre düzelt.", "en": "Connect CATHODE to an analog pin of the board. That pin should always read 2.5 V; if it reads something else, correct your measurements by it."}, "pins": ["CATHODE"]},
+    {"text": {"tr": "Başka bir gerilim için CATHODE ile REF arasına R1, REF ile GND arasına R2 koy. Gerilim 2,5 × (1 + R1 ÷ R2) olur; ikisi de 10 kΩ ise 5 V.", "en": "For another voltage put R1 between CATHODE and REF and R2 between REF and GND. The voltage is 2.5 × (1 + R1 ÷ R2); with 10 kΩ for both it is 5 V."}, "pins": ["CATHODE", "REF"]},
+    {"text": {"tr": "Öndeki direnci hesapla: (besleme − tutulan gerilim) ÷ akım. 9 V'tan 5 V için 470 Ω koyarsan 8,5 mA geçer; bağladığın devre de bunun içinden pay alır, 1 mA'den azı kalmasın.", "en": "Work out the resistor in front: (supply − held voltage) ÷ current. From 9 V to 5 V, 470 Ω lets 8.5 mA flow; the circuit you connect takes its share from that, so leave at least 1 mA."}, "pins": ["CATHODE"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TL431, TL432 precision programmable reference datasheet, Texas Instruments (SLVS543S, revised May 2024)", "url": "https://www.ti.com/lit/ds/symlink/tl431.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SLVS543S, page 4 (package LP, shown there from the top with the flat side to the right) and Table 5-1. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "CATHODE is listed as a supply and ANODE as ground because the behaviour asks for such pins; no supply voltage is given on purpose, a resistor belongs in between. In the calculation the voltage rises by about 0.5 V per ampere, as the 0.5 Ω at most on page 9 say."}
+}

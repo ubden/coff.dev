@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm2940ct-5-0",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM2940CT-5.0",
+  "title": {"tr": "Az fark isteyen 5 V regülatör (LM2940CT-5.0)", "en": "Low-dropout 5 V regulator (LM2940CT-5.0)"},
+  "category": "power",
+  "summary": {"tr": "Girişi 5 V'un yalnız biraz üstünde olsa da sabit 5 V veren üç bacaklı parça. 7,4 V'luk robot pilinden 5 V yapmak için 7805'ten daha uygundur. Çıkışında doğru kondansatör ister.", "en": "A part with three legs that gives a steady 5 V even when its input is only a little above 5 V. For making 5 V from a 7.4 V robot battery it suits better than a 7805. It needs the right capacitor at its output."},
+  "aliases": ["LM2940", "LM2940C", "2940", "LDO", "low dropout", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "5V", "robot", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Çıkışın 5 V'ta kalması için en az 6,25 V ver.", "en": "Give it at least 6.25 V so that the output stays at 5 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Pil ya da kaynak uzaktaysa IN ile GND arasına 0,47 µF koy.", "en": "Put 0.47 µF between IN and GND if the battery or supply is far away."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Pilin eksisi ve beslediğin devrenin GND'si burada birleşir. Üstteki metal parça da GND'dir.", "en": "The minus of the battery and the GND of the circuit meet here. The metal tab at the top is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 22 µF'lık elektrolitik ya da tantal kondansatör olmalı. Seramik kondansatör tek başına uymaz; çıkış titreyebilir.", "en": "There must be an electrolytic or tantalum capacitor of at least 22 µF between OUT and GND. A ceramic one alone does not fit; the output may start to swing."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM2940CT", "-5.0"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Kısa merdiven gibidir: 7805 çıkışın 2 V üstünde bir giriş isterken bu parçaya yaklaşık 0,5 V yeter. Bu yüzden daha düşük bir girişle de çalışır; giriş ne kadar düşükse o kadar az ısınır. İçinde ters takılan pile karşı koruma da vardır.", "en": "It is like a short ladder: a 7805 wants its input 2 V above the output, for this part about 0.5 V is enough. So it works with a lower input too, and the lower the input, the less heat it makes. It also has protection against a battery put in backwards."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6.25, "source": "datasheet", "where": "page 5, section 6.5, VO = 5 V, output voltage 4.75 to 5.25 V for VIN = 6.25 to 26 V, IO = 5 mA to 1 A", "when": {"tr": "Çıkışın 5 V'ta kalması için, 1 A'e kadar.", "en": "So that the output stays at 5 V, up to 1 A."}},
+    "supplyVoltsMax": {"value": 26, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, input voltage, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu.", "en": "The top end of the recommended range."}},
+    "supplyMilliamps": {"value": 45, "source": "datasheet", "where": "page 5, section 6.5, quiescent current at VIN = VO + 5 V, IO = 1 A, max (30 mA typical)", "when": {"tr": "1 A verirken en çok. Az akım verirken 15 mA'i geçmez.", "en": "At most, while it gives 1 A. With a small load it does not go above 15 mA."}},
+    "dropoutVolts": {"value": 0.5, "source": "datasheet", "where": "page 5, section 6.5, dropout voltage at IO = 1 A, typical (0.8 V max at 25 °C)", "when": {"tr": "Tipik değer, 1 A çekilirken. 100 mA'de yaklaşık 0,11 V.", "en": "Typical value while 1 A is drawn. At 100 mA it is about 0.11 V."}},
+    "railMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, features: output current in excess of 1 A; page 5, IO = 5 mA to 1 A", "when": {"tr": "Yalnız ısınmıyorsa. 7,4 V girişle 1 A'de 2,4 W ısı çıkar, soğutucu ister.", "en": "Only while it stays cool. With 7.4 V at the input 1 A makes 2.4 W of heat, which asks for a heat sink."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on a 7805."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Seri bağlı iki lityum pilin (yaklaşık 7,4 V) artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of two lithium cells in series (about 7.4 V) to IN and their minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına, bacaklara yakın 47 µF elektrolitik kondansatör koy; eksi bacağı GND'ye gelsin. Bunu atlama.", "en": "Put a 47 µF electrolytic capacitor between OUT and GND close to the legs, its minus leg at GND. Do not skip this."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Sensörleri ve küçük servoları OUT ile GND arasına bağla. OUT'u, USB'den beslenen bir kartın 5V pinine bağlama; iki kaynak birbirini zorlar.", "en": "Connect sensors and small servos between OUT and GND. Do not join OUT with the 5V pin of a board that runs from USB; the two supplies would fight."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 7,4 V ve 0,3 A için 2,4 × 0,3 = 0,72 W eder. Aynı akımda 12 V'luk adaptör 2,1 W ısı çıkarırdı.", "en": "Work out the heat: (input − 5) × current. For 7.4 V and 0.3 A it is 2.4 × 0.3 = 0.72 W. With the same current a 12 V adapter would make 2.1 W of heat."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM2940-N, LM2940C 1-A low dropout regulator datasheet, Texas Instruments (SNVS769J, revised December 2014)", "url": "https://www.ti.com/lit/ds/symlink/lm2940c.pdf", "accessed": "2026-12-30"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = GND: TI datasheet SNVS769J, page 3 (TO-220, front view). The case is drawn like the other TO-220 parts. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 22 µF and the series resistance of 0.1 to 1 Ω are on page 15; that a ceramic capacitor alone does not fit follows from that. The reverse battery protection is named on page 1. LM2940C stands 45 V only for 1 ms (page 4). The calculation does not show the swinging output without the capacitor."}
+}

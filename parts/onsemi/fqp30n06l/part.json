@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "onsemi/fqp30n06l",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "FQP30N06L",
+  "title": {"tr": "5 V ile açılan MOSFET (FQP30N06L)", "en": "MOSFET that opens with 5 V (FQP30N06L)"},
+  "category": "semiconductor",
+  "summary": {"tr": "5 V'luk kartın piniyle doğrudan açılan, büyük yükler için elektronik anahtar (N kanallı MOSFET). Motor, pompa ya da 12 V'luk LED şeridi için IRLZ44N'in yerini tutar.", "en": "An electronic switch for big loads that opens straight from a pin of a 5 V board (N-channel MOSFET). It can take the place of an IRLZ44N for a motor, a pump or a 12 V LED strip."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "30N06L", "RFP30N06LE", "logic level", "TO-220", "anahtar", "switch", "motor", "LED şerit", "LED strip"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V'luk kartta üretici bir söz vermez: direnci yalnız 5 V ve 10 V için yazılıdır. 3,3 V'ta yarım açılır; küçük yük çalışır, büyük yükte ısınır.", "en": "On a 3.3 V board the maker promises nothing: its resistance is only given for 5 V and 10 V. At 3.3 V it opens half way; a small load runs, with a big one it gets hot."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["FQP30N06L"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Sondaki L harfi önemlidir: 5 V ile açılan tür budur. L'siz FQP30N06 yaklaşık 10 V ister. Metal sırt D bacağına bağlıdır, büyük akımda buraya soğutucu vidalanır.", "en": "The letter L at the end matters: this is the kind that opens with 5 V. The FQP30N06 without L wants about 10 V. The metal back is connected to leg D; for big currents a heat sink is screwed on here."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 5, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-source on-resistance, 0.045 Ω max at VGS = 5 V, ID = 16 A", "when": {"tr": "Üreticinin değer verdiği en düşük gerilim: G'de 5 V varken direnci en çok 0,045 Ω.", "en": "The lowest voltage the maker gives a value for: with 5 V at G its resistance is 0.045 Ω at most."}},
+    "switchMilliampsMax": {"value": 22600, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 100 °C", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa. Soğutucusuz birkaç amperi geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less. Without a heat sink stay at a few amps."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, drain-source voltage", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "5 V'luk kartın pinini G'ye bağla. G ile S arasına da 10 kΩ koy: kart açılırken pin boşta kalınca MOSFET kendiliğinden açılmasın.", "en": "Connect the pin of a 5 V board to G. Also put 10 kΩ between G and S, so that the MOSFET stays off while the board starts and its pin is floating."}, "pins": ["G", "S"]},
+    {"text": {"tr": "S'yi GND'ye bağla. Yükün kaynağının eksisi ile kartın GND'si birleşmeli.", "en": "Connect S to GND. The minus of the load supply and the GND of the board must be joined."}, "pins": ["S"]},
+    {"text": {"tr": "Yükün artı ucunu kendi kaynağına, eksi ucunu D'ye bağla. Motor ise iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect the plus end of the load to its own supply and the minus end to D. If it is a motor put a 1N4007 across its two ends, with the line towards plus."}, "pins": ["D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,045. 3 A için yaklaşık 0,4 W eder, soğutucu gerekmez.", "en": "Work out the heat: current × current × 0.045. For 3 A it is about 0.4 W and needs no heat sink."}, "pins": ["D", "S"]},
+    {"text": {"tr": "ESP32 ya da Pico gibi 3,3 V'luk kartta büyük bir yük açacaksan G'yi bir seviye çeviriciyle sür ya da TIP120 kullan.", "en": "To switch a big load from a 3.3 V board such as an ESP32 or a Pico drive G through a level converter, or use a TIP120."}, "pins": ["G"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "FQP30N06L N-channel QFET MOSFET datasheet, onsemi (Fairchild Rev. C1, November 2013)", "url": "https://www.onsemi.com/pdf/datasheet/fqp30n06l-d.pdf", "accessed": "2026-12-30"},
+    {"id": "no-l", "title": "FQP30N06 N-channel QFET MOSFET datasheet, onsemi (Fairchild Rev. C1)", "url": "https://www.onsemi.com/pdf/datasheet/fqp30n06-d.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet: page 1 (leg order gate, drain, source) and page 7 (TO-220: 9.80 to 10.20 mm wide, about 15.4 mm tall without the legs, legs 2.34 to 2.74 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Pages are counted as printed; the file has a cover page before them. A typical part carries about 9 A at 3 V on the gate (page 3, Fig. 1), but nothing is promised below 5 V. The sheet does not say at which gate voltage the 22.6 A hold; with 5 V it may be less. The heat is worked out."}
+}

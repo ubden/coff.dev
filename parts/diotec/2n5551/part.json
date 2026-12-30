@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "diotec/2n5551",
+  "kind": "part",
+  "brand": "Diotec",
+  "name": "2N5551",
+  "title": {"tr": "NPN transistör (2N5551)", "en": "NPN transistor (2N5551)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Kapalıyken 160 V'a kadar dayanan küçük elektronik anahtar (NPN transistör). 24 V'luk küçük bir röle gibi, gerilimi yüksek ama akımı az olan yüklere uygundur.", "en": "A small electronic switch that survives up to 160 V while it is off (NPN transistor). It suits loads with more voltage but little current, such as a small 24 V relay."},
+  "aliases": ["transistör", "transistor", "NPN", "2N5550", "BJT", "TO-92", "yüksek gerilim", "high voltage", "anahtar", "switch", "24 V"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "E", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her NPN transistörde aynı değildir. 2N5551'de soldan sağa E, B, C; BC337'de ise C, B, E.", "en": "The order of the legs is not the same for every NPN transistor. The 2N5551 has E, B, C from left to right, but the BC337 has C, B, E."}, "source": "bc337"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["2N", "5551"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. Dışarıdan 2N2222A gibi görünür ama yüksek gerilim için yapılmıştır. PNP eşi 2N5401'dir.", "en": "The printed side is flat, the back is round. From the outside it looks like a 2N2222A, but it is made for high voltage. Its PNP partner is the 2N5401."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 600, "source": "datasheet", "where": "page 1, Maximum ratings, collector current DC", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. Üretici tam açılmayı yalnız 50 mA'e kadar ölçer; sen de onun altında kal.", "en": "The absolute upper edge, not a working value. The maker tests full opening only up to 50 mA; stay below that too."}},
+    "switchVoltsMax": {"value": 160, "source": "datasheet", "where": "page 1, Maximum ratings, collector-emitter voltage, B open", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 1, Maximum ratings, power dissipation, footnote on the leg temperature", "when": {"tr": "Üst sınırdır, bacakları 25 °C'de kalırsa. Sıcak yerde daha azdır.", "en": "The upper edge, while its legs stay at 25 °C. It is less in a warm place."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, B, C.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: E, B, C."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. Bununla 5 V'luk kartta yaklaşık 40 mA'e, 3,3 V'luk kartta 25 mA'e kadar tam açılır.", "en": "Board pin → 1 kΩ resistor → B. With it the transistor opens fully up to about 40 mA on a 5 V board and 25 mA on a 3.3 V board."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Röle bobinini 24 V ile C arasına koy. Bobinin iki ucu arasına bir 1N4007 ekle; çizgili ucu 24 V tarafına gelsin.", "en": "Put the relay coil between 24 V and C. Across the two ends of the coil add a 1N4007, with the line towards the 24 V side."}, "pins": ["C"]},
+    {"text": {"tr": "Akım büyüdükçe daha az güçlendirir: 10 mA'de en az 80 kat, 50 mA'de en az 30 kat. 50 mA'den büyük yük için 2N2222A ya da BC337 seç.", "en": "The bigger the current, the less it amplifies: at least 80 times at 10 mA, at least 30 times at 50 mA. For a load above 50 mA choose a 2N2222A or a BC337."}, "pins": ["B", "C"]},
+    {"text": {"tr": "160 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 160 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2N5551 general purpose NPN transistors datasheet, Diotec Semiconductor (version 2025-01-17)", "url": "https://diotec.com/request/datasheet/2n5551.pdf", "accessed": "2026-12-30"},
+    {"id": "bc337", "title": "BC337, BC338 general purpose NPN transistors datasheet, Diotec Semiconductor (version 2026-03-30)", "url": "https://diotec.com/request/datasheet/bc337.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Diotec datasheet: page 1 (leg order 1 E, 2 B, 3 C, seen from the printed side) and page 3 (body 4.6 x 4.6 mm, 3.6 mm deep, legs bent to 2.54 mm on taped parts, at least 12.5 mm long). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 40 and 25 mA are worked out: the sheet tests full opening with a tenth of the load current at the base (page 2). The gain is given with 5 V between C and E (page 2). The leg order was checked for Diotec only."}
+}

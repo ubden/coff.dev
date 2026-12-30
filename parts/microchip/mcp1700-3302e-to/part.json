@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "microchip/mcp1700-3302e-to",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP1700-3302E/TO",
+  "title": {"tr": "Tutumlu 3,3 V regülatör (MCP1700)", "en": "Thrifty 3.3 V regulator (MCP1700)"},
+  "category": "power",
+  "summary": {"tr": "Kendisi neredeyse hiç akım harcamayan küçük 3,3 V regülatör. Tek lityum pille aylarca çalışacak sensörler için uygundur. En çok 6 V alır, 9 V pil onu bozar.", "en": "A small 3.3 V regulator that uses almost no current for itself. It suits sensors that should run for months on one lithium cell. It takes 6 V at most; a 9 V battery destroys it."},
+  "aliases": ["MCP1700", "1700", "MCP1700-3302E", "LDO", "regülatör", "regulator", "low quiescent current", "düşük tüketim", "pil", "battery", "3.3V", "3V3", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "GND", "at": [0.31, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Aynı gövdedeki LP2950'de soldaki bacak çıkıştır. Takmadan önce yazıyı oku.", "en": "On an LP2950 in the same body the left leg is the output. Read the print before you plug it in."}, "source": "lp2950"}]},
+    {"id": "VIN", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "6 V'tan fazlasını verme. 9 V'luk pil parçayı bozar.", "en": "Do not give it more than 6 V. A 9 V battery destroys the part."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VIN ile GND arasına, bacaklara yakın 1 µF koy.", "en": "Put 1 µF between VIN and GND, close to the legs."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [5.39, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "info", "text": {"tr": "3,3 V çıkışı. VOUT ile GND arasına 1 µF seramik kondansatör koy; bu olmadan çıkış kararlı kalmaz.", "en": "The 3.3 V output. Put a 1 µF ceramic capacitor between VOUT and GND; without it the output does not stay steady."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["1700", "3302E"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Kendi için yaklaşık 1,6 µA harcar. Damlayan bir musluğa benzet: 7805 bardağı bir dakikada doldurursa bu parçanın aynı bardağı doldurması günler sürer.", "en": "It uses about 1.6 µA for itself. Think of a dripping tap: if a 7805 fills a glass in one minute, this part needs days for the same glass."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.58, "source": "datasheet", "where": "page 3, note 1: VIN ≥ (VR + 3.0 %) + dropout voltage, worked out with the typical 178 mV at 250 mA", "when": {"tr": "250 mA çekilirken, tipik bir parçayla. En kötü durumda 3,75 V gerekir; az akımda daha azı yeter.", "en": "While 250 mA are drawn, with a typical part. In the worst case it needs 3.75 V; with less current a little less will do."}},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 3, DC Characteristics, input operating voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 6,5 V'un üstü parçayı bozabilir.", "en": "The top end of the working range. More than 6.5 V can destroy the part."}},
+    "supplyMilliamps": {"value": 0.004, "source": "datasheet", "where": "page 3, DC Characteristics, input quiescent current at IL = 0 mA, max (1.6 µA typical)", "when": {"tr": "Kendi harcadığı akım, en çok: 4 µA. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most: 4 µA. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 0.178, "source": "datasheet", "where": "page 3, DC Characteristics, dropout voltage for VR > 2.5 V at IL = 250 mA, typical (350 mV max)", "when": {"tr": "Tipik değer, 250 mA çekilirken.", "en": "Typical value while 250 mA are drawn."}},
+    "railMilliampsMax": {"value": 250, "source": "datasheet", "where": "page 3, DC Characteristics, maximum output current for VR ≥ 2.5 V", "when": {"tr": "Yalnız ısınmıyorsa. 5 V girişle 250 mA'de çip, çevredeki havadan yaklaşık 40 °C daha sıcak olur.", "en": "Only while it stays cool. With 5 V at the input and 250 mA the chip gets about 40 °C hotter than the air around it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, VIN, VOUT.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: GND, VIN, VOUT."}, "pins": ["GND", "VIN", "VOUT"]},
+    {"text": {"tr": "Lityum pilin (3,7 V) artısını VIN'e, eksisini GND'ye bağla. Kartının 5V pini de kaynak olabilir.", "en": "Connect the plus of a lithium cell (3.7 V) to VIN and its minus to GND. The 5V pin of your board can be the supply too."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VIN ile GND arasına ve VOUT ile GND arasına birer 1 µF kondansatör koy.", "en": "Put a 1 µF capacitor between VIN and GND and another one between VOUT and GND."}, "pins": ["VIN", "GND", "VOUT"]},
+    {"text": {"tr": "Sensörü ve uyku moduna geçebilen bir kartı VOUT ile GND arasına bağla. Pilin uzun gitmesi için kart da uyumalı; regülatörün payı yok denecek kadar azdır.", "en": "Connect the sensor and a board that can sleep between VOUT and GND. The cell only lasts long if the board sleeps too; the share of the regulator is next to nothing."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Pil 3,5 V'un altına inince çıkış da pille birlikte düşmeye başlar. Pili o zaman doldur.", "en": "When the cell falls below 3.5 V the output starts to fall with it. That is the time to charge the cell."}, "pins": ["VIN"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP1700 low quiescent current LDO datasheet, Microchip (DS20001826F)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Data-Sheet-20001826F.pdf", "accessed": "2026-12-30"},
+    {"id": "lp2950", "title": "LP295x-N series of adjustable micropower voltage regulators datasheet, Texas Instruments (SNVS764R, revised December 2026)", "url": "https://www.ti.com/lit/ds/symlink/lp2950-n.pdf", "accessed": "2026-12-30"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: Microchip datasheet DS20001826F, page 1 (3-pin TO-92: GND, VIN, VOUT). Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The comparison with a 7805 uses its 8 mA from the ST datasheet of the L78 (page 13), about 5000 times 1.6 µA. The 40 °C are worked out from 92 °C/W (page 5) and 0.43 W. The print is shortened; the real marking was not looked up."}
+}

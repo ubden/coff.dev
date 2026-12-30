@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "infineon/irf3205",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRF3205",
+  "title": {"tr": "N kanal MOSFET (IRF3205)", "en": "N-channel MOSFET (IRF3205)"},
+  "category": "semiconductor",
+  "summary": {"tr": "12 V'luk aküyle çalışan büyük motorlar için elektronik anahtar (N kanallı MOSFET). Açıkken direnci çok azdır, bu yüzden az ısınır; ama tam açılmak için yaklaşık 10 V ister ve hızlı açıp kapatmak için kontrol bacağı güçlü bir sürücü ister.", "en": "An electronic switch for big motors on a 12 V battery (N-channel MOSFET). Its resistance is very low when open, so it stays cool; but it wants about 10 V to open fully, and for fast switching its control leg needs a strong driver."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "IRF3205PbF", "TO-220", "anahtar", "switch", "motor sürücü", "motor driver", "akü", "12 V"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V ya da 5 V tam açmaya yetmez. Üretici direncini yalnız 10 V için verir; kartın pini ile MOSFET yarım açılır ve ısınır.", "en": "3.3 V or 5 V is not enough to open it fully. The maker gives its resistance only for 10 V; with a board pin the MOSFET opens half way and gets hot."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRF3205"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Çok düşük dirençli bir MOSFET: 5 A geçerken içinde yalnız 0,2 W ısı oluşur. Metal sırt D bacağına bağlıdır, büyük akımda buraya soğutucu vidalanır.", "en": "A MOSFET with very low resistance: with 5 A flowing it turns only 0.2 W into heat. The metal back is connected to leg D; for big currents a heat sink is screwed on here."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance, 8.0 mΩ max at VGS = 10 V, ID = 62 A", "when": {"tr": "G'de 10 V varken direnci en çok 0,008 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With 10 V at G its resistance is 0.008 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 75000, "source": "datasheet", "where": "page 2, note on the continuous drain current: package limitation current 75 A (page 1 gives 80 A at TC = 100 °C)", "when": {"tr": "Kılıfın kesin üst sınırıdır; büyük bir soğutucu ve çok kalın kablolar ister. Breadboard 2 A'de, soğutucusuz MOSFET birkaç amperde kalmalı.", "en": "The absolute upper edge of the case; it needs a big heat sink and very thick wires. A breadboard must stay at 2 A, the MOSFET without a heat sink at a few amps."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 55 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "G'ye 12 V'u şöyle ver: 12 V → 10 kΩ → G; bir 2N2222A'nın C'si → G, E'si → GND; kartın pini → 1 kΩ → onun B'si. Pin 0 iken yük çalışır, 1 iken durur. Kart açılırken de yük çalışır, buna dikkat et.", "en": "Give G its 12 V like this: 12 V → 10 kΩ → G; C of a 2N2222A → G, its E → GND; board pin → 1 kΩ → its B. The load runs while the pin is 0 and stops while it is 1. It also runs while the board starts, so be careful."}, "pins": ["G"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motor ya da bobinin iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Put a 1N4007 across the two ends of a motor or a coil, with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Bu devre yavaş açıp kapatmak içindir. Motorun hızını PWM ile ayarlamak istersen G'yi bir MOSFET sürücü çipiyle sür: IRF3205'in G'si küçük bir kondansatör gibi dolar ve IRF520N'inkinden altı kat daha çok elektrik ister; 10 kΩ onu yavaş doldurur.", "en": "This circuit is for slow switching. To set the speed of a motor with PWM drive G with a MOSFET driver chip: G of the IRF3205 fills like a small capacitor and wants six times as much charge as that of an IRF520N; 10 kΩ fills it slowly."}, "pins": ["G"]},
+    {"text": {"tr": "Büyük akımı breadboard'dan geçirme. Akü, motor, D ve S arasındaki kablolar kalın olsun, artı hatta bir sigorta bulunsun.", "en": "Do not send a big current through a breadboard. Use thick wires between battery, motor, D and S, and put a fuse in the plus line."}, "pins": ["D", "S"]},
+    {"text": {"tr": "Yükün birkaç amperse bu MOSFET'e gerek yok: IRLZ44N 5 V'luk pinle doğrudan açılır.", "en": "If your load takes only a few amps you do not need this MOSFET: the IRLZ44N opens straight from a 5 V pin."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRF3205PbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-21)", "url": "https://www.infineon.com/dgdl/irf3205pbf.pdf", "accessed": "2026-12-30"},
+    {"id": "irf520n", "title": "IRF520NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-24)", "url": "https://www.infineon.com/dgdl/irf520npbf.pdf", "accessed": "2026-12-30"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (leg order 1 gate, 2 drain, 3 source, tab = drain) and page 8 (TO-220: legs 2.54 mm apart). Same case as the IRLZ44N. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The gate charge is 146 nC at most, that of the IRF520N 25 nC (page 2 of both sheets). The 0.2 W are worked out for a cool MOSFET. The NPN circuit, the fuse and the thick wires are common practice. The gate threshold may be 4 V (page 2), so 3.3 V may not open it."}
+}

@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "generic/acs712-module",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "ACS712 module, 5 A",
+  "title": {"tr": "Akım sensörü, 5 A (ACS712)", "en": "Current sensor, 5 A (ACS712)"},
+  "category": "sensor",
+  "summary": {"tr": "İçinden geçen akımı, bu akımın yaptığı mıknatıs alanından ölçen modül. Bir motorun ne kadar çektiğini ya da güneş panelinin ne kadar verdiğini gösterir. Akım yokken çıkışında beslemenin yarısı, 2,5 V durur.", "en": "A module that measures the current through it by the magnetic field this current makes. It shows how much a motor draws or how much a solar panel gives. Without a current half of the supply, 2.5 V, is at its output."},
+  "chip": "ACS712",
+  "aliases": ["ACS712", "ACS712ELCTR-05B-T", "ACS712-05B", "GY-712", "akım sensörü", "current sensor", "amper", "ampere", "ampermetre", "ammeter", "hall", "5A", "motor akımı", "motor current", "Allegro"],
+  "size": [27.5, 11.6],
+  "pcb": {"outline": {"shape": "rect"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [1.75, 8.34], "kind": "supply", "side": "left", "functions": ["5V"], "notes": [{"level": "caution", "text": {"tr": "Yalnız 5 V ister. 3,3 V'luk kartta da 5 V pininden besle.", "en": "It wants 5 V only. On a 3.3 V board feed it from the 5 V pin as well."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [1.75, 5.8], "kind": "output", "side": "left", "functions": ["ANALOG OUT"], "limits": {"ioMilliampsMax": {"value": 3, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output current source: 3 mA; page 5, output resistance load, min 4.7 kΩ", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. Çıkışa 4,7 kΩ'dan küçük bir yük bağlama.", "en": "The absolute upper edge, not a working value. Do not load the output with less than 4.7 kΩ."}}}, "notes": [{"level": "info", "text": {"tr": "Akım yokken 2,5 V. IP+ vidasından giren her 1 A için 0,185 V artar, ters yönde o kadar azalır.", "en": "2.5 V without a current. It rises by 0.185 V for every 1 A that enters at the IP+ screw and falls by as much the other way."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "5 A'de 3,4 V'u geçer. 3,3 V'luk kartta araya iki direnç koy: OUT → 10 kΩ → pin, pin → 20 kΩ → GND.", "en": "At 5 A it goes above 3.4 V. With a 3.3 V board use two resistors: OUT → 10 kΩ → pin, pin → 20 kΩ → GND."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [1.75, 3.26], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "IPN", "label": "IP−", "at": [24.4, 3.26], "kind": "passive", "style": "socket", "side": "right", "notes": [{"level": "info", "text": {"tr": "Ölçülen akım buradan çıkar. Yüke gider.", "en": "The measured current leaves here. It goes to the load."}, "source": "module"}]},
+    {"id": "IPP", "label": "IP+", "at": [24.4, 8.34], "kind": "passive", "style": "socket", "side": "right", "notes": [{"level": "danger", "text": {"tr": "Ölçülen akım buraya girer. İki vida arasında neredeyse hiç direnç yoktur: pilin iki ucuna doğrudan bağlarsan kısa devre olur. Her zaman bir yükle art arda bağla.", "en": "The measured current enters here. There is almost no resistance between the two screws: straight across a battery they are a short circuit. Always put a load in line with them."}, "source": "module"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [14.2, 1.55], "d": 2.2},
+    {"use": "mounting-hole", "at": [14.2, 10.05], "d": 2.2},
+    {"use": "header", "at": [1.75, 5.8], "cols": 1, "rows": 3, "kind": "male"},
+    {"use": "terminal", "id": "terminal", "at": [23.4, 5.8], "rot": -90, "ways": 2, "pitch": 5.08, "tone": "#2f62c4", "title": {"tr": "Akım vidaları", "en": "Current screws"}, "info": {"tr": "Ölçülecek akım bir vidadan girer, öbüründen çıkar. Bu yol öteki pinlere bağlı değildir. Yalnız pil ve adaptörle çalışan devrelerde kullan.", "en": "The current you measure enters at one screw and leaves at the other. This way is not connected with the other pins. Use it only in circuits that run on batteries and adapters."}},
+    {"use": "chip", "id": "sensor", "at": [14.2, 5.8], "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "mark": "bottom-right", "height": 1.5, "text": ["ACS712", "05B"], "textSize": 0.75, "title": {"tr": "Sensör çipi", "en": "Sensor chip"}, "info": {"tr": "Akım, çipin içindeki kalın bir bakır yoldan geçer ve küçük bir mıknatıs alanı yapar. Çip bu alanı ölçer. Üzerindeki yazı 05B ise modül 5 A'lik olandır.", "en": "The current flows through a thick copper path inside the chip and makes a small magnetic field. The chip measures that field. If the print says 05B the module is the 5 A kind."}},
+    {"use": "passive", "at": [7, 1.7], "kind": "c", "size": "0805"},
+    {"use": "led-chip", "id": "power-led", "color": "red", "size": "0805", "at": [7, 4.5], "light": "power", "title": {"tr": "Güç LED'i", "en": "Power LED"}, "info": {"tr": "Modül 5 V aldığında yanar. Ölçülen akımla ilgisi yoktur.", "en": "It is on while the module gets 5 V. It says nothing about the measured current."}},
+    {"use": "passive", "at": [7, 7.3], "kind": "r", "size": "0805", "text": "102"},
+    {"use": "passive", "at": [7, 10], "kind": "c", "size": "0805"},
+    {"use": "silk-text", "at": [3.75, 3.26], "text": "GND", "size": 1, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.75, 5.8], "text": "OUT", "size": 1, "weight": 700, "rot": 90},
+    {"use": "silk-text", "at": [3.75, 8.5], "text": "VCC", "size": 1, "weight": 700, "rot": 90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 5, Common Operating Characteristics, supply voltage, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 5, Common Operating Characteristics, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 8 V kesin üst sınırdır.", "en": "The top end of the working range. 8 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 13, "source": "datasheet", "where": "page 5, Common Operating Characteristics, supply current, max (10 mA typical)", "when": {"tr": "Çip için en çok. Modülün LED'i bunun içinde değildir.", "en": "For the chip, at most. The LED of the module is not included."}},
+    "switchMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 2, selection guide, ACS712ELCTR-05B-T, current sensing range ±5 A", "when": {"tr": "Ölçme aralığının sonu. Aynı görünen 20 A'lik ve 30 A'lik modüller de vardır; onlarda 1 A için artış 0,1 V ve 0,066 V'tur.", "en": "The end of the measuring range. There are modules for 20 A and 30 A that look the same; on them 1 A makes 0.1 V and 0.066 V."}}
+  },
+  "works": {"as": "current-sensor", "pins": {"plus": "IPP", "minus": "IPN", "out": "OUT"}, "perAmp": 0.037, "ohms": 0.0012, "source": "datasheet", "where": "Page 6, x05B: 185 mV per ampere at 5 V; page 5: 1.2 mΩ and half of the supply without a current, typical"},
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V pinine, GND'yi GND'ye, OUT'u analog bir pine bağla. 3,3 V'luk kartta OUT'u iki dirençle böl.", "en": "Connect VCC to the 5 V pin, GND to GND and OUT to an analog pin. On a 3.3 V board divide OUT with two resistors."}, "pins": ["VCC", "GND", "OUT"]},
+    {"text": {"tr": "Akımını ölçeceğin kabloyu kes ve iki ucunu vidalara bağla: pilin artısı → IP+, IP− → motor, motorun öbür ucu → pilin eksisi.", "en": "Cut the wire whose current you want to measure and connect its two ends to the screws: plus of the battery → IP+, IP− → motor, other end of the motor → minus of the battery."}, "pins": ["IPP", "IPN"]},
+    {"text": {"tr": "Önce motor dururken ölç ve bu değeri sakla; yaklaşık 2,5 V olur. USB'nin gerilimi tam 5 V değilse bu değer de kayar.", "en": "Measure with the motor off first and keep that value; it is about 2.5 V. If the voltage of the USB is not exactly 5 V this value shifts too."}, "pins": ["OUT"]},
+    {"text": {"tr": "Akım = (ölçülen − saklanan) ÷ 0,185. Örneğin 2,685 V → 1 A. OUT'u iki dirençle böldüysen farkı önce 1,5 ile çarp. Eksi sonuç, akımın ters yönde geçtiğini söyler.", "en": "Current = (measured − kept value) ÷ 0.185. For example 2.685 V → 1 A. If you divided OUT with two resistors, multiply the difference by 1.5 first. A negative result says that the current flows the other way."}, "pins": ["OUT"]},
+    {"text": {"tr": "Küçük akımlarda güvenme: 20 mA yalnız 0,004 V yapar; Uno'nun analog pini bu kadar küçük bir farkı seçemez. LED akımı için INA219 seç.", "en": "Do not trust it with small currents: 20 mA make only 0.004 V, and the analog pin of an Uno cannot tell such a small difference. For the current of an LED choose an INA219."}, "pins": ["OUT"]},
+    {"text": {"tr": "Modülün yanına mıknatıs ve motor koyma, onları da ölçer. Yalnız pil ve adaptör gerilimiyle çalış.", "en": "Keep magnets and motors away from the module, it measures them too. Work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "ACS712 fully integrated, Hall-effect-based linear current sensor IC datasheet, Allegro MicroSystems (ACS712-DS, Rev. 22, February 13, 2024)", "url": "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "module", "title": "ACS712 Current Sensor Module, user guide, Handson Technology", "url": "https://handsontec.com/dataspecs/sensor/ACS712-Current%20Sensor.pdf", "accessed": "2026-12-30"},
+    {"id": "shop", "title": "ACS712 current sensor module 5 A, product datasheet, BerryBase", "url": "https://www.berrybase.de/en/product-datasheet/019234a3788d73c598eaac74c7143e54/create", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Size 27.5 x 11.6 mm: BerryBase. Place of the pins, screws, chip and small parts: measured on the photo on page 2 of the Handson Technology guide. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Shops sell copies of different sizes: BerryBase names 27.5 x 11.6 mm, Handson 30 x 13 mm. BerryBase also names 66 mV per ampere for the 5 A kind, which contradicts Allegro (185 mV, page 6). Which screw makes the output rise is taken from page 3 of the Handson guide; the board prints nothing there, so try a small current first."}
+}

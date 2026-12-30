@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "infineon/irf520n",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRF520N",
+  "title": {"tr": "N kanal MOSFET (IRF520N)", "en": "N-channel MOSFET (IRF520N)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Büyük yükler için elektronik anahtar (N kanallı MOSFET), ama kart pinine uygun değildir: tam açılmak için kontrol bacağında yaklaşık 10 V ister. Hazır IRF520 modüllerinin 3,3 V'luk kartlarda zayıf kalmasının nedeni budur.", "en": "An electronic switch for big loads (N-channel MOSFET), but it does not suit a board pin: to open fully it wants about 10 V at its control leg. This is why ready-made IRF520 modules stay weak with 3.3 V boards."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "IRF520", "IRF520NPbF", "IRF520 modülü", "IRF520 module", "TO-220", "anahtar", "switch", "motor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V ya da 5 V tam açmaya yetmez. Üretici direncini yalnız 10 V için verir. 3,3 V'ta hiç açılmayabilir, 5 V'ta yarım açılır ve ısınır.", "en": "3.3 V or 5 V is not enough to open it fully. The maker gives its resistance only for 10 V. At 3.3 V it may not open at all, at 5 V it opens half way and gets hot."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRF520N"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "IRLZ44N ile aynı kılıftadır ama tam açılmak için yaklaşık 10 V ister. Metal sırt D bacağına bağlıdır, büyük akımda buraya soğutucu vidalanır.", "en": "It has the same case as the IRLZ44N but wants about 10 V to open fully. The metal back is connected to leg D; for big currents a heat sink is screwed on here."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance, 0.20 Ω max at VGS = 10 V, ID = 5.7 A", "when": {"tr": "G'de 10 V varken direnci en çok 0,20 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With 10 V at G its resistance is 0.20 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 6800, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 100 °C, VGS at 10 V", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa ve G'de 10 V varsa. Soğutucusuz 1,5 A'i geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less and with 10 V at G. Without a heat sink do not go above 1.5 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 100 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "Kartın pini neden yetmez? Bazı parçalar akım geçirmeye ancak G'de 4 V varken başlar. 3,3 V'luk bir pin bu yüzden güvenilir değildir; 5 V'luk pin de MOSFET'i yarım açar.", "en": "Why is a board pin not enough? Some parts only start to let current through with 4 V at G. That is why a 3.3 V pin cannot be trusted; a 5 V pin opens the MOSFET only half way."}, "pins": ["G"]},
+    {"text": {"tr": "IRF520'li hazır modüller 3,3 V ve 5 V için satılır, ama MOSFET'in isteği değişmez. 5 V ile küçük yük çalışır, motor zayıf dönebilir ve MOSFET ısınır; 3,3 V ile hiçbir şey olmayabilir. Modülün LED'inin yanması MOSFET'in tam açıldığını göstermez.", "en": "Ready-made modules with an IRF520 are sold for 3.3 V and 5 V, but the MOSFET still wants the same. With 5 V a small load runs, a motor may turn weakly and the MOSFET gets hot; with 3.3 V nothing may happen. The LED of the module lighting up does not show that the MOSFET is fully open."}},
+    {"text": {"tr": "G'ye 12 V'u şöyle ver: 12 V → 10 kΩ → G; bir 2N2222A'nın C'si → G, E'si → GND; kartın pini → 1 kΩ → onun B'si. Pin 0 iken yük çalışır, 1 iken durur. Kart açılırken de yük çalışır, buna dikkat et.", "en": "Give G its 12 V like this: 12 V → 10 kΩ → G; C of a 2N2222A → G, its E → GND; board pin → 1 kΩ → its B. The load runs while the pin is 0 and stops while it is 1. It also runs while the board starts, so be careful."}, "pins": ["G"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motor ya da bobinin iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Put a 1N4007 across the two ends of a motor or a coil, with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Daha kolayı: 5 V'luk kartta IRLZ44N ya da FQP30N06L, 3,3 V'luk kartta TIP120. Bunları kartın pini doğrudan sürebilir.", "en": "The easier way: an IRLZ44N or an FQP30N06L on a 5 V board, a TIP120 on a 3.3 V board. A board pin can drive these directly."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRF520NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-24)", "url": "https://www.infineon.com/dgdl/irf520npbf.pdf", "accessed": "2026-12-30"},
+    {"id": "module", "title": "MOS FET Driver Module IRF520, product page, Otronic (operating voltage 3.3 V or 5 V)", "url": "https://otronic.nl/en/mos-fet-driver-module-irf520", "accessed": "2026-12-30"},
+    {"id": "irlz44n", "title": "IRLZ44NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-08-12)", "url": "https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (leg order 1 gate, 2 drain, 3 source, tab = drain) and page 8 (TO-220: legs 2.54 mm apart). Same case as the IRLZ44N. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "At 5 V a typical part carries about 4 A at most (page 3, Fig. 1). The start at 4 V is the highest gate threshold of page 2. The 1.5 A without a heat sink are judged from 62 °C/W and 0.20 Ω. The NPN circuit is common practice. Modules sold for 3.3 V: seen at one shop."}
+}

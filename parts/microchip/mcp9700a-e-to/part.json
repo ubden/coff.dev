@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "microchip/mcp9700a-e-to",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP9700A-E/TO",
+  "title": {"tr": "Pil dostu sıcaklık sensörü (MCP9700A)", "en": "Battery-friendly temperature sensor (MCP9700A)"},
+  "category": "sensor",
+  "summary": {"tr": "Kendine yalnız 6 µA akım çeken, sıcaklığı gerilim olarak veren sensör. Pille çalışan bir hava istasyonunda hep açık kalabilir. 2,3 V'a kadar ölçer; pil zayıflarken değeri neredeyse hiç değişmez.", "en": "A sensor that gives the temperature as a voltage and takes only 6 µA for itself. In a weather station on batteries it can stay on all the time. It measures down to 2.3 V, and its value hardly changes while the battery gets weak."},
+  "aliases": ["MCP9700A", "MCP9700", "MCP9700-E/TO", "sıcaklık sensörü", "temperature sensor", "termometre", "thermometer", "analog", "pil", "battery", "düşük güç", "low power", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VDD", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "En çok 5,5 V. 6 V'un üstü sensörü bozabilir; dört yeni AA pil (6 V) bile fazladır.", "en": "5.5 V at most. More than 6 V can destroy the sensor; even four fresh AA cells (6 V) are too much."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [2.85, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 1.75, "source": "datasheet", "where": "page 2, output voltage 500 mV at 0 °C and 10 mV per °C, up to 125 °C", "when": {"tr": "125 °C'de.", "en": "At 125 °C."}}, "ioMilliampsMax": {"value": 0.1, "source": "datasheet", "where": "page 3, output current, max 100 µA", "when": {"tr": "Çıkışın verebileceği en çok akım.", "en": "The most the output can give."}}}, "notes": [{"level": "info", "text": {"tr": "Sıcaklık çıkışı: 0 °C'de 0,50 V, 25 °C'de 0,75 V. Kartın analog bir pinine gider.", "en": "The temperature output: 0.50 V at 0 °C, 0.75 V at 25 °C. It goes to an analog pin of the board."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Çok zayıf bir çıkıştır, en çok 0,1 mA verir. LED ya da başka bir yük bağlama.", "en": "This is a very weak output, 0.1 mA at most. Do not connect an LED or another load."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "DS18B20 aynı gövdededir ama bacak sırası terstir: onda GND en soldadır.", "en": "The DS18B20 has the same body but the opposite order: its GND is on the far left."}, "source": "ds18b20"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["MCP", "9700A"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "TMP36 ile bacak sırası ve hesabı aynıdır, birinin yerine öbürü takılır. Farkı iştahıdır: iki AA pili boşaltması o kadar uzun sürer ki piller ondan önce kendiliğinden eskir.", "en": "Its leg order and its sum are those of a TMP36, so one can take the place of the other. The difference is its appetite: it would take so long to empty two AA cells that they grow old by themselves first."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.3, "source": "datasheet", "where": "page 2, DC Electrical Characteristics, operating voltage range, MCP9700A, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 2, DC Electrical Characteristics, operating voltage range, max", "when": {"tr": "Çalışma aralığının üst ucu. 6 V kesin üst sınırdır.", "en": "The top end of the working range. 6 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.012, "source": "datasheet", "where": "page 2, DC Electrical Characteristics, operating current, max 12 µA (6 µA typical)", "when": {"tr": "En çok; tipik olarak yarısı.", "en": "At most; half of it is typical."}}
+  },
+  "senses": [{"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}],
+  "works": {"as": "sensor", "gives": {"VOUT": {"of": "celsius", "at": [[-40, 0.1], [125, 1.75]], "ohms": 20}}, "source": "datasheet", "where": "Page 2: 500 mV at 0 °C and 10.0 mV for each °C; page 3: output impedance 20 Ω, typical"},
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: VDD, VOUT, GND.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VDD, VOUT, GND."}, "pins": ["VDD", "VOUT", "GND"]},
+    {"text": {"tr": "VDD bacağını kartının sinyal gerilimine (3,3 V ya da 5 V), GND bacağını GND'ye bağla. Aralarına, sensöre yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of your board (3.3 V or 5 V) and GND to GND. Put 100 nF between them close to the sensor."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "VOUT bacağını analog bir pine bağla. Sıcaklık = (ölçülen gerilim − 0,5) × 100. Örneğin 0,72 V → 22 °C.", "en": "Connect VOUT to an analog pin. Temperature = (measured voltage − 0.5) × 100. For example 0.72 V → 22 °C."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Kart uykudayken bile sensörü kapatman gerekmez. Yılda yaklaşık 50 mAh harcar; bir AA pilde bunun kırk katı vardır.", "en": "You do not have to switch the sensor off, not even while the board sleeps. It uses about 50 mAh a year; an AA cell holds forty times as much."}, "pins": ["VDD"]},
+    {"text": {"tr": "Ölçüm 0 °C ile 70 °C arasında en çok 2 °C şaşar. Daha doğrusu gerekiyorsa bir termometreyle karşılaştır ve aradaki farkı programda düzelt.", "en": "Between 0 °C and 70 °C a reading is at most 2 °C off. If you need better compare it with a thermometer and correct the difference in your program."}, "pins": ["VOUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP9700/9700A, MCP9701/9701A low-power linear active thermistor ICs datasheet, Microchip (DS20001942G)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001942G.pdf", "accessed": "2026-12-30"},
+    {"id": "ds18b20", "title": "DS18B20 programmable resolution 1-Wire digital thermometer datasheet, Analog Devices (page 1, Pin Configurations)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Microchip datasheet DS20001942G, page 1 (TO-92 package: 1 VDD, 2 VOUT, 3 GND). The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 50 mAh a year are worked out from 6 µA; that an AA cell holds about 2000 mAh is general knowledge. A supply that falls by 1 V moves the value by about 0.1 °C (page 2). The output has a resistance of 20 Ω (page 3), which the calculation uses. From −40 to 125 °C it can be 4 °C off."}
+}

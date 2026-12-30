@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "texas-instruments/drv5023ajqlpg",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "DRV5023AJQLPG",
+  "title": {"tr": "Mıknatıs anahtarı, hall sensörü (DRV5023)", "en": "Magnet switch, hall sensor (DRV5023)"},
+  "category": "sensor",
+  "summary": {"tr": "Yanına mıknatıs gelince çıkışını GND'ye bağlayan üç bacaklı anahtar. Eskiyen parçası olmadığı için tekerlek dönüşü saymaya ya da bir kapağın kapandığını anlamaya uygundur. Çıkışına bir direnç bağlanır.", "en": "A switch with three legs that joins its output with GND when a magnet comes near. It has no part that wears out, so it suits counting the turns of a wheel or noticing that a lid is closed. Its output needs a resistor."},
+  "aliases": ["DRV5023", "A3144", "hall", "hall sensörü", "hall sensor", "hall switch", "hall effect", "mıknatıs", "magnet", "manyetik sensör", "devir sayacı", "tachometer", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VCC", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "2,5 V ile 38 V arasında çalışır; 3,3 V da 5 V da uygundur. Bacağa yakın, GND'ye 100 nF koy.", "en": "It works from 2.5 V to 38 V; both 3.3 V and 5 V are fine. Put 100 nF to GND close to the leg."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "GND ortadaki bacaktır, sağdaki değil. LM35 gibi sensörlerde ortada çıkış durur.", "en": "GND is the leg in the middle, not the one on the right. On sensors like the LM35 the middle leg is the output."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [5.39, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "caution", "text": {"tr": "Kendisi 1 veremez, yalnız GND'ye bağlar. Bu bacakla kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It cannot give a 1 by itself, it only joins with GND. Put 10 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Mıknatıs yakınken 0, uzaktayken 1 okursun.", "en": "You read a 0 while the magnet is near and a 1 while it is away."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["DRV", "5023"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Yalnız mıknatısın güney kutbunu fark eder ve onu yazılı yüzünden ister. Bırakması için mıknatısın biraz daha uzaklaşması gerekir; böylece sınırda titremez. Kapı zili düğmesi gibidir, ama ona parmak değil mıknatıs basar.", "en": "It notices only the south pole of a magnet, and wants it at its printed side. It lets go only when the magnet has moved a bit further away, so it does not flicker at the edge. It is like a bell button that is pressed by a magnet instead of a finger."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "datasheet", "where": "page 5, section 6.3, Recommended Operating Conditions, power supply voltage, min"},
+    "supplyVoltsMax": {"value": 38, "source": "datasheet", "where": "page 5, section 6.3, Recommended Operating Conditions, power supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 40 V kesin üst sınırdır.", "en": "The top end of the working range. 40 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 3.5, "source": "datasheet", "where": "page 6, section 6.5, operating supply current, max (2.7 mA typical at 25 °C)", "when": {"tr": "En çok; tipik olarak 2,7 mA.", "en": "At most; 2.7 mA are typical."}},
+    "switchVoltsMax": {"value": 38, "source": "datasheet", "where": "page 5, section 6.3, Recommended Operating Conditions, output pin voltage, max", "when": {"tr": "OUT için çalışma aralığının üst ucu.", "en": "The top end of the working range for OUT."}},
+    "switchMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 5, section 6.3, Recommended Operating Conditions, output pin current sink, max; page 6, overcurrent protection, 15 mA min, 30 mA typical", "when": {"tr": "OUT'a giren akım için çalışma aralığının üst ucu. Çip fazla akımı kendisi sınırlar; bu, bazı parçalarda 15 mA'de başlar.", "en": "The top end of the working range for current into OUT. The chip limits a larger current by itself; on some parts this starts at 15 mA."}}
+  },
+  "senses": [{"id": "field"}],
+  "works": {"as": "sensor", "gives": {"OUT": {"of": "field", "at": [[3.2, 1], [6.9, 0]], "share": true, "ohms": 1000000000000, "sinks": 22, "snaps": true}}, "source": "datasheet", "where": "Page 6: release point 3.2 mT, operate point 6.9 mT, 22 Ω while on, typical. Open drain: while off only a very large resistance is left"},
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: VCC, GND, OUT.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VCC, GND, OUT."}, "pins": ["VCC", "GND", "OUT"]},
+    {"text": {"tr": "VCC'yi 3,3 V'a ya da 5 V'a, GND'yi GND'ye bağla.", "en": "Connect VCC to 3.3 V or 5 V and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "OUT'u kartın dijital bir pinine bağla. OUT ile kartın sinyal gerilimi arasına 10 kΩ koy; koymazsan pin gelişigüzel değer okur.", "en": "Connect OUT to a digital pin of the board. Put 10 kΩ between OUT and the signal voltage of the board; without it the pin reads random values."}, "pins": ["OUT"]},
+    {"text": {"tr": "Mıknatısın bir yüzünü yazılı yüze yaklaştır. Olmazsa mıknatısı çevir: sensör yalnız güney kutbunu görür.", "en": "Bring one face of a magnet close to the printed side. If nothing happens turn the magnet round: the sensor sees only the south pole."}, "pins": ["OUT"]},
+    {"text": {"tr": "Tekerleğe, güney kutbu sensöre bakacak şekilde bir mıknatıs yapıştır ve OUT'un kaç kez 0 olduğunu say. Her sayı bir tam turdur.", "en": "Glue a magnet to a wheel with its south pole facing the sensor and count how often OUT becomes 0. Each count is one full turn."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "DRV5023 digital-switch Hall effect sensor datasheet, Texas Instruments (SLIS151G, revised September 2016)", "url": "https://www.ti.com/lit/ds/symlink/drv5023.pdf", "accessed": "2026-12-30"},
+    {"id": "a3144", "title": "A3141, A3142, A3143, A3144 sensitive Hall effect switches datasheet, Allegro MicroSystems (27621.6B, discontinued product)", "url": "https://www.allegromicro.com/~/media/Files/Datasheets/A3141-2-3-4-Datasheet.ashx", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SLIS151G, page 4 (LPG package seen from the marked side: 1 VCC, 2 GND, 3 OUT). The real body is flatter; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "It switches on at 6.9 mT and off at 3.2 mT (typical); a single part may need up to 12 mT (page 6). The A3144 has the same leg order (its sheet, page 2) but needs 4.5 V and is no longer made. Switched on between the two points the output is not defined (page 10). The real print is +PLAJ (page 22)."}
+}

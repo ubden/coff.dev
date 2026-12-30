@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/uln2803a",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "ULN2803A",
+  "title": {"tr": "Sekiz kanallı sürücü (ULN2803A)", "en": "Eight-channel driver (ULN2803A)"},
+  "category": "driver",
+  "summary": {"tr": "Sekiz elektronik anahtarı tek gövdede toplayan çip. Sekiz çıkışlı 74HC595'in arkasına tam oturur: üç kart piniyle sekiz röleyi ya da sekiz LED şeridini açıp kapatırsın.", "en": "A chip with eight electronic switches in one body. It fits exactly behind a 74HC595 with its eight outputs: with three pins of the board you switch eight relays or eight LED strips."},
+  "aliases": ["ULN2803", "2803", "Darlington", "sürücü", "driver", "röle", "relay", "LED şerit", "LED strip", "8 kanal", "8 channel", "solenoid", "DIP-18"],
+  "size": [8.42, 22.86],
+  "pins": [
+    {"id": "IN1", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "OUT1 çıkışının girişi. Kartın pinine doğrudan bağlanır, direnç çipin içindedir.", "en": "The input of output OUT1. It connects straight to a pin of the board; the resistor is inside the chip."}, "source": "datasheet"}]},
+    {"id": "IN2", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "IN3", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "IN4", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "IN5", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "IN6", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "IN7", "at": [0.4, 16.51], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "IN8", "at": [0.4, 19.05], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "GND", "at": [0.4, 21.59], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Sekiz çıkışın ortak GND bacağı. Çıkışların bütün akımı buradan geçer.", "en": "The GND leg shared by all eight outputs. All of their current flows through it."}, "source": "datasheet"}]},
+    {"id": "COMMON", "at": [8.02, 21.59], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "danger", "text": {"tr": "GND değildir. Motor, röle ya da başka bir bobin varsa yükün kaynağının artısına bağla; kapanırken oluşan yüksek gerilimi bu bacak alır. Yalnız LED varsa boş kalabilir.", "en": "This is not GND. With a motor, a relay or another coil connect it to the plus of the load supply; it takes the high voltage that appears at switch-off. With LEDs only it can stay free."}, "source": "datasheet"}]},
+    {"id": "OUT8", "at": [8.02, 19.05], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "OUT7", "at": [8.02, 16.51], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "OUT6", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "OUT5", "at": [8.02, 11.43], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "OUT4", "at": [8.02, 8.89], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "OUT3", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "OUT2", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "OUT1", "at": [8.02, 1.27], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "IN1 1 olunca bu çıkış GND'ye bağlanır. Yükün eksi ucu buraya, artı ucu yükün kaynağına gider.", "en": "When IN1 is 1 this output is joined with GND. The minus end of the load goes here, its plus end to the supply of the load."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 11.43], "pins": 18, "text": ["ULN2803A"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Her girişin çıkışı tam karşısındadır: IN1'in karşısında OUT1. Yedi kanallı ULN2003'ün sekiz kanallı kardeşidir. Girişlerin direnci ve bobinler için koruma diyotları içindedir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Each input has its output right across: OUT1 is across from IN1. It is the relative of the ULN2003 with eight channels instead of seven. The resistors for the inputs and the protection diodes for coils are inside."}}
+  ],
+  "limits": {
+    "inputHighVoltsMin": {"value": 2.4, "source": "datasheet", "where": "page 6, Electrical characteristics, input voltage VI(ON), ULN2803A, IC = 200 mA, max", "when": {"tr": "Bir çıkıştan 200 mA geçirmek için. 300 mA için 3 V gerekir.", "en": "To pass 200 mA through one output. For 300 mA it needs 3 V."}},
+    "ioVoltsMax": {"value": 30, "source": "datasheet", "where": "page 5, Absolute maximum ratings, input voltage, ULN2803A", "when": {"tr": "Girişler için kesin üst sınırdır. Kartın 3,3 V ya da 5 V'luk sinyali yeterlidir.", "en": "The absolute upper edge for the inputs. The 3.3 V or 5 V signal of a board is enough."}},
+    "switchVoltsMax": {"value": 50, "source": "datasheet", "where": "page 5, Absolute maximum ratings, output voltage", "when": {"tr": "Çıkışlar için kesin üst sınırdır.", "en": "The absolute upper edge for the outputs."}},
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 5, Absolute maximum ratings, continuous collector current", "when": {"tr": "Tek çıkış için kesin üst sınırdır, çalışma değeri değildir. Birçok çıkış birlikte açıksa çip çok daha azında aşırı ısınır.", "en": "The absolute upper edge for one output, not a working value. With many outputs on together the chip gets too hot with far less."}},
+    "powerWattsMax": {"value": 2.25, "source": "datasheet", "where": "page 5, Absolute maximum ratings, power dissipation, total package", "when": {"tr": "Bütün çip için, 25 °C'de kesin üst sınır. Bir çıkış 100 mA geçirirken yaklaşık 0,09 W harcar.", "en": "For the whole chip, the absolute upper edge at 25 °C. One output turns about 0.09 W into heat while 100 mA flow."}}
+  },
+  "works": {"as": "pull-downs", "pins": {"in": ["IN1", "IN2", "IN3", "IN4", "IN5", "IN6", "IN7", "IN8"], "out": ["OUT1", "OUT2", "OUT3", "OUT4", "OUT5", "OUT6", "OUT7", "OUT8"], "common": "COMMON"}, "levels": {"up": 2, "down": 1.9, "of": "volts"}, "drive": [{"supply": 5, "low": [[0.7, 0], [0.9, 100], [1.1, 200], [1.3, 350]]}], "source": "datasheet", "where": "Page 6, collector-emitter saturation voltage at 100, 200 and 350 mA, typical"},
+  "guide": [
+    {"text": {"tr": "GND bacağını (9 numara) kartın GND pinine bağla. Yükün kaynağının eksisi de buraya gelir.", "en": "Connect GND (number 9) to GND of the board. The minus of the load supply goes here too."}, "pins": ["GND"]},
+    {"text": {"tr": "IN1'i kartın bir dijital pinine ya da 74HC595'in bir çıkışına doğrudan bağla. Kullanmadığın girişler boş kalabilir.", "en": "Connect IN1 straight to a digital pin of the board or to an output of a 74HC595. Inputs you do not use can stay free."}, "pins": ["IN1"]},
+    {"text": {"tr": "Yükün artı ucunu kendi kaynağının artısına, eksi ucunu karşıdaki çıkışa bağla. Çıkış yalnız GND'ye bağlar, kendisi gerilim vermez.", "en": "Connect the plus end of the load to the plus of its supply and the minus end to the output across. The output only joins with GND, it gives no voltage by itself."}, "pins": ["OUT1"]},
+    {"text": {"tr": "Röle ya da motor varsa COMMON bacağını (10 numara) aynı kaynağın artısına bağla. GND ile karıştırma: yan yana değil, karşı karşıya dururlar.", "en": "With relays or motors connect COMMON (number 10) to the plus of the same supply. Do not mix it up with GND: they face each other at the lower end of the chip."}, "pins": ["COMMON", "GND"]},
+    {"text": {"tr": "12 V'luk LED şeridi: şeridin artısı 12 V'a, eksisi OUT1'e. Çip kendine yaklaşık 1 V ayırır, şerit biraz daha sönük yanar.", "en": "A 12 V LED strip: its plus to 12 V, its minus to OUT1. The chip keeps about 1 V for itself, so the strip is a little dimmer."}, "pins": ["OUT1"]},
+    {"text": {"tr": "Bir çıkışa sürekli 300 mA'den azını bağla. Daha çok akım gerekirse iki girişi ve iki çıkışı birleştir, akımı paylaşırlar.", "en": "Keep the steady current of one output below 300 mA. For more current join two inputs and their two outputs, they share it."}, "pins": ["IN1", "IN2", "OUT1", "OUT2"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "ULN2801A, ULN2802A, ULN2803A, ULN2804A eight Darlington arrays datasheet, STMicroelectronics (DocID1536 Rev 4)", "url": "https://www.st.com/resource/en/datasheet/uln2803a.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "ST datasheet DocID1536 Rev 4, page 4 (pin connection, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet gives no steady current for all outputs together, only the heat (2.25 W, 1 W for one pair) and 55 °C/W; the 300 mA per output are a careful choice below the highest test current of 350 mA. The 0.7 V at almost no current is read off by continuing the typical values of page 6."}
+}

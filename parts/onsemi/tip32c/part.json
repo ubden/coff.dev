@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "onsemi/tip32c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP32C",
+  "title": {"tr": "PNP güç transistörü (TIP32C)", "en": "PNP power transistor (TIP32C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TIP31C'nin PNP eşi (en çok 3 A): 12 V'luk küçük bir fan gibi yüklerin artı tarafını açıp kapatır. Kartın pini tek başına yetmez; araya küçük bir NPN transistör konur.", "en": "The PNP partner of the TIP31C (3 A at most): it switches the plus side of loads such as a small 12 V fan. A board pin alone is not enough; a small NPN transistor goes in between."},
+  "aliases": ["transistör", "transistor", "PNP", "TIP32", "TIP32CG", "TIP32A", "BJT", "TO-220", "güç transistörü", "power transistor", "high side switch", "artı taraf anahtarı", "anahtar", "fan", "12 V"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["TIP32C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "TIP31C ile aynı kılıftadır ama ters yönde çalışır; üstündeki yazıyı okumadan takma. Büyük akımda metal sırta soğutucu vidalanır.", "en": "It has the same case as the TIP31C but works the other way round, so read the print before you use it. For big currents a heat sink is screwed to the metal back."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. B'den çıkan akımın 10 katına kadar tam açılır.", "en": "The absolute upper edge, and only with a big heat sink. It opens fully up to 10 times the current that leaves at B."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, TIP32C", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 1, Maximum Ratings, total power dissipation at TA = 25 °C", "when": {"tr": "Soğutucusuz ve çevresindeki hava 25 °C iken kesin üst sınırdır.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'yi yükün kaynağının artısına (12 V) bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. B ile E arasına 10 kΩ koy; transistör açılmadığı sürece kapalı kalsın.", "en": "Connect E to the plus of the load supply (12 V). The minus of the supply and the GND of the board must be joined. Put 10 kΩ between B and E, so that the transistor stays off until it is switched on."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Araya küçük bir NPN (2N2222A) koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 470 Ω → TIP32C'nin B'si.", "en": "Put a small NPN (2N2222A) in between: board pin → 1 kΩ → its B, its E → GND, its C → 470 Ω → B of the TIP32C."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 23 mA çıkar, bununla 230 mA'e kadar tam açılır. 470 Ω içinde 0,25 W ısı oluşur; yarım wattlık bir direnç kullan.", "en": "About 23 mA leaves at B, enough to open fully up to 230 mA. The 470 Ω turns 0.25 W into heat; use a half-watt resistor."}, "pins": ["B"]},
+    {"text": {"tr": "Yükü C ile GND arasına koy. Fan, motor ya da bobinin iki ucu arasına bir 1N4007 ekle; çizgili ucu C tarafına gelsin.", "en": "Put the load between C and GND. Across the two ends of a fan, a motor or a coil add a 1N4007, with the line towards C."}, "pins": ["C"]},
+    {"text": {"tr": "Pine 1 yazınca yük çalışır, 0 yazınca durur. Daha büyük yükte B akımı çok büyür; o zaman IRF9540N gibi bir MOSFET daha uygundur.", "en": "Write 1 to the pin and the load runs, write 0 and it stops. A bigger load needs a lot of current at B; a MOSFET such as the IRF9540N suits better then."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP31A, TIP31B, TIP31C, TIP32A, TIP32B, TIP32C complementary silicon plastic power transistors datasheet, onsemi (TIP31A/D, Rev. 17, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet TIP31A/D: page 1 (leg order 1 base, 2 collector, 3 emitter, tab = collector). The case is the usual TO-220 (221A), the same as the TIP120. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 23 and 230 mA are worked out for 12 V, with a tenth of the load current at the base as in Figure 10 on page 5. The circuit with the NPN and the 10 kΩ are common practice. The 40 W of page 1 need a case kept at 25 °C."}
+}

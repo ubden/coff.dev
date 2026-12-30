@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "onsemi/bd140",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BD140",
+  "title": {"tr": "PNP transistör (BD140)", "en": "PNP transistor (BD140)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Orta büyüklükte akımlar için PNP transistör, BD139'un eşi. Güçlü bir LED'in ya da küçük bir motorun artı tarafını açıp kapatır; ses yükselteçlerinde BD139 ile çift olarak çalışır.", "en": "A PNP transistor for medium currents, the partner of the BD139. It switches the plus side of a strong LED or a small motor; in sound amplifiers it works as a pair with the BD139."},
+  "aliases": ["transistör", "transistor", "PNP", "BD140G", "BD136", "BD138", "BJT", "TO-126", "TO-225", "güç transistörü", "power transistor", "high side switch", "artı taraf anahtarı", "anahtar", "yükselteç", "amplifier"],
+  "size": [7.8, 18.4],
+  "pins": [
+    {"id": "E", "at": [1.36, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "Kartın sinyal geriliminden yüksek bir gerilime bağlama. 5 V'luk kart, E'si 12 V'a bağlı bir PNP'yi kapatamaz; yük sürekli çalışır.", "en": "Do not connect it to more than the signal voltage of the board. A 5 V board cannot switch off a PNP with E at 12 V; the load runs all the time."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her transistörde aynı değildir. Bu parçada yazılı yüze bakınca soldan sağa E, C, B; TIP32C'de ise B, C, E.", "en": "The order of the legs is not the same for every transistor. With the printed side facing you this part has E, C, B from left to right, but the TIP32C has B, C, E."}, "source": "tip32"}]},
+    {"id": "C", "at": [3.9, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Gövdenin arkasındaki metal yüzey de C'ye bağlıdır. Başka bir metale değerse kısa devre olabilir.", "en": "The metal surface at the back of the body is connected to C too. If it touches other metal it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "B", "at": [6.44, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.36, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [3.9, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [6.44, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "block", "id": "body", "at": [3.9, 5.7], "w": 7.6, "h": 10.8, "tone": "#2c2f33", "r": 0.35, "height": 2.7, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "BD139 ile aynı kılıftadır ama ters yönde çalışır; yazıyı okumadan takma. Isısını arkasındaki metal yüzeyden atar, çok ısınıyorsa ortadaki delikten bir soğutucuya vidalanır.", "en": "It has the same case as the BD139 but works the other way round, so read the print before you use it. It gets rid of its heat through the metal surface at the back; if it gets too hot it is screwed to a heat sink through the hole in the middle."}},
+    {"use": "disc", "at": [3.9, 4.25], "d": 3.7, "tone": "#3b3f44", "height": 2.75},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "d": "M-1.55 0A1.55 1.55 0 1 0 1.55 0A1.55 1.55 0 1 0 -1.55 0z", "fill": true, "color": "#050607"},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "width": 0.14, "color": "#8c9299", "d": "M-1.4 0.45A1.47 1.47 0 0 0 1.4 0.45"},
+    {"use": "silk-text", "at": [3.9, 8.4], "text": "BD140", "size": 1.75, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 1, Maximum ratings, collector current", "when": {"tr": "Kesin üst sınırdır. Kartın pini doğrudan sürerse çok daha azında kal: 5 V'luk kartta 220 Ω ile yaklaşık 180 mA, 3,3 V'luk kartta 100 mA.", "en": "The absolute upper edge. Driven by a board pin stay far below it: about 180 mA with 220 Ω from a 5 V board, 100 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 80, "source": "datasheet", "where": "page 1, Maximum ratings, collector-emitter voltage, BD140G", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 1.25, "source": "datasheet", "where": "page 1, Maximum ratings, total device dissipation at TA = 25 °C", "when": {"tr": "Soğutucu yokken ve çevredeki hava 25 °C iken kesin üst sınırdır. Bu kadar ısıda çok sıcak olur, dokunma.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C. It is very hot then, do not touch it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, C, B.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: E, C, B."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "E bacağını kartın sinyal gerilimine bağla: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3.", "en": "Connect E to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board."}, "pins": ["E"]},
+    {"text": {"tr": "Kartın pini → 220 Ω direnç → B. B ile E arasına da 10 kΩ koy, kart açılırken transistör kapalı kalsın. Pine 18 mA'e kadar akım girer; kartının pini bunu kaldırmıyorsa direnci büyüt.", "en": "Board pin → 220 Ω resistor → B. Also put 10 kΩ between B and E, so that the transistor stays off while the board starts. Up to 18 mA flows into the pin; if a pin of your board cannot take it use a bigger resistor."}, "pins": ["B", "E"]},
+    {"text": {"tr": "Yükü C ile GND arasına koy. Motor ise iki ucu arasına bir 1N4007 ekle; çizgili ucu C tarafına gelsin.", "en": "Put the load between C and GND. If it is a motor add a 1N4007 across its two ends, with the line towards C."}, "pins": ["C"]},
+    {"text": {"tr": "Programda ters düşün: pine 0 yazınca yük çalışır, 1 yazınca durur.", "en": "Think the other way round in the program: write 0 to the pin and the load runs, write 1 and it stops."}, "pins": ["B"]},
+    {"text": {"tr": "12 V'luk yüke B'yi doğrudan bir pinle sürerek bağlama. O zaman IRF9540N seç ya da araya bir NPN koy.", "en": "Do not use it for a 12 V load with a board pin straight at B. Choose an IRF9540N then, or put an NPN in between."}, "pins": ["E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BD136G, BD138G, BD140G plastic medium-power silicon PNP transistors datasheet, onsemi (BD136G/D, Rev. 17, November 2013)", "url": "https://www.onsemi.com/pdf/datasheet/bd136g-d.pdf", "accessed": "2026-12-30"},
+    {"id": "tip32", "title": "TIP31A, TIP31B, TIP31C, TIP32A, TIP32B, TIP32C complementary silicon plastic power transistors datasheet, onsemi (TIP31A/D, Rev. 17, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip31a-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet BD136G/D, page 4, case 77-09 (TO-225, also called TO-126): 7.4 to 7.8 mm wide, 10.6 to 11.1 mm tall, 2.4 to 3.0 mm thick, hole 2.9 to 3.3 mm wide, order emitter, collector, base. The legs are 2.04 to 2.54 mm apart, here 2.54 mm for a breadboard, and are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 180 and 100 mA are worked out: the sheet tests full opening with a tenth of the load current at the base (page 2). The 10 kΩ are common practice. The sheet writes PNP values without a minus sign. The leg order was checked for onsemi only."}
+}

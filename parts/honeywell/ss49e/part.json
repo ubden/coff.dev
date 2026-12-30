@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "honeywell/ss49e",
+  "kind": "part",
+  "brand": "Honeywell",
+  "name": "SS49E",
+  "title": {"tr": "Mıknatıs ölçer, doğrusal hall sensörü (SS49E)", "en": "Magnet meter, linear hall sensor (SS49E)"},
+  "category": "sensor",
+  "summary": {"tr": "Mıknatısın ne kadar güçlü ve hangi kutbunun yakın olduğunu gerilimle gösteren sensör. Mıknatıs yokken beslemenin yarısını verir. Temassız joystick ya da pedal konumu ölçmek için kullanılır.", "en": "A sensor that shows as a voltage how strong a magnet is and which of its poles is near. Without a magnet it gives half of the supply. It is used to read a joystick or a pedal without anything touching."},
+  "aliases": ["SS49E", "49E", "SS49", "hall", "hall sensörü", "linear hall", "doğrusal hall", "hall sensor", "mıknatıs", "magnet", "manyetik alan", "magnetic field", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "+", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "2,7 V ile 6,5 V arası ister. Çıkış beslemeyle birlikte değişir, bu yüzden kartının sinyal gerilimiyle besle.", "en": "It wants 2.7 V to 6.5 V. The output moves together with the supply, so feed it with the signal voltage of your board."}, "source": "datasheet"}]},
+    {"id": "-", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "GND ortadaki bacaktır. LM35 gibi sensörlerde ortada çıkış durur.", "en": "GND is the leg in the middle. On sensors like the LM35 the middle leg is the output."}, "source": "datasheet"}]},
+    {"id": "O", "at": [5.39, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"ioMilliampsMax": {"value": 1, "source": "datasheet", "where": "page 2, Table 1, output current, supply above 3.0 V, min 1.0 mA (1.5 mA typical)", "when": {"tr": "Bu kadarını vereceği garanti edilir, fazlasına güvenme.", "en": "It is sure to give this much, do not rely on more."}}}, "notes": [{"level": "info", "text": {"tr": "Mıknatıs yokken beslemenin yarısı: 5 V'ta yaklaşık 2,5 V. Güney kutbu yazılı yüze yaklaşınca artar, kuzey kutbu yaklaşınca azalır.", "en": "Half of the supply without a magnet: about 2.5 V at 5 V. It rises when a south pole comes near the printed side and falls with a north pole."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["49E"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "Bir pusula gibi yön, bir terazi gibi miktar söyler. DRV5023 yalnız \"var\" ya da \"yok\" derken bu sensör aradaki her değeri verir.", "en": "Like a compass it tells the direction, like a pair of scales the amount. A DRV5023 only says \"there\" or \"not there\"; this sensor gives every value in between."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "page 2, Table 1, supply voltage, min"},
+    "supplyVoltsMax": {"value": 6.5, "source": "datasheet", "where": "page 2, Table 1, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 8 V kesin üst sınırdır; 9 V pil sensörü bozabilir.", "en": "The top end of the working range. 8 V is the absolute upper edge; a 9 V battery can destroy the sensor."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 2, Table 1, supply current at 5 V, max (6 mA typical)", "when": {"tr": "5 V'ta en çok; tipik olarak 6 mA.", "en": "At most, at 5 V; 6 mA are typical."}}
+  },
+  "senses": [{"id": "field"}],
+  "works": {"as": "sensor", "gives": {"O": {"of": "field", "at": [[-100, 0.22], [100, 0.78]], "share": true, "ohms": 1}}, "source": "datasheet", "where": "Page 2, Table 1: 2.50 V without a field and 1.4 mV per gauss (14 mV per mT) at 5 V, typical; it follows the supply"},
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: +, −, O.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: +, −, O."}, "pins": ["+", "-", "O"]},
+    {"text": {"tr": "+ bacağını kartının sinyal gerilimine, − bacağını GND'ye, O bacağını analog bir pine bağla.", "en": "Connect + to the signal voltage of your board, − to GND and O to an analog pin."}, "pins": ["+", "-", "O"]},
+    {"text": {"tr": "Önce mıknatıs yokken ölç ve bu değeri sakla. Her sensörde biraz farklıdır: 5 V'ta 2,25 V ile 2,75 V arası.", "en": "Measure without a magnet first and keep that value. It differs a little from sensor to sensor: 2.25 V to 2.75 V at 5 V."}, "pins": ["O"]},
+    {"text": {"tr": "Mıknatısın gücü = (ölçülen − sakladığın) ÷ 0,014 militesla, 5 V beslemede. Örneğin 0,7 V fark 50 militesla eder.", "en": "Strength of the magnet = (measured − kept value) ÷ 0.014 millitesla, with a 5 V supply. For example a difference of 0.7 V is 50 millitesla."}, "pins": ["O"]},
+    {"text": {"tr": "Sonuç eksi çıkarsa yazılı yüze kuzey kutbu bakıyordur. Çok güçlü bir mıknatısta çıkış uca dayanır, çoğu sensörde yaklaşık 100, kiminde 65 militeslada; mıknatısı biraz uzaklaştır.", "en": "If the result is negative a north pole faces the printed side. With a very strong magnet the output reaches its end, on most sensors at about 100, on some at 65 millitesla; move the magnet a little away."}, "pins": ["O"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SS39ET/SS49E/SS59ET Series linear Hall-effect sensor ICs product sheet, Honeywell (005850-3)", "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/zh-cn/localized/datasheets/sps-siot-ss39et-ss49e-ss59et-product-sheet-005850-3-ciid-50359-cn.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Honeywell product sheet 005850, page 5, Figure 10 (SS49E seen from the printed side: +, −, O from left to right). The real body is flatter; it is drawn like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The product sheet opened from Honeywell is its Chinese edition; an older English one (005850-2, copy at Farnell) shows the same tables. All values are for 5 V. The sheet gives no resistance of the output; the calculation uses 1 Ω. One part may give 10 to 17.5 mV per mT; 14 mV are typical."}
+}

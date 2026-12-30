@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "microchip/mcp6002-i-p",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP6002-I/P",
+  "title": {"tr": "3,3 V için ikili yükselteç (MCP6002)", "en": "Dual op amp for 3.3 V (MCP6002)"},
+  "category": "chip",
+  "summary": {"tr": "Girişi de çıkışı da beslemenin iki ucuna kadar çalışan ikili yükselteç. 3,3 V'luk kartlarla sensör sinyali büyütmek için en rahat seçimdir. En çok 6 V alır; 9 V pil onu bozabilir.", "en": "A dual amplifier whose inputs and outputs work up to both ends of the supply. It is the easiest choice for making sensor signals bigger with 3.3 V boards. It takes 6 V at most; a 9 V battery can destroy it."},
+  "aliases": ["MCP6002", "6002", "rail-to-rail", "rail to rail", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "yükselteç", "amplifier", "sensör sinyali", "3.3V", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "VOUTA", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış, besleme uçlarına kadar ulaşır: 5 V beslemede yaklaşık 0,03 V ile 4,97 V arası.", "en": "The output reaches both ends of the supply: about 0.03 V to 4.97 V with a 5 V supply."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "3,3 V'luk kartta çipi 3,3 V ile besle; o zaman çıkış karta zarar verecek gerilime çıkamaz.", "en": "With a 3.3 V board feed the chip with 3.3 V; then the output cannot rise to a voltage that harms the board."}, "source": "datasheet"}]},
+    {"id": "VINA-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A yükseltecinin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier A. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "VINA+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A yükseltecinin artı girişi. Sinyal buraya gelir; 0 V ile besleme gerilimi arasında her değer olur.", "en": "The plus input of amplifier A. The signal goes here; any value between 0 V and the supply voltage is fine."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "VINB+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B yükseltecinin artı girişi. Bu yükselteci kullanmıyorsan burayı beslemenin ortasında bir gerilime (iki 10 kΩ ile), VINB- bacağını VOUTB'ye bağla.", "en": "The plus input of amplifier B. If you do not use this amplifier connect this leg to a voltage in the middle of the supply (two 10 kΩ) and VINB- to VOUTB."}, "source": "datasheet"}]},
+    {"id": "VINB-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B yükseltecinin eksi girişi.", "en": "The minus input of amplifier B."}, "source": "datasheet"}]},
+    {"id": "VOUTB", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış, besleme uçlarına kadar ulaşır: 5 V beslemede yaklaşık 0,03 V ile 4,97 V arası.", "en": "The output reaches both ends of the supply: about 0.03 V to 4.97 V with a 5 V supply."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "danger", "text": {"tr": "6 V'tan fazlasını verme; 7 V'un üstü çipi bozabilir.", "en": "Do not give it more than 6 V; more than 7 V can destroy the chip."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "1,8 V'ta bile çalışır. Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "It already works at 1.8 V. Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["MCP6002"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Tavanı da tabanı da kullanabilen bir asansör gibidir. LM358 en üst kata çıkamadan durur, bu çip 5 V beslemede 5 V'un hemen altına kadar gider.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a lift that can use the whole shaft. An LM358 stops before the top floor; with a 5 V supply this chip goes up to just below 5 V."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.8, "source": "datasheet", "where": "page 3, DC Electrical Specifications, supply voltage, min"},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 3, DC Electrical Specifications, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 7 V kesin üst sınırdır.", "en": "The top end of the working range. 7 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.34, "source": "datasheet", "where": "page 3, DC Electrical Specifications, quiescent current per amplifier, max 170 µA, two amplifiers", "when": {"tr": "İki yükselteç birlikte, çıkışlar boştayken en çok.", "en": "Both amplifiers together, at most, with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 6, "ofSupply": 1, "source": "datasheet", "where": "page 3, DC Electrical Specifications, common-mode input range up to VDD + 0.3 V", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme.", "en": "Do not give the inputs more than the supply voltage."}},
+    "ioMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, current at output and supply pins ±30 mA", "when": {"tr": "Çıkış için kesin üst sınırdır, çalışma değeri değildir. 1 mA'de çıkış yalnız 0,04 V, 10 mA'de yaklaşık 0,4 V düşer.", "en": "The absolute upper edge for the output, not a working value. At 1 mA the output drops by only 0.04 V, at 10 mA by about 0.4 V."}}
+  },
+  "works": {"as": "amplifiers", "pins": {"plus": ["VINA+", "VINB+"], "minus": ["VINA-", "VINB-"], "out": ["VOUTA", "VOUTB"]}, "drive": [{"supply": 1.8, "high": [[0.004, 0.1], [0.04, 1], [1.8, 6]], "low": [[0.004, 0.1], [0.04, 1], [1.8, 6]]}, {"supply": 5.5, "high": [[0.004, 0.1], [0.04, 1], [0.38, 10], [5.5, 23]], "low": [[0.004, 0.1], [0.04, 1], [0.38, 10], [5.5, 23]]}], "source": "datasheet", "where": "Figure 2-14 (output voltage headroom against output current) and page 3, short circuit current, typical"},
+  "guide": [
+    {"text": {"tr": "VDD bacağını kartının sinyal gerilimine (3,3 V ya da 5 V), VSS bacağını GND'ye bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of your board (3.3 V or 5 V) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "Sensörün çıkışını VINA+ bacağına bağla. Örnek: TMP36, 25 °C'de 0,75 V verir.", "en": "Connect the output of the sensor to VINA+. Example: a TMP36 gives 0.75 V at 25 °C."}, "pins": ["VINA+"]},
+    {"text": {"tr": "VOUTA ile VINA- arasına 10 kΩ, VINA- ile GND arasına 10 kΩ koy. Kazanç 1 + 10 ÷ 10 = 2 olur, 0,75 V → 1,5 V.", "en": "Put 10 kΩ between VOUTA and VINA- and 10 kΩ between VINA- and GND. The gain is 1 + 10 ÷ 10 = 2, so 0.75 V become 1.5 V."}, "pins": ["VOUTA", "VINA-"]},
+    {"text": {"tr": "VOUTA'yı kartın analog bir pinine bağla. Bütün ölçme aralığını kullanabilirsin, çıkış yukarıda takılmaz.", "en": "Connect VOUTA to an analog pin of the board. You can use the whole measuring range, the output does not get stuck below the top."}, "pins": ["VOUTA"]},
+    {"text": {"tr": "Yalnız güçlendirmek istiyorsan dirençleri çıkar, VOUTA'yı doğrudan VINA- ile birleştir. Çıkış girişle aynı olur ve zayıf sensörü yük altında bırakmaz.", "en": "If you only want more strength leave the resistors out and join VOUTA with VINA-. The output is the same as the input and takes the load off a weak sensor."}, "pins": ["VOUTA", "VINA-"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP6001/1R/1U/2/4 1 MHz, low-power op amp datasheet, Microchip (DS20001733L)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/MCP6001-1R-1U-2-4-1-MHz-Low-Power-Op-Amp-DS20001733L.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Microchip datasheet DS20001733L, page 1 (package types, MCP6002 PDIP). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 0.03 V and 4.97 V are the guaranteed 25 mV with a 10 kΩ load (page 3), rounded. The way to tie a free amplifier is Figure 4-5 on page 14. The print is shortened; the full order number is MCP6002-I/P."}
+}

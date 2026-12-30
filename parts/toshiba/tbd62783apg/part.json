@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "toshiba/tbd62783apg",
+  "kind": "part",
+  "brand": "Toshiba",
+  "name": "TBD62783APG",
+  "title": {"tr": "Artıyı açan sekizli sürücü (TBD62783)", "en": "Eight-channel driver that switches plus (TBD62783)"},
+  "category": "driver",
+  "summary": {"tr": "Yükün eksisini değil artısını açıp kapatan sekiz anahtar. ULN2803'ün ters eşidir. LED matrisinin satırlarını ya da eksileri birleşik LED'leri sürmek için uygundur.", "en": "Eight switches that turn the plus of a load on and off, not its minus. It is the mirror image of a ULN2803. It suits the rows of an LED matrix or LEDs whose minus ends are joined."},
+  "aliases": ["TBD62783", "62783", "UDN2981", "UDN2981A", "high side", "source driver", "sürücü", "driver", "LED matris", "LED matrix", "ortak katot", "common cathode", "8 kanal", "DIP-18"],
+  "size": [8.42, 22.86],
+  "pins": [
+    {"id": "I1", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "O1 çıkışının girişi. 1 olunca O1 artıya bağlanır. Kartın pinine doğrudan bağlanır.", "en": "The input of output O1. At 1 it joins O1 with plus. It connects straight to a pin of the board."}, "source": "datasheet"}]},
+    {"id": "I2", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "I3", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "I4", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "I5", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "I6", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "I7", "at": [0.4, 16.51], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "I8", "at": [0.4, 19.05], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "VCC", "at": [0.4, 21.59], "kind": "supply", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "ULN2803'te bu yerde GND vardır, burada artı durur. İki çipi birbirinin yerine takma: kısa devre olur ve çip bozulur.", "en": "On a ULN2803 this place is GND, here it is plus. Do not plug one chip in the place of the other: that makes a short circuit and destroys the chip."}, "source": "uln2803"}, {"level": "info", "text": {"tr": "Yüklerin gerilimi buraya gelir. 5 V'luk LED'ler için kartın 5 V pini uygundur; daha yükseği için ayrı kaynak kullan.", "en": "The voltage for the loads goes here. For LEDs at 5 V the 5 V pin of the board is fine; for more use a separate supply."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [8.02, 21.59], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Kartın GND'si ve yüklerin eksisi burada birleşir.", "en": "GND of the board and the minus of the loads meet here."}, "source": "datasheet"}]},
+    {"id": "O8", "at": [8.02, 19.05], "kind": "output", "style": "lead", "side": "right", "optional": true},
+    {"id": "O7", "at": [8.02, 16.51], "kind": "output", "style": "lead", "side": "right", "optional": true},
+    {"id": "O6", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "optional": true},
+    {"id": "O5", "at": [8.02, 11.43], "kind": "output", "style": "lead", "side": "right", "optional": true},
+    {"id": "O4", "at": [8.02, 8.89], "kind": "output", "style": "lead", "side": "right", "optional": true},
+    {"id": "O3", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "optional": true},
+    {"id": "O2", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "optional": true},
+    {"id": "O1", "at": [8.02, 1.27], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "I1 1 olunca VCC gerilimi buradan çıkar. Yükün artı ucu buraya, eksi ucu GND'ye gider. Kartın bir pinine bağlama.", "en": "When I1 is 1 the voltage of VCC comes out here. The plus end of the load goes here, its minus end to GND. Do not connect it to a pin of the board."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 11.43], "pins": 18, "text": ["TBD62783A"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Her girişin çıkışı tam karşısındadır: I1'in karşısında O1. ULN2803 suyu lavabonun giderinden keser, bu çip musluktan keser: açılmayan çıkışa gerilim hiç gelmez.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Each input has its output right across: O1 is across from I1. A ULN2803 stops the water at the drain of a sink, this chip stops it at the tap: no voltage arrives at an output that is off."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "datasheet", "where": "page 4, Operating Ranges, power supply voltage, min"},
+    "supplyVoltsMax": {"value": 50, "source": "datasheet", "where": "page 4, Operating Ranges, power supply voltage, max; the same value on page 3, Absolute Maximum Ratings", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır. LED'ler için 5 V ya da 12 V yeter.", "en": "Both the end of the working range and the absolute upper edge. 5 V or 12 V are enough for LEDs."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "page 5, Electrical Characteristics, supply current, 1.5 mA max for each channel at VCC = 50 V, eight channels", "when": {"tr": "Sekiz kanalın hepsi açıkken en çok, yüklerin akımı olmadan.", "en": "At most, with all eight channels on, without the current of the loads."}},
+    "inputHighVoltsMin": {"value": 2, "source": "datasheet", "where": "page 4, Operating Ranges, input voltage (output on), min", "when": {"tr": "3,3 V'luk kartların sinyali de bu yüzden yeterlidir.", "en": "This is why the signal of 3.3 V boards is enough too."}},
+    "ioVoltsMax": {"value": 25, "source": "datasheet", "where": "page 4, Operating Ranges, input voltage (output on), max", "when": {"tr": "Girişler için çalışma aralığının üst ucu. 30 V'un üstü çipi bozabilir.", "en": "The top end of the working range for the inputs. More than 30 V can destroy the chip."}},
+    "ioMilliampsSafe": {"value": 170, "source": "datasheet", "where": "page 4, Operating Ranges, output current for each channel, PG type, 8 circuits on, 85 °C, duty 50 %", "when": {"tr": "Bir çıkış için, sekiz çıkış birlikte zamanın yarısında açıkken ve hava 85 °C iken.", "en": "For one output with all eight on together half of the time and the air at 85 °C."}},
+    "ioMilliampsMax": {"value": 400, "source": "datasheet", "where": "page 4, Operating Ranges, output current for each channel, PG type, 1 circuit on, 25 °C, max", "when": {"tr": "Yalnız bir çıkış açıkken çalışma aralığının üst ucu. 500 mA'in üstü çipi bozabilir; aşırı akıma karşı koruması yoktur.", "en": "The top end of the working range with only one output on. More than 500 mA can destroy the chip; it has no protection against too much current."}},
+    "powerWattsMax": {"value": 1.47, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, power dissipation, PG type", "when": {"tr": "Bütün çip için, 25 °C'de kesin üst sınırdır.", "en": "For the whole chip, the absolute upper edge at 25 °C."}}
+  },
+  "works": {"as": "pull-ups", "pins": {"in": ["I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8"], "out": ["O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8"], "power": "VCC"}, "levels": {"up": 2, "down": 0.6, "of": "volts"}, "drive": [{"supply": 5, "high": [[0.16, 100], [0.32, 200], [0.56, 350]]}], "source": "datasheet", "where": "Page 5, output voltage VDS at 100, 200 and 350 mA (1.6 Ω), typical"},
+  "guide": [
+    {"text": {"tr": "Yarım ay çentiği üste getir. VCC sol altta, GND sağ alttadır. VCC'yi 5 V'a, GND'yi GND'ye bağla.", "en": "Turn the half-moon notch to the top. VCC is at the bottom left, GND at the bottom right. Connect VCC to 5 V and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "I1'i kartın bir dijital pinine doğrudan bağla.", "en": "Connect I1 straight to a digital pin of the board."}, "pins": ["I1"]},
+    {"text": {"tr": "O1 → 220 Ω → LED'in uzun bacağı, kısa bacak → GND. Pin 1 olunca LED yanar.", "en": "O1 → 220 Ω → long leg of the LED, short leg → GND. The LED is on while the pin is 1."}, "pins": ["O1", "GND"]},
+    {"text": {"tr": "LED matrisi: satırların artısını bu çip, sütunların eksisini bir ULN2803 açar. Aynı anda tek satır yakar, satırları hızla değiştirirsin.", "en": "An LED matrix: this chip switches the plus of the rows, a ULN2803 the minus of the columns. Light one row at a time and change rows quickly."}, "pins": ["O1", "O2", "O3", "O4"]},
+    {"text": {"tr": "Çip kendine çok az gerilim ayırır: 100 mA geçerken yaklaşık 0,16 V. Çıkışı GND'ye değdirme, kısa devreye dayanmaz.", "en": "The chip keeps very little voltage for itself: about 0.16 V while 100 mA flow. Do not let an output touch GND, it does not survive a short circuit."}, "pins": ["O1"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TBD62783APG, TBD62783AFG, TBD62783AFNG, TBD62783AFWG 8 channel source type DMOS transistor array datasheet, Toshiba (2026-04-07)", "url": "https://toshiba.semicon-storage.com/info/datasheet_en_20160511.pdf?did=30523", "accessed": "2026-12-30"},
+    {"id": "uln2803", "title": "ULN2801A, ULN2802A, ULN2803A, ULN2804A eight Darlington arrays datasheet, STMicroelectronics (DocID1536 Rev 4)", "url": "https://www.st.com/resource/en/datasheet/uln2803a.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Toshiba datasheet, page 1 (pin connection, top view) and page 9 (P-DIP18: body 22.86 x 6.40 mm, rows 7.62 mm apart, legs 2.54 mm apart). Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The supply current of 12 mA is measured at 50 V; for 5 V the sheet gives no value. UDN2981A stands only among the search words: no datasheet of it was opened, so whether its legs are the same was not checked. The print on the body is not shown in the sheet."}
+}

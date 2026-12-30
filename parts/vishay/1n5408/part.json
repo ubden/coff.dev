@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "vishay/1n5408",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "1N5408",
+  "title": {"tr": "Doğrultucu diyot 3 A (1N5408)", "en": "Rectifier diode 3 A (1N5408)"},
+  "category": "semiconductor",
+  "summary": {"tr": "1N4007'nin büyük kardeşi: akım için tek yönlü kapı, ama 3 A'e kadar. 12 V'luk aküyle çalışan bir aracın girişinde ters bağlanan aküye karşı kullanılır.", "en": "The big brother of the 1N4007: a one-way gate for current, but up to 3 A. It is used at the input of a vehicle on a 12 V battery, against a battery connected backwards."},
+  "aliases": ["diyot", "diode", "doğrultucu", "rectifier", "1N540x", "1N5400", "1N5404", "3A diyot", "güç diyodu", "power diode", "ters bağlantı koruması", "DO-201AD"],
+  "size": [16.44, 5.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 2.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [15.84, 2.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [8.22, 2.8], "span": 15.24, "kind": "big", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N4007'den belirgin olarak daha kalındır, telleri de öyle. Isısının büyük bölümü tellerden çıkar; bu yüzden 3 A'de telleri kısa kesip geniş bir bakır yüzeye lehimle.", "en": "It is clearly thicker than a 1N4007, and so are its wires. Much of its heat leaves through the wires, so at 3 A cut them short and solder them to a wide copper area."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 2, Electrical Characteristics, maximum instantaneous forward voltage at 3.0 A", "when": {"tr": "İçinden 3 A geçerken en çok. 1 A geçerken yaklaşık 0,8 V.", "en": "At most, while 3 A flows. While 1 A flows it is about 0.8 V."}},
+    "forwardMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, Maximum Ratings, average forward rectified current (legs 12.5 mm long, kept at 105 °C)", "when": {"tr": "Ortalama akımın üst sınırı; bacaklarından ısı atabiliyorsa geçerlidir. Çalışma değeri değildir.", "en": "The upper edge for the average current, valid if heat can leave through its legs. It is not a working value."}},
+    "reverseVoltsMax": {"value": 1000, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum DC blocking voltage, 1N5408", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Ters bağlanan aküye karşı: akünün artısı → A, K → devrenin artısı. Akü ters bağlanırsa akım geçmez, devre yalnızca çalışmaz.", "en": "Against a battery connected backwards: plus of the battery → A, K → plus of the circuit. If the battery is the wrong way round no current flows and the circuit just does not run."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Isıyı hesapla: akım × gerilim. 3 A'de 3 × 1,2 = 3,6 W'a kadar çıkar ve diyot elini yakabilir. 12 V'luk devrede daha az ısınan seçenek 1N5822'dir.", "en": "Work out the heat: current × voltage. At 3 A it gets up to 3 × 1.2 = 3.6 W, and the diode can burn your fingers. In a 12 V circuit the 1N5822 stays cooler."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Telleri 1,2 mm'den kalındır, breadboard deliğine sığmaz. Zorlarsan içindeki yayı bozarsın; lehimle ya da klemens kullan.", "en": "Its wires are thicker than 1.2 mm and do not fit into a breadboard hole. If you force them you ruin the spring inside; solder them or use a screw terminal."}, "pins": ["A", "K"]},
+    {"text": {"tr": "1000 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 1000 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N5400 to 1N5408 general purpose plastic rectifier datasheet, Vishay (document 88516, 19-Dec-2025)", "url": "https://www.vishay.com/docs/88516/1n5400.pdf", "accessed": "2026-12-30"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (DO-201AD, colour band at the cathode) and page 4 (body 7.2 to 9.5 mm long and 4.8 to 5.3 mm thick, wire 1.22 to 1.32 mm). The legs are drawn 15.24 mm apart, in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 0.8 V at 1 A are read from the typical curve on page 3 (Fig. 3). A breadboard takes wires of 0.4 to 0.7 mm (sheet of the BB830). The short surge of 200 A (page 1) and the leakage of 5 µA (page 2) have no limit name. The light band is what these black diodes usually have."}
+}

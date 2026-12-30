@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm1084it-3-3",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM1084IT-3.3",
+  "title": {"tr": "Güçlü 3,3 V regülatör (LM1084IT-3.3)", "en": "Strong 3.3 V regulator (LM1084IT-3.3)"},
+  "category": "power",
+  "summary": {"tr": "5 V'tan sabit 3,3 V yapan ve 5 A'e kadar verebilen üç bacaklı parça. Birkaç radyo modülü ya da büyük bir LED panel gibi çok akım çeken 3,3 V'luk parçalar için kullanılır. Bacak sırası 7805'ten farklıdır.", "en": "A part with three legs that makes a steady 3.3 V from 5 V and can give up to 5 A. It is for 3.3 V parts that draw a lot, such as several radio modules or a large LED panel. Its leg order differs from a 7805."},
+  "aliases": ["LM1084", "1084", "LM1084-3.3", "LDO", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "3.3V", "3V3", "5A", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "GND", "at": [2.56, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sıra 7805'ten farklıdır: burada soldaki bacak GND'dir, 7805'te ise giriştir.", "en": "The order differs from a 7805: here the left leg is GND, on a 7805 it is the input."}, "source": "l78"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "info", "text": {"tr": "3,3 V çıkışı. OUT ile GND arasına 100 µF elektrolitik kondansatör koy.", "en": "The 3.3 V output. Put a 100 µF electrolytic capacitor between OUT and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça GND değil OUT'tur. GND'ye değen bir metale dokunursa çıkış kısa devre olur.", "en": "The metal tab at the top is OUT, not GND. If it touches metal that is GND the output is shorted."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 4,8 V ver. 5 V uygundur; 3,7 V'luk pil yetmez.", "en": "Give this leg at least 4.8 V. 5 V is fine; a 3.7 V battery is not enough."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına, bacaklara yakın 10 µF koy.", "en": "Put 10 µF between IN and GND, close to the legs."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM1084", "IT-3.3"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Verdiği her 1 A için, 5 V girişte burada 1,7 W ısı oluşur. Büyük akımda soğutucu şarttır. Metal sırt OUT'a bağlıdır, soğutucu başka bir yere değmesin.", "en": "For every 1 A it gives, 1.7 W of heat appear here with 5 V at the input. Large currents need a heat sink. The metal back is joined with OUT, so the heat sink must not touch anything else."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "datasheet", "where": "page 5, section 5.5, output voltage of the LM1084-3.3, 3.27 to 3.33 V for 4.8 V ≤ VIN ≤ 15 V", "when": {"tr": "Çıkışın 3,3 V'ta kalması için.", "en": "So that the output stays at 3.3 V."}},
+    "supplyVoltsMax": {"value": 15, "source": "datasheet", "where": "page 5, section 5.5, output voltage of the LM1084-3.3, 3.27 to 3.33 V for 4.8 V ≤ VIN ≤ 15 V", "when": {"tr": "Çıkışın garanti edildiği aralığın üst ucu. Girişle çıkış arasında 27 V'tan fazlası parçayı bozabilir. Isınmasın diye 5 V ver.", "en": "The top end of the range in which the output is guaranteed. More than 27 V between input and output can destroy the part. Give it 5 V to keep it cool."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 6, section 5.5, quiescent current of the LM1084-3.3, max (5 mA typical)", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 1.3, "source": "datasheet", "where": "page 5, section 5.5, dropout voltage at IOUT = 5 A, typical (1.5 V max)", "when": {"tr": "Tipik değer, 5 A çekilirken. En çok 1,5 V.", "en": "Typical value while 5 A are drawn. At most 1.5 V."}},
+    "railMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 1, features: output current 5 A; page 6, current limit of the LM1084-3.3, min 5.5 A", "when": {"tr": "Yalnız büyük bir soğutucuyla ve bu akımı verebilen bir 5 V kaynağıyla. Soğutucusuz 0,5 A'in altında kal.", "en": "Only with a large heat sink and a 5 V supply that can give that much. Without a heat sink stay below 0.5 A."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, OUT, IN.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: GND, OUT, IN."}, "pins": ["GND", "OUT", "IN"]},
+    {"text": {"tr": "Güçlü bir 5 V adaptörün artısını IN'e, eksisini GND'ye bağla. Kartının USB girişi birkaç amper veremez.", "en": "Connect the plus of a strong 5 V adapter to IN and its minus to GND. The USB socket of your board cannot give several amperes."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 10 µF, OUT ile GND arasına 100 µF koy. Eksi bacakları GND'ye gelir.", "en": "Put 10 µF between IN and GND and 100 µF between OUT and GND. Their minus legs go to GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "3,3 V isteyen modülleri OUT ile GND arasına bağla. OUT'u, kendi gücü olan bir kartın 3V3 pinine bağlama; yalnız GND'leri birleştir.", "en": "Connect the 3.3 V modules between OUT and GND. Do not join OUT with the 3V3 pin of a board that has its own power; join only the grounds."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 5 V ve 2 A için 1,7 × 2 = 3,4 W eder; bu küçük bir gövde için çoktur, soğutucu tak.", "en": "Work out the heat: (input − 3.3) × current. For 5 V and 2 A it is 1.7 × 2 = 3.4 W; that is a lot for a small body, so add a heat sink."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM1084 5-A low dropout positive regulators datasheet, Texas Instruments (SNVS037H, revised March 2024)", "url": "https://www.ti.com/lit/ds/symlink/lm1084.pdf", "accessed": "2026-12-30"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = OUT: TI datasheet SNVS037H, page 3, Figure 4-1 (TO-220). The case is drawn like the other TO-220 parts. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet recommends 10 µF tantalum or 50 µF aluminium at the output and 10 µF at the input (page 11); 100 µF is the next common larger size. The 0.5 A without a heat sink is a careful estimate (0.85 W); the 22.7 °C/W on page 5 hold for a part soldered to a circuit board."}
+}

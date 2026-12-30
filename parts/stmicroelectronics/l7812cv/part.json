@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l7812cv",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L7812CV",
+  "title": {"tr": "12 V regülatör (L7812CV)", "en": "12 V regulator (L7812CV)"},
+  "category": "power",
+  "summary": {"tr": "15 V ya da daha yüksek bir gerilimden sabit 12 V yapan üç bacaklı parça. 12 V'luk bir fanı ya da LED şeridi besler. 12 V'luk adaptör ona yetmez, çünkü 2 V'u kendine ayırır.", "en": "A part with three legs that makes a steady 12 V from 15 V or more. It feeds a 12 V fan or LED strip. A 12 V adapter is not enough for it, because it keeps 2 V for itself."},
+  "aliases": ["7812", "LM7812", "L7812", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "12V", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 14,5 V ver. 12 V verirsen çıkışta yaklaşık 10 V kalır.", "en": "Give this leg at least 14.5 V. If you give it 12 V, only about 10 V are left at the output."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına, bacaklara çok yakın 0,33 µF koy.", "en": "Put 0.33 µF between IN and GND, very close to the legs."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir. Üstteki metal parça da GND'dir.", "en": "The minus of the supply and the GND of the circuit meet here. The metal tab at the top is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 12, "optional": true, "notes": [{"level": "info", "text": {"tr": "12 V çıkışı. OUT ile GND arasına 0,1 µF koy.", "en": "The 12 V output. Put 0.1 µF between OUT and GND."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Bu bacağı kartın 5V ya da 3V3 pinine bağlama; 12 V kartı bozar.", "en": "Do not connect this leg to the 5V or 3V3 pin of a board; 12 V destroys the board."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["L7812CV"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Girişle çıkış arasındaki fark burada ısıya dönüşür. Çok ısınırsa parça kendini kapatır, fan ya da şerit durur; soğuyunca yeniden açılır.", "en": "The difference between input and output turns into heat here. When it gets too hot the part switches itself off and the fan or strip stops; it comes back when it has cooled down."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 14.5, "source": "datasheet", "where": "page 18, Table 15 (L7812C), output voltage 11.4 to 12.6 V for VI = 14.5 to 25 V", "when": {"tr": "Çıkışın 12 V'ta kalması için, 1 A'e kadar.", "en": "So that the output stays at 12 V, up to 1 A."}},
+    "supplyVoltsMax": {"value": 35, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, DC input voltage for VO = 5 to 18 V", "when": {"tr": "Kesin üst sınırdır. Çıkışın 12 V'ta kalması 25 V'a kadar garanti edilir; ısınmasın diye 15 V ile 18 V arasında kal.", "en": "This is the absolute upper edge. The output is guaranteed up to 25 V; to keep it cool stay between 15 V and 18 V."}},
+    "supplyMilliamps": {"value": 8, "source": "datasheet", "where": "page 18, Table 15 (L7812C), quiescent current, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 18, Table 15 (L7812C), dropout voltage at IO = 1 A, typical", "when": {"tr": "Tipik değer, 1 A çekilirken.", "en": "Typical value while 1 A is drawn."}},
+    "railMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 18, Table 15 (L7812C), IO = 5 mA to 1 A", "when": {"tr": "Yalnız iyi bir soğutucuyla. Soğutucusuz ve 18 V girişle yaklaşık 200 mA'de kal, yoksa çok ısınır.", "en": "Only with a good heat sink. Without one and with 18 V at the input stay at about 200 mA, or it gets very hot."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "15 V'luk bir kaynağın artısını IN'e, eksisini GND'ye bağla. Seri bağlı iki 9 V pil de (18 V) kısa denemeler için olur.", "en": "Connect the plus of a 15 V supply to IN and its minus to GND. Two 9 V batteries in series (18 V) will also do for short tests."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 330 nF (0,33 µF), OUT ile GND arasına 100 nF (0,1 µF) koy.", "en": "Put 330 nF (0.33 µF) between IN and GND and 100 nF (0.1 µF) between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Fanın ya da LED şeridin artısını OUT'a, eksisini GND'ye bağla. Kartla açıp kapatmak için eksi tarafa bir transistör koy.", "en": "Connect the plus of the fan or LED strip to OUT and its minus to GND. To switch it from a board put a transistor on the minus side."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 12) × akım. 18 V giriş ve 0,2 A için 6 × 0,2 = 1,2 W eder. Soğutucu yoksa her 1 W, çipi çevredeki havadan yaklaşık 50 °C daha sıcak yapar.", "en": "Work out the heat: (input − 12) × current. For 18 V and 0.2 A it is 6 × 0.2 = 1.2 W. Without a heat sink every 1 W makes the chip about 50 °C hotter than the air around it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = GND: ST datasheet DS0422, page 3, Figure 2 (TO-220). Size: page 34, Table 19 (TO-220 dual gauge). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 10 V at a 12 V input are 12 V minus the typical dropout of 2 V. The 200 mA without a heat sink are worked out from 50 °C/W (page 4, Table 2) and 18 V at the input. At least 5 mA must flow for good regulation (page 18); the format has no limit name for that."}
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "vishay/1n5822",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "1N5822",
+  "title": {"tr": "Schottky diyot 3 A (1N5822)", "en": "Schottky diode 3 A (1N5822)"},
+  "category": "semiconductor",
+  "summary": {"tr": "3 A'e kadar akım için, az ısınan ve çok hızlı tek yönlü kapı. Gerilim düşüren çevirici devrelerinde ve 12 V'luk girişlerde ters bağlantıya karşı kullanılır.", "en": "A one-way gate for up to 3 A that stays cool and is very fast. It is used in step-down converter circuits and at 12 V inputs against a supply connected backwards."},
+  "aliases": ["diyot", "diode", "Schottky", "1N5820", "1N5821", "1N582x", "3A Schottky", "buck converter", "gerilim düşürücü", "ters bağlantı koruması", "DO-201AD"],
+  "size": [16.44, 5.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 2.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [15.84, 2.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [8.22, 2.8], "span": 15.24, "kind": "big", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N5408 ile aynı kalın gövde; üstündeki yazıyı oku. Isısı kalın tellerden çıkar.", "en": "The same thick body as the 1N5408, so read the print. Its heat leaves through the thick wires."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.525, "source": "datasheet", "where": "page 1, Electrical Characteristics, maximum instantaneous forward voltage, 1N5822, at 3.0 A", "when": {"tr": "İçinden 3 A geçerken en çok.", "en": "At most, while 3 A flows."}},
+    "forwardMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, Maximum Ratings, average forward rectified current (legs 9.5 mm long, kept at 95 °C)", "when": {"tr": "Ortalama akımın üst sınırı; bacaklarından ısı atabiliyorsa geçerlidir. Çalışma değeri değildir.", "en": "The upper edge for the average current, valid if heat can leave through its legs. It is not a working value."}},
+    "reverseVoltsMax": {"value": 40, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum DC blocking voltage, 1N5822", "when": {"tr": "Kesin üst sınırdır. Aynı seride 1N5820 yalnız 20 V'a dayanır.", "en": "The absolute upper edge. In the same series the 1N5820 survives only 20 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "12 V'luk girişi koru: kaynağın artısı → A, K → devrenin artısı. 3 A'de en çok 3 × 0,525 = 1,6 W ısı üretir; 1N5408 aynı akımda 3,6 W'a kadar çıkar.", "en": "Protect a 12 V input: plus of the supply → A, K → plus of the circuit. At 3 A it turns at most 3 × 0.525 = 1.6 W into heat; a 1N5408 gets up to 3.6 W at the same current."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Gerilim düşürücü devrede: K → çipin çıkışı ile bobinin birleştiği yer, A → GND. Çip her kapandığında bobinin akımı bu diyottan döner; bu saniyede binlerce kez olur, bu yüzden hızlı diyot gerekir.", "en": "In a step-down circuit: K → the point where the output of the chip meets the coil, A → GND. Each time the chip switches off the current of the coil returns through this diode. That happens thousands of times a second, so the diode must be fast."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Telleri 1,2 mm'den kalındır, breadboard deliğine sığmaz; lehimle ya da klemens kullan. 1 A'e kadar olan denemelerde 1N5819 kullan.", "en": "Its wires are thicker than 1.2 mm and do not fit into a breadboard hole; solder them or use a screw terminal. For experiments up to 1 A use a 1N5819."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Ters yönde küçük bir akım sızdırır: 40 V'ta 25 °C'de en çok 2 mA, 100 °C'de 20 mA. Yalnız 40 V'a dayanır.", "en": "A small current leaks the wrong way: at 40 V 2 mA at most at 25 °C and 20 mA at 100 °C. It survives only 40 V."}},
+    {"text": {"tr": "Diyodu akımı geçiren yönde artı ile GND arasına tek başına bağlama, kısa devre olur.", "en": "Do not connect the diode alone between plus and GND in the direction that lets current through; that is a short circuit."}, "pins": ["A", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N5820, 1N5821, 1N5822 Schottky barrier plastic rectifier datasheet, Vishay (document 88526, 05-Apr-2019)", "url": "https://www.vishay.com/docs/88526/1n5820.pdf", "accessed": "2026-12-30"},
+    {"id": "1n5408", "title": "1N5400 to 1N5408 general purpose plastic rectifier datasheet, Vishay (document 88516, 19-Dec-2025)", "url": "https://www.vishay.com/docs/88516/1n5400.pdf", "accessed": "2026-12-30"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (DO-201AD, colour band at the cathode) and page 3 (body 7.2 to 9.5 mm long and 4.8 to 5.3 mm thick, wire 1.22 to 1.32 mm). The legs are drawn 15.24 mm apart, in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "A breadboard takes wires of 0.4 to 0.7 mm (sheet of the BB830). The use in converters and for polarity protection is named on page 1; the wiring of the step-down circuit is common practice. The leakage and the short surge of 80 A (page 1) have no limit name. The colour of the band is not in the sheet."}
+}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm741cn",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM741CN",
+  "title": {"tr": "Klasik işlemsel yükselteç (LM741)", "en": "Classic op amp (LM741)"},
+  "category": "chip",
+  "summary": {"tr": "Ders kitaplarında sık görülen bir yükselteç. Artı ve eksi besleme ister, toplamda en az 20 V. Kartın 5 V'u ona yetmez; 5 V'luk bir devre için LM358 ya da MCP6002 seç.", "en": "An amplifier you often meet in textbooks. It wants a plus and a minus supply, at least 20 V in total. The 5 V of a board are not enough for it; for a 5 V circuit choose an LM358 or MCP6002."},
+  "aliases": ["LM741", "uA741", "741", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "yükselteç", "amplifier", "klasik", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NULL1", "label": "OFFSET NULL", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkışı tam sıfıra ayarlamak için kullanılan iki bacaktan biri. Boş kalabilir.", "en": "One of the two legs for setting the output to exactly zero. It can stay free."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Artı giriş. Sinyal, besleme uçlarından en az 2 V içeride kalmalı; ±12 V beslemede −10 V ile +10 V arası.", "en": "The plus input. The signal must stay at least 2 V inside both supply ends; with ±12 V that is −10 V to +10 V."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Eksi besleme. Burası devrenin GND'si değildir: iki kaynaklı devrede alt kaynağın eksi ucuna gider.", "en": "The minus supply. This is not the GND of the circuit: with two supplies it goes to the minus end of the lower one."}, "source": "datasheet"}]},
+    {"id": "NULL2", "label": "OFFSET NULL", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarının ikinci bacağı. Boş kalabilir.", "en": "The second leg for setting zero. It can stay free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: çıkış 10 V'un üstüne çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: the output can rise above 10 V and can also go below GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Besleme uçlarına ulaşamaz, 1 V ile 2 V önce durur.", "en": "It does not reach the ends of the supply, it stops 1 V to 2 V before them."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "V- bacağına göre 20 V ile 36 V arası ister, örneğin ±12 V (toplam 24 V).", "en": "It wants 20 V to 36 V measured from V-, for example ±12 V (24 V in total)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LM741CN"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Eski ve sağlam bir kamyon gibidir: okulda onunla öğrenilir, ama dar sokağa, yani 5 V'a sığmaz. Yeni çipler daha az gerilimle çalışır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like an old, sturdy lorry: people learn with it at school, but it does not fit into a narrow street, that is, 5 V. Newer chips work with less voltage."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 20, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, supply voltage, LM741C, min ±10 V", "when": {"tr": "V+ ile V- arasında, yani ±10 V.", "en": "Between V+ and V-, that is ±10 V."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, supply voltage, LM741C, max ±18 V; the same value in section 6.1, Absolute Maximum Ratings", "when": {"tr": "V+ ile V- arasında, yani ±18 V. Hem önerilen hem kesin üst sınırdır.", "en": "Between V+ and V-, that is ±18 V. Both the recommended and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 2.8, "source": "datasheet", "where": "page 6, section 6.7, Electrical Characteristics LM741C, supply current at 25 °C, max", "when": {"tr": "±15 V ve 25 °C'de en çok.", "en": "At most, at ±15 V and 25 °C."}},
+    "ioVoltsMax": {"value": 30, "ofSupply": 1, "source": "datasheet", "where": "page 4, section 6.1, Absolute Maximum Ratings, input voltage ±15 V; note 5: below ±15 V the maximum is equal to the supply voltage", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi, en çok 30 V.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage, 30 V at most."}},
+    "ioMilliampsSafe": {"value": 5, "source": "datasheet", "where": "page 6, section 6.7, Electrical Characteristics LM741C, output voltage swing: at least ±10 V at 2 kΩ", "when": {"tr": "±15 V beslemede; bu akımda çıkışın en az 10 V vereceği garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to give at least 10 V."}}
+  },
+  "works": {"as": "amplifiers", "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]}, "drive": [{"supply": 30, "high": [[1, 0], [1.01, 1.4], [2, 6.5], [15, 25]], "low": [[1, 0], [1.01, 1.4], [2, 6.5], [15, 25]]}], "source": "datasheet", "where": "Section 6.7, output voltage swing ±14 V at 10 kΩ and ±13 V at 2 kΩ, short circuit current 25 mA, typical at ±15 V"},
+  "guide": [
+    {"text": {"tr": "İki 12 V'luk kaynağı seri bağla. Orta nokta devrenin GND'si olur; üst uç V+ bacağına, alt uç V- bacağına gider.", "en": "Connect two 12 V supplies in series. The middle point becomes GND of the circuit; the upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "V+ ile GND ve V- ile GND arasına, çipe yakın birer 100 nF koy.", "en": "Put 100 nF between V+ and GND and another 100 nF between V- and GND, close to the chip."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Sinyali IN+ bacağına ver. OUT ile IN- arasına 10 kΩ, IN- ile GND arasına 10 kΩ koy; kazanç 1 + 10 ÷ 10 = 2 olur.", "en": "Give the signal to IN+. Put 10 kΩ between OUT and IN- and 10 kΩ between IN- and GND; the gain is 1 + 10 ÷ 10 = 2."}, "pins": ["IN+", "IN-", "OUT"]},
+    {"text": {"tr": "Girişe 2 V ver ve OUT'u multimetreyle ölç: 4 V görürsün. Girişe −2 V verirsen çıkış −4 V olur.", "en": "Give 2 V to the input and measure OUT with a multimeter: you see 4 V. With −2 V at the input the output is −4 V."}, "pins": ["IN+", "OUT"]},
+    {"text": {"tr": "Kartla kullanmak istiyorsan bu çip yerine 5 V'ta çalışan bir yükselteç seç; çıkışını karta bağlama.", "en": "If you want to use it with a board choose an amplifier that works at 5 V instead; do not connect this output to the board."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM741 operational amplifier datasheet, Texas Instruments (SNOSC25D, revised October 2015)", "url": "https://www.ti.com/lit/ds/symlink/lm741.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SNOSC25D, page 3 (pin numbers of the package NAB / P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 2 V inside both supply ends come from the typical input range of ±13 V at ±15 V (page 6; ±12 V are guaranteed). The calculation does not know that limit of the inputs. Two 9 V batteries (18 V) are a little below the recommended 20 V."}
+}

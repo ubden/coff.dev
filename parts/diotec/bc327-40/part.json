@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "diotec/bc327-40",
+  "kind": "part",
+  "brand": "Diotec",
+  "name": "BC327-40",
+  "title": {"tr": "PNP transistör (BC327-40)", "en": "PNP transistor (BC327-40)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BC337'nin PNP eşi: bir yükün artı tarafını açıp kapatır. Akımı çok güçlendirdiği için ortak artılı 7 parçalı göstergede bir basamağı tek pinle açmaya uygundur.", "en": "The PNP partner of the BC337: it switches the plus side of a load. Because it amplifies the current a lot it suits switching one digit of a common-anode 7-segment display with a single pin."},
+  "aliases": ["transistör", "transistor", "PNP", "BC327", "BC328", "BC32740", "BJT", "TO-92", "high side switch", "artı taraf anahtarı", "anahtar", "7 segment", "ortak anot", "common anode"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "C", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "E", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "Kartın sinyal geriliminden yüksek bir gerilime bağlama. 5 V'luk kart, E'si 12 V'a bağlı bir PNP'yi kapatamaz; yük sürekli çalışır.", "en": "Do not connect it to more than the signal voltage of the board. A 5 V board cannot switch off a PNP with E at 12 V; the load runs all the time."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her PNP transistörde aynı değildir. BC327'de soldan sağa C, B, E; onsemi 2N3906'da ise E, B, C.", "en": "The order of the legs is not the same for every PNP transistor. The BC327 has C, B, E from left to right, but the onsemi 2N3906 has E, B, C."}, "source": "n3906"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["BC327", "-40"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. BC337'den yalnız bir rakamı farklıdır ama BC337 NPN'dir; yazıyı okumadan takma. Sondaki 40 en çok güçlendiren gruptur.", "en": "The printed side is flat, the back is round. Only one digit differs from the BC337, but that one is an NPN, so read the print before you use it. The 40 at the end is the group that amplifies most."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 800, "source": "datasheet", "where": "page 1, Maximum ratings, collector current DC: -800 mA", "when": {"tr": "Kesin üst sınırdır. B'de 1 kΩ varken 5 V'luk kartta yaklaşık 40 mA'e, 3,3 V'luk kartta 25 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 1 kΩ at B it switches on fully up to about 40 mA from a 5 V board and 25 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 45, "source": "datasheet", "where": "page 1, Maximum ratings, collector-emitter voltage, B open: -45 V, BC327", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 1, Maximum ratings, power dissipation, footnote on the leg temperature", "when": {"tr": "Üst sınırdır, bacakları 25 °C'de kalırsa. Sıcak yerde daha azdır.", "en": "The upper edge, while its legs stay at 25 °C. It is less in a warm place."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: C, B, E.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: C, B, E."}, "pins": ["C", "B", "E"]},
+    {"text": {"tr": "E bacağını kartın sinyal gerilimine bağla: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3.", "en": "Connect E to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board."}, "pins": ["E"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. Bir de B ile E arasına 10 kΩ koy: kart açılırken pin henüz boştadır, bu direnç o sırada transistörü kapalı tutar.", "en": "Board pin → 1 kΩ resistor → B. Also put 10 kΩ between B and E, so that the transistor stays off while the board starts and its pin is floating."}, "pins": ["B", "E"]},
+    {"text": {"tr": "Göstergede: C → basamağın ortak artı bacağı. Her parçanın (a'dan g'ye) kendi direnci, örneğin 330 Ω, kartın bir pinine gider. Parça, pini 0 iken yanar.", "en": "With a display: C → the common plus leg of the digit. Each segment (a to g) goes through its own resistor, for example 330 Ω, to a pin of the board. A segment is lit while its pin is 0."}, "pins": ["C"]},
+    {"text": {"tr": "Programda ters düşün: pine 0 yazınca yük çalışır, 1 yazınca durur.", "en": "Think the other way round in the program: write 0 to the pin and the load runs, write 1 and it stops."}, "pins": ["B"]},
+    {"text": {"tr": "5 V'luk kartta sekiz parça birden yanınca toplam akım 70 mA dolayındadır ve hepsi bu transistörden geçer. -40 grubu 100 mA'de akımı en az 250 kat büyütür, bu yüzden B'deki 1 kΩ buna da yeter; yalnız kendinde biraz daha çok gerilim tutar.", "en": "On a 5 V board with all eight segments lit the current is around 70 mA in total, and all of it flows through this transistor. The -40 group makes the current at least 250 times bigger at 100 mA, so 1 kΩ at B is enough for this too; it only keeps a little more voltage for itself."}, "pins": ["B", "C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BC327, BC328 general purpose PNP transistors datasheet, Diotec Semiconductor (version 2026-03-03)", "url": "https://diotec.com/request/datasheet/bc327.pdf", "accessed": "2026-12-30"},
+    {"id": "n3906", "title": "2N3906, MMBT3906, PZT3906 PNP general-purpose amplifier datasheet, onsemi (PZT3906/D, Rev. 2, October 2017)", "url": "https://www.onsemi.com/pdf/datasheet/pzt3906-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Diotec datasheet: page 1 (leg order 1 C, 2 B, 3 E, seen from the printed side) and page 3 (body 4.6 x 4.6 mm, 3.6 mm deep, legs bent to 2.54 mm on taped parts, at least 12.5 mm long). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 40 and 25 mA are worked out: the sheet tests full opening with a tenth of the load current (page 2). The 70 mA are worked out for red segments with 2 V and 330 Ω. The gain of 250 (page 2) is given with 1 V between E and C. The 10 kΩ are common practice."}
+}

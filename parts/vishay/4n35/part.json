@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "vishay/4n35",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "4N35",
+  "title": {"tr": "Optokuplör, güçlü tür (4N35)", "en": "Optocoupler, strong kind (4N35)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Işıkla çalışan, birbirinden ayrık bir anahtar. LED'inden 10 mA geçerken en az o kadar akım geçirir. Pilli bir uzaktan kumandanın düğmesine kart ile \"basmak\" için uygundur.", "en": "A switch that works with light and keeps both sides apart. With 10 mA through its LED it passes at least as much current. It suits a board that is to \"press\" a button of a battery-powered remote control."},
+  "aliases": ["4N35", "4N36", "4N37", "optokuplör", "optocoupler", "opto", "photocoupler", "opto-isolator", "yalıtım", "isolation", "uzaktan kumanda", "remote control", "DIP-6"],
+  "size": [8.42, 7.62],
+  "pins": [
+    {"id": "A", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Kartın pinini 330 Ω ile bağla; direnç olmazsa LED ya da pin bozulabilir.", "en": "The plus end of the LED inside. Connect the board pin through 330 Ω; without a resistor the LED or the pin can be damaged."}, "source": "datasheet"}]},
+    {"id": "K", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu, kartın GND'sine gider. Veri sayfasında adı C'dir (cathode).", "en": "The minus end of the LED inside, it goes to GND of the board. The datasheet calls it C (cathode)."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [0.4, 6.35], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım buradan çıkar. Düğmenin eksi tarafındaki ucuna gider.", "en": "The current leaves here. It goes to the end of the button that is on the minus side."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "caution", "text": {"tr": "Akım buraya girer. Düğmenin artı tarafındaki ucuna gider; ters bağlarsan anahtar çalışmaz.", "en": "The current enters here. It goes to the end of the button that is on the plus side; the other way round the switch does not work."}, "source": "datasheet"}]},
+    {"id": "B", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "İçerideki transistörün base bacağı. Boş bırak: transistörü zaten ışık açar. Buraya bağlanan uzun bir kablo parazit toplar.", "en": "The base of the transistor inside. Leave it free: the light already opens the transistor. A long wire here picks up noise."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 3.81], "pins": 6},
+    {"use": "block", "id": "chip", "at": [4.21, 3.81], "w": 6.5, "h": 7.2, "tone": "#24272b", "r": 0.25, "text": ["4N35"], "textColor": "#c3c8cd", "textSize": 1.3, "height": 4, "material": "chip", "title": {"tr": "Optokuplör", "en": "Optocoupler"}, "info": {"tr": "Köşedeki nokta A bacağını gösterir. 4N25 ile bacakları aynıdır, ama aynı ışıkta çok daha fazla akım geçirir. Yazıyı okuyarak ayır.", "en": "The dot in the corner marks leg A. The legs are the same as on a 4N25, but with the same light it passes much more current. Read the print to tell them apart."}},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["A", "K"]],
+  "limits": {
+    "forwardVolts": {"value": 1.3, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at 10 mA, typ", "when": {"tr": "İçerideki LED için, 10 mA'de tipik. En çok 1,5 V.", "en": "For the LED inside, typical at 10 mA. At most it is 1.5 V."}},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. Üretici değerleri 10 mA için veriyor.", "en": "The absolute upper edge for the LED inside, not a working value. The maker gives its figures for 10 mA."}},
+    "reverseVoltsMax": {"value": 6, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır.", "en": "When the LED inside is connected backwards. This is the absolute upper edge."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, Electrical Characteristics, collector emitter breakdown voltage, 4N35, min", "when": {"tr": "C ile E arasında, LED sönükken. Bu değere kadar dayanacağı garanti edilir.", "en": "Between C and E while the LED is dark. It is sure to stand up to this value."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. LED'den 10 mA geçerken C'den 25 °C'de en az 10 mA, sıcakta ya da soğukta en az 4 mA geçer.", "en": "The absolute upper edge. With 10 mA through the LED at least 10 mA pass at C at 25 °C, at least 4 mA in heat or cold."}},
+    "powerWattsMax": {"value": 0.07, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, output side, power dissipation: 70 mW", "when": {"tr": "Transistör tarafı için kesin üst sınırdır.", "en": "The absolute upper edge for the transistor side."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kart tarafı: pin → 330 Ω → A, K → kartın GND'si. LED'den 5 V'luk kartta yaklaşık 11 mA, 3,3 V'luk kartta yaklaşık 6 mA geçer.", "en": "Board side: pin → 330 Ω → A, K → GND of the board. About 11 mA flow through the LED from a 5 V board and about 6 mA from a 3.3 V board."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Pilli kumandanın düğmesinin iki ucunu multimetreyle ölç. Artı olan ucu C'ye, öbürünü E'ye bağla.", "en": "Measure the two ends of the button of the battery-powered remote control with a multimeter. Connect the plus end to C and the other one to E."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Pini 0,2 saniye 1 yap, sonra 0 yap. Kumanda, düğmesine basılmış gibi davranır.", "en": "Set the pin to 1 for 0.2 seconds, then to 0. The remote control acts as if its button had been pressed."}, "pins": ["A"]},
+    {"text": {"tr": "Kartın GND'si ile kumandanın eksisini birleştirme. İki devre yalnız ışıkla haberleşir; pilleri birbirini etkilemez.", "en": "Do not join GND of the board with the minus of the remote control. The two circuits only talk through light; their batteries do not affect each other."}, "pins": ["K", "E"]},
+    {"text": {"tr": "B bacağı ve 3 numaralı bacak boş kalır. Röle gibi iki yönde de çalışmaz: akım yalnız C'den E'ye geçer.", "en": "Leg B and leg 3 stay free. It does not work both ways like a relay: current flows only from C to E."}, "pins": ["B", "NC", "C", "E"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "4N35, 4N36, 4N37 optocoupler, phototransistor output, with base connection datasheet, Vishay (document 81181)", "url": "https://www.vishay.com/docs/81181/4n35.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet, page 1 (legs 1 A, 2 cathode, 3 NC, 4 E, 5 C, 6 B) and the package drawing DIP-6 (rows 7.62 mm apart, legs 2.54 mm apart). Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Page 1 names 70 V as the absolute maximum between C and E, page 2 promises only 30 V before breakdown; the smaller value is used. The calculation passes half of the LED current for every optocoupler, so it shows less than a real 4N35 can carry. The advice about leg B and the remote control are common practice, not from the sheet."}
+}

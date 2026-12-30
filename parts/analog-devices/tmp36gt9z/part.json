@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "analog-devices/tmp36gt9z",
+  "kind": "part",
+  "brand": "Analog Devices",
+  "name": "TMP36GT9Z",
+  "title": {"tr": "Sıcaklık sensörü, eksi dereceler için (TMP36)", "en": "Temperature sensor for below zero (TMP36)"},
+  "category": "sensor",
+  "summary": {"tr": "Sıcaklığı gerilim olarak veren sensör. Sıfırın altını tek beslemeyle ölçer, çünkü 0 °C'de 0 V değil 0,5 V verir. 3,3 V'luk kartlarla da çalışır; buzluk ya da dış hava ölçümü için uygundur.", "en": "A sensor that gives the temperature as a voltage. It measures below zero with a single supply, because at 0 °C it gives 0.5 V and not 0 V. It works with 3.3 V boards too and suits a freezer or the air outside."},
+  "aliases": ["TMP36", "TMP36GZ", "sıcaklık sensörü", "temperature sensor", "termometre", "thermometer", "analog", "3.3V", "eksi derece", "below zero", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "+VS", "at": [0.31, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "2,7 V ile 5,5 V arası ister. 7 V'un üstü sensörü bozabilir.", "en": "It wants 2.7 V to 5.5 V. More than 7 V can destroy the sensor."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bacağa yakın, GND'ye 100 nF koy.", "en": "Put 100 nF to GND close to the leg."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [2.85, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "limits": {"outputVoltsMax": {"value": 1.75, "source": "datasheet", "where": "page 3, Table 1, 750 mV at 25 °C and 10 mV per °C, specified up to 125 °C", "when": {"tr": "125 °C'de.", "en": "At 125 °C."}}}, "notes": [{"level": "info", "text": {"tr": "Sıcaklık çıkışı: 25 °C'de 0,75 V, 0 °C'de 0,50 V. Her 1 °C için 0,01 V artar.", "en": "The temperature output: 0.75 V at 25 °C, 0.50 V at 0 °C. It rises by 0.01 V for every 1 °C."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "DS18B20 aynı gövdededir ama bacak sırası terstir: onda GND en soldadır.", "en": "The DS18B20 has the same body but the opposite order: its GND is on the far left."}, "source": "ds18b20"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["TMP", "36GZ"], "reach": 4, "title": {"tr": "Sensör gövdesi (düz yüz)", "en": "Sensor body (flat side)"}, "info": {"tr": "LM35 ile bacak sırası aynıdır ama hesabı farklıdır: TMP36 yarım volt yukarıdan başlar. Bir merdivenin zemini yarım volt yükseltilmiş gibi; böylece aşağıya, eksi derecelere inecek basamak kalır.", "en": "It has the leg order of an LM35 but not the same sum: the TMP36 starts half a volt higher. It is like a staircase whose floor was lifted by half a volt, which leaves steps to go down below zero."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "page 3, Table 1, power supply, operating range, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 3, Table 1, power supply, operating range, max", "when": {"tr": "Çalışma aralığının üst ucu. 7 V kesin üst sınırdır; 9 V pil sensörü bozabilir.", "en": "The top end of the working range. 7 V is the absolute upper edge; a 9 V battery can destroy the sensor."}},
+    "supplyMilliamps": {"value": 0.05, "source": "datasheet", "where": "page 3, Table 1, supply current at 5 V, no load, max 50 µA", "when": {"tr": "5 V'ta en çok. O kadar azdır ki sensör kendini neredeyse hiç ısıtmaz.", "en": "At most, at 5 V. It is so small that the sensor hardly warms itself."}}
+  },
+  "senses": [{"id": "celsius", "min": -40, "max": 125, "source": "datasheet"}],
+  "works": {"as": "sensor", "gives": {"VOUT": {"of": "celsius", "at": [[-40, 0.1], [125, 1.75]], "ohms": 1}}, "source": "datasheet", "where": "Page 3, Table 1: 750 mV at 25 °C, 10 mV for each °C, −40 °C to 125 °C"},
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: +VS, VOUT, GND. Ters takılan sensör çok ısınır ve bozulabilir; böyle olursa beslemeyi hemen kes.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: +VS, VOUT, GND. A sensor that is plugged in backwards gets very hot and can break; if that happens cut the supply at once."}, "pins": ["+VS", "VOUT", "GND"]},
+    {"text": {"tr": "+VS bacağını kartının sinyal gerilimine (3,3 V ya da 5 V), GND bacağını GND'ye, VOUT bacağını analog bir pine bağla.", "en": "Connect +VS to the signal voltage of your board (3.3 V or 5 V), GND to GND and VOUT to an analog pin."}, "pins": ["+VS", "GND", "VOUT"]},
+    {"text": {"tr": "Sıcaklığı hesapla: (ölçülen gerilim − 0,5) × 100. Örneğin 0,75 V → 25 °C, 0,40 V → −10 °C.", "en": "Work out the temperature: (measured voltage − 0.5) × 100. For example 0.75 V → 25 °C, 0.40 V → −10 °C."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Sonuç gerçekten 50 °C fazlaysa 0,5 V'u çıkarmayı unutmuşsundur; LM35 için yazılmış bir program bu hatayı yapar.", "en": "If the result is 50 °C too high you forgot to take away the 0.5 V; a program written for an LM35 makes this mistake."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Değer oynuyorsa +VS ile GND arasına, sensöre yakın 100 nF koy ve birkaç ölçümün ortalamasını al. Uzun kabloda VOUT'a seri 750 Ω ekle.", "en": "If the value jumps put 100 nF between +VS and GND close to the sensor and take the average of a few readings. With a long cable add 750 Ω in line with VOUT."}, "pins": ["+VS", "GND", "VOUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TMP35/TMP36/TMP37 low voltage temperature sensors datasheet, Analog Devices (Rev. H, May 2015)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/TMP35_36_37.pdf", "accessed": "2026-12-30"},
+    {"id": "ds18b20", "title": "DS18B20 programmable resolution 1-Wire digital thermometer datasheet, Analog Devices (page 1, Pin Configurations)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Analog Devices datasheet Rev. H, page 1, Figure 4 (T-3 package, shown there from below; seen from the flat side it is +VS, VOUT, GND). The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet promises ±3 °C at 25 °C and ±4 °C over the whole range for the G grade (typical ±1 and ±2, page 3). That swapped supply legs make it hot is general experience and was not found in the sheet; the sheet only gives 7 V as the maximum. The print on the body is shortened."}
+}
