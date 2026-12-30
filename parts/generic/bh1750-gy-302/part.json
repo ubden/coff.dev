@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "generic/bh1750-gy-302",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "GY-302 (BH1750)",
+  "title": {"tr": "Işık şiddeti sensörü (GY-302)", "en": "Light level sensor (GY-302)"},
+  "category": "sensor",
+  "summary": {"tr": "Ortamın ne kadar aydınlık olduğunu lüks birimiyle ölçen küçük kart. LDR'den farkı, hazır ve ayarlı bir sayı vermesidir. Üzerindeki çip BH1750.", "en": "A small board that measures how bright a place is, in lux. Unlike an LDR it gives a finished, calibrated number. The chip on it is the BH1750."},
+  "chip": "BH1750FVI",
+  "aliases": ["GY-302", "BH1750", "BH1750FVI", "ROHM", "light sensor", "ışık sensörü", "lux", "lüks", "aydınlık", "ambient light", "ışık ölçer", "luxmeter"],
+  "size": [18.5, 13.5],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "ADDR", "at": [1.27, 1.67], "kind": "input", "optional": true, "side": "left", "functions": ["I2C address"], "limits": {"ioVoltsMax": {"value": 3.3, "source": "tinkered", "where": "Wiring notes, ADDR: wire it straight to 3V3, never to 5 V", "when": {"tr": "Çip, kartın üstündeki regülatör sayesinde 3,3 V ile çalışır.", "en": "The chip runs on 3.3 V from the regulator on the board."}}}, "notes": [{"level": "info", "text": {"tr": "Boş kalırsa adres 0x23 olur. 3,3 V pinine bağlarsan 0x5C olur. İki tane GY-302 kullanacaksan birinde bunu yap.", "en": "Left open, the address is 0x23. Connected to 3.3 V it becomes 0x5C. Do this on one of them if you use two GY-302 boards."}, "source": "tinkered"}, {"level": "danger", "text": {"tr": "Bu pine 5 V verme, 3,3 V kullan.", "en": "Do not give this pin 5 V, use 3.3 V."}, "source": "tinkered"}]},
+    {"id": "SDA", "at": [1.27, 4.21], "kind": "io", "side": "left", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 4,7 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez. Hat boştayken 3,3 V seviyesindedir.", "en": "The 4.7 kΩ resistor for this line is already on the board, so you do not need to add one. At rest the line is at 3.3 V."}, "source": "handson"}]},
+    {"id": "SCL", "at": [1.27, 6.75], "kind": "input", "side": "left", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 4,7 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez. Hat boştayken 3,3 V seviyesindedir.", "en": "The 4.7 kΩ resistor for this line is already on the board, so you do not need to add one. At rest the line is at 3.3 V."}, "source": "handson"}]},
+    {"id": "GND", "at": [1.27, 9.29], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "VCC", "at": [1.27, 11.83], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartın üstündeki regülatör gelen gerilimi çip için 3,3 V yapar. Bu yüzden 3,3 V da 5 V da verebilirsin.", "en": "The regulator on the board turns the incoming voltage into 3.3 V for the chip. So you can give it 3.3 V or 5 V."}, "source": "tinkered"}, {"level": "caution", "text": {"tr": "Çipin kendisi en çok 3,6 V ile çalışır. Regülatörü olmayan çıplak bir çipe 5 V verme.", "en": "The chip itself runs on 3.6 V at most. Never give 5 V to a bare chip without the regulator."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [16.05, 2.2], "d": 3.1},
+    {"use": "mounting-hole", "at": [16.05, 11.35], "d": 3.1},
+    {"use": "silk-frame", "at": [5.35, 4.15], "w": 3, "h": 7.5, "width": 0.18},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.35, 1.15]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.35, 2.65]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.35, 4.15]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.35, 5.65]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.35, 7.15]},
+    {"use": "sot23", "id": "regulator", "pins": 3, "at": [5.35, 9.8], "rot": 90, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "VCC pinine gelen gerilimi çipin çalıştığı 3,3 V seviyesine düşürür.", "en": "It lowers the voltage at VCC to the 3.3 V the chip runs on."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.35, 12.7]},
+    {"use": "pads", "at": [7.8, 2.05], "cols": 2, "rows": 1, "pitch": [0.75, 0.75], "size": [0.5, 0.85], "tone": "tin"},
+    {"use": "silk-text", "at": [9.1, 6.95], "text": "BH1750", "size": 1.75, "weight": 700, "rot": 90},
+    {"use": "chip", "id": "sensor", "at": [11.75, 6.7], "rot": -90, "w": 2.6, "h": 1.6, "sides": [3, 0], "pitch": 0.5, "lead": "flat", "height": 0.8, "title": {"tr": "BH1750 ışık sensörü", "en": "BH1750 light sensor"}, "info": {"tr": "Üstüne düşen ışığı ölçer ve 1 ile 65.535 lüks arasında bir sayı verir. Üstünü kapatma, yüzünü ışığa çevir.", "en": "It measures the light that falls on it and gives a number from 1 to 65,535 lux. Do not cover it, and turn its face to the light."}},
+    {"use": "block", "at": [11.75, 6.7], "w": 0.8, "h": 1, "tone": "#454a40", "r": 0.05, "height": 0.81},
+    {"use": "silk-frame", "at": [15.3, 6.7], "w": 3, "h": 2.85, "width": 0.18},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [14.55, 6.7], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.05, 6.7], "rot": 90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "tinkered", "where": "Pinout table, VCC: 3.3-5 V into the board's 3.3 V regulator", "when": {"tr": "GY-302 kartı. Çipin kendisi 2,4 ile 3,6 V arasında çalışır.", "en": "The GY-302 board. The chip itself runs from 2.4 to 3.6 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "handson", "where": "Page 1, power supply 5 Vdc", "when": {"tr": "Yalnız regülatörlü GY-302 kartı. Çıplak çipe 5 V verilmez.", "en": "Only the GY-302 board with its regulator. The bare chip must not get 5 V."}},
+    "supplyMilliamps": {"value": 0.12, "source": "datasheet", "where": "Electrical characteristics, supply current Icc1, typical 120 µA (max 190 µA)", "when": {"tr": "Yalnız çip. Regülatör bunun içinde değildir.", "en": "The chip alone. The regulator is not included."}},
+    "logicVolts": {"value": 3.3, "source": "tinkered", "where": "Wiring notes: the module pulls SDA and SCL up to its own 3.3 V; the circuit diagram in the Handson document, page 6, shows the same"},
+    "inputHighVoltsMin": {"value": 2.31, "source": "datasheet", "where": "Electrical characteristics, SCL, SDA input H voltage 1, min 0.7 x DVI", "when": {"tr": "Çip 3,3 V ile çalışırken.", "en": "While the chip runs on 3.3 V."}}
+  },
+  "i2c": {"addresses": ["0x23", "0x5c"], "legs": ["ADDR"], "source": "datasheet"},
+  "guide": [
+    {"text": {"tr": "Pin adları kartın arkasında yazar. Sensör sana bakarken ve pinler soldayken yukarıdan aşağıya ADDR, SDA, SCL, GND ve VCC gelir.", "en": "The names of the pins are printed on the back. With the sensor facing you and the pins on the left they are, from top to bottom, ADDR, SDA, SCL, GND and VCC."}, "pins": ["ADDR", "SDA", "SCL", "GND", "VCC"]},
+    {"text": {"tr": "VCC pinini 3,3 V ile çalışan kartta (ESP32, Pico) 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla. GND, GND'ye gider.", "en": "Connect VCC to 3.3 V on a 3.3 V board (ESP32, Pico) and to 5 V on a 5 V board. GND goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla. Arduino Uno'da SDA A4, SCL A5 pinidir.", "en": "Connect SDA and SCL to the pins with the same names on the board. On an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "ADDR pinini boş bırak. Aynı hatta ikinci bir GY-302 varsa onun ADDR pinini 3,3 V'a bağla ve programa 0x5C yaz.", "en": "Leave ADDR open. If there is a second GY-302 on the same lines, connect its ADDR to 3.3 V and write 0x5C into the program."}, "pins": ["ADDR"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BH1750FVI Digital 16bit Serial Output Type Ambient Light Sensor IC, technical note, ROHM (copy at WEMOS)", "url": "https://docs.wemos.cc/en/latest/_static/files/bh1750fvi-tr.pdf", "accessed": "2026-12-30"},
+    {"id": "handson", "title": "BH1750 Ambient Light Sensor Module (GY-302), data specs, Handson Technology", "url": "https://handsontec.com/dataspecs/sensor/BH1750%20Light%20Sensor.pdf", "accessed": "2026-12-30"},
+    {"id": "tinkered", "title": "BH1750 light sensor, pinout and wiring, Tinkered (reference page)", "url": "https://www.tinkered.ai/components/bh1750", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 18.5 x 13.5 mm: dimension picture in the Handson data sheet, page 2. Order of the pins, place of the holes, the sensor and the small parts, printed text: measured in the photos of both sides in the same document, with the pin spacing of 2.54 mm as the scale. Drawn from scratch. The names of the pins are printed on the back only and cannot be seen in this view.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Generic board, versions differ. The Handson text names 13.9 mm for the short side, its drawing 13.5 mm; the photo fits 13.5 mm. Handson names only 5 V as the supply; 3.3 V comes from the Tinkered page. The highest voltage for SDA and SCL is not in the datasheet, so it is left out."}
+}

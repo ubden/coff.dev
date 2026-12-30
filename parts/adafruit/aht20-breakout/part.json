@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "adafruit/aht20-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "AHT20 breakout (4566)",
+  "title": {"tr": "Sıcaklık ve nem sensörü (AHT20)", "en": "Temperature and humidity sensor (AHT20)"},
+  "category": "sensor",
+  "summary": {"tr": "Havanın sıcaklığını ve nemini ölçen küçük kart. Ölçtüğünü I2C ile gönderir; oda termometresi ya da küçük bir hava istasyonu için uygundur.", "en": "A small board that measures the temperature and the humidity of the air. It sends its readings over I2C and suits a room thermometer or a small weather station."},
+  "chip": "AHT20",
+  "aliases": ["4566", "AHT20", "ASAIR", "temperature", "sıcaklık", "humidity", "nem", "termometre", "thermometer", "hava durumu", "weather", "STEMMA QT", "Qwiic"],
+  "size": [25.4, 17.78],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VIN", "at": [8.89, 15.24], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the same voltage as the signals of your board: 5 V for an Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [11.43, 15.24], "kind": "ground", "side": "bottom", "functions": ["GND"]},
+    {"id": "SCL", "at": [13.97, 15.24], "kind": "input", "side": "bottom", "functions": ["I2C SCL"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "pinouts"}]},
+    {"id": "SDA", "at": [16.51, 15.24], "kind": "io", "side": "bottom", "functions": ["I2C SDA"], "notes": [{"level": "info", "text": {"tr": "Bu hattın 10 kΩ direnci kartın üstünde hazır, ayrıca direnç takman gerekmez.", "en": "The 10 kΩ resistor this line needs is already on the board, so you do not need to add one."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "at": [12.7, 7.62], "w": 6, "h": 6, "width": 1, "color": "#0a0c0e", "d": "M-2.54 2.54V-2.54H2.54V2.54"},
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [22.86, 2.54], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [2.54, 15.24], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 15.24], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [22.86, 15.24], "w": 4.1, "h": 4.1, "r": 2.05, "width": 0.22},
+    {"use": "mounting-hole", "at": [22.86, 15.24], "d": 2.5, "ring": 0.55},
+    {"use": "block", "at": [12.7, 7.62], "w": 3, "h": 3, "tone": "#2a2d31", "r": 0.1, "height": 0.4},
+    {"use": "block", "id": "sensor", "at": [12.7, 7.62], "w": 2.4, "h": 2.4, "tone": "#eceff0", "r": 0.25, "height": 1, "material": "plastic-white", "title": {"tr": "AHT20 sensörü", "en": "AHT20 sensor"}, "info": {"tr": "Sıcaklığı ve nemi ölçen küçük kutu. Hava içine girebilsin diye üstünü kapatma, parmağınla dokunma ve ıslatma.", "en": "The small case that measures temperature and humidity. Air must be able to get in, so do not cover it, do not touch it and keep it dry."}},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [8.25, 12.1]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [12.7, 11.4], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [6.75, 9.15], "rot": 90},
+    {"use": "resistor-array", "at": [17.9, 8.13], "rot": 90, "w": 3.2, "h": 1.6, "ways": 4},
+    {"use": "led-chip", "id": "power-led", "color": "green", "size": "0603", "at": [3.55, 5.2], "light": "power", "title": {"tr": "Güç ışığı", "en": "Power light"}, "info": {"tr": "Karta güç gelince yanar. Yanındaki altın renkli iki alan arasındaki ince yolu kesersen söner; pille çalışan projede işe yarar.", "en": "Lit while the board has power. If you cut the thin track between the two gold pads next to it, it stays off; handy for a project on a battery."}},
+    {"use": "silk-frame", "at": [6.95, 5.5], "w": 2.3, "h": 2, "r": 0.5, "width": 0.2},
+    {"use": "pads", "at": [6.95, 5.5], "cols": 2, "rows": 1, "pitch": [0.85, 0.85], "size": [0.7, 1.4], "tone": "gold"},
+    {"use": "plug", "id": "stemma-left", "at": [2.25, 8.89], "rot": 90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Lehimsiz bağlantı için. Tek bir kablo güç, GND, SDA ve SCL hatlarını taşır. Pinlerle aynı hatlardır, ikisinden birini kullanman yeter.", "en": "For connecting without soldering. One cable carries power, GND, SDA and SCL. They are the same lines as the pins, so one of the two is enough."}},
+    {"use": "plug", "id": "stemma-right", "at": [23.15, 8.89], "rot": -90, "w": 6, "h": 4.25, "ways": 4, "tone": "#e8e2d2", "height": 2.9, "title": {"tr": "STEMMA QT girişi", "en": "STEMMA QT port"}, "info": {"tr": "Soldaki girişle aynıdır. Buraya ikinci bir I2C sensörü takabilirsin.", "en": "The same as the port on the left. You can plug a second I2C sensor in here."}},
+    {"use": "silk-text", "at": [12.7, 1.4], "text": "AHT20", "size": 1.6, "weight": 700},
+    {"use": "silk-text", "at": [13, 3.35], "text": "Temp & Humidity", "size": 1.25, "weight": 700},
+    {"use": "silk-text", "at": [0.95, 5.2], "text": "on", "size": 1.15, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 16.95], "text": "VIN", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [11.05, 13.6], "text": "GND", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 16.95], "text": "SCL", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 13.6], "text": "SDA", "size": 1.2, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "pinouts", "where": "Pinouts page, text above the pin list: requires between 2.7 V and 5.5 V", "when": {"tr": "Adafruit kartı. Çıplak çip 2 V'ta da çalışır.", "en": "The Adafruit board. The bare chip runs from 2 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "pinouts", "where": "Pinouts page, text above the pin list: requires between 2.7 V and 5.5 V", "when": {"tr": "Çalışma aralığının üst ucu. Çipin kesin sınırı da 5,5 V'tur, üstüne çıkma.", "en": "Upper end of the working range. The absolute limit of the chip is 5.5 V as well, so do not go above it."}},
+    "supplyMilliamps": {"value": 0.023, "source": "datasheet", "where": "Table 2, current IDD while measuring, typical 23 µA", "when": {"tr": "Yalnız çip, 3,3 V ile ölçerken. Güç ışığının çektiği akım bunun içinde değildir.", "en": "The chip alone, while measuring at 3.3 V. The current of the power light is not included."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "Table 7, input high voltage VIH min 70 % VDD", "when": {"tr": "VIN 5 V iken. 3,3 V ile beslersen 2,31 V yeter.", "en": "With VIN at 5 V. With a 3.3 V supply 2.31 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "Table 7, input high voltage VIH max VDD", "when": {"tr": "VIN 5 V iken. Sinyal, besleme gerilimini geçmemeli.", "en": "With VIN at 5 V. The signal must not exceed the supply voltage."}}
+  },
+  "i2c": {"addresses": ["0x38"], "source": "pinouts"},
+  "guide": [
+    {"text": {"tr": "VIN pinini 5 V ile çalışan kartta 5 V pinine, 3,3 V ile çalışan kartta 3,3 V pinine bağla. GND, GND'ye gider.", "en": "Connect VIN to 5 V on a 5 V board and to 3.3 V on a 3.3 V board. GND goes to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "SDA ve SCL pinlerini kartın aynı adlı pinlerine bağla. Arduino Uno'da SDA A4, SCL A5 pinidir.", "en": "Connect SDA and SCL to the pins with the same names on the board. On an Arduino Uno SDA is A4 and SCL is A5."}, "pins": ["SDA", "SCL"]},
+    {"text": {"tr": "Sensörü ısınan parçalardan uzak tut. Kartın ya da regülatörün hemen yanında durursa sıcaklığı olduğundan yüksek gösterir.", "en": "Keep the sensor away from parts that get warm. Right next to the board or a regulator it shows a temperature that is too high."}},
+    {"text": {"tr": "Adres hep 0x38'dir ve değiştirilemez. Bu yüzden aynı I2C hattına iki AHT20 doğrudan takılmaz.", "en": "The address is always 0x38 and cannot be changed. So two AHT20 boards cannot share the same I2C lines directly."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit AHT20 Temperature & Humidity Sensor Breakout Board, product 4566, Adafruit", "url": "https://www.adafruit.com/product/4566", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "Adafruit AHT20 Temperature & Humidity Sensor, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-aht20/pinouts", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "AHT20 Product manuals, Version 1.1, ASAIR (Aosong), copy at Adafruit", "url": "https://cdn-learn.adafruit.com/assets/assets/000/091/676/original/AHT20-datasheet-2020-4-16.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit AHT20 PCB (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-AHT20-PCB", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 25.4 x 17.78 mm, slot around the sensor, holes, pins, plugs and parts: dimensions read from the open Eagle file. Colours, the solder pads for the light and the printed names: photos on the Adafruit product page (revision C). Drawn from scratch, without the logos.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The power light sits behind 10 kΩ and its exact current is in no document, so only the consumption of the chip is given. The slot around the sensor is drawn as a dark line; in 3D it is not an opening."}
+}

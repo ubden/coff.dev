@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "generic/load-cell-5kg",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Load cell, straight bar, 5 kg (TAL220 type)",
+  "title": {"tr": "Ağırlık sensörü (5 kg yük hücresi)", "en": "Weight sensor (5 kg load cell)"},
+  "category": "sensor",
+  "summary": {"tr": "Üstüne ağırlık koyunca çok az eğilen ve bunu küçük bir elektrik sinyaline çeviren metal çubuk. Mutfak tartılarının içinde de benzeri vardır. HX711 modülüyle birlikte kullanılır.", "en": "A metal bar that bends a tiny bit under a weight and turns this into a small electrical signal. Kitchen scales have one like it inside. It is used together with an HX711 module."},
+  "aliases": ["TAL220", "load cell", "loadcell", "yük hücresi", "ağırlık sensörü", "ağırlık", "tartı", "terazi", "scale", "weight", "strain gauge", "gerinim ölçer", "5kg"],
+  "size": [112, 14.6],
+  "pins": [
+    {"id": "E+", "at": [111, 2.2], "kind": "passive", "style": "lead", "side": "right", "functions": ["Supply +"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel, HX711 modülünde E+ ucuna gider. Hücre gücünü buradan alır.", "en": "Red wire, goes to E+ of the HX711 module. The cell gets its power here."}, "source": "handson"}, {"level": "info", "text": {"tr": "Çoğu yük hücresinde renkler böyledir. Yine de seninkinin kâğıdına bak; başka bir sıra yazıyorsa ona uy.", "en": "Most load cells use these colours. Still, look at the sheet of yours; if it names another order, follow that."}, "source": "handson"}]},
+    {"id": "E-", "at": [111, 5.4], "kind": "passive", "style": "lead", "side": "right", "functions": ["Supply -"], "notes": [{"level": "info", "text": {"tr": "Siyah tel, HX711 modülünde E- ucuna gider.", "en": "Black wire, goes to E- of the HX711 module."}, "source": "handson"}]},
+    {"id": "A-", "at": [111, 8.6], "kind": "passive", "style": "lead", "side": "right", "functions": ["Signal -"], "notes": [{"level": "info", "text": {"tr": "Beyaz tel, HX711 modülünde A- ucuna gider.", "en": "White wire, goes to A- of the HX711 module."}, "source": "handson"}, {"level": "caution", "text": {"tr": "Sinyal voltun binde birkaçı kadardır. Kartın analog pinine doğrudan bağlarsan ağırlığı göremezsin, araya HX711 gerekir.", "en": "The signal is only a few thousandths of a volt. Connected directly to an analog pin of the board it shows no weight; an HX711 is needed in between."}, "source": "tinkered"}]},
+    {"id": "A+", "at": [111, 11.8], "kind": "passive", "style": "lead", "side": "right", "functions": ["Signal +"], "notes": [{"level": "info", "text": {"tr": "Yeşil tel, HX711 modülünde A+ ucuna gider.", "en": "Green wire, goes to A+ of the HX711 module."}, "source": "handson"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [106.5, 2.2], "to": [4.5, 0], "width": 0.5},
+    {"use": "leg", "at": [106.5, 5.4], "to": [4.5, 0], "width": 0.5},
+    {"use": "leg", "at": [106.5, 8.6], "to": [4.5, 0], "width": 0.5},
+    {"use": "leg", "at": [106.5, 11.8], "to": [4.5, 0], "width": 0.5},
+    {"use": "cable", "at": [86, 8], "points": [[-20, 4.45], [-2.0, 4.45], [0.12, 4.06], [2.25, 2.95], [4.38, 1.29], [6.5, -0.67], [8.62, -2.64], [10.75, -4.3], [12.88, -5.41], [15, -5.8], [20.6, -5.8]], "color": "#c8322b", "width": 1, "z": 5},
+    {"use": "cable", "at": [86, 8], "points": [[-20, 4.8], [-2.0, 4.8], [0.12, 4.52], [2.25, 3.72], [4.38, 2.52], [6.5, 1.1], [8.62, -0.32], [10.75, -1.52], [12.88, -2.32], [15, -2.6], [20.6, -2.6]], "color": "#24282b", "width": 1, "z": 5},
+    {"use": "cable", "at": [86, 8], "points": [[-20, 5.15], [-2.0, 5.15], [0.12, 4.98], [2.25, 4.48], [4.38, 3.75], [6.5, 2.88], [8.62, 2.0], [10.75, 1.27], [12.88, 0.77], [15, 0.6], [20.6, 0.6]], "color": "#e9ecec", "width": 1, "z": 5},
+    {"use": "cable", "at": [86, 8], "points": [[-20, 5.5], [-2.0, 5.5], [0.12, 5.44], [2.25, 5.25], [4.38, 4.98], [6.5, 4.65], [8.62, 4.32], [10.75, 4.05], [12.88, 3.86], [15, 3.8], [20.6, 3.8]], "color": "#1f8a5b", "width": 1, "z": 5},
+    {"use": "block", "at": [59, 12.9], "w": 19, "h": 1.2, "tone": "#eef0ef", "r": 0.4, "height": 11, "material": "plastic-white"},
+    {"use": "disc", "at": [5, 6.35], "d": 4.6, "tone": "#8f969b", "height": 12.72, "material": "metal"},
+    {"use": "disc", "at": [5, 6.35], "d": 3.4, "tone": "#15191c", "height": 12.74},
+    {"use": "disc", "at": [20, 6.35], "d": 4.6, "tone": "#8f969b", "height": 12.72, "material": "metal"},
+    {"use": "disc", "at": [20, 6.35], "d": 3.4, "tone": "#15191c", "height": 12.74},
+    {"use": "disc", "at": [60, 6.35], "d": 5.6, "tone": "#8f969b", "height": 12.72, "material": "metal"},
+    {"use": "disc", "at": [60, 6.35], "d": 4.3, "tone": "#15191c", "height": 12.74},
+    {"use": "disc", "at": [75, 6.35], "d": 5.6, "tone": "#8f969b", "height": 12.72, "material": "metal"},
+    {"use": "disc", "at": [75, 6.35], "d": 4.3, "tone": "#15191c", "height": 12.74},
+    {"use": "block", "id": "bar", "at": [40, 6.35], "w": 80, "h": 12.7, "tone": "#c3c8cb", "r": 0.35, "height": 12.7, "material": "metal", "title": {"tr": "Alüminyum çubuk", "en": "Aluminium bar"}, "info": {"tr": "Kablolu ucu sabit bir yere vidalanır, ağırlık öteki ucuna konur. Yan yüzündeki büyük delik çubuğun tam ortasından eğilmesini sağlar. 5 kg'dan fazlasını yükleme; 6 kg'a kadar dayanır, 7,5 kg onu kalıcı olarak bükebilir.", "en": "The end with the wires is screwed to something fixed, the weight goes on the other end. The big hole through its side makes the bar bend right in the middle. Do not load more than 5 kg; it survives 6 kg, but 7.5 kg can bend it for good."}},
+    {"use": "silk-path", "at": [5, 6.35], "w": 4.6, "h": 4.6, "fill": true, "color": "#7f868b", "d": "M-2.3 0A2.3 2.3 0 1 0 2.3 0A2.3 2.3 0 1 0 -2.3 0Z"},
+    {"use": "silk-path", "at": [5, 6.35], "w": 3.4, "h": 3.4, "fill": true, "color": "#111517", "d": "M-1.7 0A1.7 1.7 0 1 0 1.7 0A1.7 1.7 0 1 0 -1.7 0Z"},
+    {"use": "silk-path", "at": [20, 6.35], "w": 4.6, "h": 4.6, "fill": true, "color": "#7f868b", "d": "M-2.3 0A2.3 2.3 0 1 0 2.3 0A2.3 2.3 0 1 0 -2.3 0Z"},
+    {"use": "silk-path", "at": [20, 6.35], "w": 3.4, "h": 3.4, "fill": true, "color": "#111517", "d": "M-1.7 0A1.7 1.7 0 1 0 1.7 0A1.7 1.7 0 1 0 -1.7 0Z"},
+    {"use": "silk-path", "at": [60, 6.35], "w": 5.6, "h": 5.6, "fill": true, "color": "#7f868b", "d": "M-2.8 0A2.8 2.8 0 1 0 2.8 0A2.8 2.8 0 1 0 -2.8 0Z"},
+    {"use": "silk-path", "at": [60, 6.35], "w": 4.3, "h": 4.3, "fill": true, "color": "#111517", "d": "M-2.15 0A2.15 2.15 0 1 0 2.15 0A2.15 2.15 0 1 0 -2.15 0Z"},
+    {"use": "silk-path", "at": [75, 6.35], "w": 5.6, "h": 5.6, "fill": true, "color": "#7f868b", "d": "M-2.8 0A2.8 2.8 0 1 0 2.8 0A2.8 2.8 0 1 0 -2.8 0Z"},
+    {"use": "silk-path", "at": [75, 6.35], "w": 4.3, "h": 4.3, "fill": true, "color": "#111517", "d": "M-2.15 0A2.15 2.15 0 1 0 2.15 0A2.15 2.15 0 1 0 -2.15 0Z"},
+    {"use": "block", "id": "gauges", "at": [40, 6.35], "w": 20.2, "h": 13.5, "tone": "#eef0ef", "r": 1, "height": 13.1, "material": "plastic-white", "title": {"tr": "Gerinim ölçerler", "en": "Strain gauges"}, "info": {"tr": "Beyaz silikonun altında çubuğa yapıştırılmış ince dirençler vardır. Çubuk eğilince uzar ya da kısalırlar, dirençleri çok az değişir. Bu bölgeye bastırma ve silikonu sökme.", "en": "Under the white silicone thin resistors are glued to the bar. When the bar bends they get longer or shorter and their resistance changes very slightly. Do not press on this area and do not peel off the silicone."}}
+  ],
+  "limits": {
+    "voltsMax": {"value": 10, "source": "tal220", "where": "Specifications, excitation voltage 5 ~ 10 Vdc", "when": {"tr": "E+ ile E- arasında. Üreticinin önerdiği çalışma aralığının üst ucu.", "en": "Between E+ and E-. Upper end of the working range the maker recommends."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bu parçayı karta doğrudan bağlama. Önce HX711 modülüne bağla: kırmızı E+, siyah E-, beyaz A-, yeşil A+.", "en": "Do not connect this part directly to the board. Connect it to an HX711 module first: red to E+, black to E-, white to A-, green to A+."}, "pins": ["E+", "E-", "A-", "A+"]},
+    {"text": {"tr": "Kabloların çıktığı ucu iki M5 vidayla sağlam bir tahtaya tuttur. Altına ince bir parça koy ki çubuğun öteki ucu aşağı eğilebilsin.", "en": "Fix the end with the wires to a solid board with two M5 screws. Put a thin spacer under it so that the other end of the bar can bend down."}},
+    {"text": {"tr": "Tartının üst tablasını öteki uçtaki iki M4 vida deliğine bağla. Ağırlık yalnız bu uca binmeli, tabla başka bir yere değmemeli.", "en": "Fix the plate of the scale to the two M4 holes at the other end. The weight must rest on this end only, and the plate must not touch anything else."}},
+    {"text": {"tr": "Ağırlık koyunca sayı azalıyorsa çubuk ters duruyordur ya da yeşil ile beyaz tel yer değiştirmiştir.", "en": "If the number goes down when you add weight, the bar is upside down or the green and the white wire are swapped."}, "pins": ["A-", "A+"]}
+  ],
+  "sources": [
+    {"id": "tal220", "title": "TAL220 Parallel Beam Load Cell, data sheet, HT Sensor Technology (copy at SparkFun)", "url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/TAL220M4M5Update.pdf", "accessed": "2026-12-30"},
+    {"id": "handson", "title": "5~20 kg Single Point Load Cell, user guide, Handson Technology", "url": "https://handsontec.com/dataspecs/sensor/Load-Cell.pdf", "accessed": "2026-12-30"},
+    {"id": "tinkered", "title": "TAL220 load cell, wiring and mounting, Tinkered (reference page)", "url": "https://www.tinkered.ai/components/load-cell-tal220", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Load Cell - 5kg, Straight Bar (TAL220B), SparkFun (photos)", "url": "https://www.sparkfun.com/products/14729", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Bar 80 x 12.7 x 12.7 mm, holes 5 mm and 20 mm from both ends (M4 on the load side, M5 on the side of the wires), place of the cover: drawing in the TAL220 data sheet. Colours: photos in the Handson guide and on the SparkFun page. The wires are 220 mm long in reality and are drawn short. The big hole goes through the side and cannot be seen from above. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Many makers sell this bar; some have one hole at each end, and the colours of the wires can differ. The TAL220 sheet asks for 5 to 10 V, an HX711 module gives less; Handson names 3 to 12 V for a bar of the same size. The angle of the wires is only an example."}
+}
