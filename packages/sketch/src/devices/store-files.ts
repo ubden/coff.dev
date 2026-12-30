@@ -1,5 +1,5 @@
 import { readable } from '../lex.ts';
-import type { Net } from '../net.ts';
+import { handOver, Lasting } from '../lasting.ts';
 import type { World } from '../machine.ts';
 import type { Rig } from '../rig.ts';
 import type { Device } from './device.ts';
@@ -256,16 +256,10 @@ export class Flash {
   other: Files | undefined;
 }
 
-const flashes = new WeakMap<Net, Map<string, Flash>>();
+const flashes = new Lasting<Flash>();
 
-/** The flash of a board. There is one network for each desk, so that it tells the desks apart. */
-export function flashOf({ net, uid }: Pick<World, 'net' | 'uid'>): Flash {
-  let boards = flashes.get(net);
-  if (!boards) flashes.set(net, (boards = new Map()));
-  let flash = boards.get(uid);
-  if (!flash) boards.set(uid, (flash = new Flash()));
-  return flash;
-}
+/** The flash of a board. */
+export const flashOf = (board: Pick<World, 'net' | 'uid'>): Flash => flashes.of(board, () => new Flash());
 
 /** What a part or a board keeps without power, for the screen. Undefined: nothing, or nobody has asked for it yet. */
 export function storedIn(thing: Device | World): Stored | undefined {
@@ -280,8 +274,7 @@ export function storedIn(thing: Device | World): Stored | undefined {
 
 /** The power was off for a while: a new desk gets what its boards, cards and memory chips had stored on the old one. */
 export function keepStored(from: Rig, to: Rig): void {
-  const boards = flashes.get(from.net);
-  if (boards) flashes.set(to.net, boards);
+  handOver(from.net, to.net);
   const before = new Map([...from.wiring.all()].map(({ device }) => [device.site.uid, device as Device & Stored]));
   for (const { device } of to.wiring.all()) {
     const old = before.get(device.site.uid);
@@ -289,5 +282,6 @@ export function keepStored(from: Rig, to: Rig): void {
     const now = device as Device & { files?: Files; cells?: Uint8Array };
     if (old.cells) now.cells?.set(old.cells);
     if (old.files) now.files = old.files;
+    now.resume(old);
   }
 }

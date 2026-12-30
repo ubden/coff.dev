@@ -1,3 +1,4 @@
+import { Lasting } from '../lasting.ts';
 import type { World } from '../machine.ts';
 import type { Net } from '../net.ts';
 
@@ -110,17 +111,11 @@ export class Disk {
   }
 }
 
-/** The files belong to a board on a desk, not to its program. The network stands for the desk: it lives as long. */
-const disks = new WeakMap<Net, Map<string, Disk>>();
+/** The files belong to a board on a desk, not to its program. */
+const disks = new Lasting<Disk>();
 
 /** The files of a board, for those who show them. `net`: the network of its desk, `rig.net`. A board that never ran Python has none. */
-export const diskAt = (net: Net, uid: string): Disk | undefined => disks.get(net)?.get(uid);
+export const diskAt = (net: Net, uid: string): Disk | undefined => disks.find(net, uid);
 
 /** The files of the board that a program runs on. */
-export function diskOf({ net, uid, chip }: World): Disk {
-  let all = disks.get(net);
-  if (!all) disks.set(net, (all = new Map()));
-  let disk = all.get(uid);
-  if (!disk) all.set(uid, (disk = new Disk(ROOM[chip.family] ?? ROOM['rp2040']!)));
-  return disk;
-}
+export const diskOf = (board: World): Disk => disks.of(board, () => new Disk(ROOM[board.chip.family] ?? ROOM['rp2040']!));

@@ -85,6 +85,8 @@ export abstract class Device {
     return undefined;
   }
 
+  /** The power was off for a while, on a desk that is not there any more. Takes over what stays in it all the same. */
+  resume(_before: Device): void {}
   /** The power came on. What it knew is gone. */
   start(): void {}
   /** The person changed something around it or in the circuit. Also called after `start`. For parts that act on their own. */

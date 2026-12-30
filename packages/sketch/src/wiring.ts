@@ -188,8 +188,11 @@ export class Wiring {
   /** What its display shows. */
   picture(uid: string): Picture | undefined {
     const device = this.device(uid);
-    return device ? device.picture() : this.places.get(uid)?.device.remains();
+    return device ? device.picture() : this.remains(uid);
   }
+
+  /** What people still see on its display when the power is gone. */
+  remains = (uid: string): Picture | undefined => this.places.get(uid)?.device.remains();
 
   has = (uid: string): boolean => this.places.has(uid);
 

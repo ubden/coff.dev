@@ -18,4 +18,5 @@ export * from './move.ts';
 export { Tap, type Message } from './tap.ts';
 export * from './wiring.ts';
 export { Device, type Glow, type Site } from './devices/device.ts';
+export { keepStored } from './devices/store-files.ts';
 export * from './words.ts';

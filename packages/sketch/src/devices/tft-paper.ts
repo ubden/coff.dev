@@ -169,6 +169,12 @@ export class Paper extends SpiScreen {
     return this.flashes && part >= 0 && part < 1 ? Math.floor(part * 4) : 4;
   }
 
+  /** The grains stay where they are. */
+  override resume(before: this): void {
+    this.shown.set(before.shown);
+    this.version++;
+  }
+
   override remains(): Picture | undefined {
     return this.picture();
   }

@@ -1,10 +1,11 @@
 import { takes } from '../core.ts';
+import { Lasting } from '../lasting.ts';
 import type { LibClass, Library } from '../library.ts';
 import { Ref, type Machine, type World } from '../machine.ts';
 import { AVR, isNum, sizeOf, typeName, WIDE, type Num, type Type } from '../types.ts';
 
-/** The memory of each board. It stays when the program starts again. */
-const memories = new WeakMap<World, number[]>();
+/** The memory of each board, by the chip on it. */
+const memories = new Lasting<Map<string, number[]>>();
 /** The copy that the program worked with last, on boards that have one. */
 const last = new WeakMap<World, number[]>();
 /** Bytes that the chips have where it is not 1024. */
@@ -18,8 +19,9 @@ class Eeprom {
   private readonly open = new WeakMap<Machine, number[]>();
 
   private saved(m: Machine): number[] {
-    let bytes = memories.get(m.world);
-    if (!bytes) memories.set(m.world, (bytes = new Array<number>(copies(m) ? 4096 : (SIZES.find(([chip]) => chip.test(m.world.chip.model))?.[1] ?? 1024)).fill(255)));
+    const chips = memories.of(m.world, () => new Map());
+    let bytes = chips.get(m.world.chip.model);
+    if (!bytes) chips.set(m.world.chip.model, (bytes = new Array<number>(copies(m) ? 4096 : (SIZES.find(([chip]) => chip.test(m.world.chip.model))?.[1] ?? 1024)).fill(255)));
     return bytes;
   }
 

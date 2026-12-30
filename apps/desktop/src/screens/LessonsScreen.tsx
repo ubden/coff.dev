@@ -75,7 +75,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
   const [on, setOn] = useState(false);
   const [hands, setHands] = useState<AllHands>(new Map());
   const [picked, setPicked] = useState<Target | null>(null);
-  const run = useRun(on && ready, project, items, hands);
+  const { run, rest } = useRun(lesson.id, on && ready, project, items, hands);
   const board = run && project.items.find((i) => run.programs.has(i.uid))?.uid;
   const controller = board && run ? run.controller(board) : undefined;
   const hints = [...(code && run && !controller ? [text(T.powerLessonCode)] : []), ...(project.items.some((i) => items.has(i.item) && hasContacts(items.get(i.item)!)) ? [text(T.powerLesson)] : [])];
@@ -87,7 +87,7 @@ function LessonPage({ lesson }: { lesson: Lesson }) {
             <RobotView {...{ project, items, fit, run, taken, setTaken, floor }} facts inking={false} setInking={() => undefined} setDrive={(change) => setDrive(changed(project.drive, change))} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
           </div>
         )}
-        {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? null} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
+        {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={lesson.steps[step]?.pins ?? []} live={run?.source ?? rest} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
         {ready && (
           <div className="corner">
             {fit && (

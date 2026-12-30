@@ -83,8 +83,8 @@ export function DeskScreen() {
 
   const linked = useLink(id, project, items, () => setLinking(true));
   // A real board and a simulated one never feed the drawing at the same time.
-  const run = useRun(on && !linked.open, project, items, hands);
-  const live = linked.open ? linked.source : (run?.source ?? null);
+  const { run, rest } = useRun(id, on && !linked.open, project, items, hands);
+  const live = linked.open ? linked.source : (run?.source ?? rest);
   useEffect(() => {
     if (linked.open) (setOn(false), setMetering(false));
   }, [linked.open]);

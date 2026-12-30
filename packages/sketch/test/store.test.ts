@@ -300,6 +300,29 @@ void loop() {}`;
     expect(storedIn(later.wiring.device('s')!)!.files!.list()).toEqual([{ path: '/a.txt', size: 4 }]);
     expect(storedIn(later.wiring.device('m')!)!.cells![7]).toBe(42);
   });
+
+  it('keeps the EEPROM of an Uno, the files of MicroPython and the picture on e-paper', () => {
+    const after = (t: Trial, source: string, language: 'arduino' | 'python' = 'arduino'): Rig => {
+      const next = new Rig(t.rig.bench);
+      keepStored(t.rig, next);
+      const board = t.rig.bench.project.items.find((i) => i.uid === 'u')!.item;
+      next.load('u', build(source, load(board) as Item, language).program!);
+      next.run(0.5);
+      return next;
+    };
+    const uno = new Trial({ u: UNO }, [], once('#include <EEPROM.h>', 'EEPROM.write(3, 77);')).run(0.1);
+    expect(after(uno, once('#include <EEPROM.h>', 'Serial.println(EEPROM.read(3));')).controllers[0]!.text).toContain('77');
+    const pico = new Rig(new Trial({ u: PICO }, [], once('', '')).rig.bench);
+    pico.load('u', build("f = open('a.txt', 'w')\nf.write('kept')\nf.close()", load(PICO) as Item, 'python').program!);
+    pico.run(0.5);
+    expect(after({ rig: pico } as Trial, "print(open('a.txt').read())", 'python').controllers[0]!.text).toContain('kept');
+    const paper = new Trial({ u: UNO, d: 'waveshare/epaper-154-module' }, ['u:5V d:VCC', 'u:GND1 d:GND', 'u:D10 d:CS', 'u:D9 d:DC', 'u:D8 d:RST', 'u:D7 d:BUSY', 'u:D11 d:DIN', 'u:D13 d:CLK'], once('#include <GxEPD2_BW.h>\nGxEPD2_BW<GxEPD2_154_D67, 25> display(GxEPD2_154_D67(10, 9, 8, 7));', 'display.init(); display.setFullWindow(); display.firstPage(); do { display.fillScreen(GxEPD_WHITE); display.fillRect(20, 20, 60, 40, GxEPD_BLACK); } while (display.nextPage());')).run(3);
+    const dots = (r: Rig): string => String(r.wiring.remains('d')!.pixels);
+    const seen = dots(paper.rig);
+    expect(new Set(seen.split(',')).size).toBeGreaterThan(1);
+    expect(dots(after(paper, 'void setup() {} void loop() {}'))).toBe(seen);
+    expect(dots(new Rig(paper.rig.bench))).not.toBe(seen);
+  });
 });
 
 describe('Preferences', () => {

@@ -1,7 +1,7 @@
 import { KNOB_DEGREES, type Item, type Point, type SenseName } from '@coff/catalog';
 import { Bench, isKnob, meanOf, type AllHands, type End, type Items, type Overload, type PinSource, type PinState, type Project, type Solved, type Sound, type Trace } from '@coff/project';
 import { fitRobot, Life, LOOK, placeFor, type Pose, type Reading } from '@coff/robot';
-import { build, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
+import { build, keepStored, Rig, runsSketches, Tap, type Built, type Controller, type Device, type Language, type Message, type Net, type Talk } from '@coff/sketch';
 import { NOTCH_DEGREES } from './grasp.ts';
 import { powerSource, withHands } from './power.ts';
 
@@ -56,13 +56,14 @@ export class Run {
   /** The robot that this circuit is, on its floor. */
   life: Life | undefined;
 
-  /** `numbers` is called when there are new ones. */
-  constructor(project: Project, items: Items, hands: AllHands, numbers: () => void) {
+  /** `numbers` is called when there are new ones. `before`: the last run of the same desk. What boards and parts had stored then is still there. */
+  constructor(project: Project, items: Items, hands: AllHands, numbers: () => void, before?: Run) {
     this.numbers = numbers;
     this.hands = hands;
     this.settle(project, items);
     this.bench = new Bench(project, items, this.held);
     this.rig = new Rig(this.bench);
+    if (before) keepStored(before.rig, this.rig);
     this.source = {
       kind: 'simulation',
       read: (uid, pin) => {
@@ -81,6 +82,13 @@ export class Run {
     };
     for (const placed of project.items) if (placed.code?.trim()) this.put(placed.uid);
     this.jolt();
+  }
+
+  /** What people still see when the power is gone: the picture on e-paper. Undefined: nothing. */
+  get rest(): PinSource | undefined {
+    const { wiring } = this.rig;
+    if (!this.project.items.some((i) => wiring.remains(i.uid))) return undefined;
+    return { kind: 'simulation', read: () => undefined, screen: wiring.remains, subscribe: () => () => undefined };
   }
 
   get project(): Project {

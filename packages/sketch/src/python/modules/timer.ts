@@ -1,3 +1,4 @@
+import { Lasting } from '../../lasting.ts';
 import type { World } from '../../machine.ts';
 import type { Runner } from '../runner.ts';
 import { data, float, int, kind, MISSING, type Table } from '../native.ts';
@@ -96,7 +97,7 @@ export const timerClass = (m: Runner | undefined): Class => TIMER[m ? familyOf(m
 // ---- why the board started
 
 /** What a board remembers while its program starts again. */
-interface Lasting {
+interface Memory {
   cause: 'power' | 'reset' | 'watchdog' | 'deep';
   /** What ended the last sleep: 2 and 3 a pin, 4 the clock, 5 a touch. */
   reason: number;
@@ -105,10 +106,11 @@ interface Lasting {
   /** What `esp32.NVS` keeps, by namespace. */
   readonly store: Map<string, Map<string, number | Uint8Array>>;
 }
-const lasting = new WeakMap<World, Lasting>();
-export function lastingOf(m: Runner): Lasting {
+const lasting = new WeakMap<World, Memory>();
+const stores = new Lasting<Memory['store']>();
+export function lastingOf(m: Runner): Memory {
   let l = lasting.get(m.world);
-  if (!l) lasting.set(m.world, (l = { cause: 'power', reason: 0, memory: new Uint8Array(), store: new Map() }));
+  if (!l) lasting.set(m.world, (l = { cause: 'power', reason: 0, memory: new Uint8Array(), store: stores.of(m.world, () => new Map()) }));
   return l;
 }
 /** What wakes a sleeping ESP32 besides the clock, set in the module esp32. */
@@ -122,7 +124,7 @@ interface Wake {
 export const wakeOf = (m: Runner): Wake => m.keep('wake', () => ({ one: undefined, oneLevel: 0, some: [], someLevel: 0, touch: false }));
 
 /** The program starts from its first line again. */
-export function restart(m: Runner, cause: Lasting['cause']): void {
+export function restart(m: Runner, cause: Memory['cause']): void {
   const l = lastingOf(m);
   l.cause = cause;
   if (cause !== 'deep') l.reason = 0;
