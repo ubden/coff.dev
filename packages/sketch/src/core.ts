@@ -314,6 +314,10 @@ function analogWrite(m: Machine, n: number, v: number): void {
   const p = pin(m, n);
   if (!p) return;
   const top = 2 ** memory(m).writeBits - 1;
+  if (p.dac) {
+    memory(m).mode.set(n, 'out');
+    return m.world.drive(n, { volts: (Math.max(0, Math.min(v, top)) / top) * m.world.chip.volts });
+  }
   if (!p.pwm) {
     m.world.note(`pwm ${n}`, `${p.id} pini PWM yapamaz: analogWrite yalnız açar ya da kapatır. Üzerinde ~ ya da PWM yazan bir pin seç.`, `Pin ${p.id} cannot do PWM: analogWrite only switches it on or off. Choose a pin marked with ~ or PWM.`);
     return pulse(m, n, v * 2 > top ? 1 : 0);

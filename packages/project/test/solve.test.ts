@@ -128,6 +128,18 @@ describe('solveCircuit', () => {
     const s = solve({ u: 'uno', r: ohms(220), o: 'opto', m: 'mains', p: ohms(10_000) }, 'u.D2-r.1 r.2-o.A o.K-u.GND1 m.PLUS-p.1 p.2-o.C o.E-m.MINUS', { u: high('D2') });
     expect(s.volts('o', 'C')).toBeLessThan(0.3);
     expect(s.light('o', 'A')! * 1000).toBeGreaterThan(10);
+    // Only light goes from one side to the other. With a small resistor half of its current is not enough to pull the pin down.
+    const weak = solve({ u: 'uno', r: ohms(220), o: 'opto', m: 'mains', p: ohms(1000) }, 'u.D2-r.1 r.2-o.A o.K-u.GND1 m.PLUS-p.1 p.2-o.C o.E-m.MINUS', { u: high('D2') });
+    expect(weak.volts('o', 'C')).toBeCloseTo(12 - weak.light('o', 'A')! * 0.5 * 1000, 1);
+  });
+
+  it('knows that a pin is no power supply', () => {
+    const s = solve({ u: 'uno', r: ohms(100) }, 'u.D2-r.1 r.2-u.GND1 u.D3-u.GND2', { u: high('D2', 'D3') });
+    // 25 ohms inside the chip: 4 V are left at 40 mA, and a pin on ground gives 200 mA at most.
+    expect(s.volts('u', 'D2')).toBeCloseTo(4, 2);
+    expect(s.amps('u', 'D3')).toBeCloseTo(-0.2, 3);
+    expect(s.overloads.filter((o) => o.kind === 'pin').map((o) => o.pin)).toContain('D3');
+    expect(s.short).toBeUndefined();
   });
 
   it('gives every wire its share', () => {

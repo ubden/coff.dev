@@ -17,6 +17,8 @@ export class Mpu6050 extends Registers {
   override start(): void {
     // It sleeps until a program wakes it up.
     this.fresh({ 0x6b: 0x40, 0x75: 0x68 });
+    // The pin for alarms rests at 0 and does not hang in the air.
+    if (this.site.item.pins.some((p) => p.id === 'INT')) this.site.drive('INT', 'low');
     this.began = this.site.now();
     this.seen = 0;
     this.rest = this.pull;

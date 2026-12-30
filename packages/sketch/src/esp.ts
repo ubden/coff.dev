@@ -86,8 +86,7 @@ export const ESP32: Library = {
     },
     'void dacWrite(uint8_t pin, uint8_t value)': (m: Machine, pin: number, value: number) => {
       memory(m).mode.set(pin, 'out');
-      m.world.note(`dac ${pin}`, 'dacWrite burada hızlı PWM ile gösteriliyor: ortalama gerilim aynı, sinyal düz değil.', 'dacWrite is shown as fast PWM here: the mean voltage is the same, but the signal is not flat.');
-      pulse(m, pin, value / 255, 100_000);
+      m.world.drive(pin, { volts: (value / 255) * m.world.chip.volts });
     },
     'void rgbLedWrite(uint8_t pin, uint8_t red, uint8_t green, uint8_t blue)': colorWrite,
     'void neopixelWrite(uint8_t pin, uint8_t red, uint8_t green, uint8_t blue)': colorWrite,

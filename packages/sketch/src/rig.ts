@@ -1,5 +1,5 @@
 import type { Item } from '@coff/catalog';
-import type { Bench, PinHand } from '@coff/project';
+import { isFlat, isPulse, type Bench, type PinHand } from '@coff/project';
 import { boardOf, type Board } from './board.ts';
 import { compile, showVariable } from './compile.ts';
 import { CORE, watch } from './core.ts';
@@ -166,7 +166,7 @@ export class Controller implements World {
     if (!ids) return;
     this.used.add(pin);
     const before = this.hands.get(ids[0]!);
-    if (before === hand || (typeof before === 'object' && typeof hand === 'object' && before.duty === hand.duty && before.hertz === hand.hertz)) return;
+    if (before === hand || (isPulse(before) && isPulse(hand) && before.duty === hand.duty && before.hertz === hand.hertz) || (isFlat(before) && isFlat(hand) && before.volts === hand.volts)) return;
     this.sync(this.machine?.time ?? 0);
     for (const id of ids) {
       if (hand === undefined) this.hands.delete(id);
@@ -191,7 +191,8 @@ export class Controller implements World {
     if (ids.some((id) => bench.pressed(this.uid, id))) return 0;
     const hand = this.hands.get(ids[0]!);
     if (hand === undefined) return ids.some((id) => this.board.pulled.has(id)) ? this.chip.volts : undefined;
-    if (typeof hand === 'object') return (bench.time * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
+    if (isFlat(hand)) return hand.volts;
+    if (isPulse(hand)) return (bench.time * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
     return hand === 'high' || hand === 'up' ? this.chip.volts : 0;
   }
 

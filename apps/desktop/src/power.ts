@@ -1,5 +1,5 @@
 import { itemLights, limitOf, type Item } from '@coff/catalog';
-import { hasContacts, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Pulse, type Solved } from '@coff/project';
+import { hasContacts, isFlat, isPulse, isTwoWay, type AllHands, type Hands, type Items, type PinHand, type PinSource, type PinState, type Project, type Solved } from '@coff/project';
 
 /** Volts from which a pin counts as 1 where the maker names no level. */
 const HIGH_VOLTS = 2;
@@ -7,7 +7,6 @@ const HIGH_VOLTS = 2;
 /** Slower than this the eye sees the light go on and off. */
 const FLICKERS = 25;
 
-export const isPulse = (hand: PinHand | undefined): hand is Pulse => typeof hand === 'object';
 
 /**
  * What the circuit does with power on, for the drawing. Everything is worked out, nothing is made up.
@@ -33,6 +32,7 @@ export function powerSource(project: Project, items: Items, hands: AllHands, sol
       if (item.kind !== 'board') return undefined;
       const logic = limitOf(item, 'logicVolts', p ? { pin: p } : {})?.value;
       if (isPulse(asked)) return { on: asked.duty > 0, level: Math.sqrt(asked.duty), ...voltsOf(logic && logic * asked.duty) };
+      if (isFlat(asked)) return { on: asked.volts > 1, level: Math.sqrt(asked.volts / (logic || 3.3)), volts: asked.volts };
       if (asked) return { on: asked === 'high' || asked === 'up', ...voltsOf(asked === 'low' || asked === 'down' ? 0 : logic) };
       return p?.kind === 'rail' && p.volts !== undefined ? { on: true, volts: p.volts } : undefined;
     }

@@ -1,4 +1,4 @@
-import type { PinHand } from '@coff/project';
+import { isPulse, type PinHand } from '@coff/project';
 import { Device } from './device.ts';
 
 const MODE1 = 0;
@@ -131,7 +131,7 @@ export class Pca9685 extends Device {
         const duty = way & 0x10 ? 1 - this.duty(i) : this.duty(i);
         hand = duty <= 0 ? 'low' : duty >= 1 ? (way & 4 ? 'high' : undefined) : { hertz, duty };
       }
-      const now = `${typeof hand === 'object' ? `${hand.hertz} ${hand.duty}` : hand} ${volts.toFixed(2)}`;
+      const now = `${isPulse(hand) ? `${hand.hertz} ${hand.duty}` : hand} ${volts.toFixed(2)}`;
       if (now === this.shown[i]) return;
       this.shown[i] = now;
       this.site.drive(pin, hand, volts);

@@ -123,6 +123,8 @@ export class Curve implements Part {
 
 /** Any number of ends. `pass` turns the voltages at its ends into the currents that go in there. */
 export class Block implements Part {
+  /** Places in `nodes` that belong to circuits which only light or a magnet joins, for example the two sides of an optocoupler. */
+  apart: readonly (readonly number[])[] | undefined;
   amps: number[];
   readonly uid: string;
   readonly pins: readonly (string | undefined)[];

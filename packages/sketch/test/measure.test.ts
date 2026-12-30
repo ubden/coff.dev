@@ -1,5 +1,5 @@
 import type { SenseName } from '@coff/catalog';
-import type { PinHand } from '@coff/project';
+import { isPulse, type PinHand } from '@coff/project';
 import { describe, expect, it } from 'vitest';
 import { load } from '../../project/test/desk.ts';
 import type { Site } from '../src/devices/device.ts';
@@ -614,9 +614,29 @@ function alone(id: string, pins: Record<string, string | string[]>, senses: Part
     volts: (pin) => state.volts[pin], level: (pin) => (state.volts[pin] ?? 0) / 5, drive: (_pin, hand) => void Object.assign(state, { hand, since: state.now }), others: () => [], say: () => undefined, near: () => [],
   };
   /** What its output shows now. A pulse begins with a 1. */
-  const wire = () => (typeof state.hand === 'object' ? Number(state.now - state.since < state.hand.duty / state.hand.hertz) : Number(state.hand === 'high'));
+  const wire = () => (isPulse(state.hand) ? Number(state.now - state.since < state.hand.duty / state.hand.hertz) : Number(state.hand === 'high'));
   return { state, site, senses, wire };
 }
+
+describe('pins with real volts', () => {
+  it('reads the quiet alarm pin of an MPU6050 as 0', () => {
+    const t = new Trial({ u: UNO, d: 'generic/gy-521' }, ['u:5V d:VCC', 'u:GND1 d:GND', 'u:A4 d:SDA', 'u:A5 d:SCL', 'u:D2 d:INT'], `
+void setup() { Serial.begin(9600); pinMode(2, INPUT); }
+void loop() { Serial.print(digitalRead(2)); delay(7); }`).run(0.5);
+    expect(t.text).toMatch(/^0{40,}$/);
+  });
+
+  it('measures the flat voltage of a DAC', () => {
+    const t = new Trial({ u: 'espressif/esp32-devkitc-v4' }, ['u:GPIO25 u:GPIO34'], `
+void setup() { Serial.begin(115200); dacWrite(25, 128); delay(1); for (int i = 0; i < 3; i++) Serial.println(analogReadMilliVolts(34)); }
+void loop() {}`).run(0.1);
+    const volts = t.text.split('\n').map(Number);
+    expect(new Set(volts).size).toBe(1);
+    expect(volts[0]! / 1000).toBeCloseTo((128 / 255) * 3.3, 1);
+    const r4 = new Trial({ u: 'arduino/uno-r4-minima' }, ['u:A0 u:A1'], 'void setup() { Serial.begin(9600); analogWrite(A0, 64); delay(1); Serial.println(analogRead(A1)); }\nvoid loop() {}').run(0.1);
+    expect(Number(r4.text)).toBeCloseTo((64 / 255) * 1023, -1);
+  });
+});
 
 describe('MCP3008', () => {
   it('measures knobs for a board without analog pins', () => {

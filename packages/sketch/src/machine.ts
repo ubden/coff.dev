@@ -116,6 +116,8 @@ export interface ChipPin {
   analog: boolean;
   pwm: boolean;
   touch: boolean;
+  /** analogWrite gives a flat voltage here. */
+  dac: boolean;
   /** Times a second that analogWrite switches. */
   hertz: number;
 }

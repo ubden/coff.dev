@@ -15,7 +15,15 @@ export interface Pulse {
   hertz: number;
 }
 
-export type PinHand = 'high' | 'low' | 'up' | 'down' | Pulse;
+/** An output that holds any voltage: a converter from numbers to volts (DAC). */
+export interface Flat {
+  volts: number;
+}
+
+export type PinHand = 'high' | 'low' | 'up' | 'down' | Pulse | Flat;
+
+export const isPulse = (hand: PinHand | undefined): hand is Pulse => typeof hand === 'object' && 'hertz' in hand;
+export const isFlat = (hand: PinHand | undefined): hand is Flat => typeof hand === 'object' && 'volts' in hand;
 
 /** What a person does to the circuit while it has power. Nothing of this is part of the project. */
 export interface Hands {
@@ -36,6 +44,8 @@ export interface Hands {
 export type AllHands = ReadonlyMap<string, Hands>;
 
 const SOURCE_OHMS = 0.05;
+/** Typical for an output of a chip: at 5 V an ATmega328P loses half a volt when 20 mA go through its pin. */
+const PIN_OHMS = 25;
 const CONTACT_OHMS = 0.05;
 /** The resistor to plus inside a chip; 20 to 50 kΩ in an ATmega328P, 45 kΩ in an ESP32, 50 to 80 kΩ in an RP2040. */
 const PULL_OHMS = 45_000;
@@ -260,7 +270,7 @@ export class Bench {
     this.island = new Links(this.count);
     for (const p of this.parts) {
       if (p instanceof Line && !(p instanceof Capacitor) && !p.passes) continue;
-      for (const n of p.nodes) this.island.join(p.nodes[0]!, n);
+      for (const side of (p instanceof Block && p.apart?.map((places) => places.map((i) => p.nodes[i]!))) || [p.nodes]) for (const n of side) this.island.join(side[0]!, n);
     }
     this.zeroOf = new Map();
     this.fixed.fill(0);
@@ -315,10 +325,11 @@ export class Bench {
       logic = volts ?? logic;
       const running = this.pulses.get(part);
       this.pulses.delete(part);
-      const works = hand !== undefined && (logic !== undefined || hand === 'low' || hand === 'down');
-      part.passes = works ? 1 / (hand === 'up' || hand === 'down' ? PULL_OHMS : SOURCE_OHMS) : 0;
+      const works = hand !== undefined && (logic !== undefined || hand === 'low' || hand === 'down' || isFlat(hand));
+      part.passes = works ? 1 / (hand === 'up' || hand === 'down' ? PULL_OHMS : PIN_OHMS) : 0;
       if (!works) return;
       if (typeof hand === 'string') part.volts = hand === 'low' || hand === 'down' ? 0 : logic!;
+      else if (isFlat(hand)) part.volts = hand.volts;
       else if (hand.duty <= 0 || hand.duty >= 1 || !(hand.hertz > 0)) part.volts = hand.duty > 0.5 ? logic! : 0;
       else this.pulse(part, { ...hand, volts: logic! }, running);
     };
@@ -333,7 +344,7 @@ export class Bench {
     const p = this.pins.get(key);
     if (!p) return;
     p.set(hand, volts);
-    p.state = (typeof hand === 'object' ? 'p' : (hand ?? '')) + (volts === undefined ? '' : volts.toFixed(4));
+    p.state = (isPulse(hand) ? 'p' : isFlat(hand) ? hand.volts.toFixed(4) : (hand ?? '')) + (volts === undefined ? '' : volts.toFixed(4));
     this.ground();
     this.sudden = true;
     this.still = false;
@@ -531,12 +542,18 @@ export class Bench {
       const lit = item.leds[0]!;
       const pass = junction((limit('forwardVolts') ?? 1.2) - 0.01 * LED_OHMS, 0.01, 0.05);
       // The same current as through the light, worked out from the voltage across it.
-      this.block(uid, [lit[0], lit[1], 'C', 'E'], ([a, k, c, e]) => {
-        let drop = a! - k!;
-        for (let i = 0; i < 20; i++) drop = (drop + a! - k! - LED_OHMS * Math.min(pass(drop), 1)) / 2;
-        const amps = TRANSFER * Math.max(0, pass(Math.min(drop, 3))) * Math.tanh((c! - e!) / 0.1);
+      const sides = this.block(uid, [lit[0], lit[1], 'C', 'E'], ([a, k, c, e]) => {
+        // The part of the voltage behind the resistance: halving finds it, however steep the junction is.
+        let [low, high] = [0, Math.max(0, a! - k!)];
+        for (let i = 0; i < 40; i++) {
+          const middle = (low + high) / 2;
+          if (middle + LED_OHMS * pass(middle) > a! - k!) high = middle;
+          else low = middle;
+        }
+        const amps = TRANSFER * Math.max(0, pass(low)) * Math.tanh((c! - e!) / 0.1);
         return [0, 0, amps, -amps];
       });
+      sides.apart = [[0, 1], [2, 3]];
     } else if (isRelay(item)) this.relay(uid, item, coil);
     else if (item.contacts) {
       const lines = item.contacts.map((pair) => line(uid, ...pair, CONTACT_OHMS));

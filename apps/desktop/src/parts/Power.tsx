@@ -1,9 +1,9 @@
 import { senseOf, type Item, type Sense } from '@coff/catalog';
-import { type AllHands, buildNets, hasContacts, isKnob, isTwoWay, itemGrips, nameOf, noteOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
+import { type AllHands, buildNets, hasContacts, isFlat, isKnob, isPulse, isTwoWay, itemGrips, nameOf, noteOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
 import { useReducer, useRef } from 'react';
 import { useText } from '../store.ts';
-import { fedVolts, isFed, isPulse, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
+import { fedVolts, isFed, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
 import type { Run } from '../run.ts';
 import { OVERLOAD, T } from '../texts.ts';
 import { Files } from './Files.tsx';
@@ -80,6 +80,7 @@ export function PinByProgram({ run, placed, pin }: { run: Run; placed: Placed; p
   const line = number === undefined ? undefined : c.carries.get(number);
   if (line) return <span className="by-program on">{line}</span>;
   const hand = c.hands.get(pin);
+  if (isFlat(hand)) return <span className="by-program on">DAC</span>;
   const output = isPulse(hand) || hand === 'high' || hand === 'low';
   return <span className={`by-program ${output && hand !== 'low' ? 'on' : ''}`}>{isPulse(hand) ? `PWM ${percent(hand.duty)}` : hand === 'high' ? '1' : hand === 'low' ? '0' : text(T.pinIn)}</span>;
 }

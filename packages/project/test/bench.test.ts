@@ -51,7 +51,8 @@ describe('Bench', () => {
     const full = bench({ u: 'uno', r: ohms(220), d: 'led' }, 'u.D3-r.1 r.2-d.A d.K-u.GND1', { u: { pins: { D3: 'high' } } }).rest().light('d', 'A')!;
     b.run(1);
     const s = b.look();
-    expect(s.volts('u', 'D3')).toBeCloseTo(1.25, 2);
+    // The pin itself has some resistance and loses 0.3 V of its 5 V.
+    expect(s.volts('u', 'D3')).toBeCloseTo(4.7 * 0.25, 2);
     expect(s.light('d', 'A')! / full).toBeCloseTo(0.25, 2);
     // The most is what flows while it is on.
     expect(s.most('d', 'A') / full).toBeCloseTo(1, 1);
@@ -118,7 +119,7 @@ describe('waveOf', () => {
     const w = seen(trace, 0, b.time);
     expect(w.hertz).toBeCloseTo(490, 0);
     expect(w.duty).toBeCloseTo(0.25, 2);
-    expect(w.mean).toBeCloseTo(1.25, 1);
+    expect(w.mean).toBeCloseTo(4.7 * 0.25, 2);
     expect([w.low, w.high].map(Math.round)).toEqual([0, 5]);
     // A new frequency counts at once, without the old one.
     b.setHands(new Map([['u', { pins: { D3: { duty: 0.5, hertz: 100 } } }]]));
@@ -146,7 +147,7 @@ describe('meanOf', () => {
     // Each look sees either the light or the dark half.
     const looks = [0, 1, 2, 3].map(() => (b.run(0.05), b.look()));
     expect(looks.map((s) => Math.round(s.volts('u', 'D3')!))).toEqual([5, 0, 5, 0]);
-    expect(meanOf(looks).volts('u', 'D3')).toBeCloseTo(2.5, 1);
+    expect(meanOf(looks).volts('u', 'D3')).toBeCloseTo(4.7 / 2, 2);
     expect(meanOf(looks).light('d', 'A')).toBeCloseTo(looks[0]!.light('d', 'A')! / 2, 4);
   });
 

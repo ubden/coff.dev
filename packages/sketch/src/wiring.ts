@@ -1,5 +1,5 @@
 import { colorLight, limitOf, propOf, titleOf, type Item, type PropValues, type SenseName, type Text } from '@coff/catalog';
-import type { Bench, Picture, PinHand } from '@coff/project';
+import { isFlat, isPulse, type Bench, type Picture, type PinHand } from '@coff/project';
 import type { Board } from './board.ts';
 import { pinWith, type Contact, type Device, type Site } from './devices/device.ts';
 import { kindOf } from './devices/index.ts';
@@ -271,7 +271,7 @@ export class Wiring {
       const { told } = entry.place;
       const before = told.get(c.pin);
       // A weak resistor loses against whatever else is on the wire, so the volts decide then.
-      const now = hand === 'high' ? 1 : hand === 'low' ? 0 : typeof hand === 'object' ? hand.duty : undefined;
+      const now = hand === 'high' ? 1 : hand === 'low' ? 0 : isPulse(hand) ? hand.duty : isFlat(hand) ? Number(hand.volts > 1.5) : undefined;
       if (now === undefined) told.delete(c.pin);
       else told.set(c.pin, now);
       if (!quiet && now !== before && this.awake(entry)) c.device.edge(c.pin, (now ?? entry.place.level(c.pin) ?? 1) > 0.5);

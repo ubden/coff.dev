@@ -46,7 +46,7 @@ describe('a running circuit', () => {
     const before = run.time;
     frames(60);
     expect(run.time - before).toBeGreaterThan(0.5);
-    expect(run.solved.volts('u', 'D9')).toBeCloseTo(1.25, 1);
+    expect(run.solved.volts('u', 'D9')).toBeCloseTo(4.7 * 0.25, 1);
     expect(run.source.read('u', 'D9')).toMatchObject({ on: true });
     run.stop();
     expect(next).toBeUndefined();
@@ -149,7 +149,7 @@ describe('a board with a program', () => {
     expect(run.source.read('u', 'D9')?.volts).toBeGreaterThan(0);
     run.unload('u');
     frames(20);
-    expect(run.solved.volts('u', 'D9')).toBeCloseTo(1.25, 1);
+    expect(run.solved.volts('u', 'D9')).toBeCloseTo(4.7 * 0.25, 1);
   });
 
   it('keeps running while the text changes, until the new one is started', () => {

@@ -142,6 +142,7 @@ function read(item: Item): Board | undefined {
       id,
       analog: does.some((f) => /^(ADC|AIN|A\d+$)/.test(f)) || /^A\d+$/.test(id),
       pwm: !pin || does.includes('PWM'),
+      dac: family === 'other' && does.some((f) => f.startsWith('DAC')),
       touch: does.some((f) => /^(TOUCH\d*|T\d)$/.test(f)),
       hertz: limitOf(item, 'pwmHertz', pin ? { pin } : {})?.value ?? 1000,
     });

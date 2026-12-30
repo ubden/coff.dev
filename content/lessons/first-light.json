@@ -103,8 +103,8 @@
     "en": "Plug in the resistor"
    },
    "text": {
-    "tr": "Direncin bir bacağını breadboard'un 5. sütununa, öbürünü 9. sütununa tak. Direncin yönü yoktur, ters takılmaz. Görevi akımı sınırlamak: 220 Ω ile LED'den yaklaşık 14 mA geçer.",
-    "en": "Put one leg of the resistor into column 5 of the breadboard and the other into column 9. A resistor has no direction, it cannot be the wrong way round. Its job is to limit the current: with 220 Ω about 14 mA flow through the LED."
+    "tr": "Direncin bir bacağını breadboard'un 5. sütununa, öbürünü 9. sütununa tak. Direncin yönü yoktur, ters takılmaz. Görevi akımı sınırlamak: 220 Ω ile LED'den yaklaşık 13 mA geçer.",
+    "en": "Put one leg of the resistor into column 5 of the breadboard and the other into column 9. A resistor has no direction, it cannot be the wrong way round. Its job is to limit the current: with 220 Ω about 13 mA flow through the LED."
    },
    "pins": [
     [
@@ -217,8 +217,8 @@
     "en": "What changes with 1000 Ω instead of 220 Ω?"
    },
    "answer": {
-    "tr": "Akım yaklaşık 14 mA'den 3 mA'e düşer ve ışık zayıflar. Hesabı: (5 V − 1,9 V) ÷ 1000 Ω = 0,0031 A.",
-    "en": "The current drops from about 14 mA to 3 mA and the light gets weaker. The sum: (5 V − 1.9 V) ÷ 1000 Ω = 0.0031 A."
+    "tr": "Akım yaklaşık 13 mA'den 3 mA'e düşer ve ışık zayıflar. Hesabı: (5 V − 1,9 V) ÷ 1000 Ω = 0,0031 A. 220 Ω ile aynı hesap 14 mA verir; ekranda biraz daha azını görürsün, çünkü pinin içinde de küçük bir direnç vardır.",
+    "en": "The current drops from about 13 mA to 3 mA and the light gets weaker. The sum: (5 V − 1.9 V) ÷ 1000 Ω = 0.0031 A. For 220 Ω the same sum gives 14 mA; on the screen you see a little less, because the pin has a small resistance inside as well."
    }
   },
   {

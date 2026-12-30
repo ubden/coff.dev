@@ -311,8 +311,8 @@
     "en": "How many mA do the pins give together when all three lights are on?"
    },
    "answer": {
-    "tr": "Yaklaşık 40 mA. Her LED yaklaşık 14 mA alır: (5 V − 1,9 V) ÷ 220 Ω. Yeşilde biraz daha az olur. Her pin kendi sınırı olan 20 mA'in altında kalır.",
-    "en": "About 40 mA. Each LED takes about 14 mA: (5 V − 1.9 V) ÷ 220 Ω, green a little less. Every pin stays below its own limit of 20 mA."
+    "tr": "En çok 40 mA. Hesap her LED için en çok 14 mA verir: (5 V − 1,9 V) ÷ 220 Ω. Yeşilde biraz daha az olur. Pinlerin içindeki küçük direnç yüzünden ekranda 11 ile 13 mA arasını görürsün. Her pin kendi sınırı olan 20 mA'in altında kalır.",
+    "en": "40 mA at most. The sum gives up to 14 mA for each LED: (5 V − 1.9 V) ÷ 220 Ω, green a little less. On the screen you see 11 to 13 mA, because the pins have a small resistance inside. Every pin stays below its own limit of 20 mA."
    }
   },
   {
