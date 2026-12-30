@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "id": "dfrobot/dfplayer-mini",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "DFPlayer Mini",
+  "title": {"tr": "MP3 çalar modülü (DFPlayer Mini)", "en": "MP3 player module (DFPlayer Mini)"},
+  "category": "sound",
+  "summary": {"tr": "Hafıza kartındaki MP3 dosyalarını küçük bir hoparlörden çalar. Kartından seri hatla komut verirsin ya da iki düğmeyle kullanırsın.", "en": "Plays MP3 files from a memory card through a small speaker. You control it from your board over a serial line, or with two buttons."},
+  "aliases": ["DFR0299", "DFPlayer", "MP3", "MP3 çalar", "ses", "müzik", "konuşma", "hoparlör", "microSD", "hafıza kartı", "MP3 player", "sound", "music", "voice", "speaker", "FN-M16P"],
+  "size": [20.55, 20.55],
+  "pcb": {"outline": {"shape": "path", "d": "M0.3 0H8.6A1.73 1.73 0 0 0 11.95 0H20.25L20.55 0.3V20.25L20.25 20.55H0.3L0 20.25V0.3Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [1.27, 1.385], "kind": "supply", "side": "left", "functions": ["5 V", "3.3 V"], "notes": [{"level": "info", "text": {"tr": "3,2 V ile 5 V arası çalışır. Ses gelmiyorsa 5 V ver.", "en": "It works from 3.2 V to 5 V. If there is no sound, give it 5 V."}, "source": "wiki"}]},
+    {"id": "RX", "at": [1.27, 3.925], "kind": "input", "side": "left", "functions": ["UART RX"], "notes": [{"level": "caution", "text": {"tr": "Kartının TX pini ile bu pin arasına 1 kΩ direnç koy. Direnç, 5 V'luk kartın sinyalini modüle uydurmaya yardım eder ve cızırtıyı azaltır.", "en": "Put a 1 kΩ resistor between the TX pin of your board and this pin. It helps to fit the signal of a 5 V board to the module and lowers the noise."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Modülün girişleri 3,3 V ile çalışır, en çok 3,6 V ister. 5 V'luk kartta bu pin ile GND arasına 2 kΩ da eklersen sinyal 3,3 V'a iner.", "en": "The inputs of the module work at 3.3 V and want 3.6 V at most. With a 5 V board, add 2 kΩ between this pin and GND as well and the signal goes down to 3.3 V."}, "source": "datasheet"}]},
+    {"id": "TX", "at": [1.27, 6.465], "kind": "output", "side": "left", "functions": ["UART TX"], "notes": [{"level": "info", "text": {"tr": "Modülün cevapları buradan çıkar, kartının RX pinine doğrudan bağlanır.", "en": "The answers of the module come out here; it goes straight to the RX pin of your board."}, "source": "datasheet"}]},
+    {"id": "DAC_R", "at": [1.27, 9.005], "kind": "output", "side": "left", "optional": true, "functions": ["Audio right"], "notes": [{"level": "info", "text": {"tr": "Sağ kanalın sesi. Kulaklığa ya da başka bir yükseltecin girişine gider. Kulaklıkta akımı sınırlamak için araya 100 Ω koyabilirsin.", "en": "The sound of the right channel. It goes to headphones or to the input of another amplifier. With headphones you can put 100 Ω in the line to limit the current."}, "source": "datasheet"}]},
+    {"id": "DAC_L", "at": [1.27, 11.545], "kind": "output", "side": "left", "optional": true, "functions": ["Audio left"]},
+    {"id": "SPK_1", "at": [1.27, 14.085], "kind": "output", "side": "left", "optional": true, "functions": ["Speaker"], "notes": [{"level": "danger", "text": {"tr": "Hoparlörün bir kablosu buraya, öbürü SPK_2'ye gelir. İkisi de çıkıştır, hiçbirini GND'ye bağlama.", "en": "One wire of the speaker goes here, the other one to SPK_2. Both are outputs, do not connect either of them to GND."}, "source": "guide"}]},
+    {"id": "GND", "at": [1.27, 16.625], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "SPK_2", "at": [1.27, 19.165], "kind": "output", "side": "left", "optional": true, "functions": ["Speaker"], "notes": [{"level": "info", "text": {"tr": "Hoparlör 3 W'tan küçük, 4 Ω ya da 8 Ω olabilir.", "en": "The speaker can be 4 Ω or 8 Ω and below 3 W."}, "source": "guide"}]},
+    {"id": "BUSY", "at": [19.28, 1.385], "kind": "output", "side": "right", "optional": true, "functions": ["Status"], "notes": [{"level": "info", "text": {"tr": "Ses çalarken 0, sessizken 1 olur. Dosyanın bittiğini programda böyle anlayabilirsin.", "en": "It is 0 while sound plays and 1 while it is quiet. Your program can use it to notice the end of a file."}, "source": "datasheet"}]},
+    {"id": "USB-", "at": [19.28, 3.925], "kind": "io", "side": "right", "optional": true, "functions": ["USB D-"], "notes": [{"level": "info", "text": {"tr": "USB- ve USB+ bir USB bellek ya da bilgisayar içindir. Hafıza kartı kullanıyorsan ikisi de boş kalır.", "en": "USB- and USB+ are for a USB stick or a computer. With a memory card both stay open."}, "source": "fnm16p"}]},
+    {"id": "USB+", "at": [19.28, 6.465], "kind": "io", "side": "right", "optional": true, "functions": ["USB D+"]},
+    {"id": "ADKEY_2", "at": [19.28, 9.005], "kind": "input", "side": "right", "optional": true, "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "GND'ye kısa süre bağlarsan beşinci dosya çalar.", "en": "Connect it to GND for a moment and the fifth file plays."}, "source": "datasheet"}]},
+    {"id": "ADKEY_1", "at": [19.28, 11.545], "kind": "input", "side": "right", "optional": true, "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "GND'ye kısa süre bağlarsan ilk dosya çalar.", "en": "Connect it to GND for a moment and the first file plays."}, "source": "datasheet"}]},
+    {"id": "IO_2", "at": [19.28, 14.085], "kind": "input", "side": "right", "optional": true, "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "Bununla GND arasına bir düğme koyabilirsin. Kısa basınca sonraki dosyaya geçer, uzun basınca ses artar.", "en": "You can put a button between this pin and GND. A short press plays the next file, a long press turns the volume up."}, "source": "datasheet"}]},
+    {"id": "GND2", "label": "GND", "at": [19.28, 16.625], "kind": "ground", "side": "right", "optional": true, "functions": ["GND"]},
+    {"id": "IO_1", "at": [19.28, 19.165], "kind": "input", "side": "right", "optional": true, "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "Bununla GND arasına bir düğme koyabilirsin. Kısa basınca önceki dosyaya geçer, uzun basınca ses azalır.", "en": "You can put a button between this pin and GND. A short press plays the file before, a long press turns the volume down."}, "source": "datasheet"}]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "passive", "kind": "c", "size": "0603", "at": [3.2, 1.2], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [4.9, 1.2], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.9, 1.2], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [12.9, 1.2], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [15, 1.2], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17, 1.2], "rot": 90},
+    {"use": "led-chip", "at": [10.28, 2.15], "color": "white", "size": "0603"},
+    {"use": "silk-text", "at": [10.2, 3.5], "text": "DFPlayer Mini", "size": 1.5, "weight": 500},
+    {"use": "pads", "at": [8, 5.3], "cols": 8, "rows": 1, "pitch": [1.1, 1.1], "size": [0.65, 0.9], "tone": "tin"},
+    {"use": "block", "at": [2.7, 16.1], "w": 0.9, "h": 1.5, "tone": "#c3c7ca", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [17.7, 16.1], "w": 0.9, "h": 1.5, "tone": "#c3c7ca", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "id": "card", "at": [10.25, 12.95], "w": 14.4, "h": 14.7, "tone": "#cfcdc4", "r": 0.35, "height": 1.9, "material": "metal", "title": {"tr": "microSD kart yuvası", "en": "microSD card slot"}, "info": {"tr": "Kart, çentiğin karşısındaki kenardan girer. En çok 32 GB olsun ve FAT16 ya da FAT32 olarak biçimlendirilsin. Modül çalışırken kartı çıkarma, dosyalar bozulabilir.", "en": "The card goes in from the edge opposite the notch. Use 32 GB at most, formatted as FAT16 or FAT32. Do not take the card out while the module is on, files can be damaged."}},
+    {"use": "block", "at": [10.25, 20.32], "w": 11.8, "h": 0.16, "tone": "#24282a", "r": 0.05, "height": 1.3},
+    {"use": "silk-path", "at": [10.25, 12.95], "w": 13, "h": 14, "width": 0.3, "color": "#4b4f51", "d": "M-5.5 0.9V-2.8H-4.2V0.9M1.6 0.9V-2.8H2.9V0.9"},
+    {"use": "silk-path", "at": [10.25, 12.95], "w": 13, "h": 14, "color": "#24282a", "fill": true, "d": "M5 1.4H7V6.3H6.4L6 3H5.4L5 2.6Z"},
+    {"use": "silk-path", "at": [10.25, 12.95], "w": 13, "h": 14, "width": 0.22, "color": "#77776f", "d": "M-6.9 6.4H1.6L3 7H4.4M-6.6 -6L-6.2 -2"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.2, "source": "datasheet", "where": "Table 2.1, Working Voltage: DC 3.2~5.0V, typical 4.2V", "when": {"tr": "VCC pini için.", "en": "For the VCC pin."}},
+    "supplyVoltsMax": {"value": 5, "source": "datasheet", "where": "Table 2.1, Working Voltage: DC 3.2~5.0V, typical 4.2V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 20, "source": "datasheet", "where": "Table 2.1, Standby Current: 20mA", "when": {"tr": "Ses çalmadan beklerken. İçinde 3 W'lık bir yükselteç var, çalarken çok daha fazlasını çeker.", "en": "While it waits without playing. It has a 3 W amplifier inside and draws much more while it plays."}},
+    "logicVolts": {"value": 3.3, "source": "datasheet", "where": "Section 4.1, Serial Communication Connect: serial port is 3.3V TTL level", "when": {"tr": "TX pininin verdiği sinyal. Arduino Uno bunu 1 olarak okur.", "en": "The signal that TX gives. An Arduino Uno reads it as 1."}},
+    "ioVoltsMax": {"value": 3.6, "source": "datasheet", "where": "Section 6, I/O Input Specification, VIH max VDD + 0.3 V, test condition VDD = 3.3 V", "when": {"tr": "Giriş pinleri için aralığın üst ucu, modülün içindeki 3,3 V'a göre.", "en": "Upper end of the range for the input pins, measured against the 3.3 V inside the module."}},
+    "inputHighVoltsMin": {"value": 2.31, "source": "datasheet", "where": "Section 6, I/O Input Specification, VIH min 0.7 x VDD, test condition VDD = 3.3 V", "when": {"tr": "Giriş pinleri için, modülün içindeki 3,3 V'a göre.", "en": "For the input pins, measured against the 3.3 V inside the module."}}
+  },
+  "features": [
+    {"what": "sd-card", "source": "wiki", "where": "File system support: FAT16 and FAT32, TF card up to 32 GB"}
+  ],
+  "guide": [
+    {"text": {"tr": "Hafıza kartını FAT32 olarak biçimlendir ve içine mp3 adlı bir klasör aç. Dosyalarına 0001.mp3, 0002.mp3 gibi adlar ver ve kartı yuvaya tak.", "en": "Format the memory card as FAT32 and make a folder named mp3 on it. Name your files 0001.mp3, 0002.mp3 and so on, then put the card into the slot."}},
+    {"text": {"tr": "Modülü yarım ay çentiği yukarıda olacak şekilde tut. Sol üstteki pin VCC'dir. VCC'yi 5 V'a, GND'yi GND'ye bağla.", "en": "Hold the module with the half moon notch at the top. The pin at the top left is VCC. Connect VCC to 5 V and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Hoparlörü SPK_1 ile SPK_2 arasına bağla, hangi kablonun nereye geldiği fark etmez. Hoparlörün 0,5 W gibi küçükse sesi programdan kıs.", "en": "Connect the speaker between SPK_1 and SPK_2; it does not matter which wire goes where. If your speaker is small, for example 0.5 W, turn the volume down in the program."}, "pins": ["SPK_1", "SPK_2"]},
+    {"text": {"tr": "TX kartının RX pinine, RX araya 1 kΩ koyarak kartının TX pinine gider. Kartın 5 V'luksa RX ile GND arasına 2 kΩ da ekle. Uno'da SoftwareSerial için 10 ve 11 kullanabilirsin.", "en": "TX goes to the RX pin of your board, and RX goes through 1 kΩ to its TX pin. With a 5 V board also add 2 kΩ between RX and GND. On an Uno you can use 10 and 11 with SoftwareSerial."}, "pins": ["TX", "RX"]},
+    {"text": {"tr": "Programda DFRobotDFPlayerMini kütüphanesini kullan ve hızı 9600 yap. Modülün açılması 1,5 ile 3 saniye sürer, ilk komuttan önce bekle. Ses 0 ile 30 arasında ayarlanır.", "en": "Use the DFRobotDFPlayerMini library in the program and a speed of 9600. The module needs 1.5 to 3 seconds to start, so wait before the first command. The volume goes from 0 to 30."}},
+    {"text": {"tr": "Kontrol kartı olmadan da çalışır: IO_1 ile GND ve IO_2 ile GND arasına birer düğme koy.", "en": "It also works without a control board: put one button between IO_1 and GND and another one between IO_2 and GND."}, "pins": ["IO_1", "IO_2", "GND"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "DFPlayer Mini SKU:DFR0299, DFRobot Wiki", "url": "https://wiki.dfrobot.com/DFPlayer_Mini_SKU_DFR0299", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "DFPlayer Mini manual (data sheet) V1.0, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/20532/DFR0299_mp3-player-module_datasheet_V1.0.pdf", "accessed": "2026-12-30"},
+    {"id": "fnm16p", "title": "FN-M16P Embedded MP3 Audio Module Datasheet, Flyron, in DFRobot's DFPlayer library (same module type; USB pins, file names)", "url": "https://github.com/DFRobot/DFRobotDFPlayerMini/tree/master/doc", "accessed": "2026-12-30"},
+    {"id": "guide", "title": "DFPlayer Mini, Tinkered (speaker wiring)", "url": "https://tinkered.ai/components/dfplayer-mini", "accessed": "2026-12-30"},
+    {"id": "size", "title": "DFPlayer Mini dimension drawing, DFRobot (picture in the wiki)", "url": "https://img.dfrobot.com.cn/wikicn/5ea64bf6cf1d8c7738ad2881/7301e9f8e883f54ec538c6cfecfee921.png", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 20.55 x 20.55 mm, pin rows 18.01 mm apart, 2.54 mm steps: DFRobot dimension drawing. Pin order: DFRobot pin map. Card slot, notch, light and small parts: judged from figure 2.1 of the data sheet. Drawn from scratch. The pins point downwards on the back.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The data sheet contradicts itself: its pin table swaps SPK_1 and SPK_2 against its photo and circuits, and section 3.3.2 describes BUSY the other way round. The current while playing is not given. For 5 V boards the maker uses only 1 kΩ; the 2 kΩ to GND was added here because of its own 3.6 V limit."}
+}

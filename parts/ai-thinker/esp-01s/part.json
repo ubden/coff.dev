@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "id": "ai-thinker/esp-01s",
+  "kind": "part",
+  "brand": "Ai-Thinker",
+  "name": "ESP-01S",
+  "title": {"tr": "Wi-Fi modülü (ESP-01S)", "en": "Wi-Fi module (ESP-01S)"},
+  "category": "module",
+  "summary": {"tr": "8 pinli, çok küçük Wi-Fi modülü. Başka bir karta Wi-Fi ekler ya da küçük bir programı tek başına çalıştırır.", "en": "A very small Wi-Fi module with 8 pins. It adds Wi-Fi to another board, or runs a small program all by itself."},
+  "chip": "ESP8266EX",
+  "aliases": ["ESP01", "ESP-01", "ESP01S", "ESP8266", "wifi", "kablosuz", "internet", "wireless", "seri", "UART", "AT"],
+  "size": [14.4, 24.7],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "at": [3.5, 20.66], "kind": "ground", "side": "top", "functions": ["GND"]},
+    {"id": "IO2", "at": [6.04, 20.66], "kind": "io", "side": "top", "optional": true, "functions": ["GPIO2"], "notes": [{"level": "caution", "text": {"tr": "Modül açılırken bu pin 0 V olursa program başlamaz. Buraya açılışta pini GND'ye bağlayan bir şey takma.", "en": "If this pin is at 0 V while the module starts, the program does not run. Do not connect anything here that ties the pin to GND at start-up."}, "source": "spec"}, {"level": "info", "text": {"tr": "Modülün mavi ışığı da bu pindedir. Pin 0 olunca yanar.", "en": "The blue light of the module is on this pin too. It is lit when the pin is 0."}, "source": "spec"}]},
+    {"id": "IO0", "at": [8.58, 20.66], "kind": "io", "side": "top", "optional": true, "functions": ["GPIO0", "BOOT"], "notes": [{"level": "caution", "text": {"tr": "Modül açılırken GND'ye bağlıysa program yükleme moduna girer. Normal çalışma için boş bırak.", "en": "If it is connected to GND while the module starts, the module waits for a new program. Leave it open for normal use."}, "source": "spec"}]},
+    {"id": "RXD", "at": [11.12, 20.66], "kind": "input", "side": "top", "functions": ["UART RX", "GPIO3"], "notes": [{"level": "danger", "text": {"tr": "Buraya 5 V sinyal verme. Arduino Uno'nun TX pini 5 V verir; araya seviye çevirici ya da iki dirençli gerilim bölücü koy.", "en": "Do not give it a 5 V signal. The TX pin of an Arduino Uno gives 5 V; put a level shifter or a voltage divider made of two resistors in between."}, "source": "spec"}]},
+    {"id": "TXD", "at": [3.5, 23.2], "kind": "output", "side": "bottom", "functions": ["UART TX", "GPIO1"], "notes": [{"level": "info", "text": {"tr": "Modülün gönderdiği veri. Kartının RX pinine bağlanır.", "en": "The data the module sends. It goes to the RX pin of your board."}, "source": "spec"}]},
+    {"id": "EN", "at": [6.04, 23.2], "kind": "control", "side": "bottom", "optional": true, "functions": ["Enable"], "notes": [{"level": "info", "text": {"tr": "3,3 V'ta modül çalışır, GND'de kapanır. ESP-01S'te bunun direnci hazırdır ve boş kalabilir. Sonunda S olmayan ESP-01'de 3,3 V'a bağla.", "en": "At 3.3 V the module works, at GND it is off. The ESP-01S has the resistor for this on board, so it can stay open. On an ESP-01 without the S connect it to 3.3 V."}, "source": "tinkered"}]},
+    {"id": "RST", "at": [8.58, 23.2], "kind": "control", "side": "bottom", "optional": true, "functions": ["RESET"], "notes": [{"level": "info", "text": {"tr": "GND'ye kısa süre bağlarsan modül yeniden başlar. ESP-01S'te boş kalabilir, istersen 3,3 V'a da bağlayabilirsin.", "en": "Connect it to GND for a moment and the module starts again. On the ESP-01S it can stay open, or you can connect it to 3.3 V."}, "source": "spec"}]},
+    {"id": "VCC", "label": "3V3", "at": [11.12, 23.2], "kind": "supply", "side": "bottom", "volts": 3.3, "functions": ["3.3 V"], "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V ver. 5 V modülü bozar.", "en": "Give it 3.3 V only. 5 V destroys the module."}, "source": "tinkered"}, {"level": "caution", "text": {"tr": "Wi-Fi açılınca kısa süreliğine çok akım çeker. Arduino Uno'nun 3,3 V pini bunu veremez, 500 mA verebilen ayrı bir 3,3 V kaynak kullan.", "en": "When Wi-Fi starts it draws a lot of current for a short time. The 3.3 V pin of an Arduino Uno cannot give that, so use a separate 3.3 V supply that can deliver 500 mA."}, "source": "uno"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "id": "antenna", "at": [7.2, 3.6], "w": 11.4, "h": 6.6, "width": 0.58, "color": "#d3b04c", "d": "M5.35 -2.85H1.5V0.95H0.3V-2.85H-0.9V0.95H-2.1V-2.95H-3.25V0.85H-4.4V-2.95H-5.4V2.8H1.5", "title": {"tr": "Anten", "en": "Antenna"}, "info": {"tr": "Wi-Fi anteni kartın üstündeki bu altın renkli yoldur. Yanına metal, kablo ya da pil koyma, yoksa modül ağı zor bulur.", "en": "The Wi-Fi antenna is this gold track on the board. Keep metal, wires and batteries away from it, or the module has trouble finding the network."}},
+    {"use": "led-chip", "id": "blue-led", "at": [12.2, 6.1], "color": "blue", "size": "0805", "light": "pin-low:IO2", "title": {"tr": "Mavi ışık", "en": "Blue light"}, "info": {"tr": "IO2 pinindedir. Programda 2 numaralı pine LOW yazınca yanar, HIGH yazınca söner.", "en": "It is on the IO2 pin. Write LOW to pin 2 in the program and it lights up, write HIGH and it goes off."}},
+    {"use": "passive", "kind": "c", "size": "0402", "at": [1.95, 7.85]},
+    {"use": "passive", "kind": "c", "size": "0402", "at": [4.1, 7.85]},
+    {"use": "passive", "kind": "c", "size": "0402", "at": [10.2, 7.85]},
+    {"use": "passive", "kind": "r", "size": "0402", "at": [12.95, 7.85]},
+    {"use": "passive", "kind": "c", "size": "0402", "at": [0.95, 9.45], "rot": 90},
+    {"use": "passive", "kind": "l", "size": "0402", "at": [1.02, 11.55], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0402", "at": [1.02, 13.7], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0402", "at": [1.02, 15.8], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0402", "at": [1.8, 9.45], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0402", "at": [2.75, 9.45], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0402", "at": [3.7, 9.45], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0402", "at": [4.65, 9.45], "rot": 90},
+    {"use": "shield", "id": "crystal", "at": [6.85, 8.95], "w": 2.8, "h": 2.2, "height": 0.7, "title": {"tr": "Kristal", "en": "Crystal"}, "info": {"tr": "Çipin saatini düzenli tutan parça.", "en": "The part that keeps the clock of the chip steady."}},
+    {"use": "chip", "id": "chip", "at": [4.85, 13.9], "w": 5, "h": 5, "sides": [8, 8], "pitch": 0.5, "lead": "flat", "height": 0.9, "mark": "top-left", "text": ["ESP8266EX"], "textSize": 0.72, "title": {"tr": "Ana çip (ESP8266EX)", "en": "Main chip (ESP8266EX)"}, "info": {"tr": "Wi-Fi'ı ve programı bu çip çalıştırır.", "en": "This chip runs the Wi-Fi and the program."}},
+    {"use": "chip", "id": "flash", "at": [11.3, 13.7], "w": 5.2, "h": 5.2, "sides": [0, 4], "pitch": 1.27, "lead": "gull", "height": 1.8, "mark": "bottom-left", "title": {"tr": "Program hafızası (1 MB)", "en": "Program memory (1 MB)"}, "info": {"tr": "Yüklediğin program burada saklanır ve güç kesilince silinmez.", "en": "The program you load is kept here and stays when the power is off."}},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [2.2, 17.75]},
+    {"use": "passive", "kind": "r", "size": "0402", "at": [4.85, 17.75]},
+    {"use": "passive", "kind": "r", "size": "0402", "at": [7.2, 17.75]},
+    {"use": "silk-frame", "at": [7.2, 21.93], "w": 10.5, "h": 5.2, "width": 0.2},
+    {"use": "silk-text", "at": [0.85, 21.9], "text": "ESP-01S", "size": 1, "weight": 700, "rot": -90},
+    {"use": "silk-text", "at": [13.4, 21.6], "text": "S Series", "size": 1, "weight": 700, "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "spec", "where": "Chapter 2, Electrical Characteristics, supply voltage VDD min 3.0 V (page 8)", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "spec", "where": "Chapter 2, Electrical Characteristics, supply voltage VDD max 3.6 V (page 8)", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 170, "source": "spec", "where": "Power Consumption table, TX 802.11b, CCK 11 Mbps, typical 170 mA (page 9)", "when": {"tr": "Wi-Fi ile veri gönderirken. Yalnız dinlerken 50 ile 56 mA arasındadır.", "en": "While it sends data over Wi-Fi. While it only listens it is between 50 and 56 mA."}},
+    "supplyMilliampsPeak": {"value": 500, "source": "spec", "where": "Chapter 6, Design Guide, Power Supply: 3.3 V with a peak current of at least 500 mA (page 15)", "when": {"tr": "Üreticinin güç kaynağından istediği kısa süreli akım.", "en": "The short peak the maker wants the power supply to deliver."}},
+    "ioVoltsMax": {"value": 3.6, "source": "spec", "where": "Chapter 2, Electrical Characteristics, I/O VIH max 3.6 V (page 8)", "when": {"tr": "Bütün sinyal pinleri için üst uç. 5 V sinyal bağlama.", "en": "Upper end for all signal pins. Do not connect 5 V signals."}},
+    "inputHighVoltsMin": {"value": 2.475, "ofSupply": 0.75, "source": "spec", "where": "Chapter 2, Electrical Characteristics, I/O VIH min 0.75 x VIO (page 8)", "when": {"tr": "Besleme 3,3 V iken.", "en": "With a 3.3 V supply."}},
+    "ioMilliampsMax": {"value": 12, "source": "spec", "where": "Chapter 2, Electrical Characteristics, I/O IMAX max 12 mA (page 8)", "when": {"tr": "Pin başına üst sınır.", "en": "Upper limit for one pin."}}
+  },
+  "features": [
+    {"what": "wifi", "source": "spec", "where": "Chapter 1, Main Parameters: Wi-Fi module with on-board PCB antenna, 2400 to 2483.5 MHz"}
+  ],
+  "guide": [
+    {"text": {"tr": "VCC pinine 500 mA verebilen bir 3,3 V kaynak bağla. Arduino Uno'nun 3,3 V pini en çok 50 mA verir, bu yetmez.", "en": "Connect a 3.3 V supply that can give 500 mA to VCC. The 3.3 V pin of an Arduino Uno gives 50 mA at most, and that is not enough."}, "pins": ["VCC"]},
+    {"text": {"tr": "Kaynağın, modülün ve kartının GND'lerini birleştir.", "en": "Join the GNDs of the supply, the module and your board."}, "pins": ["GND"]},
+    {"text": {"tr": "TXD'yi kartının RX pinine bağla. Kartının TX pinini RXD'ye bağla; kart 5 V ile çalışıyorsa araya 1 kΩ, RXD ile GND arasına 2 kΩ koy.", "en": "Connect TXD to the RX pin of your board. Connect the TX pin of your board to RXD; with a 5 V board put 1 kΩ in this line and 2 kΩ between RXD and GND."}, "pins": ["TXD", "RXD"]},
+    {"text": {"tr": "Breadboard'a doğrudan takma. İki pin sırası yan yanadır ve breadboard karşılıklı pinleri birbirine bağlar. Dişi-erkek kablo ya da bu modül için satılan adaptörü kullan.", "en": "Do not plug it straight into a breadboard. The two rows of pins sit next to each other, and the breadboard would join the pins that face each other. Use female to male wires or an adapter made for the module."}},
+    {"text": {"tr": "İçine kendi programını yüklemek için IO0'ı GND'ye bağla, modülü yeniden başlat ve yükle. Sonra IO0'ı boşa al ve bir kez daha başlat.", "en": "To load your own program, connect IO0 to GND, restart the module and upload. Then leave IO0 open and restart once more."}, "pins": ["IO0", "RST"]}
+  ],
+  "sources": [
+    {"id": "spec", "title": "ESP-01S Specification V1.1 (2 August 2025), Ai-Thinker", "url": "https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/WiFi/esp8266/Specification/ESP-01S%20Specification-20250802.pdf", "accessed": "2026-12-30"},
+    {"id": "tinkered", "title": "ESP-01S guide, tinkered.ai (difference between ESP-01 and ESP-01S)", "url": "https://tinkered.ai/components/esp-01s", "accessed": "2026-12-30"},
+    {"id": "uno", "title": "Arduino UNO R3 full pinout A000066, Arduino (page 1: 50 mA at most from the 3.3 V pin)", "url": "https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 14.4 x 24.7 mm and pin positions: dimension drawing in the Ai-Thinker specification (chapter 3). Antenna, chips and small parts: judged from the picture of the board in the same document. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The specification gives the length once as 24.6 and once as 24.7 mm. The pin names are printed on the back only, so the front shows none. The 0402 parts are judged from a picture, so their exact kind may differ."}
+}

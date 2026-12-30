@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "generic/ra-02-breakout",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Ra-02 LoRa breakout (SX1278)",
+  "title": {"tr": "LoRa radyo modülü (Ra-02)", "en": "LoRa radio module (Ra-02)"},
+  "category": "module",
+  "summary": {"tr": "Kısa mesajları çok uzağa gönderen 433 MHz radyo modülü. Yavaştır ama açık alanda kilometrelerce gidebilir. Haberleşmek için iki tane gerekir.", "en": "A 433 MHz radio module that sends short messages very far. It is slow, but in open country it can reach several kilometres. You need two of them to talk to each other."},
+  "chip": "SX1278",
+  "aliases": ["LoRa", "Ra-02", "RA02", "SX1278", "Ai-Thinker", "433 MHz", "radyo", "telsiz", "uzun menzil", "kablosuz", "radio", "long range", "wireless", "SPI", "Semtech"],
+  "size": [27.7, 20.4],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "blue", "pinText": {"size": 1.2, "gap": 1.25, "max": 3}},
+  "pins": [
+    {"id": "GND", "at": [1.15, 1.3], "kind": "ground", "side": "left", "functions": ["GND"], "style": "hole"},
+    {"id": "GND2", "label": "GND", "at": [1.15, 3.84], "kind": "ground", "side": "left", "optional": true, "functions": ["GND"], "style": "hole"},
+    {"id": "3V3", "label": "3.3V", "at": [1.15, 6.38], "kind": "supply", "side": "left", "volts": 3.3, "functions": ["3.3 V"], "style": "hole", "notes": [{"level": "danger", "text": {"tr": "Yalnız 3,3 V ver, 5 V modülü bozar.", "en": "Give it 3.3 V only, 5 V destroys the module."}, "source": "zen"}, {"level": "caution", "text": {"tr": "Üretici en az 250 mA verebilen bir kaynak istiyor. Kartının 3,3 V pini daha azını veriyorsa ayrı bir 3,3 V regülatörü kullan ve GND'leri birleştir.", "en": "The maker asks for a source that can deliver at least 250 mA. If the 3.3 V pin of your board gives less, use a separate 3.3 V regulator and join the GNDs."}, "source": "manual"}]},
+    {"id": "RST", "at": [1.15, 8.92], "kind": "input", "side": "left", "functions": ["Reset"], "style": "hole", "notes": [{"level": "info", "text": {"tr": "Kartın radyoyu bununla baştan başlatır. Herhangi bir dijital pin olur, numarasını programa yaz.", "en": "Your board restarts the radio with it. Any digital pin will do, write its number into the program."}, "source": "zen"}]},
+    {"id": "DIO0", "at": [1.15, 11.46], "kind": "output", "side": "left", "functions": ["Interrupt"], "style": "hole", "notes": [{"level": "info", "text": {"tr": "Bir mesaj gidince ya da gelince 1 olur ve karta haber verir. Programda onReceive() kullanıyorsan bağlı olmalı.", "en": "It goes to 1 when a message was sent or has arrived, to tell the board. It has to be connected if your program uses onReceive()."}, "source": "zen"}]},
+    {"id": "DIO1", "at": [1.15, 14], "kind": "io", "side": "left", "optional": true, "functions": ["Interrupt"], "style": "hole"},
+    {"id": "DIO2", "at": [1.15, 16.54], "kind": "io", "side": "left", "optional": true, "functions": ["Interrupt"], "style": "hole"},
+    {"id": "DIO3", "at": [1.15, 19.08], "kind": "io", "side": "left", "optional": true, "functions": ["Interrupt"], "style": "hole"},
+    {"id": "GND3", "label": "GND", "at": [26.55, 1.3], "kind": "ground", "side": "right", "optional": true, "functions": ["GND"], "style": "hole"},
+    {"id": "NSS", "at": [26.55, 3.84], "kind": "input", "side": "right", "functions": ["SPI CS"], "style": "hole", "notes": [{"level": "info", "text": {"tr": "Kart radyoyla konuşacağı zaman bu hattı 0 yapar. Başka modüllerde adı CS ya da SS'tir.", "en": "The board sets this line to 0 when it talks to the radio. Other modules name it CS or SS."}, "source": "breakout"}]},
+    {"id": "MOSI", "at": [26.55, 6.38], "kind": "input", "side": "right", "functions": ["SPI MOSI"], "style": "hole"},
+    {"id": "MISO", "at": [26.55, 8.92], "kind": "output", "side": "right", "functions": ["SPI MISO"], "style": "hole"},
+    {"id": "SCK", "at": [26.55, 11.46], "kind": "input", "side": "right", "functions": ["SPI SCK"], "style": "hole"},
+    {"id": "DIO5", "at": [26.55, 14], "kind": "io", "side": "right", "optional": true, "functions": ["Interrupt"], "style": "hole"},
+    {"id": "DIO4", "at": [26.55, 16.54], "kind": "io", "side": "right", "optional": true, "functions": ["Interrupt"], "style": "hole"},
+    {"id": "GND4", "label": "GND", "at": [26.55, 19.08], "kind": "ground", "side": "right", "optional": true, "functions": ["GND"], "style": "hole"}
+  ],
+  "joined": [["GND", "GND2", "GND3", "GND4"]],
+  "drawing": [
+    {"use": "block", "at": [13.85, 9.25], "w": 16, "h": 17, "tone": "#15181a", "r": 0.2, "height": 1},
+    {"use": "pads", "at": [6.05, 9.25], "cols": 1, "rows": 8, "pitch": [2, 2], "size": [0.9, 1], "tone": "gold"},
+    {"use": "pads", "at": [21.65, 9.25], "cols": 1, "rows": 8, "pitch": [2, 2], "size": [0.9, 1], "tone": "gold"},
+    {"use": "block", "at": [16.35, 2.95], "w": 9.4, "h": 3.9, "tone": "#a9adaf", "r": 0.3, "height": 3.15, "material": "metal"},
+    {"use": "block", "id": "radio", "at": [13.9, 11.05], "rot": 90, "w": 12.7, "h": 14.3, "tone": "#a9adaf", "r": 0.3, "height": 3.2, "material": "metal", "text": ["Ra-02", "Ai-Thinker", "ISM:410-525MHz", "PA:+18dBm", "LoRa/FSK/OOK"], "textColor": "#2b3034", "textSize": 1.35, "title": {"tr": "Radyo modülü (Ra-02, SX1278 çipli)", "en": "Radio module (Ra-02 with the SX1278 chip)"}, "info": {"tr": "Metal kapağın altında SX1278 radyo çipi vardır. LoRa, bilgiyi sesi yavaşça incelen bir ıslık gibi yayar. Bu yüzden alıcı çok zayıf bir sinyali bile anlayabilir.", "en": "The SX1278 radio chip sits under the metal lid. LoRa sends data like a whistle that slowly rises. That is why the receiver understands even a very weak signal."}},
+    {"use": "antenna-socket", "id": "socket", "at": [8.8, 2.65], "size": 2.9, "title": {"tr": "Anten soketi (IPEX)", "en": "Antenna socket (IPEX)"}, "info": {"tr": "433 MHz antenin kablosu buraya basılarak takılır. Modülün kendi anteni yoktur, antensiz gönderme yapma.", "en": "The cable of a 433 MHz antenna presses on here. The module has no antenna of its own, do not send without one."}},
+    {"use": "silk-text", "at": [9.4, 19.3], "text": "C2", "size": 1.2},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [11.85, 19.3]},
+    {"use": "silk-frame", "at": [11.85, 19.3], "w": 2.7, "h": 1.7, "width": 0.18},
+    {"use": "passive", "kind": "c", "size": "1206", "at": [15.35, 19.3], "id": "capacitor", "title": {"tr": "Besleme kondansatörü", "en": "Supply capacitor"}, "info": {"tr": "Radyo göndermeye başladığı anda gerilimin düşmesini azaltır.", "en": "Keeps the voltage from dropping when the radio starts to send."}},
+    {"use": "silk-text", "at": [18.4, 19.3], "text": "C1", "size": 1.2}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.5, "source": "aithinker", "where": "Product Specifications, Power Supply: 2.5~3.7V, typical 3.3V", "when": {"tr": "Ra-02 modülü için. Kartının 3,3 V'unu ver.", "en": "For the Ra-02 module. Give it the 3.3 V of your board."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "manual", "where": "Electrical characteristics table, VDD: 1.8 V min, 3.3 V typical, 3.6 V max", "when": {"tr": "Çalışma aralığının üst ucu. 5 V verme.", "en": "Upper end of the working range. Do not give it 5 V."}},
+    "supplyMilliamps": {"value": 12.15, "source": "aithinker", "where": "Product Specifications, Power (Typical Values), 433MHz: RX 12.15mA", "when": {"tr": "Dinlerken.", "en": "While it listens."}},
+    "supplyMilliampsPeak": {"value": 93, "source": "aithinker", "where": "Product Specifications, Power (Typical Values), 433MHz: TX 93mA", "when": {"tr": "433 MHz'te gönderirken, tipik değer.", "en": "While it sends at 433 MHz, typical value."}},
+    "ioVoltsMax": {"value": 3.6, "source": "manual", "where": "Electrical characteristics table, IO, VIO: 1.8 V min, 3.3 V typical, 3.6 V max", "when": {"tr": "Bütün sinyal pinleri için üst uç. Kart sinyali kendisi düşürmez.", "en": "Upper end for all signal pins. The board does not lower the signal by itself."}},
+    "inputHighVoltsMin": {"value": 2.64, "ofSupply": 0.8, "source": "semtech", "where": "Table 11, Digital Specification, VIH: min 0.8 x VDD (page 22)", "when": {"tr": "Besleme 3,3 V iken.", "en": "With a 3.3 V supply."}}
+  },
+  "guide": [
+    {"text": {"tr": "Önce 433 MHz anteni küçük sokete bastırarak tak. Antensiz gönderme yapma, radyo zarar görebilir.", "en": "First press a 433 MHz antenna onto the small socket. Do not send without an antenna, the radio may be damaged."}},
+    {"text": {"tr": "3.3V'u kartının 3,3 V pinine, GND'yi GND pinine bağla. Dört GND kartın içinde birbirine bağlıdır, biri yeter.", "en": "Connect 3.3V to the 3.3 V pin of your board and GND to GND. The four GNDs are joined on the board, one is enough."}, "pins": ["3V3", "GND"]},
+    {"text": {"tr": "SCK, MISO ve MOSI kartının aynı adlı SPI pinlerine gider. ESP32'de bunlar 18, 19 ve 23 numaradır.", "en": "SCK, MISO and MOSI go to the SPI pins with the same names. On an ESP32 these are 18, 19 and 23."}, "pins": ["SCK", "MISO", "MOSI"]},
+    {"text": {"tr": "NSS, RST ve DIO0 için boş üç dijital pin seç, ESP32'de örneğin 5, 14 ve 26. DIO1 ile DIO5 arası boş kalabilir.", "en": "Choose three free digital pins for NSS, RST and DIO0, on an ESP32 for example 5, 14 and 26. DIO1 to DIO5 can stay open."}, "pins": ["NSS", "RST", "DIO0"]},
+    {"text": {"tr": "Arduino Uno gibi 5 V'luk kartta SCK, MOSI, NSS ve RST hatlarına 5 V'tan 3,3 V'a seviye çevirici koy. MISO ve DIO0 doğrudan bağlanabilir.", "en": "With a 5 V board such as an Arduino Uno put a level shifter from 5 V to 3.3 V into the lines SCK, MOSI, NSS and RST. MISO and DIO0 can be connected directly."}, "pins": ["SCK", "MOSI", "NSS", "RST"]},
+    {"text": {"tr": "Programda iki modüle de aynı frekansı ve ayarları ver. Radyo kuralları ülkeden ülkeye değişir, yaşadığın yerde izin verilen frekansı ve gücü seç.", "en": "Give both modules the same frequency and settings in the program. Radio rules differ from country to country, so choose a frequency and power that are allowed where you live."}}
+  ],
+  "sources": [
+    {"id": "breakout", "title": "SX1278 LoRa Ra-02 Breakout Module Manual V1.0, 7Semi, 2025 (copy at Evelta)", "url": "https://evelta.com/content/datasheets/004-7Semi-LoRa-ra-02.pdf", "accessed": "2026-12-30"},
+    {"id": "aithinker", "title": "Ra-02 LoRa Product Specification V1.1, Ai-Thinker (copy at DigiKey)", "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8827/RA-02.pdf", "accessed": "2026-12-30"},
+    {"id": "manual", "title": "Ra-01/Ra-02 LoRa module user manual, Ai-Thinker, in Chinese (copy at LCSC)", "url": "https://atta.szlcsc.com/upload/public/pdf/source/20180719/C90040_7D0E540C57BE745D85EF9B627FE97069.pdf", "accessed": "2026-12-30"},
+    {"id": "semtech", "title": "SX1276/77/78/79 LoRa transceiver data sheet, Semtech (copy at Adafruit)", "url": "https://cdn-shop.adafruit.com/product-files/3179/sx1276_77_78_79.pdf", "accessed": "2026-12-30"},
+    {"id": "zen", "title": "Ra-02 LoRa module (SX1278, 433 MHz), Zen Circuit Lab (pin rows, wiring, antenna advice)", "url": "https://zencircuitlab.com/parts/ra-02-lora-module-sx1278-433-mhz", "accessed": "2026-12-30"},
+    {"id": "ttn", "title": "Frequency Plans by Country, The Things Network", "url": "https://www.thethingsnetwork.org/docs/lorawan/frequencies-by-country/", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 27.7 x 20.4 mm: 7Semi manual, page 3 and the drawing in chapter 6. Radio module 16 x 17 mm with pads every 2 mm: Ai-Thinker manual, chapter 3. Pin order: 7Semi drawing and Zen Circuit Lab. Places of the small parts: judged from a shop photo. The maker's logo is left out. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Versions differ: other Ra-02 boards have another size and pin order. The rows are drawn 25.4 mm apart, measured in a photo; one published footprint says 24.66 mm. The sources name different supply ranges for the module (1.8 to 3.6 V and 2.5 to 3.7 V), the narrower values are used here."}
+}
