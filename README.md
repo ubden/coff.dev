@@ -8,7 +8,7 @@
 
 Windows, macOS, Linux · works offline · free and open source
 
-[Download](#download) · [What it can do](#what-it-can-do) · [Compare](#how-it-compares) · [Türkçe](README.tr.md)
+**[Try it in your browser](https://ubden.github.io/coff.dev/demo/?lang=en)** · [Download](#download) · [What it can do](#what-it-can-do) · [Compare](#how-it-compares) · [Türkçe](README.tr.md)
 
 <img src="docs/images/tour.gif" width="960" alt="A ball game on a colour display, the same circuit in 3D, an ESP32-S3 in the place of an Arduino, and a robot that walks on six legs">
 
@@ -24,7 +24,7 @@ Windows, macOS, Linux · works offline · free and open source
 | macOS 13.3 and newer | `Coff.dev_…_aarch64.dmg` for Apple chips, `Coff.dev_…_x64.dmg` for Intel |
 | Linux, x86-64, Ubuntu 22.04 or a system as new | `.AppImage`, `.deb` or `.rpm` |
 
-All of them are on the [releases page](https://github.com/ubden/coff.dev/releases). If it is still empty, the first preview is being built; until then, [run it from the source](#run-it-from-the-source). winget and the Microsoft Store follow after the first preview.
+All of them are on the [releases page](https://github.com/ubden/coff.dev/releases). If it is still empty, the first preview is being built; until then, [try it in your browser](https://ubden.github.io/coff.dev/demo/?lang=en) or [run it from the source](#run-it-from-the-source). winget and the Microsoft Store follow after the first preview.
 
 - **Windows** may show a blue window that says the publisher is unknown. Choose "More info", then "Run anyway".
 - **macOS** wants your permission once. Open Coff.dev and close the warning, then choose "Open Anyway" in System Settings, Privacy & Security.
@@ -140,6 +140,7 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `content/` | Lessons, kits, fault dictionary |
 | `docs/` | How [items](docs/item-format.md) and [lessons](docs/lesson-format.md) are written, how a [version](docs/releasing.md) is released |
 | `data/` | Candidate boards and parts, not yet verified |
+| `site/` | The [page of the project](https://ubden.github.io/coff.dev/), written by `npm run site` |
 | `tools/` | Checks and helper scripts |
 
 The interface uses React and TypeScript, PixiJS for the drawing and three.js for 3D. The window uses Tauri, written in Rust. `npm test`, `npm run typecheck` and `npm run items` are the checks to run before you send something.

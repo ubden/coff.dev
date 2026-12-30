@@ -1,0 +1,97 @@
+import type { Target } from '@coff/canvas';
+import { hasContacts, type AllHands, type Drive, type End, type Items, type Lesson, type Project } from '@coff/project';
+import { fitRobot, type Fit } from '@coff/robot';
+import { speaksPython } from '@coff/sketch';
+import type { Floor, Taken } from '@coff/world3d';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { holdWith } from '../grasp.ts';
+import { loadItem, useApp, useText } from '../store.ts';
+import { R } from '../texts-robot.ts';
+import { T } from '../texts.ts';
+import { useRun } from '../use-run.ts';
+import { Monitor } from './CodePane.tsx';
+import { DeskView } from './DeskView.tsx';
+import { Icon } from './Icon.tsx';
+import { PowerPanel } from './Power.tsx';
+import { changed, RobotView } from './RobotView.tsx';
+import { SoundSwitch } from './SoundSwitch.tsx';
+
+function withProgram(lesson: Lesson, lang: 'tr' | 'en', items: Items): Project {
+  const { project, code, language } = lesson;
+  const board = project.items.find((i) => items.get(i.item)?.kind === 'board');
+  if (!code || (language && !(board && speaksPython(items.get(board.item)!)))) return project;
+  return { ...project, items: project.items.map((i) => (i === board ? { ...i, code: code[lang], ...(language && { language }) } : i)) };
+}
+
+interface LessonProject {
+  items: Items;
+  ready: boolean;
+  /** The circuit with the program on its board, and what the person moved on the floor of the robot. */
+  project: Project;
+  fit: Fit | undefined;
+  setDrive: (drive: Drive) => void;
+}
+
+/** The circuit of a lesson, once its parts are loaded. */
+export function useLessonProject(lesson: Lesson): LessonProject {
+  const lang = useApp((s) => s.lang);
+  const items = useApp((s) => s.items);
+  const wanted = [...new Set(lesson.project.items.map((i) => i.item))];
+  useEffect(() => wanted.forEach((i) => void loadItem(i)), [lesson]);
+  const ready = wanted.every((i) => items.has(i));
+  const [drive, setDrive] = useState<Drive>();
+  const project = useMemo(() => ({ ...withProgram(lesson, lang, items), ...(drive && { drive }) }), [lesson, lang, ready, drive]);
+  const fit = useMemo(() => (ready && project.drive ? fitRobot(project, items) : undefined), [ready, project, items]);
+  return { items, ready, project, fit, setDrive };
+}
+
+/** The drawing of a lesson with its switch. `live` starts at once, robots on their floor. */
+export function LessonStage({ lesson, items, ready, project, fit, setDrive, pointed, live = false }: LessonProject & { lesson: Lesson; pointed: End[]; live?: boolean }) {
+  const text = useText();
+  const { code } = lesson;
+  const [riding, setRiding] = useState(live);
+  const [taken, setTaken] = useState<Taken | null>(null);
+  const floor = useRef<Floor>(null);
+  const [on, setOn] = useState(live);
+  const [hands, setHands] = useState<AllHands>(new Map());
+  const [picked, setPicked] = useState<Target | null>(null);
+  const { run, rest } = useRun(lesson.id, on && ready, project, items, hands);
+  const board = run && project.items.find((i) => run.programs.has(i.uid))?.uid;
+  const controller = board && run ? run.controller(board) : undefined;
+  const hints = [...(code && run && !controller ? [text(T.powerLessonCode)] : []), ...(project.items.some((i) => items.has(i.item) && hasContacts(items.get(i.item)!)) ? [text(T.powerLesson)] : [])];
+  return (
+    <section className={`item-drawing ${run ? 'running' : ''}`}>
+      {ready && fit && riding && (
+        <div className="ride">
+          <RobotView {...{ project, items, fit, run, taken, setTaken, floor }} facts inking={false} setInking={() => undefined} setDrive={(change) => setDrive(changed(project.drive, change))} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
+        </div>
+      )}
+      {ready && !(fit && riding) && <DeskView project={project} items={items} picked={picked} pointed={pointed} live={run?.source ?? rest} onHold={holdWith(run, items, hands, setHands)} locked top={56} fitKey={`${lesson.id}${on}`} />}
+      {ready && (
+        <div className="corner">
+          {fit && (
+            <div className="switch" role="group">
+              {[false, true].map((to) => (
+                <button key={`${to}`} type="button" aria-pressed={riding === to} onClick={() => setRiding(to)}>
+                  {text(to ? R.robot : T.flat)}
+                </button>
+              ))}
+            </div>
+          )}
+          <SoundSwitch run={run} />
+          <button type="button" className="toggle" aria-pressed={on} title={text(T.powerHintLesson)} onClick={() => (setOn(!on), setPicked(null))}>
+            <Icon name="bolt" />
+            {text(T.powerOn)}
+          </button>
+        </div>
+      )}
+      {run && (
+        <div className="lesson-power">
+          <PowerPanel hands={hands} setHands={setHands} solved={run.solved} run={run} metering={false} project={project} items={items} onPick={setPicked} />
+          {controller && board && run && (/Serial\.|print\(/.test(run.programs.get(board)!.source) || !!run.programs.get(board)?.program?.values().length) && <Monitor controller={controller} variables={run.programs.get(board)} language={run.programs.get(board)!.language} />}
+          {hints.length > 0 && <p className="quiet">{hints.join(' ')}</p>}
+        </div>
+      )}
+    </section>
+  );
+}

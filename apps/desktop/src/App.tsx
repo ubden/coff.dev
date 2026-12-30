@@ -1,6 +1,7 @@
 import { Component, type ReactNode } from 'react';
 import { hasFaults, hasKits, hasLessons } from './content.ts';
 import { Button } from './parts/Button.tsx';
+import { Icon } from './parts/Icon.tsx';
 import { UpdateFlag } from './parts/UpdateBox.tsx';
 import { AboutScreen } from './screens/AboutScreen.tsx';
 import { CompareScreen, FIRST_BOARDS } from './screens/CompareScreen.tsx';
@@ -10,10 +11,15 @@ import { HomeScreen } from './screens/HomeScreen.tsx';
 import { ItemScreen } from './screens/ItemScreen.tsx';
 import { KitsScreen } from './screens/KitsScreen.tsx';
 import { LessonsScreen } from './screens/LessonsScreen.tsx';
+import { LiveScreen } from './screens/LiveScreen.tsx';
 import { PartsScreen } from './screens/PartsScreen.tsx';
 import { ToolsScreen } from './screens/ToolsScreen.tsx';
 import { app, go, routeHash, say, setLang, setLook, useApp, useText, type Route } from './store.ts';
+import { LIVE } from './texts-live.ts';
 import { T, TOOL } from './texts.ts';
+
+/** Where our page is, seen from the preview that stands on it. */
+const SITE = import.meta.env['VITE_SITE'] as string | undefined;
 
 export function App() {
   const route = useApp((s) => s.route);
@@ -21,6 +27,15 @@ export function App() {
   const lang = useApp((s) => s.lang);
   const look = useApp((s) => s.look);
   const text = useText();
+
+  if (route.screen === 'live')
+    return (
+      <main className="screen live-screen">
+        <Guard>
+          <LiveScreen key={route.id} id={route.id} />
+        </Guard>
+      </main>
+    );
 
   let screen: ReactNode;
   if (route.screen === 'desk') screen = <DeskScreen />;
@@ -56,6 +71,12 @@ export function App() {
           {link({ screen: 'about' }, text(T.about))}
         </div>
         <UpdateFlag />
+        {SITE && (
+          <a className="update-flag" href={`${SITE}${lang === 'tr' ? 'tr/' : ''}#download`} title={text(LIVE.downloadHint)}>
+            <Icon name="save" />
+            {text(LIVE.download)}
+          </a>
+        )}
         <Button look="plain" icon={look === 'dark' ? 'sun' : 'moon'} label={text(look === 'dark' ? T.lookLight : T.lookDark)} onClick={() => setLook(look === 'dark' ? 'light' : 'dark')} />
         <button type="button" className="lang" lang={lang === 'tr' ? 'en' : 'tr'} onClick={() => setLang(lang === 'tr' ? 'en' : 'tr')}>
           {text(T.language)}

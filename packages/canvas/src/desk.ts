@@ -94,8 +94,8 @@ const meet = (a: Box, b: Box): boolean => a[0] < b[0] + b[2] && b[0] < a[0] + a[
 /** Distance of a pin's name from the edge of the item, in millimetres. */
 const NAME_GAP = 3.4;
 
-/** Names beside a board fade in once they are large enough to read. */
-const labelAlpha = (zoom: number): number => Math.max(0, Math.min(1, (zoom * GRID - 11) / 3));
+/** Names beside a board are there once they are large enough to read. Half of them shining through looks like a mistake. */
+const namesShown = (zoom: number): boolean => zoom * GRID >= 12.5;
 
 export const sameTarget = (a: Target | null, b: Target | null): boolean => JSON.stringify(a) === JSON.stringify(b);
 
@@ -411,8 +411,7 @@ export class Desk {
       const { width, height } = this.app.screen;
       this.world.scale.set(this.zoom / U);
       this.world.position.set(width / 2 - this.center[0] * this.zoom, height / 2 - this.center[1] * this.zoom);
-      this.labelLayer.alpha = labelAlpha(this.zoom);
-      this.labelLayer.visible = this.labelLayer.alpha > 0;
+      this.labelLayer.visible = namesShown(this.zoom);
       this.app.render();
     });
   }
@@ -600,7 +599,7 @@ export class Desk {
 
   private wantsLabels(view: View): boolean {
     // Names are only made where somebody can read them.
-    if (labelAlpha(this.zoom) <= 0 || !this.onScreen(view)) return false;
+    if (!namesShown(this.zoom) || !this.onScreen(view)) return false;
     if (!view.item.pins.some((p) => p.side)) return false;
     const uid = this.picked && 'uid' in this.picked ? this.picked.uid : undefined;
     return view.item.kind === 'board' || uid === view.placed.uid;

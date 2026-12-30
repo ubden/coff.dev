@@ -84,9 +84,18 @@ function leftOpen(): { id: string; project: Project } | null {
 
 const newId = (): string => Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, '0')).join('');
 
+/** A page that leads here can ask for its own language: "?lang=tr". It is kept, and the address is clean again. */
+function askedLang(): Lang | null {
+  const lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'tr' && lang !== 'en') return null;
+  keep(KEY.lang, lang);
+  window.history.replaceState(null, '', location.pathname + location.hash);
+  return lang;
+}
+
 const before = leftOpen();
 let state: State = {
-  lang: stored<Lang | null>(KEY.lang, null) ?? (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'),
+  lang: askedLang() ?? stored<Lang | null>(KEY.lang, null) ?? (navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en'),
   look: stored<unknown>(KEY.look, null) === 'light' ? 'light' : 'dark',
   route: parseRoute(location.hash),
   items: new Map(),

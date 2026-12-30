@@ -8,7 +8,7 @@
 
 Windows, macOS, Linux · internetsiz çalışır · ücretsiz ve açık kaynak
 
-[İndir](#indir) · [Neler yapar](#neler-yapar) · [Karşılaştır](#karşılaştırma) · [English](README.md)
+**[Tarayıcında dene](https://ubden.github.io/coff.dev/demo/?lang=tr)** · [İndir](#indir) · [Neler yapar](#neler-yapar) · [Karşılaştır](#karşılaştırma) · [English](README.md)
 
 <img src="docs/images/tour.tr.gif" width="960" alt="Renkli ekranda top oyunu, aynı devrenin 3D hâli, Arduino'nun yerine geçen ESP32-S3 ve altı bacakla yürüyen robot">
 
@@ -24,7 +24,7 @@ Windows, macOS, Linux · internetsiz çalışır · ücretsiz ve açık kaynak
 | macOS 13.3 ve sonrası | Apple çipli Mac için `Coff.dev_…_aarch64.dmg`, Intel için `Coff.dev_…_x64.dmg` |
 | Linux, x86-64, Ubuntu 22.04 ya da o kadar yeni bir sistem | `.AppImage`, `.deb` ya da `.rpm` |
 
-Hepsi [sürümler sayfasında](https://github.com/ubden/coff.dev/releases). Sayfa boşsa ilk önizleme hazırlanıyor demektir; o zamana kadar [kaynaktan çalıştır](#kaynaktan-çalıştır). winget ve Microsoft Store ilk önizlemeden sonra gelir.
+Hepsi [sürümler sayfasında](https://github.com/ubden/coff.dev/releases). Sayfa boşsa ilk önizleme hazırlanıyor demektir; o zamana kadar [tarayıcında dene](https://ubden.github.io/coff.dev/demo/?lang=tr) ya da [kaynaktan çalıştır](#kaynaktan-çalıştır). winget ve Microsoft Store ilk önizlemeden sonra gelir.
 
 - **Windows**, yayımcıyı tanımadığını söyleyen mavi bir pencere açabilir. "Ek bilgi", sonra "Yine de çalıştır" seç.
 - **macOS** bir kez izin ister. Coff.dev'i aç, uyarıyı kapat; sonra Sistem Ayarları, Gizlilik ve Güvenlik bölümünde "Yine de Aç" seç.
@@ -140,6 +140,7 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `content/` | Dersler, kitler, arıza sözlüğü |
 | `docs/` | [Parça](docs/item-format.md) ve [ders](docs/lesson-format.md) dosyası nasıl yazılır, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
+| `site/` | Projenin [tanıtım sayfası](https://ubden.github.io/coff.dev/); `npm run site` yazar |
 | `tools/` | Denetimler ve yardımcı betikler |
 
 Arayüz React ve TypeScript ile yazıldı; çizim PixiJS, 3D three.js kullanır. Pencere, Rust ile yazılmış Tauri'dir. Bir şey göndermeden önce koşulacak denetimler: `npm test`, `npm run typecheck` ve `npm run items`.

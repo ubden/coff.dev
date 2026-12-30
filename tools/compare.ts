@@ -5,7 +5,7 @@ import { writeFileSync } from 'node:fs';
 type Mark = 'yes' | 'some' | 'rarely' | 'no' | 'planned' | 'untried';
 type Pair = readonly [tr: string, en: string];
 
-export const COLUMNS: readonly Pair[] = [
+export const COLUMNS: readonly [Pair, Pair, Pair, Pair] = [
   ['Tarayıcı simülatörleri', 'Simulators in the browser'],
   ['Çizim programları', 'Drawing programs'],
   ['SPICE programları', 'SPICE programs'],

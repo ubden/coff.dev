@@ -13,6 +13,7 @@
   "scripts": {
     "dev": "npm run dev -w @coff/desktop",
     "build": "npm run build -w @coff/desktop",
+    "site": "node site/build.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "items": "node tools/check-items.ts",

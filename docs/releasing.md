@@ -25,6 +25,10 @@ Versions before 1.0.0 and versions with a `-` are previews. They go to the previ
 
 `preview.json` and `stable.json` are files of the release `updates`, which is not a version. The program asks for one of them, eight seconds after the start and then every four hours, downloads the installer, checks its signature and waits for the person. Projects are saved before it closes and come back afterwards. The switches are on the page About.
 
+## The page
+
+[pages.yml](../.github/workflows/pages.yml) writes the page of the project after each push to `main` and after each release. The preview in the browser is the same program, built with `VITE_SITE=../`. For a look on your own computer run `VITE_SITE=../ npm run build`, then `npm run site`, and serve `site/dist`.
+
 ## Set up once
 
 | What | Where |

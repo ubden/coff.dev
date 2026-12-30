@@ -1,0 +1,13 @@
+.live { position: relative; height: 100%; }
+.live > .item-drawing { height: 100%; min-height: 0; }
+.live-open { position: absolute; left: 14px; top: 14px; z-index: 3; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px 0 10px; border: 1px solid var(--edge-strong); border-radius: 10px; background: var(--panel); color: var(--text); font-weight: 600; text-decoration: none; }
+.live-open:hover { border-color: var(--pick); }
+.live .ride > .gauges { top: 62px; }
+/* What the hand can move comes before the values of the pins. */
+.live .lesson-power { max-height: 32vh; }
+.live .lesson-power .now:has(.set-pins) { order: 1; }
+.screen.live-screen { grid-row: 1 / -1; overflow: hidden; }
+@media (max-width: 620px) {
+  .live .corner > .toggle, .live-open { font-size: 0; gap: 0; padding: 0 8px; }
+  .live .ride > .gauges { display: none; }
+}

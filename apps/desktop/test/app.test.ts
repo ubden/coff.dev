@@ -40,6 +40,7 @@ describe('addresses', () => {
     { screen: 'desk' },
     { screen: 'parts' },
     { screen: 'item', id: 'arduino/uno-r3' },
+    { screen: 'live', id: 'ball-game' },
     { screen: 'faults', query: 'rst:0x10 & "ğ" #1?' },
     { screen: 'lessons', id: 'first-light' },
     { screen: 'kits' },
