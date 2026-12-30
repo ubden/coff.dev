@@ -29,7 +29,7 @@ Versions before 1.0.0 and versions with a `-` are previews. They go to the previ
 
 | What | Where |
 |---|---|
-| Versions of the crates | `apps/desktop/src-tauri/Cargo.lock`, made with `cargo generate-lockfile`, or from the files of a run of the checks |
+| Versions of the crates | `apps/desktop/src-tauri/Cargo.lock`, changed with `cargo update` |
 | Public key for updates, made with `npx @tauri-apps/cli@2.13.1 signer generate -w <file outside of the repository>`. Without `-w` it shows the private key on the screen | `plugins.updater.pubkey` in `tauri.conf.json` |
 | Private key and its password | secrets `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` of the environment `release`, which only tags `v*` may use |
 | Identity in the Microsoft Store | variables `STORE_NAME`, `STORE_PUBLISHER`, `STORE_PUBLISHER_NAME`, from "Product identity" in Partner Center |
