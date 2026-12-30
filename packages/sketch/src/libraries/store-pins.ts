@@ -137,7 +137,7 @@ const NEW: LibClass = {
   methods: {
     ...shared,
     'bool begin_I2C(uint8_t address = 32)': (m: Machine, c: MorePins, address: number) => c.begin(m, address),
-    'bool begin_I2C(uint8_t address, TwoWire* wire)': (m: Machine, c: MorePins, address: number, wire: TwoWire) => c.begin(m, address, wire),
+    'bool begin_I2C(uint8_t address, TwoWire wire)': (m: Machine, c: MorePins, address: number, wire: TwoWire) => c.begin(m, address, wire),
     'void pinMode(uint8_t pin, uint8_t mode)': (m: Machine, c: MorePins, pin: number, mode: number) => c.mode(m, pin, mode),
     'uint8_t readGPIO(uint8_t port = 0)': (m: Machine, c: MorePins, port: number) => c.read(m, PORT + (port & 1)),
     'void writeGPIO(uint8_t levels, uint8_t port = 0)': (m: Machine, c: MorePins, v: number, port: number) => c.write(m, PORT + (port & 1), v),
@@ -157,10 +157,10 @@ const OLD: LibClass = {
   make: makeOne,
   methods: {
     ...shared,
-    'void begin(TwoWire* wire)': (m: Machine, c: MorePins, wire: TwoWire) => void c.begin(m, 0x20, wire),
+    'void begin(TwoWire wire)': (m: Machine, c: MorePins, wire: TwoWire) => void c.begin(m, 0x20, wire),
     // It wants the number that the legs make, from 0 to 7. Later versions also take the whole address.
     'void begin(uint8_t address = 0)': (m: Machine, c: MorePins, address: number) => void c.begin(m, 0x20 | (address & 7)),
-    'void begin(uint8_t address, TwoWire* wire)': (m: Machine, c: MorePins, address: number, wire: TwoWire) => void c.begin(m, 0x20 | (address & 7), wire),
+    'void begin(uint8_t address, TwoWire wire)': (m: Machine, c: MorePins, address: number, wire: TwoWire) => void c.begin(m, 0x20 | (address & 7), wire),
     'void pinMode(uint8_t pin, uint8_t mode)': (m: Machine, c: MorePins, pin: number, mode: number) => c.mode(m, pin, mode, true),
     'void pullUp(uint8_t pin, uint8_t on)': (m: Machine, c: MorePins, pin: number, on: number) => c.pullUp(m, pin, on),
     'uint8_t readGPIO(uint8_t port)': (m: Machine, c: MorePins, port: number) => c.read(m, PORT + (port & 1)),
@@ -280,8 +280,8 @@ const send = (change: (now: number, by: number) => number) => (m: Machine, c: Ei
 const EIGHT: LibClass = {
   make: {
     '(uint8_t address = 32)': (_m: Machine, address: number) => new EightPins(address),
-    '(uint8_t address, TwoWire* wire)': (_m: Machine, address: number, wire: TwoWire) => new EightPins(address, wire),
-    '(TwoWire* wire, uint8_t address)': (_m: Machine, wire: TwoWire, address: number) => new EightPins(address, wire),
+    '(uint8_t address, TwoWire wire)': (_m: Machine, address: number, wire: TwoWire) => new EightPins(address, wire),
+    '(TwoWire wire, uint8_t address)': (_m: Machine, wire: TwoWire, address: number) => new EightPins(address, wire),
     '(uint8_t address, int sda, int scl)': (_m: Machine, address: number, sda: number, scl: number) => new EightPins(address, undefined, [sda, scl]),
   },
   methods: {
@@ -337,7 +337,7 @@ export const ADAFRUIT_PCF8574: Library = {
       make: { '()': () => new EightPins(0x20) },
       methods: {
         'bool begin(uint8_t address = 32)': (m: Machine, c: EightPins, address: number) => c.beginAt(m, address),
-        'bool begin(uint8_t address, TwoWire* wire)': (m: Machine, c: EightPins, address: number, wire: TwoWire) => c.beginAt(m, address, wire),
+        'bool begin(uint8_t address, TwoWire wire)': (m: Machine, c: EightPins, address: number, wire: TwoWire) => c.beginAt(m, address, wire),
         // INPUT_PULLUP and INPUT both let the pin go: the weak plus is always there.
         'bool pinMode(uint8_t pin, uint8_t mode)': (m: Machine, c: EightPins, pin: number, mode: number) => (c.set(m, pin, Number(mode !== OUTPUT)), 1),
         'bool digitalWrite(uint8_t pin, bool level)': (m: Machine, c: EightPins, pin: number, on: number) => (c.set(m, pin, on), 1),

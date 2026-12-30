@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "seeed/grove-digital-pir",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Digital PIR Sensor",
+  "title": {"tr": "Küçük hareket sensörü (Grove Digital PIR)", "en": "Small motion sensor (Grove Digital PIR)"},
+  "category": "sensor",
+  "summary": {"tr": "Hareket algılayan en küçük Grove modülü, yalnız 2 x 2 cm. Ayar vidası yoktur; tak, 1 ya da 0 oku. Masa altı lambası ya da oyuncak için yer kaplamaz.", "en": "The smallest Grove module that notices movement, only 2 x 2 cm. It has no screws to set: plug it in and read 1 or 0. It fits into a desk lamp or a toy."},
+  "chip": "BS312",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Digital PIR Sensor", "Grove mini PIR", "BS312", "101020793", "PIR", "hareket sensörü", "mini PIR", "motion"],
+  "size": [20, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L19.2 21.92A0.8 0.8 0 0 0 20 21.12L20 14.62A0.3 0.3 0 0 0 19.7 14.32A2.42 2.42 0 0 1 19.7 9.52A0.3 0.3 0 0 0 20 9.22L20 2.72A0.8 0.8 0 0 0 19.2 1.92L12.1 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [3.65, 14.92], "kind": "output", "style": "socket", "side": "left", "functions": ["Motion"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "4,7 kΩ dirençle VCC gerilimine çekilir. LED ya da röle süremez, yalnız bir pine bağla.", "en": "A 4.7 kΩ resistor pulls it up to VCC. It cannot drive an LED or a relay, connect it to a pin only."}, "source": "sch"}]},
+    {"id": "NC", "at": [3.65, 12.92], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde hiçbir yere bağlı değildir, boş kalır.", "en": "It is connected to nothing on this module and stays free."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [3.65, 10.92], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Sinyal pini bu gerilime kadar çıkar. ESP32 ya da Pico gibi 3,3 V kartlarda 3,3 V ver; 5 V verirsen kartın pinini bozabilirsin.", "en": "The signal pin rises up to this voltage. With 3.3 V boards such as the ESP32 or Pico use 3.3 V; 5 V can damage the pin of the board."}, "source": "sch"}]},
+    {"id": "GND", "at": [3.65, 8.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.92], "d": 2.2},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [4.26, 4.27], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.78, 4.27], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [7.4, 4.27], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.72, 4.15], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [18.28, 4.15], "rot": 90},
+    {"use": "sot23", "id": "reg", "pins": 3, "at": [13.86, 4.1], "rot": 180, "title": {"tr": "Regülatör (XC6206, 3,3 V)", "en": "Regulator (XC6206, 3.3 V)"}, "info": {"tr": "Algılayıcıyı 3,3 V ile besler. Modül bu yüzden 3 ile 5 V arasında çalışır.", "en": "It feeds the detector with 3.3 V. That is why the module runs on 3 to 5 V."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.15, 19.67], "rot": 90},
+    {"use": "sot23", "id": "shift", "pins": 3, "at": [15.74, 19.67], "rot": 270, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "Algılayıcının 3,3 V’luk sinyalini VCC gerilimine çıkarır.", "en": "It lifts the 3.3 V signal of the detector to the voltage of VCC."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [18.28, 19.64], "rot": 90},
+    {"use": "silk-frame", "at": [13.81, 11.92], "w": 11.2, "h": 11.2, "r": 5.6, "width": 0.15},
+    {"use": "lens", "id": "lens", "hand": "feel:motion", "at": [13.81, 11.92], "d": 10.4, "title": {"tr": "Mercek", "en": "Lens"}, "info": {"tr": "Altında ısı algılayıcısı ve çipi tek parça durur. 100 derecelik açıyla 3,2 ile 12 metre arasını görür.", "en": "Below it sit the heat detector and its chip in one piece. It sees an angle of 100 degrees, 3.2 to 12 metres far."}},
+    {"use": "block", "id": "socket", "at": [3.95, 11.92], "w": 5, "h": 10, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [1.9, 11.92], "w": 0.9, "h": 10, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.95, 7.37], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.95, 16.47], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.1, 8.67], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.1, 15.17], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.65, 8.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.65, 10.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.65, 12.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.65, 14.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "silk-text", "at": [7.3, 15.4], "text": "SIG", "size": 0.76, "rot": 270},
+    {"use": "silk-text", "at": [7.3, 13.2], "text": "NC", "size": 0.76, "rot": 270},
+    {"use": "silk-text", "at": [7.3, 11], "text": "VCC", "size": 0.76, "rot": 270},
+    {"use": "silk-text", "at": [7.3, 8.5], "text": "GND", "size": 0.76, "rot": 270}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "wiki", "where": "Specification, voltage range 3V–5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, voltage range 3V–5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}}
+  },
+  "senses": [{"id": "motion"}],
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "motion", "at": [[0, 0], [1, 1]], "share": true, "ohms": 4700, "sinks": 10}}, "source": "sch", "where": "R2 4.7 kΩ from SIG to VCC behind the level shifter Q1; the 10 Ω of the switched-on transistor are assumed"},
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli bir dijital pine bağla. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a digital pin. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Güç verdikten sonra birkaç saniye bekle ve ilk değerleri sayma. Algılayıcı önce odanın ısısına alışır.", "en": "Wait some seconds after power-on and ignore the first values. The detector gets used to the warmth of the room first."}, "pins": ["VCC", "SIG"]},
+    {"text": {"tr": "Kutuya koyacaksan merceğin önü açık kalsın. Cam ve kalın plastik vücut ısısını geçirmez.", "en": "If you put it into a case, leave the lens uncovered. Glass and thick plastic do not let the warmth of a body through."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Digital PIR Sensor, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Digital-PIR-Sensor/", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "Grove - Digital PIR Sensor, schematic, Seeed Studio", "url": "https://files.seeedstudio.com/products/101020793/document/Hardware_Schematic_SCH.pdf", "accessed": "2026-12-30"},
+    {"id": "brd", "title": "Grove - Digital PIR Motion Sensor v1.0, board file, Seeed Studio", "url": "https://files.seeedstudio.com/products/101020793/document/Grove_Digital_PIR_Motion_Sensor_eagle.zip", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Places of the lens, the socket, all small parts and the printed names: read from the board file of version 1.0. Outline of the Grove system. Look of the lens: photo on the wiki page. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "How long SIG stays at 1 after a movement is not on the page, so the bench follows the movement at once. The current of the module is not named either."}
+}

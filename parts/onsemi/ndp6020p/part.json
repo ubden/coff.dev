@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/ndp6020p",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "NDP6020P",
+  "title": {"tr": "P kanal MOSFET (NDP6020P)", "en": "P-channel MOSFET (NDP6020P)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Kartın piniyle doğrudan açılan P kanallı MOSFET; 3,3 V'luk kartta da çalışır. Pilli bir projede sensörlerin ya da servonun artı beslemesini kesmek için uygundur. 12 V'luk devrede kullanılmaz.", "en": "A P-channel MOSFET that a board pin opens directly, on a 3.3 V board too. It suits cutting the plus supply of sensors or a servo in a battery project. It is not for 12 V circuits."},
+  "aliases": ["MOSFET", "transistör", "transistor", "P-channel", "P kanal", "PMOS", "high side switch", "artı taraf anahtarı", "anahtar", "logic level", "6020P", "NDB6020P", "TO-220", "3.3 V", "5 V", "pil tasarrufu", "power saving", "servo", "sensör"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 8, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-source voltage, continuous ±8 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "danger", "text": {"tr": "S'den en çok 8 V uzakta olabilir. 12 V'luk bir devrede kullanma; G ile S arasında 12 V oluşur ve MOSFET bozulabilir.", "en": "It may be 8 V away from S at most. Do not use it in a 12 V circuit; there would be 12 V between G and S, which can destroy the MOSFET."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir. MOSFET açılınca akım S'den girer, buradan çıkar.", "en": "The plus end of the load goes here, its minus end to GND. When the MOSFET opens the current enters at S and leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kartın sinyal gerilimine bağlanır: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3. Akım buradan girer.", "en": "Connects to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board. The current enters here."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "3,3 V'luk kartta S'yi 5 V'a bağlama. Pin 1 iken bile G, S'den 1,7 V aşağıda kalır ve MOSFET kapanmaz.", "en": "On a 3.3 V board do not connect S to 5 V. Even with the pin at 1, G stays 1.7 V below S and the MOSFET does not switch off."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["NDP6020P"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Görünüşü IRF9540N ile aynıdır ama G'si çok daha hassastır: yalnız 8 V'a dayanır. Metal sırt D bacağına bağlıdır. Üreticisi artık yapmıyor, eski stoktan bulunur.", "en": "It looks the same as the IRF9540N, but its G is much more delicate: it survives only 8 V. The metal back is connected to leg D. Its maker has stopped making it, so look for old stock."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 2.5, "source": "datasheet", "where": "page 2, On Characteristics, static drain-source on-resistance, 0.075 Ω max at VGS = -2.5 V, ID = -10 A", "when": {"tr": "Üreticinin değer verdiği en düşük gerilim: G, S'den 2,5 V aşağıdayken en çok 0,075 Ω. 4,5 V'ta 0,05 Ω'a iner.", "en": "The lowest voltage the maker gives a value for: 0.075 Ω at most with G 2.5 V below S. At 4.5 V it falls to 0.05 Ω."}},
+    "switchMilliampsMax": {"value": 24000, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, drain current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 3 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink do not go above 3 A."}},
+    "switchVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, drain-source voltage: -20 V", "when": {"tr": "S ile D arasında, MOSFET kapalıyken. Kesin üst sınırdır; G ile S arasındaki 8 V sınırı bundan önce gelir.", "en": "Between S and D while the MOSFET is off. The absolute upper edge; the 8 V limit between G and S comes first."}},
+    "thresholdVolts": {"value": 0.7, "source": "datasheet", "where": "page 2, On Characteristics, gate threshold voltage at ID = -250 µA, typ: -0.7 V", "when": {"tr": "Tipik: G, S'den bu kadar düşük olunca açılmaya başlar. 0,4 V ile 1 V arasında değişir.", "en": "Typical: it starts to open when G is this much lower than S. It lies between 0.4 V and 1 V."}},
+    "onOhms": {"value": 0.064, "source": "datasheet", "where": "page 2, On Characteristics, static drain-source on-resistance at VGS = -2.5 V, ID = -10 A, typ", "when": {"tr": "G, S'den 2,5 V düşükken tipik. En çok 0,075 Ω.", "en": "Typical with G 2.5 V lower than S. At most 0.075 Ω."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "S'yi kartın sinyal gerilimine bağla: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3. Sensörlerin VCC'si D'ye, GND'si doğrudan kartın GND'sine gelir.", "en": "Connect S to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board. VCC of the sensors goes to D, their GND straight to GND of the board."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Kartın pinini G'ye bağla. G ile S arasına 10 kΩ koy: kart açılırken pin boştadır, bu direnç MOSFET'i kapalı tutar.", "en": "Connect the board pin to G. Put 10 kΩ between G and S: the pin is floating while the board starts, and this resistor keeps the MOSFET off."}, "pins": ["G", "S"]},
+    {"text": {"tr": "Programda ters düşün: ölçmeden önce pine 0 yaz, uyumadan önce 1 yaz.", "en": "Think the other way round in the program: write 0 to the pin before you measure and 1 before you go to sleep."}, "pins": ["G"]},
+    {"text": {"tr": "Neden IRF9540N değil? Onun direnci 10 V için verilmiştir. Buna 2,5 V yeter, çünkü üretici 2,5 V için de değer verir.", "en": "Why not an IRF9540N? Its resistance is given for 10 V. For this one 2.5 V are enough, because the maker gives a value for 2.5 V too."}, "pins": ["G", "S"]},
+    {"text": {"tr": "Isı: 2 A'de 2 × 2 × 0,075 = 0,3 W. Kartın 5V pini bu kadar akımı veremeyebilir; büyük yükü 5 V'luk ayrı kaynaktan besle.", "en": "Heat: at 2 A it is 2 × 2 × 0.075 = 0.3 W. The 5V pin of the board may not give that much; feed a big load from a separate 5 V supply."}, "pins": ["S", "D"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "NDP6020P, NDB6020P P-channel logic level enhancement mode field effect transistor datasheet, onsemi (NDP6020P/D, Rev. 3, September 2017)", "url": "https://www.onsemi.com/pdf/datasheet/ndp6020p-d.pdf", "accessed": "2026-12-30"},
+    {"id": "irf9540n", "title": "IRF9540NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-17)", "url": "https://www.infineon.com/dgdl/irf9540npbf.pdf?fileId=5546d462533600a4015355e611051985", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet NDP6020P/D: page 1 (leg order G, D, S and tab = drain in the drawing of the TO-220). The sheet has no measures; the size is that of a usual TO-220. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet carries the mark \"obsolete\", so the part is only found as old stock. The maker writes the values with a minus sign, here they stand without it. The 3 A are judged from 62.5 °C/W (page 3). The 10 kΩ and the use for saving battery power are common practice."}
+}

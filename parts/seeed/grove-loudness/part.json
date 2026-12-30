@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "seeed/grove-loudness",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Loudness Sensor",
+  "title": {"tr": "Ses düzeyi sensörü (Grove Loudness Sensor)", "en": "Loudness sensor (Grove Loudness Sensor)"},
+  "category": "sensor",
+  "summary": {"tr": "Ses dalgasını değil, sesin ne kadar yüksek olduğunu verir. Bu yüzden tek ölçümle bile anlamlı bir sayı okursun. Sınıfta gürültü göstergesi yapmak için uygundur; mavi vidası duyarlığını ayarlar.", "en": "It gives how loud the sound is, not the wave itself. So even a single reading makes sense. Good for a noise display in a classroom; the blue screw sets how sensitive it is."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Loudness Sensor", "loudness", "gürültü ölçer", "ses düzeyi", "noise level", "mikrofon", "microphone"],
+  "size": [24.2, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M2.1 7.8A0.1 0.1 0 0 1 2 7.9A2 2 0 0 0 0 9.9L0 10.1A2 2 0 0 0 2 12.1A0.1 0.1 0 0 1 2.1 12.2L2.1 19.2A0.8 0.8 0 0 0 2.9 20L9.9 20A0.1 0.1 0 0 0 10 19.9A2 2 0 0 1 12 17.9L12.2 17.9A2 2 0 0 1 14.2 19.9A0.1 0.1 0 0 0 14.3 20L21.3 20A0.8 0.8 0 0 0 22.1 19.2L22.1 12.2A0.1 0.1 0 0 1 22.2 12.1A2 2 0 0 0 24.2 10.1L24.2 9.9A2 2 0 0 0 22.2 7.9A0.1 0.1 0 0 1 22.1 7.8L22.1 0.8A0.8 0.8 0 0 0 21.3 0L14.3 0A0.1 0.1 0 0 0 14.2 0.1A2 2 0 0 1 12.2 2.1L12 2.1A2 2 0 0 1 10 0.1A0.1 0.1 0 0 0 9.9 0L2.9 0A0.8 0.8 0 0 0 2.1 0.8L2.1 7.8Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [5.75, 7], "kind": "output", "style": "socket", "side": "left", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "47 kΩ direnç ve 1 µF kondansatörden geçer. Bu ikisi dalgayı düzleştirir, değer sesi biraz gecikmeyle izler.", "en": "It passes a 47 kΩ resistor and a 1 µF capacitor. These two smooth the wave, so the value follows the sound a little late."}, "source": "sch"}]},
+    {"id": "NC", "at": [5.75, 9], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde hiçbir yere bağlı değildir, boş kalır.", "en": "It is connected to nothing on this module and stays free."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [5.75, 11], "kind": "supply", "style": "socket", "side": "left", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Üretici en az 3,5 V yazar, yani 3,3 V yetmez. ESP32 ya da Pico ile 5 V verirsen SIG ile GND arasına 470 kΩ direnç koy; modüldeki 47 kΩ ile birlikte sinyali 3,3 V’un altında tutar.", "en": "The maker names at least 3.5 V, so 3.3 V is not enough. If you feed it 5 V beside an ESP32 or Pico, put 470 kΩ between SIG and GND; together with the 47 kΩ on the module this keeps the signal below 3.3 V."}, "source": "wiki"}]},
+    {"id": "GND", "at": [5.75, 13], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [22.1, 10], "d": 2.2},
+    {"use": "mounting-hole", "at": [2.1, 10], "d": 2.2},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [12.22, 15.97], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [6.64, 16.48]},
+    {"use": "chip", "id": "u1", "at": [10.96, 10.38], "rot": 270, "w": 3.9, "h": 4.9, "sides": [4, 0], "pitch": 1.27, "height": 1.6, "text": ["LM2904"], "title": {"tr": "Yükselteç (LM2904)", "en": "Amplifier (LM2904)"}, "info": {"tr": "Mikrofonun küçük sinyalini büyütür. Ne kadar büyüteceğini mavi vida belirler.", "en": "It makes the small signal of the microphone larger. The blue screw decides by how much."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [10.57, 15.97], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [16.55, 8.61], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [14.77, 8.73], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [12.99, 5.3]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [9.05, 4.41], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.57, 4.41], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [9.05, 15.97], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [12.99, 3.66]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [18.06, 8.61], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.75, 2.38]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.75, 4.04]},
+    {"use": "trimmer", "id": "pot", "at": [18.45, 3.6], "w": 7, "h": 6.8, "tone": "#2f6fd0", "title": {"tr": "Duyarlık vidası", "en": "Sensitivity screw"}, "info": {"tr": "Sessizken sıfıra yakın, konuşunca yarıya yakın okuyacak kadar çevir.", "en": "Turn it until you read near zero in silence and about half when somebody speaks."}},
+    {"use": "can", "id": "mic", "hand": "feel:loudness", "at": [17.5, 14.4], "d": 9.4, "height": 6.5, "mesh": true, "title": {"tr": "Mikrofon", "en": "Microphone"}, "info": {"tr": "Sesi yakalayan parça. Üstünü kapatma, sesi boğar.", "en": "The part that catches the sound. Do not cover it, that muffles the sound."}},
+    {"use": "block", "id": "socket", "at": [5.45, 10], "w": 5, "h": 10, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [7.5, 10], "w": 0.9, "h": 10, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [5.45, 5.45], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [5.45, 14.55], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.3, 6.75], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.3, 13.25], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [5.75, 7], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [5.75, 9], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [5.75, 11], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [5.75, 13], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.5, "source": "wiki", "where": "Specifications, voltage 3.5~10 VDC"},
+    "supplyVoltsMax": {"value": 10, "source": "wiki", "where": "Specifications, voltage 3.5~10 VDC", "when": {"tr": "Modülün dayandığı üst uç. Kartınla kullanırken 5 V ver, yoksa sinyal kartın pinine fazla gelir.", "en": "The upper end for the module. Use 5 V together with your board, or the signal gets too high for its pin."}}
+  },
+  "senses": [{"id": "loudness"}],
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "loudness", "at": [[0, 0], [100, 3.5]], "ohms": 47000}}, "source": "sch", "where": "R6 47 kΩ and C3 1 µF behind the amplifier, which rests at GND. The top is 1.5 V below the 5 V supply (LM2904, datasheet page 6, high-level output voltage). The straight line in between is assumed, the maker names no curve"},
+  "guide": [
+    {"text": {"tr": "Kırmızı teli 5V, siyah teli GND pinine bağla.", "en": "Connect the red wire to 5V and the black wire to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli gerilim ölçebilen bir pine bağla, Uno kartında örneğin A0 pinine. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a pin that can measure a voltage, for example A0 on an Uno. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Ortam sessizken bir sayı oku ve aklında tut. Bundan belirgin biçimde büyük her değer sestir.", "en": "Read a number in silence and remember it. Every value clearly above it is sound."}, "pins": ["SIG"]},
+    {"text": {"tr": "Değer hep en üstteyse mavi vidayı biraz geri çevir.", "en": "If the value always sits at the top, turn the blue screw back a little."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Loudness Sensor, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Loudness_Sensor/", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "Grove - Loudness Sensor v0.9b, Eagle files, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Loudness_Sensor/res/Grove%20-%20Loudness%20Sensor%20Eagle%20File_v0.9b.zip", "accessed": "2026-12-30"},
+    {"id": "lm2904", "title": "LM358 and LM2904 datasheet, Texas Instruments (copy at Seeed), page 6, high-level output voltage", "url": "https://files.seeedstudio.com/wiki/Grove_Light_Sensor/res/LM358.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline, holes and places of the parts: read from the board file of version 0.9b. Order of the wires: board file and the photo with the cable plugged in. Microphone, blue screw and colours: photo on the wiki page. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Which value belongs to which loudness in decibels is not named; the straight line is assumed. The screw cannot be turned in the app. The current of the module is not on the page."}
+}

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "sparkfun/ws2812b-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun RGB LED Breakout - WS2812B",
+  "title": {"tr": "Tek renkli piksel (SparkFun WS2812B)", "en": "Single colour pixel (SparkFun WS2812B)"},
+  "category": "module",
+  "summary": {"tr": "Breadboard'a takılan tek bir NeoPixel ışığı. Üç bacağıyla üç PWM pini isteyen RGB LED'in yerine bir pinle bütün renkleri verir. Bir durum ışığı için idealdir; kartları yan yana dizip kendi boyunda bir şerit de yapabilirsin.", "en": "One NeoPixel light for the breadboard. An RGB LED needs three PWM pins, this one makes every colour from a single pin. It suits a status light, and you can line up several boards to make a strip of your own length."},
+  "chip": "WS2812B",
+  "aliases": ["BOB-13282", "13282", "NeoPixel", "WS2812", "RGB LED", "adreslenebilir LED", "addressable LED", "piksel", "pixel", "renkli ışık"],
+  "size": [17.78, 12.7],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "5V", "at": [1.27, 6.35], "kind": "supply", "side": "left", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Tek ışık beyazda en çok 60 mA kadar çeker, kartının 5 V pini yeter. On kartta 600 mA olur, ayrı kaynak kullan.", "en": "One light at full white takes about 60 mA at most, the 5 V pin of your board is enough. Ten boards take 600 mA, use a separate supply."}, "source": "guide"}]},
+    {"id": "DI", "at": [1.27, 8.89], "kind": "input", "side": "left", "functions": ["Data in"], "notes": [{"level": "caution", "text": {"tr": "Kartının herhangi bir dijital pinine bağlanır. DO ile karıştırma, veri yalnız DI ucundan girer.", "en": "Goes to any digital pin of your board. Do not mix it up with DO, data only goes in at DI."}, "source": "product"}]},
+    {"id": "GND", "at": [1.27, 11.43], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "5V2", "label": "5V", "at": [16.51, 6.35], "kind": "supply", "side": "right", "optional": true, "functions": ["5 V"]},
+    {"id": "DO", "at": [16.51, 8.89], "kind": "output", "side": "right", "optional": true, "functions": ["Data out"], "notes": [{"level": "info", "text": {"tr": "İkinci kartın DI pinine bağlanır. Tek kartta boş kalır.", "en": "Goes to DI of the second board. With one board it stays open."}, "source": "product"}]},
+    {"id": "GND2", "label": "GND", "at": [16.51, 11.43], "kind": "ground", "side": "right", "optional": true, "functions": ["GND"]}
+  ],
+  "joined": [["5V", "5V2"], ["GND", "GND2"]],
+  "drawing": [
+    {"use": "passive", "kind": "c", "size": "0603", "at": [4.45, 9.09], "rot": -90},
+    {"use": "mounting-hole", "at": [15.24, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "rgb-led", "size": 5, "at": [8.89, 8.48], "id": "led0", "light": "light:0", "title": {"tr": "Renkli ışık", "en": "Colour light"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Her renk 0 ile 255 arasında ayarlanır.", "en": "It holds a red, a green and a blue light and a small chip. Each colour is set between 0 and 255."}},
+    {"use": "silk-text", "at": [14.24, 6.42], "text": "5V", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [3.31, 8.99], "text": "DI", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [13.79, 11.53], "text": "GND", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [3.31, 6.45], "text": "5V", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [14.25, 8.96], "text": "DO", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [3.6, 11.53], "text": "GND", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [8.15, 3.3], "text": "WS2812B", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [8.52, 4.7], "text": "Breakout", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "chip", "where": "Electrical characteristics are given for VDD = 4.5 to 5.5 V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.3, "source": "chip", "where": "Absolute maximum ratings, power supply voltage +3.5 to +5.3 V", "when": {"tr": "Dayandığı en uç gerilim, çalışma değeri değildir. 5 V ver.", "en": "The very edge it survives, not a working value. Give it 5 V."}},
+    "supplyMilliamps": {"value": 20, "source": "guide", "where": "Each breakout board can pull about 60mA, 20mA per color channel", "when": {"tr": "Tek renk tam parlaklıkta yanarken.", "en": "With one colour at full brightness."}},
+    "supplyMilliampsPeak": {"value": 60, "source": "guide", "where": "With every single LED on at full brightness each breakout board can pull about 60mA", "when": {"tr": "Tam parlaklıkta beyazken.", "en": "At full brightness white."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "chip", "where": "Electrical characteristics, input voltage level VIH: 0.7 VDD", "when": {"tr": "5 V besleme ile. 3,3 V'luk kart çoğu zaman çalışır ama kesin değildir.", "en": "With a 5 V supply. A 3.3 V board often works, but that is not certain."}},
+    "ioVoltsMax": {"value": 5.5, "source": "chip", "where": "Absolute maximum ratings, input voltage -0.5 to VDD+0.5", "when": {"tr": "5 V besleme ile dayandığı en uç değer. Normalde 5 V sinyal ver.", "en": "The very edge it survives with a 5 V supply. Normally give it a 5 V signal."}}
+  },
+  "works": {"as": "ws2812", "pins": {"data": "DI", "next": "DO"}, "source": "chip", "where": "Data transmission method, composition of 24 bit data"},
+  "guide": [
+    {"text": {"tr": "Soldaki 5V'u 5 V'a, GND'yi GND'ye, DI'yi bir dijital pine bağla.", "en": "Connect 5V on the left to 5 V, GND to GND and DI to a digital pin."}, "pins": ["5V", "GND", "DI"]},
+    {"text": {"tr": "Adafruit_NeoPixel kitaplığında ışık sayısını 1 yap, rengi ayarla ve show() yaz.", "en": "Set the number of lights to 1 in the Adafruit_NeoPixel library, set the colour and call show()."}},
+    {"text": {"tr": "İkinci kartı ekle: soldakinin DO'su sağdakinin DI'sine gelir, 5V ve GND karşı karşıya gelir. Sayıyı 2 yap.", "en": "Add a second board: DO of the left one meets DI of the right one, 5V and GND meet as well. Set the number to 2."}, "pins": ["DO", "5V2", "GND2"]},
+    {"text": {"tr": "Işık çok parlaktır, gözüne yakınsa 20-30 gibi küçük sayılar kullan.", "en": "The light is very bright; close to your eyes use small numbers such as 20 to 30."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun RGB LED Breakout - WS2812B, BOB-13282, SparkFun", "url": "https://www.sparkfun.com/products/13282", "accessed": "2026-12-30"},
+    {"id": "guide", "title": "WS2812 Breakout Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/ws2812-breakout-hookup-guide/all", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "WS2812B data sheet, Worldsemi, copy at SparkFun", "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/WS2812B.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun WS2812 breakout, open Eagle files, SparkFun", "url": "https://github.com/sparkfun/WS2812_Breakout", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The data sheet gives 4.5 to 5.5 V for the electrical values but 5.3 V as the highest supply; the stricter one is used. The hookup guide speaks of 3.3 V to about 5 V in one place and of about 5 V in another; the data sheet is followed."}
+}

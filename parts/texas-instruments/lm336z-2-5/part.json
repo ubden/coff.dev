@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm336z-2-5",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM336Z-2.5",
+  "title": {"tr": "İnce ayarlı 2,5 V referans (LM336)", "en": "2.5 V reference with fine trim (LM336)"},
+  "category": "semiconductor",
+  "summary": {"tr": "2,5 V tutan ve küçük bir potansiyometreyle tam değerine getirilen parça. Elinde iyi bir multimetre varsa çok doğru bir ölçüm noktası yaparsın. Ayarlamazsan 2,39 V ile 2,59 V arasında bir yerde durur.", "en": "A part that holds 2.5 V and is brought to the exact value with a small potentiometer. With a good multimeter at hand you make a very exact measuring point. If you do not trim it, it sits somewhere between 2.39 V and 2.59 V."},
+  "aliases": ["LM336", "LM136", "336", "LM336Z-2.5/NOPB", "gerilim referansı", "voltage reference", "shunt", "zener", "ayar", "trim", "2.5V", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "ADJ", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "optional": true, "notes": [{"level": "info", "text": {"tr": "İnce ayar bacağı. 10 kΩ potansiyometrenin orta ucu buraya gelir. Ayar yapmayacaksan boş kalabilir.", "en": "The leg for the fine trim. The middle end of a 10 kΩ potentiometer goes here. If you do not trim it can stay free."}, "source": "datasheet"}]},
+    {"id": "+", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve parça yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the part burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tutulan yaklaşık 2,5 V burada durur. İçinden en az 0,4 mA geçmeli.", "en": "The held voltage of about 2.5 V is found here. At least 0.4 mA have to flow through it."}, "source": "datasheet"}]},
+    {"id": "-", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "It connects to GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LM336", "Z2.5"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "LM4040'tan eskidir ve daha çok akım ister, ama onda olmayan bir vidası vardır: ayar ucu. Bir saati ileri geri alır gibi gerilimi yaklaşık 0,1 V oynatırsın.", "en": "It is older than the LM4040 and wants more current, but it has a screw the other one lacks: the trimming leg. You move the voltage by about 0.1 V as you would set a clock."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10, "source": "datasheet", "where": "page 1, features: operating current 400 µA to 10 mA; page 3, Absolute Maximum Ratings, reverse current 15 mA", "when": {"tr": "Artı bacaktan geçen akım, çalışma aralığının üst ucu. 15 mA kesin üst sınırdır. En az 0,4 mA geçmeli.", "en": "The current through the plus leg, the top end of the working range. 15 mA is the absolute upper edge. At least 0.4 mA have to flow."}}
+  },
+  "works": {"as": "shunt", "pins": {"cathode": "+", "anode": "-", "reference": "+"}, "volts": 2.49, "source": "datasheet", "where": "page 4, reverse breakdown voltage of the LM336 at 1 mA, 25 °C, typical (2.390 to 2.590 V)"},
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, +, −.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: ADJ, +, −."}, "pins": ["ADJ", "+", "-"]},
+    {"text": {"tr": "5 V → 2,2 kΩ → artı bacak, eksi bacak → GND bağla. Dirençten yaklaşık 1,1 mA geçer.", "en": "Connect 5 V → 2.2 kΩ → plus leg and minus leg → GND. About 1.1 mA flow through the resistor."}, "pins": ["+", "-"]},
+    {"text": {"tr": "10 kΩ potansiyometrenin iki dış ucunu artı ve eksi bacağa, orta ucunu ADJ'ye bağla.", "en": "Connect the two outer ends of a 10 kΩ potentiometer to the plus and minus legs and its middle end to ADJ."}, "pins": ["ADJ", "+", "-"]},
+    {"text": {"tr": "Artı bacaktaki gerilimi multimetreyle ölç ve potansiyometreyi 2,490 V görene kadar çevir. Üretici sıcaklık ölçümlerini de bu değerde yapmıştır.", "en": "Measure the voltage at the plus leg with a multimeter and turn the potentiometer until you see 2.490 V. The maker did its temperature measurements at this value too."}, "pins": ["+", "ADJ"]},
+    {"text": {"tr": "Sonra artı bacağı kartın analog pinine bağla ve okuduğun sayıyı bir kenara yaz. İleride ölçümlerini bununla karşılaştır.", "en": "Then connect the plus leg to an analog pin of the board and write down the number you read. Compare your measurements with it later."}, "pins": ["+"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM136-2.5-N, LM236-2.5-N, LM336-2.5-N 2.5V reference diode datasheet, Texas Instruments (SNVS749F, revised April 2013)", "url": "https://www.ti.com/lit/ds/symlink/lm336-2.5-n.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNVS749F, page 1, Figure 1 (package LP, shown there from below). Print: page 14. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The plus leg is listed as a supply because the behaviour asks for such a pin; no supply voltage is given on purpose, a resistor belongs in between. The calculation does not move the voltage with ADJ. That ADJ may stay free is read from the test circuits, not from a sentence."}
+}

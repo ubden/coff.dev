@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "texas-instruments/op07cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "OP07CP",
+  "title": {"tr": "Çok doğru yükselteç (OP07)", "en": "Very exact op amp (OP07)"},
+  "category": "chip",
+  "summary": {"tr": "Kendi hatası çok küçük olan tekli yükselteç: yaklaşık 0,06 mV. LM358'de bu 3 mV kadardır. Termokupl ya da tartı hücresi gibi binde birkaç volt veren sensörler için seçilir. Hızlı değildir, ses için uygun olmaz.", "en": "A single amplifier with a very small error of its own: about 0.06 mV. An LM358 has about 3 mV. It is chosen for sensors that give a few thousandths of a volt, such as thermocouples or load cells. It is not fast and not for sound."},
+  "aliases": ["OP07", "OP07C", "OP-07", "OP07D", "hassas", "precision", "low offset", "termokupl", "thermocouple", "tartı", "load cell", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "N1", "label": "OFFSET N1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarının ilk bacağı. Boş kalabilir; bu çip zaten çok doğrudur.", "en": "The first leg for setting zero. It can stay free; this chip is very exact anyway."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Artı giriş. Sinyal iki besleme ucundan da en az 2 V içeride kalmalı. Tek beslemede 0 V'a yakın bir sensörü okuyamaz.", "en": "The plus input. The signal must stay at least 2 V inside both supply ends. With a single supply it cannot read a sensor near 0 V."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [8.02, 8.89], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Toplam 6 V ile 36 V arası ister. İki 9 V pille (±9 V) kullan.", "en": "It wants 6 V to 36 V in total. Use it with two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "N2", "label": "OFFSET N2", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarının ikinci bacağı. Boş kalabilir.", "en": "The second leg for setting zero. It can stay free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["OP07CP"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Kuyumcu terazisi gibidir: çok küçük farkları görür ama tartması biraz sürer. Kaba işler için LM358 yeter.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like the scales of a jeweller: it sees tiny differences but takes its time. For rough work an LM358 will do."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage 6 to 36 V (±3 to ±18 V), min", "when": {"tr": "V+ ile V- arasında, yani ±3 V. Girişlerin 2 V payı yüzünden ±9 V daha rahattır.", "en": "Between V+ and V-, that is ±3 V. Because the inputs need 2 V of room ±9 V is more comfortable."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage 6 to 36 V (±3 to ±18 V), max", "when": {"tr": "V+ ile V- arasında, yani ±18 V. 44 V'un üstü çipi bozabilir.", "en": "Between V+ and V-, that is ±18 V. More than 44 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 5, "source": "datasheet", "where": "page 6, Electrical Characteristics, power dissipation at ±15 V, no load, 150 mW max (80 mW typical), divided by 30 V", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok; tipik olarak 2,7 mA.", "en": "At most, at ±15 V with nothing at the output; 2.7 mA are typical."}},
+    "ioVoltsMax": {"value": 30, "ofSupply": 1, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, note 4: the input voltage must not exceed the supply voltage or 15 V, whichever is less", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi, en çok 30 V.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage, 30 V at most."}},
+    "ioMilliampsSafe": {"value": 6, "source": "datasheet", "where": "page 6, Electrical Characteristics, output voltage swing with 2 kΩ at ±15 V: ±12.8 V typical", "when": {"tr": "±15 V beslemede; bu akımda çıkış tipik olarak uçlara 2,2 V kala durur.", "en": "With a ±15 V supply; at this current the output typically stops 2.2 V before the ends."}},
+    "bandwidthKilohertz": {"value": 600, "source": "datasheet", "where": "page 6, Electrical Characteristics, unity gain bandwidth, typical 0.6 MHz"},
+    "noiseNanovolts": {"value": 9.8, "source": "datasheet", "where": "page 5, Electrical Characteristics, input voltage noise density at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.13, "source": "datasheet", "where": "page 5, Electrical Characteristics, input current noise density at 1 kHz, typical"}
+  },
+  "works": {"as": "amplifiers", "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]}, "drive": [{"supply": 30, "high": [[1.9, 0], [2, 1.3], [2.2, 6.4], [3, 12]], "low": [[1.9, 0], [2, 1.3], [2.2, 6.4], [3, 12]]}], "source": "datasheet", "where": "page 6, output voltage swing ±13 V at 10 kΩ, ±12.8 V at 2 kΩ, ±12 V at 1 kΩ, typical at ±15 V"},
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Termokuplun artı telini IN+ bacağına, eksi telini GND'ye bağla. Tipik bir K tipi her 1 °C için yaklaşık 0,04 mV verir.", "en": "Connect the plus wire of a thermocouple to IN+ and its minus wire to GND. A typical type K gives about 0.04 mV for each 1 °C."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT ile IN- arasına 100 kΩ, IN- ile GND arasına 1 kΩ koy. Kazanç 101 olur; 1 °C çıkışta yaklaşık 4 mV eder.", "en": "Put 100 kΩ between OUT and IN- and 1 kΩ between IN- and GND. The gain is 101; 1 °C is about 4 mV at the output."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "Çıkışı önce multimetreyle ölç. Karta bağlamadan önce eksiye inmediğinden ve kartın dayandığı gerilimi geçmediğinden emin ol.", "en": "Measure the output with a multimeter first. Before you connect a board make sure it does not go below zero and not above what the board stands."}, "pins": ["OUT"]},
+    {"text": {"tr": "LM358 aynı devrede 3 mV'luk kendi hatasını da 101 ile büyütürdü: çıkış 0,3 V, yani 75 °C şaşardı. Bu çipte sapma 1,5 °C kadardır.", "en": "An LM358 in the same circuit would make its own error of 3 mV 101 times bigger too: the output would be off by 0.3 V, that is 75 °C. With this chip it is about 1.5 °C."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "OP07x precision operational amplifiers datasheet, Texas Instruments (SLOS099H, revised March 2023)", "url": "https://www.ti.com/lit/ds/symlink/op07.pdf", "accessed": "2026-12-30"},
+    {"id": "lm358", "title": "LM158, LM258, LM358, LM2904 industry-standard dual operational amplifiers datasheet, Texas Instruments (SLOS068AB, revised October 2024)", "url": "https://www.ti.com/lit/ds/symlink/lm358.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SLOS099H, page 3, Figure 5-1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 0.04 mV per °C of a type K thermocouple are general knowledge and not from this sheet. The sheet gives no short circuit current, so the output curve ends at the 1 kΩ value. The calculation does not know how close to the supply the inputs may come."}
+}

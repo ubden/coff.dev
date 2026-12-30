@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "vishay/bat43",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "BAT43",
+  "title": {"tr": "Küçük Schottky diyot (BAT43)", "en": "Small Schottky diode (BAT43)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Az gerilim alan ve geriye az sızdıran küçük Schottky diyot. Saat ya da sensör için yedek pil bağlarken kullanılır: kart kapanınca pil devreye girer, kart açıkken pile akım gitmez.", "en": "A small Schottky diode that takes little voltage and leaks little backwards. It is used for the backup battery of a clock or a sensor: the battery takes over when the board is off, and no current goes into it while the board is on."},
+  "aliases": ["diyot", "diode", "Schottky", "sinyal diyodu", "signal diode", "DO-35", "BAT42", "BAT43-TR", "BAT43-TAP", "BAT85", "yedek pil", "backup battery", "CR2032"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki siyah çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The black line on the glass marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "1N4148 gibi küçük bir cam boru. Üstünde BAT43 yazar; ikisini yalnız yazıdan ayırabilirsin.", "en": "A small glass tube like the 1N4148. It says BAT43; only the print tells the two apart."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.45, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 15 mA, BAT43, max", "when": {"tr": "İçinden 15 mA geçerken en çok. 2 mA'de 0,26 ile 0,33 V arasında, 200 mA'de en çok 1 V.", "en": "At most, while 15 mA flows. It is 0.26 to 0.33 V at 2 mA and 1 V at most at 200 mA."}},
+    "forwardMilliampsMax": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward continuous current (legs kept at ambient temperature 4 mm from the case)", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Motor ya da LED şeridi için değildir.", "en": "The absolute upper edge, at 25 °C. It is not for a motor or an LED strip."}},
+    "reverseVoltsMax": {"value": 30, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, repetitive peak reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. 24 V'luk hatlarda BAT46 seç.", "en": "The absolute upper edge, at 25 °C. For 24 V lines choose a BAT46."}},
+    "forwardMilliamps": {"value": 15, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 15 mA, BAT43"}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the black line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Yedek pil: kartın 3V3'ü → birinci diyodun A'sı. 3 V'luk pilin artısı → ikinci diyodun A'sı. İki K'yi birleştir ve sensörün VCC'sine bağla. Bütün GND'ler birleşir.", "en": "Backup battery: 3V3 of the board → A of the first diode. Plus of the 3 V battery → A of the second. Join both K and connect them to VCC of the sensor. All GND are joined."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Hangi kaynağın gerilimi yüksekse akım ondan gelir. Kart kapanınca sensör pilden beslenir, kartın geri kalanına akım gitmez.", "en": "The current comes from the supply with the higher voltage. When the board is off the battery feeds the sensor, and nothing flows into the rest of the board."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Diyot 2 mA'de en çok 0,33 V alır: 3 V'luk pilden sensöre 2,7 V kadar kalır. Sensörün bu gerilimle çalıştığına bak.", "en": "At 2 mA the diode takes 0.33 V at most: about 2.7 V of a 3 V battery reach the sensor. Check that the sensor works with that."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Geriye en çok 0,5 µA sızdırır, BAT85 ise 2 µA. Isınınca sızıntı çok artar: 100 °C'de 100 µA'e kadar çıkar.", "en": "It leaks 0.5 µA backwards at most, a BAT85 2 µA. Heat makes this much bigger: up to 100 µA at 100 °C."}, "pins": ["A", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BAT42, BAT43 small signal Schottky diode datasheet, Vishay (document 85660, Rev. 2.2, 12-May-2025)", "url": "https://www.vishay.com/docs/85660/bat42.pdf", "accessed": "2026-12-30"},
+    {"id": "bat85", "title": "BAT85S small signal Schottky diode datasheet, Vishay (document 85513, Rev. 2.2, 07-Nov-2024)", "url": "https://www.vishay.com/docs/85513/bat85s.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (DO-35, black band at the cathode) and page 3 (glass 3.1 to 3.9 mm long and 1.3 to 1.7 mm thick, wire 0.4 to 0.6 mm). The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Both leakages are given at 25 V and 25 °C and have no limit name, so the app does not show them. The backup circuit is common practice and not in the sheet. A clock module with its own battery holder does not need it."}
+}

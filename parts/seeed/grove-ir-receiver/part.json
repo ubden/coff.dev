@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "seeed/grove-ir-receiver",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Infrared Receiver",
+  "title": {"tr": "Kızılötesi alıcı (Grove Infrared Receiver)", "en": "Infrared receiver (Grove Infrared Receiver)"},
+  "category": "sensor",
+  "summary": {"tr": "Televizyon kumandasının tuşlarını programına getirir. Eski bir kumandayla robotunu ya da ışıklarını yönetebilirsin; 10 metreye kadar görür. Güneş ışığı alan yerde menzili kısalır.", "en": "It brings the buttons of a TV remote into your program. Control your robot or your lights with an old remote; it sees up to 10 metres. In sunlight it reaches less far."},
+  "chip": "TSOP382",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Infrared Receiver", "IR receiver", "kızılötesi alıcı", "kumanda alıcısı", "TSOP38238", "remote control", "VS1838"],
+  "size": [20, 23.84],
+  "pcb": {"outline": {"shape": "path", "d": "M0.81 1.92A0.8 0.8 0 0 0 0.01 2.72L0.01 9.22A0.3 0.3 0 0 0 0.31 9.52A2.42 2.42 0 0 1 0.31 14.32A0.3 0.3 0 0 0 0.01 14.62L0.01 21.12A0.8 0.8 0 0 0 0.81 21.92L7.91 21.92A0.2 0.2 0 0 1 8.11 22.12A1.91 1.91 0 0 0 11.91 22.12A0.2 0.2 0 0 1 12.11 21.92L19.21 21.92A0.8 0.8 0 0 0 20.01 21.12L20.01 14.62A0.3 0.3 0 0 0 19.71 14.32A2.42 2.42 0 0 1 19.71 9.52A0.3 0.3 0 0 0 20.01 9.22L20.01 2.72A0.8 0.8 0 0 0 19.21 1.92L12.21 1.92A0.3 0.3 0 0 1 11.91 1.62A1.92 1.92 0 0 0 8.11 1.62A0.3 0.3 0 0 1 7.81 1.92L0.81 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "label": "RX", "at": [4.67, 8.92], "kind": "output", "style": "socket", "side": "left", "functions": ["Digital out"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Boştayken 1’dir, sinyal gelince kısa kısa 0 olur. Bu darbeleri bir kütüphane tuş numarasına çevirir.", "en": "It rests at 1 and gives short zeros while a signal arrives. A library turns these pulses into the number of a button."}, "source": "tsop"}]},
+    {"id": "NC", "at": [4.67, 10.92], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde hiçbir yere bağlı değildir, boş kalır.", "en": "It is connected to nothing on this module and stays free."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [4.67, 12.92], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "RX bu gerilime kadar çıkar. ESP32 ya da Pico gibi 3,3 V kartlarda 3,3 V ver; 5 V verirsen kartın pinini bozabilirsin.", "en": "RX rises up to this voltage. With 3.3 V boards such as the ESP32 or Pico use 3.3 V; 5 V can damage the pin of the board."}, "source": "tsop"}]},
+    {"id": "GND", "at": [4.67, 14.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10.01, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10.01, 1.92], "d": 2.2},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [9.87, 11.92], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [11.9, 11.92], "rot": 90},
+    {"use": "silk-text", "at": [9.87, 14], "text": "C2", "size": 0.9},
+    {"use": "silk-text", "at": [11.9, 14], "text": "R1", "size": 0.9},
+    {"use": "silk-frame", "at": [15.4, 11.92], "w": 3.6, "h": 7.4, "width": 0.12},
+    {"use": "block", "id": "eye", "at": [15.1, 11.92], "w": 2.8, "h": 6.95, "tone": "#1f2125", "r": 0.3, "height": 7, "title": {"tr": "Alıcı", "en": "Receiver"}, "info": {"tr": "Siyah plastik görünen ışığı tutar, kızılötesini geçirir. İçindeki çip 38 kHz ile yanıp sönen ışığı ötekilerden ayırır.", "en": "The black plastic holds back visible light and lets infrared through. The chip inside picks out light that blinks at 38 kHz."}},
+    {"use": "block", "id": "dome", "at": [17.4, 11.92], "w": 2, "h": 4, "tone": "#2f3238", "r": 0.95, "height": 5.6, "title": {"tr": "Kubbe", "en": "Dome"}, "info": {"tr": "Kumandaya bu taraf bakmalı.", "en": "This side has to face the remote."}},
+    {"use": "block", "id": "socket", "at": [4.37, 11.92], "w": 5, "h": 10, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [6.42, 11.92], "w": 0.9, "h": 10, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [4.37, 7.37], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [4.37, 16.47], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [2.22, 8.67], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [2.22, 15.17], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [4.67, 8.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [4.67, 10.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [4.67, 12.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [4.67, 14.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "silk-text", "at": [7.75, 8.92], "text": "RX", "size": 0.75, "align": "left"},
+    {"use": "silk-text", "at": [7.75, 10.92], "text": "NC", "size": 0.75, "align": "left"},
+    {"use": "silk-text", "at": [7.75, 12.92], "text": "VCC", "size": 0.75, "align": "left"},
+    {"use": "silk-text", "at": [7.75, 14.92], "text": "GND", "size": 0.75, "align": "left"},
+    {"use": "silk-text", "at": [4.6, 6], "text": "J1", "size": 0.9},
+    {"use": "silk-text", "at": [15.3, 17.4], "text": "U2", "size": 0.9}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specifications, voltage 3.3-5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specifications, voltage 3.3-5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}},
+    "supplyMilliamps": {"value": 0.45, "source": "tsop", "where": "page 3, Electrical and Optical Characteristics, supply current, max in the dark and typical in sunlight"}
+  },
+  "senses": [{"id": "remote"}],
+  "works": {"as": "ir-receiver", "pins": {"out": "SIG"}, "source": "tsop", "where": "page 1, block diagram: 30 kΩ to VS and a transistor to GND"},
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli bir dijital pine bağla, örneğin 2 numaralı pine. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a digital pin, for example pin 2. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Kumandanın her tuşuna bas ve gelen numarayı not al. Her kumandanın numaraları farklıdır.", "en": "Press every button of your remote and write down its number. Each remote has its own numbers."}, "pins": ["SIG"]},
+    {"text": {"tr": "Hiçbir şey gelmiyorsa kumandanın pilini telefon kamerasıyla dene ve alıcıyı lambalardan uzağa çevir.", "en": "If nothing arrives, check the remote with the camera of a phone and turn the receiver away from lamps."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Infrared Receiver, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Infrared_Receiver/", "accessed": "2026-12-30"},
+    {"id": "brd", "title": "Grove - Infrared Receiver v1.0, board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Infrared_Receiver/res/Grove-Infrared_Receiver_eagle_files.zip", "accessed": "2026-12-30"},
+    {"id": "tsop", "title": "TSOP382.. datasheet, document 82491 revision 2.1, Vishay", "url": "https://www.vishay.com/docs/82491/tsop382.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline of the sister module Infrared Emitter, which has the same shape. Places of the receiver, the socket, the small parts and the printed names: board file of version 1.0 and the photo on the wiki page. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The photo and the board file show version 1.0, where the words RX and NC stand the other way round. Version 1.1 changed the print, and the table on the page gives the signal to the yellow wire; that is used here. The page does not say which receiver chip is fitted, its link leads to a TSOP datasheet."}
+}

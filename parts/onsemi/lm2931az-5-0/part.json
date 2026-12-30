@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "onsemi/lm2931az-5-0",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "LM2931AZ-5.0",
+  "title": {"tr": "Az farkla çalışan küçük 5 V regülatör (LM2931)", "en": "Small low-drop 5 V regulator (LM2931)"},
+  "category": "power",
+  "summary": {"tr": "Girişle çıkış arasında çok az fark isteyen küçük 5 V regülatör. Dört AA pil (6 V) ona yeter; 78L05 ise 7 V ister. En çok 100 mA verir ve ters bağlanan pil onu hemen bozmaz.", "en": "A small 5 V regulator that needs very little difference between input and output. Four AA cells (6 V) are enough for it, while a 78L05 wants 7 V. It gives 100 mA at most, and a reversed battery does not destroy it at once."},
+  "aliases": ["LM2931", "2931", "LM2931AZ-5.0G", "LM2931Z-5.0", "LDO", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "5V", "dört pil", "four AA", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUT", "at": [0.31, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "5 V çıkışı. OUT ile GND arasına 100 µF elektrolitik kondansatör koy. 10 µF'tan küçük olursa çıkış titreyebilir.", "en": "The 5 V output. Put a 100 µF electrolytic capacitor between OUT and GND. With less than 10 µF the output may start to swing."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Pillerin eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the cells and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya 6 V ile 26 V arası ver. Yaklaşık 30 V'ta kendini korumak için çıkışı kapatır.", "en": "Give this leg 6 V to 26 V. At about 30 V it switches the output off to protect itself."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Pil uzaktaysa IN ile GND arasına 0,1 µF koy.", "en": "If the battery is far away put 0.1 µF between IN and GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["2931A", "Z-5.0"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Bir musluğu düşün: 78L05 suyu akıtmak için yukarıda 2 V'luk fazladan basınç ister, bu parçaya 0,2 V kadarı yeter. Piller boşalırken de 5 V daha uzun süre kalır.", "en": "Think of a tap: a 78L05 wants 2 V of extra pressure above it before water runs, this part is happy with about 0.2 V. So the 5 V last longer while the cells run down."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 4, Electrical Characteristics, output voltage 4.75 to 5.25 V for Vin = 6.0 to 26 V, IO = 5 to 100 mA", "when": {"tr": "Çıkışın garanti edildiği aralığın alt ucu. Tipik bir parça 5,2 V ile de 5 V verir.", "en": "The low end of the range in which the output is guaranteed. A typical part still gives 5 V from 5.2 V."}},
+    "supplyVoltsMax": {"value": 26, "source": "datasheet", "where": "page 4, Electrical Characteristics, output voltage given for Vin = 6.0 to 26 V; page 3, Maximum Ratings, input voltage continuous 40 V", "when": {"tr": "Çalışma aralığının üst ucu. 40 V kesin üst sınırdır. Isınmasın diye 9 V'un altında kal.", "en": "The top end of the working range. 40 V is the absolute upper edge. To keep it cool stay below 9 V."}},
+    "supplyMilliamps": {"value": 30, "source": "datasheet", "where": "page 4, Electrical Characteristics, bias current at Vin = 14 V, IO = 100 mA, max (5.8 mA typical; 0.4 mA typical at 10 mA)", "when": {"tr": "100 mA verirken en çok. 10 mA verirken en çok 1 mA.", "en": "At most, while it gives 100 mA. While it gives 10 mA at most 1 mA."}},
+    "dropoutVolts": {"value": 0.16, "source": "datasheet", "where": "page 4, Electrical Characteristics, dropout voltage at IO = 100 mA, typical (0.6 V max)", "when": {"tr": "Tipik değer, 100 mA çekilirken. En çok 0,6 V.", "en": "Typical value while 100 mA are drawn. At most 0.6 V."}},
+    "railMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 4, Electrical Characteristics, output voltage given up to IO = 100 mA", "when": {"tr": "6 V girişle. 9 V girişle yaklaşık 60 mA'de kal; çip o zaman çevredeki havadan 43 °C daha sıcak olur.", "en": "With 6 V at the input. With 9 V stay at about 60 mA; the chip is then 43 °C hotter than the air around it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: OUT, GND, IN.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: OUT, GND, IN."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "Dört AA pilin (6 V) artısını IN'e, eksisini GND'ye bağla. Yeni piller 6,4 V kadar verir, boşalırken 5 V'un biraz üstüne iner.", "en": "Connect the plus of four AA cells (6 V) to IN and their minus to GND. Fresh cells give about 6.4 V and fall to a little above 5 V while they run down."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 100 µF koy, eksi bacağı GND'ye gelsin. IN ile GND arasına 100 nF ekle.", "en": "Put 100 µF between OUT and GND with its minus leg at GND. Add 100 nF between IN and GND."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "Çipleri ve sensörleri OUT ile GND arasına bağla. Motor, servo ve Wi-Fi kartı 100 mA'den fazlasını ister.", "en": "Connect chips and sensors between OUT and GND. Motors, servos and Wi-Fi boards want more than 100 mA."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 6 V giriş ve 0,1 A için 1 × 0,1 = 0,1 W eder. Bu gövdede yaklaşık 18 °C'lik bir ısınma demektir.", "en": "Work out the heat: (input − 5) × current. For 6 V and 0.1 A it is 1 × 0.1 = 0.1 W. In this body that means a rise of about 18 °C."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM2931, NCV2931 series low dropout voltage regulator datasheet, onsemi (LM2931/D, Rev. 30, January 2024)", "url": "https://www.onsemi.com/download/data-sheet/pdf/lm2931-d.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: onsemi datasheet LM2931/D, page 1 (TO-92, Z suffix: output 1, ground 2, input 3). Print: page 14. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The values are measured with 100 µF at the output; page 10 asks for 22 µF for the best stability and not less than 10 µF. The -50 V reversed (page 3) are for a short time only; no steady reversed value was found. The heat comes from 178 °C/W (page 3). What a motor needs is general knowledge."}
+}

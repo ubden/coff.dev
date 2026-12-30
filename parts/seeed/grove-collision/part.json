@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "seeed/grove-collision",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Collision Sensor",
+  "title": {"tr": "Çarpma sensörü (Grove Collision Sensor)", "en": "Collision sensor (Grove Collision Sensor)"},
+  "category": "sensor",
+  "summary": {"tr": "Sert bir çarpma ya da titreşim olunca SIG kısa süre 0’a düşer. Hafif sallamaya aldırmaz. Robotun duvara çarptığını anlamak ya da sarsılınca uyanan bir cihaz için kullanılır.", "en": "SIG drops to 0 for a moment when there is a hard hit or vibration. It ignores gentle shaking. Use it to notice that a robot hit a wall, or for a device that wakes up when it is knocked."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Collision Sensor", "vibration sensor", "titreşim sensörü", "çarpma", "MVS0608", "shock", "darbe sensörü", "bump"],
+  "size": [20, 24.2],
+  "pcb": {"outline": {"shape": "path", "d": "M12.2 2.1A0.1 0.1 0 0 1 12.1 2A2 2 0 0 0 10.1 0L9.9 0A2 2 0 0 0 7.9 2A0.1 0.1 0 0 1 7.8 2.1L0.8 2.1A0.8 0.8 0 0 0 0 2.9L0 9.9A0.1 0.1 0 0 0 0.1 10A2 2 0 0 1 2.1 12L2.1 12.2A2 2 0 0 1 0.1 14.2A0.1 0.1 0 0 0 0 14.3L0 21.3A0.8 0.8 0 0 0 0.8 22.1L7.8 22.1A0.1 0.1 0 0 1 7.9 22.2A2 2 0 0 0 9.9 24.2L10.1 24.2A2 2 0 0 0 12.1 22.2A0.1 0.1 0 0 1 12.2 22.1L19.2 22.1A0.8 0.8 0 0 0 20 21.3L20 14.3A0.1 0.1 0 0 0 19.9 14.2A2 2 0 0 1 17.9 12.2L17.9 12A2 2 0 0 1 19.9 10A0.1 0.1 0 0 0 20 9.9L20 2.9A0.8 0.8 0 0 0 19.2 2.1L12.2 2.1Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG1", "at": [13, 18.32], "kind": "output", "style": "socket", "side": "bottom", "functions": ["Shock"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "caution", "text": {"tr": "Darbe çok kısadır. Programın delay ile beklerken onu kaçırır; Uno kartında 2 ya da 3 numaralı pinde kesme kullan.", "en": "The pulse is very short. A program that waits in delay misses it; use an interrupt on pin 2 or 3 of an Uno."}, "source": "wiki"}]},
+    {"id": "SIG2", "at": [11, 18.32], "kind": "nc", "style": "socket", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Boş bırak. Kartta yalnız takılmamış bir parçanın yerine gider.", "en": "Leave it free. On the board it only leads to the place of a part that is not fitted."}, "source": "sch"}]},
+    {"id": "VCC", "at": [9, 18.32], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Sinyal pini bu gerilime kadar çıkar. ESP32 ya da Pico gibi 3,3 V kartlarda 3,3 V ver; 5 V verirsen kartın pinini bozabilirsin.", "en": "The signal pin rises up to this voltage. With 3.3 V boards such as the ESP32 or Pico use 3.3 V; 5 V can damage the pin of the board."}, "source": "wiki"}]},
+    {"id": "GND", "at": [7, 18.32], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 22.1], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 2.1], "d": 2.2},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [9.37, 6.38]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.18, 3.21]},
+    {"use": "sot23", "id": "q1", "pins": 3, "at": [13.18, 11.72], "rot": 180, "title": {"tr": "Transistör (S9013)", "en": "Transistor (S9013)"}, "info": {"tr": "Çarpma olunca SIG1 pinini kısa süre GND ile birleştirir.", "en": "At a hit it joins SIG1 with GND for a moment."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.55, 8.29]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.18, 6.25]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.55, 6.38]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [13.18, 7.79]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.18, 9.3]},
+    {"use": "silk-frame", "at": [9.37, 9.55], "w": 3.4, "h": 3.8, "width": 0.12},
+    {"use": "block", "id": "shock", "hand": "feel:shaking", "at": [9.37, 9.55], "w": 2.45, "h": 2.85, "tone": "#d8d79a", "r": 0.15, "height": 1.7, "title": {"tr": "Titreşim algılayıcısı (MVS0608)", "en": "Vibration detector (MVS0608)"}, "info": {"tr": "İçinde 0,8 mm’lik altın kaplı bir bilye vardır. Sarsılınca iki ucu birleştirip ayırır.", "en": "Inside is a gold-plated ball of 0.8 mm. When it is shaken, it joins and parts two contacts."}},
+    {"use": "block", "at": [7, 15.22], "w": 0.6, "h": 1.4, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [9, 15.22], "w": 0.6, "h": 1.4, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [11, 15.22], "w": 0.6, "h": 1.4, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [13, 15.22], "w": 0.6, "h": 1.4, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [10, 18.02], "w": 11.9, "h": 5.2, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [10, 20.17], "w": 11.9, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [4.5, 18.02], "w": 0.9, "h": 5.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [15.5, 18.02], "w": 0.9, "h": 5.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.28, 15.77], "w": 4.45, "h": 0.7, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [13.73, 15.77], "w": 4.45, "h": 0.7, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [7, 18.32], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [9, 18.32], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [11, 18.32], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [13, 18.32], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specifications, voltage 3.3/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specifications, voltage 3.3/5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}}
+  },
+  "senses": [{"id": "shaking"}],
+  "works": {"as": "sensor", "gives": {"SIG1": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 47000, "sinks": 100}}, "source": "sch", "where": "R5 47 kΩ from SIG1 to VCC, Q1 joins it with GND at a hit; the 100 Ω of the switched-on transistor are assumed"},
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli (SIG1) kesme bilen bir pine bağla: Uno kartında 2 ya da 3. Beyaz tel boş kalır.", "en": "Connect the yellow wire (SIG1) to a pin that knows interrupts: 2 or 3 on an Uno. The white wire stays free."}, "pins": ["SIG1", "SIG2"]},
+    {"text": {"tr": "attachInterrupt ile FALLING olayını bekle: SIG1 sessizken 1’dir, çarpınca 0’a düşer.", "en": "Wait for FALLING with attachInterrupt: SIG1 rests at 1 and drops to 0 at a hit."}, "pins": ["SIG1"]},
+    {"text": {"tr": "Modülü gövdeye vidayla sıkıca tutturursan çarpma ona ulaşır. Köpük bant titreşimi yutar.", "en": "Fix the module tightly to the frame with screws so that the hit reaches it. Foam tape swallows the vibration."}, "pins": ["SIG1"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Collision Sensor, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Collision_Sensor/", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "Grove - Collision Sensor v2.0, Eagle files, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Collision_Sensor/res/Grove-Collision_Sensor_eagle_file.zip", "accessed": "2026-12-30"},
+    {"id": "mvs", "title": "MVS0608.02 micro vibration sensor datasheet (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Collision_Sensor/res/DataSheet-MVS0608_02-v2_1.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline, holes and places of the parts: read from the board file of version 2.0. Colours: photo on the wiki page. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The page names no number for the force of the hit or the length of the pulse. On the bench SIG1 stays at 0 as long as the module is shaken; the real one gives short pulses. The text on the page says 5 V, its table 3.3/5 V."}
+}

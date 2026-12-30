@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/bdx53c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BDX53C",
+  "title": {"tr": "Darlington transistör (BDX53C)", "en": "Darlington transistor (BDX53C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TIP122 kılıfında daha çok akım taşıyan NPN Darlington: en çok 5 A yerine 8 A. Çalışmaya başlarken kısa süre çok akım çeken 12 V ve 24 V'luk motorlarda daha çok pay bırakır.", "en": "An NPN Darlington that carries more current in the case of a TIP122: 8 A at most instead of 5 A. It leaves more room with 12 V and 24 V motors that draw a lot of current for a short time when they start."},
+  "aliases": ["Darlington", "transistör", "transistor", "NPN", "BDX53", "BDX53B", "BDX53CG", "BDX54C", "TIP122", "TO-220", "güç transistörü", "power transistor", "motor", "24 V", "anahtar", "switch"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BDX53C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "TIP122 ile aynı kılıftadır; farkı 5 A yerine 8 A taşıyabilmesidir. Büyük akımda metal sırta soğutucu vidalanır.", "en": "The same case as the TIP122; the difference is that it can carry 8 A instead of 5 A. For big currents a heat sink is screwed to the metal back."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 8000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BDX53C", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 2500, "source": "datasheet", "where": "page 1, features, hFE at IC = 4.0 A, typ", "when": {"tr": "4 A geçerken tipik. 3 A'de en az 750'dir.", "en": "Typical while 4 A flow. At 3 A it is at least 750."}},
+    "baseVolts": {"value": 1.3, "source": "datasheet", "where": "page 5, Figure 10, VBE at VCE = 4.0 V, 25 °C, NPN, IC = 0.16 A, read from the curve", "when": {"tr": "0,16 A geçerken tipik. İçinde art arda iki transistör var, bu yüzden öteki transistörlerin iki katıdır.", "en": "Typical while 0.16 A flow. There are two transistors in a row inside, so it is twice as much as in others."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. Bununla 5 V'luk kartta yaklaşık 0,8 A, 3,3 V'luk kartta yaklaşık 0,4 A taşıyacak kadar açılır.", "en": "Board pin → 1 kΩ resistor → B. With it the transistor opens far enough for about 0.8 A from a 5 V board and about 0.4 A from a 3.3 V board."}, "pins": ["B"]},
+    {"text": {"tr": "E'yi GND'ye bağla. 24 V'luk kaynağın eksisi ile kartın GND'si birleşmeli; 24 V'un artısı karta değmesin.", "en": "Connect E to GND. The minus of the 24 V supply and the GND of the board must be joined; the plus of the 24 V must not touch the board."}, "pins": ["E"]},
+    {"text": {"tr": "Motorun artı ucunu 24 V'a, eksi ucunu C'ye bağla. İki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect the plus end of the motor to 24 V and its minus end to C. Put a 1N4007 across its two ends, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "Motor dururken ya da sıkışınca akımı birkaç katına çıkar. Etiketindeki en büyük akıma bak; 8 A'i hiçbir zaman, 1 A'i de soğutucusuz geçmesin.", "en": "When a motor starts or gets stuck its current grows several times. Look at the highest current on its label; it must never go above 8 A, and not above 1 A without a heat sink."}, "pins": ["C"]},
+    {"text": {"tr": "Tam açıkken bile kendinde 2 V'a kadar gerilim tutar: 3 A'de 6 W'a kadar ısı demektir. O akım için B'ye 12 mA gerekir, 1 kΩ ile bu kadarı geçmez. 12 V'luk yüklerde IRLZ44N daha az ısınır.", "en": "Even fully open it keeps up to 2 V for itself: at 3 A that is up to 6 W of heat. For that current B needs 12 mA, more than flows through 1 kΩ. With 12 V loads an IRLZ44N stays cooler."}, "pins": ["C", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BDX53B, BDX53C (NPN), BDX54B, BDX54C (PNP) plastic medium-power complementary silicon transistors datasheet, onsemi (BDX53B/D, Rev. 16, November 2024)", "url": "https://www.onsemi.com/pdf/datasheet/bdx53b-d.pdf", "accessed": "2026-12-30"},
+    {"id": "tip120", "title": "TIP120, TIP121, TIP122, TIP125, TIP126, TIP127 plastic medium-power complementary silicon transistors datasheet, onsemi (TIP120/D, Rev. 10, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet BDX53B/D: page 1 (leg order 1 base, 2 collector, 3 emitter, tab = collector) and page 7 (case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 0.8 and 0.4 A are worked out with the ratio 250 of load to base current that the sheet uses for full opening (page 2). The 1 A without a heat sink is judged from 70 °C/W (page 1). The 65 W of page 1 need a cooled case. The current of a starting motor has no source."}
+}

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "seeed/grove-led-button",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - LED Button",
+  "title": {"tr": "Işıklı düğme (Grove LED Button)", "en": "Button with a light (Grove LED Button)"},
+  "category": "sensor",
+  "summary": {"tr": "İçinde ışığı olan büyük düğme. Işık ve düğme birbirinden ayrıdır: ışığı sen SIG1 ile yakarsın, basışı SIG2 ile okursun. Bir şeyin açık olduğunu gösteren düğmeler için iyidir.", "en": "A large button with a light inside. Light and button are separate: you switch the light with SIG1 and read the press from SIG2. Good for a button that shows whether something is on."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Red LED Button", "Grove Blue LED Button", "Grove Yellow LED Button", "LED button", "illuminated button", "ışıklı buton", "LED’li düğme"],
+  "size": [41.92, 23.83],
+  "pcb": {"outline": {"shape": "path", "d": "M41.12 1.92A0.8 0.8 0 0 1 41.92 2.72L41.92 9.22A0.3 0.3 0 0 1 41.62 9.52A2.42 2.42 0 0 0 41.62 14.32A0.3 0.3 0 0 1 41.92 14.62L41.92 21.12A0.8 0.8 0 0 1 41.12 21.92L34.02 21.92A0.2 0.2 0 0 0 33.82 22.12A1.91 1.91 0 0 1 30.02 22.12A0.2 0.2 0 0 0 29.82 21.92L14.62 21.92A0.3 0.3 0 0 1 14.32 21.62A2.42 2.42 0 0 0 9.52 21.62A0.3 0.3 0 0 1 9.22 21.92L2.71 21.92A0.8 0.8 0 0 1 1.92 21.12L1.92 14.02A0.21 0.21 0 0 0 1.71 13.82A1.91 1.91 0 0 1 1.71 10.02A0.21 0.21 0 0 0 1.92 9.82L1.92 2.72A0.8 0.8 0 0 1 2.72 1.92L9.21 1.92A0.3 0.3 0 0 1 9.51 2.22A2.42 2.42 0 0 0 14.31 2.22A0.3 0.3 0 0 1 14.61 1.92L29.71 1.92A0.3 0.3 0 0 0 30.01 1.62A1.92 1.92 0 0 1 33.81 1.62A0.3 0.3 0 0 0 34.11 1.92L41.12 1.92Z"}, "color": "blue", "pinText": null},
+  "props": {"color": {"type": "choice", "label": {"tr": "Işığın rengi", "en": "Colour of the light"}, "default": "red", "options": [{"value": "red", "label": {"tr": "Kırmızı", "en": "Red"}}, {"value": "yellow", "label": {"tr": "Sarı", "en": "Yellow"}}, {"value": "blue", "label": {"tr": "Mavi", "en": "Blue"}}]}},
+  "pins": [
+    {"id": "SIG1", "at": [40.33, 18.27], "kind": "input", "style": "contact", "side": "right", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "1 olunca düğmenin içindeki ışık yanar, 0 olunca söner. Düğmeye basmak ışığı kendiliğinden yakmaz.", "en": "At 1 the light in the button shines, at 0 it goes out. Pressing the button does not switch the light by itself."}, "source": "wiki"}]},
+    {"id": "SIG2", "at": [40.33, 15.73], "kind": "output", "style": "contact", "side": "right", "functions": ["Button"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Basılmadığında 1, basınca 0 olur. Bunu yapan 4,7 kΩ direnç modülün üstündedir.", "en": "It is 1 when not pressed and 0 while you press. The 4.7 kΩ resistor for this is on the module."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [40.33, 8.11], "kind": "supply", "style": "contact", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Sinyal pini bu gerilime kadar çıkar. ESP32 ya da Pico gibi 3,3 V kartlarda 3,3 V ver; 5 V verirsen kartın pinini bozabilirsin.", "en": "The signal pin rises up to this voltage. With 3.3 V boards such as the ESP32 or Pico use 3.3 V; 5 V can damage the pin of the board."}, "source": "sch"}]},
+    {"id": "GND", "at": [40.33, 5.57], "kind": "ground", "style": "contact", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [31.91, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [31.91, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [1.91, 11.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [16.88, 11.92], "d": 1.7},
+    {"use": "mounting-hole", "at": [25.68, 11.92], "d": 1.7},
+    {"use": "pads", "at": [3.51, 5.57], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.1, 1.1], "tone": "tin"},
+    {"use": "pads", "at": [3.51, 8.11], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.1, 1.1], "tone": "tin"},
+    {"use": "pads", "at": [3.51, 15.73], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.1, 1.1], "tone": "tin"},
+    {"use": "pads", "at": [3.51, 18.27], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.1, 1.1], "tone": "tin"},
+    {"use": "block", "at": [21.28, 11.92], "w": 12, "h": 12, "tone": "#23262a", "r": 1, "height": 3},
+    {"use": "button", "id": "button", "hand": "feel:touch", "at": [21.28, 11.92], "w": 10.4, "h": 10.4, "cap": "round", "capSize": 7.6, "capColor": "#d9dde0", "body": "metal", "title": {"tr": "Düğme", "en": "Button"}, "info": {"tr": "Basınca SIG2 pinini GND ile birleştirir. Üretici 100.000 basış ömür yazar.", "en": "Pressing it joins SIG2 with GND. The maker names a life of 100,000 presses."}},
+    {"use": "led", "id": "light", "at": [21.28, 11.92], "d": 5, "color": "$color", "light": "pin:SIG1", "title": {"tr": "Düğmenin ışığı", "en": "Light of the button"}, "info": {"tr": "SIG1 pini 1 iken yanar. Akımını 470 Ω direnç sınırlar, ek direnç gerekmez.", "en": "It shines while SIG1 is 1. A 470 Ω resistor limits its current, so you need no other one."}},
+    {"use": "silk-text", "at": [27.58, 21.19], "text": "v1.0", "size": 0.93, "align": "left"},
+    {"use": "silk-text", "at": [21.28, 20.2], "text": "LED Button", "size": 1.4},
+    {"use": "silk-text", "at": [39, 18.27], "text": "SIG1", "size": 1, "align": "right"},
+    {"use": "silk-text", "at": [39, 15.73], "text": "SIG2", "size": 1, "align": "right"},
+    {"use": "silk-text", "at": [39, 8.11], "text": "VCC", "size": 1, "align": "right"},
+    {"use": "silk-text", "at": [39, 5.57], "text": "GND", "size": 1, "align": "right"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, working voltage 3.3V/5V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, working voltage 3.3V/5V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}}
+  },
+  "senses": [{"id": "touch"}],
+  "works": {"as": "sensor", "gives": {"SIG2": {"of": "touch", "at": [[0, 1], [1, 0]], "share": true, "ohms": 4700, "sinks": 1}}, "source": "sch", "where": "R2 4.7k from SIG2 to VCC, U2 joins SIG2 and GND; the 1 Ω stand for the closed contact"},
+  "guide": [
+    {"text": {"tr": "Kablo yuvası kartın arkasındadır. Kırmızı tel Uno kartında 5V, 3,3 V kartlarda 3V3 pinine gider; siyah tel GND pinine.", "en": "The cable socket is on the back. The red wire goes to 5V on an Uno and to 3V3 on 3.3 V boards; the black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel (SIG1) ışık içindir, çıkış yaptığın bir pine bağla. Beyaz tel (SIG2) düğme içindir, giriş yaptığın bir pine bağla.", "en": "The yellow wire (SIG1) is for the light; connect it to a pin that you use as an output. The white wire (SIG2) is for the button; connect it to a pin that you use as an input."}, "pins": ["SIG1", "SIG2"]},
+    {"text": {"tr": "Basılı olduğunu anlamak için SIG2 pininin 0 olmasını bekle, 1 olmasını değil.", "en": "To notice a press, wait until SIG2 is 0, not 1."}, "pins": ["SIG2"]},
+    {"text": {"tr": "Aç kapa düğmesi yapmak için her basışta ışığın durumunu değiştir ve sonucu SIG1 pinine yaz.", "en": "For an on and off button, change the state of the light on every press and write it to SIG1."}, "pins": ["SIG1", "SIG2"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - LED Button, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-LED_Button/", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "Grove - Red LED Button, schematic and board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Red_LED_Button/res/Grove-Red_LED_Button.zip", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline, holes, the button and the test pads: read from the board file, seen from the side with the button. The socket and the small parts sit on the other side and are not drawn; the pins stand on the four test pads that lead to the same lines. Look of the button: photo on the wiki page. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Each colour is sold as a board of its own with its name printed on it; here the print says only LED Button. The names beside the test pads are ours. The current of the light is not part of the calculation. The bench presses the button with the sense for a finger."}
+}

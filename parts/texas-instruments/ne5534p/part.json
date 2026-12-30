@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "texas-instruments/ne5534p",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "NE5534P",
+  "title": {"tr": "Çok sessiz tekli yükselteç (NE5534)", "en": "Very quiet single op amp (NE5534)"},
+  "category": "chip",
+  "summary": {"tr": "Hışırtısı çok az, çıkışı güçlü tekli yükselteç. Pikap ve stüdyo mikrofonu gibi en zayıf ses kaynakları için seçilir. Kazancı 3'ten küçük devrelerde ek bir kondansatör ister, yoksa kendi kendine ötebilir.", "en": "A single amplifier with very little hiss and a strong output. It is chosen for the weakest sound sources such as record players and studio microphones. In circuits with a gain below 3 it wants an extra capacitor, or it may start to whistle by itself."},
+  "aliases": ["NE5534", "NE5534AP", "5534", "NE5534N", "SA5534", "ses", "audio", "low noise", "mikrofon", "microphone", "pikap", "phono", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "BAL", "label": "BALANCE", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkışı tam sıfıra ayarlamak içindir. Boş kalabilir.", "en": "It is for setting the output to exactly zero. It can stay free."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Artı giriş, ses buraya gelir. İki giriş arasındaki fark 0,6 V'u geçerse içerideki diyotlardan akım geçer; onu karşılaştırıcı olarak kullanma.", "en": "The plus input, the sound goes here. If the two inputs differ by more than 0.6 V current flows through the diodes inside; do not use it as a comparator."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "COMP", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Kazanç 3'ten küçükse bu bacakla COMP/BAL (8) arasına 22 pF koy. Kazanç 3 ya da daha büyükse boş kalabilir.", "en": "If the gain is below 3 put 22 pF between this leg and COMP/BAL (8). With a gain of 3 or more it can stay free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Beslemenin toplamı en az 10 V olmalı; 5 V yetmez. İki 9 V pil (±9 V) uygundur.", "en": "The supply must be at least 10 V in total; 5 V are not enough. Two 9 V batteries (±9 V) are fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "CB", "label": "COMP/BAL", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Kazanç kondansatörünün ikinci ucu ve sıfır ayarının ikinci bacağı. Boş kalabilir.", "en": "The second end for the gain capacitor and the second leg for setting zero. It can stay free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["NE5534P"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Yarış arabası gibidir: hızlı ve temizdir ama yavaş giderken, yani kazanç küçükken, huysuzlanır. 22 pF onun yavaş vitesidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a racing car: fast and clean, but moody when it has to go slowly, that is with a small gain. The 22 pF are its low gear."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 10, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage ±5 V, min", "when": {"tr": "VCC+ ile VCC- arasında, yani ±5 V.", "en": "Between VCC+ and VCC-, that is ±5 V."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage ±15 V, max", "when": {"tr": "VCC+ ile VCC- arasında, yani ±15 V. ±22 V'un üstü çipi bozabilir.", "en": "Between VCC+ and VCC-, that is ±15 V. More than ±22 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 8, "source": "datasheet", "where": "page 5, Electrical Characteristics, supply current, no load, max (4 mA typical)", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok. TL071'in yaklaşık üç katıdır.", "en": "At most, at ±15 V with nothing at the output. That is about three times as much as a TL071."}},
+    "ioVoltsMax": {"value": 44, "ofSupply": 1, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, input voltage VCC− to VCC+", "when": {"tr": "Girişler için, VCC- bacağına göre kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs, measured from VCC-: the supply voltage."}},
+    "ioMilliampsSafe": {"value": 20, "source": "datasheet", "where": "page 5, Electrical Characteristics, output voltage swing with RL ≥ 600 Ω at ±15 V: at least 24 V peak to peak", "when": {"tr": "±15 V beslemede; bu akımda çıkışın ±12 V vereceği garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to give ±12 V."}},
+    "bandwidthKilohertz": {"value": 10000, "source": "datasheet", "where": "page 5, Electrical Characteristics, unity-gain bandwidth, typical 10 MHz", "when": {"tr": "22 pF kondansatörle.", "en": "With the capacitor of 22 pF."}},
+    "noiseNanovolts": {"value": 4, "source": "datasheet", "where": "page 6, Operating Characteristics, NE5534, equivalent input noise voltage at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.6, "source": "datasheet", "where": "page 6, Operating Characteristics, NE5534, equivalent input noise current at 1 kHz, typical"}
+  },
+  "works": {"as": "amplifiers", "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]}, "drive": [{"supply": 30, "high": [[1.9, 0], [2, 21.7], [15, 38]], "low": [[1.9, 0], [2, 21.7], [15, 38]]}], "source": "datasheet", "where": "page 5, output voltage swing (26 V peak to peak at ±15 V, RL ≥ 600 Ω) and short circuit current 38 mA, typical"},
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç VCC+, alt uç VCC- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to VCC+, the lower end to VCC-."}, "pins": ["VCC+", "VCC-"]},
+    {"text": {"tr": "Zayıf ses kaynağını IN+ ile GND arasına bağla, yanına 47 kΩ koy.", "en": "Connect the weak sound source between IN+ and GND and put 47 kΩ beside it."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT ile IN- arasına 22 kΩ, IN- ile GND arasına 1 kΩ koy. Kazanç 1 + 22 ÷ 1 = 23 olur; 3'ten büyük olduğu için ek kondansatör gerekmez.", "en": "Put 22 kΩ between OUT and IN- and 1 kΩ between IN- and GND. The gain is 1 + 22 ÷ 1 = 23; it is above 3, so no extra capacitor is needed."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "Çıkışı girişe eşit yapmak için OUT'u IN- ile birleştirirsen COMP ile COMP/BAL arasına 22 pF koymayı unutma.", "en": "If you join OUT and IN- to make the output equal to the input do not forget 22 pF between COMP and COMP/BAL."}, "pins": ["OUT", "IN-", "COMP", "CB"]},
+    {"text": {"tr": "Çıkış ±9 V'ta yaklaşık ±7 V'a kadar temizdir. Çıkışını bir ses yükselteci modülüne ver.", "en": "With ±9 V the output is clean up to about ±7 V. Give it to a sound amplifier module."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "NE5534x, SA5534x low-noise operational amplifiers datasheet, Texas Instruments (SLOS070D, revised November 2014)", "url": "https://www.ti.com/lit/ds/symlink/ne5534.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SLOS070D, page 3 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The gain of 3 and the capacitor are on page 9, the 22 pF in the table on page 5; the 10 MHz hold with that capacitor. The calculation does not show the whistling without it. The ±7 V are ±9 V minus the typical 2 V (page 5, 26 V peak to peak at ±15 V)."}
+}

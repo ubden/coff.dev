@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "onsemi/tip147",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP147",
+  "title": {"tr": "PNP Darlington transistör (TIP147)", "en": "PNP Darlington transistor (TIP147)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TIP142'nin PNP eşi: 12 V'luk büyük bir yükün artı tarafını açar (en çok 10 A). TIP127'nin iki katı akım taşır. Bacakları geniştir, breadboard'a sığmaz.", "en": "The PNP partner of the TIP142: it switches the plus side of a big 12 V load (10 A at most). It carries twice the current of a TIP127. Its legs are wide and do not fit a breadboard."},
+  "aliases": ["Darlington", "transistör", "transistor", "PNP", "TIP145", "TIP146", "TIP147G", "TIP127", "TO-247", "TO-218", "güç transistörü", "power transistor", "motor", "12 V", "high side switch", "artı taraf anahtarı", "anahtar"],
+  "size": [16.2, 33],
+  "pins": [
+    {"id": "B", "at": [2.65, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Buraya dirençsiz bir şey bağlama. 12 V'luk devrede NPN'in C'si ile B arasına 1 kΩ gelir; o olmazsa akımı sınırlayan bir şey kalmaz ve iki transistör de bozulabilir.", "en": "Connect nothing here without a resistor. In a 12 V circuit 1 kΩ goes between C of the NPN and B; without it nothing limits the current and both transistors can be damaged."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacakları 1 ile 1,4 mm enindedir ve breadboard deliğine sığmaz. Lehimle ya da klemens kullan.", "en": "Its legs are 1 to 1.4 mm wide and do not fit into a breadboard hole. Solder them or use a screw terminal."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.1, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Arkadaki metal yüz de C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal face at the back is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [13.55, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye bağlama, dirençle bile. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect a board pin to B, not even through a resistor. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.65, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [8.1, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [13.55, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [2.65, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [8.1, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [13.55, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "block", "id": "body", "at": [8.1, 10.45], "w": 16, "h": 20.7, "tone": "#2c2f33", "r": 0.6, "height": 5, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "TIP142'nin PNP eşidir ve onunla aynı görünür; yazıyı okumadan takma. İçinde iki transistör ile B ve E arasında dirençler vardır.", "en": "It is the PNP partner of the TIP142 and looks the same, so read the print. Inside are two transistors and resistors between B and E."}},
+    {"use": "block", "at": [0.55, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "block", "at": [15.65, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "disc", "at": [8.1, 6.25], "d": 7.2, "tone": "#34383d", "height": 5.05},
+    {"use": "disc", "at": [8.1, 6.25], "d": 3.6, "tone": "#0b0c0d", "height": 5.1},
+    {"use": "silk-text", "at": [8.1, 13.6], "text": "TIP147", "size": 2.6, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 2 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 2 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, TIP147", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 1000, "source": "datasheet", "where": "page 3, On Characteristics, DC current gain at IC = 5.0 A, VCE = 4.0 V, min", "when": {"tr": "5 A geçerken en az bu kadar. 10 A'de en az 500'dür.", "en": "At least this much while 5 A flow. At 10 A it is at least 500."}},
+    "baseVolts": {"value": 1.35, "source": "datasheet", "where": "page 5, Figure 5, VBE at VCE = 4.0 V, 25 °C, PNP, curve for IC = 1.0 A", "when": {"tr": "1 A geçerken tipik. İçinde art arda iki transistör var, bu yüzden öteki transistörlerin iki katıdır.", "en": "Typical while 1 A flows. There are two transistors in a row inside, so it is twice as much as in others."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'yi yükün kaynağının artısına (12 V) bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. B ile E arasındaki dirençler içindedir, ayrıca direnç gerekmez.", "en": "Connect E to the plus of the load supply (12 V). The minus of the supply and the GND of the board must be joined. The resistors between B and E are already inside, you need no extra one."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Araya bir 2N2222A koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 1 kΩ → TIP147'nin B'si.", "en": "Put a 2N2222A in between: board pin → 1 kΩ → its B, its E → GND, its C → 1 kΩ → B of the TIP147."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 10 mA çıkar. Bu, 5 A'e kadar olan yüklere yeter. Pine 1 yazınca yük çalışır, 0 yazınca durur.", "en": "About 10 mA leaves at B. That is enough for loads up to 5 A. Write 1 to the pin and the load runs, write 0 and it stops."}, "pins": ["B"]},
+    {"text": {"tr": "Yükü C ile GND arasına koy. Motorun iki ucu arasına bir diyot ekle; çizgili ucu C tarafına gelsin. 1 A'in üstünde 1N4007 yetmez, 1N5408 kullan.", "en": "Put the load between C and GND. Across the two ends of a motor add a diode, with the line towards C. Above 1 A a 1N4007 is not enough, use a 1N5408."}, "pins": ["C"]},
+    {"text": {"tr": "5 A'de kendinde en çok 2 V tutar: 10 W'a kadar ısı üretir, büyük soğutucu şarttır. Isı sorun olursa IRF4905 seç.", "en": "At 5 A it keeps 2 V at most for itself: it makes up to 10 W of heat, and a big heat sink is a must. If the heat is a problem choose an IRF4905."}, "pins": ["C", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP140, TIP141, TIP142 (NPN), TIP145, TIP146, TIP147 (PNP) Darlington complementary silicon power transistors datasheet, onsemi (TIP140/D, Rev. 8, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip140-d.pdf", "accessed": "2026-12-30"},
+    {"id": "tip120", "title": "TIP120, TIP121, TIP122, TIP125, TIP126, TIP127 plastic medium-power complementary silicon transistors datasheet, onsemi (TIP120/D, Rev. 10, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf", "accessed": "2026-12-30"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet TIP140/D: page 1 (leg order 1 base, 2 collector, 3 emitter) and page 10 (TO-247, case 340L style 3: 15.75 to 16.26 mm wide, 20.32 to 21.08 mm tall, legs 5.45 mm apart, back = collector). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 10 mA and 5 A are worked out for 12 V with the ratio 500 of load to base current (page 3). The 2 A without a heat sink are judged from 35.7 °C/W (page 1). The resistors inside are on page 2. The circuit with an NPN is common practice. No curve shows VBE at 0.2 A."}
+}

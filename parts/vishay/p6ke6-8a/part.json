@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "vishay/p6ke6-8a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "P6KE6.8A",
+  "title": {"tr": "Ani gerilim koruma diyodu (P6KE6.8A)", "en": "Surge protection diode (P6KE6.8A)"},
+  "category": "semiconductor",
+  "summary": {"tr": "5 V hattındaki çok kısa gerilim vuruşlarını yutan koruma diyodu (TVS). Uzun kabloyla ya da motorla aynı hatta duran sensörleri korur. Zener gibi çalışır ama saniyenin binde biri kadar süren büyük vuruşlar için yapılmıştır.", "en": "A protection diode (TVS) that swallows very short voltage hits on a 5 V line. It protects sensors on long cables or on the same line as a motor. It works like a Zener diode but is made for big hits that last about a thousandth of a second."},
+  "aliases": ["diyot", "diode", "TVS", "P6KE6V8A", "P6KE6.8CA", "P6KE", "transil", "suppressor", "aşırı gerilim koruması", "surge protection", "ESD", "5 V", "DO-15"],
+  "size": [13.9, 3.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. GND'ye bağlanır.", "en": "The anode. It connects to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [13.3, 1.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Korunan 5 V hattına bağlanır.", "en": "The cathode. The light line on the body marks this leg. It connects to the 5 V line you protect."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bu hattın normal gerilimi 5,8 V'u geçmemeli. Geçerse diyot sürekli akım sızdırır ve ısınır.", "en": "The normal voltage of this line must stay below 5.8 V. Above that the diode leaks all the time and gets hot."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.6, 1.8], "to": [3.48, 0], "width": 0.8},
+    {"use": "leg", "at": [13.3, 1.8], "to": [-3.48, 0], "width": 0.8},
+    {"use": "block", "id": "body", "at": [6.95, 1.8], "w": 6.35, "h": 3.4, "tone": "#24272b", "height": 3.4, "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N4007'den daha kalın siyah bir gövde. Açık renkli çizgi katodu (K) gösterir. Sonunda CA olan türler iki yönlüdür ve onlarda çizgi yoktur.", "en": "A black body thicker than the 1N4007. The light line marks the cathode (K). Types that end in CA work both ways and have no line."}, "r": 0.45},
+    {"use": "block", "at": [9.2, 1.8], "w": 0.8, "h": 3.4, "tone": "#c9ccd0", "r": 0.08, "height": 3.42}
+  ],
+  "limits": {
+    "zenerVolts": {"value": 6.8, "source": "datasheet", "where": "page 2, Electrical Characteristics, P6KE6.8A: breakdown voltage 6.45 to 7.14 V at IT = 10 mA; about the middle, and the number in the name", "when": {"tr": "10 mA geçerken; diyottan diyoda 6,45 ile 7,14 V arasında değişir. Büyük vuruşta 10,5 V'a kadar çıkar.", "en": "At 10 mA; it is between 6.45 and 7.14 V from one diode to the next. During a big hit it rises to 10.5 V."}},
+    "powerWattsMax": {"value": 5, "source": "datasheet", "where": "page 1, Maximum Ratings, power dissipation on infinite heatsink at TL = 75 °C", "when": {"tr": "Sürekli ısı için kesin üst sınır: bacakları 75 °C'yi geçmezse. Havada duran parçada 2 W dolayındadır.", "en": "The absolute upper edge for steady heat: while its legs stay below 75 °C. For a part standing in the air it is around 2 W."}},
+    "zenerMilliamps": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IT, P6KE6.8A"}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K'dir ve 5 V'a bağlanır, A ise GND'ye. Koruyacağın sensörün ya da kartın hemen yanına koy.", "en": "The end with the line is K and connects to 5 V, A connects to GND. Put it right next to the sensor or board you want to protect."}, "pins": ["K", "A"]},
+    {"text": {"tr": "5 V'ta neredeyse hiç akım geçmez, devre onu fark etmez. Gerilim 7 V dolayına çıkınca açılır ve fazlasını GND'ye boşaltır.", "en": "At 5 V almost no current flows and the circuit does not notice it. When the voltage rises to around 7 V it opens and drains the extra to GND."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Regülatör yerine kullanma. 9 V sürekli gelirse diyot hızla aşırı ısınır ve bozulabilir; o yalnız kısa vuruşlar içindir.", "en": "Do not use it instead of a regulator. If 9 V stay on the line the diode quickly overheats and can be destroyed; it is only for short hits."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Dört kalem pille (6 V'tan fazla) kullanma. Üretici sürekli gerilim olarak 5,8 V verir; üstünde diyot akım sızdırıp pili boşaltır.", "en": "Do not use it with four AA cells (more than 6 V). The maker gives 5.8 V as the steady voltage; above that the diode leaks and empties the batteries."}, "pins": ["K"]},
+    {"text": {"tr": "Büyük vuruşta gerilim yine de 10,5 V'a kadar çıkabilir. 3,3 V'luk bir pini bununla koruyamazsın; orada 1 kΩ ve BZX55C3V3 kullan.", "en": "During a big hit the voltage can still rise to 10.5 V. You cannot protect a 3.3 V pin with it; use 1 kΩ and a BZX55C3V3 there."}, "pins": ["K"]},
+    {"text": {"tr": "Ters takma. A artıya gelirse diyot normal bir diyot gibi iletir ve 5 V'u GND'ye bağlar.", "en": "Do not put it in the wrong way round. With A at plus it conducts like a normal diode and joins 5 V with GND."}, "pins": ["A", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "P6KE6.8A thru P6KE540A TransZorb transient voltage suppressors datasheet, Vishay (document 88369, 27-Sep-2021)", "url": "https://www.vishay.com/docs/88369/p6ke.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (DO-15, band at the cathode for one-way types) and page 5 (body 6.15 to 6.55 mm long and 3.3 to 3.5 mm thick, wire 0.71 to 0.86 mm). The legs are drawn 12.7 mm apart (five breadboard holes), in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 600 W for 10/1000 µs hits (page 1) and the 10.5 V at 57.1 A (page 2) have no limit name; the app only knows 5 W. The 2 W in the air are worked out from 75 °C/W (page 3). The leakage is up to 1 mA at 5.8 V. The forward voltage is only given at 50 A."}
+}

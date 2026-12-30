@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "id": "adafruit/ili9341-tft-22",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit 2.2\" 18-bit Color TFT LCD Display with microSD Card Breakout",
+  "title": {"tr": "2,2 inç renkli ekran (Adafruit 1480)", "en": "2.2 inch colour display (Adafruit 1480)"},
+  "category": "display",
+  "summary": {"tr": "240 x 320 noktalı renkli ekran; resim, grafik ve büyük yazı için yeterli yer verir. Dokunmatik değildir. Bir resmi baştan çizmek Uno'da gözle görülecek kadar sürer, bu yüzden yalnız değişen yeri çiz.", "en": "A colour screen with 240 x 320 dots, enough room for pictures, graphs and large text. It has no touch. Drawing a whole picture takes a visible moment on an Uno, so redraw only what changes."},
+  "chip": "ILI9340",
+  "aliases": ["1480", "ILI9341", "ILI9340", "renkli ekran", "TFT", "LCD", "ekran", "display", "colour screen", "color screen", "240x320", "320x240", "2.2", "EYESPI", "SPI", "microSD"],
+  "size": [40.64, 66.04],
+  "pcb": {"outline": {"shape": "rect", "radius": 2.54}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "BL", "at": [8.89, 63.48], "kind": "input", "side": "bottom", "optional": true, "functions": ["Backlight", "PWM"], "notes": [{"level": "info", "text": {"tr": "Boşken arka ışık yanar. PWM verirsen parlaklığı ayarlarsın, 0 verince söner.", "en": "Left open the backlight is on. With PWM you set the brightness, with 0 it goes out."}, "source": "pinouts"}]},
+    {"id": "SCK", "at": [11.43, 63.48], "kind": "input", "side": "bottom", "functions": ["SPI SCK"]},
+    {"id": "MISO", "at": [13.97, 63.48], "kind": "output", "side": "bottom", "optional": true, "functions": ["SPI MISO"], "notes": [{"level": "info", "text": {"tr": "Yalnız microSD karttan okumak içindir, ekran bu pini kullanmaz.", "en": "Only for reading the microSD card, the display does not use it."}, "source": "pinouts"}]},
+    {"id": "MOSI", "at": [16.51, 63.48], "kind": "input", "side": "bottom", "functions": ["SPI MOSI"]},
+    {"id": "CS", "at": [19.05, 63.48], "kind": "input", "side": "bottom", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Ekranı seçer. Kart yuvasının CS pininden ayrı, kendi pini olmalı.", "en": "Selects the display. It needs a pin of its own, separate from the one of the card slot."}, "source": "pinouts"}]},
+    {"id": "SD_CS", "label": "SDCS", "at": [21.59, 63.48], "kind": "input", "side": "bottom", "optional": true, "functions": ["SPI CS", "Card"], "notes": [{"level": "info", "text": {"tr": "Arkadaki microSD kart yuvası içindir. Kart kullanmayacaksan boş bırak.", "en": "For the microSD card slot on the back. Leave it open if you do not use a card."}, "source": "pinouts"}]},
+    {"id": "RST", "at": [24.13, 63.48], "kind": "input", "side": "bottom", "functions": ["RESET"], "notes": [{"level": "info", "text": {"tr": "0 olunca ekran baştan başlar. Boş bir dijital pine bağlanır.", "en": "The display restarts when this is 0. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "DC", "label": "D/C", "at": [26.67, 63.48], "kind": "input", "side": "bottom", "functions": ["Data / command"], "notes": [{"level": "info", "text": {"tr": "Gönderilen verinin resim mi komut mu olduğunu söyler. Boş bir dijital pine bağlanır.", "en": "Tells whether the data being sent is a picture or a command. It goes to a free digital pin."}, "source": "pinouts"}]},
+    {"id": "VIN", "at": [29.21, 63.48], "kind": "supply", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Arduino Uno için 5 V, ESP32 ve Pico için 3,3 V.", "en": "Give it the signal voltage of your board: 5 V for an Arduino Uno, 3.3 V for an ESP32 or a Pico."}, "source": "pinouts"}]},
+    {"id": "GND", "at": [31.75, 63.48], "kind": "ground", "side": "bottom", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "silk-frame", "at": [2.54, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [38.1, 2.54], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [38.1, 2.54], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [2.54, 63.5], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [2.54, 63.5], "d": 2.5, "ring": 0.55},
+    {"use": "silk-frame", "at": [38.1, 63.5], "w": 4.2, "h": 4.2, "r": 2.1, "width": 0.22},
+    {"use": "mounting-hole", "at": [38.1, 63.5], "d": 2.5, "ring": 0.55},
+    {"use": "silk-text", "at": [20.32, 1.35], "text": "240x320 2.2\" TFT w/ILI9340C", "size": 1.2, "weight": 700},
+    {"use": "silk-text", "at": [31.75, 65.25], "text": "GND", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [29.21, 61.65], "text": "VIN", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [26.67, 65.25], "text": "D/C", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [24.13, 61.65], "text": "RST", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [21.59, 65.25], "text": "SDCS", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [19.05, 61.65], "text": "CS", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [16.51, 65.25], "text": "MOSI", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [13.97, 61.65], "text": "MISO", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 65.25], "text": "SCK", "size": 0.95, "weight": 700},
+    {"use": "silk-text", "at": [8.89, 61.65], "text": "BL", "size": 0.95, "weight": 700},
+    {"use": "block", "at": [20.32, 32.9], "w": 40.1, "h": 55.2, "tone": "#eef0f1", "r": 0.5, "height": 2.2, "material": "plastic-white"},
+    {"use": "block", "at": [20.32, 57.9], "w": 24, "h": 4.6, "tone": "#15171a", "r": 0.2, "height": 2.3},
+    {"use": "screen", "id": "screen", "at": [20.32, 30.4], "w": 33.84, "h": 45.12, "frame": [1.6, 1.6, 1.6, 2.2], "kind": "tft", "pixels": [240, 320], "height": 2.4, "title": {"tr": "Renkli ekran", "en": "Colour screen"}, "info": {"tr": "Noktalar kendi ışığını vermez, arkalarındaki beyaz ışık yanmazsa görünmezler. Her nokta kırmızı, yeşil ve mavi üç parçadan oluşur.", "en": "The dots do not make light themselves; without the white light behind them you cannot see them. Each dot has a red, a green and a blue part."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "pinouts", "where": "Vin: connect to 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının alt ucu.", "en": "For the VIN pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "pinouts", "where": "Vin: connect to 3-5VDC", "when": {"tr": "VIN pini için, çalışma aralığının üst ucu. Ekranın kendisi regülatörden 3,3 V alır.", "en": "For the VIN pin, upper end of the working range. The display itself gets 3.3 V from the regulator."}},
+    "supplyMilliamps": {"value": 100, "source": "product", "where": "Technical details: with full on backlight, current draw is approx 100mA", "when": {"tr": "Arka ışık tam açıkken, microSD kart hariç.", "en": "With the backlight fully on, without a microSD card."}},
+    "logicVolts": {"value": 3.3, "source": "pinouts", "where": "MISO: 3.3V logic out (but can be read by 5V logic)", "when": {"tr": "MISO pininin verdiği sinyal.", "en": "The signal that the MISO pin gives."}},
+    "ioVoltsMax": {"value": 5, "source": "pinouts", "where": "Use 3-5V logic level, named for every input pin", "when": {"tr": "Kartın giriş pinleri. Seviye çevirici ekran için gerilimi indirir.", "en": "The input pins of the board. The level shifter lowers the voltage for the display."}}
+  },
+  "works": {"as": "ili9341", "pins": {"command": "DC", "select": "CS", "reset": "RST", "light": "BL"}, "open": ["BL"], "source": "test", "where": "Arduino Code: this display has an ILI9340 but we still use the ILI9341 library, the chips are nearly identical"},
+  "guide": [
+    {"text": {"tr": "VIN pinini Arduino Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla. GND pinini kartın GND pinine bağla.", "en": "Connect VIN to 5 V on an Arduino Uno, or to 3.3 V on an ESP32 or a Pico. Connect GND to GND of the board."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "Hızlı çalışması için kartının SPI pinlerini kullan: Uno'da MOSI 11 ve SCK 13, ESP32'de 23 ve 18.", "en": "For speed use the SPI pins of your board: MOSI 11 and SCK 13 on an Uno, 23 and 18 on an ESP32."}, "pins": ["MOSI", "SCK"]},
+    {"text": {"tr": "CS, RST ve D/C pinlerini üç boş dijital pine bağla ve numaralarını programa yaz.", "en": "Connect CS, RST and D/C to three free digital pins and write their numbers in the program."}, "pins": ["CS", "RST", "DC"]},
+    {"text": {"tr": "Üstündeki çip ILI9340 olsa da Adafruit_ILI9341 kitaplığını kullan, ikisi neredeyse aynıdır.", "en": "The chip is an ILI9340, but use the Adafruit_ILI9341 library: the two are nearly the same."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit 2.2\" 18-bit color TFT LCD display with microSD card breakout, product 1480, Adafruit", "url": "https://www.adafruit.com/product/1480", "accessed": "2026-12-30"},
+    {"id": "pinouts", "title": "2.2\" TFT Display, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/2-2-tft-display/pinouts", "accessed": "2026-12-30"},
+    {"id": "test", "title": "2.2\" TFT Display, Arduino Code, Adafruit Learning System", "url": "https://learn.adafruit.com/2-2-tft-display/arduino-code", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "TM022HDH26 V1.0 product specification, Tianma, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/TM022HDH26_V1.0.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Adafruit 2.2 SPI TFT (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-2.2-SPI-TFT", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins and plugs: read from the open Eagle file of the maker. Size of the screen module and of the lit area: its data sheet. Seen from the side with the screen; the card slot is on the back. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The chip is an ILI9340; it is calculated as the nearly identical ILI9341, which is also what the maker tells for the library. The card slot on the back is not calculated."}
+}

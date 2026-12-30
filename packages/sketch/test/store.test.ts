@@ -541,6 +541,12 @@ void loop() { Wire.beginTransmission(0x20); Wire.write(0xFE); Wire.endTransmissi
     expect(silent.notes).toEqual(['I2C does not work because Wire.begin(); is missing.']);
   });
 
+  it('takes the lines by their address, as the library of Adafruit wants them', () => {
+    const t = new Trial({ u: UNO, p: PCF }, [...wires, 'p:P3 p:GND'], once('#include <Adafruit_PCF8574.h>\nAdafruit_PCF8574 pcf;', `
+      if (!pcf.begin(0x20, &Wire)) Serial.println("Error."); pcf.pinMode(3, INPUT_PULLUP); pcf.pinMode(4, INPUT_PULLUP); Serial.print(pcf.digitalRead(3)); Serial.print(pcf.digitalRead(4));`)).run(0.1);
+    expect(t.text).toBe('01');
+  });
+
   it('goes with the library of Renzo Mischianti, and calls the board', () => {
     const t = new Trial({ u: ESP, p: PCF, b: BUTTON }, ['u:3V3 p:VCC', 'u:GND1 p:GND', 'u:GPIO21 p:SDA', 'u:GPIO22 p:SCL', ...legs, 'p:P0 b:1', 'b:3 p:GND', 'p:INT u:GPIO4'], `
 #include "Arduino.h"

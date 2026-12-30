@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "dfrobot/sen0017",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "SEN0017 Gravity: Digital Line Tracking Sensor",
+  "title": {"tr": "Ayarsız çizgi izleme sensörü (DFRobot SEN0017)", "en": "Line sensor without a screw (DFRobot SEN0017)"},
+  "category": "sensor",
+  "summary": {"tr": "Robotun altına takılır; beyaz zeminde 1, siyah çizgide 0 verir. Vidalı TCRT5000 modüllerinin tersine ayar istemez ve sonucu da onların çoğunun tersidir. Yerden 1-2 cm yukarıda çalışır. Parlak siyah bant ışığı yansıtır ve beyaz sanılabilir.", "en": "Mounted under a robot it gives 1 over white and 0 over a black line. Unlike TCRT5000 modules with a screw it needs no adjusting, and its result is the opposite of most of them. It works 1 to 2 cm above the floor. Shiny black tape reflects light and may look white."},
+  "aliases": ["SEN0017", "Gravity", "çizgi sensörü", "çizgi izleyen", "robot", "kızılötesi", "line tracking", "line follower", "infrared", "IR", "tracker"],
+  "size": [28, 10],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.2}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "label": "−", "at": [26.4, 3.1], "kind": "ground", "style": "socket", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun siyah teli.", "en": "The black wire of the cable in the box."}, "source": "box"}]},
+    {"id": "VCC", "label": "+", "at": [26.4, 5.1], "kind": "supply", "style": "socket", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun kırmızı teli.", "en": "The red wire of the cable in the box."}, "source": "box"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno'da 5 V, ESP32 ya da Pico'da 3,3 V.", "en": "Give it the signal voltage of your board: 5 V on an Uno, 3.3 V on an ESP32 or a Pico."}, "source": "wiki"}]},
+    {"id": "D", "at": [26.4, 7.1], "kind": "output", "style": "socket", "side": "right", "functions": ["Signal"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun yeşil teli.", "en": "The green wire of the cable in the box."}, "source": "box"}, {"level": "info", "text": {"tr": "Beyaz 1, siyah 0. Çizgi robotunda iki sensörü çizginin iki yanına yerleştir.", "en": "White is 1, black is 0. In a line robot put two sensors on both sides of the line."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "disc", "at": [3.3, 3.8], "d": 1.4, "tone": "#c7ccd1", "height": 0.7},
+    {"use": "disc", "at": [6.1, 3.8], "d": 1.4, "tone": "#c7ccd1", "height": 0.7},
+    {"use": "disc", "at": [3.3, 6.2], "d": 1.4, "tone": "#c7ccd1", "height": 0.7},
+    {"use": "disc", "at": [6.1, 6.2], "d": 1.4, "tone": "#c7ccd1", "height": 0.7},
+    {"use": "silk-frame", "id": "eye", "at": [4.7, 5], "w": 5.2, "h": 4.8, "r": 0.3, "width": 0.2, "color": "#5a6068", "title": {"tr": "Algılayıcı (arka yüzde)", "en": "Sensor (on the back)"}, "info": {"tr": "Kızılötesi LED ve fototransistör kartın öteki yüzündedir ve yere bakar.", "en": "The infrared LED and the phototransistor sit on the other side of the board and look at the floor."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [5.4, 1.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.7, 1.4], "rot": 90},
+    {"use": "sot23", "id": "chip", "pins": 5, "at": [9, 7.8], "title": {"tr": "Karşılaştırıcı", "en": "Comparator"}, "info": {"tr": "Gelen ışığı sabit bir sınırla karşılaştırır ve 0 ya da 1 verir.", "en": "Compares the incoming light with a fixed limit and gives 0 or 1."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.7, 4.8], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [9, 4.8], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [10.3, 4.8], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [11.3, 1.4], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.2, 8.6]},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [5.8, 8.6]},
+    {"use": "mounting-hole", "at": [14, 5.1], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [14, 5.1], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.89A0.32 0.32 0 1 0 2.49 0.89A0.32 0.32 0 1 0 1.85 0.89ZM0.59 2.17A0.32 0.32 0 1 0 1.23 2.17A0.32 0.32 0 1 0 0.59 2.17ZM-1.21 2.17A0.32 0.32 0 1 0 -0.57 2.17A0.32 0.32 0 1 0 -1.21 2.17ZM-2.49 0.91A0.32 0.32 0 1 0 -1.85 0.91A0.32 0.32 0 1 0 -2.49 0.91ZM-2.49 -0.89A0.32 0.32 0 1 0 -1.85 -0.89A0.32 0.32 0 1 0 -2.49 -0.89ZM-1.23 -2.17A0.32 0.32 0 1 0 -0.59 -2.17A0.32 0.32 0 1 0 -1.23 -2.17ZM0.57 -2.17A0.32 0.32 0 1 0 1.21 -2.17A0.32 0.32 0 1 0 0.57 -2.17ZM1.85 -0.91A0.32 0.32 0 1 0 2.49 -0.91A0.32 0.32 0 1 0 1.85 -0.91Z"},
+    {"use": "led-chip", "id": "light", "color": "red", "size": "0603", "at": [14.4, 9.1], "light": "pin:D", "title": {"tr": "Beyaz ışığı", "en": "White light"}, "info": {"tr": "Sensör beyaz görünce yanar, siyahta söner. Programsız denemek için buna bak.", "en": "Lit while the sensor sees white, off over black. Watch it to try the sensor without a program."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [16.4, 9.1]},
+    {"use": "block", "at": [20.3, 3.1], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [20.3, 5.1], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [20.3, 7.1], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [24, 0.5], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [24, 9.7], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [24.85, 5.1], "w": 6.3, "h": 10.2, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-3P)", "en": "Cable socket (PH2.0-3P)"}, "info": {"tr": "Kutudan çıkan üç telli kablo buraya takılır ve yalnız bir yönde girer.", "en": "The cable with three wires from the box goes here. It fits in one direction only."}},
+    {"use": "block", "at": [24.8, 2], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [24.8, 8.2], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [18.55, 8.8], "rot": -90, "w": 1.7, "h": 1.7, "tone": "#eef1f3", "r": 0.05, "text": ["D"], "textColor": "#14171a", "textSize": 2, "height": 0.04}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, power supply 3.3~5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, power supply 3.3~5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 20, "source": "product", "where": "Specification, Operating current: 20mA @ 5V", "when": {"tr": "5 V ile.", "en": "With 5 V."}}
+  },
+  "senses": [{"id": "white"}],
+  "works": {"as": "sensor", "gives": {"D": {"of": "white", "at": [[49, 0], [50, 1]], "share": true, "ohms": 100}}, "source": "wiki", "where": "Specification, output TTL: black for LOW output, white for HIGH output. The limit is half of the supply (R1, R5 in the circuit diagram)"},
+  "guide": [
+    {"text": {"tr": "Kabloyu yuvaya tak. Siyah teli GND'ye, kırmızı teli Uno'da 5 V, ESP32 ya da Pico'da 3,3 V pinine bağla.", "en": "Plug the cable into the socket. Connect the black wire to GND and the red wire to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "Yeşil teli bir dijital pine bağla. Beyaz zeminde 1, siyah çizgide 0 okursun.", "en": "Connect the green wire to a digital pin. You read 1 over white and 0 over a black line."}, "pins": ["D"]},
+    {"text": {"tr": "Sensörü yerden 1-2 cm yukarıya, algılayıcısı yere bakacak biçimde vidala.", "en": "Screw the sensor 1 to 2 cm above the floor with its eye facing down."}},
+    {"text": {"tr": "İki sensörlü robotta sol sensör siyah görürse sola, sağdaki görürse sağa dön.", "en": "In a robot with two sensors turn left when the left one sees black, and right when the right one does."}, "pins": ["D"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: Digital Line Tracking Sensor (SEN0017), DFRobot wiki", "url": "https://wiki.dfrobot.com/sen0017/", "accessed": "2026-12-30"},
+    {"id": "product", "title": "Gravity: Digital Line Tracking Sensor, product page, DFRobot", "url": "https://www.dfrobot.com/product-85.html", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "SEN0017 circuit diagram, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17031/SEN0017_line-tracking-sensor_schematics_1.0.pdf", "accessed": "2026-12-30"},
+    {"id": "box", "title": "SEN0017 photo of the module with its cable, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/SEN0017_ShipList_04.jpg", "accessed": "2026-12-30"},
+    {"id": "dim", "title": "SEN0017 photo of the board from above, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/SEN0017_Dim_02.jpg", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Shape, holes, socket, parts and texts: measured in the straight photo of the maker. Seen from the side with the socket; the sensor itself sits on the other side. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The wiki text speaks of version 5, the photos show version 6. The wiki says less than 10 mA, the product page 20 mA at 5 V; the diagram fits the higher one. At how much reflected light the output changes is not stated; the middle of the slider is used. The 100 Ω of the output are assumed."}
+}

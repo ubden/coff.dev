@@ -1000,7 +1000,7 @@ export class Bench {
       if (far < best * 0.9) [best, waits] = [far, 0];
       else if (++waits > 6 && best < 1) {
         // Where next to no current flows, rounding alone moves a voltage by some microvolts.
-        if (far < 1e-4) return true;
+        if (far < 1e-4 || (far < 1e-2 && this.balanced(bent))) return true;
         [most, waits] = [Math.min(most, far) / 2, 0];
       }
       const share = far > most ? most / far : 1;
@@ -1008,6 +1008,21 @@ export class Bench {
       if (far < 1e-7 || !bent.length) return true;
     }
     return false;
+  }
+
+  /** What flows into each node also flows out of it, but for a nanoampere: only a voltage that next to nothing holds can still move. */
+  private balanced(bent: readonly Part[]): boolean {
+    const { base, sum, tried, count } = this;
+    sum.copy(base);
+    for (const p of bent) p.enter(sum, tried);
+    for (let n = 0; n < count; n++) {
+      if (this.fixed[n]) continue;
+      const row = sum.row(n);
+      let rest = -row[count]!;
+      for (let k = 0; k < count; k++) rest += row[k]! * tried[k]!;
+      if (!(Math.abs(rest) < 1e-9)) return false;
+    }
+    return true;
   }
 
   /**

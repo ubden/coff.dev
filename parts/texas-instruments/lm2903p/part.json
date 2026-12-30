@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm2903p",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM2903P",
+  "title": {"tr": "Soğuğa ve sıcağa dayanıklı ikili karşılaştırıcı (LM2903)", "en": "Dual comparator for heat and cold (LM2903)"},
+  "category": "chip",
+  "summary": {"tr": "LM393'ün −40 °C ile +125 °C arasında çalışan kardeşi. Dışarıda duran bir don uyarısı ya da motor yanındaki sıcaklık alarmı için uygundur. Bacakları aynıdır; odada LM393 ile birbirinin yerine takılabilir.", "en": "The brother of the LM393 that works from −40 °C to +125 °C. It suits a frost warning outdoors or a heat alarm next to a motor. The legs are the same; indoors it and an LM393 can take each other's place."},
+  "aliases": ["LM2903", "2903", "LM393", "karşılaştırıcı", "komparatör", "comparator", "geniş sıcaklık", "wide temperature", "don uyarısı", "frost", "open collector"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "1OUT", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 1. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Kendisi 1 veremez. Kartın okuyabilmesi için bu bacakla kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It cannot give a 1 by itself. For the board to read it put 10 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}]},
+    {"id": "1IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının eksi girişi. İki girişten en az biri beslemeden en az 2 V düşük olmalı (5 V beslemede en çok 3 V).", "en": "The minus input of comparator 1. At least one of the two inputs must stay at least 2 V below the supply (3 V at most with a 5 V supply)."}, "source": "datasheet"}]},
+    {"id": "1IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının artı girişi. İki girişten en az biri beslemeden en az 2 V düşük olmalı (5 V beslemede en çok 3 V).", "en": "The plus input of comparator 1. At least one of the two inputs must stay at least 2 V below the supply (3 V at most with a 5 V supply)."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left"},
+    {"id": "2IN+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "2IN-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 2. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "2 V ile 30 V arasında çalışır. Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "It works from 2 V to 30 V. Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LM2903P"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Kışın da dışarıda nöbet tutan bekçidir. Sorusu hep aynıdır: \"Artı giriş eksiden büyük mü?\" Değilse çıkışı GND'ye bağlar.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is the guard that stays outside in winter too. Its question is the same each time: \"is the plus input higher than the minus input?\" If not, it joins the output with GND."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage, non-V devices, min"},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, Recommended Operating Conditions, supply voltage, non-V devices, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 36 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 36 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 1, "source": "datasheet", "where": "page 10, supply current, no load, VCC = 5 V, 25 °C, max (0.8 mA typical)", "when": {"tr": "İki karşılaştırıcı birlikte, 5 V'ta ve çıkışlar boştayken en çok.", "en": "Both comparators together, at most, at 5 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 36, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, input voltage and output voltage, non-B versions: 36 V", "when": {"tr": "Girişler ve çıkışlar için kesin üst sınır, çalışma değeri değildir.", "en": "The absolute upper edge for inputs and outputs, not a working value."}},
+    "ioMilliampsSafe": {"value": 4, "source": "datasheet", "where": "page 10, section 5.10, low-level output voltage at 4 mA: 400 mV max at 25 °C, 700 mV max over the full range", "when": {"tr": "Çıkışa giren akım. Bu akımda çıkışta 25 °C'ta en çok 0,4 V, çok soğukta ve sıcakta en çok 0,7 V kalır.", "en": "Current that flows into the output. With this current at most 0.4 V is left at the output at 25 °C, at most 0.7 V in great cold and heat."}},
+    "ioMilliampsMax": {"value": 20, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, output current, non-B versions", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "works": {"as": "comparators", "pins": {"plus": ["1IN+", "2IN+"], "minus": ["1IN-", "2IN-"], "out": ["1OUT", "2OUT"]}, "drive": [{"supply": 5, "low": [[0.15, 4]]}], "source": "datasheet", "where": "Page 10, section 5.10, low-level output voltage at 4 mA, typical"},
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V'a (3,3 V'luk kartta 3,3 V'a), GND'yi GND pinine bağla. İkisinin arasına 100 nF koy.", "en": "Connect VCC to 5 V (3.3 V on a 3.3 V board) and GND to GND. Put 100 nF between them."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "10 kΩ'luk termistörü (NTC) 1IN+ ile GND arasına, 33 kΩ'u VCC ile 1IN+ arasına koy. Soğudukça 1IN+ gerilimi yükselir.", "en": "Put a 10 kΩ thermistor (NTC) between 1IN+ and GND and 33 kΩ between VCC and 1IN+. The voltage at 1IN+ rises as it gets colder."}, "pins": ["1IN+"]},
+    {"text": {"tr": "1IN- bacağına potansiyometreyle eşik ver. Termistörü buzlu suya daldırılmış bir poşetle 0 °C'ye getir ve çıkış tam değişecek kadar çevir.", "en": "Give 1IN- a threshold with a potentiometer. Bring the thermistor to 0 °C in a bag that hangs in ice water and turn until the output just changes."}, "pins": ["1IN-"]},
+    {"text": {"tr": "1OUT ile kartın sinyal gerilimi arasına 10 kΩ koy ve 1OUT'u dijital pine bağla. Don varken 1, yokken 0 okursun.", "en": "Put 10 kΩ between 1OUT and the signal voltage of the board and connect 1OUT to a digital pin. You read 1 in frost and 0 without it."}, "pins": ["1OUT"]},
+    {"text": {"tr": "İkinci karşılaştırıcıyı kullanmıyorsan 2IN+ ve 2IN- bacaklarını GND'ye bağla, 2OUT boş kalabilir.", "en": "If you do not use the second comparator connect 2IN+ and 2IN- to GND; 2OUT can stay free."}, "pins": ["2IN+", "2IN-", "2OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM393B, LM2903B, LM193, LM293, LM393, LM2903 dual comparators datasheet, Texas Instruments (SLCS005AH, revised April 2025)", "url": "https://www.ti.com/lit/ds/symlink/lm2903.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SLCS005AH, page 3, Figure 4-1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "That a usual 10 kΩ thermistor has about 33 kΩ at 0 °C is general knowledge, so the guide sets the threshold with ice water. The 2 V at the inputs hold for the whole range, 1.5 V at 25 °C. Tying the inputs of a free comparator to GND is common practice and was not found in the sheet."}
+}

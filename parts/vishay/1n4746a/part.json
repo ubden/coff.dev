@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "vishay/1n4746a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "1N4746A",
+  "title": {"tr": "Zener diyot 18 V (1N4746A)", "en": "Zener diode 18 V (1N4746A)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Yanlış adaptörü haber veren zener diyot. LED ile arka arkaya bağlanınca 12 V'ta LED sönük kalır, 24 V takılınca yanar; çünkü akım ancak 18 V'un üstünde geçer.", "en": "The Zener diode that reports a wrong adapter. In a row with an LED it keeps the LED dark at 12 V and lets it light at 24 V, because current flows only above 18 V."},
+  "aliases": ["zener", "zener diyot", "Zener diode", "1N47xx", "1 W zener", "1.3 W zener", "DO-41", "diyot", "18V", "18 V zener", "1N4745A", "1N4747A", "uyarı ışığı", "warning light", "fazla gerilim", "overvoltage"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. Uyarı ışığında buradan dirence ve LED'e gidilir. Gerilim sınırlarken GND'ye bağlanır.", "en": "The anode. In the warning light it leads to the resistor and the LED. When it limits a voltage it connects to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki koyu çizgi bu bacağı gösterir. Zener olarak kullanırken artı tarafa bakar.", "en": "The cathode. The dark band on the glass marks this leg. When it works as a Zener it points to plus."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Beslemeyi buraya dirençsiz bağlama. Gerilim 18 V'u geçince akımı yalnız direnç sınırlar; direnç yoksa diyot yanabilir.", "en": "Never connect a supply here without a resistor. Above 18 V only the resistor limits the current; without one the diode can burn out."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "Üstündeki 4746 sayısı gerilim değildir; 18 V'u tablodan öğrenirsin. Koyu çizgi katodu (K) gösterir.", "en": "The number 4746 on it is not the voltage; you learn the 18 V from the table. The dark band marks the cathode (K)."}}
+  ],
+  "limits": {
+    "tolerancePercent": {"value": 5, "source": "datasheet", "where": "page 1, Features, standard Zener voltage tolerance"},
+    "zenerVolts": {"value": 18, "source": "datasheet", "where": "page 2, Electrical Characteristics, Zener voltage nominal at IZT1 = 14 mA; tolerance 5 % on page 1", "when": {"tr": "14 mA geçerken; diyottan diyoda 17,1 ile 18,9 V arasında değişir.", "en": "At 14 mA; it is between 17.1 and 18.9 V from one diode to the next."}},
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA", "when": {"tr": "Ters takılırsa, yani A artıda ise, 200 mA'de en çok. O zaman 18 V'ta tutmaz.", "en": "At most at 200 mA when it is the wrong way round, with A at plus. Then it does not hold 18 V."}},
+    "powerWattsMax": {"value": 1.3, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case kept at 25 °C", "when": {"tr": "Kesin üst sınırdır, bacakları 25 °C'de kalırsa. Üretici bu tür için en çok 50 mA'e izin verir.", "en": "The absolute upper edge, while its legs stay at 25 °C. The maker allows 50 mA at most for this type."}},
+    "zenerMilliamps": {"value": 14, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IZT1, 1N4746A"},
+    "zenerOhms": {"value": 20, "source": "datasheet", "where": "page 2, Electrical Characteristics, dynamic resistance ZZT at IZT1, 1N4746A, typ", "when": {"tr": "14 mA'de tipik. Akım azalınca büyür: 0,25 mA'de 750 Ω'a kadar çıkar.", "en": "Typical at 14 mA. It grows when the current gets smaller, up to 750 Ω at 0.25 mA."}},
+    "forwardMilliamps": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K'dir ve artı tarafa bakar. Normal diyotla karşılaştırırsan ters durur; doğrusu budur.", "en": "The end with the band is K and points to plus. Compared with a normal diode it sits backwards; that is right."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Uyarı ışığı: adaptörün artısı → K, A → 1 kΩ → kırmızı LED'in uzun bacağı, LED'in kısa bacağı → GND.", "en": "Warning light: plus of the adapter → K, A → 1 kΩ → long leg of a red LED, short leg of the LED → GND."}, "pins": ["K", "A"]},
+    {"text": {"tr": "12 V'ta LED yanmaz. 24 V'ta 24 − 18 − 2 = 4 V kalır, 1 kΩ'dan 4 mA geçer ve LED yanar.", "en": "At 12 V the LED stays dark. At 24 V there are 24 − 18 − 2 = 4 V left, 4 mA flows through the 1 kΩ and the LED lights."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Işık yalnız haber verir, devreyi korumaz. 24 V takılınca adaptörü hemen çıkar.", "en": "The light only tells you; it does not protect the circuit. If 24 V are plugged in pull the adapter out at once."}},
+    {"text": {"tr": "Uygulamada pillerle dene: arka arkaya iki 9 V'luk pil 18 V eder ve LED yanmaz. Üçüncü pili ekleyince 27 V olur ve LED yanar.", "en": "Try it in the app with batteries: two 9 V batteries in a row make 18 V and the LED stays dark. Add a third one, that makes 27 V, and the LED lights."}, "pins": ["K"]},
+    {"text": {"tr": "Dirençsiz bağlama. 24 V doğrudan gelirse diyot da LED de yanabilir.", "en": "Do not leave out the resistor. If the 24 V come straight in, both the diode and the LED can burn out."}, "pins": ["K", "A"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N4728A to 1N4761A Zener diodes datasheet, Vishay (document 85816, Rev. 2.7, 07-Nov-2024)", "url": "https://www.vishay.com/docs/85816/1n4728a.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 3 (DO-41 glass, 3.3 to 4.1 mm long and 2.1 to 2.6 mm thick, wire 0.7 to 0.86 mm, band at the cathode) and the photo on page 1 (orange glass with a dark band). The body is drawn slightly thinner than it is. The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "With only 4 mA the voltage is a little below 18 V, and it differs by 5 % from diode to diode (page 1), so the light starts between about 19 and 21 V. The 2 V of the red LED are a usual value. The circuit is common practice."}
+}

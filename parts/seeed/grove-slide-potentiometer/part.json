@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "seeed/grove-slide-potentiometer",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Slide Potentiometer",
+  "title": {"tr": "Sürgülü ayar (Grove Slide Potentiometer)", "en": "Slider (Grove Slide Potentiometer)"},
+  "category": "sensor",
+  "summary": {"tr": "Mikserlerdeki gibi ileri geri itilen ayar kolu. 30 mm yol boyunca gerilimi 0 ile VCC arasında değişir. Konumunu gözünle görürsün, bu yüzden ses ya da ışık ayarına çok uygundur.", "en": "A lever that you push back and forth like on a mixing desk. Along its 30 mm way the voltage changes between 0 and VCC. You see its position at a glance, so it suits a volume or light control."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Slide Potentiometer", "slide potentiometer", "slider", "fader", "sürgülü potansiyometre", "kayar potansiyometre", "S3033N", "10k"],
+  "size": [60, 23.84],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92L8.08 1.92A1.92 1.92 0 0 1 11.92 1.92L27.58 1.92A2.42 2.42 0 0 0 32.42 1.92L48.08 1.92A1.92 1.92 0 0 1 51.92 1.92L59.2 1.92A0.8 0.8 0 0 1 60 2.72L60 9.5A2.42 2.42 0 0 0 60 14.34L60 21.12A0.8 0.8 0 0 1 59.2 21.92L51.92 21.92A1.92 1.92 0 0 1 48.08 21.92L32.42 21.92A2.42 2.42 0 0 0 27.58 21.92L11.92 21.92A1.92 1.92 0 0 1 8.08 21.92L0.8 21.92A0.8 0.8 0 0 1 0 21.12L0 14.34A2.42 2.42 0 0 0 0 9.5L0 2.72A0.8 0.8 0 0 1 0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "props": {"ohms": {"type": "number", "label": {"tr": "Toplam direnç", "en": "Total resistance"}, "unit": "Ω", "default": 10000, "min": 10000, "max": 10000}},
+  "pins": [
+    {"id": "OUT", "at": [5.23, 8.79], "kind": "output", "style": "socket", "side": "left", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Kayan uç. Gerilimi kolun konumuna göre 0 V ile VCC arasındadır.", "en": "The wiper. Its voltage lies between 0 V and VCC, depending on the position of the lever."}, "source": "wiki"}]},
+    {"id": "LED", "at": [5.23, 10.79], "kind": "input", "style": "socket", "side": "left", "optional": true, "functions": ["LED"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Modüldeki küçük ışığa gider. 1 yaparsan yanar; kullanmayacaksan boş bırak.", "en": "It leads to the small light on the module. It shines at 1; leave the wire free if you do not need it."}, "source": "sch"}]},
+    {"id": "VCC", "at": [5.23, 12.79], "kind": "supply", "style": "socket", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Sinyal pini bu gerilime kadar çıkar. ESP32 ya da Pico gibi 3,3 V kartlarda 3,3 V ver; 5 V verirsen kartın pinini bozabilirsin.", "en": "The signal pin rises up to this voltage. With 3.3 V boards such as the ESP32 or Pico use 3.3 V; 5 V can damage the pin of the board."}, "source": "wiki"}]},
+    {"id": "GND", "at": [5.23, 14.79], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "contacts": [["OUT", "GND"], ["OUT", "VCC"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [50, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [50, 21.92], "d": 2.2},
+    {"use": "silk-frame", "at": [33.68, 11.79], "w": 45.46, "h": 9.65, "width": 0.15},
+    {"use": "block", "id": "slider", "at": [33.68, 11.79], "w": 45, "h": 9.2, "tone": "#c4cbd1", "r": 0.4, "height": 6.5, "material": "metal", "title": {"tr": "Sürgülü direnç", "en": "Slide resistor"}, "info": {"tr": "İçinde 10 kΩ’luk düz bir direnç yolu vardır. Kol bu yolun üstünde 30 mm kayar; yuvaya yakın ucu GND, uzak ucu VCC tarafıdır. Üretici 15.000’den çok gidip gelme yazar.", "en": "Inside is a straight resistor track of 10 kΩ. The lever slides 30 mm on it; the end near the socket is GND, the far end is VCC. The maker names more than 15,000 movements."}},
+    {"use": "disc", "at": [13.36, 11.79], "d": 1.6, "tone": "#1d2023", "height": 6.6},
+    {"use": "disc", "at": [54, 11.79], "d": 1.6, "tone": "#1d2023", "height": 6.6},
+    {"use": "block", "at": [33.68, 11.79], "w": 37, "h": 2.5, "tone": "#121416", "r": 0.2, "height": 6.6},
+    {"use": "block", "at": [33.68, 11.79], "w": 7, "h": 2.3, "tone": "#c9b3ab", "r": 0.3, "height": 7},
+    {"use": "knob", "id": "lever", "hand": "turn", "at": [33.68, 11.79], "d": 4, "tone": "#1d2023", "title": {"tr": "Kol", "en": "Lever"}, "info": {"tr": "Gerçeğinde ileri geri itilir. Burada tutup çevirerek hareket ettirirsin.", "en": "On the real part you push it back and forth. Here you move it by turning it."}},
+    {"use": "led-chip", "id": "led", "at": [57.3, 4.56], "rot": 90, "color": "green", "size": "0805", "light": "pin:LED", "title": {"tr": "Küçük ışık", "en": "Small light"}, "info": {"tr": "LED teli 1 olunca yanar. Akımını yanındaki 1 kΩ direnç sınırlar.", "en": "It shines when the LED wire is 1. The 1 kΩ resistor beside it limits its current."}},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [55.14, 4.56], "rot": 90},
+    {"use": "silk-text", "at": [55.1, 2.8], "text": "R2", "size": 0.9},
+    {"use": "silk-text", "at": [57.9, 2.8], "text": "LED", "size": 0.9},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [9.17, 17.51], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [9.17, 6.08], "rot": 90},
+    {"use": "silk-text", "at": [10.95, 18.4], "text": "OUT(GND)", "size": 1.2, "align": "left"},
+    {"use": "silk-text", "at": [48.16, 18.3], "text": "OUT(VCC)", "size": 1.2, "align": "left"},
+    {"use": "block", "id": "socket", "at": [4.93, 11.79], "w": 5, "h": 10, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [6.98, 11.79], "w": 0.9, "h": 10, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [4.93, 7.24], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [4.93, 16.34], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [2.78, 8.54], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [2.78, 15.04], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [5.23, 8.79], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [5.23, 10.79], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [5.23, 12.79], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [5.23, 14.79], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specifications, voltage (DC) 3.3V / 5.0V / 30V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specifications, voltage (DC) 3.3V / 5.0V / 30V; the typical value", "when": {"tr": "Kartınla kullanırken üst sınır budur. Sayfa 30 V’a kadar yazar, ama OUT pini de o gerilime çıkar ve kartını bozar.", "en": "The upper limit together with your board. The page names up to 30 V, but OUT would rise to that voltage as well and destroy your board."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli gerilim ölçebilen bir pine bağla, Uno kartında örneğin A0 pinine.", "en": "Connect the yellow wire to a pin that can measure a voltage, for example A0 on an Uno."}, "pins": ["OUT"]},
+    {"text": {"tr": "Beyaz tel küçük ışığı yakar. İstersen bir dijital pine bağla, istemezsen boş bırak.", "en": "The white wire switches the small light. Connect it to a digital pin if you like, or leave it free."}, "pins": ["LED"]},
+    {"text": {"tr": "Uçlarda tam 0 ya da tam 1023 okumayabilirsin. Programda uçlara çok yakın sayıları uç say.", "en": "You may not read exactly 0 or 1023 at the ends. Let the program treat numbers very close to an end as the end."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Slide Potentiometer, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Slide_Potentiometer/", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "Grove - Slide Potentiometer, schematic, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Slide_Potentiometer/res/Sliding_protentiometer_sch.pdf", "accessed": "2026-12-30"},
+    {"id": "brd", "title": "Grove - Slide Potentiometer v1.0, board file, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove-Slide_Potentiometer/res/Sliding_Potentiometer.rar", "accessed": "2026-12-30"},
+    {"id": "part", "title": "S3033N slide potentiometer, specification (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Slide_Potentiometer/res/Sliding_potentiometer_datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline, holes, places of the slider, the socket, the light and the small parts and the printed words at the slider: read from the board file of version 1.0. Lever and colours: photo on the wiki page. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The app has no sliding hand yet, so the lever is turned like a knob. The colour of the light is judged from a photo. The page allows up to 30 V, but the signal pin would rise to that voltage as well, so 5 V is entered as the upper limit."}
+}

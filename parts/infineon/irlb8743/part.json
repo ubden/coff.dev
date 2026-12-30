@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "infineon/irlb8743",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRLB8743",
+  "title": {"tr": "N kanal MOSFET (IRLB8743)", "en": "N-channel MOSFET (IRLB8743)"},
+  "category": "semiconductor",
+  "summary": {"tr": "12 V'luk büyük yükler için direnci çok düşük N kanallı MOSFET: 5 V'luk pinle açıldığında 10 A geçerken bile yarım wattan az ısı üretir. Uzun LED şeritleri için uygundur. Yalnız 30 V'a dayanır.", "en": "An N-channel MOSFET with very low resistance for big 12 V loads: opened by a 5 V pin it makes less than half a watt of heat even at 10 A. It suits long LED strips. It survives only 30 V."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "logic level", "IRLB8743PbF", "IRLB8721", "TO-220", "LED şerit", "LED strip", "12 V", "motor", "anahtar"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V'luk kartlarda dikkat: üretici en az 4,5 V için değer veriyor. 3,3 V'ta küçük akımları açabilir, büyük akımda ısınır.", "en": "Take care with 3.3 V boards: the maker gives values from 4.5 V up. At 3.3 V it can switch small currents but gets hot with big ones."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bu bacağa 20 V'tan fazlası gelmemeli. 12 V'luk kaynağa değmesi sorun olmaz ama kartın pini 12 V'a dayanmaz.", "en": "This leg must not get more than 20 V. Touching a 12 V supply does it no harm, but the board pin does not survive 12 V."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRLB8743"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Dışarıdan IRLZ44N ile aynıdır; içindeki çipin direnci ise altıda biri kadardır. Metal sırt D bacağına bağlıdır.", "en": "From the outside it is the same as an IRLZ44N, but the chip inside has a sixth of its resistance. The metal back is connected to leg D."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 4.5, "source": "datasheet", "where": "page 2, Static, static drain-to-source on-resistance, 4.2 mΩ max at VGS = 4.5 V, ID = 32 A", "when": {"tr": "Üreticinin değer verdiği en düşük gerilim: 4,5 V'ta en çok 0,0042 Ω.", "en": "The lowest voltage the maker gives a value for: 0.0042 Ω at most at 4.5 V."}},
+    "switchMilliampsMax": {"value": 78000, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 25 °C, package limited", "when": {"tr": "Kesin üst sınır: kılıfın taşıyabildiği akımdır ve ancak büyük bir soğutucuyla geçerlidir. Bir deneme devresinde 10 A'i geçme.", "en": "The absolute upper edge: it is what the case can carry, and only with a big heat sink. In a test circuit do not go above 10 A."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, Static, drain-to-source breakdown voltage, min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 1.8, "source": "datasheet", "where": "page 2, Static, gate threshold voltage at ID = 100 µA, typ", "when": {"tr": "Tipik. Parçadan parçaya 1,35 V ile 2,35 V arasında değişir.", "en": "Typical. From part to part it lies between 1.35 V and 2.35 V."}},
+    "onOhms": {"value": 0.0035, "source": "datasheet", "where": "page 2, Static, static drain-to-source on-resistance at VGS = 4.5 V, ID = 32 A, typ", "when": {"tr": "G'de 4,5 V varken tipik. En çok 0,0042 Ω.", "en": "Typical with 4.5 V at G. At most 0.0042 Ω."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "Kartın pinini G'ye bağla. G ile S arasına da 10 kΩ koy: kart açılırken pin boşta kalınca MOSFET kendiliğinden açılmasın.", "en": "Connect the board pin to G. Also put 10 kΩ between G and S, so that the MOSFET stays off while the board starts and its pin is floating."}, "pins": ["G", "S"]},
+    {"text": {"tr": "LED şeridi: şeridin artısı → 12 V, eksisi → D, S → GND. Kaynağın eksisi ile kartın GND'si birleşmeli. Parlaklığı pini PWM ile açıp kapatarak ayarla.", "en": "LED strip: plus of the strip → 12 V, its minus → D, S → GND. The minus of the supply and the GND of the board must be joined. Set the brightness by switching the pin with PWM."}, "pins": ["D", "S"]},
+    {"text": {"tr": "10 A'de 10 × 10 × 0,0042 = 0,42 W ısı üretir. IRLZ44N aynı akımda 2,5 W üretir ve soğutucu ister.", "en": "At 10 A it makes 10 × 10 × 0.0042 = 0.42 W of heat. An IRLZ44N makes 2.5 W at the same current and wants a heat sink."}, "pins": ["D", "S"]},
+    {"text": {"tr": "MOSFET dayanır ama breadboard dayanmaz: onun delikleri 2 A içindir. Büyük akımı kalın kabloyla ve klemensle taşı, kaynağın artısına sigorta koy.", "en": "The MOSFET survives it, a breadboard does not: its holes are made for 2 A. Carry a big current with thick wire and screw terminals, and put a fuse at the plus of the supply."}, "pins": ["D", "S"]},
+    {"text": {"tr": "24 V'luk motorlarda kullanma: motor kapanırken gerilim 30 V'u aşabilir. Orada IRLZ44N ya da IRL540N seç.", "en": "Do not use it with 24 V motors: when a motor switches off the voltage can go above 30 V. Choose an IRLZ44N or an IRL540N there."}, "pins": ["D"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRLB8743PbF HEXFET power MOSFET datasheet, International Rectifier / Infineon (April 2009)", "url": "https://www.infineon.com/dgdl/irlb8743pbf.pdf", "accessed": "2026-12-30"},
+    {"id": "irlz44n", "title": "IRLZ44NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-08-12)", "url": "https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725", "accessed": "2026-12-30"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (leg order gate, drain, source, tab = drain) and page 8 (TO-220: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "There is no value below 4.5 V, so 3.3 V is not promised. The headline value of 150 A is that of the chip; the case allows 78 A (page 1). The 10 A are our own judgement. The 2 A of the breadboard are in its sheet. PWM and fuse are common practice."}
+}

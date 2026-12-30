@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "seeed/grove-moisture",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Moisture Sensor",
+  "title": {"tr": "Toprak nemi sensörü (Grove Moisture Sensor)", "en": "Soil moisture sensor (Grove Moisture Sensor)"},
+  "category": "sensor",
+  "summary": {"tr": "Toprağa batırdığın iki çatalın arasından geçen akımla toprağın ıslaklığını ölçer. Islak toprakta sayı büyür. Saksı sulamayı hatırlatmak için ucuz ve kolaydır ama çatalları zamanla aşınır.", "en": "It measures how wet the soil is by the current between two prongs. The number gets larger in wet soil. A cheap and easy reminder to water a plant, but its prongs wear away with time."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Moisture Sensor", "soil moisture", "toprak nemi", "nem sensörü", "saksı", "sulama", "plant"],
+  "size": [24.2, 60],
+  "pcb": {"outline": {"shape": "path", "d": "M2.9 0L21.3 0A0.8 0.8 0 0 1 22.1 0.8L22.1 7.9A2.1 2.1 0 0 1 22.1 12.1L22.1 57L19.2 60L17.4 60L14.5 57L14.5 28.4A2.4 2.4 0 0 0 9.7 28.4L9.7 57L6.8 60L5 60L2.1 57L2.1 12.1A2.1 2.1 0 0 1 2.1 7.9L2.1 0.8A0.8 0.8 0 0 1 2.9 0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [9.1, 2.6], "kind": "output", "style": "socket", "side": "top", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Uno kartında kuru toprakta 0 ile 300, nemli toprakta 300 ile 700, suda 700 ile 950 arası okunur.", "en": "An Uno reads 0 to 300 in dry soil, 300 to 700 in humid soil and 700 to 950 in water."}, "source": "wiki"}]},
+    {"id": "NC", "at": [11.1, 2.6], "kind": "nc", "style": "socket", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde hiçbir yere bağlı değildir, boş kalır.", "en": "It is connected to nothing on this module and stays free."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [13.1, 2.6], "kind": "supply", "style": "socket", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Kart pininden değil besleme pininden ver: suda 35 mA kadar çekebilir. 3,3 V kartta 3,3 V ver.", "en": "Feed it from a supply pin, not from a signal pin: in water it can draw up to 35 mA. Use 3.3 V with a 3.3 V board."}, "source": "wiki"}]},
+    {"id": "GND", "at": [15.1, 2.6], "kind": "ground", "style": "socket", "side": "top", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.1, 10], "d": 2.2},
+    {"use": "mounting-hole", "at": [22.1, 10], "d": 2.2},
+    {"use": "silk-path", "at": [5.9, 43], "w": 7, "h": 32, "width": 0.3, "fill": "#e6dca0", "color": "#d8cc86", "d": "M-3.3 -15.5H3.3V13.9L0.8 16.4H-0.8L-3.3 13.9Z", "id": "prongs", "hand": "feel:moisture", "title": {"tr": "Çatallar", "en": "Prongs"}, "info": {"tr": "Toprağa giren kısım. Aralarındaki toprak ne kadar ıslaksa akım o kadar kolay geçer. Küçük parçaların olduğu üst kısmı toprağa sokma.", "en": "The part that goes into the soil. The wetter the soil between them, the more easily current flows. Do not push the upper part with the small parts into the soil."}},
+    {"use": "silk-path", "at": [18.3, 43], "w": 7, "h": 32, "width": 0.3, "fill": "#e6dca0", "color": "#d8cc86", "d": "M-3.3 -15.5H3.3V13.9L0.8 16.4H-0.8L-3.3 13.9Z"},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [7.65, 16.04], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [16.55, 16.04], "rot": 90},
+    {"use": "sot23", "id": "q2", "pins": 3, "at": [12.1, 16.04], "rot": 270, "title": {"tr": "Transistör", "en": "Transistor"}, "info": {"tr": "Topraktan gelen küçük akımı güçlendirip SIG pinine verir.", "en": "It strengthens the small current from the soil and passes it to SIG."}},
+    {"use": "block", "at": [15.1, 9.8], "w": 0.6, "h": 1.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [13.1, 9.8], "w": 0.6, "h": 1.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [11.1, 9.8], "w": 0.6, "h": 1.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "at": [9.1, 9.8], "w": 0.6, "h": 1.6, "tone": "#c9ced2", "r": 0.15, "material": "metal", "height": 0.4},
+    {"use": "block", "id": "socket", "at": [12.1, 4.7], "w": 11.9, "h": 9.2, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.2, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [12.1, 2.4], "w": 8.4, "h": 4.4, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 5.25},
+    {"use": "block", "at": [12.1, 3.1], "w": 3.2, "h": 3, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 5.3},
+    {"use": "silk-text", "at": [15.12, 13.5], "text": "GND", "size": 0.85, "align": "left", "rot": 270},
+    {"use": "silk-text", "at": [13.09, 13.5], "text": "VCC", "size": 0.85, "align": "left", "rot": 270},
+    {"use": "silk-text", "at": [9.15, 13.5], "text": "SIG", "size": 0.85, "align": "left", "rot": 270}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, voltage 3.3 to 5 V"},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, voltage 3.3 to 5 V", "when": {"tr": "Yalnız 5 V ile çalışan kartta. 3,3 V kartta 3,3 V ver.", "en": "Only with a 5 V board. Use 3.3 V with a 3.3 V board."}},
+    "supplyMilliamps": {"value": 35, "source": "wiki", "where": "Specification, current 0 to 35 mA; the largest value, in water"}
+  },
+  "senses": [{"id": "moisture"}],
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "moisture", "at": [[0, 0], [30, 0.293], [70, 0.684], [100, 0.929]], "share": true, "ohms": 100}}, "source": "wiki", "where": "Output value 0 to 300 in dry soil, 300 to 700 in humid soil, 700 to 950 in water, of 1023; the places on the scale from dry to wet are chosen. R2 100 Ω holds SIG in the board file"},
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli gerilim ölçebilen bir pine bağla, Uno kartında örneğin A0 pinine. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a pin that can measure a voltage, for example A0 on an Uno. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Yalnız iki çatalı toprağa sok. Yuva ve küçük parçalar dışarıda ve kuru kalsın.", "en": "Push only the two prongs into the soil. Keep the socket and the small parts outside and dry."}, "pins": ["SIG"]},
+    {"text": {"tr": "Sürekli beslersen nemli toprakta çataldaki metal zamanla aşınabilir ve ölçüm kayar. Beslemeyi bir transistörle aç, ölç, kapat; günde birkaç kez yeter.", "en": "If it is powered all the time, the metal of the prongs may wear away in damp soil and the readings drift. Switch the supply on with a transistor, measure, switch it off; a few times a day is enough."}, "pins": ["VCC", "SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Moisture Sensor, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Moisture_Sensor/", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "Grove - Moisture Sensor v1.4, Eagle files, Seeed Studio", "url": "https://files.seeedstudio.com/wiki/Grove_Moisture_Sensor/resources/Grove%20-%20Moisture%20Sensor%20v1.4.zip", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Upper part, holes and places of the parts: read from the board file of version 1.4. Length 60 mm: wiki page. Shape of the prongs: judged from the photo on the page. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Width of the prongs and of the gap between them are judged from a photo. The current of 35 mA is the largest value for water; in dry soil it is close to none, the bench always counts the largest."}
+}

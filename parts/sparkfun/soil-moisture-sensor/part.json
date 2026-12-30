@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "sparkfun/soil-moisture-sensor",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Soil Moisture Sensor",
+  "title": {"tr": "Çatal toprak nem sensörü (SparkFun)", "en": "Fork-shaped soil moisture sensor (SparkFun)"},
+  "category": "sensor",
+  "summary": {"tr": "İki uzun ucuyla toprağa saplanır ve suyun akımı ne kadar iyi geçirdiğine bakar: ıslakta sayı büyür, kuruda sıfıra yaklaşır. Kapasitif sensörlerden farkı metalin toprağa değmesidir. Hep açık kalırsa uçlar aşınır, bu yüzden yalnız ölçerken güç verilir.", "en": "Its two long legs go into the soil and it looks at how well the water lets current through: wet soil gives a large number, dry soil almost zero. Unlike capacitive sensors its metal touches the soil. If it is on all the time the legs wear away, so power it only while you measure."},
+  "chip": "2N3904",
+  "aliases": ["SEN-13322", "13322", "SEN-13637", "toprak nemi", "saksı", "bitki", "sulama", "soil moisture", "plant", "garden", "resistive", "dirençli"],
+  "size": [22.86, 60.96],
+  "pcb": {"outline": {"shape": "path", "d": "M1.27 0H21.59A1.27 1.27 0 0 1 22.86 1.27V55.88L20.32 60.96H18.5L15.96 55.88V20.3A2.54 2.54 0 0 0 13.42 17.76H9.44A2.54 2.54 0 0 0 6.9 20.3V55.88L4.36 60.96H2.54L0 55.88V1.27A1.27 1.27 0 0 1 1.27 0Z"}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [8.89, 6.35], "kind": "supply", "style": "hole", "side": "top", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Sürekli güç vermek yerine bir dijital pine bağla ve yalnız ölçerken 1 yap. Uçlar böylece daha uzun dayanır.", "en": "Instead of constant power connect it to a digital pin and set that to 1 only while you measure. The legs last longer this way."}, "source": "guide"}]},
+    {"id": "GND", "at": [11.43, 6.35], "kind": "ground", "style": "hole", "side": "top", "functions": ["GND"]},
+    {"id": "SIG", "at": [13.97, 6.35], "kind": "output", "style": "hole", "side": "top", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Bir analog girişe bağlanır. 5 V ile havada 0, tam ıslakta 880 kadar okunur.", "en": "Goes to an analog input. With 5 V you read about 0 in air and about 880 when fully wet."}, "source": "guide"}]}
+  ],
+  "drawing": [
+    {"use": "block", "id": "leg-left", "at": [3.45, 36.8], "w": 6.4, "h": 38, "tone": "#c9cbbd", "r": 0.6, "height": 0.05, "material": "metal", "title": {"tr": "Sol uç", "en": "Left leg"}, "info": {"tr": "Toprağa giren kısım. İki uç arasında ne kadar çok su varsa akım o kadar kolay geçer. Lehimli parçaların olduğu üst kısım toprağa girmemeli.", "en": "The part that goes into the soil. The more water between the two legs, the easier current flows. The upper part with the soldered parts must stay out of the soil."}},
+    {"use": "block", "id": "leg-right", "at": [19.41, 36.8], "w": 6.4, "h": 38, "tone": "#c9cbbd", "r": 0.6, "height": 0.05, "material": "metal", "title": {"tr": "Sağ uç", "en": "Right leg"}, "info": {"tr": "Toprağa giren kısım. İki uç arasında ne kadar çok su varsa akım o kadar kolay geçer. Lehimli parçaların olduğu üst kısım toprağa girmemeli.", "en": "The part that goes into the soil. The more water between the two legs, the easier current flows. The upper part with the soldered parts must stay out of the soil."}},
+    {"use": "sot23", "id": "transistor", "pins": 3, "at": [11.43, 11.43], "rot": -90, "title": {"tr": "Transistör", "en": "Transistor"}, "info": {"tr": "2N3904. Topraktan geçen çok küçük akımı büyütür, SIG bu yüzden kolayca okunur.", "en": "2N3904. It makes the very small current through the soil larger, so that SIG is easy to read."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [13.97, 11.43], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [8.89, 11.43], "rot": -90},
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 3.3},
+    {"use": "mounting-hole", "at": [20.32, 2.54], "d": 3.3},
+    {"use": "silk-text", "at": [10.16, 13.98], "text": "Soil Moisture Sensor", "size": 1.35, "weight": 700},
+    {"use": "silk-text", "at": [8.3, 4.1], "text": "VCC", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [11.43, 4.1], "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [14.5, 4.1], "text": "SIG", "size": 1, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "guide", "where": "Powering the sensor: we recommend powering it with between 3.3V - 5V", "when": {"tr": "Önerilen aralığın alt ucu.", "en": "Lower end of the advised range."}},
+    "supplyVoltsMax": {"value": 5, "source": "guide", "where": "Powering the sensor: we recommend powering it with between 3.3V - 5V", "when": {"tr": "Önerilen aralığın üst ucu.", "en": "Upper end of the advised range."}}
+  },
+  "senses": [{"id": "moisture"}],
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "moisture", "at": [[0, 0], [100, 0.86]], "share": true, "ohms": 100, "sinks": 10000}}, "source": "guide", "where": "System calibration: about 0 when dry and about 880 of 1023 when completely saturated, on 5 V; 10 kΩ from SIG to ground in the schematic"},
+  "guide": [
+    {"text": {"tr": "GND'yi GND'ye, SIG'i bir analog girişe bağla: Uno'da A0, ESP32'de 34.", "en": "Connect GND to GND and SIG to an analog input: A0 on an Uno, 34 on an ESP32."}, "pins": ["GND", "SIG"]},
+    {"text": {"tr": "VCC'yi bir dijital pine bağla, SparkFun örneği 7 numarayı kullanır. 1 yap, 10 ms bekle, oku, 0 yap.", "en": "Connect VCC to a digital pin, the SparkFun example uses 7. Set it to 1, wait 10 ms, read, set it to 0."}, "pins": ["VCC"]},
+    {"text": {"tr": "Uçları toprağa batır, yazıların ve lehimlerin olduğu üst kısım dışarıda kalsın.", "en": "Push the legs into the soil and keep the upper part with the print and the solder joints outside."}},
+    {"text": {"tr": "Kendi toprağının kuru ve ıslak sayılarını yaz, sınırı ikisinin arasından seç. Her toprak başka sayı verir.", "en": "Write down the numbers of your own soil dry and wet and choose the limit between them. Every soil gives other numbers."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Soil Moisture Sensor, SEN-13322, SparkFun", "url": "https://www.sparkfun.com/products/13322", "accessed": "2026-12-30"},
+    {"id": "guide", "title": "Soil Moisture Sensor Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/soil-moisture-sensor-hookup-guide/all", "accessed": "2026-12-30"},
+    {"id": "schematic", "title": "Soil Moisture Sensor, schematic, SparkFun", "url": "https://cdn.sparkfun.com/datasheets/Sensors/Biometric/SparkFun_Soil_Moisture_Sensor.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun Soil Moisture Sensor, open Eagle files, SparkFun", "url": "https://github.com/sparkfun/Soil_Moisture_Sensor", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker. Shape of the legs: Eagle file and photo of the product page. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Between dry and wet the calculation uses a straight line; real soil does not follow one. The current of the sensor is not in the documents. With 3.3 V the transistor takes a larger share, so the real number is somewhat lower than here."}
+}

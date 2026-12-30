@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "seeed/grove-touch",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Touch Sensor",
+  "title": {"tr": "Dokunma sensörü (Grove Touch Sensor)", "en": "Touch sensor (Grove Touch Sensor)"},
+  "category": "sensor",
+  "summary": {"tr": "Yuvarlak metal yüzüne dokununca SIG pini 1 olur. İçinde hareket eden parça yoktur. İnce bir plastiğin arkasından da parmağını hissedebilir, bu yüzden gizli düğme yapmaya uygundur.", "en": "SIG becomes 1 when you touch its round metal face. It has no moving parts. It can also feel your finger through thin plastic, so it suits a hidden button."},
+  "chip": "TTP223-BA6",
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Touch Sensor", "TTP223", "TTP223-BA6", "touch sensor", "dokunmatik düğme", "capacitive", "kapasitif"],
+  "size": [20, 23.84],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92L8.08 1.92A1.92 1.92 0 0 1 11.92 1.92L19.2 1.92A0.8 0.8 0 0 1 20 2.72L20 9.5A2.42 2.42 0 0 0 20 14.34L20 21.12A0.8 0.8 0 0 1 19.2 21.92L11.92 21.92A1.92 1.92 0 0 1 8.08 21.92L0.8 21.92A0.8 0.8 0 0 1 0 21.12L0 14.34A2.42 2.42 0 0 0 0 9.5L0 2.72A0.8 0.8 0 0 1 0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [18.1, 18.3], "kind": "output", "style": "contact", "side": "right", "functions": ["Touch"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Parmağın değdiği sürece 1, çekince 0 olur. Dokunuşu fark etmesi 60 ile 220 milisaniye sürer.", "en": "It is 1 as long as your finger is there and 0 when you take it away. It takes 60 to 220 milliseconds to notice a touch."}, "source": "wiki"}]},
+    {"id": "NC", "at": [18.1, 15.8], "kind": "nc", "style": "contact", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde hiçbir yere bağlı değildir, boş kalır.", "en": "It is connected to nothing on this module and stays free."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [18.1, 8.2], "kind": "supply", "style": "contact", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Sinyal pini bu gerilime kadar çıkar. ESP32 ya da Pico gibi 3,3 V kartlarda 3,3 V ver; 5 V verirsen kartın pinini bozabilirsin.", "en": "The signal pin rises up to this voltage. With 3.3 V boards such as the ESP32 or Pico use 3.3 V; 5 V can damage the pin of the board."}, "source": "wiki"}]},
+    {"id": "GND", "at": [18.1, 5.6], "kind": "ground", "style": "contact", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 21.92], "d": 2.2},
+    {"use": "pads", "at": [16.3, 14.9], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.2, 1.2], "tone": "tin"},
+    {"use": "pads", "at": [16.3, 12.9], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.2, 1.2], "tone": "tin"},
+    {"use": "pads", "at": [16.3, 10.9], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.2, 1.2], "tone": "tin"},
+    {"use": "pads", "at": [16.3, 8.9], "cols": 1, "rows": 1, "pitch": [1, 1], "size": [1.2, 1.2], "tone": "tin"},
+    {"use": "disc", "id": "pad", "hand": "feel:touch", "at": [8.3, 11.92], "d": 11.6, "tone": "#b7ada1", "height": 0.1, "material": "metal", "title": {"tr": "Dokunma alanı", "en": "Touch area"}, "info": {"tr": "Parmağını buraya koy. Bu metal yüzey arka taraftaki çipe bağlıdır; parmağın elektriksel yükünü değiştirir ve çip bunu fark eder.", "en": "Put your finger here. This metal face is connected to the chip on the back; your finger changes its electric charge and the chip notices it."}},
+    {"use": "silk-text", "at": [17.3, 18.3], "text": "SIG", "size": 0.95, "align": "right"},
+    {"use": "silk-text", "at": [17.3, 16.9], "text": "NC", "size": 0.95, "align": "right"},
+    {"use": "silk-text", "at": [17.3, 7.2], "text": "VCC", "size": 0.95, "align": "right"},
+    {"use": "silk-text", "at": [17.3, 5.5], "text": "GND", "size": 0.95, "align": "right"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "wiki", "where": "Specifications, operating voltage 2.0 - 5.5V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "wiki", "where": "Specifications, operating voltage 2.0 - 5.5V", "when": {"tr": "Çalışma aralığının üst ucu. Kartının sinyal geriliminden fazlasını verme.", "en": "Upper end of the working range. Do not give it more than the signal voltage of your board."}},
+    "ioMilliampsSafe": {"value": 4, "source": "ttp", "where": "Page 3, DC/AC characteristics, output port source current, typical 4 mA at VDD = 3 V, VOH = 2.4 V", "when": {"tr": "Çip 3 V ile çalışırken SIG pininin verdiği tipik akım. Röle ya da motor çalıştırmaz.", "en": "Typical current SIG gives while the chip runs on 3 V. It does not run a relay or motor."}}
+  },
+  "senses": [{"id": "touch"}],
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "touch", "at": [[0, 0], [1, 1]], "share": true, "ohms": 150}}, "source": "ttp", "where": "Page 3, output current typical 4 mA at VDD 3 V and VOH 2.4 V, which makes 150 Ω"},
+  "guide": [
+    {"text": {"tr": "Kablo yuvası kartın arkasındadır. Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "The cable socket is on the back. Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel bir dijital pine gider, beyaz tel boş kalır.", "en": "The yellow wire goes to a digital pin, the white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Güç verdikten sonra yarım saniye dokunma, çip kendini ayarlar.", "en": "Do not touch it for half a second after power-on; the chip adjusts itself."}, "pins": ["VCC"]},
+    {"text": {"tr": "Modülü kutuya koyarken metal yüzünün arkasına ya da önüne metal gelmesin, yoksa hep dokunuluyor sanabilir.", "en": "When you put the module into a case, keep metal away from its face, or it may think it is being touched all the time."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Touch Sensor, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Touch_Sensor/", "accessed": "2026-12-30"},
+    {"id": "ttp", "title": "TTP223 1 Key Touch Pad Detector IC, version 1.0, Tontek Design Technology (copy at Seeed)", "url": "https://files.seeedstudio.com/wiki/Grove-Touch_Sensor/res/TTP223.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 20 x 20 mm of the Grove system. Metal face, solder points, test pads and printed names: measured in the straight photo on the wiki page. The socket and the chip sit on the back and are not drawn; the pins stand on the four test pads with their names. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The two current lines on the page have the same heading twice; the chip sheet gives them for the slow and the fast mode, and neither is entered. The output strength is a typical value at 3 V, none is given for 5 V. The distance at which it feels a finger is not named."}
+}

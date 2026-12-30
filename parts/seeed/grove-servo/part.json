@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "seeed/grove-servo",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Servo",
+  "title": {"tr": "Servo motor (Grove Servo)", "en": "Servo motor (Grove Servo)"},
+  "category": "motor",
+  "summary": {"tr": "Söylediğin açıya dönüp orada duran küçük motor. Kablosunun ucunda hazır Grove fişi vardır, kabloları karıştıramazsın. Kapak açmak ya da ibre oynatmak için uygundur; ağır kol için gücü yetmez.", "en": "A small motor that turns to the angle you name and stays there. Its cable already ends in a Grove plug, so the wires cannot be mixed up. Good for opening a lid or moving a pointer; too weak for a heavy arm."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Servo", "servo", "servo motor", "micro servo", "9g servo", "ES08A", "açı", "robot kol"],
+  "size": [32, 62],
+  "pins": [
+    {"id": "SIG", "at": [13, 60.6], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Turuncu kablo, Grove kablosunda sarı tele denk gelir. Darbenin uzunluğu açıyı belirler.", "en": "The orange wire; on a Grove cable it meets the yellow one. The length of the pulse sets the angle."}, "source": "wiki"}]},
+    {"id": "NC", "at": [15, 60.6], "kind": "nc", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Fişin bu yeri boştur.", "en": "This place of the plug is empty."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [17, 60.6], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Kırmızı kablo. Servo hareket ederken çok akım çeker. Birden çok servo ya da ağır yük varsa ayrı bir 5 V kaynak kullan, yoksa kart yeniden başlayabilir.", "en": "The red wire. A servo draws a lot of current while it moves. Use a separate 5 V supply for several servos or a heavy load, or the board may restart."}, "source": "wiki"}]},
+    {"id": "GND", "at": [19, 60.6], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi kablo. Ayrı kaynak kullanıyorsan kaynağın eksisi ile kartın GND pini burada birleşmeli.", "en": "The brown wire. With a separate supply its minus and GND of the board must meet here."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "at": [16, 44], "w": 7, "h": 18, "width": 1.15, "color": "#f08a24", "d": "M-1.4 -9V0C-1.4 5 -3 4 -3 9"},
+    {"use": "silk-path", "at": [16, 44], "w": 7, "h": 18, "width": 1.15, "color": "#d5382c", "d": "M0.2 -9V0C0.2 5 1 4 1 9"},
+    {"use": "silk-path", "at": [16, 44], "w": 7, "h": 18, "width": 1.15, "color": "#6e4028", "d": "M1.4 -9V0C1.4 5 3 4 3 9"},
+    {"use": "servo", "id": "servo", "at": [16, 20.5], "w": 11.5, "h": 23, "tone": "#1d2023", "angle": 90, "label": "Grove", "title": {"tr": "Servo gövdesi ve kolu", "en": "Servo body and arm"}, "info": {"tr": "İçinde küçük bir motor, dişliler ve açıyı ölçen bir parça vardır. Kolu elinle zorla çevirme, dişliler kırılabilir.", "en": "Inside are a small motor, gears and a part that measures the angle. Do not force the arm by hand, the gears may break."}},
+    {"use": "disc", "at": [16, 21.7], "d": 5.4, "tone": "#2b2f34", "height": 27},
+    {"use": "block", "id": "plug", "at": [16, 56.6], "w": 9.6, "h": 7.4, "tone": "#efeee9", "r": 0.3, "height": 4.4, "material": "plastic-white", "title": {"tr": "Grove fişi", "en": "Grove plug"}, "info": {"tr": "Grove yuvasına yalnız bir yönde girer. Dört yerinden biri boştur.", "en": "It fits a Grove socket in one direction only. One of its four places is empty."}},
+    {"use": "block", "at": [13, 59.4], "w": 1.1, "h": 1.6, "tone": "#33373b", "height": 4.45},
+    {"use": "block", "at": [17, 59.4], "w": 1.1, "h": 1.6, "tone": "#33373b", "height": 4.45},
+    {"use": "block", "at": [19, 59.4], "w": 1.1, "h": 1.6, "tone": "#33373b", "height": 4.45},
+    {"use": "block", "at": [15, 59.4], "w": 1.1, "h": 1.6, "tone": "#cfcdc6", "height": 4.45}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "wiki", "where": "Specification, working voltage, min 4.8 V"},
+    "supplyVoltsMax": {"value": 6, "source": "wiki", "where": "Specification, working voltage, max 6.0 V"}
+  },
+  "works": {"as": "servo", "pins": {"signal": "SIG"}, "levels": {"up": 2, "down": 1, "of": "volts"}, "turns": {"pulse": [544, 2400], "degrees": 180, "speed": 500}, "source": "arduino", "where": "min 544 µs for 0 degrees and max 2400 µs for 180 degrees, the values of the library that the example on the wiki page uses with 0 to 180 degrees. Speed 0.12 s for 60 degrees: wiki page. The two levels are assumed"},
+  "guide": [
+    {"text": {"tr": "Fişi bir Grove yuvasına tak. Yuvan yoksa kırmızıyı 5V, kahverengiyi GND pinine bağla.", "en": "Push the plug into a Grove socket. Without one, connect red to 5V and brown to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Turuncu kablo bir dijital pine gider, örneğin 5 numaralı pine. Servo kütüphanesi darbeleri bu pinden gönderir.", "en": "The orange wire goes to a digital pin, for example pin 5. The Servo library sends its pulses there."}, "pins": ["SIG"]},
+    {"text": {"tr": "Kolu vidalamadan önce programdan 90 derece ver. Böylece kol ortadayken takılmış olur.", "en": "Send 90 degrees from the program before you screw on the arm. That way the arm sits in the middle."}, "pins": ["SIG"]},
+    {"text": {"tr": "0 ya da 180 derecede vızıldıyorsa sınıra dayanmıştır. Açıyı birkaç derece küçült, yoksa ısınır.", "en": "If it buzzes at 0 or 180 degrees it has hit its limit. Use a few degrees less, or it gets hot."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Servo, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Servo/", "accessed": "2026-12-30"},
+    {"id": "arduino", "title": "Servo library, description of its functions, attach(), Arduino", "url": "https://github.com/arduino-libraries/Servo/blob/master/docs/api.md", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Body of 32 x 11.5 x 24 mm: size table on the wiki page. Colours of the wires, the free place in the plug and the arm: photo on the same page. The cable is drawn shorter than it is. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The page names no current, no pulse lengths and no signal levels. The pulse lengths are those of the Arduino library, the real servo may stop a little earlier; the two signal levels are assumed."}
+}

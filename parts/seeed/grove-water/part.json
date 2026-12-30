@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "seeed/grove-water",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Water Sensor",
+  "title": {"tr": "Su sensörü (Grove Water Sensor)", "en": "Water sensor (Grove Water Sensor)"},
+  "category": "sensor",
+  "summary": {"tr": "Üstündeki çizgilere bir damla su değince SIG 0’a düşer. Çamaşır makinesinin altına koyup su kaçağını haber alabilirsin. Suyun ne kadar olduğunu ölçmez.", "en": "SIG drops to 0 when a drop of water touches its lines. Put it below a washing machine to hear about a leak. It does not measure how much water there is."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Water Sensor", "water sensor", "leak sensor", "su kaçağı", "yağmur sensörü", "rain", "su baskını"],
+  "size": [41.91, 23.85],
+  "pcb": {"outline": {"shape": "path", "d": "M0.8 1.92A0.8 0.8 0 0 0 0 2.72L0 9.22A0.3 0.3 0 0 0 0.3 9.52A2.42 2.42 0 0 1 0.3 14.32A0.3 0.3 0 0 0 0 14.62L0 21.12A0.8 0.8 0 0 0 0.8 21.92L7.9 21.92A0.2 0.2 0 0 1 8.1 22.12A1.91 1.91 0 0 0 11.9 22.12A0.2 0.2 0 0 1 12.1 21.92L27.3 21.92A0.3 0.3 0 0 0 27.6 21.62A2.42 2.42 0 0 1 32.4 21.62A0.3 0.3 0 0 0 32.7 21.92L39.2 21.92A0.8 0.8 0 0 0 40 21.12L40 14.02A0.2 0.2 0 0 1 40.2 13.82A1.91 1.91 0 0 0 40.2 10.02A0.2 0.2 0 0 1 40 9.82L40 2.72A0.8 0.8 0 0 0 39.2 1.92L32.7 1.92A0.3 0.3 0 0 0 32.4 2.22A2.42 2.42 0 0 1 27.6 2.22A0.3 0.3 0 0 0 27.3 1.92L12.2 1.92A0.3 0.3 0 0 1 11.9 1.62A1.92 1.92 0 0 0 8.1 1.62A0.3 0.3 0 0 1 7.8 1.92L0.8 1.92Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [3.65, 14.92], "kind": "output", "style": "socket", "side": "left", "functions": ["Water"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Kuruyken 1, ıslanınca 0. Onu yukarı çeken direnç 1 MΩ’dur, yani çok zayıftır; kabloyu kısa tut.", "en": "It is 1 while dry and 0 when wet. The resistor that pulls it up has 1 MΩ, which is very weak, so keep the cable short."}, "source": "wiki"}]},
+    {"id": "NC", "at": [3.65, 12.92], "kind": "nc", "style": "socket", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Bu modülde hiçbir yere bağlı değildir, boş kalır.", "en": "It is connected to nothing on this module and stays free."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [3.65, 10.92], "kind": "supply", "style": "socket", "side": "left", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Sayfa 4,75 ile 5,25 V arasını yazar. Kartta çip yoktur, yalnız bir direnç ve çizgiler vardır; 3,3 V kartta 3,3 V ver.", "en": "The page names 4.75 to 5.25 V. There is no chip on the board, only a resistor and the lines; use 3.3 V with a 3.3 V board."}, "source": "wiki"}]},
+    {"id": "GND", "at": [3.65, 8.92], "kind": "ground", "style": "socket", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [10, 21.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [10, 1.92], "d": 2.2},
+    {"use": "mounting-hole", "at": [40, 11.92], "d": 2.2},
+    {"use": "block", "id": "lines", "hand": "feel:water", "at": [26.6, 11.95], "w": 22, "h": 16, "tone": "#1c5aa3", "r": 0.2, "height": 0.05, "title": {"tr": "Su çizgileri", "en": "Water lines"}, "info": {"tr": "Bir çizgi GND ile, yanındaki SIG ile bağlıdır. Su ikisini birleştirir. Yalnız bu bölge ıslanabilir, yuva kuru kalmalı.", "en": "One line belongs to GND, the next one to SIG. Water joins them. Only this area may get wet, the socket must stay dry."}},
+    {"use": "block", "at": [27.2, 5.2], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 6.7], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 8.2], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 9.7], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 11.2], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 12.7], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 14.2], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 15.7], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 17.2], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "block", "at": [27.2, 18.7], "w": 20, "h": 0.75, "tone": "#d5dade", "r": 0.1, "height": 0.12, "material": "metal"},
+    {"use": "passive", "id": "r1", "kind": "r", "size": "0805", "at": [11.2, 11.4], "rot": 90, "title": {"tr": "1 MΩ direnç", "en": "1 MΩ resistor"}, "info": {"tr": "Kuruyken SIG pinini 1’de tutar.", "en": "It holds SIG at 1 while the lines are dry."}},
+    {"use": "silk-text", "at": [11.2, 14.2], "text": "R1", "size": 0.9},
+    {"use": "block", "id": "socket", "at": [3.95, 11.92], "w": 5, "h": 10, "tone": "#c4bfae", "r": 0.15, "material": "plastic-white", "height": 1.6, "title": {"tr": "Grove kablo yuvası", "en": "Grove cable socket"}, "info": {"tr": "Dört telli Grove kablosu buraya takılır ve yalnız bir yönde girer.", "en": "The Grove cable with four wires goes here. It fits in one direction only."}},
+    {"use": "block", "at": [1.9, 11.92], "w": 0.9, "h": 10, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.95, 7.37], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.95, 16.47], "w": 5, "h": 0.9, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.1, 8.67], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [6.1, 15.17], "w": 0.7, "h": 3.5, "tone": "#f1eee3", "r": 0.15, "material": "plastic-white", "height": 7.7},
+    {"use": "block", "at": [3.65, 8.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.65, 10.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.65, 12.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "block", "at": [3.65, 14.92], "w": 0.64, "h": 0.64, "tone": "#d9b45a", "r": 0.05, "material": "gold", "height": 6},
+    {"use": "silk-text", "at": [6.75, 9.07], "text": "GND", "size": 0.95, "align": "left"},
+    {"use": "silk-text", "at": [6.75, 10.97], "text": "VCC", "size": 0.95, "align": "left"},
+    {"use": "silk-text", "at": [6.75, 12.87], "text": "NC", "size": 0.95, "align": "left"},
+    {"use": "silk-text", "at": [6.75, 14.77], "text": "SIG", "size": 0.95, "align": "left"},
+    {"use": "silk-text", "at": [3.6, 6], "text": "J2", "size": 0.9}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 5.25, "source": "wiki", "where": "Specifications, working voltage 4.75 / 5.0 / 5.25 V"}
+  },
+  "senses": [{"id": "water"}],
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "water", "at": [[0, 1], [1, 0]], "share": true, "ohms": 1000000, "sinks": 10000}}, "source": "wiki", "where": "Weak pull-up of 1 MΩ; a drop of water shorts the sensor trace to the grounded trace. The 10 kΩ of the wet lines are assumed"},
+  "guide": [
+    {"text": {"tr": "Kırmızı teli kartının sinyal gerilimine bağla: Uno kartında 5V, ESP32 ya da Pico kartında 3V3. Siyah tel GND pinine gider.", "en": "Connect the red wire to the signal voltage of your board: 5V on an Uno, 3V3 on an ESP32 or Pico. The black wire goes to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı teli bir dijital pine bağla. Beyaz tel boş kalır.", "en": "Connect the yellow wire to a digital pin. The white wire stays free."}, "pins": ["SIG", "NC"]},
+    {"text": {"tr": "Modülü çizgiler aşağı bakacak ve yere değecek biçimde koy. Yuvanın olduğu ucu yukarıda ve kuru tut.", "en": "Lay the module so that the lines face down and touch the floor. Keep the end with the socket up and dry."}, "pins": ["SIG"]},
+    {"text": {"tr": "Sürekli suda bırakma. Gerilim altındaki çizgiler paslanır; işin bitince silip kurut.", "en": "Do not leave it in water. The lines rust while they carry voltage; wipe and dry it after use."}, "pins": ["SIG"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Water Sensor, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Water_Sensor/", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline of a Grove board of 40 x 20 mm. Lines, resistor, socket and printed names: measured in the straight photo on the wiki page. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The page names 4.75 V as the lowest supply; it is left out, because there is no chip on the board. It also says 2 x 2 cm, while the photo shows a board twice as long. How much water it takes to switch is not named; here one millimetre is enough."}
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm4040ciz-2-5",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM4040CIZ-2.5",
+  "title": {"tr": "2,5 V referans (LM4040)", "en": "2.5 V reference (LM4040)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Kesin 2,5 V tutan küçük parça. Zener diyot gibi bağlanır ama çok daha doğrudur ve 0,1 mA ile yetinir. 3,3 V'luk kartlarda da çalışır; analog ölçümünü onunla denetlersin.", "en": "A small part that holds an exact 2.5 V. You connect it like a Zener diode, but it is far more exact and content with 0.1 mA. It also works on 3.3 V boards; you check your analog readings with it."},
+  "aliases": ["LM4040", "4040", "LM4040CIZ-2.5/NOPB", "gerilim referansı", "voltage reference", "shunt", "zener", "AREF", "ADC", "2.5V", "2V5", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "NC", "at": [0.31, 11.7], "kind": "nc", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Boş bırak ya da ANODE ile birleştir.", "en": "Leave it free or join it with ANODE."}, "source": "datasheet"}]},
+    {"id": "CATHODE", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve parça yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the part burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tutulan 2,5 V burada durur. Kondansatör gerekmez.", "en": "The held 2.5 V are found here. No capacitor is needed."}, "source": "datasheet"}]},
+    {"id": "ANODE", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "It connects to GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["4040C", "IZ2.5"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "Kapının kenarına boy çizgisi çekmek gibidir: herkes büyür ama çizgi yerinden oynamaz. Kartın ölçümünü hep bu çizgiyle karşılaştırırsın.", "en": "It is like the height mark on a door frame: everybody grows, but the mark does not move. You always compare the readings of the board with that mark."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 15, "source": "datasheet", "where": "page 6, Recommended Operating Conditions, reverse current up to 15 mA; page 5, Absolute Maximum Ratings, reverse current 20 mA", "when": {"tr": "CATHODE'dan geçen akım, çalışma aralığının üst ucu. 20 mA kesin üst sınırdır. En az 0,1 mA geçsin.", "en": "The current through CATHODE, the top end of the working range. 20 mA is the absolute upper edge. Let at least 0.1 mA flow."}}
+  },
+  "works": {"as": "shunt", "pins": {"cathode": "CATHODE", "anode": "ANODE", "reference": "CATHODE"}, "volts": 2.5, "source": "datasheet", "where": "page 13, reverse breakdown voltage at 100 µA, typical"},
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: NC, CATHODE, ANODE.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: NC, CATHODE, ANODE."}, "pins": ["NC", "CATHODE", "ANODE"]},
+    {"text": {"tr": "3,3 V → 1 kΩ → CATHODE bağla, ANODE'u GND'ye götür. Dirençten 0,8 mA geçer.", "en": "Connect 3.3 V → 1 kΩ → CATHODE and take ANODE to GND. 0.8 mA flow through the resistor."}, "pins": ["CATHODE", "ANODE"]},
+    {"text": {"tr": "CATHODE'u analog bir pine bağla ve oku. Kartın 12 bitlik okuyorsa 2,5 ÷ 3,3 × 4095 = 3102 görmelisin.", "en": "Connect CATHODE to an analog pin and read it. If your board reads 12 bits you should see 2.5 ÷ 3.3 × 4095 = 3102."}, "pins": ["CATHODE"]},
+    {"text": {"tr": "Başka bir sayı görüyorsan kartın 3,3 V'u tam değildir. Öteki ölçümlerini 3102 ÷ gördüğün sayı ile çarp.", "en": "If you see another number the 3.3 V of the board are not exact. Multiply your other readings by 3102 ÷ the number you see."}, "pins": ["CATHODE"]},
+    {"text": {"tr": "5 V ile kullanırsan 1 kΩ'dan 2,5 mA geçer, bu da uygundur. Direnci hesapla: (besleme − 2,5) ÷ akım.", "en": "With 5 V the 1 kΩ let 2.5 mA flow, which is fine too. Work out the resistor: (supply − 2.5) ÷ current."}, "pins": ["CATHODE"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM4040-N precision micropower shunt voltage reference datasheet, Texas Instruments (SNOS633N, revised August 2025)", "url": "https://www.ti.com/lit/ds/symlink/lm4040-n.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNOS633N, page 4, Table 4-1 (TO-92: pin 1 free, cathode 2, anode 3). Print: pages 60 and 61. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The plus leg is listed as a supply because the behaviour asks for such a pin; no supply voltage is given on purpose, a resistor belongs in between. The type C is exact to 0.5 percent at 25 °C (±12 mV, page 13). It works from 60 µA on; the 0.1 mA leave some room."}
+}

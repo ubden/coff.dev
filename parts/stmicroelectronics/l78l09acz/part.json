@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l78l09acz",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L78L09ACZ",
+  "title": {"tr": "Küçük 9 V regülatör (L78L09)", "en": "Small 9 V regulator (L78L09)"},
+  "category": "power",
+  "summary": {"tr": "12 V'luk adaptörden sakin bir 9 V yapan küçük regülatör. Gitar pedalı ya da ölçü aleti gibi az akım çeken ve 9 V blok pil isteyen aletleri pilsiz çalıştırır. En çok 100 mA verir.", "en": "A small regulator that makes a calm 9 V from a 12 V adapter. It runs things that draw little current and want a 9 V block battery, such as a guitar pedal or a meter, without the battery. It gives 100 mA at most."},
+  "aliases": ["78L09", "L78L09", "L78L09ACZ-AP", "L78L09ACZ-TR", "LM78L09", "MC78L09", "7809", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "9V", "gitar pedalı", "guitar pedal", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUT", "at": [0.31, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 9, "optional": true, "notes": [{"level": "info", "text": {"tr": "9 V çıkışı. OUT ile GND arasına 0,1 µF koy.", "en": "The 9 V output. Put 0.1 µF between OUT and GND."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Bu bacağı kartın 5V ya da 3V3 pinine bağlama; 9 V kartı bozar.", "en": "Do not connect this leg to the 5V or 3V3 pin of a board; 9 V destroys the board."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Adaptörün eksisi ve beslediğin aletin eksisi burada birleşir.", "en": "The minus of the adapter and the minus of the thing you feed meet here."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 11,5 V ver; 12 V'luk adaptör uygundur.", "en": "Give this leg at least 11.5 V; a 12 V adapter is fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 0,33 µF koy.", "en": "Put 0.33 µF between IN and GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["L78L", "09A"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Pil boşaldıkça gerilimi düşer ve pedalın sesi değişir. Buradaki 9 V ise adaptör takılı olduğu sürece aynı kalır.", "en": "The voltage of a battery falls as it runs down and the sound of the pedal changes. The 9 V here stay the same as long as the adapter is plugged in."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 11.5, "source": "datasheet", "where": "page 11, Table 16, output voltage for IO = 1 to 40 mA, VI = 11.5 to 23 V", "when": {"tr": "Çıkışın 9 V'ta kalması için, 40 mA'e kadar.", "en": "So that the output stays at 9 V, up to 40 mA."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, DC input voltage for VO = 3.3 to 9 V", "when": {"tr": "Kesin üst sınırdır. Çıkışın 9 V'ta kalması 23 V'a kadar garanti edilir.", "en": "This is the absolute upper edge. The output is guaranteed up to 23 V."}},
+    "supplyMilliamps": {"value": 6, "source": "datasheet", "where": "page 11, Table 16, quiescent current at 25 °C, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 1.7, "source": "datasheet", "where": "page 11, Table 16, dropout voltage, typical", "when": {"tr": "Tipik değer.", "en": "Typical value."}},
+    "railMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, output current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. 12 V girişle yaklaşık 60 mA'de kal; çip o zaman çevredeki havadan 36 °C daha sıcak olur.", "en": "The absolute upper edge, not a working value. With 12 V at the input stay at about 60 mA; the chip is then 36 °C hotter than the air around it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: OUT, GND, IN. Büyük kardeşi L78'in sırası bunun tersidir.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: OUT, GND, IN. The order of its big brother L78 is the other way round."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "12 V'luk adaptörün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 12 V adapter to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 330 nF (0,33 µF), OUT ile GND arasına 100 nF (0,1 µF) koy.", "en": "Put 330 nF (0.33 µF) between IN and GND and 100 nF (0.1 µF) between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Pil yuvasının artı kablosunu OUT'a, eksi kablosunu GND'ye bağla. Yuvadaki pili çıkar.", "en": "Connect the plus wire of the battery clip to OUT and its minus wire to GND. Take the battery out."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 9) × akım. 12 V giriş ve 0,06 A için 3 × 0,06 = 0,18 W eder. Bu gövdede 0,18 W, 36 °C'lik bir ısınma demektir.", "en": "Work out the heat: (input − 9) × current. For 12 V and 0.06 A it is 3 × 0.06 = 0.18 W. In this body 0.18 W mean a rise of 36 °C."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78L positive voltage regulators datasheet, STMicroelectronics (DS0424, Rev. 30, August 2024)", "url": "https://www.st.com/resource/en/datasheet/l78l.pdf", "accessed": "2026-12-30"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: ST datasheet DS0424, page 3, Figure 2 (TO-92, seen from below: VOUT 1, GND 2, VIN 3). Print: page 35, Table 30. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "With legs ST sells it only as L78L09ACZ-AP and -TR (page 34, Table 29); the letters after the dash name the way it is packed. The heat is worked out from 200 °C/W (page 4, Table 2)."}
+}

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "dfrobot/dfr0054",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "DFR0054 Gravity: Analog Rotation Potentiometer Sensor",
+  "title": {"tr": "Döner düğme modülü (DFRobot DFR0054)", "en": "Turning knob module (DFRobot DFR0054)"},
+  "category": "sensor",
+  "summary": {"tr": "Çevirdikçe 0 ile besleme arasında bir gerilim veren büyük düğme. Ses, parlaklık ya da servo açısı ayarlamak için kullanılır. Bacakları tek tek bağlanan potansiyometreden farkı, tek kabloyla takılmasıdır. Sonsuz dönmez: 300 derecede durur, zorlarsan bozulur.", "en": "A big knob that gives a voltage between 0 and the supply as you turn it. Use it to set a volume, a brightness or the angle of a servo. Unlike a bare potentiometer it connects with a single cable. It does not turn endlessly: it stops at 300 degrees and breaks if you force it."},
+  "aliases": ["DFR0054", "Gravity", "potansiyometre", "ayar düğmesi", "açı sensörü", "potentiometer", "rotation sensor", "knob", "angle", "10k"],
+  "size": [22, 31],
+  "pcb": {"outline": {"shape": "rect", "radius": 3}, "color": "black", "pinText": null},
+  "props": {
+    "ohms": {"type": "number", "label": {"tr": "Toplam direnç", "en": "Total resistance"}, "unit": "Ω", "default": 10000, "min": 10000, "max": 10000}
+  },
+  "pins": [
+    {"id": "GND", "label": "−", "at": [13, 29.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun siyah teli.", "en": "The black wire of the cable in the box."}, "source": "box"}]},
+    {"id": "VCC", "label": "+", "at": [11, 29.4], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun kırmızı teli.", "en": "The red wire of the cable in the box."}, "source": "box"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno'da 5 V, ESP32 ya da Pico'da 3,3 V. Sinyal bu gerilime kadar çıkar.", "en": "Give it the signal voltage of your board: 5 V on an Uno, 3.3 V on an ESP32 or a Pico. The signal rises up to this voltage."}, "source": "sch"}]},
+    {"id": "A", "at": [9, 29.4], "kind": "output", "style": "socket", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun mavi teli.", "en": "The blue wire of the cable in the box."}, "source": "box"}, {"level": "info", "text": {"tr": "Düğmenin ortadaki ucudur. Uno'da 0 ile 1023 arasında bir sayı okursun.", "en": "The middle contact of the knob. On an Uno you read a number between 0 and 1023."}, "source": "sch"}]}
+  ],
+  "contacts": [["A", "GND"], ["A", "VCC"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.2, 3.4], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.2, 3.4], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.89A0.32 0.32 0 1 0 2.49 0.89A0.32 0.32 0 1 0 1.85 0.89ZM0.59 2.17A0.32 0.32 0 1 0 1.23 2.17A0.32 0.32 0 1 0 0.59 2.17ZM-1.21 2.17A0.32 0.32 0 1 0 -0.57 2.17A0.32 0.32 0 1 0 -1.21 2.17ZM-2.49 0.91A0.32 0.32 0 1 0 -1.85 0.91A0.32 0.32 0 1 0 -2.49 0.91ZM-2.49 -0.89A0.32 0.32 0 1 0 -1.85 -0.89A0.32 0.32 0 1 0 -2.49 -0.89ZM-1.23 -2.17A0.32 0.32 0 1 0 -0.59 -2.17A0.32 0.32 0 1 0 -1.23 -2.17ZM0.57 -2.17A0.32 0.32 0 1 0 1.21 -2.17A0.32 0.32 0 1 0 0.57 -2.17ZM1.85 -0.91A0.32 0.32 0 1 0 2.49 -0.91A0.32 0.32 0 1 0 1.85 -0.91Z"},
+    {"use": "mounting-hole", "at": [18.6, 3.4], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [18.6, 3.4], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.89A0.32 0.32 0 1 0 2.49 0.89A0.32 0.32 0 1 0 1.85 0.89ZM0.59 2.17A0.32 0.32 0 1 0 1.23 2.17A0.32 0.32 0 1 0 0.59 2.17ZM-1.21 2.17A0.32 0.32 0 1 0 -0.57 2.17A0.32 0.32 0 1 0 -1.21 2.17ZM-2.49 0.91A0.32 0.32 0 1 0 -1.85 0.91A0.32 0.32 0 1 0 -2.49 0.91ZM-2.49 -0.89A0.32 0.32 0 1 0 -1.85 -0.89A0.32 0.32 0 1 0 -2.49 -0.89ZM-1.23 -2.17A0.32 0.32 0 1 0 -0.59 -2.17A0.32 0.32 0 1 0 -1.23 -2.17ZM0.57 -2.17A0.32 0.32 0 1 0 1.21 -2.17A0.32 0.32 0 1 0 0.57 -2.17ZM1.85 -0.91A0.32 0.32 0 1 0 2.49 -0.91A0.32 0.32 0 1 0 1.85 -0.91Z"},
+    {"use": "silk-frame", "at": [11.2, 13.6], "w": 13, "h": 14, "r": 0.1, "width": 0.25},
+    {"use": "silk-path", "at": [8.4, 8], "w": 2, "h": 2, "fill": true, "color": "#d2a548", "d": "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"},
+    {"use": "silk-path", "at": [11.2, 8], "w": 2, "h": 2, "fill": true, "color": "#d2a548", "d": "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"},
+    {"use": "silk-path", "at": [13.8, 8], "w": 2, "h": 2, "fill": true, "color": "#d2a548", "d": "M-1 0A1 1 0 1 0 1 0A1 1 0 1 0 -1 0Z"},
+    {"use": "block", "at": [11.2, 9.4], "w": 9.6, "h": 1.6, "tone": "#2f6fc0", "r": 0.2, "height": 6},
+    {"use": "block", "id": "pot", "at": [11.2, 14.6], "w": 9.6, "h": 9.6, "tone": "#c5cacd", "r": 0.3, "height": 6.6, "material": "metal", "title": {"tr": "Potansiyometre", "en": "Potentiometer"}, "info": {"tr": "İçinde yay biçiminde bir direnç yolu ve üstünde kayan bir uç vardır. Kayan uç sinyal teline gider.", "en": "Inside is a resistor track in the shape of an arc and a contact that slides on it. The sliding contact goes to the signal wire."}},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [3.4, 20], "rot": 90},
+    {"use": "knob", "id": "knob", "hand": "turn", "at": [11.6, 15.6], "d": 11.4, "tone": "#25282c", "title": {"tr": "Düğme", "en": "Knob"}, "info": {"tr": "Baştan sona 300 derece döner. Beyaz çizgi nerede durduğunu gösterir.", "en": "Turns 300 degrees from end to end. The white line shows where it stands."}},
+    {"use": "block", "at": [13, 23.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [11, 23.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [9, 23.3], "w": 0.8, "h": 3, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [15.6, 27], "w": 1, "h": 8, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [6.4, 27], "w": 1, "h": 8, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [11, 27.85], "w": 10.2, "h": 6.3, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-3P)", "en": "Cable socket (PH2.0-3P)"}, "info": {"tr": "Kutudan çıkan üç telli kablo buraya takılır ve yalnız bir yönde girer.", "en": "The cable with three wires from the box goes here. It fits in one direction only."}},
+    {"use": "block", "at": [14.1, 27.8], "w": 0.9, "h": 2.6, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [7.9, 27.8], "w": 0.9, "h": 2.6, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "silk-text", "at": [1.6, 15.5], "rot": 90, "text": "Rotation Sensor-L", "size": 1.5, "weight": 600},
+    {"use": "silk-text", "at": [3.4, 23], "rot": 90, "text": "V3", "size": 1.2, "weight": 600},
+    {"use": "block", "at": [2.6, 27], "w": 2.8, "h": 2.8, "tone": "#eef1f3", "r": 0.05, "text": ["A"], "textColor": "#14171a", "textSize": 2, "height": 0.04}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Specification, Supply Voltage: 3.3V to 5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Specification, Supply Voltage: 3.3V to 5V", "when": {"tr": "Çalışma aralığının üst ucu. Kartının sinyal geriliminden fazlasını verme.", "en": "Upper end of the working range. Never give it more than the signal voltage of your board."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kabloyu yuvaya tak. Siyah teli GND'ye, kırmızı teli Uno'da 5 V, ESP32 ya da Pico'da 3,3 V pinine bağla.", "en": "Plug the cable into the socket. Connect the black wire to GND and the red wire to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "Mavi teli bir analog girişe bağla: Uno'da A0, ESP32'de 34, Pico'da GP26.", "en": "Connect the blue wire to an analog input: A0 on an Uno, 34 on an ESP32, GP26 on a Pico."}, "pins": ["A"]},
+    {"text": {"tr": "analogRead ile oku. Bir servoyu döndürmek için map(okunan, 0, 1023, 0, 180) yaz.", "en": "Read it with analogRead. To turn a servo write map(reading, 0, 1023, 0, 180)."}, "pins": ["A"]},
+    {"text": {"tr": "Düğmeye dokunmadan da sayı birkaç birim oynar. Yalnız değişim 4 birimden büyükse işlem yap.", "en": "Even untouched the number moves by a few units. Act only when it changed by more than 4."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: Analog Rotation Potentiometer Sensor (DFR0054), DFRobot wiki", "url": "https://wiki.dfrobot.com/dfr0054/", "accessed": "2026-12-30"},
+    {"id": "product", "title": "Gravity: Analog Rotation Potentiometer Sensor, product page, DFRobot", "url": "https://www.dfrobot.com/product-87.html", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "DFR0054 circuit diagram, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17167/DFR0054_analog-rotation-potentiometer-sensor_schematics_v1.0.pdf", "accessed": "2026-12-30"},
+    {"id": "box", "title": "DFR0054 photo of the module with its cable, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/DFR0054_ShipList_04.jpg", "accessed": "2026-12-30"},
+    {"id": "dim", "title": "DFR0054 photo of the board from above, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/DFR0054_Dim_02.jpg", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Shape, holes, socket, parts and texts: measured in the straight photo of the maker. Size from the ruler in the photo. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The pin table on the wiki calls contact 2 ground and 3 power, the circuit diagram the other way round, as all other Gravity modules have it; the diagram is used. In which direction the voltage rises is not stated."}
+}

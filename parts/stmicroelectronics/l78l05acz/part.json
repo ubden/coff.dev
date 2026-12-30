@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l78l05acz",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L78L05ACZ",
+  "title": {"tr": "Küçük 5 V regülatör (L78L05)", "en": "Small 5 V regulator (L78L05)"},
+  "category": "power",
+  "summary": {"tr": "Transistör boyunda bir 5 V regülatör. 9 V pilden tek bir çipi ya da birkaç sensörü besler, breadboard'da az yer kaplar. En çok 100 mA verir; motor, servo ya da Wi-Fi kartı için yetmez.", "en": "A 5 V regulator the size of a transistor. It feeds one chip or a few sensors from a 9 V battery and takes little room on a breadboard. It gives 100 mA at most, which is not enough for a motor, a servo or a Wi-Fi board."},
+  "aliases": ["78L05", "L78L05", "LM78L05", "7805", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "5V", "9V pil", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUT", "at": [0.31, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "5 V çıkışı. OUT ile GND arasına 0,1 µF koy.", "en": "The 5 V output. Put 0.1 µF between OUT and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Büyük L7805CV'de soldaki bacak giriştir, burada ise çıkış. Ters takarsan gerilim çıkıştan girer.", "en": "On the big L7805CV the left leg is the input, here it is the output. If you plug it in the other way round the voltage enters at the output."}, "source": "l78"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Pilin eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the battery and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 7 V ver. Dört AA pil (6 V) yetmez: çıkışta yaklaşık 4 V kalır.", "en": "Give this leg at least 7 V. Four AA cells (6 V) are not enough: about 4 V are left at the output."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 0,33 µF koy.", "en": "Put 0.33 µF between IN and GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["L78L", "05A"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Büyük 7805'in cep boyu kardeşidir: aynı 5 V, onda bir akım. Metal sırtı olmadığı için ısısını yalnız havaya verebilir.", "en": "It is the pocket-size brother of the big 7805: the same 5 V, a tenth of the current. It has no metal back, so it can only give its heat to the air."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 7, "source": "datasheet", "where": "page 10, Table 13, output voltage for IO = 1 to 40 mA, VI = 7 to 20 V", "when": {"tr": "Çıkışın 5 V'ta kalması için, 40 mA'e kadar.", "en": "So that the output stays at 5 V, up to 40 mA."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, DC input voltage for VO = 3.3 to 9 V", "when": {"tr": "Kesin üst sınırdır. Çıkışın 5 V'ta kalması 20 V'a kadar garanti edilir.", "en": "This is the absolute upper edge. The output is guaranteed up to 20 V."}},
+    "supplyMilliamps": {"value": 6, "source": "datasheet", "where": "page 10, Table 13, quiescent current at 25 °C, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 10, Table 13, dropout voltage, typical", "when": {"tr": "Tipik değer.", "en": "Typical value."}},
+    "railMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, output current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. 9 V girişle yaklaşık 50 mA'de kal; çip o zaman çevredeki havadan 40 °C daha sıcak olur.", "en": "The absolute upper edge, not a working value. With 9 V at the input stay at about 50 mA; the chip is then 40 °C hotter than the air around it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: OUT, GND, IN. Büyük kardeşi L78'in sırası bunun tersidir.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: OUT, GND, IN. The order of its big brother L78 is the other way round."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "9 V pilin artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 9 V battery to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 330 nF (0,33 µF), OUT ile GND arasına 100 nF (0,1 µF) koy.", "en": "Put 330 nF (0.33 µF) between IN and GND and 100 nF (0.1 µF) between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Çipin 5 V bacağını OUT'a bağla. Kart USB'den besleniyorsa OUT'u kartın 5V pinine bağlama; iki kaynak birbirini zorlar.", "en": "Connect the 5 V leg of your chip to OUT. If the board runs from USB do not join OUT with its 5V pin; the two supplies would fight."}, "pins": ["OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 9 V giriş ve 0,05 A için 4 × 0,05 = 0,2 W eder. Her 1 W bu küçük gövdeyi çevredeki havadan 200 °C daha sıcak yapardı; 0,2 W ile fark 40 °C olur.", "en": "Work out the heat: (input − 5) × current. For 9 V and 0.05 A it is 4 × 0.05 = 0.2 W. Every 1 W would make this small body 200 °C hotter than the air around it; with 0.2 W that is 40 °C."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78L positive voltage regulators datasheet, STMicroelectronics (DS0424, Rev. 30, August 2024)", "url": "https://www.st.com/resource/en/datasheet/l78l.pdf", "accessed": "2026-12-30"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: ST datasheet DS0424, page 3, Figure 2 (TO-92, seen from below: VOUT 1, GND 2, VIN 3). Print: page 35, Table 30. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The heat is worked out from 200 °C/W (page 4, Table 2). The 4 V at a 6 V input are 6 V minus the typical dropout of 2 V. That a motor, servo or Wi-Fi board needs more than 100 mA is general knowledge."}
+}

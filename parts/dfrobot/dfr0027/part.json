@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "dfrobot/dfr0027",
+  "kind": "part",
+  "brand": "DFRobot",
+  "name": "DFR0027 Gravity: Digital Vibration Sensor",
+  "title": {"tr": "Titreşim sensörü (DFRobot DFR0027)", "en": "Vibration sensor (DFRobot DFR0027)"},
+  "category": "sensor",
+  "summary": {"tr": "Sarsılınca kısa süreliğine 0 verir, durgunken 1'dir. Siyah tüpün içinde ince bir yay ve ortasında bir tel vardır; sarsıntı yayı tele değdirir. Kapı alarmı ya da vurma sayacı için uygundur. Sarsıntının gücünü ölçmez ve vuruşlar çok kısa sürer, loop içindeki delay onları kaçırır.", "en": "Gives 0 for a short moment when shaken, 1 when at rest. In the black tube a thin spring surrounds a wire; a shake makes them touch. Good for a door alarm or for counting knocks. It does not measure how strong the shake is, and the pulses are so short that a delay in loop misses them."},
+  "chip": "SW-18015P",
+  "aliases": ["DFR0027", "Gravity", "titreşim", "sarsıntı", "darbe", "vurma", "vibration", "shake", "knock", "tilt", "SW-18015P", "yaylı anahtar"],
+  "size": [30, 22],
+  "pcb": {"outline": {"shape": "rect", "radius": 3}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "GND", "label": "−", "at": [28.4, 8.8], "kind": "ground", "style": "socket", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun siyah teli.", "en": "The black wire of the cable in the box."}, "source": "box"}]},
+    {"id": "VCC", "label": "+", "at": [28.4, 10.8], "kind": "supply", "style": "socket", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun kırmızı teli.", "en": "The red wire of the cable in the box."}, "source": "box"}, {"level": "caution", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver: Uno'da 5 V, ESP32 ya da Pico'da 3,3 V.", "en": "Give it the signal voltage of your board: 5 V on an Uno, 3.3 V on an ESP32 or a Pico."}, "source": "wiki"}]},
+    {"id": "D", "at": [28.4, 12.8], "kind": "output", "style": "socket", "side": "right", "functions": ["Signal"], "notes": [{"level": "info", "text": {"tr": "Kutudan çıkan kablonun yeşil teli.", "en": "The green wire of the cable in the box."}, "source": "box"}, {"level": "info", "text": {"tr": "Durgunken 1, sarsılırken 0. 10 kΩ direnç kartta hazırdır, INPUT_PULLUP gerekmez.", "en": "1 at rest, 0 while shaken. A 10 kΩ resistor is on the board, INPUT_PULLUP is not needed."}, "source": "sch"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.4, 3.4], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.4, 3.4], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.89A0.32 0.32 0 1 0 2.49 0.89A0.32 0.32 0 1 0 1.85 0.89ZM0.59 2.17A0.32 0.32 0 1 0 1.23 2.17A0.32 0.32 0 1 0 0.59 2.17ZM-1.21 2.17A0.32 0.32 0 1 0 -0.57 2.17A0.32 0.32 0 1 0 -1.21 2.17ZM-2.49 0.91A0.32 0.32 0 1 0 -1.85 0.91A0.32 0.32 0 1 0 -2.49 0.91ZM-2.49 -0.89A0.32 0.32 0 1 0 -1.85 -0.89A0.32 0.32 0 1 0 -2.49 -0.89ZM-1.23 -2.17A0.32 0.32 0 1 0 -0.59 -2.17A0.32 0.32 0 1 0 -1.23 -2.17ZM0.57 -2.17A0.32 0.32 0 1 0 1.21 -2.17A0.32 0.32 0 1 0 0.57 -2.17ZM1.85 -0.91A0.32 0.32 0 1 0 2.49 -0.91A0.32 0.32 0 1 0 1.85 -0.91Z"},
+    {"use": "mounting-hole", "at": [3.4, 18.6], "d": 3.1, "ring": 1.55},
+    {"use": "silk-path", "at": [3.4, 18.6], "w": 5.4, "h": 5.4, "fill": true, "color": "#8a6a26", "d": "M1.85 0.89A0.32 0.32 0 1 0 2.49 0.89A0.32 0.32 0 1 0 1.85 0.89ZM0.59 2.17A0.32 0.32 0 1 0 1.23 2.17A0.32 0.32 0 1 0 0.59 2.17ZM-1.21 2.17A0.32 0.32 0 1 0 -0.57 2.17A0.32 0.32 0 1 0 -1.21 2.17ZM-2.49 0.91A0.32 0.32 0 1 0 -1.85 0.91A0.32 0.32 0 1 0 -2.49 0.91ZM-2.49 -0.89A0.32 0.32 0 1 0 -1.85 -0.89A0.32 0.32 0 1 0 -2.49 -0.89ZM-1.23 -2.17A0.32 0.32 0 1 0 -0.59 -2.17A0.32 0.32 0 1 0 -1.23 -2.17ZM0.57 -2.17A0.32 0.32 0 1 0 1.21 -2.17A0.32 0.32 0 1 0 0.57 -2.17ZM1.85 -0.91A0.32 0.32 0 1 0 2.49 -0.91A0.32 0.32 0 1 0 1.85 -0.91Z"},
+    {"use": "silk-frame", "at": [11.7, 9.8], "w": 5.1, "h": 15.2, "r": 0.1, "width": 0.25},
+    {"use": "block", "id": "spring", "at": [11.9, 12.6], "w": 4.2, "h": 11.6, "tone": "#1b1d20", "r": 0.9, "height": 5, "material": "rubber", "hand": "feel:shaking", "title": {"tr": "Yaylı tüp (SW-18015P)", "en": "Spring tube (SW-18015P)"}, "info": {"tr": "İçinde yay ve tel vardır. Sarsılınca birbirine değer ve devreyi kapatır.", "en": "Holds a spring and a wire. When shaken they touch and close the circuit."}},
+    {"use": "silk-text", "at": [12, 12.6], "rot": 90, "text": "SW-18015P", "size": 1.35, "weight": 500, "color": "#8d949b"},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [17.5, 6.9], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [17.5, 11], "rot": 90},
+    {"use": "passive", "kind": "r", "size": "0603", "at": [17.5, 15], "rot": 90},
+    {"use": "block", "at": [22.3, 8.8], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [22.3, 10.8], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [22.3, 12.8], "w": 3, "h": 0.8, "tone": "#d5d9dc", "r": 0.1, "height": 0.5, "material": "metal"},
+    {"use": "block", "at": [26, 6.2], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "at": [26, 15.4], "w": 8, "h": 1, "tone": "#e9dfbe", "r": 0.2, "height": 4.6, "material": "plastic-white"},
+    {"use": "block", "id": "socket", "at": [26.85, 10.8], "w": 6.3, "h": 10.2, "tone": "#efe6c8", "r": 0.2, "height": 4.8, "material": "plastic-white", "title": {"tr": "Kablo yuvası (PH2.0-3P)", "en": "Cable socket (PH2.0-3P)"}, "info": {"tr": "Kutudan çıkan üç telli kablo buraya takılır ve yalnız bir yönde girer.", "en": "The cable with three wires from the box goes here. It fits in one direction only."}},
+    {"use": "block", "at": [26.8, 7.7], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "block", "at": [26.8, 13.9], "w": 2.6, "h": 0.9, "tone": "#8f8b7c", "r": 0.1, "height": 4.9},
+    {"use": "silk-text", "at": [20, 18.4], "text": "Sensor V2", "size": 1.45, "weight": 600},
+    {"use": "silk-text", "at": [14.3, 20.4], "text": "Digital Vibration", "size": 1.45, "weight": 600},
+    {"use": "block", "at": [26.8, 18.8], "rot": -90, "w": 2.8, "h": 2.8, "tone": "#eef1f3", "r": 0.05, "text": ["D"], "textColor": "#14171a", "textSize": 2, "height": 0.04}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiki", "where": "Specification, supply voltage 3.3V to 5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5, "source": "wiki", "where": "Specification, supply voltage 3.3V to 5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "senses": [{"id": "shaking"}],
+  "works": {"as": "sensor", "gives": {"D": {"of": "shaking", "at": [[0, 1], [1, 0]], "share": true, "ohms": 10470, "sinks": 470}}, "source": "sch", "where": "The spring switch joins the line to ground, 10 kΩ (R1) hold it at VCC, 470 Ω (R2) lead to the signal"},
+  "guide": [
+    {"text": {"tr": "Kabloyu yuvaya tak. Siyah teli GND'ye, kırmızı teli Uno'da 5 V, ESP32 ya da Pico'da 3,3 V pinine bağla.", "en": "Plug the cable into the socket. Connect the black wire to GND and the red wire to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico."}, "pins": ["GND", "VCC"]},
+    {"text": {"tr": "Yeşil teli bir dijital pine bağla. Uno'da 2 ya da 3 numaralı pini seç, bunlar kesme pinidir.", "en": "Connect the green wire to a digital pin. On an Uno choose pin 2 or 3, these are the interrupt pins."}, "pins": ["D"]},
+    {"text": {"tr": "Kısa vuruşları kaçırmamak için attachInterrupt ile FALLING anını yakala.", "en": "To miss no short knock catch the FALLING moment with attachInterrupt."}, "pins": ["D"]},
+    {"text": {"tr": "Tek bir vuruş birçok kez sayılır. İlk vuruştan sonra 200 ms bekleyip yeniden saymaya başla.", "en": "One knock is counted many times. After the first pulse wait 200 ms before you count again."}}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Gravity: Digital Vibration Sensor (DFR0027), DFRobot wiki", "url": "https://wiki.dfrobot.com/dfr0027/", "accessed": "2026-12-30"},
+    {"id": "product", "title": "Gravity: Digital Vibration Sensor, product page, DFRobot", "url": "https://www.dfrobot.com/product-79.html", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "DFR0027 circuit diagram, DFRobot", "url": "https://dfimg.dfrobot.com/wiki/17420/DFR0027_digital-vibration-sensor_schematics_v1.0.pdf", "accessed": "2026-12-30"},
+    {"id": "box", "title": "DFR0027 photo of the module with its cable, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/image/data/DFR0027/DFR0027_ShipList_005.jpg", "accessed": "2026-12-30"},
+    {"id": "dim", "title": "DFR0027 photo of the board from above, DFRobot", "url": "https://dfimg.dfrobot.com/enshop/image/data/DFR0027/DFR0027_TOP_002.jpg", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Shape, holes, socket, parts and texts: measured in the straight photo of the maker. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "A real spring opens and closes many times during a shake; here the signal stays at 0 as long as the shake lasts. How strong a shake has to be is not stated by the maker."}
+}

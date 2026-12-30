@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "microchip/mcp1825s-3302e-ab",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP1825S-3302E/AB",
+  "title": {"tr": "500 mA 3,3 V regülatör (MCP1825S)", "en": "500 mA 3.3 V regulator (MCP1825S)"},
+  "category": "power",
+  "summary": {"tr": "Kartın 5 V'undan ya da tek lityum pilden 3,3 V yapan, 500 mA veren regülatör. Wi-Fi'lı modülün ani akımını karşılar. En çok 6 V alır; 9 V pil onu bozar.", "en": "A regulator that makes 3.3 V from the 5 V of a board or from one lithium cell and gives 500 mA. It copes with the sudden current of a Wi-Fi module. It takes 6 V at most; a 9 V battery destroys it."},
+  "aliases": ["MCP1825", "MCP1825S", "1825", "MCP1826S", "LDO", "regülatör", "regulator", "voltage regulator", "Wi-Fi", "ESP8266", "ESP32", "3.3V", "3V3", "500mA", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "VIN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "6 V'tan fazlasını verme. 9 V'luk pil ya da iki lityum pil parçayı bozar.", "en": "Do not give it more than 6 V. A 9 V battery or two lithium cells destroy the part."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VIN ile GND arasına 4,7 µF koy.", "en": "Put 4.7 µF between VIN and GND."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Üstteki metal parça da GND'dir.", "en": "The metal tab at the top is GND too."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "info", "text": {"tr": "3,3 V çıkışı. VOUT ile GND arasına en az 1 µF seramik kondansatör koy; 4,7 µF uygundur.", "en": "The 3.3 V output. Put a ceramic capacitor of at least 1 µF between VOUT and GND; 4.7 µF is fine."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["MCP1825S", "33EAB"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "7805 ile aynı sırada durur (giriş, GND, çıkış) ama 7805'in yerine takılamaz: 9 V'luk bir devrede hemen bozulur.", "en": "Its legs stand in the order of a 7805 (input, GND, output), but it cannot take the place of one: in a 9 V circuit it dies at once."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.61, "source": "datasheet", "where": "page 8, dropout voltage 210 mV typical at IOUT = 500 mA, added to 3.3 V + 3 %", "when": {"tr": "500 mA çekilirken, tipik bir parçayla. En kötü durumda yaklaşık 3,75 V gerekir; az akımda daha azı yeter.", "en": "While 500 mA are drawn, with a typical part. In the worst case it needs about 3.75 V; with less current a little less will do."}},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 7, input operating voltage 2.1 to 6.0 V", "when": {"tr": "Çalışma aralığının üst ucu. 6,5 V'un üstü parçayı bozabilir.", "en": "The top end of the working range. More than 6.5 V can destroy the part."}},
+    "supplyMilliamps": {"value": 0.22, "source": "datasheet", "where": "page 7, input quiescent current, max (120 µA typical)", "when": {"tr": "Kendi harcadığı akım, en çok. Uzun süre uyuyan devreler için MCP1700 çok daha az harcar.", "en": "What it uses for itself, at most. For circuits that sleep for long an MCP1700 uses far less."}},
+    "dropoutVolts": {"value": 0.21, "source": "datasheet", "where": "page 8, dropout voltage at IOUT = 500 mA, typical (350 mV max)", "when": {"tr": "Tipik değer, 500 mA çekilirken.", "en": "Typical value while 500 mA are drawn."}},
+    "railMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 7, maximum continuous output current 500 mA", "when": {"tr": "5 V girişle 0,85 W ısı üretir. Kart üstünde soğutucusuz da olur, ama uzun sürerse elle dokunma.", "en": "With 5 V at the input it makes 0.85 W of heat. On a board it can do without a heat sink, but do not touch it after a while."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: VIN, GND, VOUT.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: VIN, GND, VOUT."}, "pins": ["VIN", "GND", "VOUT"]},
+    {"text": {"tr": "Kartın 5V pinini ya da bir lityum pilin artısını VIN'e bağla, GND'leri birleştir.", "en": "Connect the 5V pin of the board or the plus of one lithium cell to VIN and join the GNDs."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VIN ile GND arasına ve VOUT ile GND arasına birer 4,7 µF kondansatör koy.", "en": "Put a 4.7 µF capacitor between VIN and GND and another one between VOUT and GND."}, "pins": ["VIN", "GND", "VOUT"]},
+    {"text": {"tr": "Wi-Fi modülünü VOUT ile GND arasına bağla, yanına 100 µF ekle. Modül veri gönderirken akımı bir anda yükseltir.", "en": "Connect the Wi-Fi module between VOUT and GND and add 100 µF beside it. The module raises its current all at once while it sends."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Lityum pil 3,6 V'un altına inince çıkış da onunla birlikte düşmeye başlar.", "en": "When the lithium cell falls below 3.6 V the output starts to fall with it."}, "pins": ["VIN"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP1825/MCP1825S 500 mA, low voltage, low quiescent current LDO regulator datasheet, Microchip (DS22056B, 2008)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22056b.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = GND: Microchip datasheet DS22056B, page 2 (3-pin TO-220: VIN 1, GND 2, VOUT 3). Print: page 23. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The print follows the example of page 23 (12EAB for 1.2 V); the one for 3.3 V is not shown there. The thermal resistance of 29.4 °C/W (page 10) holds for a four-layer board. The current peaks of Wi-Fi modules are general knowledge."}
+}

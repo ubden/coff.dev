@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/bdx54c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BDX54C",
+  "title": {"tr": "PNP Darlington transistör (BDX54C)", "en": "PNP Darlington transistor (BDX54C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BDX53C'nin PNP eşi: 12 V'luk bir motorun artı tarafını açar (en çok 8 A). TIP127 kılıfında ondan daha çok akım taşır. BDX53C ile birlikte motoru iki yöne döndüren H köprüsü de kurulur.", "en": "The PNP partner of the BDX53C: it switches the plus side of a 12 V motor (8 A at most). In the case of a TIP127 it carries more current than that one. Together with the BDX53C it also forms an H-bridge that turns a motor both ways."},
+  "aliases": ["Darlington", "transistör", "transistor", "PNP", "BDX54", "BDX54B", "BDX54CG", "BDX53C", "TIP127", "TO-220", "güç transistörü", "power transistor", "motor", "12 V", "H köprüsü", "H-bridge", "high side switch", "artı taraf anahtarı", "anahtar"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Buraya dirençsiz bir şey bağlama. 12 V'luk devrede NPN'in C'si ile B arasına 2,2 kΩ gelir; o olmazsa akımı sınırlayan bir şey kalmaz ve iki transistör de bozulabilir.", "en": "Connect nothing here without a resistor. In a 12 V circuit 2.2 kΩ goes between C of the NPN and B; without it nothing limits the current and both transistors can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye bağlama, dirençle bile. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect a board pin to B, not even through a resistor. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BDX54C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "BDX53C'nin PNP eşidir ve ondan yalnız bir rakamı farklıdır; yazıyı okumadan takma. Büyük akımda metal sırta soğutucu vidalanır. onsemi bunu artık yapmıyor.", "en": "It is the PNP partner of the BDX53C and only one digit differs, so read the print. For big currents a heat sink is screwed to the metal back. onsemi has stopped making it."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 8000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BDX54C", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 2500, "source": "datasheet", "where": "page 1, features, hFE at IC = 4.0 A, typ", "when": {"tr": "4 A geçerken tipik. 3 A'de en az 750'dir.", "en": "Typical while 4 A flow. At 3 A it is at least 750."}},
+    "baseVolts": {"value": 1.28, "source": "datasheet", "where": "page 5, Figure 10, VBE at VCE = 4.0 V, 25 °C, PNP, IC = 0.16 A, read from the curve", "when": {"tr": "0,16 A geçerken tipik. İçinde art arda iki transistör var, bu yüzden öteki transistörlerin iki katıdır.", "en": "Typical while 0.16 A flow. There are two transistors in a row inside, so it is twice as much as in others."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'yi yükün kaynağının artısına (12 V) bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. B ile E arasındaki dirençler içindedir, ayrıca direnç gerekmez.", "en": "Connect E to the plus of the load supply (12 V). The minus of the supply and the GND of the board must be joined. The resistors between B and E are already inside, you need no extra one."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Araya bir 2N2222A koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 2,2 kΩ → BDX54C'nin B'si.", "en": "Put a 2N2222A in between: board pin → 1 kΩ → its B, its E → GND, its C → 2.2 kΩ → B of the BDX54C."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 5 mA çıkar. Bu, 1 A'e kadar olan yüklere yeter. Pine 1 yazınca yük çalışır, 0 yazınca durur.", "en": "About 5 mA leaves at B. That is enough for loads up to 1 A. Write 1 to the pin and the load runs, write 0 and it stops."}, "pins": ["B"]},
+    {"text": {"tr": "Yükü C ile GND arasına koy. Motorun iki ucu arasına bir 1N4007 ekle; çizgili ucu C tarafına gelsin.", "en": "Put the load between C and GND. Across the two ends of a motor add a 1N4007, with the line towards C."}, "pins": ["C"]},
+    {"text": {"tr": "H köprüsünde üstteki ile alttaki transistörü aynı anda açma; kaynak ikisinin içinden kısa devre olur ve ikisi de yanabilir.", "en": "In an H-bridge never open the upper and the lower transistor of one side at the same time; the supply is shorted through both and both can burn out."}, "pins": ["C", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BDX53B, BDX53C (NPN), BDX54B, BDX54C (PNP) plastic medium-power complementary silicon transistors datasheet, onsemi (BDX53B/D, Rev. 16, November 2024)", "url": "https://www.onsemi.com/pdf/datasheet/bdx53b-d.pdf", "accessed": "2026-12-30"},
+    {"id": "tip120", "title": "TIP120, TIP121, TIP122, TIP125, TIP126, TIP127 plastic medium-power complementary silicon transistors datasheet, onsemi (TIP120/D, Rev. 10, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet BDX53B/D: page 1 (leg order 1 base, 2 collector, 3 emitter, tab = collector) and page 7 (case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "onsemi lists the BDX54C as discontinued (page 6), so new parts may come from other makers. The 5 mA and 1 A are worked out for 12 V with the ratio 250 (page 2). The 1 A without a heat sink is judged from 70 °C/W (page 1). The NPN circuit and the H-bridge are common practice."}
+}

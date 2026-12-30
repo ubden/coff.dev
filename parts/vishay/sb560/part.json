@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "vishay/sb560",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "SB560",
+  "title": {"tr": "Schottky diyot 5 A (SB560)", "en": "Schottky diode 5 A (SB560)"},
+  "category": "semiconductor",
+  "summary": {"tr": "1N5822'den daha çok akım ve gerilim taşıyan Schottky diyot: 5 A ve 60 V. 24 V'luk motorlarda ve 12 V'luk büyük yüklerin ters bağlantıya karşı korunmasında kullanılır.", "en": "A Schottky diode that carries more current and voltage than a 1N5822: 5 A and 60 V. It is used with 24 V motors and to protect big 12 V loads against a reversed supply."},
+  "aliases": ["diyot", "diode", "Schottky", "5A Schottky", "SB5x0", "SB520", "SB540", "SB550", "SR560", "60 V", "24 V", "ters bağlantı koruması", "polarity protection", "motor", "DO-201AD"],
+  "size": [16.44, 5.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 2.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [15.84, 2.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [8.22, 2.8], "span": 15.24, "kind": "big", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N5822 ile aynı kalın gövde; üstündeki yazıyı oku. Isısı kalın tellerden çıkar.", "en": "The same thick body as the 1N5822, so read the print. Its heat leaves through the thick wires."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.65, "source": "datasheet", "where": "page 1, Electrical Characteristics, maximum instantaneous forward voltage, SB550 and SB560, at 5.0 A", "when": {"tr": "İçinden 5 A geçerken en çok.", "en": "At most, while 5 A flow."}},
+    "forwardMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 1, Maximum Ratings, average forward rectified current (legs 9.5 mm long)", "when": {"tr": "Ortalama akımın üst sınırı; bacaklarından ısı atabiliyorsa geçerlidir. Çalışma değeri değildir.", "en": "The upper edge for the average current, valid if heat can leave through its legs. It is not a working value."}},
+    "reverseVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum DC blocking voltage, SB560", "when": {"tr": "Kesin üst sınırdır. Aynı seride SB520 yalnız 20 V'a dayanır.", "en": "The absolute upper edge. In the same series the SB520 survives only 20 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "24 V'luk motorda PWM kullanırken diyodu motorun iki ucu arasına koy: K artı uca, A öbür uca. 60 V'a dayandığı için 24 V'ta bol pay kalır.", "en": "When you use PWM with a 24 V motor put the diode across its two ends: K to the plus end, A to the other end. Because it survives 60 V there is plenty to spare at 24 V."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Ters bağlantıya karşı: kaynağın artısı → A, K → devrenin artısı. Kaynak ters takılırsa akım geçmez.", "en": "Against a reversed supply: plus of the supply → A, K → plus of your circuit. If the supply is the wrong way round no current flows."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Isıyı hesaba kat: 5 A'de en çok 5 × 0,65 = 3,3 W üretir ve tellerine kadar ısınır. Tellerini kısa kesme, ısı oradan çıkar.", "en": "Mind the heat: at 5 A it makes 5 × 0.65 = 3.3 W at most and gets hot up to its wires. Do not cut the wires short; the heat leaves through them."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Telleri 1,2 mm'den kalındır, breadboard deliğine sığmaz; lehimle ya da klemens kullan. Küçük denemelerde 1N5819 yeter.", "en": "Its wires are thicker than 1.2 mm and do not fit into a breadboard; solder them or use screw terminals. For small tests a 1N5819 is enough."}},
+    {"text": {"tr": "Ters yönde biraz sızdırır: 60 V'ta 25 °C'de en çok 0,5 mA, 100 °C'de 25 mA. Akü günlerce bağlı kalacaksa bunu hesaba kat.", "en": "It leaks a little backwards: at 60 V 0.5 mA at most at 25 °C and 25 mA at 100 °C. Think of that if a battery stays connected for days."}, "pins": ["A", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SB520 thru SB560 Schottky barrier rectifier datasheet, Vishay (document 88721, 19-Oct-09)", "url": "https://www.vishay.com/docs/88721/sb520.pdf", "accessed": "2026-12-30"},
+    {"id": "n5822", "title": "1N5820, 1N5821, 1N5822 Schottky barrier plastic rectifier datasheet, Vishay (document 88526, 05-Apr-2019)", "url": "https://www.vishay.com/docs/88526/1n5820.pdf", "accessed": "2026-12-30"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (DO-201AD, colour band at the cathode) and page 3 (body 7.2 to 9.5 mm long and 4.8 to 5.3 mm thick, wire 1.22 to 1.32 mm). The legs are drawn 15.24 mm apart, in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet names free-wheeling, converters and polarity protection as uses (page 1); the wiring is common practice. A breadboard takes wires of 0.4 to 0.7 mm (sheet of the BB830). The leakage has no limit name. The colour of the band is not in the sheet."}
+}

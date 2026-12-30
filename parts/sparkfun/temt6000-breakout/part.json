@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "sparkfun/temt6000-breakout",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Ambient Light Sensor Breakout - TEMT6000",
+  "title": {"tr": "Göz gibi gören ışık sensörü (TEMT6000)", "en": "Light sensor that sees like an eye (TEMT6000)"},
+  "category": "sensor",
+  "summary": {"tr": "Ortamın ne kadar aydınlık olduğunu gerilim olarak verir. LDR'den farkı, gözümüzün gördüğü ışığa ayarlı olması ve ışık iki katına çıkınca sayının da iki katına çıkmasıdır. Oda ışığı için uygundur; güneşte 1000 lüksün üstünde çıkış en üst değerde kalır.", "en": "Gives the brightness around it as a voltage. Unlike an LDR it is tuned to the light our eyes see, and twice the light gives twice the number. Good for indoor light; in the sun, above about 1000 lux, the output stays at its highest value."},
+  "chip": "TEMT6000",
+  "aliases": ["BOB-08688", "8688", "ışık sensörü", "parlaklık", "lüks", "light sensor", "ambient light", "brightness", "lux", "phototransistor", "fototransistör", "Vishay"],
+  "size": [10.16, 10.16],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "SIG", "at": [1.27, 2.54], "kind": "output", "side": "left", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Işık arttıkça gerilim yükselir. Bir analog girişe bağlanır; Uno'da A0.", "en": "The voltage rises with the light. Goes to an analog input, A0 on an Uno."}, "source": "guide"}]},
+    {"id": "GND", "at": [1.27, 5.08], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "VCC", "at": [1.27, 7.62], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. SIG en çok bu gerilime çıkar.", "en": "Give it the signal voltage of your board. SIG rises to this voltage at most."}, "source": "guide"}]}
+  ],
+  "drawing": [
+    {"use": "passive", "id": "resistor", "kind": "r", "size": "0402", "at": [7.11, 1.78], "title": {"tr": "10 kΩ direnç", "en": "10 kΩ resistor"}, "info": {"tr": "Sensörden geçen akım bu dirençte gerilime dönüşür. SIG pininde bu gerilimi okursun.", "en": "The current of the sensor turns into a voltage at this resistor. That voltage is what you read at SIG."}},
+    {"use": "silk-text", "at": [6.51, 9.27], "text": "TEMT6000", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [3.89, 5.08], "text": "GND", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [3.89, 7.62], "text": "VCC", "size": 1.05, "weight": 700},
+    {"use": "silk-text", "at": [3.89, 2.54], "text": "SIG", "size": 1.05, "weight": 700},
+    {"use": "block", "at": [7.12, 4], "w": 1.7, "h": 0.6, "tone": "#d5b24a", "r": 0.2, "height": 0.3, "material": "metal"},
+    {"use": "block", "at": [7.12, 7.7], "w": 1.7, "h": 0.6, "tone": "#d5b24a", "r": 0.2, "height": 0.3, "material": "metal"},
+    {"use": "block", "id": "sensor", "at": [7.12, 5.84], "w": 2, "h": 3.2, "tone": "#c9b06a", "r": 0.15, "height": 1.05, "title": {"tr": "Işık sensörü", "en": "Light sensor"}, "info": {"tr": "Fototransistör: üstüne düşen ışık arttıkça daha çok akım geçirir. Kızılötesini ve morötesini görmez.", "en": "A phototransistor: the more light falls on it, the more current it lets through. It does not see infrared or ultraviolet."}},
+    {"use": "block", "at": [7.12, 5.9], "w": 1.1, "h": 1.1, "tone": "#20242a", "r": 0.05, "height": 1.07}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "guide", "where": "Hardware overview: this sensor can handle voltages from both 5V and 3.3V devices", "when": {"tr": "Kılavuzda adı geçen en düşük besleme.", "en": "The lowest supply named in the guide."}},
+    "supplyVoltsMax": {"value": 6, "source": "guide", "where": "Hardware overview, table of pins, VCC: collector voltage should not exceed 6V", "when": {"tr": "Sensörün dayandığı en uç değer, çalışma değeri değildir. 3,3 V ya da 5 V ver.", "en": "The very edge the sensor survives, not a working value. Give it 3.3 V or 5 V."}}
+  },
+  "senses": [{"id": "lux"}],
+  "works": {"as": "sensor", "gives": {"SIG": {"of": "lux", "at": [[0, 0], [20, 0.1], [100, 0.5], [1000, 5]], "ohms": 10000}}, "source": "datasheet", "where": "Basic characteristics, collector light current typical 10 µA at 20 lx and 50 µA at 100 lx, times the 10 kΩ on the board"},
+  "guide": [
+    {"text": {"tr": "VCC'yi kartının 3,3 V ya da 5 V pinine, GND'yi GND'ye bağla.", "en": "Connect VCC to 3.3 V or 5 V of your board and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "SIG'i bir analog girişe bağla. 5 V'luk Uno'da 100 lükste yaklaşık 100 okursun.", "en": "Connect SIG to an analog input. On a 5 V Uno you read about 100 at 100 lux."}, "pins": ["SIG"]},
+    {"text": {"tr": "Sensörü, yakacağın lambanın ışığını görmeyecek yere koy. Yoksa lamba yanınca kendi kendini söndürür.", "en": "Put the sensor where it does not see the lamp you switch. Otherwise the lamp switches itself off as soon as it is lit."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Ambient Light Sensor Breakout - TEMT6000, BOB-08688, SparkFun", "url": "https://www.sparkfun.com/products/8688", "accessed": "2026-12-30"},
+    {"id": "guide", "title": "TEMT6000 Ambient Light Sensor Hookup Guide, SparkFun", "url": "https://learn.sparkfun.com/tutorials/temt6000-ambient-light-sensor-hookup-guide/all", "accessed": "2026-12-30"},
+    {"id": "datasheet", "title": "TEMT6000X01 Ambient Light Sensor, document 81579, Vishay, copy at SparkFun", "url": "https://cdn.sparkfun.com/assets/learn_tutorials/2/5/9/temt6000.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "SparkFun TEMT6000 breakout, open Eagle files, SparkFun", "url": "https://github.com/sparkfun/Ambient_Light_Sensor_Breakout-TEMT6000", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker. Look of the sensor: photo of the product page. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The values are typical ones for an old type of bulb (illuminant A); single sensors differ a lot, the data sheet gives 3.5 to 16 µA at 20 lx. Above 100 lx the straight line is continued."}
+}

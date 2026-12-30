@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm1086ct-5-0",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM1086CT-5.0",
+  "title": {"tr": "1,5 A 5 V regülatör (LM1086)", "en": "1.5 A 5 V regulator (LM1086)"},
+  "category": "power",
+  "summary": {"tr": "Girişi 6,5 V olsa da sabit 5 V yapan, 1,5 A verebilen üç bacaklı parça. İki lityum pille (7,4 V) çalışan bir robotun kartını ve birkaç küçük servosunu besler. Metal sırtı GND değil 5 V'tur.", "en": "A part with three legs that makes a steady 5 V from as little as 6.5 V and can give 1.5 A. It feeds the board and a few small servos of a robot on two lithium cells (7.4 V). Its metal back is 5 V, not GND."},
+  "aliases": ["LM1086", "1086", "LM1086CT-5.0/NOPB", "LM1086-5.0", "LD1085V50", "LDO", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "5V", "robot", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "GND", "at": [2.56, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Bacak sırası 7805 ile aynı değildir. Burada soldan sağa GND, OUT, IN; L7805CV'de ise IN, GND, OUT.", "en": "The order of the legs is not the same as on a 7805. Here it is GND, OUT, IN from left to right, but the L7805CV has IN, GND, OUT."}, "source": "l78"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "5 V çıkışı. OUT ile GND arasına en az 50 µF elektrolitik kondansatör koy; 100 µF uygundur.", "en": "The 5 V output. Put an electrolytic capacitor of at least 50 µF between OUT and GND; 100 µF is fine."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da bu bacağa bağlıdır, üstünde 5 V vardır. GND'ye ya da başka bir metale değmesin.", "en": "The metal back is connected to this leg too and carries 5 V. It must not touch GND or other metal."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 6,5 V ver. USB'nin 5 V'u ya da tek lityum pil yetmez.", "en": "Give this leg at least 6.5 V. The 5 V of USB or a single lithium cell are not enough."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 10 µF koy.", "en": "Put 10 µF between IN and GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM1086", "CT-5.0"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "LM1084'ün küçük kardeşidir: 5 A yerine 1,5 A verir. Ayarlı çeşidi aynı görünür; onda soldaki bacak GND değil ayar bacağıdır.", "en": "It is the small brother of the LM1084: it gives 1.5 A instead of 5 A. The adjustable kind looks the same; its left leg is the adjusting leg and not GND."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6.5, "source": "datasheet", "where": "page 5, section 6.5, output voltage of the LM1086-5.0, 4.900 to 5.100 V for VIN 6.5 to 20 V", "when": {"tr": "Çıkışın 5 V'ta kalması için.", "en": "So that the output stays at 5 V."}},
+    "supplyVoltsMax": {"value": 20, "source": "datasheet", "where": "page 5, section 6.5, output voltage of the LM1086-5.0, 4.900 to 5.100 V for VIN 6.5 to 20 V", "when": {"tr": "Çıkışın garanti edildiği aralığın üst ucu. Isınmasın diye 9 V'un altında kal.", "en": "The top end of the range in which the output is guaranteed. To keep it cool stay below 9 V."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 6, section 6.5, quiescent current of the LM1086-5.0, max (5 mA typical)", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 1.3, "source": "datasheet", "where": "page 6, section 6.5, dropout voltage at IOUT = 1.5 A, typical (1.5 V max)", "when": {"tr": "Tipik değer, 1,5 A çekilirken. En çok 1,5 V.", "en": "Typical value while 1.5 A are drawn. At most 1.5 V."}},
+    "railMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 6, section 6.5, current limit of the LM1086-5.0, min 1.5 A (2.7 A typical)", "when": {"tr": "Yalnız soğutucuyla. Soğutucusuz ve 7,4 V girişle yaklaşık 400 mA'de kal.", "en": "Only with a heat sink. Without one and with 7.4 V at the input stay at about 400 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, OUT, IN.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: GND, OUT, IN."}, "pins": ["GND", "OUT", "IN"]},
+    {"text": {"tr": "Seri bağlı iki lityum pilin (7,4 V) artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of two lithium cells in series (7.4 V) to IN and their minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 10 µF, OUT ile GND arasına 100 µF koy. İkisinin de eksi bacağı GND'ye gelir.", "en": "Put 10 µF between IN and GND and 100 µF between OUT and GND. Both minus legs go to GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Kartın 5V pinini ve servoların artısını OUT'a bağla. Kart o sırada USB'ye takılı olmasın.", "en": "Connect the 5V pin of the board and the plus of the servos to OUT. The board must not be plugged into USB at that time."}, "pins": ["OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 7,4 V giriş ve 1 A için 2,4 × 1 = 2,4 W eder. Bunun için metal sırta bir soğutucu vidala.", "en": "Work out the heat: (input − 5) × current. For 7.4 V and 1 A it is 2.4 × 1 = 2.4 W. For that screw a heat sink to the metal back."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM1086 1.5-A low dropout positive regulators datasheet, Texas Instruments (SNVS039J, revised April 2015)", "url": "https://www.ti.com/lit/ds/symlink/lm1086.pdf", "accessed": "2026-12-30"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = OUT: TI datasheet SNVS039J, pages 1 and 3 (TO-220: ADJ/GND 1, OUT 2, IN 3). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The sheet recommends 10 µF tantalum or 50 µF aluminium at the output (page 11); 100 µF is the next common larger size. The 400 mA without a heat sink are a careful estimate (1 W); the 23 °C/W on page 5 hold for a part soldered to a circuit board."}
+}

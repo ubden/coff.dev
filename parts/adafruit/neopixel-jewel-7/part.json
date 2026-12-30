@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "adafruit/neopixel-jewel-7",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "NeoPixel Jewel - 7 x 5050 RGB LED",
+  "title": {"tr": "7 ışıklı renkli LED pulu (NeoPixel Jewel)", "en": "7 light colour LED disc (NeoPixel Jewel)"},
+  "category": "module",
+  "summary": {"tr": "Madeni para büyüklüğünde, biri ortada altısı çevrede yedi renkli ışık. Bir takının, düğmenin ya da küçük lambanın içine sığar. Ortadaki ışık 0 numaradır, dönen bir ışık yapacaksan saymaya 1'den başla.", "en": "Seven colour lights on a disc the size of a coin, one in the middle and six around it. It fits into a piece of jewellery, a button or a small lamp. The light in the middle is number 0, so start at 1 for a light that runs in a circle."},
+  "chip": "SK6812 / WS2812B",
+  "aliases": ["2226", "NeoPixel", "WS2812B", "SK6812", "RGB LED", "adreslenebilir LED", "addressable LED", "jewel", "pul", "disc"],
+  "size": [23, 23],
+  "pcb": {"outline": {"shape": "path", "d": "M0 11.5A11.5 11.5 0 0 1 23 11.5A11.5 11.5 0 0 1 0 11.5Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "IN", "at": [9.46, 15.46], "kind": "input", "style": "hole", "side": "bottom", "functions": ["Data in"], "notes": [{"level": "info", "text": {"tr": "Işıkların rengi tek kablodan, sırayla gönderilir. Bu hattın 470 Ω direnci kartın üstünde hazırdır.", "en": "The colours of all lights are sent one after the other over a single wire. The 470 Ω resistor for this line is already on the board."}, "source": "files"}]},
+    {"id": "PWR", "at": [13.54, 15.64], "kind": "supply", "style": "hole", "side": "bottom", "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Yedi ışık tam beyaz yanınca 420 mA kadar çeker. Az parlaklıkta kontrol kartının 5 V pini yeter.", "en": "With all seven lights at full white it takes up to 420 mA. At low brightness the 5 V pin of your board is enough."}, "source": "power"}]},
+    {"id": "GND", "at": [15.71, 11.61], "kind": "ground", "style": "hole", "side": "right", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Önce GND hattını bağla, sonra 5 V, en son veri. Sökerken tersini yap.", "en": "Connect GND first, then 5 V and the data line last. Take them off in the reverse order."}, "source": "best"}]},
+    {"id": "GND2", "label": "GND", "at": [13.8, 7.3], "kind": "ground", "style": "hole", "side": "top", "optional": true, "functions": ["GND"]},
+    {"id": "OUT", "at": [9.2, 7.5], "kind": "output", "style": "hole", "side": "top", "optional": true, "functions": ["Data out"], "notes": [{"level": "info", "text": {"tr": "Bir sonraki NeoPixel parçasının veri girişine bağlanır. Tek parçada boş kalır.", "en": "Goes to the data input of the next NeoPixel part. With a single part it stays open."}, "source": "product"}]}
+  ],
+  "joined": [["GND", "GND2"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2, 11.5], "d": 2.2},
+    {"use": "mounting-hole", "at": [21, 11.5], "d": 2.2},
+    {"use": "silk-text", "at": [7.95, 14], "rot": -90, "text": "IN", "size": 0.8, "weight": 700},
+    {"use": "silk-text", "at": [11.5, 7.5], "text": "OUT", "size": 0.75, "weight": 700},
+    {"use": "silk-text", "at": [11.55, 15.6], "text": "PWR", "size": 0.75, "weight": 700},
+    {"use": "silk-text", "at": [18.05, 11.5], "text": "GND", "size": 0.75, "weight": 700},
+    {"use": "passive", "id": "resistor", "kind": "r", "size": "0603", "at": [7.25, 11.32], "rot": 90, "title": {"tr": "Veri hattı direnci", "en": "Data line resistor"}, "info": {"tr": "470 Ω. IN ile ilk ışık arasındadır, bu yüzden ayrıca direnç takman gerekmez.", "en": "470 Ω. It sits between IN and the first light, so you do not need to add one."}},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.47, 3.33], "rot": -45},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.78, 19.59], "rot": -60},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [16.19, 19.53], "rot": 60},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [6.9, 3.4], "rot": 60},
+    {"use": "rgb-led", "size": 5, "at": [11.5, 11.5], "id": "led0", "light": "light:0", "title": {"tr": "0 numaralı ışık", "en": "Light number 0"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır; bu ışığın numarası 0'dır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0; the number of this light is 0."}},
+    {"use": "rgb-led", "size": 5, "at": [11.5, 3.5], "id": "led1", "light": "light:1", "title": {"tr": "1 numaralı ışık", "en": "Light number 1"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır; bu ışığın numarası 1'dir.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0; the number of this light is 1."}},
+    {"use": "rgb-led", "size": 5, "at": [18.4, 7.5], "rot": 60, "id": "led2", "light": "light:2", "title": {"tr": "2 numaralı ışık", "en": "Light number 2"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır; bu ışığın numarası 2'dir.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0; the number of this light is 2."}},
+    {"use": "rgb-led", "size": 5, "at": [18.4, 15.5], "rot": 120, "id": "led3", "light": "light:3", "title": {"tr": "3 numaralı ışık", "en": "Light number 3"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır; bu ışığın numarası 3'tür.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0; the number of this light is 3."}},
+    {"use": "rgb-led", "size": 5, "at": [11.5, 19.7], "rot": 180, "id": "led4", "light": "light:4", "title": {"tr": "4 numaralı ışık", "en": "Light number 4"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır; bu ışığın numarası 4'tür.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0; the number of this light is 4."}},
+    {"use": "rgb-led", "size": 5, "at": [4.6, 15.5], "rot": -120, "id": "led5", "light": "light:5", "title": {"tr": "5 numaralı ışık", "en": "Light number 5"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır; bu ışığın numarası 5'tir.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0; the number of this light is 5."}},
+    {"use": "rgb-led", "size": 5, "at": [4.6, 7.5], "rot": -60, "id": "led6", "light": "light:6", "title": {"tr": "6 numaralı ışık", "en": "Light number 6"}, "info": {"tr": "İçinde kırmızı, yeşil ve mavi ışık ile küçük bir çip vardır. Programda saymaya 0'dan başlanır; bu ışığın numarası 6'dır.", "en": "It holds a red, a green and a blue light and a small chip. Programs count from 0; the number of this light is 6."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "chip", "where": "Electrical characteristics are given for VDD = 4.5 to 5.5 V", "when": {"tr": "Çalışma aralığının alt ucu. Işıklar 5 V için yapılmıştır.", "en": "Lower end of the working range. The lights are made for 5 V."}},
+    "supplyVoltsMax": {"value": 5.3, "source": "chip", "where": "Absolute maximum ratings, power supply voltage +3.5 to +5.3 V", "when": {"tr": "WS2812B ışıkların dayandığı en uç gerilim, çalışma değeri değildir. 5 V ver.", "en": "The very edge that WS2812B lights survive, not a working value. Give it 5 V."}},
+    "supplyMilliamps": {"value": 140, "source": "power", "where": "Estimating power requirements: 20 mA per pixel as a rule of thumb, times 7", "when": {"tr": "Karışık renklerde kabaca ortalama: ışık başına 20 mA.", "en": "A rough average with mixed colours: 20 mA per light."}},
+    "supplyMilliampsPeak": {"value": 420, "source": "power", "where": "Estimating power requirements: up to 60 mA per pixel at full white, times 7", "when": {"tr": "Bütün ışıklar tam parlaklıkta beyazken.", "en": "With all lights at full brightness white."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "chip", "where": "Electrical characteristics, input voltage level VIH: 0.7 VDD", "when": {"tr": "5 V besleme ile. 3,3 V'luk kart çoğu zaman çalışır ama kesin değildir.", "en": "With a 5 V supply. A 3.3 V board often works, but that is not certain."}},
+    "ioVoltsMax": {"value": 5.5, "source": "chip", "where": "Absolute maximum ratings, input voltage VDD + 0.5 V", "when": {"tr": "5 V besleme ile dayandığı en uç değer. Normalde 5 V sinyal ver.", "en": "The very edge it survives with a 5 V supply. Normally give it a 5 V signal."}}
+  },
+  "works": {"as": "ws2812", "pins": {"data": "IN", "next": "OUT"}, "source": "chip", "where": "Data transmission method, composition of 24 bit data"},
+  "guide": [
+    {"text": {"tr": "GND'yi kartının GND pinine, PWR'yi 5 V'a, IN'i bir dijital pine lehimle. Adafruit örnekleri 6 numaralı pini kullanır.", "en": "Solder GND to GND of your board, PWR to 5 V and IN to a digital pin. The Adafruit examples use pin 6."}, "pins": ["GND", "PWR", "IN"]},
+    {"text": {"tr": "Adafruit_NeoPixel kitaplığında ışık sayısını 7 yap. show() yazmadan renkler değişmez.", "en": "Set the number of lights to 7 in the Adafruit_NeoPixel library. The colours do not change before show()."}},
+    {"text": {"tr": "Işıklar 5 V ister. ESP32 ya da Pico kullanıyorsan veri hattına 74AHCT125 gibi bir seviye çevirici koy.", "en": "The lights want 5 V. With an ESP32 or a Pico put a level shifter such as a 74AHCT125 into the data line."}},
+    {"text": {"tr": "İkinci bir pul için OUT'u onun IN deliğine bağla, sayıyı 14 yap.", "en": "For a second disc connect OUT to its IN and set the number to 14."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit NeoPixel Jewel - 7 x 5050 RGB LED with Integrated Drivers, product 2226, Adafruit", "url": "https://www.adafruit.com/product/2226", "accessed": "2026-12-30"},
+    {"id": "files", "title": "Adafruit NeoPixel Jewel 7 (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/Adafruit-NeoPixel-Jewel-7", "accessed": "2026-12-30"},
+    {"id": "best", "title": "Adafruit NeoPixel Überguide, Best Practices, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide/best-practices", "accessed": "2026-12-30"},
+    {"id": "power", "title": "Adafruit NeoPixel Überguide, Powering NeoPixels, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels", "accessed": "2026-12-30"},
+    {"id": "chip", "title": "WS2812B data sheet, Worldsemi, copy at Adafruit", "url": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Outline, holes, place and order of the lights: read from the open Eagle file of the maker. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "Boards may carry SK6812 or WS2812B lights; the limits are those of the WS2812B, which are stricter. The print on boards made after May 2023 uses other letters; places are the same. The newest design file has a slightly different shape and is not drawn."}
+}

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/stp55nf06l",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "STP55NF06L",
+  "title": {"tr": "N kanal MOSFET (STP55NF06L)", "en": "N-channel MOSFET (STP55NF06L)"},
+  "category": "semiconductor",
+  "summary": {"tr": "24 V'luk motorlar için 5 V'luk kartın piniyle açılan N kanallı MOSFET: 60 V'a dayanır ve 5 A'e kadar soğutucu istemez. Sondaki L harfi önemlidir; L'siz STP55NF06, G'de 10 V ister.", "en": "An N-channel MOSFET for 24 V motors that a pin of a 5 V board opens: it survives 60 V and needs no heat sink up to 5 A. The letter L at the end matters; the STP55NF06 without the L wants 10 V at G."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "logic level", "P55NF06L", "STP55NF06", "STP16NF06L", "55NF06", "TO-220", "24 V", "motor", "anahtar"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 16, "source": "datasheet", "where": "page 3, Absolute maximum ratings, gate-source voltage ±16 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V'luk kartlarda dikkat: üretici en az 5 V için değer veriyor. 3,3 V'ta küçük akımları açabilir, büyük akımda ısınır.", "en": "Take care with 3.3 V boards: the maker gives values from 5 V up. At 3.3 V it can switch small currents but gets hot with big ones."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bu bacağa 16 V'tan fazlası gelmemeli. Yükün 24 V'unu buraya değdirme.", "en": "This leg must not get more than 16 V. Do not let the 24 V of the load touch it."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["P55NF06L"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Üstünde baştaki ST olmadan P55NF06L yazar. Metal sırt D bacağına bağlıdır, büyük akımda buraya soğutucu vidalanır.", "en": "The print says P55NF06L, without the ST. The metal back is connected to leg D; for big currents a heat sink is screwed on here."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 5, "source": "datasheet", "where": "page 4, On/off states, static drain-source on resistance, 0.020 Ω max at VGS = 5 V, ID = 27.5 A", "when": {"tr": "Üreticinin değer verdiği en düşük gerilim: 5 V'ta en çok 0,020 Ω.", "en": "The lowest voltage the maker gives a value for: 0.020 Ω at most at 5 V."}},
+    "switchMilliampsMax": {"value": 39000, "source": "datasheet", "where": "page 3, Absolute maximum ratings, drain current (continuous) at TC = 100 °C", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa. Soğutucusuz 5 A'i geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less. Without a heat sink do not go above 5 A."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 3, Absolute maximum ratings, drain-source voltage", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 1.7, "source": "datasheet", "where": "page 4, On/off states, gate threshold voltage at ID = 250 µA, typ", "when": {"tr": "Tipik. En az 1 V'tur.", "en": "Typical. It is at least 1 V."}},
+    "onOhms": {"value": 0.016, "source": "datasheet", "where": "page 4, On/off states, static drain-source on resistance at VGS = 5 V, ID = 27.5 A, typ", "when": {"tr": "G'de 5 V varken tipik. En çok 0,020 Ω.", "en": "Typical with 5 V at G. At most 0.020 Ω."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "Kartın pinini G'ye bağla. G ile S arasına da 10 kΩ koy: kart açılırken pin boşta kalınca MOSFET kendiliğinden açılmasın.", "en": "Connect the board pin to G. Also put 10 kΩ between G and S, so that the MOSFET stays off while the board starts and its pin is floating."}, "pins": ["G", "S"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına (24 V) bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motor ya da bobinin iki ucu arasına bir 1N5408 (1 A'e kadar 1N4007) koy; çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply (24 V). The minus of the supply and the GND of the board must be joined. Put a 1N5408 (up to 1 A a 1N4007) across the two ends of a motor or a coil, with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,02 Ω. 5 A için 5 × 5 × 0,02 = 0,5 W eder, soğutucu gerekmez. 10 A için 2 W eder, soğutucu tak.", "en": "Work out the heat: current × current × 0.02 Ω. For 5 A it is 5 × 5 × 0.02 = 0.5 W, no heat sink needed. For 10 A it is 2 W, use a heat sink."}, "pins": ["D", "S"]},
+    {"text": {"tr": "Satın alırken adın sonundaki L'ye bak. L yoksa kartın pini parçayı tam açamaz ve parça küçük akımda bile ısınır.", "en": "When you buy one look for the L at the end of the name. Without it a board pin cannot open the part fully and it gets hot even with a small current."}, "pins": ["G"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "STB55NF06L, STB55NF06L-1, STP55NF06L N-channel 60 V STripFET II power MOSFET datasheet, STMicroelectronics (Rev 4, November 2006)", "url": "https://www.st.com/resource/en/datasheet/stp55nf06l.pdf", "accessed": "2026-12-30"},
+    {"id": "type06", "title": "STB55NF06, STP55NF06, STP55NF06FP N-channel 60 V power MOSFET datasheet (the type without L), STMicroelectronics (Doc ID 7544 Rev 11, May 2012)", "url": "https://www.st.com/resource/en/datasheet/stp55nf06.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "ST datasheet: page 1 (TO-220 picture, leg order 1 gate, 2 drain, 3 source in the symbol, tab = drain, marking P55NF06L). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "There is no value below 5 V; the typical curve for 3 V (page 6) is not a promise. The 5 A without a heat sink are judged from 62.5 °C/W (page 3). The sheet of the type without L gives its resistance for 10 V only (page 4). The diode is common practice."}
+}

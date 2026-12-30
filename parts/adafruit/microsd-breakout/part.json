@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "id": "adafruit/microsd-breakout",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "MicroSD card breakout board+",
+  "title": {"tr": "microSD kart modülü (Adafruit 254)", "en": "microSD card module (Adafruit 254)"},
+  "category": "module",
+  "summary": {"tr": "Ölçümleri dosyaya yazmak ya da resim ve ses okumak için microSD kart takılır. Ucuz modüllerin çoğundan farkı, 3,3 V ile de çalışması, hızlı bir seviye çeviricisi ve kart takılı mı diye soran CD pini olmasıdır. Programda dosyayı kapatmadan gücü kesersen son yazdıkların kaybolur.", "en": "Takes a microSD card for writing readings to a file or for reading pictures and sound. Unlike most cheap modules it also works with 3.3 V, has a fast level shifter and a CD pin that tells whether a card is in. If the power goes before the program closes the file, the last lines are lost."},
+  "chip": "CD74HC4050",
+  "aliases": ["254", "SD kart", "hafıza kartı", "veri kaydı", "memory card", "SD card", "data logger", "TF", "SPI"],
+  "size": [31.75, 25.4],
+  "pcb": {"outline": {"shape": "rect", "radius": 1.5}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "CD", "at": [30.48, 3.94], "kind": "output", "side": "right", "optional": true, "functions": ["CARD DETECT", "SINK"], "notes": [{"level": "info", "text": {"tr": "Kart yokken GND'ye bağlıdır, kart takılınca boşta kalır. Okumak için pini INPUT_PULLUP yap.", "en": "Connected to GND while there is no card, open when a card is in. Set the pin to INPUT_PULLUP to read it."}, "source": "wiring"}]},
+    {"id": "CS", "at": [30.48, 6.48], "kind": "input", "side": "right", "functions": ["SPI CS"], "notes": [{"level": "info", "text": {"tr": "Kartı seçer. SD kitaplığına bu pinin numarasını verirsin; Uno örnekleri 10 kullanır.", "en": "Selects the card. You give the number of this pin to the SD library; Uno examples use 10."}, "source": "wiring"}]},
+    {"id": "DI", "at": [30.48, 9.02], "kind": "input", "side": "right", "functions": ["SPI MOSI"]},
+    {"id": "DO", "at": [30.48, 11.56], "kind": "output", "side": "right", "functions": ["SPI MISO"]},
+    {"id": "CLK", "at": [30.48, 14.1], "kind": "input", "side": "right", "functions": ["SPI SCK"]},
+    {"id": "GND", "at": [30.48, 16.64], "kind": "ground", "side": "right", "functions": ["GND"]},
+    {"id": "3V", "at": [30.48, 19.18], "kind": "rail", "side": "right", "volts": 3.3, "optional": true, "functions": ["3.3 V"], "notes": [{"level": "caution", "text": {"tr": "Kartın regülatöründen çıkan 3,3 V'tur, besleme girişi değildir.", "en": "The 3.3 V from the regulator on the board, not an input for the supply."}, "source": "design"}]},
+    {"id": "5V", "at": [30.48, 21.72], "kind": "supply", "side": "right", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Adı 5V olsa da 3,3 V ile de çalışır. Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla.", "en": "Although it is called 5V, it also works with 3.3 V. Connect it to 5 V on an Uno, to 3.3 V on an ESP32 or a Pico."}, "source": "wiring"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2.2},
+    {"use": "mounting-hole", "at": [2.54, 22.86], "d": 2.2},
+    {"use": "mounting-hole", "at": [22.86, 2.54], "d": 2.2},
+    {"use": "mounting-hole", "at": [22.86, 22.86], "d": 2.2},
+    {"use": "chip", "id": "shifter", "at": [21.08, 11.68], "w": 3.9, "h": 9.9, "sides": [8, 0], "pitch": 1.27, "height": 1.6, "title": {"tr": "Seviye çevirici", "en": "Level shifter"}, "info": {"tr": "5 V'luk kartın sinyallerini kartın istediği 3,3 V'a indirir. Hızlı bir çip olduğu için yeni kartlarla da sorunsuz çalışır.", "en": "Lowers the signals of a 5 V board to the 3.3 V the card wants. It is a fast chip, so it also works with new cards."}},
+    {"use": "block", "id": "slot", "at": [8.4, 12.95], "w": 14.6, "h": 14.2, "tone": "#c9c8c1", "r": 0.4, "height": 1.9, "material": "metal", "title": {"tr": "Kart yuvası", "en": "Card slot"}, "info": {"tr": "microSD kart soldan, yazılı yüzü yukarı bakacak şekilde girer. İtince oturur, bir daha itince çıkar.", "en": "The microSD card goes in from the left with its printed side up. Push it to lock it, push again to take it out."}},
+    {"use": "sot23", "pins": 5, "id": "regulator", "rot": 180, "title": {"tr": "3,3 V regülatörü", "en": "3.3 V regulator"}, "info": {"tr": "Karta 3,3 V verir. Kart yazarken 100 mA ve fazlasını çekebildiği için gereklidir.", "en": "Gives the card 3.3 V. It is needed because a card can take 100 mA and more while it writes."}, "at": [15.11, 22.35]},
+    {"use": "passive", "kind": "c", "size": "tantalum", "at": [9.4, 22.22]},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [18.29, 18.92]},
+    {"use": "led-chip", "color": "red", "size": "0805", "id": "activity", "title": {"tr": "Çalışma ışığı", "en": "Activity light"}, "info": {"tr": "Kart okunurken ya da yazılırken yanıp söner.", "en": "Blinks while the card is read or written."}, "at": [7.62, 4.32]},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [11.81, 4.32]},
+    {"use": "silk-text", "at": [11.81, 1.27], "text": "5V ready Micro-SD", "size": 1.1, "weight": 700},
+    {"use": "silk-text", "at": [12.48, 2.41], "text": "Breakout board+", "size": 1.1, "weight": 700},
+    {"use": "silk-path", "at": [0, 0], "d": "M2 9.5H14M11.5 7V18.5M3 17H10", "width": 0.25, "color": "#77776f"},
+    {"use": "silk-text", "at": [28.05, 3.94], "text": "CD", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [28.05, 6.48], "text": "CS", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [28.05, 9.02], "text": "DI", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [28.05, 11.56], "text": "DO", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [28.05, 14.1], "text": "CLK", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [28.05, 16.64], "text": "GND", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [28.05, 19.18], "text": "3V", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [28.05, 21.72], "text": "5V", "size": 1, "weight": 700},
+    {"use": "silk-text", "at": [5.1, 4.3], "text": "ACT", "size": 0.95, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "wiring", "where": "Arduino Wiring: onboard regulator converts voltages from 3.3V-6v down to ~3.3V", "when": {"tr": "5V pini için, çalışma aralığının alt ucu.", "en": "For the 5V pin, lower end of the working range."}},
+    "supplyVoltsMax": {"value": 6, "source": "wiring", "where": "Arduino Wiring: onboard regulator converts voltages from 3.3V-6v down to ~3.3V", "when": {"tr": "5V pini için, çalışma aralığının üst ucu.", "en": "For the 5V pin, upper end of the working range."}},
+    "supplyMilliampsPeak": {"value": 100, "source": "intro", "where": "Look out!: power draw when writing to the card can be up to 100mA (or more)", "when": {"tr": "Kart yazarken. Kimi kart daha fazlasını çeker.", "en": "While a card is being written. Some cards take more."}},
+    "logicVolts": {"value": 3.3, "source": "intro", "where": "Look out!: SD cards are strictly 3.3V devices", "when": {"tr": "DO pininin verdiği sinyal.", "en": "The signal that the DO pin gives."}},
+    "ioVoltsMax": {"value": 5, "source": "wiring", "where": "Arduino Wiring: level shifter converts the interface logic from 3.3V-5V to 3.3V", "when": {"tr": "CS, DI ve CLK için.", "en": "For CS, DI and CLK."}}
+  },
+  "works": {"as": "sd-card", "pins": {"select": "CS"}, "source": "library", "where": "Library description: files on SD cards over SPI, with short 8.3 names"},
+  "guide": [
+    {"text": {"tr": "5V pinini Uno'da 5 V'a, ESP32 ya da Pico'da 3,3 V'a bağla; GND pinini GND'ye.", "en": "Connect 5V to 5 V on an Uno, or to 3.3 V on an ESP32 or a Pico, and GND to GND."}, "pins": ["5V", "GND"]},
+    {"text": {"tr": "SPI pinlerini bağla: Uno'da CLK 13, DO 12, DI 11, CS 10; ESP32'de CLK 18, DO 19, DI 23, CS 5.", "en": "Connect the SPI pins: on an Uno CLK 13, DO 12, DI 11, CS 10; on an ESP32 CLK 18, DO 19, DI 23, CS 5."}, "pins": ["CLK", "DO", "DI", "CS"]},
+    {"text": {"tr": "Kartı bilgisayarda FAT16 ya da FAT32 olarak biçimlendir. Dosya adında noktadan önce en çok 8 harf olsun.", "en": "Format the card as FAT16 or FAT32 on a computer. Keep file names to 8 letters before the dot."}},
+    {"text": {"tr": "Her yazmadan sonra dosyayı kapat ya da flush() kullan.", "en": "Close the file after writing or use flush()."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Adafruit MicroSD card breakout board+, product 254, Adafruit", "url": "https://www.adafruit.com/product/254", "accessed": "2026-12-30"},
+    {"id": "intro", "title": "Micro SD Card Breakout Board Tutorial, Look out!, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-micro-sd-breakout-board-card-tutorial/look-out", "accessed": "2026-12-30"},
+    {"id": "wiring", "title": "Micro SD Card Breakout Board Tutorial, Arduino Wiring, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-micro-sd-breakout-board-card-tutorial/arduino-wiring", "accessed": "2026-12-30"},
+    {"id": "library", "title": "SD library for Arduino, Arduino Documentation", "url": "https://docs.arduino.cc/libraries/sd/", "accessed": "2026-12-30"},
+    {"id": "design", "title": "MicroSD breakout board (open Eagle design files), Adafruit", "url": "https://github.com/adafruit/MicroSD-breakout-board", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins and plugs: read from the open Eagle file of the maker. The slot: pictures on the product page. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The guide warns that some card holders switch the CD pin the other way round. In the calculation CD stays open. The level shifter on boards of today is a 74HC4050 type; the exact maker may change."}
+}

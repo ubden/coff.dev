@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "seeed/grove-encoder",
+  "kind": "part",
+  "brand": "Seeed Studio",
+  "name": "Grove - Encoder",
+  "title": {"tr": "Döner kodlayıcı (Grove Encoder)", "en": "Rotary encoder (Grove Encoder)"},
+  "category": "switch",
+  "summary": {"tr": "Sonu olmayan düğme: istediğin kadar çevirirsin, o da her tıkı iki darbeyle bildirir. Menüde gezinmek ya da ses ayarlamak için iyidir. Konumu kendisi saklamaz, saymak programın işidir.", "en": "A knob without an end: turn it as far as you like and it reports every click with two pulses. Good for menus or a volume control. It does not remember its position; counting is the job of the program."},
+  "aliases": ["Grove", "Seeed", "Seeed Studio", "Grove Encoder", "rotary encoder", "encoder", "kodlayıcı", "enkoder", "incremental encoder", "sonsuz düğme"],
+  "size": [23.84, 20],
+  "pcb": {"outline": {"shape": "path", "d": "M2.72 0L9.5 0A2.42 2.42 0 0 0 14.34 0L21.12 0A0.8 0.8 0 0 1 21.92 0.8L21.92 8.08A1.92 1.92 0 0 1 21.92 11.92L21.92 19.2A0.8 0.8 0 0 1 21.12 20L14.34 20A2.42 2.42 0 0 0 9.5 20L2.72 20A0.8 0.8 0 0 1 1.92 19.2L1.92 11.92A1.92 1.92 0 0 1 1.92 8.08L1.92 0.8A0.8 0.8 0 0 1 2.72 0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "SIGA", "at": [4.05, 7], "kind": "output", "style": "contact", "side": "left", "functions": ["Pulse A"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun sarı teli.", "en": "The yellow wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "Çevirdikçe art arda 1 ve 0 olur. Uno kartında kesme bilen 2 numaralı pine bağla ki hızlı çevirince tık kaçmasın.", "en": "It goes to 1 and 0 in turn as you rotate. Connect it to pin 2 of an Uno, which knows interrupts, so no click is missed when you turn quickly."}, "source": "wiki"}]},
+    {"id": "SIGB", "at": [4.05, 9], "kind": "output", "style": "contact", "side": "left", "functions": ["Pulse B"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun beyaz teli.", "en": "The white wire of the Grove cable."}, "source": "wiki"}, {"level": "info", "text": {"tr": "SIGA ile aynı darbeyi biraz önce ya da sonra verir. Hangisinin önce değiştiği dönüş yönünü söyler.", "en": "It gives the same pulse as SIGA, slightly earlier or later. Which one changes first tells the direction."}, "source": "wiki"}]},
+    {"id": "VCC", "at": [4.05, 11], "kind": "supply", "style": "contact", "side": "left", "functions": ["5 V"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun kırmızı teli.", "en": "The red wire of the Grove cable."}, "source": "wiki"}, {"level": "danger", "text": {"tr": "Sayfa 4,5 ile 5,5 V arasını yazar. Modüldeki dirençler iki sinyali de bu gerilime çeker; 3,3 V kartlarda (ESP32, Pico) araya seviye çevirici koy.", "en": "The page names 4.5 to 5.5 V. Resistors on the module pull both signals up to this voltage; put a level shifter in between for 3.3 V boards (ESP32, Pico)."}, "source": "sch"}]},
+    {"id": "GND", "at": [4.05, 13], "kind": "ground", "style": "contact", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Grove kablosunun siyah teli.", "en": "The black wire of the Grove cable."}, "source": "wiki"}]}
+  ],
+  "contacts": [["SIGA", "GND"], ["SIGB", "GND"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [1.92, 10], "d": 2.2},
+    {"use": "mounting-hole", "at": [21.92, 10], "d": 2.2},
+    {"use": "silk-frame", "at": [11.2, 10.1], "w": 14.4, "h": 12, "width": 0.2},
+    {"use": "block", "at": [18.6, 7.6], "w": 2.6, "h": 1.4, "tone": "#d2d6d9", "r": 0.4, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [18.6, 10.1], "w": 2.6, "h": 1.4, "tone": "#d2d6d9", "r": 0.4, "height": 1.2, "material": "metal"},
+    {"use": "block", "at": [18.6, 12.6], "w": 2.6, "h": 1.4, "tone": "#d2d6d9", "r": 0.4, "height": 1.2, "material": "metal"},
+    {"use": "block", "id": "encoder", "at": [11.5, 10.1], "w": 12.6, "h": 12, "tone": "#b8bdc0", "r": 0.4, "height": 6.5, "material": "metal", "title": {"tr": "Kodlayıcı", "en": "Encoder"}, "info": {"tr": "İçinde mille dönen bir disk ve art arda açılıp kapanan iki kontak vardır.", "en": "Inside are a disc that turns with the shaft and two contacts that open and close one after the other."}},
+    {"use": "disc", "at": [11.8, 10.1], "d": 11.4, "tone": "#aab0b4", "height": 8.5, "material": "metal"},
+    {"use": "disc", "at": [11.8, 10.1], "d": 7, "tone": "#98a0a6", "height": 12, "material": "metal"},
+    {"use": "shaft", "id": "shaft", "hand": "turn:notches", "at": [11.8, 10.1], "d": 6, "tone": "#d3d7d9", "from": 12, "height": 24, "cut": 1.5, "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "İki yöne de sonsuz döner. Mile basınca da bir kontak kapanır, ama modülde bunun için ayrılmış bir tel yoktur.", "en": "It turns endlessly in both directions. Pressing it closes a contact as well, but the module has no wire for that."}},
+    {"use": "silk-text", "at": [6.2, 2.6], "text": "U1", "size": 2},
+    {"use": "silk-text", "at": [16.6, 17.1], "text": "Encoder", "size": 1.5},
+    {"use": "silk-text", "at": [18.3, 18.8], "text": "v1.2", "size": 1.1}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "wiki", "where": "Specification, voltage 4.5 / 5 / 5.5 V"},
+    "supplyVoltsMax": {"value": 5.5, "source": "wiki", "where": "Specification, voltage 4.5 / 5 / 5.5 V"},
+    "supplyMilliamps": {"value": 20, "source": "wiki", "where": "Specification, current 10 / 20 / 30 mA"}
+  },
+  "senses": [{"id": "notches"}],
+  "works": {"as": "encoder", "pins": {"a": "SIGA", "b": "SIGB"}, "source": "wiki", "where": "Incremental encoder with two pulse outputs on D2 and D3; the schematic shows a 3.3 kΩ pull-up at each contact and 3.3 kΩ in series to SIGA and SIGB"},
+  "guide": [
+    {"text": {"tr": "Kablo yuvası kartın arkasındadır. Kırmızı teli 5V, siyah teli GND pinine bağla.", "en": "The cable socket is on the back. Connect the red wire to 5V and the black wire to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Sarı tel (SIGA) 2 numaralı pine, beyaz tel (SIGB) 3 numaralı pine gider. Uno kartında kesme bilen pinler bunlardır.", "en": "The yellow wire (SIGA) goes to pin 2 and the white wire (SIGB) to pin 3. These are the pins of an Uno that know interrupts."}, "pins": ["SIGA", "SIGB"]},
+    {"text": {"tr": "SIGA değiştiği anda SIGB pinine bak. İkisi aynıysa bir yöne, farklıysa öteki yöne dönülmüştür.", "en": "Look at SIGB at the moment when SIGA changes. If both are equal it was turned one way, if they differ it was turned the other way."}, "pins": ["SIGA", "SIGB"]},
+    {"text": {"tr": "Sayılar ters yönde artıyorsa sarı ve beyaz telin yerini programda değiştir.", "en": "If the numbers rise in the wrong direction, swap the yellow and the white wire in the program."}, "pins": ["SIGA", "SIGB"]}
+  ],
+  "sources": [
+    {"id": "wiki", "title": "Grove - Encoder, Seeed Studio wiki", "url": "https://wiki.seeedstudio.com/Grove-Encoder/", "accessed": "2026-12-30"},
+    {"id": "sch", "title": "Grove - Encoder v0.9b, schematic and board file, Seeed Studio", "url": "https://seeeddoc.github.io/Grove-Encoder/res/Grove-Encoder_eagle_files.zip", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board 20 x 20 mm with two mounting tabs: wiki page and board file. Places of the encoder, its legs, the shaft and the printed words: measured in the straight photo on the page. The socket sits on the back; the four pins are drawn at the left edge, in the order the board file gives seen from the front. Drawn from scratch, without the logo of the maker.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The schematic belongs to version 0.9b, the photo shows 1.2; the names SIGA and SIGB are the print of 0.9b. The number of clicks per turn is not named. Which output changes first when you turn to the right is assumed. The place of the pins at the left edge is ours."}
+}

@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tl071cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TL071CP",
+  "title": {"tr": "Gitar ve piezo için tekli yükselteç (TL071)", "en": "Single op amp for guitar and piezo (TL071)"},
+  "category": "chip",
+  "summary": {"tr": "TL072'nin tek yükselteçli hali. Girişinden neredeyse hiç akım çekmez, bu yüzden zayıf bir manyetiğin sesini boğmaz. Tek bir gitar ya da piezo kanalı için ikinci yükselteci boşa harcamazsın. Kartın 5 V'u ile değil, iki 9 V pille çalıştır.", "en": "The version of the TL072 with a single amplifier. It takes almost no current at its input, so it does not muffle a weak pickup. For one guitar or piezo channel you do not waste a second amplifier. Run it from two 9 V batteries, not from the 5 V of a board."},
+  "aliases": ["TL071", "071", "TL071CN", "JFET", "ses", "audio", "gitar", "guitar", "piezo", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NC1", "label": "NC", "at": [0.4, 1.27], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Artı giriş, sinyal buraya gelir. Buradaki gerilim VCC- bacağından en az 4 V yüksek olmalı; daha düşükse yükselteç yanlış çalışır.", "en": "The plus input, the signal goes here. The voltage here must be at least 4 V above VCC-; below that the amplifier goes wrong."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "NC2", "label": "NC", "at": [8.02, 8.89], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7,5 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7.5 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "5 V ona az gelir. İki 9 V pille (±9 V, toplam 18 V) kullan.", "en": "5 V are too little for it. Use it with two 9 V batteries (±9 V, 18 V in total)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "NC3", "label": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TL071CP"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. LM741 ile aynı yerlere oturan bacakları vardır, bu yüzden eski bir devrede onun yerine takılabilir. 1 ve 5 numaralı bacaklarda sıfır ayarı yoktur; o devrenin ayar potansiyometresini çıkar.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Its legs sit in the same places as those of an LM741, so it can take its place in an old circuit. Legs 1 and 5 have no zero setting here; take the trimming potentiometer of that circuit out."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 11, Recommended Operating Conditions, supply voltage, all other devices, min", "when": {"tr": "VCC+ ile VCC- arasında. Girişlerin 4 V payı yüzünden bu kadar düşük gerilimde pek işe yaramaz; ±9 V kullan.", "en": "Between VCC+ and VCC-. Because the inputs need 4 V of room it is of little use at such a low voltage; use ±9 V."}},
+    "supplyVoltsMax": {"value": 40, "source": "datasheet", "where": "page 11, Recommended Operating Conditions, supply voltage, all other devices, max", "when": {"tr": "VCC+ ile VCC- arasında, önerilen aralığın üst ucu. 42 V'un üstü çipi bozabilir.", "en": "Between VCC+ and VCC-, the top end of the recommended range. More than 42 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 2.5, "source": "datasheet", "where": "page 16, Electrical Characteristics, supply current per amplifier 2.5 mA max (1.4 mA typical)", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok.", "en": "At most, at ±15 V with nothing at the output."}},
+    "ioVoltsMax": {"value": 40, "ofSupply": 1, "source": "datasheet", "where": "page 11, Recommended Operating Conditions, input voltage up to (VCC+) + 0.1 V", "when": {"tr": "Girişler için, VCC- bacağına göre: besleme gerilimini geçmemeli.", "en": "For the inputs, measured from VCC-: it must not go above the supply voltage."}},
+    "ioMilliampsSafe": {"value": 5, "source": "datasheet", "where": "page 15, Electrical Characteristics, output voltage swing with 2 kΩ at ±15 V: at least ±10 V", "when": {"tr": "±15 V beslemede; bu akımda çıkışın ±10 V vereceği garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to give ±10 V."}},
+    "bandwidthKilohertz": {"value": 5250, "source": "datasheet", "where": "page 15, Electrical Characteristics, gain-bandwidth product, all other devices, typical 5.25 MHz"},
+    "noiseNanovolts": {"value": 37, "source": "datasheet", "where": "page 16, Electrical Characteristics, input voltage noise density at 1 kHz, all other devices, typical"},
+    "noisePicoamps": {"value": 0.01, "source": "datasheet", "where": "page 16, Electrical Characteristics, input current noise at 1 kHz, typical 10 fA/√Hz"}
+  },
+  "works": {"as": "amplifiers", "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]}, "drive": [{"supply": 30, "high": [[1.1, 0], [1.5, 1.35], [3, 6], [4, 11], [6, 22.5], [8.5, 32]], "low": [[1.1, 0], [1.5, 1.35], [3, 6], [4, 11], [6, 22.5], [8.5, 32]]}], "source": "datasheet", "where": "Figure 5-43 on page 24 (output voltage against load resistance, ±15 V, 25 °C) and Figure 5-44 on page 25 (against supply voltage), typical"},
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç VCC+, alt uç VCC- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to VCC+, the lower end to VCC-."}, "pins": ["VCC+", "VCC-"]},
+    {"text": {"tr": "Gitarın ucunu 100 nF ile IN+ bacağına bağla, IN+ ile GND arasına 1 MΩ koy.", "en": "Connect the tip of the guitar cable to IN+ through 100 nF and put 1 MΩ between IN+ and GND."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT ile IN- arasına 47 kΩ, IN- ile GND arasına 10 kΩ koy. Kazanç 1 + 47 ÷ 10 = 5,7 olur.", "en": "Put 47 kΩ between OUT and IN- and 10 kΩ between IN- and GND. The gain is 1 + 47 ÷ 10 = 5.7."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "OUT'u bir ses yükselteci modülünün girişine ver. Çıkış uçlara 1,5 V kala durur: ±9 V'ta en çok 7,5 V.", "en": "Give OUT to the input of a sound amplifier module. The output stops 1.5 V before the ends: 7.5 V at most with ±9 V."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TL07xx low-noise FET-input operational amplifiers datasheet, Texas Instruments (SLOS080W, revised July 2025)", "url": "https://www.ti.com/lit/ds/symlink/tl071.pdf", "accessed": "2026-12-30"},
+    {"id": "lm741", "title": "LM741 operational amplifier datasheet, Texas Instruments (SNOSC25D, revised October 2015)", "url": "https://www.ti.com/lit/ds/symlink/lm741.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "TI datasheet SLOS080W, page 3, Figure 4-3 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "That it can take the place of an LM741 comes from comparing the pin drawings. TI makes parts without the letter H on an old or a new die (page 34); these values are those of the old one. The calculation does not know how close to the supply the inputs may come."}
+}

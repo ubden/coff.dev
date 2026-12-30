@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "microchip/mcp1541-i-to",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP1541-I/TO",
+  "title": {"tr": "4,096 V referans (MCP1541)", "en": "4.096 V reference (MCP1541)"},
+  "category": "power",
+  "summary": {"tr": "5 V'luk bir kartın AREF pinine hep aynı kalan bir 4,096 V verir. USB'nin 5 V'u oynasa da ölçümün oynamaz ve her adım 4 mV olur. Bir devreyi beslemez; yalnız ölçümü doğru yapar.", "en": "It gives the AREF pin of a 5 V board 4.096 V that always stay the same. When the 5 V of USB move your reading does not, and every step is 4 mV. It does not feed a circuit; it only makes measurements right."},
+  "aliases": ["MCP1541", "1541", "MCP1525", "gerilim referansı", "voltage reference", "AREF", "ADC", "analog", "ölçüm", "measurement", "4.096V", "4V", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VSS", "at": [0.31, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kartın GND pinine bağlanır.", "en": "It connects to the GND pin of the board."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [2.85, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 4.096, "optional": true, "notes": [{"level": "info", "text": {"tr": "4,096 V çıkışı. VOUT ile GND arasına 1 µF ile 10 µF arası bir kondansatör koyman şarttır.", "en": "The 4.096 V output. A capacitor of 1 µF to 10 µF between VOUT and GND is a must."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Yalnız ölçüm içindir. 2 mA'den fazlasını çekersen gerilim kayar.", "en": "It is only for measuring. If you take more than 2 mA the voltage drifts."}, "source": "datasheet"}]},
+    {"id": "VIN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "En az 4,3 V ister; 3,3 V'luk kartla çalışmaz.", "en": "It wants at least 4.3 V; it does not work on a 3.3 V board."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["MCP", "1541I"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "Kartın 5 V'u USB kablosuna göre 4,7 V da olabilir 5,1 V da. Onunla ölçmek, boyu değişen bir cetvelle ölçmek gibidir; bu parça ise boyu değişmeyen cetveldir.", "en": "The 5 V of a board may be 4.7 V or 5.1 V, depending on the USB cable. Measuring with it is like measuring with a ruler that changes its length; this part is the ruler that stays the same."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.3, "source": "datasheet", "where": "page 2, DC Characteristics, output voltage 4.055 to 4.137 V for 4.3 V ≤ VIN ≤ 5.5 V", "when": {"tr": "Çıkışın 4,096 V'ta kalması için.", "en": "So that the output stays at 4.096 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 2, DC Characteristics, input voltage, max; Absolute Maximum Ratings VIN − VSS 7.0 V", "when": {"tr": "Çalışma aralığının üst ucu. 7 V'un üstü parçayı bozabilir.", "en": "The top end of the working range. More than 7 V can destroy the part."}},
+    "supplyMilliamps": {"value": 0.1, "source": "datasheet", "where": "page 2, DC Characteristics, quiescent current at 25 °C, max (86 µA typical)", "when": {"tr": "25 °C'de, çıkış boştayken en çok.", "en": "At most, at 25 °C with nothing at the output."}},
+    "dropoutVolts": {"value": 0.137, "source": "datasheet", "where": "page 2, DC Characteristics, dropout voltage at IOUT = 2 mA, typical", "when": {"tr": "Tipik değer, 2 mA çekilirken.", "en": "Typical value while 2 mA are drawn."}},
+    "railMilliampsMax": {"value": 2, "source": "datasheet", "where": "page 2, DC Characteristics, load regulation given for IOUT = 0 to 2 mA", "when": {"tr": "Kesinlik bu akıma kadar garanti edilir. Bir sensörü ya da LED'i bununla besleme.", "en": "The exactness is guaranteed up to this current. Do not feed a sensor or an LED from it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: VSS, VOUT, VIN.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VSS, VOUT, VIN."}, "pins": ["VSS", "VOUT", "VIN"]},
+    {"text": {"tr": "VIN'i Arduino Uno'nun 5V pinine, VSS'yi GND pinine bağla. VIN'in yanına 100 nF koyabilirsin.", "en": "Connect VIN to the 5V pin of an Arduino Uno and VSS to a GND pin. You can put 100 nF beside VIN."}, "pins": ["VIN", "VSS"]},
+    {"text": {"tr": "VOUT ile VSS arasına 1 µF kondansatör koy.", "en": "Put a 1 µF capacitor between VOUT and VSS."}, "pins": ["VOUT", "VSS"]},
+    {"text": {"tr": "Önce programda analogReference(EXTERNAL) yaz ve yükle, sonra VOUT'u AREF pinine bağla. Sırayı ters yaparsan kartın kendi referansıyla kısa devre olur ve kart bozulabilir.", "en": "First write analogReference(EXTERNAL) in the program and upload it, then connect VOUT to the AREF pin. The other way round it is shorted with the reference of the board itself and the board may be destroyed."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Artık okuduğun her 1 adım 4 mV eder: 4,096 ÷ 1024 = 0,004. Analog pine 4,096 V'tan fazlasını verme, hep 1023 okursun.", "en": "Now every 1 you read means 4 mV: 4.096 ÷ 1024 = 0.004. Do not give an analog pin more than 4.096 V, you would always read 1023."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP1525/41 2.5V and 4.096V voltage references datasheet, Microchip (DS21653C, 2012)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21653C.pdf", "accessed": "2026-12-30"},
+    {"id": "aref", "title": "Language reference: analogReference(), Arduino", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogReference.adoc", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: Microchip datasheet DS21653C, page 1 (3-lead TO-92: VSS, VOUT, VIN). Print: page 11. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The output may be off by 1 percent (4.055 to 4.137 V), so the readings are off by as much. That the 5 V of USB vary from 4.7 V to 5.1 V is general experience and not from this sheet."}
+}

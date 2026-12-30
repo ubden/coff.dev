@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm385z-1-2",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM385Z-1.2",
+  "title": {"tr": "Pil dostu 1,2 V referans (LM385)", "en": "Battery-friendly 1.2 V reference (LM385)"},
+  "category": "semiconductor",
+  "summary": {"tr": "0,02 mA gibi çok küçük bir akımla sabit 1,235 V tutan parça. Tek 1,5 V pille bile çalışır. Pilin bitip bitmediğini anlayan devrelerde karşılaştırma noktası olur.", "en": "A part that holds a steady 1.235 V with as little as 0.02 mA. It even works on a single 1.5 V cell. It is the point of comparison in circuits that notice when a battery runs low."},
+  "aliases": ["LM385", "LM285", "385", "LM385Z-1.2/NOPB", "gerilim referansı", "voltage reference", "bandgap", "shunt", "zener", "pil", "battery", "1.2V", "1.235V", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "NC", "at": [0.31, 11.7], "kind": "nc", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "+", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve parça yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the part burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tutulan 1,235 V burada durur.", "en": "The held 1.235 V are found here."}, "source": "datasheet"}]},
+    {"id": "-", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "It connects to GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LM385", "Z-1.2"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "Bir el fenerinin pili boşaldıkça gerilimi düşer, bu parçanın gerilimi ise yerinde kalır. İkisini karşılaştıran bir devre pilin ne zaman bittiğini bilir.", "en": "The voltage of a torch battery falls as it empties, but the voltage of this part stays where it is. A circuit that compares the two knows when the battery is empty."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 20, "source": "datasheet", "where": "page 3, Electrical Characteristics, given for a reverse current up to 20 mA; page 2, Absolute Maximum Ratings, reverse current 30 mA", "when": {"tr": "Artı bacaktan geçen akım, çalışma aralığının üst ucu. 30 mA kesin üst sınırdır. En az 0,02 mA geçmeli.", "en": "The current through the plus leg, the top end of the working range. 30 mA is the absolute upper edge. At least 0.02 mA have to flow."}}
+  },
+  "works": {"as": "shunt", "pins": {"cathode": "+", "anode": "-", "reference": "+"}, "volts": 1.235, "source": "datasheet", "where": "page 3, reverse breakdown voltage of the LM385-1.2-N, 25 °C, typical (1.205 to 1.260 V)"},
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: NC, +, −.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: NC, +, −."}, "pins": ["NC", "+", "-"]},
+    {"text": {"tr": "Kartın 5 V'u → 10 kΩ → artı bacak, eksi bacak → GND bağla. Dirençten yaklaşık 0,4 mA geçer.", "en": "Connect 5 V of the board → 10 kΩ → plus leg and minus leg → GND. About 0.4 mA flow through the resistor."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Artı bacağı bir karşılaştırıcının eksi girişine bağla. Pilin gerilimini iki dirençle böl ve artı girişe ver.", "en": "Connect the plus leg to the minus input of a comparator. Divide the voltage of the battery with two resistors and give it to the plus input."}, "pins": ["+"]},
+    {"text": {"tr": "9 V pil için 100 kΩ ve 22 kΩ kullan: pil 6,8 V'un altına inince bölünmüş gerilim 1,235 V'un altına düşer ve karşılaştırıcı uyarır.", "en": "For a 9 V battery use 100 kΩ and 22 kΩ: when the battery falls below 6.8 V the divided voltage falls below 1.235 V and the comparator warns you."}},
+    {"text": {"tr": "Bu bacaktan LED ya da başka bir yük besleme. Yük akımı alınca gerilim tutulamaz.", "en": "Do not feed an LED or another load from this leg. When the load takes the current the voltage cannot be held."}, "pins": ["+"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM185-1.2-N, LM285-1.2-N, LM385-1.2-N micropower voltage reference diode datasheet, Texas Instruments (SNVS742E, revised April 2013)", "url": "https://www.ti.com/lit/ds/symlink/lm385-1.2-n.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNVS742E, page 1, Figure 1 (package LP, shown there from below: minus 1, plus 2, free 3). Print: page 15. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The plus leg is listed as a supply because the behaviour asks for such a pin; no supply voltage is given on purpose, a resistor belongs in between. The voltage may be 1.205 V to 1.260 V (page 3). The 0.02 mA hold over the whole temperature range; at 25 °C 0.015 mA are enough."}
+}

@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "onsemi/1n914",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "1N914",
+  "title": {"tr": "Hızlı diyot (1N914)", "en": "Fast diode (1N914)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Eski devre çizimlerinde sık geçen küçük, hızlı diyot. Üretici onu 1N4148 ile aynı tabloda, aynı değerlerle verir; elinde 1N4148 varsa bunun yerine onu takabilirsin.", "en": "A small, fast diode that you often meet in old circuit drawings. The maker lists it in one table with the 1N4148, with the same values; if you have a 1N4148 you can use that instead."},
+  "aliases": ["diyot", "diode", "914", "1N4148", "1N914TR", "1N914B", "sinyal diyodu", "signal diode", "hızlı diyot", "DO-35", "gitar pedalı", "guitar pedal"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki siyah çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The black line on the glass marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "Küçük bir cam boru; üstünde yalnız 914 yazar. Siyah çizgi katodu (K) gösterir.", "en": "A small glass tube that only says 914. The black line marks the cathode (K)."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage 914 at IF = 10 mA, max", "when": {"tr": "İçinden 10 mA geçerken en çok.", "en": "At most, while 10 mA flows."}},
+    "forwardMilliampsMax": {"value": 300, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesintisiz akımın kesin üst sınırı, 25 °C'de. Açılıp kapanan akımın ortalaması 200 mA'i geçmemeli.", "en": "The absolute upper edge for a steady current at 25 °C. For a current that switches on and off the average must stay below 200 mA."}},
+    "reverseVoltsMax": {"value": 75, "source": "datasheet", "where": "page 2, Electrical Characteristics, breakdown voltage at IR = 5 µA, min", "when": {"tr": "25 °C'de en az bu kadarına dayanır. Kısa tepeler için kesin üst sınır 100 V'tur.", "en": "It survives at least this much at 25 °C. For short peaks the absolute upper edge is 100 V."}},
+    "forwardMilliamps": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage 914 at IF = 10 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the black line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "İki sinyali birleştir: 1. pin → birinci diyodun A'sı, 2. pin → ikinci diyodun A'sı. İki K'yi birleştir, oradan 330 Ω ve LED ile GND'ye git. Pinlerden biri 1 olunca LED yanar, pinler birbirine zarar vermez.", "en": "Join two signals: pin 1 → A of the first diode, pin 2 → A of the second. Join both K and go from there through 330 Ω and an LED to GND. The LED lights when one of the pins is 1, and the pins cannot harm each other."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Gitar pedallarında iki tanesi ters yönde yan yana durur. Sesin yüksek tepelerini keser ve sesi bilerek bozar.", "en": "In guitar pedals two of them sit side by side in opposite directions. They cut off the high peaks and distort the sound on purpose."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Adın sonundaki harfe bak: 1 V sınırı 914 için 10 mA'de, 914B için 100 mA'de verilir. Büyük akımda sade 914 daha çok gerilim alır.", "en": "Look at the letter at the end: the limit of 1 V is given at 10 mA for the 914 and at 100 mA for the 914B. With a bigger current the plain 914 takes more voltage."}},
+    {"text": {"tr": "Motor ve röle bobini için 1N4007 gibi daha büyük bir diyot kullan.", "en": "For motors and relay coils use a bigger diode such as the 1N4007."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N91x, 1N4x48, FDLL914, FDLL4x48 small signal diode datasheet, onsemi (1N914/D, Rev. 6, September 2024)", "url": "https://www.onsemi.com/pdf/datasheet/1n914-d.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet 1N914/D: page 1 (DO-35, black band at the cathode, marking 914) and page 5 (glass 3.05 to 4.56 mm long and 1.53 to 1.91 mm thick, wire 0.46 to 0.53 mm). The legs are drawn 10.16 mm apart (four breadboard holes), in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The two circuits and the use in old drawings are common knowledge and not in the sheet. That a 914 takes more than 1 V at big currents follows from the table, which gives no value for it above 10 mA. The app does not calculate sound."}
+}

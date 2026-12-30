@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l7806cv",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L7806CV",
+  "title": {"tr": "6 V regülatör (L7806CV)", "en": "6 V regulator (L7806CV)"},
+  "category": "power",
+  "summary": {"tr": "9 V'luk bir adaptörden sabit 6 V yapan üç bacaklı parça. Dört AA pille (4 × 1,5 V) çalışan bir oyuncağı ya da servo motoru pilsiz çalıştırırsın. 6 V, 5 V'luk kartlar ve sensörler için fazladır.", "en": "A part with three legs that makes a steady 6 V from a 9 V adapter. It runs a toy or a servo motor that wants four AA cells (4 × 1.5 V) without any batteries. 6 V are too much for 5 V boards and sensors."},
+  "aliases": ["7806", "LM7806", "L7806", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "6V", "servo", "oyuncak", "toy", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 8 V ver. 7,4 V'luk robot pili yetmez: çıkışta yaklaşık 5,4 V kalır.", "en": "Give this leg at least 8 V. A 7.4 V robot battery is not enough: about 5.4 V are left at the output."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına, bacaklara çok yakın 0,33 µF koy.", "en": "Put 0.33 µF between IN and GND, very close to the legs."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Adaptörün eksisi ve beslediğin devrenin GND'si burada birleşir. Üstteki metal parça da GND'dir.", "en": "The minus of the adapter and the GND of the circuit meet here. The metal tab at the top is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 6, "optional": true, "notes": [{"level": "info", "text": {"tr": "6 V çıkışı. OUT ile GND arasına 0,1 µF koy.", "en": "The 6 V output. Put 0.1 µF between OUT and GND."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Bu bacağı kartın 5V pinine bağlama. 6 V, çoğu 5 V'luk parça için fazladır.", "en": "Do not connect this leg to the 5V pin of a board. 6 V are too much for most 5 V parts."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["L7806CV"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "L7805CV ile aynı görünür, yalnız yazısı başkadır. Karıştırırsan 5 V bekleyen devreye 6 V gider. Takmadan önce yazıyı oku.", "en": "It looks the same as an L7805CV, only the print differs. If you mix them up a circuit that expects 5 V gets 6 V. Read the print before you plug it in."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 8, "source": "datasheet", "where": "page 14, Table 11 (L7806C), output voltage for IO = 5 mA to 1 A, VI = 8 to 19 V", "when": {"tr": "Çıkışın 6 V'ta kalması için, 1 A'e kadar.", "en": "So that the output stays at 6 V, up to 1 A."}},
+    "supplyVoltsMax": {"value": 35, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, DC input voltage for VO = 5 to 18 V", "when": {"tr": "Kesin üst sınırdır. Çıkışın 6 V'ta kalması 19 V'a kadar garanti edilir.", "en": "This is the absolute upper edge. The output is guaranteed up to 19 V."}},
+    "supplyMilliamps": {"value": 8, "source": "datasheet", "where": "page 14, Table 11 (L7806C), quiescent current, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 14, Table 11 (L7806C), dropout voltage at IO = 1 A, typical", "when": {"tr": "Tipik değer, 1 A çekilirken.", "en": "Typical value while 1 A is drawn."}},
+    "railMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 14, Table 11 (L7806C), IO = 5 mA to 1 A", "when": {"tr": "Yalnız iyi bir soğutucuyla. Soğutucusuz ve 9 V girişle yaklaşık 400 mA'de kal, yoksa çok ısınır.", "en": "Only with a good heat sink. Without one and with 9 V at the input stay at about 400 mA, or it gets very hot."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "9 V'luk bir adaptörün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 9 V adapter to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 330 nF (0,33 µF), OUT ile GND arasına 100 nF (0,1 µF) koy.", "en": "Put 330 nF (0.33 µF) between IN and GND and 100 nF (0.1 µF) between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Servonun artısını OUT'a, eksisini GND'ye bağla. Kartın GND'sini de aynı yere bağla, yoksa servo sinyali anlamaz.", "en": "Connect the plus of the servo to OUT and its minus to GND. Join the GND of the board there too, or the servo does not understand the signal."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 6) × akım. 9 V giriş ve 0,4 A için 3 × 0,4 = 1,2 W eder. Soğutucu yoksa her 1 W, çipi çevredeki havadan yaklaşık 50 °C daha sıcak yapar.", "en": "Work out the heat: (input − 6) × current. For 9 V and 0.4 A it is 3 × 0.4 = 1.2 W. Without a heat sink every 1 W makes the chip about 50 °C hotter than the air around it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = GND: ST datasheet DS0422, page 3, Figure 2 (TO-220). Size: page 34, Table 19 (TO-220 dual gauge). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 5.4 V at a 7.4 V input are worked out from the typical dropout of 2 V. The 400 mA without a heat sink come from 50 °C/W (page 4, Table 2). What a servo stands is not in it. The sheet wants at least 5 mA of load (page 14); the format has no limit name for that."}
+}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "utc/2sc1815",
+  "kind": "part",
+  "brand": "UTC",
+  "name": "2SC1815",
+  "title": {"tr": "Ses transistörü (2SC1815)", "en": "Audio transistor (2SC1815)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Ses yükselteçlerinde ve radyolarda kullanılan küçük NPN transistör. Üstünde C1815 yazan bir parçanın yerine bunu ararsın. Ortadaki bacağı B değil C'dir; bu yüzden 2N3904'ün yerine doğrudan takılmaz.", "en": "A small NPN transistor used in audio amplifiers and radios. You look for it when a part with the print C1815 has to be replaced. Its middle leg is C and not B, so it does not fit straight into the place of a 2N3904."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "C1815", "1815", "2SC1815L", "2SC1815G", "2SC1815-GR", "2SA1015", "TO-92", "ses", "audio", "radyo", "radio", "yükselteç", "amplifier"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "E", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Ortadaki bacak C'dir, B değil: 2SC1815'te soldan sağa E, C, B. 2N3904'te ise E, B, C.", "en": "The middle leg is C, not B: the 2SC1815 has E, C, B from left to right. The 2N3904 has E, B, C."}, "source": "n3904"}]},
+    {"id": "B", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["C1815"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. Üstünde baştaki 2S yazmaz, yalnız C1815 görürsün. PNP eşi 2SA1015'tir.", "en": "The printed side is flat, the back is round. The 2S is missing in the print, you only see C1815. Its PNP partner is the 2SA1015."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 150, "source": "datasheet", "where": "page 2, Absolute Maximum Rating, collector current", "when": {"tr": "Kesin üst sınırdır. B'de 1 kΩ varken 5 V'luk kartta yaklaşık 40 mA'e, 3,3 V'luk kartta 25 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 1 kΩ at B it switches on fully up to about 40 mA from a 5 V board and 25 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Rating, collector-emitter voltage", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 2, Absolute Maximum Rating, collector power dissipation, TA = 25 °C", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 70, "source": "datasheet", "where": "page 2, Electrical Characteristics, hFE1 at VCE = 6 V, IC = 2 mA, min", "when": {"tr": "2 mA geçerken en az bu kadar. Yazıdaki harfe göre 700'e kadar çıkar.", "en": "At least this much while 2 mA flow. It reaches up to 700, depending on the letters in the print."}},
+    "baseVolts": {"value": 0.69, "source": "datasheet", "where": "page 3, Fig. 3, base-emitter on voltage, IC = 3 mA, read from the curve", "when": {"tr": "3 mA geçerken tipik.", "en": "Typical while 3 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, C, B.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: E, C, B."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. B sağdaki bacaktır.", "en": "Board pin → 1 kΩ resistor → B. B is the leg at the right."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "LED ile dene: artı → 330 Ω → LED'in uzun bacağı, kısa bacak → C (ortadaki bacak). Pin 1 olunca LED yanar.", "en": "Try it with an LED: plus → 330 Ω → long leg of the LED, short leg → C (the middle leg). The LED lights when the pin is 1."}, "pins": ["C"]},
+    {"text": {"tr": "Akımı kaç kat büyüttüğü C1815'in yanındaki harflerden anlaşılır: O 70-140, Y 120-240, GR 200-400, BL 350-700 kat. Tamirde aynı harfi seç.", "en": "The letters next to C1815 tell how many times bigger it makes the current: O 70 to 140, Y 120 to 240, GR 200 to 400, BL 350 to 700 times. For a repair choose the same letters."}},
+    {"text": {"tr": "Yeni bir projede 2N3904 ya da BC547B de aynı işi görür. Bu parça en çok eski devreleri onarırken gerekir.", "en": "In a new project a 2N3904 or a BC547B does the same job. You need this part mostly to repair older circuits."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2SC1815 audio frequency amplifier, high frequency oscillator NPN transistor datasheet, Unisonic Technologies UTC (QW-R201-006.Q, 2024)", "url": "https://www.unisonic.com.tw/uploadfiles/836/part_no_pdf/2SC1815.pdf", "accessed": "2026-12-30"},
+    {"id": "n3904", "title": "2N3904 NPN general-purpose amplifier datasheet, onsemi (2N3904/D, Rev. 3, October 2024)", "url": "https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "UTC datasheet, page 1 (leg order 1 emitter, 2 collector, 3 base; the print and leg 1 at the left are in the marking drawing). The sheet has no measures; the size is the usual TO-92 body with the legs bent to 2.54 mm for a breadboard. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 40 and 25 mA are worked out: the sheet tests full opening with a tenth of the load current at the base (page 2). At 150 mA the gain may fall to 25 (page 2). The letters are on page 2; UTC prints them after the name. That it is needed for repairs has no source."}
+}

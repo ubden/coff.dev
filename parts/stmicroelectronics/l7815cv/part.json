@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l7815cv",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L7815CV",
+  "title": {"tr": "15 V regülatör (L7815CV)", "en": "15 V regulator (L7815CV)"},
+  "category": "power",
+  "summary": {"tr": "18 V ya da daha yüksek bir gerilimden sabit 15 V yapan üç bacaklı parça. Ses yükselteçlerinin ve işlemsel yükselteçlerin sakin bir beslemesi olur. Kartlar ve sensörler için değildir.", "en": "A part with three legs that makes a steady 15 V from 18 V or more. It gives sound amplifiers and op amps a calm supply. It is not for boards and sensors."},
+  "aliases": ["7815", "LM7815", "L7815", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "15V", "ses", "audio", "opamp beslemesi", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 17,5 V ver. Yeni iki 9 V pil (18 V) ancak yeter; piller biraz boşalınca çıkış da düşer.", "en": "Give this leg at least 17.5 V. Two new 9 V batteries (18 V) are only just enough; when they run down a little the output falls too."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına, bacaklara çok yakın 0,33 µF koy.", "en": "Put 0.33 µF between IN and GND, very close to the legs."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir. Üstteki metal parça da GND'dir.", "en": "The minus of the supply and the GND of the circuit meet here. The metal tab at the top is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 15, "optional": true, "notes": [{"level": "info", "text": {"tr": "15 V çıkışı. OUT ile GND arasına 0,1 µF koy.", "en": "The 15 V output. Put 0.1 µF between OUT and GND."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Buraya bağlayacağın her çipin 15 V'a dayandığını önce sayfasından kontrol et. Kartın hiçbir pinine bağlama.", "en": "Check on its page first that every chip you connect here can stand 15 V. Do not connect it to any pin of a board."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["L7815CV"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Ses devrelerinde beslemenin titremesi uğultu olarak duyulur. Bu parça girişteki titremeyi tutar, çıkışa neredeyse hiç geçirmez.", "en": "In sound circuits a shaky supply is heard as a hum. This part holds back the shaking at its input and lets hardly any of it through to the output."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 17.5, "source": "datasheet", "where": "page 19, Table 16 (L7815C), output voltage for IO = 5 mA to 1 A, VI = 17.5 to 28 V", "when": {"tr": "Çıkışın 15 V'ta kalması için, 1 A'e kadar.", "en": "So that the output stays at 15 V, up to 1 A."}},
+    "supplyVoltsMax": {"value": 35, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, DC input voltage for VO = 5 to 18 V", "when": {"tr": "Kesin üst sınırdır. Çıkışın 15 V'ta kalması 28 V'a kadar garanti edilir.", "en": "This is the absolute upper edge. The output is guaranteed up to 28 V."}},
+    "supplyMilliamps": {"value": 8, "source": "datasheet", "where": "page 19, Table 16 (L7815C), quiescent current, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 19, Table 16 (L7815C), dropout voltage at IO = 1 A, typical", "when": {"tr": "Tipik değer, 1 A çekilirken.", "en": "Typical value while 1 A is drawn."}},
+    "railMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 19, Table 16 (L7815C), IO = 5 mA to 1 A", "when": {"tr": "Yalnız iyi bir soğutucuyla. Soğutucusuz ve 18 V girişle yaklaşık 400 mA'de kal, yoksa çok ısınır.", "en": "Only with a good heat sink. Without one and with 18 V at the input stay at about 400 mA, or it gets very hot."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "18 V'luk bir kaynağın artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of an 18 V supply to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 330 nF (0,33 µF), OUT ile GND arasına 100 nF (0,1 µF) koy.", "en": "Put 330 nF (0.33 µF) between IN and GND and 100 nF (0.1 µF) between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Bir işlemsel yükseltecin artı beslemesini OUT'a bağla. Tek kaynakla çalışıyorsa iki 10 kΩ ile 7,5 V'luk bir orta nokta yap; ses sinyali bunun çevresinde salınır.", "en": "Connect the plus supply of an op amp to OUT. If it runs from this one supply make a middle point of 7.5 V with two 10 kΩ; the sound signal swings around it."}, "pins": ["OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 15) × akım. 18 V giriş ve 0,2 A için 3 × 0,2 = 0,6 W eder. Soğutucu yoksa her 1 W, çipi çevredeki havadan yaklaşık 50 °C daha sıcak yapar.", "en": "Work out the heat: (input − 15) × current. For 18 V and 0.2 A it is 3 × 0.2 = 0.6 W. Without a heat sink every 1 W makes the chip about 50 °C hotter than the air around it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = GND: ST datasheet DS0422, page 3, Figure 2 (TO-220). Size: page 34, Table 19 (TO-220 dual gauge). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 400 mA without a heat sink come from 50 °C/W (page 4, Table 2) and 18 V at the input. The middle point made of two resistors is common practice and not from this sheet. At least 5 mA must flow for good regulation (page 19); the format has no limit name for that."}
+}

@@ -58,6 +58,8 @@ export type Level = boolean | undefined;
 const GAIN = 1e5;
 /** 1 / ohms of what leaks through an output even where its pairs say that nothing flows. It gives a pin without a load its voltage. */
 const SEEPS = 1e-6;
+/** Share of its strength within which the output of an amplifier goes over from giving to taking. A sharp corner there would never let the search come to rest. */
+const HANDS = 1e-5;
 /** Drivers that watch their supply, because switches that are only half open would burn. */
 const GUARDED: ReadonlySet<string> = new Set(['h-bridges', 'step-driver']);
 /** Shares of its lowest supply voltage at which a chip starts and at which it stops. The DRV8871 needs 6.5 V, starts at 6.3 V and stops at 6.1 V. */
@@ -207,8 +209,8 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
           if (!awake) return [0, 0, 0, 0, 0, u!, ...(rest ? [0] : [])];
           const pull = u! - above(u! - 1, 0.02) + above(-u! - 1, 0.02);
           // An output that pulls neither way still leaks to both sides. Without that nothing holds it, and its voltage would only be noise.
-          const gives = awake * ((pull > 0 ? pull * high(up! - o!, supply) : 0) + (up! - o!) * SEEPS);
-          const takes = awake * ((pull < 0 ? -pull * low(o! - down!, supply) : 0) + (o! - down!) * SEEPS);
+          const gives = awake * (above(pull, HANDS) * high(up! - o!, supply) + (up! - o!) * SEEPS);
+          const takes = awake * (above(-pull, HANDS) * low(o! - down!, supply) + (o! - down!) * SEEPS);
           return [takes - gives, 0, 0, gives, -takes, rule, ...(rest ? [0] : [])];
         }),
       );

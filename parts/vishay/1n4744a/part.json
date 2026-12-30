@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "vishay/1n4744a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "1N4744A",
+  "title": {"tr": "Zener diyot 15 V (1N4744A)", "en": "Zener diode 15 V (1N4744A)"},
+  "category": "semiconductor",
+  "summary": {"tr": "24 V'luk devrede N kanallı MOSFET'in G bacağını 15 V'ta tutan zener diyot. 15 V, MOSFET'i tam açmaya yeter ve 20 V'luk sınırın altında kalır.", "en": "The Zener diode that holds the G leg of an N-channel MOSFET at 15 V in a 24 V circuit. 15 V are enough to open the MOSFET fully and stay below its limit of 20 V."},
+  "aliases": ["zener", "zener diyot", "Zener diode", "1N47xx", "1 W zener", "1.3 W zener", "DO-41", "diyot", "15V", "15 V zener", "1N4743A", "1N4745A", "MOSFET koruma", "gate protection", "24 V"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. Zener olarak kullanırken GND'ye bağlanır.", "en": "The anode. When it works as a Zener it connects to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki koyu çizgi bu bacağı gösterir. Zener olarak kullanırken artı tarafa bakar.", "en": "The cathode. The dark band on the glass marks this leg. When it works as a Zener it points to plus."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Beslemeyi buraya dirençsiz bağlama. Gerilim 15 V'u geçince akımı yalnız direnç sınırlar; direnç yoksa diyot yanabilir.", "en": "Never connect a supply here without a resistor. Above 15 V only the resistor limits the current; without one the diode can burn out."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "Üstündeki 4744 sayısı gerilim değildir; 15 V'u tablodan öğrenirsin. Koyu çizgi katodu (K) gösterir.", "en": "The number 4744 on it is not the voltage; you learn the 15 V from the table. The dark band marks the cathode (K)."}}
+  ],
+  "limits": {
+    "tolerancePercent": {"value": 5, "source": "datasheet", "where": "page 1, Features, standard Zener voltage tolerance"},
+    "zenerVolts": {"value": 15, "source": "datasheet", "where": "page 2, Electrical Characteristics, Zener voltage nominal at IZT1 = 17 mA; tolerance 5 % on page 1", "when": {"tr": "17 mA geçerken; diyottan diyoda 14,2 ile 15,8 V arasında değişir.", "en": "At 17 mA; it is between 14.2 and 15.8 V from one diode to the next."}},
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA", "when": {"tr": "Ters takılırsa, yani A artıda ise, 200 mA'de en çok. O zaman 15 V'ta tutmaz.", "en": "At most at 200 mA when it is the wrong way round, with A at plus. Then it does not hold 15 V."}},
+    "powerWattsMax": {"value": 1.3, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case kept at 25 °C", "when": {"tr": "Kesin üst sınırdır, bacakları 25 °C'de kalırsa. Üretici bu tür için en çok 61 mA'e izin verir.", "en": "The absolute upper edge, while its legs stay at 25 °C. The maker allows 61 mA at most for this type."}},
+    "zenerMilliamps": {"value": 17, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IZT1, 1N4744A"},
+    "zenerOhms": {"value": 14, "source": "datasheet", "where": "page 2, Electrical Characteristics, dynamic resistance ZZT at IZT1, 1N4744A, typ", "when": {"tr": "17 mA'de tipik. Akım azalınca büyür: 0,25 mA'de 700 Ω'a kadar çıkar.", "en": "Typical at 17 mA. It grows when the current gets smaller, up to 700 Ω at 0.25 mA."}},
+    "forwardMilliamps": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K'dir ve artı tarafa bakar. Normal diyotla karşılaştırırsan ters durur; doğrusu budur.", "en": "The end with the band is K and points to plus. Compared with a normal diode it sits backwards; that is right."}, "pins": ["A", "K"]},
+    {"text": {"tr": "24 V'ta IRF540N sür: 24 V → 4,7 kΩ → G. Diyodun K'si → G, A'sı → S ve GND. G'ye 24 V yerine 15 V kadar gelir.", "en": "Drive an IRF540N at 24 V: 24 V → 4.7 kΩ → G. K of the diode → G, its A → S and GND. G gets about 15 V instead of 24 V."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Kapatmak için bir 2N2222A ekle: C → G, E → GND, kartın pini → 1 kΩ → B. Pin 1 olunca G 0 V'a iner ve yük durur.", "en": "Add a 2N2222A to switch it off: C → G, E → GND, board pin → 1 kΩ → B. When the pin is 1, G falls to 0 V and the load stops."}, "pins": ["K"]},
+    {"text": {"tr": "Neden 12 V değil de 15 V? İkisi de olur. 12 V sınıra daha uzaktır; 15 V'ta MOSFET'in direnci biraz daha azdır.", "en": "Why 15 V and not 12 V? Both work. 12 V are further away from the limit; at 15 V the resistance of the MOSFET is a little lower."}, "pins": ["K"]},
+    {"text": {"tr": "G bacağı 16 V'a dayanan MOSFET'lerde (örneğin IRLZ44N) kullanma. Diyot 15,8 V'a kadar tutabilir, pay kalmaz.", "en": "Do not use it with MOSFETs whose G survives only 16 V, such as the IRLZ44N. The diode may hold as much as 15.8 V, which leaves no room."}, "pins": ["K"]},
+    {"text": {"tr": "12 V ya da 15 V'luk devrede işe yaramaz: gerilim 15 V'u geçmedikçe diyottan akım geçmez.", "en": "It does nothing in a 12 V or 15 V circuit: no current flows through it until the voltage goes above 15 V."}, "pins": ["K", "A"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N4728A to 1N4761A Zener diodes datasheet, Vishay (document 85816, Rev. 2.7, 07-Nov-2024)", "url": "https://www.vishay.com/docs/85816/1n4728a.pdf", "accessed": "2026-12-30"},
+    {"id": "irf540n", "title": "IRF540NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-24)", "url": "https://www.infineon.com/dgdl/irf540npbf.pdf", "accessed": "2026-12-30"},
+    {"id": "irlz44n", "title": "IRLZ44NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-08-12)", "url": "https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Vishay datasheet: page 3 (DO-41 glass, 3.3 to 4.1 mm long and 2.1 to 2.6 mm thick, wire 0.7 to 0.86 mm, band at the cathode) and the photo on page 1 (orange glass with a dark band). The body is drawn slightly thinner than it is. The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 20 V between G and S are on page 1 of the IRF540N sheet; other MOSFETs can have another limit. Only about 2 mA flow in this circuit, so the voltage is a little below 15 V. The 15.8 V are worked out from the 5 % of page 1. The circuit is common practice."}
+}

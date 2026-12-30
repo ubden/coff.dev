@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/ld1117v50",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "LD1117V50",
+  "title": {"tr": "Az fark isteyen 5 V regülatör (LD1117V50)", "en": "Low-drop 5 V regulator (LD1117V50)"},
+  "category": "power",
+  "summary": {"tr": "Girişi 6,5 V olsa da sabit 5 V veren üç bacaklı parça. İki lityum pilden (7,4 V) 5 V yapmak için 7805'ten uygundur. Bacak sırası 7805'ten başkadır ve en çok 15 V alır.", "en": "A part with three legs that gives a steady 5 V from as little as 6.5 V. For making 5 V from two lithium cells (7.4 V) it suits better than a 7805. Its leg order differs from a 7805 and it takes 15 V at most."},
+  "aliases": ["1117", "LD1117", "LD1117-5.0", "LM1117", "LM1117T-5.0", "AMS1117", "LDO", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "5V", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "GND", "at": [2.56, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Bacak sırası 7805 ile aynı değildir. Burada soldan sağa GND, OUT, IN; L7805CV'de ise IN, GND, OUT.", "en": "The order of the legs is not the same as on a 7805. Here it is GND, OUT, IN from left to right, but the L7805CV has IN, GND, OUT."}, "source": "l78"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "5 V çıkışı. OUT ile GND arasına 10 µF kondansatör koy.", "en": "The 5 V output. Put a 10 µF capacitor between OUT and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça GND değil OUT'tur. GND'ye değen bir metale ya da kabloya dokunursa çıkış kısa devre olur.", "en": "The metal tab at the top is OUT, not GND. If it touches metal or a wire that is GND the output is shorted."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 6,5 V ver. USB'nin 5 V'undan 5 V yapamaz: çıkışta yaklaşık 3,9 V kalır.", "en": "Give this leg at least 6.5 V. It cannot make 5 V from the 5 V of USB: about 3.9 V are left at the output."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına, bacaklara yakın 100 nF koy.", "en": "Put 100 nF between IN and GND, close to the legs."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LD1117", "V50"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Fazla gerilim burada ısıya dönüşür. Metal sırt OUT bacağına bağlıdır, yani üstünde 5 V vardır; soğutucu takarsan soğutucu da 5 V'ta olur.", "en": "The extra voltage turns into heat here. The metal back is connected to leg OUT, so it carries 5 V; a heat sink on it carries 5 V too."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6.5, "source": "datasheet", "where": "page 13, Table 7 (LD1117#50), output voltage 4.9 to 5.1 V for Vin = 6.5 to 15 V, IO = 0 to 800 mA", "when": {"tr": "Çıkışın 5 V'ta kalması için, 800 mA'e kadar.", "en": "So that the output stays at 5 V, up to 800 mA."}},
+    "supplyVoltsMax": {"value": 15, "source": "datasheet", "where": "page 7, Table 1, Absolute maximum ratings, DC input voltage; also page 13, Table 7, operating input voltage max", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır. Isınmasın diye 9 V'un altında kal.", "en": "Both the end of the working range and the absolute upper edge. To keep it cool stay below 9 V."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 13, Table 7 (LD1117#50), quiescent current, max (5 mA typical)", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 1.1, "source": "datasheet", "where": "page 13, Table 7 (LD1117#50), dropout voltage at IO = 800 mA, typical (1.2 V max)", "when": {"tr": "Tipik değer, 800 mA çekilirken. 100 mA'de 1 V.", "en": "Typical value while 800 mA are drawn. At 100 mA it is 1 V."}},
+    "railMilliampsMax": {"value": 800, "source": "datasheet", "where": "page 13, Table 7 (LD1117#50), output current, min 800 mA", "when": {"tr": "Yalnız ısınmıyorsa. Soğutucusuz ve 7,4 V girişle yaklaşık 400 mA'de, 12 V girişle 150 mA'de kal.", "en": "Only while it stays cool. Without a heat sink stay at about 400 mA with 7.4 V at the input and at 150 mA with 12 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, OUT, IN.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: GND, OUT, IN."}, "pins": ["GND", "OUT", "IN"]},
+    {"text": {"tr": "Seri bağlı iki lityum pilin (7,4 V) artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of two lithium cells in series (7.4 V) to IN and their minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 100 nF, OUT ile GND arasına 10 µF koy. 10 µF'ın eksi bacağı GND'ye gelir.", "en": "Put 100 nF between IN and GND and 10 µF between OUT and GND. The minus leg of the 10 µF goes to GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Sensörleri ve kartın 5V pinini OUT'a bağla. Kart o sırada USB'ye takılı olmasın; iki kaynak birbirini zorlar.", "en": "Connect the sensors and the 5V pin of a board to OUT. The board must not be plugged into USB at that time; the two supplies would fight."}, "pins": ["OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 7,4 V giriş ve 0,4 A için 2,4 × 0,4 = 0,96 W eder. Soğutucu yoksa her 1 W, çipi çevredeki havadan yaklaşık 50 °C daha sıcak yapar.", "en": "Work out the heat: (input − 5) × current. For 7.4 V and 0.4 A it is 2.4 × 0.4 = 0.96 W. Without a heat sink every 1 W makes the chip about 50 °C hotter than the air around it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LD1117 adjustable and fixed low drop positive voltage regulator datasheet, STMicroelectronics (DocID2572, Rev. 38)", "url": "https://www.st.com/resource/en/datasheet/ld1117.pdf", "accessed": "2026-12-30"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = OUT: ST datasheet DocID2572, page 6, Figure 2 (TO-220). Case: page 25, Table 15 (TO-220). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 3.9 V at a 5 V input are worked out from the typical dropout of 1.1 V. The currents without a heat sink come from 50 °C/W (page 7, Table 2). The print is the order code; the real marking was not looked up."}
+}

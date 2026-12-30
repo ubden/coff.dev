@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "onsemi/tip142",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP142",
+  "title": {"tr": "Darlington transistör (TIP142)", "en": "Darlington transistor (TIP142)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TIP122'nin iki katı akım taşıyan büyük gövdeli NPN Darlington (en çok 10 A). 24 V'luk büyük motor ve bobinler için, TIP122'nin soğutucuyla bile yetmediği yerde seçilir.", "en": "An NPN Darlington in a big case that carries twice the current of a TIP122 (10 A at most). You choose it for big 24 V motors and coils where a TIP122 is not enough even with a heat sink."},
+  "aliases": ["Darlington", "transistör", "transistor", "NPN", "TIP140", "TIP141", "TIP142G", "TIP122", "TO-247", "TO-218", "güç transistörü", "power transistor", "motor", "24 V", "anahtar", "switch"],
+  "size": [16.2, 33],
+  "pins": [
+    {"id": "B", "at": [2.65, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacakları 1 ile 1,4 mm enindedir ve breadboard deliğine sığmaz. Lehimle ya da klemens kullan.", "en": "Its legs are 1 to 1.4 mm wide and do not fit into a breadboard hole. Solder them or use a screw terminal."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.1, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Arkadaki metal yüz de C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal face at the back is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [13.55, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.65, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [8.1, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [13.55, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [2.65, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [8.1, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [13.55, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "block", "id": "body", "at": [8.1, 10.45], "w": 16, "h": 20.7, "tone": "#2c2f33", "r": 0.6, "height": 5, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "TIP122'ninkinden daha geniş bir gövde; daha çok ısı atar. Ortasındaki delikten büyük bir soğutucuya vidalanır. İçinde arka arkaya iki transistör vardır.", "en": "A wider body than that of the TIP122, so it gets rid of more heat. It is screwed to a big heat sink through the hole. Two transistors sit inside in a row."}},
+    {"use": "block", "at": [0.55, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "block", "at": [15.65, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "disc", "at": [8.1, 6.25], "d": 7.2, "tone": "#34383d", "height": 5.05},
+    {"use": "disc", "at": [8.1, 6.25], "d": 3.6, "tone": "#0b0c0d", "height": 5.1},
+    {"use": "silk-text", "at": [8.1, 13.6], "text": "TIP142", "size": 2.6, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 2 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 2 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, TIP142", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 1000, "source": "datasheet", "where": "page 3, On Characteristics, DC current gain at IC = 5.0 A, VCE = 4.0 V, min", "when": {"tr": "5 A geçerken en az bu kadar. 10 A'de en az 500'dür.", "en": "At least this much while 5 A flow. At 10 A it is at least 500."}},
+    "baseVolts": {"value": 1.4, "source": "datasheet", "where": "page 5, Figure 5, VBE at VCE = 4.0 V, 25 °C, NPN, curve for IC = 1.0 A", "when": {"tr": "1 A geçerken tipik. İçinde art arda iki transistör var, bu yüzden öteki transistörlerin iki katıdır.", "en": "Typical while 1 A flows. There are two transistors in a row inside, so it is twice as much as in others."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. Bununla 5 V'luk kartta yaklaşık 1,6 A, 3,3 V'luk kartta yaklaşık 0,8 A taşıyacak kadar açılır.", "en": "Board pin → 1 kΩ resistor → B. With it the transistor opens far enough for about 1.6 A from a 5 V board and about 0.8 A from a 3.3 V board."}, "pins": ["B"]},
+    {"text": {"tr": "E'yi GND'ye bağla. 24 V'luk kaynağın eksisi ile kartın GND'si birleşmeli; 24 V'un artısı karta değmesin.", "en": "Connect E to GND. The minus of the 24 V supply and the GND of the board must be joined; the plus of the 24 V must not touch the board."}, "pins": ["E"]},
+    {"text": {"tr": "Motorun artı ucunu 24 V'a, eksi ucunu C'ye bağla. İki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin. 1 A'in üstünde 1N4007 yetmez, 1N5408 kullan.", "en": "Connect the plus end of the motor to 24 V and its minus end to C. Put a 1N4007 across its two ends, with the line towards plus. Above 1 A a 1N4007 is not enough, use a 1N5408."}, "pins": ["C"]},
+    {"text": {"tr": "Isıyı hesapla: akım × kendinde tuttuğu gerilim. 5 A'de en çok 2 V tutar, bu 10 W'a kadar çıkar; soğutucusuz olmaz. 5 A için B'ye 10 mA gerekir, bunu pin değil küçük bir NPN versin.", "en": "Work out the heat: current × the voltage it keeps for itself. At 5 A it keeps 2 V at most, which makes up to 10 W; it cannot do without a heat sink. For 5 A it needs 10 mA at B; let a small NPN give that, not the pin."}, "pins": ["B", "C"]},
+    {"text": {"tr": "12 V'luk yüklerde IRLB8743 gibi bir MOSFET çok daha az ısınır. TIP142 daha yüksek gerilimli bobinlerde işe yarar.", "en": "With 12 V loads a MOSFET such as the IRLB8743 stays much cooler. The TIP142 is useful with coils of higher voltage."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP140, TIP141, TIP142 (NPN), TIP145, TIP146, TIP147 (PNP) Darlington complementary silicon power transistors datasheet, onsemi (TIP140/D, Rev. 8, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip140-d.pdf", "accessed": "2026-12-30"},
+    {"id": "tip120", "title": "TIP120, TIP121, TIP122, TIP125, TIP126, TIP127 plastic medium-power complementary silicon transistors datasheet, onsemi (TIP120/D, Rev. 10, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf", "accessed": "2026-12-30"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet TIP140/D: page 1 (leg order 1 base, 2 collector, 3 emitter) and page 10 (TO-247, case 340L style 3: 15.75 to 16.26 mm wide, 20.32 to 21.08 mm tall, legs 5.45 mm apart, back = collector). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 1.6 and 0.8 A are worked out with the ratio 500 of load to base current that the sheet uses for full opening (page 3). The 2 A without a heat sink are judged from 35.7 °C/W (page 1). A breadboard takes 0.4 to 0.7 mm. The 125 W need a cooled case."}
+}

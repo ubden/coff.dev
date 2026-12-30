@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm338t",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM338T",
+  "title": {"tr": "5 A ayarlı regülatör (LM338T)", "en": "5 A adjustable regulator (LM338T)"},
+  "category": "power",
+  "summary": {"tr": "LM317T'nin güçlü kardeşi: iki dirençle 1,25 V'tan başlayarak ayarlanır ve 5 A verebilir. Atölye için ayarlı bir güç kaynağının kalbi olur. Büyük bir soğutucu olmadan bu akıma dayanamaz.", "en": "The strong brother of the LM317T: two resistors set it, starting at 1.25 V, and it can give 5 A. It is the heart of an adjustable supply for the workbench. It cannot stand that current without a large heat sink."},
+  "aliases": ["LM338", "338", "LM338T/NOPB", "LM350", "LM350T", "ayarlı regülatör", "adjustable regulator", "regülatör", "regulator", "güç kaynağı", "power supply", "5A", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "ADJ", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "notes": [{"level": "info", "text": {"tr": "Ayar bacağı. OUT ile arasına R1, GND ile arasına R2 konur.", "en": "The adjusting leg. R1 goes between it and OUT, R2 between it and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "R1 için 120 Ω kullan ve onu doğrudan OUT bacağının dibine bağla. Çıkıştan hep en az 10 mA geçmeli; bunu R1 sağlar.", "en": "Use 120 Ω for R1 and connect it right at the foot of the OUT leg. At least 10 mA have to flow from the output all the time; R1 takes care of that."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "adjustable": {"pin": "ADJ", "volts": 1.24}, "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "danger", "text": {"tr": "Bir şey bağlamadan önce buradaki gerilimi multimetreyle ölç. 5 A, yanlış bağlı bir devreyi yakar.", "en": "Measure the voltage here with a multimeter before you connect anything. 5 A burn a circuit that is wired wrong."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da bu bacağa bağlıdır. GND'ye ya da başka bir metale değmesin.", "en": "The metal back is connected to this leg too. It must not touch GND or other metal."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "İstediğin çıkıştan en az 3 V fazlasını ver. 5 V çıkış için 8 V'un altına inme.", "en": "Give it at least 3 V more than the output you want. For 5 V do not go below 8 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına, bacaklara yakın 0,1 µF koy.", "en": "Put 0.1 µF between IN and GND, close to the legs."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM338T"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "İçinde iki bekçi vardır: biri akımı 8 A dolayında keser, öteki çip çok ısınınca çıkışı kısar. Yine de soğutucuyu bekçiler için değil, onlara hiç iş düşmesin diye takarsın.", "en": "It has two guards inside: one stops the current at about 8 A, the other turns the output down when the chip gets too hot. You fit a heat sink so that the guards never have to work."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.25, "source": "datasheet", "where": "page 7, Electrical Characteristics, reference voltage given for 3 V ≤ (VIN − VOUT) ≤ 35 V, worked out for the lowest output of 1.25 V", "when": {"tr": "En düşük çıkış (1,25 V) için. Daha yüksek çıkışta giriş de artmalı: çıkış + 3 V.", "en": "For the lowest output (1.25 V). A higher output needs a higher input: output + 3 V."}},
+    "supplyVoltsMax": {"value": 35, "source": "datasheet", "where": "page 7, Electrical Characteristics, reference voltage given for 3 V ≤ (VIN − VOUT) ≤ 35 V; page 5, Absolute Maximum Ratings, input/output voltage differential 40 V", "when": {"tr": "IN ile OUT arasındaki fark için, çalışma aralığının üst ucu. 40 V fark kesin üst sınırdır.", "en": "For the difference between IN and OUT, the top end of the working range. A difference of 40 V is the absolute upper edge."}},
+    "dropoutVolts": {"value": 3, "source": "datasheet", "where": "page 7, Electrical Characteristics, reference voltage given for 3 V ≤ (VIN − VOUT) ≤ 35 V", "when": {"tr": "Üretici ayarın doğru kalmasını bu farktan itibaren garanti eder.", "en": "From this difference on the maker guarantees that the setting stays right."}},
+    "railMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 7, Electrical Characteristics, current limit, min 5 A (8 A typical); reference voltage given for 10 mA ≤ IOUT ≤ 5 A, P ≤ 25 W", "when": {"tr": "Yalnız büyük bir soğutucuyla ve en çok 25 W ısı üretirken. Soğutucusuz ve 9 V'tan 5 V yaparken yaklaşık 250 mA'de kal.", "en": "Only with a large heat sink and while it makes at most 25 W of heat. Without a heat sink stay at about 250 mA when you make 5 V from 9 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, OUT, IN; LM317T ile aynı sıra.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: ADJ, OUT, IN; the same order as an LM317T."}, "pins": ["ADJ", "OUT", "IN"]},
+    {"text": {"tr": "R1 = 120 Ω'u OUT ile ADJ arasına, R2 = 360 Ω'u ADJ ile GND arasına koy. Çıkış 1,24 × (1 + 360 ÷ 120) = 5 V olur.", "en": "Put R1 = 120 Ω between OUT and ADJ and R2 = 360 Ω between ADJ and GND. The output is 1.24 × (1 + 360 ÷ 120) = 5 V."}, "pins": ["OUT", "ADJ"]},
+    {"text": {"tr": "9 V'luk güçlü bir adaptörün artısını IN'e, eksisini GND'ye bağla. IN ile GND arasına 100 nF, OUT ile GND arasına 1 µF koy.", "en": "Connect the plus of a strong 9 V adapter to IN and its minus to GND. Put 100 nF between IN and GND and 1 µF between OUT and GND."}, "pins": ["IN", "OUT"]},
+    {"text": {"tr": "Çıkışı ölç, sonra servoları ya da LED şeridi OUT ile GND arasına bağla.", "en": "Measure the output, then connect the servos or the LED strip between OUT and GND."}, "pins": ["OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 9 V giriş ve 3 A için 4 × 3 = 12 W eder. Bu kadar ısı için avuç içi kadar bir soğutucu ve bir fan gerekir.", "en": "Work out the heat: (input − 5) × current. For 9 V and 3 A it is 4 × 3 = 12 W. That much heat needs a heat sink as large as your palm and a fan."}},
+    {"text": {"tr": "Çıkışa 100 µF'tan büyük kondansatör koyarsan OUT'tan IN'e bir diyot ekle (şeridi IN'e gelsin). Giriş kısa devre olursa kondansatör çipin değil diyotun içinden boşalır.", "en": "If you put more than 100 µF at the output add a diode from OUT to IN (its stripe at IN). If the input is shorted the capacitor empties through the diode and not through the chip."}, "pins": ["OUT", "IN"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM138 and LM338 5-A adjustable regulators datasheet, Texas Instruments (SNVS771D, revised May 2025)", "url": "https://www.ti.com/lit/ds/symlink/lm338.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Leg order and tab = OUT: TI datasheet SNVS771D, page 4 (package NDE, TO-220: ADJ 1, OUT 2, IN 3). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The reference is 1.24 V typical (page 7). The 45 µA out of ADJ add 0.02 V. The 250 mA without a heat sink are a careful estimate (1 W); the 22.9 °C/W on page 5 hold for a part soldered to a board. The size of the heat sink for 12 W is common experience."}
+}

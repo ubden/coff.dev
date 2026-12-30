@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "sparkfun/electret-mic",
+  "kind": "part",
+  "brand": "SparkFun",
+  "name": "SparkFun Electret Microphone Breakout",
+  "title": {"tr": "Mikrofon modülü, 60 kat (SparkFun)", "en": "Microphone module, 60 times (SparkFun)"},
+  "category": "sensor",
+  "summary": {"tr": "Mikrofonun çok küçük sinyalini 60 kat büyütür ve analog girişle okunacak hale getirir. Kazancı sabittir, çevrilecek vida yoktur: takar takmaz aynı sonucu verir ama çok kısık seste bir şey değiştiremezsin. Konuşma, alkış ve kapı sesi için uygundur.", "en": "Makes the tiny signal of the microphone 60 times larger, ready for an analog input. The gain is fixed and there is no screw to turn: it gives the same result right away, but with very quiet sound there is nothing to adjust. Good for speech, claps and knocks on a door."},
+  "chip": "OPA344",
+  "aliases": ["BOB-12758", "12758", "mikrofon", "microphone", "ses sensörü", "sound sensor", "electret", "mic", "amplifikatör", "preamplifier"],
+  "size": [20.32, 10.16],
+  "pcb": {"outline": {"shape": "rect", "radius": 0.2}, "color": "red", "pinText": null},
+  "pins": [
+    {"id": "AUD", "at": [1.27, 2.54], "kind": "output", "side": "left", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Bir analog girişe bağlanır. Sessizken beslemenin yarısında durur, ses gelince onun altında ve üstünde salınır.", "en": "Goes to an analog input. In silence it rests at half of the supply, with sound it swings above and below it."}, "source": "schematic"}]},
+    {"id": "GND", "at": [1.27, 5.08], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "VCC", "at": [1.27, 7.62], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kartının sinyal gerilimi neyse onu ver. ESP32 ve Pico için 3,3 V, Uno için 5 V.", "en": "Give it the signal voltage of your board: 3.3 V for an ESP32 or a Pico, 5 V for an Uno."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "can", "id": "microphone", "at": [15.24, 5.08], "d": 9.7, "height": 5, "title": {"tr": "Mikrofon", "en": "Microphone"}, "info": {"tr": "Her yönden gelen sesi duyar. Küçük parçalar ve yükselteç çip kartın öteki yüzündedir.", "en": "It hears sound from all directions. The small parts and the amplifier chip are on the other side of the board."}},
+    {"use": "disc", "at": [15.24, 5.08], "d": 8.3, "tone": "#17181a", "height": 5.05, "material": "rubber"},
+    {"use": "silk-text", "at": [6.1, 2.35], "text": "AUD", "size": 1.9, "weight": 700},
+    {"use": "silk-text", "at": [6.1, 5.1], "text": "GND", "size": 1.9, "weight": 700},
+    {"use": "silk-text", "at": [6.1, 7.75], "text": "VCC", "size": 1.9, "weight": 700}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "product", "where": "Electrical specifications, breakout operating voltage 2.7V to 5.5V", "when": {"tr": "Çalışma aralığının alt ucu.", "en": "Lower end of the working range."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "product", "where": "Electrical specifications, breakout operating voltage 2.7V to 5.5V", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}}
+  },
+  "senses": [{"id": "loudness"}],
+  "works": {"as": "sensor", "gives": {"AUD": {"of": "loudness", "at": [[0, 0.5], [100, 0.9]], "share": true, "ohms": 100, "swings": 500}}, "source": "schematic", "where": "Two resistors of 10 kΩ (R2, R3) hold the amplifier at half of VCC; the output of the OPA344 swings between the two supply lines"},
+  "guide": [
+    {"text": {"tr": "VCC'yi kartının 3,3 V ya da 5 V pinine, GND'yi GND'ye bağla.", "en": "Connect VCC to 3.3 V or 5 V of your board and GND to GND."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "AUD'u bir analog girişe bağla: Uno'da A0, ESP32'de 34, Pico'da GP26.", "en": "Connect AUD to an analog input: A0 on an Uno, 34 on an ESP32, GP26 on a Pico."}, "pins": ["AUD"]},
+    {"text": {"tr": "Tek bir okuma sesin gücünü söylemez. 50 ms boyunca art arda oku, en büyükle en küçüğün farkını al.", "en": "A single reading does not tell the loudness. Read again and again for 50 ms and take the difference between largest and smallest."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "SparkFun Electret Microphone Breakout, BOB-12758, SparkFun", "url": "https://www.sparkfun.com/products/12758", "accessed": "2026-12-30"},
+    {"id": "schematic", "title": "Electret Microphone Breakout v20, schematic, SparkFun", "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/Electret_Microphone_Breakout_v20.pdf", "accessed": "2026-12-30"},
+    {"id": "design", "title": "Electret Microphone Breakout v20, Eagle files, SparkFun", "url": "https://cdn.sparkfun.com/datasheets/BreakoutBoards/Electret_Microphone_Breakout_v20.zip", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Board size, holes, pins and parts: read from the open Eagle file of the maker. Seen from the side with the microphone. Drawn from scratch, without the logo.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The page says 60 times, the resistors in the schematic (820 kΩ and 10 kΩ) give about 82 times. How far the output swings at a given loudness is a simple straight line here, its resistance of 100 Ω is assumed. The 0.5 mA on the page seem to be for the microphone alone, so no supply current is given."}
+}

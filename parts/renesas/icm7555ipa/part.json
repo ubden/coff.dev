@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "renesas/icm7555ipa",
+  "kind": "part",
+  "brand": "Renesas",
+  "name": "ICM7555IPA",
+  "title": {"tr": "Tek dirençle yanıp sönen zamanlayıcı (ICM7555)", "en": "Timer that blinks with one resistor (ICM7555)"},
+  "category": "chip",
+  "summary": {"tr": "555'in çok az akım çeken CMOS hâli. Çıkışı az yükte beslemenin iki ucuna kadar gittiği için bir direnç ve bir kondansatörle eşit aralıklı yanıp sönen devre kurulur. 5 V'ta kendisi yaklaşık 0,04 mA harcar.", "en": "The CMOS version of the 555 that takes very little current. Because its output reaches both ends of the supply with a small load, one resistor and one capacitor make a circuit that blinks evenly. At 5 V it uses about 0.04 mA itself."},
+  "aliases": ["ICM7555", "7555", "ICM7555IPAZ", "CMOS 555", "555", "timer", "zamanlayıcı", "düşük güç", "low power", "pil", "battery", "flaşör", "blink", "osilatör", "oscillator"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "GND", "at": [0.4, 1.27], "kind": "ground", "style": "lead", "side": "left"},
+    {"id": "TRIG", "label": "TRIGGER", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Başlat girişi. Gerilimi beslemenin üçte birinin altına inince OUT 1 olur.", "en": "The start input. When its voltage falls below one third of the supply, OUT becomes 1."}, "source": "datasheet"}]},
+    {"id": "OUT", "label": "OUTPUT", "at": [0.4, 6.35], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "GND'ye doğru güçlü, artıya doğru zayıftır. LED'i VDD ile OUT arasına bağla.", "en": "It is strong towards GND and weak towards plus. Connect an LED between VDD and OUT."}, "source": "datasheet"}]},
+    {"id": "RESET", "at": [0.4, 8.89], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Kullanmıyorsan VDD'ye bağla. GND'ye bağlanırsa çıkış hep 0 kalır.", "en": "Connect it to VDD if you do not use it. If it goes to GND the output stays 0."}, "source": "datasheet"}]},
+    {"id": "CONT", "label": "CONTROL VOLTAGE", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Eşikleri değiştirmek içindir. Boş kalabilir; bu çipte çoğu zaman kondansatör de gerekmez.", "en": "It is for changing the thresholds. It can stay free; with this chip it usually needs no capacitor either."}, "source": "datasheet"}]},
+    {"id": "THRES", "label": "THRESHOLD", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Bitir girişi. Gerilimi beslemenin üçte ikisini geçince OUT 0 olur.", "en": "The stop input. When its voltage rises above two thirds of the supply, OUT becomes 0."}, "source": "datasheet"}]},
+    {"id": "DISCH", "label": "DISCHARGE", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Kondansatörü boşaltan bacak. OUT 0 iken GND'ye bağlanır, OUT 1 iken boştadır.", "en": "The leg that empties the capacitor. It is joined with GND while OUT is 0 and open while OUT is 1."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "2 V ile 18 V arasında çalışır. İki AA pil (3 V), 3,3 V ve 5 V uygundur.", "en": "It works from 2 V to 18 V. Two AA cells (3 V), 3.3 V and 5 V are fine."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "18 V hem çalışma aralığının ucu hem kesin üst sınırdır; 15 V'u geçmemek daha güvenlidir.", "en": "18 V is both the end of the working range and the absolute upper edge; it is safer not to go above 15 V."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["ICM7555IPA"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. NE555 çıkışını her değiştirdiğinde beslemeden bir an için 300 ile 400 mA çeker, bu çip yalnız 2 ile 3 mA. Bu yüzden yanındaki kartın beslemesini bozmaz.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Each time its output changes, an NE555 takes 300 to 400 mA from the supply for a moment; this chip takes only 2 to 3 mA. So it does not disturb the supply of a board next to it."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "datasheet", "where": "page 4, Electrical Specifications, supply voltage, functional operation, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "page 4, Electrical Specifications, supply voltage, functional operation, max; page 3, Absolute Maximum Ratings, supply voltage 18 V", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.2, "source": "datasheet", "where": "page 3, Electrical Specifications, static supply current, ICM7555, VDD = 5 V, 25 °C, max 200 µA (40 µA typical)", "when": {"tr": "5 V ve 25 °C'ta, çıkış boştayken en çok; tipik olarak 0,04 mA.", "en": "At most, at 5 V and 25 °C with nothing at the output; 0.04 mA are typical."}},
+    "ioMilliampsSafe": {"value": 20, "source": "datasheet", "where": "page 4, Electrical Specifications, output low voltage at 20 mA, 15 V: 0.4 V typical, 1.0 V max", "when": {"tr": "OUT'a giren akım, 15 V beslemede. 5 V beslemede üretici yalnız 3,2 mA için kesin değer verir (en çok 0,4 V).", "en": "Current that flows into OUT, with a 15 V supply. With 5 V the maker guarantees a value for 3.2 mA only (0.4 V at most)."}},
+    "ioMilliampsUp": {"value": 0.8, "source": "datasheet", "where": "page 4, Electrical Specifications, output high voltage at 0.8 mA: at least 4.0 V at 5 V and 14.3 V at 15 V", "when": {"tr": "OUT'tan dışarı akan akım. Bu akımda 5 V beslemede en az 4 V kalır; fazlası için LED'i VDD'ye bağla.", "en": "Current that flows out of OUT. With it and a 5 V supply at least 4 V are left; for more connect the LED to VDD."}},
+    "ioMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, output current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "works": {"as": "timer", "pins": {"trigger": "TRIG", "threshold": "THRES", "control": "CONT", "reset": "RESET", "discharge": "DISCH", "out": "OUT"}, "drive": [{"supply": 2, "high": [[0.085, 0.1], [0.31, 0.4], [0.9, 0.85], [2, 1.2]], "low": [[0.095, 1], [0.3, 2.6], [1, 4.7], [2, 5.7]]}, {"supply": 5, "high": [[0.044, 0.1], [0.36, 1], [0.8, 2.2], [1.95, 4], [3.1, 5.5], [5, 7]], "low": [[0.035, 0.8], [0.2, 4.2], [0.5, 10], [1, 17], [2, 26], [5, 37]]}, {"supply": 18, "high": [[0.023, 0.1], [0.2, 1], [1, 5], [1.95, 9.5], [5, 24], [10, 41]], "low": [[0.016, 0.8], [0.2, 10], [0.39, 20], [1, 40], [2.4, 72]]}], "source": "datasheet", "where": "Page 7, Figures 9 and 11 (output current against output voltage at 2 V, 5 V and 18 V, 25 °C), typical"},
+  "guide": [
+    {"text": {"tr": "VDD'yi 5 V'a ya da iki AA pilin artısına, GND'yi eksiye bağla. RESET'i VDD'ye bağla.", "en": "Connect VDD to 5 V or to the plus of two AA cells and GND to minus. Connect RESET to VDD."}, "pins": ["VDD", "GND", "RESET"]},
+    {"text": {"tr": "TRIG ile THRES'i birleştir, buradan GND'ye 1 µF koy.", "en": "Join TRIG and THRES and put 1 µF from here to GND."}, "pins": ["TRIG", "THRES", "GND"]},
+    {"text": {"tr": "OUT ile bu nokta arasına 680 kΩ koy. DISCH boş kalır: kondansatörü çıkışın kendisi doldurur ve boşaltır.", "en": "Put 680 kΩ between OUT and this point. DISCH stays free: the output itself fills and empties the capacitor."}, "pins": ["OUT", "THRES", "DISCH"]},
+    {"text": {"tr": "LED'i VDD ile OUT arasına bağla: VDD → 1 kΩ → uzun bacak, kısa bacak → OUT.", "en": "Connect the LED between VDD and OUT: VDD → 1 kΩ → long leg, short leg → OUT."}, "pins": ["VDD", "OUT"]},
+    {"text": {"tr": "Süreyi hesapla: 1,4 × direnç × kondansatör. 1,4 × 680 kΩ × 1 µF = 0,95 saniye; yarısında yanar, yarısında söner.", "en": "Work out the time: 1.4 × resistor × capacitor. 1.4 × 680 kΩ × 1 µF = 0.95 seconds; it is on for half of it and off for half."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "ICM7555, ICM7556 general purpose timers datasheet, Renesas (FN2867, Rev. 10.01, March 5, 2020)", "url": "https://www.renesas.com/en/document/dst/icm7555-icm7556-datasheet", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "Renesas datasheet FN2867, page 1 (pinout, PDIP). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The output is taken from the curves on page 7; the table on page 4 gives a larger loss upwards (0.7 V at 0.8 mA and 5 V). The print of a real chip reads 7555 IPAZ. The blinker with one resistor is Figure 4 on page 5."}
+}

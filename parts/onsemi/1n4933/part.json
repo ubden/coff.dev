@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "onsemi/1n4933",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "1N4933",
+  "title": {"tr": "Hızlı diyot 1 A (1N4933)", "en": "Fast diode 1 A (1N4933)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Orta hızda bir güç diyodu: 1N4007'den kabaca on kat çabuk kapanır, UF4007'den az gerilim alır. PWM ile sürülen 12 V'luk ve 24 V'luk küçük motorların yanında kullanılır. Yalnız 50 V'a dayanır.", "en": "A power diode of medium speed: it closes about ten times faster than a 1N4007 and takes less voltage than a UF4007. It is used next to small 12 V and 24 V motors driven with PWM. It survives only 50 V."},
+  "aliases": ["diyot", "diode", "hızlı diyot", "fast recovery", "1N493x", "1N4934", "1N4935", "1N4936", "1N4937", "1N4933G", "PWM", "flyback", "motor", "DO-41"],
+  "size": [11.36, 3.1],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.55], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.55], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.55], "span": 10.16, "kind": "small", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N4007 ile aynı boyda siyah bir gövde. Üstünde 1N4933 yazar; çizgi katodu (K) gösterir.", "en": "A black body as big as that of the 1N4007. It says 1N4933; the line marks the cathode (K)."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.05, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 1.0 A, TA = 25 °C, typ", "when": {"tr": "İçinden 1 A geçerken tipik. En çok 1,2 V.", "en": "Typical, while 1 A flows. At most 1.2 V."}},
+    "forwardMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 2, Maximum Ratings, average rectified forward current, TA = 75 °C", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 50, "source": "datasheet", "where": "page 2, Maximum Ratings, DC blocking voltage, 1N4933", "when": {"tr": "Kesin üst sınırdır. Aynı seride 1N4937 600 V'a dayanır.", "en": "The absolute upper edge. In the same series the 1N4937 survives 600 V."}},
+    "forwardMilliamps": {"value": 1000, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 1.0 A"}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motorun hızını PWM ile ayarlıyorsan diyodu motorun iki ucu arasına koy: K artı uca, A öbür uca. Motor her kapandığında akımı bu diyottan döner.", "en": "If you set the speed of a motor with PWM put the diode across its two ends: K to the plus end, A to the other end. Every time the motor switches off its current returns through this diode."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Ne kadar hızlı? Tipik olarak 150 ns'de kapanır. 1N4007 için bu süre tipik 1500 ns, UF4007 için en çok 75 ns'dir. Yavaş diyot PWM'de daha çok ısınır.", "en": "How fast? It typically closes in 150 ns. For a 1N4007 it is typically 1500 ns, for a UF4007 75 ns at most. A slow diode gets hotter with PWM."}},
+    {"text": {"tr": "36 V ve üstündeki motorlarda kullanma, 50 V sınırına çok yaklaşırsın. Orada UF4007 ya da SB560 daha güvenlidir.", "en": "Do not use it with motors of 36 V and more, that is too close to the limit of 50 V. A UF4007 or an SB560 is safer there."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motoru yalnız açıp kapatıyorsan hız önemli değildir; 1N4007 yeter.", "en": "If you only switch the motor on and off the speed does not matter; a 1N4007 is enough."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N4933, 1N4934, 1N4935, 1N4936, 1N4937 axial-lead glass passivated fast recovery rectifiers datasheet, onsemi (1N4933/D, Rev. 14, November 2023)", "url": "https://www.onsemi.com/pdf/datasheet/1n4933-d.pdf", "accessed": "2026-12-30"},
+    {"id": "n4007", "title": "1N4001 to 1N4007 standard recovery rectifier diodes datasheet, Diotec Semiconductor (version 2026-03-19)", "url": "https://diotec.com/request/datasheet/1n4001.pdf", "accessed": "2026-12-30"},
+    {"id": "uf4007", "title": "UF4001 to UF4007 ultrafast plastic rectifier datasheet, Vishay (document 88755, 06-Apr-2020)", "url": "https://www.vishay.com/docs/88755/uf4001.pdf", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet 1N4933/D: page 1 (polarity band at the cathode, marking) and page 4 (case 59-10: body 4.1 to 5.2 mm long and 2.0 to 2.7 mm thick, wire 0.71 to 0.86 mm). The legs are drawn 10.16 mm apart (four breadboard holes), in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The three times are measured by three makers with different currents, so they only show the order of size. The recovery time has no limit name; the app cannot tell this diode from a slow one. The light colour of the band is not in the sheet."}
+}

@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/mje3055t",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MJE3055T",
+  "title": {"tr": "NPN güç transistörü (MJE3055T)", "en": "NPN power transistor (MJE3055T)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Metal kutulu 2N3055'in düz gövdeli akrabası (NPN, en çok 10 A). TIP41C'den çok akım ama daha az gerilim taşır. Bir potansiyometreyle küçük bir motorun hızını elle ayarlamak için uygundur.", "en": "The flat-case relative of the 2N3055 in its metal can (NPN, 10 A at most). It carries more current than a TIP41C but less voltage. It suits setting the speed of a small motor by hand with a potentiometer."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "3055", "MJE3055", "MJE3055TG", "MJE2955T", "2N3055", "TO-220", "güç transistörü", "power transistor", "motor hızı", "motor speed", "güç kaynağı", "power supply"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısını ya da kartın pinini buraya dirençsiz bağlama. Potansiyometre ya da bir direnç akımı sınırlamazsa transistör bozulabilir.", "en": "Do not connect the plus of a supply or a board pin here without a resistor. If no potentiometer or resistor limits the current the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Bu devrede kaynağın artısı buraya gelir. Akım buradan girip E'den çıkar.", "en": "In this circuit the plus of the supply goes here. The current enters here and leaves at E."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya gelir, eksi ucu GND'ye. E'deki gerilim B'dekinden yaklaşık 0,7 V azdır.", "en": "The plus end of the load goes here, its minus end to GND. The voltage at E is about 0.7 V less than at B."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["MJE3055T"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "TIP41C ile aynı kılıftadır. Isısı metal sırttan çıkar; bu parça işini ısınarak yapar, bu yüzden soğutucu neredeyse her zaman gerekir.", "en": "It has the same case as the TIP41C. Its heat leaves through the metal back; this part does its work by getting warm, so it nearly always needs a heat sink."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Isıyı hesaplamadan 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Do not go above 1 A before you have worked out the heat."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 20, "source": "datasheet", "where": "page 2, On Characteristics, DC current gain at IC = 4.0 A, VCE = 4.0 V, min", "when": {"tr": "4 A geçerken en az bu kadar. Kimi parçada 100'e kadar çıkar.", "en": "At least this much while 4 A flow. Some parts reach 100."}},
+    "baseVolts": {"value": 0.64, "source": "datasheet", "where": "page 3, Figure 4, VBE at VCE = 2.0 V, 25 °C, IC = 0.2 A, read from the curve", "when": {"tr": "0,2 A geçerken tipik. 4 A'de en çok 1,8 V olur.", "en": "Typical while 0.2 A flow. It is 1.8 V at most at 4 A."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "1 kΩ'luk potansiyometrenin bir ucunu 12 V'a, öbür ucunu GND'ye, orta bacağını B'ye bağla.", "en": "Connect one end of a 1 kΩ potentiometer to 12 V, the other end to GND and its middle leg to B."}, "pins": ["B"]},
+    {"text": {"tr": "C'yi 12 V'a bağla. Motorun artı ucunu E'ye, eksi ucunu GND'ye getir. İki ucu arasına bir 1N4007 koy; çizgili ucu E tarafına gelsin.", "en": "Connect C to 12 V. Bring the plus end of the motor to E and its minus end to GND. Put a 1N4007 across its two ends, with the line towards E."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Potansiyometreyi çevir: E, B'nin yaklaşık 0,7 V altından onu izler ve motor yavaşlar ya da hızlanır. Kart gerekmez.", "en": "Turn the potentiometer: E follows B about 0.7 V below it and the motor slows down or speeds up. No board is needed."}, "pins": ["B", "E"]},
+    {"text": {"tr": "Motora gitmeyen gerilim ısıya döner: motor 6 V'ta 0,3 A çekerken 6 × 0,3 = 1,8 W. Soğutucu tak ve 0,3 A'lik küçük motorlarda kal.", "en": "The voltage that does not reach the motor turns into heat: with the motor at 6 V and 0.3 A it is 6 × 0.3 = 1.8 W. Use a heat sink and stay with small motors of 0.3 A."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Kartla hız ayarlamak için PWM ve IRLZ44N gibi bir MOSFET daha iyidir; o çok daha az ısınır.", "en": "To set the speed with a board PWM and a MOSFET such as the IRLZ44N are better; it stays much cooler."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MJE2955T (PNP), MJE3055T (NPN) complementary silicon plastic power transistors datasheet, onsemi (MJE2955T/D, Rev. 13, March 2026)", "url": "https://www.onsemi.com/pdf/datasheet/mje2955t-d.pdf", "accessed": "2026-12-30"},
+    {"id": "tip41", "title": "TIP41A, TIP41B, TIP41C, TIP42A, TIP42B, TIP42C complementary silicon plastic power transistors datasheet, onsemi (TIP41A/D, Rev. 12, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip41a-d.pdf", "accessed": "2026-12-30"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-30"}
+  ],
+  "drawingSource": "onsemi datasheet MJE2955T/D: page 1 (leg order 1 base, 2 collector, 3 emitter, tab = collector) and page 5 (case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 75 W of page 1 are left out because they need a case kept at 25 °C and the sheet gives none without a heat sink. The motor circuit is common practice, tried with 33 Ω in place of the motor. The 1 A is our judgement. The 6 A of the TIP41C are in its sheet."}
+}
