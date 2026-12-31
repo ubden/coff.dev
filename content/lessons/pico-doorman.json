@@ -1,0 +1,419 @@
+{
+ "id": "pico-doorman",
+ "order": 262,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kapıdaki görevli",
+  "en": "The doorman"
+ },
+ "summary": {
+  "tr": "Kapıya yaklaşanı selamlar ve geleni yalnız bir kez sayar.",
+  "en": "It greets whoever comes to the door and counts each visitor only once."
+ },
+ "project": {
+  "format": 1,
+  "name": "The doorman",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "eye",
+    "item": "generic/hc-sr04",
+    "at": [
+     90.05,
+     -36
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     74.33,
+     19.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     84.49,
+     17.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2000
+    }
+   },
+   {
+    "uid": "speaker",
+    "item": "adafruit/3885-stemma-speaker",
+    "at": [
+     35.31,
+     -50.83
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "eye",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+34"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "eye",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "eye",
+     "Trig"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "eye",
+     "Echo"
+    ],
+    "to": [
+     "bb",
+     "j29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j37"
+    ],
+    "to": [
+     "bb",
+     "R-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j33"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "speaker",
+     "V+"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mesafe sensörü 5V ister",
+    "en": "The distance sensor needs 5V"
+   },
+   "text": {
+    "tr": "VBUS, USB'den gelen 5V'tur ve artı rayı besler. Trig GP17'ye gider, 3,3V'luk işareti sensör rahat anlar.",
+    "en": "VBUS is the 5V from USB, and it feeds the plus rail. Trig goes to GP17; the sensor understands a signal of 3.3V well."
+   },
+   "pins": [
+    [
+     "eye",
+     "VCC"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "pico",
+     "VBUS"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Echo iki dirençten geçer",
+    "en": "Echo goes through two resistors"
+   },
+   "text": {
+    "tr": "Echo 5V verir; bu, Pico'nun pinini bozabilir. 1 kΩ ile 2 kΩ gerilimi böler: ortada 5 × 2 / 3 = 3,3V kalır ve GP16'ya o gider.",
+    "en": "Echo gives 5V, and that can harm a pin of the Pico. 1 kΩ and 2 kΩ divide the voltage: 5 × 2 / 3 = 3.3V is left in the middle and goes to GP16."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hoparlör",
+    "en": "The speaker"
+   },
+   "text": {
+    "tr": "V+ da 5V raya gider; modül 3V ile 5V arasında çalışır. SIG GP18'e bağlıdır, ses işaretini oradan alır.",
+    "en": "V+ goes to the 5V rail too; the module works with 3V to 5V. SIG is on GP18 and takes the sound from there."
+   },
+   "pins": [
+    [
+     "speaker",
+     "V+"
+    ],
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki ayrı sınır",
+    "en": "Two different limits"
+   },
+   "text": {
+    "tr": "Gelen 60 cm'den yakına girince sayılır, 90 cm'den uzağa çıkınca gitmiş sayılır. Tek sınır olsaydı, tam sınırda duran biri defalarca sayılırdı.",
+    "en": "A visitor is counted on coming closer than 60 cm and has left when further away than 90 cm. With a single limit, a person right at the line would be counted again and again."
+   },
+   "pins": [
+    [
+     "eye",
+     "Trig"
+    ],
+    [
+     "eye",
+     "Echo"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int TRIG_PIN = 17;\nconst int ECHO_PIN = 16;\nconst int SPEAKER_PIN = 18;\nconst int NEAR = 60;  // cm\nconst int FAR = 90;\n\nbool someone = false;\nint visitors = 0;\n\nint distance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  long time = pulseIn(ECHO_PIN, HIGH, 25000);\n  if (time == 0) return 400;  // yankı gelmedi: yakında kimse yok\n  return time / 58;           // ses 1 cm gidip dönmek için 58 µs harcar\n}\n\nvoid greet() {\n  tone(SPEAKER_PIN, 784);\n  delay(150);\n  tone(SPEAKER_PIN, 1047);\n  delay(250);\n  noTone(SPEAKER_PIN);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n}\n\nvoid loop() {\n  int cm = distance();\n  if (!someone && cm < NEAR) {\n    someone = true;\n    visitors++;\n    Serial.print(\"Hoş geldin! Ziyaretçi \");\n    Serial.println(visitors);\n    greet();\n  } else if (someone && cm > FAR) {\n    someone = false;\n    Serial.println(\"Güle güle\");\n  }\n  delay(100);\n}\n",
+  "en": "const int TRIG_PIN = 17;\nconst int ECHO_PIN = 16;\nconst int SPEAKER_PIN = 18;\nconst int NEAR = 60;  // cm\nconst int FAR = 90;\n\nbool someone = false;\nint visitors = 0;\n\nint distance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  long time = pulseIn(ECHO_PIN, HIGH, 25000);\n  if (time == 0) return 400;  // no echo: nobody is near\n  return time / 58;           // sound takes 58 µs for 1 cm and back\n}\n\nvoid greet() {\n  tone(SPEAKER_PIN, 784);\n  delay(150);\n  tone(SPEAKER_PIN, 1047);\n  delay(250);\n  noTone(SPEAKER_PIN);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n}\n\nvoid loop() {\n  int cm = distance();\n  if (!someone && cm < NEAR) {\n    someone = true;\n    visitors++;\n    Serial.print(\"Welcome! Visitor \");\n    Serial.println(visitors);\n    greet();\n  } else if (someone && cm > FAR) {\n    someone = false;\n    Serial.println(\"Goodbye\");\n  }\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden aynı kişi her ölçümde yeniden sayılmıyor?",
+    "en": "Why is the same person not counted at every reading?"
+   },
+   "answer": {
+    "tr": "someone değişkeni birinin kapıda olduğunu hatırlar. Program mesafeyi değil, \"yoktu, şimdi var\" değişimini sayar.",
+    "en": "The variable someone remembers that a person is at the door. The program does not count distances but the change from nobody to somebody."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 200
+     }
+    }
+   },
+   "run": 0.6,
+   "unsaid": "Visitor",
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 40
+     }
+    }
+   },
+   "run": 0.25,
+   "said": "Visitor 1",
+   "sounds": {
+    "speaker": [
+     775,
+     1060
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "unsaid": [
+    "Visitor",
+    "Goodbye"
+   ],
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 75
+     }
+    }
+   },
+   "run": 0.6,
+   "unsaid": [
+    "Visitor",
+    "Goodbye"
+   ]
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 180
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Goodbye"
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "centimetres": 50
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Visitor 2"
+  }
+ ]
+}

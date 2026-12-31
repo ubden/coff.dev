@@ -1,0 +1,230 @@
+{
+ "id": "pico-forgiving",
+ "order": 264,
+ "minutes": 20,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hata yapınca çökmeyen program",
+  "en": "A program that forgives mistakes"
+ },
+ "summary": {
+  "tr": "LED'in parlaklığını yazarak seç; yanlış yazarsan program durmaz, söyler.",
+  "en": "Type how bright the LED should be; after a mistake the program goes on and tells you."
+ },
+ "project": {
+  "format": 1,
+  "name": "A program that forgives mistakes",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED'i bağla",
+    "en": "Connect the LED"
+   },
+   "text": {
+    "tr": "GP15, 470 Ω dirençten geçip LED'in uzun bacağına ulaşır. Kısa bacak GND'ye gider.",
+    "en": "GP15 reaches the long leg of the LED through 470 Ω. The short leg goes to GND."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayı yaz, sonra saçmala",
+    "en": "Type a number, then nonsense"
+   },
+   "text": {
+    "tr": "Seri ekrana 50 yaz: LED yarım güçle yanar. Şimdi önce elli, sonra 150 yaz: program neyin yanlış olduğunu söyler, LED olduğu gibi kalır.",
+    "en": "Type 50 into the serial window: the LED glows at half power. Now type fifty, then 150: the program tells what is wrong, and the LED stays as it is."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "try ve except",
+    "en": "try and except"
+   },
+   "text": {
+    "tr": "int(\"elli\") sayı bulamaz ve ValueError fırlatır. try içinde olduğu için program çökmez, except bölümüne atlar. Bu hatanın İngilizce sözü Python'undur; raise ile kendi kuralımızı kendi sözümüzle bildiririz.",
+    "en": "int(\"fifty\") finds no number and raises a ValueError. It stands inside try, so the program does not crash but jumps to except. The words of that error come from Python; with raise we report a rule of our own in our own words."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import PWM, Pin\n\nlight = PWM(Pin(15), freq=1000, duty_u16=0)\n\n\ndef read_percent(text):\n    percent = int(text)            # sayı değilse ValueError\n    if not 0 <= percent <= 100:\n        raise ValueError(\"0 ile 100 arası bir sayı yaz\")\n    return percent\n\n\nwhile True:\n    text = input(\"Parlaklık, yüzde: \")\n    try:\n        percent = read_percent(text)\n    except ValueError as error:\n        print(\"Olmadı:\", error)\n    else:                          # hata çıkmadıysa\n        light.duty_u16(percent * 65535 // 100)\n        print(\"Tamam:\", percent, \"%\")\n",
+  "en": "from machine import PWM, Pin\n\nlight = PWM(Pin(15), freq=1000, duty_u16=0)\n\n\ndef read_percent(text):\n    percent = int(text)            # a ValueError if it is no number\n    if not 0 <= percent <= 100:\n        raise ValueError(\"type a number from 0 to 100\")\n    return percent\n\n\nwhile True:\n    text = input(\"Brightness in percent: \")\n    try:\n        percent = read_percent(text)\n    except ValueError as error:\n        print(\"Sorry:\", error)\n    else:                          # if nothing went wrong\n        light.duty_u16(percent * 65535 // 100)\n        print(\"Done:\", percent, \"%\")\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "except yanına neden ValueError yazdık?",
+    "en": "Why did we write ValueError after except?"
+   },
+   "answer": {
+    "tr": "Yalnız beklediğimiz hatayı yakalamak için. Düz except, programdaki yazım yanlışlarını da yutar ve neden çalışmadığını bulamazsın.",
+    "en": "To catch only the mistake we expect. A bare except also swallows slips in the program itself, and you never find out why it does not work."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "said": "Brightness in percent:"
+  },
+  {
+   "send": "50\n",
+   "run": 0.3,
+   "said": "Done: 50 %",
+   "volts": {
+    "pico.GP15": [
+     1.6,
+     1.7
+    ]
+   }
+  },
+  {
+   "send": "fifty\n",
+   "run": 0.3,
+   "said": [
+    "Sorry: invalid syntax for integer",
+    "Brightness in percent:"
+   ],
+   "unsaid": "Done",
+   "volts": {
+    "pico.GP15": [
+     1.6,
+     1.7
+    ]
+   }
+  },
+  {
+   "send": "150\n",
+   "run": 0.3,
+   "said": "Sorry: type a number from 0 to 100",
+   "unsaid": "Done",
+   "volts": {
+    "pico.GP15": [
+     1.6,
+     1.7
+    ]
+   }
+  },
+  {
+   "send": "100\n",
+   "run": 0.3,
+   "said": "Done: 100 %",
+   "volts": {
+    "pico.GP15": [
+     3.2,
+     3.35
+    ]
+   }
+  }
+ ]
+}

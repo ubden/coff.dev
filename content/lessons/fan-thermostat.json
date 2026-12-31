@@ -1,0 +1,471 @@
+{
+ "id": "fan-thermostat",
+ "order": 159,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kararsız kalmayan termostat",
+  "en": "A thermostat that makes up its mind"
+ },
+ "summary": {
+  "tr": "28 derecede vantilatör açılır, ancak 26 derecenin altında kapanır.",
+  "en": "The fan starts at 28 degrees and stops only below 26."
+ },
+ "project": {
+  "format": 1,
+  "name": "A thermostat that makes up its mind",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "feed": "computer"
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lm35",
+    "item": "texas-instruments/lm35dz",
+    "at": [
+     115.72,
+     18.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relay",
+    "item": "generic/relay-module-5v-1",
+    "at": [
+     92,
+     -48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     168,
+     -84
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "motor",
+    "item": "generic/dc-motor-130",
+    "at": [
+     198,
+     5.9
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "uno",
+     "A0"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "relay",
+     "DC+"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "relay",
+     "DC-"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "relay",
+     "IN"
+    ],
+    "to": [
+     "uno",
+     "D7"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "relay",
+     "COM"
+    ],
+    "to": [
+     "battery",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "relay",
+     "NO"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "motor",
+     "M2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sıcaklık sensörü",
+    "en": "The temperature sensor"
+   },
+   "text": {
+    "tr": "LM35'in düz yüzü sana bakarken bacaklar soldan sağa 5V, çıkış, GND'dir. Çıkış her derece için 10 mV verir: 25 °C'de 0,25 V.",
+    "en": "With the flat side towards you the legs of the LM35 are 5V, output and GND from left to right. The output gives 10 mV for each degree: 0.25 V at 25 °C."
+   },
+   "pins": [
+    [
+     "lm35",
+     "+VS"
+    ],
+    [
+     "lm35",
+     "VOUT"
+    ],
+    [
+     "lm35",
+     "GND"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Röle bir anahtardır",
+    "en": "A relay is a switch"
+   },
+   "text": {
+    "tr": "D7 rölenin içindeki mıknatısı çalıştırır, mıknatıs da COM ile NO vidalarını birleştirir. Atlama (jumper) H tarafında olsun. Motorun akımı Uno'dan hiç geçmez.",
+    "en": "D7 switches on the magnet inside the relay, and the magnet joins the screws COM and NO. Put the jumper on H. The current of the motor never goes through the Uno."
+   },
+   "pins": [
+    [
+     "relay",
+     "DC+"
+    ],
+    [
+     "relay",
+     "DC-"
+    ],
+    [
+     "relay",
+     "IN"
+    ],
+    [
+     "uno",
+     "D7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun kendi pili",
+    "en": "A battery for the motor"
+   },
+   "text": {
+    "tr": "Pilin artısı COM'a, motorun bir ucu NO'ya, öteki ucu pilin eksisine gider. Motorun miline küçük bir pervane tak.",
+    "en": "Plus of the battery goes to COM, one end of the motor to NO and the other one to minus of the battery. Put a small propeller on the shaft."
+   },
+   "pins": [
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ],
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden iki sınır?",
+    "en": "Why two limits?"
+   },
+   "text": {
+    "tr": "Tek sınır 27 olsaydı, oda tam 27 derecedeyken röle durmadan tıklar ve çabuk eskirdi. Açma ile kapama arasındaki 2 derecelik boşluğa histerezis denir.",
+    "en": "With a single limit of 27 the relay would click on and off all the time while the room is at 27 degrees, and wear out. The gap of 2 degrees between on and off is called hysteresis."
+   },
+   "pins": [
+    [
+     "relay",
+     "IN"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SENSOR_PIN = A0;\nconst int RELAY_PIN = 7;\nconst float ON_AT = 28.0;\nconst float OFF_BELOW = 26.0;\n\nbool fanOn = false;\n\nvoid setup() {\n  pinMode(RELAY_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float volts = analogRead(SENSOR_PIN) * 5.0 / 1024;\n  float celsius = volts * 100;       // 10 mV bir derecedir\n\n  if (celsius >= ON_AT) fanOn = true;\n  if (celsius < OFF_BELOW) fanOn = false;\n  // Arada kalırsa hiçbir şey değişmez\n\n  digitalWrite(RELAY_PIN, fanOn);\n  Serial.print(celsius, 1);\n  Serial.println(fanOn ? \" C, vantilatör açık\" : \" C, vantilatör kapalı\");\n  delay(500);\n}\n",
+  "en": "const int SENSOR_PIN = A0;\nconst int RELAY_PIN = 7;\nconst float ON_AT = 28.0;\nconst float OFF_BELOW = 26.0;\n\nbool fanOn = false;\n\nvoid setup() {\n  pinMode(RELAY_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  float volts = analogRead(SENSOR_PIN) * 5.0 / 1024;\n  float celsius = volts * 100;       // 10 mV for each degree\n\n  if (celsius >= ON_AT) fanOn = true;\n  if (celsius < OFF_BELOW) fanOn = false;\n  // In between nothing changes\n\n  digitalWrite(RELAY_PIN, fanOn);\n  Serial.print(celsius, 1);\n  Serial.println(fanOn ? \" C, fan on\" : \" C, fan off\");\n  delay(500);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Oda 27 derece. Vantilatör açık mı, kapalı mı?",
+    "en": "The room is at 27 degrees. Is the fan on or off?"
+   },
+   "answer": {
+    "tr": "Nereden geldiğine bağlı: ısınırken 27'ye geldiyse kapalı, 28'den soğuyorsa hâlâ açık.",
+    "en": "That depends on where it came from: warming up to 27 it is still off, cooling down from 28 it is still on."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "lm35": {
+     "sense": {
+      "celsius": 24
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "fan off",
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "lm35": {
+     "sense": {
+      "celsius": 27
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "fan off",
+   "unsaid": "fan on",
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "lm35": {
+     "sense": {
+      "celsius": 29
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "fan on",
+   "rpm": {
+    "motor": [
+     16500,
+     18500
+    ]
+   },
+   "milliamps": {
+    "uno.D7": [
+     -20,
+     20
+    ]
+   }
+  },
+  {
+   "hold": {
+    "lm35": {
+     "sense": {
+      "celsius": 27
+     }
+    }
+   },
+   "run": 1.2,
+   "said": "fan on",
+   "unsaid": "fan off",
+   "rpm": {
+    "motor": [
+     16500,
+     18500
+    ]
+   }
+  },
+  {
+   "hold": {
+    "lm35": {
+     "sense": {
+      "celsius": 25
+     }
+    }
+   },
+   "run": 2,
+   "said": "fan off",
+   "rpm": {
+    "motor": [
+     -1,
+     60
+    ]
+   }
+  },
+  {
+   "hold": {
+    "lm35": {
+     "sense": {
+      "celsius": 27
+     }
+    }
+   },
+   "run": 1.2,
+   "unsaid": "fan on",
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  }
+ ]
+}

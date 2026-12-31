@@ -1,0 +1,340 @@
+{
+ "id": "calm-night-light",
+ "order": 165,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Far ışığına kanmayan lamba",
+  "en": "A lamp that ignores headlights"
+ },
+ "summary": {
+  "tr": "Gece lambası ölçümleri yumuşatır; bir anlık parlama onu söndürmez.",
+  "en": "A night light smooths its readings, so a short flash does not switch it off."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp that ignores headlights",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "ldr",
+    "item": "generic/ldr-5mm",
+    "at": [
+     49.61,
+     20.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     52.83,
+     34.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     65.53,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     74.66,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "bb",
+     "a25"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık sensörü",
+    "en": "The light sensor"
+   },
+   "text": {
+    "tr": "LDR aydınlıkta akımı kolay, karanlıkta zor geçirir. 10 kΩ dirençle birlikte bir bölücü kurar: A0 aydınlıkta yüksek, karanlıkta düşük okur.",
+    "en": "An LDR lets current through easily in the light and hardly in the dark. With the 10 kΩ resistor it makes a divider: A0 reads high in the light and low in the dark."
+   },
+   "pins": [
+    [
+     "ldr",
+     "1"
+    ],
+    [
+     "ldr",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lamba",
+    "en": "The lamp"
+   },
+   "text": {
+    "tr": "Beyaz LED 220 Ω dirençle A3'e bağlanır. LDR'yi LED'in ışığından uzağa çevir, yoksa lamba kendi kendini gündüz sanır.",
+    "en": "The white LED goes to A3 through 220 Ω. Turn the LDR away from the LED, or the lamp takes its own light for daylight."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "nano",
+     "A3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumuşatma nasıl çalışır?",
+    "en": "How does smoothing work?"
+   },
+   "text": {
+    "tr": "Program her ölçümde aradaki farkın yalnız binde beşi kadar ilerler. Bir saniyelik far ışığı hesabı sınıra ulaştıramaz, gerçek sabah ise birkaç saniyede kazanır.",
+    "en": "With every reading the program goes only half a percent of the way to the new value. One second of headlights does not get it to the limit, but a real morning wins within a few seconds."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki çizgiyi izle",
+    "en": "Watch two lines"
+   },
+   "text": {
+    "tr": "Arduino IDE'de Seri Çizici'yi (Serial Plotter) aç: \"ham\" zıplar, \"sakin\" yavaşça peşinden gelir.",
+    "en": "Open the Serial Plotter in the Arduino IDE: \"raw\" jumps, \"calm\" follows slowly."
+   },
+   "pins": [
+    [
+     "nano",
+     "A0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LIGHT_PIN = A0;\nconst int LED_PIN = A3;\nconst int DARK = 400;       // bunun altı karanlık\nconst float SHARE = 0.005;  // yeni ölçümün payı: küçüldükçe sakinleşir\n\nfloat calm = 0;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n  calm = analogRead(LIGHT_PIN);\n}\n\nvoid loop() {\n  int raw = analogRead(LIGHT_PIN);\n  calm += (raw - calm) * SHARE;   // yeni değere doğru küçük bir adım\n  digitalWrite(LED_PIN, calm < DARK);\n\n  Serial.print(\"ham:\");\n  Serial.print(raw);\n  Serial.print(\",sakin:\");\n  Serial.println(calm, 0);\n  delay(20);\n}\n",
+  "en": "const int LIGHT_PIN = A0;\nconst int LED_PIN = A3;\nconst int DARK = 400;       // below this it is dark\nconst float SHARE = 0.005;  // share of a new reading: the smaller, the calmer\n\nfloat calm = 0;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n  calm = analogRead(LIGHT_PIN);\n}\n\nvoid loop() {\n  int raw = analogRead(LIGHT_PIN);\n  calm += (raw - calm) * SHARE;   // a small step towards the new value\n  digitalWrite(LED_PIN, calm < DARK);\n\n  Serial.print(\"raw:\");\n  Serial.print(raw);\n  Serial.print(\",calm:\");\n  Serial.println(calm, 0);\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "SHARE'i on kat küçültürsen ne olur?",
+    "en": "What happens if you make SHARE ten times smaller?"
+   },
+   "answer": {
+    "tr": "Lamba daha da sakinleşir ama karanlıkta yanması on kat uzun sürer, yarım dakikayı bulur. Yumuşatma her zaman gecikme getirir.",
+    "en": "The lamp gets even calmer, but it takes ten times as long to light in the dark, about half a minute. Smoothing always brings a delay."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ldr": {
+     "turned": 1
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0
+    }
+   },
+   "run": 2.6,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "run": 0.7,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "run": 10,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 1
+    }
+   },
+   "run": 1,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0
+    }
+   },
+   "run": 3,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 1
+    }
+   },
+   "run": 4,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

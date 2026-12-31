@@ -1,0 +1,324 @@
+{
+ "id": "pico-wind-chime",
+ "order": 261,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Rüzgâr çanı",
+  "en": "Wind chime"
+ },
+ "summary": {
+  "tr": "Salla: rastgele notalar çalar ve hep kulağa hoş gelir.",
+  "en": "Shake it: it plays notes at random, and they always sound nice together."
+ },
+ "project": {
+  "format": 1,
+  "name": "Wind chime",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "speaker",
+    "item": "adafruit/3885-stemma-speaker",
+    "at": [
+     57.31,
+     -50.83
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shake",
+    "item": "dfrobot/dfr0027",
+    "at": [
+     32.55,
+     68.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "speaker",
+     "V+"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "shake",
+     "D"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "shake",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "shake",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Titreşim sensörü",
+    "en": "The vibration sensor"
+   },
+   "text": {
+    "tr": "İçinde küçük bir yay var. Sallanınca yay kontağa değer ve D ucu 0 olur; dururken 1'dir. D, GP15'e gider.",
+    "en": "There is a small spring inside. When you shake it, the spring touches a contact and D becomes 0; at rest it is 1. D goes to GP15."
+   },
+   "pins": [
+    [
+     "shake",
+     "D"
+    ],
+    [
+     "shake",
+     "VCC"
+    ],
+    [
+     "shake",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hoparlör modülü",
+    "en": "The speaker module"
+   },
+   "text": {
+    "tr": "SIG GP16'ya, V+ 3,3V raya, GND eksi raya gider.",
+    "en": "SIG goes to GP16, V+ to the 3.3V rail and GND to the minus rail."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "V+"
+    ],
+    [
+     "speaker",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden hep güzel?",
+    "en": "Why does it always sound nice?"
+   },
+   "text": {
+    "tr": "Notalar do, re, mi, sol ve la: beş sesli dizi. Aralarında birbirini tırmalayan iki ses yoktur, bu yüzden hangi sırayla çalınırsa çalınsın uyar.",
+    "en": "The notes are do, re, mi, so and la, a scale of five. No two of them clash, so they fit in any order."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SHAKE_PIN = 15;\nconst int SPEAKER_PIN = 16;\nconst int NOTES[] = {523, 587, 659, 784, 880, 1047, 1175, 1319};  // do re mi sol la, sonra yine do re mi\nconst int COUNT = 8;\n\nint last = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(SHAKE_PIN, INPUT);\n  randomSeed(analogRead(26));  // boş pin her açılışta başka bir sayı verir\n}\n\nvoid loop() {\n  if (digitalRead(SHAKE_PIN) == LOW) {\n    int next = random(COUNT);\n    if (next == last) next = (next + 1) % COUNT;  // aynı nota iki kez çalmasın\n    last = next;\n    Serial.println(NOTES[next]);\n    tone(SPEAKER_PIN, NOTES[next]);\n    delay(random(150, 400));\n    noTone(SPEAKER_PIN);\n    delay(random(20, 100));\n  }\n}\n",
+  "en": "const int SHAKE_PIN = 15;\nconst int SPEAKER_PIN = 16;\nconst int NOTES[] = {523, 587, 659, 784, 880, 1047, 1175, 1319};  // do re mi so la, then do re mi again\nconst int COUNT = 8;\n\nint last = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(SHAKE_PIN, INPUT);\n  randomSeed(analogRead(26));  // an open pin gives another number at every start\n}\n\nvoid loop() {\n  if (digitalRead(SHAKE_PIN) == LOW) {\n    int next = random(COUNT);\n    if (next == last) next = (next + 1) % COUNT;  // never the same note twice\n    last = next;\n    Serial.println(NOTES[next]);\n    tone(SPEAKER_PIN, NOTES[next]);\n    delay(random(150, 400));\n    noTone(SPEAKER_PIN);\n    delay(random(20, 100));\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "randomSeed satırını silersen ne olur?",
+    "en": "What happens without the line randomSeed?"
+   },
+   "answer": {
+    "tr": "Ezgi yine rastgele duyulur ama kart her açıldığında aynı sırayla başlar. random() sayıları bir formülle üretir; başlangıç aynıysa sıra da aynıdır.",
+    "en": "The tune still sounds random, but it begins in the same way every time the board starts. random() works its numbers out with a formula: the same start gives the same order."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "speaker": [
+     515,
+     1330
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "unsaid": [
+    "698",
+    "988"
+   ]
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 0
+     }
+    }
+   },
+   "run": 0.7,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "shake": {
+     "sense": {
+      "shaking": 1
+     }
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "speaker": [
+     515,
+     1330
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+ "id": "door-alarm",
+ "order": 124,
+ "minutes": 20,
+ "topic": "sound",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Unutmayan kapı alarmı",
+  "en": "An alarm that remembers"
+ },
+ "summary": {
+  "tr": "Kapı bir an bile açılsa alarm çalar ve kapıyı kapatsan da susmaz.",
+  "en": "Open the door for a moment and the alarm sounds; closing it again does not help."
+ },
+ "project": {
+  "format": 1,
+  "name": "An alarm that remembers",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reset",
+    "item": "generic/slide-switch",
+    "at": [
+     98.99,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "siren",
+    "item": "generic/buzzer-active",
+    "at": [
+     112.61,
+     17.96
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "scr",
+    "item": "ween/bt169d",
+    "at": [
+     134.96,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     137.21,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "door",
+    "item": "generic/reed-switch",
+    "at": [
+     137.51,
+     36.1
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kapıdaki mıknatıs",
+    "en": "A magnet on the door"
+   },
+   "text": {
+    "tr": "Reed anahtar kapının kasasına, mıknatıs kapıya takılır. Kapı kapalıyken anahtar kapalıdır ve tristörün G bacağını 0 V'ta tutar. Elektrik vermeden önce anahtarı tıklayıp kapat.",
+    "en": "The reed switch goes on the frame, the magnet on the door. While the door is shut the switch is closed and holds leg G of the thyristor at 0 V. Click the switch closed before you turn the power on."
+   },
+   "pins": [
+    [
+     "door",
+     "1"
+    ],
+    [
+     "door",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kapı açılınca",
+    "en": "When the door opens"
+   },
+   "text": {
+    "tr": "Anahtar açılır, 10 kΩ üzerinden G'ye 0,5 mA girer. BT169D'ye 0,2 mA yeter: A'dan K'ye yol açılır ve buzzer 30 mA ile öter.",
+    "en": "The switch opens and 0.5 mA flow into G through 10 kΩ. A BT169D needs only 0.2 mA: it lets current through from A to K and the buzzer sounds with 30 mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "scr",
+     "G"
+    ],
+    [
+     "scr",
+     "A"
+    ],
+    [
+     "scr",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden susmaz?",
+    "en": "Why does it go on?"
+   },
+   "text": {
+    "tr": "Açılan bir tristörü içinden geçen akım açık tutar, G'ye artık bakmaz. Susturmak için soldaki anahtarı kaydırıp akımı kes, sonra geri getir.",
+    "en": "Once a thyristor is on, its own current keeps it on and G no longer matters. To silence it, slide the switch on the left to stop the current, then slide it back."
+   },
+   "pins": [
+    [
+     "reset",
+     "2"
+    ],
+    [
+     "siren",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tristör yerine transistör taksan ne olurdu?",
+    "en": "What would happen with a transistor in place of the thyristor?"
+   },
+   "answer": {
+    "tr": "Buzzer yalnız kapı açıkken öterdi. Hırsız içeri girip kapıyı kapatınca susardı.",
+    "en": "The buzzer would sound only while the door is open. A burglar could step in, close the door, and it would be quiet."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "siren": false
+   },
+   "volts": {
+    "scr.G": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "door": {}
+   },
+   "run": 0.3,
+   "sounds": {
+    "siren": [
+     2200,
+     2400
+    ]
+   },
+   "milliamps": {
+    "siren.+": [
+     28,
+     31
+    ],
+    "r1.2": [
+     0.5,
+     0.57
+    ]
+   }
+  },
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "sounds": {
+    "siren": [
+     2200,
+     2400
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reset": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "siren": false
+   }
+  },
+  {
+   "hold": {
+    "reset": {}
+   },
+   "run": 0.5,
+   "sounds": {
+    "siren": false
+   },
+   "milliamps": {
+    "siren.+": [
+     -0.05,
+     0.05
+    ]
+   }
+  }
+ ]
+}

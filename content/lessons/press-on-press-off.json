@@ -1,0 +1,342 @@
+{
+ "id": "press-on-press-off",
+ "order": 150,
+ "minutes": 20,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bas yak, bas söndür",
+  "en": "Press on, press off"
+ },
+ "summary": {
+  "tr": "Bir düğme ışığı bir basışta yakar, öbür basışta söndürür ve hiç şaşırmaz.",
+  "en": "One button switches a light on and off again, and never gets it wrong."
+ },
+ "project": {
+  "format": 1,
+  "name": "Press on, press off",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     53.075,
+     3.375
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     7.11,
+     32.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     16.24,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     29.97,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Nano'yu breadboard'a tak",
+    "en": "Put the Nano into the breadboard"
+   },
+   "text": {
+    "tr": "Nano ortadaki yarığın iki yanına oturur, USB ucu dışarı bakar. Böylece her pinin yanında kablo için boş delikler kalır.",
+    "en": "The Nano sits across the gap in the middle with its USB end facing out. That leaves free holes for wires next to every pin."
+   },
+   "pins": [
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "nano",
+     "D3"
+    ],
+    [
+     "nano",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık ve düğme",
+    "en": "The light and the button"
+   },
+   "text": {
+    "tr": "LED, 220 Ω dirençle D3'e bağlanır. Düğmenin bir yanı D2'ye, öbür yanı GND'ye gider; basılınca D2 0 okur.",
+    "en": "The LED goes to D3 through 220 Ω. One side of the button goes to D2, the other to GND, so D2 reads 0 while you press."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "nano",
+     "D2"
+    ],
+    [
+     "nano",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Metal zıplar",
+    "en": "Metal bounces"
+   },
+   "text": {
+    "tr": "Düğmenin içindeki metal, basınca birkaç milisaniye titrer ve kart bunu birçok basış sanır. Program bir değişikliğe ancak 30 ms hiç bozulmadan sürerse inanır.",
+    "en": "The metal inside a button trembles for a few milliseconds, and the board sees many presses. The program believes a change only when it has lasted for 30 ms without a break."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON_PIN = 2;\nconst int LED_PIN = 3;\nconst unsigned long QUIET = 30;  // bu kadar ms değişmezse gerçektir\n\nint lastRead = HIGH;             // pinin son okunan değeri\nint button = HIGH;               // titreme geçince düğmenin hâli\nunsigned long changedAt = 0;\nbool lightOn = false;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int reading = digitalRead(BUTTON_PIN);\n  if (reading != lastRead) {     // bir şey kıpırdadı: süreyi baştan say\n    lastRead = reading;\n    changedAt = millis();\n  }\n  if (reading != button && millis() - changedAt >= QUIET) {\n    button = reading;\n    if (button == LOW) {         // basıldı; bırakılınca bir şey yapma\n      lightOn = !lightOn;\n      digitalWrite(LED_PIN, lightOn);\n    }\n  }\n}\n",
+  "en": "const int BUTTON_PIN = 2;\nconst int LED_PIN = 3;\nconst unsigned long QUIET = 30;  // unchanged for this many ms: it is real\n\nint lastRead = HIGH;             // what the pin said last time\nint button = HIGH;               // the button without the bouncing\nunsigned long changedAt = 0;\nbool lightOn = false;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int reading = digitalRead(BUTTON_PIN);\n  if (reading != lastRead) {     // something moved: start counting again\n    lastRead = reading;\n    changedAt = millis();\n  }\n  if (reading != button && millis() - changedAt >= QUIET) {\n    button = reading;\n    if (button == LOW) {         // pressed; do nothing when it is let go\n      lightOn = !lightOn;\n      digitalWrite(LED_PIN, lightOn);\n    }\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden delay(30) yazıp beklemedik?",
+    "en": "Why not simply wait with delay(30)?"
+   },
+   "answer": {
+    "tr": "delay() sırasında kart başka hiçbir şey yapamaz. millis() ile süre tutunca döngü dönmeye devam eder ve aynı programa başka işler de sığar.",
+    "en": "During delay() the board can do nothing else. With millis() the loop keeps going, and the same program has room for other jobs."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.003
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.004
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.002
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.003,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.02,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "run": 0.1,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "r1.1": [
+     11,
+     15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.004
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.003
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

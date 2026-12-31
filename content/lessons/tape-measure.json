@@ -1,0 +1,438 @@
+{
+ "id": "tape-measure",
+ "order": 161,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ölçüyü tutan metre",
+  "en": "A tape measure that holds"
+ },
+ "summary": {
+  "tr": "Sesle ölçer, büyük rakamlarla gösterir; düğmeye basınca ölçü donar ve listeye yazılır.",
+  "en": "Measures with sound and shows big digits; a press freezes the reading and writes it into a list."
+ },
+ "project": {
+  "format": 1,
+  "name": "A tape measure that holds",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sonar",
+    "item": "generic/hc-sr04",
+    "at": [
+     35,
+     -48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     96,
+     74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     107.81,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "sonar",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "sonar",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "sonar",
+     "Trig"
+    ],
+    "to": [
+     "uno",
+     "D5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "sonar",
+     "Echo"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "oled",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "oled",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ses gönderen göz",
+    "en": "Eyes that send sound"
+   },
+   "text": {
+    "tr": "Trig'e kısa bir sinyal gelince sensör, kulağın duymadığı tiz bir ses yollar. Echo, yankı dönene kadar 5V'ta kalır; program bu süreyi ölçer.",
+    "en": "After a short signal at Trig the sensor sends out a sound too high for your ears. Echo stays at 5V until the sound is back, and the program measures that time."
+   },
+   "pins": [
+    [
+     "sonar",
+     "VCC"
+    ],
+    [
+     "sonar",
+     "Trig"
+    ],
+    [
+     "sonar",
+     "Echo"
+    ],
+    [
+     "sonar",
+     "GND"
+    ],
+    [
+     "uno",
+     "D5"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük ekran",
+    "en": "The small display"
+   },
+   "text": {
+    "tr": "OLED ekran iki telle konuşur: SDA A4'e, SCL A5'e. Elektriği breadboard'un alt raylarından gelir.",
+    "en": "The OLED display talks over two wires: SDA to A4, SCL to A5. Its power comes from the lower rails of the breadboard."
+   },
+   "pins": [
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tutma düğmesi",
+    "en": "The hold button"
+   },
+   "text": {
+    "tr": "Düğme D2 ile GND arasındadır. Bir basış ölçüyü dondurur ve seri ekrandaki listeye yazar, ikinci basış yeniden ölçmeye başlar.",
+    "en": "The button sits between D2 and GND. One press freezes the reading and writes it into the list in the serial window, the next one starts measuring again."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Odanı ölç",
+    "en": "Measure your room"
+   },
+   "text": {
+    "tr": "Sensörü duvara dik tut; eğri tutarsan ses başka yere yansır. Dolabın, kapının, masanın ölçülerini sırayla listeye ekle.",
+    "en": "Point the sensor straight at the wall; at an angle the sound bounces off somewhere else. Add the cupboard, the door and the table to your list one by one."
+   },
+   "pins": [
+    [
+     "sonar",
+     "VCC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int TRIG_PIN = 5;\nconst int ECHO_PIN = 4;\nconst int BUTTON_PIN = 2;\n\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\nint shown = 0;         // cm\nbool frozen = false;\nint saved = 0;\n\n// Uzaklık cm olarak, yankı gelmezse 0\nint measure() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  unsigned long echo = pulseIn(ECHO_PIN, HIGH, 30000);\n  return round(echo / 58.3);  // ses 1 cm gidip gelirken 58,3 µs geçer\n}\n\nvoid show() {\n  display.clearDisplay();\n  display.setTextSize(4);\n  display.setCursor(0, 0);\n  display.print(shown);\n  display.setTextSize(2);\n  display.print(\" cm\");\n  display.setCursor(0, 44);\n  if (frozen) display.print(\"TUTULDU\");\n  display.display();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    frozen = !frozen;\n    if (frozen) {\n      saved++;\n      Serial.print(saved);\n      Serial.print(\": \");\n      Serial.print(shown);\n      Serial.println(\" cm\");\n    }\n    show();\n    while (digitalRead(BUTTON_PIN) == LOW) { }\n    delay(30);\n  }\n  if (!frozen) {\n    shown = measure();\n    show();\n    delay(60);         // eski yankılar sönsün\n  }\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nconst int TRIG_PIN = 5;\nconst int ECHO_PIN = 4;\nconst int BUTTON_PIN = 2;\n\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\nint shown = 0;         // cm\nbool frozen = false;\nint saved = 0;\n\n// Distance in cm, 0 when no echo comes back\nint measure() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  unsigned long echo = pulseIn(ECHO_PIN, HIGH, 30000);\n  return round(echo / 58.3);  // sound needs 58.3 µs for 1 cm there and back\n}\n\nvoid show() {\n  display.clearDisplay();\n  display.setTextSize(4);\n  display.setCursor(0, 0);\n  display.print(shown);\n  display.setTextSize(2);\n  display.print(\" cm\");\n  display.setCursor(0, 44);\n  if (frozen) display.print(\"HOLD\");\n  display.display();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(TRIG_PIN, OUTPUT);\n  pinMode(ECHO_PIN, INPUT);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    frozen = !frozen;\n    if (frozen) {\n      saved++;\n      Serial.print(saved);\n      Serial.print(\": \");\n      Serial.print(shown);\n      Serial.println(\" cm\");\n    }\n    show();\n    while (digitalRead(BUTTON_PIN) == LOW) { }\n    delay(30);\n  }\n  if (!frozen) {\n    shown = measure();\n    show();\n    delay(60);         // let old echoes die away\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kalın bir perdeyi neden iyi ölçemez?",
+    "en": "Why is it bad at measuring a thick curtain?"
+   },
+   "answer": {
+    "tr": "Yumuşak kumaş sesi yutar, yankı çok zayıf döner. Duvar, cam ve masa gibi sert yüzeyler sesi iyi yansıtır.",
+    "en": "Soft cloth swallows the sound, so hardly any echo comes back. Hard things such as walls, glass and tables reflect it well."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sonar": {
+     "sense": {
+      "centimetres": 80
+     }
+    }
+   },
+   "run": 0.5,
+   "unsaid": "cm"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "1: 80 cm",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {},
+    "sonar": {
+     "sense": {
+      "centimetres": 120
+     }
+    }
+   },
+   "run": 0.4,
+   "unsaid": "cm"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "unsaid": "cm",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "said": "2: 120 cm",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

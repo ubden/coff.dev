@@ -1,0 +1,388 @@
+{
+ "id": "pico-days-left",
+ "order": 265,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Doğum gününe kaç gün?",
+  "en": "How many days till the party?"
+ },
+ "summary": {
+  "tr": "Pilli saat modülü tarihi bilir, ekran kalan günleri sayar.",
+  "en": "A clock with a battery knows the date, and a display counts the days that are left."
+ },
+ "project": {
+  "format": 1,
+  "name": "How many days till the party?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     1.55,
+     -38
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "clock",
+    "item": "generic/ds3231-zs-042",
+    "at": [
+     38.45,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "clock",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "clock",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "clock",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "clock",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Saat modülü",
+    "en": "The clock module"
+   },
+   "text": {
+    "tr": "SDA GP4'e, SCL GP5'e gider. Modülün düğme pili, Pico kapalıyken de saati işletir. Modüle 5V verme: 5V alınca pili doldurmaya kalkar, CR2032 ise doldurulmayan bir lityum pildir.",
+    "en": "SDA goes to GP4 and SCL to GP5. The coin cell on the module keeps the clock going while the Pico is off. Stay with 3.3V: from 5V the module tries to charge the cell, and a CR2032 is a lithium cell that must not be charged."
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ],
+    [
+     "clock",
+     "SCL"
+    ],
+    [
+     "clock",
+     "VCC"
+    ],
+    [
+     "clock",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört haneli ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "CLK GP16'ya, DIO GP17'ye bağlanır.",
+    "en": "CLK is connected to GP16 and DIO to GP17."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ],
+    [
+     "display",
+     "VCC"
+    ],
+    [
+     "display",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kütüphane",
+    "en": "Two libraries"
+   },
+   "text": {
+    "tr": "tm1637.py (mcauser) ve ds3231.py (peter-l5) dosyalarını karta yükle. PARTY satırına kendi gününü yaz: önce ay, sonra gün.",
+    "en": "Put the files tm1637.py (mcauser) and ds3231.py (peter-l5) on the board. Write your own day into the line PARTY: first the month, then the day."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP4"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati bir kez kur",
+    "en": "Set the clock once"
+   },
+   "text": {
+    "tr": "Yeni bir modül tarihi bilmez. Program o zaman sorar; sayıları aralarında boşlukla yaz: 2026 6 13 18 30 0",
+    "en": "A new module does not know the date. The program asks for it then; type the numbers with spaces: 2026 6 13 18 30 0"
+   },
+   "pins": [
+    [
+     "clock",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import mktime, sleep\nfrom machine import I2C, Pin\nfrom ds3231 import DS3231\nfrom tm1637 import TM1637\n\nPARTY = (6, 15)                    # ay, gün\n\nclock = DS3231(I2C(0, sda=Pin(4), scl=Pin(5)))\ndisplay = TM1637(clk=Pin(16), dio=Pin(17))\n\n\ndef day_number(year, month, day):\n    return mktime((year, month, day, 0, 0, 0, 0, 0)) // 86400     # bir günde 86400 saniye var\n\n\nif clock.datetime()[0] < 2026:     # saat hiç kurulmamış\n    text = input(\"Yıl ay gün saat dakika saniye: \")\n    year, month, day, hour, minute, second = [int(part) for part in text.split()]\n    clock.datetime((year, month, day, 0, hour, minute, second, 0))\n\nshown = None\nwhile True:\n    year, month, day = clock.datetime()[:3]\n    today = day_number(year, month, day)\n    left = day_number(year, *PARTY) - today\n    if left < 0:                   # bu yılınki geçti, gelecek yılı say\n        left = day_number(year + 1, *PARTY) - today\n    if left != shown:\n        shown = left\n        display.number(left)\n        print(\"Kalan gün:\", left)\n    sleep(1)\n",
+  "en": "from time import mktime, sleep\nfrom machine import I2C, Pin\nfrom ds3231 import DS3231\nfrom tm1637 import TM1637\n\nPARTY = (6, 15)                    # month, day\n\nclock = DS3231(I2C(0, sda=Pin(4), scl=Pin(5)))\ndisplay = TM1637(clk=Pin(16), dio=Pin(17))\n\n\ndef day_number(year, month, day):\n    return mktime((year, month, day, 0, 0, 0, 0, 0)) // 86400     # a day has 86400 seconds\n\n\nif clock.datetime()[0] < 2026:     # nobody has set the clock yet\n    text = input(\"Year month day hour minute second: \")\n    year, month, day, hour, minute, second = [int(part) for part in text.split()]\n    clock.datetime((year, month, day, 0, hour, minute, second, 0))\n\nshown = None\nwhile True:\n    year, month, day = clock.datetime()[:3]\n    today = day_number(year, month, day)\n    left = day_number(year, *PARTY) - today\n    if left < 0:                   # this year it is over, count to the next one\n        left = day_number(year + 1, *PARTY) - today\n    if left != shown:\n        shown = left\n        display.number(left)\n        print(\"Days left:\", left)\n    sleep(1)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Ayları neden 30 gün sayıp çarpmadık?",
+    "en": "Why did we not simply count 30 days a month?"
+   },
+   "answer": {
+    "tr": "Ayların uzunluğu farklıdır, şubat da dört yılda bir uzar. mktime bunların hepsini bilir; saniyeyi 86400'e bölünce gün sayısı çıkar.",
+    "en": "Months have different lengths, and February grows every four years. mktime knows all of that; its seconds divided by 86400 give the number of days."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Year month day"
+  },
+  {
+   "send": "2026 12 31 23 59 57\n",
+   "run": 1.5,
+   "said": "Days left: 166",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": false,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": false,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "run": 3,
+   "said": "Days left: 165",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": false,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": false,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  }
+ ]
+}

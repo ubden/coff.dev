@@ -1,0 +1,438 @@
+{
+ "id": "inside-an-led-strip",
+ "order": 209,
+ "minutes": 35,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "LED şeridin içi",
+  "en": "Inside an LED strip"
+ },
+ "summary": {
+  "tr": "Üç LED ile bir direnç, 12 voltluk şeridin tek parçasıdır; MOSFET onu kendi adaptöründen açıp kısar.",
+  "en": "Three LEDs and a resistor are one piece of a 12 V strip; a MOSFET switches and dims it from its own adapter."
+ },
+ "project": {
+  "format": 1,
+  "name": "Inside an LED strip",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/s2-mini",
+    "at": [
+     0,
+     10
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     46.8,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     53.91,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 150
+    }
+   },
+   {
+    "uid": "led1",
+    "item": "generic/led-5mm",
+    "at": [
+     63.04,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "led2",
+    "item": "generic/led-5mm",
+    "at": [
+     73.2,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "led3",
+    "item": "generic/led-5mm",
+    "at": [
+     83.36,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "mosfet",
+    "item": "generic/aod4184-module",
+    "at": [
+     41.8,
+     74.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -95.2,
+     107.3
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "mosfet",
+     "PWM"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND_2"
+    ],
+    "to": [
+     "mosfet",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "mosfet",
+     "VIN+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "mosfet",
+     "VIN-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "mosfet",
+     "OUT+"
+    ],
+    "to": [
+     "bb",
+     "a2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "mosfet",
+     "OUT-"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir parça şerit yap",
+    "en": "Build one piece of strip"
+   },
+   "text": {
+    "tr": "Beyaz bir LED yaklaşık 3,3 V ister, üçü arka arkaya 9,9 V eder. 12 volttan kalan 2,1 volt 150 Ω dirençte düşer ve akım 14 mA olur. Gerçek şeritte bu parça her 5 cm'de bir yinelenir.",
+    "en": "A white LED wants about 3.3 V, three in a row make 9.9 V. The 2.1 V left over from 12 V drop at the 150 Ω resistor, which gives 14 mA. In a real strip this piece comes again every 5 cm."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "led1",
+     "A"
+    ],
+    [
+     "led2",
+     "A"
+    ],
+    [
+     "led3",
+     "A"
+    ],
+    [
+     "led3",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "MOSFET modülünü bağla",
+    "en": "Connect the MOSFET module"
+   },
+   "text": {
+    "tr": "OUT+ hep 12 voltta durur. Program pini 1 yapınca MOSFET OUT- ucunu GND'ye bağlar ve akım geçer. Bir metre şerit yaklaşık 400 mA çeker; pin bunu veremez, modül ise ısınmadan geçirir.",
+    "en": "OUT+ is always at 12 V. When the program sets the pin to 1, the MOSFET joins OUT- to GND and the current flows. A metre of strip takes about 400 mA: too much for a pin, but the module does not even get warm."
+   },
+   "pins": [
+    [
+     "mosfet",
+     "OUT+"
+    ],
+    [
+     "mosfet",
+     "OUT-"
+    ],
+    [
+     "mosfet",
+     "PWM"
+    ],
+    [
+     "esp",
+     "GPIO16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki ayrı besleme, tek GND",
+    "en": "Two supplies, one GND"
+   },
+   "text": {
+    "tr": "Şerit gücünü 12 V adaptörden, kart USB'den alır. Yalnız GND'leri birleşir. 12 volt karta asla değmemeli.",
+    "en": "The strip gets its power from the 12 V adapter, the board from USB. Only their GNDs are joined. The 12 V must never touch the board."
+   },
+   "pins": [
+    [
+     "adapter",
+     "+"
+    ],
+    [
+     "adapter",
+     "-"
+    ],
+    [
+     "mosfet",
+     "VIN+"
+    ],
+    [
+     "mosfet",
+     "VIN-"
+    ],
+    [
+     "mosfet",
+     "GND"
+    ],
+    [
+     "esp",
+     "GND_2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeye bas",
+    "en": "Press the button"
+   },
+   "text": {
+    "tr": "Kartın üstünde 0 yazan düğme sırayla gece ışığı, okuma ışığı, tam ışık ve kapalı seçer.",
+    "en": "The button marked 0 on the board goes through night light, reading light, full light and off."
+   },
+   "pins": [
+    [
+     "mosfet",
+     "PWM"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LIGHT_PIN = 16;\nconst int BUTTON_PIN = 0;\nconst int LEVELS[] = {0, 10, 80, 255};  // kapalı, gece, okuma, tam\n\nint chosen = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  ledcAttach(LIGHT_PIN, 5000, 8);\n  ledcWrite(LIGHT_PIN, 0);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    chosen = (chosen + 1) % 4;\n    ledcWrite(LIGHT_PIN, LEVELS[chosen]);\n    delay(50);  // düğme titreşimi geçsin\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  delay(10);\n}\n",
+  "en": "const int LIGHT_PIN = 16;\nconst int BUTTON_PIN = 0;\nconst int LEVELS[] = {0, 10, 80, 255};  // off, night, reading, full\n\nint chosen = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  ledcAttach(LIGHT_PIN, 5000, 8);\n  ledcWrite(LIGHT_PIN, 0);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    chosen = (chosen + 1) % 4;\n    ledcWrite(LIGHT_PIN, LEVELS[chosen]);\n    delay(50);  // let the button settle\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n  delay(10);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "12 volta neden dört beyaz LED'i arka arkaya bağlamıyoruz?",
+    "en": "Why not put four white LEDs in a row on 12 V?"
+   },
+   "answer": {
+    "tr": "Dördü 13,2 V ister. Dirence hiç gerilim kalmaz ve LED'ler ya çok sönük yanar ya da hiç yanmaz.",
+    "en": "Four of them want 13.2 V. Nothing is left for the resistor, and they are very dim or stay dark."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led1": false,
+    "led3": false
+   },
+   "milliamps": {
+    "r1.1": [
+     -0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1,
+   "milliamps": {
+    "r1.1": [
+     0.4,
+     0.7
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1,
+   "milliamps": {
+    "r1.1": [
+     3.7,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led1": true,
+    "led2": true,
+    "led3": true
+   },
+   "milliamps": {
+    "r1.1": [
+     12,
+     16
+    ]
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led1": false
+   },
+   "milliamps": {
+    "r1.1": [
+     -0.1,
+     0.1
+    ]
+   }
+  }
+ ]
+}

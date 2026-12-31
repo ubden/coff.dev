@@ -1,0 +1,377 @@
+{
+ "id": "note-board",
+ "order": 206,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Seviye çeviricili yazı panosu",
+  "en": "A note board with a level shifter"
+ },
+ "summary": {
+  "tr": "Bilgisayardan yazdığın not LCD'de görünür; seviye çevirici 5 voltluk ekranla 3,3 voltluk kartı konuşturur.",
+  "en": "A note typed on the computer appears on an LCD; a level shifter lets a 3.3 V board talk to a 5 V display."
+ },
+ "project": {
+  "format": 1,
+  "name": "A note board with a level shifter",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "deneyap/deneyap-kart-1a-v2",
+    "at": [
+     -6.7,
+     68.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "shifter",
+    "item": "sparkfun/logic-level-converter",
+    "at": [
+     31.84,
+     22.07
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     39.5,
+     -54
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_2"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND3"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "SDA"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "SCL"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "esp",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "R+9"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "R-8"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki ayrı besleme",
+    "en": "Two supplies"
+   },
+   "text": {
+    "tr": "Alttaki artı ray 3,3 V, üstteki 5 V taşır. İkisini birbirine değdirme. İki eksi ray da GND'dir.",
+    "en": "The plus rail at the bottom carries 3.3 V, the one at the top 5 V. Never let them touch. Both minus rails are GND."
+   },
+   "pins": [
+    [
+     "esp",
+     "3V3_2"
+    ],
+    [
+     "esp",
+     "5V"
+    ],
+    [
+     "esp",
+     "GND3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Seviye çeviriciyi tak",
+    "en": "Put in the level shifter"
+   },
+   "text": {
+    "tr": "LV yazan yan kartın 3,3 voltuna, HV yazan yan ekranın 5 voltuna bağlanır. Her hatta küçük bir MOSFET ve iki direnç vardır; işaret iki yöne de geçer.",
+    "en": "The side marked LV gets the 3.3 V of the board, the side marked HV the 5 V of the display. Each line has a small MOSFET and two resistors, and signals pass both ways."
+   },
+   "pins": [
+    [
+     "shifter",
+     "LV"
+    ],
+    [
+     "shifter",
+     "HV"
+    ],
+    [
+     "shifter",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Bu ekran 3,5 volttan azını 1 saymayabilir; kart ise 3,3 V verir. Çeviriciden sonra işaret 5 volta çıkar. Ekranın 5 voltu da karta ulaşmaz.",
+    "en": "This display may not take less than 3.5 V for a 1, and the board gives 3.3 V. Behind the shifter the signal reaches 5 V, and the 5 V of the display never get to the board."
+   },
+   "pins": [
+    [
+     "shifter",
+     "HV1"
+    ],
+    [
+     "shifter",
+     "HV2"
+    ],
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Notunu yaz",
+    "en": "Type your note"
+   },
+   "text": {
+    "tr": "Seri ekrana bir satır yaz ve gönder. 16 harften uzunsa ikinci satırda sürer.",
+    "en": "Type a line into the serial window and send it. After 16 letters it goes on in the second row."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid showNote(String note) {\n  lcd.clear();\n  lcd.print(note.substring(0, 16));\n  if (note.length() > 16) {\n    lcd.setCursor(0, 1);\n    lcd.print(note.substring(16, 32));\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(SDA, SCL);  // kartın üstünde yazan iki pin\n  lcd.init();\n  lcd.backlight();\n  showNote(\"Bir not yaz\");\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    String note = Serial.readStringUntil('\\n');\n    note.trim();\n    if (note.length() > 0) showNote(note);\n  }\n}\n",
+  "en": "#include <Wire.h>\n#include <LiquidCrystal_I2C.h>\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid showNote(String note) {\n  lcd.clear();\n  lcd.print(note.substring(0, 16));\n  if (note.length() > 16) {\n    lcd.setCursor(0, 1);\n    lcd.print(note.substring(16, 32));\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(SDA, SCL);  // the two pins with these names on the board\n  lcd.init();\n  lcd.backlight();\n  showNote(\"Type a note\");\n}\n\nvoid loop() {\n  if (Serial.available() > 0) {\n    String note = Serial.readStringUntil('\\n');\n    note.trim();\n    if (note.length() > 0) showNote(note);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki dirençli bölücü burada neden yetmez?",
+    "en": "Why is a divider made of two resistors not enough here?"
+   },
+   "answer": {
+    "tr": "Bölücü yalnız 5 volttan 3,3 volta iner. I2C'nin SDA hattında ise iki taraf da konuşur; işaretin iki yöne de geçmesi gerekir.",
+    "en": "A divider only goes down from 5 V to 3.3 V. On the SDA line of I2C both sides talk, so the signal has to pass both ways."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "shows": {
+    "lcd": "Type a note"
+   },
+   "volts": {
+    "esp.SCL": [
+     3.1,
+     3.4
+    ],
+    "lcd.SCL": [
+     4.7,
+     5.2
+    ]
+   }
+  },
+  {
+   "send": "Buy milk",
+   "run": 0.5,
+   "shows": {
+    "lcd": "Buy milk"
+   },
+   "changed": [
+    "lcd"
+   ]
+  },
+  {
+   "send": "Dentist at 3 on Friday",
+   "run": 0.5,
+   "shows": {
+    "lcd": [
+     "Dentist at 3 on",
+     "Friday"
+    ]
+   },
+   "changed": [
+    "lcd"
+   ]
+  }
+ ]
+}

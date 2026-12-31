@@ -1,0 +1,408 @@
+{
+ "id": "foggy-window",
+ "order": 160,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Cam buğulanır mı?",
+  "en": "Will the window fog up?"
+ },
+ "summary": {
+  "tr": "Odanın çiy noktasını hesaplar, camdan daha sıcaksa buğu uyarısı verir.",
+  "en": "Works out the dew point of the room and warns when the glass is colder than that."
+ },
+ "project": {
+  "format": 1,
+  "name": "Will the window fog up?",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "room",
+    "item": "aosong/dht22",
+    "at": [
+     94.51,
+     -2.74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.19,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "glass",
+    "item": "analog-devices/ds18b20",
+    "at": [
+     122.99,
+     17.46
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     125.59,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     145.91,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     155.04,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "blue"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Odanın sensörü",
+    "en": "The sensor for the room"
+   },
+   "text": {
+    "tr": "DHT22 havanın sıcaklığını ve nemini ölçer. Veri bacağı A0'a gider; analog pinler dijital pin gibi de çalışır. 10 kΩ direnç hattı boştayken 5V'ta tutar.",
+    "en": "The DHT22 measures the temperature and the humidity of the air. Its data leg goes to A0; analog pins work as digital pins too. The 10 kΩ resistor keeps the line at 5V while nobody talks."
+   },
+   "pins": [
+    [
+     "room",
+     "VDD"
+    ],
+    [
+     "room",
+     "DATA"
+    ],
+    [
+     "room",
+     "GND"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Camın sensörü",
+    "en": "The sensor for the glass"
+   },
+   "text": {
+    "tr": "DS18B20 yalnız dokunduğu şeyin sıcaklığını ölçer. Uzun kablolarla camın iç yüzüne bantla. Veri bacağı A1'e gider, 4,7 kΩ direnç de 5V'a.",
+    "en": "The DS18B20 measures only what it touches. Use long wires and tape it to the inside of the window. Its data leg goes to A1, and through 4.7 kΩ to 5V."
+   },
+   "pins": [
+    [
+     "glass",
+     "GND"
+    ],
+    [
+     "glass",
+     "DQ"
+    ],
+    [
+     "glass",
+     "VDD"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çiy noktası nedir?",
+    "en": "What is the dew point?"
+   },
+   "text": {
+    "tr": "Hava soğudukça daha az su taşır. Havadaki suyun damlaya döndüğü sıcaklığa çiy noktası denir. Cam bundan soğuksa üstünde buğu olur ve mavi LED yanar.",
+    "en": "Cold air can carry less water. The temperature at which its water turns into drops is called the dew point. When the glass is colder than that it fogs up, and the blue LED lights."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "uno",
+     "A2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <DHT.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int LED_PIN = A2;\nDHT room(A0, DHT22);\nOneWire wire(A1);\nDallasTemperature glass(&wire);\n\n// Magnus formülü: sıcaklık ve nemden çiy noktası\nfloat dewPoint(float celsius, float humidity) {\n  float x = log(humidity / 100) + 17.62 * celsius / (243.12 + celsius);\n  return 243.12 * x / (17.62 - x);\n}\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n  room.begin();\n  glass.begin();\n}\n\nvoid loop() {\n  delay(2000);  // DHT22 iki saniyede bir ölçer\n  float air = room.readTemperature();\n  float humidity = room.readHumidity();\n  glass.requestTemperatures();\n  float cold = glass.getTempCByIndex(0);\n  if (isnan(air) || isnan(humidity) || cold == DEVICE_DISCONNECTED_C) {\n    Serial.println(\"Sensörlerden biri yanıt vermiyor\");\n    return;\n  }\n\n  float dew = dewPoint(air, humidity);\n  bool fog = cold < dew;\n  digitalWrite(LED_PIN, fog);\n  Serial.print(\"Çiy noktası \");\n  Serial.print(dew, 1);\n  Serial.print(\", cam \");\n  Serial.print(cold, 1);\n  Serial.println(fog ? \": buğulanır\" : \": temiz\");\n}\n",
+  "en": "#include <DHT.h>\n#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int LED_PIN = A2;\nDHT room(A0, DHT22);\nOneWire wire(A1);\nDallasTemperature glass(&wire);\n\n// The Magnus formula: dew point from temperature and humidity\nfloat dewPoint(float celsius, float humidity) {\n  float x = log(humidity / 100) + 17.62 * celsius / (243.12 + celsius);\n  return 243.12 * x / (17.62 - x);\n}\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  Serial.begin(9600);\n  room.begin();\n  glass.begin();\n}\n\nvoid loop() {\n  delay(2000);  // a DHT22 measures every two seconds\n  float air = room.readTemperature();\n  float humidity = room.readHumidity();\n  glass.requestTemperatures();\n  float cold = glass.getTempCByIndex(0);\n  if (isnan(air) || isnan(humidity) || cold == DEVICE_DISCONNECTED_C) {\n    Serial.println(\"One of the sensors does not answer\");\n    return;\n  }\n\n  float dew = dewPoint(air, humidity);\n  bool fog = cold < dew;\n  digitalWrite(LED_PIN, fog);\n  Serial.print(\"Dew point \");\n  Serial.print(dew, 1);\n  Serial.print(\", glass \");\n  Serial.print(cold, 1);\n  Serial.println(fog ? \": fog\" : \": clear\");\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Camı ısıtmadan buğuyu nasıl giderirsin?",
+    "en": "How do you get rid of the fog without heating the glass?"
+   },
+   "answer": {
+    "tr": "Nemi azaltırsın: pencereyi birkaç dakika açmak yeter. Nem düşünce çiy noktası da düşer.",
+    "en": "Make the air drier: opening the window for a few minutes is enough. With less humidity the dew point goes down too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 22,
+      "humidity": 60
+     }
+    },
+    "glass": {
+     "sense": {
+      "celsius": 16
+     }
+    }
+   },
+   "run": 3.2,
+   "said": [
+    "Dew point 13.9",
+    "glass 16.0",
+    "clear"
+   ],
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "glass": {
+     "sense": {
+      "celsius": 10
+     }
+    }
+   },
+   "run": 3.5,
+   "said": [
+    "Dew point 13.9",
+    "glass 10.0",
+    "fog"
+   ],
+   "unsaid": "does not answer",
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "room": {
+     "sense": {
+      "celsius": 22,
+      "humidity": 40
+     }
+    }
+   },
+   "run": 5,
+   "said": [
+    "Dew point 7.8",
+    "glass 10.0",
+    "clear"
+   ],
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

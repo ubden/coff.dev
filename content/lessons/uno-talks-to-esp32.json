@@ -1,0 +1,350 @@
+{
+ "id": "uno-talks-to-esp32",
+ "order": 215,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "5 volt konuşan, 3,3 volt dinleyen",
+  "en": "Speaks 5 volts, listens at 3.3"
+ },
+ "summary": {
+  "tr": "Uno ile ESP32 tek kabloyla konuşur; iki direnç Uno'nun 5 voltunu ESP32'nin dayanacağı 3,3 volta indirir.",
+  "en": "An Uno talks to an ESP32 over one wire; two resistors turn the 5 V of the Uno into the 3.3 V that the ESP32 can take."
+ },
+ "project": {
+  "format": 1,
+  "name": "Speaks 5 volts, listens at 3.3",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "generic/nodemcu-32s",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     45.4,
+     0.375
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     77.91,
+     37.655
+    ],
+    "rot": 180,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     72.83,
+     27.495
+    ],
+    "rot": 270,
+    "props": {
+     "ohms": 2000
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     100.77,
+     23.365
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     49.935,
+     78.675
+    ],
+    "rot": 0,
+    "code": "const int BUTTON_PIN = 2;\nbool wasPressed = false;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed != wasPressed) Serial.print(pressed ? '1' : '0');\n  wasPressed = pressed;\n  delay(20);\n}"
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND_2"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D1"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "GND'leri birleştir",
+    "en": "Join the GNDs"
+   },
+   "text": {
+    "tr": "Gerilim iki nokta arasında ölçülür. İki kartın GND'si birleşmezse ESP32, Uno'nun gönderdiğini anlayamaz. Her kart gücünü kendi USB kablosundan alır.",
+    "en": "A voltage is always measured between two points. Without a common GND the ESP32 cannot make sense of what the Uno sends. Each board gets its power from its own USB cable."
+   },
+   "pins": [
+    [
+     "esp",
+     "GND_2"
+    ],
+    [
+     "uno",
+     "GND1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilimi böl",
+    "en": "Divide the voltage"
+   },
+   "text": {
+    "tr": "Uno'nun TX pini (D1) 5 V verir, ESP32'nin pini en çok 3,6 V kaldırır. 1 kΩ ile 2 kΩ arasında 5 x 2 / 3 = 3,33 volt kalır.",
+    "en": "The TX pin of the Uno (D1) gives 5 V, a pin of the ESP32 takes 3.6 V at most. Between 1 kΩ and 2 kΩ there are 5 x 2 / 3 = 3.33 V."
+   },
+   "pins": [
+    [
+     "uno",
+     "D1"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme bir kartta, ışık öteki kartta",
+    "en": "Button here, light there"
+   },
+   "text": {
+    "tr": "Düğme Uno'ya bağlıdır, yanan ise ESP32'nin üstündeki mavi LED'dir. Düğmeye basınca Uno 1, bırakınca 0 harfini gönderir; ESP32 gelen harfe göre LED'i yakar ya da söndürür.",
+    "en": "The button belongs to the Uno; the light is the blue LED on the ESP32 board. The Uno sends the letter 1 for a press and 0 for a release, and the ESP32 switches the LED by the letter that comes in."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D1"
+    ],
+    [
+     "esp",
+     "GPIO16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı hızda konuş",
+    "en": "Talk at the same speed"
+   },
+   "text": {
+    "tr": "İki programda da hız 9600'dür. Biri değişirse ötekine anlamsız harfler gelir. Uno'ya program yüklerken ESP32'ye tuhaf harfler gelir; D1 pini USB ile ortaktır, bu normaldir.",
+    "en": "Both programs use the speed 9600. If one of them changes, the other gets nonsense. While you upload to the Uno the ESP32 sees odd letters: pin D1 is shared with USB, and that is normal."
+   },
+   "pins": [
+    [
+     "uno",
+     "D1"
+    ],
+    [
+     "esp",
+     "GPIO16"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "void setup() {\n  Serial.begin(115200);\n  Serial2.begin(9600, SERIAL_8N1, 16, 17);  // 16 dinler, 17 konuşur\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial2.available() > 0) {\n    char letter = Serial2.read();\n    digitalWrite(LED_BUILTIN, letter == '1');\n    Serial.printf(\"Uno\\'dan gelen: %c\\n\", letter);\n  }\n}\n",
+  "en": "void setup() {\n  Serial.begin(115200);\n  Serial2.begin(9600, SERIAL_8N1, 16, 17);  // 16 listens, 17 talks\n  pinMode(LED_BUILTIN, OUTPUT);\n}\n\nvoid loop() {\n  if (Serial2.available() > 0) {\n    char letter = Serial2.read();\n    digitalWrite(LED_BUILTIN, letter == '1');\n    Serial.printf(\"From the Uno: %c\\n\", letter);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "ESP32'den Uno'ya giden kabloda da bölücü gerekir mi?",
+    "en": "Does a wire from the ESP32 to the Uno need a divider too?"
+   },
+   "answer": {
+    "tr": "Hayır. 3,3 V Uno'ya zarar vermez ve Uno 3 volttan yukarısını 1 sayar. Tehlikeli olan yalnız 5 volttan 3,3 volta giden yoldur.",
+    "en": "No. 3.3 V do the Uno no harm, and it takes everything above 3 V for a 1. Only the way from 5 V to 3.3 V is dangerous."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "volts": {
+    "uno.D1": [
+     4.8,
+     5.1
+    ],
+    "esp.GPIO16": [
+     3.2,
+     3.4
+    ],
+    "esp.GPIO2": [
+     0,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "said": "the Uno: 1",
+   "volts": {
+    "esp.GPIO2": [
+     3.2,
+     3.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "said": "the Uno: 0",
+   "volts": {
+    "esp.GPIO2": [
+     0,
+     0.1
+    ]
+   }
+  }
+ ]
+}

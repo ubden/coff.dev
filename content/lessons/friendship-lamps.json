@@ -1,0 +1,424 @@
+{
+ "id": "friendship-lamps",
+ "order": 212,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Arkadaşlık lambaları",
+  "en": "Friendship lamps"
+ },
+ "summary": {
+  "tr": "İki lamba, internet ve modem olmadan birbirini duyar: birinin düğmesine basınca ikisi de yanar.",
+  "en": "Two lamps hear each other without a router or the internet: press the button of one and both light up."
+ },
+ "project": {
+  "format": 1,
+  "name": "Friendship lamps",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/c3-mini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     46.9,
+     -18
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     64.17,
+     4.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     86,
+     1.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     89.57,
+     19.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "friend",
+    "item": "wemos/c3-mini",
+    "at": [
+     0,
+     84.3
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = 10;\nconst int LAMP_PIN = 6;\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};\n\nvolatile bool lampOn = false;\nbool wasPressed = false;\n\nvoid received(const esp_now_recv_info_t* from, const uint8_t* message, int length) {\n  lampOn = message[0];\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(received);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    lampOn = !lampOn;\n    uint8_t message = lampOn;\n    esp_now_send(everyone, &message, 1);\n  }\n  wasPressed = pressed;\n  digitalWrite(LAMP_PIN, lampOn);\n  delay(20);\n}"
+   },
+   {
+    "uid": "bb2",
+    "item": "generic/breadboard-400",
+    "at": [
+     46.9,
+     66.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     64.17,
+     89.29
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp2",
+    "item": "generic/led-5mm",
+    "at": [
+     86,
+     85.56
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     89.57,
+     103.58
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO10"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO6"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "friend",
+     "GPIO10"
+    ],
+    "to": [
+     "bb2",
+     "a6"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "friend",
+     "GPIO6"
+    ],
+    "to": [
+     "bb2",
+     "a15"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "friend",
+     "GND"
+    ],
+    "to": [
+     "bb2",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb2",
+     "a8"
+    ],
+    "to": [
+     "bb2",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb2",
+     "a20"
+    ],
+    "to": [
+     "bb2",
+     "L-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Aynısından iki tane kur",
+    "en": "Build two of the same"
+   },
+   "text": {
+    "tr": "Her lambada bir kart, bir düğme, bir LED ve 220 Ω direnç var. LED'den (3,3 - 2) / 220 = 6 mA geçer.",
+    "en": "Each lamp has a board, a button, an LED and a 220 Ω resistor. (3.3 - 2) / 220 = 6 mA flow through the LED."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "esp",
+     "GPIO10"
+    ],
+    [
+     "esp",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkisine de aynı programı yükle",
+    "en": "Same program on both"
+   },
+   "text": {
+    "tr": "İki kartta da aynı program çalışır. Programın üstündeki listeden kart seçebilirsin.",
+    "en": "Both boards run the same program. The list above the program switches from one board to the other."
+   },
+   "pins": [
+    [
+     "friend",
+     "GPIO10"
+    ],
+    [
+     "friend",
+     "GPIO6"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Modemsiz konuş",
+    "en": "Talk without a router"
+   },
+   "text": {
+    "tr": "ESP-NOW, ESP kartlarının kısa mesaj yoludur. FF:FF:FF:FF:FF:FF adresi \"duyan herkes\" demektir. Tek mesaj en çok 250 bayt taşır; burada bir bayt yeter.",
+    "en": "ESP-NOW is how ESP boards send short messages. The address FF:FF:FF:FF:FF:FF means \"whoever hears it\". One message carries up to 250 bytes; here one byte is enough."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO10"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp2",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bas ve gönder",
+    "en": "Press and send"
+   },
+   "text": {
+    "tr": "Bir düğmeye bas: iki lamba birden yanar. Ötekine bas: ikisi de söner. Açık alanda 100 metreden uzağa ulaşabilir, duvarlar bunu kısaltır.",
+    "en": "Press one button: both lamps come on. Press the other: both go out. In the open it can reach more than 100 metres, walls make it less."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button2",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = 10;\nconst int LAMP_PIN = 6;\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};  // duyan herkes\n\nvolatile bool lampOn = false;\nbool wasPressed = false;\n\nvoid received(const esp_now_recv_info_t* from, const uint8_t* message, int length) {\n  lampOn = message[0];\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(received);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    lampOn = !lampOn;\n    uint8_t message = lampOn;\n    esp_now_send(everyone, &message, 1);\n  }\n  wasPressed = pressed;\n  digitalWrite(LAMP_PIN, lampOn);\n  delay(20);  // düğme titreşimini de atlatır\n}\n",
+  "en": "#include <WiFi.h>\n#include <esp_now.h>\n\nconst int BUTTON_PIN = 10;\nconst int LAMP_PIN = 6;\nuint8_t everyone[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};  // whoever hears it\n\nvolatile bool lampOn = false;\nbool wasPressed = false;\n\nvoid received(const esp_now_recv_info_t* from, const uint8_t* message, int length) {\n  lampOn = message[0];\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.mode(WIFI_STA);\n  esp_now_init();\n  esp_now_register_recv_cb(received);\n  esp_now_peer_info_t peer = {};\n  memcpy(peer.peer_addr, everyone, 6);\n  esp_now_add_peer(&peer);\n}\n\nvoid loop() {\n  bool pressed = digitalRead(BUTTON_PIN) == LOW;\n  if (pressed && !wasPressed) {\n    lampOn = !lampOn;\n    uint8_t message = lampOn;\n    esp_now_send(everyone, &message, 1);\n  }\n  wasPressed = pressed;\n  digitalWrite(LAMP_PIN, lampOn);\n  delay(20);  // also skips the bouncing of the button\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden \"değiştir\" yerine lambanın yeni durumunu gönderiyoruz?",
+    "en": "Why do we send the new state and not just \"change\"?"
+   },
+   "answer": {
+    "tr": "Bir mesaj yolda kaybolabilir. \"Değiştir\" göndersek lambalar o andan sonra hep ters yanardı; durumu gönderince bir sonraki basışta yine buluşurlar.",
+    "en": "A message can get lost. With \"change\" the lamps would be opposite from then on; with the state they agree again at the next press."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "lamp": false,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": true,
+    "lamp2": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": true,
+    "lamp2": true
+   }
+  },
+  {
+   "hold": {
+    "button2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": false,
+    "lamp2": false
+   }
+  },
+  {
+   "hold": {
+    "button2": {}
+   },
+   "run": 0.3,
+   "lit": {
+    "lamp": false,
+    "lamp2": false
+   }
+  }
+ ]
+}

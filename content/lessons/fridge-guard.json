@@ -1,0 +1,340 @@
+{
+ "id": "fridge-guard",
+ "order": 217,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Buzdolabı bekçisi",
+  "en": "The fridge guard"
+ },
+ "summary": {
+  "tr": "Kapı kapalıyken kart uyur; kapı açılınca uyanır ve on saniyeden uzun açık kalırsa öter.",
+  "en": "The board sleeps while the door is closed; it wakes up when the door opens and beeps if it stays open for more than ten seconds."
+ },
+ "project": {
+  "format": 1,
+  "name": "The fridge guard",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "dfrobot/firebeetle-2-esp32-s3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     45.4,
+     3.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     62.67,
+     40.88
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "door",
+    "item": "generic/reed-switch",
+    "at": [
+     73.13,
+     35.7
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     77.91,
+     20.56
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     86.33,
+     7.4
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO7"
+    ],
+    "to": [
+     "bb",
+     "e10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO38"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "f19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mıknatısı kapıya koy",
+    "en": "Put the magnet on the door"
+   },
+   "text": {
+    "tr": "Manyetik anahtar gövdede, mıknatıs kapıda durur. Kapı kapalıyken mıknatıs anahtarı kapatır ve pin 0 olur. Kapı açılınca 100 kΩ direnç pini 1'e çeker.",
+    "en": "The magnetic switch sits on the frame, the magnet on the door. While the door is closed the magnet closes the switch and the pin is 0. When it opens, the 100 kΩ resistor pulls the pin to 1."
+   },
+   "pins": [
+    [
+     "door",
+     "1"
+    ],
+    [
+     "door",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer'ı bağla",
+    "en": "Connect the buzzer"
+   },
+   "text": {
+    "tr": "470 Ω direnç pinden geçen akımı 3,3 / 470 = 7 mA'nin altında tutar.",
+    "en": "The 470 Ω resistor keeps the current of the pin below 3.3 / 470 = 7 mA."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "buzzer",
+     "-"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO38"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyandıran pin",
+    "en": "The pin that wakes it up"
+   },
+   "text": {
+    "tr": "Derin uykuda çipin küçük bir bölümü GPIO7'ye bakmayı sürdürür. Pin 1 olunca kart uyanır ve program en baştan başlar.",
+    "en": "In deep sleep a small part of the chip keeps watching GPIO7. When the pin becomes 1 the board wakes up and the program starts from the beginning."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kapıyı açık bırak",
+    "en": "Leave the door open"
+   },
+   "text": {
+    "tr": "Programda PATIENCE 10 saniyedir. Evde 60 yap: yemek seçmeye biraz zaman kalsın.",
+    "en": "In the program PATIENCE is 10 seconds. At home make it 60, so that there is time to choose something to eat."
+   },
+   "pins": [
+    [
+     "door",
+     "1"
+    ],
+    [
+     "buzzer",
+     "+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const gpio_num_t DOOR_PIN = GPIO_NUM_7;\nconst int BUZZER_PIN = 38;\nconst unsigned long PATIENCE = 10;  // saniye\n\nbool doorIsOpen() {\n  return digitalRead(DOOR_PIN) == HIGH;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(DOOR_PIN, INPUT);\n\n  if (doorIsOpen()) Serial.println(\"Kapı açık\");\n  unsigned long opened = millis();\n  while (doorIsOpen()) {\n    if (millis() - opened > PATIENCE * 1000) tone(BUZZER_PIN, 2300);\n    delay(50);\n  }\n  noTone(BUZZER_PIN);\n\n  Serial.println(\"Kapı kapalı, uyuyorum\");\n  Serial.flush();\n  esp_sleep_enable_ext0_wakeup(DOOR_PIN, 1);  // pin 1 olunca uyan\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}\n",
+  "en": "const gpio_num_t DOOR_PIN = GPIO_NUM_7;\nconst int BUZZER_PIN = 38;\nconst unsigned long PATIENCE = 10;  // seconds\n\nbool doorIsOpen() {\n  return digitalRead(DOOR_PIN) == HIGH;\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(DOOR_PIN, INPUT);\n\n  if (doorIsOpen()) Serial.println(\"The door is open\");\n  unsigned long opened = millis();\n  while (doorIsOpen()) {\n    if (millis() - opened > PATIENCE * 1000) tone(BUZZER_PIN, 2300);\n    delay(50);\n  }\n  noTone(BUZZER_PIN);\n\n  Serial.println(\"The door is closed, good night\");\n  Serial.flush();\n  esp_sleep_enable_ext0_wakeup(DOOR_PIN, 1);  // wake up when the pin is 1\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden 10 kΩ değil de 100 kΩ?",
+    "en": "Why 100 kΩ and not 10 kΩ?"
+   },
+   "answer": {
+    "tr": "Kapı neredeyse hep kapalıdır ve o sırada dirençten sürekli akım geçer. 10 kΩ ile 0,33 mA, 100 kΩ ile yalnız 0,033 mA eder; pil çok daha uzun gider.",
+    "en": "The door is closed nearly all the time, and all that time a current flows through the resistor. With 10 kΩ it is 0.33 mA, with 100 kΩ only 0.033 mA, so the battery lasts much longer."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "said": "good night",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "door": {}
+   },
+   "run": 5,
+   "said": "The door is open",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 6,
+   "sounds": {
+    "buzzer": [
+     2250,
+     2350
+    ]
+   }
+  },
+  {
+   "hold": {
+    "door": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "said": "good night",
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 2,
+   "unsaid": "The door",
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

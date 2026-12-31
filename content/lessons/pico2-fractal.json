@@ -1,0 +1,296 @@
+{
+ "id": "pico2-fractal",
+ "order": 271,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sonsuz desen",
+  "en": "A pattern without end"
+ },
+ "summary": {
+  "tr": "Pico 2 bir formülden Mandelbrot desenini çizer; düğme daha derine iner.",
+  "en": "A Pico 2 draws the Mandelbrot pattern from one formula, and a button dives deeper."
+ },
+ "project": {
+  "format": 1,
+  "name": "A pattern without end",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico-2",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     87.03,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     8.9,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "The display and the button"
+   },
+   "text": {
+    "tr": "SDA GP4'e, SCL GP5'e gider; düğme GP15 ile GND arasındadır. Kütüphane: Adafruit SSD1306.",
+    "en": "SDA goes to GP4 and SCL to GP5; the button is between GP15 and GND. Library: Adafruit SSD1306."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tek formül",
+    "en": "One formula"
+   },
+   "text": {
+    "tr": "Ekrandaki her nokta bir c sayısıdır. Program 0'dan başlar ve durmadan karesini alıp c ekler. Sayı hiç büyüyüp kaçmıyorsa o nokta desenin içindedir ve yanar.",
+    "en": "Every dot of the display is a number c. The program starts at 0 and keeps squaring and adding c. If the number never runs away, the dot belongs to the pattern and is lit."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Şeritler",
+    "en": "The stripes"
+   },
+   "text": {
+    "tr": "Kaçan noktalarda kaçıncı adımda kaçtığına bakılır: çift adımlar yanar, tek adımlar söner. Desenin çevresindeki halkalar böyle çıkar.",
+    "en": "For dots that run away the program looks at the step at which they did: even steps are lit, odd ones dark. That makes the rings around the pattern."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Neden Pico 2?",
+    "en": "Why a Pico 2?"
+   },
+   "text": {
+    "tr": "Bir resim yüz binlerce kesirli çarpma ister. Pico 2'nin çipinde kesirli sayılar için ayrı bir hesap birimi var; ilk Pico aynı işi yazılımla ve çok daha yavaş yapar.",
+    "en": "One picture needs hundreds of thousands of multiplications with fractions. The chip of the Pico 2 has a unit of its own for those; the first Pico does them in software and much more slowly."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP4"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = 15;\nconst int STEPS = 40;            // bu kadar adımda kaçmayan içeridedir\nconst float SMALLEST = 0.00002f;\n\nAdafruit_SSD1306 screen(128, 64, &Wire);\n\nfloat middleX = -0.7f;\nfloat middleY = 0.0f;\nfloat dotSize = 0.035f;          // iki nokta arası\n\n// kaçıncı adımda kaçtı?\nint escape(float cx, float cy) {\n  float x = 0, y = 0;\n  for (int step = 0; step < STEPS; step++) {\n    float xx = x * x;\n    float yy = y * y;\n    if (xx + yy > 4) return step;\n    y = 2 * x * y + cy;\n    x = xx - yy + cx;\n  }\n  return STEPS;\n}\n\nvoid draw() {\n  unsigned long start = millis();\n  int inside = 0;\n  screen.clearDisplay();\n  for (int row = 0; row < 64; row++) {\n    for (int column = 0; column < 128; column++) {\n      int step = escape(middleX + (column - 64) * dotSize, middleY + (row - 32) * dotSize);\n      if (step == STEPS) inside++;\n      if (step % 2 == 0) screen.drawPixel(column, row, SSD1306_WHITE);\n    }\n  }\n  screen.display();\n  Serial.print(\"Bir nokta \");\n  Serial.print(dotSize, 6);\n  Serial.print(\", içeride \");\n  Serial.print(inside);\n  Serial.print(\" nokta, süre ms: \");\n  Serial.println(millis() - start);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  draw();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    dotSize /= 2;                // iki kat yaklaş\n    middleX = -0.1011f;          // desenin üstündeki dalların buluştuğu yer\n    middleY = 0.9563f;\n    if (dotSize < SMALLEST) {    // 40 adım daha derine yetmez: başa dön\n      dotSize = 0.035f;\n      middleX = -0.7f;\n      middleY = 0;\n    }\n    draw();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n}\n",
+  "en": "#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = 15;\nconst int STEPS = 40;            // who has not run away by then is inside\nconst float SMALLEST = 0.00002f;\n\nAdafruit_SSD1306 screen(128, 64, &Wire);\n\nfloat middleX = -0.7f;\nfloat middleY = 0.0f;\nfloat dotSize = 0.035f;          // distance between two dots\n\n// at which step does it run away?\nint escape(float cx, float cy) {\n  float x = 0, y = 0;\n  for (int step = 0; step < STEPS; step++) {\n    float xx = x * x;\n    float yy = y * y;\n    if (xx + yy > 4) return step;\n    y = 2 * x * y + cy;\n    x = xx - yy + cx;\n  }\n  return STEPS;\n}\n\nvoid draw() {\n  unsigned long start = millis();\n  int inside = 0;\n  screen.clearDisplay();\n  for (int row = 0; row < 64; row++) {\n    for (int column = 0; column < 128; column++) {\n      int step = escape(middleX + (column - 64) * dotSize, middleY + (row - 32) * dotSize);\n      if (step == STEPS) inside++;\n      if (step % 2 == 0) screen.drawPixel(column, row, SSD1306_WHITE);\n    }\n  }\n  screen.display();\n  Serial.print(\"One dot is \");\n  Serial.print(dotSize, 6);\n  Serial.print(\", inside: \");\n  Serial.print(inside);\n  Serial.print(\" dots, time in ms: \");\n  Serial.println(millis() - start);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  draw();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    dotSize /= 2;                // twice as close\n    middleX = -0.1011f;          // where the branches on top of the pattern meet\n    middleY = 0.9563f;\n    if (dotSize < SMALLEST) {    // 40 steps do not reach deeper: back to the start\n      dotSize = 0.035f;\n      middleX = -0.7f;\n      middleY = 0;\n    }\n    draw();\n    while (digitalRead(BUTTON_PIN) == LOW) delay(10);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Daha derine inmek için ne gerekir?",
+    "en": "What does it take to dive deeper?"
+   },
+   "answer": {
+    "tr": "Önce daha çok adım: 40 adımda kaçamayan her nokta içeride sayılır. Çok daha derinde float da yetmez; yaklaşık 7 basamak tutar ve komşu noktalar aynı sayı olur. double 15 basamak tutar ama daha yavaştır.",
+    "en": "More steps first: every dot that needs more than 40 to run away is taken for the inside. Much deeper a float is not enough either: it keeps about 7 digits, and two dots side by side become the same number. A double keeps 15 digits but is slower."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.5,
+   "said": [
+    "One dot is 0.035000",
+    "inside: 1337 dots"
+   ],
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "said": [
+    "One dot is 0.017500",
+    "inside: 835 dots"
+   ],
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.3,
+   "unsaid": "One dot"
+  }
+ ]
+}

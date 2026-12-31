@@ -1,0 +1,721 @@
+{
+ "id": "four-way-crossing",
+ "order": 157,
+ "minutes": 60,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Dört yollu kavşak",
+  "en": "Lights for a crossroads"
+ },
+ "summary": {
+  "tr": "Uç uca iki çip, üç pinle on iki lambayı yönetir; yollar sırayla yeşil alır.",
+  "en": "Two chips in a row run twelve lamps with three pins, and each road gets its green in turn."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights for a crossroads",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     94,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip1",
+    "item": "texas-instruments/sn74hc595n",
+    "at": [
+     111.47,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "chip2",
+    "item": "texas-instruments/sn74hc595n",
+    "at": [
+     144.49,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "north",
+    "item": "generic/traffic-light-module",
+    "at": [
+     86,
+     -80
+    ],
+    "rot": 0,
+    "name": "1"
+   },
+   {
+    "uid": "east",
+    "item": "generic/traffic-light-module",
+    "at": [
+     113,
+     -80
+    ],
+    "rot": 0,
+    "name": "2"
+   },
+   {
+    "uid": "south",
+    "item": "generic/traffic-light-module",
+    "at": [
+     140,
+     -80
+    ],
+    "rot": 0,
+    "name": "3"
+   },
+   {
+    "uid": "west",
+    "item": "generic/traffic-light-module",
+    "at": [
+     167,
+     -80
+    ],
+    "rot": 0,
+    "name": "4"
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "b6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c6"
+    ],
+    "to": [
+     "bb",
+     "c19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "d7"
+    ],
+    "to": [
+     "bb",
+     "d20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "b22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "north",
+     "G"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "north",
+     "Y"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "north",
+     "R"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "east",
+     "G"
+    ],
+    "to": [
+     "bb",
+     "j10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "east",
+     "Y"
+    ],
+    "to": [
+     "bb",
+     "j11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "east",
+     "R"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "south",
+     "G"
+    ],
+    "to": [
+     "bb",
+     "j19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "south",
+     "Y"
+    ],
+    "to": [
+     "bb",
+     "j20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "south",
+     "R"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "west",
+     "G"
+    ],
+    "to": [
+     "bb",
+     "j22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "west",
+     "Y"
+    ],
+    "to": [
+     "bb",
+     "j23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "west",
+     "R"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "north",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "east",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "south",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "west",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki çipi tak",
+    "en": "Put in the two chips"
+   },
+   "text": {
+    "tr": "74HC595, tek pinden sırayla gelen 8 biti alıp 8 çıkışta gösterir. Çentikleri sağa baksın. VCC ve SRCLR artı raya, GND ve OE eksi raya gider.",
+    "en": "A 74HC595 takes 8 bits that come one after the other over one pin and shows them on 8 outputs. Their notches point to the right. VCC and SRCLR go to plus, GND and OE to minus."
+   },
+   "pins": [
+    [
+     "chip1",
+     "VCC"
+    ],
+    [
+     "chip1",
+     "SRCLR"
+    ],
+    [
+     "chip1",
+     "GND"
+    ],
+    [
+     "chip1",
+     "OE"
+    ],
+    [
+     "chip2",
+     "VCC"
+    ],
+    [
+     "chip2",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç kablo Uno'dan",
+    "en": "Three wires from the Uno"
+   },
+   "text": {
+    "tr": "A2 bitleri, A0 saat vuruşunu, A1 \"şimdi göster\" işaretini verir. Saat ve göster iki çipe birden gider. Analog pinler dijital çıkış da olur.",
+    "en": "A2 gives the bits, A0 the beat of the clock and A1 the signal \"show them now\". The clock and the signal go to both chips. Analog pins can be digital outputs too."
+   },
+   "pins": [
+    [
+     "uno",
+     "A2"
+    ],
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "A1"
+    ],
+    [
+     "chip1",
+     "SER"
+    ],
+    [
+     "chip1",
+     "SRCLK"
+    ],
+    [
+     "chip1",
+     "RCLK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çipleri zincirle",
+    "en": "Chain the chips"
+   },
+   "text": {
+    "tr": "İlk çipin QH' çıkışı ikincinin SER girişine bağlanır. Dokuzuncu bit gelince birinci çipin en eski biti ikinciye taşar. Böylece iki çip 16 çıkışlı tek bir çip olur.",
+    "en": "The output QH' of the first chip goes to SER of the second. When the ninth bit comes in, the oldest one spills over into the second chip. That makes one chip with 16 outputs out of two."
+   },
+   "pins": [
+    [
+     "chip1",
+     "QH'"
+    ],
+    [
+     "chip2",
+     "SER"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dört trafik lambası",
+    "en": "Four traffic lights"
+   },
+   "text": {
+    "tr": "Modüllerin dirençleri üstündedir, her lambadan yaklaşık 12 mA geçer. Bir çip toplam 70 mA verebilir; aynı anda yalnız dört lamba yandığı için bu yeter.",
+    "en": "The modules have their resistors on board and each lamp takes about 12 mA. One chip can give 70 mA in all, which is enough because only four lamps are on at a time."
+   },
+   "pins": [
+    [
+     "north",
+     "G"
+    ],
+    [
+     "east",
+     "G"
+    ],
+    [
+     "south",
+     "G"
+    ],
+    [
+     "west",
+     "G"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int CLOCK_PIN = A0;  // SRCLK\nconst int SHOW_PIN = A1;   // RCLK\nconst int DATA_PIN = A2;   // SER\n\n// Her yolun yeşili, sarısı, kırmızısı kaçıncı bitte? 0-7 ilk çip, 8-15 ikinci çip\nconst byte PLACES[4][3] = {{5, 4, 3}, {2, 1, 15}, {14, 13, 12}, {11, 10, 9}};\nconst int GREEN = 0, YELLOW = 1, RED = 2;\n\n// Bir yol bu rengi, ötekiler kırmızı gösterir\nvoid light(int road, int color) {\n  unsigned int bits = 0;\n  for (int i = 0; i < 4; i++) {\n    bitSet(bits, PLACES[i][i == road ? color : RED]);\n  }\n  digitalWrite(SHOW_PIN, LOW);\n  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, highByte(bits));  // önce giden ikinci çipe taşar\n  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, lowByte(bits));\n  digitalWrite(SHOW_PIN, HIGH);\n}\n\nvoid setup() {\n  pinMode(SHOW_PIN, OUTPUT);\n  pinMode(CLOCK_PIN, OUTPUT);\n  pinMode(DATA_PIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int road = 0; road < 4; road++) {\n    light(road, GREEN);\n    delay(2000);\n    light(road, YELLOW);\n    delay(700);\n    light(road, RED);      // kavşak boşalsın\n    delay(300);\n  }\n}\n",
+  "en": "const int CLOCK_PIN = A0;  // SRCLK\nconst int SHOW_PIN = A1;   // RCLK\nconst int DATA_PIN = A2;   // SER\n\n// Which bit is green, yellow and red of each road? 0-7 first chip, 8-15 second chip\nconst byte PLACES[4][3] = {{5, 4, 3}, {2, 1, 15}, {14, 13, 12}, {11, 10, 9}};\nconst int GREEN = 0, YELLOW = 1, RED = 2;\n\n// One road shows this colour, the others red\nvoid light(int road, int color) {\n  unsigned int bits = 0;\n  for (int i = 0; i < 4; i++) {\n    bitSet(bits, PLACES[i][i == road ? color : RED]);\n  }\n  digitalWrite(SHOW_PIN, LOW);\n  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, highByte(bits));  // what goes first ends up in the second chip\n  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, lowByte(bits));\n  digitalWrite(SHOW_PIN, HIGH);\n}\n\nvoid setup() {\n  pinMode(SHOW_PIN, OUTPUT);\n  pinMode(CLOCK_PIN, OUTPUT);\n  pinMode(DATA_PIN, OUTPUT);\n}\n\nvoid loop() {\n  for (int road = 0; road < 4; road++) {\n    light(road, GREEN);\n    delay(2000);\n    light(road, YELLOW);\n    delay(700);\n    light(road, RED);      // let the crossroads clear\n    delay(300);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Zincire üçüncü bir çip eklersen kaç pin daha gerekir?",
+    "en": "How many more pins does a third chip in the chain need?"
+   },
+   "answer": {
+    "tr": "Hiç. Yalnız program 8 bit daha gönderir. Zincir uzadıkça göndermek biraz daha uzun sürer.",
+    "en": "None. The program only sends 8 more bits. The longer the chain, the longer it takes to fill."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "lit": {
+    "north.G": true,
+    "north.Y": false,
+    "north.R": false,
+    "east.R": true,
+    "east.G": false,
+    "south.R": true,
+    "south.G": false,
+    "west.R": true,
+    "west.G": false
+   },
+   "milliamps": {
+    "north.G": [
+     11,
+     13
+    ],
+    "east.R": [
+     11,
+     13
+    ]
+   }
+  },
+  {
+   "run": 1.35,
+   "lit": {
+    "north.G": false,
+    "north.Y": true,
+    "north.R": false,
+    "east.R": true,
+    "south.R": true,
+    "west.R": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "north.G": false,
+    "north.Y": false,
+    "north.R": true,
+    "east.R": true,
+    "south.R": true,
+    "west.R": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "north.R": true,
+    "east.G": true,
+    "east.Y": false,
+    "east.R": false,
+    "south.R": true,
+    "west.R": true
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "north.R": true,
+    "east.R": true,
+    "south.G": true,
+    "south.R": false,
+    "west.R": true
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "north.R": true,
+    "east.R": true,
+    "south.R": true,
+    "south.G": false,
+    "west.G": true,
+    "west.R": false
+   }
+  },
+  {
+   "run": 3,
+   "lit": {
+    "north.G": true,
+    "north.R": false,
+    "west.R": true,
+    "west.G": false
+   }
+  }
+ ]
+}

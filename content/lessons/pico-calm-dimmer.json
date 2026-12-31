@@ -1,0 +1,304 @@
+{
+ "id": "pico-calm-dimmer",
+ "order": 251,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Zıplamayan ışık ayarı",
+  "en": "A dimmer without jumps"
+ },
+ "summary": {
+  "tr": "LED son 16 ölçümün ortalamasını izler; düğmeyi hızla çevirsen bile yeni parlaklığına kayarak gider.",
+  "en": "The LED follows the mean of the last 16 readings: turn the knob in a flash, and the light still glides."
+ },
+ "project": {
+  "format": 1,
+  "name": "A dimmer without jumps",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     127.65,
+     23.19
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j51"
+    ],
+    "to": [
+     "bb",
+     "R+41"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j53"
+    ],
+    "to": [
+     "bb",
+     "R-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j52"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Potansiyometreyi tak",
+    "en": "Put in the potentiometer"
+   },
+   "text": {
+    "tr": "Üç bacağı 51, 52 ve 53. sütunlara gelir. Kenarlar 3,3V ile GND'ye, orta bacak GP26'ya gider. Pico yalnız GP26, GP27 ve GP28 ile gerilim ölçer.",
+    "en": "Its three legs go to columns 51, 52 and 53. The outer ones go to 3.3V and GND, the middle one to GP26. A Pico measures voltage only at GP26, GP27 and GP28."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED'i bağla",
+    "en": "Connect the LED"
+   },
+   "text": {
+    "tr": "GP15, 470 Ω dirençten geçip LED'in uzun bacağına ulaşır.",
+    "en": "GP15 reaches the long leg of the LED through 470 Ω."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Son 16 ölçümün ortalaması",
+    "en": "The mean of the last 16 readings"
+   },
+   "text": {
+    "tr": "Program saniyede 50 kez ölçer ve son 16 sayıyı saklar. Tek bir ölçüm yanlış çıksa bile ortalama bu yanlışın ancak on altıda biri kadar kayar; titreme böyle kaybolur.",
+    "en": "The program measures 50 times a second and keeps the last 16 numbers. If a single one is wrong, the mean moves by only a sixteenth of the error. This is how the jitter goes away."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int KNOB_PIN = 26;\nconst int LED_PIN = 15;\nconst int COUNT = 16;\n\nint readings[COUNT];  // son 16 ölçüm\nint place = 0;\nlong sum = 0;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  analogReadResolution(12);  // 0 ile 4095 arası sayılar\n}\n\nvoid loop() {\n  sum -= readings[place];  // en eski ölçüm çıkar\n  readings[place] = analogRead(KNOB_PIN);\n  sum += readings[place];  // yenisi girer\n  place = (place + 1) % COUNT;\n\n  int mean = sum / COUNT;\n  analogWrite(LED_PIN, mean / 16);  // 0-4095 yerine 0-255\n  delay(20);\n}\n",
+  "en": "const int KNOB_PIN = 26;\nconst int LED_PIN = 15;\nconst int COUNT = 16;\n\nint readings[COUNT];  // the last 16 readings\nint place = 0;\nlong sum = 0;\n\nvoid setup() {\n  pinMode(LED_PIN, OUTPUT);\n  analogReadResolution(12);  // numbers from 0 to 4095\n}\n\nvoid loop() {\n  sum -= readings[place];  // the oldest reading leaves\n  readings[place] = analogRead(KNOB_PIN);\n  sum += readings[place];  // the new one comes in\n  place = (place + 1) % COUNT;\n\n  int mean = sum / COUNT;\n  analogWrite(LED_PIN, mean / 16);  // 0-255 in place of 0-4095\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "COUNT 64 olursa ne değişir?",
+    "en": "What changes when COUNT is 64?"
+   },
+   "answer": {
+    "tr": "Titreme daha da azalır ama ışık geç kalır: yeni parlaklığa varması 0,3 saniye yerine 1,3 saniye sürer.",
+    "en": "There is even less jitter, but the light lags behind: it takes 1.3 seconds to get to the new brightness, not 0.3."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "volts": {
+    "pico.GP15": [
+     -0.01,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.17,
+   "volts": {
+    "pico.GP15": [
+     1.4,
+     2
+    ]
+   }
+  },
+  {
+   "run": 0.3,
+   "volts": {
+    "pico.GP15": [
+     3,
+     3.35
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.5,
+   "volts": {
+    "pico.GP15": [
+     1.5,
+     1.75
+    ]
+   }
+  }
+ ]
+}

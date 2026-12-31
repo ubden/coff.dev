@@ -1,0 +1,304 @@
+{
+ "id": "finger-switch",
+ "order": 112,
+ "minutes": 15,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Parmağınla ışık yak",
+  "en": "A light for your fingertip"
+ },
+ "summary": {
+  "tr": "Parmağından geçen 5 mikroamper, bir LED'i yakmaya yeter.",
+  "en": "The 5 microamperes that pass through a finger are enough to switch an LED."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light for your fingertip",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     114.35,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 270
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     123.48,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/bc517",
+    "at": [
+     137.5,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "finger",
+    "item": "generic/resistor",
+    "at": [
+     152.45,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "touch",
+    "item": "generic/push-button-6mm",
+    "at": [
+     162.61,
+     26.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L+24"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED'i transistöre bağla",
+    "en": "Connect the LED to the transistor"
+   },
+   "text": {
+    "tr": "LED'in akımı 270 Ω dirençten, sonra BC517'nin C bacağından E bacağına geçer. B bacağına akım girmezse buradan hiçbir şey geçmez.",
+    "en": "The current of the LED passes the 270 Ω resistor and then goes from leg C of the BC517 to leg E. As long as no current enters leg B, nothing gets through."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "q1",
+     "E"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Parmağın yerine 1 MΩ",
+    "en": "1 MΩ stands for the finger"
+   },
+   "text": {
+    "tr": "Parmağın iki tel arasında aşağı yukarı 1 milyon ohm direnç gösterir. Çizimde onun yerini 1 MΩ direnç ve düğme tutar. Gerçekte ikisini de takma: artı raydan ve B'den gelen iki çıplak telin uçlarına aynı anda dokun.",
+    "en": "Between two wires a finger has roughly 1 million ohms. In the drawing a 1 MΩ resistor and a button play its part. In real life leave both out and touch the bare ends of two wires, one from the plus rail and one from B."
+   },
+   "pins": [
+    [
+     "finger",
+     "1"
+    ],
+    [
+     "finger",
+     "2"
+    ],
+    [
+     "touch",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Akımları karşılaştır",
+    "en": "Compare the currents"
+   },
+   "text": {
+    "tr": "B'ye (6 − 1,2) V / 1 MΩ = 0,0048 mA girer, LED'den 11 mA geçer: 2000 kattan fazla. BC517'nin içinde arka arkaya iki transistör var, buna Darlington denir.",
+    "en": "(6 − 1.2) V / 1 MΩ = 0.0048 mA go into B, and 11 mA flow through the LED: more than 2000 times as much. A BC517 holds two transistors, one behind the other. This is called a Darlington."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "BC517 yerine akımı 200 kat büyüten bir BC547 taksan ne olur?",
+    "en": "What if you use a BC547, which makes a current 200 times bigger?"
+   },
+   "answer": {
+    "tr": "0,005 mA × 200 = 1 mA olur. LED çok sönük yanar; parmak için arka arkaya iki transistör gerekir.",
+    "en": "0.005 mA × 200 = 1 mA. The LED would be very dim; a finger needs two transistors in a row."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "touch": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   },
+   "milliamps": {
+    "finger.2": [
+     0.0045,
+     0.0051
+    ],
+    "led.A": [
+     10.9,
+     11.9
+    ]
+   }
+  },
+  {
+   "hold": {
+    "touch": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,817 @@
+{
+ "id": "pocket-calculator",
+ "order": 156,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hesap makinesi",
+  "en": "Pocket calculator"
+ },
+ "summary": {
+  "tr": "Tuş takımında yaz, LCD'de oku: toplama, çıkarma, çarpma, bölme.",
+  "en": "Type on a keypad, read the LCD: it adds, subtracts, multiplies and divides."
+ },
+ "project": {
+  "format": 1,
+  "name": "Pocket calculator",
+  "items": [
+   {
+    "uid": "mega",
+    "item": "arduino/mega-2560-rev3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pad",
+    "item": "generic/keypad-4x4",
+    "at": [
+     20,
+     -134
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     141.95,
+     0.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "pad",
+     "R1"
+    ],
+    "to": [
+     "mega",
+     "D9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "pad",
+     "R2"
+    ],
+    "to": [
+     "mega",
+     "D8"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "pad",
+     "R3"
+    ],
+    "to": [
+     "mega",
+     "D7"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "pad",
+     "R4"
+    ],
+    "to": [
+     "mega",
+     "D6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "pad",
+     "C1"
+    ],
+    "to": [
+     "mega",
+     "D5"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "pad",
+     "C2"
+    ],
+    "to": [
+     "mega",
+     "D4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "pad",
+     "C3"
+    ],
+    "to": [
+     "mega",
+     "D3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "pad",
+     "C4"
+    ],
+    "to": [
+     "mega",
+     "D2"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "mega",
+     "GND5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "mega",
+     "5V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "mega",
+     "D20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "mega",
+     "D21"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tuş takımını bağla",
+    "en": "Connect the keypad"
+   },
+   "text": {
+    "tr": "16 tuş yalnız 8 pinle okunur: 4 satır, 4 sütun. Kütüphane sütunları sırayla 0 yapar ve hangi satırın da 0 olduğuna bakar; kesiştikleri yerdeki tuş basılıdır.",
+    "en": "Eight pins are enough for 16 keys: 4 rows and 4 columns. The library makes one column after the other 0 and looks which row becomes 0 too; the key where they cross is pressed."
+   },
+   "pins": [
+    [
+     "pad",
+     "R1"
+    ],
+    [
+     "pad",
+     "R4"
+    ],
+    [
+     "pad",
+     "C1"
+    ],
+    [
+     "pad",
+     "C4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Mega'da I2C pinleri D20 (SDA) ve D21'dir (SCL), Uno'daki gibi A4 ve A5 değil.",
+    "en": "On a Mega the I2C pins are D20 (SDA) and D21 (SCL), not A4 and A5 as on an Uno."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "mega",
+     "D20"
+    ],
+    [
+     "mega",
+     "D21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hesapla",
+    "en": "Do some sums"
+   },
+   "text": {
+    "tr": "A toplar, B çıkarır, C çarpar, D böler. # sonucu verir, * her şeyi siler.",
+    "en": "A adds, B subtracts, C multiplies and D divides. # gives the result, * clears everything."
+   },
+   "pins": [
+    [
+     "pad",
+     "R4"
+    ],
+    [
+     "pad",
+     "C3"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Keypad.h>\n#include <LiquidCrystal_I2C.h>\n\nchar keys[4][4] = {\n  {'1', '2', '3', '+'},\n  {'4', '5', '6', '-'},\n  {'7', '8', '9', 'x'},\n  {'C', '0', '=', '/'}\n};\nbyte rowPins[4] = {9, 8, 7, 6};\nbyte colPins[4] = {5, 4, 3, 2};\nKeypad pad(makeKeymap(keys), rowPins, colPins, 4, 4);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nString number = \"\";   // şu an yazılan sayı\ndouble total = 0;\nchar sign = '+';      // sıradaki sayıyla ne yapılacak\n\nvoid clear() {\n  number = \"\";\n  total = 0;\n  sign = '+';\n  lcd.clear();\n}\n\n// Bekleyen işlemi yap. Sıfıra bölünürse false.\nbool calculate() {\n  double n = number.toFloat();\n  number = \"\";\n  if (sign == '+') total += n;\n  if (sign == '-') total -= n;\n  if (sign == 'x') total *= n;\n  if (sign == '/') {\n    if (n == 0) return false;\n    total /= n;\n  }\n  return true;\n}\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  char key = pad.getKey();\n  if (!key) return;\n  if (key == 'C') return clear();\n\n  if (isDigit(key)) {\n    if (number.length() == 7) return;     // daha uzununu kart tam saklayamaz\n    number += key;\n    lcd.print(key);\n  } else if (number.length() > 0) {       // işaretten önce bir sayı gerekir\n    bool fine = calculate();\n    if (fine && key != '=') {\n      sign = key;\n      lcd.print(key);\n      return;\n    }\n    lcd.setCursor(0, 1);\n    if (fine) lcd.print(total, total == (long)total ? 0 : 3);\n    else lcd.print(\"Sifira bolunmez\");\n    pad.waitForKey();                     // sonuç, bir tuşa basana kadar kalır\n    clear();\n  }\n}\n",
+  "en": "#include <Keypad.h>\n#include <LiquidCrystal_I2C.h>\n\nchar keys[4][4] = {\n  {'1', '2', '3', '+'},\n  {'4', '5', '6', '-'},\n  {'7', '8', '9', 'x'},\n  {'C', '0', '=', '/'}\n};\nbyte rowPins[4] = {9, 8, 7, 6};\nbyte colPins[4] = {5, 4, 3, 2};\nKeypad pad(makeKeymap(keys), rowPins, colPins, 4, 4);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nString number = \"\";   // the number that is being typed\ndouble total = 0;\nchar sign = '+';      // what to do with the next number\n\nvoid clear() {\n  number = \"\";\n  total = 0;\n  sign = '+';\n  lcd.clear();\n}\n\n// Do what is waiting. False after a division by zero.\nbool calculate() {\n  double n = number.toFloat();\n  number = \"\";\n  if (sign == '+') total += n;\n  if (sign == '-') total -= n;\n  if (sign == 'x') total *= n;\n  if (sign == '/') {\n    if (n == 0) return false;\n    total /= n;\n  }\n  return true;\n}\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  char key = pad.getKey();\n  if (!key) return;\n  if (key == 'C') return clear();\n\n  if (isDigit(key)) {\n    if (number.length() == 7) return;     // the board cannot keep longer ones exactly\n    number += key;\n    lcd.print(key);\n  } else if (number.length() > 0) {       // there has to be a number before a sign\n    bool fine = calculate();\n    if (fine && key != '=') {\n      sign = key;\n      lcd.print(key);\n      return;\n    }\n    lcd.setCursor(0, 1);\n    if (fine) lcd.print(total, total == (long)total ? 0 : 3);\n    else lcd.print(\"Not by zero\");\n    pad.waitForKey();                     // the result stays until you press a key\n    clear();\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "2+3x4 yazınca neden 14 değil 20 çıkıyor?",
+    "en": "Why does 2+3x4 give 20 and not 14?"
+   },
+   "answer": {
+    "tr": "Program soldan sağa gider: önce 5, sonra 20. Basit hesap makineleri de böyledir. Çarpmayı öne almak için bütün satırı saklayıp sonra çözmek gerekir.",
+    "en": "The program goes from left to right: first 5, then 20. Simple calculators do the same. To multiply first it would have to keep the whole line and work it out at the end."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.3
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      3
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "12+34",
+     "46"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      13
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      12
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      8
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      15
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "7/4",
+     "1.750"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      12
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      3
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      11
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      4
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "2+3x4",
+     "20"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      12
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      10
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      7
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      14
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "9-12",
+     "-3"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      12
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      5
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      15
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      13
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {
+     "closed": [
+      3
+     ]
+    }
+   },
+   "run": 0.06
+  },
+  {
+   "hold": {
+    "pad": {}
+   },
+   "run": 0.06
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "5/0",
+     "Not by zero"
+    ]
+   }
+  }
+ ]
+}

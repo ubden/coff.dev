@@ -1,0 +1,372 @@
+{
+ "id": "pico-button-jobs",
+ "order": 252,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Tek düğme, üç iş",
+  "en": "One button, three jobs"
+ },
+ "summary": {
+  "tr": "Bir kez bas, iki kez bas ya da basılı tut: program üçünü ayırt eder.",
+  "en": "Click, click twice or hold: the program tells the three apart."
+ },
+ "project": {
+  "format": 1,
+  "name": "One button, three jobs",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "yellow",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     81.95,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     91.08,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     117.51,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b32"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki LED",
+    "en": "Two LEDs"
+   },
+   "text": {
+    "tr": "Sarı LED GP15'e, kırmızı LED GP14'e 470 Ω dirençle bağlanır. Tek basış sarıyı, çift basış kırmızıyı yakar ya da söndürür; basılı tutmak ikisini de söndürür.",
+    "en": "The yellow LED goes to GP15 and the red one to GP14, each through 470 Ω. One click switches the yellow one, two clicks the red one, and holding turns both off."
+   },
+   "pins": [
+    [
+     "yellow",
+     "A"
+    ],
+    [
+     "red",
+     "A"
+    ],
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme",
+    "en": "The button"
+   },
+   "text": {
+    "tr": "Düğme ortadaki yarığın üstüne, 46. ve 48. sütunlara oturur. Bir yanı GP16'ya, öbür yanı GND'ye gider.",
+    "en": "The button sits across the gap in the middle, in columns 46 and 48. One side goes to GP16, the other to GND."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Program zamana bakar",
+    "en": "The program looks at the time"
+   },
+   "text": {
+    "tr": "0,6 saniye basılı kalan düğme \"tutma\" sayılır. Bırakınca program 0,25 saniye ikinci basışı bekler; bu yüzden tek basış biraz geç anlaşılır.",
+    "en": "A button that stays down for 0.6 seconds counts as held. After you let go, the program waits 0.25 seconds for a second click, so a single one is understood a little late."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "enum Press { NOTHING, CLICK, DOUBLE_CLICK, HOLD };\n\nclass Button {\n  public:\n    Button(int pin) : pin(pin) {}\n\n    void begin() {\n      pinMode(pin, INPUT_PULLUP);\n    }\n\n    // her turda çağır, ne olduğunu söyler\n    Press look() {\n      unsigned long passed = millis() - changed;\n      bool down = digitalRead(pin) == LOW;\n      if (down != wasDown && passed > 20) {  // daha kısası, titreyen kontaktır\n        wasDown = down;\n        changed = millis();\n        if (down) held = false;\n        else if (!held) clicks++;\n        return NOTHING;\n      }\n      if (wasDown && !held && passed > 600) {\n        held = true;\n        clicks = 0;\n        return HOLD;\n      }\n      if (!wasDown && clicks > 0 && passed > 250) {\n        Press answer = clicks == 1 ? CLICK : DOUBLE_CLICK;\n        clicks = 0;\n        return answer;\n      }\n      return NOTHING;\n    }\n\n  private:\n    int pin;\n    bool wasDown = false;\n    bool held = false;\n    int clicks = 0;\n    unsigned long changed = 0;\n};\n\nconst int YELLOW_PIN = 15;\nconst int RED_PIN = 14;\nButton button(16);\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(YELLOW_PIN, OUTPUT);\n  pinMode(RED_PIN, OUTPUT);\n  button.begin();\n}\n\nvoid loop() {\n  switch (button.look()) {\n    case CLICK:\n      Serial.println(\"bir kez\");\n      digitalWrite(YELLOW_PIN, !digitalRead(YELLOW_PIN));\n      break;\n    case DOUBLE_CLICK:\n      Serial.println(\"iki kez\");\n      digitalWrite(RED_PIN, !digitalRead(RED_PIN));\n      break;\n    case HOLD:\n      Serial.println(\"basılı\");\n      digitalWrite(YELLOW_PIN, LOW);\n      digitalWrite(RED_PIN, LOW);\n      break;\n    default:\n      break;\n  }\n  delay(5);\n}\n",
+  "en": "enum Press { NOTHING, CLICK, DOUBLE_CLICK, HOLD };\n\nclass Button {\n  public:\n    Button(int pin) : pin(pin) {}\n\n    void begin() {\n      pinMode(pin, INPUT_PULLUP);\n    }\n\n    // call it in every round, it tells what happened\n    Press look() {\n      unsigned long passed = millis() - changed;\n      bool down = digitalRead(pin) == LOW;\n      if (down != wasDown && passed > 20) {  // anything shorter is a bouncing contact\n        wasDown = down;\n        changed = millis();\n        if (down) held = false;\n        else if (!held) clicks++;\n        return NOTHING;\n      }\n      if (wasDown && !held && passed > 600) {\n        held = true;\n        clicks = 0;\n        return HOLD;\n      }\n      if (!wasDown && clicks > 0 && passed > 250) {\n        Press answer = clicks == 1 ? CLICK : DOUBLE_CLICK;\n        clicks = 0;\n        return answer;\n      }\n      return NOTHING;\n    }\n\n  private:\n    int pin;\n    bool wasDown = false;\n    bool held = false;\n    int clicks = 0;\n    unsigned long changed = 0;\n};\n\nconst int YELLOW_PIN = 15;\nconst int RED_PIN = 14;\nButton button(16);\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(YELLOW_PIN, OUTPUT);\n  pinMode(RED_PIN, OUTPUT);\n  button.begin();\n}\n\nvoid loop() {\n  switch (button.look()) {\n    case CLICK:\n      Serial.println(\"one click\");\n      digitalWrite(YELLOW_PIN, !digitalRead(YELLOW_PIN));\n      break;\n    case DOUBLE_CLICK:\n      Serial.println(\"two clicks\");\n      digitalWrite(RED_PIN, !digitalRead(RED_PIN));\n      break;\n    case HOLD:\n      Serial.println(\"held\");\n      digitalWrite(YELLOW_PIN, LOW);\n      digitalWrite(RED_PIN, LOW);\n      break;\n    default:\n      break;\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İkinci bir düğme eklemek için ne kadar kod gerekir?",
+    "en": "How much code does a second button need?"
+   },
+   "answer": {
+    "tr": "Çok az: Button second(17); yazarsın, sınıfın içindeki her şey ona da çalışır. Her düğme kendi zamanını ve sayısını tutar.",
+    "en": "Very little: write Button second(17); and everything in the class works for it too. Each button keeps its own times and counts."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "yellow": false,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.15,
+   "unsaid": "one click",
+   "lit": {
+    "yellow": false
+   }
+  },
+  {
+   "run": 0.2,
+   "said": "one click",
+   "lit": {
+    "yellow": true,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.35,
+   "said": "two clicks",
+   "unsaid": "one click",
+   "lit": {
+    "yellow": true,
+    "red": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5,
+   "unsaid": "held",
+   "lit": {
+    "yellow": true,
+    "red": true
+   }
+  },
+  {
+   "run": 0.2,
+   "said": "held",
+   "lit": {
+    "yellow": false,
+    "red": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "unsaid": [
+    "one click",
+    "held"
+   ]
+  }
+ ]
+}

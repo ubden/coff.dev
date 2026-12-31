@@ -1,0 +1,289 @@
+{
+ "id": "wifi-ranking",
+ "order": 211,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "En güçlü ağ hangisi?",
+  "en": "Which network is strongest?"
+ },
+ "summary": {
+  "tr": "Kart çevredeki WiFi ağlarını dinler ve ekranda güçlüden zayıfa sıralar.",
+  "en": "The board listens for the WiFi networks around it and lists them on a display, the strongest first."
+ },
+ "project": {
+  "format": 1,
+  "name": "Which network is strongest?",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     62.33,
+     42.075
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "neighbour",
+    "item": "seeed/xiao-esp32c3",
+    "at": [
+     -51.78,
+     0.745
+    ],
+    "rot": 0,
+    "code": "#include <WiFi.h>\n\nvoid setup() {\n  pinMode(D10, OUTPUT);\n  digitalWrite(D10, WiFi.softAP(\"Coff-Guest\"));\n}\n\nvoid loop() {}"
+   },
+   {
+    "uid": "onair",
+    "item": "seeed/grove-led",
+    "at": [
+     -52.89,
+     41.205
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "D22"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "D21"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "neighbour",
+     "3V3"
+    ],
+    "to": [
+     "onair",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "neighbour",
+     "GND"
+    ],
+    "to": [
+     "onair",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "neighbour",
+     "D10"
+    ],
+    "to": [
+     "onair",
+     "SIG"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "OLED ekran 3,3 V ile çalışır. SDA D21'e, SCL D22'ye gider.",
+    "en": "The OLED works with 3.3 V. SDA goes to D21, SCL to D22."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yanına bir komşu koy",
+    "en": "Add a neighbour"
+   },
+   "text": {
+    "tr": "Küçük XIAO kartının tek işi Coff-Guest adında şifresiz bir ağ açmaktır; ağ açılınca LED modülü yanar. Kendi USB kablosu vardır, iki kart arasında kablo yoktur. Evde bu işi komşuların modemi yapar.",
+    "en": "All the small XIAO does is open a network called Coff-Guest, without a password; its LED module lights up when the network is there. It has a USB cable of its own, and no wire joins the two boards. At home the routers of your neighbours do this job."
+   },
+   "pins": [
+    [
+     "neighbour",
+     "D10"
+    ],
+    [
+     "onair",
+     "SIG"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dinle",
+    "en": "Listen"
+   },
+   "text": {
+    "tr": "Program bütün kanalları sırayla dinler, bu yaklaşık 2 saniye sürer. Simülatörde Coff-Guest ile hep açık olan Coff-WiFi ağını görürsün, evde komşularınkini. Yeniden dinletmek için karttaki BOOT düğmesine bas.",
+    "en": "The program listens on one channel after the other, which takes about 2 seconds. In the simulator you see Coff-Guest and Coff-WiFi, which is always there; at home you see the networks around you. Press the BOOT button on the board to listen again."
+   },
+   "pins": [
+    [
+     "esp",
+     "D21"
+    ],
+    [
+     "esp",
+     "D22"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayıyı oku",
+    "en": "Read the number"
+   },
+   "text": {
+    "tr": "Güç dBm ile ölçülür ve eksi bir sayıdır: 0'a yakın olan güçlüdür. -50 çok iyi, -70 yeterli, -85 ise kopup duran bir bağlantı demektir.",
+    "en": "The strength is measured in dBm and is below zero: closer to 0 is stronger. -50 is very good, -70 is enough, and at -85 the connection keeps breaking off."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = 0;  // karttaki BOOT düğmesi\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid scan() {\n  int found = WiFi.scanNetworks();  // en güçlüsü başta gelir\n  display.clearDisplay();\n  for (int i = 0; i < found; i++) {\n    int strength = WiFi.RSSI(i);\n    bool open = WiFi.encryptionType(i) == WIFI_AUTH_OPEN;\n    Serial.printf(\"%d. %s, %d dBm, %s\\n\", i + 1, WiFi.SSID(i).c_str(), strength, open ? \"şifresiz\" : \"şifreli\");\n    if (i >= 5) continue;  // ekrana beşi sığar\n    display.setCursor(0, i * 13);\n    display.print(WiFi.SSID(i).substring(0, 12));\n    int bar = map(constrain(strength, -90, -30), -90, -30, 1, 48);\n    display.fillRect(80, i * 13, bar, 7, SSD1306_WHITE);\n  }\n  display.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  WiFi.mode(WIFI_STA);\n  scan();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) scan();\n  delay(20);\n}\n",
+  "en": "#include <WiFi.h>\n#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nconst int BUTTON_PIN = 0;  // the BOOT button on the board\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid scan() {\n  int found = WiFi.scanNetworks();  // the strongest one comes first\n  display.clearDisplay();\n  for (int i = 0; i < found; i++) {\n    int strength = WiFi.RSSI(i);\n    bool open = WiFi.encryptionType(i) == WIFI_AUTH_OPEN;\n    Serial.printf(\"%d. %s, %d dBm, %s\\n\", i + 1, WiFi.SSID(i).c_str(), strength, open ? \"open\" : \"locked\");\n    if (i >= 5) continue;  // five fit on the display\n    display.setCursor(0, i * 13);\n    display.print(WiFi.SSID(i).substring(0, 12));\n    int bar = map(constrain(strength, -90, -30), -90, -30, 1, 48);\n    display.fillRect(80, i * 13, bar, 7, SSD1306_WHITE);\n  }\n  display.display();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  WiFi.mode(WIFI_STA);\n  scan();\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) scan();\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Modemi evin neresine koymak iyidir?",
+    "en": "Where in the house should the router stand?"
+   },
+   "answer": {
+    "tr": "Ortasına ve yükseğe. Duvarlar, su dolu akvaryum ve metal dolap sinyali zayıflatır. Kartla odaları gezip sayıları karşılaştırabilirsin.",
+    "en": "In the middle and high up. Walls, an aquarium full of water and metal cupboards make the signal weaker. Walk through the rooms with the board and compare the numbers."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 3.5,
+   "said": [
+    "1. Coff-Guest",
+    "open",
+    "2. Coff-WiFi",
+    "locked"
+   ],
+   "changed": [
+    "oled"
+   ],
+   "volts": {
+    "neighbour.D10": [
+     3,
+     3.4
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "unsaid": "Coff"
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 3,
+   "said": [
+    "1. Coff-Guest",
+    "2. Coff-WiFi"
+   ]
+  }
+ ]
+}

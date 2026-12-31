@@ -1,0 +1,462 @@
+{
+ "id": "pico-oled-menu",
+ "order": 268,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ekranda menü",
+  "en": "A menu on the display"
+ },
+ "summary": {
+  "tr": "Bir düğme satır seçer, öteki seçileni yapar: lamba, zar, bellek.",
+  "en": "One button picks a line, the other does it: lamp, dice, memory."
+ },
+ "project": {
+  "format": 1,
+  "name": "A menu on the display",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "next",
+    "item": "generic/push-button-6mm",
+    "at": [
+     87.03,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ok",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     122.59,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     131.72,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     8.9,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "b48"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a53"
+    ],
+    "to": [
+     "bb",
+     "L-43"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "SDA GP4'e, SCL GP5'e gider; gücünü 3,3V alt raydan alır. ssd1306.py dosyasını karta yükle.",
+    "en": "SDA goes to GP4 and SCL to GP5; the 3.3V rail below feeds it. Put the file ssd1306.py on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki düğme, bir lamba",
+    "en": "Two buttons and a lamp"
+   },
+   "text": {
+    "tr": "34. sütundaki düğme GP15'e bağlıdır ve sonraki satıra geçer. 40. sütundaki GP14'tedir ve seçileni yapar. Sarı LED GP13'tedir.",
+    "en": "The button in column 34 is on GP15 and goes to the next line. The one in column 40 is on GP14 and does what is chosen. The yellow LED is on GP13."
+   },
+   "pins": [
+    [
+     "next",
+     "1"
+    ],
+    [
+     "ok",
+     "1"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP14"
+    ],
+    [
+     "pico",
+     "GP13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fonksiyonlar da listeye girer",
+    "en": "Functions fit in a list too"
+   },
+   "text": {
+    "tr": "MENU her satırın adını ve yapacağı işi yan yana tutar. İşin adını parantezsiz yazınca fonksiyon çalışmaz, yalnız saklanır; job() yazınca çalışır.",
+    "en": "MENU keeps the name of each line next to its job. Written without brackets, the function is only stored; it runs at job()."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import gc\nfrom random import randint\nfrom time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\nnext_button = Pin(15, Pin.IN, Pin.PULL_UP)\nok_button = Pin(14, Pin.IN, Pin.PULL_UP)\nlamp = Pin(13, Pin.OUT)\n\n\ndef switch_lamp():\n    lamp.toggle()\n    return \"yandi\" if lamp.value() else \"sondu\"\n\n\ndef roll_dice():\n    return str(randint(1, 6))\n\n\ndef free_memory():\n    gc.collect()\n    return str(gc.mem_free() // 1024) + \" KB\"\n\n\n# ekranın yazı tipinde ş ve ı gibi harfler yok, bu yüzden Bos bellek\nMENU = [\n    (\"Lamba\", switch_lamp),\n    (\"Zar at\", roll_dice),\n    (\"Bos bellek\", free_memory),\n]\n\n\ndef draw(chosen, answer):\n    screen.fill(0)\n    for line, (name, job) in enumerate(MENU):\n        y = line * 14\n        if line == chosen:\n            screen.fill_rect(0, y, 128, 12, 1)         # seçilen satır beyaz zemin üstünde\n        screen.text(name, 4, y + 2, 0 if line == chosen else 1)\n    screen.text(answer, 4, 52)\n    screen.show()\n\n\ndef clicked(button):\n    if button.value() == 1:\n        return False\n    while button.value() == 0:     # bırakılana kadar bekle\n        sleep_ms(10)\n    sleep_ms(20)\n    return True\n\n\nchosen = 0\ndraw(chosen, \"\")\nwhile True:\n    if clicked(next_button):\n        chosen = (chosen + 1) % len(MENU)\n        draw(chosen, \"\")\n    if clicked(ok_button):\n        name, job = MENU[chosen]\n        answer = job()\n        print(name, \"->\", answer)\n        draw(chosen, answer)\n    sleep_ms(10)\n",
+  "en": "import gc\nfrom random import randint\nfrom time import sleep_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5)))\nnext_button = Pin(15, Pin.IN, Pin.PULL_UP)\nok_button = Pin(14, Pin.IN, Pin.PULL_UP)\nlamp = Pin(13, Pin.OUT)\n\n\ndef switch_lamp():\n    lamp.toggle()\n    return \"on\" if lamp.value() else \"off\"\n\n\ndef roll_dice():\n    return str(randint(1, 6))\n\n\ndef free_memory():\n    gc.collect()\n    return str(gc.mem_free() // 1024) + \" KB\"\n\n\n# the font of the display has only plain letters, no ş or é\nMENU = [\n    (\"Lamp\", switch_lamp),\n    (\"Dice\", roll_dice),\n    (\"Free memory\", free_memory),\n]\n\n\ndef draw(chosen, answer):\n    screen.fill(0)\n    for line, (name, job) in enumerate(MENU):\n        y = line * 14\n        if line == chosen:\n            screen.fill_rect(0, y, 128, 12, 1)         # the chosen line on a white bar\n        screen.text(name, 4, y + 2, 0 if line == chosen else 1)\n    screen.text(answer, 4, 52)\n    screen.show()\n\n\ndef clicked(button):\n    if button.value() == 1:\n        return False\n    while button.value() == 0:     # wait until it is released\n        sleep_ms(10)\n    sleep_ms(20)\n    return True\n\n\nchosen = 0\ndraw(chosen, \"\")\nwhile True:\n    if clicked(next_button):\n        chosen = (chosen + 1) % len(MENU)\n        draw(chosen, \"\")\n    if clicked(ok_button):\n        name, job = MENU[chosen]\n        answer = job()\n        print(name, \"->\", answer)\n        draw(chosen, answer)\n    sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Menüye dördüncü bir iş nasıl eklenir?",
+    "en": "How do you add a fourth job?"
+   },
+   "answer": {
+    "tr": "Bir metin döndüren yeni bir fonksiyon yazar ve MENU listesine adıyla birlikte bir satır eklersin. draw ve döngü değişmez.",
+    "en": "Write a new function that returns a text and add a line with its name to MENU. draw and the loop stay the same."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "changed": [
+    "oled"
+   ],
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "ok": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "ok": {}
+   },
+   "run": 0.2,
+   "said": "Lamp -> on",
+   "lit": {
+    "lamp": true
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.2,
+   "unsaid": "->",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "ok": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "ok": {}
+   },
+   "run": 0.2,
+   "said": "Dice -> ",
+   "lit": {
+    "lamp": true
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "next": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "next": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "ok": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "ok": {}
+   },
+   "run": 0.2,
+   "said": [
+    "Free memory -> ",
+    " KB"
+   ],
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

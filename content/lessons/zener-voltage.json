@@ -1,0 +1,348 @@
+{
+ "id": "zener-voltage",
+ "order": 115,
+ "minutes": 15,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Gerilimi tutan diyot",
+  "en": "A diode that holds 5 volts"
+ },
+ "summary": {
+  "tr": "Zener diyot 9 V'tan 5 V yapar, ama yalnız küçük yükler için.",
+  "en": "A Zener diode makes 5 V out of 9 V, but only for small loads."
+ },
+ "project": {
+  "format": 1,
+  "name": "A diode that holds 5 volts",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     106.73,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "zener",
+    "item": "vishay/bzx55c5v1",
+    "at": [
+     116.89,
+     36.35
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "light",
+    "item": "generic/push-button-6mm",
+    "at": [
+     134.67,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "small",
+    "item": "generic/resistor",
+    "at": [
+     139.75,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "heavy",
+    "item": "generic/push-button-6mm",
+    "at": [
+     154.99,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "big",
+    "item": "generic/resistor",
+    "at": [
+     160.07,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "j24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Direnç ve zener",
+    "en": "The resistor and the Zener"
+   },
+   "text": {
+    "tr": "Zener'in çizgili ucu (K) artı tarafa bakar: ters durur. Gerilim 5,1 V'u geçmek isteyince akımı içinden geçirir. 470 Ω bu akımı 8 mA'de tutar.",
+    "en": "The end of the Zener with the stripe (K) points to plus, so it sits backwards. When the voltage wants to rise above 5.1 V, it lets current through. The 470 Ω keep that at 8 mA."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "zener",
+     "K"
+    ],
+    [
+     "zener",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Küçük yük",
+    "en": "A small load"
+   },
+   "text": {
+    "tr": "Soldaki düğme 2,2 kΩ bağlar. Yük 2,3 mA alır, zener'e 6 mA kalır ve gerilim yerinde durur.",
+    "en": "The left button connects 2.2 kΩ. The load takes 2.3 mA, 6 mA are left for the Zener and the voltage stays where it is."
+   },
+   "pins": [
+    [
+     "light",
+     "1"
+    ],
+    [
+     "small",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Büyük yük",
+    "en": "A big load"
+   },
+   "text": {
+    "tr": "Sağdaki düğme 330 Ω bağlar. Zener'e akım kalmaz, iki direnç gerilimi bölüşür: 9 × 330 / 800 = 3,7 V. Multimetreyi zener'in K ucuna koy ve gör.",
+    "en": "The right button connects 330 Ω. No current is left for the Zener and the two resistors share the voltage: 9 × 330 / 800 = 3.7 V. Put the multimeter on K of the Zener and see."
+   },
+   "pins": [
+    [
+     "heavy",
+     "1"
+    ],
+    [
+     "big",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Hiç yük yokken pil neden yine boşalır?",
+    "en": "Why does the battery run down even without a load?"
+   },
+   "answer": {
+    "tr": "8 mA zener'den boşa akar. Bu yüzden zener, ölçü gerilimi üretmek için iyidir, bir devreyi pille beslemek için değil.",
+    "en": "8 mA flow through the Zener for nothing. So a Zener is good for making a voltage to compare with, not for running a circuit from a battery."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "volts": {
+    "zener.K": [
+     5.05,
+     5.35
+    ]
+   },
+   "milliamps": {
+    "zener.K": [
+     7.6,
+     8.5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "zener.K": [
+     5,
+     5.25
+    ]
+   },
+   "milliamps": {
+    "small.1": [
+     2.2,
+     2.45
+    ],
+    "zener.K": [
+     5.4,
+     6.4
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {},
+    "heavy": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "zener.K": [
+     3.6,
+     3.8
+    ]
+   },
+   "milliamps": {
+    "zener.K": [
+     -0.01,
+     0.1
+    ],
+    "big.1": [
+     10.8,
+     11.7
+    ]
+   }
+  }
+ ]
+}

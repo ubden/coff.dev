@@ -1,0 +1,492 @@
+{
+ "id": "unknown-resistor",
+ "order": 121,
+ "minutes": 25,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bilinmeyen direnci bul",
+  "en": "Find the unknown resistor"
+ },
+ "summary": {
+  "tr": "Düğmeyi iki ışığın yer değiştirdiği noktaya çevir, direncin değerini oradan hesapla.",
+  "en": "Turn the knob to where the two lights change places and work out the resistor from there."
+ },
+ "project": {
+  "format": 1,
+  "name": "Find the unknown resistor",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     96.57,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "low",
+    "item": "generic/led-5mm",
+    "at": [
+     105.7,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     114.35,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "high",
+    "item": "generic/led-5mm",
+    "at": [
+     113.32,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lm358p",
+    "at": [
+     124.71,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     134.65,
+     21.66
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "known",
+    "item": "generic/resistor",
+    "at": [
+     144.83,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "unknown",
+    "item": "generic/resistor",
+    "at": [
+     154.99,
+     36.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c6"
+    ],
+    "to": [
+     "bb",
+     "c12"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "c24"
+    ],
+    "to": [
+     "bb",
+     "c13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b18"
+    ],
+    "to": [
+     "bb",
+     "b14"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "g13"
+    ],
+    "to": [
+     "bb",
+     "g14"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki bölücü yan yana",
+    "en": "Two dividers side by side"
+   },
+   "text": {
+    "tr": "Sağda bildiğin 10 kΩ ile aradığın direnç var; ortaları çipin IN1− bacağına gider. Potansiyometre ikinci bölücüdür, ortası IN1+'ya gider. Buna Wheatstone köprüsü denir.",
+    "en": "On the right are 10 kΩ that you know and the resistor you are looking for; their middle goes to IN1−. The potentiometer is the second divider, and its middle goes to IN1+. This is called a Wheatstone bridge."
+   },
+   "pins": [
+    [
+     "known",
+     "2"
+    ],
+    [
+     "unknown",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çip farkı büyütür",
+    "en": "The chip magnifies the difference"
+   },
+   "text": {
+    "tr": "LM358 iki ortanın farkını binlerce kat büyütür. Düğmenin gerilimi düşükse çıkış aşağı iner ve kırmızı yanar, yüksekse yukarı çıkar ve yeşil yanar.",
+    "en": "An LM358 makes the difference between the two middles many thousand times bigger. If the voltage of the knob is lower, its output goes down and red is on; if it is higher, the output goes up and green is on."
+   },
+   "pins": [
+    [
+     "chip",
+     "IN1+"
+    ],
+    [
+     "chip",
+     "IN1-"
+    ],
+    [
+     "chip",
+     "OUT1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dengeyi bul",
+    "en": "Find the balance"
+   },
+   "text": {
+    "tr": "Işıklar, düğme yolun yüzde 32'sindeyken yer değiştirir: orta bacakta 6 V'un 1,92 V'u vardır. Orada iki bölücü aynı oranda böler: 10 kΩ × 32 / 68 = 4,7 kΩ. Aradığın direnç budur.",
+    "en": "The lights change places with the knob at 32 percent of its way, where its middle leg has 1.92 of the 6 V. There both dividers share in the same proportion: 10 kΩ × 32 / 68 = 4.7 kΩ. That is your resistor."
+   },
+   "pins": [
+    [
+     "low",
+     "A"
+    ],
+    [
+     "high",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pil yarı boşalıp 5 V verse sonuç değişir mi?",
+    "en": "Does the answer change when the battery is weak and gives 5 V?"
+   },
+   "answer": {
+    "tr": "Hayır. İki orta nokta aynı oranda düşer, denge aynı yerde kalır. Köprüler bu yüzden tartı ve termometrelerde kullanılır.",
+    "en": "No. Both middles fall in the same proportion, so the balance stays where it was. That is why scales and thermometers use bridges."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.2
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "low": true,
+    "high": false
+   },
+   "volts": {
+    "chip.IN1-": [
+     1.9,
+     1.94
+    ],
+    "chip.IN1+": [
+     1.16,
+     1.24
+    ]
+   },
+   "milliamps": {
+    "low.A": [
+     2.9,
+     3.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "low": false,
+    "high": true
+   },
+   "milliamps": {
+    "high.A": [
+     2.5,
+     3.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.31
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "low": true,
+    "high": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.33
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "low": false,
+    "high": true
+   }
+  }
+ ]
+}

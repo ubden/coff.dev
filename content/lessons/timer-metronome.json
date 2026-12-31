@@ -1,0 +1,351 @@
+{
+ "id": "timer-metronome",
+ "order": 204,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Şaşmayan metronom",
+  "en": "A metronome that keeps time"
+ },
+ "summary": {
+  "tr": "Hızı düğmeyle seç, donanım sayacı vuruşları hiç kaydırmadan versin.",
+  "en": "Set the speed with a knob, and a timer in the chip gives every beat exactly on time."
+ },
+ "project": {
+  "format": 1,
+  "name": "A metronome that keeps time",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "dfrobot/firebeetle-2-esp32-e",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     45.4,
+     3.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     55.03,
+     21.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     72.83,
+     40.88
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     81.25,
+     20.1
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     100.77,
+     40.88
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     109.9,
+     22.86
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_2"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND_2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GPIO34"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "GPIO16"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the knob"
+   },
+   "text": {
+    "tr": "Potansiyometrenin dış bacakları 3,3 V ile GND'ye, ortası GPIO34'e gider. Çevirdikçe hız dakikada 40 ile 180 vuruş arasında sekiz basamakta değişir.",
+    "en": "The outer legs of the potentiometer go to 3.3 V and GND, the middle one to GPIO34. Turning it changes the speed in eight steps, from 40 to 180 beats a minute."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "esp",
+     "GPIO34"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer ile LED",
+    "en": "The buzzer and the LED"
+   },
+   "text": {
+    "tr": "Buzzer 220 Ω dirençle GPIO4'e bağlanır, akım yaklaşık 12 mA olur. LED GPIO16'dadır; vuruşu duymanın yanında görürsün.",
+    "en": "The buzzer goes to GPIO4 through 220 Ω, which makes about 12 mA. The LED is on GPIO16: you see the beat as well as hear it."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ],
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "esp",
+     "GPIO16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayaç ne yapar?",
+    "en": "What the timer does"
+   },
+   "text": {
+    "tr": "Çipin içindeki sayaç saniyede bir milyon sayar. Hedefe varınca programı keser ve onBeat işlevini çalıştırır. loop() o sırada bekliyor olsa bile sayaç durmaz, bu yüzden vuruşlar kaymaz.",
+    "en": "A timer inside the chip counts a million times a second. When it reaches its goal it interrupts the program and runs onBeat. It goes on counting even while loop() waits, so the beats never drift."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO16"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int KNOB_PIN = 34;\nconst int BUZZER_PIN = 4;\nconst int LAMP_PIN = 16;\n\nhw_timer_t* timer;\nvolatile bool beat = false;\nint perMinute = 0;\n\nvoid ARDUINO_ISR_ATTR onBeat() {\n  beat = true;  // burada yalnız haber ver, işi loop() yapar\n}\n\nvoid setup() {\n  pinMode(LAMP_PIN, OUTPUT);\n  ledcAttach(BUZZER_PIN, 1000, 10);\n  timer = timerBegin(1000000);  // saniyede bir milyon\n  timerAttachInterrupt(timer, &onBeat);\n}\n\nvoid loop() {\n  int wanted = 40 + analogRead(KNOB_PIN) / 512 * 20;\n  if (wanted != perMinute) {\n    perMinute = wanted;\n    timerWrite(timer, 0);\n    timerAlarm(timer, 60000000 / perMinute, true, 0);  // her vuruşta yeniden\n  }\n  if (beat) {\n    beat = false;\n    digitalWrite(LAMP_PIN, HIGH);\n    ledcWriteTone(BUZZER_PIN, 1200);\n    delay(50);\n    ledcWriteTone(BUZZER_PIN, 0);\n    digitalWrite(LAMP_PIN, LOW);\n  }\n}\n",
+  "en": "const int KNOB_PIN = 34;\nconst int BUZZER_PIN = 4;\nconst int LAMP_PIN = 16;\n\nhw_timer_t* timer;\nvolatile bool beat = false;\nint perMinute = 0;\n\nvoid ARDUINO_ISR_ATTR onBeat() {\n  beat = true;  // only tell about it here, loop() does the work\n}\n\nvoid setup() {\n  pinMode(LAMP_PIN, OUTPUT);\n  ledcAttach(BUZZER_PIN, 1000, 10);\n  timer = timerBegin(1000000);  // a million a second\n  timerAttachInterrupt(timer, &onBeat);\n}\n\nvoid loop() {\n  int wanted = 40 + analogRead(KNOB_PIN) / 512 * 20;\n  if (wanted != perMinute) {\n    perMinute = wanted;\n    timerWrite(timer, 0);\n    timerAlarm(timer, 60000000 / perMinute, true, 0);  // again for every beat\n  }\n  if (beat) {\n    beat = false;\n    digitalWrite(LAMP_PIN, HIGH);\n    ledcWriteTone(BUZZER_PIN, 1200);\n    delay(50);\n    ledcWriteTone(BUZZER_PIN, 0);\n    digitalWrite(LAMP_PIN, LOW);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Aynı işi delay(600) ile yapsaydık neden kayardı?",
+    "en": "Why would it drift if we used delay(600) for this?"
+   },
+   "answer": {
+    "tr": "Buzzer'ın çalması ve programın kendisi de zaman alır. Bu süreler her vuruşa eklenir ve metronom giderek geri kalır.",
+    "en": "The tick and the program itself take time as well. That is added to every beat, and the metronome falls further and further behind."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 4.52,
+   "hertz": {
+    "esp.GPIO16": [
+     0.65,
+     0.68
+    ]
+   },
+   "lit": {
+    "lamp": true
+   },
+   "sounds": {
+    "buzzer": [
+     1180,
+     1220
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.45
+    }
+   },
+   "run": 4,
+   "hertz": {
+    "esp.GPIO16": [
+     1.64,
+     1.69
+    ]
+   },
+   "lit": {
+    "lamp": false
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 3,
+   "hertz": {
+    "esp.GPIO16": [
+     2.97,
+     3.03
+    ]
+   }
+  }
+ ]
+}

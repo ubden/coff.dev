@@ -1,0 +1,384 @@
+{
+ "id": "hand-washing-timer",
+ "order": 210,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "El yıkama sayacı",
+  "en": "A hand-washing timer"
+ },
+ "summary": {
+  "tr": "Düğmeye bas: sekiz mavi ışık 24 saniyede birer birer söner, sonunda hepsi yeşil yanar.",
+  "en": "Press the button: eight blue lights go out one by one in 24 seconds, then all of them turn green."
+ },
+ "project": {
+  "format": 1,
+  "name": "A hand-washing timer",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/d1-mini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     45.4,
+     -10
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     57.59,
+     12.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "diode",
+    "item": "vishay/1n4007",
+    "at": [
+     77.91,
+     4.17
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     95.69,
+     9.5
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "strip",
+    "item": "adafruit/neopixel-stick-8",
+    "at": [
+     106.8,
+     -40.16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "R+10"
+    ],
+    "to": [
+     "bb",
+     "j12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "strip",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "D1"
+    ],
+    "to": [
+     "bb",
+     "f19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "strip",
+     "DIN"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "R-18"
+    ],
+    "to": [
+     "strip",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işıkların gerilimini düşür",
+    "en": "Lower the voltage of the lights"
+   },
+   "text": {
+    "tr": "Bu ışıklar 1 için besleme geriliminin en az %70'ini ister. 5 voltta bu 3,5 V eder, ama kart yalnız 3,3 V verir. Çizgili ucu ışıklara bakan diyotta 0,8 volt kalır: ışıklar 4,2 voltla çalışır ve 2,9 volt onlara yeter.",
+    "en": "For a 1 these lights want at least 70% of their supply voltage. At 5 V that is 3.5 V, but the board only gives 3.3 V. The diode, with its ring towards the lights, keeps 0.8 V for itself: the lights run on 4.2 V, and then 2.9 V are enough."
+   },
+   "pins": [
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "diode",
+     "K"
+    ],
+    [
+     "strip",
+     "5V"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Veri hattını bağla",
+    "en": "Connect the data line"
+   },
+   "text": {
+    "tr": "D1 her ışığa hangi rengi alacağını söyler. 330 Ω direnç, bu hızlı işaretin kablonun ucundan geri yansımasını yumuşatır.",
+    "en": "D1 tells every light which colour to take. The 330 Ω resistor softens the echo of this fast signal at the end of the wire."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "strip",
+     "DIN"
+    ],
+    [
+     "esp",
+     "D1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the button"
+   },
+   "text": {
+    "tr": "Düğme D2 ile GND arasındadır. Basılınca pin 0 olur.",
+    "en": "The button sits between D2 and GND. Pressed, it makes the pin 0."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "2"
+    ],
+    [
+     "esp",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ellerini yıka",
+    "en": "Wash your hands"
+   },
+   "text": {
+    "tr": "Düğmeye bas ve bütün ışıklar yeşil olana kadar yıka. Doktorlar en az 20 saniye der; burada 24 saniye var.",
+    "en": "Press the button and wash until all lights are green. Doctors say at least 20 seconds; here it is 24."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "strip",
+     "DIN"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_NeoPixel.h>\n\nconst int LIGHTS = 8;\nconst int SECONDS_EACH = 3;  // 8 ışık x 3 saniye = 24 saniye\nAdafruit_NeoPixel strip(LIGHTS, D1, NEO_GRB + NEO_KHZ800);\n\nvoid show(uint32_t colour, int count) {\n  strip.clear();\n  if (count > 0) strip.fill(colour, 0, count);\n  strip.show();\n}\n\nvoid setup() {\n  pinMode(D2, INPUT_PULLUP);\n  strip.begin();\n  strip.setBrightness(60);\n  show(0, 0);\n}\n\nvoid loop() {\n  if (digitalRead(D2) == LOW) {\n    for (int left = LIGHTS; left > 0; left--) {\n      show(strip.Color(0, 80, 255), left);\n      delay(SECONDS_EACH * 1000);\n    }\n    show(strip.Color(0, 255, 0), LIGHTS);  // temiz!\n    delay(2000);\n    show(0, 0);\n  }\n  delay(20);\n}\n",
+  "en": "#include <Adafruit_NeoPixel.h>\n\nconst int LIGHTS = 8;\nconst int SECONDS_EACH = 3;  // 8 lights x 3 seconds = 24 seconds\nAdafruit_NeoPixel strip(LIGHTS, D1, NEO_GRB + NEO_KHZ800);\n\nvoid show(uint32_t colour, int count) {\n  strip.clear();\n  if (count > 0) strip.fill(colour, 0, count);\n  strip.show();\n}\n\nvoid setup() {\n  pinMode(D2, INPUT_PULLUP);\n  strip.begin();\n  strip.setBrightness(60);\n  show(0, 0);\n}\n\nvoid loop() {\n  if (digitalRead(D2) == LOW) {\n    for (int left = LIGHTS; left > 0; left--) {\n      show(strip.Color(0, 80, 255), left);\n      delay(SECONDS_EACH * 1000);\n    }\n    show(strip.Color(0, 255, 0), LIGHTS);  // clean!\n    delay(2000);\n    show(0, 0);\n  }\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki dakikalık diş fırçalama için neyi değiştirirsin?",
+    "en": "What do you change for two minutes of brushing your teeth?"
+   },
+   "answer": {
+    "tr": "SECONDS_EACH değerini 15 yaparsın: 8 x 15 = 120 saniye.",
+    "en": "Set SECONDS_EACH to 15: 8 x 15 = 120 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "strip.0": false
+   },
+   "volts": {
+    "strip.5V": [
+     4,
+     4.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "strip.0": "#0050ff",
+    "strip.7": "#0050ff"
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3,
+   "lit": {
+    "strip.6": true,
+    "strip.7": false
+   }
+  },
+  {
+   "run": 19,
+   "lit": {
+    "strip.0": true,
+    "strip.1": false
+   }
+  },
+  {
+   "run": 2.2,
+   "lit": {
+    "strip.0": "#00ff00",
+    "strip.7": "#00ff00"
+   }
+  },
+  {
+   "run": 2,
+   "lit": {
+    "strip.0": false,
+    "strip.7": false
+   }
+  }
+ ]
+}

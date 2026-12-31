@@ -1,0 +1,705 @@
+{
+ "id": "counting-display",
+ "order": 134,
+ "minutes": 45,
+ "topic": "displays",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Basışları sayan rakam",
+  "en": "A digit that counts presses"
+ },
+ "summary": {
+  "tr": "CD4026 düğmeye kaç kez bastığını sayar ve rakamı kendisi yazar.",
+  "en": "A CD4026 counts how often you press the button and writes the digit all by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "A digit that counts presses",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "count",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.75,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     102.83,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     112.31,
+     24.41
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     112.99,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "zero",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.61,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     115.53,
+     16.03
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4026be",
+    "at": [
+     143.67,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "rb",
+    "item": "generic/resistor",
+    "at": [
+     148.55,
+     23.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "re",
+    "item": "generic/resistor",
+    "at": [
+     151.09,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "ra",
+    "item": "generic/resistor",
+    "at": [
+     153.63,
+     18.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "rd",
+    "item": "generic/resistor",
+    "at": [
+     156.17,
+     16.03
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "rf",
+    "item": "generic/resistor",
+    "at": [
+     151.09,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "rg",
+    "item": "generic/resistor",
+    "at": [
+     153.63,
+     36.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "rc",
+    "item": "generic/resistor",
+    "at": [
+     135.85,
+     23.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "digit",
+    "item": "kingbright/sc56-11",
+    "at": [
+     178.36,
+     20.505
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "i9"
+    ],
+    "to": [
+     "bb",
+     "R-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "h13"
+    ],
+    "to": [
+     "bb",
+     "h19"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a29"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b29"
+    ],
+    "to": [
+     "bb",
+     "a37"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "f26"
+    ],
+    "to": [
+     "bb",
+     "j38"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "f28"
+    ],
+    "to": [
+     "bb",
+     "j37"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "i35"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "e28"
+    ],
+    "to": [
+     "bb",
+     "i34"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "f27"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "f29"
+    ],
+    "to": [
+     "bb",
+     "a35"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sayan ve yazan çip",
+    "en": "It counts and writes"
+   },
+   "text": {
+    "tr": "CD4026'nın içinde bir sayıcı ve rakamların listesi var. CLOCK her yükseldiğinde bir ekler, sonra 7 çıkışından hangilerinin yanacağını kendisi seçer.",
+    "en": "A CD4026 holds a counter and a list of the digits. Each time CLOCK rises it adds one, then picks by itself which of its 7 outputs light up."
+   },
+   "pins": [
+    [
+     "chip",
+     "CLOCK"
+    ],
+    [
+     "chip",
+     "a"
+    ],
+    [
+     "chip",
+     "g"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yedi parça, yedi direnç",
+    "en": "Seven parts, seven resistors"
+   },
+   "text": {
+    "tr": "Göstergenin her parçası ayrı bir LED'dir ve kendi 330 Ω direncini ister. Ortak eksi (K1) GND'ye gider. Harfleri çizimden izle: a üstte, sonra saat yönünde b, c, d, e, f; g ortada.",
+    "en": "Each part of the display is an LED of its own and wants its own 330 Ω. The common minus (K1) goes to GND. Follow the letters: a is at the top, then clockwise b, c, d, e, f; g is in the middle."
+   },
+   "pins": [
+    [
+     "digit",
+     "a"
+    ],
+    [
+     "digit",
+     "g"
+    ],
+    [
+     "digit",
+     "K1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sekmeyi yumuşat",
+    "en": "Smooth the bounce"
+   },
+   "text": {
+    "tr": "Düğmenin metali basınca seker. 1 µF kondansatör 1 kΩ ile hemen dolar, 100 kΩ ile yavaş boşalır; kısa kopmaları çip görmez.",
+    "en": "The metal of a button bounces when you press it. The 1 µF capacitor fills quickly through 1 kΩ and empties slowly through 100 kΩ, so the chip does not see short breaks."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "cap",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıfırla ve say",
+    "en": "Clear it and count"
+   },
+   "text": {
+    "tr": "Sağdaki düğme RESET'i 6 V yapar ve rakam 0 olur. Şimdi soldaki düğmeye bas: 1, 2, 3... 9'dan sonra yine 0 gelir.",
+    "en": "The right button puts RESET at 6 V and the digit becomes 0. Now press the left one: 1, 2, 3... After 9 comes 0 again."
+   },
+   "pins": [
+    [
+     "zero",
+     "1"
+    ],
+    [
+     "chip",
+     "RESET"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "99'a kadar saymak için ne eklersin?",
+    "en": "What do you add to count up to 99?"
+   },
+   "answer": {
+    "tr": "İkinci bir CD4026 ve gösterge. Birincinin CARRY OUT bacağı her on sayıda bir vuruş verir, onu ikincinin CLOCK bacağına bağlarsın.",
+    "en": "A second CD4026 and display. CARRY OUT of the first one gives one beat for every ten counts; connect it to CLOCK of the second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "zero": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "zero": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": true,
+    "digit.e": true,
+    "digit.f": true,
+    "digit.g": false
+   },
+   "milliamps": {
+    "digit.a": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "count": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "digit.a": false,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": false,
+    "digit.g": false
+   }
+  },
+  {
+   "hold": {
+    "count": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "digit.a": false,
+    "digit.b": true,
+    "digit.c": true
+   }
+  },
+  {
+   "hold": {
+    "count": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": false,
+    "digit.d": true,
+    "digit.e": true,
+    "digit.f": false,
+    "digit.g": true
+   }
+  },
+  {
+   "hold": {
+    "count": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "digit.c": false,
+    "digit.g": true
+   }
+  }
+ ]
+}

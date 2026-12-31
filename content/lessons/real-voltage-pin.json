@@ -1,0 +1,158 @@
+{
+ "id": "real-voltage-pin",
+ "order": 208,
+ "minutes": 15,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Gerçek gerilim veren pin",
+  "en": "A pin that gives a real voltage"
+ },
+ "summary": {
+  "tr": "Bir gerilim yaz; DAC pini onu versin, yanındaki pin ölçüp doğrulasın.",
+  "en": "Type a voltage: the DAC pin puts it out, and the pin next to it measures it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A pin that gives a real voltage",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "deneyap/deneyap-kart-1a",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "DAC1"
+    ],
+    "to": [
+     "esp",
+     "A2"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tek kablo",
+    "en": "A single wire"
+   },
+   "text": {
+    "tr": "DAC1 pinini A2 pinine bağla. Biri gerilimi verir, öteki aynı gerilimi ölçer.",
+    "en": "Connect DAC1 to A2. One pin gives the voltage, the other one measures it."
+   },
+   "pins": [
+    [
+     "esp",
+     "DAC1"
+    ],
+    [
+     "esp",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bir gerilim yaz",
+    "en": "Type a voltage"
+   },
+   "text": {
+    "tr": "Seri ekrana 0 ile 3,3 arasında bir sayı yaz, örneğin 1.5. Ondalık için nokta kullan.",
+    "en": "Type a number from 0 to 3.3 into the serial window, 1.5 for example."
+   },
+   "pins": [
+    [
+     "esp",
+     "DAC1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "PWM'den farkı",
+    "en": "How it differs from PWM"
+   },
+   "text": {
+    "tr": "analogWrite pini hızla açıp kapatır; yalnız ortalaması 1,5 V eder. DAC ise sahiden 1,5 V verir. 256 basamağı vardır, biri yaklaşık 0,013 V.",
+    "en": "analogWrite switches a pin on and off very fast; only the mean is 1.5 V. A DAC really gives 1.5 V. It has 256 steps of about 0.013 V each."
+   },
+   "pins": [
+    [
+     "esp",
+     "DAC1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int DAC_PIN = 25;  // kartın üstünde DAC1 yazar\n\nvoid setup() {\n  Serial.begin(115200);\n  dacWrite(DAC_PIN, 0);\n  Serial.println(\"0 ile 3.3 arasında bir gerilim yaz\");\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  float volts = Serial.parseFloat();\n  while (Serial.available() > 0) Serial.read();  // satırın kalanını at\n  if (volts < 0 || volts > 3.3) {\n    Serial.println(\"Bu pin yalnız 0 - 3.3 V verir\");\n    return;\n  }\n  dacWrite(DAC_PIN, round(volts / 3.3 * 255));\n  delay(10);\n  Serial.printf(\"İstenen %.2f V, ölçülen %.2f V\\n\", volts, analogReadMilliVolts(A2) / 1000.0);\n}\n",
+  "en": "const int DAC_PIN = 25;  // marked DAC1 on the board\n\nvoid setup() {\n  Serial.begin(115200);\n  dacWrite(DAC_PIN, 0);\n  Serial.println(\"Type a voltage from 0 to 3.3\");\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  float volts = Serial.parseFloat();\n  while (Serial.available() > 0) Serial.read();  // drop the rest of the line\n  if (volts < 0 || volts > 3.3) {\n    Serial.println(\"This pin only gives 0 - 3.3 V\");\n    return;\n  }\n  dacWrite(DAC_PIN, round(volts / 3.3 * 255));\n  delay(10);\n  Serial.printf(\"Wanted %.2f V, measured %.2f V\\n\", volts, analogReadMilliVolts(A2) / 1000.0);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "DAC pinine doğrudan bir motor bağlayabilir misin?",
+    "en": "Can you connect a motor straight to the DAC pin?"
+   },
+   "answer": {
+    "tr": "Hayır. Bu pin gerilimi doğru verir ama akımı çok azdır; LED bile onu aşağı çeker. Güç için araya bir yükselteç gerekir.",
+    "en": "No. The voltage of this pin is right, but it gives very little current; even an LED pulls it down. For power you need an amplifier in between."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Type a voltage",
+   "volts": {
+    "esp.A2": [
+     0,
+     0.05
+    ]
+   }
+  },
+  {
+   "send": "1.5",
+   "run": 0.3,
+   "said": "Wanted 1.50 V, measured 1.50 V",
+   "volts": {
+    "esp.A2": [
+     1.47,
+     1.53
+    ]
+   }
+  },
+  {
+   "send": "2.2",
+   "run": 0.3,
+   "said": "Wanted 2.20 V, measured 2.20 V",
+   "volts": {
+    "esp.A2": [
+     2.17,
+     2.23
+    ]
+   }
+  },
+  {
+   "send": "5",
+   "run": 0.3,
+   "said": "only gives",
+   "volts": {
+    "esp.A2": [
+     2.17,
+     2.23
+    ]
+   }
+  }
+ ]
+}

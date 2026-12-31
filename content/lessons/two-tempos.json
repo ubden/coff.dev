@@ -1,0 +1,271 @@
+{
+ "id": "two-tempos",
+ "order": 151,
+ "minutes": 20,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İki ışık, iki tempo",
+  "en": "Two lights, two tempos"
+ },
+ "summary": {
+  "tr": "İki LED birbirini hiç beklemeden kendi hızında yanıp söner.",
+  "en": "Two LEDs blink at their own speed and never wait for each other."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two lights, two tempos",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -5,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     52.91,
+     -38.72
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "slow",
+    "item": "generic/led-5mm",
+    "at": [
+     62.04,
+     -56.74
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     27.51,
+     -38.72
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "fast",
+    "item": "generic/led-5mm",
+    "at": [
+     36.64,
+     -56.74
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki LED tak",
+    "en": "Put in two LEDs"
+   },
+   "text": {
+    "tr": "Kırmızı LED D4'e, mavi LED D5'e bağlanır. Her birinin kendi 220 Ω direnci vardır.",
+    "en": "The red LED goes to D4 and the blue one to D5. Each has a 220 Ω resistor of its own."
+   },
+   "pins": [
+    [
+     "slow",
+     "A"
+    ],
+    [
+     "fast",
+     "A"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beklemek yerine saate bak",
+    "en": "Look at the clock, do not wait"
+   },
+   "text": {
+    "tr": "delay() ile iki ışık birbirini bekletirdi. Burada program durmadan millis() saatine bakar ve yalnız zamanı gelen ışığı değiştirir.",
+    "en": "With delay() the two lights would keep each other waiting. Here the program looks at the clock millis() all the time and changes only the light whose time has come."
+   },
+   "pins": [
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "D5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int SLOW_PIN = 4;\nconst int FAST_PIN = 5;\nconst unsigned long SLOW_TIME = 500;  // kırmızı yarım saniyede bir değişir\nconst unsigned long FAST_TIME = 180;\n\nunsigned long slowLast = 0;           // son değiştiği an\nunsigned long fastLast = 0;\n\nvoid toggle(int pin) {\n  digitalWrite(pin, !digitalRead(pin));\n}\n\nvoid setup() {\n  pinMode(SLOW_PIN, OUTPUT);\n  pinMode(FAST_PIN, OUTPUT);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  if (now - slowLast >= SLOW_TIME) {\n    slowLast += SLOW_TIME;            // = now yazsak her turda biraz gecikirdi\n    toggle(SLOW_PIN);\n  }\n  if (now - fastLast >= FAST_TIME) {\n    fastLast += FAST_TIME;\n    toggle(FAST_PIN);\n  }\n}\n",
+  "en": "const int SLOW_PIN = 4;\nconst int FAST_PIN = 5;\nconst unsigned long SLOW_TIME = 500;  // red changes every half second\nconst unsigned long FAST_TIME = 180;\n\nunsigned long slowLast = 0;           // when it changed last\nunsigned long fastLast = 0;\n\nvoid toggle(int pin) {\n  digitalWrite(pin, !digitalRead(pin));\n}\n\nvoid setup() {\n  pinMode(SLOW_PIN, OUTPUT);\n  pinMode(FAST_PIN, OUTPUT);\n}\n\nvoid loop() {\n  unsigned long now = millis();\n  if (now - slowLast >= SLOW_TIME) {\n    slowLast += SLOW_TIME;            // = now would make it a little later each time\n    toggle(SLOW_PIN);\n  }\n  if (now - fastLast >= FAST_TIME) {\n    fastLast += FAST_TIME;\n    toggle(FAST_PIN);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üçüncü bir ışık eklemek için ne gerekir?",
+    "en": "What do you need for a third light?"
+   },
+   "answer": {
+    "tr": "Kendi pini, kendi süresi, kendi \"son değiştiği an\" değişkeni ve bir if daha. Öteki iki ışığa dokunmazsın.",
+    "en": "A pin, a time, a \"changed last\" variable of its own and one more if. The other two lights stay as they are."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "slow": false,
+    "fast": false
+   }
+  },
+  {
+   "run": 0.17,
+   "lit": {
+    "slow": false,
+    "fast": true
+   }
+  },
+  {
+   "run": 0.18,
+   "lit": {
+    "slow": false,
+    "fast": false
+   }
+  },
+  {
+   "run": 0.17,
+   "lit": {
+    "slow": true,
+    "fast": true
+   }
+  },
+  {
+   "run": 0.18,
+   "lit": {
+    "slow": true,
+    "fast": false
+   }
+  },
+  {
+   "run": 0.36,
+   "lit": {
+    "slow": false,
+    "fast": false
+   }
+  },
+  {
+   "run": 3.6,
+   "hertz": {
+    "uno.D4": [
+     0.95,
+     1.05
+    ],
+    "uno.D5": [
+     2.7,
+     2.85
+    ]
+   }
+  }
+ ]
+}

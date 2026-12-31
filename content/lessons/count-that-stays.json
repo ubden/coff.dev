@@ -1,0 +1,710 @@
+{
+ "id": "count-that-stays",
+ "order": 153,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Unutmayan sayaç",
+  "en": "A counter that remembers"
+ },
+ "summary": {
+  "tr": "Her basışta bir artar, fişi çeksen bile sayıyı unutmaz.",
+  "en": "Each press adds one, and it keeps the number even when you pull the plug."
+ },
+ "project": {
+  "format": 1,
+  "name": "A counter that remembers",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "nano",
+    "item": "arduino/nano",
+    "at": [
+     13.145,
+     3.375
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     55.37,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     -15,
+     -42
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j23"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "display",
+     "CLK"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "display",
+     "DIO"
+    ],
+    "to": [
+     "bb",
+     "j8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Ekranın dört pini vardır: iki besleme, iki veri. CLK D4'e, DIO D5'e gider.",
+    "en": "The display has four pins: two for power and two for data. CLK goes to D4 and DIO to D5."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ],
+    [
+     "nano",
+     "D4"
+    ],
+    [
+     "nano",
+     "D5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi bağla",
+    "en": "Connect the button"
+   },
+   "text": {
+    "tr": "Bir yanı D2'ye, öbür yanı GND'ye. Kısa basış bir ekler, 2 saniye basılı tutmak sıfırlar.",
+    "en": "One side goes to D2, the other to GND. A short press adds one, holding it for 2 seconds goes back to zero."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "nano",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fişi çek, geri tak",
+    "en": "Pull the plug and put it back"
+   },
+   "text": {
+    "tr": "Değişkenler elektrik kesilince silinir. EEPROM ise çipin içindeki küçük bir defterdir, yazılanı elektriksiz de saklar. Program açılırken sayıyı oradan okur.",
+    "en": "Variables are gone when the power is. The EEPROM is a small notebook inside the chip that keeps its pages without power. The program reads the number from there when it starts."
+   },
+   "pins": [
+    [
+     "nano",
+     "5V"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <EEPROM.h>\n#include <TM1637Display.h>\n\nconst int BUTTON_PIN = 2;\nconst int PLACE = 0;                   // defterin hangi satırı\nconst unsigned long HOLD_TIME = 2000;  // bu kadar basılı tutarsan sıfırlanır\n\nTM1637Display display(4, 5);           // CLK, DIO\n\nunsigned int stored() {\n  unsigned int count;\n  EEPROM.get(PLACE, count);\n  return count > 9999 ? 0 : count;     // hiç yazılmamış yerde 65535 durur\n}\n\nvoid store(unsigned int count) {\n  EEPROM.put(PLACE, count);\n  display.showNumberDec(stored());     // gerçekten yazılanı göster\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  display.setBrightness(4);\n  display.showNumberDec(stored());\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  store(stored() + 1);\n\n  unsigned long start = millis();\n  while (digitalRead(BUTTON_PIN) == LOW) {\n    if (millis() - start > HOLD_TIME) store(0);\n  }\n  delay(30);                           // düğmenin titremesi geçsin\n}\n",
+  "en": "#include <EEPROM.h>\n#include <TM1637Display.h>\n\nconst int BUTTON_PIN = 2;\nconst int PLACE = 0;                   // which line of the notebook\nconst unsigned long HOLD_TIME = 2000;  // hold it for so long to go back to zero\n\nTM1637Display display(4, 5);           // CLK, DIO\n\nunsigned int stored() {\n  unsigned int count;\n  EEPROM.get(PLACE, count);\n  return count > 9999 ? 0 : count;     // a place nobody wrote to holds 65535\n}\n\nvoid store(unsigned int count) {\n  EEPROM.put(PLACE, count);\n  display.showNumberDec(stored());     // show what was really written\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  display.setBrightness(4);\n  display.showNumberDec(stored());\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n  store(stored() + 1);\n\n  unsigned long start = millis();\n  while (digitalRead(BUTTON_PIN) == LOW) {\n    if (millis() - start > HOLD_TIME) store(0);\n  }\n  delay(30);                           // let the button stop bouncing\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Sayıyı saniyede yüz kez EEPROM'a yazsak ne olur?",
+    "en": "What if we wrote a new number to the EEPROM a hundred times a second?"
+   },
+   "answer": {
+    "tr": "Her hücre yaklaşık 100 000 yazmaya dayanır, 17 dakikada eskimeye başlardı. put() yalnız değişen baytı yazar, biz de yalnız basınca yazıyoruz.",
+    "en": "Each cell lasts for about 100,000 writes, so it could wear out after 17 minutes. put() writes only bytes that changed, and we write only after a press."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.15,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": false,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.15,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": false,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.15,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.15,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "nano": {
+     "pressed": [
+      "RESET"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "nano": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.8,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "run": 0.4,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": false,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": false,
+    "display.3e": false,
+    "display.3f": false,
+    "display.3g": false
+   }
+  }
+ ]
+}

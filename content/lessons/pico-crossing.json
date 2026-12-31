@@ -1,0 +1,539 @@
+{
+ "id": "pico-crossing",
+ "order": 255,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Düğmeli yaya geçidi",
+  "en": "A crossing with a button"
+ },
+ "summary": {
+  "tr": "Yaya düğmeye basar, ışıklar doğru sırayla değişir ve yol ona açılır.",
+  "en": "Somebody presses the button, the lights change in the right order and the way is free."
+ },
+ "project": {
+  "format": 1,
+  "name": "A crossing with a button",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     59.09,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "car_red",
+    "item": "generic/led-5mm",
+    "at": [
+     68.22,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     74.33,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "car_yellow",
+    "item": "generic/led-5mm",
+    "at": [
+     83.46,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     89.57,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "car_green",
+    "item": "generic/led-5mm",
+    "at": [
+     98.7,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     104.81,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "walk_red",
+    "item": "generic/led-5mm",
+    "at": [
+     113.94,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     120.05,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "walk_green",
+    "item": "generic/led-5mm",
+    "at": [
+     129.18,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     147.99,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b29"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "b35"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "b41"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "b47"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "L-42"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j58"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a60"
+    ],
+    "to": [
+     "bb",
+     "L-49"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Araçların üç ışığı",
+    "en": "Three lights for the cars"
+   },
+   "text": {
+    "tr": "Kırmızı 27, sarı 33, yeşil 39. sütunda durur; GP15, GP14 ve GP13 ile çalışır. Her birinin kendi 470 Ω direnci var.",
+    "en": "Red is in column 27, yellow in 33, green in 39; GP15, GP14 and GP13 drive them. Each has a 470 Ω resistor of its own."
+   },
+   "pins": [
+    [
+     "car_red",
+     "A"
+    ],
+    [
+     "car_yellow",
+     "A"
+    ],
+    [
+     "car_green",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yayanın iki ışığı",
+    "en": "Two lights for pedestrians"
+   },
+   "text": {
+    "tr": "Kırmızı 45, yeşil 51. sütundadır; GP12 ve GP11 ile çalışır.",
+    "en": "Red is in column 45 and green in 51; GP12 and GP11 drive them."
+   },
+   "pins": [
+    [
+     "walk_red",
+     "A"
+    ],
+    [
+     "walk_green",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme",
+    "en": "The button"
+   },
+   "text": {
+    "tr": "58. ve 60. sütunlara oturur; bir yanı GP16'ya, öbür yanı GND'ye gider. Program basışı aklında tutar, düğmeyi basılı tutman gerekmez.",
+    "en": "It sits in columns 58 and 60; one side goes to GP16, the other to GND. The program remembers the press, so you need not keep holding the button."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Durumlar bir tabloda",
+    "en": "The states in a table"
+   },
+   "text": {
+    "tr": "Kavşak her an tek bir durumdadır: araçlar geçer, yavaşlar, durur, yayalar geçer... Tablo her durumun ışıklarını, süresini ve ardından geleni söyler. Buna durum makinesi denir.",
+    "en": "At any moment the crossing is in a single state: cars go, slow down, stop, people walk and so on. For each state the table tells the lights, the seconds and what comes next. This is called a state machine."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP11"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\n\nlights = {\n    \"araç kırmızı\": Pin(15, Pin.OUT),\n    \"araç sarı\": Pin(14, Pin.OUT),\n    \"araç yeşil\": Pin(13, Pin.OUT),\n    \"yaya kırmızı\": Pin(12, Pin.OUT),\n    \"yaya yeşil\": Pin(11, Pin.OUT),\n}\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\n# durum: (yanan ışıklar, en az kaç saniye, sonraki durum)\nSTATES = {\n    \"araçlar geçer\": ((\"araç yeşil\", \"yaya kırmızı\"), 3, \"yavaşla\"),\n    \"yavaşla\": ((\"araç sarı\", \"yaya kırmızı\"), 1, \"herkes durur\"),\n    \"herkes durur\": ((\"araç kırmızı\", \"yaya kırmızı\"), 1, \"yayalar geçer\"),\n    \"yayalar geçer\": ((\"araç kırmızı\", \"yaya yeşil\"), 4, \"yol boşalır\"),\n    \"yol boşalır\": ((\"araç kırmızı\", \"yaya kırmızı\"), 1, \"hazırlan\"),\n    \"hazırlan\": ((\"araç kırmızı\", \"araç sarı\", \"yaya kırmızı\"), 1, \"araçlar geçer\"),\n}\n\nstate = \"araçlar geçer\"\nsince = ticks_ms()\nasked = False\n\nwhile True:\n    on, seconds, following = STATES[state]\n    for name, light in lights.items():\n        light.value(name in on)\n    if button.value() == 0 and state != \"yayalar geçer\":\n        asked = True\n    over = ticks_diff(ticks_ms(), since) >= seconds * 1000\n    if over and (asked or state != \"araçlar geçer\"):\n        state = following\n        since = ticks_ms()\n        print(state)\n        if state == \"yayalar geçer\":\n            asked = False\n    sleep_ms(10)\n",
+  "en": "from time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\n\nlights = {\n    \"car red\": Pin(15, Pin.OUT),\n    \"car yellow\": Pin(14, Pin.OUT),\n    \"car green\": Pin(13, Pin.OUT),\n    \"walk red\": Pin(12, Pin.OUT),\n    \"walk green\": Pin(11, Pin.OUT),\n}\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\n# state: (lights that are on, least seconds, state that follows)\nSTATES = {\n    \"cars go\": ((\"car green\", \"walk red\"), 3, \"slow down\"),\n    \"slow down\": ((\"car yellow\", \"walk red\"), 1, \"all stop\"),\n    \"all stop\": ((\"car red\", \"walk red\"), 1, \"people walk\"),\n    \"people walk\": ((\"car red\", \"walk green\"), 4, \"road clears\"),\n    \"road clears\": ((\"car red\", \"walk red\"), 1, \"get ready\"),\n    \"get ready\": ((\"car red\", \"car yellow\", \"walk red\"), 1, \"cars go\"),\n}\n\nstate = \"cars go\"\nsince = ticks_ms()\nasked = False\n\nwhile True:\n    on, seconds, following = STATES[state]\n    for name, light in lights.items():\n        light.value(name in on)\n    if button.value() == 0 and state != \"people walk\":\n        asked = True\n    over = ticks_diff(ticks_ms(), since) >= seconds * 1000\n    if over and (asked or state != \"cars go\"):\n        state = following\n        since = ticks_ms()\n        print(state)\n        if state == \"people walk\":\n            asked = False\n    sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden iki yön de bir saniye kırmızıda bekliyor?",
+    "en": "Why do both directions wait at red for a second?"
+   },
+   "answer": {
+    "tr": "Son geçen aracın ya da yayanın yoldan çıkması için. Gerçek ışıklarda da bu boşluk vardır.",
+    "en": "So that the last car or person can get off the road. Real traffic lights have this gap too."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "unsaid": "slow down",
+   "lit": {
+    "car_red": false,
+    "car_yellow": false,
+    "car_green": true,
+    "walk_red": true,
+    "walk_green": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "slow down",
+   "lit": {
+    "car_yellow": true,
+    "car_green": false,
+    "walk_red": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.2,
+   "said": "all stop",
+   "lit": {
+    "car_red": true,
+    "car_yellow": false,
+    "walk_red": true,
+    "walk_green": false
+   }
+  },
+  {
+   "run": 1,
+   "said": "people walk",
+   "lit": {
+    "car_red": true,
+    "walk_red": false,
+    "walk_green": true
+   }
+  },
+  {
+   "run": 4,
+   "said": "road clears",
+   "lit": {
+    "car_red": true,
+    "walk_red": true,
+    "walk_green": false
+   }
+  },
+  {
+   "run": 1,
+   "said": "get ready",
+   "lit": {
+    "car_red": true,
+    "car_yellow": true,
+    "car_green": false
+   }
+  },
+  {
+   "run": 1,
+   "said": "cars go",
+   "lit": {
+    "car_red": false,
+    "car_yellow": false,
+    "car_green": true,
+    "walk_red": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2.3,
+   "unsaid": "slow down",
+   "lit": {
+    "car_green": true
+   }
+  },
+  {
+   "run": 0.8,
+   "said": "slow down",
+   "lit": {
+    "car_green": false,
+    "car_yellow": true
+   }
+  }
+ ]
+}

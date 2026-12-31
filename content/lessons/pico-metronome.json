@@ -1,0 +1,357 @@
+{
+ "id": "pico-metronome",
+ "order": 256,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İki çekirdek, iki iş",
+  "en": "Two cores, two jobs"
+ },
+ "summary": {
+  "tr": "Bu metronomda bir çekirdek tempo düğmesini okur, öteki yalnız tempo tutar.",
+  "en": "In this metronome one core reads the knob, and the other does nothing but keep the beat."
+ },
+ "project": {
+  "format": 1,
+  "name": "Two cores, two jobs",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     127.65,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "speaker",
+    "item": "adafruit/3885-stemma-speaker",
+    "at": [
+     57.31,
+     -50.83
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j51"
+    ],
+    "to": [
+     "bb",
+     "R+41"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j53"
+    ],
+    "to": [
+     "bb",
+     "R-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j52"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "speaker",
+     "V+"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Potansiyometre ve LED",
+    "en": "The potentiometer and the LED"
+   },
+   "text": {
+    "tr": "Potansiyometrenin orta bacağı GP26'ya gider, tempoyu o belirler. LED 470 Ω dirençle GP15'e bağlıdır.",
+    "en": "The middle leg of the potentiometer goes to GP26 and sets the tempo. The LED is connected to GP15 through 470 Ω."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "pico",
+     "GP26"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hoparlör modülü",
+    "en": "The speaker module"
+   },
+   "text": {
+    "tr": "Modülün üstünde küçük bir yükselteç var; bu yüzden GP16'dan neredeyse hiç akım çekmez. Gücünü 3,3V raydan alır.",
+    "en": "The module has a small amplifier on it, so it takes next to no current from GP16. It gets its power from the 3.3V rail."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "V+"
+    ],
+    [
+     "speaker",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki çekirdek, iki döngü",
+    "en": "Two cores, two loops"
+   },
+   "text": {
+    "tr": "Pico'nun çipinde iki işlemci çekirdeği var. setup() ile loop() birincide, setup1() ile loop1() ikincide çalışır. İkisi de beats değişkenini görür.",
+    "en": "The chip of a Pico has two processor cores. setup() and loop() run on the first, setup1() and loop1() on the second. Both see the variable beats."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int KNOB_PIN = 26;\nconst int LED_PIN = 15;\nconst int SPEAKER_PIN = 16;\n\nvolatile int beats = 120;  // dakikadaki vuruş, iki çekirdek de görür\n\n// birinci çekirdek: ağır ağır, düğme ve seri ekran\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  beats = map(analogRead(KNOB_PIN), 0, 1023, 40, 208);\n  Serial.println(beats);\n  delay(500);\n}\n\n// ikinci çekirdek: yalnız tempo\nvoid setup1() {\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop1() {\n  digitalWrite(LED_PIN, HIGH);\n  tone(SPEAKER_PIN, 1500);\n  delay(40);\n  noTone(SPEAKER_PIN);\n  digitalWrite(LED_PIN, LOW);\n  delay(60000 / beats - 40);\n}\n",
+  "en": "const int KNOB_PIN = 26;\nconst int LED_PIN = 15;\nconst int SPEAKER_PIN = 16;\n\nvolatile int beats = 120;  // beats a minute, both cores see it\n\n// first core: takes its time with the knob and the serial window\nvoid setup() {\n  Serial.begin(115200);\n}\n\nvoid loop() {\n  beats = map(analogRead(KNOB_PIN), 0, 1023, 40, 208);\n  Serial.println(beats);\n  delay(500);\n}\n\n// second core: only the beat\nvoid setup1() {\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop1() {\n  digitalWrite(LED_PIN, HIGH);\n  tone(SPEAKER_PIN, 1500);\n  delay(40);\n  noTone(SPEAKER_PIN);\n  digitalWrite(LED_PIN, LOW);\n  delay(60000 / beats - 40);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki iş de loop() içinde olsaydı ne duyardın?",
+    "en": "What would you hear if both jobs were in loop()?"
+   },
+   "answer": {
+    "tr": "delay(500) vuruşların arasına girer, tempo bozulurdu. Ayrı çekirdekte bekleyen kod ötekini bekletmez.",
+    "en": "delay(500) would get between the beats and spoil the tempo. Code that waits on one core does not hold up the other."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.12
+    }
+   },
+   "run": 0.03,
+   "said": "60",
+   "sounds": {
+    "speaker": [
+     1470,
+     1530
+    ]
+   },
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "run": 0.1,
+   "sounds": {
+    "speaker": false
+   },
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "run": 5,
+   "said": "60",
+   "hertz": {
+    "pico.GP15": [
+     0.97,
+     1.03
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.48
+    }
+   },
+   "run": 1.2,
+   "said": "120"
+  },
+  {
+   "run": 3,
+   "hertz": {
+    "pico.GP15": [
+     1.95,
+     2.05
+    ]
+   }
+  }
+ ]
+}

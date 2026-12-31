@@ -1,0 +1,401 @@
+{
+ "id": "up-down-dimmer",
+ "order": 118,
+ "minutes": 20,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Artır, azalt, unutma",
+  "en": "Brighter, dimmer, remembered"
+ },
+ "summary": {
+  "tr": "Bir düğme ışığı yavaşça parlatır, öbürü kısar; bırakınca parlaklık yerinde kalır.",
+  "en": "One button slowly turns the light up, the other turns it down; let go and it stays as it is."
+ },
+ "project": {
+  "format": 1,
+  "name": "Brighter, dimmer, remembered",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "up",
+    "item": "generic/push-button-6mm",
+    "at": [
+     101.65,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     106.73,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     116.21,
+     24.26
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 1000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     116.89,
+     36.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000000
+    }
+   },
+   {
+    "uid": "down",
+    "item": "generic/push-button-6mm",
+    "at": [
+     127.05,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/2n7000",
+    "at": [
+     142.58,
+     23.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     152.45,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     161.58,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b19"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gerilimi saklayan kondansatör",
+    "en": "A capacitor that stores a voltage"
+   },
+   "text": {
+    "tr": "1 µF kondansatör sol düğmeyle 1 MΩ üzerinden dolar, sağ düğmeyle boşalır. 1 MΩ × 1 µF = 1 saniye olduğu için gerilim yavaş değişir.",
+    "en": "The left button fills the 1 µF capacitor through 1 MΩ, the right one empties it. 1 MΩ × 1 µF = 1 second, so its voltage changes slowly."
+   },
+   "pins": [
+    [
+     "up",
+     "1"
+    ],
+    [
+     "down",
+     "1"
+    ],
+    [
+     "cap",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "MOSFET akım istemez",
+    "en": "A MOSFET needs no current"
+   },
+   "text": {
+    "tr": "2N7000'in G bacağı yalnız gerilime bakar, akım çekmez. Bu yüzden kondansatör dakikalarca dolu kalır ve ışık düğmesiz de aynı parlaklıkta yanar.",
+    "en": "Leg G of a 2N7000 only looks at the voltage and takes no current. That is why the capacitor stays full for minutes and the light keeps its brightness with no button pressed."
+   },
+   "pins": [
+    [
+     "q1",
+     "G"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Işık gerilimi izler",
+    "en": "The light follows"
+   },
+   "text": {
+    "tr": "S bacağı G'yi yaklaşık 2,3 V aşağıdan izler. G'de 5,7 V varken S'de 3,4 V olur, LED'den 5 mA kadar akım geçer. G 4 V'a varmadan, yani ilk yarım saniyede, LED sönük kalır.",
+    "en": "Leg S follows G about 2.3 V below it. With 5.7 V at G there are 3.4 V at S, and about 5 mA flow through the LED. Until G gets to 4 V, which takes the first half second, the LED stays dark."
+   },
+   "pins": [
+    [
+     "q1",
+     "S"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "MOSFET yerine BC547 gibi bir transistör taksan parlaklık neden yerinde kalmaz?",
+    "en": "Why does the brightness not stay when you use a transistor like the BC547?"
+   },
+   "answer": {
+    "tr": "BC547'nin B bacağı sürekli akım çeker, LED akımının 200'de biri kadar. Kondansatör bir saniyeden kısa sürede boşalır.",
+    "en": "Leg B of a BC547 always takes current, a 200th of that of the LED. It would empty the capacitor in less than a second."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "up": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "cap.1": [
+     5.5,
+     5.85
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     4.2,
+     5.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "up": {}
+   },
+   "run": 5,
+   "volts": {
+    "cap.1": [
+     5.5,
+     5.85
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     4.2,
+     5.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "up": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1,
+   "volts": {
+    "cap.1": [
+     7.6,
+     7.95
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     9.7,
+     11.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "up": {},
+    "down": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.5,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

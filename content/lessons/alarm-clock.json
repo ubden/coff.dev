@@ -1,0 +1,563 @@
+{
+ "id": "alarm-clock",
+ "order": 168,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Çalar saat",
+  "en": "Alarm clock"
+ },
+ "summary": {
+  "tr": "Saat modülü alarmı kendi tutar ve vakti gelince karta bir kabloyla haber verir.",
+  "en": "The clock module keeps the alarm itself and tells the board over a wire when it is time."
+ },
+ "project": {
+  "format": 1,
+  "name": "Alarm clock",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rtc",
+    "item": "generic/ds3231-zs-042",
+    "at": [
+     80,
+     -44
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     146,
+     -66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     123.05,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     131.47,
+     16
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.73,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "rtc",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "rtc",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "rtc",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "rtc",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "rtc",
+     "SQW"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "rtc",
+     "SDA2"
+    ],
+    "to": [
+     "lcd",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "rtc",
+     "SCL2"
+    ],
+    "to": [
+     "lcd",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "rtc",
+     "VCC2"
+    ],
+    "to": [
+     "lcd",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "rtc",
+     "GND2"
+    ],
+    "to": [
+     "lcd",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Saat modülü",
+    "en": "The clock module"
+   },
+   "text": {
+    "tr": "DS3231 zamanı kendi sayar ve pili takılıysa elektrik kesilince de unutmaz. SDA ve SCL, Uno'nun aynı adlı pinlerine gider. CR2032 şarj edilmez: takmadan önce modüldeki 200 Ω'luk küçük direncin sökülmüş olduğuna bak.",
+    "en": "The DS3231 counts the time by itself and with its battery it does not forget it when the power goes. SDA and SCL go to the pins of the same name. A CR2032 must not be charged: check that the small 200 Ω resistor on the module has been removed before you put one in."
+   },
+   "pins": [
+    [
+     "rtc",
+     "VCC"
+    ],
+    [
+     "rtc",
+     "GND"
+    ],
+    [
+     "rtc",
+     "SDA"
+    ],
+    [
+     "rtc",
+     "SCL"
+    ],
+    [
+     "uno",
+     "SDA"
+    ],
+    [
+     "uno",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Alarm kablosu",
+    "en": "The alarm wire"
+   },
+   "text": {
+    "tr": "Saat gelince modül SQW'yi GND'ye çeker ve biri alarmı silene kadar öyle tutar. Program saatleri karşılaştırmaz, yalnız D2'ye bakar.",
+    "en": "When it is time the module pulls SQW to GND and holds it there until someone clears the alarm. The program does not compare times, it only looks at D2."
+   },
+   "pins": [
+    [
+     "rtc",
+     "SQW"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran modülün arkasında",
+    "en": "The display behind the module"
+   },
+   "text": {
+    "tr": "Modülün öteki yanında aynı dört tel yeniden çıkar. LCD'yi oraya bağla; ikisinin adresi farklı olduğundan aynı telleri paylaşabilirler.",
+    "en": "The same four wires come out again on the other side of the module. Connect the LCD there; both can share the wires because they have different addresses."
+   },
+   "pins": [
+    [
+     "rtc",
+     "SDA2"
+    ],
+    [
+     "rtc",
+     "SCL2"
+    ],
+    [
+     "rtc",
+     "VCC2"
+    ],
+    [
+     "rtc",
+     "GND2"
+    ],
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer ve susturma düğmesi",
+    "en": "Buzzer and stop button"
+   },
+   "text": {
+    "tr": "Buzzer 220 Ω dirençle A0'a, düğme D3 ile GND arasına bağlanır.",
+    "en": "The buzzer goes to A0 through 220 Ω, the button sits between D3 and GND."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "buzzer",
+     "-"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "uno",
+     "A0"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Saati kur",
+    "en": "Set the clock"
+   },
+   "text": {
+    "tr": "Seri ekrana önce \"A 07:00:00\" yaz: alarm bu. Sonra saati alarmdan on saniye öncesine kur: \"S 06:59:50\". Her birinden sonra Enter'a bas ve bekle.",
+    "en": "First type \"A 07:00:00\" into the serial window: that is the alarm. Then set the clock to ten seconds before it: \"S 06:59:50\". Press Enter after each one and wait."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <RTClib.h>\n#include <LiquidCrystal_I2C.h>\n\nconst int ALARM_PIN = 2;    // SQW\nconst int BUTTON_PIN = 3;\nconst int BUZZER_PIN = A0;\n\nRTC_DS3231 rtc;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(ALARM_PIN, INPUT_PULLUP);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  rtc.writeSqwPinMode(DS3231_OFF);  // SQW saat vuruşu değil, alarm versin\n  Serial.println(\"Alarm: A 07:00:00   Saat: S 06:59:50\");\n}\n\n// \"A 07:00:00\" gibi bir satırı okur\nvoid readLine() {\n  char what = Serial.read();\n  if (what != 'S' && what != 'A') return;\n  int hour = Serial.parseInt();\n  int minute = Serial.parseInt();\n  int second = Serial.parseInt();\n  while (Serial.available() > 0) Serial.read();\n  DateTime time(2027, 1, 1, hour, minute, second);\n  if (!time.isValid()) return;\n  if (what == 'S') {\n    rtc.adjust(time);\n  } else {\n    rtc.clearAlarm(1);\n    rtc.setAlarm1(time, DS3231_A1_Hour);  // her gün bu saatte\n  }\n}\n\nvoid loop() {\n  if (Serial.available() > 0) readLine();\n\n  char text[] = \"hh:mm:ss\";\n  lcd.setCursor(0, 0);\n  lcd.print(rtc.now().toString(text));\n\n  bool ringing = digitalRead(ALARM_PIN) == LOW;\n  if (ringing && digitalRead(BUTTON_PIN) == LOW) {\n    rtc.clearAlarm(1);      // modül kabloyu bırakır, yarın yine çalar\n    ringing = false;\n  }\n  lcd.setCursor(0, 1);\n  lcd.print(ringing ? \"Gunaydin!   \" : \"             \");\n  if (ringing && millis() % 1000 < 500) tone(BUZZER_PIN, 880);\n  else noTone(BUZZER_PIN);\n}\n",
+  "en": "#include <RTClib.h>\n#include <LiquidCrystal_I2C.h>\n\nconst int ALARM_PIN = 2;    // SQW\nconst int BUTTON_PIN = 3;\nconst int BUZZER_PIN = A0;\n\nRTC_DS3231 rtc;\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(ALARM_PIN, INPUT_PULLUP);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  rtc.begin();\n  if (rtc.lostPower()) rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));\n  rtc.writeSqwPinMode(DS3231_OFF);  // SQW should tell the alarm, not beat\n  Serial.println(\"Alarm: A 07:00:00   Clock: S 06:59:50\");\n}\n\n// Reads a line such as \"A 07:00:00\"\nvoid readLine() {\n  char what = Serial.read();\n  if (what != 'S' && what != 'A') return;\n  int hour = Serial.parseInt();\n  int minute = Serial.parseInt();\n  int second = Serial.parseInt();\n  while (Serial.available() > 0) Serial.read();\n  DateTime time(2027, 1, 1, hour, minute, second);\n  if (!time.isValid()) return;\n  if (what == 'S') {\n    rtc.adjust(time);\n  } else {\n    rtc.clearAlarm(1);\n    rtc.setAlarm1(time, DS3231_A1_Hour);  // every day at this time\n  }\n}\n\nvoid loop() {\n  if (Serial.available() > 0) readLine();\n\n  char text[] = \"hh:mm:ss\";\n  lcd.setCursor(0, 0);\n  lcd.print(rtc.now().toString(text));\n\n  bool ringing = digitalRead(ALARM_PIN) == LOW;\n  if (ringing && digitalRead(BUTTON_PIN) == LOW) {\n    rtc.clearAlarm(1);      // the module lets go of the wire and rings again tomorrow\n    ringing = false;\n  }\n  lcd.setCursor(0, 1);\n  lcd.print(ringing ? \"Good morning!\" : \"             \");\n  if (ringing && millis() % 1000 < 500) tone(BUZZER_PIN, 880);\n  else noTone(BUZZER_PIN);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Alarm yarın yine çalar mı?",
+    "en": "Will the alarm ring again tomorrow?"
+   },
+   "answer": {
+    "tr": "Evet. DS3231_A1_Hour yalnız saat, dakika ve saniyeye bakar, güne bakmaz. Modül alarmı kendi hafızasında tutar.",
+    "en": "Yes. DS3231_A1_Hour looks at hour, minute and second only, not at the day. The module keeps the alarm in its own memory."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.8,
+   "said": "Alarm: A 07:00:00"
+  },
+  {
+   "send": "A 07:00:00\n",
+   "run": 0.3,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "send": "S 06:59:57\n",
+   "run": 1.3,
+   "shows": {
+    "lcd": "06:59:58"
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "run": 2.2,
+   "shows": {
+    "lcd": [
+     "07:00:00",
+     "Good morning!"
+    ]
+   },
+   "volts": {
+    "uno.D2": [
+     0,
+     0.4
+    ]
+   }
+  },
+  {
+   "run": 1.7,
+   "shows": {
+    "lcd": [
+     "07:00:02",
+     "Good morning!"
+    ]
+   },
+   "hertz": {
+    "uno.A0": [
+     870,
+     890
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "volts": {
+    "uno.D2": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "shows": {
+    "lcd": "07:00:03"
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "send": "S 06:59:58\n",
+   "run": 1.3,
+   "shows": {
+    "lcd": "06:59:59"
+   },
+   "volts": {
+    "uno.D2": [
+     4.5,
+     5.1
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "shows": {
+    "lcd": [
+     "07:00:00",
+     "Good morning!"
+    ]
+   },
+   "volts": {
+    "uno.D2": [
+     0,
+     0.4
+    ]
+   }
+  }
+ ]
+}

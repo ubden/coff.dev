@@ -1,0 +1,539 @@
+{
+ "id": "bluepill-quiz",
+ "order": 272,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Önce kim bastı?",
+  "en": "Who was first?"
+ },
+ "summary": {
+  "tr": "Yarışma düzeneği: ilk basanın ışığı yanar, ötekiler kilitlenir.",
+  "en": "A quiz machine: the first to press gets the light, and the others are locked out."
+ },
+ "project": {
+  "format": 1,
+  "name": "Who was first?",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pill",
+    "item": "generic/blue-pill-f103c8",
+    "at": [
+     17.91,
+     -3.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     66.71,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     75.84,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     81.95,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "yellow",
+    "item": "generic/led-5mm",
+    "at": [
+     91.08,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     97.19,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     106.32,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "one",
+    "item": "generic/push-button-6mm",
+    "at": [
+     120.05,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "two",
+    "item": "generic/push-button-6mm",
+    "at": [
+     130.21,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "three",
+    "item": "generic/push-button-6mm",
+    "at": [
+     140.37,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "host",
+    "item": "generic/push-button-6mm",
+    "at": [
+     150.53,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "b32"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "b38"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a43"
+    ],
+    "to": [
+     "bb",
+     "L-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "j47"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j51"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "j55"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "j59"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a49"
+    ],
+    "to": [
+     "bb",
+     "L-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a53"
+    ],
+    "to": [
+     "bb",
+     "L-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a57"
+    ],
+    "to": [
+     "bb",
+     "L-46"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a61"
+    ],
+    "to": [
+     "bb",
+     "L-50"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç ışık",
+    "en": "Three lights"
+   },
+   "text": {
+    "tr": "PB9, PB8 ve PB7 pinleri 330 Ω dirençle kırmızı, sarı ve yeşil LED'e gider. Her birinden 4 mA kadar geçer; Blue Pill'in pini 8 mA'yı rahat verir.",
+    "en": "The pins PB9, PB8 and PB7 go through 330 Ω to the red, the yellow and the green LED. Each takes about 4 mA; a pin of the Blue Pill gives 8 mA with ease."
+   },
+   "pins": [
+    [
+     "red",
+     "A"
+    ],
+    [
+     "yellow",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ],
+    [
+     "pill",
+     "PB9"
+    ],
+    [
+     "pill",
+     "PB8"
+    ],
+    [
+     "pill",
+     "PB7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç yarışmacı, bir sunucu",
+    "en": "Three players and a host"
+   },
+   "text": {
+    "tr": "Yarışmacıların düğmeleri PA5, PA6 ve PA7'ye, sunucununki PB0'a bağlıdır. Hepsinin öbür yanı GND'ye gider.",
+    "en": "The buttons of the players are on PA5, PA6 and PA7, the one of the host is on PB0. The other side of each goes to GND."
+   },
+   "pins": [
+    [
+     "one",
+     "2"
+    ],
+    [
+     "two",
+     "2"
+    ],
+    [
+     "three",
+     "2"
+    ],
+    [
+     "host",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kilit tek bir sayıdır",
+    "en": "The lock is a single number"
+   },
+   "text": {
+    "tr": "winner -1 iken yarış açıktır. Biri basınca winner onun sırası olur ve program öteki düğmelere artık bakmaz. Sunucu basınca yine -1 olur.",
+    "en": "While winner is -1 the race is open. When somebody presses, winner becomes that player's place and the program looks at no other button. The host sets it back to -1."
+   },
+   "pins": [
+    [
+     "one",
+     "2"
+    ],
+    [
+     "host",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yüklemek için",
+    "en": "To load the program"
+   },
+   "text": {
+    "tr": "Blue Pill'e program bir ST-Link ya da USB-seri çevirici ile yüklenir. Arduino IDE'de STM32 kart paketini kur ve \"Generic STM32F1\" seç.",
+    "en": "A Blue Pill takes its program from an ST-Link or a USB serial adapter. In the Arduino IDE install the STM32 boards and choose \"Generic STM32F1\"."
+   },
+   "pins": [
+    [
+     "pill",
+     "PA9"
+    ],
+    [
+     "pill",
+     "PA10"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int PLAYERS = 3;\nconst int BUTTONS[PLAYERS] = {PA5, PA6, PA7};\nconst int LIGHTS[PLAYERS] = {PB9, PB8, PB7};\nconst int HOST = PB0;\nconst int NOBODY = -1;\n\nint winner = NOBODY;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(HOST, INPUT_PULLUP);\n  for (int i = 0; i < PLAYERS; i++) {\n    pinMode(BUTTONS[i], INPUT_PULLUP);\n    pinMode(LIGHTS[i], OUTPUT);\n  }\n}\n\nvoid loop() {\n  if (winner == NOBODY) {\n    for (int i = 0; i < PLAYERS && winner == NOBODY; i++) {\n      if (digitalRead(BUTTONS[i]) == LOW) {\n        winner = i;\n        digitalWrite(LIGHTS[i], HIGH);\n        Serial.print(\"Önce basan: \");\n        Serial.println(i + 1);\n      }\n    }\n  } else if (digitalRead(HOST) == LOW) {\n    digitalWrite(LIGHTS[winner], LOW);\n    winner = NOBODY;\n    Serial.println(\"Yeni soru\");\n    delay(300);\n  }\n}\n",
+  "en": "const int PLAYERS = 3;\nconst int BUTTONS[PLAYERS] = {PA5, PA6, PA7};\nconst int LIGHTS[PLAYERS] = {PB9, PB8, PB7};\nconst int HOST = PB0;\nconst int NOBODY = -1;\n\nint winner = NOBODY;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(HOST, INPUT_PULLUP);\n  for (int i = 0; i < PLAYERS; i++) {\n    pinMode(BUTTONS[i], INPUT_PULLUP);\n    pinMode(LIGHTS[i], OUTPUT);\n  }\n}\n\nvoid loop() {\n  if (winner == NOBODY) {\n    for (int i = 0; i < PLAYERS && winner == NOBODY; i++) {\n      if (digitalRead(BUTTONS[i]) == LOW) {\n        winner = i;\n        digitalWrite(LIGHTS[i], HIGH);\n        Serial.print(\"First: player \");\n        Serial.println(i + 1);\n      }\n    }\n  } else if (digitalRead(HOST) == LOW) {\n    digitalWrite(LIGHTS[winner], LOW);\n    winner = NOBODY;\n    Serial.println(\"Next question\");\n    delay(300);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki kişi tam aynı anda basarsa kim kazanır?",
+    "en": "Who wins if two people press at the very same time?"
+   },
+   "answer": {
+    "tr": "Sırası önce gelen, çünkü düğmelere tek tek bakılır. Ama bir tur saniyenin binde birinden çok daha kısa sürer; böyle bir eşitlik neredeyse hiç olmaz.",
+    "en": "The one who comes first in the list, for the buttons are read one by one. But a round takes far less than a thousandth of a second, so such a tie hardly ever happens."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "red": false,
+    "yellow": false,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "two": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "First: player 2",
+   "lit": {
+    "red": false,
+    "yellow": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "one": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "unsaid": "First",
+   "lit": {
+    "red": false,
+    "yellow": true
+   }
+  },
+  {
+   "hold": {
+    "one": {},
+    "two": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "yellow": true
+   }
+  },
+  {
+   "hold": {
+    "host": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Next question",
+   "lit": {
+    "red": false,
+    "yellow": false,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "host": {}
+   },
+   "run": 0.4,
+   "unsaid": "First"
+  },
+  {
+   "hold": {
+    "three": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "First: player 3",
+   "lit": {
+    "yellow": false,
+    "green": true
+   }
+  }
+ ]
+}

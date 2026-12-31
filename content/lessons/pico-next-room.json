@@ -1,0 +1,427 @@
+{
+ "id": "pico-next-room",
+ "order": 270,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yan odaya ışık yolla",
+  "en": "A light in the next room"
+ },
+ "summary": {
+  "tr": "İki Pico W, evin WiFi ağında konuşur: burada bas, orada ışık yansın.",
+  "en": "Two Pico W boards talk over the WiFi at home: press here and a light goes on over there."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light in the next room",
+  "items": [
+   {
+    "uid": "bb1",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico1",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     18.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     55.37,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "light1",
+    "item": "generic/led-5mm",
+    "at": [
+     64.5,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "button1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     73.15,
+     22.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb2",
+    "item": "generic/breadboard-400",
+    "at": [
+     108,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico2",
+    "item": "raspberry-pi/pico-w",
+    "at": [
+     126.15,
+     1
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     163.37,
+     39.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "light2",
+    "item": "generic/led-5mm",
+    "at": [
+     172.5,
+     19.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     181.15,
+     22.99
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb1",
+     "a3"
+    ],
+    "to": [
+     "bb1",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb1",
+     "a20"
+    ],
+    "to": [
+     "bb1",
+     "b21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb1",
+     "a26"
+    ],
+    "to": [
+     "bb1",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb1",
+     "j20"
+    ],
+    "to": [
+     "bb1",
+     "j28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb1",
+     "a30"
+    ],
+    "to": [
+     "bb1",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb2",
+     "a3"
+    ],
+    "to": [
+     "bb2",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb2",
+     "a20"
+    ],
+    "to": [
+     "bb2",
+     "b21"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb2",
+     "a26"
+    ],
+    "to": [
+     "bb2",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb2",
+     "j20"
+    ],
+    "to": [
+     "bb2",
+     "j28"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb2",
+     "a30"
+    ],
+    "to": [
+     "bb2",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki aynı devre",
+    "en": "Two circuits alike"
+   },
+   "text": {
+    "tr": "Her Pico W'de GP15'e 470 Ω ile bir LED, GP16'ya bir düğme bağlıdır. Aralarında kablo yoktur; kartlar ayrı odalarda, her biri kendi USB adaptörüyle durabilir.",
+    "en": "Each Pico W has an LED on GP15 through 470 Ω and a button on GP16. There is no wire between them; the boards can be in different rooms on USB supplies of their own."
+   },
+   "pins": [
+    [
+     "pico1",
+     "GP15"
+    ],
+    [
+     "pico1",
+     "GP16"
+    ],
+    [
+     "pico2",
+     "GP15"
+    ],
+    [
+     "pico2",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki karta aynı program",
+    "en": "The same program on both"
+   },
+   "text": {
+    "tr": "NAME ve PASSWORD satırlarına kendi ağını yaz. Benzetimde hazır ağın adı Coff-WiFi, parolası coffcoff.",
+    "en": "Write your own network into NAME and PASSWORD. In the simulator the network is called Coff-WiFi and its password is coffcoff."
+   },
+   "pins": [
+    [
+     "pico1",
+     "GP15"
+    ],
+    [
+     "pico2",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Odaya seslenmek",
+    "en": "Calling out into the room"
+   },
+   "text": {
+    "tr": "Program \"RING\" iletisini 255.255.255.255 adresine yollar. Bu \"ağdaki herkese\" demektir; kartların birbirinin adresini bilmesi gerekmez.",
+    "en": "The program sends \"RING\" to the address 255.255.255.255. That means \"to everybody on this network\", so the boards need not know each other's address."
+   },
+   "pins": [
+    [
+     "button1",
+     "1"
+    ],
+    [
+     "light2",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kaybolan ileti sorun olmaz",
+    "en": "A lost message does no harm"
+   },
+   "text": {
+    "tr": "UDP, ulaştı mı diye bakmaz. Bu yüzden düğme basılıyken ileti saniyede on kez gider ve LED son iletiden 300 ms sonra söner.",
+    "en": "UDP does not check whether a message has arrived. So while the button is down the message goes out ten times a second, and the LED goes off 300 ms after the last one."
+   },
+   "pins": [
+    [
+     "light1",
+     "A"
+    ],
+    [
+     "button2",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import network\nimport socket\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\n\nNAME = \"Coff-WiFi\"                 # kendi ağının adı\nPASSWORD = \"coffcoff\"\nEVERYBODY = (\"255.255.255.255\", 5005)\n\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect(NAME, PASSWORD)\nwhile not wifi.isconnected():\n    sleep_ms(100)\nme = wifi.ifconfig()[0]\nprint(\"Hazır:\", me)\n\nair = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nair.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)\nair.bind((\"\", EVERYBODY[1]))\nair.setblocking(False)             # ileti yoksa bekleme\n\nheard = ticks_ms() - 1000\nwhile True:\n    if button.value() == 0:\n        air.sendto(b\"RING\", EVERYBODY)\n    try:\n        while True:                # gelen bütün iletileri oku\n            message, sender = air.recvfrom(32)\n            if message == b\"RING\" and sender[0] != me:\n                heard = ticks_ms()\n    except OSError:                # okunacak ileti kalmadı\n        pass\n    light.value(ticks_diff(ticks_ms(), heard) < 300)\n    sleep_ms(100)\n",
+  "en": "import network\nimport socket\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin\n\nNAME = \"Coff-WiFi\"                 # the name of your network\nPASSWORD = \"coffcoff\"\nEVERYBODY = (\"255.255.255.255\", 5005)\n\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\nwifi = network.WLAN(network.STA_IF)\nwifi.active(True)\nwifi.connect(NAME, PASSWORD)\nwhile not wifi.isconnected():\n    sleep_ms(100)\nme = wifi.ifconfig()[0]\nprint(\"Ready:\", me)\n\nair = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nair.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)\nair.bind((\"\", EVERYBODY[1]))\nair.setblocking(False)             # do not wait when there is no message\n\nheard = ticks_ms() - 1000\nwhile True:\n    if button.value() == 0:\n        air.sendto(b\"RING\", EVERYBODY)\n    try:\n        while True:                # read all the messages that are here\n            message, sender = air.recvfrom(32)\n            if message == b\"RING\" and sender[0] != me:\n                heard = ticks_ms()\n    except OSError:                # nothing left to read\n        pass\n    light.value(ticks_diff(ticks_ms(), heard) < 300)\n    sleep_ms(100)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üçüncü bir oda eklersen programda ne değişir?",
+    "en": "What changes in the program for a third room?"
+   },
+   "answer": {
+    "tr": "Hiçbir şey. İleti herkese gider; üçüncü Pico W aynı programla ötekilerin yanında çalışır.",
+    "en": "Nothing. The message goes to everybody; a third Pico W with the same program works next to the others."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 6,
+   "said": [
+    "Ready:",
+    "Ready:"
+   ],
+   "lit": {
+    "light1": false,
+    "light2": false
+   }
+  },
+  {
+   "hold": {
+    "button1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "light1": false,
+    "light2": true
+   }
+  },
+  {
+   "hold": {
+    "button1": {}
+   },
+   "run": 0.8,
+   "lit": {
+    "light1": false,
+    "light2": false
+   }
+  },
+  {
+   "hold": {
+    "button2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "light1": true,
+    "light2": false
+   }
+  },
+  {
+   "hold": {
+    "button1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "light1": true,
+    "light2": true
+   }
+  },
+  {
+   "hold": {
+    "button1": {},
+    "button2": {}
+   },
+   "run": 0.8,
+   "lit": {
+    "light1": false,
+    "light2": false
+   }
+  }
+ ]
+}

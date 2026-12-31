@@ -1,0 +1,511 @@
+{
+ "id": "seat-belt-light",
+ "order": 125,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kemerini tak ışığı",
+  "en": "Fasten your seat belt"
+ },
+ "summary": {
+  "tr": "Motor çalışıyor ama kemer takılı değilse kırmızı ışık yanar; kararı tek çip verir.",
+  "en": "The red light is on while the engine runs and the belt is open; a single chip decides."
+ },
+ "project": {
+  "format": 1,
+  "name": "Fasten your seat belt",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "engine",
+    "item": "generic/slide-switch",
+    "at": [
+     96.45,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "belt",
+    "item": "generic/slide-switch",
+    "at": [
+     109.15,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4011be",
+    "at": [
+     131.06,
+     22.26
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     147.37,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "warning",
+    "item": "generic/led-5mm",
+    "at": [
+     156.5,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b13"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "c17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "b16"
+    ],
+    "to": [
+     "bb",
+     "b14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "c26"
+    ],
+    "to": [
+     "bb",
+     "c15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki anahtar, iki soru",
+    "en": "Two switches, two questions"
+   },
+   "text": {
+    "tr": "Sol anahtar motoru, sağdaki kemeri gösterir. Sağa kaydırınca 6 V, yani \"evet\"; sola kaydırınca 0 V, yani \"hayır\" verir.",
+    "en": "The left switch stands for the engine, the right one for the belt. Slid to the right it gives 6 V, which means yes; to the left 0 V, which means no."
+   },
+   "pins": [
+    [
+     "engine",
+     "2"
+    ],
+    [
+     "belt",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kemer yanıtını ters çevir",
+    "en": "Flip the answer of the belt"
+   },
+   "text": {
+    "tr": "CD4011'in içinde dört NAND kapısı var. NAND, yalnız iki girişi de 1 iken 0 verir. İki girişini birbirine bağlarsan \"değil\" olur: kemer takılı değilse K çıkışı 1'dir.",
+    "en": "A CD4011 holds four NAND gates. A NAND gives 0 only when both of its inputs are 1. Join its two inputs and it means \"not\": output K is 1 while the belt is open."
+   },
+   "pins": [
+    [
+     "chip",
+     "C"
+    ],
+    [
+     "chip",
+     "D"
+    ],
+    [
+     "chip",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkisini birleştir",
+    "en": "Put them together"
+   },
+   "text": {
+    "tr": "Sarı kablo K'yi ikinci kapıya götürür, mavi kablo motoru. İkisi de 1 ise J 0 olur ve LED'in akımını, yaklaşık 3 mA, içine çeker.",
+    "en": "The yellow wire takes K to the second gate, the blue one brings the engine. When both are 1, J goes to 0 and takes in the current of the LED, about 3 mA."
+   },
+   "pins": [
+    [
+     "chip",
+     "A"
+    ],
+    [
+     "chip",
+     "B"
+    ],
+    [
+     "chip",
+     "J"
+    ],
+    [
+     "warning",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boştaki girişler GND'ye",
+    "en": "Spare inputs to GND"
+   },
+   "text": {
+    "tr": "Öbür iki kapıyı kullanmıyoruz. Boşta kalan bir giriş gelişigüzel 0 ve 1 okur, bu yüzden dördünü de GND'ye bağla.",
+    "en": "Two gates are left over. An input that hangs in the air reads 0 and 1 at random, so connect all four of them to GND."
+   },
+   "pins": [
+    [
+     "chip",
+     "E"
+    ],
+    [
+     "chip",
+     "F"
+    ],
+    [
+     "chip",
+     "G"
+    ],
+    [
+     "chip",
+     "H"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden \"ve\", \"veya\", \"değil\" için ayrı çipler almıyoruz?",
+    "en": "Why not buy separate chips for \"and\", \"or\" and \"not\"?"
+   },
+   "answer": {
+    "tr": "NAND kapılarından hepsi yapılır. Tek çeşit parça yeter. NOR kapısı da böyledir: Apollo'yu Ay'a götüren bilgisayar yalnız onunla hesap yapıyordu.",
+    "en": "All of them can be made of NAND gates, so one kind of part is enough. The same is true of NOR gates: the computer that took Apollo to the Moon did all of its sums with those."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "warning": false
+   },
+   "volts": {
+    "chip.K": [
+     5.8,
+     6.05
+    ],
+    "chip.J": [
+     5.8,
+     6.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "engine": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "warning": true
+   },
+   "milliamps": {
+    "warning.A": [
+     2.3,
+     3.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "belt": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "warning": false
+   },
+   "volts": {
+    "chip.K": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "engine": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "warning": false
+   }
+  }
+ ]
+}

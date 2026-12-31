@@ -1,0 +1,488 @@
+{
+ "id": "long-press",
+ "order": 117,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Uzun basınca yanan ışık",
+  "en": "Only a long press counts"
+ },
+ "summary": {
+  "tr": "Kısa bir dokunuş hiçbir şey yapmaz, bir saniyeden uzun basınca ışık yanar.",
+  "en": "A short touch does nothing; hold the button for more than a second and the light comes on."
+ },
+ "project": {
+  "format": 1,
+  "name": "Only a long press counts",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     101.65,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     106.73,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 47000
+    }
+   },
+   {
+    "uid": "diode",
+    "item": "vishay/1n4148",
+    "at": [
+     106.73,
+     36.35
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     96.57,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     116.06,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 22
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/ne555p",
+    "at": [
+     132.33,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     149.91,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     159.04,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b16"
+    ],
+    "to": [
+     "bb",
+     "b13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e13"
+    ],
+    "to": [
+     "bb",
+     "f13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "g13"
+    ],
+    "to": [
+     "bb",
+     "g17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "c27"
+    ],
+    "to": [
+     "bb",
+     "c17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yavaş dolan kondansatör",
+    "en": "A capacitor that fills slowly"
+   },
+   "text": {
+    "tr": "Düğmeye basınca 22 µF kondansatör 47 kΩ üzerinden dolar. 47 000 × 0,000022 = 1 saniye: bu sürede gerilimi son değerin yaklaşık üçte ikisine çıkar.",
+    "en": "While you press, the 22 µF capacitor fills through 47 kΩ. 47,000 × 0.000022 = 1 second: that is how long its voltage needs to get to about two thirds of the final value."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "cap",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı bilen çip",
+    "en": "A chip that knows the limit"
+   },
+   "text": {
+    "tr": "TRIG ve THRES birlikte kondansatöre bağlı. NE555, gerilim 4 V'u geçince OUT'u 0 V yapar, 2 V'un altına düşünce yeniden 1 yapar. 4 V'a 1,1 saniyede varılır.",
+    "en": "TRIG and THRES are both connected to the capacitor. Above 4 V the NE555 sets OUT to 0 V, and below 2 V back to 1. It takes 1.1 seconds to reach 4 V."
+   },
+   "pins": [
+    [
+     "chip",
+     "TRIG"
+    ],
+    [
+     "chip",
+     "THRES"
+    ],
+    [
+     "chip",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED artıdan çipe",
+    "en": "The LED goes from plus to the chip"
+   },
+   "text": {
+    "tr": "OUT 0 V olunca akım artıdan 330 Ω ve LED üzerinden çipe akar. Mavi LED'den yaklaşık 8 mA geçer.",
+    "en": "Once OUT is at 0 V, current flows from plus through 330 Ω and the LED into the chip. The blue LED gets about 8 mA."
+   },
+   "pins": [
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çabuk boşalt",
+    "en": "Empty it quickly"
+   },
+   "text": {
+    "tr": "Düğmeyi bırakınca kondansatör diyottan ve 10 kΩ'dan boşalır, ışık çeyrek saniye kadar sonra söner. Böylece bir sonraki basış yine baştan sayılır.",
+    "en": "When you let go, the capacitor empties through the diode and the 10 kΩ, and the light goes out about a quarter of a second later. So the next press counts from the start again."
+   },
+   "pins": [
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "diode",
+     "K"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "3 saniye beklesin istersen neyi değiştirirsin?",
+    "en": "What do you change to make it wait for 3 seconds?"
+   },
+   "answer": {
+    "tr": "Kondansatörü ya da 47 kΩ direnci üç kata yakın büyütürsün, örneğin direnci 130 kΩ yaparsın.",
+    "en": "Make the capacitor or the 47 kΩ resistor almost three times as big, for example a resistor of 130 kΩ."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.6,
+   "lit": {
+    "led": false
+   },
+   "volts": {
+    "cap.+": [
+     2.45,
+     2.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 2,
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "cap.+": [
+     5,
+     5.4
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     7.2,
+     8.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

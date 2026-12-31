@@ -1,0 +1,321 @@
+{
+ "id": "i2c-address-finder",
+ "order": 207,
+ "minutes": 20,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kim var orada? I2C taraması",
+  "en": "Who is there? An I2C scan"
+ },
+ "summary": {
+  "tr": "İki sensör aynı iki kabloyu paylaşır; program 126 adresi yoklar ve kimin yanıt verdiğini yazar.",
+  "en": "Two sensors share the same two wires; the program knocks at 126 addresses and lists who answers."
+ },
+ "project": {
+  "format": 1,
+  "name": "Who is there? An I2C scan",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "deneyap/deneyap-mini-v2",
+    "at": [
+     0,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     40.32,
+     2.35
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "light",
+    "item": "generic/bh1750-gy-302",
+    "at": [
+     59.1,
+     18.58
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "air",
+    "item": "generic/bme280-module",
+    "at": [
+     82.955,
+     22.515
+    ],
+    "rot": 270
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3_2"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "SC"
+    ],
+    "to": [
+     "bb",
+     "c10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "esp",
+     "SD"
+    ],
+    "to": [
+     "bb",
+     "c9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b20"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensörleri tak",
+    "en": "Put in the sensors"
+   },
+   "text": {
+    "tr": "Soldaki GY-302 ışığı, sağdaki BME280 sıcaklığı, nemi ve hava basıncını ölçer. İkisi de 3,3 V ile çalışır.",
+    "en": "The GY-302 on the left measures light, the BME280 on the right temperature, humidity and air pressure. Both work with 3.3 V."
+   },
+   "pins": [
+    [
+     "light",
+     "VCC"
+    ],
+    [
+     "light",
+     "GND"
+    ],
+    [
+     "air",
+     "VIN"
+    ],
+    [
+     "air",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki kabloyu paylaştır",
+    "en": "Share two wires"
+   },
+   "text": {
+    "tr": "Kartın SDA (SD) ve SCL (SC) pinleri iki sensöre birden gider. I2C'de her parçanın bir adresi vardır, bu yüzden karışmazlar. GY-302'nin ADDR pini GND'de ise adresi 0x23 olur.",
+    "en": "SDA (SD) and SCL (SC) of the board go to both sensors. On I2C every part has an address, so they do not get mixed up. With ADDR at GND the GY-302 has the address 0x23."
+   },
+   "pins": [
+    [
+     "esp",
+     "SD"
+    ],
+    [
+     "esp",
+     "SC"
+    ],
+    [
+     "light",
+     "SDA"
+    ],
+    [
+     "light",
+     "SCL"
+    ],
+    [
+     "air",
+     "SDA"
+    ],
+    [
+     "air",
+     "SCL"
+    ],
+    [
+     "light",
+     "ADDR"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Taramayı başlat",
+    "en": "Start the scan"
+   },
+   "text": {
+    "tr": "Program açılışta bir kez tarar. Yeniden taratmak için seri ekrandan bir şey gönder. Bir sensör listede yoksa önce kablolarına bak.",
+    "en": "The program scans once at the start. Send anything in the serial window to scan again. If a sensor is missing from the list, look at its wires first."
+   },
+   "pins": [
+    [
+     "esp",
+     "SD"
+    ],
+    [
+     "esp",
+     "SC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n\nconst char* nameOf(int address) {\n  switch (address) {\n    case 0x23: case 0x5C: return \"BH1750, ışık\";\n    case 0x27: case 0x3F: return \"LCD ekran\";\n    case 0x3C: case 0x3D: return \"OLED ekran\";\n    case 0x68: return \"DS3231 ya da MPU6050\";\n    case 0x76: case 0x77: return \"BME280, hava\";\n  }\n  return \"tanımıyorum\";\n}\n\nvoid scan() {\n  int found = 0;\n  for (int address = 1; address < 127; address++) {\n    Wire.beginTransmission(address);\n    if (Wire.endTransmission() == 0) {  // 0: biri yanıt verdi\n      Serial.printf(\"0x%02X  %s\\n\", address, nameOf(address));\n      found++;\n    }\n  }\n  Serial.printf(\"%d parça bulundu\\n\", found);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  delay(100);\n  scan();\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  while (Serial.available() > 0) Serial.read();\n  scan();\n}\n",
+  "en": "#include <Wire.h>\n\nconst char* nameOf(int address) {\n  switch (address) {\n    case 0x23: case 0x5C: return \"BH1750, light\";\n    case 0x27: case 0x3F: return \"LCD display\";\n    case 0x3C: case 0x3D: return \"OLED display\";\n    case 0x68: return \"DS3231 or MPU6050\";\n    case 0x76: case 0x77: return \"BME280, air\";\n  }\n  return \"unknown\";\n}\n\nvoid scan() {\n  int found = 0;\n  for (int address = 1; address < 127; address++) {\n    Wire.beginTransmission(address);\n    if (Wire.endTransmission() == 0) {  // 0: somebody answered\n      Serial.printf(\"0x%02X  %s\\n\", address, nameOf(address));\n      found++;\n    }\n  }\n  Serial.printf(\"%d parts found\\n\", found);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin();\n  delay(100);\n  scan();\n}\n\nvoid loop() {\n  if (Serial.available() == 0) return;\n  while (Serial.available() > 0) Serial.read();\n  scan();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki GY-302'yi aynı kablolara nasıl bağlarsın?",
+    "en": "How do you connect two GY-302s to the same wires?"
+   },
+   "answer": {
+    "tr": "Birinin ADDR pinini GND'ye, ötekininkini 3,3 V'a bağlarsın. Biri 0x23, öteki 0x5C olur.",
+    "en": "Connect ADDR of one to GND and ADDR of the other to 3.3 V. One becomes 0x23, the other 0x5C."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": [
+    "0x23  BH1750",
+    "0x76  BME280",
+    "2 parts found"
+   ],
+   "unsaid": "unknown"
+  },
+  {
+   "run": 0.5,
+   "unsaid": "0x"
+  },
+  {
+   "send": "again",
+   "run": 0.5,
+   "said": [
+    "0x23",
+    "0x76",
+    "2 parts found"
+   ]
+  }
+ ]
+}

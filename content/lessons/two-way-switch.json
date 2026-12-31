@@ -1,0 +1,308 @@
+{
+ "id": "two-way-switch",
+ "order": 111,
+ "minutes": 10,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bir lamba, iki anahtar",
+  "en": "One lamp, two switches"
+ },
+ "summary": {
+  "tr": "Merdivenin altından da üstünden de aynı lambayı açıp kapat.",
+  "en": "Switch the same lamp from the bottom and from the top of the stairs."
+ },
+ "project": {
+  "format": 1,
+  "name": "One lamp, two switches",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "below",
+    "item": "generic/slide-switch",
+    "at": [
+     98.99,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "above",
+    "item": "generic/slide-switch",
+    "at": [
+     121.85,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     137.21,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     146.34,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b12"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "c5"
+    ],
+    "to": [
+     "bb",
+     "c14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yolu ikiye ayır",
+    "en": "Split the path in two"
+   },
+   "text": {
+    "tr": "Sürgülü anahtarın orta bacağı ya sol ya sağ bacağa değer. İlk anahtarın ortası artıya gider; mavi ve yeşil kablo iki ayrı yol olur.",
+    "en": "The middle leg of a slide switch touches either the left or the right one. The middle of the first switch goes to plus; the blue and the green wire are two separate paths."
+   },
+   "pins": [
+    [
+     "below",
+     "1"
+    ],
+    [
+     "below",
+     "2"
+    ],
+    [
+     "below",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yolları birleştir",
+    "en": "Join them again"
+   },
+   "text": {
+    "tr": "İkinci anahtar yollardan birini seçer ve lambaya verir. İki anahtar aynı yolu seçerse devre kapanır ve lamba yanar: (6 − 1,95) V / 330 Ω = 12 mA.",
+    "en": "The second switch picks one of the paths for the lamp. When both switches pick the same one, the circuit is closed and the lamp is on: (6 − 1.95) V / 330 Ω = 12 mA."
+   },
+   "pins": [
+    [
+     "above",
+     "1"
+    ],
+    [
+     "above",
+     "2"
+    ],
+    [
+     "above",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Hangisini kaydırırsan kaydır, lamba hep tersine döner. Evlerin merdiveninde de aynı bağlantı vardır, ama prizdeki elektriğe yalnız elektrikçi dokunur.",
+    "en": "Whichever switch you move, the lamp always changes. Stairs in houses are wired the same way, but mains electricity is a job for an electrician."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden anahtarları tek bir yola arka arkaya koymuyoruz?",
+    "en": "Why not put both switches into a single path, one after the other?"
+   },
+   "answer": {
+    "tr": "O zaman lamba yalnız ikisi de açıkken yanar. Aşağıdaki kapalıysa yukarıdan açamazsın.",
+    "en": "Then the lamp is on only while both are on. With the lower one off you could not switch it on from above."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "lamp.A": [
+     11.6,
+     12.9
+    ]
+   }
+  },
+  {
+   "hold": {
+    "below": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   },
+   "milliamps": {
+    "lamp.A": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "above": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "below": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "above": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

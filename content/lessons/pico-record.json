@@ -1,0 +1,340 @@
+{
+ "id": "pico-record",
+ "order": 259,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Rekoru unutmayan oyun",
+  "en": "A game that keeps the record"
+ },
+ "summary": {
+  "tr": "Üç saniyede kaç kez basabilirsin? Rekorun bir dosyada saklanır.",
+  "en": "How often can you press in three seconds? Your record is kept in a file."
+ },
+ "project": {
+  "format": 1,
+  "name": "A game that keeps the record",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j40"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED ve düğme",
+    "en": "The LED and the button"
+   },
+   "text": {
+    "tr": "LED 470 Ω dirençle GP15'e bağlıdır, oyun sürerken yanar. Düğme GP16 ile GND arasındadır.",
+    "en": "The LED is connected to GP15 through 470 Ω and is on while the game runs. The button is between GP16 and GND."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "button",
+     "2"
+    ],
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Oyna",
+    "en": "Play"
+   },
+   "text": {
+    "tr": "Programı karta main.py adıyla kaydet; kart her açılışta bu adı arar. İlk basış oyunu başlatır ve sayılmaz. LED'in yandığı üç saniye boyunca elinden geldiğince çok bas.",
+    "en": "Save the program on the board as main.py, the name it looks for at every start. The first press starts the game and does not count. The LED is on for three seconds: press as often as you can."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dosya elektriksiz de kalır",
+    "en": "The file stays without power"
+   },
+   "text": {
+    "tr": "Değişkenler, kart yeniden başlayınca silinir. record.json ise kartın flash belleğindedir. Her oyundan sonra program baştan başlar ve rekoru dosyadan okur.",
+    "en": "Variables are gone when the board starts again, but record.json is in its flash memory. After every game the program starts from the beginning and reads the record from the file."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import json\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin, soft_reset\n\nFILE = \"record.json\"\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\n\ndef load():\n    try:\n        with open(FILE) as file:\n            return json.load(file)[\"presses\"]\n    except OSError:                # dosya yok: ilk oyun\n        return 0\n\n\ndef save(presses):\n    with open(FILE, \"w\") as file:\n        json.dump({\"presses\": presses}, file)\n\n\nrecord = load()\nprint(\"Rekor:\", record)\n\nwhile button.value() == 1:         # ilk basışı bekle\n    sleep_ms(10)\nlight.on()\nstart = ticks_ms()\npresses = 0\nbefore = 0\nwhile True:\n    now = button.value()\n    if now == 0 and before == 1:   # yeni bir basış\n        presses += 1\n    before = now\n    if ticks_diff(ticks_ms(), start) > 3000:\n        break\n    sleep_ms(10)\nlight.off()\n\nprint(\"Basış:\", presses)\nif presses > record:\n    print(\"Yeni rekor!\")\n    save(presses)\nsleep_ms(1000)\nsoft_reset()                       # program baştan başlar\n",
+  "en": "import json\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import Pin, soft_reset\n\nFILE = \"record.json\"\nlight = Pin(15, Pin.OUT)\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\n\ndef load():\n    try:\n        with open(FILE) as file:\n            return json.load(file)[\"presses\"]\n    except OSError:                # no file yet: the very first game\n        return 0\n\n\ndef save(presses):\n    with open(FILE, \"w\") as file:\n        json.dump({\"presses\": presses}, file)\n\n\nrecord = load()\nprint(\"Record:\", record)\n\nwhile button.value() == 1:         # wait for the first press\n    sleep_ms(10)\nlight.on()\nstart = ticks_ms()\npresses = 0\nbefore = 0\nwhile True:\n    now = button.value()\n    if now == 0 and before == 1:   # a new press\n        presses += 1\n    before = now\n    if ticks_diff(ticks_ms(), start) > 3000:\n        break\n    sleep_ms(10)\nlight.off()\n\nprint(\"Presses:\", presses)\nif presses > record:\n    print(\"A new record!\")\n    save(presses)\nsleep_ms(1000)\nsoft_reset()                       # the program starts from the top\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Rekoru silmek istersen ne yaparsın?",
+    "en": "What do you do to clear the record?"
+   },
+   "answer": {
+    "tr": "Karttaki record.json dosyasını silersin: import os ve os.remove(\"record.json\"). Program dosyayı bulamayınca 0'dan başlar.",
+    "en": "Delete the file record.json from the board: import os and os.remove(\"record.json\"). Without the file the program starts from 0."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "said": "Record: 0",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2.6,
+   "said": [
+    "Presses: 3",
+    "A new record!"
+   ],
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "run": 1,
+   "said": "Record: 3"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 3,
+   "said": "Presses: 1",
+   "unsaid": "new record"
+  },
+  {
+   "run": 1,
+   "said": "Record: 3"
+  }
+ ]
+}

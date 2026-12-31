@@ -1,0 +1,355 @@
+{
+ "id": "remote-dimmer",
+ "order": 162,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kumandalı ışık",
+  "en": "A light with a remote"
+ },
+ "summary": {
+  "tr": "Küçük bir kumandayla LED'i aç, kapat, + ve - ile kıs.",
+  "en": "Use a small remote control to switch an LED and dim it with + and -."
+ },
+ "project": {
+  "format": 1,
+  "name": "A light with a remote",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.65,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     106.78,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "white"
+    }
+   },
+   {
+    "uid": "eye",
+    "item": "vishay/tsop38238",
+    "at": [
+     133.35,
+     17.46
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "a3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kızılötesi göz",
+    "en": "An eye for infrared"
+   },
+   "text": {
+    "tr": "TSOP38238'in yuvarlak yüzü sana bakarken bacaklar soldan sağa çıkış, GND, 5V'tur. Yalnız saniyede 38 000 kez yanıp sönen kızılötesi ışığa bakar, gün ışığı onu şaşırtmaz.",
+    "en": "With the round side towards you the legs of the TSOP38238 are output, GND and 5V from left to right. It only looks at infrared light that blinks 38,000 times a second, so daylight does not confuse it."
+   },
+   "pins": [
+    [
+     "eye",
+     "OUT"
+    ],
+    [
+     "eye",
+     "GND"
+    ],
+    [
+     "eye",
+     "VS"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kısılacak ışık",
+    "en": "The light to dim"
+   },
+   "text": {
+    "tr": "LED, 220 Ω dirençle D9'a bağlanır. D9 hızla açılıp kapanarak LED'i kısabilen pinlerden biridir.",
+    "en": "The LED goes to D9 through 220 Ω. D9 is one of the pins that can dim an LED by switching very fast."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tuşu basılı tut",
+    "en": "Hold a key down"
+   },
+   "text": {
+    "tr": "Kumanda basılı tuşu saniyede dokuz kez \"hâlâ basılı\" diye haber verir. + ve - bunu kullanır. Oynat tuşu ışığı açıp kapatır ve bu haberi yok sayar; yoksa ışık yanıp sönerdi.",
+    "en": "While you hold a key the remote says \"still down\" nine times a second. The keys + and - make use of that. The play key switches the light on and off and ignores it, or the light would flicker."
+   },
+   "pins": [
+    [
+     "eye",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başka kumanda",
+    "en": "Another remote"
+   },
+   "text": {
+    "tr": "Elindeki kumandanın kodları farklıysa seri ekrana bak: bastığın tuşun kodu orada yazar. Programın başındaki üç kodu değiştir.",
+    "en": "If your remote has other codes, look at the serial window: it shows the code of the key you press. Change the three codes at the top of the program."
+   },
+   "pins": [
+    [
+     "uno",
+     "D9"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <IRremote.hpp>\n\nconst int EYE_PIN = A0;\nconst int LED_PIN = 9;\n\n// Kitlerdeki küçük kumandanın tuş kodları\nconst int KEY_MINUS = 0x07;\nconst int KEY_PLUS = 0x15;\nconst int KEY_PLAY = 0x43;\n\nint level = 5;      // 0 ile 10 arası\nbool lightOn = true;\n\nvoid show() {\n  // Göz karanlıkta küçük farkları görür: basamağın karesi eşit adımlar gibi durur\n  analogWrite(LED_PIN, lightOn ? level * level * 255L / 100 : 0);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED_PIN, OUTPUT);\n  IrReceiver.begin(EYE_PIN);\n  show();\n}\n\nvoid loop() {\n  if (!IrReceiver.decode()) return;\n  int key = IrReceiver.decodedIRData.command;\n  bool held = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;  // tuş hâlâ basılı\n  IrReceiver.resume();                                                  // sıradaki mesaja hazır ol\n\n  if (key == KEY_PLUS && level < 10) level++;\n  if (key == KEY_MINUS && level > 1) level--;\n  if (key == KEY_PLAY && !held) lightOn = !lightOn;\n  show();\n  Serial.print(\"Tuş 0x\");\n  Serial.print(key, HEX);\n  Serial.print(\", ışık \");\n  Serial.println(lightOn ? level : 0);\n}\n",
+  "en": "#include <IRremote.hpp>\n\nconst int EYE_PIN = A0;\nconst int LED_PIN = 9;\n\n// Codes of the small remote that comes with kits\nconst int KEY_MINUS = 0x07;\nconst int KEY_PLUS = 0x15;\nconst int KEY_PLAY = 0x43;\n\nint level = 5;      // from 0 to 10\nbool lightOn = true;\n\nvoid show() {\n  // The eye sees small steps in the dark: the square makes them look even\n  analogWrite(LED_PIN, lightOn ? level * level * 255L / 100 : 0);\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(LED_PIN, OUTPUT);\n  IrReceiver.begin(EYE_PIN);\n  show();\n}\n\nvoid loop() {\n  if (!IrReceiver.decode()) return;\n  int key = IrReceiver.decodedIRData.command;\n  bool held = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;  // the key is still down\n  IrReceiver.resume();                                                  // ready for the next message\n\n  if (key == KEY_PLUS && level < 10) level++;\n  if (key == KEY_MINUS && level > 1) level--;\n  if (key == KEY_PLAY && !held) lightOn = !lightOn;\n  show();\n  Serial.print(\"Key 0x\");\n  Serial.print(key, HEX);\n  Serial.print(\", light \");\n  Serial.println(lightOn ? level : 0);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kumandanın ışığını görebilir misin?",
+    "en": "Can you see the light of the remote?"
+   },
+   "answer": {
+    "tr": "Gözünle hayır, ama birçok telefon kamerası görür: kamerayı kumandanın ucuna tut ve bir tuşa bas, mor bir parlama belirir.",
+    "en": "Not with your eyes, but many phone cameras can: point one at the front of the remote and press a key, and you see a purple glow."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "uno.D9": [
+     1.09,
+     1.25
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "remote": 8
+     }
+    }
+   },
+   "run": 0.1,
+   "said": "Key 0x15, light 6"
+  },
+  {
+   "hold": {
+    "eye": {}
+   },
+   "run": 0.2,
+   "unsaid": "Key",
+   "volts": {
+    "uno.D9": [
+     1.61,
+     1.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "remote": 8
+     }
+    }
+   },
+   "run": 0.8,
+   "said": "Key 0x15, light 10",
+   "volts": {
+    "uno.D9": [
+     4.7,
+     4.9
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "remote": 6
+     }
+    }
+   },
+   "run": 0.6,
+   "said": "Key 0x43, light 0",
+   "unsaid": "light 10",
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "eye": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "eye": {
+     "sense": {
+      "remote": 6
+     }
+    }
+   },
+   "run": 0.1,
+   "said": "Key 0x43, light 10",
+   "lit": {
+    "led": true
+   }
+  }
+ ]
+}

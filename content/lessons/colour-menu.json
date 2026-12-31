@@ -1,0 +1,741 @@
+{
+ "id": "colour-menu",
+ "order": 154,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Döner düğmeli renk menüsü",
+  "en": "A colour menu with a knob"
+ },
+ "summary": {
+  "tr": "Tek bir döner düğmeyle menüde gez, renkleri karıştır, LED'i boya.",
+  "en": "Walk through a menu with a single knob, mix colours and paint an LED."
+ },
+ "project": {
+  "format": 1,
+  "name": "A colour menu with a knob",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rgb",
+    "item": "generic/led-rgb-5mm",
+    "at": [
+     115.73,
+     16.36
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     105.27,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     110.35,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     112.89,
+     31.7
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "knob",
+    "item": "generic/rotary-encoder-ky-040",
+    "at": [
+     26,
+     -42
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd2004-i2c",
+    "at": [
+     96,
+     74
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D9"
+    ],
+    "to": [
+     "bb",
+     "e6"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "e9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "e8"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "knob",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "knob",
+     "DT"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "knob",
+     "SW"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "knob",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "knob",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Üç renkli LED",
+    "en": "The three colour LED"
+   },
+   "text": {
+    "tr": "İçinde kırmızı, yeşil ve mavi üç ışık vardır; en uzun bacak ortak eksidir. Her renk kendi 220 Ω direnciyle PWM yapabilen bir pine gider: D9, D10, D11.",
+    "en": "It holds a red, a green and a blue light; the longest leg is the minus they share. Each colour goes through a 220 Ω resistor of its own to a pin that can do PWM: D9, D10, D11."
+   },
+   "pins": [
+    [
+     "rgb",
+     "R"
+    ],
+    [
+     "rgb",
+     "G"
+    ],
+    [
+     "rgb",
+     "B"
+    ],
+    [
+     "rgb",
+     "K"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "uno",
+     "D11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Döner düğmeyi bağla",
+    "en": "Connect the knob"
+   },
+   "text": {
+    "tr": "Potansiyometreden farklı olarak sonsuza kadar döner. Her tıkta CLK ve DT sırayla değişir; hangisinin önce değiştiği yönü söyler. D2 ve D3 kesme pinleridir, hiçbir tık kaçmaz.",
+    "en": "Unlike a potentiometer it turns for ever. At every click CLK and DT change one after the other, and which one is first tells the direction. D2 and D3 are interrupt pins, so no click gets lost."
+   },
+   "pins": [
+    [
+     "knob",
+     "CLK"
+    ],
+    [
+     "knob",
+     "DT"
+    ],
+    [
+     "knob",
+     "SW"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Menüde gez",
+    "en": "Walk through the menu"
+   },
+   "text": {
+    "tr": "Çevirince > işareti gezer. Düğmeye bas: işaret * olur ve çevirmek artık o rengin yüzdesini değiştirir. Yeniden basınca menüye dönersin.",
+    "en": "Turn it and the > moves. Press it: the sign becomes * and turning now changes the percentage of that colour. Press again to get back to the menu."
+   },
+   "pins": [
+    [
+     "knob",
+     "SW"
+    ],
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n#include <Encoder.h>\n\nconst int BUTTON_PIN = 4;\nconst int COUNT = 3;\nconst char* NAMES[COUNT] = {\"Kirmizi\", \"Yesil\", \"Mavi\"};\nconst int PINS[COUNT] = {9, 10, 11};\n\nLiquidCrystal_I2C lcd(0x27, 20, 4);\nEncoder knob(3, 2);\nint percent[COUNT] = {0, 0, 0};\nint chosen = 0;\nbool editing = false;   // false: menüde geziyor, true: sayı değiştiriyor\nlong lastSteps = 0;\n\nvoid show() {\n  for (int i = 0; i < COUNT; i++) {\n    char mark = i != chosen ? ' ' : editing ? '*' : '>';\n    char line[21];\n    snprintf(line, sizeof(line), \"%c %-8s %3d %%\", mark, NAMES[i], percent[i]);\n    lcd.setCursor(0, i + 1);\n    lcd.print(line);\n    analogWrite(PINS[i], percent[i] * 255L / 100);\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Rengini karistir\");\n  show();\n}\n\nvoid loop() {\n  long steps = knob.read();\n  int turned = (steps - lastSteps) / 4;  // bir tık dört adımdır, yarım tık sayılmaz\n  if (turned != 0) {\n    lastSteps += turned * 4;\n    if (editing) {\n      percent[chosen] = constrain(percent[chosen] + turned * 10, 0, 100);\n    } else {\n      chosen = constrain(chosen + turned, 0, COUNT - 1);\n    }\n    show();\n  }\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    editing = !editing;\n    show();\n    delay(30);\n    while (digitalRead(BUTTON_PIN) == LOW) { }\n    delay(30);\n  }\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n#include <Encoder.h>\n\nconst int BUTTON_PIN = 4;\nconst int COUNT = 3;\nconst char* NAMES[COUNT] = {\"Red\", \"Green\", \"Blue\"};\nconst int PINS[COUNT] = {9, 10, 11};\n\nLiquidCrystal_I2C lcd(0x27, 20, 4);\nEncoder knob(3, 2);\nint percent[COUNT] = {0, 0, 0};\nint chosen = 0;\nbool editing = false;   // false: walks through the menu, true: changes a number\nlong lastSteps = 0;\n\nvoid show() {\n  for (int i = 0; i < COUNT; i++) {\n    char mark = i != chosen ? ' ' : editing ? '*' : '>';\n    char line[21];\n    snprintf(line, sizeof(line), \"%c %-8s %3d %%\", mark, NAMES[i], percent[i]);\n    lcd.setCursor(0, i + 1);\n    lcd.print(line);\n    analogWrite(PINS[i], percent[i] * 255L / 100);\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Mix your colour\");\n  show();\n}\n\nvoid loop() {\n  long steps = knob.read();\n  int turned = (steps - lastSteps) / 4;  // one click is four steps, half a click does not count\n  if (turned != 0) {\n    lastSteps += turned * 4;\n    if (editing) {\n      percent[chosen] = constrain(percent[chosen] + turned * 10, 0, 100);\n    } else {\n      chosen = constrain(chosen + turned, 0, COUNT - 1);\n    }\n    show();\n  }\n  if (digitalRead(BUTTON_PIN) == LOW) {\n    editing = !editing;\n    show();\n    delay(30);\n    while (digitalRead(BUTTON_PIN) == LOW) { }\n    delay(30);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Menüye \"Beyaz\" diye dördüncü bir satır eklesen ekranda nereye sığar?",
+    "en": "Where would a fourth line \"White\" go on this display?"
+   },
+   "answer": {
+    "tr": "Sığmaz: ekran dört satır, ilki başlık. Ya başlığı kaldırırsın ya da menüyü kaydırıp yalnız üç satırını gösterirsin; gerçek cihazlar böyle yapar.",
+    "en": "It would not fit: the display has four lines and the first is the title. Drop the title, or let the menu scroll and show only three of its lines, as real devices do."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.6,
+   "shows": {
+    "lcd": [
+     "Mix your colour",
+     "> Red        0 %",
+     "  Green      0 %"
+    ]
+   },
+   "lit": {
+    "rgb.R": false,
+    "rgb.G": false,
+    "rgb.B": false
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 1
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "  Red ",
+     "> Green"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 1
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.15,
+   "shows": {
+    "lcd": "* Green"
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 2
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 3
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 4
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 5
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": "* Green     40 %"
+   },
+   "lit": {
+    "rgb.R": false,
+    "rgb.G": true,
+    "rgb.B": false
+   },
+   "volts": {
+    "uno.D10": [
+     1.75,
+     2.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 5
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.15,
+   "shows": {
+    "lcd": "> Green     40 %"
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 6
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": [
+     "  Green     40 %",
+     "> Blue       0 %"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 5
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 4
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 3
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": "> Red        0 %"
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 3
+     },
+     "closed": [
+      2
+     ]
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 4
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 5
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 6
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 7
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 8
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 9
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 10
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 11
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 12
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 13
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "hold": {
+    "knob": {
+     "sense": {
+      "notches": 14
+     }
+    }
+   },
+   "run": 0.15
+  },
+  {
+   "run": 0.1,
+   "shows": {
+    "lcd": "* Red      100 %"
+   },
+   "lit": {
+    "rgb.R": true,
+    "rgb.G": true,
+    "rgb.B": false
+   },
+   "milliamps": {
+    "r1.1": [
+     12,
+     15
+    ]
+   }
+  }
+ ]
+}

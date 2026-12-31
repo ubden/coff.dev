@@ -1,0 +1,343 @@
+{
+ "id": "pico-own-rhythm",
+ "order": 253,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sırayla çalışan görevler",
+  "en": "Tasks that take turns"
+ },
+ "summary": {
+  "tr": "asyncio ile her LED ayrı bir görev olur: biri uyurken öteki çalışır.",
+  "en": "With asyncio each LED is a task of its own: while one sleeps, the other works."
+ },
+ "project": {
+  "format": 1,
+  "name": "Tasks that take turns",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "red",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     81.95,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "green",
+    "item": "generic/led-5mm",
+    "at": [
+     91.08,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     117.51,
+     23.14
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b32"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a37"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "j46"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a48"
+    ],
+    "to": [
+     "bb",
+     "L-39"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "LED'leri ve düğmeyi tak",
+    "en": "Put in the LEDs and the button"
+   },
+   "text": {
+    "tr": "Kırmızı LED GP15'e, yeşil LED GP14'e 470 Ω dirençle bağlanır. Düğme GP16 ile GND arasındadır.",
+    "en": "The red LED goes to GP15 and the green one to GP14, each through 470 Ω. The button is between GP16 and GND."
+   },
+   "pins": [
+    [
+     "red",
+     "A"
+    ],
+    [
+     "green",
+     "A"
+    ],
+    [
+     "button",
+     "2"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aynı anda iki görev",
+    "en": "Two tasks at once"
+   },
+   "text": {
+    "tr": "blink bir kez yazılır, iki kez başlatılır. await asyncio.sleep_ms(250), \"beni 250 ms sonra uyandır, bu arada ötekiler çalışsın\" demektir.",
+    "en": "blink is written once and started twice. await asyncio.sleep_ms(250) says \"wake me in 250 ms and let the others work until then\"."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ],
+    [
+     "pico",
+     "GP14"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğmeyi basılı tut",
+    "en": "Hold the button"
+   },
+   "text": {
+    "tr": "Düğme basılıyken program await olmadan, düz sleep_ms ile bekler. O zaman her şey donar. Bırakınca iki LED birlikte baştan başlar.",
+    "en": "While the button is down the program waits with a plain sleep_ms and no await. Then everything freezes. Let go, and both LEDs start again together."
+   },
+   "pins": [
+    [
+     "button",
+     "2"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "import asyncio\nfrom time import sleep_ms\nfrom machine import Pin\n\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\n\nasync def blink(number, on_ms, off_ms):\n    light = Pin(number, Pin.OUT)\n    while True:\n        light.on()\n        await asyncio.sleep_ms(on_ms)\n        light.off()\n        await asyncio.sleep_ms(off_ms)\n\n\nasync def main():\n    asyncio.create_task(blink(15, 250, 250))\n    asyncio.create_task(blink(14, 100, 900))\n    while button.value() == 1:         # düğmeye basılana kadar\n        await asyncio.sleep_ms(20)\n\n\nwhile True:\n    asyncio.run(main())\n    asyncio.new_event_loop()           # eski görevleri unut\n    while button.value() == 0:         # burada her şey bekler\n        sleep_ms(20)\n",
+  "en": "import asyncio\nfrom time import sleep_ms\nfrom machine import Pin\n\nbutton = Pin(16, Pin.IN, Pin.PULL_UP)\n\n\nasync def blink(number, on_ms, off_ms):\n    light = Pin(number, Pin.OUT)\n    while True:\n        light.on()\n        await asyncio.sleep_ms(on_ms)\n        light.off()\n        await asyncio.sleep_ms(off_ms)\n\n\nasync def main():\n    asyncio.create_task(blink(15, 250, 250))\n    asyncio.create_task(blink(14, 100, 900))\n    while button.value() == 1:         # until the button is pressed\n        await asyncio.sleep_ms(20)\n\n\nwhile True:\n    asyncio.run(main())\n    asyncio.new_event_loop()           # forget the old tasks\n    while button.value() == 0:         # here everything waits\n        sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üçüncü bir LED için ne eklersin?",
+    "en": "What do you add for a third LED?"
+   },
+   "answer": {
+    "tr": "main içine tek bir satır: asyncio.create_task(blink(13, 500, 100)). blink fonksiyonu aynı kalır.",
+    "en": "A single line in main: asyncio.create_task(blink(13, 500, 100)). The function blink stays as it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.06,
+   "lit": {
+    "red": true,
+    "green": true
+   }
+  },
+  {
+   "run": 0.12,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "red": false,
+    "green": false
+   }
+  },
+  {
+   "run": 0.67,
+   "lit": {
+    "red": true,
+    "green": true
+   }
+  },
+  {
+   "run": 0.55,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "run": 0.3,
+   "lit": {
+    "red": true,
+    "green": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.08,
+   "lit": {
+    "red": true,
+    "green": true
+   }
+  },
+  {
+   "run": 0.25,
+   "lit": {
+    "red": false,
+    "green": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "id": "series-and-parallel",
+ "order": 110,
+ "minutes": 15,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Arka arkaya, yan yana",
+  "en": "In a row, side by side"
+ },
+ "summary": {
+  "tr": "Üç LED'i iki türlü bağla: ışık aynı, pilden çekilen akım üç kat farklı.",
+  "en": "Connect three LEDs in two ways: the same light, but three times the current from the battery."
+ },
+ "project": {
+  "format": 1,
+  "name": "In a row, side by side",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "choice",
+    "item": "generic/slide-switch",
+    "at": [
+     100.17,
+     27.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r0",
+    "item": "generic/resistor",
+    "at": [
+     115.53,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "row1",
+    "item": "generic/led-5mm",
+    "at": [
+     124.66,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "row2",
+    "item": "generic/led-5mm",
+    "at": [
+     134.82,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "row3",
+    "item": "generic/led-5mm",
+    "at": [
+     144.98,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     161.25,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "side1",
+    "item": "generic/led-5mm",
+    "at": [
+     170.38,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     179.03,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "side2",
+    "item": "generic/led-5mm",
+    "at": [
+     188.16,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     196.81,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "side3",
+    "item": "generic/led-5mm",
+    "at": [
+     205.94,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "b9"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "d6"
+    ],
+    "to": [
+     "bb",
+     "d8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e8"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "R+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "e34"
+    ],
+    "to": [
+     "bb",
+     "R+28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "e41"
+    ],
+    "to": [
+     "bb",
+     "R+34"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a32"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Arka arkaya üç LED",
+    "en": "Three LEDs in a row"
+   },
+   "text": {
+    "tr": "Soldaki üç LED aynı yolun üstünde: birinden çıkan akım öbürüne girer. Her biri 1,9 V tutar, dirence 9 − 5,7 = 3,3 V kalır. 330 Ω ile yoldan 10 mA geçer.",
+    "en": "The three LEDs on the left share one path: what leaves one goes into the next. Each takes 1.9 V, which leaves 9 − 5.7 = 3.3 V for the resistor. With 330 Ω that makes 10 mA."
+   },
+   "pins": [
+    [
+     "row1",
+     "A"
+    ],
+    [
+     "row2",
+     "A"
+    ],
+    [
+     "row3",
+     "A"
+    ],
+    [
+     "row3",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yan yana üç LED",
+    "en": "Three LEDs side by side"
+   },
+   "text": {
+    "tr": "Sağdaki her LED'in kendi yolu ve kendi 680 Ω direnci var. Her yoldan 7,1 V / 680 Ω = 10,4 mA geçer, üçü birlikte 31 mA eder.",
+    "en": "Each LED on the right has a path and a 680 Ω resistor of its own. 7.1 V / 680 Ω = 10.4 mA flow in every path, 31 mA in all three together."
+   },
+   "pins": [
+    [
+     "side1",
+     "A"
+    ],
+    [
+     "side2",
+     "A"
+    ],
+    [
+     "side3",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Anahtarı kaydır",
+    "en": "Move the switch"
+   },
+   "text": {
+    "tr": "Anahtar pili ya soldaki ya sağdaki gruba verir. Işık aynı kalır, ama sağdaki grup pili üç kat hızlı bitirir: enerjinin çoğu dirençlerde ısı olur.",
+    "en": "The switch gives the battery to the left group or to the right one. The light stays the same, but the right group empties the battery three times as fast: most of the energy turns into heat in the resistors."
+   },
+   "pins": [
+    [
+     "choice",
+     "1"
+    ],
+    [
+     "choice",
+     "2"
+    ],
+    [
+     "choice",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bir LED'i yerinden çıkarırsan her grupta ne olur?",
+    "en": "What happens in each group when you pull out one LED?"
+   },
+   "answer": {
+    "tr": "Soldaki grup bütünüyle söner, çünkü tek yol kesilir. Sağdaki grupta öbür iki LED yanmaya devam eder.",
+    "en": "The left group goes dark, because its only path is cut. In the right group the other two LEDs stay on."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "row1": true,
+    "row2": true,
+    "row3": true,
+    "side1": false,
+    "side2": false,
+    "side3": false
+   },
+   "milliamps": {
+    "choice.2": [
+     9.4,
+     10.7
+    ]
+   },
+   "volts": {
+    "row1.A": [
+     5.5,
+     5.9
+    ],
+    "row3.A": [
+     1.8,
+     2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "choice": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "row1": false,
+    "side1": true,
+    "side2": true,
+    "side3": true
+   },
+   "milliamps": {
+    "choice.2": [
+     30,
+     33
+    ],
+    "side1.A": [
+     10,
+     11
+    ]
+   }
+  }
+ ]
+}

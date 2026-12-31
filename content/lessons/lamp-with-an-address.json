@@ -1,0 +1,362 @@
+{
+ "id": "lamp-with-an-address",
+ "order": 214,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Adresi olan lamba",
+  "en": "A lamp with an address"
+ },
+ "summary": {
+  "tr": "Lambanın bir web sayfası var; telefonundaki düğme de öteki odadaki gerçek düğme de aynı adrese gider.",
+  "en": "The lamp has a web page; the button on your phone and a real button in the next room go to the same address."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp with an address",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "generic/esp32-c6-supermini",
+    "at": [
+     0,
+     10
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     38,
+     -2.915
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     59.32,
+     16.345
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     62.89,
+     34.365
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "remote",
+    "item": "wemos/d1-mini",
+    "at": [
+     152,
+     7.085
+    ],
+    "rot": 0,
+    "code": "#include <ESP8266WiFi.h>\n#include <ESP8266HTTPClient.h>\n\nbool wasPressed = false;\n\nvoid setup() {\n  pinMode(D2, INPUT);\n  WiFi.mode(WIFI_STA);\n  WiFi.begin(\"Coff-Lamp\", \"lightson1\");\n}\n\nvoid loop() {\n  bool pressed = digitalRead(D2) == HIGH;\n  if (pressed && !wasPressed) {\n    WiFiClient client;\n    HTTPClient http;\n    http.begin(client, \"http://192.168.4.1/toggle\");\n    http.GET();\n    http.end();\n  }\n  wasPressed = pressed;\n  delay(20);\n}"
+   },
+   {
+    "uid": "button",
+    "item": "seeed/grove-button",
+    "at": [
+     154.7,
+     65.385
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO18"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "remote",
+     "D2"
+    ],
+    "to": [
+     "button",
+     "SIG"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "remote",
+     "3V3"
+    ],
+    "to": [
+     "button",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "remote",
+     "GND"
+    ],
+    "to": [
+     "button",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Lambayı bağla",
+    "en": "Connect the lamp"
+   },
+   "text": {
+    "tr": "Kırmızı LED 220 Ω dirençle GPIO18'e bağlanır; içinden yaklaşık 6 mA geçer. Daha büyük bir lamba için LED'in yerine bir MOSFET modülü koyabilirsin, program aynı kalır.",
+    "en": "The red LED sits at GPIO18 with a 220 Ω resistor; about 6 mA flow through it. For a bigger lamp put a MOSFET module in its place, the program stays the same."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ],
+    [
+     "lamp",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Üç adres",
+    "en": "Three addresses"
+   },
+   "text": {
+    "tr": "Kart Coff-Lamp ağını açar ve üç adrese yanıt verir: / sayfayı, /state lambanın durumunu verir, /toggle ise lambayı değiştirir.",
+    "en": "The board opens the network Coff-Lamp and answers at three addresses: / gives the page, /state the state of the lamp, and /toggle switches it."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO18"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Telefonla aç",
+    "en": "Switch it with a phone"
+   },
+   "text": {
+    "tr": "Telefonunla Coff-Lamp ağına gir (parola lightson1) ve 192.168.4.1 adresini aç. Sayfa yenilenmez: içindeki küçük program saniyede bir /state adresine sorar ve yalnız yazıyı değiştirir.",
+    "en": "Join Coff-Lamp with your phone (password lightson1) and open 192.168.4.1. The page never reloads: a small program in it asks /state once a second and changes only the text."
+   },
+   "pins": [
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Duvardaki düğme",
+    "en": "The button on the wall"
+   },
+   "text": {
+    "tr": "D1 mini aynı ağa girer. Düğme modülüne basınca pin 1 olur ve kart telefonun yaptığını yapar: /toggle adresini ister. Telefondaki yazı da bir saniye içinde değişir.",
+    "en": "The D1 mini joins the same network. Press the button module: the pin becomes 1 and the board does what the phone does: it asks for /toggle. The text on the phone changes within a second."
+   },
+   "pins": [
+    [
+     "remote",
+     "D2"
+    ],
+    [
+     "button",
+     "SIG"
+    ],
+    [
+     "button",
+     "VCC"
+    ],
+    [
+     "button",
+     "GND"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int LAMP_PIN = 18;\nWebServer server(80);\nbool on = false;\nint times = 0;\n\nconst char PAGE[] = R\"page(<!DOCTYPE html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Lamba</title>\n<style>\n  body { font: 24px sans-serif; text-align: center; margin-top: 20vh }\n  button { font: inherit; padding: 20px 40px; border-radius: 40px }\n</style>\n<p id=\"state\">...</p>\n<button onclick=\"ask('/toggle')\">Aç / kapat</button>\n<script>\n  async function ask(address) {\n    const answer = await fetch(address);\n    document.getElementById('state').textContent = await answer.text();\n  }\n  ask('/state');\n  setInterval(() => ask('/state'), 1000);\n</script>)page\";\n\nvoid sendPage() {\n  server.send(200, \"text/html\", PAGE);\n}\n\nvoid sendState() {\n  String state = on ? \"Açık\" : \"Kapalı\";\n  server.send(200, \"text/plain; charset=utf-8\", state + \", değişim: \" + times);\n}\n\nvoid toggle() {\n  on = !on;\n  times++;\n  digitalWrite(LAMP_PIN, on);\n  Serial.printf(\"Lamba %s, değişim: %d\\n\", on ? \"açık\" : \"kapalı\", times);\n  sendState();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.softAP(\"Coff-Lamp\", \"lightson1\");\n  server.on(\"/\", sendPage);\n  server.on(\"/state\", sendState);\n  server.on(\"/toggle\", toggle);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n",
+  "en": "#include <WiFi.h>\n#include <WebServer.h>\n\nconst int LAMP_PIN = 18;\nWebServer server(80);\nbool on = false;\nint times = 0;\n\nconst char PAGE[] = R\"page(<!DOCTYPE html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width\">\n<title>Lamp</title>\n<style>\n  body { font: 24px sans-serif; text-align: center; margin-top: 20vh }\n  button { font: inherit; padding: 20px 40px; border-radius: 40px }\n</style>\n<p id=\"state\">...</p>\n<button onclick=\"ask('/toggle')\">On / off</button>\n<script>\n  async function ask(address) {\n    const answer = await fetch(address);\n    document.getElementById('state').textContent = await answer.text();\n  }\n  ask('/state');\n  setInterval(() => ask('/state'), 1000);\n</script>)page\";\n\nvoid sendPage() {\n  server.send(200, \"text/html\", PAGE);\n}\n\nvoid sendState() {\n  String state = on ? \"On\" : \"Off\";\n  server.send(200, \"text/plain; charset=utf-8\", state + \", switched: \" + times);\n}\n\nvoid toggle() {\n  on = !on;\n  times++;\n  digitalWrite(LAMP_PIN, on);\n  Serial.printf(\"Lamp %s, switched: %d\\n\", on ? \"on\" : \"off\", times);\n  sendState();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n  WiFi.softAP(\"Coff-Lamp\", \"lightson1\");\n  server.on(\"/\", sendPage);\n  server.on(\"/state\", sendState);\n  server.on(\"/toggle\", toggle);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üçüncü bir düğme eklemek için lambanın programında neyi değiştirirsin?",
+    "en": "What do you change in the program of the lamp to add a third button?"
+   },
+   "answer": {
+    "tr": "Hiçbir şeyi. Lamba kimin sorduğuna bakmaz; ağa giren her şey /toggle adresini isteyebilir.",
+    "en": "Nothing. The lamp does not care who asks; anything in the network can ask for /toggle."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 5,
+   "lit": {
+    "lamp": false
+   },
+   "unsaid": "switched"
+  },
+  {
+   "hold": {
+    "button": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   },
+   "said": "Lamp on, switched: 1",
+   "milliamps": {
+    "lamp.A": [
+     1,
+     12
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "sense": {
+      "touch": 0
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   },
+   "unsaid": "switched"
+  },
+  {
+   "hold": {
+    "button": {
+     "sense": {
+      "touch": 1
+     }
+    }
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   },
+   "said": "Lamp off, switched: 2"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/",
+    "network": "Coff-Lamp",
+    "password": "lightson1"
+   },
+   "page": [
+    "<button",
+    "ask('/toggle')"
+   ],
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/toggle",
+    "network": "Coff-Lamp",
+    "password": "lightson1"
+   },
+   "page": "switched: 3",
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   },
+   "said": "Lamp on, switched: 3"
+  },
+  {
+   "visit": {
+    "address": "http://192.168.4.1/state",
+    "network": "Coff-Lamp",
+    "password": "lightson1"
+   },
+   "page": "On, switched: 3",
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "id": "card-logger",
+ "order": 169,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Karta yazan termometre",
+  "en": "A thermometer that keeps a diary"
+ },
+ "summary": {
+  "tr": "Her saniye sıcaklığı SD karta yazar; dosya bilgisayarda tablo olarak açılır.",
+  "en": "Writes the temperature to an SD card every second; the file opens as a table on your computer."
+ },
+ "project": {
+  "format": 1,
+  "name": "A thermometer that keeps a diary",
+  "items": [
+   {
+    "uid": "mega",
+    "item": "arduino/mega-2560-rev3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "card",
+    "item": "generic/microsd-module",
+    "at": [
+     132,
+     14
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "sensor",
+    "item": "analog-devices/tmp36gt9z",
+    "at": [
+     66,
+     74
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "card",
+     "CS"
+    ],
+    "to": [
+     "mega",
+     "D53"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "card",
+     "SCK"
+    ],
+    "to": [
+     "mega",
+     "D52"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "card",
+     "MOSI"
+    ],
+    "to": [
+     "mega",
+     "D51"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "card",
+     "MISO"
+    ],
+    "to": [
+     "mega",
+     "D50"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "card",
+     "VCC"
+    ],
+    "to": [
+     "mega",
+     "5V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "card",
+     "GND"
+    ],
+    "to": [
+     "mega",
+     "GND5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "sensor",
+     "+VS"
+    ],
+    "to": [
+     "mega",
+     "5V1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "sensor",
+     "VOUT"
+    ],
+    "to": [
+     "mega",
+     "A7"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "sensor",
+     "GND"
+    ],
+    "to": [
+     "mega",
+     "GND3"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Kart modülü",
+    "en": "The card module"
+   },
+   "text": {
+    "tr": "Mega'da SPI pinleri 50 (MISO), 51 (MOSI) ve 52'dir (SCK); CS 53'e gider. SD kartı FAT32 olarak biçimlendir ve elektrik vermeden önce tak.",
+    "en": "On a Mega the SPI pins are 50 (MISO), 51 (MOSI) and 52 (SCK); CS goes to 53. Format the card as FAT32 and put it in before you switch the power on."
+   },
+   "pins": [
+    [
+     "card",
+     "CS"
+    ],
+    [
+     "card",
+     "SCK"
+    ],
+    [
+     "card",
+     "MOSI"
+    ],
+    [
+     "card",
+     "MISO"
+    ],
+    [
+     "card",
+     "VCC"
+    ],
+    [
+     "card",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıcaklık sensörü",
+    "en": "The temperature sensor"
+   },
+   "text": {
+    "tr": "TMP36 0 °C'de 0,5 V, her derece için 10 mV daha verir. Böylece eksi dereceleri de ölçer: buzluğa koyabilirsin.",
+    "en": "The TMP36 gives 0.5 V at 0 °C and 10 mV more for each degree. So it can measure below zero too: put it into your freezer."
+   },
+   "pins": [
+    [
+     "sensor",
+     "+VS"
+    ],
+    [
+     "sensor",
+     "VOUT"
+    ],
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "mega",
+     "A7"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Virgüllü tablo",
+    "en": "A table with commas"
+   },
+   "text": {
+    "tr": "Her satır \"saniye,derece\" biçimindedir. Uzantısı CSV olan böyle bir dosyayı tablo programları açar ve grafiğini çizer; ayırıcıyı sorarsa virgülü seç.",
+    "en": "Every line reads \"seconds,degrees\". Spreadsheet programs open such a CSV file and can draw a graph of it; if yours asks for the separator, choose the comma."
+   },
+   "pins": [
+    [
+     "card",
+     "MOSI"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dosyayı oku",
+    "en": "Read the file"
+   },
+   "text": {
+    "tr": "Seri ekrana r yaz: program karttaki dosyayı baştan sona gösterir. SD kartı bilgisayara takacaksan önce Mega'nın elektriğini kes.",
+    "en": "Type r into the serial window and the program shows the whole file from the card. Switch the Mega off before you take the card to your computer."
+   },
+   "pins": [
+    [
+     "card",
+     "MISO"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <SPI.h>\n#include <SD.h>\n\nconst int CARD_PIN = 53;\nconst int SENSOR_PIN = A7;\nconst char* NAME = \"TEMP.CSV\";\nconst unsigned long EVERY = 1000;  // ms\n\nunsigned long next = 0;\n\nfloat celsius() {\n  float volts = analogRead(SENSOR_PIN) * 5.0 / 1024;\n  return (volts - 0.5) * 100;      // TMP36: 0 derecede 0,5 V, her derece 10 mV\n}\n\nvoid readBack() {\n  File file = SD.open(NAME);\n  while (file.available()) Serial.write(file.read());\n  file.close();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  if (!SD.begin(CARD_PIN)) {\n    Serial.println(\"Kart yok ya da okunmuyor\");\n    while (true) { }\n  }\n  if (!SD.exists(NAME)) {\n    File file = SD.open(NAME, FILE_WRITE);\n    file.println(\"saniye,derece\");\n    file.close();\n  }\n  Serial.println(\"Yazıyorum. Dosyayı görmek için r gönder\");\n}\n\nvoid loop() {\n  if (millis() >= next) {\n    next += EVERY;\n    File file = SD.open(NAME, FILE_WRITE);  // sonuna ekler\n    file.print(millis() / 1000);\n    file.print(',');\n    file.println(celsius(), 1);\n    file.close();                           // kapanınca satır gerçekten kartta\n  }\n  if (Serial.read() == 'r') readBack();\n}\n",
+  "en": "#include <SPI.h>\n#include <SD.h>\n\nconst int CARD_PIN = 53;\nconst int SENSOR_PIN = A7;\nconst char* NAME = \"TEMP.CSV\";\nconst unsigned long EVERY = 1000;  // ms\n\nunsigned long next = 0;\n\nfloat celsius() {\n  float volts = analogRead(SENSOR_PIN) * 5.0 / 1024;\n  return (volts - 0.5) * 100;      // TMP36: 0.5 V at 0 degrees, 10 mV for each degree\n}\n\nvoid readBack() {\n  File file = SD.open(NAME);\n  while (file.available()) Serial.write(file.read());\n  file.close();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  if (!SD.begin(CARD_PIN)) {\n    Serial.println(\"No card, or it cannot be read\");\n    while (true) { }\n  }\n  if (!SD.exists(NAME)) {\n    File file = SD.open(NAME, FILE_WRITE);\n    file.println(\"seconds,degrees\");\n    file.close();\n  }\n  Serial.println(\"Writing. Send r to see the file\");\n}\n\nvoid loop() {\n  if (millis() >= next) {\n    next += EVERY;\n    File file = SD.open(NAME, FILE_WRITE);  // adds to the end\n    file.print(millis() / 1000);\n    file.print(',');\n    file.println(celsius(), 1);\n    file.close();                           // once it is closed the line is really on the card\n  }\n  if (Serial.read() == 'r') readBack();\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Dosya neden her satırda açılıp kapanır?",
+    "en": "Why is the file opened and closed for every line?"
+   },
+   "answer": {
+    "tr": "Yazılanlar önce Mega'nın hafızasında birikir, kapatınca karta geçer. Elektrik birden kesilirse en çok bir satır kaybolur.",
+    "en": "What you write first gathers in the memory of the Mega and goes to the card when the file is closed. If the power fails, you lose one line at most."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 22
+     }
+    }
+   },
+   "run": 1.6,
+   "said": "Send r",
+   "unsaid": "No card"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 30
+     }
+    }
+   },
+   "run": 2,
+   "unsaid": "29.6"
+  },
+  {
+   "send": "r",
+   "run": 0.4,
+   "said": [
+    "seconds,degrees",
+    "0,21.8",
+    "1,21.8",
+    "2,29.6",
+    "3,29.6"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "id": "colour-wheel-light",
+ "order": 200,
+ "minutes": 10,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Karttaki renkli ışık",
+  "en": "The rainbow light on the board"
+ },
+ "summary": {
+  "tr": "ESP32-S3 kartının üstündeki ışık bütün renkleri gezer; BOOT düğmesi beğendiğin renkte durdurur.",
+  "en": "The light on an ESP32-S3 board goes through all colours, and the BOOT button holds the one you like."
+ },
+ "project": {
+  "format": 1,
+  "name": "The rainbow light on the board",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "espressif/esp32-s3-devkitc-1",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": []
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yalnız kart yeter",
+    "en": "The board is enough"
+   },
+   "text": {
+    "tr": "Kartın üstündeki küçük kare ışığın içinde üç LED vardır: kırmızı, yeşil, mavi. Üçünü de 38 numaralı pin yönetir. Eski kartlarda bu pin 48'dir.",
+    "en": "Inside the small square light there are three LEDs: red, green and blue. Pin 38 tells all three what to do. On older boards it is pin 48."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO38"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Renkleri karıştır",
+    "en": "Mix the colours"
+   },
+   "text": {
+    "tr": "Program bir rengi kısarken yanındakini açar. Kırmızı ile yeşil yarı yarıya yanınca sarı, yeşil ile mavi yanınca turkuaz görürsün.",
+    "en": "The program turns one colour down while it turns the next one up. Half red and half green look yellow, green and blue together look turquoise."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO38"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "BOOT düğmesine bas",
+    "en": "Press BOOT"
+   },
+   "text": {
+    "tr": "BOOT yalnız kart açılırken program yükletir. Sonrasında 0 numaralı pine bağlı sıradan bir düğmedir. Basılı tuttukça renk değişmez.",
+    "en": "BOOT only matters for uploading while the board starts. After that it is a plain button on pin 0. The colour stays for as long as you hold it."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LIGHT_PIN = 38;  // kartın renkli ışığı\nconst int BUTTON_PIN = 0;  // üstünde BOOT yazan düğme\nconst int GLOW = 40;       // en çok 255 olur, ama göz alır\n\nint place = 0;  // renk çemberindeki yer: 0 kırmızı, 255 yeşil, 510 mavi\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int up = place % 255 * GLOW / 255;\n  int down = GLOW - up;\n  if (place < 255) {\n    rgbLedWrite(LIGHT_PIN, down, up, 0);\n  } else if (place < 510) {\n    rgbLedWrite(LIGHT_PIN, 0, down, up);\n  } else {\n    rgbLedWrite(LIGHT_PIN, up, 0, down);\n  }\n  if (digitalRead(BUTTON_PIN) == HIGH) place = (place + 5) % 765;  // düğme basılı değilse ilerle\n  delay(20);\n}\n",
+  "en": "const int LIGHT_PIN = 38;  // the light on the board\nconst int BUTTON_PIN = 0;  // the button marked BOOT\nconst int GLOW = 40;       // 255 is the most, but it dazzles\n\nint place = 0;  // place on the colour wheel: 0 is red, 255 green, 510 blue\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int up = place % 255 * GLOW / 255;\n  int down = GLOW - up;\n  if (place < 255) {\n    rgbLedWrite(LIGHT_PIN, down, up, 0);\n  } else if (place < 510) {\n    rgbLedWrite(LIGHT_PIN, 0, down, up);\n  } else {\n    rgbLedWrite(LIGHT_PIN, up, 0, down);\n  }\n  if (digitalRead(BUTTON_PIN) == HIGH) place = (place + 5) % 765;  // go on unless the button is held\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Üç LED birden aynı parlaklıkta yanarsa ne görürsün?",
+    "en": "What do you see when all three LEDs are equally bright?"
+   },
+   "answer": {
+    "tr": "Beyaz. Telefon ve televizyon ekranları da her noktada bu üç rengi karıştırır.",
+    "en": "White. The screens of phones and televisions mix the same three colours in every dot."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.05,
+   "lit": {
+    "esp.0": "#ff0000"
+   }
+  },
+  {
+   "run": 0.97,
+   "lit": {
+    "esp.0": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "esp": {
+     "pressed": [
+      "GPIO0"
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "esp.0": "#00ff00"
+   }
+  },
+  {
+   "hold": {
+    "esp": {}
+   },
+   "run": 1.02,
+   "lit": {
+    "esp.0": "#0000ff"
+   }
+  }
+ ]
+}

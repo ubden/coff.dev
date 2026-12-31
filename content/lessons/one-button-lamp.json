@@ -1,0 +1,533 @@
+{
+ "id": "one-button-lamp",
+ "order": 130,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Tek düğme, iki iş",
+  "en": "One button, two jobs"
+ },
+ "summary": {
+  "tr": "Aynı düğme bir basışta yakar, sonrakinde söndürür: programsız, tek çiple.",
+  "en": "The same button switches on with one press and off with the next: no program, just one chip."
+ },
+ "project": {
+  "format": 1,
+  "name": "One button, two jobs",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "omron/ss-5gl",
+    "at": [
+     129,
+     72.3
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4013be",
+    "at": [
+     128.52,
+     22.26
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     121.97,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     137.21,
+     38.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     146.34,
+     13.1
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     149.91,
+     26.04
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "button",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "button",
+     "NC"
+    ],
+    "to": [
+     "bb",
+     "a15"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "button",
+     "NO"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b12"
+    ],
+    "to": [
+     "bb",
+     "b9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "e9"
+    ],
+    "to": [
+     "bb",
+     "f9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "g9"
+    ],
+    "to": [
+     "bb",
+     "g15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "h14"
+    ],
+    "to": [
+     "bb",
+     "h17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "i13"
+    ],
+    "to": [
+     "bb",
+     "f21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R-15"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğmeler seker",
+    "en": "Buttons bounce"
+   },
+   "text": {
+    "tr": "Bir düğmenin metali basınca birkaç kez sekip açılır kapanır; çip bunu beş basış sanabilir. Kollu anahtarın iki ucu var: biri \"bırakıldı\", öbürü \"basıldı\" der.",
+    "en": "When you press a button, its metal bounces open and shut a few times, and a chip could take that for five presses. The lever switch has two ends: one says \"let go\", the other says \"pressed\"."
+   },
+   "pins": [
+    [
+     "button",
+     "NC"
+    ],
+    [
+     "button",
+     "NO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Birinci yarı sekmeyi siler",
+    "en": "The first half removes the bounce"
+   },
+   "text": {
+    "tr": "NO ucu SET1'e, NC ucu RESET1'e gider. İlk değmede Q1 değişir, sonraki sekmeler onu geri çeviremez. 10 kΩ dirençler boş kalan ucu 0 V'ta tutar.",
+    "en": "NO goes to SET1 and NC to RESET1. Q1 changes at the first touch, and later bounces cannot turn it back. The 10 kΩ resistors hold the free end at 0 V."
+   },
+   "pins": [
+    [
+     "chip",
+     "SET1"
+    ],
+    [
+     "chip",
+     "RESET1"
+    ],
+    [
+     "chip",
+     "Q1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İkinci yarı ikiye böler",
+    "en": "The second half divides by two"
+   },
+   "text": {
+    "tr": "CLOCK2 her yükseldiğinde çip D2'yi okuyup Q2'ye yazar. Mavi kablo D2'ye /Q2'yi, yani Q2'nin tersini verir. Böylece her basış lambayı çevirir.",
+    "en": "Each time CLOCK2 rises, the chip reads D2 and writes it to Q2. The blue wire gives D2 the signal /Q2, the opposite of Q2. So every press switches the lamp over."
+   },
+   "pins": [
+    [
+     "chip",
+     "CLOCK2"
+    ],
+    [
+     "chip",
+     "D2"
+    ],
+    [
+     "chip",
+     "/Q2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Lamba",
+    "en": "The lamp"
+   },
+   "text": {
+    "tr": "Q2, 1 kΩ üzerinden LED'e 3 mA kadar akım verir. Bırakınca bir şey olmaz, çünkü çip yalnız yükselen vuruşa bakar.",
+    "en": "Q2 gives the LED about 3 mA through 1 kΩ. Letting go changes nothing, because the chip only looks at a rising clock."
+   },
+   "pins": [
+    [
+     "chip",
+     "Q2"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "lamp",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Pili takınca lamba neden bazen yanık başlar?",
+    "en": "Why is the lamp sometimes on right after you connect the battery?"
+   },
+   "answer": {
+    "tr": "Çip elektrik gelince hangi durumda uyanacağını bilmez. RESET2'yi GND'ye kabloyla değil 100 kΩ ile, artıya da 100 nF ile bağlarsan hep sönük başlar.",
+    "en": "The chip does not know in which state it wakes up. Connect RESET2 to GND through 100 kΩ in place of the wire, and to plus through 100 nF, and it always starts dark."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   },
+   "volts": {
+    "chip.RESET1": [
+     5.9,
+     6.05
+    ],
+    "chip.SET1": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": true
+   },
+   "milliamps": {
+    "lamp.A": [
+     2.3,
+     3.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "lamp": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "lamp": false
+   }
+  }
+ ]
+}

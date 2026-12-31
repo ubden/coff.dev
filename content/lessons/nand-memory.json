@@ -1,0 +1,550 @@
+{
+ "id": "nand-memory",
+ "order": 126,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İki kapılık hafıza",
+  "en": "A memory made of two gates"
+ },
+ "summary": {
+  "tr": "Bir düğme ışığı yakar, öbürü söndürür; bırakınca devre hangisine bastığını unutmaz.",
+  "en": "One button switches the light on, the other off; the circuit remembers which one you pressed."
+ },
+ "project": {
+  "format": 1,
+  "name": "A memory made of two gates",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "on",
+    "item": "generic/push-button-6mm",
+    "at": [
+     96.57,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     101.65,
+     20.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "off",
+    "item": "generic/push-button-6mm",
+    "at": [
+     114.35,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     119.43,
+     20.96
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4011be",
+    "at": [
+     136.14,
+     22.26
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     149.91,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "light",
+    "item": "generic/led-5mm",
+    "at": [
+     159.04,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "bb",
+     "R+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R+11"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "c3"
+    ],
+    "to": [
+     "bb",
+     "c15"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "b17"
+    ],
+    "to": [
+     "bb",
+     "b19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "c18"
+    ],
+    "to": [
+     "bb",
+     "c16"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "d17"
+    ],
+    "to": [
+     "bb",
+     "d22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "R-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R-17"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Düğmeler 0 verir",
+    "en": "The buttons give a 0"
+   },
+   "text": {
+    "tr": "10 kΩ dirençler A ve D girişlerini 6 V'ta, yani 1'de tutar. Düğmeye basınca o giriş GND'ye bağlanır ve 0 olur.",
+    "en": "The 10 kΩ resistors hold the inputs A and D at 6 V, which is a 1. Pressing a button joins that input with GND and makes it 0."
+   },
+   "pins": [
+    [
+     "on",
+     "1"
+    ],
+    [
+     "off",
+     "1"
+    ],
+    [
+     "chip",
+     "A"
+    ],
+    [
+     "chip",
+     "D"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her kapı öbürünü dinler",
+    "en": "Each gate listens to the other"
+   },
+   "text": {
+    "tr": "Yeşil kablo birinci kapının çıkışını (J) ikinciye, turuncu kablo ikincinin çıkışını (K) birinciye götürür. Bir NAND'in bir girişi 0 ise çıkışı hep 1'dir.",
+    "en": "The green wire takes the output of the first gate (J) to the second, the orange one the output of the second (K) to the first. A NAND with a 0 at one input always gives 1."
+   },
+   "pins": [
+    [
+     "chip",
+     "J"
+    ],
+    [
+     "chip",
+     "C"
+    ],
+    [
+     "chip",
+     "K"
+    ],
+    [
+     "chip",
+     "B"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hafıza böyle doğar",
+    "en": "That makes a memory"
+   },
+   "text": {
+    "tr": "Soldaki düğme J'yi 1 yapar. O zaman K 0 olur ve sen bıraksan da J'yi 1'de tutar. Bilgisayarların en hızlı hafızası da birbirini tutan kapılardan yapılır.",
+    "en": "The left button makes J a 1. Then K becomes 0 and holds J at 1, even after you let go. The fastest memory in a computer is made of gates that hold each other, too."
+   },
+   "pins": [
+    [
+     "chip",
+     "J"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "light",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki düğmeye birden basarsan ne olur?",
+    "en": "What happens when you press both buttons at once?"
+   },
+   "answer": {
+    "tr": "İki kapı da 1 verir ve ışık yanar. Hangi düğmeyi sonra bırakırsan onun dediği kalır.",
+    "en": "Both gates give 1 and the light is on. The button that you let go last decides what stays."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "off": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "chip.K": [
+     5.8,
+     6.05
+    ],
+    "chip.D": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "off": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "light": false
+   },
+   "volts": {
+    "chip.D": [
+     5.9,
+     6.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "on": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "light": true
+   }
+  },
+  {
+   "hold": {
+    "on": {}
+   },
+   "run": 1,
+   "lit": {
+    "light": true
+   },
+   "volts": {
+    "chip.A": [
+     5.9,
+     6.05
+    ],
+    "chip.K": [
+     -0.05,
+     0.1
+    ]
+   },
+   "milliamps": {
+    "light.A": [
+     2.3,
+     3.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "off": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "light": false
+   }
+  },
+  {
+   "hold": {
+    "off": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "light": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "id": "pico-prime-heart",
+ "order": 254,
+ "minutes": 20,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Hesap yapan kalp",
+  "en": "A heart that does sums"
+ },
+ "summary": {
+  "tr": "Program durmadan asal sayı arar, LED yine de şaşmadan atar.",
+  "en": "The program hunts for prime numbers without a break, and still the LED beats on time."
+ },
+ "project": {
+  "format": 1,
+  "name": "A heart that does sums",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     61.63,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     70.76,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b24"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bir LED yeter",
+    "en": "One LED is enough"
+   },
+   "text": {
+    "tr": "LED'in uzun bacağı 28. sütunda, 470 Ω dirençle GP15'e bağlıdır.",
+    "en": "The long leg of the LED is in column 28 and goes to GP15 through 470 Ω."
+   },
+   "pins": [
+    [
+     "led",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Zamanlayıcı araya girer",
+    "en": "The timer steps in"
+   },
+   "text": {
+    "tr": "Çipin içindeki zamanlayıcı her 500 ms'de bir programı bir anlığına durdurur, beat fonksiyonunu çalıştırır ve geri döner. Buna kesme denir.",
+    "en": "Every 500 ms a timer inside the chip halts the program for a moment, runs the function beat and goes back. This is called an interrupt."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Asal sayı nasıl bulunur?",
+    "en": "How to find a prime"
+   },
+   "text": {
+    "tr": "Asal sayı yalnız 1'e ve kendisine bölünür. Program her sayıyı 2, 3, 4... ile bölmeyi dener; bölenin karesi sayıyı geçince denemeyi bırakır.",
+    "en": "A prime can only be divided by 1 and by itself. The program tries to divide each number by 2, 3, 4 and so on, and gives up once the square of the divisor is larger than the number."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from machine import Pin, Timer\n\nlight = Pin(15, Pin.OUT)\n\n\ndef beat(timer):\n    light.toggle()                 # kısa tut: program bu sırada bekler\n\n\nheart = Timer(period=500, callback=beat)\n\nfound = 0\nnumber = 1\nwhile True:\n    number += 1\n    divisor = 2\n    while divisor * divisor <= number and number % divisor != 0:\n        divisor += 1\n    if divisor * divisor > number:  # bölen çıkmadı\n        found += 1\n        if found % 1000 == 0:\n            print(\"{}. asal sayı: {}\".format(found, number))\n",
+  "en": "from machine import Pin, Timer\n\nlight = Pin(15, Pin.OUT)\n\n\ndef beat(timer):\n    light.toggle()                 # keep it short: the program waits meanwhile\n\n\nheart = Timer(period=500, callback=beat)\n\nfound = 0\nnumber = 1\nwhile True:\n    number += 1\n    divisor = 2\n    while divisor * divisor <= number and number % divisor != 0:\n        divisor += 1\n    if divisor * divisor > number:  # nothing divides it\n        found += 1\n        if found % 1000 == 0:\n            print(\"Prime number {} is {}\".format(found, number))\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "LED'i döngünün içinde yakıp söndürseydik ne olurdu?",
+    "en": "What if the loop itself switched the LED?"
+   },
+   "answer": {
+    "tr": "Sayılar büyüdükçe her tur uzar, kalp gittikçe yavaşlardı. Zamanlayıcı hesabın süresinden etkilenmez.",
+    "en": "Rounds take longer as the numbers grow, so the heart would beat slower and slower. The timer does not care how long the sums take."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "run": 0.2,
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "run": 4.7,
+   "said": [
+    "number 1000 is 7919",
+    "number 2000 is 17389"
+   ],
+   "hertz": {
+    "pico.GP15": [
+     0.98,
+     1.02
+    ]
+   },
+   "lit": {
+    "led": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,663 @@
+{
+ "id": "kitchen-scale",
+ "order": 167,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Mutfak tartısı",
+  "en": "Kitchen scale"
+ },
+ "summary": {
+  "tr": "Yük hücresiyle gram tartar; kabı sıfırlar, bildiğin bir ağırlıkla kendini ayarlar.",
+  "en": "Weighs in grams with a load cell, sets a bowl to zero and learns from a weight you know."
+ },
+ "project": {
+  "format": 1,
+  "name": "Kitchen scale",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     -6,
+     -48
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cell",
+    "item": "generic/load-cell-5kg",
+    "at": [
+     152,
+     -62
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "amp",
+    "item": "generic/hx711-module",
+    "at": [
+     98,
+     -74
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     110.35,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+25"
+    ],
+    "to": [
+     "bb",
+     "R+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "display",
+     "CLK"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "display",
+     "DIO"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "amp",
+     "DT"
+    ],
+    "to": [
+     "uno",
+     "D3"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "amp",
+     "SCK"
+    ],
+    "to": [
+     "uno",
+     "D4"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "amp",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "amp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "cell",
+     "E+"
+    ],
+    "to": [
+     "amp",
+     "E+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "cell",
+     "E-"
+    ],
+    "to": [
+     "amp",
+     "E-"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "cell",
+     "A-"
+    ],
+    "to": [
+     "amp",
+     "A-"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "cell",
+     "A+"
+    ],
+    "to": [
+     "amp",
+     "A+"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Yük hücresi",
+    "en": "The load cell"
+   },
+   "text": {
+    "tr": "Alüminyum çubuk yük altında gözle görülmeyecek kadar eğilir ve bunu voltun birkaç binde biri kadar bir gerilimle bildirir. Bir ucunu sağlam bir tahtaya, öteki ucuna tablayı vidala.",
+    "en": "The aluminium bar bends under a load, far too little to see, and reports it as a few thousandths of a volt. Screw one end to a solid board and the plate to the other."
+   },
+   "pins": [
+    [
+     "cell",
+     "E+"
+    ],
+    [
+     "cell",
+     "E-"
+    ],
+    [
+     "cell",
+     "A-"
+    ],
+    [
+     "cell",
+     "A+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yükselteç",
+    "en": "The amplifier"
+   },
+   "text": {
+    "tr": "HX711 bu küçücük gerilimi 128 kat büyütür ve sayıya çevirir. Dört ince tel E ve A uçlarına, DT D3'e, SCK D4'e gider.",
+    "en": "The HX711 makes this tiny voltage 128 times bigger and turns it into a number. The four thin wires go to E and A, DT to D3 and SCK to D4."
+   },
+   "pins": [
+    [
+     "amp",
+     "DT"
+    ],
+    [
+     "amp",
+     "SCK"
+    ],
+    [
+     "amp",
+     "VCC"
+    ],
+    [
+     "amp",
+     "GND"
+    ],
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "uno",
+     "D4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "Display and button"
+   },
+   "text": {
+    "tr": "Ekran gramı gösterir. Düğme sıfırlar: boş kabı koy, düğmeyi yarım saniye basılı tut, sonra unu dök; yalnız un tartılır.",
+    "en": "The display shows grams. The button sets the scale to zero: put on the empty bowl, hold the button for half a second, then pour in the flour, and only the flour counts."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tartıyı ayarla",
+    "en": "Teach the scale"
+   },
+   "text": {
+    "tr": "Her yük hücresi biraz farklıdır. Ağırlığını bildiğin bir şey koy, gramını seri ekrana yaz; program bir gramın kaç sayı ettiğini kendisi bulur.",
+    "en": "Every load cell is a little different. Put on something whose weight you know and type how many grams it weighs into the serial window; the program finds out how many counts one gram is."
+   },
+   "pins": [
+    [
+     "cell",
+     "E+"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <HX711.h>\n#include <TM1637Display.h>\n\nconst int BUTTON_PIN = 2;\nHX711 scale;\nTM1637Display display(8, 9);  // CLK, DIO\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  display.setBrightness(4);\n  scale.begin(3, 4);          // DT, SCK\n  scale.set_scale(400);       // bir gram kaç sayı eder? önce kabaca\n  scale.tare();               // boş tartı sıfırdır\n  Serial.println(\"Bildiğin bir ağırlık koy ve gramını yaz\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) scale.tare();\n\n  if (Serial.available() > 0) {\n    int known = Serial.parseInt();\n    while (Serial.available() > 0) Serial.read();\n    if (known > 0) {\n      scale.set_scale(scale.get_value(5) / known);\n      Serial.print(\"Bir gram \");\n      Serial.print(scale.get_scale(), 1);\n      Serial.println(\" sayı\");\n    }\n  }\n  display.showNumberDec(round(scale.get_units(3)));\n}\n",
+  "en": "#include <HX711.h>\n#include <TM1637Display.h>\n\nconst int BUTTON_PIN = 2;\nHX711 scale;\nTM1637Display display(8, 9);  // CLK, DIO\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  display.setBrightness(4);\n  scale.begin(3, 4);          // DT, SCK\n  scale.set_scale(400);       // how many counts are one gram? a rough guess at first\n  scale.tare();               // the empty scale is zero\n  Serial.println(\"Put on a weight you know and type how many grams it weighs\");\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == LOW) scale.tare();\n\n  if (Serial.available() > 0) {\n    int known = Serial.parseInt();\n    while (Serial.available() > 0) Serial.read();\n    if (known > 0) {\n      scale.set_scale(scale.get_value(5) / known);\n      Serial.print(\"One gram is \");\n      Serial.print(scale.get_scale(), 1);\n      Serial.println(\" counts\");\n    }\n  }\n  display.showNumberDec(round(scale.get_units(3)));\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kabı kaldırınca neden eksi bir sayı görürsün?",
+    "en": "Why do you see a minus number when you lift the bowl off?"
+   },
+   "answer": {
+    "tr": "Tartı, kap üstündeyken sıfırlandı. Kap gidince sıfırın altına iner; gösterdiği sayı kabın ağırlığıdır.",
+    "en": "The scale was set to zero with the bowl on it. Without the bowl it goes below zero, and the number is the weight of the bowl."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 2.5,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   },
+   "said": "Put on a weight you know"
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "grams": 200
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": false,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": false,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": false,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": false,
+    "display.3f": true,
+    "display.3g": true
+   }
+  },
+  {
+   "send": "200\n",
+   "run": 2,
+   "said": "One gram is 429.5 counts",
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": false,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "grams": 350
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": true,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": false,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": false,
+    "display.2f": true,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.5
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 2,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": false,
+    "display.1c": false,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false,
+    "display.2a": false,
+    "display.2b": false,
+    "display.2c": false,
+    "display.2d": false,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  },
+  {
+   "hold": {
+    "amp": {
+     "sense": {
+      "grams": 600
+     }
+    }
+   },
+   "run": 1,
+   "lit": {
+    "display.0a": false,
+    "display.0b": false,
+    "display.0c": false,
+    "display.0d": false,
+    "display.0e": false,
+    "display.0f": false,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": false,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": false,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": false,
+    "display.2f": true,
+    "display.2g": true,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,483 @@
+{
+ "id": "pulse-dimmer",
+ "order": 132,
+ "minutes": 30,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Göz kırparak kısılan ışık",
+  "en": "Dimming by blinking"
+ },
+ "summary": {
+  "tr": "LED saniyede 1000 kereden çok yanıp söner; ne kadar yanık kalacağını düğme seçer.",
+  "en": "The LED blinks more than 1000 times a second, and a knob sets how long it stays on each time."
+ },
+ "project": {
+  "format": 1,
+  "name": "Dimming by blinking",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     96.57,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     105.7,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "blue"
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/tlc555cp",
+    "at": [
+     124.71,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     142.27,
+     21.66
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "d1",
+    "item": "vishay/1n4148",
+    "at": [
+     144.83,
+     41.43
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "d2",
+    "item": "vishay/1n4148",
+    "at": [
+     149.91,
+     36.35
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-ceramic",
+    "at": [
+     159.39,
+     24.26
+    ],
+    "rot": 0,
+    "props": {
+     "nanofarads": 10
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+12"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b13"
+    ],
+    "to": [
+     "bb",
+     "b17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e17"
+    ],
+    "to": [
+     "bb",
+     "f17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "g17"
+    ],
+    "to": [
+     "bb",
+     "g14"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "bb",
+     "i24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "e24"
+    ],
+    "to": [
+     "bb",
+     "f24"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "c14"
+    ],
+    "to": [
+     "bb",
+     "c21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Dolan ve boşalan kondansatör",
+    "en": "A capacitor fills and empties"
+   },
+   "text": {
+    "tr": "TLC555, kondansatör 4 V'a varınca OUT'u 0 V, 2 V'a inince 6 V yapar. OUT da kondansatörü düğme üzerinden boşaltır ve doldurur: çip hiç durmadan gidip gelir.",
+    "en": "The TLC555 sets OUT to 0 V when the capacitor reaches 4 V, and to 6 V when it is down at 2 V. OUT itself empties and fills the capacitor through the knob, so the chip swings back and forth all the time."
+   },
+   "pins": [
+    [
+     "chip",
+     "TRIG"
+    ],
+    [
+     "chip",
+     "THRES"
+    ],
+    [
+     "cap",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki yön, iki yol",
+    "en": "Two directions, two paths"
+   },
+   "text": {
+    "tr": "Diyotlar akımı ayırır: doldururken düğmenin bir yanından, boşaltırken öbür yanından geçer. Düğmeyi çevirince biri uzar, öbürü o kadar kısalır.",
+    "en": "The diodes split the current: it fills through one side of the knob and empties through the other. Turn the knob and one time gets longer while the other gets just as much shorter."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "3"
+    ],
+    [
+     "d1",
+     "K"
+    ],
+    [
+     "d2",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "LED artıya bağlı",
+    "en": "The LED is tied to plus"
+   },
+   "text": {
+    "tr": "OUT 0 V iken LED'den 5,6 mA geçer, 6 V iken hiç geçmez. Düğme ortadayken LED sürenin yarısında yanar ve ortalama akım 2,8 mA olur.",
+    "en": "While OUT is at 0 V, 5.6 mA flow through the LED, and at 6 V none. With the knob in the middle it is on for half the time, which makes 2.8 mA on average."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "led",
+     "K"
+    ],
+    [
+     "chip",
+     "OUT"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Göz ortalamayı görür",
+    "en": "Your eye sees the average"
+   },
+   "text": {
+    "tr": "Saniyede 1000 kereden çok yanıp sönen ışık gözümüze sürekli görünür, yalnız daha sönük. Potansiyometreyi çevir ve LED'in kısılışını izle.",
+    "en": "Light that blinks more than 1000 times a second looks steady to us, only dimmer. Turn the potentiometer and watch the LED fade."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu yol, akımı bir dirençle kısmaktan neden iyidir?",
+    "en": "Why is this better than turning the current down with a resistor?"
+   },
+   "answer": {
+    "tr": "Anahtar ya tam açık ya tam kapalıdır, ikisinde de pek ısınmaz. Motorlar ve güçlü lambalar bu yüzden böyle kısılır.",
+    "en": "The switch is either fully on or fully off and hardly gets warm in both. That is why motors and strong lamps are turned down this way."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "led": true
+   },
+   "hertz": {
+    "chip.OUT": [
+     1050,
+     1280
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     2.6,
+     3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.9
+    }
+   },
+   "run": 0.1,
+   "hertz": {
+    "chip.OUT": [
+     1050,
+     1280
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     4.3,
+     5.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.1
+    }
+   },
+   "run": 0.1,
+   "hertz": {
+    "chip.OUT": [
+     1050,
+     1280
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     0.45,
+     0.68
+    ]
+   }
+  }
+ ]
+}

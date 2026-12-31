@@ -1,0 +1,380 @@
+{
+ "id": "resistor-tester",
+ "order": 166,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Direnç ölçer",
+  "en": "Resistor tester"
+ },
+ "summary": {
+  "tr": "Bilinmeyen direnci bir gerilim bölücüyle ölçer, aralığını kendisi seçer.",
+  "en": "Measures an unknown resistor with a voltage divider and picks the range by itself."
+ },
+ "project": {
+  "format": 1,
+  "name": "Resistor tester",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "small",
+    "item": "generic/resistor",
+    "at": [
+     102.73,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "big",
+    "item": "generic/resistor",
+    "at": [
+     112.89,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "unknown",
+    "item": "generic/potentiometer",
+    "at": [
+     107.79,
+     17.16
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     96,
+     74
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "A2"
+    ],
+    "to": [
+     "bb",
+     "a13"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "yellow"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bilinmeyen direnç",
+    "en": "The unknown resistor"
+   },
+   "text": {
+    "tr": "Ölçeceğin direnci A0 ile GND arasına koy. Buradaki döner direnç onun yerine geçer: çevirdikçe 0 ile 100 kΩ arasında her değeri alır.",
+    "en": "Put the resistor you want to measure between A0 and GND. The potentiometer here stands in for it: as you turn it, it takes any value from 0 to 100 kΩ."
+   },
+   "pins": [
+    [
+     "unknown",
+     "1"
+    ],
+    [
+     "unknown",
+     "2"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki bilinen direnç",
+    "en": "Two resistors you know"
+   },
+   "text": {
+    "tr": "1 kΩ A1'e, 100 kΩ A2'ye gider, öteki uçları A0'da buluşur. Doğru sonuç için yüzde 1'lik (kahverengi çizgili) dirençler kullan.",
+    "en": "The 1 kΩ one goes to A1, the 100 kΩ one to A2, and their other ends meet at A0. Use 1 percent resistors (with a brown band) for a good result."
+   },
+   "pins": [
+    [
+     "small",
+     "1"
+    ],
+    [
+     "big",
+     "2"
+    ],
+    [
+     "uno",
+     "A1"
+    ],
+    [
+     "uno",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilim nasıl bölünür?",
+    "en": "How is the voltage shared?"
+   },
+   "text": {
+    "tr": "Bilinen direnç 5V'a bağlanınca iki direnç gerilimi büyüklükleriyle orantılı paylaşır. Payı ölçen program bilinmeyeni hesaplar.",
+    "en": "When the known resistor gets 5V, the two resistors share the voltage in proportion to their size. The program measures the share and works out the unknown one."
+   },
+   "pins": [
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aralığı kendi seçer",
+    "en": "It picks the range"
+   },
+   "text": {
+    "tr": "Ölçüm, iki direnç birbirine yakınken en doğrudur. Program önce 100 kΩ ile bakar, sonuç küçükse 1 kΩ ile yeniden ölçer; boştaki pin INPUT olur ve devreye karışmaz.",
+    "en": "The reading is best when both resistors are about the same size. The program looks with 100 kΩ first and measures small ones again with 1 kΩ; the pin not in use becomes an INPUT and stays out of it."
+   },
+   "pins": [
+    [
+     "uno",
+     "A1"
+    ],
+    [
+     "uno",
+     "A2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekran",
+    "en": "The display"
+   },
+   "text": {
+    "tr": "LCD iki telle konuşur: SDA A4'e, SCL A5'e. Yazı görünmüyorsa arkasındaki kontrast vidasını çevir.",
+    "en": "The LCD talks over two wires: SDA to A4 and SCL to A5. If you see no text, turn the contrast screw on its back."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "lcd",
+     "VCC"
+    ],
+    [
+     "lcd",
+     "GND"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n\nconst int MIDDLE_PIN = A0;\nconst int SMALL_PIN = A1;            // 1 kΩ üzerinden\nconst int BIG_PIN = A2;              // 100 kΩ üzerinden\nconst float SMALL = 1000 + 25;       // pinin kendi direnci de yaklaşık 25 Ω\nconst float BIG = 100000;\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nfloat measure(int pin, int other, float known) {\n  pinMode(other, INPUT);             // öteki direnci boşta bırak\n  pinMode(pin, OUTPUT);\n  digitalWrite(pin, HIGH);\n  delay(5);\n  float share = analogRead(MIDDLE_PIN) / 1024.0;  // 5V'un kaçta kaçı ortada?\n  return known * share / (1 - share);\n}\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Direnc:\");\n}\n\nvoid loop() {\n  float ohms = measure(BIG_PIN, SMALL_PIN, BIG);\n  if (ohms < 10000) ohms = measure(SMALL_PIN, BIG_PIN, SMALL);\n\n  lcd.setCursor(0, 1);\n  if (ohms > 5000000) {\n    lcd.print(\"Bir direnc tak    \");\n  } else if (ohms < 1000) {\n    lcd.print(ohms, 0);\n    lcd.print(\" ohm        \");\n  } else {\n    lcd.print(ohms / 1000, 2);\n    lcd.print(\" kohm       \");\n  }\n  delay(300);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n\nconst int MIDDLE_PIN = A0;\nconst int SMALL_PIN = A1;            // through 1 kΩ\nconst int BIG_PIN = A2;              // through 100 kΩ\nconst float SMALL = 1000 + 25;       // the pin itself adds about 25 Ω\nconst float BIG = 100000;\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\n\nfloat measure(int pin, int other, float known) {\n  pinMode(other, INPUT);             // leave the other resistor alone\n  pinMode(pin, OUTPUT);\n  digitalWrite(pin, HIGH);\n  delay(5);\n  float share = analogRead(MIDDLE_PIN) / 1024.0;  // how much of the 5V is in the middle?\n  return known * share / (1 - share);\n}\n\nvoid setup() {\n  lcd.init();\n  lcd.backlight();\n  lcd.print(\"Resistor:\");\n}\n\nvoid loop() {\n  float ohms = measure(BIG_PIN, SMALL_PIN, BIG);\n  if (ohms < 10000) ohms = measure(SMALL_PIN, BIG_PIN, SMALL);\n\n  lcd.setCursor(0, 1);\n  if (ohms > 5000000) {\n    lcd.print(\"Put one in    \");\n  } else if (ohms < 1000) {\n    lcd.print(ohms, 0);\n    lcd.print(\" ohm        \");\n  } else {\n    lcd.print(ohms / 1000, 2);\n    lcd.print(\" kohm       \");\n  }\n  delay(300);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "50 kΩ yerine neden 49,93 yazıyor?",
+    "en": "Why does it say 49.93 and not 50 kΩ?"
+   },
+   "answer": {
+    "tr": "Uno gerilimi 1024 basamakla ölçer, iki basamak arasındaki değerleri göremez. Yüzde 0,2'lik bu fark, dirençlerin kendi payından küçüktür.",
+    "en": "The Uno measures a voltage in 1024 steps and cannot see anything between two of them. This difference of 0.2 percent is smaller than the tolerance of the resistors themselves."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.8,
+   "shows": {
+    "lcd": [
+     "Resistor:",
+     "49.93 kohm"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "unknown": {
+     "turned": 0.02
+    }
+   },
+   "run": 0.6,
+   "shows": {
+    "lcd": "2.00 kohm"
+   }
+  },
+  {
+   "hold": {
+    "unknown": {
+     "turned": 0.005
+    }
+   },
+   "run": 0.6,
+   "shows": {
+    "lcd": "498 ohm"
+   }
+  }
+ ]
+}

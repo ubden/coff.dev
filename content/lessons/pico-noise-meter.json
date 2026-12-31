@@ -1,0 +1,540 @@
+{
+ "id": "pico-noise-meter",
+ "order": 267,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Gürültü ölçen ışıklar",
+  "en": "Lights that measure noise"
+ },
+ "summary": {
+  "tr": "Oda gürültülü oldukça daha çok LED yanar: yeşil, sarı, sonunda kırmızı.",
+  "en": "The louder the room, the more LEDs light up: green, yellow and at last red."
+ },
+ "project": {
+  "format": 1,
+  "name": "Lights that measure noise",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     59.09,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "one",
+    "item": "generic/led-5mm",
+    "at": [
+     68.22,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     74.33,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "two",
+    "item": "generic/led-5mm",
+    "at": [
+     83.46,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     89.57,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "three",
+    "item": "generic/led-5mm",
+    "at": [
+     98.7,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     104.81,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "four",
+    "item": "generic/led-5mm",
+    "at": [
+     113.94,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     120.05,
+     39.97
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "five",
+    "item": "generic/led-5mm",
+    "at": [
+     129.18,
+     19.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "mic",
+    "item": "adafruit/max4466-mic",
+    "at": [
+     23.565,
+     -37.59
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "mic",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "mic",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "mic",
+     "OUT"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "b23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "b29"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "b35"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a16"
+    ],
+    "to": [
+     "bb",
+     "b41"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "b47"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a34"
+    ],
+    "to": [
+     "bb",
+     "L-27"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a40"
+    ],
+    "to": [
+     "bb",
+     "L-32"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "a46"
+    ],
+    "to": [
+     "bb",
+     "L-37"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a52"
+    ],
+    "to": [
+     "bb",
+     "L-42"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mikrofon",
+    "en": "The microphone"
+   },
+   "text": {
+    "tr": "Modül 3,3V ile beslenir, OUT ucu GP26'ya gider. Sessizken çıkışta beslemenin yarısı, yani 1,65V vardır; ses bu gerilimi yukarı aşağı sallar.",
+    "en": "The module is fed with 3.3V and OUT goes to GP26. In silence the output rests at half the supply, 1.65V; sound swings it up and down."
+   },
+   "pins": [
+    [
+     "mic",
+     "OUT"
+    ],
+    [
+     "mic",
+     "VCC"
+    ],
+    [
+     "mic",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Beş LED",
+    "en": "Five LEDs"
+   },
+   "text": {
+    "tr": "İki yeşil, iki sarı, bir kırmızı; her biri kendi 470 Ω direnciyle GP15, GP14, GP13, GP12 ve GP11'e bağlıdır.",
+    "en": "Two green, two yellow and a red one, each with its own 470 Ω, on GP15, GP14, GP13, GP12 and GP11."
+   },
+   "pins": [
+    [
+     "one",
+     "A"
+    ],
+    [
+     "two",
+     "A"
+    ],
+    [
+     "three",
+     "A"
+    ],
+    [
+     "four",
+     "A"
+    ],
+    [
+     "five",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tepe ile dip arası",
+    "en": "From the lowest to the highest"
+   },
+   "text": {
+    "tr": "Tek ölçüm bir şey söylemez, dalganın neresine denk geldiğini bilemezsin. Program 25 ms boyunca ölçer; en büyük ile en küçük sayının farkı gürültüyü verir.",
+    "en": "A single reading tells nothing, for you cannot know which part of the wave it caught. The program measures for 25 ms; the difference between the largest and the smallest number is the noise."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hızlı çık, yavaş in",
+    "en": "Up fast, down slowly"
+   },
+   "text": {
+    "tr": "Kısa bir alkışı göz kaçırır. Bu yüzden seviye bir anda çıkar ama her turda en çok 10 iner; ışıklar bir saniyede söner. Az LED yanıyorsa modülün arkasındaki küçük vidayı çevir, o sesi büyütür.",
+    "en": "The eye misses a short clap. So the level goes up at once but comes down by 10 in each round at most, and the lights take a second to go out. If few LEDs light up, turn the small screw on the back of the module: it makes the sound larger."
+   },
+   "pins": [
+    [
+     "five",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int MIC_PIN = 26;\nconst int LIGHTS[] = {15, 14, 13, 12, 11};\nconst int COUNT = 5;\nconst int LOUDEST = 400;  // bütün LED'leri yakan fark\nconst int FALL = 10;\n\nint level = 0;\n\nint loudness() {\n  int highest = 0;\n  int lowest = 1023;\n  unsigned long start = millis();\n  while (millis() - start < 25) {\n    int now = analogRead(MIC_PIN);\n    highest = max(highest, now);\n    lowest = min(lowest, now);\n    delayMicroseconds(100);\n  }\n  return highest - lowest;\n}\n\nvoid setup() {\n  for (int pin : LIGHTS) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  int now = min(loudness(), LOUDEST);\n  level = max(now, level - FALL);  // bir anda çıkar, yavaşça iner\n  int lit = map(level, 0, LOUDEST, 0, COUNT);\n  for (int i = 0; i < COUNT; i++) {\n    digitalWrite(LIGHTS[i], i < lit ? HIGH : LOW);\n  }\n}\n",
+  "en": "const int MIC_PIN = 26;\nconst int LIGHTS[] = {15, 14, 13, 12, 11};\nconst int COUNT = 5;\nconst int LOUDEST = 400;  // the difference that lights all the LEDs\nconst int FALL = 10;\n\nint level = 0;\n\nint loudness() {\n  int highest = 0;\n  int lowest = 1023;\n  unsigned long start = millis();\n  while (millis() - start < 25) {\n    int now = analogRead(MIC_PIN);\n    highest = max(highest, now);\n    lowest = min(lowest, now);\n    delayMicroseconds(100);\n  }\n  return highest - lowest;\n}\n\nvoid setup() {\n  for (int pin : LIGHTS) pinMode(pin, OUTPUT);\n}\n\nvoid loop() {\n  int now = min(loudness(), LOUDEST);\n  level = max(now, level - FALL);  // up at once, down slowly\n  int lit = map(level, 0, LOUDEST, 0, COUNT);\n  for (int i = 0; i < COUNT; i++) {\n    digitalWrite(LIGHTS[i], i < lit ? HIGH : LOW);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "25 ms yerine 1 ms ölçseydik ne olurdu?",
+    "en": "What if we measured for 1 ms in place of 25?"
+   },
+   "answer": {
+    "tr": "Kalın bir ses saniyede 100 kez titrer, bir titreşimi 10 ms sürer. 1 ms'de dalganın yalnız bir parçasını görür, sesi olduğundan alçak sanırdık.",
+    "en": "A deep tone swings 100 times a second, and one swing takes 10 ms. In 1 ms we would see only a piece of the wave and take the sound for quieter than it is."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 0
+     }
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "one": false,
+    "five": false
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 25
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "one": true,
+    "four": false,
+    "five": false
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 100
+     }
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "one": true,
+    "three": true,
+    "five": true
+   }
+  },
+  {
+   "hold": {
+    "mic": {
+     "sense": {
+      "loudness": 0
+     }
+    }
+   },
+   "run": 0.15,
+   "lit": {
+    "one": true,
+    "three": true,
+    "five": false
+   }
+  },
+  {
+   "run": 1.2,
+   "lit": {
+    "one": false,
+    "two": false,
+    "five": false
+   }
+  }
+ ]
+}

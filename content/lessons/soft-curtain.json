@@ -1,0 +1,534 @@
+{
+ "id": "soft-curtain",
+ "order": 163,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Yumuşak duran perde",
+  "en": "A curtain that stops softly"
+ },
+ "summary": {
+  "tr": "Düğmeye basınca adım motoru perde ipini sarar; yavaş kalkar, yavaş durur.",
+  "en": "Press a button and a stepper motor winds the cord of a curtain; it starts and stops gently."
+ },
+ "project": {
+  "format": 1,
+  "name": "A curtain that stops softly",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "generic/uln2003-stepper-driver",
+    "at": [
+     24,
+     -52
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/stepper-28byj-48",
+    "at": [
+     -28,
+     -122
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     122,
+     -82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     110.35,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "drv",
+     "IN1"
+    ],
+    "to": [
+     "uno",
+     "D11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "drv",
+     "IN2"
+    ],
+    "to": [
+     "uno",
+     "D10"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "drv",
+     "IN3"
+    ],
+    "to": [
+     "uno",
+     "D9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "drv",
+     "IN4"
+    ],
+    "to": [
+     "uno",
+     "D8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "drv",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "R+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "drv",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "A"
+    ],
+    "to": [
+     "drv",
+     "A"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "B"
+    ],
+    "to": [
+     "drv",
+     "B"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "motor",
+     "C"
+    ],
+    "to": [
+     "drv",
+     "C"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "motor",
+     "D"
+    ],
+    "to": [
+     "drv",
+     "D"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "motor",
+     "+"
+    ],
+    "to": [
+     "drv",
+     "+"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Motor ve sürücüsü",
+    "en": "The motor and its driver"
+   },
+   "text": {
+    "tr": "Motorun fişi sürücü kartına takılır. Sürücü, Uno'nun küçük sinyalleriyle motorun dört bobinini açıp kapatır; her sıra motoru bir adım döndürür.",
+    "en": "The plug of the motor goes into the driver board. The driver uses the small signals of the Uno to switch the four coils of the motor; each change turns it by one step."
+   },
+   "pins": [
+    [
+     "drv",
+     "IN1"
+    ],
+    [
+     "drv",
+     "IN2"
+    ],
+    [
+     "drv",
+     "IN3"
+    ],
+    [
+     "drv",
+     "IN4"
+    ],
+    [
+     "motor",
+     "+"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "D9"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "uno",
+     "D11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun pilleri",
+    "en": "Batteries for the motor"
+   },
+   "text": {
+    "tr": "Motor dört AA pilden beslenir, çünkü Uno'nun 5V pinini zorlamak istemeyiz. Pilin eksisi ile Uno'nun GND'si birleşmelidir, yoksa sinyallerin bir anlamı olmaz.",
+    "en": "Four AA batteries feed the motor, since we do not want to strain the 5V pin of the Uno. Minus of the batteries and GND of the Uno must be joined, or the signals mean nothing."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "drv",
+     "VIN"
+    ],
+    [
+     "drv",
+     "GND"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aç / kapa düğmesi",
+    "en": "The open and close button"
+   },
+   "text": {
+    "tr": "Düğme D2 ile GND arasındadır. Bir basış perdeyi açar, sonraki kapatır; yolda basarsan geri döner.",
+    "en": "The button sits between D2 and GND. One press opens the curtain, the next one closes it; press on the way and it turns back."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yumuşak kalkış",
+    "en": "A soft start"
+   },
+   "text": {
+    "tr": "AccelStepper motoru yavaş kaldırır, hızlandırır ve hedefe gelmeden yavaşlatır. Ani kalkışta motor adım kaçırabilir, perde de her gün biraz daha kayar. Milin ucuna ip makarası tak; bu motor yalnız küçük, hafif bir perdeyi çeker.",
+    "en": "AccelStepper starts the motor slowly, speeds it up and slows it down before the target. With a sudden start the motor can miss steps, and the curtain ends up a little further off every day. Put a spool for the cord on the shaft; this motor pulls only a small, light curtain."
+   },
+   "pins": [
+    [
+     "motor",
+     "A"
+    ],
+    [
+     "motor",
+     "B"
+    ],
+    [
+     "motor",
+     "C"
+    ],
+    [
+     "motor",
+     "D"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <AccelStepper.h>\n\nconst int BUTTON_PIN = 2;\nconst long CLOSED = 0;\nconst long OPEN = 2048;   // 4096 yarım adım bir turdur\n\nAccelStepper curtain(AccelStepper::HALF4WIRE, 11, 9, 10, 8);  // IN1, IN3, IN2, IN4\nbool wasDown = false;\nunsigned long changedAt = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  curtain.setMaxSpeed(800);      // saniyede yarım adım\n  curtain.setAcceleration(400);  // her saniye bu kadar hızlanır\n}\n\nvoid loop() {\n  bool down = digitalRead(BUTTON_PIN) == LOW;\n  if (down != wasDown && millis() - changedAt > 30) {  // düğmenin titremesi sayılmaz\n    wasDown = down;\n    changedAt = millis();\n    if (down) {\n      curtain.enableOutputs();\n      curtain.moveTo(curtain.targetPosition() == OPEN ? CLOSED : OPEN);\n    }\n  }\n\n  curtain.run();                 // zamanı geldiyse bir adım atar\n  if (curtain.distanceToGo() == 0) curtain.disableOutputs();  // yerinde: akım yok, motor ısınmaz\n}\n",
+  "en": "#include <AccelStepper.h>\n\nconst int BUTTON_PIN = 2;\nconst long CLOSED = 0;\nconst long OPEN = 2048;   // 4096 half steps are one turn\n\nAccelStepper curtain(AccelStepper::HALF4WIRE, 11, 9, 10, 8);  // IN1, IN3, IN2, IN4\nbool wasDown = false;\nunsigned long changedAt = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  curtain.setMaxSpeed(800);      // half steps a second\n  curtain.setAcceleration(400);  // gets faster by so much every second\n}\n\nvoid loop() {\n  bool down = digitalRead(BUTTON_PIN) == LOW;\n  if (down != wasDown && millis() - changedAt > 30) {  // the bouncing of the button does not count\n    wasDown = down;\n    changedAt = millis();\n    if (down) {\n      curtain.enableOutputs();\n      curtain.moveTo(curtain.targetPosition() == OPEN ? CLOSED : OPEN);\n    }\n  }\n\n  curtain.run();                 // takes one step if it is time\n  if (curtain.distanceToGo() == 0) curtain.disableOutputs();  // in place: no current, the motor stays cool\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Motor durunca akımı neden kesiyoruz?",
+    "en": "Why switch the current off when the motor stands still?"
+   },
+   "answer": {
+    "tr": "Adım motoru dururken de akım çeker, ısınır ve pili bitirir. Küçük bir perdeyi motorun içindeki dişliler akımsız da tutar.",
+    "en": "A stepper motor draws current even when it stands still, so it gets warm and empties the batteries. The gears inside hold a small curtain without any current."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "degrees": {
+    "motor": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.002
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.002
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.096
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.9,
+   "degrees": {
+    "motor": [
+     19,
+     21
+    ]
+   }
+  },
+  {
+   "run": 1.28,
+   "degrees": {
+    "motor": [
+     93.5,
+     96.5
+    ]
+   }
+  },
+  {
+   "run": 1.22,
+   "degrees": {
+    "motor": [
+     161,
+     164.5
+    ]
+   }
+  },
+  {
+   "run": 1.58,
+   "degrees": {
+    "motor": [
+     179,
+     181
+    ]
+   },
+   "milliamps": {
+    "motor.+": [
+     -1,
+     1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.9,
+   "degrees": {
+    "motor": [
+     159,
+     161
+    ]
+   }
+  }
+ ]
+}

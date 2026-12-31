@@ -1,0 +1,271 @@
+{
+ "id": "sleeping-thermometer",
+ "order": 216,
+ "minutes": 30,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Uyuyan termometre",
+  "en": "A sleeping thermometer"
+ },
+ "summary": {
+  "tr": "Kart ölçer, uyur, uyanır ve en soğuk anı unutmaz; pil bir gün yerine aylarca gider.",
+  "en": "The board measures, sleeps, wakes up and still knows the coldest moment; a battery lasts months instead of a day."
+ },
+ "project": {
+  "format": 1,
+  "name": "A sleeping thermometer",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "esp",
+    "item": "wemos/lolin32-lite",
+    "at": [
+     5.3,
+     70.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "analog-devices/ds18b20",
+    "at": [
+     27.37,
+     17.96
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     29.97,
+     37.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sensörü tak",
+    "en": "Put in the sensor"
+   },
+   "text": {
+    "tr": "DS18B20'nin düz yüzü sana bakarken bacakları soldan sağa GND, veri ve artıdır. 4,7 kΩ direnç boştayken veri hattını 1'de tutar.",
+    "en": "With its flat side towards you the legs of the DS18B20 are, from left to right, GND, data and plus. The 4.7 kΩ resistor keeps the data line at 1 while nobody talks."
+   },
+   "pins": [
+    [
+     "sensor",
+     "GND"
+    ],
+    [
+     "sensor",
+     "DQ"
+    ],
+    [
+     "sensor",
+     "VDD"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uyku nasıl çalışır?",
+    "en": "How does the sleep work?"
+   },
+   "text": {
+    "tr": "Kart ölçer, sayıyı yazar ve 5 saniyelik derin uykuya dalar. Uyanınca program en baştan, setup() ile başlar; loop() hiç çalışmaz.",
+    "en": "The board measures, prints the number and falls into deep sleep for 5 seconds. When it wakes up the program starts from the beginning with setup(); loop() never runs."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Uykuda unutma",
+    "en": "Remember while asleep"
+   },
+   "text": {
+    "tr": "Derin uykuda bellek silinir. Yalnız RTC_DATA_ATTR ile işaretlenen sayılar kalır: ölçüm sırası ve en soğuk değer.",
+    "en": "In deep sleep the memory is lost. Only numbers marked with RTC_DATA_ATTR stay: the count of the readings and the coldest one."
+   },
+   "pins": [
+    [
+     "sensor",
+     "DQ"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Sensörü soğut, bir ölçüm bekle, sonra ısıt. En soğuk değer yerinde kalır. Kartı sonra lityum pille çalıştıracaksan bunu bir büyüğünle yap: artı ile eksiyi ters takma, pili delme ve ısıtma.",
+    "en": "Cool the sensor, wait for a reading, then warm it up. The coldest value stays. If you want to run it on a lithium battery later, do that with a grown-up: never swap plus and minus, never pierce or heat the battery."
+   },
+   "pins": [
+    [
+     "sensor",
+     "DQ"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int SENSOR_PIN = 4;\nconst uint64_t SLEEP_SECONDS = 5;  // pille çalışırken 600 yap\n\nRTC_DATA_ATTR int count = 0;  // uykuda silinmez\nRTC_DATA_ATTR float coldest = 100;\n\nOneWire wire(SENSOR_PIN);\nDallasTemperature sensor(&wire);\n\nvoid setup() {\n  Serial.begin(115200);\n  sensor.begin();\n  sensor.requestTemperatures();\n  float celsius = sensor.getTempCByIndex(0);\n\n  count++;\n  if (celsius < coldest) coldest = celsius;\n  Serial.printf(\"%d: %.1f C, en soğuk %.1f C\\n\", count, celsius, coldest);\n  Serial.flush();  // yazı bitmeden uyuma\n\n  esp_sleep_enable_timer_wakeup(SLEEP_SECONDS * 1000000);\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}\n",
+  "en": "#include <OneWire.h>\n#include <DallasTemperature.h>\n\nconst int SENSOR_PIN = 4;\nconst uint64_t SLEEP_SECONDS = 5;  // make it 600 on a battery\n\nRTC_DATA_ATTR int count = 0;  // stays during the sleep\nRTC_DATA_ATTR float coldest = 100;\n\nOneWire wire(SENSOR_PIN);\nDallasTemperature sensor(&wire);\n\nvoid setup() {\n  Serial.begin(115200);\n  sensor.begin();\n  sensor.requestTemperatures();\n  float celsius = sensor.getTempCByIndex(0);\n\n  count++;\n  if (celsius < coldest) coldest = celsius;\n  Serial.printf(\"%d: %.1f C, coldest %.1f C\\n\", count, celsius, coldest);\n  Serial.flush();  // let the text get out first\n\n  esp_sleep_enable_timer_wakeup(SLEEP_SECONDS * 1000000);\n  esp_deep_sleep_start();\n}\n\nvoid loop() {}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "On dakikada bir uyanırsa 1000 mAh pil ne kadar gider?",
+    "en": "How long does a 1000 mAh battery last if it wakes up every ten minutes?"
+   },
+   "answer": {
+    "tr": "Uyanıkken 1 saniye 40 mA, uykuda yaklaşık 0,05 mA çeker. Ortalama 40 / 600 + 0,05 = 0,12 mA eder: 8300 saat, yani neredeyse bir yıl. Hiç uyumasa 25 saat giderdi.",
+    "en": "It takes 40 mA for 1 second and about 0.05 mA asleep. The mean is 40 / 600 + 0.05 = 0.12 mA: 8300 hours, nearly a year. Without sleep it would be 25 hours."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 21
+     }
+    }
+   },
+   "run": 2,
+   "said": "1: 21.0 C, coldest 21.0 C"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 3
+     }
+    }
+   },
+   "run": 3,
+   "unsaid": "coldest"
+  },
+  {
+   "run": 3,
+   "said": "2: 3.0 C, coldest 3.0 C"
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 12
+     }
+    }
+   },
+   "run": 6,
+   "said": "3: 12.0 C, coldest 3.0 C"
+  }
+ ]
+}

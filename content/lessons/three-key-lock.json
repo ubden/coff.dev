@@ -1,0 +1,638 @@
+{
+ "id": "three-key-lock",
+ "order": 131,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sırayı bilen kilit",
+  "en": "A lock that knows the order"
+ },
+ "summary": {
+  "tr": "Kilit, üç düğmeye doğru sırayla basınca açılır: orta, sağ, sol.",
+  "en": "The lock opens when you press three keys in the correct order: middle, right, left."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lock that knows the order",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "left",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.75,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "middle",
+    "item": "generic/push-button-6mm",
+    "at": [
+     107.91,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "right",
+    "item": "generic/push-button-6mm",
+    "at": [
+     118.07,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     123.15,
+     23.65
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4017be",
+    "at": [
+     143.67,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "lock",
+    "item": "generic/push-button-6mm",
+    "at": [
+     166.33,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     166.33,
+     18.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     184.11,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "open",
+    "item": "generic/led-5mm",
+    "at": [
+     193.24,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "i4"
+    ],
+    "to": [
+     "bb",
+     "i8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "h8"
+    ],
+    "to": [
+     "bb",
+     "h12"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "i12"
+    ],
+    "to": [
+     "bb",
+     "i20"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j16"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "j18"
+    ],
+    "to": [
+     "bb",
+     "R+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "a21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "h19"
+    ],
+    "to": [
+     "bb",
+     "h29"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j33"
+    ],
+    "to": [
+     "bb",
+     "R-26"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "a36"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a41"
+    ],
+    "to": [
+     "bb",
+     "L-33"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sayan çip",
+    "en": "A chip that counts"
+   },
+   "text": {
+    "tr": "CD4017'nin çıkışlarından hep yalnız biri 1'dir. RESET'ten sonra 0 numaralı çıkış 1'dir; CLOCK her yükseldiğinde sıra bir sonraki çıkışa geçer.",
+    "en": "Only one output of a CD4017 is 1 at any time. After a RESET it is output 0; each time CLOCK rises, the turn passes to the next output."
+   },
+   "pins": [
+    [
+     "chip",
+     "0"
+    ],
+    [
+     "chip",
+     "1"
+    ],
+    [
+     "chip",
+     "2"
+    ],
+    [
+     "chip",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Doğru düğmenin elektriği var",
+    "en": "Only the next key has power"
+   },
+   "text": {
+    "tr": "Yan yana duran üç düğmenin her biri bir çıkışı CLOCK'a bağlar: orta 0'ı, sağ 1'i, sol 2'yi. Yalnız sırası gelen düğmede 6 V vardır; ötekilere basmak bir şey yapmaz.",
+    "en": "Each of the three keys in a row joins one output with CLOCK: the middle one 0, the right one 1, the left one 2. Only the key whose turn it is has 6 V; the others do nothing."
+   },
+   "pins": [
+    [
+     "middle",
+     "1"
+    ],
+    [
+     "right",
+     "1"
+    ],
+    [
+     "left",
+     "1"
+    ],
+    [
+     "chip",
+     "CLOCK"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kilit açılır",
+    "en": "The lock opens"
+   },
+   "text": {
+    "tr": "Üçüncü doğru basıştan sonra sıra 3 numaralı çıkıştadır ve yeşil LED yanar. Gerçek bir kilitte bu çıkış bir transistörü, o da kapının mıknatısını açar.",
+    "en": "After the third correct key it is the turn of output 3 and the green LED lights. In a real lock this output drives a transistor, and that opens the magnet of the door."
+   },
+   "pins": [
+    [
+     "chip",
+     "3"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "open",
+     "A"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yeniden kilitle",
+    "en": "Lock it again"
+   },
+   "text": {
+    "tr": "Ayrı duran düğme RESET'e 6 V verir ve sayı 0'a döner. Pili takınca da önce buna bas, çünkü çip rastgele bir sayıyla uyanabilir. 10 kΩ dirençler CLOCK ile RESET'i, kimse basmazken 0 V'ta tutar.",
+    "en": "The key that stands alone gives RESET 6 V and the count goes back to 0. Press it after you connect the battery, too, because the chip may wake up at any number. The 10 kΩ resistors hold CLOCK and RESET at 0 V while nobody presses."
+   },
+   "pins": [
+    [
+     "lock",
+     "1"
+    ],
+    [
+     "chip",
+     "RESET"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Basınca seken bir düğme burada neden iki kez saydırmaz?",
+    "en": "Why does a bouncing key not count twice here?"
+   },
+   "answer": {
+    "tr": "İlk vuruşta sıra değişir ve o düğmenin elektriği kesilir. Sonraki sekmeler CLOCK'a 0 V verir.",
+    "en": "The first touch passes the turn on and that key loses its power. The bounces after it only bring 0 V to CLOCK."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "open": false
+   },
+   "volts": {
+    "chip.0": [
+     5.8,
+     6.05
+    ],
+    "chip.CLOCK": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "open": false
+   },
+   "volts": {
+    "chip.0": [
+     5.7,
+     6.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {},
+    "middle": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "chip.1": [
+     5.7,
+     6.05
+    ],
+    "chip.0": [
+     -0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "hold": {
+    "middle": {},
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "open": false
+   },
+   "volts": {
+    "chip.1": [
+     5.7,
+     6.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "left": {},
+    "right": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "volts": {
+    "chip.2": [
+     5.7,
+     6.05
+    ]
+   },
+   "lit": {
+    "open": false
+   }
+  },
+  {
+   "hold": {
+    "right": {},
+    "left": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "open": true
+   }
+  },
+  {
+   "hold": {
+    "left": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "open": true
+   },
+   "milliamps": {
+    "open.A": [
+     2.3,
+     3.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "lock": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "open": false
+   }
+  },
+  {
+   "hold": {
+    "lock": {}
+   },
+   "run": 0.1,
+   "lit": {
+    "open": false
+   },
+   "volts": {
+    "chip.0": [
+     5.8,
+     6.05
+    ]
+   }
+  }
+ ]
+}

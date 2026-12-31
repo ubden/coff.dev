@@ -1,0 +1,685 @@
+{
+ "id": "light-train",
+ "order": 133,
+ "minutes": 40,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Işık treni",
+  "en": "A train of lights"
+ },
+ "summary": {
+  "tr": "Düğmeyle vagon ekle, trenin sekiz ışığın üstünden sağdan sola geçsin.",
+  "en": "Add wagons with a button and watch the train roll along eight lights from right to left."
+ },
+ "project": {
+  "format": 1,
+  "name": "A train of lights",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     107.08,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 10
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     107.91,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 33000
+    }
+   },
+   {
+    "uid": "clock",
+    "item": "texas-instruments/tlc555cp",
+    "at": [
+     113.19,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     135.85,
+     27.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     130.77,
+     21.11
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd4094be",
+    "at": [
+     158.91,
+     21.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "bar",
+    "item": "kingbright/led-bar-10",
+    "at": [
+     193.6,
+     26.22
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "bourns/4609x-101-331lf",
+    "at": [
+     191.09,
+     16.05
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "e13"
+    ],
+    "to": [
+     "bb",
+     "f13"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "g13"
+    ],
+    "to": [
+     "bb",
+     "g10"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j8"
+    ],
+    "to": [
+     "bb",
+     "R+5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "a26"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "c19"
+    ],
+    "to": [
+     "bb",
+     "c25"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R+20"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "a47"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "a46"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "a45"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "a44"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "i26"
+    ],
+    "to": [
+     "bb",
+     "a43"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "i27"
+    ],
+    "to": [
+     "bb",
+     "a42"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "i28"
+    ],
+    "to": [
+     "bb",
+     "a41"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "i29"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "e39"
+    ],
+    "to": [
+     "bb",
+     "f39"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "a39"
+    ],
+    "to": [
+     "bb",
+     "L-31"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Makinist",
+    "en": "The driver"
+   },
+   "text": {
+    "tr": "TLC555 saniyede iki kez vurur: 33 kΩ, 10 µF'ı doldurup boşaltır. Süre 1,39 × 33 000 × 0,00001 = 0,46 saniyedir.",
+    "en": "The TLC555 beats twice a second: 33 kΩ fill and empty the 10 µF. One beat takes 1.39 × 33,000 × 0.00001 = 0.46 seconds."
+   },
+   "pins": [
+    [
+     "clock",
+     "OUT"
+    ],
+    [
+     "cap",
+     "+"
+    ],
+    [
+     "r1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Vagonlar",
+    "en": "The wagons"
+   },
+   "text": {
+    "tr": "CD4094 her vuruşta DATA bacağını okur ve sonucu Q1'e koyar. Q1'deki eski değer Q2'ye, Q2'deki Q3'e geçer: herkes bir yer ilerler.",
+    "en": "At every beat the CD4094 reads its leg DATA and puts the answer at Q1. The old value moves on to Q2, that one to Q3: everybody goes one place further."
+   },
+   "pins": [
+    [
+     "chip",
+     "DATA"
+    ],
+    [
+     "chip",
+     "CLOCK"
+    ],
+    [
+     "chip",
+     "Q1"
+    ],
+    [
+     "chip",
+     "Q2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sekiz pencere",
+    "en": "Eight windows"
+   },
+   "text": {
+    "tr": "Çubuktaki on ışığın sekizi kullanılır, Q1 bunların en sağındakidir. STROBE ve OUTPUT ENABLE artıdadır, yani çıkışlar hep açıktır. Üstteki parçanın içinde her ışık için 330 Ω vardır; ışık başına 4,5 mA geçer.",
+    "en": "Eight of the ten lights in the bar are used, and Q1 is the one on the right. STROBE and OUTPUT ENABLE are at plus, so the outputs are always on. The part above holds 330 Ω for every light, which gives each about 4.5 mA."
+   },
+   "pins": [
+    [
+     "bar",
+     "1"
+    ],
+    [
+     "bar",
+     "8"
+    ],
+    [
+     "r3",
+     "COM"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Tren kur",
+    "en": "Make up a train"
+   },
+   "text": {
+    "tr": "Düğmeyi bir vuruş boyunca basılı tutarsan bir ışık, üç vuruş tutarsan üç ışık yan yana gider. Bir çip sekiz ışığı tek veri kablosuyla böyle doldurur.",
+    "en": "Hold the button for one beat and a single light rolls along, hold it for three and three go side by side. This is how one data wire can fill eight lights."
+   },
+   "pins": [
+    [
+     "button",
+     "3"
+    ],
+    [
+     "r2",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik verince neden bazen kendiliğinden birkaç ışık yanar?",
+    "en": "Why are a few lights sometimes on right after the start?"
+   },
+   "answer": {
+    "tr": "Çip uyanırken içinde rastgele değerler vardır. Sekiz vuruş sonra hepsi dışarı çıkmış olur.",
+    "en": "The chip wakes up with random values inside. Eight beats later all of them have rolled out."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "lit": {
+    "bar.8": false,
+    "bar.7": false,
+    "bar.1": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "bar.8": true,
+    "bar.7": false
+   },
+   "milliamps": {
+    "bar.8": [
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.4,
+   "lit": {
+    "bar.8": false,
+    "bar.7": true,
+    "bar.6": false
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "bar.7": false,
+    "bar.6": false,
+    "bar.5": true,
+    "bar.4": false
+   }
+  },
+  {
+   "run": 1.85,
+   "lit": {
+    "bar.5": false,
+    "bar.2": false,
+    "bar.1": true
+   }
+  },
+  {
+   "run": 0.5,
+   "lit": {
+    "bar.1": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.38,
+   "lit": {
+    "bar.8": true,
+    "bar.7": true,
+    "bar.6": true,
+    "bar.5": false
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.4,
+   "lit": {
+    "bar.8": false,
+    "bar.7": true,
+    "bar.6": true,
+    "bar.5": true,
+    "bar.4": false
+   }
+  }
+ ]
+}

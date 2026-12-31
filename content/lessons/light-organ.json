@@ -1,0 +1,292 @@
+{
+ "id": "light-organ",
+ "order": 202,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Elinle çalınan ışık orgu",
+  "en": "A tune from light and shadow"
+ },
+ "summary": {
+  "tr": "Elini ışık sensörünün üstünde gezdir, buzzer on notadan birini çalsın.",
+  "en": "Move your hand over a light sensor and a buzzer plays one of ten notes."
+ },
+ "project": {
+  "format": 1,
+  "name": "A tune from light and shadow",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "seeed/xiao-esp32s3",
+    "at": [
+     0,
+     14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     37.78,
+     -1.68
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "ldr",
+    "item": "generic/ldr-5mm",
+    "at": [
+     49.29,
+     18.58
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     52.51,
+     35.6
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     80.45,
+     35.6
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     88.87,
+     14.82
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık sensörünü tak",
+    "en": "Put in the light sensor"
+   },
+   "text": {
+    "tr": "Sensör ile 10 kΩ direnç 3,3 voltu paylaşır. Işık arttıkça sensörün direnci düşer ve 5. sütundaki gerilim yükselir.",
+    "en": "The sensor and the 10 kΩ resistor share the 3.3 V. More light lowers the resistance of the sensor, and the voltage at column 5 goes up."
+   },
+   "pins": [
+    [
+     "ldr",
+     "1"
+    ],
+    [
+     "ldr",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "esp",
+     "D10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer'ı bağla",
+    "en": "Connect the buzzer"
+   },
+   "text": {
+    "tr": "Bu kartın pini 9 mA'i rahatça verir. Buzzer'ın bobini yalnız 42 Ω olduğu için araya 470 Ω koyduk: akım 6 mA olur.",
+    "en": "A pin of this board can easily give 9 mA. The coil of the buzzer has only 42 Ω, so 470 Ω go in between: that makes 6 mA."
+   },
+   "pins": [
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "esp",
+     "D8"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Elinle çal",
+    "en": "Play with your hand"
+   },
+   "text": {
+    "tr": "Elini sensöre yaklaştır: ses kalınlaşır, tam kapatınca susar. Notalar beş seslik bir diziden seçildiği için hangi sırayla çalarsan çal kulağa hoş gelir.",
+    "en": "Bring your hand closer to the sensor: the note gets lower, and with the sensor covered it stops. All notes come from a scale of five, so they sound fine in any order."
+   },
+   "pins": [
+    [
+     "ldr",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int LIGHT_PIN = D10;\nconst int BUZZER_PIN = D8;\nconst int NOTES[] = {220, 262, 294, 330, 392, 440, 523, 587, 659, 784};  // la, do, re, mi, sol, bir üstü\n\nint playing = -1;\n\nvoid setup() {\n  ledcAttach(BUZZER_PIN, 1000, 10);\n}\n\nvoid loop() {\n  int millivolts = analogReadMilliVolts(LIGHT_PIN);\n  int note = 0;  // karanlıkta sessiz\n  if (millivolts > 200) note = NOTES[constrain(map(millivolts, 200, 2600, 0, 9), 0, 9)];\n  if (note != playing) {\n    ledcWriteTone(BUZZER_PIN, note);\n    playing = note;\n  }\n  delay(30);\n}\n",
+  "en": "const int LIGHT_PIN = D10;\nconst int BUZZER_PIN = D8;\nconst int NOTES[] = {220, 262, 294, 330, 392, 440, 523, 587, 659, 784};  // A, C, D, E, G and one octave higher\n\nint playing = -1;\n\nvoid setup() {\n  ledcAttach(BUZZER_PIN, 1000, 10);\n}\n\nvoid loop() {\n  int millivolts = analogReadMilliVolts(LIGHT_PIN);\n  int note = 0;  // silent in the dark\n  if (millivolts > 200) note = NOTES[constrain(map(millivolts, 200, 2600, 0, 9), 0, 9)];\n  if (note != playing) {\n    ledcWriteTone(BUZZER_PIN, note);\n    playing = note;\n  }\n  delay(30);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden her ışık düzeyine ayrı bir ses vermedik?",
+    "en": "Why not a different pitch for every bit of light?"
+   },
+   "answer": {
+    "tr": "O zaman ses siren gibi kayar. On nota arasından seçince ezgi çalabilirsin.",
+    "en": "Then the sound would slide like a siren. With ten notes to choose from you can play a tune."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": [
+     385,
+     399
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 1
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": [
+     770,
+     798
+    ]
+   }
+  },
+  {
+   "hold": {
+    "ldr": {
+     "turned": 0
+    }
+   },
+   "run": 0.3,
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

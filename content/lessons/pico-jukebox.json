@@ -1,0 +1,365 @@
+{
+ "id": "pico-jukebox",
+ "order": 257,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Şarkı kutusu",
+  "en": "Jukebox"
+ },
+ "summary": {
+  "tr": "Düğmeye her basışta listedeki sonraki şarkı çalar.",
+  "en": "Every press of the button plays the next song on the list."
+ },
+ "project": {
+  "format": 1,
+  "name": "Jukebox",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     102.27,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "speaker",
+    "item": "adafruit/3885-stemma-speaker",
+    "at": [
+     57.31,
+     -50.83
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "speaker",
+     "V+"
+    ],
+    "to": [
+     "bb",
+     "R+21"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a40"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "L-34"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Hoparlör modülü",
+    "en": "The speaker module"
+   },
+   "text": {
+    "tr": "V+ 3,3V raya, GND eksi raya, SIG GP16'ya gider. Modülün yükselteci sesi büyütür, pin yalnız işareti verir.",
+    "en": "V+ goes to the 3.3V rail, GND to the minus rail and SIG to GP16. The amplifier on the module makes it loud, the pin only gives the signal."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "V+"
+    ],
+    [
+     "speaker",
+     "GND"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme",
+    "en": "The button"
+   },
+   "text": {
+    "tr": "Düğme 40. ve 42. sütunlardadır; GP15 ile GND arasına girer. Program ona yalnız şarkı bitince bakar, çalarken basmak işe yaramaz.",
+    "en": "The button is in columns 40 and 42, between GP15 and GND. The program looks at it only when a song is over; pressing while it plays does nothing."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sözlük ve liste",
+    "en": "A dictionary and a list"
+   },
+   "text": {
+    "tr": "NOTES bir sözlüktür: harfi verirsin, frekansı söyler. SONGS şarkıları sırayla tutar. Sonunda çizgi olan nota iki kat uzun sürer; \"G-\" iki harftir, program süreyi harf sayısından bulur.",
+    "en": "NOTES is a dictionary: you give a letter, it tells the frequency. SONGS keeps the songs in order. A note with a dash lasts twice as long: \"G-\" has two signs, and the program takes the length from their number."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import PWM, Pin\n\nNOTES = {\"C\": 523, \"D\": 587, \"E\": 659, \"F\": 698, \"G\": 784, \"A\": 880}  # do re mi fa sol la\nSONGS = [\n    (\"Tembel Çocuk\", \"C D E C C D E C E F G- E F G-\"),\n    (\"Neşeye Övgü\", \"E E F G G F E D C C D E E D D-\"),\n    (\"Daha Dün Annemizin\", \"C C G G A A G- F F E E D D C-\"),\n]\nBEAT = 350                         # bir vuruş, milisaniye\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nspeaker = PWM(Pin(16), freq=523, duty_u16=0)\n\n\ndef play(notes):\n    for note in notes.split():\n        speaker.freq(NOTES[note[0]])\n        speaker.duty_u16(32768)\n        sleep_ms(BEAT * len(note) - 40)\n        speaker.duty_u16(0)        # notaların arasında kısa bir sessizlik\n        sleep_ms(40)\n\n\nnumber = 0\nwhile True:\n    if button.value() == 0:\n        title, notes = SONGS[number]\n        print(title)\n        play(notes)\n        number = (number + 1) % len(SONGS)  # son şarkıdan sonra yine ilki\n    sleep_ms(20)\n",
+  "en": "from time import sleep_ms\nfrom machine import PWM, Pin\n\nNOTES = {\"C\": 523, \"D\": 587, \"E\": 659, \"F\": 698, \"G\": 784, \"A\": 880}  # do re mi fa so la\nSONGS = [\n    (\"Brother John\", \"C D E C C D E C E F G- E F G-\"),\n    (\"Ode to Joy\", \"E E F G G F E D C C D E E D D-\"),\n    (\"Twinkle, Twinkle\", \"C C G G A A G- F F E E D D C-\"),\n]\nBEAT = 350                         # one beat in milliseconds\n\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nspeaker = PWM(Pin(16), freq=523, duty_u16=0)\n\n\ndef play(notes):\n    for note in notes.split():\n        speaker.freq(NOTES[note[0]])\n        speaker.duty_u16(32768)\n        sleep_ms(BEAT * len(note) - 40)\n        speaker.duty_u16(0)        # a short silence between two notes\n        sleep_ms(40)\n\n\nnumber = 0\nwhile True:\n    if button.value() == 0:\n        title, notes = SONGS[number]\n        print(title)\n        play(notes)\n        number = (number + 1) % len(SONGS)  # after the last song the first again\n    sleep_ms(20)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Kendi şarkını nasıl eklersin?",
+    "en": "How do you add a song of your own?"
+   },
+   "answer": {
+    "tr": "SONGS içine yeni bir satır yazarsın: adı ve harflerle notaları. Listenin gerisi kendiliğinden uyar.",
+    "en": "Write a new line into SONGS: its name and its notes as letters. The rest of the program adapts by itself."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.3,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Brother John",
+   "sounds": {
+    "speaker": [
+     518,
+     528
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.7,
+   "sounds": {
+    "speaker": [
+     654,
+     664
+    ]
+   }
+  },
+  {
+   "run": 3,
+   "sounds": {
+    "speaker": [
+     779,
+     789
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Ode to Joy",
+   "sounds": {
+    "speaker": [
+     654,
+     664
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.9,
+   "sounds": {
+    "speaker": [
+     779,
+     789
+    ]
+   }
+  },
+  {
+   "run": 5,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Twinkle",
+   "sounds": {
+    "speaker": [
+     518,
+     528
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 6,
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "said": "Brother John"
+  }
+ ]
+}

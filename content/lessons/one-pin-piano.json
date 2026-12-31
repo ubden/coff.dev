@@ -1,0 +1,584 @@
+{
+ "id": "one-pin-piano",
+ "order": 164,
+ "minutes": 30,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Tek pinli piyano",
+  "en": "A piano on one pin"
+ },
+ "summary": {
+  "tr": "Beş düğme tek bir analog pine bağlanır, her biri başka bir nota çalar.",
+  "en": "Five buttons share a single analog pin, and each plays a note of its own."
+ },
+ "project": {
+  "format": 1,
+  "name": "A piano on one pin",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key1",
+    "item": "generic/push-button-6mm",
+    "at": [
+     97.65,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key2",
+    "item": "generic/push-button-6mm",
+    "at": [
+     107.81,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key3",
+    "item": "generic/push-button-6mm",
+    "at": [
+     117.97,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key4",
+    "item": "generic/push-button-6mm",
+    "at": [
+     128.13,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "key5",
+    "item": "generic/push-button-6mm",
+    "at": [
+     138.29,
+     22.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     97.65,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     107.81,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     117.97,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     128.13,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 2200
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     143.37,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     148.45,
+     34.24
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     156.87,
+     16
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "j9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "i9"
+    ],
+    "to": [
+     "bb",
+     "i13"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j13"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "i17"
+    ],
+    "to": [
+     "bb",
+     "i21"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "A0"
+    ],
+    "to": [
+     "bb",
+     "a5"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a25"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "A1"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Beş tuş",
+    "en": "Five keys"
+   },
+   "text": {
+    "tr": "Düğmeleri yan yana diz. Üstteki yeşil kablolar düğmelerin çıkışlarını birleştirir, hepsi tek bir kabloyla A0'a gider.",
+    "en": "Put the buttons in a row. The green wires at the top join the outputs of the buttons, and a single wire takes them all to A0."
+   },
+   "pins": [
+    [
+     "key1",
+     "1"
+    ],
+    [
+     "key2",
+     "1"
+    ],
+    [
+     "key3",
+     "1"
+    ],
+    [
+     "key4",
+     "1"
+    ],
+    [
+     "key5",
+     "1"
+    ],
+    [
+     "uno",
+     "A0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Direnç merdiveni",
+    "en": "A ladder of resistors"
+   },
+   "text": {
+    "tr": "İlk düğme 5V'a doğrudan, ikincisi bir, üçüncüsü iki tane 2,2 kΩ dirençle bağlıdır. Ne kadar çok direnç geçilirse A0'daki gerilim o kadar düşer.",
+    "en": "The first button gets 5V directly, the second one through one resistor of 2.2 kΩ, the third through two. The more resistors on the way, the lower the voltage at A0."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "r3",
+     "1"
+    ],
+    [
+     "r4",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boştayken sıfır",
+    "en": "Zero when nobody plays"
+   },
+   "text": {
+    "tr": "10 kΩ direnç A0'ı GND'ye bağlar. Hiçbir tuşa basılmazken pin havada kalmaz ve 0 okur.",
+    "en": "The 10 kΩ resistor joins A0 to GND. With no key pressed the pin is not left hanging and reads 0."
+   },
+   "pins": [
+    [
+     "r5",
+     "1"
+    ],
+    [
+     "r5",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Buzzer",
+    "en": "The buzzer"
+   },
+   "text": {
+    "tr": "Buzzer 220 Ω dirençle A1'e bağlanır. Beş notayla (do, re, mi, sol, la) pek çok çocuk şarkısı çalınır.",
+    "en": "The buzzer goes to A1 through 220 Ω. The five notes C, D, E, G and A are enough for many children's songs."
+   },
+   "pins": [
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "buzzer",
+     "-"
+    ],
+    [
+     "uno",
+     "A1"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int KEYS_PIN = A0;\nconst int BUZZER_PIN = A1;  // analog pin dijital çıkış da olur\n\n// Ortadaki sınırlar: okunan 1023, 839, 711, 616, 544 olur\nconst int LIMITS[5] = {931, 775, 663, 580, 272};\nconst int NOTES[5] = {262, 294, 330, 392, 440};  // do re mi sol la\n\nint playing = -1;           // -1: sessiz\n\nint pressedKey() {\n  int value = analogRead(KEYS_PIN);\n  for (int i = 0; i < 5; i++) {\n    if (value > LIMITS[i]) return i;\n  }\n  return -1;\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int key = pressedKey();\n  if (key == playing) return;\n  playing = key;\n  if (key >= 0) {\n    tone(BUZZER_PIN, NOTES[key]);\n  } else {\n    noTone(BUZZER_PIN);\n  }\n}\n",
+  "en": "const int KEYS_PIN = A0;\nconst int BUZZER_PIN = A1;  // an analog pin can be a digital output too\n\n// Limits half way: the readings are 1023, 839, 711, 616, 544\nconst int LIMITS[5] = {931, 775, 663, 580, 272};\nconst int NOTES[5] = {262, 294, 330, 392, 440};  // C D E G A\n\nint playing = -1;           // -1: silent\n\nint pressedKey() {\n  int value = analogRead(KEYS_PIN);\n  for (int i = 0; i < 5; i++) {\n    if (value > LIMITS[i]) return i;\n  }\n  return -1;\n}\n\nvoid setup() {\n}\n\nvoid loop() {\n  int key = pressedKey();\n  if (key == playing) return;\n  playing = key;\n  if (key >= 0) {\n    tone(BUZZER_PIN, NOTES[key]);\n  } else {\n    noTone(BUZZER_PIN);\n  }\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "İki tuşa birden basarsan ne duyarsın?",
+    "en": "What do you hear when you press two keys at once?"
+   },
+   "answer": {
+    "tr": "Yalnız soldaki tuşu. Onun yolu daha kısadır, sağdaki dirençlerin çevresinden dolaşır ve A0'ın gerilimini o belirler.",
+    "en": "Only the key on the left. Its way is shorter and goes around the resistors further right, so it sets the voltage at A0."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "sounds": {
+    "buzzer": false
+   },
+   "volts": {
+    "uno.A0": [
+     -0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key1": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": [
+     259,
+     265
+    ]
+   },
+   "volts": {
+    "uno.A0": [
+     4.95,
+     5.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key1": {}
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "key2": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": [
+     291,
+     297
+    ]
+   },
+   "volts": {
+    "uno.A0": [
+     4.05,
+     4.15
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key2": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "key3": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": [
+     326,
+     334
+    ]
+   },
+   "volts": {
+    "uno.A0": [
+     3.42,
+     3.52
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key3": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "key4": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": [
+     388,
+     396
+    ]
+   },
+   "volts": {
+    "uno.A0": [
+     2.96,
+     3.06
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key4": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "key5": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": [
+     435,
+     445
+    ]
+   },
+   "volts": {
+    "uno.A0": [
+     2.61,
+     2.71
+    ]
+   }
+  },
+  {
+   "hold": {
+    "key5": {}
+   },
+   "run": 0.1,
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

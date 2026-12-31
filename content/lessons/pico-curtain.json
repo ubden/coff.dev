@@ -1,0 +1,390 @@
+{
+ "id": "pico-curtain",
+ "order": 263,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Güneşe bakan perde",
+  "en": "A curtain that minds the sun"
+ },
+ "summary": {
+  "tr": "Hava aydınlanınca servo perdeyi açar, kararınca kapatır.",
+  "en": "A servo opens the curtain when it gets light and closes it when it gets dark."
+ },
+ "project": {
+  "format": 1,
+  "name": "A curtain that minds the sun",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "light",
+    "item": "generic/ldr-5mm",
+    "at": [
+     101.59,
+     23.19
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     92.11,
+     14.57
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     3.8,
+     -77.72
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "servo",
+    "item": "towerpro/sg90",
+    "at": [
+     117.55,
+     -76
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "j10"
+    ],
+    "to": [
+     "bb",
+     "j40"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j41"
+    ],
+    "to": [
+     "bb",
+     "R+33"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "j36"
+    ],
+    "to": [
+     "bb",
+     "R-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "i57"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j57"
+    ],
+    "to": [
+     "servo",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "servo",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-43"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "servo",
+     "Signal"
+    ],
+    "color": "orange"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işık sensörü ve direnç",
+    "en": "The light sensor and a resistor"
+   },
+   "text": {
+    "tr": "LDR aydınlıkta az, karanlıkta çok direnç gösterir. 10 kΩ ile birlikte gerilimi böler: ışık arttıkça GP26'daki gerilim yükselir.",
+    "en": "An LDR has little resistance in the light and a lot in the dark. Together with 10 kΩ it divides the voltage: the more light, the higher the voltage at GP26."
+   },
+   "pins": [
+    [
+     "light",
+     "1"
+    ],
+    [
+     "light",
+     "2"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "pico",
+     "GP26"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Servonun kendi pili",
+    "en": "A battery for the servo"
+   },
+   "text": {
+    "tr": "Servo dönmeye başlarken Pico'nun veremeyeceği kadar akım çeker; gücünü dört AA pilden alır. Pilin eksisi ile Pico'nun GND'si aynı raydadır.",
+    "en": "A servo starting to turn draws more current than a Pico can give, so four AA batteries feed it. The minus of the batteries and GND of the Pico share a rail."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "battery",
+     "-"
+    ],
+    [
+     "servo",
+     "VCC"
+    ],
+    [
+     "servo",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Açıyı darbe söyler",
+    "en": "The pulse tells the angle"
+   },
+   "text": {
+    "tr": "Servo saniyede 50 darbe bekler. 0,5 ms uzunluk 0 derece, 2,4 ms uzunluk 180 derece demektir. duty_ns uzunluğu nanosaniyeyle verir.",
+    "en": "A servo waits for 50 pulses a second. A length of 0.5 ms means 0 degrees, 2.4 ms means 180. duty_ns takes the length in nanoseconds."
+   },
+   "pins": [
+    [
+     "servo",
+     "Signal"
+    ],
+    [
+     "pico",
+     "GP16"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Aradaki boşluk",
+    "en": "The gap in between"
+   },
+   "text": {
+    "tr": "Perde %60'ın üstünde açılır, %25'in altında kapanır. Arada hiçbir şey olmaz; geçen her bulutta perde oynamaz.",
+    "en": "The curtain opens above 60% and closes below 25%. In between nothing happens, so it does not move with every cloud."
+   },
+   "pins": [
+    [
+     "light",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from time import sleep_ms\nfrom machine import ADC, PWM, Pin\n\nOPEN = 150                         # derece\nCLOSED = 30\nBRIGHT = 60                        # yüzde\nDARK = 25\n\nsensor = ADC(26)\nmotor = PWM(Pin(16), freq=50, duty_u16=0)\n\n\ndef turn(degrees):\n    pulse = 500 + degrees * 1900 // 180      # mikrosaniye\n    motor.duty_ns(pulse * 1000)\n\n\nis_open = False\nturn(CLOSED)\n\nwhile True:\n    light = sensor.read_u16() * 100 // 65535\n    if light > BRIGHT and not is_open:\n        is_open = True\n        turn(OPEN)\n        print(\"Günaydın\", light, \"%\")\n    elif light < DARK and is_open:\n        is_open = False\n        turn(CLOSED)\n        print(\"İyi geceler\", light, \"%\")\n    sleep_ms(200)\n",
+  "en": "from time import sleep_ms\nfrom machine import ADC, PWM, Pin\n\nOPEN = 150                         # degrees\nCLOSED = 30\nBRIGHT = 60                        # percent\nDARK = 25\n\nsensor = ADC(26)\nmotor = PWM(Pin(16), freq=50, duty_u16=0)\n\n\ndef turn(degrees):\n    pulse = 500 + degrees * 1900 // 180      # microseconds\n    motor.duty_ns(pulse * 1000)\n\n\nis_open = False\nturn(CLOSED)\n\nwhile True:\n    light = sensor.read_u16() * 100 // 65535\n    if light > BRIGHT and not is_open:\n        is_open = True\n        turn(OPEN)\n        print(\"Good morning\", light, \"%\")\n    elif light < DARK and is_open:\n        is_open = False\n        turn(CLOSED)\n        print(\"Good night\", light, \"%\")\n    sleep_ms(200)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "BRIGHT ile DARK aynı sayı olsaydı ne olurdu?",
+    "en": "What if BRIGHT and DARK were the same number?"
+   },
+   "answer": {
+    "tr": "Akşam ışık o sayının çevresinde dalgalanır, perde durmadan açılıp kapanırdı. İki sınır arasındaki boşluğa histerezis denir.",
+    "en": "In the evening the light wavers around that number, and the curtain would open and close all the time. The gap between two limits is called hysteresis."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "light": {
+     "turned": 0.05
+    }
+   },
+   "run": 1,
+   "degrees": {
+    "servo": [
+     27,
+     33
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "turned": 0.95
+    }
+   },
+   "run": 1.2,
+   "said": "Good morning",
+   "degrees": {
+    "servo": [
+     147,
+     153
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "turned": 0.5
+    }
+   },
+   "run": 1.2,
+   "unsaid": "Good",
+   "degrees": {
+    "servo": [
+     147,
+     153
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "turned": 0.05
+    }
+   },
+   "run": 1.2,
+   "said": "Good night",
+   "degrees": {
+    "servo": [
+     27,
+     33
+    ]
+   }
+  },
+  {
+   "hold": {
+    "light": {
+     "turned": 0.5
+    }
+   },
+   "run": 1.2,
+   "unsaid": "Good",
+   "degrees": {
+    "servo": [
+     27,
+     33
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "id": "joystick-drawing",
+ "order": 155,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Joystick ile çiz",
+  "en": "Draw with a joystick"
+ },
+ "summary": {
+  "tr": "Joystick 64 ışıklı ekranda bir noktayı gezdirir, nokta geçtiği yeri boyar.",
+  "en": "A joystick moves a dot over 64 lights, and the dot leaves a trail."
+ },
+ "project": {
+  "format": 1,
+  "name": "Draw with a joystick",
+  "items": [
+   {
+    "uid": "mega",
+    "item": "arduino/mega-2560-rev3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "matrix",
+    "item": "generic/max7219-8x8",
+    "at": [
+     139.95,
+     -15.33
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stick",
+    "item": "generic/joystick-ky-023",
+    "at": [
+     139.95,
+     37.67
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "matrix",
+     "VCC"
+    ],
+    "to": [
+     "mega",
+     "5V3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "matrix",
+     "GND"
+    ],
+    "to": [
+     "mega",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "matrix",
+     "DIN"
+    ],
+    "to": [
+     "mega",
+     "D23"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "matrix",
+     "CS"
+    ],
+    "to": [
+     "mega",
+     "D25"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "matrix",
+     "CLK"
+    ],
+    "to": [
+     "mega",
+     "D27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "stick",
+     "GND"
+    ],
+    "to": [
+     "mega",
+     "GND5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "stick",
+     "5V"
+    ],
+    "to": [
+     "mega",
+     "5V1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "stick",
+     "VRx"
+    ],
+    "to": [
+     "mega",
+     "A8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "stick",
+     "VRy"
+    ],
+    "to": [
+     "mega",
+     "A9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "stick",
+     "SW"
+    ],
+    "to": [
+     "mega",
+     "D49"
+    ],
+    "color": "purple"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "Mega'nın birkaç 5V ve GND pini vardır, bu yüzden breadboard gerekmez. Ekran üç veri kablosuyla çalışır: DIN, CS ve CLK.",
+    "en": "A Mega has several 5V and GND pins, so you need no breadboard. The display works with three data wires: DIN, CS and CLK."
+   },
+   "pins": [
+    [
+     "matrix",
+     "DIN"
+    ],
+    [
+     "matrix",
+     "CS"
+    ],
+    [
+     "matrix",
+     "CLK"
+    ],
+    [
+     "mega",
+     "D23"
+    ],
+    [
+     "mega",
+     "D25"
+    ],
+    [
+     "mega",
+     "D27"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Joystick iki potansiyometredir",
+    "en": "A joystick is two potentiometers"
+   },
+   "text": {
+    "tr": "Biri sağı solu, öteki ileriyi geriyi ölçer. Ortada ikisi de yarım gerilim, yani 512 civarı okur. A8 ve A9'a bağla; kolun altındaki düğme D49'a gider.",
+    "en": "One measures left and right, the other up and down. In the middle both read half the voltage, about 512. Connect them to A8 and A9; the button under the stick goes to D49."
+   },
+   "pins": [
+    [
+     "stick",
+     "VRx"
+    ],
+    [
+     "stick",
+     "VRy"
+    ],
+    [
+     "stick",
+     "SW"
+    ],
+    [
+     "mega",
+     "A8"
+    ],
+    [
+     "mega",
+     "A9"
+    ],
+    [
+     "mega",
+     "D49"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çiz ve sil",
+    "en": "Draw and wipe"
+   },
+   "text": {
+    "tr": "Kolu it: nokta gider ve iz bırakır. Kola basınca ekran temizlenir. Kenara gelince constrain() noktayı ekranda tutar.",
+    "en": "Push the stick: the dot moves and leaves a trail. Press the stick to wipe the display. At the edge constrain() keeps the dot on the display."
+   },
+   "pins": [
+    [
+     "stick",
+     "SW"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LedControl.h>\n\nconst int X_PIN = A8;\nconst int Y_PIN = A9;\nconst int WIPE_PIN = 49;\n\nLedControl matrix(23, 27, 25, 1);  // DIN, CLK, CS, ekran sayısı\nint column = 3;\nint row = 3;\n\n// Kol ne yana itildi: -1, 0 ya da 1\nint push(int pin) {\n  int value = analogRead(pin);\n  if (value < 300) return -1;\n  if (value > 700) return 1;\n  return 0;                        // ortadaki boşluk: el titremesi noktayı oynatmaz\n}\n\nvoid setup() {\n  pinMode(WIPE_PIN, INPUT_PULLUP);\n  matrix.shutdown(0, false);       // ekranı uyandır\n  matrix.setIntensity(0, 4);\n}\n\nvoid loop() {\n  if (digitalRead(WIPE_PIN) == LOW) matrix.clearDisplay(0);\n  column = constrain(column + push(X_PIN), 0, 7);\n  row = constrain(row - push(Y_PIN), 0, 7);  // 0. satır en üsttedir\n  matrix.setLed(0, row, column, true);\n  delay(200);\n}\n",
+  "en": "#include <LedControl.h>\n\nconst int X_PIN = A8;\nconst int Y_PIN = A9;\nconst int WIPE_PIN = 49;\n\nLedControl matrix(23, 27, 25, 1);  // DIN, CLK, CS, number of displays\nint column = 3;\nint row = 3;\n\n// Which way is the stick pushed: -1, 0 or 1\nint push(int pin) {\n  int value = analogRead(pin);\n  if (value < 300) return -1;\n  if (value > 700) return 1;\n  return 0;                        // the gap in the middle: a shaky hand does not move the dot\n}\n\nvoid setup() {\n  pinMode(WIPE_PIN, INPUT_PULLUP);\n  matrix.shutdown(0, false);       // wake up the display\n  matrix.setIntensity(0, 4);\n}\n\nvoid loop() {\n  if (digitalRead(WIPE_PIN) == LOW) matrix.clearDisplay(0);\n  column = constrain(column + push(X_PIN), 0, 7);\n  row = constrain(row - push(Y_PIN), 0, 7);  // row 0 is at the top\n  matrix.setLed(0, row, column, true);\n  delay(200);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Nokta iki kat hızlı gitsin istersen neyi değiştirirsin?",
+    "en": "What do you change to make the dot twice as fast?"
+   },
+   "answer": {
+    "tr": "delay(200) yerine delay(100) yazarsın. Daha güzeli: kolu çok itince kısa, az itince uzun beklersin.",
+    "en": "Write delay(100) in place of delay(200). Even nicer: wait less when the stick is pushed far and more when it is pushed a little."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "matrix.3,3": true,
+    "matrix.3,4": false
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100
+     }
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "matrix.3,3": true,
+    "matrix.3,4": true,
+    "matrix.3,5": true,
+    "matrix.3,6": false
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "along": 100
+     }
+    }
+   },
+   "run": 0.4,
+   "lit": {
+    "matrix.2,5": true,
+    "matrix.1,5": true,
+    "matrix.1,4": false,
+    "matrix.3,5": true
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "sense": {
+      "across": 100
+     }
+    }
+   },
+   "run": 1.4,
+   "lit": {
+    "matrix.1,6": true,
+    "matrix.1,7": true,
+    "matrix.1,0": false
+   }
+  },
+  {
+   "hold": {
+    "stick": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3,
+   "lit": {
+    "matrix.3,3": false,
+    "matrix.1,6": false,
+    "matrix.1,7": true
+   }
+  }
+ ]
+}

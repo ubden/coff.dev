@@ -1,0 +1,373 @@
+{
+ "id": "bike-speedometer",
+ "order": 152,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bisiklet hız göstergesi",
+  "en": "Bike speedometer"
+ },
+ "summary": {
+  "tr": "Tekerlekteki mıknatıs her geçişte sayılır, ekran hızı ve yolu gösterir.",
+  "en": "A magnet on the wheel is counted each time it passes, and a display shows speed and distance."
+ },
+ "project": {
+  "format": 1,
+  "name": "Bike speedometer",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "lcd",
+    "item": "generic/lcd1602-i2c",
+    "at": [
+     114.93,
+     8.67
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "reed",
+    "item": "generic/reed-switch",
+    "at": [
+     38,
+     -30
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "reed",
+     "2"
+    ],
+    "to": [
+     "uno",
+     "D2"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "reed",
+     "1"
+    ],
+    "to": [
+     "uno",
+     "GND1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "lcd",
+     "GND"
+    ],
+    "to": [
+     "uno",
+     "GND2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "lcd",
+     "VCC"
+    ],
+    "to": [
+     "uno",
+     "5V"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "lcd",
+     "SDA"
+    ],
+    "to": [
+     "uno",
+     "A4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "lcd",
+     "SCL"
+    ],
+    "to": [
+     "uno",
+     "A5"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Mıknatıs anahtarı",
+    "en": "The magnet switch"
+   },
+   "text": {
+    "tr": "Reed anahtarın camında iki ince tel vardır; mıknatıs yaklaşınca birbirine değer. Bir ucu D2'ye, öbür ucu GND'ye gider. Mıknatıs jant teline, anahtar çatala bağlanır.",
+    "en": "There are two thin wires in the glass of a reed switch, and a magnet makes them touch. One end goes to D2, the other to GND. The magnet goes on a spoke, the switch on the fork."
+   },
+   "pins": [
+    [
+     "reed",
+     "1"
+    ],
+    [
+     "reed",
+     "2"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "LCD iki veri kablosuyla A4 ve A5'e, iki kabloyla da 5V ve GND'ye bağlanır.",
+    "en": "Two data wires connect the LCD to A4 and A5, two more to 5V and GND."
+   },
+   "pins": [
+    [
+     "lcd",
+     "SDA"
+    ],
+    [
+     "lcd",
+     "SCL"
+    ],
+    [
+     "uno",
+     "A4"
+    ],
+    [
+     "uno",
+     "A5"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kesme hiç kaçırmaz",
+    "en": "An interrupt misses nothing"
+   },
+   "text": {
+    "tr": "Kart ekrana yazarken ya da beklerken de mıknatıs geçebilir. D2'deki kesme (interrupt) o anda programı böler, turu sayar ve programı kaldığı yerden sürdürür. Uno'da bunu D2 ve D3 yapar.",
+    "en": "The magnet may pass while the board is writing to the display or waiting. The interrupt on D2 breaks in at that moment, counts the turn and lets the program go on. On an Uno D2 and D3 can do this."
+   },
+   "pins": [
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <LiquidCrystal_I2C.h>\n\nconst int WHEEL_PIN = 2;\nconst float ROUND = 2.07;         // 26 inç tekerleğin çevresi, metre\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvolatile unsigned long turns = 0;     // volatile: kesme bunu her an değiştirebilir\nvolatile unsigned long lastTurn = 0;\nvolatile unsigned long turnTime = 0;  // son turun süresi, ms\n\nvoid wheelTurned() {\n  unsigned long now = millis();\n  if (now - lastTurn < 50) return;    // kontak titredi, tur değil\n  turnTime = now - lastTurn;\n  lastTurn = now;\n  turns++;\n}\n\nvoid setup() {\n  pinMode(WHEEL_PIN, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(WHEEL_PIN), wheelTurned, FALLING);\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  noInterrupts();                     // sayılar okunurken değişmesin\n  unsigned long count = turns, time = turnTime, last = lastTurn;\n  interrupts();\n\n  float speed = 0;\n  if (count > 1 && millis() - last < 3000) {\n    speed = ROUND * 3600 / time;      // m/ms'yi km/sa yapar\n  }\n  lcd.setCursor(0, 0);\n  lcd.print(speed, 0);\n  lcd.print(\" km/sa   \");\n  lcd.setCursor(0, 1);\n  lcd.print(count * ROUND, 1);\n  lcd.print(\" m   \");\n  delay(250);\n}\n",
+  "en": "#include <LiquidCrystal_I2C.h>\n\nconst int WHEEL_PIN = 2;\nconst float ROUND = 2.07;         // how far one turn of a 26 inch wheel goes, in metres\n\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvolatile unsigned long turns = 0;     // volatile: the interrupt may change it at any moment\nvolatile unsigned long lastTurn = 0;\nvolatile unsigned long turnTime = 0;  // time of the last turn in ms\n\nvoid wheelTurned() {\n  unsigned long now = millis();\n  if (now - lastTurn < 50) return;    // the contact bounced, that is no turn\n  turnTime = now - lastTurn;\n  lastTurn = now;\n  turns++;\n}\n\nvoid setup() {\n  pinMode(WHEEL_PIN, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(WHEEL_PIN), wheelTurned, FALLING);\n  lcd.init();\n  lcd.backlight();\n}\n\nvoid loop() {\n  noInterrupts();                     // the numbers must not change while we read them\n  unsigned long count = turns, time = turnTime, last = lastTurn;\n  interrupts();\n\n  float speed = 0;\n  if (count > 1 && millis() - last < 3000) {\n    speed = ROUND * 3600 / time;      // m per ms becomes km/h\n  }\n  lcd.setCursor(0, 0);\n  lcd.print(speed, 0);\n  lcd.print(\" km/h   \");\n  lcd.setCursor(0, 1);\n  lcd.print(count * ROUND, 1);\n  lcd.print(\" m   \");\n  delay(250);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Tekerlek durunca hız neden hemen sıfırlanmıyor?",
+    "en": "Why does the speed not drop to zero at once when the wheel stops?"
+   },
+   "answer": {
+    "tr": "Kart durduğunu değil, yalnız geçen mıknatısı görür. 3 saniye hiç mıknatıs gelmezse durduğuna karar verir.",
+    "en": "The board cannot see that you stopped, it only sees a magnet go by. After 3 seconds without one it decides that the wheel stands still."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.6,
+   "shows": {
+    "lcd": [
+     "0 km/h",
+     "0.0 m"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.002
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.003
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.045
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.45
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.002
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.003
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.045
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.45,
+   "shows": {
+    "lcd": [
+     "15 km/h",
+     "4.1 m"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.002
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.003
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.045
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.45,
+   "shows": {
+    "lcd": [
+     "15 km/h",
+     "6.2 m"
+    ]
+   }
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.002
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.003
+  },
+  {
+   "hold": {
+    "reed": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.045
+  },
+  {
+   "hold": {
+    "reed": {}
+   },
+   "run": 0.45,
+   "shows": {
+    "lcd": [
+     "15 km/h",
+     "8.3 m"
+    ]
+   }
+  },
+  {
+   "run": 3.2,
+   "shows": {
+    "lcd": [
+     "0 km/h",
+     "8.3 m"
+    ]
+   }
+  }
+ ]
+}

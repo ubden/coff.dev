@@ -1,0 +1,370 @@
+{
+ "id": "reversed-battery",
+ "order": 113,
+ "minutes": 15,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Ters pilden koruyan diyot",
+  "en": "Safe from a reversed battery"
+ },
+ "summary": {
+  "tr": "Pil ters bağlanınca diyot akımı keser, devre zarar görmez.",
+  "en": "Connect the battery the wrong way round and a diode stops the current before anything is harmed."
+ },
+ "project": {
+  "format": 1,
+  "name": "Safe from a reversed battery",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     44,
+     -5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "plus",
+    "item": "generic/slide-switch",
+    "at": [
+     98.99,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "minus",
+    "item": "generic/slide-switch",
+    "at": [
+     114.23,
+     27.66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "diode",
+    "item": "onsemi/1n5819",
+    "at": [
+     129.59,
+     38.49
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "cap",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     141.46,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     142.29,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 680
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     151.42,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a5"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+9"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "b4"
+    ],
+    "to": [
+     "bb",
+     "b14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "d10"
+    ],
+    "to": [
+     "bb",
+     "d20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Pili çeviren iki anahtar",
+    "en": "Two switches that turn the battery round"
+   },
+   "text": {
+    "tr": "İki anahtar solda dururken devre pilin artısını ve eksisini doğru alır. İkisini de sağa kaydırınca pil ters takılmış gibi olur.",
+    "en": "With both switches to the left the circuit gets plus and minus the right way. Move both to the right and it is as if somebody had put the battery in backwards."
+   },
+   "pins": [
+    [
+     "plus",
+     "2"
+    ],
+    [
+     "minus",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Diyodu artı yola koy",
+    "en": "Put the diode into the plus path"
+   },
+   "text": {
+    "tr": "1N5819 akımı yalnız A'dan K'ye, çizgili uca doğru geçirir. Doğru bağlı pilde 0,3 V kadar tutar, devreye 8,7 V kalır.",
+    "en": "A 1N5819 lets current through only from A to K, towards the end with the stripe. With the battery the right way it takes about 0.3 V, so 8.7 V are left for the circuit."
+   },
+   "pins": [
+    [
+     "diode",
+     "A"
+    ],
+    [
+     "diode",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Korunan parçalar",
+    "en": "What it protects"
+   },
+   "text": {
+    "tr": "Kondansatör ters gerilimde ısınır ve patlayabilir. Pil ters dönünce diyot akımı keser: LED söner, ama kondansatör sağlam kalır.",
+    "en": "A capacitor of this kind gets hot and can burst when plus and minus are swapped. With the battery reversed the diode stops the current: the LED goes dark, but the capacitor is safe."
+   },
+   "pins": [
+    [
+     "cap",
+     "+"
+    ],
+    [
+     "cap",
+     "-"
+    ],
+    [
+     "led",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Diyot neden bedava bir koruma değildir?",
+    "en": "Why is this protection not free?"
+   },
+   "answer": {
+    "tr": "Çalışırken de gerilimin bir parçasını ısıya çevirir. 1 A çeken bir devrede 0,5 V kadar tutar, bu yarım watt ısı eder.",
+    "en": "It turns part of the voltage into heat while everything works, too. In a circuit that draws 1 A it takes about 0.5 V, and that makes half a watt."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "lit": {
+    "led": true
+   },
+   "volts": {
+    "cap.+": [
+     8.5,
+     8.85
+    ],
+    "cap.-": [
+     -0.1,
+     0.1
+    ]
+   },
+   "milliamps": {
+    "led.A": [
+     9.1,
+     10.3
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plus": {
+     "closed": [
+      1
+     ]
+    },
+    "minus": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 1,
+   "lit": {
+    "led": false
+   },
+   "volts": {
+    "diode.A": [
+     -0.1,
+     0.1
+    ],
+    "cap.-": [
+     8.9,
+     9.1
+    ]
+   },
+   "milliamps": {
+    "diode.A": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "plus": {},
+    "minus": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "led": true
+   }
+  }
+ ]
+}

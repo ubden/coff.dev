@@ -1,0 +1,280 @@
+{
+ "id": "garden-thermometer",
+ "order": 213,
+ "minutes": 40,
+ "topic": "sensors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Bahçedeki termometre",
+  "en": "The thermometer in the garden"
+ },
+ "summary": {
+  "tr": "Bahçedeki kart ölçer, içerideki kart sorar; ikisi JSON ile anlaşır.",
+  "en": "The board in the garden measures, the one indoors asks; they understand each other through JSON."
+ },
+ "project": {
+  "format": 1,
+  "name": "The thermometer in the garden",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "wemos/s3-mini",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     6.9,
+     60.3
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "garden",
+    "item": "nodemcu/devkit-v1",
+    "at": [
+     87.1,
+     18.825
+    ],
+    "rot": 0,
+    "code": "#include <ESP8266WiFi.h>\n#include <ESP8266WebServer.h>\n#include <DHT.h>\n\nESP8266WebServer server(80);\nDHT sensor(D5, DHT22);\n\nvoid sendReading() {\n  char json[60];\n  snprintf(json, sizeof(json), \"{\\\"celsius\\\": %.1f, \\\"humidity\\\": %.0f}\", sensor.readTemperature(), sensor.readHumidity());\n  server.send(200, \"application/json\", json);\n}\n\nvoid setup() {\n  sensor.begin();\n  WiFi.softAP(\"Coff-Garden\", \"sunflower\");\n  server.on(\"/\", sendReading);\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n}"
+   },
+   {
+    "uid": "sensor",
+    "item": "dfrobot/sen0137",
+    "at": [
+     152.5,
+     22.4
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GND_2"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "GPIO36"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "esp",
+     "GPIO35"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "garden",
+     "D5"
+    ],
+    "to": [
+     "sensor",
+     "D"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "garden",
+     "3V3_2"
+    ],
+    "to": [
+     "sensor",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "garden",
+     "GND3"
+    ],
+    "to": [
+     "sensor",
+     "GND"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Bahçedeki kart",
+    "en": "The board in the garden"
+   },
+   "text": {
+    "tr": "NodeMCU, DHT22 ile sıcaklığı ve nemi ölçer. Kendi WiFi ağını açar ve soran herkese tek satır yanıt verir. Programını, program listesinden bu kartı seçince görürsün.",
+    "en": "The NodeMCU measures temperature and humidity with a DHT22. It opens a WiFi network of its own and gives a one-line answer to whoever asks. Pick this board in the list above the program to see its program."
+   },
+   "pins": [
+    [
+     "garden",
+     "D5"
+    ],
+    [
+     "garden",
+     "3V3_2"
+    ],
+    [
+     "garden",
+     "GND3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İçerideki ekran",
+    "en": "The display indoors"
+   },
+   "text": {
+    "tr": "S3 Mini bahçenin ağına girer ve iki saniyede bir 192.168.4.1 adresine sorar.",
+    "en": "The S3 Mini joins the network of the garden and asks the address 192.168.4.1 every two seconds."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO35"
+    ],
+    [
+     "esp",
+     "GPIO36"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yanıtı oku",
+    "en": "Read the answer"
+   },
+   "text": {
+    "tr": "Yanıt şöyledir: {\"celsius\": 7.5, \"humidity\": 81}. JSON her sayıya bir ad verir. Bahçeye sonradan başka bir ölçüm eklesen de bu program çalışmayı sürdürür.",
+    "en": "The answer looks like this: {\"celsius\": 7.5, \"humidity\": 81}. JSON gives every number a name. If the garden sends one more reading some day, this program still works."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO35"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sıcaklığı değiştir",
+    "en": "Change the temperature"
+   },
+   "text": {
+    "tr": "Sensörü bir bardak buzun yanına koy. DHT22 iki saniyede bir ölçer, bu yüzden ekran biraz geriden gelir.",
+    "en": "Put the sensor next to a glass of ice. The DHT22 measures once every two seconds, so the display lags a little."
+   },
+   "pins": [
+    [
+     "garden",
+     "D5"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <WiFi.h>\n#include <HTTPClient.h>\n#include <ArduinoJson.h>\n#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid show(String big, String small) {\n  display.clearDisplay();\n  display.setCursor(0, 10);\n  display.setTextSize(3);\n  display.print(big);\n  display.setCursor(0, 46);\n  display.setTextSize(1);\n  display.print(small);\n  display.display();\n  Serial.println(big + \" / \" + small);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(35, 36);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  WiFi.begin(\"Coff-Garden\", \"sunflower\");\n}\n\nvoid loop() {\n  HTTPClient http;\n  http.begin(\"http://192.168.4.1/\");\n  if (WiFi.status() == WL_CONNECTED && http.GET() == 200) {\n    JsonDocument answer;\n    deserializeJson(answer, http.getString());\n    float celsius = answer[\"celsius\"];\n    int humidity = answer[\"humidity\"];\n    show(String(celsius, 1) + \" C\", String(\"nem: %\") + humidity + \"\");\n  } else {\n    show(\"--\", \"cevap yok\");\n  }\n  http.end();\n  delay(2000);\n}\n",
+  "en": "#include <WiFi.h>\n#include <HTTPClient.h>\n#include <ArduinoJson.h>\n#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid show(String big, String small) {\n  display.clearDisplay();\n  display.setCursor(0, 10);\n  display.setTextSize(3);\n  display.print(big);\n  display.setCursor(0, 46);\n  display.setTextSize(1);\n  display.print(small);\n  display.display();\n  Serial.println(big + \" / \" + small);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(35, 36);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  WiFi.begin(\"Coff-Garden\", \"sunflower\");\n}\n\nvoid loop() {\n  HTTPClient http;\n  http.begin(\"http://192.168.4.1/\");\n  if (WiFi.status() == WL_CONNECTED && http.GET() == 200) {\n    JsonDocument answer;\n    deserializeJson(answer, http.getString());\n    float celsius = answer[\"celsius\"];\n    int humidity = answer[\"humidity\"];\n    show(String(celsius, 1) + \" C\", String(\"humidity: \") + humidity + \" %\");\n  } else {\n    show(\"--\", \"no answer\");\n  }\n  http.end();\n  delay(2000);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yanıt yalnız \"7.5 81\" olsaydı ne kaybederdik?",
+    "en": "What would we lose if the answer were just \"7.5 81\"?"
+   },
+   "answer": {
+    "tr": "Hangi sayının ne olduğunu bilemezdik. Birisi sırayı değiştirse ekranda 81 derece yazar, kimse de hata olduğunu anlamazdı.",
+    "en": "Nobody could tell which number is which. If somebody changed the order, the display would say 81 degrees without any error."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 7.5,
+      "humidity": 81
+     }
+    }
+   },
+   "run": 7,
+   "said": [
+    "7.5 C / humidity: 81 %"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": -3,
+      "humidity": 60
+     }
+    }
+   },
+   "run": 6,
+   "said": [
+    "-3.0 C / humidity: 60 %"
+   ],
+   "unsaid": "no answer",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

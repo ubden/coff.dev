@@ -1,0 +1,585 @@
+{
+ "id": "fan-with-two-limits",
+ "order": 122,
+ "minutes": 35,
+ "topic": "motors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "İki sınırlı fan",
+  "en": "A fan with two limits"
+ },
+ "summary": {
+  "tr": "Fan 36 °C'de çalışır, 32 °C'ye inince durur; arada kararını değiştirmez.",
+  "en": "The fan starts at 36 °C and stops at 32 °C; in between it does not change its mind."
+ },
+ "project": {
+  "format": 1,
+  "name": "A fan with two limits",
+  "items": [
+   {
+    "uid": "adapter",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     176,
+     -14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "q1",
+    "item": "infineon/irlz44n",
+    "at": [
+     186.23,
+     -7.24
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pull",
+    "item": "generic/resistor",
+    "at": [
+     188.19,
+     20.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     203.43,
+     20.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 6800
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lm393p",
+    "at": [
+     208.71,
+     8.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "memory",
+    "item": "generic/resistor",
+    "at": [
+     208.51,
+     18.2
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     218.67,
+     20.74
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "heat",
+    "item": "vishay/ntc-10k",
+    "at": [
+     236.42,
+     6.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     236.45,
+     23.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "fan",
+    "item": "noctua/nf-a4x10-flx",
+    "at": [
+     172,
+     56.3
+    ],
+    "rot": 180
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "adapter",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "adapter",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "a12"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "a16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "L+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "L+22"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j14"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "b5"
+    ],
+    "to": [
+     "fan",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "fan",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+5"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sıcaklığı ölç",
+    "en": "Measure the temperature"
+   },
+   "text": {
+    "tr": "NTC ısındıkça direnci düşer: 25 °C'de 10 kΩ, 50 °C'de 3,6 kΩ. 10 kΩ ile bölücü olur; 1IN− bacağındaki gerilim 25 °C'de 6 V, 40 °C'de 4,2 V'tur.",
+    "en": "The hotter an NTC gets, the lower its resistance: 10 kΩ at 25 °C, 3.6 kΩ at 50 °C. With 10 kΩ it forms a divider; leg 1IN− has 6 V at 25 °C and 4.2 V at 40 °C."
+   },
+   "pins": [
+    [
+     "heat",
+     "1"
+    ],
+    [
+     "heat",
+     "2"
+    ],
+    [
+     "chip",
+     "1IN-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı koy",
+    "en": "Set the limit"
+   },
+   "text": {
+    "tr": "10 kΩ ile 6,8 kΩ, 1IN+ bacağında 4,7 V yapar. NTC'nin gerilimi bunun altına inince, yani 36 °C'de, çipin çıkışı yükselir.",
+    "en": "10 kΩ and 6.8 kΩ make 4.7 V at leg 1IN+. When the voltage of the NTC falls below that, at 36 °C, the output of the chip goes up."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "chip",
+     "1IN+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fanı MOSFET açar",
+    "en": "A MOSFET switches the fan"
+   },
+   "text": {
+    "tr": "LM393 yalnız GND'ye çekebilir; 10 kΩ çıkışı yukarı kaldırır. O zaman IRLZ44N açılır ve fanın 50 mA'i GND'ye geçer.",
+    "en": "An LM393 can only pull to GND; 10 kΩ lift its output up. Then the IRLZ44N turns on and the 50 mA of the fan flow to GND."
+   },
+   "pins": [
+    [
+     "pull",
+     "1"
+    ],
+    [
+     "q1",
+     "G"
+    ],
+    [
+     "q1",
+     "D"
+    ],
+    [
+     "fan",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı kaydıran 100 kΩ",
+    "en": "100 kΩ that move the limit"
+   },
+   "text": {
+    "tr": "Fan çalışınca 100 kΩ, sınırı 4,7 V'tan 5,1 V'a kaldırır. Fan artık 32 °C'ye inene kadar durmaz. Buna histerezis denir; onsuz fan 36 °C'de durmadan açılıp kapanırdı.",
+    "en": "While the fan runs, the 100 kΩ lift the limit from 4.7 V to 5.1 V. Now the fan does not stop before 32 °C. This is called hysteresis; without it the fan would switch on and off all the time at 36 °C."
+   },
+   "pins": [
+    [
+     "memory",
+     "1"
+    ],
+    [
+     "memory",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Açma ile kapama arası 4 değil 7 derece olsun istersen?",
+    "en": "What if you want 7 degrees between on and off in place of 4?"
+   },
+   "answer": {
+    "tr": "100 kΩ direncin yerine 47 kΩ takarsın. Çıkış sınırı iki kata yakın kaydırır.",
+    "en": "Put 47 kΩ in place of the 100 kΩ. The output then moves the limit almost twice as far."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "heat": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   },
+   "volts": {
+    "chip.1IN-": [
+     5.9,
+     6.1
+    ],
+    "chip.1IN+": [
+     4.6,
+     4.75
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heat": {
+     "turned": 0.68
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   },
+   "volts": {
+    "chip.1IN-": [
+     4.8,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heat": {
+     "turned": 0.8
+    }
+   },
+   "run": 2,
+   "rpm": {
+    "fan": [
+     4300,
+     4600
+    ]
+   },
+   "volts": {
+    "chip.1IN-": [
+     4.1,
+     4.3
+    ],
+    "chip.1IN+": [
+     5,
+     5.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heat": {
+     "turned": 0.68
+    }
+   },
+   "run": 2,
+   "rpm": {
+    "fan": [
+     4300,
+     4600
+    ]
+   },
+   "volts": {
+    "chip.1IN-": [
+     4.8,
+     5
+    ]
+   }
+  },
+  {
+   "hold": {
+    "heat": {
+     "turned": 0.6
+    }
+   },
+   "run": 3,
+   "rpm": {
+    "fan": [
+     -1,
+     1
+    ]
+   },
+   "volts": {
+    "chip.1IN-": [
+     5.3,
+     5.5
+    ]
+   }
+  }
+ ]
+}

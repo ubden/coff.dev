@@ -1,0 +1,441 @@
+{
+ "id": "pico-stopwatch",
+ "order": 260,
+ "minutes": 25,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Tek düğmeli kronometre",
+  "en": "A stopwatch with one button"
+ },
+ "summary": {
+  "tr": "Bas başlasın, bas dursun, bas sıfırlansın; saniyenin yüzde birini gösterir.",
+  "en": "Press to start, press to stop, press to clear; it shows hundredths of a second."
+ },
+ "project": {
+  "format": 1,
+  "name": "A stopwatch with one button",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     87.03,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "display",
+    "item": "generic/tm1637-4-digit",
+    "at": [
+     1.55,
+     -38
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j3"
+    ],
+    "to": [
+     "bb",
+     "R-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "display",
+     "CLK"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "display",
+     "DIO"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "display",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "display",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-11"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "CLK GP16'ya, DIO GP17'ye gider. Ekran 3,3V ile de çalışır; Pico'da bu iyidir, çünkü pinleri 5V'a dayanmaz.",
+    "en": "CLK goes to GP16 and DIO to GP17. The display also works with 3.3V. That is good on a Pico, because its pins do not stand 5V."
+   },
+   "pins": [
+    [
+     "display",
+     "CLK"
+    ],
+    [
+     "display",
+     "DIO"
+    ],
+    [
+     "display",
+     "VCC"
+    ],
+    [
+     "display",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme",
+    "en": "The button"
+   },
+   "text": {
+    "tr": "Düğme 34. ve 36. sütunlarda, GP15 ile GND arasındadır.",
+    "en": "The button is in columns 34 and 36, between GP15 and GND."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kesme anı yakalar",
+    "en": "An interrupt catches the moment"
+   },
+   "text": {
+    "tr": "Düğmenin pini değişince çip ne yapıyorsa bırakır ve changed() fonksiyonunu çalıştırır; zaman, ekrana yazılırken bile tam doğru alınır. Düğmenin kontakları birkaç milisaniye titrer; program 30 ms içindeki değişimlere aldırmaz.",
+    "en": "When the pin of the button changes, the chip drops what it is doing and runs changed(), so the time is right even while the display is being written. The contacts of a button tremble for a few milliseconds; the program ignores changes within 30 ms."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <TM1637Display.h>\n\nconst int BUTTON_PIN = 15;\nTM1637Display display(16, 17);\n\nenum State { READY, RUNNING, STOPPED };\nvolatile State state = READY;\nvolatile unsigned long started = 0;\nvolatile unsigned long result = 0;\nvolatile unsigned long lastChange = 0;\n\nvoid changed() {\n  unsigned long now = millis();\n  bool settled = now - lastChange > 30;  // daha kısası, titreyen kontaktır\n  lastChange = now;\n  if (!settled || digitalRead(BUTTON_PIN) == HIGH) return;  // HIGH: düğme bırakıldı\n  if (state == READY) {\n    started = now;\n    state = RUNNING;\n  } else if (state == RUNNING) {\n    result = now - started;\n    state = STOPPED;\n  } else {\n    state = READY;\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(BUTTON_PIN), changed, CHANGE);\n  display.setBrightness(4);\n}\n\nvoid loop() {\n  unsigned long time = 0;\n  if (state == RUNNING) time = millis() - started;\n  if (state == STOPPED) time = result;\n  int hundredths = time / 10 % 10000;  // 99,99 saniyeden sonra baştan başlar\n  display.showNumberDecEx(hundredths, 0b01000000, true);  // iki nokta ve baştaki sıfırlar\n  delay(20);\n}\n",
+  "en": "#include <TM1637Display.h>\n\nconst int BUTTON_PIN = 15;\nTM1637Display display(16, 17);\n\nenum State { READY, RUNNING, STOPPED };\nvolatile State state = READY;\nvolatile unsigned long started = 0;\nvolatile unsigned long result = 0;\nvolatile unsigned long lastChange = 0;\n\nvoid changed() {\n  unsigned long now = millis();\n  bool settled = now - lastChange > 30;  // anything shorter is a bouncing contact\n  lastChange = now;\n  if (!settled || digitalRead(BUTTON_PIN) == HIGH) return;  // HIGH: the button was let go\n  if (state == READY) {\n    started = now;\n    state = RUNNING;\n  } else if (state == RUNNING) {\n    result = now - started;\n    state = STOPPED;\n  } else {\n    state = READY;\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  attachInterrupt(digitalPinToInterrupt(BUTTON_PIN), changed, CHANGE);\n  display.setBrightness(4);\n}\n\nvoid loop() {\n  unsigned long time = 0;\n  if (state == RUNNING) time = millis() - started;\n  if (state == STOPPED) time = result;\n  int hundredths = time / 10 % 10000;  // starts again after 99.99 seconds\n  display.showNumberDecEx(hundredths, 0b01000000, true);  // with the colon and leading zeros\n  delay(20);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Değişkenlerin başında neden volatile yazıyor?",
+    "en": "Why does volatile stand in front of the variables?"
+   },
+   "answer": {
+    "tr": "changed() onları loop() çalışırken değiştirebilir. volatile, derleyiciye \"her seferinde yeniden oku\" der.",
+    "en": "changed() may change them while loop() is running. volatile tells the compiler to read them again every time."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.4,
+   "lit": {
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": true,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false,
+    "display.colon": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.3
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.004
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.004
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.2,
+   "lit": {
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": false,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": false,
+    "display.1e": false,
+    "display.1f": false,
+    "display.1g": false
+   }
+  },
+  {
+   "run": 0.812
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": false,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": true
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1,
+   "lit": {
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": false,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": false,
+    "display.1g": true,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": false,
+    "display.2f": false,
+    "display.2g": true
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "display.0a": true,
+    "display.0b": true,
+    "display.0c": true,
+    "display.0d": true,
+    "display.0e": true,
+    "display.0f": true,
+    "display.0g": false,
+    "display.1a": true,
+    "display.1b": true,
+    "display.1c": true,
+    "display.1d": true,
+    "display.1e": true,
+    "display.1f": true,
+    "display.1g": false,
+    "display.2a": true,
+    "display.2b": true,
+    "display.2c": true,
+    "display.2d": true,
+    "display.2e": true,
+    "display.2f": true,
+    "display.2g": false,
+    "display.3a": true,
+    "display.3b": true,
+    "display.3c": true,
+    "display.3d": true,
+    "display.3e": true,
+    "display.3f": true,
+    "display.3g": false
+   }
+  }
+ ]
+}

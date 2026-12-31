@@ -1,0 +1,723 @@
+{
+ "id": "adding-machine",
+ "order": 135,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Toplayan çip",
+  "en": "A chip that adds"
+ },
+ "summary": {
+  "tr": "Dört anahtarla iki sayı seç, çip toplamı üç ışıkla göstersin.",
+  "en": "Set two numbers with four switches and let the chip show their sum with three lights."
+ },
+ "project": {
+  "format": 1,
+  "name": "A chip that adds",
+  "items": [
+   {
+    "uid": "supply",
+    "item": "korad/ka3005d",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0,
+    "props": {
+     "volts": 5,
+     "milliamps": 100
+    }
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     124,
+     122
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "a2",
+    "item": "generic/slide-switch",
+    "at": [
+     127.09,
+     145.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "a1",
+    "item": "generic/slide-switch",
+    "at": [
+     139.79,
+     145.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "b2",
+    "item": "generic/slide-switch",
+    "at": [
+     152.49,
+     145.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "b1",
+    "item": "generic/slide-switch",
+    "at": [
+     165.19,
+     145.81
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/cd74hc283e",
+    "at": [
+     190.91,
+     139.14
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "four",
+    "item": "generic/led-5mm",
+    "at": [
+     220.16,
+     131.25
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     223.73,
+     144.19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "two",
+    "item": "generic/led-5mm",
+    "at": [
+     237.94,
+     131.25
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     241.51,
+     144.19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "one",
+    "item": "generic/led-5mm",
+    "at": [
+     255.72,
+     131.25
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     259.29,
+     144.19
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "supply",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "supply",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a2"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "bb",
+     "L-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L+6"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "b3"
+    ],
+    "to": [
+     "bb",
+     "b26"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "a28"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "c13"
+    ],
+    "to": [
+     "bb",
+     "c25"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "b18"
+    ],
+    "to": [
+     "bb",
+     "b29"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a30"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a31"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "j24"
+    ],
+    "to": [
+     "bb",
+     "R+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "j25"
+    ],
+    "to": [
+     "bb",
+     "R-20"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "j26"
+    ],
+    "to": [
+     "bb",
+     "R-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "j28"
+    ],
+    "to": [
+     "bb",
+     "R-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j29"
+    ],
+    "to": [
+     "bb",
+     "R-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "h27"
+    ],
+    "to": [
+     "bb",
+     "f38"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "b24"
+    ],
+    "to": [
+     "bb",
+     "b45"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "e45"
+    ],
+    "to": [
+     "bb",
+     "f45"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "a27"
+    ],
+    "to": [
+     "bb",
+     "a52"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "e52"
+    ],
+    "to": [
+     "bb",
+     "f52"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "j43"
+    ],
+    "to": [
+     "bb",
+     "R-35"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "bb",
+     "j50"
+    ],
+    "to": [
+     "bb",
+     "R-40"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "j57"
+    ],
+    "to": [
+     "bb",
+     "R-46"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "5 volt ver",
+    "en": "Give it 5 volts"
+   },
+   "text": {
+    "tr": "Güç kaynağını 5 V'a, akım sınırını 100 mA'e ayarla. Yanlış bağlarsan kaynak daha çok akım vermez ve çip çoğu zaman kurtulur. 74HC283'e 6 V'tan fazla verme.",
+    "en": "Set the bench supply to 5 V and its current limit to 100 mA. If you make a mistake, the supply gives no more than that and the chip usually survives. Never give a 74HC283 more than 6 V."
+   },
+   "pins": [
+    [
+     "supply",
+     "+"
+    ],
+    [
+     "supply",
+     "-"
+    ],
+    [
+     "chip",
+     "VCC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sayıları anahtarla yaz",
+    "en": "Write numbers with switches"
+   },
+   "text": {
+    "tr": "İlk iki anahtar birinci sayıdır: soldaki 2, sağdaki 1 eder. İkisi de sağdaysa 2 + 1 = 3. Öbür iki anahtar ikinci sayıyı aynı biçimde yazar.",
+    "en": "The first two switches are the first number: the left one counts 2, the right one 1. With both to the right you have 2 + 1 = 3. The other two write the second number in the same way."
+   },
+   "pins": [
+    [
+     "a2",
+     "2"
+    ],
+    [
+     "a1",
+     "2"
+    ],
+    [
+     "b2",
+     "2"
+    ],
+    [
+     "b1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çip toplar",
+    "en": "The chip adds"
+   },
+   "text": {
+    "tr": "Çip, kâğıtta yaptığın gibi sağdan başlar: 1 + 1 iki eder, 0 yazar, elde 1'i soldaki haneye taşır. Bunu saniyenin yüz milyonda ikisi kadar sürede bitirir.",
+    "en": "The chip starts on the right, as you do on paper: 1 + 1 makes two, so it writes 0 and carries 1 to the place on the left. It is done in about 20 billionths of a second."
+   },
+   "pins": [
+    [
+     "chip",
+     "A0"
+    ],
+    [
+     "chip",
+     "B0"
+    ],
+    [
+     "chip",
+     "S0"
+    ],
+    [
+     "chip",
+     "S1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sonucu oku",
+    "en": "Read the answer"
+   },
+   "text": {
+    "tr": "LED'ler soldan sağa 4, 2 ve 1 değerindedir. Yananları topla: 3 + 2 için 4 ve 1 yanar, yani 5.",
+    "en": "From left to right the LEDs count 4, 2 and 1. Add up those that are on: for 3 + 2 it is 4 and 1, which makes 5."
+   },
+   "pins": [
+    [
+     "four",
+     "A"
+    ],
+    [
+     "two",
+     "A"
+    ],
+    [
+     "one",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bu anahtarlarla en büyük toplam kaçtır, üç ışık yeter mi?",
+    "en": "What is the biggest sum, and are three lights enough?"
+   },
+   "answer": {
+    "tr": "3 + 3 = 6, yani 4 ve 2 yanar. Üç ışık 7'ye kadar gösterebildiği için yeter.",
+    "en": "3 + 3 = 6, so 4 and 2 are on. Three lights can show up to 7, which is enough."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.1,
+   "lit": {
+    "four": false,
+    "two": false,
+    "one": false
+   }
+  },
+  {
+   "hold": {
+    "a1": {
+     "closed": [
+      1
+     ]
+    },
+    "b1": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "four": false,
+    "two": true,
+    "one": false
+   },
+   "milliamps": {
+    "two.A": [
+     2.8,
+     3.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "a2": {
+     "closed": [
+      1
+     ]
+    },
+    "b1": {},
+    "b2": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "four": true,
+    "two": false,
+    "one": true
+   }
+  },
+  {
+   "hold": {
+    "b1": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "four": true,
+    "two": true,
+    "one": false
+   }
+  }
+ ]
+}

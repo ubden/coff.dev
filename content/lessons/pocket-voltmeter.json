@@ -1,0 +1,396 @@
+{
+ "id": "pocket-voltmeter",
+ "order": 205,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Cep voltmetresi",
+  "en": "A pocket voltmeter"
+ },
+ "summary": {
+  "tr": "İki direnç sayesinde 3,3 voltluk kart 12 volta kadar gerilimleri güvenle ölçer.",
+  "en": "With two resistors a 3.3 V board safely measures up to 12 volts."
+ },
+ "project": {
+  "format": 1,
+  "name": "A pocket voltmeter",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "generic/esp32-s3-supermini",
+    "at": [
+     0,
+     24
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     38,
+     9.655
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "battery",
+    "item": "generic/battery-9v",
+    "at": [
+     140,
+     4.805
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     90.81,
+     27.315
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     85.75,
+     44.395
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 100000
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     75.59,
+     41.855
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 20000
+    }
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     9.35,
+     79.61
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO10"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a14"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-17"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a23"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+25"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "oled",
+     "VCC"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "L-2"
+    ],
+    "to": [
+     "oled",
+     "GND"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "esp",
+     "GPIO9"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "esp",
+     "GPIO8"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "green"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ölçülecek gerilimi hazırla",
+    "en": "Something to measure"
+   },
+   "text": {
+    "tr": "9 V pil ile potansiyometre, 0 ile 9 volt arasında istediğin gerilimi 22. sütuna verir. Bunu ayarlı bir pil gibi düşün.",
+    "en": "The 9 V battery and the potentiometer put any voltage from 0 to 9 volts on column 22. Think of it as a battery you can adjust."
+   },
+   "pins": [
+    [
+     "battery",
+     "+"
+    ],
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Gerilimi altıya böl",
+    "en": "Divide the voltage by six"
+   },
+   "text": {
+    "tr": "Kartın pini 3,6 volttan fazlasına dayanmaz; 9 volt doğrudan gelirse bozulur. 100 kΩ ile 20 kΩ gerilimin altıda birini 18. sütuna bırakır: 9 volttan geriye 1,5 volt kalır.",
+    "en": "A pin of the board cannot take more than 3.6 V; 9 V straight into it would destroy it. 100 kΩ and 20 kΩ leave one sixth at column 18: of 9 V only 1.5 V remain."
+   },
+   "pins": [
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "r2",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO10"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Ekranı bağla",
+    "en": "Connect the display"
+   },
+   "text": {
+    "tr": "OLED ekran 3,3 V ile çalışır. SDA GPIO8'e, SCL GPIO9'a gider.",
+    "en": "The OLED works with 3.3 V. SDA goes to GPIO8, SCL to GPIO9."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "oled",
+     "GND"
+    ],
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çevir ve ölç",
+    "en": "Turn and measure"
+   },
+   "text": {
+    "tr": "Program ölçtüğünü 6 ile çarpıp gerçek gerilimi bulur. Başka bir pili ölçmek için potansiyometreyi çıkar, pilin artısını 22. sütuna, eksisini GND'ye bağla. Dirençler %5 şaşabilir; sonucu bir multimetreyle karşılaştır.",
+    "en": "The program multiplies what it measures by 6 to get back to the real voltage. To measure another battery, take the potentiometer out and connect plus to column 22 and minus to GND. Resistors can be 5% off, so compare the result with a multimeter."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "r1",
+     "2"
+    ],
+    [
+     "esp",
+     "GPIO10"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nconst int MEASURE_PIN = 10;\nconst float RATIO = (100.0 + 20.0) / 20.0;  // bölücünün tersi: 6\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(8, 9);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  display.setTextSize(3);\n}\n\nvoid loop() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogReadMilliVolts(MEASURE_PIN);  // ortalama daha sakindir\n  float volts = sum / 20 / 1000.0 * RATIO;\n\n  display.clearDisplay();\n  display.setCursor(10, 22);\n  display.print(volts, 1);\n  display.print(\" V\");\n  display.display();\n  Serial.printf(\"%.1f V\\n\", volts);\n  delay(300);\n}\n",
+  "en": "#include <Wire.h>\n#include <Adafruit_SSD1306.h>\n\nconst int MEASURE_PIN = 10;\nconst float RATIO = (100.0 + 20.0) / 20.0;  // undoes the divider: 6\nAdafruit_SSD1306 display(128, 64, &Wire, -1);\n\nvoid setup() {\n  Serial.begin(115200);\n  Wire.begin(8, 9);\n  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  display.setTextColor(SSD1306_WHITE);\n  display.setTextSize(3);\n}\n\nvoid loop() {\n  long sum = 0;\n  for (int i = 0; i < 20; i++) sum += analogReadMilliVolts(MEASURE_PIN);  // the mean is calmer\n  float volts = sum / 20 / 1000.0 * RATIO;\n\n  display.clearDisplay();\n  display.setCursor(10, 22);\n  display.print(volts, 1);\n  display.print(\" V\");\n  display.display();\n  Serial.printf(\"%.1f V\\n\", volts);\n  delay(300);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Neden 100 Ω ve 20 Ω değil de 100 kΩ ve 20 kΩ?",
+    "en": "Why 100 kΩ and 20 kΩ, and not 100 Ω and 20 Ω?"
+   },
+   "answer": {
+    "tr": "Küçük dirençlerden 9 V ile 75 mA geçerdi: pil çabuk biter, dirençler kızar. Büyükleri yalnız 0,075 mA harcar.",
+    "en": "With 9 V small ones would let 75 mA through: the battery runs down and the resistors get hot. The big ones take only 0.075 mA."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0
+    }
+   },
+   "run": 0.5,
+   "said": "0.0 V"
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 0.7,
+   "said": "9.0 V",
+   "volts": {
+    "esp.GPIO10": [
+     1.47,
+     1.53
+    ]
+   },
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.7,
+   "said": "4.4 V",
+   "volts": {
+    "esp.GPIO10": [
+     0.71,
+     0.76
+    ]
+   },
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "id": "motor-on-a-knob",
+ "order": 114,
+ "minutes": 20,
+ "topic": "motors",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Düğmeyle hızlanan motor",
+  "en": "A motor on a knob"
+ },
+ "summary": {
+  "tr": "Potansiyometre yalnız küçük bir akımı ayarlar, motorun akımını transistör taşır.",
+  "en": "The potentiometer handles only a tiny current; a transistor carries the current of the motor."
+ },
+ "project": {
+  "format": 1,
+  "name": "A motor on a knob",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     111.79,
+     21.66
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "q1",
+    "item": "onsemi/tip120",
+    "at": [
+     135.25,
+     10.76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "generic/dc-motor-130",
+    "at": [
+     204.75,
+     10.4
+    ],
+    "rot": 90
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-6"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b9"
+    ],
+    "to": [
+     "bb",
+     "b17"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a18"
+    ],
+    "to": [
+     "bb",
+     "L+15"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "c19"
+    ],
+    "to": [
+     "motor",
+     "M1"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "motor",
+     "M2"
+    ],
+    "to": [
+     "bb",
+     "L-25"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Gerilimi düğmeyle seç",
+    "en": "Choose a voltage with the knob"
+   },
+   "text": {
+    "tr": "Potansiyometrenin iki dış bacağı eksiye ve artıya gider. Orta bacakta, düğmeyi nereye çevirdiysen o kadar gerilim olur: 0 ile 6 V arası.",
+    "en": "The outer legs of the potentiometer go to minus and plus. At the middle one there is as much voltage as you turn the knob to, from 0 to 6 V."
+   },
+   "pins": [
+    [
+     "knob",
+     "1"
+    ],
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "knob",
+     "3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Transistörü tak",
+    "en": "Put in the transistor"
+   },
+   "text": {
+    "tr": "TIP120'nin E bacağı, B bacağını 1,2 V kadar aşağıdan izler. Düğme ortadayken B'de 3 V, motorda yaklaşık 1,7 V vardır; ilk çeyrekte ise motora dönmesine yetmeyecek kadar az kalır.",
+    "en": "Leg E of a TIP120 follows leg B, about 1.2 V below it. With the knob in the middle there are 3 V at B and about 1.7 V at the motor; in the first quarter too little is left to make it turn."
+   },
+   "pins": [
+    [
+     "q1",
+     "B"
+    ],
+    [
+     "q1",
+     "C"
+    ],
+    [
+     "q1",
+     "E"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motoru bağla",
+    "en": "Connect the motor"
+   },
+   "text": {
+    "tr": "Motorun 70 mA'i C'den E'ye geçer. Düğmeden B'ye giren akım bundan yüzlerce kat küçüktür. Motorun almadığı gerilim transistörde ısı olur.",
+    "en": "The 70 mA of the motor go from C to E. What flows from the knob into B is hundreds of times smaller. The voltage that the motor does not get turns into heat in the transistor."
+   },
+   "pins": [
+    [
+     "motor",
+     "M1"
+    ],
+    [
+     "motor",
+     "M2"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Motoru doğrudan potansiyometreye bağlasan ne olur?",
+    "en": "What if you connect the motor straight to the potentiometer?"
+   },
+   "answer": {
+    "tr": "Düğme ortadayken motora ancak 1 mA gelir, motor dönmez. Düğmeyi sonuna yaklaştırırsan ince direnç yolundan fazla akım geçer ve yanar.",
+    "en": "With the knob in the middle the motor gets only about 1 mA, so nothing turns. Near the end too much current would flow through the thin track and burn it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.25
+    }
+   },
+   "run": 0.5,
+   "rpm": {
+    "motor": [
+     -1,
+     1
+    ]
+   },
+   "volts": {
+    "motor.M1": [
+     0,
+     0.37
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 1,
+   "volts": {
+    "q1.B": [
+     2.85,
+     3.02
+    ],
+    "motor.M1": [
+     1.55,
+     1.85
+    ]
+   },
+   "rpm": {
+    "motor": [
+     3700,
+     4700
+    ]
+   },
+   "milliamps": {
+    "q1.B": [
+     0.02,
+     0.05
+    ],
+    "motor.M1": [
+     64,
+     78
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 1
+    }
+   },
+   "run": 1,
+   "volts": {
+    "motor.M1": [
+     4.55,
+     4.9
+    ]
+   },
+   "rpm": {
+    "motor": [
+     13000,
+     14400
+    ]
+   }
+  }
+ ]
+}

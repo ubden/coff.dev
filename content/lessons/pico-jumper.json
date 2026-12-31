@@ -1,0 +1,304 @@
+{
+ "id": "pico-jumper",
+ "order": 269,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Engelden atla",
+  "en": "Jump over the block"
+ },
+ "summary": {
+  "tr": "Tek düğmeli bir oyun: tam zamanında bas, kutu engelin üstünden atlasın.",
+  "en": "A game with one button: press at the right moment and the box jumps over the block."
+ },
+ "project": {
+  "format": 1,
+  "name": "Jump over the block",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     87.03,
+     23.14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     8.9,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a20"
+    ],
+    "to": [
+     "bb",
+     "a34"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a36"
+    ],
+    "to": [
+     "bb",
+     "L-29"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Ekran ve düğme",
+    "en": "The display and the button"
+   },
+   "text": {
+    "tr": "Ekranın SDA ucu GP4'e, SCL ucu GP5'e gider. Düğme GP15 ile GND arasındadır. ssd1306.py dosyasını karta yükle.",
+    "en": "SDA of the display goes to GP4, SCL to GP5. The button is between GP15 and GND. Put the file ssd1306.py on the board."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "button",
+     "1"
+    ],
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yerçekimi tek satır",
+    "en": "Gravity in one line"
+   },
+   "text": {
+    "tr": "Zıplayınca hız 7 olur, her karede 1 azalır. Hız önce kutuyu yükseltir, sıfırın altına inince düşürür. Topun havada çizdiği yay da böyle oluşur.",
+    "en": "A jump sets the speed to 7, and in every picture it gets smaller by 1. At first it lifts the box, below zero it lets it fall. A ball in the air follows the same curve."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eşit süreli kareler",
+    "en": "Pictures at an even pace"
+   },
+   "text": {
+    "tr": "Bir kareyi çizmek her zaman aynı sürmez. Program geçen süreyi ölçer ve 50 ms dolana kadar bekler; oyun saniyede 20 kareyle akar.",
+    "en": "Drawing a picture does not always take the same time. The program measures it and waits until 50 ms are full, so the game runs at 20 pictures a second."
+   },
+   "pins": [
+    [
+     "pico",
+     "GP15"
+    ]
+   ]
+  }
+ ],
+ "language": "python",
+ "code": {
+  "tr": "from random import randint\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nFLOOR = 60\n\n\ndef play():\n    points = 0\n    height = 0                     # kutunun yerden yüksekliği\n    speed = 0\n    block = 128                    # engelin yeri, sağdan gelir\n    while True:\n        start = ticks_ms()\n        if height == 0 and button.value() == 0:\n            speed = 7\n        height += speed\n        speed -= 1                 # yerçekimi\n        if height <= 0:\n            height = 0\n            speed = 0\n\n        block -= 4\n        if block < -8:\n            block = 128 + randint(0, 15) * 4\n            points += 1\n            print(\"Puan:\", points)\n\n        screen.fill(0)\n        screen.hline(0, FLOOR, 128, 1)\n        screen.fill_rect(16, FLOOR - 10 - height, 8, 10, 1)\n        screen.fill_rect(block, FLOOR - 12, 8, 12, 1)\n        screen.text(str(points), 104, 0)\n        screen.show()\n\n        if 8 < block < 24 and height < 12:\n            return points          # çarptı\n        sleep_ms(max(0, 50 - ticks_diff(ticks_ms(), start)))\n\n\nwhile True:\n    print(\"Oyun bitti:\", play())\n    screen.text(\"Carptin!\", 32, 24)      # bu yazı tipinde ç ve ı yok\n    screen.show()\n    while button.value() == 1:     # yeni oyun için bas\n        sleep_ms(10)\n    while button.value() == 0:\n        sleep_ms(10)\n",
+  "en": "from random import randint\nfrom time import sleep_ms, ticks_diff, ticks_ms\nfrom machine import I2C, Pin\nfrom ssd1306 import SSD1306_I2C\n\nscreen = SSD1306_I2C(128, 64, I2C(0, sda=Pin(4), scl=Pin(5), freq=400000))\nbutton = Pin(15, Pin.IN, Pin.PULL_UP)\nFLOOR = 60\n\n\ndef play():\n    points = 0\n    height = 0                     # how high the box is above the floor\n    speed = 0\n    block = 128                    # place of the block, it comes from the right\n    while True:\n        start = ticks_ms()\n        if height == 0 and button.value() == 0:\n            speed = 7\n        height += speed\n        speed -= 1                 # gravity\n        if height <= 0:\n            height = 0\n            speed = 0\n\n        block -= 4\n        if block < -8:\n            block = 128 + randint(0, 15) * 4\n            points += 1\n            print(\"Points:\", points)\n\n        screen.fill(0)\n        screen.hline(0, FLOOR, 128, 1)\n        screen.fill_rect(16, FLOOR - 10 - height, 8, 10, 1)\n        screen.fill_rect(block, FLOOR - 12, 8, 12, 1)\n        screen.text(str(points), 104, 0)\n        screen.show()\n\n        if 8 < block < 24 and height < 12:\n            return points          # crash\n        sleep_ms(max(0, 50 - ticks_diff(ticks_ms(), start)))\n\n\nwhile True:\n    print(\"Game over:\", play())\n    screen.text(\"Crash!\", 32, 24)      # this font has only plain letters\n    screen.show()\n    while button.value() == 1:     # press for a new game\n        sleep_ms(10)\n    while button.value() == 0:\n        sleep_ms(10)\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Oyunu zorlaştırmanın iki yolunu bul.",
+    "en": "Find two ways to make the game harder."
+   },
+   "answer": {
+    "tr": "Engeli hızlandırırsın (block -= 5) ya da puan arttıkça kare süresini kısaltırsın. Engeli yükseltmek de olur ama 27 noktayı geçerse atlanamaz.",
+    "en": "Make the block faster (block -= 5) or the pictures shorter as the points go up. A taller block works too, but above 27 dots nobody can jump over it."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1.2,
+   "unsaid": "Game over",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "run": 0.4,
+   "said": "Game over: 0",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 1.05,
+   "unsaid": "Game over"
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "Game over",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.7,
+   "said": "Points: 1",
+   "unsaid": "Game over"
+  },
+  {
+   "run": 5,
+   "said": "Game over: 1"
+  }
+ ]
+}

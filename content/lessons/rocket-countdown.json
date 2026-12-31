@@ -1,0 +1,650 @@
+{
+ "id": "rocket-countdown",
+ "order": 158,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Roket geri sayımı",
+  "en": "Rocket countdown"
+ },
+ "summary": {
+  "tr": "Düğmeye bas: büyük rakam 9'dan 0'a iner, sonra kalkış sesi gelir.",
+  "en": "Press the button: a big digit counts from 9 down to 0, then the rocket takes off."
+ },
+ "project": {
+  "format": 1,
+  "name": "Rocket countdown",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -5,
+     -76
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "digit",
+    "item": "kingbright/sc56-11",
+    "at": [
+     34.46,
+     -59.645
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "rg",
+    "item": "generic/resistor",
+    "at": [
+     24.97,
+     -61.58
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "rf",
+    "item": "generic/resistor",
+    "at": [
+     27.51,
+     -64.12
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "ra",
+    "item": "generic/resistor",
+    "at": [
+     42.75,
+     -64.12
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "rb",
+    "item": "generic/resistor",
+    "at": [
+     45.29,
+     -61.58
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "re",
+    "item": "generic/resistor",
+    "at": [
+     24.97,
+     -38.72
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "rd",
+    "item": "generic/resistor",
+    "at": [
+     37.67,
+     -41.26
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "rc",
+    "item": "generic/resistor",
+    "at": [
+     42.75,
+     -38.72
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 470
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     -0.43,
+     -38.72
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "buzzer",
+    "item": "generic/buzzer-passive",
+    "at": [
+     7.99,
+     -59.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     65.61,
+     -53.01
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "uno",
+     "D5"
+    ],
+    "to": [
+     "bb",
+     "g22"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "g23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "D6"
+    ],
+    "to": [
+     "bb",
+     "a22"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "D8"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "uno",
+     "D10"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "uno",
+     "D11"
+    ],
+    "to": [
+     "bb",
+     "a10"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "e10"
+    ],
+    "to": [
+     "bb",
+     "f12"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "uno",
+     "D12"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e9"
+    ],
+    "to": [
+     "bb",
+     "f11"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "uno",
+     "D13"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "a27"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a8"
+    ],
+    "to": [
+     "bb",
+     "L-7"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L-14"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "GND1"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Rakamı tak",
+    "en": "Put in the digit"
+   },
+   "text": {
+    "tr": "Gösterge yarığın iki yanına oturur, noktası sağ altta. İçinde a'dan g'ye yedi çubuk ve bir nokta, yani sekiz LED vardır; eksileri ortadaki bacakta birleşir ve GND'ye gider.",
+    "en": "The display sits across the gap with its dot at the bottom right. Inside are seven bars called a to g and a dot, eight LEDs in all; their minus legs meet at the leg in the middle, which goes to GND."
+   },
+   "pins": [
+    [
+     "digit",
+     "K1"
+    ],
+    [
+     "digit",
+     "a"
+    ],
+    [
+     "digit",
+     "g"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Her çubuğa bir direnç",
+    "en": "A resistor for each bar"
+   },
+   "text": {
+    "tr": "470 Ω ile her çubuktan yaklaşık 6,4 mA geçer. 8 yazarken yedi çubuk birden yanar; toplam 45 mA kart için sorun değildir.",
+    "en": "With 470 Ω each bar takes about 6.4 mA. An 8 lights all seven bars; 45 mA in all is no problem for the board."
+   },
+   "pins": [
+    [
+     "ra",
+     "1"
+    ],
+    [
+     "rb",
+     "1"
+    ],
+    [
+     "rc",
+     "1"
+    ],
+    [
+     "rd",
+     "1"
+    ],
+    [
+     "re",
+     "1"
+    ],
+    [
+     "rf",
+     "1"
+    ],
+    [
+     "rg",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Düğme ve buzzer",
+    "en": "Button and buzzer"
+   },
+   "text": {
+    "tr": "Düğme D2 ile GND arasındadır. Buzzer 220 Ω dirençle D13'e bağlanır.",
+    "en": "The button sits between D2 and GND. The buzzer goes to D13 through 220 Ω."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "button",
+     "3"
+    ],
+    [
+     "buzzer",
+     "+"
+    ],
+    [
+     "uno",
+     "D2"
+    ],
+    [
+     "uno",
+     "D13"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Rakamların tablosu",
+    "en": "A table of digits"
+   },
+   "text": {
+    "tr": "Program her rakam için hangi çubukların yanacağını bir tabloda tutar. Bir harf çizmek istersen tabloya bir satır daha ekle ve show(10) yaz.",
+    "en": "The program keeps a table that says which bars are on for each digit. To draw a letter, add one more line to the table and write show(10)."
+   },
+   "pins": [
+    [
+     "uno",
+     "D5"
+    ],
+    [
+     "uno",
+     "D4"
+    ],
+    [
+     "uno",
+     "D6"
+    ],
+    [
+     "uno",
+     "D8"
+    ],
+    [
+     "uno",
+     "D10"
+    ],
+    [
+     "uno",
+     "D11"
+    ],
+    [
+     "uno",
+     "D12"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON_PIN = 2;\nconst int BUZZER_PIN = 13;\nconst int BARS[7] = {5, 4, 6, 8, 10, 11, 12};  // a b c d e f g\n\n// 0'dan 9'a: soldaki basamak a çubuğu, sağdaki g\nconst char* DIGITS[] = {\n  \"1111110\", \"0110000\", \"1101101\", \"1111001\", \"0110011\",\n  \"1011011\", \"1011111\", \"1110000\", \"1111111\", \"1111011\"\n};\n\nvoid show(int digit) {\n  for (int i = 0; i < 7; i++) {\n    digitalWrite(BARS[i], DIGITS[digit][i] == '1');\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  for (int i = 0; i < 7; i++) pinMode(BARS[i], OUTPUT);\n  show(9);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n\n  for (int digit = 9; digit > 0; digit--) {\n    show(digit);\n    tone(BUZZER_PIN, 880, 80);  // kısa bip\n    delay(1000);\n  }\n  show(0);\n  for (int pitch = 200; pitch < 2000; pitch += 20) {  // kalkış!\n    tone(BUZZER_PIN, pitch);\n    delay(15);\n  }\n  noTone(BUZZER_PIN);\n  delay(1000);\n  show(9);\n}\n",
+  "en": "const int BUTTON_PIN = 2;\nconst int BUZZER_PIN = 13;\nconst int BARS[7] = {5, 4, 6, 8, 10, 11, 12};  // a b c d e f g\n\n// From 0 to 9: the first place is bar a, the last one bar g\nconst char* DIGITS[] = {\n  \"1111110\", \"0110000\", \"1101101\", \"1111001\", \"0110011\",\n  \"1011011\", \"1011111\", \"1110000\", \"1111111\", \"1111011\"\n};\n\nvoid show(int digit) {\n  for (int i = 0; i < 7; i++) {\n    digitalWrite(BARS[i], DIGITS[digit][i] == '1');\n  }\n}\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  for (int i = 0; i < 7; i++) pinMode(BARS[i], OUTPUT);\n  show(9);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n\n  for (int digit = 9; digit > 0; digit--) {\n    show(digit);\n    tone(BUZZER_PIN, 880, 80);  // a short beep\n    delay(1000);\n  }\n  show(0);\n  for (int pitch = 200; pitch < 2000; pitch += 20) {  // lift-off!\n    tone(BUZZER_PIN, pitch);\n    delay(15);\n  }\n  noTone(BUZZER_PIN);\n  delay(1000);\n  show(9);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "6 ile b harfi aynı mı görünür?",
+    "en": "Do a 6 and the letter b look the same?"
+   },
+   "answer": {
+    "tr": "Neredeyse: 6'da üstteki a çubuğu da yanar, b'de yanmaz. Yedi çubukla bazı harfleri ayırt etmek zordur, K ya da M hiç çizilemez.",
+    "en": "Almost: a 6 also lights the bar a on top, a b does not. Seven bars make some letters hard to tell apart, and there is no way to draw a K or an M."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": true,
+    "digit.e": false,
+    "digit.f": true,
+    "digit.g": true
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.05,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": true,
+    "digit.e": false,
+    "digit.f": true,
+    "digit.g": true
+   },
+   "sounds": {
+    "buzzer": [
+     870,
+     890
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": true,
+    "digit.e": false,
+    "digit.f": true,
+    "digit.g": true
+   },
+   "sounds": {
+    "buzzer": false
+   },
+   "milliamps": {
+    "ra.2": [
+     5.5,
+     7
+    ]
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": true,
+    "digit.e": true,
+    "digit.f": true,
+    "digit.g": true
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": false,
+    "digit.e": false,
+    "digit.f": false,
+    "digit.g": false
+   }
+  },
+  {
+   "run": 6,
+   "lit": {
+    "digit.a": false,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": false,
+    "digit.e": false,
+    "digit.f": false,
+    "digit.g": false
+   }
+  },
+  {
+   "run": 1,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": true,
+    "digit.e": true,
+    "digit.f": true,
+    "digit.g": false
+   },
+   "sounds": {
+    "buzzer": [
+     860,
+     980
+    ]
+   }
+  },
+  {
+   "run": 0.6,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": true,
+    "digit.e": true,
+    "digit.f": true,
+    "digit.g": false
+   },
+   "sounds": {
+    "buzzer": [
+     1650,
+     1780
+    ]
+   }
+  },
+  {
+   "run": 1.9,
+   "lit": {
+    "digit.a": true,
+    "digit.b": true,
+    "digit.c": true,
+    "digit.d": true,
+    "digit.e": false,
+    "digit.f": true,
+    "digit.g": true
+   },
+   "sounds": {
+    "buzzer": false
+   }
+  }
+ ]
+}

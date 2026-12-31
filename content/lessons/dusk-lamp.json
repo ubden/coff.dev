@@ -1,0 +1,484 @@
+{
+ "id": "dusk-lamp",
+ "order": 120,
+ "minutes": 25,
+ "topic": "light",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Alacakaranlık lambası",
+  "en": "A lamp for dusk"
+ },
+ "summary": {
+  "tr": "Hava seçtiğin kadar kararınca lamba bir anda, tam parlaklıkta yanar.",
+  "en": "When it gets as dark as you chose, the lamp comes on at once and at full brightness."
+ },
+ "project": {
+  "format": 1,
+  "name": "A lamp for dusk",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     96.57,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "lamp",
+    "item": "generic/led-5mm",
+    "at": [
+     105.7,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lm393p",
+    "at": [
+     117.09,
+     26.07
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "knob",
+    "item": "generic/potentiometer",
+    "at": [
+     129.57,
+     21.66
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "eye",
+    "item": "generic/ldr-5mm",
+    "at": [
+     146.69,
+     24.26
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     149.91,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a1"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c6"
+    ],
+    "to": [
+     "bb",
+     "c9"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "c16"
+    ],
+    "to": [
+     "bb",
+     "c10"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "a11"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-12"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a17"
+    ],
+    "to": [
+     "bb",
+     "L+14"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "a26"
+    ],
+    "to": [
+     "bb",
+     "L-21"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "j9"
+    ],
+    "to": [
+     "bb",
+     "R+7"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "j11"
+    ],
+    "to": [
+     "bb",
+     "R-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "j12"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Işığı gerilime çevir",
+    "en": "Turn light into a voltage"
+   },
+   "text": {
+    "tr": "Işık sensörü (LDR) ile 10 kΩ bir bölücü olur. Aydınlıkta LDR 2,5 kΩ'dur ve 1IN+ 4,8 V alır; loş odada 12,6 kΩ olur ve gerilim 2,7 V'a iner.",
+    "en": "The light sensor (LDR) and 10 kΩ form a divider. In bright light the LDR has 2.5 kΩ and 1IN+ gets 4.8 V; in a dim room it has 12.6 kΩ and the voltage falls to 2.7 V."
+   },
+   "pins": [
+    [
+     "eye",
+     "1"
+    ],
+    [
+     "eye",
+     "2"
+    ],
+    [
+     "r2",
+     "1"
+    ],
+    [
+     "chip",
+     "1IN+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Sınırı düğmeyle seç",
+    "en": "Set the limit with a knob"
+   },
+   "text": {
+    "tr": "Potansiyometre 1IN− bacağına 0 ile 6 V arası bir gerilim verir. Ortada 3 V olur. Düşürürsen lamba daha karanlıkta yanar.",
+    "en": "The potentiometer gives leg 1IN− a voltage from 0 to 6 V, 3 V in the middle. Turn it down and the lamp waits until it is darker."
+   },
+   "pins": [
+    [
+     "knob",
+     "2"
+    ],
+    [
+     "chip",
+     "1IN-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Çip karşılaştırır",
+    "en": "The chip compares"
+   },
+   "text": {
+    "tr": "LM393 iki gerilime bakar. 1IN+ daha düşükse çıkışını GND'ye bağlar ve LED 4 mA ile yanar; değilse çıkışı boşta bırakır. Yarım yanma yoktur.",
+    "en": "An LM393 looks at the two voltages. If 1IN+ is the lower one, it joins its output with GND and the LED gets 4 mA; otherwise it lets the output go. There is no half light."
+   },
+   "pins": [
+    [
+     "chip",
+     "1OUT"
+    ],
+    [
+     "lamp",
+     "K"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Boş yarıyı bağla",
+    "en": "Tie the spare half"
+   },
+   "text": {
+    "tr": "Çipin içinde ikinci bir karşılaştırıcı daha var. Kullanmadığın girişleri GND'ye bağla ki kendi kendine açılıp kapanmasın.",
+    "en": "There is a second comparator in the chip. Connect its unused inputs to GND so that it does not switch about on its own."
+   },
+   "pins": [
+    [
+     "chip",
+     "2IN-"
+    ],
+    [
+     "chip",
+     "2IN+"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Lamba kendi ışığını LDR'ye düşürürse ne olur?",
+    "en": "What happens when the lamp shines on its own LDR?"
+   },
+   "answer": {
+    "tr": "Yanınca ortam aydınlanır, lamba söner, yine karanlık olur: hızla yanıp söner. LDR'yi lambadan uzağa koy.",
+    "en": "It comes on, makes it bright, goes off, and it is dark again: it flickers. Keep the LDR away from the lamp."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "eye": {
+     "turned": 1
+    },
+    "knob": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   },
+   "volts": {
+    "chip.1IN+": [
+     4.7,
+     4.9
+    ],
+    "chip.1IN-": [
+     2.95,
+     3.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "chip.1IN+": [
+     2.58,
+     2.73
+    ]
+   },
+   "milliamps": {
+    "lamp.A": [
+     3.7,
+     4.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "knob": {
+     "turned": 0.3
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": false
+   },
+   "volts": {
+    "chip.1IN-": [
+     1.75,
+     1.85
+    ]
+   }
+  },
+  {
+   "hold": {
+    "eye": {
+     "turned": 0.25
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "lamp": true
+   },
+   "volts": {
+    "chip.1IN+": [
+     0.4,
+     0.6
+    ]
+   }
+  }
+ ]
+}

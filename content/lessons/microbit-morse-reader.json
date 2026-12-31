@@ -1,0 +1,497 @@
+{
+ "id": "microbit-morse-reader",
+ "order": 273,
+ "minutes": 40,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Mors okuyan micro:bit",
+  "en": "A micro:bit that reads Morse"
+ },
+ "summary": {
+  "tr": "A düğmesi nokta, B düğmesi çizgi: kart yazdığın harfi bulur.",
+  "en": "Button A is a dot, button B a dash: the board finds the letter you mean."
+ },
+ "project": {
+  "format": 1,
+  "name": "A micro:bit that reads Morse",
+  "items": [
+   {
+    "uid": "microbit",
+    "item": "bbc/microbit-v2",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     -6.2,
+     66
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     16.15,
+     105.82
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "led",
+    "item": "generic/led-5mm",
+    "at": [
+     25.28,
+     85.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "speaker",
+    "item": "adafruit/3885-stemma-speaker",
+    "at": [
+     91.6,
+     2.585
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "microbit",
+     "P1"
+    ],
+    "to": [
+     "bb",
+     "b8"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "microbit",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a13"
+    ],
+    "to": [
+     "bb",
+     "L-11"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "R-22"
+    ],
+    "to": [
+     "bb",
+     "L-22"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "microbit",
+     "3V"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "microbit",
+     "P0"
+    ],
+    "to": [
+     "bb",
+     "j16"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "i16"
+    ],
+    "to": [
+     "speaker",
+     "SIG"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "speaker",
+     "V+"
+    ],
+    "to": [
+     "bb",
+     "R+23"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "speaker",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Timsah kablolarla bağla",
+    "en": "Connect with crocodile clips"
+   },
+   "text": {
+    "tr": "Kartın büyük halkaları 0, 1, 3V ve GND'dir. LED 1 kΩ dirençle 1 numaralı halkaya gider; micro:bit'in pini az akım verir, buradan yaklaşık 1,5 mA geçer.",
+    "en": "The big rings of the board are 0, 1, 3V and GND. The LED goes to ring 1 through 1 kΩ; a pin of the micro:bit gives little current, and here about 1.5 mA flows."
+   },
+   "pins": [
+    [
+     "microbit",
+     "P1"
+    ],
+    [
+     "led",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "microbit",
+     "GND"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Hoparlör",
+    "en": "The speaker"
+   },
+   "text": {
+    "tr": "SIG 0 numaralı halkaya, V+ 3V'a, GND GND'ye gider.",
+    "en": "SIG goes to ring 0, V+ to 3V and GND to GND."
+   },
+   "pins": [
+    [
+     "speaker",
+     "SIG"
+    ],
+    [
+     "speaker",
+     "V+"
+    ],
+    [
+     "speaker",
+     "GND"
+    ],
+    [
+     "microbit",
+     "P0"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Harf bir ağaçta",
+    "en": "The letters grow on a tree"
+   },
+   "text": {
+    "tr": "Program 1. yerden başlar. Nokta 2 ile çarpar, çizgi 2 ile çarpıp 1 ekler. S üç noktadır: 2, 4, 8; TREE yazısının 8. yerinde S durur.",
+    "en": "The program starts at place 1. A dot doubles the place, a dash doubles it and adds 1. S is three dots: 2, 4, 8, and at place 8 of the text TREE there is an S."
+   },
+   "pins": [
+    [
+     "microbit",
+     "P5"
+    ],
+    [
+     "microbit",
+     "P11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "SOS yaz",
+    "en": "Write SOS"
+   },
+   "text": {
+    "tr": "Üç kez A, biraz bekle, üç kez B, biraz bekle, üç kez A. 0,8 saniye basmazsan harf biter ve seri ekrana yazılır.",
+    "en": "Three times A, wait a little, three times B, wait a little, three times A. When you do nothing for 0.8 seconds the letter is finished and goes to the serial window."
+   },
+   "pins": [
+    [
+     "microbit",
+     "P5"
+    ],
+    [
+     "microbit",
+     "P11"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yüklemek için",
+    "en": "To load the program"
+   },
+   "text": {
+    "tr": "Arduino IDE'de \"nRF5\" kart paketini kur (Sandeep Mistry) ve \"BBC micro:bit V2\" seç. Kart USB kablosuyla bağlanır.",
+    "en": "In the Arduino IDE install the boards \"nRF5\" by Sandeep Mistry and choose \"BBC micro:bit V2\". The board connects with its USB cable."
+   },
+   "pins": [
+    [
+     "microbit",
+     "P0"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON_A = 5;\nconst int BUTTON_B = 11;\nconst int SPEAKER_PIN = 0;\nconst int LED_PIN = 1;\nconst char TREE[] = \"??ETIANMSURWDKGOHVF?L?PJBXCYZQ??\";  // ? olan yerde harf yok\n\nint place = 1;\nunsigned long last = 0;\n\nvoid sign(int button, int next, int length) {\n  place = next;\n  digitalWrite(LED_PIN, HIGH);\n  tone(SPEAKER_PIN, 700);\n  delay(length);\n  noTone(SPEAKER_PIN);\n  digitalWrite(LED_PIN, LOW);\n  while (digitalRead(button) == LOW) delay(5);  // bırakılana kadar bekle\n  delay(20);\n  last = millis();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_A, INPUT);  // kartın üstünde dirençleri var\n  pinMode(BUTTON_B, INPUT);\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  if (place < 16) {  // bir harfte en çok dört işaret\n    if (digitalRead(BUTTON_A) == LOW) sign(BUTTON_A, 2 * place, 100);\n    else if (digitalRead(BUTTON_B) == LOW) sign(BUTTON_B, 2 * place + 1, 300);\n  }\n  if (place > 1 && millis() - last > 800) {\n    Serial.print(TREE[place]);\n    place = 1;\n  }\n  delay(5);\n}\n",
+  "en": "const int BUTTON_A = 5;\nconst int BUTTON_B = 11;\nconst int SPEAKER_PIN = 0;\nconst int LED_PIN = 1;\nconst char TREE[] = \"??ETIANMSURWDKGOHVF?L?PJBXCYZQ??\";  // no letter where there is a ?\n\nint place = 1;\nunsigned long last = 0;\n\nvoid sign(int button, int next, int length) {\n  place = next;\n  digitalWrite(LED_PIN, HIGH);\n  tone(SPEAKER_PIN, 700);\n  delay(length);\n  noTone(SPEAKER_PIN);\n  digitalWrite(LED_PIN, LOW);\n  while (digitalRead(button) == LOW) delay(5);  // wait until it is released\n  delay(20);\n  last = millis();\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUTTON_A, INPUT);  // they have resistors on the board\n  pinMode(BUTTON_B, INPUT);\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  if (place < 16) {  // four signs at most in a letter\n    if (digitalRead(BUTTON_A) == LOW) sign(BUTTON_A, 2 * place, 100);\n    else if (digitalRead(BUTTON_B) == LOW) sign(BUTTON_B, 2 * place + 1, 300);\n  }\n  if (place > 1 && millis() - last > 800) {\n    Serial.print(TREE[place]);\n    place = 1;\n  }\n  delay(5);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "R harfi nokta, çizgi, noktadır. Ağaçta kaçıncı yerdedir?",
+    "en": "R is dot, dash, dot. At which place of the tree is it?"
+   },
+   "answer": {
+    "tr": "1 ile başla: nokta 2, çizgi 2 × 2 + 1 = 5, nokta 10. TREE'nin 10. yerinde R var (saymaya 0'dan başlanır).",
+    "en": "Start with 1: dot gives 2, dash 2 × 2 + 1 = 5, dot 10. At place 10 of TREE there is an R, counting from 0."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "led": false
+   },
+   "sounds": {
+    "speaker": false
+   }
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.06,
+   "lit": {
+    "led": true
+   },
+   "sounds": {
+    "speaker": [
+     690,
+     710
+    ]
+   }
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.15,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.1
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.1
+  },
+  {
+   "run": 1,
+   "said": "S"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.2,
+   "unsaid": "S",
+   "lit": {
+    "led": true
+   }
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.2,
+   "lit": {
+    "led": false
+   }
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.2
+  },
+  {
+   "run": 1,
+   "said": "O"
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P11"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "microbit": {
+     "pressed": [
+      "P5"
+     ]
+    }
+   },
+   "run": 0.2
+  },
+  {
+   "hold": {
+    "microbit": {}
+   },
+   "run": 0.2
+  },
+  {
+   "run": 1,
+   "said": "R"
+  }
+ ]
+}

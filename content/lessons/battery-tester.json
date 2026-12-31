@@ -1,0 +1,663 @@
+{
+ "id": "battery-tester",
+ "order": 123,
+ "minutes": 35,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Pil daha iş görür mü?",
+  "en": "Is the battery still good?"
+ },
+ "summary": {
+  "tr": "İki ışık yanarsa pil iyi, biri yanarsa zayıf, hiçbiri yanmazsa bitmiş.",
+  "en": "Two lights mean a good cell, one light a weak one, and none an empty one."
+ },
+ "project": {
+  "format": 1,
+  "name": "Is the battery still good?",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     100.29,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "some",
+    "item": "generic/led-5mm",
+    "at": [
+     109.42,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "yellow"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     120.61,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 1000
+    }
+   },
+   {
+    "uid": "good",
+    "item": "generic/led-5mm",
+    "at": [
+     129.74,
+     23.41
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   },
+   {
+    "uid": "chip",
+    "item": "texas-instruments/lm393p",
+    "at": [
+     146.21,
+     26.22
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "cell",
+    "item": "generic/potentiometer",
+    "at": [
+     163.77,
+     21.81
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 10000
+    }
+   },
+   {
+    "uid": "r3",
+    "item": "generic/resistor",
+    "at": [
+     171.41,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 22000
+    }
+   },
+   {
+    "uid": "r4",
+    "item": "generic/resistor",
+    "at": [
+     189.19,
+     36.35
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 11000
+    }
+   },
+   {
+    "uid": "r5",
+    "item": "generic/resistor",
+    "at": [
+     199.35,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 3000
+    }
+   },
+   {
+    "uid": "r6",
+    "item": "generic/resistor",
+    "at": [
+     209.51,
+     41.43
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 11000
+    }
+   },
+   {
+    "uid": "ref",
+    "item": "texas-instruments/lm4040ciz-2-5",
+    "at": [
+     217.42,
+     23.41
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r7",
+    "item": "generic/resistor",
+    "at": [
+     219.67,
+     38.89
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 4700
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+49"
+    ],
+    "to": [
+     "bb",
+     "R+49"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-50"
+    ],
+    "to": [
+     "bb",
+     "R-50"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c8"
+    ],
+    "to": [
+     "bb",
+     "c21"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+8"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "d16"
+    ],
+    "to": [
+     "bb",
+     "d18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "e18"
+    ],
+    "to": [
+     "bb",
+     "f18"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "g18"
+    ],
+    "to": [
+     "bb",
+     "g22"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a24"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "c27"
+    ],
+    "to": [
+     "bb",
+     "c22"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "d30"
+    ],
+    "to": [
+     "bb",
+     "d27"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "bb",
+     "e27"
+    ],
+    "to": [
+     "bb",
+     "f27"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "g27"
+    ],
+    "to": [
+     "bb",
+     "g23"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a29"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a35"
+    ],
+    "to": [
+     "bb",
+     "L+28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a38"
+    ],
+    "to": [
+     "bb",
+     "L-30"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "bb",
+     "a42"
+    ],
+    "to": [
+     "bb",
+     "a23"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "bb",
+     "d46"
+    ],
+    "to": [
+     "bb",
+     "d44"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "bb",
+     "e44"
+    ],
+    "to": [
+     "bb",
+     "f44"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "h44"
+    ],
+    "to": [
+     "bb",
+     "h24"
+    ],
+    "color": "purple"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "a51"
+    ],
+    "to": [
+     "bb",
+     "L-41"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "a54"
+    ],
+    "to": [
+     "bb",
+     "L+44"
+    ],
+    "color": "red"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Değişmeyen 2,5 V",
+    "en": "2.5 V that do not change"
+   },
+   "text": {
+    "tr": "LM4040 iki ucunda hep 2,5 V tutar, dört pil 6 V'tan 4 V'a düşse bile. Ölçmek için böyle güvenilir bir gerilim gerekir.",
+    "en": "An LM4040 always holds 2.5 V between its two ends, even while the four cells fall from 6 V to 4 V. Measuring needs a voltage you can trust."
+   },
+   "pins": [
+    [
+     "ref",
+     "CATHODE"
+    ],
+    [
+     "ref",
+     "ANODE"
+    ],
+    [
+     "r7",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki sınır",
+    "en": "Two limits"
+   },
+   "text": {
+    "tr": "11, 3 ve 11 kΩ bu 2,5 V'u böler. Üstteki nokta 1,4 V, alttaki 1,1 V olur: iyi pil ile bitmiş pilin sınırları.",
+    "en": "11, 3 and 11 kΩ divide these 2.5 V. The upper point has 1.4 V and the lower one 1.1 V: the limits for a good cell and an empty one."
+   },
+   "pins": [
+    [
+     "r5",
+     "1"
+    ],
+    [
+     "r5",
+     "2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Denenen pil",
+    "en": "The cell under test"
+   },
+   "text": {
+    "tr": "Burada pilin yerini bir potansiyometre tutar: çevirdikçe 0 ile 1,9 V verir. Gerçek devrede onu ve 22 kΩ'u çıkar, turuncu kablodan GND'ye 100 kΩ tak. Sonra AA pilin artısını turuncu kabloya, eksisini GND'ye değdir.",
+    "en": "Here a potentiometer stands for the cell: it gives 0 to 1.9 V as you turn it. In a real circuit take it and the 22 kΩ out and put 100 kΩ from the orange wire to GND. Then touch the orange wire with the plus of an AA cell and GND with its minus."
+   },
+   "pins": [
+    [
+     "cell",
+     "2"
+    ],
+    [
+     "chip",
+     "1IN-"
+    ],
+    [
+     "chip",
+     "2IN-"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki karşılaştırıcı",
+    "en": "Two comparators"
+   },
+   "text": {
+    "tr": "LM393'ün her yarısı pili kendi sınırıyla karşılaştırır. Pil sınırın üstündeyse o çıkış GND'ye çekilir ve LED'i yanar.",
+    "en": "Each half of the LM393 compares the cell with its own limit. If the cell is above it, that output pulls to GND and its LED is on."
+   },
+   "pins": [
+    [
+     "chip",
+     "1OUT"
+    ],
+    [
+     "chip",
+     "2OUT"
+    ],
+    [
+     "some",
+     "K"
+    ],
+    [
+     "good",
+     "K"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Yorgun bir pil boştayken 1,5 V gösterebilir. Onu nasıl yakalarsın?",
+    "en": "A tired cell can still show 1.5 V while it has nothing to do. How do you catch it?"
+   },
+   "answer": {
+    "tr": "Ölçerken pile 15 Ω gibi bir yük bağlarsın. Yorgun pilin gerilimi 100 mA verirken düşer, iyi pilinki pek düşmez.",
+    "en": "Give it a load of about 15 Ω while you measure. At 100 mA the voltage of a tired cell falls, that of a good one hardly does."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "cell": {
+     "turned": 0.8
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "some": true,
+    "good": true
+   },
+   "volts": {
+    "ref.CATHODE": [
+     2.47,
+     2.53
+    ],
+    "cell.2": [
+     1.42,
+     1.54
+    ],
+    "chip.1IN+": [
+     1.08,
+     1.12
+    ],
+    "chip.2IN+": [
+     1.38,
+     1.42
+    ]
+   },
+   "milliamps": {
+    "some.A": [
+     3.7,
+     4.2
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "turned": 0.66
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "some": true,
+    "good": false
+   },
+   "volts": {
+    "cell.2": [
+     1.17,
+     1.27
+    ]
+   }
+  },
+  {
+   "hold": {
+    "cell": {
+     "turned": 0.5
+    }
+   },
+   "run": 0.1,
+   "lit": {
+    "some": false,
+    "good": false
+   },
+   "volts": {
+    "cell.2": [
+     0.88,
+     0.97
+    ]
+   }
+  }
+ ]
+}

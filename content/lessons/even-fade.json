@@ -1,0 +1,292 @@
+{
+ "id": "even-fade",
+ "order": 201,
+ "minutes": 20,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Göze düzgün gelen parlama",
+  "en": "A fade that looks even"
+ },
+ "summary": {
+  "tr": "İki LED aynı anda parlar: biri sayıya göre, öteki gözüne göre.",
+  "en": "Two LEDs grow bright together: one follows the numbers, the other follows your eyes."
+ },
+ "project": {
+  "format": 1,
+  "name": "A fade that looks even",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "generic/esp32-c3-supermini",
+    "at": [
+     0,
+     14
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     38,
+     -8.94
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     50.19,
+     28.34
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "plain",
+    "item": "generic/led-5mm",
+    "at": [
+     59.32,
+     10.32
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   },
+   {
+    "uid": "r2",
+    "item": "generic/resistor",
+    "at": [
+     75.59,
+     28.34
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "even",
+    "item": "generic/led-5mm",
+    "at": [
+     84.72,
+     10.32
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "esp",
+     "GPIO3"
+    ],
+    "to": [
+     "bb",
+     "a4"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "esp",
+     "GPIO4"
+    ],
+    "to": [
+     "bb",
+     "a14"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "a9"
+    ],
+    "to": [
+     "bb",
+     "L-8"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a19"
+    ],
+    "to": [
+     "bb",
+     "L-16"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki LED tak",
+    "en": "Put in two LEDs"
+   },
+   "text": {
+    "tr": "İki LED de kırmızı olsun, yoksa karşılaştıramazsın. Her birinin 220 Ω direnci var; akım 6 mA kadar olur.",
+    "en": "Take two red ones, or you cannot compare them. Each has a 220 Ω resistor, which gives about 6 mA."
+   },
+   "pins": [
+    [
+     "plain",
+     "A"
+    ],
+    [
+     "even",
+     "A"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "r2",
+     "1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "İki pine bağla",
+    "en": "Connect two pins"
+   },
+   "text": {
+    "tr": "Soldaki LED GPIO3'e, sağdaki GPIO4'e gider. ESP32'de LEDC adlı bir devre bu pinleri saniyede 5000 kez açıp kapatır.",
+    "en": "The left LED goes to GPIO3, the right one to GPIO4. A circuit inside the ESP32 called LEDC switches these pins 5000 times a second."
+   },
+   "pins": [
+    [
+     "esp",
+     "GPIO3"
+    ],
+    [
+     "esp",
+     "GPIO4"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Farkı gör",
+    "en": "See the difference"
+   },
+   "text": {
+    "tr": "Göz karanlıkta küçük farkları bile görür, aydınlıkta görmez. Soldaki LED bu yüzden hemen parlar, sonra değişmiyor gibi durur. Sağdakinde sayı kendisiyle çarpılır ve parlama baştan sona düzgün görünür.",
+    "en": "In the dark your eyes notice tiny differences, in bright light they do not. That is why the left LED seems bright at once and then stands still. On the right the number is multiplied by itself, and the fade looks even all the way."
+   },
+   "pins": [
+    [
+     "plain",
+     "A"
+    ],
+    [
+     "even",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int PLAIN_PIN = 3;\nconst int EVEN_PIN = 4;\nconst int BITS = 12;   // 0 ile 4095 arası basamak\nconst int FULL = 4095;\n\nvoid setup() {\n  ledcAttach(PLAIN_PIN, 5000, BITS);  // saniyede 5000 kez\n  ledcAttach(EVEN_PIN, 5000, BITS);\n}\n\nvoid show(int percent) {\n  ledcWrite(PLAIN_PIN, FULL * percent / 100);\n  ledcWrite(EVEN_PIN, FULL * percent * percent / 10000);  // göz için düzeltilmiş\n  delay(30);\n}\n\nvoid loop() {\n  for (int percent = 0; percent <= 100; percent++) show(percent);\n  for (int percent = 100; percent >= 0; percent--) show(percent);\n}\n",
+  "en": "const int PLAIN_PIN = 3;\nconst int EVEN_PIN = 4;\nconst int BITS = 12;   // steps from 0 to 4095\nconst int FULL = 4095;\n\nvoid setup() {\n  ledcAttach(PLAIN_PIN, 5000, BITS);  // 5000 times a second\n  ledcAttach(EVEN_PIN, 5000, BITS);\n}\n\nvoid show(int percent) {\n  ledcWrite(PLAIN_PIN, FULL * percent / 100);\n  ledcWrite(EVEN_PIN, FULL * percent * percent / 10000);  // corrected for the eye\n  delay(30);\n}\n\nvoid loop() {\n  for (int percent = 0; percent <= 100; percent++) show(percent);\n  for (int percent = 100; percent >= 0; percent--) show(percent);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Uno'nun analogWrite komutunda 256 basamak var. Burada neden 4096 kullandık?",
+    "en": "analogWrite on an Uno has 256 steps. Why do we use 4096 here?"
+   },
+   "answer": {
+    "tr": "Düzeltilmiş parlama en karanlık yerde çok küçük adımlar ister. 256 basamakta bu adımlar göze zıplama gibi görünür.",
+    "en": "Near darkness the corrected fade needs very small steps. With only 256 of them you would see it jump."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.17,
+   "volts": {
+    "esp.GPIO3": [
+     0.15,
+     0.17
+    ],
+    "esp.GPIO4": [
+     0.006,
+     0.01
+    ]
+   }
+  },
+  {
+   "run": 0.455,
+   "volts": {
+    "esp.GPIO3": [
+     0.6,
+     0.67
+    ],
+    "esp.GPIO4": [
+     0.115,
+     0.14
+    ]
+   }
+  },
+  {
+   "run": 0.9,
+   "volts": {
+    "esp.GPIO3": [
+     1.5,
+     1.7
+    ],
+    "esp.GPIO4": [
+     0.74,
+     0.86
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "volts": {
+    "esp.GPIO3": [
+     3,
+     3.3
+    ],
+    "esp.GPIO4": [
+     3,
+     3.3
+    ]
+   },
+   "lit": {
+    "plain": true,
+    "even": true
+   }
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "id": "pico-heat-curve",
+ "order": 266,
+ "minutes": 35,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Sıcaklığın eğrisi",
+  "en": "A curve of the temperature"
+ },
+ "summary": {
+  "tr": "Ekran ölçülen sıcaklıkları eğri olarak çizer, en düşüğü ve en yükseği yazar.",
+  "en": "The display draws the temperature as a curve and writes the lowest and the highest."
+ },
+ "project": {
+  "format": 1,
+  "name": "A curve of the temperature",
+  "items": [
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-830",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "pico",
+    "item": "raspberry-pi/pico",
+    "at": [
+     16.79,
+     1.15
+    ],
+    "rot": 270
+   },
+   {
+    "uid": "oled",
+    "item": "generic/ssd1306-128x64-i2c",
+    "at": [
+     8.9,
+     70.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "sensor",
+    "item": "generic/bme280-module",
+    "at": [
+     85.565,
+     70.6
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "bb",
+     "j5"
+    ],
+    "to": [
+     "bb",
+     "R+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "R+18"
+    ],
+    "to": [
+     "bb",
+     "L+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "a6"
+    ],
+    "to": [
+     "oled",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "a7"
+    ],
+    "to": [
+     "oled",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "oled",
+     "VCC"
+    ],
+    "to": [
+     "bb",
+     "L+3"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "oled",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "b6"
+    ],
+    "to": [
+     "sensor",
+     "SDA"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "b7"
+    ],
+    "to": [
+     "sensor",
+     "SCL"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "sensor",
+     "VIN"
+    ],
+    "to": [
+     "bb",
+     "L+28"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "sensor",
+     "GND"
+    ],
+    "to": [
+     "bb",
+     "L-26"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "İki modül, iki ortak kablo",
+    "en": "Two modules share two wires"
+   },
+   "text": {
+    "tr": "Ekran da sensör de I2C konuşur: ikisinin SDA ucu GP4'e, SCL ucu GP5'e gider. Karışmazlar, çünkü ekranın adresi 0x3C, sensörünki 0x76'dır.",
+    "en": "The display and the sensor both talk I2C: SDA of both goes to GP4, SCL to GP5. They do not get mixed up, because the display has the address 0x3C and the sensor 0x76."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ],
+    [
+     "sensor",
+     "SDA"
+    ],
+    [
+     "oled",
+     "SCL"
+    ],
+    [
+     "sensor",
+     "SCL"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Besleme",
+    "en": "Power"
+   },
+   "text": {
+    "tr": "İkisi de 3,3V ile çalışır; Pico'nun 3V3 pini alt raya da iner.",
+    "en": "Both work with 3.3V; the 3V3 pin of the Pico also feeds the lower rail."
+   },
+   "pins": [
+    [
+     "oled",
+     "VCC"
+    ],
+    [
+     "sensor",
+     "VIN"
+    ],
+    [
+     "pico",
+     "3V3"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Eğriyi ekrana sığdır",
+    "en": "Make the curve fit"
+   },
+   "text": {
+    "tr": "Program son 128 ölçümü saklar, en düşük ve en yükseğini bulur. En soğuk ölçüm alt kenara, en sıcak ölçüm yazının altına gelir. Kütüphaneler: Adafruit SSD1306 ve Adafruit BME280.",
+    "en": "The program keeps the last 128 readings and finds the lowest and the highest. The coldest one is drawn at the bottom, the hottest right below the text. Libraries: Adafruit SSD1306 and Adafruit BME280."
+   },
+   "pins": [
+    [
+     "oled",
+     "SDA"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <Adafruit_BME280.h>\n#include <Adafruit_SSD1306.h>\n\nconst int WIDTH = 128;\nconst int BOTTOM = 63;\nconst int TALL = 47;               // eğrinin yüksekliği, nokta\nconst unsigned long PAUSE = 500;   // bütün gün için 675000 yaz\n\nAdafruit_SSD1306 screen(WIDTH, 64, &Wire);\nAdafruit_BME280 sensor;\nfloat curve[WIDTH];\nint count = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin(0x76)) Serial.println(\"Sensör yok\");\n}\n\nvoid loop() {\n  if (count == WIDTH) {            // yer kalmadı: hepsini bir adım sola kaydır\n    for (int i = 1; i < WIDTH; i++) curve[i - 1] = curve[i];\n    count--;\n  }\n  curve[count++] = sensor.readTemperature();\n\n  float coldest = curve[0];\n  float hottest = curve[0];\n  for (int i = 1; i < count; i++) {\n    coldest = min(coldest, curve[i]);\n    hottest = max(hottest, curve[i]);\n  }\n  // fark 1 dereceden azsa eğri büyütülmez, yoksa ölçümün titremesi dağ gibi görünür\n  float dotsPerDegree = TALL / max(hottest - coldest, 1.0f);\n\n  screen.clearDisplay();\n  screen.setCursor(0, 0);\n  screen.print(String(coldest, 1) + \" - \" + String(hottest, 1) + \" C\");\n  for (int i = 1; i < count; i++) {\n    int from = BOTTOM - (curve[i - 1] - coldest) * dotsPerDegree;\n    int to = BOTTOM - (curve[i] - coldest) * dotsPerDegree;\n    screen.drawLine(i - 1, from, i, to, SSD1306_WHITE);\n  }\n  screen.display();\n  Serial.println(String(coldest, 1) + \" - \" + String(hottest, 1));\n  delay(PAUSE);\n}\n",
+  "en": "#include <Adafruit_BME280.h>\n#include <Adafruit_SSD1306.h>\n\nconst int WIDTH = 128;\nconst int BOTTOM = 63;\nconst int TALL = 47;               // height of the curve in dots\nconst unsigned long PAUSE = 500;   // write 675000 for a whole day\n\nAdafruit_SSD1306 screen(WIDTH, 64, &Wire);\nAdafruit_BME280 sensor;\nfloat curve[WIDTH];\nint count = 0;\n\nvoid setup() {\n  Serial.begin(115200);\n  screen.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  screen.setTextColor(SSD1306_WHITE);\n  if (!sensor.begin(0x76)) Serial.println(\"No sensor\");\n}\n\nvoid loop() {\n  if (count == WIDTH) {            // full: move everything one step to the left\n    for (int i = 1; i < WIDTH; i++) curve[i - 1] = curve[i];\n    count--;\n  }\n  curve[count++] = sensor.readTemperature();\n\n  float coldest = curve[0];\n  float hottest = curve[0];\n  for (int i = 1; i < count; i++) {\n    coldest = min(coldest, curve[i]);\n    hottest = max(hottest, curve[i]);\n  }\n  // below a difference of 1 degree nothing is stretched, or the jitter of the readings would look like mountains\n  float dotsPerDegree = TALL / max(hottest - coldest, 1.0f);\n\n  screen.clearDisplay();\n  screen.setCursor(0, 0);\n  screen.print(String(coldest, 1) + \" - \" + String(hottest, 1) + \" C\");\n  for (int i = 1; i < count; i++) {\n    int from = BOTTOM - (curve[i - 1] - coldest) * dotsPerDegree;\n    int to = BOTTOM - (curve[i] - coldest) * dotsPerDegree;\n    screen.drawLine(i - 1, from, i, to, SSD1306_WHITE);\n  }\n  screen.display();\n  Serial.println(String(coldest, 1) + \" - \" + String(hottest, 1));\n  delay(PAUSE);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bütün gün için neden 675000 ms?",
+    "en": "Why 675000 ms for a whole day?"
+   },
+   "answer": {
+    "tr": "Bir günde 86 400 000 ms var. 128 noktaya bölünce her nokta 675 000 ms, yani 11 dakika 15 saniye eder.",
+    "en": "A day has 86,400,000 ms. Shared by 128 dots, each one stands for 675,000 ms, which is 11 minutes and 15 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 22
+     }
+    }
+   },
+   "run": 2,
+   "said": "22.0 - 22.0",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 28
+     }
+    }
+   },
+   "run": 2,
+   "said": "22.0 - 28.0",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 17.5
+     }
+    }
+   },
+   "run": 2,
+   "said": "17.5 - 28.0",
+   "unsaid": "No sensor",
+   "changed": [
+    "oled"
+   ]
+  },
+  {
+   "hold": {
+    "sensor": {
+     "sense": {
+      "celsius": 24
+     }
+    }
+   },
+   "run": 2,
+   "said": "17.5 - 28.0",
+   "changed": [
+    "oled"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "id": "self-holding-relay",
+ "order": 116,
+ "minutes": 25,
+ "topic": "power",
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kendini tutan röle",
+  "en": "A relay that holds itself"
+ },
+ "summary": {
+  "tr": "Başlat düğmesine bir kez bas, makine durdur düğmesine kadar çalışsın.",
+  "en": "Press start once and the machine runs until somebody presses stop."
+ },
+ "project": {
+  "format": 1,
+  "name": "A relay that holds itself",
+  "items": [
+   {
+    "uid": "battery",
+    "item": "generic/battery-aa-4",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     92,
+     4
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "stop",
+    "item": "omron/ss-5gl",
+    "at": [
+     46,
+     -52.6
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "relay",
+    "item": "omron/g5v-1",
+    "at": [
+     104.25,
+     -18
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "start",
+    "item": "generic/push-button-6mm",
+    "at": [
+     106.73,
+     26.99
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "diode",
+    "item": "vishay/1n4148",
+    "at": [
+     101.65,
+     38.89
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     111.81,
+     41.28
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 330
+    }
+   },
+   {
+    "uid": "machine",
+    "item": "generic/led-5mm",
+    "at": [
+     120.94,
+     23.26
+    ],
+    "rot": 0,
+    "props": {
+     "color": "green"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "battery",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "battery",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "bb",
+     "L+24"
+    ],
+    "to": [
+     "bb",
+     "R+24"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "L-25"
+    ],
+    "to": [
+     "bb",
+     "R-25"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "stop",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "stop",
+     "NC"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "relay",
+     "COM"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j7"
+    ],
+    "to": [
+     "relay",
+     "NO"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "i7"
+    ],
+    "to": [
+     "relay",
+     "COIL1"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "relay",
+     "COIL2"
+    ],
+    "to": [
+     "bb",
+     "R-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a3"
+    ],
+    "to": [
+     "bb",
+     "L-2"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "bb",
+     "a12"
+    ],
+    "to": [
+     "bb",
+     "L-10"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Akım önce durdur düğmesinden geçer",
+    "en": "The current passes the stop button first"
+   },
+   "text": {
+    "tr": "Sınır anahtarının COM ve NC bacakları birleşiktir, basınca ayrılır. Yani durdur düğmesine basılmadığı sürece akım geçer.",
+    "en": "Legs COM and NC of the lever switch are joined and part when it is pressed. So the stop button keeps the path closed as long as nobody touches it."
+   },
+   "pins": [
+    [
+     "stop",
+     "COM"
+    ],
+    [
+     "stop",
+     "NC"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Başlat düğmesi",
+    "en": "The start button"
+   },
+   "text": {
+    "tr": "Basınca rölenin bobininden 6 V / 167 Ω = 36 mA geçer. Bobin bir mıknatıs olur, COM'u NO'ya çeker ve yeşil LED yanar: makine çalışıyor.",
+    "en": "Press it and 6 V / 167 Ω = 36 mA flow through the coil of the relay. It becomes a magnet, pulls COM to NO and the green LED lights: the machine runs."
+   },
+   "pins": [
+    [
+     "start",
+     "1"
+    ],
+    [
+     "start",
+     "3"
+    ],
+    [
+     "relay",
+     "COIL1"
+    ],
+    [
+     "relay",
+     "COIL2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Röle kendini tutar",
+    "en": "The relay holds itself"
+   },
+   "text": {
+    "tr": "COM ile NO, başlat düğmesinin iki yanına bağlı. Röle çekince düğmenin yerini tutar; parmağını çeksen de bobin akım alır. Röleyi breadboard'a takma, karşılıklı bacakları birleşir: kabloları bacaklarına lehimle.",
+    "en": "COM and NO sit on the two sides of the start button. Once the relay has pulled, it does the job of the button; the coil gets its current even after you let go. Do not put the relay into the breadboard, its opposite legs would be joined: solder the wires to them."
+   },
+   "pins": [
+    [
+     "relay",
+     "COM"
+    ],
+    [
+     "relay",
+     "NO"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bobinin yanına diyot",
+    "en": "A diode next to the coil"
+   },
+   "text": {
+    "tr": "Akım kesilince bobin ters yönde yüksek gerilim üretir. 1N4148 bunu kısa yoldan geçirir ve LED'i korur.",
+    "en": "When the current stops, the coil makes a high voltage the other way round. The 1N4148 gives it a short way round and protects the LED."
+   },
+   "pins": [
+    [
+     "diode",
+     "K"
+    ],
+    [
+     "diode",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "ask": {
+    "tr": "Elektrik kesilip geri gelirse makine kendiliğinden başlar mı?",
+    "en": "Does the machine start by itself when the power fails and comes back?"
+   },
+   "answer": {
+    "tr": "Hayır. Röle bırakmıştır, birinin yeniden başlat düğmesine basması gerekir. Testereler ve presler bu yüzden böyle bağlanır.",
+    "en": "No. The relay has let go, so somebody has to press start again. That is why saws and presses are wired like this."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "lit": {
+    "machine": false
+   },
+   "milliamps": {
+    "stop.COM": [
+     -0.05,
+     0.05
+    ]
+   }
+  },
+  {
+   "hold": {
+    "start": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "machine": true
+   },
+   "milliamps": {
+    "relay.COIL1": [
+     35,
+     37
+    ],
+    "stop.COM": [
+     46,
+     50
+    ]
+   }
+  },
+  {
+   "hold": {
+    "start": {}
+   },
+   "run": 1,
+   "lit": {
+    "machine": true
+   },
+   "milliamps": {
+    "relay.COIL1": [
+     35,
+     37
+    ]
+   }
+  },
+  {
+   "hold": {
+    "stop": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.2,
+   "lit": {
+    "machine": false
+   }
+  },
+  {
+   "hold": {
+    "stop": {}
+   },
+   "run": 0.5,
+   "lit": {
+    "machine": false
+   },
+   "milliamps": {
+    "stop.COM": [
+     -0.05,
+     0.05
+    ]
+   }
+  }
+ ]
+}
