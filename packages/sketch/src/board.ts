@@ -472,6 +472,8 @@ function read(item: Item): Board | undefined {
       if (n === undefined || pins.has(i)) continue;
       ids.set(i, ids.get(n)!);
       pins.set(i, pins.get(n)!);
+      // Its number in the real core: many libraries keep a pin in 8 bits, where 129 turns into -127.
+      numbers.set(leg, i);
     }
 
   const name = (word: string, n: number | undefined) => {
@@ -522,6 +524,8 @@ function read(item: Item): Board | undefined {
   for (const word of ['SDA', 'SCL', 'MOSI', 'MISO', 'SCK', 'SS'] as const) if (names[word] !== undefined) lines[word.toLowerCase() as keyof Chip['lines']] = names[word];
 
   const adc = family === 'avr' || family === 'esp8266' ? (limitOf(item, 'adcVoltsMax')?.value ?? volts) : volts;
+  // The Digispark counts its analog pins in another order.
+  const a0 = (family === 'avr' && !/^ATtiny/.test(item.chip!)) || family === 'esp8266' || /SAMD21/.test(item.chip!) ? names['A0'] : undefined;
   const now = new Date();
   const [date, year, time] = [now.toLocaleDateString('en-US', { month: 'short' }), now.getFullYear(), now.toTimeString().slice(0, 8)];
   // As every compiler writes them: a day below 10 has a space in front.
@@ -544,7 +548,7 @@ function read(item: Item): Board | undefined {
   if (chipMacro[item.chip!]) macros[chipMacro[item.chip!]!] = '1';
 
   return {
-    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, lines, uarts, rgb },
+    chip: { kind: family === 'avr' ? 'avr' : 'fast', family, model: modelOf(item.chip!), pins, volts, adcBits: family === 'esp32' ? 12 : 10, adcVolts: adc, ...(a0 && { a0 }), lines, uarts, rgb },
     sizes: family === 'avr' ? AVR : WIDE,
     names,
     macros,

@@ -1,6 +1,6 @@
 import type { Point } from '@coff/catalog';
 import type { Cube } from '@coff/project';
-import { overlap, radians, type Block } from './shapes.ts';
+import { flat, inside, overlap, radians, type Block } from './shapes.ts';
 
 /** Millimetres a second squared. */
 const GRAVITY = 9810;
@@ -21,7 +21,7 @@ export interface Loose {
 
 export const looseOf = (cube: Cube): Loose => ({ cube, x: cube.at[0], y: cube.at[1], z: 0, a: radians(cube.turned ?? 0), held: false, fall: 0 });
 
-const blockAt = ({ cube: { size }, x, y, a }: Loose): Block => ({ x, y, w: size / 2, d: size / 2, cos: Math.cos(a), sin: Math.sin(a) });
+export const blockAt = ({ cube: { size }, x, y, a }: Loose): Block => ({ x, y, w: size / 2, d: size / 2, cos: Math.cos(a), sin: Math.sin(a) });
 
 /** Pushes a cube away from something round. True when they touched. */
 export function push(loose: Loose, x: number, y: number, radius: number): boolean {
@@ -33,6 +33,27 @@ export function push(loose: Loose, x: number, y: number, radius: number): boolea
   const lever = (x - loose.x) * -hit.ny + (y - loose.y) * hit.nx;
   loose.a += (lever / loose.cube.size ** 2) * hit.deep;
   return true;
+}
+
+/** Pushes a cube away from a box with round corners. In front of a flat side it comes to lie flat and stays there, a corner turns it aside. */
+export function shove(loose: Loose, b: Block, corner: number): void {
+  const { size } = loose.cube;
+  const [px, py] = inside(b, loose.x, loose.y);
+  const [ox, oy] = [Math.abs(px) - b.w, Math.abs(py) - b.d];
+  const out = (u: number, v: number): Point => [u * b.cos - v * b.sin, u * b.sin + v * b.cos];
+  if (ox > 0 && oy > 0) {
+    const [x, y] = out(Math.sign(px) * b.w, Math.sign(py) * b.d);
+    push(loose, b.x + x, b.y + y, corner);
+    return;
+  }
+  const turned = loose.a - Math.atan2(b.sin, b.cos);
+  // Its nearest edge or side touches first.
+  const deep = corner + (size / 2) * (Math.abs(Math.cos(turned)) + Math.abs(Math.sin(turned))) - Math.max(ox, oy);
+  if (deep <= 0) return;
+  const [x, y] = ox > oy ? out(Math.sign(px) * deep, 0) : out(0, Math.sign(py) * deep);
+  loose.x += x;
+  loose.y += y;
+  loose.a -= Math.max(-deep / size, Math.min(deep / size, flat(turned)));
 }
 
 /** Height of what is below a cube: the floor or another cube. */

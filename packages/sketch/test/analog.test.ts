@@ -129,6 +129,18 @@ void loop() {}`).run(0.02);
     expect(turn(t.run(0.6)).turn).toBeCloseTo(start, 0);
   });
 
+  it('takes the number of a channel as well as the name of the pin', () => {
+    for (const [board, plus] of [[UNO, '5V'], ['arduino/mega-2560-rev3', '5V1'], ['nodemcu/devkit-v1', '3V3_1']] as const) {
+      const t = new Trial({ u: board, p: 'generic/potentiometer' }, [`u:${plus} p:3`, 'u:GND1 p:1', 'u:A0 p:2'], `
+void setup() { Serial.begin(115200); }
+void loop() { Serial.print(analogRead(0)); Serial.print("="); Serial.print(analogRead(A0)); Serial.print(" "); delay(50); }`);
+      t.run(0.2);
+      const [, zero, name] = /(\d+)=(\d+) /.exec(t.text)!;
+      expect(Number(zero), board).toBeGreaterThan(100);
+      expect(Math.abs(Number(zero) - Number(name)), board).toBeLessThan(5);
+    }
+  });
+
   it('steers a robot along a line', () => {
     const t = new Trial(
       { u: UNO, a: 'generic/tcrt5000-module', b: 'generic/tcrt5000-module', h: 'pololu/tb6612fng-carrier', p: 'generic/battery-aa-4', m: 'dfrobot/fit0016-gearmotor', n: 'dfrobot/fit0016-gearmotor' },

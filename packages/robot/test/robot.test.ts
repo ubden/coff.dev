@@ -188,6 +188,9 @@ describe('Rover', () => {
     expect(seen()[0]).toBeLessThan(seen()[1]!);
     const { steps } = items.get(LIGHT)!.varies!;
     expect(shareAt(steps, 10)).toBeLessThan(shareAt(steps, 100));
+    // Outside in the sun half of the light still makes a difference.
+    expect(shareAt(steps, 40_000) - shareAt(steps, 20_000)).toBeGreaterThan(0.05);
+    expect(shareAt(steps, 40_000)).toBeLessThan(1);
   });
 
   it('stays where it is while the circuit changes', () => {

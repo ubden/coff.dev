@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Bench, meanOf, waveOf, type Hands, type Trace } from '../src/index.ts';
+import { wire } from './desk.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const ohms = (value: number) => ({ item: 'resistor', props: { ohms: value } });
@@ -44,6 +45,16 @@ describe('Bench', () => {
     next.run(1);
     expect((next.look(), next.look()).volts('c', '+')).toBeCloseTo(((5 * 10) / 11) * Math.exp(-2), 2);
     expect(next.time).toBeCloseTo(4, 6);
+  });
+
+  it('holds the output of a regulator also while nothing takes current from it', () => {
+    // The input falls a little when the pin beside it needs current. The output has no reason to follow at once.
+    const b = wire({ u: 'espressif/esp32-devkitc-v4', m: 'adafruit/adxl345-breakout', r: ['generic/resistor', { ohms: 47 }] }, ['u:3V3 m:VIN', 'u:GND1 m:GND', 'm:SDO m:3Vo', 'u:3V3 r:1', 'r:2 u:GPIO4']);
+    for (const pins of [{}, { GPIO4: 'low' }, {}, { GPIO4: 'low' }] satisfies Hands['pins'][]) {
+      b.setHands(new Map([['u', { pins }]]));
+      b.run(0.001);
+      expect(b.probe('m', 'SDO', 'GND')).toBeCloseTo(3.3, 2);
+    }
   });
 
   it('averages a pin that switches', () => {
@@ -178,5 +189,16 @@ describe('meanOf', () => {
     const b = bench({ u: 'uno', d: 'led' }, 'u.D3-d.A d.K-u.GND1', { u: { pins: { D3: { duty: 0.5, hertz: 10 } } } });
     const looks = [0, 1].map(() => (b.run(0.05), b.look()));
     expect(meanOf(looks).overloads.map((o) => o.kind)).toContain('light');
+  });
+
+  it('forgives a supply the moment in which capacitors fill, but nothing that lasts', () => {
+    const rails = (ohm: number) => {
+      const b = wire({ p: 'mean-well/gst25a12-p1j', c: ['generic/capacitor-electrolytic', { microfarads: 100 }], r: ['generic/resistor', { ohms: ohm }] }, ['p:+ c:+', 'p:- c:-', 'p:+ r:1', 'p:- r:2']);
+      const looks = [0, 1, 2, 3, 4, 5].map(() => (b.run(0.03), b.look()));
+      const kinds = (list: typeof looks) => list.flatMap((s) => s.overloads).filter((o) => o.kind === 'rail').length;
+      return [kinds(looks.slice(0, 1)), meanOf(looks).overloads.filter((o) => o.kind === 'rail').length];
+    };
+    expect(rails(1000)).toEqual([1, 0]);
+    expect(rails(4)).toEqual([1, 1]);
   });
 });

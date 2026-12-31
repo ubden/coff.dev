@@ -352,9 +352,57 @@ describe('powerBudget', () => {
     expect(b).toMatchObject({ pin: '5V', total: 30 });
   });
 
+  /** Servos on the regulator for 5 A, or right on a battery. */
+  const servos = (count: number, servo: string, on?: string) => {
+    const uids = Array.from({ length: count }, (_, i) => `s${i}`);
+    const from = on ? ['b:+', 'b:-'] : ['r:OUT', 'r:GND2'];
+    const { project, items } = desk({ b: on ?? 'generic/battery-holder-18650-2s', ...(on ? {} : { r: 'pololu/d24v50f5' }), ...Object.fromEntries(uids.map((u) => [u, servo])) }, [...(on ? [] : ['b:+ r:VIN', 'b:- r:GND1']), ...uids.flatMap((u) => [`${from[0]} ${u}:VCC`, `${from[1]} ${u}:GND`])]);
+    const { steady, total } = powerBudget(project, items).find((b) => b.uses.length === count)!;
+    return [steady, total, ...checkProject(project, items).filter((f) => /power|battery/.test(f.rule)).map((f) => `${f.rule} ${f.level}`)];
+  };
+  it('lets only two of many motors strain at the same time', () => {
+    expect(servos(2, 'towerpro/mg90s')).toEqual([500, 2000]);
+    expect(servos(12, 'towerpro/mg90s')).toEqual([3000, 4500]);
+    expect(servos(16, 'towerpro/mg90s')).toEqual([4000, 5500, 'power-peak caution']);
+  });
+  it('warns when all servos together are too much, and calls it too weak when half of them are', () => {
+    expect(servos(12, 'towerpro/sg90')).toEqual([6000, 9000, 'power-peak caution']);
+    expect(servos(24, 'towerpro/sg90')).toEqual([12000, 15000, 'power danger']);
+  });
+  it('says that small cells do not hold the current of many servos', () => {
+    expect(servos(4, 'towerpro/sg90', 'generic/battery-aa-4')).toEqual([2000, 5000]);
+    expect(servos(12, 'towerpro/sg90', 'generic/battery-aa-4')).toEqual([6000, 9000, 'battery-weak info']);
+    // The maker of this cell names a current.
+    expect(servos(12, 'towerpro/sg90', 'generic/battery-holder-18650')).toEqual([6000, 9000, 'power-peak caution']);
+  });
+
   it('uses the limit of the pin when it has its own', () => {
     const [b] = powerBudget(build({ u: 'uno', s: 'bme' }, 'u.3V3-s.VCC'), catalogue);
     expect(b).toMatchObject({ pin: '3V3', max: 50 });
+  });
+});
+
+describe('sensors with the same address', () => {
+  const check = (wires: string[], count = 2) => {
+    const uids = ['a', 'b', 'c'].slice(0, count);
+    const { project, items } = desk({ u: 'espressif/esp32-devkitc-v4', ...Object.fromEntries(uids.map((u) => [u, 'adafruit/vl53l0x-breakout'])) }, [...uids.flatMap((u) => [`u:3V3 ${u}:VIN`, `u:GND1 ${u}:GND`, `u:GPIO21 ${u}:SDA`, `u:GPIO22 ${u}:SCL`]), ...wires]);
+    return checkProject(project, items).filter((f) => ['same-address', 'wake-in-turn'].includes(f.rule));
+  };
+  it('are fine when the program can wake them one after the other', () => {
+    expect(check(['u:GPIO25 a:XSHUT', 'u:GPIO26 b:XSHUT']).map((f) => [f.rule, f.level])).toEqual([['wake-in-turn', 'info']]);
+    // One of them may stay awake.
+    expect(check(['u:GPIO25 a:XSHUT']).map((f) => f.rule)).toEqual(['wake-in-turn']);
+    expect(check(['u:GPIO25 a:XSHUT', 'u:GPIO26 b:XSHUT'], 3).map((f) => f.rule)).toEqual(['wake-in-turn']);
+  });
+  it('are a mistake when nobody can wake one alone', () => {
+    const [f] = check([]);
+    expect(f).toMatchObject({ rule: 'same-address', level: 'caution' });
+    expect(f!.text.en).toContain('XSHUT');
+    // Two that wake together answer together.
+    expect(check(['u:GPIO25 a:XSHUT', 'u:GPIO25 b:XSHUT']).map((x) => x.rule)).toEqual(['same-address']);
+    expect(check(['u:GPIO25 a:XSHUT', 'u:GPIO25 b:XSHUT', 'u:GPIO25 c:XSHUT'], 3).map((x) => x.rule)).toEqual(['same-address']);
+    expect(check(['u:GPIO25 a:XSHUT'], 3).map((x) => x.rule)).toEqual(['same-address']);
+    expect(check(['u:GND1 a:XSHUT', 'u:3V3 b:XSHUT']).map((x) => x.rule)).toEqual(['same-address']);
   });
 });
 

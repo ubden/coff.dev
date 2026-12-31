@@ -1,14 +1,17 @@
 import type { Point } from '@coff/catalog';
-import { push } from './cubes.ts';
+import { shove } from './cubes.ts';
 import { AXLES, PLATES, TRACK, WHEEL, type Fit } from './fit.ts';
 import type { Place } from './places.ts';
 import { clamp, Robot, type Motors, type Pose } from './robot.ts';
 import { overlap, radians } from './shapes.ts';
 
 const PLATE = PLATES.wheels;
-/** Radius of the round corners of the robot, and the middles of the circles it is made of. */
+/** For walls the robot is made of two circles of this radius with these middles, so that it does not get caught. */
 const ROUND = 78;
-const MIDDLES = [PLATE.front + 12 - ROUND, PLATE.back + ROUND];
+const FRONT = PLATE.front + 12;
+const MIDDLES = [FRONT - ROUND, PLATE.back + ROUND];
+/** What it pushes meets its flat front between two small round corners. */
+const CORNER = 14;
 const STEP = 4e-3;
 /** Tracks have to scrape sideways over the floor when they turn. The robot then turns as if they were this much further apart. */
 export const SCRUB = 1.5;
@@ -194,7 +197,10 @@ export class Rover extends Robot {
 
   /** Pushes light things out of its way. */
   private shove(): void {
+    if (!this.cubes.length) return;
     const { x, y, a } = this.pose;
-    for (const m of MIDDLES) for (const cube of this.cubes) push(cube, x + Math.cos(a) * m, y + Math.sin(a) * m, ROUND);
+    const [cos, sin, middle] = [Math.cos(a), Math.sin(a), (FRONT + PLATE.back) / 2];
+    const body = { x: x + cos * middle, y: y + sin * middle, w: (FRONT - PLATE.back) / 2 - CORNER, d: ROUND - CORNER, cos, sin };
+    for (const cube of this.cubes) shove(cube, body, CORNER);
   }
 }

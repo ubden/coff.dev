@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { build, moveProgram, pinsUsed } from '../src/index.ts';
+import { build, moveProgram, pinsUsed, writtenPin } from '../src/index.ts';
 
 const root = new URL('../../../', import.meta.url);
 const load = (id: string): Item => JSON.parse(readFileSync(new URL(`boards/${id}/board.json`, root), 'utf8')) as Item;
@@ -79,6 +79,41 @@ describe('a program for another board', () => {
     // From fine steps to coarse ones the person has to help.
     expect(move(code.replace('A0', '34'), UNO, 'GPIO34>A0', ESP32).left).toMatchObject([{ line: 4 }]);
   });
+  it('knows that analogRead(0) is A0, and turns it into a pin where the board has no such number', () => {
+    const code = 'void setup() {}\nvoid loop() { int x = analogRead(0); }';
+    for (const board of [UNO, MEGA, D1]) expect(Object.keys(used(code, board))).toEqual(['A0']);
+    expect(move(code, ESP32, 'A0>GPIO34').code).toContain('analogRead(34)');
+    expect(move(code, UNO, 'A0>A0').code).toContain('analogRead(0)');
+    expect(Object.keys(used('from machine import ADC\nknob = ADC(1)\n', PICO, 'python'))).toEqual(['GP27']);
+    // The fifth channel is the thermometer inside of the chip.
+    expect(used('from machine import ADC\nheat = ADC(4)\n', PICO, 'python')).toEqual({});
+  });
+  it('keeps a setup that stands in one line', () => {
+    const { code } = move('void setup() { Serial.begin(9600); }\nvoid loop() { int x = analogRead(A0); }', ESP32, 'A0>GPIO34');
+    expect(build(code, ESP32).problem).toBeUndefined();
+    expect(code).toMatch(/\n?\s*Serial\.begin\(9600\); }/);
+  });
+  it('reads the pins of libraries that are written in C++, and of picozero', () => {
+    const sonar = '#include <NewPing.h>\nNewPing sonar(6, 7, 200);\nvoid setup() {}\nvoid loop() { sonar.ping_cm(); }';
+    expect(Object.keys(used(sonar)).sort()).toEqual(['D6', 'D7']);
+    expect(move(sonar, ESP32, 'D6>GPIO25 D7>GPIO26').code).toContain('sonar(25, 26, 200)');
+    expect(move('from picozero import LED\nlamp = LED(15)\nlamp.on()\n', S3, 'GP15>GPIO5', PICO, 'python').code).toContain('LED(5)');
+    expect(move('from machine import Pin\nlamp = Pin("GP15", Pin.OUT)\n', S3, 'GP15>GPIO5', PICO, 'python').code).toMatch(/Pin\(5, Pin\.OUT\)/);
+  });
+  it('knows the light of a Pico by its name', () => {
+    const code = 'from machine import Pin\nled = Pin("LED", Pin.OUT)\nled.on()\n';
+    const [W, C3] = [load('raspberry-pi/pico-w'), load('generic/esp32-c3-supermini')];
+    expect(Object.keys(used(code, W, 'python'))).toEqual(Object.keys(used('void setup() { pinMode(LED_BUILTIN, OUTPUT); }\nvoid loop() {}', W)));
+    expect([writtenPin(W, 'WL_GPIO0', 'python'), writtenPin(PICO, 'GP25', 'python'), writtenPin(PICO, 'GP15', 'python')]).toEqual(['"LED"', '"LED"', '15']);
+    expect(move(code, W, 'GP15>GP15', PICO, 'python')).toEqual({ code, changes: 0, left: [] });
+    expect(move(code, PICO, 'GP15>GP15', W, 'python')).toEqual({ code, changes: 0, left: [] });
+    // An ESP32 has no such name. Where the board has a light, its number is written.
+    expect(move(code, C3, 'GP15>GPIO5', PICO, 'python').code).toContain('Pin(8, Pin.OUT)');
+    expect(move(code, ESP32, 'GP15>GPIO5', PICO, 'python').left.map((l) => l.line)).toEqual([2]);
+    // A wire took the pin of the light.
+    expect(move(code, C3, 'GP4>GPIO8', PICO, 'python')).toMatchObject({ code, left: [{ line: 2 }] });
+    expect(move('void setup() { pinMode(LED_BUILTIN, OUTPUT); }\nvoid loop() {}', C3, 'A4>GPIO8').left.map((l) => l.line)).toEqual([1]);
+  });
   it('writes interrupts by their pin', () => {
     const code = 'void wake() {}\nvoid setup() { attachInterrupt(0, wake, RISING); }\nvoid loop() {}';
     expect(move(code, ESP32, 'D2>GPIO27').code).toContain('attachInterrupt(digitalPinToInterrupt(27), wake, RISING)');
@@ -95,5 +130,33 @@ describe('a program for another board', () => {
     const { code: now, left } = move(code, S3, 'GP15>GPIO5 GP26>GPIO7', PICO, 'python');
     expect(now).toBe(code.replace('Pin(15', 'Pin(5').replace('ADC(26', 'ADC(7'));
     expect(left).toEqual([]);
+  });
+  it('follows lists of numbers that become pins in MicroPython', () => {
+    const py = (body: string, pins: string) => move(`from machine import Pin, PWM\n${body}\n`, S3, pins, PICO, 'python');
+    const same = (body: string, pins: string, want: string) => expect(py(body, pins)).toMatchObject({ code: `from machine import Pin, PWM\n${want}\n`, left: [] });
+    same('X = [Pin(n, Pin.OUT) for n in (6, 7, 8)]', 'GP6>GPIO1 GP7>GPIO2 GP8>GPIO4', 'X = [Pin(n, Pin.OUT) for n in (1, 2, 4)]');
+    same('eyes = [Pin(n, Pin.IN) for n in range(4, 7)]', 'GP4>GPIO1 GP5>GPIO2 GP6>GPIO4', 'eyes = [Pin(n, Pin.IN) for n in (1, 2, 4)]');
+    same('PINS = [\n    4,  # red\n    5,\n]\nlamps = [Pin(p, Pin.OUT) for p in PINS]', 'GP4>GPIO1 GP5>GPIO2', 'PINS = [\n    1,  # red\n    2,\n]\nlamps = [Pin(p, Pin.OUT) for p in PINS]');
+    same('for i, p in enumerate((4, 5)):\n    Pin(p, Pin.OUT).value(i)', 'GP4>GPIO1 GP5>GPIO2', 'for i, p in enumerate((1, 2)):\n    Pin(p, Pin.OUT).value(i)');
+    same('WHEELS = ((4, 100), (5, 90))\nwheels = [(Pin(a), b) for a, b in WHEELS]', 'GP4>GPIO1 GP5>GPIO2', 'WHEELS = ((1, 100), (2, 90))\nwheels = [(Pin(a), b) for a, b in WHEELS]');
+    same('LAMPS = {"red": 4, "blue": 5}\nred = Pin(LAMPS["red"], Pin.OUT)', 'GP4>GPIO1 GP5>GPIO2', 'LAMPS = {"red": 1, "blue": 2}\nred = Pin(LAMPS["red"], Pin.OUT)');
+    // The same letter somewhere else is another value.
+    same('n = 5\nX = [Pin(n) for n in (4, 6)]\nY = [n * 2 for n in (4, 6)]', 'GP4>GPIO1 GP6>GPIO2', 'n = 5\nX = [Pin(n) for n in (1, 2)]\nY = [n * 2 for n in (4, 6)]');
+    expect(Object.keys(used('from machine import Pin\neyes = [Pin(n) for n in range(4, 9)]', PICO, 'python'))).toEqual(['GP4', 'GP5', 'GP6', 'GP7', 'GP8']);
+  });
+  it('leaves a loop alone whose number does more than name a pin', () => {
+    const { code, left } = move('from machine import Pin\nnames = ["a", "b"]\nfor n in range(4, 6):\n    print(names[n - 4], Pin(n).value())\n', S3, 'GP4>GPIO1 GP5>GPIO2', PICO, 'python');
+    expect(code).toContain('range(4, 6)');
+    expect(left.map((l) => l.line)).toEqual([3]);
+  });
+  it('reads a call that leaves out values the library would set itself', () => {
+    const code = '#include <IRremote.hpp>\nconst int EYE = A0;\nvoid setup() { IrReceiver.begin(EYE); }\nvoid loop() {}';
+    expect(used(code)).toEqual({ A0: {} });
+    expect(move(code, ESP32, 'A0>GPIO34').code).toContain('EYE = 34');
+  });
+  it('knows every object of a line that makes several', () => {
+    const code = '#include <Servo.h>\nServo left, right;\nvoid setup() { left.attach(9); right.attach(10); }\nvoid loop() {}';
+    expect(Object.keys(used(code)).sort()).toEqual(['D10', 'D9']);
+    expect(move(code, ESP32, 'D9>GPIO18 D10>GPIO19').code).toContain('left.attach(18); right.attach(19);');
   });
 });

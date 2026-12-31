@@ -29,15 +29,20 @@ export function fail(at: Spot, tr: string, en: string): never {
 /** The known name that is closest to a misspelled one. */
 export function closest(name: string, known: Iterable<string>): string | undefined {
   const low = name.toLowerCase();
-  let [best, least] = [undefined as string | undefined, Math.min(3, Math.ceil(name.length / 4) + 0.5)];
+  // A short word is near to many others: with one letter only its case can be wrong, and `count` was not meant to be `round`.
+  let [best, least] = [undefined as string | undefined, Math.min(3, Math.floor((name.length + 2) / 4) + 0.5)];
   for (const k of known) {
     if (k === name || Math.abs(k.length - name.length) > 2) continue;
-    // Upper and lower case mixed up is by far the most common mistake.
-    const d = k.toLowerCase() === low ? 0 : distance(low, k.toLowerCase());
+    // Upper and lower case mixed up is by far the most common mistake, and two letters that changed places come next.
+    const d = k.toLowerCase() === low ? 0 : distance(low, k.toLowerCase()) - (sorted(k) === sorted(name) ? 0.5 : 0);
+    // In a word of three letters another letter makes another word: `pin` was not meant to be `sin`, and not `PINB` either.
+    if (d > 0 && name.length <= 3 && (distance(name, k) > Math.ceil(d) || (k.length <= name.length && sorted(k) !== sorted(name)))) continue;
     if (d < least) [best, least] = [k, d];
   }
   return best;
 }
+
+const sorted = (word: string): string => [...word].sort().join('');
 
 function distance(a: string, b: string): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);

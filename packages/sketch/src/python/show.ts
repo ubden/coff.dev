@@ -1,7 +1,7 @@
 import { Bound, Bytes, Class, Dict, DictView, digits, ELLIPSIS, Exc, Float, Fn, idOf, INDEX_ERROR, Instance, isInt, Iter, KEY_ERROR, MemoryView, Module, Native, NOT_IMPLEMENTED, NOT_IMPLEMENTED_ERROR, NumberList, OS_ERROR, PySet, raise, Range, RUNTIME_ERROR, Slice, Tuple, TYPE_ERROR, typeOf, VALUE_ERROR, type Named, type Value } from './value.ts';
 
-/** Calls a function of the program from inside of another job. Not there while nothing runs. */
-export const caller: { call?: ((fn: Value, args: Value[]) => Value) | undefined; family?: string | undefined } = {};
+/** Calls a function of the program from inside of another job. Not there while nothing runs: then `machine` is the one whose values are looked at. */
+export const caller: { call?: ((fn: Value, args: Value[]) => Value) | undefined; family?: string | undefined; machine?: unknown } = {};
 
 /** Names of the errors of the system, as `OSError` shows them. */
 export const ERRNO: Record<string, number> = {
@@ -85,7 +85,7 @@ function shown(v: Instance, names: string[]): string | undefined {
     const f = v.cls.find(name);
     if (f === undefined) continue;
     if (caller.call) return text(caller.call(f, [v]));
-    if (f instanceof Native) return text(f.run(undefined as never, v as never));
+    if (f instanceof Native) return text(f.run(caller.machine as never, v as never));
   }
   return undefined;
 }

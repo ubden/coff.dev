@@ -127,14 +127,17 @@ export abstract class Gfx {
     this.corners(x, y, x, y, r, color);
   }
 
-  /** Quarters of a circle around the centres of the corners: left and top, right and bottom. */
-  private corners(left: number, top: number, right: number, bottom: number, r: number, color: number): void {
+  /**
+   * Quarters of a circle around the centres of the corners: left and top, right and bottom. `which` adds up the
+   * quarters to draw: 1 for left above, 2 right above, 4 right below, 8 left below.
+   */
+  corners(left: number, top: number, right: number, bottom: number, r: number, color: number, which = 15): void {
     for (const [i, j] of this.arc(r))
       for (const [a, b] of [[i, j], [j, i]] as const) {
-        this.pixel(right + a, bottom + b, color);
-        this.pixel(right + a, top - b, color);
-        this.pixel(left - a, bottom + b, color);
-        this.pixel(left - a, top - b, color);
+        if (which & 4) this.pixel(right + a, bottom + b, color);
+        if (which & 2) this.pixel(right + a, top - b, color);
+        if (which & 8) this.pixel(left - a, bottom + b, color);
+        if (which & 1) this.pixel(left - a, top - b, color);
       }
   }
 
@@ -143,18 +146,18 @@ export abstract class Gfx {
     this.sides(x, x, y, r, 0, color);
   }
 
-  /** Fills the round sides of a disc, whose halves may be apart and longer by `more`. */
-  private sides(left: number, right: number, y: number, r: number, more: number, color: number): void {
+  /** Fills the round sides of a disc, whose halves may be apart and longer by `more`. `which` is 1 for the right one, 2 for the left one, 3 for both. */
+  sides(left: number, right: number, y: number, r: number, more: number, color: number, which = 3): void {
     let [px, py] = [0, r];
     for (const [i, j] of this.arc(r)) {
       // Every column only once, so that inverted colors come out right.
       if (i < j + 1) {
-        this.rect(right + i, y - j, 1, 2 * j + 1 + more, color);
-        this.rect(left - i, y - j, 1, 2 * j + 1 + more, color);
+        if (which & 1) this.rect(right + i, y - j, 1, 2 * j + 1 + more, color);
+        if (which & 2) this.rect(left - i, y - j, 1, 2 * j + 1 + more, color);
       }
       if (j !== py) {
-        this.rect(right + py, y - px, 1, 2 * px + 1 + more, color);
-        this.rect(left - py, y - px, 1, 2 * px + 1 + more, color);
+        if (which & 1) this.rect(right + py, y - px, 1, 2 * px + 1 + more, color);
+        if (which & 2) this.rect(left - py, y - px, 1, 2 * px + 1 + more, color);
         py = j;
       }
       px = i;
@@ -329,6 +332,8 @@ export const drawing: Functions = {
   'void fillScreen(uint16_t color)': (m: Machine, g: Gfx, c: number) => g.draw(m, () => g.rect(0, 0, g.width, g.height, c)),
   'void drawCircle(int16_t x, int16_t y, int16_t r, uint16_t color)': (m: Machine, g: Gfx, x: number, y: number, r: number, c: number) => g.draw(m, () => g.circle(x, y, r, c)),
   'void fillCircle(int16_t x, int16_t y, int16_t r, uint16_t color)': (m: Machine, g: Gfx, x: number, y: number, r: number, c: number) => g.draw(m, () => g.disc(x, y, r, c)),
+  'void drawCircleHelper(int16_t x, int16_t y, int16_t r, uint8_t which, uint16_t color)': (m: Machine, g: Gfx, x: number, y: number, r: number, which: number, c: number) => g.draw(m, () => g.corners(x, y, x, y, r, c, which)),
+  'void fillCircleHelper(int16_t x, int16_t y, int16_t r, uint8_t which, int16_t more, uint16_t color)': (m: Machine, g: Gfx, x: number, y: number, r: number, which: number, more: number, c: number) => g.draw(m, () => g.sides(x, x, y, r, more, c, which)),
   'void drawRoundRect(int16_t x, int16_t y, int16_t w, int16_t h, int16_t r, uint16_t color)': (m: Machine, g: Gfx, x: number, y: number, w: number, h: number, r: number, c: number) => g.draw(m, () => g.round(x, y, w, h, r, c)),
   'void fillRoundRect(int16_t x, int16_t y, int16_t w, int16_t h, int16_t r, uint16_t color)': (m: Machine, g: Gfx, x: number, y: number, w: number, h: number, r: number, c: number) => g.draw(m, () => g.roundDisc(x, y, w, h, r, c)),
   'void drawTriangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2, uint16_t color)': (m: Machine, g: Gfx, a: number, b: number, c: number, d: number, e: number, f: number, k: number) => g.draw(m, () => g.triangle(a, b, c, d, e, f, k)),

@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { Bench, buildNets, solveCircuit, validateKit, validateLesson, waveOf, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
+import { Bench, buildNets, deskBox, solveCircuit, validateKit, validateLesson, waveOf, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -46,6 +46,19 @@ describe('every lesson', () => {
           expect([lesson.id, state, solved.settled, solved.short, solved.overloads]).toEqual([lesson.id, state, true, undefined, []]);
         }
       }
+    }
+  });
+
+  it('has no two parts on the same place of the desk', () => {
+    for (const { lesson } of lessons) {
+      const boxes = lesson.project.items.flatMap((p) => (items.get(p.item)!.category === 'breadboard' ? [] : [{ uid: p.uid, box: deskBox(p, items.get(p.item)!) }]));
+      for (const [i, { uid, box: [x, y, w, h] }] of boxes.entries())
+        for (const other of boxes.slice(0, i)) {
+          const [ox, oy, ow, oh] = other.box;
+          // Parts in rows side by side touch: a resistor next to a digit lies 0.7 mm above its edge.
+          const both = Math.min(x + w, ox + ow) - Math.max(x, ox) > 0.7 && Math.min(y + h, oy + oh) - Math.max(y, oy) > 0.7;
+          expect(both ? [lesson.id, other.uid, uid] : []).toEqual([]);
+        }
     }
   });
 
@@ -131,8 +144,10 @@ describe('circuits without a program do what their lesson says', () => {
     const c = start('dark-light');
     const at = (turned: number) => (c.hold({ ldr: { turned } }), c.run(0.01), c.milliamps('led'));
     expect(at(0)).toBeGreaterThan(5);
-    expect(at(0.5)).toBeGreaterThan(0.1);
-    expect(at(0.5)).toBeLessThan(1);
+    // 10 lux is the second of its six steps.
+    expect(at(0.2)).toBeGreaterThan(0.1);
+    expect(at(0.2)).toBeLessThan(1);
+    expect(at(0.4)).toBeLessThan(0.001);
     expect(at(1)).toBeLessThan(0.001);
   });
   it('stairs-light: 5 seconds after a touch', () => {

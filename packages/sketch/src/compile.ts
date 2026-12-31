@@ -115,7 +115,7 @@ export function charsText(m: Machine, r: unknown): string {
 /** What the board does between two rounds of loop(). */
 const between: Native = (m) => {
   m.time += m.world.chip.kind === 'avr' ? 0.4 : 2;
-  m.round?.();
+  m.anew();
 };
 const boxed: Native = (_m, v: unknown) => new Ref([v], 0);
 /** Lays a fresh value at an address. */
@@ -2737,7 +2737,9 @@ class Compiler {
       const list = table.get(of.name);
       if (!list) {
         const near = closest(of.name, table.keys());
-        return fail(of.at, `"${typeName(t)}" içinde "${of.name}" ${near ? `yok. "${near}" mi demek istedin?` : 'burada yok.'}`, `"${typeName(t)}" has no "${of.name}" here.${near ? ` Did you mean "${near}"?` : ''}`);
+        // The name that stands in the program. Nobody wrote "HardwareSerial".
+        const owner = of.of.k === 'name' ? of.of.name : typeName(t);
+        return fail(of.at, `"${owner}" içinde "${of.name}" ${near ? `yok. "${near}" mi demek istedin?` : 'burada yok.'}`, `"${owner}" has no "${of.name}" here.${near ? ` Did you mean "${near}"?` : ''}`);
       }
       const s = this.pick(list, args);
       if (!s) return this.wrongArgs(of.at, of.name, list.map((x) => x.params.map((p) => p.name)), args);

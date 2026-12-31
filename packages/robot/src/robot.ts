@@ -3,7 +3,7 @@ import type { Cube } from '@coff/project';
 import { aimsOf, faceOf, walk, type Aim } from './aims.ts';
 import { Cover } from './cover.ts';
 import { PLATES, type Eye, type Fit, type Lamp } from './fit.ts';
-import { keep, looseOf, settle, type Loose } from './cubes.ts';
+import { blockAt, keep, looseOf, settle, type Loose } from './cubes.ts';
 import { fenceOf, type Place } from './places.ts';
 import { awayFrom, blockOf, degrees, radians, rayAt, type Block, type Hit } from './shapes.ts';
 
@@ -269,7 +269,7 @@ export abstract class Robot {
     switch (eye.kind) {
       case 'sonar':
       case 'beam':
-        return this.sense(eye, { centimetres: this.look(from, eye.kind) / 10 }, 0.1);
+        return this.sense(eye, { centimetres: this.look(from, eye.kind, this.level(eye)) / 10 }, 0.1);
       case 'floor':
         return this.sense(eye, { white: this.white(from.x, from.y) }, 1);
       case 'gyro':
@@ -289,7 +289,7 @@ export abstract class Robot {
   /** What a light sensor makes of so many lux. */
   protected lit(eye: Eye, lux: number): Reading {
     const { varies } = eye.item;
-    return varies ? { turned: Math.round(shareAt(varies.steps, lux) * 1000) / 1000 } : this.sense(eye, { lux }, lux < 20 ? 0.1 : 1);
+    return varies ? { turned: Math.round(shareAt(varies.steps, lux) * 1e4) / 1e4 } : this.sense(eye, { lux }, lux < 20 ? 0.1 : 1);
   }
 
   /** The light that the floor sends back at this place. */
@@ -305,12 +305,17 @@ export abstract class Robot {
     return !!this.place.open && (x < 0 || y < 0 || x > w || y > h);
   }
 
+  /** How high a distance sensor sits above the floor. */
+  protected level(eye?: Eye): number {
+    return this.z + this.high + PLATES[this.fit.body].up + (eye?.neck ? 32 : 10);
+  }
+
   /** What a distance sensor looks at: where it is, then the ends of its rays from the right to the left. */
   sees(eye: Eye, bearing: (uid: string) => number, rays: number): Spot[] {
     const kind = eye.kind as 'sonar' | 'beam';
     const from = this.eye(eye, bearing);
-    const z = this.z + this.high + PLATES[this.fit.body].up + (eye.neck ? 32 : 10);
-    const ends = this.fan(from, kind, rays).map((hit, i): Spot => {
+    const z = this.level(eye);
+    const ends = this.fan(from, kind, rays, z).map((hit, i): Spot => {
       const at = from.a + radians(CONE[kind]) * ((2 * i) / (rays - 1) - 1);
       const far = Math.min(hit?.distance ?? Infinity, 4000);
       return [from.x + Math.cos(at) * far, from.y + Math.sin(at) * far, z];
@@ -319,12 +324,15 @@ export abstract class Robot {
   }
 
   /** Millimetres to the nearest thing. Infinity when nothing comes back. */
-  look(from: Pose, kind: 'sonar' | 'beam'): number {
-    return Math.min(...this.fan(from, kind, 7).map((hit) => (hit && (kind === 'beam' || hit.straight >= ECHO) ? hit.distance : Infinity)));
+  look(from: Pose, kind: 'sonar' | 'beam', level = this.level()): number {
+    return Math.min(...this.fan(from, kind, 7, level).map((hit) => (hit && (kind === 'beam' || hit.straight >= ECHO) ? hit.distance : Infinity)));
   }
 
   /** What stands in the way of a number of rays, from the right to the left edge of what a distance sensor sees. */
-  fan({ x, y, a }: Pose, kind: 'sonar' | 'beam', rays: number): (Hit | undefined)[] {
+  fan({ x, y, a }: Pose, kind: 'sonar' | 'beam', rays: number, level = this.level()): (Hit | undefined)[] {
+    // What it notices gets higher and lower with the distance as well: a low box close by lies below that.
+    const rise = Math.tan(radians(CONE[kind]));
+    const boxes = this.cubes.map((c) => ({ block: blockAt(c), low: c.z, high: c.z + c.cube.size }));
     return Array.from({ length: rays }, (_, i) => {
       const at = a + radians(CONE[kind]) * ((2 * i) / (rays - 1) - 1);
       const [dx, dy] = [Math.cos(at), Math.sin(at)];
@@ -332,6 +340,10 @@ export abstract class Robot {
       for (const b of this.blocks) {
         const hit = rayAt(b, x, y, dx, dy);
         if (hit && hit.distance < (first?.distance ?? Infinity)) first = hit;
+      }
+      for (const { block, low, high } of boxes) {
+        const hit = rayAt(block, x, y, dx, dy);
+        if (hit && hit.distance < (first?.distance ?? Infinity) && high > level - hit.distance * rise && low < level + hit.distance * rise) first = hit;
       }
       return first;
     });
@@ -341,7 +353,11 @@ export abstract class Robot {
   white(x: number, y: number): number {
     if (this.beyond(x, y)) return 0;
     let black = 0;
-    for (const { points, closed, width, look } of this.place.stripes) if (!look) black = Math.max(black, clamp((width / 2 + SPOT - awayFrom(points, !!closed, x, y)) / (2 * SPOT), 0, 1));
+    for (const { points, closed, width, look } of this.place.stripes) {
+      const covers = clamp((width / 2 + SPOT - awayFrom(points, !!closed, x, y)) / (2 * SPOT), 0, 1);
+      // What comes later in the list lies on top and hides what is below.
+      black = look ? Math.min(black, 1 - covers) : Math.max(black, covers);
+    }
     return FLOOR + (LINE - FLOOR) * black;
   }
 

@@ -2,8 +2,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { Bench, type AllHands, type Hands, type Lesson, type Project } from '@coff/project';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { boardOf, build, Rig } from '../src/index.ts';
+import { Machine } from '../src/machine.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const read = <T>(file: string): T => JSON.parse(readFileSync(file, 'utf8')) as T;
@@ -206,6 +207,85 @@ describe('a program and its pins', () => {
     const rig = new Rig(bench, programs);
     rig.run(0.31);
     expect(rig.controllers[1]!.text).toBe('123456');
+  });
+
+  describe('a loop that only waits', () => {
+    const bare = circuit('arduino/uno-r3', {});
+    const press = itemOf('generic/push-button-6mm').contacts![0]!;
+    const button = circuit('arduino/uno-r3', { k: { item: 'generic/push-button-6mm', to: { [press[0]]: 'D2', [press[1]]: 'GND1' } } });
+    /** The text of a program, and how often it asked for something that had not changed. */
+    const wait = (loop: string, seconds: number) => {
+      const looks = vi.spyOn(Machine.prototype, 'same');
+      const { rig, board } = start(bare, `unsigned long last = 0; long n = 0;\nvoid setup() { Serial.begin(115200); }\nvoid loop() { ${loop} }`);
+      rig.run(seconds);
+      const often = looks.mock.calls.length;
+      looks.mockRestore();
+      return { text: board.text, often };
+    };
+
+    it('comes to its moment without going through every round', () => {
+      const each = 'if (millis() - last < 100) return; last = millis(); Serial.println(last);';
+      const quick = wait(each, 1);
+      // The count makes every round a new one.
+      const slow = wait(`n++; ${each}`, 1);
+      expect(quick.text).toBe(slow.text);
+      expect(quick.text.trim().split(/\s+/)).toHaveLength(9);
+      expect(quick.often).toBeLessThan(slow.often / 20);
+      expect(wait('', 1).often).toBeLessThan(3000);
+    });
+
+    it('waits as quickly for a button that lights a lamp, and for letters', () => {
+      const tell = (each: string) => {
+        const looks = vi.spyOn(Machine.prototype, 'same');
+        const { rig, board, hands } = start(button, `int state = 0; int was = 0; long n = 0;\nvoid setup() { Serial.begin(9600); pinMode(2, INPUT_PULLUP); pinMode(13, OUTPUT); }\nvoid loop() { ${each} state = digitalRead(2);\n if (state == HIGH) digitalWrite(13, LOW); else digitalWrite(13, HIGH);\n if (state != was) { was = state; Serial.println(millis()); }\n if (Serial.available()) { Serial.write(Serial.read()); Serial.println(millis()); } }`);
+        rig.run(0.1);
+        hands({ k: { closed: [0] } });
+        rig.run(0.1);
+        board.send('a');
+        rig.run(0.1);
+        hands({});
+        rig.run(0.1);
+        const often = looks.mock.calls.length;
+        looks.mockRestore();
+        return { text: board.text, often };
+      };
+      const [quick, slow] = [tell(''), tell('n++;')];
+      expect(quick.text).toBe(slow.text);
+      expect(quick.text).toMatch(/^0\s+10\d\s+a20\d\s+20\d\s+30\d\s+$/);
+      expect(quick.often).toBeLessThan(slow.often / 20);
+    });
+
+    it('hears every letter that another line sends', () => {
+      const loop = circuit('espressif/esp32-devkitc-v4', { r: { item: 'generic/resistor', props: { ohms: 100 }, to: { 1: 'GPIO17', 2: 'GPIO16' } } });
+      const { rig, board } = start(loop, 'int n = 0; unsigned long last = 0;\nvoid setup() { Serial.begin(115200); Serial2.begin(9600, SERIAL_8N1, 16, 17); }\nvoid loop() { if (millis() - last >= 20) { last = millis(); Serial2.print(n++); }\n while (Serial2.available()) { Serial.write(Serial2.read()); Serial.print(millis() % 20); Serial.print(" "); } }');
+      rig.run(0.15);
+      // One letter at 9600 baud is on its way for a little more than a millisecond.
+      expect(board.text.trim()).toBe('01 11 21 31 41 51 61');
+    });
+
+    it('goes through every round that does something', () => {
+      const rounds = Number(wait('n++; if (millis() < 100) return; Serial.print(n); while (1);', 0.2).text);
+      expect(rounds).toBeGreaterThan(10_000);
+      const inside = Number(wait('long k = 0; while (millis() < 100) k++; Serial.print(k); while (1);', 0.2).text);
+      expect(inside).toBeGreaterThan(10_000);
+    });
+
+    it('still sees a button, a call from outside and a timer', () => {
+      const asks = start(button, 'void setup() { Serial.begin(115200); pinMode(2, INPUT_PULLUP); }\nvoid loop() { if (digitalRead(2)) return; Serial.print(millis()); while (1); }');
+      const called = start(button, 'volatile bool hit = false; void on() { hit = true; }\nvoid setup() { Serial.begin(115200); pinMode(2, INPUT_PULLUP); attachInterrupt(0, on, FALLING); }\nvoid loop() { if (!hit) return; Serial.print(millis()); while (1); }');
+      for (const { rig, board, hands } of [asks, called]) {
+        rig.run(0.2);
+        expect(board.text).toBe('');
+        hands({ k: { closed: [0] } });
+        rig.run(0.01);
+        expect(Number(board.text)).toBeGreaterThanOrEqual(199);
+        expect(Number(board.text)).toBeLessThanOrEqual(202);
+      }
+      // 16 MHz / 8 / 200: ten thousand calls a second.
+      const timer = start(bare, 'volatile long n = 0;\nISR(TIMER1_COMPA_vect) { n++; }\nvoid setup() { Serial.begin(115200); TCCR1A = 0; TCCR1B = _BV(WGM12) | _BV(CS11); OCR1A = 199; TIMSK1 = _BV(OCIE1A); }\nvoid loop() { if (millis() < 100) return; Serial.print(n); while (1); }');
+      timer.rig.run(0.15);
+      expect(Math.abs(Number(timer.board.text) - 1000)).toBeLessThan(5);
+    });
   });
 
   it('fits every board that runs sketches', () => {

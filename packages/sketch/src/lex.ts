@@ -31,6 +31,8 @@ export interface Lexed {
 }
 
 const OPS = ['<<=', '>>=', '...', '->', '++', '--', '<<', '>>', '<=', '>=', '==', '!=', '&&', '||', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '::', '+', '-', '*', '/', '%', '=', '<', '>', '!', '~', '&', '|', '^', '?', ':', ';', ',', '.', '(', ')', '[', ']', '{', '}', '#'];
+/** C++ has words for these signs too: `if (dark and late)`. */
+const SPOKEN = new Map([['and', '&&'], ['or', '||'], ['not', '!']]);
 const BRACKETS: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
 const ESCAPES: Record<string, number> = { n: 10, t: 9, r: 13, '0': 0, '\\': 92, "'": 39, '"': 34, a: 7, b: 8, f: 12, v: 11, '?': 63, e: 27 };
 
@@ -89,7 +91,8 @@ function scan(code: string, line: number, out: Token[], col0 = 1): void {
         for (; i < stop; i++) if (code[i] === '\n') newLine(i);
         continue;
       }
-      out.push({ kind: 'name', text: word, ...spot(i, word.length) });
+      const sign = SPOKEN.get(word);
+      out.push(sign ? { kind: 'op', text: sign, ...spot(i, word.length) } : { kind: 'name', text: word, ...spot(i, word.length) });
       i += word.length;
       continue;
     }
@@ -320,21 +323,27 @@ function openComment(code: string): boolean {
 /** Finds a bracket without its partner. The indentation often shows where it is missing. */
 function brackets(tokens: Token[]): void {
   const open: Token[] = [];
-  for (const t of tokens) {
+  /** `= {`: values and no block. A semicolon ends them, whatever the brackets below look like. */
+  const values = new Set<Token>();
+  const never = (t: Token): never => {
+    const missing = Object.keys(BRACKETS).find((k) => BRACKETS[k] === t.text)!;
+    return fail(t, `Bu "${t.text}" kapanmıyor: "${missing}" eksik.`, `This "${t.text}" is never closed: a "${missing}" is missing.`);
+  };
+  for (const [i, t] of tokens.entries()) {
     if (t.kind !== 'op') continue;
+    if (t.text === ';' && values.has(open.at(-1)!)) never(open.at(-1)!);
+    if (t.text === '{' && tokens[i - 1]?.text === '=') values.add(t);
     if ('([{'.includes(t.text)) open.push(t);
     else if (t.text in BRACKETS) {
       const last = open.pop();
       if (last?.text === BRACKETS[t.text]) continue;
-      if (!last) fail(t, `Fazladan bir "${t.text}" var. Bunun açılan bir eşi yok.`, `There is one "${t.text}" too many. Nothing opens it.`);
-      const missing = Object.keys(BRACKETS).find((k) => BRACKETS[k] === last.text)!;
-      fail(last, `Bu "${last.text}" kapanmıyor: "${missing}" eksik.`, `This "${last.text}" is never closed: a "${missing}" is missing.`);
+      // `delay(5));` has one too many. It does not mean that the block around it is never closed.
+      if (!last || (t.text !== '}' && !open.some((o) => o.text === BRACKETS[t.text]))) fail(t, `Fazladan bir "${t.text}" var. Bunun açılan bir eşi yok.`, `There is one "${t.text}" too many. Nothing opens it.`);
+      never(last);
     }
   }
   const last = open.at(-1);
-  if (!last) return;
-  const missing = Object.keys(BRACKETS).find((k) => BRACKETS[k] === last.text)!;
-  fail(last, `Bu "${last.text}" kapanmıyor: "${missing}" eksik.`, `This "${last.text}" is never closed: a "${missing}" is missing.`);
+  if (last) never(last);
 }
 
 /** Works out the condition of an #if. */

@@ -726,8 +726,8 @@
         "en": "Clear the ring"
       },
       "text": {
-        "tr": "Elektrik ver ve \"Üstten\" düğmesine bas. Robot önce önündeki kutuyu iter, sonra döner ve sıradakine gider. Kutunun ortasına vuramazsa kutu yana kayar, robot onu sonraki turlarda yakalar. Burada beş kutunun hepsi iki dakikadan kısa sürede dışarıdadır. Gerçek halka için açık renkli bir yere 3 cm geniş siyah bantla 1 metreden biraz büyük bir daire yap, içine boş karton kutular koy. Robot geri gelince ortada durmuyorsa BACK sayısını değiştir.",
-        "en": "Turn the power on and press \"From above\". The robot first pushes the box in front of it, then turns and goes for the next one. If it does not hit the middle of a box, the box slips to the side and the robot gets it on a later round. Here all five boxes are outside in less than two minutes. For a real ring, stick a circle a little wider than 1 metre on a light floor with black tape 3 cm wide and put empty cardboard boxes inside. If the robot does not come back to the middle, change the number BACK."
+        "tr": "Elektrik ver ve \"Üstten\" düğmesine bas. Robot önce önündeki kutuyu iter, sonra döner ve sıradakine gider. Kutunun kenarına vurursa kutu yana kayar, robot onu sonraki turlarda yakalar. Burada beş kutunun hepsi 20 saniyeden kısa sürede dışarıdadır. Gerçek halka için açık renkli bir yere 3 cm geniş siyah bantla 1 metreden biraz büyük bir daire yap, içine boş karton kutular koy. Robot geri gelince ortada durmuyorsa BACK sayısını değiştir.",
+        "en": "Turn the power on and press \"From above\". The robot first pushes the box in front of it, then turns and goes for the next one. If it only hits the edge of a box, the box slips to the side and the robot gets it on a later round. Here all five boxes are outside in less than 20 seconds. For a real ring, stick a circle a little wider than 1 metre on a light floor with black tape 3 cm wide and put empty cardboard boxes inside. If the robot does not come back to the middle, change the number BACK."
       }
     }
   ],

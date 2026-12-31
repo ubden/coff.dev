@@ -52,8 +52,9 @@ export function build(source: string, item: Item, language: Language = 'arduino'
 
 /** Seconds that go by between two looks at the other boards. */
 const SLICE = 1e-3;
-/** Microseconds a program may be ahead of the circuit when it reads a pin. */
+/** Microseconds a program may be ahead of the circuit when it reads a pin. Where nothing moves in the circuit, there is nothing to miss. */
 const AHEAD = 12;
+const CALM = 1000;
 /** Characters of the serial monitor that are kept. */
 const ROOM = 60_000;
 
@@ -92,6 +93,7 @@ export class Controller implements World {
   private again = false;
   private why: [] | [key: string, tr: string, en: string] = [];
   private readonly last = new Map<number, 0 | 1>();
+  calm = false;
   private seed = 1;
 
   constructor(rig: Rig, uid: string, item: Item, program: Program) {
@@ -126,6 +128,10 @@ export class Controller implements World {
   /** Seconds since the start of the program. */
   get time(): number {
     return this.machine.time / 1e6;
+  }
+
+  get changes(): number {
+    return this.rig.changes;
   }
 
   /** Second of the circuit up to which the program has run. */
@@ -212,7 +218,7 @@ export class Controller implements World {
     const { bench } = this.rig;
     const ids = this.board.ids.get(pin);
     if (!ids || !this.board.ground) return undefined;
-    if (this.start + this.machine.time / 1e6 - bench.time > AHEAD * 1e-6) this.sync(this.machine.time);
+    if (this.start + this.machine.time / 1e6 - bench.time > (bench.still ? CALM : AHEAD) * 1e-6) this.sync(this.machine.time);
     for (const id of ids) {
       const v = bench.probe(this.uid, id, this.board.ground);
       if (v !== undefined) return v;
@@ -222,7 +228,7 @@ export class Controller implements World {
     const hand = this.hands.get(ids[0]!);
     if (hand === undefined) return !button?.pulled ? undefined : button.high ? 0 : this.chip.volts;
     if (isFlat(hand)) return hand.volts;
-    if (isPulse(hand)) return (bench.time * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
+    if (isPulse(hand)) return (this.at * hand.hertz) % 1 < hand.duty ? this.chip.volts : 0;
     return hand === 'high' || hand === 'up' ? this.chip.volts : 0;
   }
 
@@ -238,6 +244,7 @@ export class Controller implements World {
     if (v === undefined) now = Math.sin(this.machine.time * 3.14159e-4 + pin) + 0.8 * (this.chance() - 0.5) > 0 ? 1 : 0;
     else now = v >= this.board.high ? 1 : v <= this.board.low ? 0 : (this.last.get(pin) ?? (v > (this.board.high + this.board.low) / 2 ? 1 : 0));
     this.last.set(pin, now);
+    this.calm = v !== undefined && this.rig.bench.still && !isPulse(this.hands.get(this.board.ids.get(pin)![0]!));
     return now;
   }
 

@@ -8,10 +8,19 @@ const KINDS = [['boards', 'board.json'], ['parts', 'part.json']] as const;
 /** Brand and model, as a folder. Nothing that leads out of the catalogue. */
 const ID = /^[a-z0-9-]+\/[a-z0-9][a-z0-9.-]*$/;
 
+interface Words {
+  /** Its own names, the same with what others call it, and the rest of what is written about it. */
+  own: string[];
+  names: string[];
+  rest: string;
+}
+
 /** The catalogue on the disk. A circuit only reads what it needs, a search reads all of it. */
 export class Shelf {
   private readonly known = new Map<string, Item>();
   private everything: Item[] | undefined;
+  /** What a search looks at, folded once: that takes longer than the search itself. */
+  private readonly folded = { tr: new Map<Item, Words>(), en: new Map<Item, Words>() };
   private readonly root: string;
 
   constructor(root = ROOT) {
@@ -47,13 +56,21 @@ export class Shelf {
     ));
   }
 
+  private words(item: Item, lang: Lang): Words {
+    const known = this.folded[lang].get(item);
+    if (known) return known;
+    const own = [item.name, `${item.brand} ${item.name}`, titleOf(item)[lang], item.id].map(fold);
+    const names = [...own, ...(item.aliases ?? []).map(fold)];
+    const words = { own, names, rest: fold([item.chip ?? '', item.category, item.summary.tr, item.summary.en, titleOf(item).tr, titleOf(item).en].join(' ')) };
+    this.folded[lang].set(item, words);
+    return words;
+  }
+
   /** Items that hold every word in their name, their other names, their chip or their description, the best first. */
   find(words: string, { lang, kind }: { lang: Lang; kind?: Item['kind'] | undefined }): Item[] {
     const wanted = fold(words).split(/\s+/).filter(Boolean);
     const score = (item: Item): number => {
-      const own = [item.name, `${item.brand} ${item.name}`, titleOf(item)[lang], item.id].map(fold);
-      const names = [...own, ...(item.aliases ?? []).map(fold)];
-      const rest = fold([item.chip ?? '', item.category, item.summary.tr, item.summary.en, titleOf(item).tr, titleOf(item).en].join(' '));
+      const { own, names, rest } = this.words(item, lang);
       if (!wanted.every((w) => names.some((n) => n.includes(w)) || rest.includes(w))) return 0;
       const whole = wanted.join(' ');
       // What stands in brackets behind a title only tells which one it is. A name counts more than what others call it or compare it with.

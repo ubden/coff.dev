@@ -522,6 +522,14 @@ void loop() { ${loop} }`;
     expect([fine, rough]).toEqual(['9.17', '6.67']);
   });
 
+  it('is asked again and again whether it is ready, and answers at the same moments as in a busy program', () => {
+    const each = 'if (!lightMeter.measurementReady()) return; lightMeter.readLightLevel(); Serial.println(millis());';
+    const quiet = lamp(source('Wire.begin(); lightMeter.begin();', each)).run(1);
+    const busy = lamp(source('Wire.begin(); lightMeter.begin();', `n++; ${each}`, 'lightMeter; long n')).run(1);
+    expect(quiet.text.split('\n').length).toBeGreaterThan(5);
+    expect(quiet.text).toBe(busy.text);
+  });
+
   it('measures longer in the dark', () => {
     const t = lamp(source('Wire.begin(); lightMeter.begin(); lightMeter.setMTreg(138); delay(250);'), 1).run(0.4);
     // Twice the time gives two counts instead of one.

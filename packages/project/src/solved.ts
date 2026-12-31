@@ -76,9 +76,11 @@ export function meanOf(list: readonly Solved[]): Solved {
     return read(last) === undefined && known.length < list.length / 2 ? undefined : known.reduce((a, b) => a + b, 0) / known.length;
   };
   const worst = new Map<string, Overload>();
+  // Capacitors that fill ask a supply for a lot, but only for a moment. That harms nothing.
+  const lasts = (o: Overload) => o.kind !== 'rail' || list.filter((s) => s.overloads.some((x) => x.kind === 'rail' && x.uid === o.uid && x.pin === o.pin)).length >= list.length / 2;
   for (const o of list.flatMap((s) => s.overloads)) {
     const key = `${o.uid} ${o.kind} ${o.pin ?? ''}`;
-    if (!(worst.get(key)?.value! >= o.value)) worst.set(key, o);
+    if (!(worst.get(key)?.value! >= o.value) && lasts(o)) worst.set(key, o);
   }
   return {
     ...last,

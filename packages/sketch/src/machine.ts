@@ -82,6 +82,10 @@ export interface World {
   drive(pin: number, hand: PinHand | undefined): void;
   /** 1 or 0 as the chip reads it. */
   level(pin: number): 0 | 1;
+  /** What it read last stays as it is until somebody else changes something. */
+  readonly calm?: boolean;
+  /** Counts what the program did to its pins. */
+  readonly changes?: number;
   /** Volts on a pin. Undefined when nothing holds it. */
   volts(pin: number): number | undefined;
   /** Volts on the pin AREF, on the boards that have one. */
@@ -120,6 +124,8 @@ export interface Chip {
   volts: number;
   adcBits: number;
   adcVolts: number;
+  /** The number of A0 on boards that also take a plain 0 for it. */
+  a0?: number;
   /** Pins of I2C and SPI when the program names none. */
   lines: { sda?: number; scl?: number; sda1?: number; scl1?: number; mosi?: number; miso?: number; sck?: number; ss?: number };
   /** Pins of its serial lines by their number. The first one is there when `Serial` also goes over pins, not only over USB. */
@@ -127,6 +133,9 @@ export interface Chip {
   /** The ESP32 has a second number for the pin of its colour light: digitalWrite with it makes the light white. */
   rgb?: { alias: number; pin: number; order?: 'RGB' | undefined } | undefined;
 }
+
+/** The pin that `analogRead` measures with this number: analogRead(0) means A0 on many boards. */
+export const analogPin = ({ pins, a0 }: Chip, n: number): number => (a0 !== undefined && !pins.get(n)?.analog && pins.get(n + a0)?.analog ? n + a0 : n);
 
 /** Numbers of the pins of a serial line. */
 export interface SerialPins {
@@ -318,6 +327,17 @@ export class Machine {
   stepping = false;
   /** It stands in front of `line` until `goOn`. */
   halted = false;
+  /**
+   * For loops that only wait: how often a library looked at something that stays as it is, and until when it does.
+   * `spun`: the end of the loop that came last. Since then the program changed something (`busy`), or only something in its own
+   * function (`own`), which is gone when loop() starts anew (`fresh`).
+   */
+  private looks = 0;
+  private due = Infinity;
+  private spun = -1;
+  private busy = true;
+  private own = true;
+  private fresh = false;
 
   constructor(code: Code, world: World, kind: 'avr' | 'fast' = 'avr') {
     this.code = code;
@@ -326,6 +346,19 @@ export class Machine {
     this.depth = kind === 'avr' ? 120 : 900;
     this.globals = new Array(code.globals).fill(0);
     this.sp = code.locals;
+  }
+
+  /** A function of a library changed nothing, and it gives the same answer until this moment. */
+  same(until = Infinity): void {
+    this.looks++;
+    if (until < this.due) this.due = until;
+  }
+
+  /** A round of loop() is over. */
+  anew(): void {
+    this.fresh = true;
+    if (this.round) this.round();
+    else this.same();
   }
 
   /** Has the program call one of its functions as soon as it can. */
@@ -348,6 +381,7 @@ export class Machine {
   change(to: Strand): Strand {
     const { stack, frames, pc, sp, fp, fn, wait } = this;
     ({ stack: this.stack, frames: this.frames, pc: this.pc, sp: this.sp, fp: this.fp, fn: this.fn, wait: this.wait } = to);
+    this.busy = true;
     return { stack, frames, pc, sp, fp, fn, wait };
   }
   /** Starts a function here. `end`: what happens after its last word. */
@@ -476,6 +510,7 @@ export class Machine {
       // The function may have let others in itself.
       this.masked = Math.max(0, this.masked - 1);
       this.wait = frame.wait;
+      this.busy = true;
     }
     frame.end?.();
   }
@@ -492,7 +527,7 @@ export class Machine {
   private steps(until: number): void {
     const { stack, globals, cost } = this;
     const { ops, consts, functions, natives } = this.code;
-    let { pc, sp, fp, time } = this;
+    let { pc, sp, fp, time, busy, own } = this;
     const stops = this.stops.size ? this.stops : undefined;
     let left = 20_000;
     /** Keeps the fields in step with the local copies, for messages and for the libraries. */
@@ -501,6 +536,8 @@ export class Machine {
       this.sp = sp;
       this.fp = fp;
       this.time = time;
+      this.busy = busy;
+      this.own = own;
     };
     try {
       while (time < until) {
@@ -527,13 +564,20 @@ export class Machine {
             break;
           case Op.STORE:
             stack[fp + ops[pc++]!] = stack[--sp];
+            own = true;
             break;
           case Op.GLOAD:
             stack[sp++] = globals[ops[pc++]!];
             break;
-          case Op.GSTORE:
-            globals[ops[pc++]!] = stack[--sp];
+          case Op.GSTORE: {
+            const at = ops[pc++]!;
+            const v = stack[--sp];
+            // Many programs keep what they read in a variable: the same value again is no change.
+            if (globals[at] === v) break;
+            globals[at] = v;
+            busy = true;
             break;
+          }
           case Op.REF:
             stack[sp++] = new Ref(stack, fp + ops[pc++]!);
             break;
@@ -576,6 +620,7 @@ export class Machine {
               this.range(list, i);
             }
             list[i] = v;
+            busy = true;
             if (op === Op.SETK) stack[sp++] = v;
             break;
           }
@@ -734,12 +779,22 @@ export class Machine {
           case Op.INCL: {
             const at = fp + ops[pc++]!;
             stack[at] = wrap((stack[at] as number) + ops[pc++]!, ops[pc++]!);
+            own = true;
             break;
           }
-          case Op.JMP:
-            pc = ops[pc]!;
+          case Op.JMP: {
+            const to = ops[pc]!;
+            if (to < pc) {
+              // A whole round changed nothing, so the next ones do the same until something else does.
+              if (this.spun === pc && !busy && (!own || this.fresh)) time = Math.max(time, Math.min(until, this.due));
+              this.spun = pc;
+              this.due = Infinity;
+              busy = own = this.fresh = false;
+            }
+            pc = to;
             if (--left < 0) return;
             break;
+          }
           case Op.JZ:
             pc = stack[--sp] ? pc + 1 : ops[pc]!;
             break;
@@ -785,7 +840,7 @@ export class Machine {
           case Op.RETV:
             save();
             this.leave(op === Op.RETV);
-            ({ pc, sp, fp } = this);
+            ({ pc, sp, fp, busy } = this);
             if (this.wait) return;
             // The next one that waits comes soon, but the program itself has to get on as well.
             if (this.waits && !this.masked) until = Math.min(until, time + 1);
@@ -797,8 +852,10 @@ export class Machine {
             sp -= n;
             save();
             const began = time;
+            const { looks } = this;
             const v = n < 6 ? f(this, stack[sp], n > 1 ? stack[sp + 1] : undefined, n > 2 ? stack[sp + 2] : undefined, n > 3 ? stack[sp + 3] : undefined, n > 4 ? stack[sp + 4] : undefined) : f(this, ...stack.slice(sp, sp + n));
             time = this.time;
+            if (this.looks === looks) busy = true;
             if (this.wait) {
               this.wait.silent = op === Op.NATIVEV;
               return;
@@ -822,6 +879,7 @@ export class Machine {
           case Op.INTO: {
             const from = stack[--sp];
             into(stack[--sp] as unknown[], from as unknown[]);
+            busy = true;
             break;
           }
           case Op.MOVE: {

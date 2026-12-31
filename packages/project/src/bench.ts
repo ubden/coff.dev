@@ -262,6 +262,8 @@ export class Bench {
   still = false;
 
   private readonly present: { placed: Placed; item: Item }[];
+  /** What each sensor feels as long as nobody changes it. */
+  private readonly usual: ReadonlyMap<string, ReadonlyMap<string, number>>;
   private readonly nets;
   private readonly loose = new Map<string, number>();
   private readonly touched: ReadonlySet<string>;
@@ -311,6 +313,8 @@ export class Bench {
   private readonly moved: Float64Array;
   private readonly base: Equations;
   private readonly sum: Equations;
+  /** The zeros for which the equations were taken apart. */
+  private splitAt: string | undefined;
   private step = 1e-4;
   private soft = true;
   private sudden = true;
@@ -373,6 +377,7 @@ export class Bench {
       const item = items.get(placed.item);
       return item && item.category !== 'breadboard' ? [{ placed, item }] : [];
     });
+    this.usual = new Map(this.present.map(({ placed, item }) => [placed.uid, new Map((item.senses ?? []).map((s) => [s.id, senseOf(s).start]))]));
     this.hands = hands;
     const wireEnds = new Set(project.wires.flatMap((w) => [pinKey(...w.from), pinKey(...w.to)]));
     for (const { placed, item } of this.present) if (!broken.has(placed.uid)) this.build(placed, item, wireEnds, off?.get(placed.uid) ?? 1);
@@ -501,6 +506,29 @@ export class Bench {
       this.zeroOf.set(root, z);
       this.fixed[z] = 1;
     }
+    this.split();
+  }
+
+  /** What only a zero joins can be worked out alone, for example the pins of a board that lead to different parts. */
+  private split(): void {
+    const { fixed, count } = this;
+    const zeros = [...this.zeroOf.values()].sort((a, b) => a - b);
+    if (`${zeros}` === this.splitAt) return;
+    this.splitAt = `${zeros}`;
+    const links = new Links(count);
+    for (const { nodes } of this.parts) {
+      const free = nodes.filter((n) => !fixed[n]);
+      for (const n of free) links.join(free[0]!, n);
+    }
+    const groups = new Map<number, number[]>();
+    for (let n = 0; n < count; n++) {
+      if (fixed[n]) continue;
+      const root = links.root(n);
+      const group = groups.get(root);
+      if (group) group.push(n);
+      else groups.set(root, [n]);
+    }
+    this.sum.split(zeros, [...groups.values()]);
   }
 
   // The parts of the circuit
@@ -656,8 +684,7 @@ export class Bench {
 
   /** What there is around a sensor. */
   sense(uid: string, id: string): number {
-    const sense = this.present.find((p) => p.placed.uid === uid)?.item.senses?.find((s) => s.id === id);
-    return this.hands.get(uid)?.sense?.[id] ?? (sense ? senseOf(sense).start : 0);
+    return this.hands.get(uid)?.sense?.[id] ?? this.usual.get(uid)?.get(id) ?? 0;
   }
 
   /**

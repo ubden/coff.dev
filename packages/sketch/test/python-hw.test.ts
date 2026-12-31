@@ -410,6 +410,26 @@ while True:
   });
 });
 
+describe('values of a program that runs', () => {
+  it('shows what needs its board to say what it is', () => {
+    const shown = (board: string, source: string) => {
+      const { project, items } = desk({ u: board }, []);
+      const { program } = build(source, items.get(board)!, 'python');
+      const rig = new Rig(new Bench(project, items), new Map([['u', program!]]));
+      rig.run(0.1);
+      expect(rig.controllers[0]!.problem).toBeUndefined();
+      return Object.fromEntries(program!.values(rig.controllers[0]!.machine).map((v) => [v.name, v.value]));
+    };
+    const top = 'from machine import I2C, PWM, Pin, SPI, UART\nled = Pin("LED", Pin.OUT)\n';
+    expect(shown(PICO_W, `${top}bus = I2C(0, sda=Pin(4), scl=Pin(5))\nwire = SPI(0)\nline = UART(0)\narm = PWM(Pin(15), freq=50)\nall = [bus]\n`)).toEqual({
+      led: 'Pin(WL_GPIO0, mode=OUT)', bus: 'I2C(0, freq=399361, scl=5, sda=4, timeout=50000)', all: '[I2C(0, freq=399361, scl=5, sda=4, timeout=50000)]',
+      wire: expect.stringMatching(/^SPI\(0, /), line: expect.stringMatching(/^UART\(0, /), arm: expect.stringMatching(/^<?PWM/),
+    });
+    expect(shown(ESP32, 'from machine import I2C, PWM, Pin, Timer\nbus = I2C(0)\narm = PWM(Pin(15), freq=50)\nclock = Timer(0)\n')).toMatchObject({ bus: 'I2C(0, scl=18, sda=19, freq=400000)' });
+    expect(shown(D1, 'from machine import PWM, Pin\narm = PWM(Pin(15), freq=50)\n')).toMatchObject({ arm: 'PWM(15, freq=50, duty=0)' });
+  });
+});
+
 describe('I2C and displays', () => {
   const oled = (sda: string, scl: string) => [...power('o'), `u:${sda} o:SDA`, `u:${scl} o:SCL`];
   const OLED = { o: 'generic/ssd1306-128x64-i2c' };

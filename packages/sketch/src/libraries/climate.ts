@@ -134,7 +134,9 @@ class Light {
     const s = this.of(m);
     const rough = (s.mode & 3) === 3;
     takes(m, 5);
-    return Number(m.time - s.at >= (((rough ? [16, 24] : [120, 180])[Number(longest)]! * s.time) / USUAL) * 1000);
+    const done = s.at + (((rough ? [16, 24] : [120, 180])[Number(longest)]! * s.time) / USUAL) * 1000;
+    m.same(m.time < done ? done : Infinity);
+    return Number(m.time >= done);
   }
   lux(m: Machine): number {
     const s = this.of(m);

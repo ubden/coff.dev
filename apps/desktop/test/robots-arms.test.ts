@@ -132,6 +132,7 @@ describe('arms, a hand and a dancer', () => {
     let fell = false;
     let heading = 0;
     let before = 0;
+    let rubbed = false;
     const { robot } = drive('robot-dance', 13.8, (life, bench) => {
       const biped = life.robot as Biped;
       // Another start than in the lesson: the dance does not depend on it.
@@ -140,6 +141,7 @@ describe('arms, a hand and a dancer', () => {
       heading += Math.atan2(Math.sin(biped.pose.a - before), Math.cos(biped.pose.a - before));
       before = biped.pose.a;
       fell ||= biped.lies;
+      rubbed ||= biped.rubs;
       if (biped.feet[0] === 1) lifted.add(biped.touching.slice(0, 4).some(Boolean) ? 1 : 0);
       const sound = bench.sound('buzzer');
       const note = sound?.hertz && noteOf(sound.hertz)?.en;
@@ -149,9 +151,10 @@ describe('arms, a hand and a dancer', () => {
     expect(song.slice(0, 21).join(' ')).toBe('E F G F E D C D E D E F G F E D C D E D C');
     expect(fell).toBe(false);
     expect([...lifted].sort()).toEqual([0, 1]);
-    // A quarter turn to the left in one song.
-    expect((heading * 180) / Math.PI).toBeGreaterThan(75);
-    expect((heading * 180) / Math.PI).toBeLessThan(110);
+    // About 60 degrees to the left in one song, in turns so small that the feet never hit each other.
+    expect((heading * 180) / Math.PI).toBeGreaterThan(50);
+    expect((heading * 180) / Math.PI).toBeLessThan(75);
+    expect(rubbed).toBe(false);
     expect(Math.hypot(robot.pose.x - 800, robot.pose.y - 300)).toBeLessThan(120);
   }, 60_000);
 });

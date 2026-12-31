@@ -29,7 +29,7 @@
     {"id": "AS", "at": [16.51, 15.24], "kind": "passive", "side": "bottom", "optional": true, "functions": ["Current sense A"], "notes": [{"level": "info", "text": {"tr": "Motor A için ölçme direncinin ucu. Boş kalırsa sınır 1 A olur. Çoğu projede boş kalır.", "en": "The end of the sense resistor of motor A. Left open the limit is 1 A. Most projects leave it open."}, "source": "pinouts"}]},
     {"id": "BS", "at": [19.05, 15.24], "kind": "passive", "side": "bottom", "optional": true, "functions": ["Current sense B"], "notes": [{"level": "info", "text": {"tr": "Motor B için ölçme direncinin ucu. Boş kalırsa sınır 1 A olur. Çoğu projede boş kalır.", "en": "The end of the sense resistor of motor B. Left open the limit is 1 A. Most projects leave it open."}, "source": "pinouts"}]}
   ],
-  "joined": [["GND", "GNDMOTOR"]],
+  "joined": [["GND", "GNDMOTOR"], ["VMOTOR", "VM"]],
   "drawing": [
     {"use": "disc", "at": [1.27, 2.29], "d": 1, "tone": "#d8b765", "height": 0.03, "material": "gold"},
     {"use": "disc", "at": [17.78, 13.84], "d": 1, "tone": "#d8b765", "height": 0.03, "material": "gold"},

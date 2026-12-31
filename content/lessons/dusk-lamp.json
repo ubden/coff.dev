@@ -402,7 +402,7 @@
   {
    "hold": {
     "eye": {
-     "turned": 1
+     "turned": 0.4
     },
     "knob": {
      "turned": 0.5
@@ -426,7 +426,7 @@
   {
    "hold": {
     "eye": {
-     "turned": 0.5
+     "turned": 0.2
     }
    },
    "run": 0.1,
@@ -466,7 +466,7 @@
   {
    "hold": {
     "eye": {
-     "turned": 0.25
+     "turned": 0.1
     }
    },
    "run": 0.1,

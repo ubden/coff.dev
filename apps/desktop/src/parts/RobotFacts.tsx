@@ -1,4 +1,4 @@
-import { Arm, Balancer, Belt, degrees, Drone, Hand, Plotter, Rover, Turret, Walker, type Robot, type Tally } from '@coff/robot';
+import { Arm, Balancer, Belt, Biped, degrees, Drone, Hand, Plotter, Rover, Turret, Walker, type Robot, type Tally } from '@coff/robot';
 import { useText } from '../store.ts';
 import { R } from '../texts-robot.ts';
 import { useNumber, usePercent } from './Pins.tsx';
@@ -19,6 +19,7 @@ export function RobotFacts({ robot }: { robot: Robot }) {
     // To the left is above zero, as on the floor.
     const turned = ((((degrees(robot.pose.a - robot.start.a) + 180) % 360) + 360) % 360) - 180;
     facts.push([text(R.feet), robot.feet.map((n) => number(n)).join(' / ')], [text(R.balance), robot.lies ? text(R.lies) : `${round(Math.max(0, robot.balance), 0)} mm`], way, [text(R.heading), `${round(turned, 0)}°`]);
+    if (robot instanceof Biped) facts.push([text(R.betweenFeet), text(robot.rubs ? R.feetTouch : R.feetFree)]);
   } else if (robot instanceof Belt) {
     const words = (tally: Tally) => (Object.entries(tally) as [keyof Tally, number][]).map(([look, count]) => `${number(count)} ${text(R[`${look}Cube`])}`).join(', ') || text(R.empty);
     facts.push([text(R.beltSpeed), `${round(robot.speed / 10, 0)} cm/s`]);

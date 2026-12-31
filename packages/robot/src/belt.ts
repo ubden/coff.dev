@@ -4,7 +4,7 @@ import type { Loose } from './cubes.ts';
 import type { Eye, Fit } from './fit.ts';
 import type { Place } from './places.ts';
 import { clamp, COLOURS, CONE, LIT, Robot, type Motors, type Reading, type Spot } from './robot.ts';
-import { blockOf, overlap, radians, type Block } from './shapes.ts';
+import { blockOf, flat, overlap, radians, type Block } from './shapes.ts';
 
 /** A conveyor in millimetres. x goes the way its belt moves, y to the left of that, and the origin is below its middle. */
 export const BELT = {
@@ -345,10 +345,4 @@ export class Belt extends Robot {
     const top = BELT.up + BELT.far;
     return [at([eye.at[0], 0], top), ...Array.from({ length: rays }, (_, i) => at([eye.at[0] + half * ((2 * i) / (rays - 1) - 1), 0], top - reach))];
   }
-}
-
-/** The turn to the nearest quarter, in radians. */
-function flat(a: number): number {
-  const quarter = Math.PI / 2;
-  return a - Math.round(a / quarter) * quarter;
 }

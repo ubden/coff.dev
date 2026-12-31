@@ -18,7 +18,10 @@
     "steps": [
       {"label": {"tr": "Karanlık", "en": "Dark"}, "ohms": 1000000},
       {"label": {"tr": "Loş oda, 10 lüks", "en": "Dim room, 10 lux"}, "ohms": 12600, "lux": 10},
-      {"label": {"tr": "Aydınlık oda, 100 lüks", "en": "Bright room, 100 lux"}, "ohms": 2500, "lux": 100}
+      {"label": {"tr": "Aydınlık oda, 100 lüks", "en": "Bright room, 100 lux"}, "ohms": 2500, "lux": 100},
+      {"label": {"tr": "Pencere önü, 1.000 lüks", "en": "Beside a window, 1,000 lux"}, "ohms": 500, "lux": 1000},
+      {"label": {"tr": "Dışarıda gölge, 10.000 lüks", "en": "Shade outside, 10,000 lux"}, "ohms": 100, "lux": 10000},
+      {"label": {"tr": "Güneş ışığı, 100.000 lüks", "en": "Sunlight, 100,000 lux"}, "ohms": 20, "lux": 100000}
     ],
     "source": "datasheet"
   },
@@ -44,5 +47,5 @@
     {"id": "datasheet", "title": "GL5528 CdS photoconductive cell datasheet, Nanyang Lida", "url": "https://pi.gate.ac.uk/pages/airpi-files/PD0001.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Body 5.1 x 4.3 mm (drawn 4.4 mm high), legs 0.5 mm: outline drawing in the Nanyang Lida datasheet. The legs leave the body 3.4 mm apart and are bent to 2.54 mm for the breadboard; they are drawn shorter than they are (36 mm). Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The datasheet is a copy on a university server; the maker's own page was not opened. The highest voltage of 150 V has no fitting limit name. The value at 10 lux is the middle of 8 to 20 kΩ, the one at 100 lux is worked out from it with the gamma value 0.7."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The datasheet is a copy on a university server; the maker's own page was not opened. The highest voltage of 150 V has no fitting limit name. The value at 10 lux is the middle of 8 to 20 kΩ, the one at 100 lux is worked out from it with the gamma value 0.7. The sheet and its chart end at 100 lux; the steps above it go on with the same gamma, so they only show how it goes on."}
 }

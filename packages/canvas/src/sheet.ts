@@ -64,23 +64,21 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
   // Names stay readable when a wide desk is shown small.
   const size = Math.max(3.4, Math.max(...boxes.map((b) => b[0] + b[2])) / 60 - Math.min(...boxes.map((b) => b[0])) / 60, Math.max(...boxes.map((b) => b[1] + b[3])) / 45 - Math.min(...boxes.map((b) => b[1])) / 45);
   const names = namesOf(project, items, lang);
-  const [low, high, told]: [number[], number[], Point[]] = [[], [], []];
-  for (const p of named ? project.items : []) {
+  const told: Box[] = [];
+  const wide = (text: string) => text.length * size * 0.56;
+  const write = (text: string, x: number, y: number) => {
+    told.push([x - wide(text) / 2, y - size, wide(text), 2 * size]);
+    ops.push({ op: 'text', x, y, text, size, color: ink, align: 'center', weight: 600, mono: false, rot: 0, opacity: 1 });
+  };
+  const alone = (named ? project.items : []).flatMap((p): Named[] => {
     const item = items.get(p.item);
-    if (!item || item.category === 'breadboard' || standsIn(p, project, items)) continue;
-    const box = deskBox(p, item);
-    const text = names.get(p.uid) ?? p.item;
-    const at = freeSpot(box, size, text.length * size * 0.56, [...reach, ...told], boxes.filter((b) => b.join() !== box.join()));
-    told.push(...at.points);
-    low.push(at.y + size);
-    high.push(at.y - size);
-    ops.push({ op: 'text', x: at.x, y: at.y, text, size, color: ink, align: 'center', weight: 600, mono: false, rot: 0, opacity: 1 });
-  }
+    return !item || item.category === 'breadboard' || standsIn(p, project, items) ? [] : [{ box: deskBox(p, item), text: names.get(p.uid) ?? p.item }];
+  });
+  const sides = new Map<string, number>();
+  for (const row of rowsOf(alone, wide)) for (const { text, x, y } of freeSpot(row, size, wide, reach, told, boxes, sides)) write(text, x, y);
 
-  const left = Math.min(...boxes.map((b) => b[0]), ...reach.map((p) => p[0]), ...told.map((p) => p[0])) - MARGIN;
-  const top = Math.min(...boxes.map((b) => b[1]), ...reach.map((p) => p[1]), ...high) - MARGIN;
-  const right = Math.max(...boxes.map((b) => b[0] + b[2]), ...reach.map((p) => p[0]), ...told.map((p) => p[0])) + MARGIN;
-  const bottom = Math.max(...boxes.map((b) => b[1] + b[3]), ...reach.map((p) => p[1]), ...low) + MARGIN;
+  const [x, y, w, h] = around([...boxes, ...told, ...reach.map(([px, py]): Box => [px, py, 0, 0])]);
+  const [left, top, right, bottom] = [x - MARGIN, y - MARGIN, x + w + MARGIN, y + h + MARGIN];
   const box: Sheet['box'] = [left, top, right - left, bottom - top];
   const area = `M${left} ${top}H${right}V${bottom}H${left}z`;
   if (ground === 'white') ops.unshift({ op: 'path', d: area, fill: '#ffffff' });
@@ -90,21 +88,80 @@ export function drawSheet(project: Project, items: Items, { lang, ground = 'dark
 
 type Box = readonly [x: number, y: number, w: number, h: number];
 
-/** Below or above an item, wherever the fewest wires and neighbours are in the way of a name. */
-function freeSpot([x, y, w, h]: Box, size: number, width: number, busy: readonly Point[], others: readonly Box[]): { x: number; y: number; points: Point[] } {
-  const slack = Math.max(0, (w - width) / 2);
-  let best = { x: x + w / 2, y: y + h + BLEED + size * 0.4, points: [] as Point[] };
+interface Named {
+  box: Box;
+  text: string;
+}
+
+/** The number that equal parts get behind their name. */
+const NUMBER = / \(\d+\)$/;
+
+function around(boxes: readonly Box[]): Box {
+  const [x, y] = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1]))];
+  return [x, y, Math.max(...boxes.map((b) => b[0] + b[2])) - x, Math.max(...boxes.map((b) => b[1] + b[3])) - y];
+}
+
+/** Equal parts side by side whose names would run into each other. They share one name, and each has only its number. */
+function rowsOf(all: readonly Named[], wide: (text: string) => number): Named[][] {
+  const rows: Named[][] = [];
+  const middle = ({ box: [x, , w] }: Named) => x + w / 2;
+  for (const n of [...all].sort((a, b) => middle(a) - middle(b))) {
+    const row = rows.find((r) => {
+      const last = r.at(-1)!;
+      const [, y, , h] = last.box;
+      const level = Math.min(y + h, n.box[1] + n.box[3]) - Math.max(y, n.box[1]) > Math.min(h, n.box[3]) / 2;
+      return level && NUMBER.test(n.text) && last.text.replace(NUMBER, '') === n.text.replace(NUMBER, '') && middle(n) - middle(last) < wide(n.text) + 2;
+    });
+    if (row) row.push(n);
+    else rows.push([n]);
+  }
+  return rows;
+}
+
+interface Word {
+  text: string;
+  x: number;
+  y: number;
+}
+
+/** Below, above or beside a part or a row of them, wherever the fewest wires, parts and other names are in the way. */
+function freeSpot(row: readonly Named[], size: number, wide: (text: string) => number, busy: readonly Point[], told: readonly Box[], others: readonly Box[], sides: Map<string, number>): Word[] {
+  const [x, y, w, h] = around(row.map((n) => n.box));
+  const text = row.length > 1 ? row[0]!.text.replace(NUMBER, '') : row[0]!.text;
+  const numbers = row.length > 1 ? row.map(({ box, text: own }) => ({ box, text: NUMBER.exec(own)![0].trim() })) : [];
+  const [near, step, gap, width] = [BLEED + size * 0.4, size * 1.5, size * 0.5, wide(text)];
+  let best: Word[] = [];
   let least = Infinity;
-  for (const cy of [y + h + BLEED + size * 0.4, y - BLEED - size * 0.4])
-    for (const cx of [0, -1, 1].map((side) => x + w / 2 + side * slack)) {
-      const [left, right, top, bottom] = [cx - width / 2 - 1, cx + width / 2 + 1, cy - size * 0.8, cy + size * 0.8];
-      const hits =
-        busy.filter(([px, py]) => px > left && px < right && py > top && py < bottom).length +
-        8 * others.filter(([bx, by, bw, bh]) => bx < right && bx + bw > left && by < bottom && by + bh > top).length;
-      if (hits >= least) continue;
-      least = hits;
-      best = { x: cx, y: cy, points: Array.from({ length: 9 }, (_, i): Point => [cx + (i / 8 - 0.5) * width, cy]) };
+  let taken = 0;
+  const look = (words: Word[], cost: number, side = 0) => {
+    // Several rows below each other: numbers now above and now below would be read as those of the next row.
+    if (side && sides.get(text) === -side) cost += 60;
+    for (const word of words) {
+      const [left, right, top, bottom] = [word.x - wide(word.text) / 2 - 1, word.x + wide(word.text) / 2 + 1, word.y - size * 0.8, word.y + size * 0.8];
+      const meets = ([bx, by, bw, bh]: Box) => bx < right && bx + bw > left && by < bottom && by + bh > top;
+      // A name on another one cannot be read at all, one on a wire still can.
+      cost += busy.filter(([px, py]) => meets([px, py, 0, 0])).length + 8 * others.filter(meets).length + 40 * told.filter(([bx, by, bw, bh]) => meets([bx, by + bh * 0.3, bw, bh * 0.4])).length;
     }
+    if (cost < least) [least, best, taken] = [cost, words, side];
+  };
+  const level = y + h / 2;
+  const left = x - gap - width / 2;
+  // Further away, and beside the middle, it is less clear whose name it is. A number alone says nothing there.
+  for (const away of numbers.length ? [0] : [0, 1, 2])
+    for (const side of [1, -1]) {
+      const line = (i: number) => (side > 0 ? y + h + near : y - near) + side * step * (away + i);
+      const own = numbers.map((n): Word => ({ text: n.text, x: n.box[0] + n.box[2] / 2, y: line(0) }));
+      for (const shift of [0, -1, 1]) look([...own, { text, x: x + w / 2 + (shift * Math.abs(w - width)) / 2, y: line(own.length ? 1 : 0) }], 4 * away + 3 * Math.abs(shift), side);
+      // Between two rows there is room for the numbers only; the name stands at the end of the row.
+      if (own.length) for (const at of [x + w + gap + width / 2, left]) look([...own, { text, x: at, y: level }], 4 * away + 5, side);
+    }
+  const beside = numbers.map((n): Word => ({ text: n.text, x: n.box[0] + n.box[2] + gap + wide(n.text) / 2, y: level }));
+  const end = Math.max(x + w, ...beside.map((n) => n.x + wide(n.text) / 2));
+  // A number that comes closer to the next part than to its own one says something wrong.
+  const middles = row.map(({ box }) => box[0] + box[2] / 2);
+  const wrong = beside.filter((n, i) => middles[i + 1]! - n.x < n.x - middles[i]!).length;
+  for (const at of [end + gap + width / 2, left]) look([...beside, { text, x: at, y: level }], 6 + 40 * wrong);
+  if (taken && numbers.length) sides.set(text, taken);
   return best;
 }
 

@@ -37,6 +37,12 @@ export class Ear {
     }
   }
 
+  /** Seconds until the next byte has come in. Infinity: nobody sends anything. */
+  get soon(): number {
+    const [next] = this.coming;
+    return next ? Math.max(0, next.at - this.now()) : Infinity;
+  }
+
   /** The bytes that have come in. Whoever reads them takes them out of the list. */
   bytes(): number[] {
     const now = this.now();

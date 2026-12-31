@@ -61,8 +61,8 @@ describe('solveCircuit', () => {
       const all = Array.from({ length: count }, (_, i) => `r${i}`);
       return wire({ p: id, ...Object.fromEntries(all.map((r) => [r, ['generic/resistor', { ohms: 1 }]])) }, all.flatMap((r) => [`p:+ ${r}:1`, `${r}:2 p:-`])).rest();
     };
-    made.set('test/strong-cell', { ...cell, id: 'test/strong-cell', limits: { ...cell.limits, railMilliampsMax: { value: 10_000, source: 'x' } } } as typeof cell);
-    expect(amps(cell.id, 2).short).toEqual({ uid: 'p', pin: '+' });
+    for (const [id, value] of [['test/weak-cell', 1000], ['test/strong-cell', 10_000]] as const) made.set(id, { ...cell, id, limits: { ...cell.limits, railMilliampsMax: { value, source: 'x' } } } as typeof cell);
+    expect(amps('test/weak-cell', 2).short).toEqual({ uid: 'p', pin: '+' });
     expect(amps('test/strong-cell', 2).short).toBeUndefined();
     expect(amps('test/strong-cell', 2).amps('r0', '1')).toBeGreaterThan(3);
     expect(amps('test/strong-cell', 6).short).toEqual({ uid: 'p', pin: '+' });

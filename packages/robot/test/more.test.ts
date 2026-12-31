@@ -200,6 +200,52 @@ describe('things to do for a robot with wheels', () => {
     run(robot, 4, { l: 60, r: 60 });
     expect(robot.done).toBe(1);
   });
+  it('sees the boxes that it can push, as long as they are high enough', () => {
+    const robot = new Rover(fit(undefined, ...pair, at('u', sonar, 40)), small('ring', { cubes: [{ at: [1180, 850], size: 70, look: 'red' }] }));
+    const eye = robot.eye(robot.fit.eyes[0]!, () => 90);
+    expect(sees(robot, 'u').centimetres!).toBeCloseTo((1145 - eye.x) / 10, 0);
+    // The sensor sits 55 mm above the floor: a low box close by lies below what it notices, further away it does not.
+    const low = (x: number) => new Rover(robot.fit, small('ring', { cubes: [{ at: [x, 850], size: 30, look: 'red' }] }));
+    expect(sees(low(eye.x + 60), 'u').centimetres!).toBeGreaterThan(50);
+    expect(sees(low(eye.x + 160), 'u').centimetres!).toBeCloseTo(14.5, 0);
+  });
+  it('keeps a box in front of its flat front, also one that it did not hit in the middle', () => {
+    const push = (off: number, turned: number) => {
+      const robot = new Rover(fit(undefined, ...pair), small('room', { cubes: [{ at: [700, 750 + off], size: 70, look: 'red', turned }] }));
+      run(robot, 4, { l: 60, r: 60 });
+      const [box] = robot.cubes;
+      return { ahead: Math.round(box!.x - robot.pose.x), aside: box!.y - 750, turned: degrees(box!.a) };
+    };
+    expect(push(0, 0)).toEqual({ ahead: 127 + 35, aside: 0, turned: 0 });
+    // One that stands askew comes to lie flat on the way.
+    expect(push(40, 30)).toEqual({ ahead: 127 + 35, aside: 40, turned: expect.closeTo(0) });
+    // The corner turns this one aside.
+    const lost = push(76, 0);
+    expect(lost.aside).toBeGreaterThan(95);
+    expect(lost.ahead).toBeLessThan(120);
+  });
+  it('sees no black line where something coloured lies on it', () => {
+    const body = fit(undefined, ...pair, at('a', line, 40));
+    const black = { width: 20, points: [[0, 750], [2000, 750]] as [number, number][] };
+    const sheet = { width: 90, points: [[900, 750], [1000, 750]] as [number, number][], look: 'green' as const };
+    const white = (stripes: Place['stripes']) => [500, 950].map((x) => new Rover(body, small('room', { stripes })).white(x, 750));
+    expect(white([black, sheet])).toEqual([5, 90]);
+    expect(white([sheet, black])).toEqual([5, 5]);
+  });
+  it('counts only the grass inside of the border', () => {
+    const garden = (more: Partial<Place> = {}) => new Rover(fit(undefined, ...pair), small('garden', { start: [85, 300, 90], walls: [], ...more }));
+    const outside = garden();
+    run(outside, 3, { l: 100, r: 100 });
+    expect(outside.cover!.cleared.length).toBeGreaterThan(150);
+    expect(outside.cover!.share).toBe(0);
+    const inside = garden({ start: [500, 750, 0] });
+    run(inside, 3, { l: 100, r: 100 });
+    expect(inside.cover!.share).toBeCloseTo((pace(100) * 3 * 150 + 17_000) / (1700 * 1200), 2);
+    // Without a border all of it counts.
+    const open = garden({ stripes: [] });
+    run(open, 3, { l: 100, r: 100 });
+    expect(open.cover!.share).toBeGreaterThan(0.04);
+  });
   it('blows a candle out when it is near and in front', () => {
     const body = fit(undefined, ...pair, at('f', flame, 40), at('fan', quick, 60));
     expect([body.fans, placeSuiting(body)]).toEqual([['fan'], 'fire']);

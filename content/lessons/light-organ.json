@@ -252,7 +252,7 @@
   {
    "hold": {
     "ldr": {
-     "turned": 0.5
+     "turned": 0.2
     }
    },
    "run": 0.3,
@@ -266,7 +266,7 @@
   {
    "hold": {
     "ldr": {
-     "turned": 1
+     "turned": 0.4
     }
    },
    "run": 0.3,

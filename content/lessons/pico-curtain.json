@@ -315,7 +315,7 @@
   {
    "hold": {
     "light": {
-     "turned": 0.05
+     "turned": 0.02
     }
    },
    "run": 1,
@@ -329,7 +329,7 @@
   {
    "hold": {
     "light": {
-     "turned": 0.95
+     "turned": 0.38
     }
    },
    "run": 1.2,
@@ -344,7 +344,7 @@
   {
    "hold": {
     "light": {
-     "turned": 0.5
+     "turned": 0.2
     }
    },
    "run": 1.2,
@@ -359,7 +359,7 @@
   {
    "hold": {
     "light": {
-     "turned": 0.05
+     "turned": 0.02
     }
    },
    "run": 1.2,
@@ -374,7 +374,7 @@
   {
    "hold": {
     "light": {
-     "turned": 0.5
+     "turned": 0.2
     }
    },
    "run": 1.2,

@@ -1,7 +1,7 @@
 import type { Item } from '@coff/catalog';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Bench, buttonsOf, gripAt, itemGrips, onGrip, type Items, type Project } from '../src/index.ts';
+import { Bench, buttonsOf, gripAt, itemGrips, keysOf, onGrip, type Items, type Project } from '../src/index.ts';
 
 const read = (path: string): Item => JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url), 'utf8'));
 const part = (id: string) => read(`parts/${id}/part.json`);
@@ -47,6 +47,11 @@ describe('grips', () => {
     expect(buttonsOf(esp)).toEqual([{ pin: 'GPIO0', pulled: false, high: false }]);
     expect(buttonsOf(board('stmicroelectronics/nucleo-f411re'))).toEqual([{ pin: 'PC13', pulled: true, high: false }]);
     expect(buttonsOf(board('stmicroelectronics/nucleo-g431rb'))).toEqual([{ pin: 'PC13', pulled: true, high: true }]);
+  });
+
+  it('takes two places of one contact for one button on the keyboard', () => {
+    expect(itemGrips(part('schneider-electric/xb4bs8442')).map((g) => g.hand)).toEqual(['flip:0', 'flip:0']);
+    expect(keysOf(part('schneider-electric/xb4bs8442')).map((g) => g.hand)).toEqual(['flip:0']);
   });
 
   it('connects the pin of a pressed button to ground', () => {

@@ -374,9 +374,12 @@ export function buildMover(kit: Kit): boolean {
             // It switches so fast that the coil gets just the current it should have, as far as the supply can push it.
             const want = (knob ? socket.sense('amps') : fixed) * Math.cos((((memory[0]! / 32) * 90 - shift) * Math.PI) / 180);
             const drop = (x! - y!) * Math.sign(want);
-            const amps = Math.sign(want) * Math.min(Math.abs(want), Math.max(0, volts - drop) / lost);
+            // More voltage than the supply has pushes the current back. A coil alone never does that, but a flat line there would
+            // make the search for the voltages jump to and fro between the two flat ends.
+            const flow = Math.min(Math.abs(want), (volts - drop) / lost);
+            const amps = Math.sign(want) * flow;
             const middle = ((x! + y!) / 2 - (up! + down!) / 2) / 2000;
-            const takes = (Math.abs(amps) * Math.max(0, drop)) / volts;
+            const takes = (Math.abs(flow) * Math.max(0, drop)) / volts;
             return [middle - amps, middle + amps, takes, -2 * middle - takes];
           }),
         );

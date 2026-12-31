@@ -12,11 +12,11 @@ describe('the robot cars that have a task', () => {
     expect(parts.size).toBe(4);
   }, 60_000);
 
-  it('robot-sumo pushes boxes out of the ring and stays inside itself', () => {
+  it('robot-sumo aims at one box after the other, pushes them out of the ring and stays inside itself', () => {
     let far = 0;
-    const { robot } = drive('robot-sumo', 15, ({ robot: { pose, place } }) => (far = Math.max(far, Math.hypot(pose.x - place.goals![0]!.at[0], pose.y - place.goals![0]!.at[1]))));
+    const { robot } = drive('robot-sumo', 18, ({ robot: { pose, place } }) => (far = Math.max(far, Math.hypot(pose.x - place.goals![0]!.at[0], pose.y - place.goals![0]!.at[1]))));
     expect(robot.tasks).toBe(5);
-    expect(robot.done).toBeGreaterThanOrEqual(2);
+    expect(robot.done).toBe(5);
     expect(far).toBeLessThan(525);
   }, 60_000);
 
@@ -25,11 +25,11 @@ describe('the robot cars that have a task', () => {
     expect(robot.cover!.share).toBeGreaterThan(0.2);
   }, 60_000);
 
-  it('robot-mower mows the lawn and never crosses the line around it', () => {
+  it('robot-mower mows the lawn inside the line and never crosses it', () => {
     let inside = true;
     const { robot } = drive('robot-mower', 12, ({ robot: { pose: { x, y } } }) => (inside &&= x > 150 && x < 1850 && y > 150 && y < 1350));
     expect(inside).toBe(true);
-    expect(robot.cover!.share).toBeGreaterThan(0.1);
+    expect(robot.cover!.share).toBeGreaterThan(0.18);
   }, 60_000);
 
   it('robot-candle finds the candle, stops in front of it and blows it out', () => {

@@ -337,6 +337,16 @@ describe('Preferences', () => {
     expect(t.notes).toEqual([]);
   });
 
+  it('stores long bytes again when only the last ones are new', () => {
+    const t = prefs(`
+      byte list[20]; for (int i = 0; i < 20; i++) list[i] = i;
+      prefs.begin("long"); prefs.putBytes("list", list, 20);
+      list[19] = 200; Serial.println(prefs.putBytes("list", list, 20));
+      byte back[20]; prefs.getBytes("list", back, 20); Serial.println(back[19]);`).run(0.2);
+    expect(t.text.split('\n')).toEqual(['20', '200']);
+    expect(t.notes).toEqual([]);
+  });
+
   it('knows every kind of value', () => {
     const t = prefs(`
       prefs.begin("all");

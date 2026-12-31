@@ -28,10 +28,14 @@ export interface PowerBudget {
   volts: number;
   /** Known only when the maker states it. */
   max?: number;
+  /** Milliampere hours of a battery. */
+  capacity?: number;
   uses: PowerUse[];
   /** While everything runs, and at most for a moment. */
   steady: number;
   total: number;
+  /** While only half of the servos turn, as in a robot that lifts one leg after the other. */
+  least: number;
   /** Items whose current the catalogue does not know. */
   unknown: number;
 }
@@ -335,25 +339,49 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const bus = parts.filter((c) => has(c, 'I2C SDA') && c.item.i2c).filter((c, i, all) => all.findIndex((o) => o.placed.uid === c.placed.uid) === i);
     const addressOf = (c: Contact) => circuit.addressOf(c.placed, c.item)!;
     const taken = new Set(bus.map(addressOf));
-    const byAddress = new Map<string, Contact>();
-    for (const c of bus) {
-      const address = addressOf(c);
-      const first = byAddress.get(address);
-      const free = c.item.i2c!.addresses.find((a) => !taken.has(a));
-      const { legs: several, leg } = c.item.i2c!;
-      const legs = several?.join(', ') ?? leg?.pin;
-      if (first)
+    const sleepPin = (c: Contact): Pin | undefined => c.item.pins.find((p) => p.functions?.some((f) => /^shutdown$/i.test(f)));
+    /** The pin of a board that can put a sensor to sleep; empty for one that is always awake. */
+    const wakes = (c: Contact): string => {
+      const pin = sleepPin(c);
+      const at = pin && netOf(c.placed, pin.id);
+      const by = at && circuit.near(at).flatMap((n) => n.k.real).find((o) => o.item.kind === 'board' && isSignal(o));
+      return by ? `${by.placed.uid}.${by.pin.id}` : '';
+    };
+    for (const address of taken) {
+      const [first, ...others] = bus.filter((c) => addressOf(c) === address) as [Contact, ...Contact[]];
+      if (!others.length) continue;
+      // While the others sleep, the program gives one of them another address. So no two of them may wake at the same time.
+      const alarms = new Set([first, ...others].map(wakes));
+      if (alarms.size > others.length) {
+        const awake = alarms.has('');
+        add(
+          'wake-in-turn',
+          'info',
+          t('Sensörleri sırayla uyandır', 'Wake the sensors one after the other'),
+          t(
+            `Bu hatta aynı adresle (${address}) açılan ${alarms.size} parça var. ${awake ? 'Biri hep uyanık, öbürlerinin uyku pini karta bağlı. Bu yüzden sorun değil: program önce öbürlerini uyutsun ve uyanık olana başka bir adres versin, sonra onları birer birer uyandırsın.' : 'Uyku pinleri karta bağlı olduğu için bu sorun değil: program önce hepsini uyutsun, sonra birer birer uyandırıp her birine başka bir adres versin.'}`,
+            `${alarms.size} parts on this bus start with the same address (${address}). ${awake ? 'One is always awake, and the shutdown pins of the others go to the board. So this is fine: let the program put the others to sleep and give the awake one another address, then wake the others one by one.' : 'That is fine here, because their shutdown pins go to the board: let the program put all of them to sleep first, then wake them one by one and give each another address.'}`,
+          ),
+          [first, ...others].map(end),
+        );
+        continue;
+      }
+      for (const c of others) {
+        const free = c.item.i2c!.addresses.find((a) => !taken.has(a));
+        const { legs: several, leg } = c.item.i2c!;
+        const legs = several?.join(', ') ?? leg?.pin;
+        const sleep = !free && sleepPin(c);
         add(
           'same-address',
           'caution',
           t('İki parçanın adresi aynı', 'Two parts have the same address'),
           t(
-            `${name(first).tr} ile ${name(c).tr} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${free ? ` ${legs ? `${legs} ${several && several.length > 1 ? 'bacaklarını' : 'bacağını'} başka türlü bağlayarak birinin` : 'Birinin'} adresini ${free} yap.` : ''}`,
-            `${name(first).en} and ${name(c).en} both use the address ${address} on this bus, so the board cannot tell them apart.${free ? ` Set one of them to ${free}${legs ? ` by connecting its ${several && several.length > 1 ? 'legs' : 'leg'} ${legs} in another way` : ''}.` : ''}`,
+            `${name(first).tr} ile ${name(c).tr} aynı hatta ${address} adresini kullanıyor; kart ikisini ayırt edemez.${free ? ` ${legs ? `${legs} ${several && several.length > 1 ? 'bacaklarını' : 'bacağını'} başka türlü bağlayarak birinin` : 'Birinin'} adresini ${free} yap.` : sleep ? ` Her birinin ${sleep.id} pinini kartın ayrı bir pinine bağla; program onları sırayla uyandırıp başka adresler verebilir.` : ''}`,
+            `${name(first).en} and ${name(c).en} both use the address ${address} on this bus, so the board cannot tell them apart.${free ? ` Set one of them to ${free}${legs ? ` by connecting its ${several && several.length > 1 ? 'legs' : 'leg'} ${legs} in another way` : ''}.` : sleep ? ` Connect the ${sleep.id} pin of each to a pin of its own on the board; then the program can wake them one after the other and give them other addresses.` : ''}`,
           ),
           [end(first), end(c)],
         );
-      else byAddress.set(address, c);
+      }
     }
     // Nobody on an I2C line makes it 1 by itself: a resistor has to do that.
     const [bare] = bus;
@@ -816,14 +844,34 @@ export function checkProject(project: Project, items: Items): Finding[] {
   }
 
   for (const b of budgetOf(circuit)) {
+    // The makers of small batteries name no largest current. One that would be empty within the hour does not hold its voltage either.
+    if (b.max === undefined && b.capacity !== undefined && b.steady > b.capacity)
+      add(
+        'battery-weak',
+        'info',
+        t('Pil bu akımı uzun süre veremez', 'The battery cannot give this current for long'),
+        t(
+          `Bağlı parçaların hepsi birden çalışırsa ${v(b.steady, 'tr')} mA çeker. ${b.name.tr} bu akımla en çok ${v(Math.round((b.capacity / b.steady) * 60), 'tr')} dakika dayanır; gerilimi daha önce düşer ve motorlar güçsüz kalır. Gerçek devrede en az ${v(b.steady, 'tr')} mA verebilen bir besleme kullan.`,
+          `If all parts run at once they draw ${v(b.steady, 'en')} mA. ${b.name.en} lasts ${v(Math.round((b.capacity / b.steady) * 60), 'en')} minutes at most with that; its voltage falls earlier and the motors get weak. For a real circuit use a supply that can give at least ${v(b.steady, 'en')} mA.`,
+        ),
+        [[b.uid, b.pin]],
+      );
     if (b.max === undefined || b.total <= b.max) continue;
     // Enough while it runs, but not for the short peaks: that is a warning, not a fault.
-    if (b.steady > b.max)
+    if (b.least > b.max)
       add(
         'power',
         'danger',
         t('Besleme yetmez', 'The supply is too weak'),
         t(`${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir, bağlı parçalar ${v(b.steady, 'tr')} mA çeker. Ayrı bir besleme kullan.`, `${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most, the parts draw ${v(b.steady, 'en')} mA. Use a separate supply.`),
+        [[b.uid, b.pin]],
+      );
+    else if (b.steady > b.max)
+      add(
+        'power-peak',
+        'caution',
+        t('Servoların hepsi birden dönerse besleme yetmez', 'Too weak when all servos turn at once'),
+        t(`Servoların hepsi birden dönerse bağlı parçalar ${v(b.steady, 'tr')} mA çeker, ${b.name.tr} ${b.pin} pini en çok ${v(b.max, 'tr')} mA verir. Servoları sırayla döndür ya da daha güçlü bir besleme seç.`, `If all servos turn at once the parts draw ${v(b.steady, 'en')} mA, ${b.pin} of ${b.name.en} gives ${v(b.max, 'en')} mA at most. Turn them one after the other or choose a stronger supply.`),
         [[b.uid, b.pin]],
       );
     else
@@ -851,8 +899,12 @@ function unique(list: Finding[]): Finding[] {
 /** What hangs on every power pin in use, and how much current it takes. */
 export const powerBudget = (project: Project, items: Items): PowerBudget[] => budgetOf(new Circuit(project, items));
 
+/** A motor draws its peak only while it starts or strains, and hardly ever more than two do so in the same instant: the two wheels of a robot, the two joints that carry an arm. */
+const STRAIN = 2;
+
 function budgetOf(circuit: Circuit): PowerBudget[] {
   const byRail = new Map<Known, Map<string, PowerUse>>();
+  const items = new Map(circuit.all.map(({ placed, item }) => [placed.uid, item]));
   for (const { placed, item } of circuit.all) {
     if (item.kind === 'board') continue;
     const typical = item.limits.supplyMilliamps?.value;
@@ -870,16 +922,25 @@ function budgetOf(circuit: Circuit): PowerBudget[] {
     const rail = k.rails[0]!;
     const list = [...uses.values()];
     const max = currentLimit(rail) ?? limitOf(rail.item, 'railMilliampsMax', rail)?.value;
-    const sum = (of: (u: PowerUse) => number | undefined) => Math.round(list.reduce((s, u) => s + (of(u) ?? 0), 0) * 100) / 100;
+    const capacity = limitOf(rail.item, 'capacityMilliampHours', rail)?.value;
+    const running = (u: PowerUse) => u.milliamps ?? u.peak ?? 0;
+    const more = (u: PowerUse) => (u.peak ?? running(u)) - running(u);
+    const motors = list.filter((u) => ['motor', 'driver'].includes(items.get(u.uid)!.category));
+    const servos = motors.filter((u) => items.get(u.uid)!.works?.as === 'servo');
+    const sum = (of: PowerUse[], what: (u: PowerUse) => number, most = of.length) => of.map(what).sort((a, b) => b - a).slice(0, most).reduce((s, n) => s + n, 0);
+    const round = (n: number) => Math.round(n * 100) / 100;
+    const steady = sum(list, running);
     return {
       uid: rail.placed.uid,
       pin: rail.pin.id,
       name: name(rail),
       volts: rail.volts,
       ...(max === undefined ? {} : { max }),
+      ...(capacity === undefined ? {} : { capacity }),
       uses: list,
-      steady: sum((u) => u.milliamps ?? u.peak),
-      total: sum((u) => u.peak ?? u.milliamps),
+      steady: round(steady),
+      total: round(steady + sum(list.filter((u) => !motors.includes(u)), more) + sum(motors, more, STRAIN)),
+      least: round(steady - sum(servos, running) + sum(servos, running, Math.max(STRAIN, Math.ceil(servos.length / 2)))),
       unknown: list.filter((u) => u.peak === undefined && u.milliamps === undefined).length,
     };
   });

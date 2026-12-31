@@ -56,8 +56,8 @@ export const buttonsOf = (item: Item): { pin: string; pulled: boolean; high: boo
 /** Pins of a board that stop its program at 0 and start it from the beginning when they are let go. */
 export const resetsOf = (item: Item): string[] => (item.kind === 'board' ? item.pins.flatMap((p) => (p.kind === 'control' && /^(ICSP_)?(N?RST|RESET|EN|RUN|3V3_EN)(_?\d)?$/i.test(p.id) ? [p.id] : [])) : []);
 
-/** What a key of the keyboard can press on an item. */
-export const keysOf = (item: Item, props: PropValues = {}): Grip[] => itemGrips(item, props).filter((g) => g.does === 'press' || g.does === 'flip' || g.does === 'feel');
+/** What a key of the keyboard can press on an item. Two places for the same contact are one button. */
+export const keysOf = (item: Item, props: PropValues = {}): Grip[] => itemGrips(item, props).filter((g, i, all) => /^(?:press|flip|feel)$/.test(g.does) && all.findIndex((x) => x.hand === g.hand) === i);
 
 /** The name of a key, the same for `a` and `A`. */
 export const keyName = (key: string): string => (key.length === 1 ? key.toLowerCase() : key);

@@ -74,7 +74,14 @@ function pack(line: number, letter: (c: number) => { step: number; runs: readonl
   return [new Ref(bits, 0), new Ref(letters, 0), 32, 126, line];
 }
 
-const make = (face: string, size: number): Font => pack((face.startsWith('FreeMono') ? LINES_MONO : LINES)[size]!, (c) => letterIn(FACES[face]!, String.fromCharCode(c), dotsOf([9, 12, 18, 24][size]!)));
+/** To draw one takes a while, and the editor reads the program again after every pause in the writing. */
+const made = new Map<string, Font>();
+function make(face: string, size: number): Font {
+  const name = `${face}${size}`;
+  const font = made.get(name) ?? pack((face.startsWith('FreeMono') ? LINES_MONO : LINES)[size]!, (c) => letterIn(FACES[face]!, String.fromCharCode(c), dotsOf([9, 12, 18, 24][size]!)));
+  made.set(name, font);
+  return font;
+}
 
 /** A font for small places: capital letters are five dots high. */
 const small = (line: number, step: number): Font => pack(line, (c) => ({ step, runs: strokes(String.fromCharCode(c), 0, step - 1, { tall: 5, thick: 1 }) }));

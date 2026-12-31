@@ -19,6 +19,7 @@ const SETS: Record<string, readonly (readonly [from: number, to: number])[]> = {
   'esp32-s2': [[0, 21], [26, 46]],
   'esp32-s3': [[0, 21], [26, 48]],
   'esp32-c3': [[0, 21]],
+  'esp32-c5': [[0, 28]],
   'esp32-c6': [[0, 30]],
   'esp32-h2': [[0, 27]],
   esp8266: [[0, 5], [9, 10], [12, 16]],

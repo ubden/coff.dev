@@ -305,8 +305,8 @@
     "en": "Try it"
    },
    "text": {
-    "tr": "Elektrik ver ve LDR'nin kaydırıcısını \"Karanlık\"tan \"Aydınlık oda\"ya çek. Loş odada LED zayıf yanar, aydınlıkta söner. Gerçek devrede LDR'yi elinle kapat. LED'i LDR'nin yanına koyma, kendi ışığını görür.",
-    "en": "Turn the power on and move the slider of the LDR from \"Dark\" to \"Bright room\". In a dim room the LED glows weakly, in a bright one it is off. In a real circuit cover the LDR with your hand. Do not put the LED next to the LDR, or it sees its own light."
+    "tr": "Elektrik ver ve LDR'nin kaydırıcısını yavaşça \"Karanlık\"a doğru çek. Aydınlıkta LED yanmaz, loş ışıkta zayıf yanar, karanlıkta parlar. Gerçek devrede LDR'yi elinle kapat. LED'i LDR'nin yanına koyma, kendi ışığını görür.",
+    "en": "Turn the power on and move the slider of the LDR slowly towards \"Dark\". In bright light the LED is off, in dim light it glows weakly, in the dark it is bright. In a real circuit cover the LDR with your hand. Do not put the LED next to the LDR, or it sees its own light."
    },
    "pins": [
     [
@@ -331,8 +331,8 @@
     "en": "Why not light the LED with the LDR directly?"
    },
    "answer": {
-    "tr": "LDR karanlıkta akımı neredeyse hiç geçirmez, tam da ışığın gerektiği anda. Aydınlıkta bile geçirdiği akım bir LED için azdır. Transistör küçük akımı büyük akıma çevirir ve işi tersine döndürür.",
-    "en": "In the dark, just when light is needed, an LDR lets almost no current through. Even in the light it is little for an LED. The transistor turns a small current into a big one and turns the behaviour round."
+    "tr": "LDR karanlıkta akımı neredeyse hiç geçirmez, tam da ışığın gerektiği anda. Aydınlık bir odada bile geçirdiği akım bir LED için azdır. Transistör küçük akımı büyük akıma çevirir ve işi tersine döndürür.",
+    "en": "In the dark, just when light is needed, an LDR lets almost no current through. Even in a bright room it is little for an LED. The transistor turns a small current into a big one and turns the behaviour round."
    }
   },
   {

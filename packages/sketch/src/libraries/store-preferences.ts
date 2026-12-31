@@ -57,7 +57,7 @@ class Preferences {
     }
     const old = group.get(name);
     // The same value again costs nothing.
-    if (old && old.type === type && old.text === text) return true;
+    if (old && old.type === type && String(old.value) === String(value)) return true;
     const kept: Kept = { type, value, text };
     if (placesOf(kept) > this.free(m) + (old ? placesOf(old) : 0)) {
       m.world.note('preferences full', 'Değerler için ayrılan yer doldu. Büyük veriler için LittleFS ile dosya kullan.', 'The room for values is full. Use a file with LittleFS for a lot of data.');

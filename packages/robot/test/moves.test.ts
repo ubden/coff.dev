@@ -1,7 +1,7 @@
 import type { Item } from '@coff/catalog';
 import type { Placed, Project } from '@coff/project';
 import { describe, expect, it } from 'vitest';
-import { Balancer, Biped, degrees, fitRobot, Hand, Legs, placeOf, placesFor, placeSuiting, type Fit, type Motors } from '../src/index.ts';
+import { Balancer, Biped, degrees, fitRobot, Hand, Legs, placeOf, placesFor, placeSuiting, pressed, type Fit, type Motors } from '../src/index.ts';
 
 const STEP = 0.005;
 const servo = { id: 'x/servo', kind: 'part', size: [30, 60], pins: [], works: { as: 'servo' } } as unknown as Item;
@@ -77,6 +77,25 @@ describe('a robot on two legs', () => {
     // It leans to its left and has less room before it falls.
     expect(robot.up[1]).toBeLessThan(-0.2);
     expect(robot.balance).toBeLessThan(calm);
+  });
+
+  it('cannot turn one foot through the other', () => {
+    const robot = new Biped(fit(4, servo, 'biped'), placeOf('walk'));
+    const go = (at: Record<string, number>) => {
+      for (let t = 0; t < 1; t += STEP) robot.run(STEP, hold(at));
+      return robot.steps.map((s) => Math.round(degrees(s.yaw)));
+    };
+    // Both the same way, and a little apart: there is room for that.
+    expect([go({ s0: 115, s1: 115 }), robot.rubs]).toEqual([[25, 25], false]);
+    expect([go({ s0: 97, s1: 83 }), robot.rubs]).toEqual([[7, -7], false]);
+    const [left, right] = go({ s0: 130, s1: 50 });
+    expect(robot.rubs).toBe(true);
+    expect(left! - right!).toBeGreaterThan(14);
+    expect(left! - right!).toBeLessThan(30);
+    expect(pressed(robot.steps)).toBeLessThan(1.6);
+    // With one foot in the air the other way is free.
+    expect(go({ s0: 110, s1: 70, s2: 110, s3: 128 })).toEqual([20, -20]);
+    expect(robot.rubs).toBe(false);
   });
 });
 

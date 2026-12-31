@@ -8,7 +8,7 @@ import { check, variables } from './check.ts';
 import { compileProgram } from './compile.ts';
 import { parse } from './parse.ts';
 import { Runner } from './runner.ts';
-import { repr } from './show.ts';
+import { caller, repr } from './show.ts';
 import { Bound, Class, Fn, Module, Native, type Value } from './value.ts';
 
 export { Disk, diskAt } from './disk.ts';
@@ -37,7 +37,13 @@ export function readPython(source: string, chip: Chip): Program {
     start: (world) => new Runner(code, source, world),
     values: (engine) => {
       if (!(engine instanceof Runner)) return names.map((name) => ({ name, value: '–' }));
-      return [...engine.main.cells].filter(([k, c]) => c.v !== undefined && !k.startsWith('__') && !isTool(c.v)).map(([name, c]) => ({ name, value: shown(c.v) }));
+      // A bus or a timer needs its board to say what it is.
+      Object.assign(caller, { machine: engine, family: chip.family });
+      try {
+        return [...engine.main.cells].filter(([k, c]) => c.v !== undefined && !k.startsWith('__') && !isTool(c.v)).map(([name, c]) => ({ name, value: shown(c.v) }));
+      } finally {
+        Object.assign(caller, { machine: undefined, family: undefined });
+      }
     },
   };
 }

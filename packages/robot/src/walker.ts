@@ -133,7 +133,7 @@ function standOf(points: readonly Vector[], heavy: Vector, now?: Vector): Stand 
       for (let k = j + 1; k < points.length; k++) {
         const [a, b, c] = [points[i]!, points[j]!, points[k]!];
         const [u, v] = [minus(b, a), minus(c, a)];
-        let up: Vector = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        let up = cross(u, v);
         const long = Math.hypot(...up) * Math.sign(up[2]);
         if (Math.abs(long) < 1 || Math.abs(up[2] / long) < steepest) continue;
         up = [up[0] / long, up[1] / long, up[2] / long];
@@ -149,8 +149,9 @@ function standOf(points: readonly Vector[], heavy: Vector, now?: Vector): Stand 
   return best;
 }
 
-const minus = (a: Vector, b: Vector): Vector => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const dot = (a: Vector, b: Vector): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+export const minus = (a: Vector, b: Vector): Vector => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+export const cross = (a: Vector, b: Vector): Vector => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+export const dot = (a: Vector, b: Vector): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 /** Turns the shortest way so that this direction points up. */
 export function levelled([ux, uy, uz]: Vector): (p: Vector) => Vector {

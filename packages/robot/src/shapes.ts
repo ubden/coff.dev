@@ -20,8 +20,14 @@ export const blockOf = ({ at, size, turned = 0 }: Box): Block => {
   return { x: at[0], y: at[1], w: size[0] / 2, d: size[1] / 2, cos: Math.cos(a), sin: Math.sin(a) };
 };
 
+/** The turn to the nearest quarter, in radians. */
+export function flat(a: number): number {
+  const quarter = Math.PI / 2;
+  return a - Math.round(a / quarter) * quarter;
+}
+
 /** A point seen from the middle of the block, along its own sides. */
-const inside = (b: Block, x: number, y: number): Point => [(x - b.x) * b.cos + (y - b.y) * b.sin, (y - b.y) * b.cos - (x - b.x) * b.sin];
+export const inside = (b: Block, x: number, y: number): Point => [(x - b.x) * b.cos + (y - b.y) * b.sin, (y - b.y) * b.cos - (x - b.x) * b.sin];
 
 export interface Hit {
   distance: number;
@@ -60,6 +66,16 @@ export function overlap(b: Block, x: number, y: number, radius: number): { deep:
     [nx, ny, deep] = ox < oy ? [Math.sign(px) || 1, 0, ox + radius] : [0, Math.sign(py) || 1, oy + radius];
   }
   return { deep, nx: nx * b.cos - ny * b.sin, ny: nx * b.sin + ny * b.cos };
+}
+
+/** Whether a point lies in the shape that has these corners. */
+export function within(corners: readonly Point[], x: number, y: number): boolean {
+  let odd = false;
+  corners.forEach(([ax, ay], i) => {
+    const [bx, by] = corners[(i + 1) % corners.length]!;
+    if (ay > y !== by > y && x < ax + ((y - ay) * (bx - ax)) / (by - ay)) odd = !odd;
+  });
+  return odd;
 }
 
 /** Distance of a point from a line that goes through all these points. */

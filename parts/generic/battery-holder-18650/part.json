@@ -36,6 +36,7 @@
     {"use": "block", "at": [79.8, 10.45], "w": 1.8, "h": 20.9, "tone": "#33373b", "r": 0.3, "height": 21.3}
   ],
   "limits": {
+    "railMilliampsMax": {"value": 5200, "source": "cell", "where": "section 3.8, max. discharge current 5200 mA", "when": {"tr": "Samsung ICR18650-26F pil örneği. Başka pillerde değer farklıdır.", "en": "For the Samsung ICR18650-26F cell as an example. Other cells have other values."}},
     "capacityMilliampHours": {"value": 2600, "source": "cell", "where": "section 3.1, nominal capacity 2600 mAh (0.2C, 2.75 V discharge)", "when": {"tr": "Samsung ICR18650-26F pil örneği, 520 mA çekerken. Başka pillerde değer farklıdır, pilin üstünde yazar.", "en": "For the Samsung ICR18650-26F cell as an example, at 520 mA. Other cells have other values; it is printed on the cell."}}
   },
   "guide": [

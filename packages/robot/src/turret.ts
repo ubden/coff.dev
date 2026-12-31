@@ -250,6 +250,10 @@ export class Turret extends Robot {
     return { x: this.pose.x + at[0] * Math.cos(a) - at[1] * Math.sin(a), y: this.pose.y + at[0] * Math.sin(a) + at[1] * Math.cos(a), a: a + radians(turned) };
   }
 
+  protected override level(): number {
+    return TURRET.eyes;
+  }
+
   override sees(eye: Eye, _: (uid: string) => number, rays: number): Spot[] {
     const kind = eye.kind as 'sonar' | 'beam';
     const from = this.eye(eye);

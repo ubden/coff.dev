@@ -3,7 +3,7 @@ import { C } from './core-c.ts';
 import { Ws2812 } from './devices/lights.ts';
 import { copyBytes, fillBytes } from './libraries/radio-bytes.ts';
 import type { Functions, Library } from './library.ts';
-import { FnRef, Ref, type Chip, type Machine, type SerialPins } from './machine.ts';
+import { analogPin, FnRef, Ref, type Chip, type Machine, type SerialPins } from './machine.ts';
 import { isChars, isNum, type Type } from './types.ts';
 import type { Ear } from './uart.ts';
 
@@ -203,6 +203,11 @@ export class SerialLine {
     return world.inbox;
   }
 
+  /** Seconds until the next byte is there, as far as anybody is sending. */
+  get soon(): number {
+    return this.ear?.soon ?? Infinity;
+  }
+
   flush(m: Machine): void {
     m.time = Math.max(m.time, this.done);
   }
@@ -390,8 +395,7 @@ export function radioHas(m: Machine, n: number): boolean {
 
 export function analogRead(m: Machine, n: number): number {
   const { chip } = m.world;
-  // analogRead(0) means A0 on the small boards.
-  if (chip.family === 'avr' && n < 14 && chip.pins.get(14)?.analog) n += 14;
+  n = analogPin(chip, n);
   const k = memory(m);
   takes(m, 8 + (k.converter?.us ?? 104), 40);
   const p = pin(m, n);
@@ -434,7 +438,7 @@ export function pulse(m: Machine, n: number, duty: number, hertz?: number): void
 }
 
 /** Chips whose interrupts have numbers of their own, with the pin of each. On the others the number is the pin. */
-const INTERRUPTS: Record<string, readonly number[]> = { atmega328p: [2, 3], atmega168: [2, 3], atmega2560: [2, 3, 21, 20, 19, 18], atmega32u4: [3, 2, 0, 1, 7], attiny85: [2] };
+export const INTERRUPTS: Record<string, readonly number[]> = { atmega328p: [2, 3], atmega168: [2, 3], atmega2560: [2, 3, 21, 20, 19, 18], atmega32u4: [3, 2, 0, 1, 7], attiny85: [2] };
 
 function attachInterrupt(m: Machine, number: number, fn: FnRef, how: number): void {
   takes(m, 4, 1);
@@ -616,8 +620,16 @@ export const CORE: Library = {
   functions: {
     ...C,
     'void pinMode(uint8_t pin, int mode)': (m: Machine, n: number, v: number) => mode(m, n, wayOf(m, n, v)),
-    'void digitalWrite(uint8_t pin, uint8_t value)': write,
-    'int digitalRead(uint8_t pin)': digital,
+    'void digitalWrite(uint8_t pin, uint8_t value)': (m: Machine, n: number, v: number) => {
+      const { changes, chip } = m.world;
+      write(m, n, v);
+      if (changes !== undefined && changes === m.world.changes && n !== chip.rgb?.alias) m.same();
+    },
+    'int digitalRead(uint8_t pin)': (m: Machine, n: number) => {
+      const v = digital(m, n);
+      if (m.world.calm) m.same();
+      return v;
+    },
     'int analogRead(uint8_t pin)': analogRead,
     'void analogWrite(uint8_t pin, int value)': analogWrite,
     'void analogReference(uint8_t mode)': (m: Machine, mode: number) => {
@@ -630,7 +642,13 @@ export const CORE: Library = {
     // Even `delay(0)` looks at the clock once.
     'void delay(unsigned long ms)': (m: Machine, ms: number) => (ms || takes(m, 4, 2), pause(m, ms * 1000)),
     'void delayMicroseconds(unsigned int us)': (m: Machine, us: number) => wait(m, us),
-    'unsigned long millis()': (m: Machine) => (takes(m, 1.5, 0.3), Math.floor(counted(m) / 1000) >>> 0),
+    'unsigned long millis()': (m: Machine) => {
+      takes(m, 1.5, 0.3);
+      const at = counted(m);
+      const now = Math.floor(at / 1000);
+      m.same(m.time + ((now + 1) * 1000 - at) / (memory(m).clock?.pace ?? 1));
+      return now >>> 0;
+    },
     'unsigned long micros()': (m: Machine) => (takes(m, 3.5, 0.2), (m.world.chip.kind === 'avr' ? Math.floor(counted(m) / 4) * 4 : Math.floor(m.time)) >>> 0),
     'void yield()': (m: Machine) => takes(m, 0.5, 0.5),
     'void tone(uint8_t pin, unsigned int hertz, unsigned long ms = 0)': tone,
@@ -741,7 +759,12 @@ export const CORE: Library = {
       make: { '(int number = 0)': (_m: Machine, number: number) => new SerialLine(number), '(int rx, int tx)': (_m: Machine, rx: number, tx: number) => new SerialLine(1, { rx, tx }) },
       methods: {
         ...SERIAL_METHODS,
-        'void begin(unsigned long baud, unsigned long config = 0, int rx = -1, int tx = -1)': (m: Machine, s: SerialLine, baud: number, _config: number, rx: number, tx: number) => s.begin(m, baud, rx >= 0 && tx >= 0 ? { rx, tx } : undefined),
+        'int available()': (m: Machine, s: SerialLine) => {
+          takes(m, 0.8, 1);
+          m.same(m.time + s.soon * 1e6);
+          return s.inbox(m).length;
+        },
+        'void begin(unsigned long baud, unsigned long config = 0, int rx = -1, int tx = -1)': (m: Machine, s: SerialLine, baud: number, _config: number, rx: number, tx: number) => s.begin(m, baud, rx >= 0 || tx >= 0 ? { rx, tx } : undefined),
         'void end()': (m: Machine, s: SerialLine) => s.end(m),
         // The large boards let a program choose the pins and the room first.
         'bool setPins(int rx, int tx)': (_m: Machine, s: SerialLine, rx: number, tx: number) => (s.choose({ rx, tx }), 1),

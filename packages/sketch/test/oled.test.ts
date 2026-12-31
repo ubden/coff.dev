@@ -74,6 +74,23 @@ void loop() {}`).run(0.4);
     ]);
   });
 
+  it('draws quarters of a circle and halves of a disc', () => {
+    const t = oled('display.drawCircleHelper(4, 4, 4, 1, 1); display.drawCircleHelper(7, 4, 4, 4, 1); display.fillCircleHelper(14, 4, 4, 1, 0, 1); display.fillCircleHelper(26, 4, 3, 2, 2, 1); display.display();').run(0.3);
+    expect(t.notes).toEqual([]);
+    expect(t.dots('d', 0, 0, 28, 10)).toEqual([
+      '...#...........#............',
+      '.##............###.......#..',
+      '.#.............###......##..',
+      '#..............####....###..',
+      '...............####....###..',
+      '...........#...####....###..',
+      '..........#....###.....###..',
+      '.........##....###.....###..',
+      '........#......#........##..',
+      '.........................#..',
+    ]);
+  });
+
   it('turns, inverts and dims', () => {
     const t = oled('display.setRotation(1); display.drawPixel(0, 0, 1); display.display(); display.invertDisplay(true); display.dim(true);').run(0.3);
     expect(t.screen('d')!.pixels[127 * 4 + 3]).toBe(0);

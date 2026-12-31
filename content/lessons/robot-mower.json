@@ -716,8 +716,8 @@
         "en": "Put it in the garden"
       },
       "text": {
-        "tr": "Elektrik ver ve \"Üstten\" düğmesine bas. Robotun geçtiği yerde çim kısalır. Panel bütün çimi sayar; çizginin dışında kalan yaklaşık üçte bire robot hiç gitmez, o yüzden sayı %100 olmaz. Sandığa bazen yandan sürtünür, çünkü eğik yüzeyden yankı dönmeyebilir. Kendi robotuna bıçak takma. Evde açık renkli bir zemine 3 cm geniş siyah bantla sınır yap ve robotun altına bir toz bezi tak.",
-        "en": "Turn the power on and press \"From above\". The grass gets short where the robot has been. The panel counts all of the grass; the robot never goes to the third or so that lies outside the line, so the number does not reach 100%. Sometimes it scrapes along the crate, because a slanting face may send no echo back. Do not put a blade on your own robot. At home make a border of black tape 3 cm wide on a light floor and fix a dust cloth under the robot."
+        "tr": "Elektrik ver ve \"Üstten\" düğmesine bas. Robotun geçtiği yerde çim kısalır. Panel yalnız çizginin içindeki çimi sayar: bir dakikada üçte ikisi, üç dakikada beşte dördü biçilir. Sayı %100 olmaz, çünkü robot çoğu yerde çizginin ve sandığın tam dibine giremez. Sandığa bazen yandan sürtünür, çünkü eğik yüzeyden yankı dönmeyebilir. Kendi robotuna bıçak takma. Evde açık renkli bir zemine 3 cm geniş siyah bantla sınır yap ve robotun altına bir toz bezi tak.",
+        "en": "Turn the power on and press \"From above\". The grass gets short where the robot has been. The panel counts only the grass inside the line: two thirds of it are short after one minute, four fifths after three. The number does not reach 100%, because in most places the robot cannot get right up to the line or the crate. Sometimes it scrapes along the crate, because a slanting face may send no echo back. Do not put a blade on your own robot. At home make a border of black tape 3 cm wide on a light floor and fix a dust cloth under the robot."
       }
     }
   ],
