@@ -7,7 +7,7 @@
   "title": {"tr": "Dört yollu çift seçici (CD4052)", "en": "Four-way selector for two lines (CD4052)"},
   "category": "chip",
   "summary": {"tr": "İki ortak ucu dört yoldan birine birlikte bağlayan çip. Kartın tek seri hattına dört cihazı sırayla bağlamak ya da dört ses kaynağından birinin sağ ve sol kanalını birlikte seçmek için kullanılır. Yolu iki pinle seçersin.", "en": "A chip that connects two common ends together to one of four ways. It is used to put four devices one after the other on the only serial line of a board, or to pass on the left and right channel of one of four sound sources. Two pins choose the way."},
-  "aliases": ["4052", "CD4052", "CD4052B", "74HC4052", "HEF4052", "çoklayıcı", "multiplexer", "mux", "analog anahtar", "analog switch", "seri port çoğaltma", "stereo seçici", "CMOS", "4000 serisi", "DIP-16"],
+  "aliases": ["4052", "CD4052", "CD4052B", "HEF4052", "çoklayıcı", "multiplexer", "mux", "analog anahtar", "analog switch", "seri port çoğaltma", "stereo seçici", "CMOS", "4000 serisi", "DIP-16"],
   "size": [8.42, 20.32],
   "pins": [
     {"id": "Y CH 0", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Y grubunun dört yolundan ilki. CH 0'dan CH 3'e kadar hepsi aynıdır; buradaki gerilim 0 V ile VDD arasında kalmalı.", "en": "The first of the four ways of group Y. All from CH 0 to CH 3 are the same; the voltage here must stay between 0 V and VDD."}, "source": "datasheet"}]},

@@ -7,7 +7,7 @@
   "title": {"tr": "Sekiz yollu analog seçici (CD4051)", "en": "Eight-way analog selector (CD4051)"},
   "category": "chip",
   "summary": {"tr": "Sekiz hattan birini tek bir ortak uca bağlayan çip. Kartında az analog pin varsa sekiz sensörü sırayla tek pinden okursun. Hangi hattın bağlanacağını üç pinle seçersin.", "en": "A chip that connects one of eight lines to one common end. If your board has few analog pins you read eight sensors one after the other with a single pin. Three pins choose which line is connected."},
-  "aliases": ["CD4051", "4051", "74HC4051", "çoklayıcı", "multiplexer", "mux", "analog anahtar", "analog switch", "analog pin çoğaltma", "DIP-16"],
+  "aliases": ["CD4051", "4051", "çoklayıcı", "multiplexer", "mux", "analog anahtar", "analog switch", "analog pin çoğaltma", "DIP-16"],
   "size": [8.42, 20.32],
   "pins": [
     {"id": "CH4", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true},

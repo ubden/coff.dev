@@ -7,7 +7,7 @@
   "title": {"tr": "Üç elektronik değiştirme anahtarı (CD4053)", "en": "Three electronic changeover switches (CD4053)"},
   "category": "chip",
   "summary": {"tr": "İçinde birbirinden bağımsız üç değiştirme anahtarı olan çip. Her birinin ortak ucu, kumanda bacağı 0 iken bir yola, 1 iken öteki yola bağlanır. İki sensörden ya da iki sinyalden birini programla seçmek için kullanılır.", "en": "A chip with three separate changeover switches. The common end of each is connected to one way while its control leg is 0 and to the other way while it is 1. It is used to choose between two sensors or two signals by program."},
-  "aliases": ["4053", "CD4053", "CD4053B", "74HC4053", "HEF4053", "çoklayıcı", "multiplexer", "mux", "analog anahtar", "analog switch", "SPDT", "değiştirme anahtarı", "CMOS", "4000 serisi", "DIP-16"],
+  "aliases": ["4053", "CD4053", "CD4053B", "HEF4053", "çoklayıcı", "multiplexer", "mux", "analog anahtar", "analog switch", "SPDT", "değiştirme anahtarı", "CMOS", "4000 serisi", "DIP-16"],
   "size": [8.42, 20.32],
   "pins": [
     {"id": "BY", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "B 1 iken B grubunun ortak ucu buraya bağlanır.", "en": "While B is 1 the common end of group B is connected to this leg."}, "source": "datasheet"}]},

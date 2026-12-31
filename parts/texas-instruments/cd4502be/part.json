@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "texas-instruments/cd4502be",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "CD4502BE",
+  "title": {"tr": "Ortak kumandalı altı evirici (CD4502)", "en": "Six inverters with common control (CD4502)"},
+  "category": "chip",
+  "summary": {"tr": "Altı sinyali tersine çeviren çip. İki ortak bacağı vardır: biri altı çıkışı birden 0 yapar, öbürü altısını da serbest bırakır. Çıkışları 0 iken akımı iyi çeker; altı LED'lik bir panelde \"hepsini dene\" ve \"hepsini söndür\" düğmesi bedavaya gelir.", "en": "A chip that turns six signals over. It has two common legs: one makes all six outputs 0, the other lets all six go. At 0 its outputs take current well; on a panel with six LEDs you get a \"test all\" and an \"all off\" button for free."},
+  "aliases": ["4502", "CD4502", "CD4502B", "HEF4502", "evirici", "inverter", "NOT", "DEĞİL", "tampon", "buffer", "three-state", "CMOS", "4000 serisi", "DIP-16"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "D3", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "3. eviricinin girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of inverter 3. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q3", "at": [0.4, 3.81], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "D3'ün tersini verir. LED: VDD → 330 Ω → LED → Q3; D3 1 iken yanar.", "en": "It gives the opposite of D3. LED: VDD → 330 Ω → LED → Q3; it shines while D3 is 1."}, "source": "datasheet"}]},
+    {"id": "D1", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1. eviricinin girişi. Boşta bırakma.", "en": "The input of inverter 1. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "OUTPUT DISABLE", "at": [0.4, 8.89], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "GND'ye bağla. 1 olursa altı çıkış da bağlantıyı bırakır; boşta bırakma.", "en": "Connect it to GND. At 1 all six outputs let go; do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q1", "at": [0.4, 11.43], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "D1'in tersini verir. LED: VDD → 330 Ω → LED → Q1; D1 1 iken yanar.", "en": "It gives the opposite of D1. LED: VDD → 330 Ω → LED → Q1; it shines while D1 is 1."}, "source": "datasheet"}]},
+    {"id": "D2", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. eviricinin girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of inverter 2. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q2", "at": [0.4, 16.51], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "D2'nin tersini verir. LED: VDD → 330 Ω → LED → Q2; D2 1 iken yanar.", "en": "It gives the opposite of D2. LED: VDD → 330 Ω → LED → Q2; it shines while D2 is 1."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 19.05], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "Q4", "at": [8.02, 19.05], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "D4'ün tersini verir. LED: VDD → 330 Ω → LED → Q4; D4 1 iken yanar.", "en": "It gives the opposite of D4. LED: VDD → 330 Ω → LED → Q4; it shines while D4 is 1."}, "source": "datasheet"}]},
+    {"id": "D4", "at": [8.02, 16.51], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "4. eviricinin girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of inverter 4. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q5", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "D5'in tersini verir. LED: VDD → 330 Ω → LED → Q5; D5 1 iken yanar.", "en": "It gives the opposite of D5. LED: VDD → 330 Ω → LED → Q5; it shines while D5 is 1."}, "source": "datasheet"}]},
+    {"id": "INHIBIT", "at": [8.02, 11.43], "kind": "control", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "GND'ye bağla. 1 olursa girişlere bakmadan altı çıkış da 0 olur; boşta bırakma.", "en": "Connect it to GND. At 1 all six outputs become 0 whatever the inputs are; do not leave it open."}, "source": "datasheet"}]},
+    {"id": "D5", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "5. eviricinin girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of inverter 5. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q6", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "D6'nın tersini verir. LED: VDD → 330 Ω → LED → Q6; D6 1 iken yanar.", "en": "It gives the opposite of D6. LED: VDD → 330 Ω → LED → Q6; it shines while D6 is 1."}, "source": "datasheet"}]},
+    {"id": "D6", "at": [8.02, 3.81], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "6. eviricinin girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of inverter 6. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V. 5 V ile beslersen 3,3 V'luk sinyali 1 olarak okuması garanti değildir.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board. When fed with 5 V it is not guaranteed to read a 3.3 V signal as 1."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "9 V pille de çalışır. Ama o zaman çıkışlar 9 V verir ve girişler 1 için en az 6,3 V ister. Böyle bir devrede hiçbir bacağı kartın pinlerine bağlama, kart bozulabilir.", "en": "It works with a 9 V battery too. But then the outputs give 9 V and the inputs need at least 6.3 V for a 1. In such a circuit connect no leg to the pins of a board, the board can be damaged."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 10.16], "pins": 16, "text": ["CD4502BE"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Altı koltuklu bir salonun ışık masası gibi düşün: her lambanın kendi düğmesi var, bir de hepsini yakan ve hepsini karartan iki ana düğme. Hatlar sıralı değildir: 1. hattın girişi 3, çıkışı 5 numaralı bacaktadır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Think of the lights of a hall: each lamp has its own switch, and two main switches turn all of them on or all of them off. The lines are not in order: line 1 goes in at leg 3 and comes out at leg 5."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "PDF page 2 (printed 3-236), Recommended Operating Conditions, supply voltage range, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "PDF page 2 (printed 3-236), Recommended Operating Conditions, supply voltage range, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 20 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 20 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.03, "source": "datasheet", "where": "PDF page 2 (printed 3-236), Static Electrical Characteristics, IDD max at VDD = 5 V, 85 °C: 30 µA", "when": {"tr": "5 V'ta, çıkışlar boştayken ve çip sıcakken en çok. LED'lerin akımı buna eklenir.", "en": "At most, at 5 V with nothing at the outputs and a hot chip. The current of the LEDs comes on top."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "PDF page 2 (printed 3-236), Static Electrical Characteristics, input high voltage VIH min: 3.5 V at VDD = 5 V, 7 V at 10 V, 11 V at 15 V, so about 0.7 x VDD", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise yaklaşık 2,3 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V about 2.3 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "PDF page 1 (printed 3-235), Absolute Maximum Ratings, input voltage range, all inputs: up to VDD + 0.5 V", "when": {"tr": "VDD 5 V iken. Girişlere VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give an input more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}}
+  },
+  "works": {
+    "as": "gates",
+    "gates": {"Q1": ["nor", "D1", "INHIBIT"], "Q2": ["nor", "D2", "INHIBIT"], "Q3": ["nor", "D3", "INHIBIT"], "Q4": ["nor", "D4", "INHIBIT"], "Q5": ["nor", "D5", "INHIBIT"], "Q6": ["nor", "D6", "INHIBIT"]},
+    "frees": {"OUTPUT DISABLE": ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"]},
+    "drive": [{"supply": 5, "high": [[0.4, 1], [2.5, 3.2], [5, 4.2]], "low": [[0.4, 6], [2.5, 19.2], [5, 25.2]]}, {"supply": 10, "high": [[0.5, 2.6], [2.5, 9], [5, 15], [10, 19.5]], "low": [[0.5, 15.6], [2.5, 51.0], [5, 75.0], [10, 84]]}, {"supply": 15, "high": [[1.5, 6.8], [5, 20], [10, 27], [15, 29.5]], "low": [[1.5, 40.8], [5, 102], [10, 150], [15, 162]]}],
+    "source": "datasheet",
+    "where": "PDF page 1 (truth table and figure 2, typical output low current; the axis shows one sixth of the current); PDF page 2, static electrical characteristics, typical"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "INHIBIT ile OUTPUT DISABLE'ı ayrı ayrı 10 kΩ ile GND'ye bağla. Her biri ile VDD arasına bir düğme koy.", "en": "Connect INHIBIT and OUTPUT DISABLE to GND, each through its own 10 kΩ. Put a button between each of them and VDD."}, "pins": ["INHIBIT", "OUTPUT DISABLE"]},
+    {"text": {"tr": "LED'i çıkışın önüne koy: VDD → 330 Ω → LED'in uzun bacağı, kısa bacak → Q1. D1'i kartın bir pinine bağla; pin 1 iken LED yanar.", "en": "Put the LED in front of the output: VDD → 330 Ω → long leg of the LED, short leg → Q1. Connect D1 to a pin of the board; the LED shines while the pin is 1."}, "pins": ["D1", "Q1"]},
+    {"text": {"tr": "INHIBIT düğmesine basınca bütün LED'ler yanar; bozuk LED böyle bulunur. OUTPUT DISABLE düğmesine basınca hepsi söner.", "en": "Press the INHIBIT button and all LEDs light up; that is how you find a broken one. Press the OUTPUT DISABLE button and all go dark."}, "pins": ["INHIBIT", "OUTPUT DISABLE"]},
+    {"text": {"tr": "LED'i çıkıştan GND'ye bağlama: çıkış 1 iken zayıftır. 0 iken ise 5 V'ta 330 Ω ile bir LED'den yaklaşık 8 mA çeker.", "en": "Do not connect the LED from the output to GND: the output is weak at 1. At 0 it takes about 8 mA through an LED with 330 Ω at 5 V."}, "pins": ["Q1"]},
+    {"text": {"tr": "Kullanmadığın D girişlerini GND'ye bağla. Röle ya da motor için araya transistör koy.", "en": "Connect unused D inputs to GND. For a relay or a motor put a transistor in between."}, "pins": ["D2", "D3", "D4", "D5", "D6"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CD4502B types, CMOS strobed hex inverter/buffer datasheet, Texas Instruments (SCHS067B, revised July 2003)", "url": "https://www.ti.com/lit/ds/symlink/cd4502b.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SCHS067B: PDF page 1 (terminal assignment, legs 1 to 16). Case PDIP with 16 legs: two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Numbers were read from a scan. The 2.3 V at 3.3 V are 0.7 x VDD. No output current limit: the sheet names no single working value. The 8 mA come from the typical curve and an LED with 2 V. The panel is our example. 100 nF and 10 kΩ are common practice."
+  }
+}

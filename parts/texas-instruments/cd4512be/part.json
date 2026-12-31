@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "texas-instruments/cd4512be",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "CD4512BE",
+  "title": {"tr": "Sekiz hattan birini geçiren seçici (CD4512)", "en": "Selector for eight digital lines (CD4512)"},
+  "category": "chip",
+  "summary": {"tr": "Sekiz dijital hattan seçtiğini tek çıkışa geçiren çip. Üç seçme pini ve bir okuma pini ile sekiz anahtarı okursun. CD4051'den farkı şudur: analog gerilim geçirmez, çıkışında hep temiz bir 0 ya da 1 verir.", "en": "A chip that passes the one of eight digital lines you choose to a single output. With three pins for choosing and one for reading you read eight switches. It differs from the CD4051: it does not pass analog voltages, its output gives a clean 0 or 1."},
+  "aliases": ["4512", "CD4512", "CD4512B", "HEF4512", "seçici", "selector", "multiplexer", "data selector", "veri seçici", "8 kanal", "CMOS", "4000 serisi", "DIP-16"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "D0", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "0 numaralı hattın girişi. Boşta bırakma.", "en": "The input of line 0. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "D1", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "1 numaralı hattın girişi. Boşta bırakma.", "en": "The input of line 1. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "D2", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2 numaralı hattın girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of line 2. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "D3", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "3 numaralı hattın girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of line 3. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "D4", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "4 numaralı hattın girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of line 4. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "D5", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "5 numaralı hattın girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of line 5. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "D6", "at": [0.4, 16.51], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "6 numaralı hattın girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of line 6. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 19.05], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "D7", "at": [8.02, 19.05], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "7 numaralı hattın girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of line 7. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "INHIBIT", "at": [8.02, 16.51], "kind": "control", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "GND'ye bağla. 1 olursa çıkış hep 0 kalır; boşta bırakma.", "en": "Connect it to GND. At 1 the output stays 0; do not leave it open."}, "source": "datasheet"}]},
+    {"id": "A", "at": [8.02, 13.97], "kind": "control", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Seçme bacağı: 1 iken hat numarasına 1 ekler. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "A leg for choosing: at 1 it adds 1 to the number of the line. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "B", "at": [8.02, 11.43], "kind": "control", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Seçme bacağı: 1 iken hat numarasına 2 ekler. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "A leg for choosing: at 1 it adds 2 to the number of the line. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 8.89], "kind": "control", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Seçme bacağı: 1 iken hat numarasına 4 ekler. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "A leg for choosing: at 1 it adds 4 to the number of the line. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "SEL OUTPUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Seçilen hattın değerini verir. Kartın dijital girişine gider.", "en": "It gives the value of the chosen line. It goes to a digital input of the board."}, "source": "datasheet"}]},
+    {"id": "3-STATE DISABLE", "at": [8.02, 3.81], "kind": "control", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "GND'ye bağla. 1 olursa çıkış bağlantıyı bırakır, ne 0 ne 1 verir; boşta bırakma.", "en": "Connect it to GND. At 1 the output lets go and gives neither 0 nor 1; do not leave it open."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V. 5 V ile beslersen 3,3 V'luk sinyali 1 olarak okuması garanti değildir.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board. When fed with 5 V it is not guaranteed to read a 3.3 V signal as 1."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "9 V pille de çalışır. Ama o zaman çıkışlar 9 V verir ve girişler 1 için en az 6,3 V ister. Böyle bir devrede hiçbir bacağı kartın pinlerine bağlama, kart bozulabilir.", "en": "It works with a 9 V battery too. But then the outputs give 9 V and the inputs need at least 6.3 V for a 1. In such a circuit connect no leg to the pins of a board, the board can be damaged."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 10.16], "pins": 16, "text": ["CD4512BE"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Sekiz kanallı bir televizyon gibi düşün: kumandadaki üç düğmeyle kanalı seçersin, ekranda yalnız o kanal görünür. D7 karşı yandadır, 9 numaralı bacak.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Think of a television with eight channels: you choose with three buttons and only that channel is on the screen. D7 is on the other side, leg 9."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "PDF page 1 (printed 3-260), Recommended Operating Conditions, supply voltage range, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "PDF page 1 (printed 3-260), Recommended Operating Conditions, supply voltage range, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 20 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 20 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.15, "source": "datasheet", "where": "PDF page 2 (printed 3-261), Static Electrical Characteristics, IDD max at VDD = 5 V, 85 °C: 150 µA", "when": {"tr": "5 V'ta, çıkışlar boştayken ve çip sıcakken en çok. LED'lerin akımı buna eklenir.", "en": "At most, at 5 V with nothing at the outputs and a hot chip. The current of the LEDs comes on top."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "PDF page 2 (printed 3-261), Static Electrical Characteristics, input high voltage VIH min: 3.5 V at VDD = 5 V, 7 V at 10 V, 11 V at 15 V, so about 0.7 x VDD", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise yaklaşık 2,3 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V about 2.3 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "PDF page 2 (printed 3-261), Absolute Maximum Ratings, input voltage range, all inputs: up to VDD + 0.5 V", "when": {"tr": "VDD 5 V iken. Girişlere VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give an input more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}}
+  },
+  "works": {
+    "as": "gates",
+    "gates": {".nA": ["not", "A"], ".nB": ["not", "B"], ".nC": ["not", "C"], ".go": ["not", "INHIBIT"], ".m0": ["and", "D0", ".go", ".nA", ".nB", ".nC"], ".m1": ["and", "D1", ".go", "A", ".nB", ".nC"], ".m2": ["and", "D2", ".go", ".nA", "B", ".nC"], ".m3": ["and", "D3", ".go", "A", "B", ".nC"], ".m4": ["and", "D4", ".go", ".nA", ".nB", "C"], ".m5": ["and", "D5", ".go", "A", ".nB", "C"], ".m6": ["and", "D6", ".go", ".nA", "B", "C"], ".m7": ["and", "D7", ".go", "A", "B", "C"], "SEL OUTPUT": ["or", ".m0", ".m1", ".m2", ".m3", ".m4", ".m5", ".m6", ".m7"]},
+    "frees": {"3-STATE DISABLE": ["SEL OUTPUT"]},
+    "drive": [{"supply": 5, "high": [[0.4, 1], [2.5, 3.2], [5, 4.2]], "low": [[0.4, 1], [2.5, 3.2], [5, 4.2]]}, {"supply": 10, "high": [[0.5, 2.6], [2.5, 9], [5, 15], [10, 19.5]], "low": [[0.5, 2.6], [2.5, 8.5], [5, 12.5], [10, 14]]}, {"supply": 15, "high": [[1.5, 6.8], [5, 20], [10, 27], [15, 29.5]], "low": [[1.5, 6.8], [5, 17], [10, 25], [15, 27]]}],
+    "source": "datasheet",
+    "where": "PDF page 1 (truth table); PDF page 2, static electrical characteristics and figures 3 and 5, typical"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "INHIBIT ve 3-STATE DISABLE bacaklarını GND'ye bağla. Biri 1 kalırsa sekiz hattın hiçbirini okuyamazsın.", "en": "Connect INHIBIT and 3-STATE DISABLE to GND. If one of them stays 1 you cannot read any of the eight lines."}, "pins": ["INHIBIT", "3-STATE DISABLE"]},
+    {"text": {"tr": "Her D bacağına GND'ye giden 10 kΩ koy ve onu bir anahtarla VDD'ye bağla. Boş kalan hatları doğrudan GND'ye ver.", "en": "Put 10 kΩ from each D leg to GND and connect it to VDD with a switch. Tie free lines straight to GND."}, "pins": ["D0", "D1", "D2", "D3", "D4", "D5", "D6", "D7"]},
+    {"text": {"tr": "A, B ve C'yi kartın üç dijital çıkışına bağla. 5 numaralı hat için A = 1, B = 0, C = 1 yap (1 + 4).", "en": "Connect A, B and C to three digital outputs of the board. For line 5 set A = 1, B = 0 and C = 1 (1 + 4)."}, "pins": ["A", "B", "C"]},
+    {"text": {"tr": "SEL OUTPUT'u bir dijital girişe bağla. Programda numarayı 0'dan 7'ye değiştirip her adımda çıkışı oku; sekiz anahtar dört pinle okunur.", "en": "Connect SEL OUTPUT to a digital input. In your program step the number from 0 to 7 and read the output each time; that reads eight switches with four pins."}, "pins": ["SEL OUTPUT"]},
+    {"text": {"tr": "Çıkışlar zayıftır: 5 V'ta bir LED'e 1 kΩ ile yaklaşık 2 mA verirler. Röle ya da motor için araya transistör koy.", "en": "The outputs are weak: at 5 V they give an LED with 1 kΩ about 2 mA. For a relay or a motor put a transistor in between."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CD4512B types, CMOS 8-channel data selector datasheet, Texas Instruments (SCHS073C, revised October 2003)", "url": "https://www.ti.com/lit/ds/symlink/cd4512b.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SCHS073C: PDF page 1 (terminal assignment, legs 1 to 16). Case PDIP with 16 legs: two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Numbers were read from a scan. The 2.3 V at 3.3 V are 0.7 x VDD. No output current limit: the sheet names no single working value. The 2 mA for the LED come from the typical curves. That the CD4051 passes analog voltages is from the part cd4051be. 100 nF and 10 kΩ are common practice."
+  }
+}

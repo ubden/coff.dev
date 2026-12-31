@@ -1,0 +1,61 @@
+{
+  "format": 1,
+  "id": "texas-instruments/cd4041ube",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "CD4041UBE",
+  "title": {"tr": "Hem aynısını hem tersini veren tampon (CD4041UB)", "en": "Buffer with a true and an opposite output (CD4041UB)"},
+  "category": "chip",
+  "summary": {"tr": "İçinde dört tampon olan çip. Her tampon girişindeki sinyali iki çıkışa birden verir: biri aynısı, öbürü tersi. Çıkışları öteki CD4000 çiplerinin yaklaşık dört katı akım verir; tek sinyalle iki LED'i sırayla yakmak için uygundur.", "en": "A chip with four buffers. Each buffer gives the signal at its input to two outputs: one the same, the other the opposite. Its outputs give about four times the current of other CD4000 chips; it suits lighting two LEDs in turn with a single signal."},
+  "aliases": ["4041", "CD4041", "CD4041UB", "CD4041B", "HEF4041", "tampon", "buffer", "evirici", "inverter", "true/complement", "CMOS", "4000 serisi", "DIP-14"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "E", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A girişinin aynısını verir. LED: E → 330 Ω → LED → GND. Kullanmıyorsan boş kalabilir.", "en": "It gives the same as input A. LED: E → 330 Ω → LED → GND. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "F", "at": [0.4, 3.81], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A girişinin tersini verir: A 1 iken 0'dır. Kullanmıyorsan boş kalabilir.", "en": "It gives the opposite of input A: 0 while A is 1. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "A", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1. tamponun girişi. E bunun aynısını, F tersini verir. Boşta bırakma.", "en": "The input of buffer 1. E gives the same, F the opposite. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "G", "at": [0.4, 8.89], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "B girişinin aynısını verir. LED: G → 330 Ω → LED → GND. Kullanmıyorsan boş kalabilir.", "en": "It gives the same as input B. LED: G → 330 Ω → LED → GND. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "H", "at": [0.4, 11.43], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "B girişinin tersini verir: B 1 iken 0'dır. Kullanmıyorsan boş kalabilir.", "en": "It gives the opposite of input B: 0 while B is 1. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "B", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. tamponun girişi. Bu tamponu kullanmıyorsan GND'ye ya da VDD'ye bağla, boşta bırakma.", "en": "The input of buffer 2. If you do not use this buffer connect it to GND or VDD, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 16.51], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [8.02, 16.51], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "C girişinin aynısını verir. LED: K → 330 Ω → LED → GND. Kullanmıyorsan boş kalabilir.", "en": "It gives the same as input C. LED: K → 330 Ω → LED → GND. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "L", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "C girişinin tersini verir: C 1 iken 0'dır. Kullanmıyorsan boş kalabilir.", "en": "It gives the opposite of input C: 0 while C is 1. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 11.43], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "3. tamponun girişi. Bu tamponu kullanmıyorsan GND'ye ya da VDD'ye bağla, boşta bırakma.", "en": "The input of buffer 3. If you do not use this buffer connect it to GND or VDD, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "M", "at": [8.02, 8.89], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "D girişinin aynısını verir. LED: M → 330 Ω → LED → GND. Kullanmıyorsan boş kalabilir.", "en": "It gives the same as input D. LED: M → 330 Ω → LED → GND. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "N", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "D girişinin tersini verir: D 1 iken 0'dır. Kullanmıyorsan boş kalabilir.", "en": "It gives the opposite of input D: 0 while D is 1. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "D", "at": [8.02, 3.81], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "4. tamponun girişi. Bu tamponu kullanmıyorsan GND'ye ya da VDD'ye bağla, boşta bırakma.", "en": "The input of buffer 4. If you do not use this buffer connect it to GND or VDD, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V. 5 V ile beslersen 3,3 V'luk sinyali 1 olarak okuması garanti değildir.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board. When fed with 5 V it is not guaranteed to read a 3.3 V signal as 1."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "9 V pille de çalışır. Ama o zaman çıkışlar 9 V verir ve girişler 1 için en az 7,2 V ister. Böyle bir devrede hiçbir bacağı kartın pinlerine bağlama, kart bozulabilir.", "en": "It works with a 9 V battery too. But then the outputs give 9 V and the inputs need at least 7.2 V for a 1. In such a circuit connect no leg to the pins of a board, the board can be damaged."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["CD4041UBE"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Tahterevallinin iki ucu gibi düşün: bir uç (E) kalkınca öbür uç (F) iner. Harflere dikkat et: A, B, C ve D giriş, öbürleri çıkıştır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Think of the two ends of a seesaw: when one end (E) goes up the other end (F) goes down. Mind the letters: A, B, C and D are inputs, the others are outputs."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "PDF page 1 (printed 3-109), Recommended Operating Conditions, supply voltage range, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "PDF page 1 (printed 3-109), Recommended Operating Conditions, supply voltage range, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 20 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 20 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.03, "source": "datasheet", "where": "PDF page 2 (printed 3-110), Static Electrical Characteristics, IDD max at VDD = 5 V, 85 °C: 30 µA", "when": {"tr": "5 V'ta, çıkışlar boştayken ve çip sıcakken en çok. LED'lerin akımı buna eklenir.", "en": "At most, at 5 V with nothing at the outputs and a hot chip. The current of the LEDs comes on top."}},
+    "inputHighVoltsMin": {"value": 4, "ofSupply": 0.8, "source": "datasheet", "where": "PDF page 2 (printed 3-110), Static Electrical Characteristics, input high voltage VIH min: 4 V at VDD = 5 V, 8 V at 10 V, 12.5 V at 15 V, so about 0.8 x VDD", "when": {"tr": "VDD 5 V iken. Öteki CD4000 çiplerinin çoğundan yüksektir. VDD 3,3 V ise yaklaşık 2,6 V gerekir.", "en": "With VDD at 5 V. It is higher than on most other CD4000 chips. With VDD at 3.3 V about 2.6 V is needed."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "PDF page 1 (printed 3-109), Absolute Maximum Ratings, input voltage range, all inputs: up to VDD + 0.5 V", "when": {"tr": "VDD 5 V iken. Girişlere VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give an input more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}}
+  },
+  "works": {
+    "as": "gates",
+    "gates": {"E": ["copy", "A"], "F": ["not", "A"], "G": ["copy", "B"], "H": ["not", "B"], "K": ["copy", "C"], "L": ["not", "C"], "M": ["copy", "D"], "N": ["not", "D"]},
+    "drive": [{"supply": 5, "high": [[0.4, 3.2], [2.5, 12.8], [5, 16.5]], "low": [[0.4, 3.2], [2, 11], [3, 12], [5, 12.5]]}, {"supply": 10, "high": [[0.5, 10], [2, 34], [3, 41], [5, 48.5], [7.5, 54]], "low": [[0.5, 10], [2, 30], [3, 40], [5, 50], [7.5, 52]]}, {"supply": 15, "high": [[1.5, 38], [3, 65]], "low": [[1.5, 38], [2.8, 64]]}],
+    "source": "datasheet",
+    "where": "PDF page 1 (functional diagram and figures 2 and 4, typical); PDF page 2, static electrical characteristics, typical output currents"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "A'yı kartın bir dijital pinine bağla. Bu çip 1 için VDD'nin yaklaşık 0,8 katını ister: 5 V ile beslenirse en az 4 V. Kartın sinyal gerilimiyle beslemek burada daha da önemlidir.", "en": "Connect A to a digital pin of the board. For a 1 this chip wants about 0.8 times VDD: at least 4 V when it is fed with 5 V. Feeding it with the signal voltage of the board matters even more here."}, "pins": ["A"]},
+    {"text": {"tr": "Demiryolu geçidi lambası: E → 330 Ω → birinci LED → GND ve F → 330 Ω → ikinci LED → GND. A her değiştiğinde LED'ler yer değiştirir, ikisi hiçbir zaman birlikte yanmaz.", "en": "Lamps of a railway crossing: E → 330 Ω → first LED → GND and F → 330 Ω → second LED → GND. Each time A changes the LEDs swap; they do not shine together."}, "pins": ["E", "F"]},
+    {"text": {"tr": "Çıkış, 5 V'ta 330 Ω ile bir LED'e yaklaşık 6 mA verir; öteki CD4000 çiplerinde bu 2 mA kadardır. Yine de bir röle ya da motor için yetmez, araya transistör koy.", "en": "At 5 V an output gives an LED with 330 Ω about 6 mA; on other CD4000 chips it is about 2 mA. It is still not enough for a relay or a motor, put a transistor in between."}, "pins": ["E"]},
+    {"text": {"tr": "Kullanmadığın B, C ve D girişlerini GND'ye bağla.", "en": "Connect the inputs B, C and D that you do not use to GND."}, "pins": ["B", "C", "D"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CD4041UB types, CMOS quad true/complement buffer datasheet, Texas Instruments (SCHS039C, revised September 2003)", "url": "https://www.ti.com/lit/ds/symlink/cd4041ub.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SCHS039C: PDF page 1 (terminal assignment, legs 1 to 14). Case PDIP with 14 legs: two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Numbers were read from a scan. The 2.6 V at 3.3 V are 0.8 x VDD. No output current limit: the sheet names no single working value. The current for the LED comes from the typical curves. The sheet says \"approximately 4 times standard B drive\" (page 1). The lamps are our example."
+  }
+}

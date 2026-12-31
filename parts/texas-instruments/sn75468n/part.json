@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "texas-instruments/sn75468n",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "SN75468N",
+  "title": {"tr": "Yedi kanallı sürücü, 100 V dayanıklı (SN75468)", "en": "Seven-channel driver that bears 100 V (SN75468)"},
+  "category": "driver",
+  "summary": {"tr": "ULN2003A'nın daha yüksek gerilime dayanan kardeşi: yedi elektronik anahtar, her biri kısa süre 500 mA'e kadar. Çıkışları 50 yerine 100 V'a dayanır. 24 V'luk rölelerde ve elektromıknatıslarda kapanma anındaki sıçramaya daha çok pay bırakır.", "en": "The brother of the ULN2003A for higher voltages: seven electronic switches, each up to 500 mA for a short time. Its outputs bear 100 V instead of 50. With relays and electromagnets for 24 V it leaves more room for the jump at switch-off."},
+  "aliases": ["SN75468", "75468", "ULN2003", "Darlington", "sürücü", "driver", "röle", "relay", "elektromıknatıs", "solenoid", "step motor", "DIP-16"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "1B", "at": [0.4, 1.27], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1C çıkışının girişi. Kartın pinine doğrudan bağlanır, 2,7 kΩ'luk direnç çipin içindedir.", "en": "The input of output 1C. It connects straight to a pin of the board; the 2.7 kΩ resistor is inside the chip."}, "source": "datasheet"}]},
+    {"id": "2B", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "3B", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "4B", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "5B", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "6B", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "7B", "at": [0.4, 16.51], "kind": "input", "style": "lead", "side": "left", "optional": true},
+    {"id": "E", "at": [0.4, 19.05], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Yedi çıkışın ortak GND bacağı. Çıkışların bütün akımı buradan geçer.", "en": "The GND leg shared by all seven outputs. All of their current flows through it."}, "source": "datasheet"}]},
+    {"id": "COM", "at": [8.02, 19.05], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Röle, motor ya da başka bir bobin kullanıyorsan COM'u yükün kaynağının artısına bağla. Kapanırken oluşan yüksek gerilimi bu bacak alır. Yalnız LED kullanıyorsan boş kalabilir.", "en": "If you use a relay, a motor or another coil connect COM to the plus of the load supply. This leg takes the high voltage that appears at switch-off. With LEDs only it can stay free."}, "source": "datasheet"}]},
+    {"id": "7C", "at": [8.02, 16.51], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "6C", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "5C", "at": [8.02, 11.43], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "4C", "at": [8.02, 8.89], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "3C", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "2C", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true},
+    {"id": "1C", "at": [8.02, 1.27], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1B girişi 1 olunca bu çıkış GND'ye bağlanır. Yükün eksi ucu buraya, artı ucu yükün kaynağına gider.", "en": "When input 1B is 1 this output is joined with GND. The minus end of the load goes here, its plus end to the supply of the load."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 10.16], "pins": 16, "text": ["SN75468N"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Yedi musluk gibi düşün: soldaki B girişi 1 olunca tam karşısındaki C çıkışı GND'ye açılır. Bacakları ve kullanımı ULN2003 ile aynıdır, onun yerine takılabilir. 100 V bir dayanıklılık sınırıdır; bu programda yalnız alçak gerilimli yükler anlatılır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Think of seven taps: when a B input on the left is 1 the C output right across opens to GND. The legs and the use are the same as with the ULN2003 and it can take its place. The 100 V are the edge of what it bears; this program is about loads with low voltage only."}}
+  ],
+  "limits": {
+    "inputHighVoltsMin": {"value": 2.4, "source": "datasheet", "where": "page 5, Electrical Characteristics, SN75468, on-state input voltage, IC = 200 mA, max", "when": {"tr": "Bir çıkıştan 200 mA geçirmek için. 300 mA için 3 V gerekir.", "en": "To pass 200 mA through one output. For 300 mA it needs 3 V."}},
+    "ioVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, input voltage 30 V; Recommended Operating Conditions, input voltage 0 to 5 V", "when": {"tr": "Girişler için kesin üst sınırdır, çalışma değeri değildir. Önerilen 0-5 V'tur; kartın sinyali yeter.", "en": "The absolute upper edge for the inputs, not a working value. Recommended are 0 to 5 V; the signal of a board is enough."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "Çıkışlar için kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge for the outputs, not a working value."}},
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, peak collector current", "when": {"tr": "Tek çıkışın kısa süreli kesin üst sınırıdır. Birçok çıkış birlikte açıksa çok daha azında kal.", "en": "The absolute upper edge for one output for a short time. Stay far below it when many outputs are on together."}}
+  },
+  "works": {
+    "as": "pull-downs",
+    "pins": {"in": ["1B", "2B", "3B", "4B", "5B", "6B", "7B"], "out": ["1C", "2C", "3C", "4C", "5C", "6C", "7C"], "common": "COM"},
+    "levels": {"up": 2, "down": 1.9, "of": "volts"},
+    "drive": [{"supply": 5, "low": [[0.6, 0], [0.85, 100], [1.0, 200], [1.33, 400]]}],
+    "source": "datasheet",
+    "where": "page 6, figure 1, collector-emitter saturation voltage against collector current, one Darlington, typical"
+  },
+  "guide": [
+    {"text": {"tr": "E bacağını kartın GND pinine bağla. Yükün 24 V'luk kaynağının eksisi de buraya gelir.", "en": "Connect E to GND of the board. The minus of the 24 V supply of the load goes here too."}, "pins": ["E"]},
+    {"text": {"tr": "1B'yi kartın bir dijital pinine doğrudan bağla. Araya direnç koyman gerekmez; 24 V'u asla bir girişe verme.", "en": "Connect 1B straight to a digital pin of the board. You need no resistor in between; never give 24 V to an input."}, "pins": ["1B"]},
+    {"text": {"tr": "24 V'luk rölenin bobinini 24 V'un artısı ile 1C arasına bağla. Çıkış yalnız GND'ye bağlar, kendisi gerilim vermez.", "en": "Connect the coil of a 24 V relay between the plus of the 24 V and 1C. The output only joins with GND, it gives no voltage by itself."}, "pins": ["1C"]},
+    {"text": {"tr": "COM'u 24 V'un artısına bağla. Unutursan bobinin kapanırken ürettiği gerilim 100 V'u bile aşabilir.", "en": "Connect COM to the plus of the 24 V. If you forget it, the voltage a coil makes at switch-off can go even above 100 V."}, "pins": ["COM"]},
+    {"text": {"tr": "Çip kendine gerilim ayırır: 100 mA geçerken tipik 0,9 V. 24 V'ta bu önemsizdir, 5 V'luk bir motorda fark edilir.", "en": "The chip keeps some voltage for itself: typically 0.9 V at 100 mA. At 24 V this does not matter, with a motor for 5 V you notice it."}, "pins": ["1C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SN75468, SN75469, Darlington transistor arrays datasheet, Texas Instruments (SLRS023E, revised January 2015)", "url": "https://www.ti.com/lit/ds/symlink/sn75468.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLRS023E: page 3 (drawing with legs 1 to 16) and page 1 (N case, body 19.30 x 6.35 mm). Case PDIP with 16 legs: two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The table of pin functions on page 3 counts E and COM as 7 and 8; the drawing on the same page shows 8 and 9 and is used here. What several outputs may carry together is in figure 5 (page 6). The input threshold of 2 V in the calculation is our choice, as in the finished ULN2003AN."
+  }
+}

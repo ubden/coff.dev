@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "texas-instruments/cd4078be",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "CD4078BE",
+  "title": {"tr": "Sekiz girişli NOR ve OR kapısı (CD4078)", "en": "NOR and OR gate with eight inputs (CD4078)"},
+  "category": "chip",
+  "summary": {"tr": "Sekiz girişi ve birbirinin tersi iki çıkışı olan tek bir kapı. Sekiz girişten biri bile 1 olunca K (OR) 1, J (NOR) 0 olur. Sekiz tuştan herhangi birine basıldığını kartın tek pinine haber vermek için uygundur.", "en": "A single gate with eight inputs and two outputs that are opposites. When even one of the eight inputs is 1, K (OR) becomes 1 and J (NOR) becomes 0. It suits telling a single pin of a board that any of eight keys was pressed."},
+  "aliases": ["4078", "CD4078", "CD4078B", "HEF4078", "NOR", "OR", "VEYA DEĞİL", "VEYA", "sekiz girişli", "8-input", "mantık kapısı", "logic gate", "CMOS", "4000 serisi", "DIP-14"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "K", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "OR çıkışı: girişlerden biri bile 1 iken 1 olur. LED: K → 1 kΩ → LED → GND.", "en": "The OR output: 1 while even one input is 1. LED: K → 1 kΩ → LED → GND."}, "source": "datasheet"}]},
+    {"id": "A", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Sekiz girişin birincisi. Kullanmıyorsan GND'ye bağla, boşta bırakma. VDD'ye bağlarsan K hep 1, J hep 0 kalır.", "en": "The first of the eight inputs. If you do not use it connect it to GND, do not leave it open. If it goes to VDD, K stays 1 and J stays 0."}, "source": "datasheet"}]},
+    {"id": "B", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sekiz girişin ikincisi. Kullanmıyorsan GND'ye bağla, boşta bırakma. VDD'ye bağlarsan K hep 1, J hep 0 kalır.", "en": "The second of the eight inputs. If you do not use it connect it to GND, do not leave it open. If it goes to VDD, K stays 1 and J stays 0."}, "source": "datasheet"}]},
+    {"id": "C", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sekiz girişin üçüncüsü. Kullanmıyorsan GND'ye bağla, boşta bırakma. VDD'ye bağlarsan K hep 1, J hep 0 kalır.", "en": "The third of the eight inputs. If you do not use it connect it to GND, do not leave it open. If it goes to VDD, K stays 1 and J stays 0."}, "source": "datasheet"}]},
+    {"id": "D", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sekiz girişin dördüncüsü. Kullanmıyorsan GND'ye bağla, boşta bırakma. VDD'ye bağlarsan K hep 1, J hep 0 kalır.", "en": "The fourth of the eight inputs. If you do not use it connect it to GND, do not leave it open. If it goes to VDD, K stays 1 and J stays 0."}, "source": "datasheet"}]},
+    {"id": "NC1", "at": [0.4, 13.97], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçeride hiçbir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it open."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 16.51], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "NC2", "at": [8.02, 16.51], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "İçeride hiçbir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it open."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 13.97], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sekiz girişin beşincisi. Kullanmıyorsan GND'ye bağla, boşta bırakma. VDD'ye bağlarsan K hep 1, J hep 0 kalır.", "en": "The fifth of the eight inputs. If you do not use it connect it to GND, do not leave it open. If it goes to VDD, K stays 1 and J stays 0."}, "source": "datasheet"}]},
+    {"id": "F", "at": [8.02, 11.43], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sekiz girişin altıncısı. Kullanmıyorsan GND'ye bağla, boşta bırakma. VDD'ye bağlarsan K hep 1, J hep 0 kalır.", "en": "The sixth of the eight inputs. If you do not use it connect it to GND, do not leave it open. If it goes to VDD, K stays 1 and J stays 0."}, "source": "datasheet"}]},
+    {"id": "G", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sekiz girişin yedincisi. Kullanmıyorsan GND'ye bağla, boşta bırakma. VDD'ye bağlarsan K hep 1, J hep 0 kalır.", "en": "The seventh of the eight inputs. If you do not use it connect it to GND, do not leave it open. If it goes to VDD, K stays 1 and J stays 0."}, "source": "datasheet"}]},
+    {"id": "H", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sekiz girişin sekizincisi. Kullanmıyorsan GND'ye bağla, boşta bırakma. VDD'ye bağlarsan K hep 1, J hep 0 kalır.", "en": "The eighth of the eight inputs. If you do not use it connect it to GND, do not leave it open. If it goes to VDD, K stays 1 and J stays 0."}, "source": "datasheet"}]},
+    {"id": "J", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "NOR çıkışı, K'nin tersi: yalnız sekiz giriş de 0 iken 1 olur. Kullanmıyorsan boş kalabilir.", "en": "The NOR output, the opposite of K: 1 only while all eight inputs are 0. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V. 5 V ile beslersen 3,3 V'luk sinyali 1 olarak okuması garanti değildir.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board. When fed with 5 V it is not guaranteed to read a 3.3 V signal as 1."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "9 V pille de çalışır. Ama o zaman çıkışlar 9 V verir ve girişler 1 için en az 6,3 V ister. Böyle bir devrede hiçbir bacağı kartın pinlerine bağlama, kart bozulabilir.", "en": "It works with a 9 V battery too. But then the outputs give 9 V and the inputs need at least 6.3 V for a 1. In such a circuit connect no leg to the pins of a board, the board can be damaged."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["CD4078BE"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Apartmandaki tek bir kapı zili gibi düşün: sekiz daireden hangisi basarsa bassın aynı zil çalar. K \"biri bastı\", J \"kimse basmıyor\" lambasıdır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Think of one bell for a whole house: the same bell rings no matter which of eight flats presses. K is the lamp \"somebody presses\", J is the lamp \"nobody presses\"."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "PDF page 1 (printed 3-198), Recommended Operating Conditions, supply voltage range, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "PDF page 1 (printed 3-198), Recommended Operating Conditions, supply voltage range, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 20 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 20 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.0075, "source": "datasheet", "where": "PDF page 2 (printed 3-199), Static Electrical Characteristics, IDD max at VDD = 5 V, 85 °C: 7.5 µA", "when": {"tr": "5 V'ta, çıkışlar boştayken ve çip sıcakken en çok. LED'lerin akımı buna eklenir.", "en": "At most, at 5 V with nothing at the outputs and a hot chip. The current of the LEDs comes on top."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "PDF page 2 (printed 3-199), Static Electrical Characteristics, input high voltage VIH min: 3.5 V at VDD = 5 V, 7 V at 10 V, 11 V at 15 V, so about 0.7 x VDD", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise yaklaşık 2,3 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V about 2.3 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "PDF page 1 (printed 3-198), Absolute Maximum Ratings, input voltage range, all inputs: up to VDD + 0.5 V", "when": {"tr": "VDD 5 V iken. Girişlere VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give an input more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}}
+  },
+  "works": {
+    "as": "gates",
+    "gates": {"K": ["or", "A", "B", "C", "D", "E", "F", "G", "H"], "J": ["nor", "A", "B", "C", "D", "E", "F", "G", "H"]},
+    "drive": [{"supply": 5, "high": [[0.4, 1], [2.5, 3.2], [5, 4.2]], "low": [[0.4, 1], [2.5, 3.2], [5, 4.2]]}, {"supply": 10, "high": [[0.5, 2.6], [2.5, 9], [5, 15], [10, 19.5]], "low": [[0.5, 2.6], [2.5, 8.5], [5, 12.5], [10, 14]]}, {"supply": 15, "high": [[1.5, 6.8], [5, 20], [10, 27], [15, 29.5]], "low": [[1.5, 6.8], [5, 17], [10, 25], [15, 27]]}],
+    "source": "datasheet",
+    "where": "PDF page 1 (functional diagram and figures 2 and 4, typical); PDF page 2, static electrical characteristics"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "Her girişe GND'ye giden 10 kΩ koy. Her giriş ile VDD arasına bir tuş bağla.", "en": "Put 10 kΩ from each input to GND. Connect one key between each input and VDD."}, "pins": ["A", "B", "C", "D", "E", "F", "G", "H"]},
+    {"text": {"tr": "K'yi kartın kesme (interrupt) alabilen bir dijital girişine bağla. Bir tuşa basılınca K 1 olur ve kart uyanabilir ya da haber alır.", "en": "Connect K to a digital input of the board that can take an interrupt. When a key is pressed K becomes 1 and the board can wake up or take notice."}, "pins": ["K"]},
+    {"text": {"tr": "Hangi tuşa basıldığını bu çip söylemez. Numarayı öğrenmek için CD4532 ya da CD4021 kullan.", "en": "This chip does not tell which key it was. To learn the number use a CD4532 or a CD4021."}, "pins": ["K"]},
+    {"text": {"tr": "Sekizden az tuşun varsa boş girişleri doğrudan GND'ye bağla. VDD'ye bağlanan tek bir giriş K'yi hep 1 yapar.", "en": "With fewer than eight keys connect the free inputs straight to GND. A single input at VDD keeps K at 1."}, "pins": ["H"]},
+    {"text": {"tr": "Çıkışlar zayıftır: 5 V'ta bir LED'e 1 kΩ ile yaklaşık 2 mA verirler. Röle ya da motor için araya transistör koy.", "en": "The outputs are weak: at 5 V they give an LED with 1 kΩ about 2 mA. For a relay or a motor put a transistor in between."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CD4078B types, CMOS 8-input NOR/OR gate datasheet, Texas Instruments (SCHS059C, revised September 2003)", "url": "https://www.ti.com/lit/ds/symlink/cd4078b.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SCHS059C: PDF page 1 (terminal diagram, legs 1 to 14). Case PDIP with 14 legs: two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Numbers were read from a scan. The 2.3 V at 3.3 V are 0.7 x VDD. No output current limit: the sheet names no single working value. The order table of the sheet marks the DIP version as not recommended for new designs. The keys are our example. 100 nF and 10 kΩ are common practice."
+  }
+}

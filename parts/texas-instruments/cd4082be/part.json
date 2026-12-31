@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "texas-instruments/cd4082be",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "CD4082BE",
+  "title": {"tr": "Dört girişli AND kapısı (CD4082)", "en": "AND gate with four inputs (CD4082)"},
+  "category": "chip",
+  "summary": {"tr": "İçinde her biri dört girişli iki AND (VE) kapısı olan çip. Bir kapının çıkışı yalnız dört girişi de 1 iken 1 olur. Bir sayıcının belli bir sayıya geldiğini yakalamak için kullanılır.", "en": "A chip with two AND gates of four inputs each. The output of a gate is 1 only while all four inputs are 1. It is used to notice that a counter has reached a certain number."},
+  "aliases": ["4082", "CD4082", "CD4082B", "HEF4082", "AND", "VE", "dört girişli", "4-input", "mantık kapısı", "logic gate", "CMOS", "4000 serisi", "DIP-14"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "J", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. kapının çıkışı. LED'i 1 kΩ dirençle bağla: çıkış → direnç → LED → GND.", "en": "The output of gate 1. Connect an LED through 1 kΩ: output → resistor → LED → GND."}, "source": "datasheet"}]},
+    {"id": "D", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1. kapının dördüncü girişi. Kullanmıyorsan VDD'ye bağla. GND'ye bağlarsan J hep 0 kalır.", "en": "The fourth input of gate 1. If you do not use it connect it to VDD. If it goes to GND, J stays 0."}, "source": "datasheet"}]},
+    {"id": "C", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1. kapının üçüncü girişi. Kullanmıyorsan VDD'ye bağla. GND'ye bağlarsan J hep 0 kalır.", "en": "The third input of gate 1. If you do not use it connect it to VDD. If it goes to GND, J stays 0."}, "source": "datasheet"}]},
+    {"id": "B", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1. kapının ikinci girişi. Kullanmıyorsan VDD'ye bağla. GND'ye bağlarsan J hep 0 kalır.", "en": "The second input of gate 1. If you do not use it connect it to VDD. If it goes to GND, J stays 0."}, "source": "datasheet"}]},
+    {"id": "A", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1. kapının birinci girişi. Kullanmıyorsan VDD'ye bağla. GND'ye bağlarsan J hep 0 kalır.", "en": "The first input of gate 1. If you do not use it connect it to VDD. If it goes to GND, J stays 0."}, "source": "datasheet"}]},
+    {"id": "NC1", "at": [0.4, 13.97], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçeride hiçbir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it open."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 16.51], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "NC2", "at": [8.02, 16.51], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "İçeride hiçbir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it open."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 13.97], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. kapının girişi. Bu kapıyı kullanmıyorsan GND'ye ya da VDD'ye bağla, boşta bırakma.", "en": "An input of gate 2. If you do not use this gate connect it to GND or VDD, do not leave it open."}, "source": "inputs"}]},
+    {"id": "F", "at": [8.02, 11.43], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. kapının girişi. Bu kapıyı kullanmıyorsan GND'ye ya da VDD'ye bağla, boşta bırakma.", "en": "An input of gate 2. If you do not use this gate connect it to GND or VDD, do not leave it open."}, "source": "inputs"}]},
+    {"id": "G", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. kapının girişi. Bu kapıyı kullanmıyorsan GND'ye ya da VDD'ye bağla, boşta bırakma.", "en": "An input of gate 2. If you do not use this gate connect it to GND or VDD, do not leave it open."}, "source": "inputs"}]},
+    {"id": "H", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. kapının girişi. Bu kapıyı kullanmıyorsan GND'ye ya da VDD'ye bağla, boşta bırakma.", "en": "An input of gate 2. If you do not use this gate connect it to GND or VDD, do not leave it open."}, "source": "inputs"}]},
+    {"id": "K", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kapının çıkışı. Kullanmıyorsan boş kalabilir.", "en": "The output of gate 2. If you do not use it, it can stay free."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V. 5 V ile beslersen 3,3 V'luk sinyali 1 olarak okuması garanti değildir.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board. When fed with 5 V it is not guaranteed to read a 3.3 V signal as 1."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "9 V pille de çalışır. Ama o zaman çıkışlar 9 V verir ve girişler 1 için en az 6,3 V ister. Böyle bir devrede hiçbir bacağı kartın pinlerine bağlama, kart bozulabilir.", "en": "It works with a 9 V battery too. But then the outputs give 9 V and the inputs need at least 6.3 V for a 1. In such a circuit connect no leg to the pins of a board, the board can be damaged."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["CD4082BE"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Kapı, girişlerine bakıp çıkışına 0 ya da 1 veren küçük bir devredir. AND'i bir takım fotoğrafı gibi düşün: dördü de gelmeden deklanşöre basılmaz. Bu yarıda harfler ters sıralıdır: D 2, A 5 numaralı bacaktadır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. A gate is a small circuit that looks at its inputs and gives 0 or 1 at its output. Think of AND as a team photo: nobody presses the button before all four are there. In the first gate the letters run backwards: D is leg 2 and A is leg 5."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "PDF page 1 (printed 3-190), Recommended Operating Conditions, supply voltage range, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "PDF page 1 (printed 3-190), Recommended Operating Conditions, supply voltage range, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 20 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 20 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.0075, "source": "datasheet", "where": "PDF page 2 (printed 3-191), Static Electrical Characteristics, IDD max at VDD = 5 V, 85 °C: 7.5 µA", "when": {"tr": "5 V'ta, çıkışlar boştayken ve çip sıcakken en çok. LED'lerin akımı buna eklenir.", "en": "At most, at 5 V with nothing at the outputs and a hot chip. The current of the LEDs comes on top."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "PDF page 2 (printed 3-191), Static Electrical Characteristics, input high voltage VIH min: 3.5 V at VDD = 5 V, 7 V at 10 V, 11 V at 15 V, so about 0.7 x VDD", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise yaklaşık 2,3 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V about 2.3 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "PDF page 1 (printed 3-190), Absolute Maximum Ratings, input voltage range, all inputs: up to VDD + 0.5 V", "when": {"tr": "VDD 5 V iken. Girişlere VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give an input more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}}
+  },
+  "works": {
+    "as": "gates",
+    "gates": {"J": ["and", "A", "B", "C", "D"], "K": ["and", "E", "F", "G", "H"]},
+    "drive": [{"supply": 5, "high": [[0.4, 1], [2.5, 3.2], [5, 4.2]], "low": [[0.4, 1], [2.5, 3.2], [5, 4.2]]}, {"supply": 10, "high": [[0.5, 2.6], [2.5, 9], [5, 15], [10, 19.5]], "low": [[0.5, 2.6], [2.5, 8.5], [5, 12.5], [10, 14]]}, {"supply": 15, "high": [[1.5, 6.8], [5, 20], [10, 27], [15, 29.5]], "low": [[1.5, 6.8], [5, 17], [10, 25], [15, 27]]}],
+    "source": "datasheet",
+    "where": "PDF page 4 (terminal assignment of the CD4082B); PDF page 2, static electrical characteristics and figure 5; figure 8 on page 3, typical"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "Dört çıkışlı bir sayıcının (örneğin CD4520) 1, 2, 4 ve 8 değerli çıkışlarını A, B, C ve D'ye bağla. İki çipin VDD ve VSS bacakları ortak olmalı.", "en": "Connect the outputs for 1, 2, 4 and 8 of a counter with four outputs (a CD4520, for example) to A, B, C and D. Both chips need the same VDD and VSS."}, "pins": ["A", "B", "C", "D"]},
+    {"text": {"tr": "J yalnız sayı 15 iken 1 olur, çünkü 15 = 8 + 4 + 2 + 1. J → 1 kΩ → LED → GND ile görürsün.", "en": "J is 1 only while the number is 15, because 15 = 8 + 4 + 2 + 1. J → 1 kΩ → LED → GND shows it."}, "pins": ["J"]},
+    {"text": {"tr": "12'yi yakalamak için yalnız 8 ve 4 değerli çıkışları bağla, boş kalan iki girişi VDD'ye ver. 0'dan ileri sayarken ilk 12'de 1 olur, ama 13, 14 ve 15'te de 1 kalır.", "en": "To catch 12 connect only the outputs for 8 and 4 and tie the two free inputs to VDD. Counting up from 0 it becomes 1 first at 12, but it stays 1 at 13, 14 and 15 as well."}, "pins": ["C", "D", "A", "B"]},
+    {"text": {"tr": "Kullanmadığın girişi çalışan bir kapıda VDD'ye bağla. Hiç kullanmadığın ikinci kapının E, F, G ve H girişlerini GND'ye bağla.", "en": "In a gate that works connect an unused input to VDD. If you do not use the second gate at all connect E, F, G and H to GND."}, "pins": ["E", "F", "G", "H"]},
+    {"text": {"tr": "Çıkışlar zayıftır: 5 V'ta bir LED'e 1 kΩ ile yaklaşık 2 mA verirler. Röle ya da motor için araya transistör koy.", "en": "The outputs are weak: at 5 V they give an LED with 1 kΩ about 2 mA. For a relay or a motor put a transistor in between."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CD4073B, CD4081B, CD4082B types, CMOS AND gates datasheet, Texas Instruments (SCHS057C, revised September 2003)", "url": "https://www.ti.com/lit/ds/symlink/cd4082b.pdf", "accessed": "2026-12-31"},
+    {"id": "inputs", "title": "CD4069UB CMOS hex inverter datasheet, Texas Instruments (SCHS054E, revised January 2019), page 16: unused inputs must be connected high or low", "url": "https://www.ti.com/lit/ds/symlink/cd4069ub.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SCHS057C: PDF page 4 (terminal assignments of the CD4082B, legs 1 to 14). Case PDIP with 14 legs: two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Numbers were read from a scan. The 2.3 V at 3.3 V are 0.7 x VDD. No output current limit: the sheet names no single working value. The 2 mA for the LED come from the typical curves. Catching a number is our example. 100 nF are common practice."
+  }
+}

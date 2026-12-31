@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "texas-instruments/cd4503be",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "CD4503BE",
+  "title": {"tr": "Bağlantıyı bırakabilen altı tampon (CD4503)", "en": "Six buffers that can let go (CD4503)"},
+  "category": "chip",
+  "summary": {"tr": "Altı sinyali olduğu gibi geçiren, istenince de hattı tamamen bırakan çip. Dörtlü ve ikili iki grubu ayrı ayrı kapanır. İki cihazın aynı tel üzerinden sırayla konuşması gereken yerde trafik polisi gibi çalışır.", "en": "A chip that passes six signals on as they are and lets the lines go completely when you want it to. A group of four and a group of two are switched off separately. Where two devices have to use the same wire in turn, it works like a traffic officer."},
+  "aliases": ["4503", "CD4503", "CD4503B", "HEF4503", "tampon", "buffer", "three-state", "tri-state", "üç durumlu", "bus", "CMOS", "4000 serisi", "DIP-16"],
+  "size": [8.42, 20.32],
+  "pins": [
+    {"id": "DISABLE A", "at": [0.4, 1.27], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Q1-Q4 grubunu kapatır: 1 iken dördü de bağlantıyı bırakır. Hep çalışsın istiyorsan GND'ye bağla, boşta bırakma.", "en": "It switches the group Q1 to Q4 off: at 1 all four let go. If it should work all the time connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "D1", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1. tamponun girişi. Boşta bırakma.", "en": "The input of buffer 1. Do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q1", "at": [0.4, 6.35], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "D1'in aynısını verir; grubu kapalıysa bağlantıyı bırakır. LED: Q1 → 470 Ω → LED → GND.", "en": "It gives the same as D1; while its group is off it lets go. LED: Q1 → 470 Ω → LED → GND."}, "source": "datasheet"}]},
+    {"id": "D2", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. tamponun girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of buffer 2. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q2", "at": [0.4, 11.43], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "D2'nin aynısını verir; grubu kapalıysa bağlantıyı bırakır. LED: Q2 → 470 Ω → LED → GND.", "en": "It gives the same as D2; while its group is off it lets go. LED: Q2 → 470 Ω → LED → GND."}, "source": "datasheet"}]},
+    {"id": "D3", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "3. tamponun girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of buffer 3. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q3", "at": [0.4, 16.51], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "D3'ün aynısını verir; grubu kapalıysa bağlantıyı bırakır. LED: Q3 → 470 Ω → LED → GND.", "en": "It gives the same as D3; while its group is off it lets go. LED: Q3 → 470 Ω → LED → GND."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 19.05], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme, GND'ye bağlanır.", "en": "The minus of the supply, it connects to GND."}, "source": "datasheet"}]},
+    {"id": "Q4", "at": [8.02, 19.05], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "D4'ün aynısını verir; grubu kapalıysa bağlantıyı bırakır. LED: Q4 → 470 Ω → LED → GND.", "en": "It gives the same as D4; while its group is off it lets go. LED: Q4 → 470 Ω → LED → GND."}, "source": "datasheet"}]},
+    {"id": "D4", "at": [8.02, 16.51], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "4. tamponun girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of buffer 4. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q5", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "D5'in aynısını verir; grubu kapalıysa bağlantıyı bırakır. LED: Q5 → 470 Ω → LED → GND.", "en": "It gives the same as D5; while its group is off it lets go. LED: Q5 → 470 Ω → LED → GND."}, "source": "datasheet"}]},
+    {"id": "D5", "at": [8.02, 11.43], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "5. tamponun girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of buffer 5. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "Q6", "at": [8.02, 8.89], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "D6'nın aynısını verir; grubu kapalıysa bağlantıyı bırakır. LED: Q6 → 470 Ω → LED → GND.", "en": "It gives the same as D6; while its group is off it lets go. LED: Q6 → 470 Ω → LED → GND."}, "source": "datasheet"}]},
+    {"id": "D6", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "6. tamponun girişi. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "The input of buffer 6. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "DISABLE B", "at": [8.02, 3.81], "kind": "control", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Q5 ile Q6'yı kapatır: 1 iken ikisi de bağlantıyı bırakır. Kullanmıyorsan GND'ye bağla, boşta bırakma.", "en": "It switches Q5 and Q6 off: at 1 both let go. If you do not use it connect it to GND, do not leave it open."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle besle: 5 V'luk kartta 5 V, 3,3 V'luk kartta 3,3 V. 5 V ile beslersen 3,3 V'luk sinyali 1 olarak okuması garanti değildir.", "en": "Feed it with the signal voltage of the board: 5 V on a 5 V board, 3.3 V on a 3.3 V board. When fed with 5 V it is not guaranteed to read a 3.3 V signal as 1."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "9 V pille de çalışır. Ama o zaman çıkışlar 9 V verir ve girişler 1 için en az 6,3 V ister. Böyle bir devrede hiçbir bacağı kartın pinlerine bağlama, kart bozulabilir.", "en": "It works with a 9 V battery too. But then the outputs give 9 V and the inputs need at least 6.3 V for a 1. In such a circuit connect no leg to the pins of a board, the board can be damaged."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 10.16], "pins": 16, "text": ["CD4503BE"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Tek telsiz kanalını paylaşan iki kişi gibi düşün: biri konuşurken öbürü mandalı bırakır. İkisi birden basarsa ses karışır; burada da iki açık çıkış aynı tele bağlanırsa birbirini zorlar.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Think of two people who share one radio channel: while one talks the other lets the button go. If both press at once the voices mix; in the same way two outputs that are on fight each other on one wire."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "PDF page 2 (printed 3-239), Recommended Operating Conditions, supply voltage range, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "PDF page 2 (printed 3-239), Recommended Operating Conditions, supply voltage range, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 20 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 20 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.03, "source": "datasheet", "where": "PDF page 2 (printed 3-239), Static Electrical Characteristics, IDD max at VDD = 5 V, 85 °C: 30 µA", "when": {"tr": "5 V'ta, çıkışlar boştayken ve çip sıcakken en çok. LED'lerin akımı buna eklenir.", "en": "At most, at 5 V with nothing at the outputs and a hot chip. The current of the LEDs comes on top."}},
+    "inputHighVoltsMin": {"value": 3.5, "ofSupply": 0.7, "source": "datasheet", "where": "PDF page 2 (printed 3-239), Static Electrical Characteristics, input high voltage VIH min: 3.5 V at VDD = 5 V, 7 V at 10 V, 11 V at 15 V, so about 0.7 x VDD", "when": {"tr": "VDD 5 V iken. VDD 3,3 V ise yaklaşık 2,3 V yeter.", "en": "With VDD at 5 V. With VDD at 3.3 V about 2.3 V is enough."}},
+    "ioVoltsMax": {"value": 5, "ofSupply": 1, "source": "datasheet", "where": "PDF page 1 (printed 3-238), Absolute Maximum Ratings, input voltage range, all inputs: up to VDD + 0.5 V", "when": {"tr": "VDD 5 V iken. Girişlere VDD'den fazlasını verme; 3,3 V ile beslerken sınır 3,3 V'tur.", "en": "With VDD at 5 V. Never give an input more than VDD; when it is fed with 3.3 V the limit is 3.3 V."}}
+  },
+  "works": {
+    "as": "gates",
+    "gates": {"Q1": ["copy", "D1"], "Q2": ["copy", "D2"], "Q3": ["copy", "D3"], "Q4": ["copy", "D4"], "Q5": ["copy", "D5"], "Q6": ["copy", "D6"]},
+    "frees": {"DISABLE A": ["Q1", "Q2", "Q3", "Q4"], "DISABLE B": ["Q5", "Q6"]},
+    "drive": [{"supply": 5, "high": [[0.4, 1.9], [2.5, 6.1], [5, 8]], "low": [[0.4, 2.3], [1, 4.5], [2, 7], [3, 8.5], [5, 9]]}, {"supply": 10, "high": [[0.5, 3.7], [2.5, 17], [5, 30], [8, 37]], "low": [[0.5, 6.2], [1, 11], [2, 21], [3, 27], [5, 34]]}, {"supply": 15, "high": [[1.5, 14.1], [4, 36], [7, 58]], "low": [[1.5, 23], [2, 30], [3, 41], [4, 52], [5, 60]]}],
+    "source": "datasheet",
+    "where": "PDF page 1 (functional diagram and truth table); PDF page 2, static electrical characteristics, typical; figures 2 and 4, typical"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi kartın sinyal gerilimine (5 V'luk kartta 5V, 3,3 V'luk kartta 3V3), VSS'yi GND pinine bağla. İkisinin arasına, çipe yakın 100 nF koy.", "en": "Connect VDD to the signal voltage of the board (5V on a 5 V board, 3V3 on a 3.3 V board) and VSS to GND. Put 100 nF between them close to the chip."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "İki sinyali tek tele indirmek için birinci cihazın sinyalini D1'e, ikincininkini D5'e bağla.", "en": "To bring two signals onto one wire connect the signal of the first device to D1 and that of the second to D5."}, "pins": ["D1", "D5"]},
+    {"text": {"tr": "Q1 ile Q5'i birleştir ve kartın tek bir dijital girişine götür. Hiçbiri açık değilken tel boşta kalmasın diye oradan GND'ye 10 kΩ koy.", "en": "Join Q1 and Q5 and take them to one digital input of the board. Put 10 kΩ from there to GND so that the wire is not left open while both are off."}, "pins": ["Q1", "Q5"]},
+    {"text": {"tr": "DISABLE A ile DISABLE B'yi kartın iki pinine bağla. Birini dinlerken onun bacağını 0, öbürünü 1 yap; değiştirirken önce ikisini de 1 yap.", "en": "Connect DISABLE A and DISABLE B to two pins of the board. To listen to one set its leg to 0 and the other to 1; when you change over set both to 1 first."}, "pins": ["DISABLE A", "DISABLE B"]},
+    {"text": {"tr": "İkisini birden 0 yapma: Q1 ile Q5 farklı değer verirse birbirine karşı çalışır ve çip ısınır.", "en": "Do not set both to 0: if Q1 and Q5 give different values they work against each other and the chip gets warm."}, "pins": ["DISABLE A", "DISABLE B"]},
+    {"text": {"tr": "Kullanmadığın girişleri GND'ye bağla. Çıkışlar öteki CD4000 çiplerinin yaklaşık iki katı akım verir; röle ya da motor için yine de araya transistör koy.", "en": "Connect unused inputs to GND. The outputs give about twice the current of other CD4000 chips; for a relay or a motor still put a transistor in between."}, "pins": ["D2", "D3", "D4", "D6"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CD4503B types, CMOS hex buffer datasheet, Texas Instruments (SCHS068C, revised October 2003)", "url": "https://www.ti.com/lit/ds/symlink/cd4503b.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SCHS068C: PDF page 1 (terminal assignment, legs 1 to 16). Case PDIP with 16 legs: two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Numbers were read from a scan. The 2.3 V at 3.3 V are 0.7 x VDD. No output current limit: the sheet names no single working value. \"About twice the current\" compares the typical values at 5 V with those of the CD4001B. Two devices on one wire are our example. 100 nF and 10 kΩ are common practice."
+  }
+}
