@@ -34,6 +34,11 @@ describe('pins that a program uses', () => {
     expect(used('#include <Servo.h>\nServo arm;\nvoid setup() { arm.attach(9); }\nvoid loop() { arm.write(90); }')).toHaveProperty('D9');
     expect(used('#include <Wire.h>\nvoid setup() { Wire.begin(); }\nvoid loop() {}')).toMatchObject({ A4: { bus: 'I2C SDA' }, A5: { bus: 'I2C SCL' } });
   });
+  it('leaves out the pins of a library that the program does not name', () => {
+    const code = '#include <IRremote.hpp>\nvoid setup() { IrReceiver.begin(11); }\nvoid loop() { if (IrReceiver.decode()) IrReceiver.resume(); }';
+    expect(Object.keys(used(code))).toEqual(['D11']);
+  });
+
   it('does not take other numbers for pins', () => {
     expect(used('int wait = 9;\nvoid setup() { Serial.begin(9600); }\nvoid loop() { delay(wait); int n = 5; if (n > 3) Serial.println(12); }')).toEqual({});
   });

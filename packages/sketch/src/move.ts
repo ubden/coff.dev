@@ -474,6 +474,8 @@ function find(code: string, from: Item, python: boolean): Found {
     }
   };
 
+  const listens = (cls: string): PinUse => (cls === 'IRrecv' ? INPUT : OUTPUT);
+
   /** Values of a library function that are pins. The same name can take more or fewer values. */
   const pinsOf = (signatures: string[], count: number, cls: string, method: string): number[] => {
     for (const s of signatures) {
@@ -484,7 +486,8 @@ function find(code: string, from: Item, python: boolean): Found {
         const m = /^(.*?)\s*(\w+)(?:\s*=.*)?$/.exec(p)!;
         if (/bool|text|float|function/.test(m[1]!)) return [];
         const chip = (cls === 'FS' && method === 'begin' && (count === 1 ? k === 0 : k === 1 && !/bool|text/.test(m[1]!))) || (cls === 'Encoder' && !method);
-        return PIN.test(m[2]!) || chip ? [k] : [];
+        // One that was left out has a value of its own, and that is no pin of this program.
+        return k < count && (PIN.test(m[2]!) || chip) ? [k] : [];
       });
       return found;
     }
@@ -554,7 +557,7 @@ function find(code: string, from: Item, python: boolean): Found {
       if (!made || !SETTERS.test(x.t) || OWN_PINS.test(cls!)) continue;
       const args = split(i + 2, closes(i + 1));
       const signatures = Object.keys(made.methods).filter((s) => new RegExp(`(?:^|\\s)${x.t}\\(`).test(s));
-      for (const k of pinsOf(signatures, args.length, cls!, x.t)) mark(args[k]![0], args[k]![1], OUTPUT);
+      for (const k of pinsOf(signatures, args.length, cls!, x.t)) mark(args[k]![0], args[k]![1], listens(cls!));
       continue;
     }
     if (!known.has(x.t) || is(i - 1, 'class') || is(i - 1, 'struct')) continue;
@@ -577,7 +580,7 @@ function find(code: string, from: Item, python: boolean): Found {
   function library(cls: string, _open: number, args: [number, number][]): void {
     const made = known.get(cls);
     if (!made || !args.length) return;
-    for (const k of pinsOf(Object.keys(made.make), args.length, cls, '')) mark(args[k]![0], args[k]![1], /^(?:IRrecv)$/.test(cls) ? INPUT : OUTPUT);
+    for (const k of pinsOf(Object.keys(made.make), args.length, cls, '')) mark(args[k]![0], args[k]![1], listens(cls));
   }
 
   // TFT_eSPI and others take their pins from names alone.

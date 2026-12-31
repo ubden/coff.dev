@@ -23,14 +23,24 @@ const lessons = readdirSync(resolve(root, 'content/lessons')).flatMap((file) => 
   return [{ id: lesson.id, uid: board.uid, project, board: board.item }];
 });
 
+/** What a person is told for these lessons, and rightly so: pins that are worked out from other numbers, a blue LED at 3.3 V, a display that pulls a line up to 5 V. */
+const TOLD: Record<string, { left?: number[]; fresh?: string[] }> = {
+  'binary-counter': { left: [5, 11], fresh: ['led-dim'] },
+  'robot-pid': { left: [8] },
+  'robot-plotter': { left: [8, 9] },
+  'robot-writer': { left: [11, 12] },
+  'breathing-light': { fresh: ['led-dim'] },
+  'lcd-uptime': { fresh: ['bus-volts'] },
+};
+
 describe('the lessons on an ESP32', () => {
   for (const { id, uid, project } of lessons.filter((l) => l.board !== ESP32.id))
     it(`${id} keeps its circuit and its program`, () => {
       const plan = planSwap(project, items, uid, ESP32, 'en', RESISTOR);
-      expect([plan.problem, plan.silent, plan.left]).toEqual([undefined, undefined, []]);
+      expect([plan.problem, plan.silent, plan.left.map((l) => l.line)]).toEqual([undefined, undefined, TOLD[id]?.left ?? []]);
       // Only the batteries that feed the board do not suit this one: 9 V of the robots and the lithium cell of the drones.
       expect(plan.lost.filter((l) => l.volts !== 9 && l.volts !== 3.7)).toEqual([]);
-      expect(plan.fresh.filter((f) => f.rule !== 'weak-signal').map((f) => f.text.en)).toEqual([]);
+      expect(plan.fresh.filter((f) => f.rule !== 'weak-signal').map((f) => f.rule)).toEqual(TOLD[id]?.fresh ?? []);
     });
 
   it('blink there as they did before', () => {
