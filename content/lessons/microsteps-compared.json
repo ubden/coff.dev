@@ -1,0 +1,709 @@
+{
+ "id": "microsteps-compared",
+ "order": 361,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Büyük adım, küçük adım",
+  "en": "Big steps, small steps"
+ },
+ "summary": {
+  "tr": "İki motor aynı sinyali alır: biri tam adım atar, öteki her adımı on altıya böler.",
+  "en": "Two motors get the same pulses: one makes full steps, the other cuts every step into sixteen."
+ },
+ "project": {
+  "format": 1,
+  "name": "Big steps, small steps",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "full",
+    "item": "pololu/a4988-carrier",
+    "at": [
+     102.06,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "fine",
+    "item": "pololu/a4988-carrier",
+    "at": [
+     130,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -92,
+     74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "big",
+    "item": "stepperonline/17hs13-0404s1",
+    "at": [
+     72,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "small",
+    "item": "stepperonline/17hs13-0404s1",
+    "at": [
+     136,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     152.08,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "button",
+    "item": "generic/push-button-6mm",
+    "at": [
+     156.07,
+     22.49
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b1"
+    ],
+    "to": [
+     "bb",
+     "b5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "c5"
+    ],
+    "to": [
+     "bb",
+     "c16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "c1"
+    ],
+    "to": [
+     "bb",
+     "h1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "j1"
+    ],
+    "to": [
+     "bb",
+     "R+1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "big",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "big",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "big",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "big",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L+19"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "bb",
+     "a21"
+    ],
+    "to": [
+     "bb",
+     "L-18"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "a15"
+    ],
+    "to": [
+     "bb",
+     "L-13"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "small",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a17"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w20",
+    "from": [
+     "small",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a18"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w21",
+    "from": [
+     "small",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a19"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w22",
+    "from": [
+     "small",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a20"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w23",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w24",
+    "from": [
+     "bb",
+     "j17"
+    ],
+    "to": [
+     "bb",
+     "j18"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w25",
+    "from": [
+     "bb",
+     "j4"
+    ],
+    "to": [
+     "bb",
+     "R+4"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w26",
+    "from": [
+     "bb",
+     "j15"
+    ],
+    "to": [
+     "bb",
+     "R+13"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w27",
+    "from": [
+     "bb",
+     "j19"
+    ],
+    "to": [
+     "bb",
+     "R+16"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w28",
+    "from": [
+     "bb",
+     "j20"
+    ],
+    "to": [
+     "bb",
+     "R+17"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w29",
+    "from": [
+     "bb",
+     "j21"
+    ],
+    "to": [
+     "bb",
+     "R+18"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w30",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w31",
+    "from": [
+     "bb",
+     "i5"
+    ],
+    "to": [
+     "bb",
+     "i16"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w32",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "bb",
+     "j26"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w33",
+    "from": [
+     "bb",
+     "a28"
+    ],
+    "to": [
+     "bb",
+     "L-23"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Tek sinyal, iki sürücü",
+    "en": "One signal, two drivers"
+   },
+   "text": {
+    "tr": "Uno'nun D3 pini iki sürücünün STEP pinine birden gider. İkisi aynı anda aynı sayıda sinyal alır. DIR pinleri 5 V'tadır, yön hep aynıdır.",
+    "en": "Pin D3 of the Uno goes to STEP of both drivers. They get the same number of pulses at the same time. The DIR pins are at 5 V, so the direction never changes."
+   },
+   "pins": [
+    [
+     "uno",
+     "D3"
+    ],
+    [
+     "full",
+     "STEP"
+    ],
+    [
+     "fine",
+     "STEP"
+    ],
+    [
+     "full",
+     "DIR"
+    ],
+    [
+     "fine",
+     "DIR"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Farkı üç pin yapar",
+    "en": "Three pins make the difference"
+   },
+   "text": {
+    "tr": "Soldaki sürücünün MS1, MS2 ve MS3 pinleri boştur: tam adım, 1,8 derece. Sağdakinin üçü de 5 V'a bağlıdır: 1/16 adım, yani 0,1125 derece. Sürücü bunu iki bobinin akımını ince ince değiştirerek yapar.",
+    "en": "On the left driver MS1, MS2 and MS3 are free: full steps of 1.8 degrees. On the right one all three are at 5 V: 1/16 steps, which is 0.1125 degrees. The driver does it by changing the current of the two coils bit by bit."
+   },
+   "pins": [
+    [
+     "fine",
+     "MS1"
+    ],
+    [
+     "fine",
+     "MS2"
+    ],
+    [
+     "fine",
+     "MS3"
+    ],
+    [
+     "full",
+     "MS1"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Güç",
+    "en": "The power"
+   },
+   "text": {
+    "tr": "12 V alt raydan iki VMOT'a gider, Uno'nun 5 V'u VDD pinlerine. Bir bobinden 0,4 A geçebilir; bu akım Uno'dan geçmez, yalnız GND ortaktır, çünkü sinyaller ondan ölçülür.",
+    "en": "12 V goes from the lower rail to both VMOT pins, 5 V of the Uno to the VDD pins. A coil can take 0.4 A; that current never passes the Uno. Only GND is shared, because the signals are measured from it."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "full",
+     "VMOT"
+    ],
+    [
+     "fine",
+     "VMOT"
+    ],
+    [
+     "full",
+     "VDD"
+    ],
+    [
+     "fine",
+     "VDD"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Say ve karşılaştır",
+    "en": "Count and compare"
+   },
+   "text": {
+    "tr": "Düğmeyi basılı tut: saniyede on sinyal gider. 16 sinyalde soldaki motor 28,8 derece döner, sağdaki yalnız bir tam adım. Küçük adım sessiz ve pürüzsüzdür, ama aynı hız için 16 kat sinyal ister.",
+    "en": "Hold the button: ten pulses a second go out. After 16 pulses the left motor has turned 28.8 degrees, the right one only a single full step. Small steps are quiet and smooth, but the same speed takes 16 times as many pulses."
+   },
+   "pins": [
+    [
+     "button",
+     "1"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "const int BUTTON_PIN = 2;\nconst int STEP_PIN = 3;\n\nint pulses = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(STEP_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n\n  digitalWrite(STEP_PIN, HIGH);    // iki motora birden bir sinyal\n  delayMicroseconds(5);\n  digitalWrite(STEP_PIN, LOW);\n  pulses++;\n\n  Serial.print(pulses);\n  Serial.print(\"  büyük: \");\n  Serial.print(pulses * 1.8);\n  Serial.print(\"  küçük: \");\n  Serial.println(pulses * 1.8 / 16);\n  delay(100);\n}\n",
+  "en": "const int BUTTON_PIN = 2;\nconst int STEP_PIN = 3;\n\nint pulses = 0;\n\nvoid setup() {\n  pinMode(BUTTON_PIN, INPUT_PULLUP);\n  pinMode(STEP_PIN, OUTPUT);\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  if (digitalRead(BUTTON_PIN) == HIGH) return;\n\n  digitalWrite(STEP_PIN, HIGH);    // one pulse for both motors\n  delayMicroseconds(5);\n  digitalWrite(STEP_PIN, LOW);\n  pulses++;\n\n  Serial.print(pulses);\n  Serial.print(\"  big: \");\n  Serial.print(pulses * 1.8);\n  Serial.print(\"  small: \");\n  Serial.println(pulses * 1.8 / 16);\n  delay(100);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "1/16 adım motoru 16 kat hassas yapar mı?",
+    "en": "Do 1/16 steps make a motor 16 times as exact?"
+   },
+   "answer": {
+    "tr": "Tam değil. Mile yük binince rotor bir iki küçük adım geride durabilir. Asıl kazanç pürüzsüz ve sessiz dönüştür.",
+    "en": "Not quite. With a load on the shaft the rotor can stay one or two small steps behind. What you really win is a smooth and quiet turn."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.2,
+   "degrees": {
+    "big": [
+     2.6,
+     2.8
+    ],
+    "small": [
+     2.6,
+     2.8
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 1.55,
+   "said": "16  big: 28.80  small: 1.80"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "degrees": {
+    "big": [
+     31,
+     32
+    ],
+    "small": [
+     4.4,
+     4.6
+    ]
+   }
+  },
+  {
+   "hold": {
+    "button": {
+     "closed": [
+      0
+     ]
+    }
+   },
+   "run": 3.15,
+   "said": "48  big: 86.40  small: 5.40"
+  },
+  {
+   "hold": {
+    "button": {}
+   },
+   "run": 0.2,
+   "degrees": {
+    "big": [
+     88.6,
+     89.6
+    ],
+    "small": [
+     8,
+     8.2
+    ]
+   }
+  }
+ ]
+}

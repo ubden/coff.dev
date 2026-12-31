@@ -1,0 +1,542 @@
+{
+ "id": "stepper-finds-zero",
+ "order": 360,
+ "minutes": 45,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Adım motoru sıfırını arar",
+  "en": "A stepper looks for its zero"
+ },
+ "summary": {
+  "tr": "Açılınca nerede olduğunu bilmeyen motor, bir sınır anahtarına iki kez yaklaşıp yerini öğrenir.",
+  "en": "A stepper does not know where it is when it wakes up, so it comes up to a limit switch twice and learns it."
+ },
+ "project": {
+  "format": 1,
+  "name": "A stepper looks for its zero",
+  "items": [
+   {
+    "uid": "uno",
+    "item": "arduino/uno-r3",
+    "at": [
+     0,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "pololu/a4988-carrier",
+    "at": [
+     102.06,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -92,
+     74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/17hs13-0404s1",
+    "at": [
+     88,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     131.76,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "end",
+    "item": "omron/ss-5gl",
+    "at": [
+     112,
+     -46
+    ],
+    "rot": 0
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "uno",
+     "5V"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "uno",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "bb",
+     "b1"
+    ],
+    "to": [
+     "bb",
+     "b5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "j7"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "uno",
+     "D3"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "uno",
+     "D4"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "uno",
+     "D2"
+    ],
+    "to": [
+     "end",
+     "NC"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "end",
+     "COM"
+    ],
+    "to": [
+     "bb",
+     "R-10"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "12 V yalnız motora",
+    "en": "12 V for the motor only"
+   },
+   "text": {
+    "tr": "Adaptör 12 V'u alt artı raya verir, oradan sürücünün VMOT pinine gider. Sürücünün VDD pini Uno'nun 5V'undan beslenir; bu iki artıyı asla birleştirme. Eksiler alt eksi rayda birleşir, yoksa sürücü Uno'nun sinyalini okuyamaz.",
+    "en": "The adapter puts 12 V on the lower plus rail, and from there it goes to VMOT of the driver. VDD of the driver gets the 5V of the Uno; never join these two. All the minus wires meet on the lower minus rail, or the driver could not read the signals of the Uno."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "drv",
+     "VMOT"
+    ],
+    [
+     "drv",
+     "VDD"
+    ],
+    [
+     "drv",
+     "GND1"
+    ],
+    [
+     "drv",
+     "GND2"
+    ],
+    [
+     "uno",
+     "5V"
+    ],
+    [
+     "uno",
+     "GND2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Bobinler ve uyku",
+    "en": "The coils and the sleep pin"
+   },
+   "text": {
+    "tr": "Motorun iki bobini vardır: A+ ile A- biri, B+ ile B- öbürü. SLP ile RST'yi bir kabloyla birleştir, yoksa sürücü uyanmaz. 100 µF kondansatör 12 V'taki kısa tepeleri yutar.",
+    "en": "The motor has two coils: A+ and A- are one, B+ and B- the other. Join SLP and RST with a wire, or the driver does not wake up. The 100 µF capacitor swallows short peaks on the 12 V."
+   },
+   "pins": [
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "motor",
+     "A-"
+    ],
+    [
+     "motor",
+     "B+"
+    ],
+    [
+     "motor",
+     "B-"
+    ],
+    [
+     "drv",
+     "SLP"
+    ],
+    [
+     "drv",
+     "RST"
+    ],
+    [
+     "c1",
+     "+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Yolun sonundaki anahtar",
+    "en": "A switch at the end of the way"
+   },
+   "text": {
+    "tr": "Anahtarı kızağın gidebileceği son yere koy. NC bacağı yolda 0, uçta 1 okunur. Kablo koparsa da 1 okunur ve motor uca yüklenmez.",
+    "en": "Put the switch where the slide can go no further. Its NC leg reads 0 on the way and 1 at the end. A broken wire reads 1 too, so the motor does not push against the end."
+   },
+   "pins": [
+    [
+     "end",
+     "COM"
+    ],
+    [
+     "end",
+     "NC"
+    ],
+    [
+     "uno",
+     "D2"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Önce hızlı, sonra yavaş",
+    "en": "Fast first, then slowly"
+   },
+   "text": {
+    "tr": "Motor saniyede 100 adımla uca gider, anahtara basınca 20 adım geri çekilir ve bu kez saniyede 25 adımla yaklaşır. Hızlı gelişte anahtarı birkaç adım geç fark edebilir; yavaş geliş sıfırı her seferinde aynı adımda bulur. 3B yazıcılar da açılınca bunu yapar.",
+    "en": "The motor runs to the end at 100 steps a second, backs off by 20 steps when it hits the switch and comes back at only 25 steps a second. Coming fast, it can notice the switch a few steps late; coming slowly, it finds zero at the same step every time. 3D printers do the same when you switch them on."
+   },
+   "pins": [
+    [
+     "drv",
+     "STEP"
+    ],
+    [
+     "drv",
+     "DIR"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Dene",
+    "en": "Try it"
+   },
+   "text": {
+    "tr": "Simülatörde motorun ucunda kızak yoktur: motor dönerken anahtarın koluna sen bas, bırak, sonra yeniden bas. Motor sıfırdan 100 adım, yani yarım tur öteye gidip durur.",
+    "en": "In the simulator there is no slide on the motor: press the lever yourself while it turns, let go, then press again. The motor goes 100 steps, half a turn, away from zero and stops there."
+   },
+   "pins": [
+    [
+     "end",
+     "NC"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <AccelStepper.h>\n\nconst int SWITCH_PIN = 2;   // yolda 0, uçta 1\nconst int DIR_PIN = 3;\nconst int STEP_PIN = 4;\n\nAccelStepper motor(AccelStepper::DRIVER, STEP_PIN, DIR_PIN);\n\n// Anahtara basılana kadar geri git, orayı 0 say.\nvoid seek(float speed) {\n  motor.setSpeed(-speed);\n  while (digitalRead(SWITCH_PIN) == LOW) motor.runSpeed();\n  motor.setCurrentPosition(0);\n}\n\nvoid goTo(long place) {\n  motor.moveTo(place);\n  motor.runToPosition();\n}\n\nvoid setup() {\n  pinMode(SWITCH_PIN, INPUT_PULLUP);\n  Serial.begin(9600);\n  motor.setMaxSpeed(100);       // saniyede adım\n  motor.setAcceleration(200);\n\n  seek(100);\n  goTo(20);\n  seek(25);\n  Serial.println(\"Sıfırı buldum\");\n\n  goTo(100);\n  Serial.println(\"Hazırım\");\n}\n\nvoid loop() {\n}\n",
+  "en": "#include <AccelStepper.h>\n\nconst int SWITCH_PIN = 2;   // 0 on the way, 1 at the end\nconst int DIR_PIN = 3;\nconst int STEP_PIN = 4;\n\nAccelStepper motor(AccelStepper::DRIVER, STEP_PIN, DIR_PIN);\n\n// Go back until the switch is pressed and call that place 0.\nvoid seek(float speed) {\n  motor.setSpeed(-speed);\n  while (digitalRead(SWITCH_PIN) == LOW) motor.runSpeed();\n  motor.setCurrentPosition(0);\n}\n\nvoid goTo(long place) {\n  motor.moveTo(place);\n  motor.runToPosition();\n}\n\nvoid setup() {\n  pinMode(SWITCH_PIN, INPUT_PULLUP);\n  Serial.begin(9600);\n  motor.setMaxSpeed(100);       // steps a second\n  motor.setAcceleration(200);\n\n  seek(100);\n  goTo(20);\n  seek(25);\n  Serial.println(\"Found zero\");\n\n  goTo(100);\n  Serial.println(\"Ready\");\n}\n\nvoid loop() {\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Motor kaç adım attığını sayıyor. Neden her açılışta sıfır aramak gerekir?",
+    "en": "The motor counts its steps. Why must it look for zero every time?"
+   },
+   "answer": {
+    "tr": "Sayı yalnız Uno'nun hafızasındadır ve elektrik gidince silinir. Güç kesikken birisi mili eliyle de çevirmiş olabilir.",
+    "en": "The count lives only in the memory of the Uno and is gone with the power. Somebody may also have turned the shaft by hand while it was off."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 1,
+   "degrees": {
+    "motor": [
+     -184,
+     -175
+    ]
+   }
+  },
+  {
+   "hold": {
+    "end": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "unsaid": "Found zero"
+  },
+  {
+   "hold": {
+    "end": {}
+   },
+   "run": 0.6,
+   "degrees": {
+    "motor": [
+     -150,
+     -140
+    ]
+   }
+  },
+  {
+   "run": 0.6,
+   "degrees": {
+    "motor": [
+     -177,
+     -167
+    ]
+   }
+  },
+  {
+   "hold": {
+    "end": {
+     "closed": [
+      1
+     ]
+    }
+   },
+   "run": 0.1,
+   "said": "Found zero"
+  },
+  {
+   "hold": {
+    "end": {}
+   },
+   "run": 1.8,
+   "said": "Ready",
+   "degrees": {
+    "motor": [
+     2,
+     14
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "degrees": {
+    "motor": [
+     2,
+     14
+    ]
+   }
+  }
+ ]
+}

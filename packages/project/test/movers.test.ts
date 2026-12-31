@@ -269,6 +269,12 @@ describe('motors that run', () => {
     });
   });
 
+  it('a driver whose sleep pin only stands in an empty column of the breadboard is awake', () => {
+    const d = new Desk(wire({ u: uno, b: 'generic/battery-aa-4', h: 'pololu/drv8833-carrier', x: 'generic/breadboard-400', m: 'dfrobot/fit0016-gearmotor' }, ['b:+ h:VIN', 'b:- h:GND1', 'u:GND1 h:GND1', 'x:a5 h:SLP', 'u:D7 h:AIN1', 'u:D8 h:AIN2', 'h:AOUT1 m:M1', 'h:AOUT2 m:M2']));
+    d.set({ D7: 'high', D8: 'low' }, 1);
+    expect(spin(d.bench).perMinute).toBeGreaterThan(100);
+  });
+
   it('a driver turns the gear motor both ways, and half the time gives about half the speed', () => {
     const d = new Desk(wire({ u: uno, b: 'generic/battery-aa-4', h: 'pololu/tb6612fng-carrier', m: 'dfrobot/fit0016-gearmotor' }, ['b:+ h:VMOT', 'u:5V h:VCC', 'u:GND1 h:GND1', 'u:5V h:STBY', 'b:- u:GND2', 'u:D9 h:PWMA', 'u:D7 h:AIN1', 'u:D8 h:AIN2', 'h:AO1 m:M1', 'h:AO2 m:M2']));
     const speed = (pins: Record<string, PinHand>) => {
@@ -349,6 +355,13 @@ describe('step motor 17HS13 with a driver', () => {
     expect(walk(off, 5)).toBeCloseTo(0, 5);
     off.set({ D5: 'low' });
     expect(Math.abs(walk(off, 5))).toBeGreaterThan(5);
+  });
+
+  it('starts beside the large capacitor that belongs to its supply', () => {
+    const d = new Desk(wire({ u: uno, b: 'mean-well/gst25a12-p1j', c: 'generic/capacitor-electrolytic', d: 'pololu/a4988-carrier', m: 'stepperonline/17hs13-0404s1' }, ['b:+ d:VMOT', 'b:- d:GND1', 'c:+ d:VMOT', 'c:- d:GND1', 'u:GND1 d:GND2', 'u:D3 d:STEP', 'u:D4 d:DIR', ...boards.a4988.wires]));
+    d.set({ D3: 'low', D4: 'high' }, 0.02);
+    expect(d.bench.look().settled).toBe(true);
+    expect(Math.abs(walk(d, 50))).toBeCloseTo(90, 0);
   });
 
   it('needs more current for a large motor, and too much makes a small one hot', () => {

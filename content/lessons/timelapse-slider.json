@@ -1,0 +1,570 @@
+{
+ "id": "timelapse-slider",
+ "order": 364,
+ "minutes": 50,
+ "added": "2026-12-31",
+ "title": {
+  "tr": "Kayan kamera",
+  "en": "The sliding camera"
+ },
+ "summary": {
+  "tr": "Kamera bir milimetre kayar, durur, titreşim geçince bir fotoğraf çeker; fotoğraflar hızlı bir film olur.",
+  "en": "The camera slides by a millimetre, stops, waits until nothing shakes and takes a photo; the photos become a fast film."
+ },
+ "project": {
+  "format": 1,
+  "name": "The sliding camera",
+  "items": [
+   {
+    "uid": "esp",
+    "item": "doit/esp32-devkit-v1",
+    "at": [
+     44,
+     0
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "bb",
+    "item": "generic/breadboard-400",
+    "at": [
+     88,
+     -0.5
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "drv",
+    "item": "bigtreetech/tmc2209-v1-2",
+    "at": [
+     102.06,
+     16.49
+    ],
+    "rot": 90
+   },
+   {
+    "uid": "psu",
+    "item": "mean-well/gst25a12-p1j",
+    "at": [
+     -92,
+     74
+    ],
+    "rot": 0
+   },
+   {
+    "uid": "motor",
+    "item": "stepperonline/17hs19-2004s1",
+    "at": [
+     88,
+     82
+    ],
+    "rot": 180
+   },
+   {
+    "uid": "c1",
+    "item": "generic/capacitor-electrolytic",
+    "at": [
+     131.76,
+     42.57
+    ],
+    "rot": 270,
+    "props": {
+     "microfarads": 100
+    }
+   },
+   {
+    "uid": "r1",
+    "item": "generic/resistor",
+    "at": [
+     133.21,
+     36.78
+    ],
+    "rot": 0,
+    "props": {
+     "ohms": 220
+    }
+   },
+   {
+    "uid": "camera",
+    "item": "generic/led-5mm",
+    "at": [
+     142.34,
+     18.76
+    ],
+    "rot": 0,
+    "props": {
+     "color": "red"
+    }
+   }
+  ],
+  "wires": [
+   {
+    "id": "w1",
+    "from": [
+     "psu",
+     "+"
+    ],
+    "to": [
+     "bb",
+     "L+2"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "from": [
+     "psu",
+     "-"
+    ],
+    "to": [
+     "bb",
+     "L-3"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w3",
+    "from": [
+     "esp",
+     "3V3"
+    ],
+    "to": [
+     "bb",
+     "a1"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w4",
+    "from": [
+     "bb",
+     "b1"
+    ],
+    "to": [
+     "bb",
+     "b5"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "from": [
+     "esp",
+     "GND2"
+    ],
+    "to": [
+     "bb",
+     "L-1"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w6",
+    "from": [
+     "bb",
+     "a11"
+    ],
+    "to": [
+     "bb",
+     "L+10"
+    ],
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "from": [
+     "bb",
+     "a10"
+    ],
+    "to": [
+     "bb",
+     "L-9"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w8",
+    "from": [
+     "bb",
+     "a4"
+    ],
+    "to": [
+     "bb",
+     "L-4"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w9",
+    "from": [
+     "motor",
+     "B-"
+    ],
+    "to": [
+     "bb",
+     "a6"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "from": [
+     "motor",
+     "B+"
+    ],
+    "to": [
+     "bb",
+     "a7"
+    ],
+    "color": "orange"
+   },
+   {
+    "id": "w11",
+    "from": [
+     "motor",
+     "A-"
+    ],
+    "to": [
+     "bb",
+     "a8"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w12",
+    "from": [
+     "motor",
+     "A+"
+    ],
+    "to": [
+     "bb",
+     "a9"
+    ],
+    "color": "white"
+   },
+   {
+    "id": "w13",
+    "from": [
+     "bb",
+     "j6"
+    ],
+    "to": [
+     "bb",
+     "R-5"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w14",
+    "from": [
+     "bb",
+     "L-24"
+    ],
+    "to": [
+     "bb",
+     "R-24"
+    ],
+    "color": "black"
+   },
+   {
+    "id": "w15",
+    "from": [
+     "esp",
+     "D19"
+    ],
+    "to": [
+     "bb",
+     "j4"
+    ],
+    "color": "blue"
+   },
+   {
+    "id": "w16",
+    "from": [
+     "esp",
+     "D18"
+    ],
+    "to": [
+     "bb",
+     "j5"
+    ],
+    "color": "yellow"
+   },
+   {
+    "id": "w17",
+    "from": [
+     "esp",
+     "D21"
+    ],
+    "to": [
+     "bb",
+     "j17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w18",
+    "from": [
+     "bb",
+     "f17"
+    ],
+    "to": [
+     "bb",
+     "d17"
+    ],
+    "color": "green"
+   },
+   {
+    "id": "w19",
+    "from": [
+     "bb",
+     "a22"
+    ],
+    "to": [
+     "bb",
+     "L-19"
+    ],
+    "color": "black"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "title": {
+    "tr": "Sessiz sürücü",
+    "en": "A quiet driver"
+   },
+   "text": {
+    "tr": "TMC2209'un MS1 ve MS2 pinleri boşken adımlar 1/8'dir: bir tur 1600 sinyal. VDD'ye ESP32'nin 3,3 V'u gider. CLK'yi eksiye bağla; sürücü o zaman kendi saatini kullanır.",
+    "en": "With MS1 and MS2 free a TMC2209 makes 1/8 steps: one turn is 1600 pulses. VDD gets 3.3 V from the ESP32. Join CLK with minus; the driver then uses a clock of its own."
+   },
+   "pins": [
+    [
+     "drv",
+     "VDD"
+    ],
+    [
+     "drv",
+     "CLK"
+    ],
+    [
+     "drv",
+     "STEP"
+    ],
+    [
+     "drv",
+     "DIR"
+    ],
+    [
+     "esp",
+     "3V3"
+    ],
+    [
+     "esp",
+     "D18"
+    ],
+    [
+     "esp",
+     "D19"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Motorun gücü",
+    "en": "Power for the motor"
+   },
+   "text": {
+    "tr": "Motor 12 V adaptörden beslenir. Sürücünün küçük vidasıyla akımı 2 A'in altında tut, bu motorun sınırı odur. Adaptörün eksisi ile ESP32'nin GND'si birleşir ki sinyaller anlaşılsın.",
+    "en": "The motor lives on the 12 V adapter. Use the small screw on the driver to keep the current below 2 A, the limit of this motor. Minus of the adapter joins GND of the ESP32 so that the signals make sense."
+   },
+   "pins": [
+    [
+     "psu",
+     "+"
+    ],
+    [
+     "psu",
+     "-"
+    ],
+    [
+     "drv",
+     "VM"
+    ],
+    [
+     "drv",
+     "GND1"
+    ],
+    [
+     "drv",
+     "GND2"
+    ],
+    [
+     "esp",
+     "GND2"
+    ],
+    [
+     "motor",
+     "A+"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kameranın düğmesi",
+    "en": "The button of the camera"
+   },
+   "text": {
+    "tr": "LED burada deklanşörün yerindedir. Gerçek kamerada onun yerine bir optokuplör, kamera kumandasının iki telini birleştirir; iki devre birbirine değmez.",
+    "en": "The LED stands for the shutter button here. With a real camera an optocoupler takes its place and joins the two wires of the remote release; the two circuits never touch."
+   },
+   "pins": [
+    [
+     "camera",
+     "A"
+    ],
+    [
+     "camera",
+     "K"
+    ],
+    [
+     "r1",
+     "1"
+    ],
+    [
+     "esp",
+     "D21"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Kay, dur, çek",
+    "en": "Slide, stop, shoot"
+   },
+   "text": {
+    "tr": "Kızağı süren vida bir turda 8 mm ilerler; 200 sinyal 1 mm eder. Kamera hareket ederken çekilen fotoğraf bulanık olur, bu yüzden motor durur ve bir saniyeden uzun beklenir.",
+    "en": "The screw that drives the slide moves it 8 mm in one turn, so 200 pulses are 1 mm. A photo taken while the camera moves is blurred, so the motor stops and then waits for more than a second."
+   },
+   "pins": [
+    [
+     "motor",
+     "A+"
+    ],
+    [
+     "drv",
+     "STEP"
+    ]
+   ]
+  },
+  {
+   "title": {
+    "tr": "Fotoğraf sayısını yaz",
+    "en": "Type how many photos"
+   },
+   "text": {
+    "tr": "Seri ekrana bir sayı yaz. 250 fotoğraf sekiz dakikadan biraz uzun sürer, kamera 25 cm yol alır ve saniyede 25 kareyle 10 saniyelik film çıkar.",
+    "en": "Type a number into the serial monitor. 250 photos take a little over eight minutes, the camera travels 25 cm, and at 25 pictures a second you get a film of 10 seconds."
+   },
+   "pins": [
+    [
+     "camera",
+     "A"
+    ]
+   ]
+  }
+ ],
+ "code": {
+  "tr": "#include <AccelStepper.h>\n\nconst int DIR_PIN = 19;\nconst int STEP_PIN = 18;\nconst int CAMERA_PIN = 21;\nconst int MILLIMETRE = 200;            // vida bir turda 8 mm ilerler, bir tur 1600 sinyal\nconst unsigned long EVERY = 2000;      // iki fotoğraf arası\n\nAccelStepper slider(AccelStepper::DRIVER, STEP_PIN, DIR_PIN);\n\nvoid takePhoto(int number) {\n  digitalWrite(CAMERA_PIN, HIGH);\n  delay(100);\n  digitalWrite(CAMERA_PIN, LOW);\n  Serial.printf(\"Fotoğraf %d\\n\", number);\n}\n\nvoid setup() {\n  pinMode(CAMERA_PIN, OUTPUT);\n  Serial.begin(115200);\n  slider.setMaxSpeed(800);\n  slider.setAcceleration(1600);\n  Serial.println(\"Kaç fotoğraf?\");\n}\n\nvoid loop() {\n  int photos = Serial.parseInt();\n  if (photos <= 0) return;\n\n  for (int i = 1; i <= photos; i++) {\n    unsigned long start = millis();\n    takePhoto(i);\n    if (i == photos) break;\n    slider.move(MILLIMETRE);\n    slider.runToPosition();\n    while (millis() - start < EVERY) delay(1);  // titreşim geçsin\n  }\n  Serial.printf(\"Film %.1f saniye\\n\", photos / 25.0);\n}\n",
+  "en": "#include <AccelStepper.h>\n\nconst int DIR_PIN = 19;\nconst int STEP_PIN = 18;\nconst int CAMERA_PIN = 21;\nconst int MILLIMETRE = 200;            // a turn of the screw is 8 mm and 1600 pulses\nconst unsigned long EVERY = 2000;      // from one photo to the next\n\nAccelStepper slider(AccelStepper::DRIVER, STEP_PIN, DIR_PIN);\n\nvoid takePhoto(int number) {\n  digitalWrite(CAMERA_PIN, HIGH);\n  delay(100);\n  digitalWrite(CAMERA_PIN, LOW);\n  Serial.printf(\"Photo %d\\n\", number);\n}\n\nvoid setup() {\n  pinMode(CAMERA_PIN, OUTPUT);\n  Serial.begin(115200);\n  slider.setMaxSpeed(800);\n  slider.setAcceleration(1600);\n  Serial.println(\"How many photos?\");\n}\n\nvoid loop() {\n  int photos = Serial.parseInt();\n  if (photos <= 0) return;\n\n  for (int i = 1; i <= photos; i++) {\n    unsigned long start = millis();\n    takePhoto(i);\n    if (i == photos) break;\n    slider.move(MILLIMETRE);\n    slider.runToPosition();\n    while (millis() - start < EVERY) delay(1);  // let it stop shaking\n  }\n  Serial.printf(\"The film takes %.1f seconds\\n\", photos / 25.0);\n}\n"
+ },
+ "questions": [
+  {
+   "ask": {
+    "tr": "Bulutları değil de açan bir çiçeği çekmek istersen neyi değiştirirsin?",
+    "en": "What do you change to film a flower that opens instead of clouds?"
+   },
+   "answer": {
+    "tr": "EVERY süresini. Çiçek altı saatte açılıyorsa ve 250 fotoğraf istiyorsan 6 × 3600 / 250 = 86 saniyede bir çekmen gerekir.",
+    "en": "The time EVERY. If the flower takes six hours and you want 250 photos, take one every 6 × 3600 / 250 = 86 seconds."
+   }
+  }
+ ],
+ "check": [
+  {
+   "run": 0.5,
+   "said": "How many photos?",
+   "lit": {
+    "camera": false
+   },
+   "degrees": {
+    "motor": [
+     2,
+     3.5
+    ]
+   }
+  },
+  {
+   "send": "3\n",
+   "run": 0.06,
+   "lit": {
+    "camera": true
+   }
+  },
+  {
+   "run": 1.4,
+   "said": "Photo 1",
+   "lit": {
+    "camera": false
+   },
+   "degrees": {
+    "motor": [
+     -43,
+     -41.5
+    ]
+   }
+  },
+  {
+   "run": 0.5,
+   "degrees": {
+    "motor": [
+     -43,
+     -41.5
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "said": "Photo 2",
+   "degrees": {
+    "motor": [
+     -88,
+     -86.5
+    ]
+   }
+  },
+  {
+   "run": 2,
+   "said": [
+    "Photo 3",
+    "The film takes 0.1 seconds"
+   ],
+   "degrees": {
+    "motor": [
+     -88,
+     -86.5
+    ]
+   }
+  },
+  {
+   "run": 1.5,
+   "unsaid": "Photo",
+   "degrees": {
+    "motor": [
+     -88,
+     -86.5
+    ]
+   }
+  }
+ ]
+}

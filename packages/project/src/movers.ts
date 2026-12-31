@@ -359,7 +359,6 @@ export function buildMover(kit: Kit): boolean {
       const lost = [works.drive![0]!.high, works.drive![0]!.low].reduce((sum, pairs) => sum + (pairs ? (pairs.at(-1)![0] / pairs.at(-1)![1]) * 1000 : 0), 0);
       // Resistors on the board hold these while no signal does.
       for (const id of [...list('size'), ...list('off')]) add(new Line(uid, [id, minus], [node(id), gnd], 1 / 100_000));
-      if (plus) for (const id of works.open ?? []) add(new Line(uid, [id, plus], [node(id), vcc], 1 / 100_000));
       const [fault, wakes] = [list('fault')[0], list('sleep')[0]];
       if (fault && wakes) add(new Line(uid, [fault, wakes], [node(fault), node(wakes)], 1 / 10_000));
       const runs = () => bit(0) && !bit(off) && bit(sleep, true) && bit(reset, true);
@@ -371,12 +370,14 @@ export function buildMover(kit: Kit): boolean {
           new Block(uid, [a, b, power, minus], [node(a), node(b), node(power), gnd], ([x, y, up, down]) => {
             const volts = up! - down!;
             if (!runs() || volts < 2) return [0, 0, 0, 0];
+            // It begins softly while the supply comes up. With a sudden start a filling capacitor would find no voltage at which its current fits.
+            const begun = Math.min(1, volts - 2);
             // It switches so fast that the coil gets just the current it should have, as far as the supply can push it.
             const want = (knob ? socket.sense('amps') : fixed) * Math.cos((((memory[0]! / 32) * 90 - shift) * Math.PI) / 180);
             const drop = (x! - y!) * Math.sign(want);
             // More voltage than the supply has pushes the current back. A coil alone never does that, but a flat line there would
             // make the search for the voltages jump to and fro between the two flat ends.
-            const flow = Math.min(Math.abs(want), (volts - drop) / lost);
+            const flow = begun * Math.min(Math.abs(want), (volts - drop) / lost);
             const amps = Math.sign(want) * flow;
             const middle = ((x! + y!) / 2 - (up! + down!) / 2) / 2000;
             const takes = (Math.abs(flow) * Math.max(0, drop)) / volts;

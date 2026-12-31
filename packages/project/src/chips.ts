@@ -247,6 +247,12 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
   else watch(() => 1);
 
   const inverts = new Set(works.inverts ?? []);
+  const held = new Set<string>();
+  /** A pin that reads 1 while nothing drives it, also when it stands alone in a column of the breadboard. */
+  const hold = (pin: string): void => {
+    if (plus && !held.has(pin)) add(new Line(uid, [pin, plus], [node(pin), vcc], 1 / 100_000));
+    held.add(pin);
+  };
   /** An input. Gives the place of its bit. */
   const input = (pin: string): number => {
     const sign = inverts.has(pin) ? -1 : 1;
@@ -257,7 +263,10 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
       const line = analog[name];
       return watch((v) => sign * line(places.map((i) => chip.watch[i]!(v, chip.bits[i]!))));
     }
-    if (works.open?.includes(pin) && !socket.wired(pin)) return watch(() => sign);
+    if (works.open?.includes(pin)) {
+      if (!socket.wired(pin)) return watch(() => sign);
+      hold(pin);
+    }
     const at = node(pin);
     const line = (v: Float64Array, now: boolean) => (now ? levels.down : levels.up) * (levels.of === 'volts' ? 1 : v[vcc]! - v[gnd]!);
     return watch((v, now) => sign * (v[at]! - v[gnd]! - line(v, sign > 0 ? now : !now)));
