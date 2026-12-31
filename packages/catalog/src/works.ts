@@ -29,6 +29,8 @@ export interface Works {
   until?: number;
   /** For "amplifiers" with a fixed amplification. The output rests at half the supply or at `reference`. */
   gain?: number;
+  /** For `amplifiers` and `comparators`: the volts that their inputs have to stay above ground and below the supply to be understood. Below zero where they may go beyond. */
+  reach?: [overGround: number, underSupply: number];
   /** For a `thyristor`: it passes current in either direction, as a triac does. */
   both?: true;
   /** For "shunt": the volts it holds between `reference` and `anode`. For "signal": the most volts above or below zero that it can give. */
@@ -407,7 +409,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -439,6 +441,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   for (const id of [...(works.inverts ?? []), ...(works.waits ?? []), ...Object.entries(works.frees ?? {}).flat(2)]) if (!pins.has(id) && !inside.has(id)) bad(`pin "${id}" does not exist`);
   if ((works.until !== undefined) !== (works.as === 'one-shots') || (works.until !== undefined && !(works.until > 0.1 && works.until < 1))) bad('"until" belongs to "one-shots" and is a share between 0.1 and 1');
   if (works.both && works.as !== 'thyristor') bad('"both" belongs to "thyristor"');
+  if (works.reach && (!['amplifiers', 'comparators'].includes(works.as) || works.reach.length !== 2 || works.reach.some((v) => !(Math.abs(v) < 40)))) bad('"reach" belongs to "amplifiers" and "comparators" and has two numbers');
   if (works.gain !== undefined && (works.as !== 'amplifiers' || !(works.gain > 0))) bad('"gain" belongs to "amplifiers" and is above 0');
   if (jobOf(works, 'reference').length && works.as === 'amplifiers' && !works.gain) bad('"reference" needs a "gain"');
   if ((works.as === 'current-sensor') !== !!works.perAmp) bad('"perAmp" belongs to the behaviour "current-sensor"');

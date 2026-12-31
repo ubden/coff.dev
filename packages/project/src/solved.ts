@@ -1,11 +1,14 @@
-import { limitOf, propOf, type Item } from '@coff/catalog';
+import { jobOf, limitOf, propOf, type Item } from '@coff/catalog';
 import { currentLimit, diodesOf, ledLimit, ledsOf, legsOf } from './circuit.ts';
 import { Equations } from './math.ts';
 import { buildNets, buildPieces, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
 
-/** `limited`: a supply that holds its current and lowers its voltage. `value` and `max` are the volts it gives and the ones it should. */
-export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited';
+/**
+ * `limited`: a supply that holds its current and lowers its voltage. `value` and `max` are the volts it gives and the ones it should.
+ * `under` and `over`: an input of an amplifier is too near to ground or to the supply to be understood. `value` and `max` are its volts and where that begins.
+ */
+export type Trouble = 'light' | 'pin' | 'rail' | 'heat' | 'switch' | 'volts' | 'coil' | 'limited' | 'under' | 'over';
 
 export interface Overload {
   kind: Trouble;
@@ -114,8 +117,25 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
     const minus = plus && (item.pins.find((p) => p.kind === 'ground') ?? item.pins[1]);
     const [a, b] = [plus && solved.volts(uid, plus.id), minus && solved.volts(uid, minus.id)];
     if (a !== undefined && b !== undefined) check('volts', uid, Math.abs(a - b), top, plus!.id);
+    if (item.works?.reach && a !== undefined && b !== undefined && a - b >= (limitOf(item, 'supplyVoltsMin', placed)?.value ?? 1)) out.push(...misheard(item, uid, solved, a, b));
   }
   return out;
+}
+
+/** Inputs that an amplifier does not understand. A comparator is still right while one of the two is where it should be. */
+function misheard(item: Item, uid: string, solved: Solved, supply: number, ground: number): Overload[] {
+  const { works } = item as { works: NonNullable<Item['works']> };
+  const [low, high] = [ground + works.reach![0], supply - works.reach![1]];
+  const wrong = (pin: string | undefined): Overload | undefined => {
+    const volts = pin === undefined ? undefined : solved.volts(uid, pin);
+    if (volts === undefined || (volts > low - 0.05 && volts < high + 0.05)) return undefined;
+    return { kind: volts < low ? 'under' : 'over', uid, pin: pin!, value: volts - ground, max: (volts < low ? low : high) - ground };
+  };
+  const minus = jobOf(works, 'minus');
+  return jobOf(works, 'plus').flatMap((pin, i) => {
+    const found = wrong(pin);
+    return found && (works.as === 'amplifiers' || wrong(minus[i])) ? [found] : [];
+  });
 }
 
 /** What the outputs of a chip give together flows through its supply leg, what they take through its ground leg. Means, because lights that take turns never load a chip together. */

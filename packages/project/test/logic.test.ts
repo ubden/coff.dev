@@ -1,6 +1,6 @@
 import { checkWorks, type Item, type Works } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import type { Solved } from '../src/index.ts';
+import type { PinHand, Solved } from '../src/index.ts';
 import { Desk, load, made, wire } from './desk.ts';
 
 const uno = 'arduino/uno-r3';
@@ -244,5 +244,22 @@ describe('chips that connect and choose', () => {
     const e = on(a, '', ['u:3V3 r:1', 'r:2 c:P', 'c:P q:1', 'q:2 u:GND2', 'u:GND2 c:M'], { r: ['generic/resistor', { ohms: 33_000 }], q: ['generic/resistor', { ohms: 1000 }] });
     const v = e.set({});
     expect(v.volts('c', 'O')).toBeCloseTo(2.5 + 20 * v.volts('c', 'P')!, 1);
+  });
+});
+
+describe('inputs that do not reach as far as the supply', () => {
+  const seen = (as: 'amplifiers' | 'comparators', wires: string[], pins: Record<string, PinHand>) =>
+    new Desk(wire({ u: uno, a: chip({ as, pins: { plus: ['P'], minus: ['M'], out: ['O'] }, reach: [1, 1.5] }, ['O']) }, ['u:5V a:VCC', 'u:GND1 a:GND', ...wires])).set(pins).overloads.filter((o) => o.uid === 'a').map(({ kind, pin, value, max }) => [kind, pin, Math.round(value * 10) / 10 + 0, Math.round(max * 10) / 10]);
+
+  it('an amplifier says which one is too near to ground or to the supply', () => {
+    const wires = ['u:D8 a:P', 'a:O a:M'];
+    expect(seen('amplifiers', wires, { D8: 'low' })).toEqual([['under', 'P', 0, 1]]);
+    expect(seen('amplifiers', wires, { D8: 'high' })).toEqual([['over', 'P', 5, 3.5]]);
+    expect(seen('amplifiers', ['u:3V3 a:P', 'a:O a:M'], {})).toEqual([]);
+  });
+
+  it('a comparator is right while one of its two inputs is where it should be', () => {
+    expect(seen('comparators', ['u:D8 a:P', 'u:3V3 a:M'], { D8: 'high' })).toEqual([]);
+    expect(seen('comparators', ['u:D8 a:P', 'u:D9 a:M'], { D8: 'high', D9: 'low' })).toEqual([['over', 'P', 5, 3.5]]);
   });
 });

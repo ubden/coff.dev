@@ -432,6 +432,9 @@ function useFacts(item: Item, uid: string, solved: Solved): [string, string][] {
   return out;
 }
 
+/** Nothing breaks, the circuit only does not do what it should. */
+const mild = ({ kind }: Overload): boolean => kind === 'limited' || kind === 'under' || kind === 'over';
+
 /** Everything that carries too much, or only what concerns one item. */
 export function Overloads({ solved, uid, project, items, onPick }: PowerState & { uid?: string; project?: Project; items?: Items; onPick?: (t: Target) => void }) {
   const text = useText();
@@ -446,8 +449,8 @@ export function Overloads({ solved, uid, project, items, onPick }: PowerState & 
         const item = placed && items?.get(placed.item);
         return (
           <li key={o.uid + o.kind + (o.pin ?? '')}>
-            <button type="button" className={`finding ${o.kind === 'limited' ? 'caution' : 'danger'}`} onClick={() => onPick?.({ type: 'item', uid: o.uid })}>
-              <Icon name={o.kind === 'limited' ? 'warn' : 'danger'} />
+            <button type="button" className={`finding ${mild(o) ? 'caution' : 'danger'}`} onClick={() => onPick?.({ type: 'item', uid: o.uid })}>
+              <Icon name={mild(o) ? 'warn' : 'danger'} />
               <span>
                 {placed && item && <strong>{text(nameOf(placed, item))}</strong>}
                 {say(o)}
