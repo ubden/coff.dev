@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l4940v5",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L4940V5",
+  "title": {"tr": "1,5 A veren, az fark isteyen 5 V regülatör (L4940V5)", "en": "Low-dropout 5 V regulator for 1.5 A (L4940V5)"},
+  "category": "power",
+  "summary": {"tr": "Bir 7805 kadar akım, 1,5 A verir ama 6,5 V girişle bile çalışır. 7,4 V'luk pilden bir kartı ve iki küçük servoyu birlikte besleyebilir. Çıkışına 22 µF koymayı unutma.", "en": "It gives as much current as a 7805, 1.5 A, but works even with 6.5 V at its input. From a 7.4 V battery it can feed a board and two small servos together. Do not forget the 22 µF at its output."},
+  "aliases": ["L4940", "4940", "L4940-5", "7805", "LDO", "low dropout", "5V", "1.5A", "servo", "robot", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "1,5 A için 6,5 V ile 15 V arasında ver.", "en": "For 1.5 A give it 6.5 V to 15 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 0,1 µF koy.", "en": "Put 0.1 µF between IN and GND."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasına 22 µF elektrolitik ya da tantal koy; üretici değerleri bununla verir. Az fark isteyen regülatörler çıkış kondansatörü olmadan titreyebilir.", "en": "Put 22 µF, electrolytic or tantalum, between OUT and GND; the maker gives the values with it. Regulators that need little difference may swing without an output capacitor."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["L4940V5"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Pili ters bağlarsan parça bunu 15 V'a kadar kaldırır. Yine de arkasındaki devre çalışmaz; önce kırmızı ve siyah telleri kontrol et.", "en": "If you connect the battery the wrong way round the part takes it up to 15 V. The circuit behind it still will not run, so check the red and black wires first."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6.5, "source": "datasheet", "where": "page 7, Table 4, output voltage 4.8 to 5.2 V for IO = 5 mA to 1.5 A, VI = 6.5 to 15 V", "when": {"tr": "Çıkışın 5 V'ta kalması için, 1,5 A'e kadar.", "en": "So that the output stays at 5 V, up to 1.5 A."}},
+    "supplyVoltsMax": {"value": 17, "source": "datasheet", "where": "page 7, Table 4, maximum input voltage at IO = 5 mA; page 5, Table 2, Absolute maximum ratings, 30 V", "when": {"tr": "Az akımda çalışma aralığının üst ucu; büyük akımda 15 V. 30 V kesin üst sınırdır.", "en": "The top end of the working range with a small current; with a large one 15 V. 30 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 50, "source": "datasheet", "where": "page 7, Table 4, quiescent current at IO = 1.5 A, VI = 6.5 V, max (30 mA typical; 8 mA max at 5 mA)", "when": {"tr": "1,5 A verirken en çok. Az akım verirken en çok 8 mA.", "en": "At most, while it gives 1.5 A. With a small load 8 mA at most."}},
+    "dropoutVolts": {"value": 0.5, "source": "datasheet", "where": "page 7, Table 4, dropout voltage at IO = 1.5 A, typical (0.9 V max; 0.2 V typical at 0.5 A)", "when": {"tr": "Tipik değer, 1,5 A çekilirken. 0,5 A'de 0,2 V.", "en": "Typical value while 1.5 A is drawn. At 0.5 A it is 0.2 V."}},
+    "railMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 7, Table 4, output voltage given for IO = 5 mA to 1.5 A", "when": {"tr": "Yalnız soğutucuyla. 7,4 V girişle 1,5 A'de 3,6 W ısı çıkar.", "en": "Only with a heat sink. With 7.4 V at the input 1.5 A makes 3.6 W of heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on a 7805."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Seri bağlı iki lityum pilin (7,4 V) artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of two lithium cells in series (7.4 V) to IN and their minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 22 µF, IN ile GND arasına 0,1 µF koy. 22 µF'ın eksi bacağı GND'ye gelir.", "en": "Put 22 µF between OUT and GND and 0.1 µF between IN and GND. The minus leg of the 22 µF goes to GND."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "Kartı ve servoları OUT ile GND arasına bağla. Servolar kalkarken gerilim oynarsa servoların yanına 470 µF ekle.", "en": "Connect the board and the servos between OUT and GND. If the voltage jumps when the servos start add 470 µF next to them."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 7,4 V ve 0,5 A için 2,4 × 0,5 = 1,2 W eder; soğutucusuz çip 60 °C ısınır, soğutucu tak.", "en": "Work out the heat: (input − 5) × current. For 7.4 V and 0.5 A it is 2.4 × 0.5 = 1.2 W; without a heat sink the chip gets 60 °C hotter, so add one."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L4940 1.5 A very low drop voltage regulator IC datasheet, STMicroelectronics (DocID2141, Rev. 14, April 2015)", "url": "https://www.st.com/resource/en/datasheet/l4940.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: ST datasheet DocID2141, page 4, Figure 2 (TO-220, top view). The print is the order number. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet measures with 0.1 µF and 22 µF (page 7) but names no smallest capacitor. The 15 V of reverse input hold with a 100 Ω load (page 5). The heat comes from 50 °C/W (page 5). The 470 µF are general practice."
+  }
+}

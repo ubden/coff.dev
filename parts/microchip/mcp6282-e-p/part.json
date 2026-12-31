@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "microchip/mcp6282-e-p",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP6282-E/P",
+  "title": {"tr": "3,3 V için hızlıca ikili yükselteç (MCP6282)", "en": "Fairly fast dual amplifier for 3.3 V (MCP6282)"},
+  "category": "chip",
+  "summary": {"tr": "MCP6002'den beş kat hızlıdır, MCP6022'nin ise yarısından az akım çeker. PWM sinyalini düzgün bir gerilime çeviren süzgeçler ve ses filtreleri için uygundur. 2,2 V ile 6 V arasında çalışır.", "en": "Five times as fast as an MCP6002, with less than half the current of an MCP6022. It suits filters that turn a PWM signal into a smooth voltage, and filters for sound. It works from 2.2 V to 6 V."},
+  "aliases": ["MCP6282", "6282", "MCP6281", "MCP6284", "rail-to-rail", "RRIO", "5 MHz", "süzgeç", "filtre", "filter", "PWM", "3.3V", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "VOUTA", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış uçlara birkaç milivolt kalana kadar ulaşır.", "en": "The output reaches both ends of the supply up to a few millivolts."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "3,3 V'luk kartta çipi 3,3 V ile besle; o zaman çıkış karta zarar verecek gerilime çıkamaz.", "en": "With a 3.3 V board feed the chip with 3.3 V; then the output cannot rise to a voltage that harms the board."}, "source": "datasheet"}]},
+    {"id": "VINA-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 1. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "VINA+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin artı girişi. Sinyal buraya gelir; 0 V ile besleme gerilimi arasında her değer olur.", "en": "The plus input of amplifier 1. The signal goes here; every value between 0 V and the supply voltage is fine."}, "source": "datasheet"}]},
+    {"id": "VSS", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "VINB+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin artı girişi. Bu yükselteci kullanmıyorsan burayı beslemenin ortasında bir gerilime (iki 10 kΩ ile), VINB- bacağını VOUTB bacağına bağla.", "en": "The plus input of amplifier 2. If you do not use this amplifier connect this leg to a voltage in the middle of the supply (made with two 10 kΩ) and VINB- to VOUTB."}, "source": "datasheet"}]},
+    {"id": "VINB-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 2. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "VOUTB", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış uçlara birkaç milivolt kalana kadar ulaşır.", "en": "The output reaches both ends of the supply up to a few millivolts."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "3,3 V'luk kartta çipi 3,3 V ile besle; o zaman çıkış karta zarar verecek gerilime çıkamaz.", "en": "With a 3.3 V board feed the chip with 3.3 V; then the output cannot rise to a voltage that harms the board."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "danger", "text": {"tr": "6 V'tan fazlasını verme; 7 V'un üstü çipi bozabilir. 9 V pil bağlama.", "en": "Do not give it more than 6 V; more than 7 V can destroy the chip. Do not connect a 9 V battery."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "2,2 V'tan başlar: 3,3 V ve 5 V uygundur.", "en": "It starts at 2.2 V: 3.3 V and 5 V are fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["MCP6282"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Dalgalı suyu durultan bir havuz gibi, iki dirençle iki kondansatörün yanında süzgeç olur.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Next to two resistors and two capacitors it becomes a filter, like a pool that calms rough water."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.2, "source": "datasheet", "where": "page 2, DC Electrical Specifications, supply voltage, min"},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 2, DC Electrical Specifications, supply voltage, max", "when": {"tr": "Çalışma aralığının üst ucu. 7 V'un üstü çipi bozabilir.", "en": "The top end of the working range. More than 7 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 1.14, "source": "datasheet", "where": "page 2, DC Electrical Specifications, quiescent current per amplifier 570 µA max (450 µA typical), two amplifiers", "when": {"tr": "İki yükselteç birlikte, çıkışlar boştayken en çok.", "en": "Both amplifiers together, at most, with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 6, "ofSupply": 1, "source": "datasheet", "where": "page 2, DC Electrical Characteristics, common-mode input range up to VDD + 0.3 V", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme.", "en": "Do not give the inputs more than the supply voltage."}},
+    "ioMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, current at output and supply pins ±30 mA", "when": {"tr": "Çıkış için kesin üst sınırdır, çalışma değeri değildir. 10 mA'de çıkış yaklaşık 0,2 V düşer.", "en": "The absolute upper edge for the output, not a working value. At 10 mA the output drops by about 0.2 V."}},
+    "bandwidthKilohertz": {"value": 5000, "source": "datasheet", "where": "page 3, AC Electrical Specifications, gain bandwidth product, typical 5.0 MHz"},
+    "noiseNanovolts": {"value": 16, "source": "datasheet", "where": "page 3, AC Electrical Specifications, input noise voltage density at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.003, "source": "datasheet", "where": "page 3, AC Electrical Specifications, input noise current density at 1 kHz, typical 3 fA/√Hz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["VINA+", "VINB+"], "minus": ["VINA-", "VINB-"], "out": ["VOUTA", "VOUTB"]},
+    "drive": [{"supply": 2.2, "high": [[0.003, 0.1], [0.022, 1], [0.2, 10], [2.2, 25]], "low": [[0.003, 0.1], [0.022, 1], [0.2, 10], [2.2, 25]]}, {"supply": 5.5, "high": [[0.003, 0.1], [0.022, 1], [0.2, 10], [5.5, 25]], "low": [[0.003, 0.1], [0.022, 1], [0.2, 10], [5.5, 25]]}],
+    "source": "datasheet",
+    "where": "page 7, Figure 2-16 (output voltage headroom against output current) and page 2, short circuit current, typical"
+  },
+  "guide": [
+    {"text": {"tr": "VDD bacağını 5 V'a, VSS bacağını GND'ye bağla, aralarına 100 nF koy.", "en": "Connect VDD to 5 V and VSS to GND with 100 nF between them."}, "pins": ["VDD", "VSS"]},
+    {"text": {"tr": "Kartın PWM pininden iki 10 kΩ'u art arda VINA+ bacağına bağla. VINA+ ile GND arasına 1 µF koy.", "en": "Connect a PWM pin of the board through two 10 kΩ in a row to VINA+. Put 1 µF between VINA+ and GND."}, "pins": ["VINA+"]},
+    {"text": {"tr": "VOUTA'yı VINA- bacağına bağla. İki direncin birleştiği nokta ile VOUTA arasına da 1 µF koy.", "en": "Connect VOUTA to VINA-. Put another 1 µF between VOUTA and the point where the two resistors meet."}, "pins": ["VOUTA", "VINA-"]},
+    {"text": {"tr": "analogWrite(pin, 128) yaz. VOUTA'da vuruşlar yerine düz bir 2,5 V bulursun; bu, basit bir analog çıkıştır.", "en": "Write analogWrite(pin, 128). At VOUTA you find an even 2.5 V instead of pulses; that is a simple analog output."}, "pins": ["VOUTA"]},
+    {"text": {"tr": "İkinci yükselteci kullanmıyorsan VINB+ bacağına iki 10 kΩ ile beslemenin yarısını ver, VINB- bacağını VOUTB bacağına bağla.", "en": "If you do not use the second amplifier give VINB+ half the supply through two 10 kΩ and connect VINB- to VOUTB."}, "pins": ["VINB+", "VINB-", "VOUTB"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP6281, MCP6281R, MCP6282, MCP6283, MCP6284, MCP6285 datasheet, Microchip (DS20001811F, 2019)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001811F.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Microchip datasheet DS20001811F, page 1, package types (PDIP). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The comparisons use the sheets of the MCP6002 and MCP6022. The filter is a common Sallen-Key low-pass with about 16 Hz; its values are not from this sheet."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l78l33acz",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L78L33ACZ",
+  "title": {"tr": "Küçük ve basit 3,3 V regülatör (L78L33ACZ)", "en": "Small and simple 3.3 V regulator (L78L33ACZ)"},
+  "category": "power",
+  "summary": {"tr": "9 V'luk bir adaptörden birkaç sensöre 3,3 V yapan küçük regülatör. Yanına iki küçük kondansatör yeter. En az 5,3 V ister, yani USB'nin 5 V'u ona az gelir. Kendisi 6 mA'e kadar harcadığı için pilde uzun süre kalacak işlere uymaz.", "en": "A small regulator that makes 3.3 V for a few sensors from a 9 V adapter. Two small capacitors next to it are enough. It wants at least 5.3 V, so the 5 V of USB are too low for it. It uses up to 6 mA itself, so it does not suit things that stay on a battery for long."},
+  "aliases": ["L78L33", "78L33", "LM78L33", "L78L33A", "7833", "3.3V", "3V3", "100mA", "9V", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUT", "at": [0.31, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "info", "text": {"tr": "OUT ile GND arasına 0,1 µF koy.", "en": "Put 0.1 µF between OUT and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Çıkış soldaki bacaktır. Büyük kardeşi 7805'te aynı yerde giriş durur.", "en": "The output is the left leg. On its big brother 7805 the input is in this place."}, "source": "l78"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 5,3 V ver. 5 V'tan 3,3 V yapamaz.", "en": "Give this leg at least 5.3 V. It cannot make 3.3 V from 5 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 0,33 µF koy.", "en": "Put 0.33 µF between IN and GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["L78L", "33A"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "İnce bir musluk gibidir: suyu sabit akıtır ama çok su veremez. Aynı boydaki L4931 daha az girişle de çalışır; bunun üstünlüğü kondansatörde seçici olmamasıdır.", "en": "It is like a thin tap: the flow is steady but there is not much of it. The L4931 of the same size works with less input too; this one is better at not being picky about capacitors."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5.3, "source": "datasheet", "where": "page 9, Table 12, output voltage for IO = 1 to 40 mA, VI = 5.3 to 20 V", "when": {"tr": "Çıkışın 3,3 V'ta kalması için, 40 mA'e kadar.", "en": "So that the output stays at 3.3 V, up to 40 mA."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, DC input voltage for VO = 3.3 to 9 V", "when": {"tr": "Kesin üst sınırdır. Çıkışın 3,3 V'ta kalması 20 V'a kadar garanti edilir.", "en": "This is the absolute upper edge. The output is guaranteed up to 20 V."}},
+    "supplyMilliamps": {"value": 6, "source": "datasheet", "where": "page 9, Table 12, quiescent current at 25 °C, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 9, Table 12, dropout voltage, typical", "when": {"tr": "Tipik değer.", "en": "Typical value."}},
+    "railMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, output current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. 9 V girişle yaklaşık 30 mA'de kal.", "en": "The absolute upper edge, not a working value. Stay at about 30 mA with 9 V at the input."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: OUT, GND, IN. Büyük kardeşi L78'in sırası bunun tersidir.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: OUT, GND, IN. The order of its big brother L78 is the other way round."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "9 V'luk adaptörün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 9 V adapter to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 330 nF (0,33 µF), OUT ile GND arasına 100 nF (0,1 µF) koy.", "en": "Put 330 nF (0.33 µF) between IN and GND and 100 nF (0.1 µF) between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Sıcaklık ya da ışık sensörü gibi az akım çeken 3,3 V'luk parçaları OUT ile GND arasına bağla.", "en": "Connect 3.3 V parts that draw little, such as a temperature or light sensor, between OUT and GND."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 9 V ve 0,03 A için 5,7 × 0,03 = 0,17 W eder; çip yaklaşık 34 °C ısınır.", "en": "Work out the heat: (input − 3.3) × current. For 9 V and 0.03 A it is 5.7 × 0.03 = 0.17 W; the chip gets about 34 °C hotter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78L positive voltage regulators datasheet, STMicroelectronics (DS0424, Rev. 30, August 2024)", "url": "https://www.st.com/resource/en/datasheet/l78l.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"},
+    {"id": "l4931", "title": "L4931 very low drop voltage regulators datasheet, STMicroelectronics (DS0913, Rev. 22, October 2024)", "url": "https://www.st.com/resource/en/datasheet/l4931.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: ST datasheet DS0424, page 3, Figure 2 (TO-92, seen from below: VOUT 1, GND 2, VIN 3). Print: page 35, Table 30. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The heat is worked out from 200 °C/W (page 4, Table 2). The capacitor values are those of the test circuit (page 3, Figure 3)."
+  }
+}

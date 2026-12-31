@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tle2426clp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TLE2426CLP",
+  "title": {"tr": "Beslemeyi ortadan bölen çip (TLE2426)", "en": "Chip that splits the supply in the middle (TLE2426)"},
+  "category": "power",
+  "summary": {"tr": "Tek pilden iki uçlu besleme yapar: çıkışı beslemenin yarısında durur, en çok yüzde 1 şaşar. 9 V pili böler, orta nokta devrenin GND'si olur ve elinde ±4,5 V kalır. İki dirençle yapılan bölücüden farkı, 20 mA çekilse bile ortada kalmasıdır.", "en": "It makes a supply with two ends out of one battery: its output stays at half of the supply, 1 percent off at most. It splits a 9 V battery, the middle becomes GND of your circuit and you have ±4.5 V. Unlike a divider of two resistors it stays in the middle even while 20 mA flow."},
+  "aliases": ["TLE2426", "2426", "TLE2426ILP", "rail splitter", "sanal toprak", "virtual ground", "çift besleme", "dual supply", "simetrik besleme", "split supply", "orta nokta", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUT", "at": [0.31, 11.7], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Beslemenin yarısı. Bu noktayı devrenin GND'si say.", "en": "Half of the supply. Treat this point as GND of your circuit."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "20 mA'e kadar hem verir hem alır. Çok daha fazlasında orta nokta kayar.", "en": "It gives and takes up to 20 mA. With much more the middle moves."}, "source": "datasheet"}]},
+    {"id": "COMMON", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Pilin eksi ucu. Bölünmüş devrede burası artık GND değil, eksi beslemedir.", "en": "The minus end of the battery. In the split circuit this is no longer GND but the minus supply."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "4 V ile 40 V arası ister; 40 V'un üstü çipi bozabilir.", "en": "It wants 4 V to 40 V; more than 40 V can destroy the chip."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kendisi yalnız 0,2 mA kadar çeker.", "en": "It takes only about 0.2 mA for itself."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["TLE2426"], "reach": 4, "title": {"tr": "Bölücü gövdesi (düz yüz)", "en": "Splitter body (flat side)"}, "info": {"tr": "İpin tam ortasından tutan biri gibidir: iki yandan çekilse de yerini korur.", "en": "It is like somebody who holds a rope exactly in the middle and stays there even if both sides pull."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4, "source": "datasheet", "where": "page 4, recommended operating conditions, input voltage, min"},
+    "supplyVoltsMax": {"value": 40, "source": "datasheet", "where": "page 4, recommended operating conditions, input voltage, max; the same value in the absolute maximum ratings", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.4, "source": "datasheet", "where": "page 5, electrical characteristics, supply current without load, 4 V to 40 V over the full temperature range, max (170 µA typical at 5 V)", "when": {"tr": "Çıkıştan akım çekilmezken en çok.", "en": "At most, with no current at the output."}},
+    "ioMilliampsSafe": {"value": 20, "source": "datasheet", "where": "page 5, electrical characteristics, output voltage regulation for 0 to 20 mA in both directions", "when": {"tr": "Çıkış bu akıma kadar yerinde kalır. Isıya da bak: akım × beslemenin yarısı.", "en": "Up to this current the output stays in place. Mind the heat too: current × half the supply."}},
+    "ioMilliampsMax": {"value": 80, "source": "datasheet", "where": "page 4, absolute maximum ratings, continuous output current ±80 mA", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "powerWattsMax": {"value": 0.775, "source": "datasheet", "where": "page 4, dissipation rating table, package LP at 25 °C", "when": {"tr": "25 °C'lik havada.", "en": "In air of 25 °C."}}
+  },
+  "works": {
+    "as": "amplifiers",
+    "gain": 1,
+    "pins": {"plus": ["COMMON"], "minus": ["COMMON"], "out": ["OUT"]},
+    "drive": [{"supply": 5, "high": [[2.4, 20], [5, 47]], "low": [[2.4, 20], [5, 26]]}, {"supply": 12, "high": [[5.9, 20], [12, 70]], "low": [[5.9, 20], [12, 31]]}],
+    "source": "datasheet",
+    "where": "page 5, output voltage and its regulation up to 20 mA and short-circuit current 47 mA out and 26 mA in at 5 V, and page 10, 70 mA out and 31 mA in at 12 V, typical"
+  },
+  "guide": [
+    {"text": {"tr": "9 V pilin artısını IN bacağına, eksisini COMMON bacağına bağla.", "en": "Connect the plus of a 9 V battery to IN and the minus to COMMON."}, "pins": ["IN", "COMMON"]},
+    {"text": {"tr": "OUT devrenin yeni GND'si olur. IN buna göre +4,5 V, COMMON −4,5 V'tur; multimetreyle dene.", "en": "OUT becomes the new GND of the circuit. Measured from it IN is +4.5 V and COMMON −4.5 V; try it with a multimeter."}, "pins": ["OUT", "IN", "COMMON"]},
+    {"text": {"tr": "Bir yükseltecin artı beslemesini IN'e, eksi beslemesini COMMON'a, sinyalin GND'sini OUT'a bağla. Artık sinyal sıfırın altına da inebilir.", "en": "Connect the plus supply of an amplifier to IN, its minus supply to COMMON and GND of the signal to OUT. Now the signal can go below zero too."}, "pins": ["OUT"]},
+    {"text": {"tr": "Aynı pille bir kartı da besliyorsan kartın GND'si COMMON'dur. OUT ile kartın GND'sini birleştirme, kısa devre olur.", "en": "If the same battery feeds a board too, GND of the board is COMMON. Do not join OUT with GND of the board, that is a short circuit."}, "pins": ["OUT", "COMMON"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLE2426 datasheet, Texas Instruments (SLOS098D, revised May 1998)", "url": "https://www.ti.com/lit/ds/symlink/tle2426.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SLOS098D, page 3 (package LP, shown there from the top with the flat side to the right). Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives no curve for the output between 20 mA and the short circuit (47 mA out, 26 mA in, at 5 V, page 5); the calculation draws a straight line. The version with 8 legs also has a leg against noise, this one has not."
+  }
+}

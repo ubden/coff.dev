@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm2937et-5-0",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM2937ET-5.0",
+  "title": {"tr": "Kondansatör seçmeyen 5 V regülatör (LM2937ET-5.0)", "en": "5 V regulator that is not picky about its capacitor (LM2937ET-5.0)"},
+  "category": "power",
+  "summary": {"tr": "Girişi 6 V'a kadar inse de 5 V veren regülatör. En çok 0,5 A verir. Benzeri LM2940 çıkışında elektrolitik kondansatör ister, bununki seramik de olabilir. Çıkışa kondansatör koymayı yine de unutma.", "en": "A regulator that gives 5 V even when its input falls to 6 V. It gives 0.5 A at most. The similar LM2940 asks for an electrolytic capacitor at its output, this one also takes a ceramic one. Still, do not forget the capacitor."},
+  "aliases": ["LM2937", "2937", "LM2937-5.0", "LM2937ET-5.0/NOPB", "LDO", "low dropout", "5V", "500mA", "robot", "araç", "car", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Çıkışın 5 V'ta kalması için en az 6 V ver.", "en": "Give it at least 6 V so that the output stays at 5 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına 100 nF koy.", "en": "Put 100 nF between IN and GND if the supply is far away."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 10 µF olmalı. Bu olmadan çıkış titreyebilir.", "en": "There must be at least 10 µF between OUT and GND. Without it the output may start to swing."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM2937ET", "-5.0"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Araçlar için tasarlanmıştır: ters bağlanan aküye ve 60 V'luk kısa vuruşlara dayanır. Sürekli girişi ise 26 V'u geçmemeli.", "en": "It is made for vehicles: it stands a battery connected the wrong way round and short 60 V bursts. The steady input must not go above 26 V."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, input voltage, min VOUT + 1 V", "when": {"tr": "Çıkışın 5 V'ta kalması için.", "en": "So that the output stays at 5 V."}},
+    "supplyVoltsMax": {"value": 26, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, input voltage, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu.", "en": "The top end of the recommended range."}},
+    "supplyMilliamps": {"value": 20, "source": "datasheet", "where": "page 5, section 6.5, quiescent current at VIN = VOUT + 5 V and full load, max (10 mA typical)", "when": {"tr": "0,5 A verirken en çok. Az akım verirken 10 mA'i geçmez.", "en": "At most, while it gives 0.5 A. With a small load it does not go above 10 mA."}},
+    "dropoutVolts": {"value": 0.5, "source": "datasheet", "where": "page 5, section 6.5, dropout voltage at full load, typical (1 V max)", "when": {"tr": "Tipik değer, 0,5 A çekilirken. 50 mA'de yaklaşık 0,11 V.", "en": "Typical value while 0.5 A is drawn. At 50 mA it is about 0.11 V."}},
+    "railMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 1, features: output current in excess of 500 mA; page 5, IOUT(MAX) = 500 mA for the TO-220 package", "when": {"tr": "Yalnız ısınmıyorsa. 7,4 V girişle 0,5 A'de 1,2 W ısı çıkar; çip 93 °C ısınır, soğutucu tak.", "en": "Only while it stays cool. With 7.4 V at the input 0.5 A makes 1.2 W of heat; the chip gets 93 °C hotter, so add a heat sink."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on a 7805."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Seri bağlı iki lityum pilin (yaklaşık 7,4 V) artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of two lithium cells in series (about 7.4 V) to IN and their minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına, bacaklara yakın 10 µF koy. Elektrolitik de seramik de olur.", "en": "Put 10 µF between OUT and GND, close to the legs. An electrolytic or a ceramic one will do."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Kartı ve sensörleri OUT ile GND arasına bağla. Servo motorları buradan besleme; kalkarken 0,5 A'den fazlasını çekebilirler.", "en": "Connect the board and the sensors between OUT and GND. Do not feed servos from here; when they start they may draw more than 0.5 A."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 7,4 V ve 0,2 A için 2,4 × 0,2 = 0,48 W eder; soğutucusuz çip yaklaşık 37 °C ısınır.", "en": "Work out the heat: (input − 5) × current. For 7.4 V and 0.2 A it is 2.4 × 0.2 = 0.48 W; without a heat sink the chip gets about 37 °C hotter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM2937 500-mA low dropout regulator datasheet, Texas Instruments (SNVS100F, revised July 2014)", "url": "https://www.ti.com/lit/ds/symlink/lm2937.pdf", "accessed": "2026-12-31"},
+    {"id": "lm2940", "title": "LM2940-N, LM2940C 1-A low dropout regulator datasheet, Texas Instruments (SNVS769J, revised December 2014)", "url": "https://www.ti.com/lit/ds/symlink/lm2940c.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNVS100F, page 3 (TO-220: INPUT 1, GND 2, OUTPUT 3). Print: page 22. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Pages 1 and 13 allow a capacitor with 0.01 to 3 Ω of series resistance; that a ceramic one fits follows from that. The heat comes from 77.9 °C/W (page 4). That servos may draw more than 0.5 A is general knowledge."
+  }
+}

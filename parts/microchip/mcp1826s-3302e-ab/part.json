@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "microchip/mcp1826s-3302e-ab",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP1826S-3302E/AB",
+  "title": {"tr": "Lityum pilden 1 A veren 3,3 V regülatör (MCP1826S)", "en": "3.3 V regulator that gives 1 A from a lithium cell (MCP1826S)"},
+  "category": "power",
+  "summary": {"tr": "MCP1825S'in 1 A veren kardeşi. 5 V'tan 3,3 V yapar ve boştayken yalnız 0,12 mA harcar; 7805 boşken 8 mA'e kadar harcar. Wi-Fi modülü ile ekranı aynı anda besleyen pilli bir pano için uygundur.", "en": "The brother of the MCP1825S that gives 1 A. It makes 3.3 V from 5 V and uses only 0.12 mA when idle, while a 7805 uses up to 8 mA. It suits a battery powered panel that feeds a Wi-Fi module and a display at the same time."},
+  "aliases": ["MCP1826", "MCP1826S", "MCP1826S-33", "MCP1826S-3302E", "LDO", "3.3V", "3V3", "1A", "lityum", "Li-ion", "Wi-Fi", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "VIN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "6 V'tan fazlasını verme; 6,5 V kesin üst sınırdır.", "en": "Do not give it more than 6 V; 6.5 V is the absolute upper edge."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VIN ile GND arasına, bacaklara yakın 4,7 µF koy.", "en": "Put 4.7 µF between VIN and GND, close to the legs."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Metal sırt da GND'dir.", "en": "The metal back is GND too."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "caution", "text": {"tr": "VOUT ile GND arasında en az 1 µF seramik olmalı; 4,7 µF daha iyidir.", "en": "There must be at least 1 µF ceramic between VOUT and GND; 4.7 µF are better."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["MCP1826S", "33EAB"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Gövdesi 7805'e benzer ama kabul ettiği gerilim çok daha düşüktür. 7805'in yerine takıp 9 V verirsen bozulur.", "en": "Its body looks like a 7805, but the voltage it accepts is far lower. Put it in the place of a 7805 with 9 V and it is destroyed."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.78, "source": "datasheet", "where": "page 9, Note 1, worked out: VIN ≥ VOUT(MAX) + VDROPOUT(MAX), 3.3 V + 2.5 % + 0.4 V", "when": {"tr": "Tam akımda, en kötü durumda. Lityum pil bunun altına inince çıkış da biraz düşebilir.", "en": "With the full current, in the worst case. When a lithium cell falls below it the output may sink a little too."}},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 7, AC/DC characteristics, input operating voltage, max; Absolute Maximum Ratings, 6.5 V", "when": {"tr": "Çalışma aralığının üst ucu. 6,5 V'un üstü parçayı bozabilir.", "en": "The top end of the working range. More than 6.5 V can destroy the part."}},
+    "supplyMilliamps": {"value": 0.22, "source": "datasheet", "where": "page 7, AC/DC characteristics, input quiescent current, max (120 µA typical)", "when": {"tr": "Kendi harcadığı akım, en çok: 0,22 mA. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most: 0.22 mA. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 0.25, "source": "datasheet", "where": "page 8, dropout voltage at IOUT = 1000 mA, typical (400 mV max)", "when": {"tr": "Tipik değer, 1 A çekilirken.", "en": "Typical value while 1 A is drawn."}},
+    "railMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 7, AC/DC characteristics, maximum output current", "when": {"tr": "Yalnız ısınmıyorsa. 5 V girişle 1,7 W ısı çıkar, soğutucu ister.", "en": "Only while it stays cool. With 5 V at the input it makes 1.7 W of heat, which asks for a heat sink."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: VIN, GND, VOUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: VIN, GND, VOUT. The order is the same as on a 7805."}, "pins": ["VIN", "GND", "VOUT"]},
+    {"text": {"tr": "5 V'luk bir adaptörün ya da güç bankasının artısını VIN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 5 V adapter or power bank to VIN and its minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VIN ile GND ve VOUT ile GND arasına birer 4,7 µF seramik kondansatör koy.", "en": "Put a 4.7 µF ceramic capacitor between VIN and GND and another one between VOUT and GND."}, "pins": ["VIN", "GND", "VOUT"]},
+    {"text": {"tr": "Wi-Fi modülünü ve ekranı VOUT ile GND arasına bağla. Modülün yanına 100 µF eklersen akım sıçramaları daha az hissedilir.", "en": "Connect the Wi-Fi module and the display between VOUT and GND. With another 100 µF next to the module the jumps of current are felt less."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 5 V ve 0,5 A için 1,7 × 0,5 = 0,85 W eder.", "en": "Work out the heat: (input − 3.3) × current. For 5 V and 0.5 A it is 1.7 × 0.5 = 0.85 W."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP1826/MCP1826S 1000 mA, low voltage, low quiescent current LDO regulator datasheet, Microchip (DS22057B, 2013)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22057B.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = GND: Microchip datasheet DS22057B, page 2 (3-pin TO-220: VIN 1, GND 2, VOUT 3). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The print follows the one the maker shows for the sister part MCP1825S; the sheet has none for the three-legged MCP1826S. The 4.7 µF are the values the sheet measures with. The 100 µF are general practice."
+  }
+}

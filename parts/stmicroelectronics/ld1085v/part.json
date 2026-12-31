@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/ld1085v",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "LD1085V",
+  "title": {"tr": "Az fark isteyen ayarlı regülatör (LD1085V)", "en": "Low-dropout adjustable regulator (LD1085V)"},
+  "category": "power",
+  "summary": {"tr": "LM317T'nin hesabıyla ayarlanan ama 3 A veren ve girişle çıkış arasında 3 V değil, 1,6 V isteyen parça. 7,4 V'luk pilden 5 V'luk servoları besleyecek kadar uygundur. Kondansatörsüz çalıştırma.", "en": "A part that is set with the sum of the LM317T but gives 3 A and wants 1.6 V instead of 3 V between input and output. It is right for feeding 5 V servos from a 7.4 V battery. Do not run it without capacitors."},
+  "aliases": ["LD1085", "1085", "LM1085", "LM1085-ADJ", "LT1085", "ayarlı regülatör", "adjustable regulator", "LDO", "3A", "servo", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "ADJ", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "notes": [{"level": "info", "text": {"tr": "Ayar bacağı. OUT ile arasına R1, GND ile arasına R2 konur.", "en": "The adjusting leg. R1 goes between it and OUT, R2 between it and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "R1 için 120 Ω kullan. Çıkıştan hep 10 mA geçmeli, bunu R1 sağlar.", "en": "Use 120 Ω for R1. 10 mA have to leave the output all the time and R1 takes care of that."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "adjustable": {"pin": "ADJ", "volts": 1.25}, "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "danger", "text": {"tr": "Bir kart ya da servo bağlamadan önce buradaki gerilimi multimetreyle ölç. Yanlış bir direnç, çıkışı giriş gerilimine yaklaştırabilir.", "en": "Measure the voltage here with a multimeter before you connect a board or a servo. A wrong resistor can bring the output close to the input voltage."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça GND değil OUT'tur. GND'ye değen bir metale dokunursa çıkış kısa devre olur.", "en": "The metal tab at the top is OUT, not GND. If it touches metal that is GND the output is shorted."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "İstediğin çıkıştan en az 1,6 V fazlasını ver.", "en": "Give it at least 1.6 V more than the output you want."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 10 µF koy.", "en": "Put 10 µF between IN and GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LD1085V"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "LM317T kondansatörsüz de çalışırken bu parça çıkışında en az 10 µF ister. Az fark istemenin bedeli budur.", "en": "While an LM317T works without capacitors too, this part asks for at least 10 µF at its output. That is the price for needing so little difference."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.85, "source": "datasheet", "where": "page 11, Table 7, reference voltage given for IO = 10 mA to 3 A, VI = 2.85 to 30 V", "when": {"tr": "En düşük çıkış (1,25 V) için. Daha yüksek çıkışta giriş de artmalı: çıkış + 1,6 V.", "en": "For the lowest output (1.25 V). A higher output needs a higher input: output + 1.6 V."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 5, Table 1, Absolute maximum ratings, DC input voltage", "when": {"tr": "Kesin üst sınırdır. Isınmasın diye çıkışın 3 V üstünü geçmemen iyi olur.", "en": "The absolute upper edge. To keep it cool it is better to stay within 3 V above the output."}},
+    "dropoutVolts": {"value": 1.3, "source": "datasheet", "where": "page 11, Table 7, dropout voltage at IO = 3 A, typical (1.5 V max)", "when": {"tr": "Tipik değer, 3 A çekilirken. En çok 1,5 V.", "en": "Typical value while 3 A are drawn. At most 1.5 V."}},
+    "railMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, features: guaranteed output current up to 3 A; page 11, reference voltage given up to 3 A", "when": {"tr": "Yalnız soğutucuyla. 7,4 V'tan 5 V yaparken 3 A'de 7,2 W ısı çıkar.", "en": "Only with a heat sink. From 7.4 V to 5 V 3 A make 7.2 W of heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, OUT, IN. Sıra LM317T ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: ADJ, OUT, IN. The order is the same as on an LM317T."}, "pins": ["ADJ", "OUT", "IN"]},
+    {"text": {"tr": "R1 = 120 Ω'u OUT ile ADJ arasına, R2 = 360 Ω'u ADJ ile GND arasına koy. Çıkış = 1,25 V × (1 + 360 ÷ 120) = 5 V.", "en": "Put R1 = 120 Ω between OUT and ADJ and R2 = 360 Ω between ADJ and GND. Output = 1.25 V × (1 + 360 ÷ 120) = 5 V."}, "pins": ["OUT", "ADJ"]},
+    {"text": {"tr": "IN ile GND arasına 10 µF, OUT ile GND arasına en az 10 µF koy. Eksi bacakları GND'ye gelir.", "en": "Put 10 µF between IN and GND and at least 10 µF between OUT and GND. Their minus legs go to GND."}, "pins": ["IN", "OUT"]},
+    {"text": {"tr": "7,4 V'luk pilin artısını IN'e, eksisini GND'ye bağla ve OUT'u ölç. 5 V görüyorsan servoların kırmızı tellerini OUT'a bağla.", "en": "Connect the plus of a 7.4 V battery to IN and its minus to GND and measure OUT. If you see 5 V connect the red wires of the servos to OUT."}, "pins": ["IN", "OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − çıkış) × akım. 7,4 V'tan 5 V yaparken 1 A için 2,4 W eder.", "en": "Work out the heat: (input − output) × current. From 7.4 V to 5 V with 1 A it is 2.4 W."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LD1085 3 A low drop positive voltage regulator datasheet, STMicroelectronics (DocID6738, Rev. 27, October 2013)", "url": "https://www.st.com/resource/en/datasheet/ld1085.pdf", "accessed": "2026-12-31"},
+    {"id": "lm317", "title": "LM117, LM317-N wide temperature three-pin adjustable regulator datasheet, Texas Instruments (SNVS774Q, revised June 2020)", "url": "https://www.ti.com/lit/ds/symlink/lm317-n.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: ST datasheet DocID6738, page 4, Figure 2 (TO-220, top view: ADJ, OUTPUT, INPUT). The print is the order number. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 1.6 V are 2.85 V less 1.25 V (page 11). The 120 Ω and 10 µF are in the circuit on page 6, the 10 mA are the highest minimum load (page 11). Tab = OUT is drawn on page 4 for the flat packages and taken over."
+  }
+}

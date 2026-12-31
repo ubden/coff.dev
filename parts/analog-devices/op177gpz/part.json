@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "analog-devices/op177gpz",
+  "kind": "part",
+  "brand": "Analog Devices",
+  "name": "OP177GPZ",
+  "title": {"tr": "OP07'nin daha duyarlı kardeşi (OP177)", "en": "The more exact brother of the OP07 (OP177)"},
+  "category": "chip",
+  "summary": {"tr": "OP07'nin yerine bacak bacağa takılır ama sıfır hatası daha küçüktür: en çok 60 mikrovolt. Kazancı da çok yüksek ve düzgündür. Tartı, köprü ve sıcaklık ölçümünde küçük farkları doğru büyütmek için kullanılır.", "en": "It fits into the socket of an OP07 leg by leg, but its zero error is smaller: 60 microvolts at most. Its gain is also very high and even. It is used in scales, bridges and temperature meters to enlarge small differences correctly."},
+  "aliases": ["OP177", "OP-177", "177", "OP177FPZ", "OP177GP", "OP07", "hassas", "precision", "yük hücresi", "load cell", "tartı", "scale", "köprü", "bridge", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "TRIM1", "label": "VOS TRIM", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. İki ayar bacağı arasına 20 kΩ potansiyometre bağlanır, orta ucu V+ bacağına gider. Kullanmıyorsan boş bırak.", "en": "For setting zero. A 20 kΩ potentiometer goes between the two trim legs, its middle end to V+. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş, sinyal buraya gelir.", "en": "The plus input, the signal goes here."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [8.02, 8.89], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,2 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.2 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "İki 9 V pille (±9 V) çalıştır; kartın tek 5 V'u uygun değildir.", "en": "Run it from two 9 V batteries (±9 V); the single 5 V of a board does not suit it."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "TRIM2", "label": "VOS TRIM", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. Öteki ayar bacağıyla birlikte kullanılır. Kullanmıyorsan boş bırak.", "en": "For setting zero. It is used together with the other trim leg. Leave it free if you do not use it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["OP177GPZ"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Büyütecinin camı hiç eğri olmayan biri gibidir: küçük şeyi büyük gösterir ama şeklini bozmaz.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a magnifying glass without any bend: it shows a small thing large and does not change its shape."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 3, table 1, power supply rejection from ±3 V", "when": {"tr": "V+ ile V- arasında, yani ±3 V.", "en": "Between V+ and V-, that is ±3 V."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 3, table 1, power supply rejection up to ±18 V", "when": {"tr": "V+ ile V- arasında, yani ±18 V. ±22 V kesin üst sınırdır.", "en": "Between V+ and V-, that is ±18 V. ±22 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 2, "source": "datasheet", "where": "page 3, table 1, supply current, max (1.6 mA typical)", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok.", "en": "At most, at ±15 V with nothing at the output."}},
+    "ioVoltsMax": {"value": 36, "ofSupply": 1, "source": "datasheet", "where": "page 5, Absolute Maximum Ratings, input voltage ±22 V, the same as the supply", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage."}},
+    "bandwidthKilohertz": {"value": 600, "source": "datasheet", "where": "page 3, table 1, closed-loop bandwidth at a gain of 1, typical 0.6 MHz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [1, 1],
+    "drive": [{"supply": 30, "high": [[1, 1.4], [2, 6.5], [2.5, 12.5]], "low": [[1, 1.4], [2, 6.5], [2.5, 12.5]]}],
+    "source": "datasheet",
+    "where": "page 3, table 1, output voltage swing at 10 kΩ, 2 kΩ and 1 kΩ, typical at ±15 V; page 3, input voltage range ±14 V, typical at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Yük hücresinin kırmızı telini 5 V'a, siyah telini GND'ye bağla. Beyaz ve yeşil teller arasında birkaç milivolt oluşur.", "en": "Connect the red wire of a load cell to 5 V and the black one to GND. A few millivolts appear between the white and the green wire."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Bir teli 1 kΩ ile IN+ bacağına, ötekini 1 kΩ ile IN- bacağına bağla.", "en": "Connect one wire through 1 kΩ to IN+ and the other through 1 kΩ to IN-."}, "pins": ["IN+", "IN-"]},
+    {"text": {"tr": "OUT ile IN- arasına 470 kΩ, IN+ ile GND arasına da 470 kΩ koy. İki telin farkı yaklaşık 310 kat büyür.", "en": "Put 470 kΩ between OUT and IN- and also 470 kΩ between IN+ and GND. The difference of the two wires becomes about 310 times larger."}, "pins": ["OUT", "IN-", "IN+"]},
+    {"text": {"tr": "OUT'u ölç. Yük binince gerilim artıyorsa teller doğrudur, azalıyorsa beyazla yeşili değiştir.", "en": "Measure OUT. If the voltage rises with the load the wires are right, if it falls swap white and green."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "OP177 datasheet, Analog Devices (Rev. H, April 2016)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/OP177.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Analog Devices datasheet Rev. H, page 1 (pin configuration of the 8-lead PDIP). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "About 310 follows from the 1 kΩ of the load cell itself, 0.5 kΩ on each side, plus the 1 kΩ outside; it is a common circuit, not from the sheet. The colours of the wires differ between makers. The sheet gives no short-circuit value for the calculation."
+  }
+}

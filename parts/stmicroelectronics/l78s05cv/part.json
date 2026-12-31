@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l78s05cv",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L78S05CV",
+  "title": {"tr": "2 A veren 7805 (L78S05CV)", "en": "A 7805 for 2 A (L78S05CV)"},
+  "category": "power",
+  "summary": {"tr": "7805'in daha güçlü kardeşi: aynı bacaklar, aynı kolaylık ama 1,5 A yerine 2 A. Bir LED matris ya da küçük bir Raspberry Pi gibi çok akım çeken 5 V'luk işler içindir. En az 8 V giriş ve büyük bir soğutucu ister.", "en": "The stronger brother of the 7805: same legs, just as easy, but 2 A in place of 1.5 A. It is for 5 V jobs that draw a lot, such as an LED matrix or a small Raspberry Pi. It wants at least 8 V at its input and a large heat sink."},
+  "aliases": ["L78S05", "78S05", "L78S05C", "L78S05CV-DG", "7805", "5V", "2A", "LED matris", "LED matrix", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 8 V ver.", "en": "Give this leg at least 8 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına 0,33 µF koy.", "en": "Put 0.33 µF between IN and GND if the supply is far away."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Metal sırt da GND'dir.", "en": "The metal back is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "OUT ile GND arasına 0,1 µF koy. Şart değildir ama yük birden değişince gerilim daha sakin kalır.", "en": "Put 0.1 µF between OUT and GND. It is not a must, but the voltage stays calmer when the load changes at once."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["L78S05CV"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Akım büyüdükçe ısı da büyür: 9 V girişle 2 A'de 8 W çıkar, bu bir gece lambası ampulü kadardır. Metal sırtı mutlaka soğutucuya vidala.", "en": "With more current comes more heat: with 9 V at the input 2 A make 8 W, about as much as a night light bulb. Be sure to screw the metal back to a heat sink."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 8, "source": "datasheet", "where": "page 9, Table 4, operating input voltage at IO ≤ 1 A, min", "when": {"tr": "Üreticinin 1 A'e kadar istediği en düşük giriş.", "en": "The lowest input the maker asks for, up to 1 A."}},
+    "supplyVoltsMax": {"value": 35, "source": "datasheet", "where": "page 7, Table 2, Absolute maximum ratings, DC input voltage for VO = 5 to 18 V", "when": {"tr": "Kesin üst sınırdır. Isınmasın diye 9 V'u geçmemen iyi olur.", "en": "The absolute upper edge. To keep it cool it is better not to go above 9 V."}},
+    "supplyMilliamps": {"value": 8, "source": "datasheet", "where": "page 9, Table 4, quiescent current, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 9, Table 4, worked out: output voltage still given for VI = 7 V at IO = 1 A, 7 V less 5 V", "when": {"tr": "Tablodan hesaplandı: 1 A'de 7 V giriş yetiyor.", "en": "Worked out from the table: at 1 A an input of 7 V is still enough."}},
+    "railMilliampsMax": {"value": 2000, "source": "datasheet", "where": "page 1, features: output current up to 2 A", "when": {"tr": "Yalnız büyük bir soğutucuyla. 9 V girişle 8 W ısı çıkar.", "en": "Only with a large heat sink. With 9 V at the input it makes 8 W of heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra L7805CV ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on an L7805CV."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "En az 2 A verebilen 9 V'luk bir adaptörün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 9 V adapter that can give at least 2 A to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 0,33 µF, OUT ile GND arasına 0,1 µF koy.", "en": "Put 0.33 µF between IN and GND and 0.1 µF between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Metal sırta soğutucu vidala. Sırt GND olduğu için soğutucu kutunun GND'ye bağlı metaline değebilir.", "en": "Screw a heat sink to the metal back. As the back is GND the heat sink may touch metal of the case that is joined with GND."}, "pins": ["GND"]},
+    {"text": {"tr": "LED matrisini OUT ile GND arasına bağla. Kartın GND'sini de aynı yere getir.", "en": "Connect the LED matrix between OUT and GND. Bring the GND of the board to the same place."}, "pins": ["OUT", "GND"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78S 2 A positive voltage regulator IC datasheet, STMicroelectronics (DocID2148, Rev. 8, March 2014)", "url": "https://www.st.com/resource/en/datasheet/l78s.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = GND: ST datasheet DocID2148, page 6, Figure 2 (TO-220, top view). The print is the order number. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "That the output capacitor is not needed is on page 19. The comparison with a night light bulb and the uses are general knowledge."
+  }
+}

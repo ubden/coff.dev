@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "renesas/ca3240ez",
+  "kind": "part",
+  "brand": "Renesas",
+  "name": "CA3240EZ",
+  "title": {"tr": "MOSFET girişli ikili yükselteç (CA3240)", "en": "Dual amplifier with MOSFET inputs (CA3240)"},
+  "category": "chip",
+  "summary": {"tr": "Tek gövdede iki CA3140. Girişi pikoamper düzeyinde akım çeker, 0 V'un biraz altını bile görür. 4 V ile 36 V arasında çalışır. Dokunmatik anahtar ve piezo sensör gibi çok büyük dirençli kaynaklar için uygundur.", "en": "Two CA3140 in one body. Its inputs take only picoamperes and even see a little below 0 V. It works from 4 V to 36 V. It suits sources with a very high resistance such as touch switches and piezo sensors."},
+  "aliases": ["CA3240", "3240", "CA3240E", "CA3240A", "BiMOS", "MOSFET", "dokunmatik", "touch", "piezo", "tek besleme", "single supply", "yüksek giriş direnci", "high input impedance", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "OUTA", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Aşağıda 0 V'a çok yaklaşır, yukarıda beslemenin 2 V altında durur: 5 V ile en çok 3 V.", "en": "It comes very close to 0 V but stops 2 V below the supply: with 5 V at most 3 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "9 V ya da 12 V ile besliyorsan çıkışı karta doğrudan bağlama, önce iki dirençle böl.", "en": "If you feed it with 9 V or 12 V do not connect the output straight to a board, divide it with two resistors first."}, "source": "datasheet"}]},
+    {"id": "INA-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 1. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "INA+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin artı girişi. 5 V beslemede 0 V ile 2,6 V arasında çalışır; her zaman V+ bacağının 2,5 V altında kalmalı.", "en": "The plus input of amplifier 1. With 5 V it works from 0 V to 2.6 V; it must always stay 2.5 V below V+."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. Tek beslemeli devrede GND'ye bağlanır.", "en": "The minus of the supply. In a circuit with one supply it connects to GND."}, "source": "datasheet"}]},
+    {"id": "INB+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin artı girişi. Bu yükselteci kullanmıyorsan burayı GND'ye, INB- bacağını OUTB bacağına bağla.", "en": "The plus input of amplifier 2. If you do not use this amplifier connect this leg to GND and INB- to OUTB."}, "source": "datasheet"}]},
+    {"id": "INB-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 2. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "OUTB", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Aşağıda 0 V'a çok yaklaşır, yukarıda beslemenin 2 V altında durur: 5 V ile en çok 3 V.", "en": "It comes very close to 0 V but stops 2 V below the supply: with 5 V at most 3 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "9 V ya da 12 V ile besliyorsan çıkışı karta doğrudan bağlama, önce iki dirençle böl.", "en": "If you feed it with 9 V or 12 V do not connect the output straight to a board, divide it with two resistors first."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "4 V ile 36 V arasında çalışır.", "en": "It works from 4 V to 36 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["CA3240"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. İki kulağı da çok iyi duyan ama yukarı uzanınca tavana 2 V kala duran biri gibidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It hears very well with both ears, but when it reaches up it stops 2 V below the ceiling."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4, "source": "datasheet", "where": "page 2, Operating Conditions, voltage range 4 V to 36 V"},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 2, Operating Conditions, voltage range 4 V to 36 V; the same value in the Absolute Maximum Ratings", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "page 2, Electrical Specifications, total supply current for both amplifiers, max (8 mA typical)", "when": {"tr": "İki yükselteç birlikte, ±15 V'ta en çok. 5 V'ta tipik olarak 4 mA'dir.", "en": "Both amplifiers together, at most, at ±15 V. At 5 V it is typically 4 mA."}},
+    "ioVoltsMax": {"value": 36, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input voltage up to V+ + 8 V and never more than 8 V between the inputs", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme. İki giriş arasında da 8 V'u geçme.", "en": "Do not give the inputs more than the supply voltage. Between the two inputs do not go above 8 V either."}},
+    "bandwidthKilohertz": {"value": 4500, "source": "datasheet", "where": "page 3, Electrical Specifications, gain bandwidth product, typical 4.5 MHz"},
+    "noiseNanovolts": {"value": 40, "source": "datasheet", "where": "page 3, Electrical Specifications, equivalent input noise voltage at 1 kHz, typical"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["INA+", "INB+"], "minus": ["INA-", "INB-"], "out": ["OUTA", "OUTB"]},
+    "reach": [-0.5, 2.5],
+    "drive": [{"supply": 5, "high": [[1.95, 0], [2, 5], [5, 20]], "low": [[0.005, 0.01], [0.011, 0.1], [0.05, 0.35], [0.2, 0.65], [5, 1]]}, {"supply": 30, "high": [[2, 6.5], [15, 40]], "low": [[0.005, 0.01], [0.007, 0.1], [0.025, 1], [0.08, 4], [0.5, 10], [15, 11]]}],
+    "source": "datasheet",
+    "where": "pages 13 and 14, Figures 23 and 24A, and pages 2 to 4, maximum output voltage and current, typical; pages 2 and 4, common mode input voltage range -15.5 V to 12.5 V at ±15 V and -0.5 V to 2.6 V at 5 V, typical"
+  },
+  "guide": [
+    {"text": {"tr": "V+ bacağını 9 V pilin artısına, V- bacağını GND'ye bağla, aralarına 100 nF koy.", "en": "Connect V+ to the plus of a 9 V battery and V- to GND with 100 nF between them."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "INA+ ile GND arasına 10 MΩ koy. INA+ bacağından 1 MΩ ile bir metal pula tel çek; 9 V'u da 1 MΩ ile yanındaki ikinci pula bağla.", "en": "Put 10 MΩ between INA+ and GND. Run a wire from INA+ through 1 MΩ to a metal washer; connect 9 V through another 1 MΩ to a second washer beside it."}, "pins": ["INA+"]},
+    {"text": {"tr": "OUTA'yı INA- bacağına bağla. İki pula aynı anda dokununca OUTA birkaç volta çıkar: parmağın akımı iletir.", "en": "Connect OUTA to INA-. Touch both washers at once and OUTA rises to a few volts: your finger conducts."}, "pins": ["OUTA", "INA-"]},
+    {"text": {"tr": "OUTA'yı 10 kΩ ile bir transistörün tabanına bağlarsan parmağınla LED yakabilirsin. Yalnız pille yap.", "en": "Connect OUTA through 10 kΩ to the base of a transistor and your finger switches an LED. Only use a battery for this."}, "pins": ["OUTA"]},
+    {"text": {"tr": "İkinci yükselteci kullanmıyorsan INB+ bacağını GND'ye, INB- bacağını OUTB bacağına bağla.", "en": "If you do not use the second amplifier connect INB+ to GND and INB- to OUTB."}, "pins": ["INB+", "INB-", "OUTB"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CA3240, CA3240A datasheet, Renesas (FN1050, Rev. 6.00, March 4, 2005)", "url": "https://www.renesas.com/en/document/dst/ca3240-ca3240a-datasheet", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Renesas datasheet FN1050, page 1, pinout (PDIP, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The touch switch is common practice, not from this sheet; dry skin has a resistance of some megaohms. Figure 23 was read by eye. With 5 V the output can pull down only about 1 mA (page 4)."
+  }
+}

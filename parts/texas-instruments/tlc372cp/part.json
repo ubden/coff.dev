@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tlc372cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TLC372CP",
+  "title": {"tr": "Girişi neredeyse hiç akım çekmeyen ikili karşılaştırıcı (TLC372)", "en": "Dual comparator whose inputs take almost no current (TLC372)"},
+  "category": "chip",
+  "summary": {"tr": "LM393 ile aynı bacaklara oturur ama girişlerinden neredeyse hiç akım geçmez. Bu yüzden megaohm'luk dirençler ve dokunma alarmı gibi çok zayıf sinyaller sonucu bozmaz. 3 V'tan başlar; girişleri beslemenin 1,5 V altında kalmalıdır.", "en": "It has the legs of an LM393, but next to no current flows through its inputs. So megaohm resistors and very weak signals such as a touch alarm do not spoil the result. It starts at 3 V; its inputs must stay 1.5 V below the supply."},
+  "aliases": ["TLC372", "372", "TLC372C", "dual", "ikili", "CMOS", "LinCMOS", "dokunma alarmı", "touch alarm", "open drain", "karşılaştırıcı", "komparatör", "comparator", "eşik", "threshold", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "1OUT", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 1. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Kendisi 1 veremez. Kartın okuyabilmesi için bu bacakla kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It cannot give a 1 by itself. For the board to read it put 10 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}]},
+    {"id": "1IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının eksi girişi. 0 V ile beslemenin 1,5 V altı arasında kalmalı (5 V beslemede en çok 3,5 V).", "en": "The minus input of comparator 1. It must stay between 0 V and 1.5 V below the supply (3.5 V at most with a 5 V supply)."}, "source": "datasheet"}]},
+    {"id": "1IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının artı girişi. 0 V ile beslemenin 1,5 V altı arasında kalmalı (5 V beslemede en çok 3,5 V).", "en": "The plus input of comparator 1. It must stay between 0 V and 1.5 V below the supply (3.5 V at most with a 5 V supply)."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "2IN+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "2IN-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 2. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "3 V ile 16 V arasında çalışır. Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "It works from 3 V to 16 V. Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "18 V'tan fazlası çipi bozabilir.", "en": "More than 18 V can destroy the chip."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TLC372"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Girişleri yalıtılmış birer plaka gibidir: gerilimi hisseder ama neredeyse hiç akım almaz.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Its inputs are like insulated plates: they feel the voltage but take almost no current."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "page 4, section 5.2, Recommended Operating Conditions, supply voltage, TLC372C, min"},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 4, section 5.2, Recommended Operating Conditions, supply voltage, max; 18 V in the Absolute Maximum Ratings", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 18 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 18 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.3, "source": "datasheet", "where": "page 5, section 5.3, supply current of the two comparators at 5 V, 25 °C, max (0.15 mA typical)", "when": {"tr": "İki karşılaştırıcı birlikte, 5 V'ta ve çıkışlar boştayken en çok.", "en": "Both comparators together, at most, at 5 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 18, "ofSupply": 1, "source": "datasheet", "where": "page 4, section 5.1, Absolute Maximum Ratings, input voltage from −0.3 V to VDD", "when": {"tr": "Girişler için kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs: the supply voltage."}},
+    "ioMilliampsSafe": {"value": 4, "source": "datasheet", "where": "page 5, section 5.3, low-level output voltage at 4 mA: 400 mV max at 25 °C", "when": {"tr": "Çıkışa giren akım. Bu akımda çıkışta 25 °C'de en çok 0,4 V kalır.", "en": "Current that flows into the output. With this current at most 0.4 V is left at the output at 25 °C."}},
+    "ioMilliampsMax": {"value": 20, "source": "datasheet", "where": "page 4, section 5.1, Absolute Maximum Ratings, output current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "works": {
+    "as": "comparators",
+    "pins": {"plus": ["1IN+", "2IN+"], "minus": ["1IN-", "2IN-"], "out": ["1OUT", "2OUT"]},
+    "reach": [0, 1.5],
+    "drive": [{"supply": 3.3, "low": [[0.16, 4], [0.4, 10], [0.9, 20], [2, 40]]}, {"supply": 12, "low": [[0.14, 4], [0.35, 10], [0.7, 20], [1.5, 40]]}],
+    "source": "datasheet",
+    "where": "page 7, Figures 6-4 and 6-5 (output voltage against sinking current at 3.3 V and 12 V, 25 °C), typical; page 5, common-mode input voltage range from 0 V to VDD − 1.5 V over the full temperature range"
+  },
+  "guide": [
+    {"text": {"tr": "VCC bacağını 5 V'a, GND bacağını GND'ye bağla, aralarına 100 nF koy.", "en": "Connect VCC to 5 V and GND to GND with 100 nF between them."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Dokunma alarmı: 5 V → 10 MΩ → 1IN+ bağla ve 1IN+ bacağından bir çıplak tel çıkar. GND'den de bir çıplak tel yanına gelsin.", "en": "A touch alarm: connect 5 V → 10 MΩ → 1IN+ and lead a bare wire away from 1IN+. Lay another bare wire from GND beside it."}, "pins": ["1IN+"]},
+    {"text": {"tr": "Eşiği 1IN- bacağına ver: 5 V → 10 kΩ → 1IN- → 10 kΩ → GND, yani 2,5 V. Parmağın iki tele değince 1IN+ bunun altına iner.", "en": "Give the threshold to 1IN-: 5 V → 10 kΩ → 1IN- → 10 kΩ → GND, that is 2.5 V. When your finger touches both wires 1IN+ falls below it."}, "pins": ["1IN-"]},
+    {"text": {"tr": "1OUT ile kartın sinyal gerilimi arasına 10 kΩ koy ve 1OUT'u bir pine bağla. Dokununca pin 0 okur.", "en": "Put 10 kΩ between 1OUT and the signal voltage of the board and connect 1OUT to a pin. The pin reads 0 while you touch."}, "pins": ["1OUT"]},
+    {"text": {"tr": "İkinci karşılaştırıcıyı kullanmıyorsan 2IN+ ve 2IN- bacaklarını GND'ye bağla; 2OUT boş kalabilir.", "en": "If you do not use the second comparator connect 2IN+ and 2IN- to GND; 2OUT can stay free."}, "pins": ["2IN+", "2IN-", "2OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLC372 datasheet, Texas Instruments (SLCS114F, revised June 2025)", "url": "https://www.ti.com/lit/ds/symlink/tlc372.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLCS114F, page 3, Figure 4-1 (package P, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "How well a finger conducts changes a lot; with dry skin choose a higher threshold. The sheet names leg 8 VCC in the drawing and VDD in the text. That free inputs go to GND is common practice and was not found in the sheet."
+  }
+}

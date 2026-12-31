@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm317lz",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM317LZ",
+  "title": {"tr": "Küçük ayarlı regülatör (LM317LZ)", "en": "Small adjustable regulator (LM317LZ)"},
+  "category": "power",
+  "summary": {"tr": "LM317T'nin parmak ucu kadar kardeşi. İki dirençle seçtiğin gerilimi yapar ama en çok 100 mA verir. 3 V'luk bir oyuncağı ya da 9 V'luk bir gitar pedalını beslemeye yeter. Soğutucu takılamaz.", "en": "The fingertip-sized brother of the LM317T. It makes the voltage you choose with two resistors but gives 100 mA at most. That is enough for a 3 V toy or a 9 V guitar pedal. It cannot take a heat sink."},
+  "aliases": ["LM317L", "317L", "LM317LZ/NOPB", "LM317L-N", "LM317", "ayarlı regülatör", "adjustable regulator", "100mA", "pedal", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "ADJ", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "notes": [{"level": "info", "text": {"tr": "Ayar bacağı. OUT ile arasına R1, GND ile arasına R2 konur.", "en": "The adjusting leg. R1 goes between it and OUT, R2 between it and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "R1'i 240 Ω'dan büyük seçme. Çıkıştan hep küçük bir akım geçmeli, bunu R1 sağlar.", "en": "Do not make R1 bigger than 240 Ω. A small current has to leave the output all the time and R1 takes care of that."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [2.85, 11.7], "kind": "rail", "adjustable": {"pin": "ADJ", "volts": 1.25}, "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "danger", "text": {"tr": "Bir kart ya da sensör bağlamadan önce buradaki gerilimi multimetreyle ölç. Yanlış bir direnç, çıkışı giriş gerilimine yaklaştırabilir.", "en": "Measure the voltage here with a multimeter before you connect a board or a sensor. A wrong resistor can bring the output close to the input voltage."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "İstediğin çıkıştan en az 3 V fazlasını ver.", "en": "Give it at least 3 V more than the output you want."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına 0,1 µF koy.", "en": "Put 0.1 µF between IN and GND if the supply is far away."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LM317", "LZ"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Büyük kardeşiyle aynı hesabı kullanır, dirençleri değiştirmen gerekmez. Yalnız verebildiği akım ve atabildiği ısı küçüktür.", "en": "It uses the same sum as its big brother, so you need not change the resistors. Only the current it can give and the heat it can get rid of are smaller."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.25, "source": "datasheet", "where": "page 5, section 6.5, reference voltage 1.25 V typical, given for 3 V ≤ (VIN − VOUT) ≤ 40 V; worked out: 1.25 V + 3 V", "when": {"tr": "En düşük çıkış (1,25 V) için hesaplandı. Daha yüksek çıkışta giriş de artmalı: çıkış + 3 V.", "en": "Worked out for the lowest output (1.25 V). A higher output needs a higher input: output + 3 V."}},
+    "supplyVoltsMax": {"value": 40, "source": "datasheet", "where": "page 4, section 6.1, Absolute Maximum Rating, input-output voltage differential 40 V", "when": {"tr": "Kesin üst sınırdır, IN ile OUT arasındaki fark için. Isınmasın diye 12 V'u geçmemen iyi olur.", "en": "The absolute upper edge for the difference between IN and OUT. To keep it cool it is better not to go above 12 V."}},
+    "dropoutVolts": {"value": 3, "source": "datasheet", "where": "page 5, section 6.5, reference voltage given for 3 V ≤ (VIN − VOUT) ≤ 40 V", "when": {"tr": "Üretici ayarın doğru kalmasını bu farktan itibaren garanti eder.", "en": "From this difference on the maker guarantees that the setting stays right."}},
+    "railMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, features: 100-mA output current; page 5, note 1, IMAX is 100 mA", "when": {"tr": "Isı 0,625 W'ı geçmemek koşuluyla. 9 V'tan 3 V yaparken 30 mA'de kal; çip o zaman 32 °C ısınır.", "en": "As long as the heat stays below 0.625 W. From 9 V to 3 V stay at 30 mA; the chip then gets 32 °C hotter."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, OUT, IN. Sıra LM317T ile aynıdır.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: ADJ, OUT, IN. The order is the same as on an LM317T."}, "pins": ["ADJ", "OUT", "IN"]},
+    {"text": {"tr": "R1 = 240 Ω'u OUT ile ADJ arasına, R2 = 330 Ω'u ADJ ile GND arasına koy. 9 V pilin artısı IN'e, eksisi GND'ye gider.", "en": "Put R1 = 240 Ω between OUT and ADJ and R2 = 330 Ω between ADJ and GND. The plus of a 9 V battery goes to IN, its minus to GND."}, "pins": ["OUT", "ADJ", "IN"]},
+    {"text": {"tr": "Çıkışı hesapla: 1,25 V × (1 + R2 ÷ R1) = 1,25 × 2,375, yani yaklaşık 3 V. Bu, iki kalem pilin yerini tutar.", "en": "Work out the output: 1.25 V × (1 + R2 ÷ R1) = 1.25 × 2.375, about 3 V. That stands in for two AA batteries."}, "pins": ["OUT", "ADJ"]},
+    {"text": {"tr": "OUT'u ölç, sonra küçük devreni OUT ile GND arasına bağla. Kondansatör şart değildir; IN ile GND arasına 0,1 µF koymak iyi olur.", "en": "Measure OUT, then connect your small circuit between OUT and GND. No capacitor is needed; 0.1 µF between IN and GND is a good idea."}, "pins": ["OUT", "IN"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − çıkış) × akım. 9 V'tan 3 V yaparken 0,03 A için 6 × 0,03 = 0,18 W eder.", "en": "Work out the heat: (input − output) × current. From 9 V to 3 V with 0.03 A it is 6 × 0.03 = 0.18 W."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM317L-N wide VIN 100-mA adjustable voltage regulator datasheet, Texas Instruments (SNVS775L, revised January 2018)", "url": "https://www.ti.com/lit/ds/symlink/lm317l-n.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNVS775L, page 3 (TO-92, shown there from below: ADJ, VOUT, VIN). Print: page 29. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "With 240 Ω about 5 mA flow through R1; the sheet asks for 2.5 mA at most up to 15 V of difference and 5 mA up to 40 V (page 5). The heat comes from 180 °C/W (page 4). The 0.1 µF at the input are on page 10."
+  }
+}

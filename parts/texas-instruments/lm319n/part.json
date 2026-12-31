@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm319n",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM319N",
+  "title": {"tr": "Çok hızlı ikili karşılaştırıcı (LM319)", "en": "Very fast dual comparator (LM319)"},
+  "category": "chip",
+  "summary": {"tr": "Kararını ±15 V beslemede yaklaşık 80 nanosaniyede verir. Kızılötesi darbeleri ve hızlı sensör sinyallerini kare sinyale çevirmek için uygundur. Çıkışı 25 mA geçirir. Bacakları LM393'ünkine benzemez: 14 bacaklıdır ve her çıkışın kendi GND bacağı vardır.", "en": "It decides within about 80 nanoseconds with a supply of ±15 V. It suits infrared pulses and fast sensor signals that must become square ones. Its output passes 25 mA. Its legs are not like those of an LM393: it has 14, and each output has a GND leg of its own."},
+  "aliases": ["LM319", "319", "LM319N/NOPB", "dual", "ikili", "hızlı", "fast", "high speed", "open collector", "karşılaştırıcı", "komparatör", "comparator", "eşik", "threshold", "DIP-14"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "NC1", "label": "NC", "at": [0.4, 1.27], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Boş bırak; GND'ye de bağlama.", "en": "Leave it free; do not join it with GND either."}, "source": "datasheet"}]},
+    {"id": "NC2", "label": "NC", "at": [0.4, 3.81], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Boş bırak; GND'ye de bağlama.", "en": "Leave it free; do not join it with GND either."}, "source": "datasheet"}]},
+    {"id": "GND1", "label": "GND 1", "at": [0.4, 6.35], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "1. çıkış anahtarının alt ucu. GND'ye bağla; boş kalırsa o çıkış hiçbir şey açamaz.", "en": "The lower end of output switch 1. Connect it to GND; if it stays free that output cannot switch anything."}, "source": "datasheet"}]},
+    {"id": "1IN+", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının artı girişi. 5 V beslemede 1 V ile 3 V arasında çalışır.", "en": "The plus input of comparator 1. It works between 1 V and 3 V with a 5 V supply."}, "source": "datasheet"}]},
+    {"id": "1IN-", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının eksi girişi. 5 V beslemede 1 V ile 3 V arasında çalışır.", "en": "The minus input of comparator 1. It works between 1 V and 3 V with a 5 V supply."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 13.97], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. Tek beslemeli devrede GND'ye bağlanır.", "en": "The minus of the supply. In a circuit with one supply it connects to GND."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [0.4, 16.51], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 2. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]},
+    {"id": "GND2", "label": "GND 2", "at": [8.02, 16.51], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "danger", "text": {"tr": "2. çıkış anahtarının alt ucu. GND'ye bağla; boş kalırsa o çıkış hiçbir şey açamaz.", "en": "The lower end of output switch 2. Connect it to GND; if it stays free that output cannot switch anything."}, "source": "datasheet"}]},
+    {"id": "2IN+", "at": [8.02, 13.97], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "2IN-", "at": [8.02, 11.43], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 8.89], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "5 V'tan başlar. GND bacaklarına göre 16 V'u geçme. Bu bacakla GND arasına, bacağa çok yakın 100 nF koy; hızlı çip bunsuz titrer.", "en": "It works from 5 V. Do not go above 16 V measured from the GND legs. Put 100 nF between this leg and GND, very close to the leg; a fast chip flickers without it."}, "source": "datasheet"}]},
+    {"id": "1OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 1. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Kendisi 1 veremez. Kartın okuyabilmesi için bu bacakla kartın sinyal gerilimi arasına 1 kΩ koy.", "en": "It cannot give a 1 by itself. For the board to read it put 1 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}]},
+    {"id": "NC3", "label": "NC", "at": [8.02, 3.81], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak; GND'ye de bağlama.", "en": "Leave it free; do not join it with GND either."}, "source": "datasheet"}]},
+    {"id": "NC4", "label": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak; GND'ye de bağlama.", "en": "Leave it free; do not join it with GND either."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["LM319N"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. İki hızlı terazi ve altlarında birer anahtar gibidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like two fast scales, each with a switch below it."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "datasheet", "where": "page 1, features, operates from a single 5 V supply; page 6, values given for a single 5 V supply up to ±15 V"},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 6, Electrical Characteristics, do not operate the device with more than 16 V from ground to VS", "when": {"tr": "V+ ile GND bacakları arasında. V+ ile V- arasında iki uçlu beslemeyle 30 V, yani ±15 V olabilir.", "en": "Between V+ and the GND legs. Between V+ and V- a supply with two ends may give 30 V, that is ±15 V."}},
+    "supplyMilliamps": {"value": 12.5, "source": "datasheet", "where": "page 6, Electrical Characteristics, positive supply current at ±15 V, 25 °C, max (8 mA typical; 4.3 mA typical at 5 V)", "when": {"tr": "±15 V'ta en çok. 5 V'ta tipik değer 4,3 mA'dir.", "en": "At most, at ±15 V. At 5 V the typical value is 4.3 mA."}},
+    "ioVoltsMax": {"value": 15, "ofSupply": 1, "source": "datasheet", "where": "page 4, section 5.1, Absolute Maximum Ratings, input voltage ±15 V, note 4: with a smaller supply never more than the supply voltage", "when": {"tr": "Girişler için kesin üst sınır: besleme gerilimi, en çok 15 V.", "en": "The absolute upper edge for the inputs: the supply voltage, 15 V at most."}},
+    "ioMilliampsSafe": {"value": 25, "source": "datasheet", "where": "page 6, Electrical Characteristics, saturation voltage at 25 mA: 1.5 V max (0.75 V typical)", "when": {"tr": "Çıkışa giren akım. Bu akımda çıkışta en çok 1,5 V, tipik olarak 0,75 V kalır.", "en": "Current that flows into the output. With this current at most 1.5 V, typically 0.75 V, is left at the output."}}
+  },
+  "works": {
+    "as": "comparators",
+    "pins": {"plus": ["1IN+", "2IN+"], "minus": ["1IN-", "2IN-"], "out": ["1OUT", "2OUT"]},
+    "reach": [1, 2],
+    "drive": [{"supply": 5, "low": [[0.3, 3.2], [0.47, 10], [0.62, 20], [0.75, 25]]}],
+    "source": "datasheet",
+    "where": "page 6, saturation voltage at 3.2 mA and 25 mA, and page 9, Figure 21 (output current against output voltage at 25 °C), typical; page 6, input voltage range 1 V to 3 V at 5 V"
+  },
+  "guide": [
+    {"text": {"tr": "V+ bacağını 5 V'a; V-, GND 1 ve GND 2 bacaklarının üçünü de GND'ye bağla. V+ ile GND arasına 100 nF koy.", "en": "Connect V+ to 5 V and all three of V-, GND 1 and GND 2 to GND. Put 100 nF between V+ and GND."}, "pins": ["V+", "V-", "GND1", "GND2"]},
+    {"text": {"tr": "Kızılötesi darbeler: 5 V → 10 kΩ → 1IN+ bağla, fototransistörü 1IN+ ile GND arasına koy. Işık düşünce gerilim iner.", "en": "Infrared pulses: connect 5 V → 10 kΩ → 1IN+ and put the phototransistor between 1IN+ and GND. Light lowers the voltage."}, "pins": ["1IN+"]},
+    {"text": {"tr": "Eşiği 1IN- bacağına ver: 5 V → 15 kΩ → 1IN- → 10 kΩ → GND, yani 2 V. Girişler 1 V ile 3 V arasında çalışır; ikisinden biri hep bu aralıkta kalsın.", "en": "Give the threshold to 1IN-: 5 V → 15 kΩ → 1IN- → 10 kΩ → GND, that is 2 V. The inputs work between 1 V and 3 V; keep one of the two in this range."}, "pins": ["1IN-"]},
+    {"text": {"tr": "1OUT ile kartın sinyal gerilimi arasına 1 kΩ koy ve 1OUT'u bir pine bağla. Büyük bir direnç çıkışı yavaşlatır.", "en": "Put 1 kΩ between 1OUT and the signal voltage of the board and connect 1OUT to a pin. A large resistor slows the output down."}, "pins": ["1OUT"]},
+    {"text": {"tr": "İkinci karşılaştırıcıyı kullanmıyorsan 2IN+ ve 2IN- bacaklarını GND'ye bağla; 2OUT boş kalabilir.", "en": "If you do not use the second comparator connect 2IN+ and 2IN- to GND; 2OUT can stay free."}, "pins": ["2IN+", "2IN-", "2OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM119, LM219 and LM319 datasheet, Texas Instruments (SNOSBJ2B, revised January 2016)", "url": "https://www.ti.com/lit/ds/symlink/lm319-n.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SNOSBJ2B, page 3 (14-pin PDIP, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The order number is LM319N/NOPB. The calculation joins both outputs with GND 1 and does not show the speed. The two inputs of a pair may differ by 5 V at most (page 4). That free inputs go to GND is common practice and was not found in the sheet."
+  }
+}

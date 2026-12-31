@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm318n",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM318N",
+  "title": {"tr": "Çok hızlı yükselteç (LM318)", "en": "Very fast amplifier (LM318)"},
+  "category": "chip",
+  "summary": {"tr": "Çıkışı mikrosaniyede 70 V değişebilen yükselteç; LM741 aynı sürede yarım volt değişir. Yüksek perdeli sinyaller ve kare dalgalar için uygundur. Hızının bedeli: yanında kondansatör olmazsa kendi kendine salınır.", "en": "An amplifier whose output can change by 70 V in a microsecond; an LM741 changes by half a volt in that time. Good for high notes and square waves. The price of its speed: without capacitors beside it, it swings all by itself."},
+  "aliases": ["LM318", "318", "LM318P", "LM118", "LM218", "hızlı", "fast", "slew rate", "kare dalga", "square wave", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "C1", "label": "BAL/COMP", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Düzeltme bacağı. Sıradan devrelerde boş kalır.", "en": "A leg for corrections. It stays free in ordinary circuits."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Artı giriş, sinyal buraya gelir. İki giriş arasında 1 V'tan fazla fark olursa içerideki diyotlardan akım geçer.", "en": "The plus input, the signal goes here. If the two inputs are more than 1 V apart current flows through the diodes inside."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "C3", "label": "BAL/COMP", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Düzeltme bacağı. Sıradan devrelerde boş kalır.", "en": "A leg for corrections. It stays free in ordinary circuits."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Toplam en az 10 V ister. İki 9 V pille (±9 V) çalıştır.", "en": "It wants at least 10 V in total. Run it from two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "C2", "label": "COMP", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Düzeltme bacağı. Sıradan devrelerde boş kalır.", "en": "A leg for corrections. It stays free in ordinary circuits."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LM318N"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Yarış arabası gibidir: çok hızlıdır ama kısa tel ve yakın kondansatör ister, yoksa yoldan çıkar.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a racing car: very fast, but it wants short wires and capacitors close by, or it leaves the road."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, note 1: the specifications apply from ±5 V to ±20 V", "when": {"tr": "V+ ile V- arasında, yani ±5 V.", "en": "Between V+ and V-, that is ±5 V."}},
+    "supplyVoltsMax": {"value": 40, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, supply voltage ±20 V; the specifications also go up to ±20 V (note 1)", "when": {"tr": "V+ ile V- arasında, yani ±20 V. Bu aynı zamanda kesin üst sınırdır.", "en": "Between V+ and V-, that is ±20 V. This is also the absolute upper edge."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, supply current LM318-N, max (5 mA typical)", "when": {"tr": "Çıkış boştayken en çok.", "en": "At most, with nothing at the output."}},
+    "ioVoltsMax": {"value": 30, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input voltage ±15 V; note 5: below ±15 V the limit is the supply voltage", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi, en çok 30 V.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage, 30 V at most."}},
+    "ioMilliampsSafe": {"value": 6, "source": "datasheet", "where": "page 3, output voltage swing with 2 kΩ at ±15 V: at least ±12 V", "when": {"tr": "±15 V beslemede; bu akımda çıkışın ±12 V vereceği garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to give ±12 V."}},
+    "bandwidthKilohertz": {"value": 15000, "source": "datasheet", "where": "page 2, Electrical Characteristics, small signal bandwidth LM318-N, typical 15 MHz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [3.5, 3.5],
+    "drive": [{"supply": 30, "high": [[1.9, 0], [2, 6.5], [3.5, 20], [15, 21]], "low": [[1.9, 0], [2, 6.5], [3.5, 20], [15, 21]]}],
+    "source": "datasheet",
+    "where": "page 3, output voltage swing ±13 V at 2 kΩ, typical at ±15 V, and page 5, Figure 8 (current limiting of the LM118-N at 25 °C, about 21 mA); page 3, input voltage range ±11.5 V, min at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "V+ ile GND ve V- ile GND arasına, bacaklara çok yakın birer 100 nF koy. Üretici bunu şart koşar.", "en": "Put 100 nF between V+ and GND and another between V- and GND, very close to the legs. The maker demands them."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Sinyali IN+ bacağına ver. OUT ile IN- arasına 5 kΩ, IN- ile GND arasına 5 kΩ koy; kazanç 2 olur.", "en": "Give the signal to IN+. Put 5 kΩ between OUT and IN- and 5 kΩ between IN- and GND; the gain is 2."}, "pins": ["IN+", "IN-", "OUT"]},
+    {"text": {"tr": "Girişlere birbirinden 1 V'tan uzak gerilim verme: aralarındaki diyotlardan çok akım geçer. Bu yüzden onu karşılaştırıcı olarak kullanma.", "en": "Do not give the two inputs voltages more than 1 V apart: too much current flows through the diodes between them. So do not use it as a comparator."}, "pins": ["IN+", "IN-"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM118-N, LM218-N, LM318-N datasheet, Texas Instruments (SNOSBS8C, revised March 2013)", "url": "https://www.ti.com/lit/ds/symlink/lm318-n.pdf", "accessed": "2026-12-31"},
+    {"id": "lm741", "title": "LM741 datasheet, Texas Instruments (SNOSC25D, revised October 2015)", "url": "https://www.ti.com/lit/ds/symlink/lm741.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SNOSBS8C, page 16 (pin numbers of the 8 pin dual-in-line package). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The order number is LM318N/NOPB. TI also sells an LM318P with a sheet of its own (SLOS063B). The current limit is a curve of the LM118-N. The half volt of the LM741 is on page 6 of its sheet. The calculation knows neither the speed limit of the output nor the swinging."
+  }
+}

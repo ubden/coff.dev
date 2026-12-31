@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/ld1086v33",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "LD1086V33",
+  "title": {"tr": "1,5 A veren 3,3 V regülatör (LD1086V33)", "en": "3.3 V regulator for 1.5 A (LD1086V33)"},
+  "category": "power",
+  "summary": {"tr": "5 V'tan 3,3 V yapan ve LD1117V33'ün iki katına yakın, 1,5 A veren parça. ESP32 kartının yanına bir de ekran bağlayınca LD1117'nin ısındığı işlerde rahatlık sağlar. Bacakları LD1117 ile aynı sıradadır.", "en": "A part that makes 3.3 V from 5 V and gives 1.5 A, nearly twice as much as an LD1117V33. It gives room where an LD1117 gets hot because a display was added to an ESP32 board. Its legs are in the same order as on the LD1117."},
+  "aliases": ["LD1086", "1086", "LD1086V33-DG", "LM1086", "LD1117", "LDO", "3.3V", "3V3", "1.5A", "ESP32", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "GND", "at": [2.56, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sıra 7805'ten farklıdır: burada soldaki bacak GND'dir, 7805'te ise giriştir.", "en": "The order differs from a 7805: here the left leg is GND, on a 7805 it is the input."}, "source": "l78"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 10 µF olmalı. Bu olmadan çıkış titreyebilir.", "en": "There must be at least 10 µF between OUT and GND. Without it the output may start to swing."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça GND değil OUT'tur. GND'ye değen bir metale dokunursa çıkış kısa devre olur.", "en": "The metal tab at the top is OUT, not GND. If it touches metal that is GND the output is shorted."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 4,9 V ver. USB'nin 5 V'u ancak yeter; kabloyu kısa tut.", "en": "Give this leg at least 4.9 V. The 5 V of USB are only just enough, so keep the cable short."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 10 µF koy.", "en": "Put 10 µF between IN and GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LD1086", "V33"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "30 V'a kadar girişe dayanır ama bu, 30 V ile çalıştır demek değildir. Kaç volt fazla verirsen o kadar ısınır; en serin 5 V ile çalışır.", "en": "It stands up to 30 V at its input, but that does not mean you should run it from 30 V. Every volt too much turns into heat; it stays coolest with 5 V."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.9, "source": "datasheet", "where": "page 11, Table 5, output voltage 3.234 to 3.366 V for IO = 0 to 1.5 A, VI = 4.9 to 30 V", "when": {"tr": "Çıkışın 3,3 V'ta kalması için, 1,5 A'e kadar.", "en": "So that the output stays at 3.3 V, up to 1.5 A."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 7, Table 1, Absolute maximum ratings, DC input voltage; page 11, output voltage given up to 30 V", "when": {"tr": "Kesin üst sınırdır. Isınmasın diye 5 V ver.", "en": "The absolute upper edge. Give it 5 V to keep it cool."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 11, Table 5, quiescent current, max (5 mA typical)", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 1.3, "source": "datasheet", "where": "page 11, Table 5, dropout voltage at IO = 1.5 A, typical (1.5 V max)", "when": {"tr": "Tipik değer, 1,5 A çekilirken. En çok 1,5 V.", "en": "Typical value while 1.5 A is drawn. At most 1.5 V."}},
+    "railMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 11, Table 5, output voltage given for IO = 0 to 1.5 A", "when": {"tr": "Yalnız soğutucuyla. 5 V girişle 2,6 W ısı çıkar. Soğutucusuz 0,5 A'de çip 43 °C ısınır.", "en": "Only with a heat sink. With 5 V at the input it makes 2.6 W of heat. Without a heat sink the chip gets 43 °C hotter at 0.5 A."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, OUT, IN. Sıra LD1117V33 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: GND, OUT, IN. The order is the same as on an LD1117V33."}, "pins": ["GND", "OUT", "IN"]},
+    {"text": {"tr": "5 V'luk adaptörün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 5 V adapter to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 10 µF, OUT ile GND arasına 10 µF ya da daha büyük bir elektrolitik koy. Eksi bacakları GND'ye gelir.", "en": "Put 10 µF between IN and GND and an electrolytic capacitor of 10 µF or more between OUT and GND. Their minus legs go to GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "ESP32 kartının 3V3 pinini ve ekranın beslemesini OUT'a, GND'lerini GND'ye bağla. Kartı o sırada USB'ye takma.", "en": "Connect the 3V3 pin of the ESP32 board and the supply of the display to OUT and their GND to GND. Do not plug the board into USB at the same time."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 5 V ve 0,5 A için 1,7 × 0,5 = 0,85 W eder.", "en": "Work out the heat: (input − 3.3) × current. For 5 V and 0.5 A it is 1.7 × 0.5 = 0.85 W."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LD1086 1.5 A adjustable and fixed low drop positive voltage regulator datasheet, STMicroelectronics (DocID6739, Rev. 38, July 2024)", "url": "https://www.st.com/resource/en/datasheet/ld1086.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"},
+    {"id": "ld1117", "title": "LD1117 adjustable and fixed low drop positive voltage regulator datasheet, STMicroelectronics", "url": "https://www.st.com/resource/en/datasheet/ld1117.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = OUT: ST datasheet DocID6739, page 6, Figure 2 (TO-220, top view). The print is the order number. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The order number is LD1086V33-DG (page 38). The capacitors are in the circuit on page 8. The heat comes from 50 °C/W (page 7). The current of the LD1117V33 is the one in this catalogue."
+  }
+}

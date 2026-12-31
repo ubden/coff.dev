@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "renesas/icm7556ipdz",
+  "kind": "part",
+  "brand": "Renesas",
+  "name": "ICM7556IPDZ",
+  "title": {"tr": "Dakikalarca sayabilen ikili zamanlayıcı (ICM7556)", "en": "Dual timer that can count minutes (ICM7556)"},
+  "category": "chip",
+  "summary": {"tr": "İki ICM7555'i tek gövdede toplar. Girişleri neredeyse hiç akım çekmez; bu yüzden 10 MΩ gibi büyük dirençlerle dakikalar süren gecikmeler kurulabilir. Bir düğmeyle iki dakika yanan merdiven ışığı buna örnektir. 5 V'ta ikisi birlikte yaklaşık 0,08 mA harcar.", "en": "It holds two ICM7555 in one body. Its inputs draw almost no current, so delays of minutes can be built with large resistors such as 10 MΩ. A stair light that stays on for two minutes after a button press is an example. At 5 V both halves together use about 0.08 mA."},
+  "aliases": ["ICM7556", "7556", "ICM7556IPD", "gecikme", "delay", "merdiven ışığı", "556", "CMOS 556", "dual 555", "ikili 555", "timer", "zamanlayıcı", "düşük güç", "low power", "pil", "battery", "flaşör", "blink", "osilatör", "oscillator"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "1DISCH", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1. zamanlayıcının kondansatörünü boşaltan bacak. 1OUT 0 iken GND'ye bağlanır, 1 iken boştadır.", "en": "The leg that empties the capacitor of timer 1. It is joined with GND while 1OUT is 0 and open while it is 1."}, "source": "datasheet"}]},
+    {"id": "1THRES", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. zamanlayıcının bitir girişi. Beslemenin üçte ikisini geçince 1OUT 0 olur.", "en": "The stop input of timer 1. When it rises above two thirds of the supply 1OUT becomes 0."}, "source": "datasheet"}]},
+    {"id": "1CONT", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Eşikleri değiştirmek içindir. Boş kalabilir.", "en": "It is for changing the thresholds. It can stay free."}, "source": "datasheet"}]},
+    {"id": "1RESET", "at": [0.4, 8.89], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Kullanmıyorsan VDD'ye bağla. Burası 0 iken 1OUT hep 0 kalır.", "en": "Connect it to VDD if you do not use it. While it is 0 1OUT stays 0."}, "source": "datasheet"}]},
+    {"id": "1OUT", "at": [0.4, 11.43], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "1. zamanlayıcının çıkışı. GND'ye doğru güçlü, artıya doğru zayıftır: LED'i VDD ile bu bacak arasına bağla.", "en": "The output of timer 1. It is strong towards GND and weak towards plus: connect an LED between VDD and this leg."}, "source": "datasheet"}]},
+    {"id": "1TRIG", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. zamanlayıcının başlat girişi. Beslemenin üçte birinin altına inince 1OUT 1 olur.", "en": "The start input of timer 1. When it falls below one third of the supply 1OUT becomes 1."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 16.51], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İki zamanlayıcının ortak GND bacağı.", "en": "The GND leg shared by both timers."}, "source": "datasheet"}]},
+    {"id": "2TRIG", "at": [8.02, 16.51], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. zamanlayıcının başlat girişi. Beslemenin üçte birinin altına inince 2OUT 1 olur.", "en": "The start input of timer 2. When it falls below one third of the supply 2OUT becomes 1."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. zamanlayıcının çıkışı. GND'ye doğru güçlü, artıya doğru zayıftır: LED'i VDD ile bu bacak arasına bağla.", "en": "The output of timer 2. It is strong towards GND and weak towards plus: connect an LED between VDD and this leg."}, "source": "datasheet"}]},
+    {"id": "2RESET", "at": [8.02, 11.43], "kind": "control", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Kullanmıyorsan VDD'ye bağla. Burası 0 iken 2OUT hep 0 kalır.", "en": "Connect it to VDD if you do not use it. While it is 0 2OUT stays 0."}, "source": "datasheet"}]},
+    {"id": "2CONT", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Eşikleri değiştirmek içindir. Boş kalabilir.", "en": "It is for changing the thresholds. It can stay free."}, "source": "datasheet"}]},
+    {"id": "2THRES", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. zamanlayıcının bitir girişi. Beslemenin üçte ikisini geçince 2OUT 0 olur.", "en": "The stop input of timer 2. When it rises above two thirds of the supply 2OUT becomes 0."}, "source": "datasheet"}]},
+    {"id": "2DISCH", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. zamanlayıcının kondansatörünü boşaltan bacak. 2OUT 0 iken GND'ye bağlanır, 1 iken boştadır.", "en": "The leg that empties the capacitor of timer 2. It is joined with GND while 2OUT is 0 and open while it is 1."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "2 V ile 18 V arasında çalışır. İki AA pil (3 V), 3,3 V ve 5 V uygundur. Bacağa yakın 100 nF koy.", "en": "It works from 2 V to 18 V. Two AA batteries (3 V), 3.3 V and 5 V are fine. Put 100 nF close to the leg."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "18 V hem çalışma aralığının ucu hem kesin üst sınırdır; 15 V'u geçmemek daha güvenlidir.", "en": "18 V is both the end of the working range and the absolute upper edge; it is safer not to go above 15 V."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["ICM7556IPDZ"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Sol taraf birinci, sağ taraf ikinci zamanlayıcıdır. NE556'nın yerine takılabilir. Uzun gecikmede kondansatörü çok iyi seç: sıradan bir elektrolitiğin kendi kaçağı 10 MΩ'dan gelen akımı yutabilir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. The left side is the first timer, the right side the second. It fits in place of an NE556. For long delays choose the capacitor with care: what a common electrolytic one leaks by itself can swallow the current that comes through 10 MΩ."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "datasheet", "where": "page 4, Electrical Specifications, supply voltage, functional operation, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "page 4, Electrical Specifications, supply voltage, functional operation, max; page 3, Absolute Maximum Ratings, supply voltage 18 V", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.4, "source": "datasheet", "where": "page 3, Electrical Specifications, static supply current, ICM7556, VDD = 5 V, 25 °C, max 400 µA (80 µA typical)", "when": {"tr": "İki zamanlayıcı birlikte, 5 V ve 25 °C'ta, çıkışlar boştayken en çok; tipik olarak 0,08 mA.", "en": "Both timers together, at most, at 5 V and 25 °C with nothing at the outputs; 0.08 mA are typical."}},
+    "ioMilliampsSafe": {"value": 20, "source": "datasheet", "where": "page 4, Electrical Specifications, output low voltage at 20 mA, 15 V: 0.4 V typical, 1.0 V max", "when": {"tr": "OUT'a giren akım, 15 V beslemede. 5 V beslemede üretici yalnız 3,2 mA için kesin değer verir (en çok 0,4 V).", "en": "Current that flows into OUT, with a 15 V supply. With 5 V the maker guarantees a value for 3.2 mA only (0.4 V at most)."}},
+    "ioMilliampsUp": {"value": 0.8, "source": "datasheet", "where": "page 4, Electrical Specifications, output high voltage at 0.8 mA: at least 4.0 V at 5 V and 14.3 V at 15 V", "when": {"tr": "OUT'tan dışarı akan akım. Fazlası için LED'i VDD'ye bağla.", "en": "Current that flows out of OUT. For more connect the LED to VDD."}},
+    "ioMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, output current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "works": {
+    "as": "timer",
+    "pins": {"trigger": ["1TRIG", "2TRIG"], "threshold": ["1THRES", "2THRES"], "control": ["1CONT", "2CONT"], "reset": ["1RESET", "2RESET"], "discharge": ["1DISCH", "2DISCH"], "out": ["1OUT", "2OUT"]},
+    "drive": [{"supply": 2, "high": [[0.085, 0.1], [0.31, 0.4], [0.9, 0.85], [2, 1.2]], "low": [[0.095, 1], [0.3, 2.6], [1, 4.7], [2, 5.7]]}, {"supply": 5, "high": [[0.044, 0.1], [0.36, 1], [0.8, 2], [1.95, 4], [3.1, 5.5], [5, 7]], "low": [[0.035, 0.8], [0.2, 4.2], [0.5, 10], [1, 17], [2, 26], [5, 37]]}, {"supply": 18, "high": [[0.023, 0.1], [0.2, 1], [1, 5], [1.95, 9.5], [5, 24], [10, 41]], "low": [[0.016, 0.8], [0.2, 10], [0.39, 20], [1, 40], [2.4, 72]]}],
+    "source": "datasheet",
+    "where": "Page 7, Figures 9 and 11 (output current against output voltage at 2 V, 5 V and 18 V, 25 °C), typical"
+  },
+  "guide": [
+    {"text": {"tr": "Merdiven ışığı: VDD'yi 5 V'a, GND'yi eksiye bağla. 1RESET'i VDD'ye bağla.", "en": "A stair light: connect VDD to 5 V and GND to minus. Connect 1RESET to VDD."}, "pins": ["VDD", "GND", "1RESET"]},
+    {"text": {"tr": "1THRES ile 1DISCH'i birleştir. Buradan VDD'ye 1 MΩ, GND'ye 100 µF koy.", "en": "Join 1THRES and 1DISCH. Put 1 MΩ from here to VDD and 100 µF to GND."}, "pins": ["1THRES", "1DISCH"]},
+    {"text": {"tr": "1TRIG ile VDD arasına 10 kΩ, 1TRIG ile GND arasına bir düğme koy.", "en": "Put 10 kΩ between 1TRIG and VDD and a button between 1TRIG and GND."}, "pins": ["1TRIG"]},
+    {"text": {"tr": "1OUT düğmeye basınca 1 olur. 1OUT'u 1 kΩ ile bir NPN transistörün tabanına götür, LED'leri transistörle sür.", "en": "1OUT becomes 1 when you press the button. Take 1OUT through 1 kΩ to the base of an NPN transistor and drive the LEDs with the transistor."}, "pins": ["1OUT"]},
+    {"text": {"tr": "Süreyi hesapla: 1,1 × direnç × kondansatör. 1,1 × 1 MΩ × 100 µF = 110 saniye.", "en": "Work out the time: 1.1 × resistor × capacitor. 1.1 × 1 MΩ × 100 µF = 110 seconds."}},
+    {"text": {"tr": "Yalnız bir zamanlayıcı kullanıyorsan 2RESET, 2TRIG ve 2THRES bacaklarını VDD'ye bağla.", "en": "If you use only one timer connect 2RESET, 2TRIG and 2THRES to VDD."}, "pins": ["2RESET", "2TRIG", "2THRES"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "ICM7555, ICM7556 general purpose timers datasheet, Renesas (FN2867, Rev. 10.01, March 5, 2020)", "url": "https://www.renesas.com/en/document/dst/icm7555-icm7556-datasheet", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Renesas datasheet FN2867, page 1 (pinout, 14 lead PDIP). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The output is taken from the curves on page 7. The inputs draw 10 nA at most (page 3). What an electrolytic capacitor leaks and the 1.1 of the formula are general knowledge. That VDD suits unused inputs follows from the way a 555 works."
+  }
+}

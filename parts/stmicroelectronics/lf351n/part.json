@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/lf351n",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "LF351N",
+  "title": {"tr": "JFET girişli hızlı yükselteç, tekli (LF351)", "en": "Fast amplifier with JFET inputs, single (LF351)"},
+  "category": "chip",
+  "summary": {"tr": "LM741'in yerine takılan ama ondan otuz kat hızlı bir yükselteç. Girişi neredeyse hiç akım çekmez, bu yüzden bir telin ucundaki durgun elektriği bile yakalar. ±9 V gibi iki uçlu besleme ister.", "en": "An amplifier that fits where an LM741 sits but is thirty times as fast. Its input takes almost no current, so it even catches the static electricity at the end of a wire. It wants a supply with two ends such as ±9 V."},
+  "aliases": ["LF351", "351", "LF151", "LF251", "JFET", "BIFET", "bi-fet", "yüksek giriş direnci", "high input impedance", "hızlı", "fast", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NULL1", "label": "OFFSET NULL", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. Kullanmıyorsan boş bırak.", "en": "For setting zero. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş, sinyal buraya gelir. Alt uca 4 V'tan fazla yaklaşma.", "en": "The plus input, the signal goes here. Stay at least 4 V above the lower end."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "NULL2", "label": "OFFSET NULL", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. Kullanmıyorsan boş bırak.", "en": "For setting zero. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7,5 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7.5 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "İki 9 V pille (±9 V) çalıştır; kartın tek 5 V'u uygun değildir.", "en": "Run it from two 9 V batteries (±9 V); the single 5 V of a board does not suit it."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LF351N"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Tüyle dokunsan bile hisseden bir parmak ucu gibidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a fingertip that feels even the touch of a feather."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 3, table 2, Operating conditions, supply voltage 6 to 32 V", "when": {"tr": "VCC+ ile VCC- arasında, yani ±3 V. Girişler alt uca 4 V'tan fazla yaklaşamadığı için tek 5 V ile kullanılmaz.", "en": "Between VCC+ and VCC-, that is ±3 V. The inputs must stay about 4 V above the lower end, so a single 5 V does not suit it."}},
+    "supplyVoltsMax": {"value": 32, "source": "datasheet", "where": "page 3, table 2, Operating conditions, supply voltage 6 to 32 V", "when": {"tr": "VCC+ ile VCC- arasında, yani ±16 V. ±18 V kesin üst sınırdır.", "en": "Between VCC+ and VCC-, that is ±16 V. ±18 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 3.4, "source": "datasheet", "where": "page 4, table 3, supply current, max (1.4 mA typical)", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok.", "en": "At most, at ±15 V with nothing at the output."}},
+    "ioVoltsMax": {"value": 32, "ofSupply": 1, "source": "datasheet", "where": "page 3, table 1, Absolute maximum ratings, input voltage ±15 V and never above the supply voltage", "when": {"tr": "Girişler için, VCC- bacağına göre: besleme gerilimini hiç geçmemeli.", "en": "For the inputs, measured from VCC-: they must never go above the supply voltage."}},
+    "ioMilliampsSafe": {"value": 5, "source": "datasheet", "where": "page 4, table 3, output voltage swing with 2 kΩ at ±15 V: at least ±10 V", "when": {"tr": "±15 V beslemede; bu akımda çıkışın ±10 V vereceği garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to give ±10 V."}},
+    "bandwidthKilohertz": {"value": 4000, "source": "datasheet", "where": "page 4, table 3, gain bandwidth product, typical 4 MHz"},
+    "noiseNanovolts": {"value": 15, "source": "datasheet", "where": "page 4, table 3, equivalent input noise voltage, typical"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [4, 4],
+    "drive": [{"supply": 30, "high": [[1.4, 0], [1.5, 1.35], [3, 6], [15, 40]], "low": [[1.4, 0], [1.5, 1.35], [3, 6], [15, 40]]}],
+    "source": "datasheet",
+    "where": "page 4, table 3, output voltage swing at 10 kΩ and 2 kΩ and output short-circuit current, typical at ±15 V; page 4, common mode input voltage range ±11 V, min at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç VCC+, alt uç VCC- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to VCC+, the lower end to VCC-."}, "pins": ["VCC+", "VCC-"]},
+    {"text": {"tr": "IN+ bacağına 10 cm çıplak tel tak ve bu bacakla GND arasına 10 MΩ koy.", "en": "Put 10 cm of bare wire into IN+ and 10 MΩ between this leg and GND."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT ile IN- arasına 100 kΩ, IN- ile GND arasına 10 kΩ koy. Kazanç 11 olur.", "en": "Put 100 kΩ between OUT and IN- and 10 kΩ between IN- and GND. The gain is 11."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "OUT bacağını multimetreyle ölç. Şişirdiğin bir balonu saçına sürt ve tele yaklaştır: gerilim bir an yükselir ya da düşer.", "en": "Measure OUT with a multimeter. Rub a balloon on your hair and move it towards the wire: for a moment the voltage rises or falls."}, "pins": ["OUT"]},
+    {"text": {"tr": "Balonu tele değdirme. Durgun elektrik girişi bozabilir.", "en": "Do not touch the wire with the balloon. Static electricity can destroy the input."}, "pins": ["IN+"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LF151, LF251, LF351 datasheet, STMicroelectronics (Rev 2, April 2008)", "url": "https://www.st.com/resource/en/datasheet/lf351.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ST datasheet Rev 2, page 1, pin connections (top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Thirty times as fast compares 16 V/µs (page 4) with the 0.5 V/µs of an LM741. The balloon experiment is general knowledge, not from the sheet."
+  }
+}

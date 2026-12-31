@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tlc551cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TLC551CP",
+  "title": {"tr": "Tek kalem pille çalışan zamanlayıcı (TLC551)", "en": "Timer that runs from one AA battery (TLC551)"},
+  "category": "chip",
+  "summary": {"tr": "555'in 1 V'ta bile çalışan hâli. NE555 en az 4,5 V, TLC555 2 V ister; bu çip tek kalem pille yetinir. Aylarca yanıp sönen bir işaret ışığı için uygundur. Çok düşük gerilimde çıkışı zayıftır, LED'i doğrudan yakamaz.", "en": "The version of the 555 that works even at 1 V. An NE555 wants at least 4.5 V and a TLC555 2 V; this chip is content with one AA battery. It suits a marker light that blinks for months. At such a low voltage its output is weak and cannot light an LED directly."},
+  "aliases": ["TLC551", "TLC551C", "CMOS 555", "1V", "1.5V", "tek pil", "single cell", "555", "timer", "zamanlayıcı", "düşük güç", "low power", "pil", "battery", "flaşör", "blink", "osilatör", "oscillator"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "GND", "at": [0.4, 1.27], "kind": "ground", "style": "lead", "side": "left"},
+    {"id": "TRIG", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Başlat girişi. Gerilimi beslemenin üçte birinin altına inince OUT 1 olur.", "en": "The start input. When its voltage falls below one third of the supply OUT becomes 1."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [0.4, 6.35], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "GND'ye doğru güçlü, artıya doğru zayıftır. 2 V'ta dışarı yalnız 0,3 mA kadar verir.", "en": "It is strong towards GND and weak towards plus. At 2 V it gives only about 0.3 mA."}, "source": "datasheet"}]},
+    {"id": "RESET", "at": [0.4, 8.89], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Kullanmıyorsan VDD'ye bağla. GND'ye bağlanırsa çıkış hep 0 kalır.", "en": "Connect it to VDD if you do not use it. If it goes to GND the output stays 0."}, "source": "datasheet"}]},
+    {"id": "CONT", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Eşikleri değiştirmek içindir. Boş kalabilir.", "en": "It is for changing the thresholds. It can stay free."}, "source": "datasheet"}]},
+    {"id": "THRES", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Bitir girişi. Gerilimi beslemenin üçte ikisini geçince OUT 0 olur.", "en": "The stop input. When its voltage rises above two thirds of the supply OUT becomes 0."}, "source": "datasheet"}]},
+    {"id": "DISCH", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Kondansatörü boşaltan bacak. OUT 0 iken GND'ye bağlanır, OUT 1 iken boştadır.", "en": "The leg that empties the capacitor. It is joined with GND while OUT is 0 and open while OUT is 1."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "1 V ile 15 V arasında çalışır. Tek kalem pil (1,5 V) yeter.", "en": "It works from 1 V to 15 V. One AA battery (1.5 V) is enough."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "18 V kesin üst sınırdır.", "en": "18 V is the absolute upper edge."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TLC551CP"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. NE555 ile aynı bacak sırasındadır ve 5 V'ta onun yerine takılabilir. LED bir pilin 1,5 V'undan fazlasını ister. Çözüm bir kondansatördür: önce 1,5 V ile dolar, sonra pille arka arkaya gelip LED'e bir an için yaklaşık 3 V verir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It has the same leg order as an NE555 and can take its place at 5 V. An LED wants more than the 1.5 V of one battery. The answer is a capacitor: first it fills to 1.5 V, then it stands in line with the battery and gives the LED about 3 V for a moment."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1, "source": "datasheet", "where": "page 4, recommended operating conditions, supply voltage, min"},
+    "supplyVoltsMax": {"value": 15, "source": "datasheet", "where": "page 4, recommended operating conditions, supply voltage, max; Absolute Maximum Ratings, 18 V", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 18 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 18 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.35, "source": "datasheet", "where": "page 7, supply current at VDD = 5 V, 25 °C, max 350 µA (170 µA typical); page 5: 15 µA typical at 1 V", "when": {"tr": "5 V'ta, çıkış boştayken en çok. 1 V'ta tipik olarak yalnız 0,015 mA.", "en": "At most, at 5 V with nothing at the output. At 1 V only 0.015 mA are typical."}},
+    "ioMilliampsSafe": {"value": 8, "source": "datasheet", "where": "page 7, low-level output voltage at 8 mA, 5 V: 0.21 V typical, 0.4 V max", "when": {"tr": "OUT'a giren akım, 5 V beslemede. 15 V'ta 100 mA'e kadar değer veriliyor, 2 V'ta yalnız 1 mA için.", "en": "Current that flows into OUT, with a 5 V supply. At 15 V values are given up to 100 mA, at 2 V for 1 mA only."}},
+    "ioMilliampsUp": {"value": 1, "source": "datasheet", "where": "page 7, high-level output voltage at 1 mA, 5 V: 4.8 V typical, 4.1 V min", "when": {"tr": "OUT'tan dışarı akan akım, 5 V beslemede.", "en": "Current that flows out of OUT, with a 5 V supply."}},
+    "ioMilliampsMax": {"value": 150, "source": "datasheet", "where": "page 4, Absolute Maximum Ratings, sink current, discharge or output", "when": {"tr": "OUT'a giren akım için kesin üst sınır. Dışarı akan akım için kesin üst sınır yalnız 15 mA'dir.", "en": "The absolute upper edge for current into OUT. For current out of it the absolute upper edge is only 15 mA."}}
+  },
+  "works": {
+    "as": "timer",
+    "pins": {"trigger": "TRIG", "threshold": "THRES", "control": "CONT", "reset": "RESET", "discharge": "DISCH", "out": "OUT"},
+    "drive": [{"supply": 1, "high": [[0.02, 0.01]], "low": [[0.03, 0.1]]}, {"supply": 2, "high": [[0.1, 0.3]], "low": [[0.07, 1]]}, {"supply": 5, "high": [[0.2, 1]], "low": [[0.08, 3.2], [0.13, 5], [0.21, 8]]}, {"supply": 15, "high": [[0.1, 1], [0.4, 5], [0.8, 10]], "low": [[0.12, 10], [0.63, 50], [1.28, 100]]}],
+    "source": "datasheet",
+    "where": "Pages 5 to 8, high-level and low-level output voltage at 1 V, 2 V, 5 V and 15 V, typical at 25 °C"
+  },
+  "guide": [
+    {"text": {"tr": "Tek pille çakan ışık: VDD ile RESET'i bir kalem pilin artısına, GND'yi eksisine bağla.", "en": "A light that flashes from one battery: connect VDD and RESET to the plus of one AA battery and GND to its minus."}, "pins": ["VDD", "RESET", "GND"]},
+    {"text": {"tr": "Tempo: VDD → 680 kΩ → DISCH, DISCH → 100 kΩ → THRES. THRES ile TRIG'i birleştir, buradan GND'ye 1 µF koy.", "en": "The beat: VDD → 680 kΩ → DISCH, DISCH → 100 kΩ → THRES. Join THRES and TRIG and put 1 µF from here to GND."}, "pins": ["DISCH", "THRES", "TRIG"]},
+    {"text": {"tr": "100 µF kondansatörün artısını OUT'a bağla. Eksisinden GND'ye 4,7 kΩ koy; OUT 1 iken kondansatör buradan dolar.", "en": "Connect the plus of a 100 µF capacitor to OUT. Put 4.7 kΩ from its minus to GND; while OUT is 1 the capacitor fills through it."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Kırmızı LED'in uzun bacağını VDD'ye, kısa bacağını 100 µF'ın eksisine bağla. OUT 0 olunca pil ile kondansatörün gerilimi toplanır ve LED kısa bir an çakar.", "en": "Connect the long leg of a red LED to VDD and the short leg to the minus of the 100 µF. When OUT becomes 0 the voltages of battery and capacitor add up and the LED flashes for a short moment."}, "pins": ["VDD", "OUT"]},
+    {"text": {"tr": "Mavi ve beyaz LED burada zayıf kalır, çünkü yaklaşık 3 V isterler. Kırmızı kullan.", "en": "Blue and white LEDs stay weak here, as they want about 3 V. Use a red one."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLC551, TLC551Y LinCMOS timers datasheet, Texas Instruments (SLFS044B, revised September 1997)", "url": "https://www.ti.com/lit/ds/symlink/tlc551.pdf", "accessed": "2026-12-31"},
+    {"id": "tlc555", "title": "TLC555 CMOS timer datasheet, Texas Instruments (SLFS043K, revised January 2026)", "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf", "accessed": "2026-12-31"},
+    {"id": "ne555", "title": "NA555, NE555, SA555, SE555 precision timers datasheet, Texas Instruments (SLFS022K, revised March 2026)", "url": "https://www.ti.com/lit/ds/symlink/ne555.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLFS044B, page 1 (pinout, package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The flasher with the capacitor in series is general practice, not from the sheet; it was tried in the calculation at 1.5 V. The months are an estimate from 15 to 65 µA and one AA battery. The sheet covers 0 °C to 70 °C."
+  }
+}

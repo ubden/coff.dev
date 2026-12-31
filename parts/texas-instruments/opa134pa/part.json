@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "texas-instruments/opa134pa",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "OPA134PA",
+  "title": {"tr": "Müzik için temiz yükselteç, tekli (OPA134)", "en": "Clean amplifier for music, single (OPA134)"},
+  "category": "chip",
+  "summary": {"tr": "OPA2134'ün tekli sürümü. Sesi büyütürken ona neredeyse hiçbir şey katmaz: bozulması milyonda birden azdır. Girişi JFET olduğu için gitar gibi büyük dirençli kaynakları da yormaz.", "en": "The single version of the OPA2134. While it makes sound louder it adds almost nothing to it: the distortion is below one part in a million. Its JFET input is also easy on sources with a high resistance such as a guitar."},
+  "aliases": ["OPA134", "134", "OPA134UA", "SoundPlus", "JFET", "ses", "audio", "hi-fi", "gitar", "guitar", "low distortion", "low noise", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NC1", "label": "NC", "at": [0.4, 1.27], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Boş bırak; bir yere bağlama.", "en": "Leave it free; do not connect it to anything."}, "source": "datasheet"}]},
+    {"id": "-IN", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "+IN", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş, ses buraya gelir. V+ bacağının 3,5 V altında ve V- bacağının 2,5 V üstünde kalmalı.", "en": "The plus input, the sound goes here. It must stay 3.5 V below V+ and 2.5 V above V-."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "NC2", "label": "NC", "at": [8.02, 8.89], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak; bir yere bağlama.", "en": "Leave it free; do not connect it to anything."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7,7 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7.7 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Bir pil yetmez, iki pil ister: ±9 V iyidir. Artı ile eksi arasında 36 V'u geçme.", "en": "One battery is not enough, it wants two: ±9 V is good. Do not go above 36 V between plus and minus."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "NC3", "label": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak; bir yere bağlama.", "en": "Leave it free; do not connect it to anything."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["OPA134PA"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Lekesiz bir pencere camı gibidir: arkasındakini olduğu gibi gösterir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a window without a single spot: it shows what is behind it just as it is."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "datasheet", "where": "page 5, Recommended Operating Conditions, supply voltage ±2.5 V, min", "when": {"tr": "V+ ile V- arasında, yani ±2,5 V. Girişlerin payı yüzünden bu kadar düşük gerilimde işe yaramaz.", "en": "Between V+ and V-, that is ±2.5 V. Because of the room the inputs need it is of no use at such a low voltage."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 5, Recommended Operating Conditions, supply voltage ±18 V, max; the same value in the Absolute Maximum Ratings", "when": {"tr": "V+ ile V- arasında, yani ±18 V. Hem önerilen hem kesin üst sınırdır.", "en": "Between V+ and V-, that is ±18 V. Both the recommended and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 5, "source": "datasheet", "where": "page 8, Electrical Characteristics, quiescent current per amplifier, max (4 mA typical)", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok.", "en": "At most, at ±15 V with nothing at the output."}},
+    "ioVoltsMax": {"value": 36, "ofSupply": 1, "source": "datasheet", "where": "page 5, Absolute Maximum Ratings, input voltage (V−) − 0.5 V to (V+) + 0.5 V", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage."}},
+    "ioMilliampsSafe": {"value": 6, "source": "datasheet", "where": "page 8, Electrical Characteristics, output voltage with 2 kΩ: at least (V+) − 1.5 V and at most (V−) + 1.2 V", "when": {"tr": "±15 V beslemede; bu akımda çıkışın uçlara en çok 1,5 V kala duracağı garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to come within 1.5 V of the ends."}},
+    "bandwidthKilohertz": {"value": 8000, "source": "datasheet", "where": "page 7, Electrical Characteristics, gain bandwidth product, typical 8 MHz"},
+    "noiseNanovolts": {"value": 8, "source": "datasheet", "where": "page 7, Electrical Characteristics, input voltage noise density at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.003, "source": "datasheet", "where": "page 7, Electrical Characteristics, input current noise density at 1 kHz, typical 3 fA/√Hz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["+IN"], "minus": ["-IN"], "out": ["OUT"]},
+    "reach": [2.5, 3.5],
+    "drive": [{"supply": 30, "high": [[1.19, 0], [1.2, 1.4], [1.5, 6.8], [15, 36]], "low": [[0.49, 0], [0.5, 1.5], [1.2, 6.9], [15, 30]]}],
+    "source": "datasheet",
+    "where": "page 8, output voltage at 10 kΩ and 2 kΩ (guaranteed values, the sheet gives no typical ones) and short circuit current +36/−30 mA, typical; page 7, common-mode voltage (V-) + 2.5 V to (V+) - 3.5 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Gitarın ses ucunu 100 nF ile +IN bacağına bağla, +IN ile GND arasına 1 MΩ koy. Gitarın toprağı GND'ye gider.", "en": "Connect the sound end of a guitar to +IN through 100 nF and put 1 MΩ between +IN and GND. The ground of the guitar goes to GND."}, "pins": ["+IN"]},
+    {"text": {"tr": "OUT ile -IN arasına 22 kΩ, -IN ile GND arasına 10 kΩ koy. Kazanç 3,2 olur.", "en": "Put 22 kΩ between OUT and -IN and 10 kΩ between -IN and GND. The gain is 3.2."}, "pins": ["OUT", "-IN"]},
+    {"text": {"tr": "Sesi OUT bacağından 1 µF ve 100 Ω ile al. Artık uzun kablo tizleri yutmaz.", "en": "Take the sound from OUT through 1 µF and 100 Ω. A long cable no longer swallows the high notes."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "OPA134, OPA2134, OPA4134 datasheet, Texas Instruments (SBOS058B, revised November 2024)", "url": "https://www.ti.com/lit/ds/symlink/opa134.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SBOS058B, page 3 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 0.00008 % distortion are on page 7. Table 4-1 calls legs 1, 5 and 8 NC; older versions of the sheet use 1 and 8 for the offset trim. The guitar circuit is common practice. The swing comes from guaranteed values because no curve is given."
+  }
+}

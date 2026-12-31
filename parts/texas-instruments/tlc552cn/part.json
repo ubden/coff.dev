@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tlc552cn",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TLC552CN",
+  "title": {"tr": "1 V'ta çalışan ikili zamanlayıcı (TLC552)", "en": "Dual timer that works at 1 V (TLC552)"},
+  "category": "chip",
+  "summary": {"tr": "İki TLC551'i tek gövdede toplar: 1 V'tan 18 V'a kadar çalışır. TLC556 2 V'ta, NE556 4,5 V'ta başlar. Tek pilli bir oyuncakta biri tempoyu, öteki sesi verir. Bacakları 556 ile aynıdır.", "en": "It holds two TLC551 in one body and works from 1 V to 18 V. A TLC556 starts at 2 V, an NE556 at 4.5 V. In a toy with one battery one half keeps the beat and the other makes the sound. Its legs are the same as on a 556."},
+  "aliases": ["TLC552", "TLC552C", "1V", "1.5V", "tek pil", "single cell", "556", "CMOS 556", "dual 555", "ikili 555", "timer", "zamanlayıcı", "düşük güç", "low power", "pil", "battery", "flaşör", "blink", "osilatör", "oscillator"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "1DISCH", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1. zamanlayıcının kondansatörünü boşaltan bacak. 1OUT 0 iken GND'ye bağlanır, 1 iken boştadır.", "en": "The leg that empties the capacitor of timer 1. It is joined with GND while 1OUT is 0 and open while it is 1."}, "source": "datasheet"}]},
+    {"id": "1THRES", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. zamanlayıcının bitir girişi. Beslemenin üçte ikisini geçince 1OUT 0 olur.", "en": "The stop input of timer 1. When it rises above two thirds of the supply 1OUT becomes 0."}, "source": "datasheet"}]},
+    {"id": "1CONT", "at": [0.4, 6.35], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Eşikleri değiştirmek içindir. Boş kalabilir.", "en": "It is for changing the thresholds. It can stay free."}, "source": "datasheet"}]},
+    {"id": "1RESET", "at": [0.4, 8.89], "kind": "control", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Kullanmıyorsan VDD'ye bağla. Burası 0 iken 1OUT hep 0 kalır.", "en": "Connect it to VDD if you do not use it. While it is 0 1OUT stays 0."}, "source": "datasheet"}]},
+    {"id": "1OUT", "at": [0.4, 11.43], "kind": "output", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "1. zamanlayıcının çıkışı. GND'ye doğru güçlü, artıya doğru zayıftır: LED'i VDD ile bu bacak arasına bağla.", "en": "The output of timer 1. It is strong towards GND and weak towards plus: connect an LED between VDD and this leg."}, "source": "datasheet"}]},
+    {"id": "1TRIG", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. zamanlayıcının başlat girişi. Beslemenin üçte birinin altına inince 1OUT 1 olur.", "en": "The start input of timer 1. When it falls below one third of the supply 1OUT becomes 1."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 16.51], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İki zamanlayıcının ortak GND bacağı.", "en": "The GND leg shared by both timers."}, "source": "datasheet"}]},
+    {"id": "2TRIG", "at": [8.02, 16.51], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. zamanlayıcının başlat girişi. Beslemenin üçte birinin altına inince 2OUT 1 olur.", "en": "The start input of timer 2. When it falls below one third of the supply 2OUT becomes 1."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [8.02, 13.97], "kind": "output", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "2. zamanlayıcının çıkışı. GND'ye doğru güçlü, artıya doğru zayıftır: LED'i VDD ile bu bacak arasına bağla.", "en": "The output of timer 2. It is strong towards GND and weak towards plus: connect an LED between VDD and this leg."}, "source": "datasheet"}]},
+    {"id": "2RESET", "at": [8.02, 11.43], "kind": "control", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Kullanmıyorsan VDD'ye bağla. Burası 0 iken 2OUT hep 0 kalır.", "en": "Connect it to VDD if you do not use it. While it is 0 2OUT stays 0."}, "source": "datasheet"}]},
+    {"id": "2CONT", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Eşikleri değiştirmek içindir. Boş kalabilir.", "en": "It is for changing the thresholds. It can stay free."}, "source": "datasheet"}]},
+    {"id": "2THRES", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. zamanlayıcının bitir girişi. Beslemenin üçte ikisini geçince 2OUT 0 olur.", "en": "The stop input of timer 2. When it rises above two thirds of the supply 2OUT becomes 0."}, "source": "datasheet"}]},
+    {"id": "2DISCH", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. zamanlayıcının kondansatörünü boşaltan bacak. 2OUT 0 iken GND'ye bağlanır, 1 iken boştadır.", "en": "The leg that empties the capacitor of timer 2. It is joined with GND while 2OUT is 0 and open while it is 1."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "1 V ile 18 V arasında çalışır. Tek kalem pil (1,5 V) yeter.", "en": "It works from 1 V to 18 V. One AA battery (1.5 V) is enough."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "18 V hem çalışma aralığının ucu hem kesin üst sınırdır; 15 V'u geçmemek daha güvenlidir.", "en": "18 V is both the end of the working range and the absolute upper edge; it is safer not to go above 15 V."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["TLC552CN"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Sol taraf birinci, sağ taraf ikinci zamanlayıcıdır. 1 V ile 2 V arasında çıkışlar çok az akım verir: bir piezo diski öttürmeye yeter, hoparlöre yetmez.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. The left side is the first timer, the right side the second. Between 1 V and 2 V the outputs give very little current: enough for a piezo disc, not for a speaker."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1, "source": "datasheet", "where": "page 2, recommended operating conditions, supply voltage, min"},
+    "supplyVoltsMax": {"value": 18, "source": "datasheet", "where": "page 2, recommended operating conditions, supply voltage, max; Absolute Maximum Ratings, 18 V", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.7, "source": "datasheet", "where": "page 5, supply current at VDD = 5 V, 25 °C, max 700 µA (340 µA typical); page 3: 30 µA typical at 1 V", "when": {"tr": "İki zamanlayıcı birlikte, 5 V'ta, çıkışlar boştayken en çok. 1 V'ta tipik olarak 0,03 mA.", "en": "Both timers together, at most, at 5 V with nothing at the outputs. At 1 V 0.03 mA are typical."}},
+    "ioMilliampsSafe": {"value": 8, "source": "datasheet", "where": "page 5, low-level output voltage at 8 mA, 5 V: 0.21 V typical, 0.4 V max", "when": {"tr": "OUT'a giren akım, 5 V beslemede. 15 V'ta 100 mA'e kadar değer veriliyor, 2 V'ta yalnız 1 mA için.", "en": "Current that flows into OUT, with a 5 V supply. At 15 V values are given up to 100 mA, at 2 V for 1 mA only."}},
+    "ioMilliampsUp": {"value": 1, "source": "datasheet", "where": "page 5, high-level output voltage at 1 mA, 5 V: 4.8 V typical, 4.1 V min", "when": {"tr": "OUT'tan dışarı akan akım, 5 V beslemede.", "en": "Current that flows out of OUT, with a 5 V supply."}},
+    "ioMilliampsMax": {"value": 150, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, sink current, DSCH or OUT", "when": {"tr": "OUT'a giren akım için kesin üst sınır. Dışarı akan akım için kesin üst sınır yalnız 15 mA'dir.", "en": "The absolute upper edge for current into OUT. For current out of it the absolute upper edge is only 15 mA."}}
+  },
+  "works": {
+    "as": "timer",
+    "pins": {"trigger": ["1TRIG", "2TRIG"], "threshold": ["1THRES", "2THRES"], "control": ["1CONT", "2CONT"], "reset": ["1RESET", "2RESET"], "discharge": ["1DISCH", "2DISCH"], "out": ["1OUT", "2OUT"]},
+    "drive": [{"supply": 1, "high": [[0.02, 0.01]], "low": [[0.03, 0.1]]}, {"supply": 2, "high": [[0.1, 0.3]], "low": [[0.07, 1]]}, {"supply": 5, "high": [[0.2, 1]], "low": [[0.08, 3.2], [0.13, 5], [0.21, 8]]}, {"supply": 15, "high": [[0.1, 1], [0.4, 5], [0.8, 10]], "low": [[0.12, 10], [0.63, 50], [1.28, 100]]}],
+    "source": "datasheet",
+    "where": "Pages 3 to 6, high-level and low-level output voltage at 1 V, 2 V, 5 V and 15 V, typical at 25 °C"
+  },
+  "guide": [
+    {"text": {"tr": "Kesik kesik öten alarm: VDD'yi bir ya da iki kalem pilin artısına, GND'yi eksiye bağla. 1RESET'i VDD'ye bağla.", "en": "An alarm that beeps on and off: connect VDD to the plus of one or two AA batteries and GND to minus. Connect 1RESET to VDD."}, "pins": ["VDD", "GND", "1RESET"]},
+    {"text": {"tr": "Tempo: VDD → 100 kΩ → 1DISCH, 1DISCH → 330 kΩ → 1THRES. 1THRES ile 1TRIG'i birleştir, buradan GND'ye 1 µF koy.", "en": "The beat: VDD → 100 kΩ → 1DISCH, 1DISCH → 330 kΩ → 1THRES. Join 1THRES and 1TRIG and put 1 µF from here to GND."}, "pins": ["1DISCH", "1THRES", "1TRIG"]},
+    {"text": {"tr": "1OUT'u 2RESET'e bağla. İkinci zamanlayıcı yalnız 1OUT 1 iken çalışır.", "en": "Connect 1OUT to 2RESET. The second timer runs only while 1OUT is 1."}, "pins": ["1OUT", "2RESET"]},
+    {"text": {"tr": "Ses: VDD → 10 kΩ → 2DISCH, 2DISCH → 68 kΩ → 2THRES. 2THRES ile 2TRIG'i birleştir, buradan GND'ye 10 nF koy. Yaklaşık 1000 Hz verir.", "en": "The tone: VDD → 10 kΩ → 2DISCH, 2DISCH → 68 kΩ → 2THRES. Join 2THRES and 2TRIG and put 10 nF from here to GND. It gives about 1000 Hz."}, "pins": ["2DISCH", "2THRES", "2TRIG"]},
+    {"text": {"tr": "Piezo diski 2OUT ile GND arasına bağla.", "en": "Connect a piezo disc between 2OUT and GND."}, "pins": ["2OUT", "GND"]},
+    {"text": {"tr": "Yalnız bir zamanlayıcı kullanıyorsan 2RESET, 2TRIG ve 2THRES bacaklarını VDD'ye bağla.", "en": "If you use only one timer connect 2RESET, 2TRIG and 2THRES to VDD."}, "pins": ["2RESET", "2TRIG", "2THRES"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLC552C dual LinCMOS timer datasheet, Texas Instruments (SLFS046, revised May 1988)", "url": "https://www.ti.com/lit/ds/symlink/tlc552.pdf", "accessed": "2026-12-31"},
+    {"id": "tlc556", "title": "TLC556 dual LinCMOS timer datasheet, Texas Instruments (SLFS047D, revised March 2026)", "url": "https://www.ti.com/lit/ds/symlink/tlc556.pdf", "accessed": "2026-12-31"},
+    {"id": "ne556", "title": "NA556, NE556, SA556, SE556 dual precision timers datasheet, Texas Instruments (SLFS023I, revised March 2025)", "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLFS046, page 1 (pinout, package N). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The times are worked out with the usual 555 formula. Page 2 asks to tie unused inputs to a suitable level; that VDD suits TRIG and THRES follows from its function table. That a piezo disc is content with little current is general knowledge."
+  }
+}

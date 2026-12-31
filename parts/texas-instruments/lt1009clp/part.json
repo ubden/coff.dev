@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lt1009clp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LT1009CLP",
+  "title": {"tr": "Ayarsız da kesin 2,5 V referans (LT1009)", "en": "2.5 V reference that is exact without trimming (LT1009)"},
+  "category": "semiconductor",
+  "summary": {"tr": "LM336'nın yerine aynen takılan ama ayar istemeyen referans: 25 °C'de 2,495 V ile 2,505 V arasındadır. LM336 aynı durumda 2,39 V da olabilir 2,59 V da. Potansiyometre koymadan doğru ölçüm isteyenler için.", "en": "A reference that goes right into the place of an LM336 but needs no trimming: at 25 °C it is between 2.495 V and 2.505 V. An LM336 may be 2.39 V or 2.59 V there. It is for people who want a right measurement without a potentiometer."},
+  "aliases": ["LT1009", "1009", "LT1009C", "2.5V", "LM336", "AREF", "kalibrasyon", "calibration", "gerilim referansı", "voltage reference", "referans", "reference", "shunt", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "ADJ", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "optional": true, "notes": [{"level": "info", "text": {"tr": "İnce ayar bacağı. Gerilimi en fazla yüzde 5 oynatır. Çoğu zaman boş kalır.", "en": "The leg for the fine trim. It moves the voltage by 5 percent at most. Most of the time it stays free."}, "source": "datasheet"}]},
+    {"id": "CATHODE", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve parça yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the part burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tutulan 2,5 V burada durur. İçinden en az 0,4 mA geçsin.", "en": "The held 2.5 V are found here. Let at least 0.4 mA flow through it."}, "source": "datasheet"}]},
+    {"id": "ANODE", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "It connects to GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LT1009C"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "Fabrikadan ayarlanmış çıkar, kurulup ayarlanmış bir saat gibi. Sen yalnız direnci hesaplarsın.", "en": "It leaves the factory already trimmed, like a clock that has been set. You only work out the resistor."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10, "source": "datasheet", "where": "page 4, Electrical Characteristics, change in reference voltage given for 400 µA to 10 mA; page 3, Absolute Maximum Ratings, reverse current 20 mA", "when": {"tr": "CATHODE'dan geçen akım; üretici değerleri buraya kadar verir. 20 mA kesin üst sınırdır. En az 0,4 mA geçsin.", "en": "The current through CATHODE; the maker gives values up to here. 20 mA is the absolute upper edge. Let at least 0.4 mA flow."}}
+  },
+  "works": {
+    "as": "shunt",
+    "pins": {"cathode": "CATHODE", "anode": "ANODE", "reference": "CATHODE"},
+    "volts": 2.5,
+    "source": "datasheet",
+    "where": "page 4, reference voltage, LP package at 1 mA, 25 °C, typical (2.495 to 2.505 V)"
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, CATHODE, ANODE.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: ADJ, CATHODE, ANODE."}, "pins": ["ADJ", "CATHODE", "ANODE"]},
+    {"text": {"tr": "5 V → 2,2 kΩ → CATHODE bağla, ANODE'u GND'ye götür. Dirençten yaklaşık 1,1 mA geçer.", "en": "Connect 5 V → 2.2 kΩ → CATHODE and take ANODE to GND. About 1.1 mA flow through the resistor."}, "pins": ["CATHODE", "ANODE"]},
+    {"text": {"tr": "Multimetreni dene: CATHODE ile ANODE arasında 2,50 V görmelisin. 2,45 V ya da 2,55 V görüyorsan hata multimetrededir.", "en": "Test your multimeter: between CATHODE and ANODE you should see 2.50 V. If you see 2.45 V or 2.55 V the multimeter is wrong."}, "pins": ["CATHODE", "ANODE"]},
+    {"text": {"tr": "Arduino Uno'da programa önce analogReference(EXTERNAL) yaz ve yükle, sonra CATHODE'u AREF'e bağla. Her adım yaklaşık 2,4 mV olur.", "en": "On an Arduino Uno write analogReference(EXTERNAL) in the program first and upload it, then connect CATHODE to AREF. Every step is about 2.4 mV."}, "pins": ["CATHODE"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LT1009 datasheet, Texas Instruments (SLVS013N, revised May 2009)", "url": "https://www.ti.com/lit/ds/symlink/lt1009.pdf", "accessed": "2026-12-31"},
+    {"id": "aref", "title": "Language reference: analogReference(), Arduino", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogReference.adoc", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SLVS013N, page 1 (package LP, shown there from the top with the flat side to the right). Print: page 9. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The plus leg is listed as a supply because the behaviour asks for such a pin; a resistor belongs in between. The calculation does not move the voltage with ADJ. The 2.39 V to 2.59 V are those of the LM336 in this catalogue. No least current is given as such; the values start at 0.4 mA."
+  }
+}

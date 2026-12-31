@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "microchip/mcp1525-i-to",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MCP1525-I/TO",
+  "title": {"tr": "3,3 V ile de çalışan 2,5 V referans (MCP1525)", "en": "2.5 V reference that also runs from 3.3 V (MCP1525)"},
+  "category": "power",
+  "summary": {"tr": "Direnç istemeyen 2,5 V referans: beslemeyi doğrudan bağlarsın. 2,7 V'tan başladığı için 3,3 V'luk kartlarla ve iki yeni kalem pille de çalışır; kardeşi MCP1541 en az 4,3 V ister. AREF'e bağlarsan LM35 gibi sensörleri daha ince okursun.", "en": "A 2.5 V reference that needs no resistor: you connect the supply directly. It starts at 2.7 V, so it also runs from 3.3 V boards and two fresh AA cells; its brother MCP1541 wants at least 4.3 V. Connected to AREF it lets you read sensors such as an LM35 in finer steps."},
+  "aliases": ["MCP1525", "1525", "AREF", "ADC", "analog", "ölçüm", "measurement", "2.5V", "gerilim referansı", "voltage reference", "referans", "reference", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "VSS", "at": [0.31, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kartın GND pinine bağlanır.", "en": "It connects to the GND pin of the board."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [2.85, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 2.5, "optional": true, "notes": [{"level": "info", "text": {"tr": "2,5 V çıkışı. VOUT ile GND arasına 1 µF ile 10 µF arası bir kondansatör koyman şarttır.", "en": "The 2.5 V output. A capacitor of 1 µF to 10 µF between VOUT and GND is a must."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Yalnız ölçüm içindir. 2 mA'den fazlasını çekersen gerilim kayar.", "en": "It is only for measuring. If you take more than 2 mA the voltage drifts."}, "source": "datasheet"}]},
+    {"id": "VIN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "2,7 V ile 5,5 V arası ister. 9 V pili doğrudan bağlarsan parça bozulur.", "en": "It wants 2.7 V to 5.5 V. A 9 V battery connected directly destroys the part."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["MCP", "1525I"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "Kartın beslemesi pil zayıfladıkça değişir. Ölçümü ona göre yaparsan cetvelin boyu her gün kısalır; bu parça ise hep aynı boydadır.", "en": "The supply of a board changes as the battery gets weak. Measure by it and your ruler gets shorter every day; this part keeps its length."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "page 2, DC Electrical Specifications, input voltage MCP1525, min", "when": {"tr": "Çıkışın 2,5 V'ta kalması için.", "en": "So that the output stays at 2.5 V."}},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 2, DC Electrical Specifications, input voltage, max; Absolute Maximum Ratings VIN − VSS 7.0 V", "when": {"tr": "Çalışma aralığının üst ucu. 7 V'un üstü parçayı bozabilir.", "en": "The top end of the working range. More than 7 V can destroy the part."}},
+    "supplyMilliamps": {"value": 0.1, "source": "datasheet", "where": "page 2, DC Electrical Specifications, input current without load at 25 °C, max (86 µA typical)", "when": {"tr": "25 °C'de, çıkış boştayken en çok.", "en": "At most, at 25 °C with nothing at the output."}},
+    "dropoutVolts": {"value": 0.137, "source": "datasheet", "where": "page 2, DC Electrical Specifications, dropout voltage at 2 mA, typical", "when": {"tr": "Tipik değer, 2 mA çekilirken.", "en": "Typical value while 2 mA are drawn."}},
+    "railMilliampsMax": {"value": 2, "source": "datasheet", "where": "page 2, DC Electrical Specifications, load regulation given for 0 to 2 mA", "when": {"tr": "Kesinlik bu akıma kadar garanti edilir. Bir sensörü ya da LED'i bununla besleme.", "en": "The exactness is guaranteed up to this current. Do not feed a sensor or an LED from it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: VSS, VOUT, VIN.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: VSS, VOUT, VIN."}, "pins": ["VSS", "VOUT", "VIN"]},
+    {"text": {"tr": "VIN'i kartın 5 V ya da 3,3 V pinine, VSS'yi GND pinine bağla. VOUT ile VSS arasına 1 µF koy.", "en": "Connect VIN to the 5 V or 3.3 V pin of the board and VSS to a GND pin. Put 1 µF between VOUT and VSS."}, "pins": ["VIN", "VSS", "VOUT"]},
+    {"text": {"tr": "Arduino Uno'da önce programa analogReference(EXTERNAL) yaz ve yükle, sonra VOUT'u AREF pinine bağla. Sırayı ters yaparsan kart bozulabilir.", "en": "On an Arduino Uno first write analogReference(EXTERNAL) in the program and upload it, then connect VOUT to the AREF pin. The other way round the board may be destroyed."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Artık her adım 2,44 mV eder: 2,5 ÷ 1024. LM35 derece başına 10 mV verir, yani derecenin çeyreğini görürsün.", "en": "Now every step means 2.44 mV: 2.5 ÷ 1024. An LM35 gives 10 mV for each degree, so you see a quarter of a degree."}},
+    {"text": {"tr": "Ölçtüğün gerilim 2,5 V'u geçerse hep 1023 okursun. Daha yüksek gerilimi önce iki dirençle böl.", "en": "If the voltage you measure is above 2.5 V you always read 1023. Divide a higher voltage with two resistors first."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MCP1525/41 2.5V and 4.096V voltage references datasheet, Microchip (DS21653C, 2012)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21653C.pdf", "accessed": "2026-12-31"},
+    {"id": "aref", "title": "Language reference: analogReference(), Arduino", "url": "https://github.com/arduino/reference-en/blob/master/Language/Functions/Analog%20IO/analogReference.adoc", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: Microchip datasheet DS21653C, page 1 (3-lead TO-92: VSS, VOUT, VIN). Print: page 11. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The output may be off by 1 percent (2.475 to 2.525 V), so the readings are off by as much. It can also take in up to 2 mA; the calculation only lets it give. The 10 mV per degree are those of the LM35 in this catalogue."
+  }
+}

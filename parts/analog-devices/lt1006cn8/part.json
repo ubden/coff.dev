@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "analog-devices/lt1006cn8",
+  "kind": "part",
+  "brand": "Analog Devices",
+  "name": "LT1006CN8",
+  "title": {"tr": "Tek 5 V ile çalışan hassas yükselteç (LT1006)", "en": "Exact amplifier for a single 5 V (LT1006)"},
+  "category": "chip",
+  "summary": {"tr": "Mikrovoltluk sinyalleri tek 5 V beslemeyle büyütür: OP07 bunun için iki pil ister. Girişi 0 V'tan başlar, sıfır hatası en çok 80 mikrovolttur. Termokuplu doğrudan Arduino'ya bağlamak için iyi bir seçimdir.", "en": "It enlarges signals of microvolts with a single 5 V supply; an OP07 needs two batteries for that. Its input starts at 0 V and its zero error is 80 microvolts at most. A good choice to connect a thermocouple to an Arduino."},
+  "aliases": ["LT1006", "1006", "LT1006S8", "hassas", "precision", "tek besleme", "single supply", "düşük offset", "low offset", "termokupl", "thermocouple", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "TRIM1", "label": "VOS TRIM", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. İki ayar bacağıyla birlikte bir potansiyometre kullanılır. Kullanmıyorsan boş bırak.", "en": "For setting zero. A potentiometer is used together with the two trim legs. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş, sinyal buraya gelir. 5 V beslemede 0 V ile 3,5 V arasında olsun.", "en": "The plus input, the signal goes here. With a 5 V supply keep it between 0 V and 3.5 V."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. Tek beslemeli devrede GND'ye bağlanır.", "en": "The minus of the supply. In a circuit with one supply it connects to GND."}, "source": "datasheet"}]},
+    {"id": "TRIM2", "label": "VOS TRIM", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. Öteki ayar bacağıyla birlikte kullanılır. Kullanmıyorsan boş bırak.", "en": "For setting zero. It is used together with the other trim leg. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "5 V beslemede 0,02 V ile yaklaşık 4,4 V arasına ulaşır.", "en": "With 5 V it reaches from 0.02 V to about 4.4 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "9 V ya da 12 V ile besliyorsan çıkışı karta doğrudan bağlama, önce iki dirençle böl.", "en": "If you feed it with 9 V or 12 V do not connect the output straight to a board, divide it with two resistors first."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "2,7 V'tan başlar: 3,3 V, 5 V ve 9 V pil uygundur.", "en": "It starts at 2.7 V: 3.3 V, 5 V and a 9 V battery are fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "ISET", "label": "ISY SET", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Çipin kendi akımını değiştirmek içindir. Boş bırak.", "en": "It changes the current of the chip itself. Leave it free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LT1006CN8"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Karanlıkta mum ışığını görüp büyük bir lambaya çeviren göz gibidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like an eye that sees a candle in the dark and turns it into a large lamp."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "page 3, Electrical Characteristics at 5 V, minimum supply voltage 2.7 V"},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 4, Electrical Characteristics at ±15 V, power supply rejection up to ±18 V", "when": {"tr": "V+ ile V- arasında, ±22 V kesin üst sınırdır.", "en": "Between V+ and V-, ±22 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.57, "source": "datasheet", "where": "page 3, Electrical Characteristics at 5 V, supply current, max (350 µA typical)", "when": {"tr": "5 V'ta, çıkış boşken ve ISET bacağı boştayken en çok.", "en": "At most, at 5 V with nothing at the output and ISET left free."}},
+    "ioVoltsMax": {"value": 36, "ofSupply": 1, "source": "datasheet", "where": "page 3, Electrical Characteristics at 5 V, input voltage range up to 3.8 V typical", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme. Doğru çalışması için beslemenin 1,5 V altında kalmalı.", "en": "Do not give the inputs more than the supply voltage. To work correctly they must stay 1.5 V below the supply."}},
+    "noiseNanovolts": {"value": 22, "source": "datasheet", "where": "page 3, Electrical Characteristics, input noise voltage density at 1 kHz, typical"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [0, 1.2],
+    "drive": [{"supply": 5, "high": [[0.6, 0], [1, 6.7]], "low": [[0.015, 0], [0.22, 1]]}, {"supply": 30, "high": [[0.6, 0], [1, 7]], "low": [[0.015, 0], [1, 7]]}],
+    "source": "datasheet",
+    "where": "page 3, output voltage swing at 5 V without load, with 600 Ω and at 1 mA, and page 4, with 2 kΩ at ±15 V, typical; page 3, input voltage range 0 V to 3.8 V, typical at 5 V"
+  },
+  "guide": [
+    {"text": {"tr": "V+ bacağını 5 V'a, V- bacağını GND'ye bağla, aralarına 100 nF koy.", "en": "Connect V+ to 5 V and V- to GND with 100 nF between them."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "K tipi termokuplun artı telini IN+ bacağına, eksi telini GND'ye bağla. IN+ ile GND arasına 100 kΩ koy.", "en": "Connect the plus wire of a type K thermocouple to IN+ and the minus wire to GND. Put 100 kΩ between IN+ and GND."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT ile IN- arasına 100 kΩ, IN- ile GND arasına 1 kΩ koy. Kazanç 101 olur.", "en": "Put 100 kΩ between OUT and IN- and 1 kΩ between IN- and GND. The gain is 101."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "OUT'u analog pine bağla. Her derece çıkışta yaklaşık 4 mV eder; Uno'nun bir adımı 4,9 mV olduğundan yaklaşık her dereceyi görürsün.", "en": "Connect OUT to an analog pin. Each degree makes about 4 mV at the output; one step of an Uno is 4.9 mV, so you see about every degree."}, "pins": ["OUT"]},
+    {"text": {"tr": "Ölçülen, uç ile bağlantı noktası arasındaki farktır. Uç daha soğuksa çıkış 0 V'ta kalır.", "en": "It measures the difference between the tip and the place where the wires are connected. If the tip is colder the output stays at 0 V."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LT1006 datasheet, Analog Devices (LT 1006fa)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/1006fa.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Analog Devices datasheet LT 1006fa, page 2 (top view of the package N8). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "About 40 µV per degree for type K comes from TI guide SBAA274A, table 1-1. The sheet gives neither the bandwidth nor the short-circuit current as a number in its tables, so both are missing here and the calculation gives more current than the chip."
+  }
+}

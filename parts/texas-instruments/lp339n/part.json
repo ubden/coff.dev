@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lp339n",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LP339N",
+  "title": {"tr": "Az akım çeken dörtlü karşılaştırıcı (LP339)", "en": "Quad comparator that needs little current (LP339)"},
+  "category": "chip",
+  "summary": {"tr": "LM339'un az akım çeken kardeşi: dört karşılaştırıcı birlikte 0,1 mA'i geçmez, LM339 2 mA'e kadar çeker. Hiç kapanmayan pilli alarmlar için uygundur. Karşılığı yavaşlıktır: kararını 8 mikrosaniyede verir.", "en": "The brother of the LM339 that needs little current: all four comparators together stay below 0.1 mA, an LM339 takes up to 2 mA. It suits battery alarms that are never switched off. In return it is slow: it needs 8 microseconds to decide."},
+  "aliases": ["LP339", "LP339N/NOPB", "339", "quad", "dörtlü", "low power", "az akım", "pilli", "battery", "open collector", "karşılaştırıcı", "komparatör", "comparator", "eşik", "threshold", "DIP-14"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "2OUT", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 2. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]},
+    {"id": "1OUT", "at": [0.4, 3.81], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 1. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Kendisi 1 veremez. Bu bacakla kartın sinyal gerilimi arasına 100 kΩ koy. 10 kΩ gibi küçük bir dirençte 0 yeterince düşük olmayabilir: çıkış 0,4 V'ta tipik 0,7 mA, en az 0,2 mA geçirir.", "en": "It cannot give a 1 by itself. Put 100 kΩ between this leg and the signal voltage of the board. With a small resistor such as 10 kΩ the 0 may not be low enough: at 0.4 V the output passes 0.7 mA typically, 0.2 mA at least."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [0.4, 6.35], "kind": "supply", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Besleme köşede değildir: artı 3 numara, GND 12 numaradır.", "en": "The supply is not at the corners: plus is number 3, GND is number 12."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "2 V ile 30 V arasında çalışır; bütün aralıkta akımı aynı kalır.", "en": "It works from 2 V to 30 V, and its current stays the same over the whole range."}, "source": "datasheet"}]},
+    {"id": "1IN-", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının eksi girişi. Beslemenin en az 1,5 V altında kalmalı; GND'ye kadar inebilir.", "en": "The minus input of comparator 1. It must stay at least 1.5 V below the supply and may go down to GND."}, "source": "datasheet"}]},
+    {"id": "1IN+", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının artı girişi. Beslemenin en az 1,5 V altında kalmalı; GND'ye kadar inebilir.", "en": "The plus input of comparator 1. It must stay at least 1.5 V below the supply and may go down to GND."}, "source": "datasheet"}]},
+    {"id": "2IN-", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "2IN+", "at": [0.4, 16.51], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "3IN-", "at": [8.02, 16.51], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 3. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "3IN+", "at": [8.02, 13.97], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 3. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "4IN-", "at": [8.02, 11.43], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 4. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "4IN+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 4. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [8.02, 6.35], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "4OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "4. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 4. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]},
+    {"id": "3OUT", "at": [8.02, 1.27], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "3. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 3. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["LP339N"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Dört ayrı eşiği uyuyan bir bekçi kadar az enerjiyle gözler.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It watches four thresholds with as little energy as a sleeping guard."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2, "source": "datasheet", "where": "page 5 of the file, Application Hints, supply voltage range 2 V to 30 V"},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 5 of the file, Application Hints, supply voltage range 2 V to 30 V; 36 V in the Absolute Maximum Ratings on page 3", "when": {"tr": "Çalışma aralığının üst ucu. 36 V'un üstü çipi bozabilir.", "en": "The top end of the working range. More than 36 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.1, "source": "datasheet", "where": "page 3 of the file, Electrical Characteristics, supply current of all comparators at 25 °C, max (60 µA typical)", "when": {"tr": "Dört karşılaştırıcı birlikte, çıkışlar boştayken en çok: 100 µA.", "en": "All four comparators together, at most, with nothing at the outputs: 100 µA."}},
+    "ioVoltsMax": {"value": 36, "source": "datasheet", "where": "page 3 of the file, Absolute Maximum Ratings, input voltage −0.3 V to 36 V", "when": {"tr": "Girişler için kesin üst sınır, çalışma değeri değildir.", "en": "The absolute upper edge for the inputs, not a working value."}},
+    "ioMilliampsSafe": {"value": 15, "source": "datasheet", "where": "page 3 of the file, Electrical Characteristics, output sink current at 2 V and 25 °C, min (30 mA typical)", "when": {"tr": "Çıkışa giren akım. Bu kadar akımda çıkışta 2 V'a kadar gerilim kalır; LED için yeter, bir kartın 0'ı için çok fazladır.", "en": "Current that flows into the output. With this much current up to 2 V are left at the output; that is fine for an LED but too much for the 0 of a board."}},
+    "ioMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 3 of the file, note 3, the maximum output current is approximately 50 mA", "when": {"tr": "Çıkış yaklaşık bu akımda sınırına gelir. Çalışma değeri değildir.", "en": "About where the output comes to its limit. Not a working value."}}
+  },
+  "works": {
+    "as": "comparators",
+    "pins": {"plus": ["1IN+", "2IN+", "3IN+", "4IN+"], "minus": ["1IN-", "2IN-", "3IN-", "4IN-"], "out": ["1OUT", "2OUT", "3OUT", "4OUT"]},
+    "reach": [0, 1.5],
+    "drive": [{"supply": 5, "low": [[0.2, 0.5], [0.4, 0.7], [0.8, 1], [2, 30], [3, 47]]}],
+    "source": "datasheet",
+    "where": "page 3 of the file, output sink current 0.7 mA at 0.4 V and 30 mA at 2 V, typical, and page 4, the two curves Output Sink Current at 25 °C; page 3 of the file, input common mode voltage range from 0 V to V+ − 1.5 V at 25 °C"
+  },
+  "guide": [
+    {"text": {"tr": "Pil bekçisi: V+ (3 numara) bacağını dört AA pilin artısına (6 V), GND (12 numara) bacağını eksiye bağla.", "en": "A battery guard: connect V+ (number 3) to the plus of four AA cells (6 V) and GND (number 12) to minus."}, "pins": ["V+", "GND"]},
+    {"text": {"tr": "Pencere alarmı: 6 V → 1 MΩ → 1IN+ bağla, pencerenin reed anahtarını 1IN+ ile GND arasına koy. Pencere kapalıyken gerilim 0'dır.", "en": "A window alarm: connect 6 V → 1 MΩ → 1IN+ and put the reed switch of the window between 1IN+ and GND. While the window is closed the voltage is 0."}, "pins": ["1IN+"]},
+    {"text": {"tr": "Eşiği 1IN- bacağına ver: 6 V → 1 MΩ → 1IN- → 1 MΩ → GND, yani 3 V.", "en": "Give the threshold to 1IN-: 6 V → 1 MΩ → 1IN- → 1 MΩ → GND, that is 3 V."}, "pins": ["1IN-"]},
+    {"text": {"tr": "1OUT ile kartın sinyal gerilimi arasına 100 kΩ koy ve 1OUT'u bir pine bağla. Pencere kapalıyken pin 0, açılınca 1 okur.", "en": "Put 100 kΩ between 1OUT and the signal voltage of the board and connect 1OUT to a pin. The pin reads 0 while the window is closed and 1 when it opens."}, "pins": ["1OUT"]},
+    {"text": {"tr": "Kullanmadığın karşılaştırıcıların bütün bacaklarını GND'ye bağla; üretici böyle ister.", "en": "Connect all legs of the comparators you do not use to GND; the maker asks for it."}, "pins": ["2IN+", "2IN-", "2OUT", "3IN+", "3IN-", "3OUT", "4IN+", "4IN-", "4OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LP339 datasheet, Texas Instruments (DS005226, August 2000)", "url": "https://www.ti.com/lit/ds/symlink/lp339-n.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet DS005226, page 2 of the file (dual-in-line package, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The order number is LP339N/NOPB; TI lists the LP339N of its other sheet (SLCS004B) as obsolete. The step between the weak and the strong working of the output is read from two small curves, so values around 1 V are rough."
+  }
+}

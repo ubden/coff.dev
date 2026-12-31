@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tlc271cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TLC271CP",
+  "title": {"tr": "Hızı seçilen yükselteç (TLC271)", "en": "Amplifier whose speed you choose (TLC271)"},
+  "category": "chip",
+  "summary": {"tr": "BIAS bacağıyla üç vitesten birini seçersin: hızlı ama 0,7 mA, orta 0,1 mA ya da çok yavaş ama yalnız 0,01 mA. Pille aylarca çalışacak bir sensör için uygundur. Girişi 0 V'tan başlar ve neredeyse hiç akım çekmez.", "en": "With the leg BIAS you choose one of three gears: fast with 0.7 mA, medium with 0.1 mA, or very slow with only 0.01 mA. It suits a sensor that runs for months on a battery. Its input starts at 0 V and takes almost no current."},
+  "aliases": ["TLC271", "271", "TLC271ACP", "TLC271BCP", "LinCMOS", "CMOS", "bias select", "programlanabilir", "programmable", "low power", "pilli", "battery", "tek besleme", "single supply", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "N1", "label": "OFFSET N1", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarının ilk bacağı. Kullanmıyorsan boş bırak.", "en": "The first leg for setting zero. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş, sinyal buraya gelir. 0 V'tan, VDD'nin 1,5 V altına kadar olur.", "en": "The plus input, the signal goes here. It may go from 0 V to 1.5 V below VDD."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "N2", "label": "OFFSET N2", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarının ikinci bacağı. Kullanmıyorsan boş bırak.", "en": "The second leg for setting zero. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış 0 V'a kadar iner ama yukarıda beslemenin yaklaşık 1,2 V altında durur.", "en": "The output goes down to 0 V but at the top it stops about 1.2 V below the supply."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "9 V ya da 12 V ile besliyorsan çıkışı karta doğrudan bağlama, önce iki dirençle böl.", "en": "If you feed it with 9 V or 12 V do not connect the output straight to a board, divide it with two resistors first."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "3 V ile 16 V arasında çalışır: 3,3 V, 5 V, 9 V pil ve 12 V uygundur.", "en": "It works from 3 V to 16 V: 3.3 V, 5 V, a 9 V battery and 12 V are fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "BIAS", "label": "BIAS SELECT", "at": [8.02, 1.27], "kind": "input", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Vites seçimi: GND hızlı, VDD en az akım, ikisinin ortası orta. Boş bırakma; hangi vitesin seçileceği belli olmaz.", "en": "The choice of the gear: GND is fast, VDD the least current, the middle between them medium. Do not leave it free; nobody knows which gear you get."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TLC271CP"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Üç vitesli bir bisiklet gibidir. Yokuş yoksa en küçük viteste kal, pilin uzun yaşar.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a bicycle with three gears. If there is no hill stay in the lowest gear and your battery lives long."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "page 5, recommended operating conditions, supply voltage, C suffix, min"},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 5, recommended operating conditions, supply voltage, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 18 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 18 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 1.6, "source": "datasheet", "where": "page 6, high-bias mode, supply current at 5 V, max (675 µA typical)", "when": {"tr": "En hızlı viteste, 5 V ile en çok. Orta viteste en çok 0,28 mA, yavaş viteste en çok 0,017 mA.", "en": "At most, in the fast gear at 5 V. In the medium gear 0.28 mA at most, in the slow one 0.017 mA."}},
+    "ioVoltsMax": {"value": 16, "ofSupply": 1, "source": "datasheet", "where": "page 5, absolute maximum ratings, input voltage −0.3 V to VDD", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme.", "en": "Do not give the inputs more than the supply voltage."}},
+    "ioMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 5, absolute maximum ratings, output current ±30 mA", "when": {"tr": "Çıkış için kesin üst sınırdır, çalışma değeri değildir. 5 V beslemede 4 mA verirken çıkış 3,2 V'a düşer.", "en": "The absolute upper edge for the output, not a working value. With 5 V the output falls to 3.2 V while it gives 4 mA."}},
+    "bandwidthKilohertz": {"value": 1700, "source": "datasheet", "where": "page 9, high-bias mode, unity-gain bandwidth at 5 V, typical 1.7 MHz", "when": {"tr": "En hızlı viteste. En yavaş viteste yalnız 85 kHz.", "en": "In the fast gear. In the slowest one only 85 kHz."}},
+    "noiseNanovolts": {"value": 25, "source": "datasheet", "where": "page 9, high-bias mode, equivalent input noise voltage at 1 kHz, typical"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [0, 1.5],
+    "drive": [{"supply": 5, "high": [[1, 0], [1.2, 0.4], [1.55, 2], [1.8, 4], [2.05, 6], [2.45, 9], [5, 18]], "low": [[0.001, 0], [0.1, 1], [0.4, 4], [0.84, 8], [5, 25]]}, {"supply": 16, "high": [[1.7, 0], [2.8, 5], [3.2, 10], [4.1, 15], [6.1, 25], [8.5, 38], [16, 60]], "low": [[0.001, 0], [0.7, 10], [1.5, 20], [2.6, 30], [16, 80]]}],
+    "source": "datasheet",
+    "where": "pages 14 and 16, Figures 6, 7, 14 and 15 (output voltage against output current in the high-bias mode at 25 °C), typical; the last pair of each row carries the curve on in a straight line; page 5, recommended common-mode input voltage up to 3.5 V at 5 V"
+  },
+  "guide": [
+    {"text": {"tr": "VDD'yi 5 V'a, GND'yi GND'ye bağla, aralarına 100 nF koy.", "en": "Connect VDD to 5 V and GND to GND with 100 nF between them."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "Vitesi seç: BIAS bacağı GND'de ise hızlı, VDD'de ise en az akım, beslemenin ortasında ise orta. Boş bırakma.", "en": "Choose the gear: BIAS at GND is fast, at VDD it takes the least current, in the middle of the supply it is medium. Do not leave it free."}, "pins": ["BIAS"]},
+    {"text": {"tr": "Toprak nemi sensörünün çıkışını IN+ bacağına ver. Sinyal 3,5 V'un altında kalsın.", "en": "Give the output of a soil moisture sensor to IN+. Keep the signal below 3.5 V."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT'u IN- bacağına bağla ve OUT'u kartın analog pinine ver. Çıkış en çok 3,8 V olur.", "en": "Connect OUT to IN- and give OUT to an analog pin of the board. The output reaches 3.8 V at most."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "Nem yavaş değişir: BIAS'ı VDD'ye bağlayınca aynı sonucu yaklaşık yetmişte bir akımla alırsın.", "en": "Moisture changes slowly: with BIAS at VDD you get the same result with about a seventieth of the current."}, "pins": ["BIAS"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLC271, TLC271A, TLC271B datasheet, Texas Instruments (SLOS090D, revised March 2001)", "url": "https://www.ti.com/lit/ds/symlink/tlc271.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLOS090D, page 1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation always shows the fast gear, whatever BIAS says. Medium: 105 µA typical (page 22), slow: 10 µA typical and 85 kHz (pages 38 and 41), all at 5 V. The output is weaker in the slow gears. At 25 °C the inputs reach 4 V at 5 V (page 6); the recommended 3.5 V are used."
+  }
+}

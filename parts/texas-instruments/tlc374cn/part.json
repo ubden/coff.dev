@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tlc374cn",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TLC374CN",
+  "title": {"tr": "Girişi neredeyse hiç akım çekmeyen dörtlü karşılaştırıcı (TLC374)", "en": "Quad comparator whose inputs take almost no current (TLC374)"},
+  "category": "chip",
+  "summary": {"tr": "LM339'un yerine takılabilen, girişlerinden neredeyse hiç akım geçmeyen dörtlü karşılaştırıcı. Dört eşiği büyük dirençlerle bölebilirsin; eşik devresi pili boşaltmaz. Dördü birlikte 5 V'ta en çok 0,6 mA çeker.", "en": "A quad comparator that fits in place of an LM339 and whose inputs take next to no current. You can make the four thresholds with large resistors, so they do not drain the battery. All four together draw 0.6 mA at most at 5 V."},
+  "aliases": ["TLC374", "374", "TLC374C", "quad", "dörtlü", "CMOS", "LinCMOS", "seviye göstergesi", "level indicator", "open drain", "karşılaştırıcı", "komparatör", "comparator", "eşik", "threshold", "DIP-14"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "1OUT", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 1. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Kendisi 1 veremez. Kartın okuyabilmesi için bu bacakla kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It cannot give a 1 by itself. For the board to read it put 10 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [0.4, 3.81], "kind": "output", "style": "lead", "side": "left", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 2. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [0.4, 6.35], "kind": "supply", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Besleme köşede değildir: artı 3 numara, GND 12 numaradır.", "en": "The supply is not at the corners: plus is number 3, GND is number 12."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "3 V ile 16 V arasında çalışır. Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "It works from 3 V to 16 V. Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "2IN-", "at": [0.4, 8.89], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "2IN+", "at": [0.4, 11.43], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 2. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "1IN-", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının eksi girişi. 0 V ile beslemenin 1,5 V altı arasında kalmalı (5 V beslemede en çok 3,5 V).", "en": "The minus input of comparator 1. It must stay between 0 V and 1.5 V below the supply (3.5 V at most with a 5 V supply)."}, "source": "datasheet"}]},
+    {"id": "1IN+", "at": [0.4, 16.51], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. karşılaştırıcının artı girişi. 0 V ile beslemenin 1,5 V altı arasında kalmalı (5 V beslemede en çok 3,5 V).", "en": "The plus input of comparator 1. It must stay between 0 V and 1.5 V below the supply (3.5 V at most with a 5 V supply)."}, "source": "datasheet"}]},
+    {"id": "3IN-", "at": [8.02, 16.51], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 3. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "3IN+", "at": [8.02, 13.97], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "3. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 3. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "4IN-", "at": [8.02, 11.43], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. karşılaştırıcının eksi girişi. Kullanmıyorsan GND'ye bağla.", "en": "The minus input of comparator 4. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "4IN+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "4. karşılaştırıcının artı girişi. Kullanmıyorsan GND'ye bağla.", "en": "The plus input of comparator 4. If you do not use it connect it to GND."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [8.02, 6.35], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "4OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "4. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 4. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]},
+    {"id": "3OUT", "at": [8.02, 1.27], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "3. karşılaştırıcının çıkışı. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output of comparator 3. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["TLC374CN"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Dört ayrı eşiği aynı anda gözler.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It watches four thresholds at the same time."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "datasheet", "where": "page 4, recommended operating conditions, supply voltage, TLC374C, min"},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 4, recommended operating conditions, supply voltage, max; 18 V in the absolute maximum ratings", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 18 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 18 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.6, "source": "datasheet", "where": "page 5, supply current of the four comparators at 5 V, 25 °C, max (0.3 mA typical)", "when": {"tr": "Dört karşılaştırıcı birlikte, 5 V'ta ve çıkışlar boştayken en çok.", "en": "All four comparators together, at most, at 5 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 18, "ofSupply": 1, "source": "datasheet", "where": "page 4, absolute maximum ratings, input voltage VDD", "when": {"tr": "Girişler için kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs: the supply voltage."}},
+    "ioMilliampsSafe": {"value": 4, "source": "datasheet", "where": "page 5, low-level output voltage at 4 mA: 400 mV max at 25 °C", "when": {"tr": "Çıkışa giren akım. Bu akımda çıkışta 25 °C'de en çok 0,4 V kalır.", "en": "Current that flows into the output. With this current at most 0.4 V is left at the output at 25 °C."}},
+    "ioMilliampsMax": {"value": 20, "source": "datasheet", "where": "page 4, absolute maximum ratings, output current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "works": {
+    "as": "comparators",
+    "pins": {"plus": ["1IN+", "2IN+", "3IN+", "4IN+"], "minus": ["1IN-", "2IN-", "3IN-", "4IN-"], "out": ["1OUT", "2OUT", "3OUT", "4OUT"]},
+    "reach": [0, 1.5],
+    "drive": [{"supply": 5, "low": [[0.15, 4], [1.5, 16]]}],
+    "source": "datasheet",
+    "where": "page 5, low-level output voltage at 4 mA and low-level output current at 1.5 V, typical at 5 V; page 5, common-mode input voltage range from 0 V to VDD − 1.5 V over the full temperature range"
+  },
+  "guide": [
+    {"text": {"tr": "Su deposu göstergesi: VDD (3 numara) bacağını 5 V'a, GND (12 numara) bacağını GND'ye bağla.", "en": "A gauge for a water tank: connect VDD (number 3) to 5 V and GND (number 12) to GND."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "Eşiği dört eksi girişe birden ver: 5 V → 100 kΩ → ortak nokta → 100 kΩ → GND, yani 2,5 V.", "en": "Give the threshold to all four minus inputs: 5 V → 100 kΩ → common point → 100 kΩ → GND, that is 2.5 V."}, "pins": ["1IN-", "2IN-", "3IN-", "4IN-"]},
+    {"text": {"tr": "Her artı girişle 5 V arasına 1 MΩ koy ve her girişten bir çıplak teli deponun ayrı bir yüksekliğine uzat. GND'nin teli dipte dursun.", "en": "Put 1 MΩ between each plus input and 5 V and lead a bare wire from each input to a height of its own in the tank. The wire of GND lies at the bottom."}, "pins": ["1IN+", "2IN+", "3IN+", "4IN+"]},
+    {"text": {"tr": "Her çıkışa bir LED: 5 V → 1 kΩ → LED'in uzun bacağı, kısa bacak → çıkış. Su bir tele ulaşınca onun LED'i yanar.", "en": "One LED for each output: 5 V → 1 kΩ → long leg of the LED, short leg → output. When the water reaches a wire its LED comes on."}, "pins": ["1OUT", "2OUT", "3OUT", "4OUT"]},
+    {"text": {"tr": "Teller sürekli akım altında zamanla paslanır; ölçmediğin zaman beslemeyi kes.", "en": "Under constant current the wires corrode in time; switch the supply off while you do not measure."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLC374 datasheet, Texas Instruments (SLCS118C, revised March 1999)", "url": "https://www.ti.com/lit/ds/symlink/tlc374.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLCS118C, page 1 (package N, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Page 1 names supplies from 2 V, the recommended range starts at 3 V; the higher value is given. How well water conducts changes a lot; with very clean water choose larger resistors than 1 MΩ."
+  }
+}

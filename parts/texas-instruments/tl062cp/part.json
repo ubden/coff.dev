@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tl062cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TL062CP",
+  "title": {"tr": "Pilli devreler için ikili yükselteç (TL062)", "en": "Dual amplifier for battery circuits (TL062)"},
+  "category": "chip",
+  "summary": {"tr": "Girişi JFET olan, az akım harcayan ikili yükselteç: iki yarısı birlikte 0,4 mA. Pille çalışan gitar ve piezo ön yükselteçlerinde görülür. Bacakları TL072 ile aynıdır; TL072 daha hızlıdır ama kat kat fazla akım ister.", "en": "A dual amplifier with JFET inputs that uses little current: 0.4 mA for both halves. You find it in battery preamplifiers for guitars and piezo discs. Its legs are those of the TL072, which is faster but wants many times the current."},
+  "aliases": ["TL062", "062", "TL062AC", "JFET", "az akım", "low power", "pilli", "battery", "gitar", "guitar", "piezo", "ön yükselteç", "preamplifier", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "1OUT", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7,5 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7.5 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "1IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 1. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "1IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "1. yükseltecin artı girişi. Sinyal buraya gelir. ±9 V'ta −5 V ile +5 V arasında kalmalı: iki uca da 4 V pay ister.", "en": "The plus input of amplifier 1. The signal goes here. It must stay between −5 V and +5 V with ±9 V: it wants 4 V of room to both ends."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "2IN+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin artı girişi. Bu yükselteci kullanmıyorsan burayı GND'ye, 2IN- bacağını 2OUT bacağına bağla.", "en": "The plus input of amplifier 2. If you do not use this amplifier connect this leg to GND and 2IN- to 2OUT."}, "source": "datasheet"}]},
+    {"id": "2IN-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 2. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7,5 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7.5 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Beslemenin toplamı en az 10 V olmalı; kartın 5 V'u yetmez. İki 9 V pille (±9 V) çalıştır.", "en": "The supply must be at least 10 V in total; the 5 V of a board are not enough. Run it from two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TL062CP"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Pili uzun ömürlü olan pedalların içinde çoğu zaman bunun gibi bir çip vardır: müzik beklerken neredeyse uyur.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Pedals whose battery lasts long often hold a chip like this: while it waits for music it almost sleeps."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 10, "source": "datasheet", "where": "page 6, section 6.3, Recommended Operating Conditions, supply voltage ±5 V, min", "when": {"tr": "VCC+ ile VCC- arasında, yani ±5 V.", "en": "Between VCC+ and VCC-, that is ±5 V."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 6, section 6.3, Recommended Operating Conditions, supply voltage ±15 V, max", "when": {"tr": "VCC+ ile VCC- arasında, yani ±15 V. ±18 V'un üstü çipi bozabilir.", "en": "Between VCC+ and VCC-, that is ±15 V. More than ±18 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.5, "source": "datasheet", "where": "page 8, section 6.7, supply current of each amplifier 250 µA max (200 µA typical)", "when": {"tr": "İki yükselteç birlikte, ±15 V'ta ve çıkışlar boştayken en çok.", "en": "Both amplifiers together, at most, at ±15 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 30, "ofSupply": 1, "source": "datasheet", "where": "page 6, section 6.1, Absolute Maximum Ratings, note 4: the input voltage must not exceed the supply voltage or 15 V, whichever is less", "when": {"tr": "Girişler için, VCC- bacağına göre kesin üst sınır: besleme gerilimi, en çok 30 V.", "en": "The absolute upper edge for the inputs, measured from VCC-: the supply voltage, 30 V at most."}},
+    "ioMilliampsSafe": {"value": 5, "source": "datasheet", "where": "page 11, Figure 6-3, output voltage against the load at ±15 V: about ±12.5 V at 2 kΩ, typical", "when": {"tr": "±15 V beslemede; bu akımda çıkış tipik olarak uçlara 2 V kala durur.", "en": "With a ±15 V supply; at this current the output typically stops 2 V before the ends."}},
+    "bandwidthKilohertz": {"value": 1000, "source": "datasheet", "where": "page 8, section 6.7, unity-gain bandwidth, typical 1 MHz"},
+    "noiseNanovolts": {"value": 30, "source": "datasheet", "where": "page 10, section 6.10, equivalent input noise voltage at 1 kHz, typical"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["1IN+", "2IN+"], "minus": ["1IN-", "2IN-"], "out": ["1OUT", "2OUT"]},
+    "reach": [4, 4],
+    "drive": [{"supply": 30, "high": [[1.4, 0], [1.5, 1.35], [2.3, 6.3], [4.7, 10.3], [7.4, 12.7], [11.6, 17], [15, 18]], "low": [[1.4, 0], [1.5, 1.35], [2.3, 6.3], [4.7, 10.3], [7.4, 12.7], [11.6, 17], [15, 18]]}],
+    "source": "datasheet",
+    "where": "page 8, output voltage swing ±13.5 V at 10 kΩ, and page 11, Figure 6-3 (output voltage against the load), typical at ±15 V; page 8, common-mode input voltage range ±11 V, min at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç VCC+, alt uç VCC- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to VCC+, the lower end to VCC-."}, "pins": ["VCC+", "VCC-"]},
+    {"text": {"tr": "Piezo diskin kırmızı telini 1IN+ bacağına, siyah telini GND'ye bağla. 1IN+ ile GND arasına 1 MΩ koy.", "en": "Connect the red wire of a piezo disc to 1IN+ and the black one to GND. Put 1 MΩ between 1IN+ and GND."}, "pins": ["1IN+"]},
+    {"text": {"tr": "1OUT ile 1IN- arasına 100 kΩ, 1IN- ile GND arasına 10 kΩ koy. Kazanç 1 + 100 ÷ 10 = 11 olur.", "en": "Put 100 kΩ between 1OUT and 1IN- and 10 kΩ between 1IN- and GND. The gain is 1 + 100 ÷ 10 = 11."}, "pins": ["1OUT", "1IN-"]},
+    {"text": {"tr": "Sesi 1OUT bacağından 1 µF kondansatörle al. Diski gitarın gövdesine yapıştır; tele vurunca sesi duyarsın.", "en": "Take the sound from 1OUT through 1 µF. Stick the disc to the body of the guitar; pluck a string and you hear it."}, "pins": ["1OUT"]},
+    {"text": {"tr": "İkinci yükselteci kullanmıyorsan 2IN+ bacağını GND'ye, 2IN- bacağını 2OUT bacağına bağla.", "en": "If you do not use the second amplifier connect 2IN+ to GND and 2IN- to 2OUT."}, "pins": ["2IN+", "2IN-", "2OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TL06x datasheet, Texas Instruments (SLOS078N, revised August 2023)", "url": "https://www.ti.com/lit/ds/symlink/tl061.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLOS078N, page 4, Figure 5-2 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "0.4 mA are twice the typical 200 µA (page 8), 0.5 mA the most. The uses are general knowledge, not from this sheet. A hard hit on the disc can give more than the ±5 V the inputs stand for correct work."
+  }
+}

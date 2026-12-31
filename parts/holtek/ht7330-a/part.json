@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "holtek/ht7330-a",
+  "kind": "part",
+  "brand": "Holtek",
+  "name": "HT7330-A",
+  "title": {"tr": "Tutumlu 3,0 V regülatör (HT7330)", "en": "Thrifty 3.0 V regulator (HT7330)"},
+  "category": "power",
+  "summary": {"tr": "HT7333'ün 3,0 V veren kardeşi. Düğme pille (3 V) çalışmak için yapılmış devreleri büyük bir pilden beslemek için iyidir. 12 V'a kadar giriş alır, kendisi yalnız 3,5 µA kadar harcar.", "en": "The brother of the HT7333 that gives 3.0 V. It is good for feeding circuits made for a 3 V coin cell from a larger battery. It takes up to 12 V and uses only about 3.5 µA itself."},
+  "aliases": ["HT7330", "HT7330-A", "HT7330A", "7330", "7330-A", "LDO", "düşük tüketim", "low quiescent current", "3V", "3.0V", "CR2032", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "GND", "at": [0.31, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "VIN", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "En çok 12 V alır. Yeni 9 V pil uygundur; araç aküsünü bağlama.", "en": "It takes 12 V at most. A fresh 9 V battery is fine; do not connect a car battery."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VIN ile GND arasına da 10 µF koy.", "en": "Put 10 µF between VIN and GND too."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [5.39, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3, "optional": true, "notes": [{"level": "info", "text": {"tr": "VOUT ile GND arasına 10 µF koy; eksi bacağı GND'ye gelsin.", "en": "Put 10 µF between VOUT and GND with its minus leg at GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Düğme pil yerindeyken buraya bağlama; önce pili yuvasından çıkar.", "en": "Do not connect it while the coin cell is in its holder; take the cell out first."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["7330-A"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Düğme pilde az enerji vardır, 9 V pilde daha çok. Bu parça sayesinde 9 V pil, düğme pilin yerini tutar.", "en": "A coin cell holds little energy, a 9 V battery more. With this part the 9 V battery can stand in for the coin cell."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4, "source": "datasheet", "where": "page 4, HT7330 +3.0V output type, output voltage 2.910 to 3.090 V at VIN = 4.0 V, IOUT = 40 mA; line regulation from 4.0 V", "when": {"tr": "Üretici değerleri bu gerilimden başlayarak veriyor.", "en": "The maker gives the values from this voltage on."}},
+    "supplyVoltsMax": {"value": 12, "source": "datasheet", "where": "page 4, HT7330 +3.0V output type, input voltage, max; page 2, Absolute Maximum Ratings, VSS + 14 V", "when": {"tr": "Çalışma aralığının üst ucu. 14 V'un üstü parçayı bozabilir.", "en": "The top end of the working range. More than 14 V can destroy the part."}},
+    "supplyMilliamps": {"value": 0.007, "source": "datasheet", "where": "page 4, HT7330 +3.0V output type, quiescent current, no load, max (3.5 µA typical)", "when": {"tr": "Kendi harcadığı akım, en çok: 7 µA. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most: 7 µA. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 0.095, "source": "datasheet", "where": "page 4, HT7330 +3.0V output type, dropout voltage at IOUT = 40 mA, typical", "when": {"tr": "Tipik değer, 40 mA çekilirken. Akım artınca fark da artar.", "en": "Typical value while 40 mA are drawn. With more current the difference grows."}},
+    "railMilliampsMax": {"value": 250, "source": "datasheet", "where": "page 4, HT7330 +3.0V output type, maximum output current, min 250 mA; page 2, power dissipation TO92 500 mW", "when": {"tr": "Yalnız en çok 0,5 W ısı üretiyorsa. 9 V girişle bu yaklaşık 80 mA demektir.", "en": "Only while it makes at most 0.5 W of heat. With 9 V at the input that is about 80 mA."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 2, power dissipation TO92, 0.50 W at 25 °C", "when": {"tr": "Isı olarak (giriş − çıkış) × akım, 25 °C'lik odada en çok. Sıcak bir kutuda daha azına dayanır.", "en": "As heat, (input − output) × current, at most in a room at 25 °C. In a warm case it stands less."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, VIN, VOUT.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: GND, VIN, VOUT."}, "pins": ["GND", "VIN", "VOUT"]},
+    {"text": {"tr": "9 V pilin artısını VIN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 9 V battery to VIN and its minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VIN ile GND ve VOUT ile GND arasına birer 10 µF koy. Eksi bacakları GND'ye gelir.", "en": "Put 10 µF between VIN and GND and another 10 µF between VOUT and GND. Their minus legs go to GND."}, "pins": ["VIN", "GND", "VOUT"]},
+    {"text": {"tr": "Düğme pilli bir termometrenin pilini çıkar. Pil yuvasının artı ucunu VOUT'a, eksi ucunu GND'ye bağla.", "en": "Take the cell out of a thermometer that uses a coin cell. Connect the plus end of the holder to VOUT and the minus end to GND."}, "pins": ["VOUT", "GND"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "HT73xx low power consumption LDO datasheet, Holtek (Rev. 1.50, June 25, 2016)", "url": "https://estartrade-ic.com/wp-content/uploads/2023/08/HT7333-A-datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and print: Holtek datasheet HT73xx, page 2 (TO92 front view: GND, VIN, VOUT; marking 73xx-A). Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet was read as a copy at a parts dealer, not at the maker. A newer one (Rev. 1.80, 2019) lists other cases only, so the part with legs may be old stock. What batteries hold and the voltage of a car battery are general knowledge."
+  }
+}

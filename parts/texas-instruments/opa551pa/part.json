@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "texas-instruments/opa551pa",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "OPA551PA",
+  "title": {"tr": "200 mA verebilen güçlü yükselteç (OPA551)", "en": "Strong amplifier that can give 200 mA (OPA551)"},
+  "category": "chip",
+  "summary": {"tr": "LM358'den güvenle 10 mA alırsın, bu çipten 200 mA. Küçük bir motoru, bobini ya da hoparlörü transistör eklemeden doğrudan sürer. Çok ısınırsa kendini kapatır ve bunu FLAG bacağıyla haber verir.", "en": "You can safely take 10 mA from an LM358, but 200 mA from this chip. It drives a small motor, a coil or a loudspeaker directly, without a transistor. When it gets too hot it switches itself off and tells you so at the leg FLAG."},
+  "aliases": ["OPA551", "551", "OPA551UA", "OPA552", "güç yükselteci", "power amplifier", "motor", "servo", "bobin", "coil", "high current", "200mA", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NC1", "label": "NC", "at": [0.4, 1.27], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "-IN", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "+IN", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş, sinyal buraya gelir. İki uca da 2,5 V pay bırak.", "en": "The plus input, the signal goes here. Leave 2.5 V of room to both ends."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "NC2", "label": "NC", "at": [8.02, 8.89], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine bağlama: ±9 V beslemede ±7 V'a çıkar ve 200 mA verebilir. Kartın pinini hemen yakar.", "en": "Do not connect it to a pin of a board: with ±9 V it reaches ±7 V and can give 200 mA. It destroys the pin at once."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Beslemenin toplamı en az 8 V olmalı. İki 9 V pil ya da ±12 V'luk bir kaynak kullan.", "en": "The supply must be at least 8 V in total. Use two 9 V batteries or a ±12 V supply."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "FLAG", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Isı haberi. Çip fazla ısınıp kendini kapatınca buradan yaklaşık 0,12 mA çıkar. İstemiyorsan boş bırak.", "en": "The heat signal. When the chip gets too hot and switches itself off about 0.12 mA come out here. Leave it free if you do not want it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["OPA551PA"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Çoğu yükselteç ne yapılacağını söyler, işi başkası yapar. Bu çip hem söyler hem yükü kendi taşır; yorulunca da mola verir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Most amplifiers only say what to do and let others do the work. This chip says it and carries the load itself; when it is tired it takes a break."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 8, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, supply voltage 8 V (±4 V), min", "when": {"tr": "V+ ile V- arasında, yani ±4 V.", "en": "Between V+ and V-, that is ±4 V."}},
+    "supplyVoltsMax": {"value": 60, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, supply voltage 60 V (±30 V), max; the same value in the Absolute Maximum Ratings", "when": {"tr": "V+ ile V- arasında, yani ±30 V. Hem önerilen hem kesin üst sınırdır. Masada ±9 V ya da ±12 V yeter.", "en": "Between V+ and V-, that is ±30 V. Both the recommended and the absolute upper edge. On your desk ±9 V or ±12 V is enough."}},
+    "supplyMilliamps": {"value": 8.5, "source": "datasheet", "where": "page 6, section 6.5, quiescent current, max (7 mA typical)", "when": {"tr": "±30 V'ta ve çıkış boştayken en çok.", "en": "At most, at ±30 V with nothing at the output."}},
+    "ioVoltsMax": {"value": 60, "ofSupply": 1, "source": "datasheet", "where": "page 4, section 6.1, Absolute Maximum Ratings, input voltage (V−) − 0.5 V to (V+) + 0.5 V", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage."}},
+    "ioMilliampsSafe": {"value": 200, "source": "datasheet", "where": "page 6, section 6.5, maximum continuous output current ±200 mA; output voltage at 200 mA at least within 3 V of the ends", "when": {"tr": "Sürekli verebileceği akım. Isı izin verirse: çipte kalan gerilim × akım 1 W'ı geçmesin.", "en": "The current it can give all the time, if the heat allows it: the voltage left at the chip × the current should stay below 1 W."}},
+    "bandwidthKilohertz": {"value": 3000, "source": "datasheet", "where": "page 5, section 6.5, gain-bandwidth product OPA551, typical 3 MHz"},
+    "noiseNanovolts": {"value": 14, "source": "datasheet", "where": "page 5, section 6.5, input voltage noise density at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.0035, "source": "datasheet", "where": "page 5, section 6.5, current noise density at 1 kHz, typical 3.5 fA/√Hz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["+IN"], "minus": ["-IN"], "out": ["OUT"]},
+    "reach": [2.5, 2.5],
+    "drive": [{"supply": 60, "high": [[1.5, 0], [1.8, 100], [2.1, 200], [2.5, 300], [4, 370], [30, 380]], "low": [[1.2, 0], [1.6, 100], [2, 200], [2.3, 300], [4, 370], [30, 380]]}],
+    "source": "datasheet",
+    "where": "page 8, Figure 8 (output voltage swing against output current at 25 °C), and page 6, short-circuit current ±380 mA, typical at ±30 V; page 5, common-mode voltage range (V-) + 2.5 V to (V+) - 2.5 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "10 kΩ potansiyometrenin dış uçlarına 10'ar kΩ ekle ve bunları V+ ile V- bacaklarına bağla. Orta ucu +IN bacağına ver.", "en": "Add 10 kΩ to each outer end of a 10 kΩ potentiometer and connect these to V+ and V-. Give the middle end to +IN."}, "pins": ["V+", "V-", "+IN"]},
+    {"text": {"tr": "OUT'u -IN bacağına bağla: çıkış orta ucu aynen izler, yaklaşık −3 V ile +3 V arası.", "en": "Connect OUT to -IN: the output follows the middle end exactly, from about −3 V to +3 V."}, "pins": ["OUT", "-IN"]},
+    {"text": {"tr": "OUT ile GND arasına en çok 100 mA çeken küçük bir 3 V motor bağla. Potansiyometreyi ortadan bir yana çevirince motor bir yöne, öteki yana çevirince ters yöne döner.", "en": "Connect a small 3 V motor that takes 100 mA at most between OUT and GND. Turn the potentiometer from the middle to one side and the motor runs one way, to the other side and it runs the other way."}, "pins": ["OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (9 − 3) V × 0,1 A = 0,6 W. Çip ılık olur; elini yakıyorsa motoru küçült.", "en": "Work out the heat: (9 − 3) V × 0.1 A = 0.6 W. The chip gets warm; if it burns your finger take a smaller motor."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "OPA551, OPA552 datasheet, Texas Instruments (SBOS100B, revised January 2016)", "url": "https://www.ti.com/lit/ds/symlink/opa551.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SBOS100B, page 3 (pin numbers of the PDIP version). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 1 W is a rule of thumb from 44 °C/W (page 4): about 45 °C above the room. The motor circuit is not from this sheet; the first page only names servo drivers. The calculation knows neither the heat nor FLAG. The surface-mount version has other legs."
+  }
+}

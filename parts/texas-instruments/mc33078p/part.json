@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "texas-instruments/mc33078p",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "MC33078P",
+  "title": {"tr": "Az hışırtılı hızlı ses yükselteci (MC33078)", "en": "Fast sound amplifier with little hiss (MC33078)"},
+  "category": "chip",
+  "summary": {"tr": "Ses devreleri için hızlı ve sessiz ikili yükselteç: hışırtısı NE5532 kadar az, ama akımı daha azdır. Mikrofon ön yükseltecinde ve karıştırıcılarda kullanılır. Girişi biraz akım çeker; büyük dirençli sensörlere uygun değildir.", "en": "A fast and quiet dual amplifier for sound: it hisses as little as an NE5532 but takes less current. Used in microphone preamplifiers and mixers. Its input takes some current, so it does not suit sensors with a high resistance."},
+  "aliases": ["MC33078", "33078", "MC33079", "ses", "audio", "mikrofon", "microphone", "ön yükselteç", "preamplifier", "low noise", "karıştırıcı", "mixer", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "OUT1", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,1 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.1 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "IN1-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 1. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN1+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "1. yükseltecin artı girişi. Karşılaştırıcı gibi kullanma: iki giriş arasında yaklaşık 0,6 V'tan fazlası olunca girişten büyük akım geçer.", "en": "The plus input of amplifier 1. Do not use it as a comparator: with more than about 0.6 V between the two inputs a large current flows into them."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "IN2+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin artı girişi. Bu yükselteci kullanmıyorsan burayı GND'ye, IN2- bacağını OUT2 bacağına bağla.", "en": "The plus input of amplifier 2. If you do not use this amplifier connect this leg to GND and IN2- to OUT2."}, "source": "datasheet"}]},
+    {"id": "IN2-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 2. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "OUT2", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,1 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.1 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Beslemenin toplamı en az 10 V olmalı; kartın 5 V'u yetmez. İki 9 V pille (±9 V) çalıştır.", "en": "The supply must be at least 10 V in total; the 5 V of a board are not enough. Run it from two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["MC33078P"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Fısıltıyı duyan ama kendisi hiç ses çıkarmayan iyi bir dinleyicidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is a good listener: it hears a whisper and makes no sound of its own."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 10, "source": "datasheet", "where": "page 2, Recommended Operating Conditions, supply voltage ±5 V, min", "when": {"tr": "VCC+ ile VCC- arasında, yani ±5 V.", "en": "Between VCC+ and VCC-, that is ±5 V."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 2, Recommended Operating Conditions, supply voltage ±18 V, max; the same value in the Absolute Maximum Ratings", "when": {"tr": "VCC+ ile VCC- arasında, yani ±18 V. Hem önerilen hem kesin üst sınırdır.", "en": "Between VCC+ and VCC-, that is ±18 V. Both the recommended and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 5, "source": "datasheet", "where": "page 3, Electrical Characteristics, supply current per channel 2.5 mA max (2.05 mA typical), two channels", "when": {"tr": "İki yükselteç birlikte, ±15 V'ta ve çıkışlar boştayken en çok.", "en": "Both amplifiers together, at most, at ±15 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 36, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input voltage VCC+ or VCC-", "when": {"tr": "Girişler için, VCC- bacağına göre kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs, measured from VCC-: the supply voltage."}},
+    "ioMilliampsSafe": {"value": 6.6, "source": "datasheet", "where": "page 3, Electrical Characteristics, output voltage swing with 2 kΩ at ±15 V: at least ±13.2 V", "when": {"tr": "±15 V beslemede; bu akımda çıkışın ±13,2 V vereceği garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to give ±13.2 V."}},
+    "bandwidthKilohertz": {"value": 16000, "source": "datasheet", "where": "page 3, Operating Characteristics, gain bandwidth product at 100 kHz, typical 16 MHz"},
+    "noiseNanovolts": {"value": 4.5, "source": "datasheet", "where": "page 3, Operating Characteristics, equivalent input noise voltage at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.5, "source": "datasheet", "where": "page 3, Operating Characteristics, equivalent input noise current at 1 kHz, typical"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN1+", "IN2+"], "minus": ["IN1-", "IN2-"], "out": ["OUT1", "OUT2"]},
+    "reach": [2, 2],
+    "drive": [{"supply": 30, "high": [[0.85, 0], [0.9, 1.4], [1.2, 6.9], [4.3, 17.8], [15, 29]], "low": [[0.35, 0], [0.4, 1.46], [1.3, 6.85], [3.1, 19.8], [15, 37]]}],
+    "source": "datasheet",
+    "where": "page 3, output voltage swing at 10 kΩ, 2 kΩ and 600 Ω and short-circuit current +29/−37 mA, typical at ±15 V; page 3, common-mode input voltage range ±13 V, min at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç VCC+, alt uç VCC- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to VCC+, the lower end to VCC-."}, "pins": ["VCC+", "VCC-"]},
+    {"text": {"tr": "Dinamik bir mikrofonun bir telini IN1+ bacağına, ötekini GND'ye bağla. IN1+ ile GND arasına 10 kΩ koy.", "en": "Connect one wire of a dynamic microphone to IN1+ and the other to GND. Put 10 kΩ between IN1+ and GND."}, "pins": ["IN1+"]},
+    {"text": {"tr": "OUT1 ile IN1- arasına 100 kΩ, IN1- ile GND arasına 1 kΩ ve ona seri 47 µF koy. Kazanç ses için 1 + 100 ÷ 1 = 101 olur.", "en": "Put 100 kΩ between OUT1 and IN1- and 1 kΩ in series with 47 µF between IN1- and GND. For sound the gain is 1 + 100 ÷ 1 = 101."}, "pins": ["OUT1", "IN1-"]},
+    {"text": {"tr": "Sesi OUT1 bacağından 1 µF ile al. Konuşurken birkaç yüz milivolt görürsün.", "en": "Take the sound from OUT1 through 1 µF. While you speak you see a few hundred millivolts."}, "pins": ["OUT1"]},
+    {"text": {"tr": "İkinci yükselteci kullanmıyorsan IN2+ bacağını GND'ye, IN2- bacağını OUT2 bacağına bağla.", "en": "If you do not use the second amplifier connect IN2+ to GND and IN2- to OUT2."}, "pins": ["IN2+", "IN2-", "OUT2"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MC33078 datasheet, Texas Instruments (SLLS633C, revised November 2006)", "url": "https://www.ti.com/lit/ds/symlink/mc33078.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLLS633C, page 1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The NE5532 takes 8 mA and hisses 5 nV/√Hz (its sheet). The microphone circuit is common practice, not from this sheet, and the few hundred millivolts are an estimate. The calculation does not know the 300 nA that flow into the inputs."
+  }
+}

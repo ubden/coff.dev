@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm4040ciz-5-0",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM4040CIZ-5.0",
+  "title": {"tr": "5 V referans (LM4040)", "en": "5 V reference (LM4040)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Ayar istemeden 4,975 V ile 5,025 V arasında duran küçük parça. 12 V'luk akünün gerilimini izleyen bir karşılaştırıcıya sabit nokta olur. 5 V'luk bir karttan çalışmaz: beslemesi 5 V'un üstünde olmalı.", "en": "A small part that sits between 4.975 V and 5.025 V without any trimming. It gives a fixed point to a comparator that watches a 12 V battery. It does not work from a 5 V board: its supply must be above 5 V."},
+  "aliases": ["LM4040", "4040", "LM4040-5.0", "LM4040CIZ-5.0/NOPB", "5V", "akü", "battery monitor", "gerilim referansı", "voltage reference", "referans", "reference", "shunt", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "NC", "at": [0.31, 11.7], "kind": "nc", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Boş bırak ya da ANODE ile birleştir.", "en": "Leave it free or join it with ANODE."}, "source": "datasheet"}]},
+    {"id": "CATHODE", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve parça yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the part burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tutulan 5 V burada durur. Kondansatör gerekmez.", "en": "The held 5 V are found here. No capacitor is needed."}, "source": "datasheet"}]},
+    {"id": "ANODE", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "It connects to GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["4040C", "IZ5.0"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "7805 bir devreyi besler, bu parça ise yalnız ölçü verir: cetvel gibidir, çalışır ama yük taşımaz.", "en": "A 7805 feeds a circuit, this part only gives the measure: like a ruler, it works but carries no load."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 15, "source": "datasheet", "where": "page 6, Recommended Operating Conditions, reverse current up to 15 mA; page 5, Absolute Maximum Ratings, reverse current 20 mA", "when": {"tr": "CATHODE'dan geçen akım, çalışma aralığının üst ucu. 20 mA kesin üst sınırdır. En az 0,1 mA geçsin.", "en": "The current through CATHODE, the top end of the working range. 20 mA is the absolute upper edge. Let at least 0.1 mA flow."}}
+  },
+  "works": {
+    "as": "shunt",
+    "pins": {"cathode": "CATHODE", "anode": "ANODE", "reference": "CATHODE"},
+    "volts": 5,
+    "source": "datasheet",
+    "where": "page 27, reverse breakdown voltage at 100 µA, typical (tolerance ±25 mV at 25 °C)"
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: NC, CATHODE, ANODE.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: NC, CATHODE, ANODE."}, "pins": ["NC", "CATHODE", "ANODE"]},
+    {"text": {"tr": "Akünün 12 V'u → 10 kΩ → CATHODE bağla, ANODE'u GND'ye götür. Dirençten yaklaşık 0,7 mA geçer.", "en": "Connect 12 V of the battery → 10 kΩ → CATHODE and take ANODE to GND. About 0.7 mA flow through the resistor."}, "pins": ["CATHODE", "ANODE"]},
+    {"text": {"tr": "CATHODE'u bir LM393'ün eksi girişine bağla.", "en": "Connect CATHODE to the minus input of an LM393."}, "pins": ["CATHODE"]},
+    {"text": {"tr": "Akü → 13 kΩ → artı giriş → 10 kΩ → GND bağla. Akü 11,5 V'un altına inince artı giriş 5 V'un altına düşer ve LM393'ün çıkışı uyarı LED'ini yakar.", "en": "Connect battery → 13 kΩ → plus input → 10 kΩ → GND. When the battery falls below 11.5 V the plus input falls below 5 V and the output of the LM393 lights a warning LED."}},
+    {"text": {"tr": "Bu bacaktan bir devreyi besleme. Yük akımı alınca gerilim tutulamaz; onun için regülatör kullan.", "en": "Do not feed a circuit from this leg. When the load takes the current the voltage cannot be held; use a regulator for that."}, "pins": ["CATHODE"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM4040-N datasheet, Texas Instruments (SNOS633N, revised August 2025)", "url": "https://www.ti.com/lit/ds/symlink/lm4040-n.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNOS633N, page 4, Table 4-1 (TO-92: pin 1 free, cathode 2, anode 3). Print: page 61. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The plus leg is listed as a supply because the behaviour asks for such a pin; a resistor belongs in between. The order number is LM4040CIZ-5.0/NOPB, type C, exact to 0.5 percent at 25 °C. It works from 74 µA on at 25 °C; the 0.1 mA leave some room."
+  }
+}

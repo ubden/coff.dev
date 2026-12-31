@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tlc2262cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TLC2262CP",
+  "title": {"tr": "Az akımla uçlara ulaşan ikili yükselteç (TLC2262)", "en": "Dual amplifier that reaches the ends on little current (TLC2262)"},
+  "category": "chip",
+  "summary": {"tr": "TLC2272'nin pil dostu kardeşi: iki yükselteç birlikte 0,4 mA harcar, yani beşte birini. Karşılığında üç kat yavaştır ve çıkışı 2 mA bile veremez. Pilli bir ölçü aletinde sensör ile kart arasına konur.", "en": "The battery-friendly brother of the TLC2272: both amplifiers together use 0.4 mA, a fifth of it. In return it is three times slower and its output cannot even give 2 mA. It goes between sensor and board in a measuring device on batteries."},
+  "aliases": ["TLC2262", "2262", "TLC2262AIP", "TLC2262IP", "TLC2264", "LinCMOS", "CMOS", "rail-to-rail", "low power", "az akım", "pilli", "battery", "tek besleme", "single supply", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "1OUT", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "Çıkış uçlara ulaşır ama çok zayıftır: yukarı doğru 2 mA bile veremez. LED bağlama; analog pine bağla.", "en": "The output reaches the ends but is very weak: upwards it cannot even give 2 mA. Do not connect an LED; connect an analog pin."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "9 V ya da 12 V ile besliyorsan çıkışı karta doğrudan bağlama, önce iki dirençle böl.", "en": "If you feed it with 9 V or 12 V do not connect the output straight to a board, divide it with two resistors first."}, "source": "datasheet"}]},
+    {"id": "1IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 1. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "1IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin artı girişi. Sinyal buraya gelir. 0 V'tan, besleme geriliminin 1,5 V altına kadar olur.", "en": "The plus input of amplifier 1. The signal goes here. It may go from 0 V to 1.5 V below the supply."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "2IN+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin artı girişi. Bu yükselteci kullanmıyorsan burayı beslemenin ortasında bir gerilime (iki 10 kΩ ile), 2IN- bacağını 2OUT bacağına bağla.", "en": "The plus input of amplifier 2. If you do not use this amplifier connect this leg to a voltage in the middle of the supply (made with two 10 kΩ) and 2IN- to 2OUT."}, "source": "datasheet"}]},
+    {"id": "2IN-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 2. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "Çıkış uçlara ulaşır ama çok zayıftır: yukarı doğru 2 mA bile veremez. LED bağlama; analog pine bağla.", "en": "The output reaches the ends but is very weak: upwards it cannot even give 2 mA. Do not connect an LED; connect an analog pin."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "9 V ya da 12 V ile besliyorsan çıkışı karta doğrudan bağlama, önce iki dirençle böl.", "en": "If you feed it with 9 V or 12 V do not connect the output straight to a board, divide it with two resistors first."}, "source": "datasheet"}]},
+    {"id": "VDD", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "4,4 V ile 16 V arasında çalışır: 5 V, 9 V pil ve 12 V uygundur.", "en": "It works from 4.4 V to 16 V: 5 V, a 9 V battery and 12 V are fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TLC2262CP"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Az yiyen, çok iyi duyan ama eli zayıf bir yardımcıdır. Ona ağır iş verme, yalnız haber taşıt.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is a helper that eats little, hears very well and has weak hands. Do not give it heavy work, let it only carry messages."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.4, "source": "datasheet", "where": "page 5, recommended operating conditions, supply voltage ±2.2 V, min", "when": {"tr": "Kartın 5 V'u yeter, 3,3 V yetmez.", "en": "The 5 V of a board are enough, 3.3 V are not."}},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 5, absolute maximum ratings, supply voltage ±8 V", "when": {"tr": "Önerilen aralığın üst ucu, aynı zamanda kesin üst sınırdır.", "en": "The top end of the recommended range and also the absolute upper edge."}},
+    "supplyMilliamps": {"value": 0.5, "source": "datasheet", "where": "page 6, TLC2262C, supply current at 5 V, max (400 µA typical)", "when": {"tr": "İki yükselteç birlikte, 5 V ile ve çıkışlar boştayken en çok.", "en": "Both amplifiers together, at most, at 5 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 16, "ofSupply": 1, "source": "datasheet", "where": "page 5, absolute maximum ratings, input voltage up to VDD+", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme.", "en": "Do not give the inputs more than the supply voltage."}},
+    "ioMilliampsSafe": {"value": 0.4, "source": "datasheet", "where": "page 6, TLC2262C, high-level output voltage at −400 µA: at least 4.7 V at 5 V", "when": {"tr": "Çıkışın verebileceği akım; 5 V beslemede çıkışın 4,7 V'un altına inmeyeceği garanti edilir.", "en": "The current the output can give; with 5 V it is sure to stay above 4.7 V."}},
+    "ioMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 5, absolute maximum ratings, output current ±50 mA", "when": {"tr": "Çıkış için kesin üst sınırdır, çalışma değeri değildir. Zaten 5 V'ta 2 mA'den azını verebilir.", "en": "The absolute upper edge for the output, not a working value. At 5 V it can give less than 2 mA anyway."}},
+    "bandwidthKilohertz": {"value": 710, "source": "datasheet", "where": "page 7, TLC2262C, gain-bandwidth product at 5 V, typical 0.71 MHz"},
+    "noiseNanovolts": {"value": 12, "source": "datasheet", "where": "page 7, TLC2262C, equivalent input noise voltage at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.0006, "source": "datasheet", "where": "page 7, TLC2262C, equivalent input noise current, typical 0.6 fA/√Hz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["1IN+", "2IN+"], "minus": ["1IN-", "2IN-"], "out": ["1OUT", "2OUT"]},
+    "reach": [0, 1.5],
+    "drive": [{"supply": 5, "high": [[0.01, 0.02], [0.06, 0.1], [0.15, 0.4], [0.45, 1], [1, 1.55], [2, 1.7], [4, 1.8], [5, 1.85]], "low": [[0.01, 0.05], [0.2, 1], [0.7, 4], [0.9, 5], [2.5, 9.6], [5, 9.8]]}, {"supply": 10, "high": [[0.01, 0.02], [0.15, 0.4], [0.5, 1.2], [1, 1.8], [2, 2.1], [4, 2.2], [10, 2.3]], "low": [[0.01, 0.05], [0.09, 0.5], [0.7, 4], [5, 9.9], [10, 10]]}],
+    "source": "datasheet",
+    "where": "page 6, output voltage at 20 µA to 4 mA, and pages 34 and 35, Figures 15, 17, 18, 19 and 21 (output voltage against output current at 5 V and ±5 V, 25 °C, and short-circuit current), typical; page 5, recommended operating conditions, common-mode input voltage up to VDD+ −1.5 V"
+  },
+  "guide": [
+    {"text": {"tr": "VDD bacağını 5 V'a, GND bacağını GND'ye bağla, aralarına 100 nF koy.", "en": "Connect VDD to 5 V and GND to GND with 100 nF between them."}, "pins": ["VDD", "GND"]},
+    {"text": {"tr": "Bir termistör ile 100 kΩ'u 5 V ile GND arasına seri bağla. Birleştikleri nokta 1IN+ bacağına gider.", "en": "Connect a thermistor and 100 kΩ in series between 5 V and GND. The point where they meet goes to 1IN+."}, "pins": ["1IN+"]},
+    {"text": {"tr": "1OUT'u 1IN- bacağına bağla ve 1OUT'u kartın analog pinine ver. Girişin 3,5 V'un altında kaldığını denetle.", "en": "Connect 1OUT to 1IN- and give 1OUT to an analog pin of the board. Check that the input stays below 3.5 V."}, "pins": ["1OUT", "1IN-"]},
+    {"text": {"tr": "Hesap yap: sensör yaklaşık 0,03 mA, çip 0,4 mA harcar. İkisi dört kalem pille aylarca çalışır.", "en": "Do the sum: the sensor takes about 0.03 mA, the chip 0.4 mA. Together they run for months on four AA cells."}, "pins": ["VDD"]},
+    {"text": {"tr": "İkinci yükselteci kullanmıyorsan 2IN+ bacağına iki 10 kΩ ile beslemenin yarısını ver, 2IN- bacağını 2OUT bacağına bağla.", "en": "If you do not use the second amplifier give 2IN+ half the supply through two 10 kΩ and connect 2IN- to 2OUT."}, "pins": ["2IN+", "2IN-", "2OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLC226x, TLC226xA datasheet, Texas Instruments (SLOS177D, revised March 2001)", "url": "https://www.ti.com/lit/ds/symlink/tlc2262.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLOS177D, page 3 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "16 V is the recommended and the absolute maximum at once (page 5). The curves were read by eye. The sensor circuit is common practice."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lmc662cn",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LMC662CN",
+  "title": {"tr": "Girişi neredeyse hiç akım çekmeyen ikili yükselteç (LMC662)", "en": "Dual amplifier whose input takes almost no current (LMC662)"},
+  "category": "chip",
+  "summary": {"tr": "Girişinden yalnız 2 femtoamper geçer; bu, saniyede yaklaşık on iki bin elektrondur. Bir kondansatördeki gerilimi boşaltmadan okur. LM358'in çıkışı beslemenin 1,5 V altında kalır, bununki uca kadar çıkar.", "en": "Only 2 femtoamperes flow into its input; that is about twelve thousand electrons in a second. It reads the voltage of a capacitor without emptying it. The output of an LM358 stays 1.5 V below the supply, this one goes up to the end."},
+  "aliases": ["LMC662", "LMC662CN/NOPB", "LMC662C", "LMC662AI", "662", "CMOS", "rail-to-rail", "femtoamper", "örnekle ve tut", "sample and hold", "tek besleme", "single supply", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "OUTA", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış uçlara çok yaklaşır: 5 V beslemede 2 kΩ yükle 0,1 V ile 4,87 V arası.", "en": "The output comes very close to the ends: with 5 V and a load of 2 kΩ 0.1 V to 4.87 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "13 V'tan yüksek beslemede çıkışı V+ bacağına değdirme; üretici bunu yasaklar. 5 V'tan fazla beslerken çıkışı karta doğrudan bağlama.", "en": "With a supply above 13 V never let the output touch V+; the maker forbids it. When you feed more than 5 V do not connect the output straight to a board."}, "source": "datasheet"}]},
+    {"id": "-INA", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A yükseltecinin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier A. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "+INA", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A yükseltecinin artı girişi. Sinyal buraya gelir; 0 V'tan başlar ama V+ bacağının 2,3 V altında kalmalı.", "en": "The plus input of amplifier A. The signal goes here; it may start at 0 V but must stay 2.3 V below V+."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. Tek beslemeli devrede GND'ye bağlanır.", "en": "The minus of the supply. In a circuit with one supply it connects to GND."}, "source": "datasheet"}]},
+    {"id": "+INB", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B yükseltecinin artı girişi. Bu yükselteci kullanmıyorsan burayı beslemenin ortasında bir gerilime (iki 10 kΩ ile), -INB bacağını OUTB bacağına bağla.", "en": "The plus input of amplifier B. If you do not use this amplifier connect this leg to a voltage in the middle of the supply (made with two 10 kΩ) and -INB to OUTB."}, "source": "datasheet"}]},
+    {"id": "-INB", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B yükseltecinin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier B. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "OUTB", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış uçlara çok yaklaşır: 5 V beslemede 2 kΩ yükle 0,1 V ile 4,87 V arası.", "en": "The output comes very close to the ends: with 5 V and a load of 2 kΩ 0.1 V to 4.87 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "13 V'tan yüksek beslemede çıkışı V+ bacağına değdirme; üretici bunu yasaklar. 5 V'tan fazla beslerken çıkışı karta doğrudan bağlama.", "en": "With a supply above 13 V never let the output touch V+; the maker forbids it. When you feed more than 5 V do not connect the output straight to a board."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "4,75 V ile 15,5 V arasında çalışır: 5 V, 9 V pil ve 12 V uygundur.", "en": "It works from 4.75 V to 15.5 V: 5 V, a 9 V battery and 12 V are fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LMC662"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Bir bardaktaki suyu, bardağa dokunmadan ölçen biri gibidir: baktığı şeyden neredeyse hiçbir şey almaz.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like somebody who measures the water in a glass without touching the glass: it takes almost nothing from what it looks at."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.75, "source": "datasheet", "where": "page 4, section 5.3, Recommended Operating Conditions, supply voltage, min", "when": {"tr": "Kartın 5 V'u yeter, 3,3 V yetmez.", "en": "The 5 V of a board are enough, 3.3 V are not."}},
+    "supplyVoltsMax": {"value": 15.5, "source": "datasheet", "where": "page 4, section 5.3, Recommended Operating Conditions, supply voltage, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 16 V'un üstü çipi bozabilir.", "en": "The top end of the recommended range. More than 16 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 1.6, "source": "datasheet", "where": "page 9, section 5.6, quiescent current per amplifier LMC662C 800 µA max (375 µA typical) at 15 V, two amplifiers", "when": {"tr": "İki yükselteç birlikte, 15 V ile ve çıkışlar boştayken en çok.", "en": "Both amplifiers together, at most, at 15 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 15.5, "ofSupply": 1, "source": "datasheet", "where": "page 4, section 5.1, Absolute Maximum Ratings, voltage at the input and output pins up to (V+) + 0.3 V", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme.", "en": "Do not give the inputs more than the supply voltage."}},
+    "ioMilliampsMax": {"value": 18, "source": "datasheet", "where": "page 4, section 5.1, Absolute Maximum Ratings, current at output pin ±18 mA", "when": {"tr": "Çıkış için kesin üst sınırdır, çalışma değeri değildir. 5 V beslemede 3,5 mA verirken çıkış 0,4 V düşer.", "en": "The absolute upper edge for the output, not a working value. With 5 V the output drops by 0.4 V while it gives 3.5 mA."}},
+    "bandwidthKilohertz": {"value": 1400, "source": "datasheet", "where": "page 7, section 5.6, gain-bandwidth product, typical 1.4 MHz"},
+    "noiseNanovolts": {"value": 22, "source": "datasheet", "where": "page 6, section 5.6, input voltage noise density at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.004, "source": "datasheet", "where": "page 6, section 5.6, input current noise density at 1 kHz, typical 4 fA/√Hz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["+INA", "+INB"], "minus": ["-INA", "-INB"], "out": ["OUTA", "OUTB"]},
+    "reach": [0, 2.3],
+    "drive": [{"supply": 5, "high": [[0.01, 0], [0.13, 1.2], [0.39, 3.5], [1.2, 10], [5, 22]], "low": [[0.01, 0], [0.1, 1.2], [0.3, 3.7], [1, 11], [5, 21]]}, {"supply": 15, "high": [[0.01, 0], [0.37, 3.6], [1.1, 10.7], [15, 40]], "low": [[0.01, 0], [0.26, 3.6], [0.79, 11.2], [15, 39]]}],
+    "source": "datasheet",
+    "where": "page 8, output swing at 2 kΩ and 600 Ω, and page 9, short-circuit current, at 5 V and 15 V, typical; page 6, common-mode voltage range up to (V+) - 2.3 V at 25 °C"
+  },
+  "guide": [
+    {"text": {"tr": "V+ bacağını 5 V'a, V- bacağını GND'ye bağla, aralarına 100 nF koy.", "en": "Connect V+ to 5 V and V- to GND with 100 nF between them."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "OUTA'yı -INA bacağına bağla: çıkış girişi aynen izler.", "en": "Connect OUTA to -INA: the output follows the input exactly."}, "pins": ["OUTA", "-INA"]},
+    {"text": {"tr": "+INA ile GND arasına 1 µF film kondansatör koy. Potansiyometrenin orta ucunu bir düğmeyle +INA bacağına bağla, dış uçlarını 5 V ve GND'ye. Gerilimi 2,7 V'un altında tut.", "en": "Put a 1 µF film capacitor between +INA and GND. Connect the middle end of a potentiometer to +INA through a push button, its outer ends to 5 V and GND. Keep the voltage below 2.7 V."}, "pins": ["+INA"]},
+    {"text": {"tr": "Düğmeye bas ve bırak. OUTA o anki gerilimi tutar; potansiyometreyi çevirsen de değişmez.", "en": "Press the button and let go. OUTA holds the voltage of that moment; it does not change when you turn the potentiometer."}, "pins": ["OUTA"]},
+    {"text": {"tr": "İkinci yükselteci kullanmıyorsan +INB bacağına iki 10 kΩ ile beslemenin yarısını ver, -INB bacağını OUTB bacağına bağla.", "en": "If you do not use the second amplifier give +INB half the supply through two 10 kΩ and connect -INB to OUTB."}, "pins": ["+INB", "-INB", "OUTB"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LMC660, LMC662 datasheet, Texas Instruments (SNOSC51D, revised February 2024)", "url": "https://www.ti.com/lit/ds/symlink/lmc660.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SNOSC51D, page 2, Figure 4-1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "2 fA (page 6) divided by the charge of one electron gives about 12500 a second. The voltage memory is common practice, not from this sheet; in the air it leaks faster than through the chip."
+  }
+}

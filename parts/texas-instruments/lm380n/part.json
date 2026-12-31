@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm380n",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM380N",
+  "title": {"tr": "Ayarsız 2,5 W ses yükselteci (LM380)", "en": "2.5 W sound amplifier without settings (LM380)"},
+  "category": "sound",
+  "summary": {"tr": "Kazancı içeride 50 olarak ayarlı, neredeyse parçasız çalışan ses yükselteci. LM386'dan güçlüdür: 18 V ile 8 Ω hoparlöre 2,5 W verir. 5 V ile çalışmaz, en az 10 V ister.", "en": "A sound amplifier whose gain of 50 is set inside, so it needs almost no other parts. It is stronger than an LM386: 2.5 W into an 8 Ω speaker at 18 V. It does not run from 5 V, it wants at least 10 V."},
+  "aliases": ["LM380", "380", "LM380N/NOPB", "interkom", "intercom", "2.5 W", "amfi", "amplifikatör", "ses yükselteci", "audio amplifier", "hoparlör", "speaker", "DIP-14"],
+  "size": [8.42, 17.78],
+  "pins": [
+    {"id": "BYPASS", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Beslemeden gelen vızıltıyı azaltır: GND ile arasına 4,7 µF koy, artı ucu bu bacağa.", "en": "It lowers the hum from the supply: put 4.7 µF between it and GND, plus end at this leg."}, "source": "datasheet"}]},
+    {"id": "IN+", "label": "+IN", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "GND'ye göre en çok 0,5 V alır. Kartın pinini doğrudan bağlama; araya potansiyometre koyup kısıkken başla.", "en": "It takes 0.5 V at most, measured from GND. Do not connect a pin of a board directly; use a potentiometer and start with it turned down."}, "source": "datasheet"}]},
+    {"id": "GND1", "label": "GND", "at": [0.4, 6.35], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Isı bacağı. Ortadaki altı bacak içeride GND ile birleşiktir ve çipin ısısını dışarı taşır; altısını da GND'ye bağla.", "en": "A leg for heat. The six legs in the middle are joined with GND inside and carry the heat of the chip away; connect all six to GND."}, "source": "datasheet"}]},
+    {"id": "GND2", "label": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Isı bacağı. Ortadaki altı bacak içeride GND ile birleşiktir ve çipin ısısını dışarı taşır; altısını da GND'ye bağla.", "en": "A leg for heat. The six legs in the middle are joined with GND inside and carry the heat of the chip away; connect all six to GND."}, "source": "datasheet"}]},
+    {"id": "GND3", "label": "GND", "at": [0.4, 11.43], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Isı bacağı. Ortadaki altı bacak içeride GND ile birleşiktir ve çipin ısısını dışarı taşır; altısını da GND'ye bağla.", "en": "A leg for heat. The six legs in the middle are joined with GND inside and carry the heat of the chip away; connect all six to GND."}, "source": "datasheet"}]},
+    {"id": "IN-", "label": "-IN", "at": [0.4, 13.97], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "GND'ye bağla. Ses öbür girişe, +IN bacağına gelir.", "en": "Connect it to GND. The sound goes to the other input, +IN."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 16.51], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Sesin GND'si. Isı bacaklarıyla birlikte GND'ye gider.", "en": "The GND of the sound. It goes to GND together with the legs for heat."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [8.02, 16.51], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Hiç ses yokken beslemenin yarısında durur.", "en": "Without sound it rests at half the supply."}, "source": "datasheet"}]},
+    {"id": "NC1", "label": "NC", "at": [8.02, 13.97], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "GND4", "label": "GND", "at": [8.02, 11.43], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Isı bacağı. Ortadaki altı bacak içeride GND ile birleşiktir ve çipin ısısını dışarı taşır; altısını da GND'ye bağla.", "en": "A leg for heat. The six legs in the middle are joined with GND inside and carry the heat of the chip away; connect all six to GND."}, "source": "datasheet"}]},
+    {"id": "GND5", "label": "GND", "at": [8.02, 8.89], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Isı bacağı. Ortadaki altı bacak içeride GND ile birleşiktir ve çipin ısısını dışarı taşır; altısını da GND'ye bağla.", "en": "A leg for heat. The six legs in the middle are joined with GND inside and carry the heat of the chip away; connect all six to GND."}, "source": "datasheet"}]},
+    {"id": "GND6", "label": "GND", "at": [8.02, 6.35], "kind": "ground", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Isı bacağı. Ortadaki altı bacak içeride GND ile birleşiktir ve çipin ısısını dışarı taşır; altısını da GND'ye bağla.", "en": "A leg for heat. The six legs in the middle are joined with GND inside and carry the heat of the chip away; connect all six to GND."}, "source": "datasheet"}]},
+    {"id": "NC2", "label": "NC", "at": [8.02, 3.81], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "VS", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "danger", "text": {"tr": "10 V ile 22 V arası ister; 22 V'un üstü çipi bozabilir.", "en": "It wants 10 V to 22 V; more than 22 V can destroy the chip."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "GND ile arasına 100 nF ve 470 µF koy.", "en": "Put 100 nF and 470 µF between it and GND."}, "source": "datasheet"}]}
+  ],
+  "joined": [["GND", "GND1", "GND2", "GND3", "GND4", "GND5", "GND6"]],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 8.89], "pins": 14, "text": ["LM380N"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Ortadaki altı bacak soğutucu gibi çalışır: ısıyı karttaki bakıra verir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. The six legs in the middle work like a heat sink: they pass the heat on to the copper of the board."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 10, "source": "datasheet", "where": "page 3, Electrical Characteristics, supply voltage, min"},
+    "supplyVoltsMax": {"value": 22, "source": "datasheet", "where": "page 3, Electrical Characteristics, supply voltage, max", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 25, "source": "datasheet", "where": "page 3, Electrical Characteristics, quiescent supply current, max (7 mA typical) at 18 V", "when": {"tr": "Ses yokken en çok. Ses yükseldikçe çok daha fazla akım çeker.", "en": "At most, without sound. With louder sound it draws much more."}},
+    "ioVoltsMax": {"value": 0.5, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, input voltage ±0.5 V", "when": {"tr": "Girişler için kesin üst sınır, GND'ye göre; eksi yönde de aynıdır.", "en": "The absolute upper edge for the inputs, measured from GND; the same holds below GND."}},
+    "ioMilliampsMax": {"value": 1300, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, peak current 1.3 A", "when": {"tr": "Çıkış için kesin üst sınırdır.", "en": "The absolute upper edge for the output."}},
+    "powerWattsMax": {"value": 8.3, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, package dissipation of the 14-pin PDIP", "when": {"tr": "Yalnız orta bacaklar iyi soğutulursa. Bu ısıya giden güçtür, ses gücü değil.", "en": "Only if the legs in the middle are cooled well. This is the power that turns into heat, not the sound."}},
+    "bandwidthKilohertz": {"value": 100, "source": "datasheet", "where": "page 3, Electrical Characteristics, bandwidth at 2 W into 8 Ω, typical 100 kHz", "when": {"tr": "Bu çip hep 50 kat büyütür ve bu değer o hâldeyken geçerlidir.", "en": "This chip always makes the signal 50 times larger, and the value holds while it does that."}}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["VOUT"]},
+    "gain": 50,
+    "drive": [{"supply": 18, "high": [[2, 875], [18, 1300]], "low": [[2, 875], [18, 1300]]}],
+    "source": "datasheet",
+    "where": "page 3, Electrical Characteristics, voltage gain 50, output voltage swing 14 V peak to peak with 8 Ω and short-circuit current 1.3 A, typical at 18 V"
+  },
+  "guide": [
+    {"text": {"tr": "VS bacağını 12 V'luk adaptörün artısına, bütün GND bacaklarını GND'ye bağla. VS ile GND arasına 100 nF ve 470 µF koy.", "en": "Connect VS to the plus of a 12 V supply and all GND legs to GND. Put 100 nF and 470 µF between VS and GND."}, "pins": ["VS", "GND", "GND1", "GND2", "GND3", "GND4", "GND5", "GND6"]},
+    {"text": {"tr": "Sesi 10 kΩ potansiyometrenin üst ucuna, orta ucunu +IN bacağına, alt ucunu GND'ye bağla. -IN de GND'ye gider.", "en": "Connect the sound to the upper end of a 10 kΩ potentiometer, its middle to +IN and its lower end to GND. -IN goes to GND too."}, "pins": ["IN+", "IN-"]},
+    {"text": {"tr": "Hoparlörü 470 µF ile VOUT bacağına bağla; artı uç VOUT'ta. Doğrudan bağlarsan hoparlörden sürekli akım geçer.", "en": "Connect the speaker to VOUT through 470 µF with the plus end at VOUT. Connected directly a steady current flows through the speaker."}, "pins": ["VOUT"]},
+    {"text": {"tr": "VOUT ile GND arasına 2,7 Ω ve ona seri 100 nF koy; çıkışın kendi kendine salınmasını önler.", "en": "Put 2.7 Ω in series with 100 nF between VOUT and GND; it keeps the output from swinging by itself."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Sesi yavaşça aç. Çip elini yakacak kadar ısınıyorsa orta bacaklara geniş bakır ya da soğutucu ekle.", "en": "Turn the sound up slowly. If the chip gets too hot to touch add wide copper or a heat sink to the legs in the middle."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM380 datasheet, Texas Instruments (SNAS546C, revised April 2013)", "url": "https://www.ti.com/lit/ds/symlink/lm380.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SNAS546C, page 1, Figure 1 (14-pin PDIP, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The order number is LM380N/NOPB; the LM380N-8 has 8 legs in another order. The 2.7 Ω, 100 nF and 500 µF are in Figure 16 on page 7. The strength of the output below 875 mA is a straight line from zero. The calculation does not know the heat."
+  }
+}

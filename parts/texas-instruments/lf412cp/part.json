@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lf412cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LF412CP",
+  "title": {"tr": "Fabrikada ayarlanmış ikili JFET yükselteç (LF412)", "en": "Dual JFET amplifier trimmed in the factory (LF412)"},
+  "category": "chip",
+  "summary": {"tr": "TL072'nin yerine geçen, sıfır hatası fabrikada ayarlanmış ikili yükselteç: tipik hata 0,125 mV. Çıkışı uçlara 0,05 V yaklaşır ve bir kulaklığı bile sürer. Girişi neredeyse hiç akım çekmez.", "en": "A dual amplifier that takes the place of a TL072 and whose zero error is trimmed in the factory: typically 0.125 mV. Its output comes within 0.05 V of the ends and can even drive headphones. The input takes almost no current."},
+  "aliases": ["LF412", "412", "LF412C", "LF412CN", "JFET", "BI-FET", "kulaklık", "headphones", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "1OUT", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,9 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.9 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "1IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 1. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "1IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "caution", "text": {"tr": "1. yükseltecin artı girişi. Sinyal buraya gelir. VCC- bacağından en az 3,5 V yüksek, VCC+ bacağından en az 0,5 V düşük kalmalı.", "en": "The plus input of amplifier 1. The signal goes here. It must stay at least 3.5 V above VCC- and 0.5 V below VCC+."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "2IN+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin artı girişi. Bu yükselteci kullanmıyorsan burayı GND'ye, 2IN- bacağını 2OUT bacağına bağla.", "en": "The plus input of amplifier 2. If you do not use this amplifier connect this leg to GND and 2IN- to 2OUT."}, "source": "datasheet"}]},
+    {"id": "2IN-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 2. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "2OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,9 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.9 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "±3,5 V'tan başlar, yani toplam en az 7 V ister. İki 9 V pille (±9 V) çalıştır.", "en": "It starts at ±3.5 V, so it wants at least 7 V in total. Run it from two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LF412CP"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Bir ölçü aletinin ibresi gibi, daha fabrikadan çıkarken sıfıra getirilmiştir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Like the needle of a meter, it was set to zero before it left the factory."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 7, "source": "datasheet", "where": "page 4, section 5.2, Recommended Operating Conditions, supply voltage ±3.5 V, min", "when": {"tr": "VCC+ ile VCC- arasında, yani ±3,5 V.", "en": "Between VCC+ and VCC-, that is ±3.5 V."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 4, section 5.2, Recommended Operating Conditions, supply voltage ±18 V, max; the same value in section 5.1, Absolute Maximum Ratings", "when": {"tr": "VCC+ ile VCC- arasında, yani ±18 V. Hem önerilen hem kesin üst sınırdır.", "en": "Between VCC+ and VCC-, that is ±18 V. Both the recommended and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 6.8, "source": "datasheet", "where": "page 4, section 5.3, supply current per amplifier 3.4 mA max (0.56 mA typical)", "when": {"tr": "İki yükselteç birlikte, ±15 V'ta ve çıkışlar boştayken en çok; tipik değer 1,1 mA'dir.", "en": "Both amplifiers together, at most, at ±15 V with nothing at the outputs; 1.1 mA are typical."}},
+    "ioVoltsMax": {"value": 30, "ofSupply": 1, "source": "datasheet", "where": "page 4, section 5.1, Absolute Maximum Ratings, input voltage ±15 V, on the minus side not beyond the minus supply", "when": {"tr": "Girişler için, VCC- bacağına göre kesin üst sınır: besleme gerilimi, en çok 30 V.", "en": "The absolute upper edge for the inputs, measured from VCC-: the supply voltage, 30 V at most."}},
+    "bandwidthKilohertz": {"value": 4500, "source": "datasheet", "where": "page 5, unity-gain bandwidth, typical 4.5 MHz"},
+    "noiseNanovolts": {"value": 18, "source": "datasheet", "where": "page 5, equivalent input noise voltage at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.002, "source": "datasheet", "where": "page 5, equivalent input noise current at 1 kHz, typical 2 fA/√Hz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["1IN+", "2IN+"], "minus": ["1IN-", "2IN-"], "out": ["1OUT", "2OUT"]},
+    "reach": [3.5, 0.5],
+    "drive": [{"supply": 30, "high": [[0.05, 1.5], [0.5, 20], [1.2, 40], [1.9, 60], [3, 80], [5, 90], [10, 96]], "low": [[0.05, 1.5], [0.5, 20], [1, 40], [1.7, 60], [3, 80], [8, 88]]}],
+    "source": "datasheet",
+    "where": "page 4, output voltage swing ±14.95 V at 10 kΩ, and page 6, Figures 5-1 and 5-2 (output voltage against output current, 25 °C), typical at ±15 V; page 4, common-mode input voltage range -11.5 V to 14.5 V, typical at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç VCC+, alt uç VCC- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to VCC+, the lower end to VCC-."}, "pins": ["VCC+", "VCC-"]},
+    {"text": {"tr": "Müzik kaynağının sol kanalını 1 µF ile 1IN+ bacağına bağla, 1IN+ ile GND arasına 100 kΩ koy. Sağ kanal için 2IN+ ile aynısını yap.", "en": "Connect the left channel of a music source to 1IN+ through 1 µF and put 100 kΩ between 1IN+ and GND. Do the same with 2IN+ for the right channel."}, "pins": ["1IN+", "2IN+"]},
+    {"text": {"tr": "Her yükseltecin çıkışını kendi eksi girişine bağla. Kazanç 1 olur.", "en": "Connect the output of each amplifier to its own minus input. The gain is 1."}, "pins": ["1OUT", "1IN-", "2OUT", "2IN-"]},
+    {"text": {"tr": "1OUT ve 2OUT bacaklarından birer 47 Ω ile kulaklığın sol ve sağ kanalına git, kulaklığın ortak ucunu GND'ye bağla. Sesi önce en kısıkta aç.", "en": "Go from 1OUT and 2OUT through 47 Ω each to the left and right channel of the headphones and connect their common end to GND. Start with the sound turned right down."}, "pins": ["1OUT", "2OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LF412 datasheet, Texas Instruments (SLOS010C, revised August 2026)", "url": "https://www.ti.com/lit/ds/symlink/lf412.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLOS010C, page 3, Figure 4-1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Table 4-1 on page 3 gives other numbers for legs 5 to 8 and swaps the names of the supply; the drawing above it is right. Headphones are named among the uses on page 1; the circuit is common practice."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm350t",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM350T",
+  "title": {"tr": "3 A veren ayarlı regülatör (LM350T)", "en": "Adjustable regulator for 3 A (LM350T)"},
+  "category": "power",
+  "summary": {"tr": "LM317T gibi iki dirençle ayarlanan ama iki katı akım, 3 A veren parça. Kendi ayarlı masa güç kaynağını yapmak için uygundur. Az akımda da hep 10 mA çekilmesini ister; bu yüzden ayar direnci daha küçüktür.", "en": "Like the LM317T it is set with two resistors, but it gives twice the current, 3 A. It suits a bench supply of your own. It wants 10 mA to be drawn all the time, so its setting resistor is smaller."},
+  "aliases": ["LM350", "350", "LM350T/NOPB", "LM350-N", "LM150", "ayarlı regülatör", "adjustable regulator", "güç kaynağı", "bench supply", "3A", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "ADJ", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "notes": [{"level": "info", "text": {"tr": "Ayar bacağı. OUT ile arasına R1, GND ile arasına R2 konur.", "en": "The adjusting leg. R1 goes between it and OUT, R2 between it and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "R1'i 120 Ω'dan büyük seçme. Çıkıştan hep 10 mA geçmeli, bunu R1 sağlar. LM317T'nin 240 Ω'u burada büyük kalır.", "en": "Do not make R1 bigger than 120 Ω. 10 mA have to leave the output all the time and R1 takes care of that. The 240 Ω of an LM317T are too big here."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "adjustable": {"pin": "ADJ", "volts": 1.25}, "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "danger", "text": {"tr": "Bir kart ya da sensör bağlamadan önce buradaki gerilimi multimetreyle ölç. Yanlış bir direnç, çıkışı giriş gerilimine yaklaştırabilir.", "en": "Measure the voltage here with a multimeter before you connect a board or a sensor. A wrong resistor can bring the output close to the input voltage."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt da bu bacağa bağlıdır. GND'ye ya da başka bir metale değmesin.", "en": "The metal back is connected to this leg too. Do not let it touch GND or other metal."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "İstediğin çıkıştan en az 3 V fazlasını ver.", "en": "Give it at least 3 V more than the output you want."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına 0,1 µF koy.", "en": "Put 0.1 µF between IN and GND if the supply is far away."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM350T"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "OUT ile ADJ arasında hep yaklaşık 1,25 V tutar. İki direnç bu gerilimi büyütür: bir makastaki küçük hareketin uçta büyümesi gibi.", "en": "It always keeps about 1.25 V between OUT and ADJ. The two resistors enlarge this voltage, the way a small movement at the joint of scissors gets larger at the tips."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.25, "source": "datasheet", "where": "page 3, reference voltage 1.25 V typical, given for 3 V ≤ (VIN − VOUT) ≤ 35 V; worked out: 1.25 V + 3 V", "when": {"tr": "En düşük çıkış (1,25 V) için hesaplandı. Daha yüksek çıkışta giriş de artmalı: çıkış + 3 V.", "en": "Worked out for the lowest output (1.25 V). A higher output needs a higher input: output + 3 V."}},
+    "supplyVoltsMax": {"value": 35, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input-output voltage differential +35 V", "when": {"tr": "Kesin üst sınırdır, IN ile OUT arasındaki fark için. Isınmasın diye 15 V'u geçmemen iyi olur.", "en": "The absolute upper edge for the difference between IN and OUT. To keep it cool it is better not to go above 15 V."}},
+    "dropoutVolts": {"value": 3, "source": "datasheet", "where": "page 3, reference voltage given for 3 V ≤ (VIN − VOUT) ≤ 35 V", "when": {"tr": "Üretici ayarın doğru kalmasını bu farktan itibaren garanti eder.", "en": "From this difference on the maker guarantees that the setting stays right."}},
+    "railMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, features: guaranteed 3 A output current; page 3, current limit at VIN − VOUT ≤ 10 V, min 3.0 A", "when": {"tr": "Yalnız iyi bir soğutucuyla. Isı 25 W'ı geçmemeli.", "en": "Only with a good heat sink. The heat must stay below 25 W."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, OUT, IN. Sıra LM317T ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: ADJ, OUT, IN. The order is the same as on an LM317T."}, "pins": ["ADJ", "OUT", "IN"]},
+    {"text": {"tr": "15 V'luk güçlü bir adaptörün artısını IN'e bağla. R1 = 120 Ω'u OUT ile ADJ arasına koy.", "en": "Connect the plus of a strong 15 V adapter to IN. Put R1 = 120 Ω between OUT and ADJ."}, "pins": ["IN", "OUT", "ADJ"]},
+    {"text": {"tr": "R2 olarak ADJ ile GND arasına 1 kΩ potansiyometre bağla. Çıkış = 1,25 V × (1 + R2 ÷ R1), yani 1,25 V ile yaklaşık 11,7 V arasında ayarlanır.", "en": "As R2 connect a 1 kΩ potentiometer between ADJ and GND. Output = 1.25 V × (1 + R2 ÷ R1), so you can set 1.25 V to about 11.7 V."}, "pins": ["ADJ"]},
+    {"text": {"tr": "IN ile GND arasına 0,1 µF, OUT ile GND arasına 25 µF ya da daha büyük bir elektrolitik koy.", "en": "Put 0.1 µF between IN and GND and an electrolytic capacitor of 25 µF or more between OUT and GND."}, "pins": ["IN", "OUT"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − çıkış) × akım. 15 V'tan 12 V yaparken 2 A için 6 W, 5 V yaparken aynı akım için 20 W eder. Düşük çıkışta akımı az tut.", "en": "Work out the heat: (input − output) × current. From 15 V to 12 V with 2 A it is 6 W, to 5 V with the same current 20 W. Keep the current small at a low output."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM150, LM350-N, LM350A 3-amp adjustable regulators datasheet, Texas Instruments (SNVS772B, revised March 2013)", "url": "https://www.ti.com/lit/ds/symlink/lm350-n.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = OUT: TI datasheet SNVS772B, page 1, Figure 2 (TO-220, front view: ADJ, VOUT, VIN). Print: page 17. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 10 mA are the highest minimum load in the table (page 3, 3.5 mA typical), the 120 Ω are named on page 8. The 25 W hold for the TO-220 package (page 3, note 1). The 25 µF replace 1 µF tantalum (page 6)."
+  }
+}

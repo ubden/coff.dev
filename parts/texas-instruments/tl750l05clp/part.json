@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tl750l05clp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TL750L05CLP",
+  "title": {"tr": "Araç tipi küçük 5 V regülatör (TL750L05C)", "en": "Small 5 V regulator for vehicles (TL750L05C)"},
+  "category": "power",
+  "summary": {"tr": "L78L05'in yerine takılabilen küçük regülatör: 7 V yerine 6 V giriş yeter ve 150 mA verir. Ters bağlanan pile dayanır. Çıkışına tantal kondansatör ister; yanlış kondansatörle titreyebilir.", "en": "A small regulator that fits where an L78L05 sits: 6 V at the input are enough in place of 7 V and it gives 150 mA. It stands a battery connected the wrong way round. It asks for a tantalum capacitor at its output; with the wrong one it may swing."},
+  "aliases": ["TL750L05", "TL750L", "750L05C", "TL750", "L78L05", "LDO", "low dropout", "5V", "150mA", "araç", "car", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUTPUT", "at": [0.31, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUTPUT ile COMMON arasına 10 µF tantal kondansatör koy. Üretici seri direncinin 0,4 Ω'un altında olmasını ister; sıradan küçük bir elektrolitikte bu değer daha büyük olabilir.", "en": "Put a 10 µF tantalum capacitor between OUTPUT and COMMON. The maker wants its series resistance below 0.4 Ω; in an ordinary small electrolytic it may be larger."}, "source": "datasheet"}]},
+    {"id": "COMMON", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND bacağı. Pilin eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The GND leg. The minus of the battery and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "INPUT", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "6 V ile 26 V arasında ver. 5 V'luk USB'den 5 V çıkmaz.", "en": "Give it 6 V to 26 V. You do not get 5 V from the 5 V of USB."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "INPUT ile COMMON arasına 0,1 µF koy.", "en": "Put 0.1 µF between INPUT and COMMON."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["750L05C"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Araç elektriği düzgün değildir, motor çalışırken gerilim sıçrar. Bu parça 60 V'luk kısa sıçramalarda kendini korur.", "en": "The electricity in a vehicle is rough, the voltage jumps while the motor starts. This part protects itself during short jumps of 60 V."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 3, Recommended Operating Conditions, input voltage of the TL75xL05, min", "when": {"tr": "Çıkışın 5 V'ta kalması için.", "en": "So that the output stays at 5 V."}},
+    "supplyVoltsMax": {"value": 26, "source": "datasheet", "where": "page 3, Recommended Operating Conditions, input voltage of the TL75xL05, max; also Absolute Maximum Ratings, continuous input voltage", "when": {"tr": "Hem önerilen hem kesin üst sınırdır, sürekli giriş için.", "en": "Both the recommended and the absolute upper edge for a steady input."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "page 4, TL75xL05, quiescent current at IO = 150 mA, max (10 mA typical; 2 mA max at 10 mA)", "when": {"tr": "150 mA verirken en çok. 10 mA verirken en çok 2 mA.", "en": "At most, while it gives 150 mA. While it gives 10 mA it is 2 mA at most."}},
+    "dropoutVolts": {"value": 0.6, "source": "datasheet", "where": "page 4, TL75xL05, dropout voltage at IO = 150 mA, max (no typical value given; 0.2 V max at 10 mA)", "when": {"tr": "En yüksek değer, 150 mA çekilirken. 10 mA'de en çok 0,2 V.", "en": "Highest value while 150 mA are drawn. At 10 mA it is 0.2 V at most."}},
+    "railMilliampsMax": {"value": 150, "source": "datasheet", "where": "page 3, Recommended Operating Conditions, output current, max", "when": {"tr": "6 V girişle. 9 V pille 100 mA'de 0,4 W ısı çıkar; çip 56 °C ısınır.", "en": "With 6 V at the input. With a 9 V battery 100 mA make 0.4 W of heat; the chip gets 56 °C hotter."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: OUTPUT, COMMON, INPUT. Sıra L78L05 ile aynıdır.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: OUTPUT, COMMON, INPUT. The order is the same as on an L78L05."}, "pins": ["OUTPUT", "COMMON", "INPUT"]},
+    {"text": {"tr": "9 V pilin artısını INPUT'a, eksisini COMMON'a bağla.", "en": "Connect the plus of a 9 V battery to INPUT and its minus to COMMON."}, "pins": ["INPUT", "COMMON"]},
+    {"text": {"tr": "OUTPUT ile COMMON arasına 10 µF tantal koy; artı işaretli bacağı OUTPUT'a gelsin. Ters takılan tantal kondansatör yanabilir.", "en": "Put a 10 µF tantalum capacitor between OUTPUT and COMMON with the leg marked plus at OUTPUT. A tantalum capacitor put in backwards can burn."}, "pins": ["OUTPUT", "COMMON"]},
+    {"text": {"tr": "Sensörünü ve küçük kartını OUTPUT ile COMMON arasına bağla. Pil 6 V'a inene kadar çıkış 5 V'ta kalır.", "en": "Connect your sensor and small board between OUTPUT and COMMON. The output stays at 5 V until the battery is down to 6 V."}, "pins": ["OUTPUT", "COMMON"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 9 V ve 0,05 A için 4 × 0,05 = 0,2 W eder; çip yaklaşık 28 °C ısınır.", "en": "Work out the heat: (input − 5) × current. For 9 V and 0.05 A it is 4 × 0.05 = 0.2 W; the chip gets about 28 °C hotter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TL750L, TL751L series low-dropout voltage regulators datasheet, Texas Instruments (SLVS017U, revised September 2009)", "url": "https://www.ti.com/lit/ds/symlink/tl750l.pdf", "accessed": "2026-12-31"},
+    {"id": "l78l", "title": "L78L positive voltage regulators datasheet, STMicroelectronics (DS0424, Rev. 30, August 2024)", "url": "https://www.st.com/resource/en/datasheet/l78l.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SLVS017U, page 1 (TO-92, shown there from above). Print: page 2, ordering information. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The capacitor values are on page 4, the range of 0.024 to 0.4 Ω in Figure 1 on page 6. The heat comes from 140 °C/W (page 3). That ordinary electrolytics may have more resistance and that a reversed tantalum may burn is general knowledge."
+  }
+}

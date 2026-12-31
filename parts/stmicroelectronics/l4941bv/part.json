@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l4941bv",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L4941BV",
+  "title": {"tr": "6 V'tan 1 A veren 5 V regülatör (L4941BV)", "en": "5 V regulator that gives 1 A from 6 V (L4941BV)"},
+  "category": "power",
+  "summary": {"tr": "6 V girişle 1 A verebilen 5 V regülatör. 6 V'luk kuru aküyle çalışan bir oyuncak arabada kartı besler; 7805 orada yalnız 4 V kadar çıkarırdı. Girişi 14 V'u geçmesin.", "en": "A 5 V regulator that can give 1 A with 6 V at its input. In a toy car with a 6 V lead battery it feeds the board; a 7805 would only bring out about 4 V there. Keep its input below 14 V."},
+  "aliases": ["L4941", "4941", "L4941B", "7805", "LDO", "low dropout", "5V", "1A", "6V akü", "6V battery", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "6 V ile 14 V arasında ver. 12 V'luk akü dolarken 14 V'u aşabilir; orada kullanma.", "en": "Give it 6 V to 14 V. A 12 V battery may go above 14 V while it is charged; do not use it there."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 0,1 µF koy.", "en": "Put 0.1 µF between IN and GND."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasına 22 µF elektrolitik ya da tantal koy; üretici değerleri bununla verir. Az fark isteyen regülatörler çıkış kondansatörü olmadan titreyebilir.", "en": "Put 22 µF, electrolytic or tantalum, between OUT and GND; the maker gives the values with it. Regulators that need little difference may swing without an output capacitor."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["L4941BV"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Giriş ile çıkış arasında yalnız 1 V varken 1 A'de 1 W ısı çıkar. Aynı işi 9 V'luk adaptörle yaparsan 4 W olur; düşük giriş burada kazançtır.", "en": "With only 1 V between input and output 1 A makes 1 W of heat. Do the same job with a 9 V adapter and it is 4 W; a low input is a gain here."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 7, Table 3, output voltage 4.8 to 5.2 V for IO = 5 mA to 1 A, VI = 6 to 14 V", "when": {"tr": "Çıkışın 5 V'ta kalması için, 1 A'e kadar.", "en": "So that the output stays at 5 V, up to 1 A."}},
+    "supplyVoltsMax": {"value": 14, "source": "datasheet", "where": "page 7, Table 3, output voltage given for VI = 6 to 14 V; page 5, Table 1, Absolute maximum ratings, 30 V", "when": {"tr": "Çıkışın garanti edildiği aralığın üst ucu. 30 V kesin üst sınırdır.", "en": "The top end of the range in which the output is guaranteed. 30 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 40, "source": "datasheet", "where": "page 7, Table 3, quiescent current at IO = 1 A, VI = 6 V, max (20 mA typical; 8 mA max at 5 mA)", "when": {"tr": "1 A verirken en çok. Az akım verirken en çok 8 mA.", "en": "At most, while it gives 1 A. With a small load 8 mA at most."}},
+    "dropoutVolts": {"value": 0.45, "source": "datasheet", "where": "page 7, Table 3, dropout voltage at IO = 1 A, typical (0.7 V max; 0.25 V typical at 0.5 A)", "when": {"tr": "Tipik değer, 1 A çekilirken. 0,5 A'de 0,25 V.", "en": "Typical value while 1 A is drawn. At 0.5 A it is 0.25 V."}},
+    "railMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 7, Table 3, output voltage given for IO = 5 mA to 1 A", "when": {"tr": "Yalnız soğutucuyla. 6 V girişle bile 1 W ısı çıkar; çip soğutucusuz 50 °C ısınır.", "en": "Only with a heat sink. Even with 6 V at the input it makes 1 W of heat; without a heat sink the chip gets 50 °C hotter."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on a 7805."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "6 V'luk kuru akünün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 6 V lead battery to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 22 µF, IN ile GND arasına 0,1 µF koy. 22 µF'ın eksi bacağı GND'ye gelir.", "en": "Put 22 µF between OUT and GND and 0.1 µF between IN and GND. The minus leg of the 22 µF goes to GND."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "Kartı ve alıcıyı OUT ile GND arasına, motorları doğrudan aküye bağla. Akü yaklaşık 5,5 V'a inince çıkış da düşmeye başlar.", "en": "Connect the board and the receiver between OUT and GND and the motors straight to the battery. When the battery is down to about 5.5 V the output starts to fall too."}, "pins": ["OUT", "GND"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L4941 very low drop 1 A regulator datasheet, STMicroelectronics (Rev. 5, September 2006)", "url": "https://www.st.com/resource/en/datasheet/l4941.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: ST datasheet L4941, page 4, Figure 2 (TO-220, top view). The print is the order number. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 4 V of a 7805 are 6 V minus its typical 2 V. The sheet measures with 0.1 µF and 22 µF (page 7) but names no smallest capacitor. The heat comes from 50 °C/W (page 5). That a lead battery may go above 14 V while charging is general knowledge."
+  }
+}

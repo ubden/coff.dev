@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "analog-devices/lt1021dcn8-5",
+  "kind": "part",
+  "brand": "Analog Devices",
+  "name": "LT1021DCN8-5",
+  "title": {"tr": "Kesin 5 V referans (LT1021)", "en": "Exact 5 V reference (LT1021)"},
+  "category": "power",
+  "summary": {"tr": "Ölçüm aletlerinin çipi: 9 V ya da 12 V'tan en çok yüzde 1 hatayla 5 V verir ve sıcaklık değişince neredeyse hiç kaymaz. 7805 de 5 V verir ama 4,8 V da olabilir 5,2 V da. Karşılığında yalnız 10 mA verir ve en az 7,2 V ister.", "en": "A chip for measuring tools: from 9 V or 12 V it gives 5 V with an error of 1 percent at most and hardly moves when the temperature changes. A 7805 gives 5 V too, but it may be 4.8 V or 5.2 V. In return this one gives only 10 mA and wants at least 7.2 V."},
+  "aliases": ["LT1021", "1021", "LT1021-5", "LT1021DCN8-5#PBF", "5V", "kalibrasyon", "calibration", "gerilim referansı", "voltage reference", "referans", "reference", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "DNC1", "label": "DNC", "at": [0.4, 1.27], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Hiçbir yere bağlama; çipin içine bağlıdır.", "en": "Do not connect it anywhere; it is joined to something inside the chip."}, "source": "datasheet"}]},
+    {"id": "VIN", "at": [0.4, 3.81], "kind": "supply", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "7,2 V ile 40 V arası ister.", "en": "It wants 7.2 V to 40 V."}, "source": "datasheet"}]},
+    {"id": "DNC2", "label": "DNC", "at": [0.4, 6.35], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Hiçbir yere bağlama; çipin içine bağlıdır.", "en": "Do not connect it anywhere; it is joined to something inside the chip."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "TRIM", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "functions": ["Adjust"], "optional": true, "notes": [{"level": "info", "text": {"tr": "İnce ayar bacağı. Boş bırak.", "en": "The leg for the fine trim. Leave it free."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [8.02, 6.35], "kind": "rail", "style": "lead", "side": "right", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "5 V çıkışı. Kondansatör istemez, koyarsan da bozulmaz.", "en": "The 5 V output. It needs no capacitor and does not mind one."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bir kartı bununla besleme. 10 mA'den fazlası için regülatör kullan.", "en": "Do not feed a board from it. Use a regulator for more than 10 mA."}, "source": "datasheet"}]},
+    {"id": "DNC3", "label": "DNC", "at": [8.02, 3.81], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Hiçbir yere bağlama; çipin içine bağlıdır.", "en": "Do not connect it anywhere; it is joined to something inside the chip."}, "source": "datasheet"}]},
+    {"id": "DNC4", "label": "DNC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Hiçbir yere bağlama; çipin içine bağlıdır.", "en": "Do not connect it anywhere; it is joined to something inside the chip."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LT1021", "DCN8-5"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Mutfak saatine göre laboratuvar saati gibidir: aynı şeyi gösterir ama çok daha kesin.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is what a laboratory clock is to a kitchen clock: it shows the same, only much more exactly."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 7.2, "source": "datasheet", "where": "page 3, Electrical Characteristics LT1021-5, given for an input from 7.2 V on", "when": {"tr": "Çıkışın yerinde kalması için.", "en": "So that the output stays in place."}},
+    "supplyVoltsMax": {"value": 40, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input voltage 40 V; page 3, line regulation given up to 40 V", "when": {"tr": "Hem değer verilen aralığın ucu hem kesin üst sınırdır.", "en": "Both the end of the range with given values and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 1.2, "source": "datasheet", "where": "page 3, supply current in series mode at 25 °C, max (0.8 mA typical)", "when": {"tr": "Çıkış boştayken en çok, 25 °C'de.", "en": "At most, with nothing at the output, at 25 °C."}},
+    "dropoutVolts": {"value": 2.2, "source": "datasheet", "where": "page 3, worked out: the lowest input with given values, 7.2 V, less 5 V", "when": {"tr": "Üreticinin değer verdiği en düşük girişten hesaplandı.", "en": "Worked out from the lowest input the maker gives values for."}},
+    "railMilliampsMax": {"value": 10, "source": "datasheet", "where": "page 3, load regulation given for a sourcing current from 0 to 10 mA", "when": {"tr": "Kesinlik bu akıma kadar garanti edilir.", "en": "The exactness is guaranteed up to this current."}}
+  },
+  "guide": [
+    {"text": {"tr": "9 V pilin artısını VIN'e, eksisini GND'ye bağla. DNC yazan dört bacağı boş bırak.", "en": "Connect plus of a 9 V battery to VIN and minus to GND. Leave the four legs named DNC free."}, "pins": ["VIN", "GND", "DNC1", "DNC2", "DNC3", "DNC4"]},
+    {"text": {"tr": "Multimetreyi VOUT ile GND arasına koy: 4,95 V ile 5,05 V arasında bir değer görmelisin.", "en": "Put the multimeter between VOUT and GND: you should see a value between 4.95 V and 5.05 V."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Ölçüm köprüsü kur: VOUT → 10 kΩ → NTC → GND. Gerilim yalnız sıcaklıkla değişir, pil zayıflasa da değişmez.", "en": "Build a measuring bridge: VOUT → 10 kΩ → NTC → GND. The voltage changes only with the temperature, not with a weak battery."}, "pins": ["VOUT"]},
+    {"text": {"tr": "Pil 7,2 V'un altına inince çıkışa artık güvenme.", "en": "When the battery falls below 7.2 V do not trust the output any more."}, "pins": ["VIN"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LT1021 datasheet, Analog Devices (LT 1021fc)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/1021fc.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Analog Devices datasheet LT 1021fc, page 2 (N8 package, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The order number is LT1021DCN8-5#PBF. The output can also take in 10 mA; the calculation only lets it give. The voltage it loses is worked out from the lowest input, not measured. The 7805 values are those of the L7805CV here. The maker's address did not answer; the second reading used a copy of the same revision."
+  }
+}

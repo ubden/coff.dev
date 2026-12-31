@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/tda2050",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "TDA2050",
+  "title": {"tr": "TDA2030A'nın güçlü kardeşi, 28 W (TDA2050)", "en": "The strong brother of the TDA2030A, 28 W (TDA2050)"},
+  "category": "sound",
+  "summary": {"tr": "Bacakları TDA2030A ile aynıdır ama daha yüksek besleme ve daha çok akım kaldırır: ±18 V ile 4 Ω hoparlörde 28 W verir. TDA2030A kartını güçlendirmek isteyenler bunu takar. Beslemesi 50 V'u, yani ±25 V'u geçmemelidir.", "en": "It has the legs of a TDA2030A but stands a higher supply and more current: 28 W into 4 Ω at ±18 V. People put it into a TDA2030A board to get more power. Its supply must not go above 50 V, that is ±25 V."},
+  "aliases": ["TDA2050V", "TDA2050A", "2050", "Pentawatt", "28 W", "32 W", "hi-fi", "kit", "amfi kartı", "amplifier board", "amfi", "amplifikatör", "ses yükselteci", "audio amplifier", "hoparlör", "speaker", "TO-220"],
+  "size": [11.2, 24.5],
+  "pins": [
+    {"id": "IN+", "at": [0.52, 24.2], "kind": "input", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Ses buraya gelir. Tek beslemeli devrede bu bacak iki dirençle beslemenin yarısında tutulur.", "en": "The sound goes here. In a circuit with one supply two resistors hold this leg at half the supply."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [3.06, 24.2], "kind": "input", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. OUT ile arasındaki direnç ve GND yolundaki direnç birlikte kazancı belirler.", "en": "The minus input. The resistor to OUT and the one on the way to GND together set the gain."}, "source": "datasheet"}]},
+    {"id": "VS-", "at": [5.6, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Tek beslemede GND'ye, iki uçlu beslemede eksi uca gider.", "en": "It goes to GND with one supply and to the minus end with a supply of two ends."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt bu bacakla birdir. İki uçlu beslemede soğutucuyu kasadan yalıt.", "en": "The metal back is the same as this leg. With a supply of two ends keep the heat sink away from the case."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.14, 24.2], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "caution", "text": {"tr": "Tek beslemede hoparlörü buraya doğrudan bağlama: çıkış beslemenin yarısında durur ve hoparlör yanar. Araya büyük bir kondansatör koy.", "en": "With one supply never connect the speaker straight to this leg: the output rests at half the supply and burns the speaker. Put a large capacitor in between."}, "source": "datasheet"}]},
+    {"id": "VS+", "at": [10.68, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Toplam 9 V ile 50 V arasında çalışır; 12 V'luk adaptör yeter ama gücü ancak yüksek gerilimde çıkar.", "en": "It works from 9 V to 50 V in total; a 12 V supply is enough, but its power only comes with a high voltage."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bacağın dibine 100 nF, yanına 1000 µF koy.", "en": "Put 100 nF right at the leg and 1000 µF beside it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.6, 7.85], "text": ["TDA2050"], "legs": 5, "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Metal sırt VS- bacağıyla birdir; tek beslemede bu GND'dir. TDA2030A'dan büyük bir soğutucu ister. Beş bacağı birbirine yakındır; breadboard için dikkatle bükmek gerekir.", "en": "The metal back is the same as VS-; with one supply that is GND. It wants a larger heat sink than a TDA2030A. Its five legs stand close together; for a breadboard bend them carefully."}},
+    {"use": "leg", "at": [0.52, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [3.06, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.6, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [8.14, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [10.68, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 9, "source": "datasheet", "where": "page 3, table 4, Electrical characteristics, supply voltage range ±4.5 V, min", "when": {"tr": "VS+ ile VS- arasında, yani ±4,5 V.", "en": "Between VS+ and VS-, that is ±4.5 V."}},
+    "supplyVoltsMax": {"value": 50, "source": "datasheet", "where": "page 3, table 4, Electrical characteristics, supply voltage range ±25 V, max; the same value in the Absolute maximum ratings on page 2", "when": {"tr": "VS+ ile VS- arasında, yani ±25 V. Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Between VS+ and VS-, that is ±25 V. Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 90, "source": "datasheet", "where": "page 3, table 4, Electrical characteristics, quiescent drain current at ±25 V, max (55 mA typical)", "when": {"tr": "Ses yokken en çok, ±25 V'ta. ±4,5 V'ta en çok 50 mA'dir.", "en": "At most, without sound, at ±25 V. At ±4.5 V it is 50 mA at most."}},
+    "ioMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 2, Absolute maximum ratings, output peak current 5 A, internally limited", "when": {"tr": "Çıkış için kesin üst sınırdır; çip akımı burada kendisi kısar.", "en": "The absolute upper edge for the output; the chip limits the current there itself."}},
+    "powerWattsMax": {"value": 25, "source": "datasheet", "where": "page 2, Absolute maximum ratings, power dissipation with the case at 75 °C", "when": {"tr": "Yalnız gövdeyi 75 °C'de tutan bir soğutucuyla. Bu ısıya giden güçtür, ses gücü değil.", "en": "Only with a heat sink that keeps the case at 75 °C. This is the power that turns into heat, not the sound."}}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "drive": [{"supply": 36, "high": [[1, 2120], [3, 3740], [36, 5000]], "low": [[1, 2120], [3, 3740], [36, 5000]]}],
+    "source": "datasheet",
+    "where": "worked back from page 3, output power at ±18 V with 0.5 % distortion: 18 W into 8 Ω and 28 W into 4 Ω, typical, and page 2, output peak current 5 A"
+  },
+  "guide": [
+    {"text": {"tr": "VS+ bacağını adaptörün artısına, VS- bacağını GND'ye bağla. Bacakların dibine 100 nF, yanına 1000 µF koy.", "en": "Connect VS+ to the plus of the supply and VS- to GND. Put 100 nF right at the legs and 1000 µF beside it."}, "pins": ["VS+", "VS-"]},
+    {"text": {"tr": "Artı ile GND arasına iki 22 kΩ seri bağla. Orta noktayı 100 µF ile GND'ye, üçüncü bir 22 kΩ ile IN+ bacağına bağla.", "en": "Connect two 22 kΩ in series between plus and GND. Connect the middle through 100 µF to GND and through a third 22 kΩ to IN+."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT ile IN- arasına 22 kΩ, IN- ile GND arasına 680 Ω ve ona seri 22 µF koy. Kazanç 33 olur.", "en": "Put 22 kΩ between OUT and IN- and 680 Ω in series with 22 µF between IN- and GND. The gain is 33."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "Hoparlörü 1000 µF ile OUT bacağına bağla. OUT ile GND arasına 2,2 Ω ve ona seri 0,47 µF ekle.", "en": "Connect the speaker to OUT through 1000 µF. Add 2.2 Ω in series with 0.47 µF between OUT and GND."}, "pins": ["OUT"]},
+    {"text": {"tr": "Sesi 2,2 µF ile IN+ bacağına ver ve kısıkken başla.", "en": "Give the sound to IN+ through 2.2 µF and start with it turned down."}, "pins": ["IN+"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TDA2050 datasheet, STMicroelectronics (Doc ID 1461 Rev 3, August 2011)", "url": "https://www.st.com/resource/en/datasheet/tda2050.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = VS-: ST datasheet Doc ID 1461 Rev 3, page 2, pin connection (top view). The legs are drawn straight at 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "ST has marked the sheet as obsolete, but the chip is still in many kits. The values of the circuit are those of Figure 6 on page 6. The output is worked back from the power; without a load the calculation shows too little loss. Heat and shutdown are not calculated."
+  }
+}

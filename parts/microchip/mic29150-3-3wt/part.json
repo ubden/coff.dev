@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "microchip/mic29150-3-3wt",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "MIC29150-3.3WT",
+  "title": {"tr": "Az fark isteyen 1,5 A 3,3 V regülatör (MIC29150)", "en": "Low-dropout 3.3 V regulator for 1.5 A (MIC29150)"},
+  "category": "power",
+  "summary": {"tr": "5 V'tan 1,5 A'e kadar 3,3 V yapar ve 0,35 V'luk farkla yetinir. LM1086 aynı akımda 1,3 V kadar ister. Uzun kabloda 5 V'un 4,4 V'a düştüğü bir LED panosunda rahat kalan parça budur.", "en": "It makes 3.3 V at up to 1.5 A from 5 V and is content with a difference of 0.35 V, while an LM1086 wants about 1.3 V at the same current. On an LED panel where a long cable turns 5 V into 4.4 V this is the part that stays calm."},
+  "aliases": ["MIC29150", "MIC29150-3.3", "MIC29150-3.3BT", "29150", "LDO", "low dropout", "3.3V", "3V3", "1.5A", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "4,3 V ile 26 V arasında ver.", "en": "Give it 4.3 V to 26 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına 0,1 µF koy.", "en": "Put 0.1 µF between IN and GND if the supply is far away."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Metal sırt da GND'dir.", "en": "The metal back is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 10 µF olmalı; sıradan elektrolitik uygundur. Yalnız seramik kullanırsan çıkış titreyebilir.", "en": "There must be at least 10 µF between OUT and GND; a common electrolytic one is right. With only a ceramic one the output may start to swing."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Hep en az 5 mA çekilmeli. Yoksa çıkış gerilimi yükselebilir.", "en": "At least 5 mA have to be drawn all the time. Otherwise the output voltage may rise."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["29150", "3.3WT"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "LD1117'nin yerine doğrudan takılamaz: orada soldaki bacak GND'dir, burada ise giriştir.", "en": "It does not fit straight into the place of an LD1117: there the left leg is GND, here it is the input."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.3, "source": "datasheet", "where": "page 5, Table 1-1, output voltage given for (VOUT + 1 V) ≤ VIN ≤ 26 V", "when": {"tr": "Çıkışın 3,3 V'ta kalması için, 1,5 A'e kadar.", "en": "So that the output stays at 3.3 V, up to 1.5 A."}},
+    "supplyVoltsMax": {"value": 26, "source": "datasheet", "where": "page 4, operating ratings, maximum operating input voltage; Absolute Maximum Ratings, 60 V for less than 100 ms", "when": {"tr": "Sürekli verilebilecek en yüksek giriş. Isınmasın diye çok daha azını ver.", "en": "The highest input it may have all the time. Give it much less to keep it cool."}},
+    "supplyMilliamps": {"value": 20, "source": "datasheet", "where": "page 5, Table 1-1, ground current of the MIC2915x at IOUT = 750 mA, max (8 mA typical; 22 mA typical at 1.5 A)", "when": {"tr": "0,75 A verirken en çok. Akım arttıkça bu da artar.", "en": "At most, while it gives 0.75 A. It grows with the current you draw."}},
+    "dropoutVolts": {"value": 0.35, "source": "datasheet", "where": "page 5, Table 1-1, dropout voltage of the MIC2915x at IOUT = 1.5 A, typical (600 mV max)", "when": {"tr": "Tipik değer, 1,5 A çekilirken.", "en": "Typical value while 1.5 A is drawn."}},
+    "railMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 1, features: MIC29150 1.5 A; page 5, load regulation up to 1.5 A", "when": {"tr": "Yalnız soğutucuyla. 5 V girişle 1,5 A'de 2,6 W ısı çıkar.", "en": "Only with a heat sink. With 5 V at the input 1.5 A makes 2.6 W of heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on a 7805."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "5 V'luk adaptörün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 5 V adapter to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 47 µF elektrolitik koy; eksi bacağı GND'ye gelsin. En az 10 µF şarttır.", "en": "Put a 47 µF electrolytic capacitor between OUT and GND with its minus leg at GND. At least 10 µF are a must."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "3,3 V'luk kartı ve modülleri OUT ile GND arasına bağla. Kart uyurken 5 mA'den az çekiyorsa OUT ile GND arasına 560 Ω ekle.", "en": "Connect the 3.3 V board and modules between OUT and GND. If the board draws less than 5 mA while it sleeps add 560 Ω between OUT and GND."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 5 V ve 0,5 A için 1,7 × 0,5 = 0,85 W eder.", "en": "Work out the heat: (input − 3.3) × current. For 5 V and 0.5 A it is 1.7 × 0.5 = 0.85 W."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MIC2915x/30x/50x/75x high-current low dropout regulators datasheet, Microchip (DS20005685A, 2016)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005685A.pdf", "accessed": "2026-12-31"},
+    {"id": "lm1086", "title": "LM1086 1.5-A low dropout positive regulators datasheet, Texas Instruments (SNVS039J, revised April 2015)", "url": "https://www.ti.com/lit/ds/symlink/lm1086.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = GND: Microchip datasheet DS20005685A, page 1 (3-lead TO-220, top view: IN 1, GND 2, OUT 3). Print: page 27, without the logo. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The capacitor and the smallest load are in Tables 4-1 and 4-2 (page 25). 560 Ω take 5.9 mA at 3.3 V. The calculation shows neither a missing capacitor nor a load that is too small."
+  }
+}

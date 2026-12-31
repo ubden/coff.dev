@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "analog-devices/lt1001cn8",
+  "kind": "part",
+  "brand": "Analog Devices",
+  "name": "LT1001CN8",
+  "title": {"tr": "Sıfır hatası çok küçük yükselteç (LT1001)", "en": "Amplifier with a very small zero error (LT1001)"},
+  "category": "chip",
+  "summary": {"tr": "Girişinde 0 V varken çıkışı da neredeyse tam 0 V'tur: kendi hatası en çok 60 mikrovolttur, LM358'inki bunun yüz katını geçebilir. Milivoltun altındaki gerilimleri büyütmek için kullanılır. Hızlı değildir, sabit ve yavaş sinyaller içindir.", "en": "With 0 V at its input the output is almost exactly 0 V too: its own error is 60 microvolts at most, that of an LM358 can be more than a hundred times larger. It is used to make voltages below a millivolt bigger. It is not fast; it is for steady and slow signals."},
+  "aliases": ["LT1001", "1001", "LT1001ACN8", "hassas", "precision", "düşük offset", "low offset", "milivolt", "millivolt", "akım ölçümü", "current sensing", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "TRIM1", "label": "VOS TRIM", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. İki ayar bacağı arasına 20 kΩ potansiyometre bağlanır, orta ucu V+ bacağına gider. Kullanmıyorsan boş bırak.", "en": "For setting zero. A 20 kΩ potentiometer goes between the two trim legs, its middle end to V+. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş, sinyal buraya gelir.", "en": "The plus input, the signal goes here."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [8.02, 8.89], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,8 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.8 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "İki 9 V pille (±9 V) çalıştır. Girişler alt uca kadar inemediği için kartın tek 5 V'uyla kullanma.", "en": "Run it from two 9 V batteries (±9 V). The inputs cannot go down to the lower end, so do not use it with the single 5 V of a board."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "TRIM2", "label": "VOS TRIM", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. Öteki ayar bacağıyla birlikte kullanılır. Kullanmıyorsan boş bırak.", "en": "For setting zero. It is used together with the other trim leg. Leave it free if you do not use it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LT1001CN8"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Boşken tam sıfırı gösteren iyi bir mutfak terazisi gibidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a good kitchen scale that shows exactly zero while it is empty."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "pages 2 and 3, Electrical Characteristics, power supply rejection from ±3 V", "when": {"tr": "V+ ile V- arasında, yani ±3 V. Değerleri bu gerilimden başlayarak garanti edilir.", "en": "Between V+ and V-, that is ±3 V. Its values are sure from this voltage on."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 2, Electrical Characteristics, power supply rejection up to ±18 V", "when": {"tr": "V+ ile V- arasında, yani ±18 V. ±22 V kesin üst sınırdır.", "en": "Between V+ and V-, that is ±18 V. ±22 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 2.7, "source": "datasheet", "where": "page 3, Electrical Characteristics, power dissipation 80 mW max at ±15 V, divided by 30 V", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok.", "en": "At most, at ±15 V with nothing at the output."}},
+    "ioVoltsMax": {"value": 36, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input voltage ±22 V, the same as the supply", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage."}},
+    "bandwidthKilohertz": {"value": 800, "source": "datasheet", "where": "page 3, Electrical Characteristics, gain bandwidth product, typical 0.8 MHz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [1, 1],
+    "drive": [{"supply": 30, "high": [[1, 7], [1.5, 13.5]], "low": [[1, 7], [1.5, 13.5]]}],
+    "source": "datasheet",
+    "where": "page 3, Electrical Characteristics, output voltage swing at 2 kΩ and 1 kΩ, typical at ±15 V; page 2, input voltage range ±14 V, typical at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Ölçeceğin akımın yoluna 0,1 Ω koy: bir ucu devrenin GND'sine, öteki ucu IN+ bacağına gitsin.", "en": "Put 0.1 Ω into the path of the current you want to measure: one end at GND of the circuit, the other at IN+."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT ile IN- arasına 100 kΩ, IN- ile GND arasına 1 kΩ koy. Kazanç 101 olur.", "en": "Put 100 kΩ between OUT and IN- and 1 kΩ between IN- and GND. The gain is 101."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "1 mA geçince dirençte yalnız 0,0001 V oluşur, OUT 0,01 V olur. 100 mA'de OUT 1 V eder.", "en": "With 1 mA there are only 0.0001 V across the resistor and OUT becomes 0.01 V. With 100 mA OUT is 1 V."}, "pins": ["OUT"]},
+    {"text": {"tr": "Aynı deneyi LM358 ile yap: akım yokken bile çıkışta 0,7 V'a varan bir hata görebilirsin.", "en": "Do the same with an LM358: even without any current you may see an error of up to 0.7 V at the output."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LT1001 datasheet, Analog Devices (LT 1001fb)", "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/1001fb.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Analog Devices datasheet LT 1001fb, page 2 (top view of the package N8). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "It also works down to ±1.2 V, but then only with a gain of 2 or more (page 6). The sheet gives no short-circuit current as a number, so the calculation lets more current out than the chip would. No noise value: the table could not be read safely."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lp2954it",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LP2954IT",
+  "title": {"tr": "Hassas 5 V regülatör (LP2954IT)", "en": "Precise 5 V regulator (LP2954IT)"},
+  "category": "power",
+  "summary": {"tr": "Çıkışı 4,95 V ile 5,05 V arasında duran 5 V regülatör. Bir 7805'te bu aralık 4,8 V ile 5,2 V'tur. Analog pinle ölçüm yapan bir kart beslemesini ölçü olarak kullanır, bu yüzden daha doğru okur. En çok 250 mA verir.", "en": "A 5 V regulator whose output is between 4.95 V and 5.05 V. On a 7805 this range is 4.8 V to 5.2 V. A board that measures with its analog pins takes its supply as the measure, so it reads better. It gives 250 mA at most."},
+  "aliases": ["LP2954", "2954", "LP2954I", "LP2954IT/NOPB", "LDO", "low dropout", "5V", "250mA", "hassas", "precision", "pilli", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "6 V ile 30 V arasında ver. 30 V kesin üst sınırdır.", "en": "Give it 6 V to 30 V. 30 V is the absolute upper edge."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Pil ters bağlanırsa zarar görmemesi için içinde koruma vardır.", "en": "There is protection inside for a battery that is connected the wrong way round."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Metal sırt da GND'dir.", "en": "The metal back is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 2,2 µF olmalı. Bu olmadan çıkış titreyebilir.", "en": "There must be at least 2.2 µF between OUT and GND. Without it the output may start to swing."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LP2954IT"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Az yükte yalnız 0,09 mA harcar, 7805 ise aynı durumda birkaç mA. Pilli bir ölçü aletinde bu fark hissedilir.", "en": "With a small load it uses only 0.09 mA, a 7805 several mA. In a measuring tool on batteries you notice the difference."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 5, section 6.5, output voltage and line regulation given from VIN = 6 V on", "when": {"tr": "Üretici çıkışın değerini bu girişten itibaren garanti eder.", "en": "From this input on the maker guarantees the value of the output."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 4, section 6.1, Absolute Maximum Ratings, input supply voltage, max; page 5, line regulation for VIN = 6 V to 30 V", "when": {"tr": "Kesin üst sınırdır. Isınmasın diye 12 V'un altında kal.", "en": "The absolute upper edge. Stay below 12 V to keep it cool."}},
+    "supplyMilliamps": {"value": 28, "source": "datasheet", "where": "page 5, section 6.5, ground pin current at IL = 250 mA, 25 °C, max (21 mA typical; 90 µA typical at 1 mA)", "when": {"tr": "250 mA verirken en çok. 1 mA verirken yaklaşık 0,09 mA.", "en": "At most, while it gives 250 mA. While it gives 1 mA it is about 0.09 mA."}},
+    "dropoutVolts": {"value": 0.47, "source": "datasheet", "where": "page 5, section 6.5, dropout voltage at IL = 250 mA, typical (0.6 V max at 25 °C)", "when": {"tr": "Tipik değer, 250 mA çekilirken. 50 mA'de 0,24 V.", "en": "Typical value while 250 mA are drawn. At 50 mA it is 0.24 V."}},
+    "railMilliampsMax": {"value": 250, "source": "datasheet", "where": "page 1, features: ensured 250-mA output current", "when": {"tr": "9 V girişle 250 mA'de 1 W ısı çıkar; çip soğutucusuz 80 °C ısınır.", "en": "With 9 V at the input 250 mA make 1 W of heat; without a heat sink the chip gets 80 °C hotter."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on a 7805."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "9 V pilin artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 9 V battery to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 10 µF elektrolitik koy, eksi bacağı GND'ye gelsin. IN ile GND arasına 100 nF ekle.", "en": "Put a 10 µF electrolytic capacitor between OUT and GND with its minus leg at GND. Add 100 nF between IN and GND."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "Kartın 5V pinini OUT'a, GND'sini GND'ye bağla. Kart o sırada USB'ye takılı olmasın, yoksa iki kaynak birbirini zorlar.", "en": "Connect the 5V pin of the board to OUT and its GND to GND. Do not have the board on USB at the same time or the two supplies fight."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "OUT'u multimetreyle ölç ve programda 5,0 yerine bu sayıyı yaz. Analog ölçümlerin daha da doğru olur.", "en": "Measure OUT with a multimeter and write this number into the program in place of 5.0. Your analog readings get even better."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LP2954, LP2954A 5-V and adjustable micropower LDOs datasheet, Texas Instruments (SNVS096E, revised July 2016)", "url": "https://www.ti.com/lit/ds/symlink/lp2954.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = GND: TI datasheet SNVS096E, page 3 (TO-220, front view). Print: page 22. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "4.95 to 5.05 V hold at 25 °C and 1 mA (page 5); over the full range it is 4.88 to 5.12 V. The 4.8 to 5.2 V of the 7805 are from the sheet of ST (page 13), its own current is 8 mA at most there. The heat comes from 80.3 °C/W (page 4)."
+  }
+}

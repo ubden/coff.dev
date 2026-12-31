@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "texas-instruments/opa340pa",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "OPA340PA",
+  "title": {"tr": "Kart ile sensör arasına hızlı yükselteç (OPA340)", "en": "Fast amplifier between sensor and board (OPA340)"},
+  "category": "chip",
+  "summary": {"tr": "Girişi ve çıkışı beslemenin iki ucuna ulaşan, 2,7 V'tan 5,5 V'a kadar çalışan tekli yükselteç. MCP6002'den beş kat hızlıdır; sensörü kartın analog girişine bağlarken araya konur. 5,5 V'un üstüne dayanmaz.", "en": "A single amplifier whose input and output reach both ends of the supply and that works from 2.7 V to 5.5 V. It is five times as fast as an MCP6002; it goes between a sensor and the analog input of a board. It does not stand more than 5.5 V."},
+  "aliases": ["OPA340", "340", "OPA340UA", "OPA2340", "OPA4340", "CMOS", "rail-to-rail", "RRIO", "tek besleme", "single supply", "3.3V", "ADC sürücü", "ADC driver", "tampon", "buffer", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NC1", "label": "NC", "at": [0.4, 1.27], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]},
+    {"id": "-IN", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "+IN", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş, sinyal buraya gelir. 0 V ile besleme gerilimi arasında her değer olur.", "en": "The plus input, the signal goes here. Every value between 0 V and the supply voltage is fine."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. Tek beslemeli devrede GND'ye bağlanır.", "en": "The minus of the supply. In a circuit with one supply it connects to GND."}, "source": "datasheet"}]},
+    {"id": "NC2", "label": "NC", "at": [8.02, 8.89], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış uçlara kadar ulaşır: 5 V beslemede 10 kΩ yükle uçlara 0,01 V kala durur. 30 mA verirken 0,5 V düşer.", "en": "The output reaches the ends: with 5 V and a load of 10 kΩ it stops 0.01 V before them. While it gives 30 mA it drops by 0.5 V."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "2,7 V ile 5,5 V arasında çalışır. Kartın 3,3 V ya da 5 V çıkışına bağla, 9 V pile asla bağlama.", "en": "It works from 2.7 V to 5.5 V. Connect it to the 3.3 V or 5 V of a board, never to a 9 V battery."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "NC3", "label": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["OPA340PA"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Kısa boylu ama çevik bir garson gibidir: tepsiyi zeminden tavana kadar taşır, yeter ki tavan 5,5 V'tan yüksek olmasın.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a short but quick waiter: it carries the tray from the floor up to the ceiling, as long as the ceiling is not higher than 5.5 V."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 2.7, "source": "datasheet", "where": "page 5, section 6.3, Recommended Operating Conditions, supply voltage, min"},
+    "supplyVoltsMax": {"value": 5.5, "source": "datasheet", "where": "page 5, section 6.3, Recommended Operating Conditions, supply voltage, max; the same value in the Absolute Maximum Ratings", "when": {"tr": "Hem önerilen hem kesin üst sınırdır. 9 V pil çipi yakar.", "en": "Both the recommended and the absolute upper edge. A 9 V battery destroys the chip."}},
+    "supplyMilliamps": {"value": 0.95, "source": "datasheet", "where": "page 7, section 6.7, quiescent current at 5 V, max (750 µA typical)", "when": {"tr": "5 V ile ve çıkış boştayken en çok.", "en": "At most, at 5 V with nothing at the output."}},
+    "ioVoltsMax": {"value": 5.5, "ofSupply": 1, "source": "datasheet", "where": "page 5, section 6.1, Absolute Maximum Ratings, signal input terminals 0.5 V beyond the supply", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme.", "en": "Do not give the inputs more than the supply voltage."}},
+    "bandwidthKilohertz": {"value": 5500, "source": "datasheet", "where": "page 7, section 6.7, gain-bandwidth product, typical 5.5 MHz"},
+    "noiseNanovolts": {"value": 25, "source": "datasheet", "where": "page 6, section 6.7, input voltage noise density at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.003, "source": "datasheet", "where": "page 6, section 6.7, current noise density at 1 kHz, typical 3 fA/√Hz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["+IN"], "minus": ["-IN"], "out": ["OUT"]},
+    "drive": [{"supply": 5, "high": [[0.001, 0.025], [0.01, 0.25], [0.04, 1.25], [0.5, 30], [0.85, 40], [1.2, 46], [2, 48], [5, 50]], "low": [[0.001, 0.025], [0.01, 0.25], [0.04, 1.25], [0.35, 30], [0.55, 40], [1, 50], [2, 53], [5, 54]]}],
+    "source": "datasheet",
+    "where": "page 7, output voltage swing at 100 kΩ, 10 kΩ and 2 kΩ, and page 10, Figure 15 (output voltage against output current at 25 °C), typical at 5 V"
+  },
+  "guide": [
+    {"text": {"tr": "V+ bacağını 5 V'a, V- bacağını GND'ye bağla, aralarına 100 nF koy.", "en": "Connect V+ to 5 V and V- to GND with 100 nF between them."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Işığa duyarlı bir direnç ile 100 kΩ'u 5 V ile GND arasına seri bağla. Birleştikleri nokta +IN bacağına gider.", "en": "Connect a light dependent resistor and 100 kΩ in series between 5 V and GND. The point where they meet goes to +IN."}, "pins": ["+IN"]},
+    {"text": {"tr": "OUT'u -IN bacağına bağla. Çıkış girişi aynen izler ama 100 kΩ yerine birkaç ohm gibi davranır.", "en": "Connect OUT to -IN. The output follows the input exactly but behaves like a few ohms instead of 100 kΩ."}, "pins": ["OUT", "-IN"]},
+    {"text": {"tr": "OUT'u kartın analog pinine bağla. Ölçüm artık hızlı okumada da kaymaz.", "en": "Connect OUT to an analog pin of the board. The reading stays right even when you read fast."}, "pins": ["OUT"]},
+    {"text": {"tr": "3,3 V'luk kartta V+ bacağını 3,3 V'a bağla; o zaman çıkış pinin dayandığı gerilimi geçemez.", "en": "With a 3.3 V board connect V+ to 3.3 V; then the output cannot go above what the pin stands."}, "pins": ["V+", "OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "OPA340, OPA2340, OPA4340 datasheet, Texas Instruments (SBOS073C, revised August 2016)", "url": "https://www.ti.com/lit/ds/symlink/opa2340.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SBOS073C, page 3 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The MCP6002 has 1 MHz (its sheet). The swing at 100 kΩ, 10 kΩ and 2 kΩ is typical; between them and the curve of page 10 the values are read by eye. The list of orders on page 24 still shows OPA340PA as active; the dual OPA2340 no longer comes with legs."
+  }
+}

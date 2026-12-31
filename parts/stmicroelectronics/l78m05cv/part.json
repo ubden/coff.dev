@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l78m05cv",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L78M05CV",
+  "title": {"tr": "0,5 A'lik 7805 (L78M05CV)", "en": "A 7805 for 0.5 A (L78M05CV)"},
+  "category": "power",
+  "summary": {"tr": "7805 ile 78L05'in ortası: 0,5 A verir. Bacakları 7805 ile aynıdır. Kısa devrede 7805'ten daha az akım bıraktığı için ince telli küçük devrelerde daha rahattır. Yine de en az 7 V giriş ister.", "en": "The middle between a 7805 and a 78L05: it gives 0.5 A. Its legs are the same as on a 7805. In a short circuit it lets less current through than a 7805, which is easier on small circuits with thin wires. It still wants at least 7 V at its input."},
+  "aliases": ["L78M05", "78M05", "L78M05C", "L78M05CV-DG", "KA78M05", "7805", "5V", "500mA", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 7 V ver. 9 V'luk adaptör uygundur.", "en": "Give this leg at least 7 V. A 9 V adapter is fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına 0,33 µF koy.", "en": "Put 0.33 µF between IN and GND if the supply is far away."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "OUT ile GND arasına 0,1 µF koy. Şart değildir ama yük birden değişince gerilim daha sakin kalır.", "en": "Put 0.1 µF between OUT and GND. It is not a must, but the voltage stays calmer when the load changes at once."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["L78M05CV"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Aynı ailenin üç boyu vardır: L 0,1 A, M 0,5 A, harfsiz olan 1,5 A verir. Baskıdaki harfe bak, yoksa zayıf olanı güçlü sanabilirsin.", "en": "The family comes in three sizes: L gives 0.1 A, M 0.5 A and the one without a letter 1.5 A. Look at the letter in the print, or you may take the weak one for the strong one."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 7, "source": "datasheet", "where": "page 7, Table 3, output voltage 4.75 to 5.25 V for IO = 5 to 350 mA, VI = 7 to 20 V", "when": {"tr": "Çıkışın 5 V'ta kalması için.", "en": "So that the output stays at 5 V."}},
+    "supplyVoltsMax": {"value": 35, "source": "datasheet", "where": "page 5, Table 1, Absolute maximum ratings, DC input voltage for VO = 5 to 18 V", "when": {"tr": "Kesin üst sınırdır. Çıkışın 5 V'ta kalması 20 V'a kadar garanti edilir.", "en": "This is the absolute upper edge. The output is guaranteed up to 20 V."}},
+    "supplyMilliamps": {"value": 6, "source": "datasheet", "where": "page 7, Table 3, quiescent current, max", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 7, Table 3, dropout voltage, typical", "when": {"tr": "Tipik değer.", "en": "Typical value."}},
+    "railMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 1, features: output current to 0.5 A; page 7, load regulation up to 500 mA", "when": {"tr": "Yalnız ısınmıyorsa. 9 V girişle 2 W ısı çıkar, soğutucu ister.", "en": "Only while it stays cool. With 9 V at the input it makes 2 W of heat, which asks for a heat sink."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra L7805CV ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on an L7805CV."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "9 V'luk adaptörün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 9 V adapter to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 0,33 µF, OUT ile GND arasına 0,1 µF koy.", "en": "Put 0.33 µF between IN and GND and 0.1 µF between OUT and GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Kartı ve birkaç sensörü OUT ile GND arasına bağla. OUT'u, USB'den beslenen bir kartın 5V pinine bağlama.", "en": "Connect the board and a few sensors between OUT and GND. Do not join OUT with the 5V pin of a board that runs from USB."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 9 V ve 0,15 A için 4 × 0,15 = 0,6 W eder; soğutucusuz çip 30 °C ısınır.", "en": "Work out the heat: (input − 5) × current. For 9 V and 0.15 A it is 4 × 0.15 = 0.6 W; without a heat sink the chip gets 30 °C hotter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L78M precision 500 mA regulators datasheet, STMicroelectronics (DS0425, Rev. 24, September 2020)", "url": "https://www.st.com/resource/en/datasheet/l78m.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: ST datasheet DS0425, page 3, Figure 2 (TO-220, top view). The print is the order number. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The short circuit current is 300 mA typical at 35 V (page 7), that of the 7805 750 mA (its sheet, page 13). The heat comes from 50 °C/W (page 5). That the output capacitor is not needed is on page 18."
+  }
+}

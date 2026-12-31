@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "texas-instruments/ua78m33ckcs",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "UA78M33CKCS",
+  "title": {"tr": "7805 sıralı 3,3 V regülatör (UA78M33C)", "en": "3.3 V regulator with the leg order of a 7805 (UA78M33C)"},
+  "category": "power",
+  "summary": {"tr": "Bacakları 7805 ile aynı sırada olan 3,3 V regülatör; 0,5 A'e kadar verir. Kondansatörsüz de kararlı çalışır. 5,3 V'tan az giriş yetmez, yani USB'nin 5 V'undan 3,3 V yapmaya uygun değildir.", "en": "A 3.3 V regulator whose legs are in the same order as on a 7805; it gives up to 0.5 A. It runs steadily even without capacitors. Less than 5.3 V at the input is not enough, so it is not for making 3.3 V from the 5 V of USB."},
+  "aliases": ["UA78M33", "78M33", "UA78M33C", "uA78M", "7833", "3.3V", "3V3", "500mA", "9V", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "INPUT", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 5,3 V ver. 9 V'luk adaptör uygundur.", "en": "Give this leg at least 5.3 V. A 9 V adapter is fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa INPUT ile COMMON arasına 0,33 µF koy.", "en": "Put 0.33 µF between INPUT and COMMON if the supply is far away."}, "source": "datasheet"}]},
+    {"id": "COMMON", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND bacağı. Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The GND leg. The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "OUTPUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "info", "text": {"tr": "3,3 V çıkışı. OUTPUT ile COMMON arasına 0,1 µF koymak önerilir ama şart değildir.", "en": "The 3.3 V output. 0.1 µF between OUTPUT and COMMON are recommended but not required."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["UA78M33C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Eski ailelerin basit yapısını taşır: çıkışın 2 V kadar üstünde bir giriş ister ama kondansatör konusunda hiç nazlanmaz.", "en": "It has the simple build of the old families: it wants its input about 2 V above the output, but it does not fuss about capacitors at all."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5.3, "source": "datasheet", "where": "page 4, section 5.3, Recommended Operating Conditions, input voltage of the UA78M33C, min", "when": {"tr": "Çıkışın 3,3 V'ta kalması için.", "en": "So that the output stays at 3.3 V."}},
+    "supplyVoltsMax": {"value": 25, "source": "datasheet", "where": "page 4, section 5.3, Recommended Operating Conditions, input voltage of the UA78M33C, legacy chip, max; page 4, section 5.1, 35 V", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 35 V kesin üst sınırdır.", "en": "The top end of the recommended range. 35 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 6, "source": "datasheet", "where": "page 5, section 5.5, bias current, max (4.5 mA typical)", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 5, section 5.5, dropout voltage, typical", "when": {"tr": "Tipik değer.", "en": "Typical value."}},
+    "railMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 4, section 5.3, Recommended Operating Conditions, output current, max", "when": {"tr": "Yalnız soğutucuyla. 9 V girişle 0,5 A'de 2,9 W ısı çıkar.", "en": "Only with a heat sink. With 9 V at the input 0.5 A makes 2.9 W of heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: INPUT, COMMON, OUTPUT. Sıra 7805 ile aynıdır, LM1086 gibi 3,3 V'luk parçalardan ise farklıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: INPUT, COMMON, OUTPUT. The order is the same as on a 7805 but differs from 3.3 V parts such as the LM1086."}, "pins": ["INPUT", "COMMON", "OUTPUT"]},
+    {"text": {"tr": "9 V'luk adaptörün artısını INPUT'a, eksisini COMMON'a bağla.", "en": "Connect the plus of a 9 V adapter to INPUT and its minus to COMMON."}, "pins": ["INPUT", "COMMON"]},
+    {"text": {"tr": "INPUT ile COMMON arasına 0,33 µF, OUTPUT ile COMMON arasına 0,1 µF koy.", "en": "Put 0.33 µF between INPUT and COMMON and 0.1 µF between OUTPUT and COMMON."}, "pins": ["INPUT", "COMMON", "OUTPUT"]},
+    {"text": {"tr": "3,3 V'luk sensörleri OUTPUT ile COMMON arasına bağla. Aynı adaptörden bir de 7805 beslersen devrende hem 5 V hem 3,3 V olur.", "en": "Connect 3.3 V sensors between OUTPUT and COMMON. If you feed a 7805 from the same adapter your circuit has both 5 V and 3.3 V."}, "pins": ["OUTPUT", "COMMON"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 9 V ve 0,1 A için 5,7 × 0,1 = 0,57 W eder.", "en": "Work out the heat: (input − 3.3) × current. For 9 V and 0.1 A it is 5.7 × 0.1 = 0.57 W."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "uA78M 500-mA positive-voltage linear regulator datasheet, Texas Instruments (SLVS059V, revised February 2025)", "url": "https://www.ti.com/lit/ds/symlink/ua78m.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"},
+    {"id": "lm1086", "title": "LM1086 1.5-A low dropout positive regulators datasheet, Texas Instruments (SNVS039J, revised April 2015)", "url": "https://www.ti.com/lit/ds/symlink/lm1086.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg numbers: TI datasheet SLVS059V, page 3, Table 4-1 (INPUT 1, COMMON 2, OUTPUT 3); pin 1 is the left leg. Print: page 26. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet no longer shows a picture of the legs for the TO-220 package, only the numbers. To what the metal back is joined is not said there, so it is not named. The part with the ending CKCS holds the older chip (page 5)."
+  }
+}

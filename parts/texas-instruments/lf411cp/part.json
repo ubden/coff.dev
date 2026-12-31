@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lf411cp",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LF411CP",
+  "title": {"tr": "Sıfır hatası küçük JFET yükselteç (LF411)", "en": "JFET amplifier with a small zero error (LF411)"},
+  "category": "chip",
+  "summary": {"tr": "TL071'in özenli akrabası: sıfır hatası tipik olarak 0,8 mV, en çok 2 mV'tur. Çıkışı iki besleme ucuna da neredeyse değer. Girişi neredeyse hiç akım çekmediği için yavaş dolan kondansatörleri bozmadan ölçer.", "en": "A careful relative of the TL071: its zero error is typically 0.8 mV and 2 mV at most. The output comes almost to both ends of the supply. Because the input takes almost no current it reads slowly filling capacitors without disturbing them."},
+  "aliases": ["LF411", "411", "LF411C", "JFET", "BI-FET", "integratör", "integrator", "örnekle ve tut", "sample and hold", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NC1", "label": "NC", "at": [0.4, 1.27], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Hiçbir yere bağlama; üretici boş bırakılmasını ister.", "en": "Connect it to nothing; the maker wants it left free."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Artı giriş, sinyal buraya gelir. VCC- bacağından en az 3,5 V yüksek, VCC+ bacağından en az 0,5 V düşük kalmalı.", "en": "The plus input, the signal goes here. It must stay at least 3.5 V above VCC- and 0.5 V below VCC+."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "NC2", "label": "NC", "at": [8.02, 8.89], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Hiçbir yere bağlama; üretici boş bırakılmasını ister.", "en": "Connect it to nothing; the maker wants it left free."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,9 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.9 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "±3,5 V'tan başlar, yani toplam en az 7 V ister. İki 9 V pille (±9 V) çalıştır.", "en": "It starts at ±3.5 V, so it wants at least 7 V in total. Run it from two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "NC3", "label": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Hiçbir yere bağlama; üretici boş bırakılmasını ister.", "en": "Connect it to nothing; the maker wants it left free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LF411CP"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Çıkışı tavana ve tabana neredeyse dokunur: ±9 V ile yaklaşık +8,9 V'a kadar çıkar. TL061 tavanın 1,5 V altında durur.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Its output almost touches the ceiling and the floor: with ±9 V it goes up to about +8.9 V. A TL061 stops 1.5 V below the ceiling."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 7, "source": "datasheet", "where": "page 3, section 5.2, Recommended Operating Conditions, supply voltage ±3.5 V, min", "when": {"tr": "VCC+ ile VCC- arasında, yani ±3,5 V.", "en": "Between VCC+ and VCC-, that is ±3.5 V."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 3, section 5.2, Recommended Operating Conditions, supply voltage ±18 V, max; the same value in section 5.1, Absolute Maximum Ratings", "when": {"tr": "VCC+ ile VCC- arasında, yani ±18 V. Hem önerilen hem kesin üst sınırdır.", "en": "Between VCC+ and VCC-, that is ±18 V. Both the recommended and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 3.4, "source": "datasheet", "where": "page 3, section 5.3, supply current 3.4 mA max (0.56 mA typical)", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok; tipik değer 0,56 mA'dir.", "en": "At most, at ±15 V with nothing at the output; 0.56 mA is typical."}},
+    "ioVoltsMax": {"value": 30, "ofSupply": 1, "source": "datasheet", "where": "page 3, section 5.1, Absolute Maximum Ratings, input voltage ±15 V, on the minus side not beyond the minus supply", "when": {"tr": "Girişler için, VCC- bacağına göre kesin üst sınır: besleme gerilimi, en çok 30 V.", "en": "The absolute upper edge for the inputs, measured from VCC-: the supply voltage, 30 V at most."}},
+    "bandwidthKilohertz": {"value": 4500, "source": "datasheet", "where": "page 4, unity-gain bandwidth, typical 4.5 MHz"},
+    "noiseNanovolts": {"value": 10.8, "source": "datasheet", "where": "page 4, equivalent input noise voltage at 1 kHz, typical"},
+    "noisePicoamps": {"value": 0.002, "source": "datasheet", "where": "page 4, equivalent input noise current at 1 kHz, typical 2 fA/√Hz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [3.5, 0.5],
+    "drive": [{"supply": 30, "high": [[0.05, 1.5], [0.5, 20], [1.2, 40], [1.9, 60], [3, 80], [5, 90], [10, 96]], "low": [[0.05, 1.5], [0.5, 20], [1, 40], [1.7, 60], [3, 80], [8, 88]]}],
+    "source": "datasheet",
+    "where": "page 3, output voltage swing ±14.95 V at 10 kΩ, typical at ±15 V; the part above 1.5 mA follows the curves of the double version LF412 (SLOS010C, page 6, Figures 5-1 and 5-2); page 3, common-mode input voltage range -11.5 V to 14.5 V, typical at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç VCC+, alt uç VCC- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to VCC+, the lower end to VCC-."}, "pins": ["VCC+", "VCC-"]},
+    {"text": {"tr": "IN+ bacağını GND'ye bağla. IN- ile OUT arasına 1 µF, IN- ile giriş kaynağın arasına 100 kΩ koy.", "en": "Connect IN+ to GND. Put 1 µF between IN- and OUT and 100 kΩ between IN- and your input."}, "pins": ["IN+", "IN-", "OUT"]},
+    {"text": {"tr": "Kondansatörün iki ucuna bir buton bağla; basınca kondansatör boşalır ve çıkış 0 olur.", "en": "Put a button across the capacitor; pressing it empties the capacitor and the output becomes 0."}, "pins": ["IN-", "OUT"]},
+    {"text": {"tr": "Girişe 1 V ver ve butonu bırak. Çıkış her saniye 10 V'luk bir hızla aşağı iner: bu devreye integratör denir.", "en": "Give the input 1 V and let the button go. The output falls at 10 V per second: this circuit is called an integrator."}, "pins": ["OUT"]},
+    {"text": {"tr": "Daha yavaş olsun istersen 100 kΩ yerine 1 MΩ koy. Girişi neredeyse hiç akım çekmediği için bu büyük direnç neredeyse hiç hata getirmez.", "en": "For a slower fall use 1 MΩ instead of 100 kΩ. As the input takes almost no current this large resistor brings almost no error."}, "pins": ["IN-"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LF411 datasheet, Texas Instruments (SLOS011D, revised October 2025)", "url": "https://www.ti.com/lit/ds/symlink/lf411.pdf", "accessed": "2026-12-31"},
+    {"id": "lf412", "title": "LF412 datasheet, Texas Instruments (SLOS010C, revised August 2026)", "url": "https://www.ti.com/lit/ds/symlink/lf412.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLOS011D, page 2, Table 4-1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The strength of the output above 1.5 mA is taken from the LF412. The 8.9 V are ±9 V minus a little more than the 0.05 V given at ±15 V. Older sheets use legs 1 and 5 to trim the zero; this one says to leave them free."
+  }
+}

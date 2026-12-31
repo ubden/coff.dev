@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "holtek/ht7550-1",
+  "kind": "part",
+  "brand": "Holtek",
+  "name": "HT7550-1",
+  "title": {"tr": "24 V'a dayanan tutumlu 5 V regülatör (HT7550)", "en": "Thrifty 5 V regulator that takes 24 V (HT7550)"},
+  "category": "power",
+  "summary": {"tr": "12 V'luk bir aküye sürekli bağlı duran 5 V'luk devreler için regülatör. Bir 7805 akünün başında beklerken günde 190 mAh'e kadar harcar, bu parça binde birinden azını. 100 mA'e kadar verir.", "en": "A regulator for 5 V circuits that stay on a 12 V battery all the time. While a 7805 waits at the battery it uses up to 190 mAh a day, this part less than a thousandth of that. It gives up to 100 mA."},
+  "aliases": ["HT7550", "HT7550-1", "7550", "7550-1", "78L05", "LDO", "düşük tüketim", "low quiescent current", "5V", "100mA", "12V akü", "12V battery", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "GND", "at": [0.31, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "78L05'te bu yerde çıkış vardır. Yanlış takarsan parça bozulabilir.", "en": "On a 78L05 the output is in this place. Plugged in the wrong way the part may be destroyed."}, "source": "l78l"}]},
+    {"id": "VIN", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "24 V'a kadar alır; 26 V kesin üst sınırdır.", "en": "It takes up to 24 V; 26 V is the absolute upper edge."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VIN ile GND arasına da 10 µF koy.", "en": "Put 10 µF between VIN and GND too."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [5.39, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "VOUT ile GND arasına 10 µF koy; eksi bacağı GND'ye gelsin.", "en": "Put 10 µF between VOUT and GND with its minus leg at GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["7550-1"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "78L05 ile aynı gövdededir ama bacakları başka sıradadır. İkisini aynı kutuda tutuyorsan takmadan önce yazıyı oku.", "en": "It has the same body as a 78L05, but its legs are in another order. If you keep both in one box read the print before you plug one in."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 7, HT7550-1 +5.0V output type, line regulation given for 6.0 V ≤ VIN ≤ 24 V at IOUT = 1 mA", "when": {"tr": "1 mA çekerken. 10 mA ve üstü için üretici 7 V ile ölçüyor.", "en": "While 1 mA is drawn. For 10 mA and more the maker measures with 7 V."}},
+    "supplyVoltsMax": {"value": 24, "source": "datasheet", "where": "page 7, HT7550-1 +5.0V output type, input voltage, max; page 2, Absolute Maximum Ratings, 26 V", "when": {"tr": "Çalışma aralığının üst ucu. 26 V'un üstü parçayı bozabilir.", "en": "The top end of the working range. More than 26 V can destroy the part."}},
+    "supplyMilliamps": {"value": 0.005, "source": "datasheet", "where": "page 7, HT7550-1 +5.0V output type, current consumption, no load, max (2.5 µA typical)", "when": {"tr": "Kendi harcadığı akım, en çok: 5 µA. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most: 5 µA. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 0.1, "source": "datasheet", "where": "page 7, HT7550-1 +5.0V output type, voltage drop at IOUT = 1 mA, typical", "when": {"tr": "Tipik değer, yalnız 1 mA çekilirken. Akım artınca fark çok artar.", "en": "Typical value while only 1 mA is drawn. With more current the difference grows a lot."}},
+    "railMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 7, HT7550-1 +5.0V output type, output current, min 100 mA (150 mA typical); page 2, power dissipation TO92 0.50 W", "when": {"tr": "Üreticinin garanti ettiği akım. 12 V girişle ısı yüzünden 70 mA'de kal.", "en": "The current the maker guarantees. With 12 V at the input stay at 70 mA because of the heat."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 2, power dissipation TO92, 0.50 W at 25 °C", "when": {"tr": "Isı olarak (giriş − çıkış) × akım, 25 °C'lik odada en çok. Sıcak bir kutuda daha azına dayanır.", "en": "As heat, (input − output) × current, at most in a room at 25 °C. In a warm case it stands less."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, VIN, VOUT.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: GND, VIN, VOUT."}, "pins": ["GND", "VIN", "VOUT"]},
+    {"text": {"tr": "12 V'luk akünün artısını bir sigortadan geçirip VIN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 12 V battery through a fuse to VIN and its minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VIN ile GND ve VOUT ile GND arasına birer 10 µF koy. Eksi bacakları GND'ye gelir.", "en": "Put 10 µF between VIN and GND and another 10 µF between VOUT and GND. Their minus legs go to GND."}, "pins": ["VIN", "GND", "VOUT"]},
+    {"text": {"tr": "Bahçe sulama sayacını ya da su seviyesi göstergesini VOUT ile GND arasına bağla.", "en": "Connect the counter of your garden watering or a water level display between VOUT and GND."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 12 V ve 0,03 A için 7 × 0,03 = 0,21 W eder; çip yaklaşık 42 °C ısınır.", "en": "Work out the heat: (input − 5) × current. For 12 V and 0.03 A it is 7 × 0.03 = 0.21 W; the chip gets about 42 °C hotter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "HT75XX-1 100 mA low power LDO datasheet, Holtek (Rev. 1.90, June 20, 2011)", "url": "https://storage.sea.com.ua/tech_info/holtek/ht75xx.pdf", "accessed": "2026-12-31"},
+    {"id": "l78l", "title": "L78L positive voltage regulators datasheet, STMicroelectronics (DS0424, Rev. 30, August 2024)", "url": "https://www.st.com/resource/en/datasheet/l78l.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and print: Holtek datasheet HT75XX-1, page 2 (TO92 front view: GND, VIN, VOUT; marking 75XX-1). Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet was read as a copy at a parts dealer, not at the maker. The dropout is given for 1 mA only, so the calculation is too kind near the lowest input. The 190 mAh are 24 hours at the 8 mA of a 7805. The 42 °C come from 200 °C/W (page 2)."
+  }
+}

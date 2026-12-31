@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm4562na",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM4562NA",
+  "title": {"tr": "Stüdyo kalitesinde ses yükselteci (LM4562)", "en": "Audio amplifier of studio quality (LM4562)"},
+  "category": "chip",
+  "summary": {"tr": "Sesi neredeyse hiç bozmayan ikili yükselteç: bozulma on milyonda üç kadardır. Hışırtısı 2,7 nV/√Hz ile NE5532'nin de altındadır. İyi bir kulaklık yükselteci ya da mikrofon katı kurmak isteyenler seçer.", "en": "A dual amplifier that hardly changes the sound: the distortion is about three parts in ten million. At 2.7 nV/√Hz it hisses even less than an NE5532. People choose it for a good headphone amplifier or microphone stage."},
+  "aliases": ["LM4562", "4562", "LM4562NA/NOPB", "LME49720", "hi-fi", "ses", "audio", "kulaklık", "headphones", "mikrofon", "microphone", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "OUTA", "label": "OUTPUT A", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,1 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.1 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "INA-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A yükseltecinin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier A. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "INA+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "A yükseltecinin artı girişi. Ses buraya gelir. Uçlara 2 V kalana kadar doğru çalışır.", "en": "The plus input of amplifier A. The sound goes here. It works correctly up to 2 V before the ends of the supply."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "INB+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B yükseltecinin artı girişi. Bu yükselteci kullanmıyorsan burayı GND'ye, INB- bacağını OUTB bacağına bağla.", "en": "The plus input of amplifier B. If you do not use this amplifier connect this leg to GND and INB- to OUTB."}, "source": "datasheet"}]},
+    {"id": "INB-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "B yükseltecinin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier B. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "OUTB", "label": "OUTPUT B", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 8,1 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 8.1 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Toplam 5 V ile 34 V arası ister. İki 9 V pille (±9 V) çalıştır.", "en": "It wants 5 V to 34 V in total. Run it from two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LM4562"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Temiz bir pencere gibidir: sesin önünde cam olduğunu fark etmezsin.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a clean window: you do not notice that there is glass in front of the sound."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, supply voltage range ±2.5 V to ±17 V", "when": {"tr": "V+ ile V- arasında, yani ±2,5 V.", "en": "Between V+ and V-, that is ±2.5 V."}},
+    "supplyVoltsMax": {"value": 34, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, supply voltage range ±2.5 V to ±17 V", "when": {"tr": "V+ ile V- arasında, yani ±17 V, çalışma aralığının üst ucu. Toplam 36 V'un üstü çipi bozabilir.", "en": "Between V+ and V-, that is ±17 V, the top end of the working range. More than 36 V in total can destroy the chip."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "page 4, total quiescent current, limit (10 mA typical)", "when": {"tr": "İki yükselteç birlikte, ±15 V'ta ve çıkışlar boştayken en çok.", "en": "Both amplifiers together, at most, at ±15 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 34, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input voltage (V-) − 0.7 V to (V+) + 0.7 V", "when": {"tr": "Girişler için, V- bacağına göre: besleme gerilimini geçmemeli.", "en": "For the inputs, measured from V-: it must not go above the supply voltage."}},
+    "ioMilliampsSafe": {"value": 23, "source": "datasheet", "where": "page 3, output current with 600 Ω at ±17 V, limit (26 mA typical)", "when": {"tr": "±17 V beslemede garanti edilen çıkış akımı.", "en": "The output current that is guaranteed with a ±17 V supply."}},
+    "bandwidthKilohertz": {"value": 55000, "source": "datasheet", "where": "page 3, gain bandwidth product, typical 55 MHz"},
+    "noiseNanovolts": {"value": 2.7, "source": "datasheet", "where": "page 3, equivalent input noise density at 1 kHz, typical"},
+    "noisePicoamps": {"value": 1.6, "source": "datasheet", "where": "page 3, current noise density at 1 kHz, typical"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["INA+", "INB+"], "minus": ["INA-", "INB-"], "out": ["OUTA", "OUTB"]},
+    "reach": [2, 2],
+    "drive": [{"supply": 30, "high": [[0.85, 0], [0.9, 1.4], [1, 7], [1.4, 22.7], [15, 53]], "low": [[0.85, 0], [0.9, 1.4], [1, 7], [1.4, 22.7], [15, 42]]}],
+    "source": "datasheet",
+    "where": "page 3, output voltage swing ±14.1 V, ±14.0 V and ±13.6 V at 10 kΩ, 2 kΩ and 600 Ω, short circuit current +53 mA and −42 mA, typical at ±15 V; page 3, common-mode input voltage range (V-) + 2 V to (V+) - 2 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "V+ ile GND ve V- ile GND arasına, bacaklara çok yakın birer 100 nF koy. Bu kadar hızlı bir çip onlarsız ıslık çalar.", "en": "Put 100 nF between V+ and GND and another between V- and GND, very close to the legs. A chip as fast as this whistles without them."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Müzik kaynağını 1 µF ile INA+ bacağına bağla, INA+ ile GND arasına 10 kΩ koy.", "en": "Connect a music source to INA+ through 1 µF and put 10 kΩ between INA+ and GND."}, "pins": ["INA+"]},
+    {"text": {"tr": "OUTA ile INA- arasına 1 kΩ, INA- ile GND arasına 1 kΩ koy; kazanç 2 olur. Küçük dirençler hışırtıyı da küçültür.", "en": "Put 1 kΩ between OUTA and INA- and 1 kΩ between INA- and GND; the gain is 2. Small resistors keep the hiss small too."}, "pins": ["OUTA", "INA-"]},
+    {"text": {"tr": "OUTA'dan 47 Ω ile kulaklığın bir kanalına git. Öbür kanal için ikinci yükselteci aynı biçimde kur.", "en": "Go from OUTA through 47 Ω to one channel of the headphones. Build the second amplifier the same way for the other channel."}, "pins": ["OUTA", "INB+", "OUTB"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM4562 datasheet, Texas Instruments (SNAS326K, revised December 2013)", "url": "https://www.ti.com/lit/ds/symlink/lm4562.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SNAS326K, page 2, Figure 1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The order number is LM4562NA/NOPB. The sheet gives 0.00003 % distortion. The NE5532 has 5 nV/√Hz (finished item). The whistling and the headphone circuit are common practice; the calculation shows neither whistling nor distortion."
+  }
+}

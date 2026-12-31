@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm1875t",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM1875T",
+  "title": {"tr": "Temiz sesli 20 W yükselteç (LM1875)", "en": "20 W amplifier with clean sound (LM1875)"},
+  "category": "sound",
+  "summary": {"tr": "Raf hoparlörünü dolduran, sesi çok az bozan güç yükselteci. LM386'nın yarım watt verdiği yerde bu 20 W verir. Karşılığında soğutucu ve en az 16 V besleme ister.", "en": "A power amplifier that fills a shelf speaker and hardly spoils the sound. Where an LM386 gives half a watt, this one gives 20 W. In return it wants a heat sink and a supply of at least 16 V."},
+  "aliases": ["LM1875", "1875", "LM1875T/NOPB", "hi-fi", "20 W", "Pentawatt", "amfi", "amplifikatör", "ses yükselteci", "audio amplifier", "hoparlör", "speaker", "TO-220"],
+  "size": [11.2, 24.5],
+  "pins": [
+    {"id": "IN+", "at": [0.52, 24.2], "kind": "input", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Ses buraya gelir. Tek beslemeli devrede bu bacak iki dirençle beslemenin yarısında tutulur.", "en": "The sound goes here. In a circuit with one supply two resistors hold this leg at half the supply."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [3.06, 24.2], "kind": "input", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. OUT ile arasındaki direnç ve GND yolundaki direnç birlikte kazancı belirler.", "en": "The minus input. The resistor to OUT and the one on the way to GND together set the gain."}, "source": "datasheet"}]},
+    {"id": "VS-", "at": [5.6, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Tek beslemede GND'ye, iki uçlu beslemede eksi uca gider.", "en": "It goes to GND with one supply and to the minus end with a supply of two ends."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Metal sırt bu bacakla birdir. Tek beslemede bu GND'dir; iki uçlu beslemede eksi gerilimdir, o zaman soğutucuyu metal kasaya değdirme.", "en": "The metal back is the same as this leg. With one supply that is GND; with a supply of two ends it is the minus voltage, so do not let the heat sink touch a metal case then."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.14, 24.2], "kind": "output", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "caution", "text": {"tr": "Tek beslemede hoparlörü buraya doğrudan bağlama: çıkış beslemenin yarısında durur ve hoparlör yanar. Araya büyük bir kondansatör koy.", "en": "With one supply never connect the speaker straight to this leg: the output rests at half the supply and burns the speaker. Put a large capacitor in between."}, "source": "datasheet"}]},
+    {"id": "VS+", "at": [10.68, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Toplam en az 16 V ister: 24 V'luk bir adaptör ya da ±12 V uygundur.", "en": "It wants at least 16 V in total: a 24 V supply or ±12 V is fine."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "60 V'tan fazlası çipi bozar.", "en": "More than 60 V destroys the chip."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.6, 7.85], "text": ["LM1875T"], "legs": 5, "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Fazla enerji burada ısıya dönüşür. Soğutucu vidalamadan sesi açma. Beş bacağı birbirine yakındır; breadboard için dikkatle bükmek gerekir.", "en": "The extra energy turns into heat here. Do not turn up the sound before a heat sink is screwed on. Its five legs stand close together; for a breadboard bend them carefully."}},
+    {"use": "leg", "at": [0.52, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [3.06, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.6, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [8.14, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [10.68, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 16, "source": "datasheet", "where": "page 1, features, wide supply range 16 V to 60 V"},
+    "supplyVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, features, wide supply range 16 V to 60 V; the same value on page 2, Absolute Maximum Ratings", "when": {"tr": "VS+ ile VS- arasında. Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Between VS+ and VS-. Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 100, "source": "datasheet", "where": "page 3, Electrical Characteristics, supply current without output power, tested limit (70 mA typical) at ±25 V", "when": {"tr": "Ses yokken en çok, ±25 V'ta. Ses yükseldikçe amperlere çıkar.", "en": "At most, without sound, at ±25 V. With louder sound it goes up to amperes."}},
+    "ioVoltsMax": {"value": 60, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input voltage from −VEE to VCC", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme.", "en": "Do not give the inputs more than the supply voltage."}},
+    "ioMilliampsSafe": {"value": 3000, "source": "datasheet", "where": "page 3, Electrical Characteristics, current limit, tested limit 3 A (4 A typical)", "when": {"tr": "Çıkışın kendini kısmaya başlamadan verebileceği garanti edilen akım.", "en": "The current the output is sure to give before it limits itself."}},
+    "bandwidthKilohertz": {"value": 5500, "source": "datasheet", "where": "page 3, Electrical Characteristics, gain-bandwidth product, typical 5.5 MHz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "drive": [{"supply": 50, "high": [[2, 1000], [2.4, 1580], [5, 2500], [10, 4000]], "low": [[2, 1000], [2.4, 1580], [5, 2500], [10, 4000]]}],
+    "source": "datasheet",
+    "where": "worked back from page 4, Figure 5 (output power against supply voltage at 8 Ω), and page 3, output power 25 W and current limit 4 A, typical"
+  },
+  "guide": [
+    {"text": {"tr": "VS+ bacağını adaptörün artısına, VS- bacağını GND'ye bağla. Bacakların dibine 100 nF, yanına 100 µF koy.", "en": "Connect VS+ to the plus of the supply and VS- to GND. Put 100 nF right at the legs and 100 µF beside it."}, "pins": ["VS+", "VS-"]},
+    {"text": {"tr": "Artı ile GND arasına iki 22 kΩ seri bağla. Orta noktayı 10 µF ile GND'ye, üçüncü bir 22 kΩ ile IN+ bacağına bağla.", "en": "Connect two 22 kΩ in series between plus and GND. Connect the middle through 10 µF to GND and through a third 22 kΩ to IN+."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT ile IN- arasına 200 kΩ, IN- ile GND arasına 10 kΩ ve ona seri 10 µF koy. Kazanç 21 olur; 10'un altına inme, çip salınır.", "en": "Put 200 kΩ between OUT and IN- and 10 kΩ in series with 10 µF between IN- and GND. The gain is 21; do not go below 10, the chip starts to swing."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "OUT ile hoparlör arasına 2200 µF koy. OUT ile GND arasına 1 Ω ve ona seri 0,22 µF ekle.", "en": "Put 2200 µF between OUT and the speaker. Add 1 Ω in series with 0.22 µF between OUT and GND."}, "pins": ["OUT"]},
+    {"text": {"tr": "Sesi 1 µF ile IN+ bacağına ver ve kısıkken başla.", "en": "Give the sound to IN+ through 1 µF and start with it turned down."}, "pins": ["IN+"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM1875 datasheet, Texas Instruments (SNAS524A, May 2004)", "url": "https://www.ti.com/lit/ds/symlink/lm1875.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNAS524A, page 1, Figure 1 (front view). The legs are drawn straight at 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The strength of the output is worked back from the power, so without a load the calculation shows too little loss. It knows neither the heat, the swinging below a gain of 10 nor the supply sagging under load."
+  }
+}

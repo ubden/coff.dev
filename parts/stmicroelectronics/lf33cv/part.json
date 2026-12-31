@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/lf33cv",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "LF33CV",
+  "title": {"tr": "Tek lityum pile uygun 3,3 V regülatör (LF33CV)", "en": "3.3 V regulator that suits one lithium cell (LF33CV)"},
+  "category": "power",
+  "summary": {"tr": "Girişle çıkış arasında çok az fark isteyen 3,3 V regülatör: 200 mA'de yaklaşık 0,2 V. Tek lityum pilli (3,7 V) bir devrede pilin çoğunu kullanabilir. LM1086 gibi parçalar orada 1 V kadarını, hatta fazlasını kaybeder.", "en": "A 3.3 V regulator that wants very little between input and output: about 0.2 V at 200 mA. In a circuit with one lithium cell (3.7 V) it can use most of the cell. Parts such as the LM1086 lose about 1 V or even more there."},
+  "aliases": ["LF33", "LF33C", "LF33CV-DG", "LFXX", "LDO", "low dropout", "3.3V", "3V3", "500mA", "lityum", "Li-ion", "18650", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Çıkışın tam 3,3 V'ta garanti edilmesi 4,3 V'tan başlar. Lityum pil 3,5 V'un altına inince çıkış da pille birlikte düşer.", "en": "The output is guaranteed to be 3.3 V from 4.3 V on. When a lithium cell falls below 3.5 V the output falls with it."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Giriş 18 V'u geçerse parça kendini kapatır ve çıkış kesilir.", "en": "When the input goes above 18 V the part switches itself off and the output stops."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Metal sırt da GND'dir.", "en": "The metal back is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 2,2 µF elektrolitik ya da tantal olmalı. Bu olmadan çıkış titreyebilir.", "en": "There must be at least 2.2 µF, electrolytic or tantalum, between OUT and GND. Without it the output may start to swing."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LF33CV"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Boş çalışırken 0,5 mA, 500 mA verirken en çok 12 mA harcar. Uyuyan bir devrede bu bile çoktur; öyle işler için LM2936 ya da MCP1700 daha uygundur.", "en": "Idle it uses 0.5 mA, while it gives 500 mA at most 12 mA. For a sleeping circuit even this is a lot; an LM2936 or MCP1700 suits such jobs better."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.3, "source": "datasheet", "where": "page 15, Table 12, line regulation and quiescent current given for VI = 4.3 to 16 V", "when": {"tr": "Üretici değerleri bu girişten itibaren garanti eder. 200 mA'e kadar 3,5 V da çoğu zaman yeter.", "en": "The maker guarantees the values from this input on. Up to 200 mA 3.5 V are mostly enough too."}},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 15, Table 12, operating input voltage, max; page 5, Table 1: 40 V, above 18 V in shutdown", "when": {"tr": "Çalışma aralığının üst ucu. 18 V'un üstünde parça kapanır, 40 V kesin üst sınırdır.", "en": "The top end of the working range. Above 18 V the part switches off, 40 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 12, "source": "datasheet", "where": "page 15, Table 12, quiescent current at IO = 500 mA, max (0.5 mA typical and 1 mA max without a load)", "when": {"tr": "500 mA verirken en çok. Boştayken en çok 1 mA.", "en": "At most, while it gives 500 mA. Idle it is 1 mA at most."}},
+    "dropoutVolts": {"value": 0.4, "source": "datasheet", "where": "page 15, Table 12, dropout voltage at IO = 500 mA, typical (0.7 V max; 0.2 V typical at 200 mA)", "when": {"tr": "Tipik değer, 500 mA çekilirken. 200 mA'de 0,2 V.", "en": "Typical value while 500 mA are drawn. At 200 mA it is 0.2 V."}},
+    "railMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 1, features: output current up to 500 mA; page 15, load regulation up to 500 mA", "when": {"tr": "Yalnız ısınmıyorsa. 5 V girişle 0,85 W ısı çıkar; çip soğutucusuz 43 °C ısınır.", "en": "Only while it stays cool. With 5 V at the input it makes 0.85 W of heat; without a heat sink the chip gets 43 °C hotter."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on a 7805."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Korumalı bir 18650 lityum pilin artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a protected 18650 lithium cell to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 10 µF elektrolitik koy, eksi bacağı GND'ye gelsin. IN ile GND arasına 100 nF ekle.", "en": "Put a 10 µF electrolytic capacitor between OUT and GND with its minus leg at GND. Add 100 nF between IN and GND."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "3,3 V'luk kartının 3V3 pinini OUT'a, GND'sini GND'ye bağla. Kartı o sırada USB'ye takma.", "en": "Connect the 3V3 pin of your 3.3 V board to OUT and its GND to GND. Do not plug the board into USB at the same time."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Pil dolu iken 4,2 V verir ve arada 0,9 V kalır. 0,2 A'de ısı yalnız 0,18 W'tır, soğutucu gerekmez.", "en": "A full cell gives 4.2 V, which leaves 0.9 V in between. At 0.2 A the heat is only 0.18 W, so no heat sink is needed."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LFxx very low drop voltage regulator with inhibit datasheet, STMicroelectronics (DocID2574, Rev. 31, May 2017)", "url": "https://www.st.com/resource/en/datasheet/lfxx.pdf", "accessed": "2026-12-31"},
+    {"id": "lm1086", "title": "LM1086 1.5-A low dropout positive regulators datasheet, Texas Instruments (SNVS039J, revised April 2015)", "url": "https://www.ti.com/lit/ds/symlink/lm1086.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = GND: ST datasheet DocID2574, page 4, Figure 2 (TO-220, top view). The print is the order number. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 3.5 V are 3.3 V plus the typical 0.2 V at 200 mA. The switch-off above 18 V is a note on page 5; the calculation does not show it. The heat comes from 50 °C/W (page 5)."
+  }
+}

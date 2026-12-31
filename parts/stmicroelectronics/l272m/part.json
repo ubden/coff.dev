@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l272m",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L272M",
+  "title": {"tr": "Motor sürebilen ikili güç yükselteci (L272)", "en": "Dual power amplifier that can drive motors (L272)"},
+  "category": "chip",
+  "summary": {"tr": "Çıkışı 1 A'e kadar akım verebilen iki yükselteç. LM358 küçük bir motoru döndüremez, bu döndürür: potansiyometrenin gerilimini aynen motora verir ve hızı yumuşakça ayarlar. Eski disk sürücülerinde ve oyuncaklarda bulunur.", "en": "Two amplifiers whose outputs give up to 1 A. An LM358 cannot turn a small motor, this one can: it passes the voltage of a potentiometer on to the motor and sets the speed smoothly. You find it in old disk drives and toys."},
+  "aliases": ["L272", "272", "L272D", "güç yükselteci", "power op amp", "motor sürücü", "motor driver", "servo", "1 A", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "OUT1", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "En çok 1 A; ama sınır çoğu zaman ısıdır. Çip, üstünde kalan gerilim × akım kadar ısınır.", "en": "1 A at most, but the limit is mostly the heat. The chip heats up by the voltage that stays across it × the current."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Beslemenin altında yaklaşık 1 V, GND'nin üstünde yaklaşık 0,5 V'ta durur.", "en": "It stops about 1 V below the supply and about 0.5 V above GND."}, "source": "datasheet"}]},
+    {"id": "VS", "at": [0.4, 3.81], "kind": "supply", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "4 V ile 28 V arasında çalışır.", "en": "It works from 4 V to 28 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına 100 nF ve 100 µF koy; motor kalkarken gerilim oynar.", "en": "Put 100 nF and 100 µF between this leg and GND; the voltage moves when the motor starts."}, "source": "datasheet"}]},
+    {"id": "OUT2", "at": [0.4, 6.35], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "En çok 1 A; ama sınır çoğu zaman ısıdır. Çip, üstünde kalan gerilim × akım kadar ısınır.", "en": "1 A at most, but the limit is mostly the heat. The chip heats up by the voltage that stays across it × the current."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Beslemenin altında yaklaşık 1 V, GND'nin üstünde yaklaşık 0,5 V'ta durur.", "en": "It stops about 1 V below the supply and about 0.5 V above GND."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "IN2-", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 2. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN2+", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin artı girişi. Bu yükselteci kullanmıyorsan burayı GND'ye, IN2- bacağını OUT2 bacağına bağla.", "en": "The plus input of amplifier 2. If you do not use this amplifier connect this leg to GND and IN2- to OUT2."}, "source": "datasheet"}]},
+    {"id": "IN1+", "at": [8.02, 3.81], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin artı girişi, sinyal buraya gelir.", "en": "The plus input of amplifier 1, the signal goes here."}, "source": "datasheet"}]},
+    {"id": "IN1-", "at": [8.02, 1.27], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 1. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["L272M"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Fısıltıyı duyup kaslı kollarıyla işe girişen bir hamal gibidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a porter who hears a whisper and goes to work with strong arms."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4, "source": "datasheet", "where": "page 3, Electrical characteristics, supply voltage, min"},
+    "supplyVoltsMax": {"value": 28, "source": "datasheet", "where": "page 3, Electrical characteristics, supply voltage, max; the same value in the Absolute maximum ratings", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 11, "source": "datasheet", "where": "page 3, Electrical characteristics, quiescent drain current at 12 V, max (7.5 mA typical)", "when": {"tr": "12 V'ta ve çıkışlar boştayken en çok.", "en": "At most, at 12 V with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 28, "ofSupply": 1, "source": "datasheet", "where": "page 3, Absolute maximum ratings, input voltage up to VS", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme.", "en": "Do not give the inputs more than the supply voltage."}},
+    "ioMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 3, Absolute maximum ratings, DC output current 1 A", "when": {"tr": "Çıkışlar için kesin üst sınırdır. Asıl sınır ısıdır; küçük gövde bu akımı uzun süre taşıyamaz.", "en": "The absolute upper edge for the outputs. The real limit is the heat; the small body cannot carry this current for long."}},
+    "powerWattsMax": {"value": 1.2, "source": "datasheet", "where": "page 3, Absolute maximum ratings, power dissipation of the Minidip at 50 °C", "when": {"tr": "50 °C'lik havada çipin ısıya çevirebileceği en yüksek güç.", "en": "The most power the chip may turn into heat in air of 50 °C."}},
+    "bandwidthKilohertz": {"value": 350, "source": "datasheet", "where": "page 3, Electrical characteristics, gain bandwidth product, typical 350 kHz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN1+", "IN2+"], "minus": ["IN1-", "IN2-"], "out": ["OUT1", "OUT2"]},
+    "drive": [{"supply": 24, "high": [[0.5, 0], [0.95, 200], [1, 500], [1.4, 1000]], "low": [[0.4, 300], [0.6, 600], [1.2, 1000]]}],
+    "source": "datasheet",
+    "where": "page 4, figures 4 and 5, output swing against load current at ±12 V, and page 3, output swing at 0.1 A and 0.5 A, typical"
+  },
+  "guide": [
+    {"text": {"tr": "VS bacağını dört kalem pilin artısına (6 V), GND bacağını eksisine bağla. Araya 100 nF ve 100 µF koy.", "en": "Connect VS to the plus of four AA cells (6 V) and GND to the minus. Put 100 nF and 100 µF between them."}, "pins": ["VS", "GND"]},
+    {"text": {"tr": "Potansiyometrenin iki dış ucunu 6 V ve GND'ye, orta ucunu IN1+ bacağına bağla.", "en": "Connect the outer ends of a potentiometer to 6 V and GND and its middle end to IN1+."}, "pins": ["IN1+"]},
+    {"text": {"tr": "OUT1'i IN1- bacağına bağla: çıkış, orta uçtaki gerilimi aynen izler.", "en": "Connect OUT1 to IN1-: the output follows the voltage of the middle end."}, "pins": ["OUT1", "IN1-"]},
+    {"text": {"tr": "Motoru OUT1 ile GND arasına bağla, uçlarına 100 nF koy. OUT1 bacağından VS'ye ve GND'den OUT1'e birer 1N4001 diyot ekle.", "en": "Connect the motor between OUT1 and GND with 100 nF across it. Add a 1N4001 from OUT1 to VS and one from GND to OUT1."}, "pins": ["OUT1", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (6 V − motorun gerilimi) × akım. 3 V'ta 0,3 A çeken motorda bu 0,9 W eder ve çip iyice ısınır.", "en": "Work out the heat: (6 V − voltage of the motor) × current. For a motor that takes 0.3 A at 3 V it is 0.9 W, and the chip gets quite hot."}, "pins": ["OUT1"]},
+    {"text": {"tr": "İkinci yükselteci kullanmıyorsan IN2+ bacağını GND'ye, IN2- bacağını OUT2 bacağına bağla.", "en": "If you do not use the second amplifier connect IN2+ to GND and IN2- to OUT2."}, "pins": ["IN2+", "IN2-", "OUT2"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L272 datasheet, STMicroelectronics (July 2003)", "url": "https://www.st.com/resource/en/datasheet/l272.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ST datasheet July 2003, page 1, pin connection of the Minidip (top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The drop at 1 A and the curves are for 24 V in total; at 6 V they are taken as the same. The zero error may reach 60 mV (page 3). The motor circuit with diodes is common practice. The calculation does not switch the chip off when it gets too hot."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lf356n",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LF356N",
+  "title": {"tr": "Uzun kablodan korkmayan hızlı yükselteç (LF356)", "en": "Fast amplifier that is not afraid of long cables (LF356)"},
+  "category": "chip",
+  "summary": {"tr": "Girişi JFET olan hızlı ve sakin yükselteç. Çoğu yükselteç uzun bir kablonun sığasıyla ıslık çalmaya başlar; bu çip 5000 pF'a kadar kararlı kalır. Karşılığında TL071'den fazla akım harcar.", "en": "A fast and calm amplifier with JFET inputs. Most amplifiers start to whistle with the capacitance of a long cable; this one stays calm up to 5000 pF. In return it uses more current than a TL071."},
+  "aliases": ["LF356", "356", "LF356A", "LF356B", "JFET", "BI-FET", "hızlı", "fast", "kablo sürücü", "cable driver", "fotodiyot", "photodiode", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "B1", "label": "BALANCE", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarının ilk bacağı. Kullanmıyorsan boş bırak.", "en": "The first leg for setting zero. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Artı giriş, sinyal buraya gelir. V- bacağından en az 3 V yüksek kalmalı; V+ bacağına kadar çıkabilir.", "en": "The plus input, the signal goes here. It must stay at least 3 V above V-; it may go up as far as V+."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "B2", "label": "BALANCE", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarının ikinci bacağı. Kullanmıyorsan boş bırak.", "en": "The second leg for setting zero. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "±5 V'tan başlar, yani toplam en az 10 V ister. İki 9 V pille (±9 V) çalıştır.", "en": "It starts at ±5 V, so it wants at least 10 V in total. Run it from two 9 V batteries (±9 V)."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [8.02, 1.27], "kind": "nc", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LF356N"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Kablo, çıkış için küçük bir kovaya benzer: sinyal her değiştiğinde dolup boşalır. Bu çip kovayı sallamadan doldurur.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. To an output a cable is like a small bucket that fills and empties whenever the signal changes. This chip fills it without spilling."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 10, "source": "datasheet", "where": "pages 8 and 9, Figures 4, 6 and 11: the curves of supply current, output swing and amplification begin at ±5 V", "when": {"tr": "V+ ile V- arasında, yani ±5 V. Üretici değerleri ±15 V'ta ölçer; ±9 V da olur.", "en": "Between V+ and V-, that is ±5 V. The maker measures at ±15 V; ±9 V is fine too."}},
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 4, section 6.1, Absolute Maximum Ratings, supply voltage LF35x ±18 V", "when": {"tr": "V+ ile V- arasında, yani ±18 V. Kesin üst sınırdır; önerilen değer ±15 V'tur.", "en": "Between V+ and V-, that is ±18 V. This is the absolute upper edge; the recommended value is ±15 V."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 6, section 6.6, supply current LF356, max (5 mA typical)", "when": {"tr": "±15 V'ta ve çıkış boştayken en çok.", "en": "At most, at ±15 V with nothing at the output."}},
+    "ioVoltsMax": {"value": 32, "ofSupply": 1, "source": "datasheet", "where": "page 4, section 6.1, Absolute Maximum Ratings, input voltage LF35x ±16 V; note 4: on the minus side not beyond the minus supply", "when": {"tr": "Girişler için, V- bacağına göre kesin üst sınır: besleme gerilimi, en çok 32 V.", "en": "The absolute upper edge for the inputs, measured from V-: the supply voltage, 32 V at most."}},
+    "ioMilliampsSafe": {"value": 5, "source": "datasheet", "where": "page 6, section 6.7, output voltage swing with 2 kΩ at ±15 V: at least ±10 V", "when": {"tr": "±15 V beslemede; bu akımda çıkışın ±10 V vereceği garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to give ±10 V."}},
+    "bandwidthKilohertz": {"value": 5000, "source": "datasheet", "where": "page 5, section 6.5, gain bandwidth product LFx56, typical 5 MHz"},
+    "noiseNanovolts": {"value": 12, "source": "datasheet", "where": "page 5, section 6.5, equivalent input noise voltage LFx56 at 1000 Hz, typical"},
+    "noisePicoamps": {"value": 0.01, "source": "datasheet", "where": "page 5, section 6.5, equivalent input current noise at 1000 Hz, typical"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [3, 0],
+    "drive": [{"supply": 30, "high": [[1.9, 0], [2, 1.3], [3, 6], [4, 22], [6, 25], [15, 27]], "low": [[1.9, 0], [2, 1.3], [3, 6], [5, 16], [7, 20], [10, 24], [15, 25]]}],
+    "source": "datasheet",
+    "where": "page 6, output voltage swing ±13 V at 10 kΩ and ±12 V at 2 kΩ, and page 9, Figures 7 and 8 (current limit at 25 °C), typical at ±15 V; page 7, input common-mode voltage range -12 V to 15.1 V, typical at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç V+, alt uç V- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to V+, the lower end to V-."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "Bir müzik çaların sesini 1 µF ile IN+ bacağına bağla, IN+ ile GND arasına 100 kΩ koy.", "en": "Connect the sound of a music player to IN+ through 1 µF and put 100 kΩ between IN+ and GND."}, "pins": ["IN+"]},
+    {"text": {"tr": "OUT'u IN- bacağına bağla. Kazanç 1 olur: ses büyümez ama uzun kabloyu sürecek kadar güçlenir.", "en": "Connect OUT to IN-. The gain is 1: the sound gets no bigger but strong enough for a long cable."}, "pins": ["OUT", "IN-"]},
+    {"text": {"tr": "OUT'a 10 metrelik ekranlı kabloyu bağla. Kablonun her metresi yaklaşık 100 pF'tır, yani toplam 1000 pF; çip bunu taşır.", "en": "Connect a 10 metre shielded cable to OUT. Each metre has about 100 pF, so 1000 pF in all; the chip carries that."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LF155, LF156, LF256, LF257, LF355, LF356, LF357 datasheet, Texas Instruments (SNOSBH0D, revised November 2015)", "url": "https://www.ti.com/lit/ds/symlink/lf356.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SNOSBH0D, page 3 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The maker recommends ±15 V and gives values only there; that it works from ±5 V is read from its curves. The curves are for the LF156, the same amplifier with narrower limits. The 100 pF for a metre of cable are general knowledge. The calculation does not show whistling."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm2936z-5-0",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM2936Z-5.0",
+  "title": {"tr": "40 V dayanan küçük 5 V regülatör (LM2936Z-5.0)", "en": "Small 5 V regulator that stands 40 V (LM2936Z-5.0)"},
+  "category": "power",
+  "summary": {"tr": "24 V'luk bir hattan bir sensöre 5 V yapan küçük regülatör. Benzeri MCP1702 en çok 13,2 V ister, bu parça 40 V'a kadar çalışır. Beklerken yaklaşık 0,01 mA harcar. En çok 50 mA verir.", "en": "A small regulator that makes 5 V for a sensor from a 24 V line. The similar MCP1702 takes 13.2 V at most, this part works up to 40 V. While waiting it uses about 0.01 mA. It gives 50 mA at most."},
+  "aliases": ["LM2936", "2936", "LM2936-5.0", "LM2936Z-5.0/NOPB", "LDO", "low dropout", "5V", "24V", "uyku", "sleep", "quiescent", "pilli", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUT", "at": [0.31, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 10 µF'lık elektrolitik kondansatör olmalı. Seramik kondansatör tek başına uymaz; ona 1 Ω'luk seri bir direnç gerekir.", "en": "There must be an electrolytic capacitor of at least 10 µF between OUT and GND. A ceramic one alone does not fit; it needs a 1 Ω resistor in series."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Buraya en az 5,5 V ver. 9 V pil, 12 V ve 24 V uygundur.", "en": "Give this leg at least 5.5 V. A 9 V battery, 12 V and 24 V are fine."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Pil ters bağlanırsa zarar görmemesi için içinde koruma vardır.", "en": "There is protection inside for a battery that is connected the wrong way round."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LM2936", "Z-5.0"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Yüksek girişi kaldırır ama aradaki gerilim yine ısıya dönüşür. 24 V'tan 5 V yaparken 19 V burada kalır; bu yüzden akım küçük olmalı.", "en": "It stands a high input, but the voltage in between still turns into heat. While it makes 5 V from 24 V the other 19 V stay here, so the current has to be small."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5.5, "source": "datasheet", "where": "page 7, section 6.7, output voltage 4.85 to 5.15 V for 5.5 V ≤ VIN ≤ 26 V; page 4, section 6.3, input voltage, min", "when": {"tr": "Çıkışın 5 V'ta kalması için.", "en": "So that the output stays at 5 V."}},
+    "supplyVoltsMax": {"value": 40, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, input voltage, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu. Çıkışın değeri 26 V'a kadar garanti edilir.", "en": "The top end of the recommended range. The value of the output is guaranteed up to 26 V."}},
+    "supplyMilliamps": {"value": 2.5, "source": "datasheet", "where": "page 7, section 6.7, quiescent current at IOUT = 50 mA, max (1.5 mA typical; 9 µA typical and 15 µA max at 100 µA)", "when": {"tr": "50 mA verirken en çok. 0,1 mA verirken en çok 0,015 mA.", "en": "At most, while it gives 50 mA. While it gives 0.1 mA it is 0.015 mA at most."}},
+    "dropoutVolts": {"value": 0.2, "source": "datasheet", "where": "page 7, section 6.7, dropout voltage at IOUT = 50 mA, typical (0.4 V max)", "when": {"tr": "Tipik değer, 50 mA çekilirken.", "en": "Typical value while 50 mA are drawn."}},
+    "railMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 1, features: 50-mA output; page 7, output voltage given for 100 µA to 50 mA", "when": {"tr": "9 V pille. 24 V girişle 10 mA'de kal.", "en": "With a 9 V battery. With 24 V at the input stay at 10 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: OUT, GND, IN.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: OUT, GND, IN."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "24 V'luk hattın artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of the 24 V line to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 22 µF elektrolitik koy, eksi bacağı GND'ye gelsin. IN ile GND arasına 100 nF ekle.", "en": "Put a 22 µF electrolytic capacitor between OUT and GND with its minus leg at GND. Add 100 nF between IN and GND."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "Sensörü OUT ile GND arasına bağla. Röle ya da motor bağlama; onlar 50 mA'den fazlasını çeker.", "en": "Connect the sensor between OUT and GND. Do not connect relays or motors; they draw more than 50 mA."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 24 V ve 0,01 A için 19 × 0,01 = 0,19 W eder; çip yaklaşık 30 °C ısınır.", "en": "Work out the heat: (input − 5) × current. For 24 V and 0.01 A it is 19 × 0.01 = 0.19 W; the chip gets about 30 °C hotter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM2936 ultra-low quiescent current LDO voltage regulator datasheet, Texas Instruments (SNOSC48O, revised December 2014)", "url": "https://www.ti.com/lit/ds/symlink/lm2936.pdf", "accessed": "2026-12-31"},
+    {"id": "mcp1702", "title": "MCP1702 250 mA low quiescent current LDO regulator datasheet, Microchip (DS22008E, 2010)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/22008E.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNOSC48O, page 3 (TO-92, shown there from below: OUT 1, GND 2, IN 3). Print: page 22. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Heat worked out from 156.8 °C/W (page 4). That relays and motors draw more than 50 mA is general knowledge. The capacitor and its series resistance are on pages 14 and 15; the calculation does not show the swinging output without it."
+  }
+}

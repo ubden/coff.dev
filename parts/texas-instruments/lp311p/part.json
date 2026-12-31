@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lp311p",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LP311P",
+  "title": {"tr": "Az akım çeken karşılaştırıcı (LP311)", "en": "Comparator that needs little current (LP311)"},
+  "category": "chip",
+  "summary": {"tr": "LM311 ile aynı bacaklara oturur ama ondan çok daha az akım çeker: en çok 0,3 mA. Buna rağmen çıkışı 25 mA geçirir, yani uyuyan bir pilli devrede aktif buzzer'ı kendisi açar. Çıkış anahtarının alt ucunu GND'ye bağlamayı unutma.", "en": "It has the legs of an LM311 but needs far less current: 0.3 mA at most. Its output still passes 25 mA, so in a sleeping battery circuit it switches an active buzzer by itself. Do not forget to connect the lower end of the output switch to GND."},
+  "aliases": ["LP311", "311", "low power", "az akım", "pilli", "battery", "strobe", "open collector", "karşılaştırıcı", "komparatör", "comparator", "eşik", "threshold", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "EMITOUT", "label": "EMIT OUT", "at": [0.4, 1.27], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "Çıkış anahtarının alt ucu. GND'ye bağla; boş kalırsa çıkış hiçbir şey açamaz.", "en": "The lower end of the output switch. Connect it to GND; if it stays free the output cannot switch anything."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş. Gerilimi VCC-'den en az 0,5 V yüksek, VCC+'dan en az 1,5 V düşük olmalı.", "en": "The plus input. Its voltage must stay at least 0.5 V above VCC- and at least 1.5 V below VCC+."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Gerilimi VCC-'den en az 0,5 V yüksek, VCC+'dan en az 1,5 V düşük olmalı.", "en": "The minus input. Its voltage must stay at least 0.5 V above VCC- and at least 1.5 V below VCC+."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. Tek beslemeli devrede GND'ye bağlanır.", "en": "The minus of the supply. In a circuit with one supply it connects to GND."}, "source": "datasheet"}]},
+    {"id": "BALANCE", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "İnce ayar bacağı. Boş bırak.", "en": "A leg for fine adjustment. Leave it free."}, "source": "datasheet"}]},
+    {"id": "BALSTRB", "label": "BAL/STRB", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "danger", "text": {"tr": "Boş bırak. Üreticinin uyarısı: GND'ye doğrudan bağlanmamalı.", "en": "Leave it free. The maker warns that it must not be connected straight to GND."}, "source": "datasheet"}]},
+    {"id": "COLOUT", "label": "COL OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["SINK"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Çıkış. Artı giriş daha düşükse GND'ye bağlanır, daha yüksekse boşta kalır.", "en": "The output. It is joined with GND while the plus input is lower and left open while it is higher."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Kendisi 1 veremez. Kartın okuyabilmesi için bu bacakla kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It cannot give a 1 by itself. For the board to read it put 10 kΩ between this leg and the signal voltage of the board."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "VCC-'ye göre 3,5 V ile 30 V arasında çalışır; 5 V uygundur. Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "It works from 3.5 V to 30 V measured from VCC-; 5 V is fine. Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["LP311P"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Bir terazi ve ona bağlı bir anahtar gibidir; anahtarın iki ucu da dışarıdadır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like scales with a switch attached; both ends of the switch come out."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.5, "source": "datasheet", "where": "page 2, recommended operating conditions, supply voltage, min", "when": {"tr": "VCC+ ile VCC- arasında, en az.", "en": "Between VCC+ and VCC-, at least."}},
+    "supplyVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, recommended operating conditions, supply voltage, max; ±18 V in the absolute maximum ratings", "when": {"tr": "VCC+ ile VCC- arasında, önerilen aralığın üst ucu. 36 V'un üstü çipi bozabilir.", "en": "Between VCC+ and VCC-, the top end of the recommended range. More than 36 V can destroy the chip."}},
+    "supplyMilliamps": {"value": 0.3, "source": "datasheet", "where": "page 3, supply current from VCC+ at ±15 V over the full temperature range, max (0.15 mA typical)", "when": {"tr": "Çıkış açıkken en çok, ±15 V'ta.", "en": "At most, while the output is on, at ±15 V."}},
+    "ioVoltsMax": {"value": 30, "ofSupply": 1, "source": "datasheet", "where": "page 2, absolute maximum ratings, input voltage ±15 V, note 3: never more than the supply voltage", "when": {"tr": "Girişler için, VCC- bacağına göre kesin üst sınır: besleme gerilimi, en çok 30 V.", "en": "The absolute upper edge for the inputs, measured from VCC-: the supply voltage, 30 V at most."}},
+    "switchVoltsMax": {"value": 40, "source": "datasheet", "where": "page 2, absolute maximum ratings, voltage from collector output to VCC-", "when": {"tr": "COL OUT için, VCC- bacağına göre kesin üst sınırdır.", "en": "The absolute upper edge for COL OUT, measured from VCC-."}},
+    "switchMilliampsMax": {"value": 25, "source": "datasheet", "where": "page 1, features, output drive capability of 25 mA; page 3, low-level output voltage at 25 mA: 0.4 V typical, 1.5 V max", "when": {"tr": "Üreticinin değer verdiği en büyük akım. Bu akımda çıkışta tipik 0,4 V kalır.", "en": "The largest current the maker gives a value for. With it 0.4 V are typically left at the output."}}
+  },
+  "works": {
+    "as": "comparators",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["COLOUT"]},
+    "reach": [0.5, 1.5],
+    "drive": [{"supply": 5, "low": [[0.1, 1.6], [0.4, 25]]}],
+    "source": "datasheet",
+    "where": "page 3, low-level output voltage at 1.6 mA and 25 mA, typical; page 2, recommended operating conditions, input voltage from VCC- + 0.5 V to VCC+ − 1.5 V"
+  },
+  "guide": [
+    {"text": {"tr": "VCC+ bacağını dört AA pilin artısına (6 V), VCC- ve EMIT OUT bacaklarının ikisini de eksiye bağla.", "en": "Connect VCC+ to the plus of four AA cells (6 V) and both VCC- and EMIT OUT to minus."}, "pins": ["VCC+", "VCC-", "EMITOUT"]},
+    {"text": {"tr": "Sıcaklık alarmı: 6 V → 47 kΩ → IN+ bağla, 10 kΩ'luk NTC'yi 22 kΩ ile seri olarak IN+ ile GND arasına koy. Isındıkça gerilim düşer.", "en": "A heat alarm: connect 6 V → 47 kΩ → IN+ and put a 10 kΩ NTC in series with 22 kΩ between IN+ and GND. The warmer it gets the lower the voltage."}, "pins": ["IN+"]},
+    {"text": {"tr": "Eşiği 100 kΩ potansiyometreyle ayarla: dış uçlar 6 V ve GND'ye, orta uç IN- bacağına. 2,2 V ile başla; 0,5 V ile 4,5 V arasında kal.", "en": "Set the threshold with a 100 kΩ potentiometer: its outer ends to 6 V and GND, the middle one to IN-. Start with 2.2 V and stay between 0.5 V and 4.5 V."}, "pins": ["IN-"]},
+    {"text": {"tr": "6 V ile çalışan küçük bir aktif buzzer'ın artısını 6 V'a, eksisini COL OUT'a bağla. IN+ eşiğin altına inince öter.", "en": "Connect the plus of a small active buzzer for 6 V to 6 V and its minus to COL OUT. It sounds when IN+ falls below the threshold."}, "pins": ["COLOUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LP211 and LP311 datasheet, Texas Instruments (SLCS003D, revised September 2003)", "url": "https://www.ti.com/lit/ds/symlink/lp311.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLCS003D, page 1 (package P, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The calculation joins COL OUT straight with ground; that EMIT OUT may also go to a load, and the legs BALANCE and BAL/STRB, are not worked out. Page 1 names a supply from 3 V, the recommended range starts at 3.5 V."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "texas-instruments/tl780-05kcs",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "TL780-05KCS",
+  "title": {"tr": "Çıkışı daha doğru 7805 (TL780-05)", "en": "A 7805 with a more exact output (TL780-05)"},
+  "category": "power",
+  "summary": {"tr": "7805'in yerine aynen takılan ama çıkışı daha doğru olan regülatör: 25 °C'de 4,95 V ile 5,05 V arasında. Beslemesini ölçü olarak kullanan analog devrelere iyi gelir. 7805 gibi en az 7 V giriş ister.", "en": "A regulator that goes right into the place of a 7805 but has a more exact output: 4.95 V to 5.05 V at 25 °C. It is good for analog circuits that take their supply as the measure. Like a 7805 it wants at least 7 V at its input."},
+  "aliases": ["TL780", "780", "TL780-05", "TL780-05KCS", "TL780-05CKCS", "7805", "5V", "1.5A", "hassas", "precision", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "INPUT", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "7 V ile 25 V arasında ver. Aradaki fark ısıya dönüşür.", "en": "Give it 7 V to 25 V. The difference turns into heat."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa INPUT ile COMMON arasına 0,33 µF koy.", "en": "Put 0.33 µF between INPUT and COMMON if the supply is far away."}, "source": "datasheet"}]},
+    {"id": "COMMON", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND bacağı. Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir. Metal sırt da buraya bağlıdır.", "en": "The GND leg. The minus of the supply and the GND of the circuit meet here. The metal back is joined with it too."}, "source": "datasheet"}]},
+    {"id": "OUTPUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "danger", "text": {"tr": "Bu bacağı GND'nin altına çekme, örneğin eksi bir beslemeye bağlama; parça bozulur.", "en": "Do not pull this leg below GND, for example by joining it with a minus supply; that destroys the part."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "OUTPUT ile COMMON arasına 0,22 µF koymak ani yüklerde gerilimi düzgün tutar.", "en": "0.22 µF between OUTPUT and COMMON keep the voltage steady when the load jumps."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["TL780-05"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Dışarıdan 7805'e çok benzer. Fark içindeki ayarda: 7805'in çıkışı 5 V'tan 0,2 V sapabilir, bununki 0,05 V.", "en": "From outside it looks much like a 7805. The difference is the trimming inside: a 7805 may be off by 0.2 V from 5 V, this one by 0.05 V."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 7, "source": "datasheet", "where": "page 3, Recommended Operating Conditions, input voltage of the TL780-05C, min", "when": {"tr": "Çıkışın 5 V'ta kalması için.", "en": "So that the output stays at 5 V."}},
+    "supplyVoltsMax": {"value": 25, "source": "datasheet", "where": "page 3, Recommended Operating Conditions, input voltage of the TL780-05C, max; page 2, Absolute Maximum Ratings, 35 V", "when": {"tr": "Önerilen çalışma aralığının üst ucu. 35 V kesin üst sınırdır.", "en": "The top end of the recommended range. 35 V is the absolute upper edge."}},
+    "supplyMilliamps": {"value": 8, "source": "datasheet", "where": "page 3, Electrical Characteristics, input bias current, max (5 mA typical)", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 2, "source": "datasheet", "where": "page 3, Electrical Characteristics, dropout voltage at IO = 1 A, typical", "when": {"tr": "Tipik değer, 1 A çekilirken.", "en": "Typical value while 1 A is drawn."}},
+    "railMilliampsMax": {"value": 1500, "source": "datasheet", "where": "page 3, Recommended Operating Conditions, output current, max", "when": {"tr": "Yalnız iyi bir soğutucuyla. 9 V girişle 1 A'de 4 W ısı çıkar.", "en": "Only with a good heat sink. With 9 V at the input 1 A makes 4 W of heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: INPUT, COMMON, OUTPUT. Sıra 7805 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: INPUT, COMMON, OUTPUT. The order is the same as on a 7805."}, "pins": ["INPUT", "COMMON", "OUTPUT"]},
+    {"text": {"tr": "9 V'luk adaptörün artısını INPUT'a, eksisini COMMON'a bağla.", "en": "Connect the plus of a 9 V adapter to INPUT and its minus to COMMON."}, "pins": ["INPUT", "COMMON"]},
+    {"text": {"tr": "INPUT ile COMMON arasına 0,33 µF, OUTPUT ile COMMON arasına 0,22 µF koy.", "en": "Put 0.33 µF between INPUT and COMMON and 0.22 µF between OUTPUT and COMMON."}, "pins": ["INPUT", "COMMON", "OUTPUT"]},
+    {"text": {"tr": "Kartı ve potansiyometre gibi analog parçaları OUTPUT ile COMMON arasına bağla. Aynı 5 V'u paylaşırlarsa ölçüm daha tutarlı olur.", "en": "Connect the board and analog parts such as potentiometers between OUTPUT and COMMON. When they share the same 5 V the readings are steadier."}, "pins": ["OUTPUT", "COMMON"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 9 V ve 0,3 A için 4 × 0,3 = 1,2 W eder; parça epey ısınır.", "en": "Work out the heat: (input − 5) × current. For 9 V and 0.3 A it is 4 × 0.3 = 1.2 W; the part gets quite warm."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TL780 series positive-voltage regulators datasheet, Texas Instruments (SLVS055M, revised October 2006)", "url": "https://www.ti.com/lit/ds/symlink/tl780.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = COMMON: TI datasheet SLVS055M, page 1 (KCS, TO-220, top view). Print: page 7, part marking of the TL780-05KCS. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 0.2 V of the 7805 are the 4.8 to 5.2 V at 25 °C in the sheet of ST (page 13). The capacitors and the warning about OUTPUT below ground are on page 5; the output capacitor is not needed for stability. The sheet lists this body as TL780-05KCS (pages 1 and 7); the folder keeps the ending 05CKCS."
+  }
+}

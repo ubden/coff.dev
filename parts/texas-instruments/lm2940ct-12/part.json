@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm2940ct-12",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM2940CT-12",
+  "title": {"tr": "Az fark isteyen 12 V regülatör (LM2940CT-12)", "en": "Low-dropout 12 V regulator (LM2940CT-12)"},
+  "category": "power",
+  "summary": {"tr": "15 V'luk bir dizüstü bilgisayar adaptöründen düzgün 12 V yapan parça; LED şerit ya da fan besler. L7812 14,5 V'un altında zorlanırken buna 13,6 V yeter. 12 V'luk adaptörden 12 V çıkaramaz.", "en": "A part that makes a clean 12 V from a 15 V laptop adapter and feeds an LED strip or a fan. An L7812 struggles below 14.5 V, for this one 13.6 V are enough. It cannot make 12 V from a 12 V adapter."},
+  "aliases": ["LM2940", "LM2940C", "2940", "LM2940CT-12/NOPB", "LM2940T-12", "LDO", "low dropout", "12V", "LED şerit", "LED strip", "fan", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "IN", "at": [2.56, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Çıkışın 12 V'ta kalması için en az 13,6 V ver.", "en": "Give it at least 13.6 V so that the output stays at 12 V."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kaynak uzaktaysa IN ile GND arasına 0,47 µF koy.", "en": "Put 0.47 µF between IN and GND if the supply is far away."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [5.1, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Üstteki metal parça da GND'dir.", "en": "The metal tab at the top is GND too."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [7.64, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 12, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 22 µF'lık elektrolitik ya da tantal kondansatör olmalı. Seramik kondansatör tek başına uymaz; çıkış titreyebilir.", "en": "There must be an electrolytic or tantalum capacitor of at least 22 µF between OUT and GND. A ceramic one alone does not fit; the output may start to swing."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM2940CT", "-12"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Giriş çıkışa ne kadar yakınsa o kadar az ısınır. 15 V'tan 12 V yaparken her amper için 3 W ısı çıkar, 19 V'luk adaptörle 7 W.", "en": "The closer the input is to the output, the less heat it makes. From 15 V to 12 V every ampere makes 3 W of heat, with a 19 V adapter 7 W."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 13.6, "source": "datasheet", "where": "page 7, section 6.7, VO = 12 V, input voltage, min, 5 mA ≤ IOUT ≤ 1 A", "when": {"tr": "Çıkışın 12 V'ta kalması için, 1 A'e kadar.", "en": "So that the output stays at 12 V, up to 1 A."}},
+    "supplyVoltsMax": {"value": 26, "source": "datasheet", "where": "page 4, section 6.3, Recommended Operating Conditions, input voltage, max; page 7, input voltage, max", "when": {"tr": "Önerilen çalışma aralığının üst ucu.", "en": "The top end of the recommended range."}},
+    "supplyMilliamps": {"value": 45, "source": "datasheet", "where": "page 7, section 6.7, VO = 12 V, quiescent current at VIN = VOUT + 5 V, IOUT = 1 A, 25 °C, max (30 mA typical)", "when": {"tr": "1 A verirken en çok. Az akım verirken 15 mA'i geçmez.", "en": "At most, while it gives 1 A. With a small load it does not go above 15 mA."}},
+    "dropoutVolts": {"value": 0.5, "source": "datasheet", "where": "page 7, section 6.7, dropout voltage at IOUT = 1 A, typical (0.8 V max at 25 °C)", "when": {"tr": "Tipik değer, 1 A çekilirken. 100 mA'de yaklaşık 0,11 V.", "en": "Typical value while 1 A is drawn. At 100 mA it is about 0.11 V."}},
+    "railMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, features: output current in excess of 1 A; page 7, 5 mA ≤ IOUT ≤ 1 A", "when": {"tr": "Yalnız soğutucuyla. 15 V girişle 1 A'de 3 W ısı çıkar.", "en": "Only with a heat sink. With 15 V at the input 1 A makes 3 W of heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: IN, GND, OUT. Sıra L7812 ile aynıdır.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: IN, GND, OUT. The order is the same as on an L7812."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "15 V'luk adaptörün artısını IN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 15 V adapter to IN and its minus to GND."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına, bacaklara yakın 47 µF elektrolitik koy; eksi bacağı GND'ye gelsin. Bunu atlama.", "en": "Put a 47 µF electrolytic capacitor between OUT and GND close to the legs, its minus leg at GND. Do not skip this."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "12 V'luk LED şeridi ya da fanı OUT ile GND arasına bağla ve toplam akımı 1 A'in altında tut.", "en": "Connect a 12 V LED strip or a fan between OUT and GND and keep the total current below 1 A."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 12) × akım. 15 V ve 0,5 A için 3 × 0,5 = 1,5 W eder; metal sırta soğutucu vidala.", "en": "Work out the heat: (input − 12) × current. For 15 V and 0.5 A it is 3 × 0.5 = 1.5 W; screw a heat sink to the metal back."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM2940-N, LM2940C 1-A low dropout regulator datasheet, Texas Instruments (SNVS769J, revised December 2014)", "url": "https://www.ti.com/lit/ds/symlink/lm2940c.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = GND: TI datasheet SNVS769J, page 3 (TO-220, front view). Print: page 22. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 14.5 V of the L7812 are the lowest input in the sheet of ST (page 18). The 22 µF and the series resistance of 0.1 to 1 Ω are on page 15; that a ceramic capacitor alone does not fit follows from that. The 45 V for 1 ms (page 4) are not used in the text."
+  }
+}

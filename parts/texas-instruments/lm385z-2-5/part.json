@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm385z-2-5",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM385Z-2.5",
+  "title": {"tr": "Pil dostu 2,5 V referans (LM385)", "en": "Battery-friendly 2.5 V reference (LM385)"},
+  "category": "semiconductor",
+  "summary": {"tr": "0,02 mA gibi çok küçük bir akımla sabit 2,5 V tutan parça. 3,3 V'luk pilli bir kart bununla kendi besleme gerilimini ölçebilir. Aynı bacaklı LM336 en az 0,4 mA ister, yani yirmi kat fazlasını.", "en": "A part that holds a steady 2.5 V with as little as 0.02 mA. A 3.3 V board on batteries can measure its own supply with it. The LM336 with the same legs wants at least 0.4 mA, twenty times as much."},
+  "aliases": ["LM385", "385", "LM385-2.5", "LM385Z-2.5/NOPB", "2.5V", "pil ölçümü", "battery level", "micropower", "az akım", "gerilim referansı", "voltage reference", "referans", "reference", "shunt", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "NC", "at": [0.31, 11.7], "kind": "nc", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Boş bırak.", "en": "Leave it free."}, "source": "datasheet"}]},
+    {"id": "+", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve parça yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the part burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tutulan 2,5 V burada durur.", "en": "The held 2.5 V are found here."}, "source": "datasheet"}]},
+    {"id": "-", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "It connects to GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LM385", "Z-2.5"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "Pilin gerilimi gün gün düşer ama bu parçanınki düşmez. Kart ikisini karşılaştırınca pilin ne kadar kaldığını anlar.", "en": "The voltage of the battery falls day by day, that of this part does not. By comparing the two the board knows how much is left."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 20, "source": "datasheet", "where": "page 4, Electrical Characteristics, given for a reverse current up to 20 mA; page 2, Absolute Maximum Ratings, reverse current 30 mA", "when": {"tr": "Artı bacaktan geçen akım, çalışma aralığının üst ucu. 30 mA kesin üst sınırdır. En az 0,02 mA geçmeli.", "en": "The current through the plus leg, the top end of the working range. 30 mA is the absolute upper edge. At least 0.02 mA have to flow."}}
+  },
+  "works": {
+    "as": "shunt",
+    "pins": {"cathode": "+", "anode": "-", "reference": "+"},
+    "volts": 2.5,
+    "source": "datasheet",
+    "where": "page 4, reverse breakdown voltage of the LM385-2.5-N, 25 °C, typical (2.425 to 2.575 V)"
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: NC, +, -.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: NC, +, -."}, "pins": ["NC", "+", "-"]},
+    {"text": {"tr": "Kartın 3,3 V'u → 10 kΩ → artı bacak, eksi bacak → GND bağla. Dirençten yaklaşık 0,08 mA geçer.", "en": "Connect 3.3 V of the board → 10 kΩ → plus leg and minus leg → GND. About 0.08 mA flow through the resistor."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Artı bacağı kartın bir analog pinine bağla ve oku.", "en": "Connect the plus leg to an analog pin of the board and read it."}, "pins": ["+"]},
+    {"text": {"tr": "Kart kendi beslemesini tam sayı kabul eder. 10 bitlik kartta besleme = 2,5 × 1023 ÷ okunan sayı. 775 okuduysan besleme 3,30 V'tur.", "en": "The board takes its own supply as the full number. With 10 bits the supply is 2.5 × 1023 ÷ the reading. If you read 775 the supply is 3.30 V."}},
+    {"text": {"tr": "Pil zayıflayıp besleme düştükçe okunan sayı büyür. Besleme 2,8 V'un altına inince dirençten yeterli akım geçmez.", "en": "As the battery gets weak and the supply falls the reading grows. Below 2.8 V the resistor no longer passes enough current."}, "pins": ["+"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM185-2.5-N, LM285-2.5-N and LM385-2.5-N datasheet, Texas Instruments (SNVS743E, revised August 2024)", "url": "https://www.ti.com/lit/ds/symlink/lm385-2.5-n.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNVS743E, page 1, Figure 1 (TO-92, shown there from below: minus 1, plus 2, free 3). Print: page 30. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The plus leg is listed as a supply because the behaviour asks for such a pin; a resistor belongs in between. The order number is LM385Z-2.5/NOPB. The voltage may be 2.425 V to 2.575 V, so the measured supply may be off by 3 percent. The 0.4 mA are those of the LM336 in this catalogue."
+  }
+}

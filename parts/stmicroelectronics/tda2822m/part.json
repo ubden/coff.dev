@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/tda2822m",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "TDA2822M",
+  "title": {"tr": "İki kalem pille çalışan stereo yükselteç (TDA2822M)", "en": "Stereo amplifier for two AA cells (TDA2822M)"},
+  "category": "sound",
+  "summary": {"tr": "Küçük radyoların ve bilgisayar hoparlörlerinin çipi. 1,8 V'tan başlar, yani iki kalem pil boşalana kadar çalar; LM386 en az 4 V ister. İki kanalı vardır: stereo kulaklık ya da iki küçük hoparlör.", "en": "The chip of small radios and computer speakers. It starts at 1.8 V, so it plays until two AA cells are empty; an LM386 needs at least 4 V. It has two channels: stereo headphones or two small speakers."},
+  "aliases": ["TDA2822", "2822", "2822M", "stereo", "kulaklık", "headphone", "radyo", "radio", "walkman", "pilli", "battery", "amfi", "amplifikatör", "ses yükselteci", "audio amplifier", "hoparlör", "speaker", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "OUT1", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "Hoparlörü doğrudan bağlama: çıkış beslemenin yarısında durur. Araya 470 µF koy.", "en": "Do not connect the speaker directly: the output rests at half the supply. Put 470 µF in between."}, "source": "datasheet"}]},
+    {"id": "VS", "at": [0.4, 3.81], "kind": "supply", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1,8 V ile 15 V arasında çalışır: iki kalem pil, 5 V ve 9 V pil uygundur.", "en": "It works from 1.8 V to 15 V: two AA cells, 5 V and a 9 V battery are fine."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "15 V'tan fazlası çipi bozabilir.", "en": "More than 15 V can destroy the chip."}, "source": "datasheet"}]},
+    {"id": "OUT2", "at": [0.4, 6.35], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "caution", "text": {"tr": "Hoparlörü doğrudan bağlama: çıkış beslemenin yarısında durur. Araya 470 µF koy.", "en": "Do not connect the speaker directly: the output rests at half the supply. Put 470 µF in between."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Çipin GND bacağı.", "en": "The GND leg of the chip."}, "source": "datasheet"}]},
+    {"id": "IN2-", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Ses kondansatörü bacağı: GND ile arasına 100 µF koy, artı ucu bu bacağa.", "en": "The leg for the sound capacitor: put 100 µF between it and GND, plus end at this leg."}, "source": "datasheet"}]},
+    {"id": "IN2+", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. kanalın ses girişi. Kullanmıyorsan 10 kΩ ile GND'ye bağla.", "en": "The sound input of channel 2. If you do not use it connect it to GND through 10 kΩ."}, "source": "datasheet"}]},
+    {"id": "IN1+", "at": [8.02, 3.81], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. kanalın ses girişi. Birkaç on milivolt yeter; çip sesi 89 kat büyütür.", "en": "The sound input of channel 1. A few tens of millivolts are enough; the chip makes the sound 89 times larger."}, "source": "datasheet"}]},
+    {"id": "IN1-", "at": [8.02, 1.27], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Ses kondansatörü bacağı: GND ile arasına 100 µF koy, artı ucu bu bacağa.", "en": "The leg for the sound capacitor: put 100 µF between it and GND, plus end at this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["TDA2822M"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Tek gövdede iki kulağa ayrı ayrı ses veren iki küçük amfi vardır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. One body holds two small amplifiers that feed each ear on its own."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 1.8, "source": "datasheet", "where": "page 3, Electrical characteristics, supply voltage, min"},
+    "supplyVoltsMax": {"value": 15, "source": "datasheet", "where": "page 3, Electrical characteristics, supply voltage, max; the same value in the Absolute maximum ratings on page 2", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır.", "en": "Both the end of the working range and the absolute upper edge."}},
+    "supplyMilliamps": {"value": 9, "source": "datasheet", "where": "page 3, Electrical characteristics, total quiescent drain current at 6 V, max (6 mA typical)", "when": {"tr": "Ses yokken, iki kanal birlikte en çok. Ses yükseldikçe çok daha fazla akım çeker.", "en": "At most, both channels together, without sound. With louder sound it draws much more."}},
+    "ioMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 2, Absolute maximum ratings, peak output current 1 A", "when": {"tr": "Çıkışlar için kesin üst sınırdır.", "en": "The absolute upper edge for the outputs."}},
+    "powerWattsMax": {"value": 1, "source": "datasheet", "where": "page 2, Absolute maximum ratings, total power dissipation at 50 °C", "when": {"tr": "50 °C'lik havada çipin ısıya çevirebileceği en yüksek güç.", "en": "The most power the chip may turn into heat in air of 50 °C."}}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN1+", "IN2+"], "minus": ["IN1-", "IN2-"], "out": ["OUT1", "OUT2"]},
+    "gain": 89,
+    "drive": [{"supply": 6, "high": [[0.25, 87], [0.55, 308], [6, 1000]], "low": [[0.25, 87], [0.55, 308], [6, 1000]]}],
+    "source": "datasheet",
+    "where": "page 3, closed-loop gain 39 dB (89 times), typical; the strength of the output is worked back from the output power at 6 V: 120 mW into 32 Ω and 380 mW into 8 Ω"
+  },
+  "guide": [
+    {"text": {"tr": "VS bacağını iki kalem pilin artısına (3 V), GND bacağını eksisine bağla. Aralarına 100 µF koy.", "en": "Connect VS to the plus of two AA cells (3 V) and GND to the minus. Put 100 µF between them."}, "pins": ["VS", "GND"]},
+    {"text": {"tr": "IN1- ile GND arasına ve IN2- ile GND arasına birer 100 µF koy.", "en": "Put 100 µF between IN1- and GND and another 100 µF between IN2- and GND."}, "pins": ["IN1-", "IN2-"]},
+    {"text": {"tr": "Stereo ses kaynağının sol kanalını IN1+, sağ kanalını IN2+ bacağına bağla. İki bacakla GND arasına birer 10 kΩ koy.", "en": "Connect the left channel of a stereo source to IN1+ and the right one to IN2+. Put 10 kΩ between each of the two legs and GND."}, "pins": ["IN1+", "IN2+"]},
+    {"text": {"tr": "Kulaklığın iki tarafını 470 µF ile OUT1 ve OUT2'ye, ortak ucunu GND'ye bağla.", "en": "Connect the two sides of the headphones through 470 µF to OUT1 and OUT2 and the common end to GND."}, "pins": ["OUT1", "OUT2"]},
+    {"text": {"tr": "Her çıkışla GND arasına 4,7 Ω ve ona seri 100 nF koy; çıkışın salınmasını önler. Kısık sesle başla.", "en": "Put 4.7 Ω in series with 100 nF between each output and GND; it keeps the output from swinging. Start with little sound."}, "pins": ["OUT1", "OUT2"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TDA2822M datasheet, STMicroelectronics (September 2003)", "url": "https://www.st.com/resource/en/datasheet/tda2822m.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ST datasheet September 2003, page 1, pin connection (top view); the numbers were checked with the test circuit on page 4. Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "ST has marked the sheet as obsolete, but the chip is still in many kits and radios. The output at rest is typically 2.7 V at 6 V (page 3), the calculation shows 3 V. The power values hold for 10 % distortion, so real losses are a little larger. The bandwidth is not given."
+  }
+}

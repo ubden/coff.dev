@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "texas-instruments/rc4559p",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "RC4559P",
+  "title": {"tr": "Çıkışı güçlü ikili yükselteç (RC4559)", "en": "Dual amplifier with a strong output (RC4559)"},
+  "category": "chip",
+  "summary": {"tr": "RC4558'in daha güçlü kardeşi: 600 Ω'luk bir hattı ±10 V ile sürebilir. Eski karıştırıcıların ve müzik setlerinin çıkış katında görülür. Bacakları RC4558 ve LM358 ile aynıdır.", "en": "The stronger brother of the RC4558: it can drive a 600 Ω line with ±10 V. You find it in the output stage of old mixers and stereos. Its legs are those of the RC4558 and the LM358."},
+  "aliases": ["RC4559", "4559", "NJM4559", "ses", "audio", "hat sürücü", "line driver", "600 ohm", "karıştırıcı", "mixer", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "1OUT", "label": "OUT", "at": [0.4, 1.27], "kind": "output", "style": "lead", "side": "left", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "1IN-", "label": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 1. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "1IN+", "label": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "1. yükseltecin artı girişi. Uçlara 3 V kalana kadar doğru çalışır.", "en": "The plus input of amplifier 1. It works correctly up to 3 V before the ends of the supply."}, "source": "datasheet"}]},
+    {"id": "VCC-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. İki pilli devrede devrenin GND'si değil, alt pilin eksi ucudur.", "en": "The minus supply. With two batteries it is not GND of the circuit but the minus end of the lower battery."}, "source": "datasheet"}]},
+    {"id": "2IN+", "label": "IN+", "at": [8.02, 8.89], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin artı girişi. Bu yükselteci kullanmıyorsan burayı GND'ye, 2IN- bacağını 2OUT bacağına bağla.", "en": "The plus input of amplifier 2. If you do not use this amplifier connect this leg to GND and 2IN- to 2OUT."}, "source": "datasheet"}]},
+    {"id": "2IN-", "label": "IN-", "at": [8.02, 6.35], "kind": "input", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "2. yükseltecin eksi girişi. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input of amplifier 2. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "2OUT", "label": "OUT", "at": [8.02, 3.81], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "danger", "text": {"tr": "Kartın bir pinine doğrudan bağlama: ±9 V beslemede çıkış 7 V'a çıkabilir, GND'nin altına da inebilir.", "en": "Do not connect it straight to a pin of a board: with ±9 V the output can rise to 7 V and can also go below GND."}, "source": "datasheet"}]},
+    {"id": "VCC+", "at": [8.02, 1.27], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Üretici değerlerini ±15 V'ta verir. İki 9 V pil de (±9 V) olur; kartın 5 V'u yetmez.", "en": "The maker gives its values at ±15 V. Two 9 V batteries (±9 V) do as well; the 5 V of a board are not enough."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["RC4559P"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Stüdyolarda cihazlar birbirine 600 Ω'luk hatlarla bağlanırdı. Küçük bir çipin buna gücü yetsin diye çıkışı kalın yapılmıştır.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. Studios used to join their devices with 600 Ω lines. Its output was made strong so that a small chip could do that."}}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 36, "source": "datasheet", "where": "page 3, section 4.1, Absolute Maximum Ratings, supply voltage ±18 V", "when": {"tr": "VCC+ ile VCC- arasında, yani ±18 V. Kesin üst sınırdır; üretici değerleri ±15 V'ta verir.", "en": "Between VCC+ and VCC-, that is ±18 V. This is the absolute upper edge; the maker gives its values at ±15 V."}},
+    "supplyMilliamps": {"value": 5.6, "source": "datasheet", "where": "page 3, section 4.2, supply current of both amplifiers at 25 °C, max (3.3 mA typical)", "when": {"tr": "İki yükselteç birlikte, ±15 V ve 25 °C'de, çıkışlar boştayken en çok.", "en": "Both amplifiers together, at most, at ±15 V and 25 °C with nothing at the outputs."}},
+    "ioVoltsMax": {"value": 30, "ofSupply": 1, "source": "datasheet", "where": "page 3, section 4.1, Absolute Maximum Ratings, note 3: the input voltage must not exceed the supply voltage or 15 V, whichever is less", "when": {"tr": "Girişler için, VCC- bacağına göre kesin üst sınır: besleme gerilimi, en çok 30 V.", "en": "The absolute upper edge for the inputs, measured from VCC-: the supply voltage, 30 V at most."}},
+    "ioMilliampsSafe": {"value": 15, "source": "datasheet", "where": "page 3, section 4.2, output voltage swing with 600 Ω at ±15 V: at least ±9.5 V", "when": {"tr": "±15 V beslemede; bu akımda çıkışın ±9,5 V vereceği garanti edilir.", "en": "With a ±15 V supply; at this current the output is sure to give ±9.5 V."}},
+    "bandwidthKilohertz": {"value": 4000, "source": "datasheet", "where": "page 3, section 4.2, unity-gain bandwidth, typical 4 MHz"}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["1IN+", "2IN+"], "minus": ["1IN-", "2IN-"], "out": ["1OUT", "2OUT"]},
+    "reach": [3, 3],
+    "drive": [{"supply": 30, "high": [[1.9, 0], [2, 4.3], [5, 16.7]], "low": [[1.9, 0], [2, 4.3], [5, 16.7]]}],
+    "source": "datasheet",
+    "where": "page 3, section 4.2, output voltage swing ±13 V at 3 kΩ and ±10 V at 600 Ω, typical at ±15 V; page 3, input voltage range ±12 V, min at ±15 V"
+  },
+  "guide": [
+    {"text": {"tr": "İki 9 V pili seri bağla. Pillerin birleştiği orta nokta devrenin GND'sidir. Üst uç VCC+, alt uç VCC- bacağına gider.", "en": "Connect two 9 V batteries in series. The middle point where they meet is GND of the circuit. The upper end goes to VCC+, the lower end to VCC-."}, "pins": ["VCC+", "VCC-"]},
+    {"text": {"tr": "Müzik kaynağını 1 µF ile 1IN+ bacağına bağla, 1IN+ ile GND arasına 47 kΩ koy.", "en": "Connect a music source to 1IN+ through 1 µF and put 47 kΩ between 1IN+ and GND."}, "pins": ["1IN+"]},
+    {"text": {"tr": "1OUT ile 1IN- arasına 20 kΩ, 1IN- ile GND arasına 10 kΩ koy. Kazanç 1 + 20 ÷ 10 = 3 olur.", "en": "Put 20 kΩ between 1OUT and 1IN- and 10 kΩ between 1IN- and GND. The gain is 1 + 20 ÷ 10 = 3."}, "pins": ["1OUT", "1IN-"]},
+    {"text": {"tr": "1OUT'u 10 µF ile karıştırıcının ya da kayıt cihazının hat girişine bağla.", "en": "Connect 1OUT through 10 µF to the line input of a mixer or recorder."}, "pins": ["1OUT"]},
+    {"text": {"tr": "İkinci yükselteci kullanmıyorsan 2IN+ bacağını GND'ye, 2IN- bacağını 2OUT bacağına bağla.", "en": "If you do not use the second amplifier connect 2IN+ to GND and 2IN- to 2OUT."}, "pins": ["2IN+", "2IN-", "2OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "RC4559 datasheet, Texas Instruments (SLOS074A, revised December 2024)", "url": "https://www.ti.com/lit/ds/symlink/rc4559.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "TI datasheet SLOS074A, page 1 (pin numbers of the package P). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet names no lowest supply, so none is given here. Page 1 says 3 MHz, the table on page 3 says 4 MHz; the table is used. The sheet gives the noise only as a sum from 20 Hz to 20 kHz. Old mixers and 600 Ω lines are general knowledge."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm1084it-5-0",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM1084IT-5.0",
+  "title": {"tr": "Güçlü 5 V regülatör (LM1084IT-5.0)", "en": "Strong 5 V regulator (LM1084IT-5.0)"},
+  "category": "power",
+  "summary": {"tr": "7,4 V'luk robot pilinden 5 V yapan ve 5 A'e kadar verebilen parça. Bir 7805'in yetişemediği birkaç servoyu birden besler. Bacak sırası 7805'ten farklıdır; yerine aynen takılamaz.", "en": "A part that makes 5 V from a 7.4 V robot battery and can give up to 5 A. It feeds several servos at once where a 7805 cannot keep up. Its leg order differs from a 7805, so it does not go right into its place."},
+  "aliases": ["LM1084", "1084", "LM1084-5.0", "LM1084IT-5.0/NOPB", "LDO", "5V", "5A", "servo", "robot", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "GND", "at": [2.56, 24.2], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Sıra 7805'ten farklıdır: burada soldaki bacak GND'dir, 7805'te ise giriştir.", "en": "The order differs from a 7805: here the left leg is GND, on a 7805 it is the input."}, "source": "l78"}]},
+    {"id": "OUT", "at": [5.1, 24.2], "kind": "rail", "style": "lead", "side": "bottom", "volts": 5, "optional": true, "notes": [{"level": "info", "text": {"tr": "OUT ile GND arasına 100 µF elektrolitik kondansatör koy.", "en": "Put a 100 µF electrolytic capacitor between OUT and GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça GND değil OUT'tur. GND'ye değen bir metale dokunursa çıkış kısa devre olur.", "en": "The metal tab at the top is OUT, not GND. If it touches metal that is GND the output is shorted."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [7.64, 24.2], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "Buraya en az 6,5 V ver. 5 V'luk adaptörden 5 V çıkmaz.", "en": "Give this leg at least 6.5 V. You do not get 5 V from a 5 V adapter."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına, bacaklara yakın 10 µF koy.", "en": "Put 10 µF between IN and GND, close to the legs."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["LM1084", "IT-5.0"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Geniş bir su borusu gibidir: çok akım geçer. Ama 7,4 V'tan 5 V'a inen her amper burada 2,4 W ısı bırakır; büyük bir soğutucu ister.", "en": "It is like a wide water pipe: a lot of current gets through. But every ampere that comes down from 7.4 V to 5 V leaves 2.4 W of heat here, which asks for a large heat sink."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 6.5, "source": "datasheet", "where": "page 5, section 5.5, output voltage of the LM1084-5.0, 4.95 to 5.05 V for 6.5 V ≤ VIN ≤ 20 V", "when": {"tr": "Çıkışın 5 V'ta kalması için.", "en": "So that the output stays at 5 V."}},
+    "supplyVoltsMax": {"value": 20, "source": "datasheet", "where": "page 5, section 5.5, output voltage of the LM1084-5.0, 4.95 to 5.05 V for 6.5 V ≤ VIN ≤ 20 V", "when": {"tr": "Çıkışın garanti edildiği aralığın üst ucu. Girişle çıkış arasında 25 V'tan fazlası parçayı bozabilir.", "en": "The top end of the range in which the output is guaranteed. More than 25 V between input and output can destroy the part."}},
+    "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 6, section 5.5, quiescent current of the LM1084-5.0, max (5 mA typical)", "when": {"tr": "Kendi harcadığı akım, en çok. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 1.3, "source": "datasheet", "where": "page 5, section 5.5, dropout voltage at IOUT = 5 A, typical (1.5 V max)", "when": {"tr": "Tipik değer, 5 A çekilirken. En çok 1,5 V.", "en": "Typical value while 5 A are drawn. At most 1.5 V."}},
+    "railMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 1, features: output current 5 A; page 6, current limit of the LM1084-5.0, min 5.5 A", "when": {"tr": "Yalnız büyük bir soğutucuyla. 7,4 V girişle 5 A'de 12 W ısı çıkar.", "en": "Only with a large heat sink. With 7.4 V at the input 5 A make 12 W of heat."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, OUT, IN.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: GND, OUT, IN."}, "pins": ["GND", "OUT", "IN"]},
+    {"text": {"tr": "Seri bağlı iki lityum pilin (7,4 V) artısını IN'e, eksisini GND'ye bağla. Pillerin toplamı 6,5 V'un altına inince çıkış da düşebilir; o zaman şarj et.", "en": "Connect the plus of two lithium cells in series (7.4 V) to IN and their minus to GND. When both cells together fall below 6.5 V the output may fall too; charge them then."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "IN ile GND arasına 10 µF, OUT ile GND arasına 100 µF koy. Eksi bacakları GND'ye gelir.", "en": "Put 10 µF between IN and GND and 100 µF between OUT and GND. Their minus legs go to GND."}, "pins": ["IN", "GND", "OUT"]},
+    {"text": {"tr": "Servoların kırmızı telini OUT'a, kahverengi telini GND'ye bağla. Kartın GND'sini de buraya getir; sinyal telleri kartta kalır.", "en": "Connect the red wires of the servos to OUT and their brown wires to GND. Bring the GND of the board here too; the signal wires stay at the board."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 5) × akım. 7,4 V ve 2 A için 2,4 × 2 = 4,8 W eder. Soğutucuyu, OUT dışında hiçbir şeye değmeyecek biçimde tak.", "en": "Work out the heat: (input − 5) × current. For 7.4 V and 2 A it is 2.4 × 2 = 4.8 W. Mount the heat sink so that it touches nothing but OUT."}, "pins": ["OUT"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM1084 5-A low dropout positive regulators datasheet, Texas Instruments (SNVS037H, revised March 2024)", "url": "https://www.ti.com/lit/ds/symlink/lm1084.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and tab = OUT: TI datasheet SNVS037H, page 3, Figure 4-1 (TO-220). Print: page 24. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet recommends 10 µF tantalum or 50 µF aluminium at the output and 10 µF at the input (page 11); 100 µF is the next common larger size. The wire colours are those of common hobby servos."
+  }
+}

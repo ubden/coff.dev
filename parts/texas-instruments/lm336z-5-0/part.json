@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "texas-instruments/lm336z-5-0",
+  "kind": "part",
+  "brand": "Texas Instruments",
+  "name": "LM336Z-5.0",
+  "title": {"tr": "İnce ayarlı 5 V referans (LM336)", "en": "5 V reference with fine trim (LM336)"},
+  "category": "semiconductor",
+  "summary": {"tr": "5 V tutan ve potansiyometreyle tam değerine getirilen parça. 9 V ya da 12 V ile beslenen bir multimetre denetim kutusu için uygundur. 5 V'luk bir karttan çalışmaz: beslemesi 5 V'un belirgin üstünde olmalı. Ayarlamazsan 4,8 V ile 5,2 V arasında bir yerde durur.", "en": "A part that holds 5 V and is brought to the exact value with a potentiometer. It suits a box that checks multimeters and runs from 9 V or 12 V. It does not work from a 5 V board: its supply must be clearly above 5 V. If you do not trim it, it sits somewhere between 4.8 V and 5.2 V."},
+  "aliases": ["LM336", "336", "LM336-5.0", "LM336Z-5.0/NOPB", "5V", "ayar", "trim", "kalibrasyon", "calibration", "gerilim referansı", "voltage reference", "referans", "reference", "shunt", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "ADJ", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Adjust"], "optional": true, "notes": [{"level": "info", "text": {"tr": "İnce ayar bacağı. 10 kΩ potansiyometrenin orta ucu buraya gelir. Ayar yapmayacaksan boş kalabilir.", "en": "The leg for the fine trim. The middle end of a 10 kΩ potentiometer goes here. If you do not trim it can stay free."}, "source": "datasheet"}]},
+    {"id": "+", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "danger", "text": {"tr": "Beslemeyi doğrudan bağlama. Araya direnç koymazsan içinden geçen akımı hiçbir şey sınırlamaz ve parça yanar.", "en": "Do not connect a supply straight to it. Without a resistor in between nothing limits the current through it and the part burns out."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Tutulan yaklaşık 5 V burada durur. İçinden en az 0,6 mA geçmeli.", "en": "The held voltage of about 5 V is found here. At least 0.6 mA have to flow through it."}, "source": "datasheet"}]},
+    {"id": "-", "at": [5.39, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "It connects to GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["LM336", "Z-5.0"], "reach": 4, "title": {"tr": "Referans gövdesi (düz yüz)", "en": "Reference body (flat side)"}, "info": {"tr": "Su terazisi gibi düşün: önce kendisini ayarlarsın, sonra başka aletleri onunla denetlersin.", "en": "Think of a spirit level: first you set it right, then you check other tools with it."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10, "source": "datasheet", "where": "page 1, features, operating current 600 µA to 10 mA; page 3, Absolute Maximum Ratings, reverse current 15 mA", "when": {"tr": "Artı bacaktan geçen akım, çalışma aralığının üst ucu. 15 mA kesin üst sınırdır. En az 0,6 mA geçmeli.", "en": "The current through the plus leg, the top end of the working range. 15 mA is the absolute upper edge. At least 0.6 mA have to flow."}}
+  },
+  "works": {
+    "as": "shunt",
+    "pins": {"cathode": "+", "anode": "-", "reference": "+"},
+    "volts": 5,
+    "source": "datasheet",
+    "where": "page 3, reverse breakdown voltage of the LM336-5.0 at 1 mA, 25 °C, typical (4.8 to 5.2 V)"
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: ADJ, +, -.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: ADJ, +, -."}, "pins": ["ADJ", "+", "-"]},
+    {"text": {"tr": "9 V pilin artısı → 2,2 kΩ → artı bacak, eksi bacak → pilin eksisi bağla. Dirençten yaklaşık 1,8 mA geçer.", "en": "Connect plus of a 9 V battery → 2.2 kΩ → plus leg and minus leg → minus of the battery. About 1.8 mA flow through the resistor."}, "pins": ["+", "-"]},
+    {"text": {"tr": "10 kΩ potansiyometrenin iki dış ucunu artı ve eksi bacağa, orta ucunu ADJ'ye bağla.", "en": "Connect the two outer ends of a 10 kΩ potentiometer to the plus and minus legs and its middle end to ADJ."}, "pins": ["ADJ", "+", "-"]},
+    {"text": {"tr": "Güvendiğin bir multimetreyle artı bacağı ölç ve 5,00 V görene kadar çevir. Artık öbür multimetreleri bununla denetleyebilirsin.", "en": "Measure the plus leg with a multimeter you trust and turn until you see 5.00 V. Now you can check other multimeters with it."}, "pins": ["+", "ADJ"]},
+    {"text": {"tr": "Pil 7 V'un altına inince dirençten yeterli akım geçmez ve gerilim düşer; pili değiştir.", "en": "When the battery falls below 7 V the resistor no longer passes enough current and the voltage falls; change the battery."}, "pins": ["+"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "LM136-5.0, LM236-5.0 and LM336-5.0 datasheet, Texas Instruments (SNVS750D, revised March 2013)", "url": "https://www.ti.com/lit/ds/symlink/lm336-5.0.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: TI datasheet SNVS750D, page 1, Figure 1 (TO-92, shown there from below). Print: page 12. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The plus leg is listed as a supply because the behaviour asks for such a pin; a resistor belongs in between. The order number is LM336Z-5.0/NOPB. The calculation does not move the voltage with ADJ; the sheet gives ±1 V of adjustment (page 4). That ADJ may stay free is read from Figure 4."
+  }
+}

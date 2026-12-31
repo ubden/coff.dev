@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "holtek/ht7533-1",
+  "kind": "part",
+  "brand": "Holtek",
+  "name": "HT7533-1",
+  "title": {"tr": "24 V'a dayanan tutumlu 3,3 V regülatör (HT7533)", "en": "Thrifty 3.3 V regulator that takes 24 V (HT7533)"},
+  "category": "power",
+  "summary": {"tr": "HT7333 en çok 12 V alır, bu ise 24 V. Araçta ya da 12 V'luk aküde az akım çeken 3,3 V'luk sensörler için uygundur. Kendisi 2,5 µA kadar harcadığı için aküyü boşaltmaz. ESP32 gibi kartlara gücü yetmez.", "en": "An HT7333 takes 12 V at most, this one 24 V. It suits 3.3 V sensors that draw little in a car or on a 12 V battery. It uses about 2.5 µA itself, so it does not drain the battery. It is too weak for boards such as an ESP32."},
+  "aliases": ["HT7533", "HT7533-1", "7533", "7533-1", "LDO", "düşük tüketim", "low quiescent current", "3.3V", "3V3", "100mA", "12V akü", "12V battery", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "GND", "at": [0.31, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "VIN", "at": [2.85, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "24 V'a kadar alır; 26 V kesin üst sınırdır. Araçta marş ve şarj sırasında daha yüksek sıçramalar olabilir; önüne koruma koy.", "en": "It takes up to 24 V; 26 V is the absolute upper edge. In a car there may be higher jumps while starting and charging; put protection in front of it."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "VIN ile GND arasına da 10 µF koy.", "en": "Put 10 µF between VIN and GND too."}, "source": "datasheet"}]},
+    {"id": "VOUT", "at": [5.39, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "info", "text": {"tr": "VOUT ile GND arasına 10 µF koy; eksi bacağı GND'ye gelsin.", "en": "Put 10 µF between VOUT and GND with its minus leg at GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["7533-1"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Girişin yüksek olabilmesi, ısı üretmediği anlamına gelmez: 12 V'tan 3,3 V yaparken gelen enerjinin yaklaşık dörtte üçü ısı olur.", "en": "That the input may be high does not mean there is no heat: from 12 V to 3.3 V about three quarters of the energy turn into heat."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.5, "source": "datasheet", "where": "page 5, HT7533-1 +3.3V output type, line regulation given for 4.5 V ≤ VIN ≤ 24 V at IOUT = 1 mA", "when": {"tr": "1 mA çekerken. 10 mA ve üstü için üretici 5,5 V ile ölçüyor.", "en": "While 1 mA is drawn. For 10 mA and more the maker measures with 5.5 V."}},
+    "supplyVoltsMax": {"value": 24, "source": "datasheet", "where": "page 5, HT7533-1 +3.3V output type, input voltage, max; page 2, Absolute Maximum Ratings, 26 V", "when": {"tr": "Çalışma aralığının üst ucu. 26 V'un üstü parçayı bozabilir.", "en": "The top end of the working range. More than 26 V can destroy the part."}},
+    "supplyMilliamps": {"value": 0.005, "source": "datasheet", "where": "page 5, HT7533-1 +3.3V output type, current consumption, no load, max (2.5 µA typical)", "when": {"tr": "Kendi harcadığı akım, en çok: 5 µA. Beslediğin parçaların akımı buna eklenir.", "en": "What it uses for itself, at most: 5 µA. The current of the parts you feed comes on top."}},
+    "dropoutVolts": {"value": 0.1, "source": "datasheet", "where": "page 5, HT7533-1 +3.3V output type, voltage drop at IOUT = 1 mA, typical", "when": {"tr": "Tipik değer, yalnız 1 mA çekilirken. Akım artınca fark çok artar.", "en": "Typical value while only 1 mA is drawn. With more current the difference grows a lot."}},
+    "railMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 5, HT7533-1 +3.3V output type, output current, min 60 mA (100 mA typical); page 2, power dissipation TO92 0.50 W", "when": {"tr": "Üreticinin garanti ettiği akım; tipik değer 100 mA'dir. 12 V girişle ısı yüzünden 50 mA'de kal.", "en": "The current the maker guarantees; 100 mA are typical. With 12 V at the input stay at 50 mA because of the heat."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 2, power dissipation TO92, 0.50 W at 25 °C", "when": {"tr": "Isı olarak (giriş − çıkış) × akım, 25 °C'lik odada en çok. Sıcak bir kutuda daha azına dayanır.", "en": "As heat, (input − output) × current, at most in a room at 25 °C. In a warm case it stands less."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: GND, VIN, VOUT.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: GND, VIN, VOUT."}, "pins": ["GND", "VIN", "VOUT"]},
+    {"text": {"tr": "12 V'luk akünün artısını bir sigortadan geçirip VIN'e, eksisini GND'ye bağla.", "en": "Connect the plus of a 12 V battery through a fuse to VIN and its minus to GND."}, "pins": ["VIN", "GND"]},
+    {"text": {"tr": "VIN ile GND ve VOUT ile GND arasına birer 10 µF koy. Eksi bacakları GND'ye gelir.", "en": "Put 10 µF between VIN and GND and another 10 µF between VOUT and GND. Their minus legs go to GND."}, "pins": ["VIN", "GND", "VOUT"]},
+    {"text": {"tr": "Bir sıcaklık sensörünü ve hep uyuyan küçük bir işlemciyi VOUT ile GND arasına bağla.", "en": "Connect a temperature sensor and a small processor that sleeps most of the time between VOUT and GND."}, "pins": ["VOUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 12 V ve 0,02 A için 8,7 × 0,02 = 0,17 W eder; çip yaklaşık 35 °C ısınır.", "en": "Work out the heat: (input − 3.3) × current. For 12 V and 0.02 A it is 8.7 × 0.02 = 0.17 W; the chip gets about 35 °C hotter."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "HT75XX-1 100 mA low power LDO datasheet, Holtek (Rev. 1.90, June 20, 2011)", "url": "https://storage.sea.com.ua/tech_info/holtek/ht75xx.pdf", "accessed": "2026-12-31"},
+    {"id": "ht73", "title": "HT73xx low power consumption LDO datasheet, Holtek (Rev. 1.50, June 25, 2016)", "url": "https://estartrade-ic.com/wp-content/uploads/2023/08/HT7333-A-datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order and print: Holtek datasheet HT75XX-1, page 2 (TO92 front view: GND, VIN, VOUT; marking 75XX-1). Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet was read as a copy at a parts dealer, not at the maker. The dropout is given for 1 mA only, so the calculation is too kind near the lowest input. The jumps in a car are general knowledge. The 35 °C come from 200 °C/W (page 2)."
+  }
+}

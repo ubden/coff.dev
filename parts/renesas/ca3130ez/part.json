@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "renesas/ca3130ez",
+  "kind": "part",
+  "brand": "Renesas",
+  "name": "CA3130EZ",
+  "title": {"tr": "MOSFET girişli, uçlara ulaşan yükselteç (CA3130)", "en": "Amplifier with MOSFET inputs that reaches the ends (CA3130)"},
+  "category": "chip",
+  "summary": {"tr": "CA3140'ın yakın akrabası ama çıkışı da CMOS'tur: hafif yükte hem 0 V'a hem besleme gerilimine ulaşır. Girişi 5 pikoamper çeker; bu yüzden dakikalarca süren zamanlayıcılar yapılabilir. İzleyici olarak kullanırken 47 pF'lik bir kondansatör ister.", "en": "A close relative of the CA3140, but its output is CMOS too: with a light load it reaches 0 V as well as the supply. Its input takes 5 picoamperes, so you can build timers that run for minutes. As a follower it needs a capacitor of 47 pF."},
+  "aliases": ["CA3130", "3130", "CA3130E", "CA3130A", "BiMOS", "MOSFET", "CMOS", "zamanlayıcı", "timer", "karşılaştırıcı", "comparator", "yüksek giriş direnci", "high input impedance", "opamp", "op-amp", "işlemsel yükselteç", "operational amplifier", "DIP-8"],
+  "size": [8.42, 10.16],
+  "pins": [
+    {"id": "NULL1", "label": "OFFSET NULL", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı ve hız kondansatörü için. İzleyici yaparken STROBE bacağıyla arasına 47 pF koy; yoksa boş bırak.", "en": "For setting zero and for the speed capacitor. For a follower put 47 pF between it and STROBE; otherwise leave it free."}, "source": "datasheet"}]},
+    {"id": "IN-", "at": [0.4, 3.81], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi giriş. Bir direnç çıkışa, bir direnç GND'ye gider; ikisi birlikte kazancı belirler.", "en": "The minus input. One resistor goes to the output, one to GND; together they set the gain."}, "source": "datasheet"}]},
+    {"id": "IN+", "at": [0.4, 6.35], "kind": "input", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Artı giriş. 5 V beslemede 0 V ile 2,8 V, 15 V'ta 0 V ile 10 V arasında çalışır.", "en": "The plus input. It works from 0 V to 2.8 V with 5 V and from 0 V to 10 V with 15 V."}, "source": "datasheet"}]},
+    {"id": "V-", "at": [0.4, 8.89], "kind": "ground", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Eksi besleme. Tek beslemeli devrede GND'ye bağlanır.", "en": "The minus of the supply. In a circuit with one supply it connects to GND."}, "source": "datasheet"}]},
+    {"id": "NULL2", "label": "OFFSET NULL", "at": [8.02, 8.89], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Sıfır ayarı için. Kullanmıyorsan boş bırak.", "en": "For setting zero. Leave it free if you do not use it."}, "source": "datasheet"}]},
+    {"id": "OUT", "at": [8.02, 6.35], "kind": "output", "style": "lead", "side": "right", "functions": ["ANALOG OUT"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Hafif yükte 0 V'a ve besleme gerilimine ulaşır. 5 V beslemede ancak 1-2 mA verebilir.", "en": "With a light load it reaches 0 V and the supply voltage. With 5 V it can only give 1 to 2 mA."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "9 V ya da 12 V ile besliyorsan çıkışı karta doğrudan bağlama, önce iki dirençle böl.", "en": "If you feed it with 9 V or 12 V do not connect the output straight to a board, divide it with two resistors first."}, "source": "datasheet"}]},
+    {"id": "V+", "at": [8.02, 3.81], "kind": "supply", "style": "lead", "side": "right", "notes": [{"level": "danger", "text": {"tr": "16 V kesin sınırdır. İki 9 V pili seri bağlama: 18 V çipi bozabilir.", "en": "16 V is the absolute edge. Do not connect two 9 V batteries in series: 18 V can destroy the chip."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Bu bacakla GND arasına, bacağa çok yakın 100 nF koy.", "en": "Put 100 nF between this leg and GND, very close to the leg."}, "source": "datasheet"}]},
+    {"id": "STROBE", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "info", "text": {"tr": "Hız kondansatörünün öteki ucu. V- bacağına bağlanırsa çıkış besleme gerilimine çıkıp orada kalır. Kullanmıyorsan boş bırak.", "en": "The other end of the speed capacitor. Connected to V- it puts the output at the supply voltage and holds it there. Leave it free if you do not use it."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "dip", "id": "chip", "at": [4.21, 5.08], "pins": 8, "text": ["CA3130"], "title": {"tr": "Çip", "en": "Chip"}, "info": {"tr": "Yarım ay çentik üstteyken 1 numaralı bacak sol üsttedir. Numaralar solda aşağı iner, sağda yukarı çıkar. Musluğu damlatmadan kovadaki suyu izleyen bekçi gibidir.", "en": "With the half-moon notch at the top, leg 1 is at the top left. The numbers run down the left side and up the right side. It is like a guard who watches the water in a bucket without letting a drop out."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "datasheet", "where": "page 1, supply voltages ranging from 5 V to 16 V"},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC supply voltage 16 V; page 1, supply voltages ranging from 5 V to 16 V", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır. 12 V'u geçmemek iyidir.", "en": "Both the end of the working range and the absolute upper edge. Better stay at 12 V or below."}},
+    "supplyMilliamps": {"value": 15, "source": "datasheet", "where": "page 2, Electrical Specifications, supply current at 15 V with the output at 7.5 V, max (10 mA typical)", "when": {"tr": "15 V'ta, çıkış ortadayken en çok. 5 V'ta tipik olarak 0,5 mA'dir.", "en": "At most, at 15 V with the output in the middle. At 5 V it is typically 0.5 mA."}},
+    "ioVoltsMax": {"value": 16, "ofSupply": 1, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC input voltage up to V+ + 8 V and never more than 8 V between the inputs", "when": {"tr": "Girişlere besleme geriliminden fazlasını verme. İki giriş arasında da 8 V'u geçme.", "en": "Do not give the inputs more than the supply voltage. Between the two inputs do not go above 8 V either."}},
+    "bandwidthKilohertz": {"value": 4000, "source": "datasheet", "where": "page 3, Electrical Specifications, unity gain crossover frequency 4 MHz with 47 pF, typical", "when": {"tr": "1 ile 8 numaralı bacaklar arasında 47 pF varken. Kondansatörsüz 15 MHz'tir ama kazanç 1'de salınır.", "en": "With 47 pF between legs 1 and 8. Without it it is 15 MHz, but it swings by itself at a gain of 1."}}
+  },
+  "works": {
+    "as": "amplifiers",
+    "pins": {"plus": ["IN+"], "minus": ["IN-"], "out": ["OUT"]},
+    "reach": [0, 2.5],
+    "drive": [{"supply": 5, "high": [[0.055, 0.1], [0.6, 1], [1.5, 2], [5, 3.3]], "low": [[0.06, 0.1], [0.7, 1], [3, 2], [5, 2.2]]}, {"supply": 15, "high": [[0.023, 0.1], [0.23, 1], [1.7, 6.65], [10, 18], [15, 22]], "low": [[0.027, 0.1], [0.27, 1], [1, 3.5], [10, 15], [15, 20]]}],
+    "source": "datasheet",
+    "where": "page 15, Figures 22 and 23 (voltage across the output transistors against load current) and page 2, maximum output current, typical; pages 2 and 3, common mode input voltage range 0 V to 2.8 V at 5 V and -0.5 V to 12 V at 15 V, typical"
+  },
+  "guide": [
+    {"text": {"tr": "V+ bacağını 9 V pilin artısına, V- bacağını GND'ye bağla, aralarına 100 nF koy.", "en": "Connect V+ to the plus of a 9 V battery and V- to GND with 100 nF between them."}, "pins": ["V+", "V-"]},
+    {"text": {"tr": "IN+ ile 9 V arasına 10 MΩ, IN+ ile GND arasına 10 µF film ya da seramik kondansatör koy. Kondansatörün iki ucuna bir düğme bağla.", "en": "Put 10 MΩ between IN+ and 9 V and a 10 µF film or ceramic capacitor between IN+ and GND. Connect a push button across the capacitor."}, "pins": ["IN+"]},
+    {"text": {"tr": "IN- bacağına iki 10 kΩ ile beslemenin yarısını ver.", "en": "Give IN- half the supply through two 10 kΩ."}, "pins": ["IN-"]},
+    {"text": {"tr": "OUT ile GND arasına LED ve ona seri 1 kΩ bağla.", "en": "Connect an LED and 1 kΩ in series between OUT and GND."}, "pins": ["OUT"]},
+    {"text": {"tr": "Düğmeye basıp bırak. LED söner, yaklaşık 70 saniye sonra yanar. Girişi neredeyse hiç akım çekmediği için bu kadar büyük direnç kullanabilirsin.", "en": "Press the button and let go. The LED goes off and comes on about 70 seconds later. You can use such a large resistor because the input takes almost no current."}, "pins": ["OUT", "IN+"]},
+    {"text": {"tr": "Çıkışı IN- bacağına bağlayıp izleyici yapacaksan NULL1 ile STROBE arasına 47 pF koy.", "en": "If you connect the output to IN- to make a follower put 47 pF between NULL1 and STROBE."}, "pins": ["NULL1", "STROBE"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CA3130, CA3130A datasheet, Renesas (FN817, Rev. 6.00, August 1, 2005)", "url": "https://www.renesas.com/en/document/dst/ca3130-ca3130a-datasheet", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Renesas datasheet FN817, page 1, pinout (PDIP, top view). Two rows 7.62 mm apart, legs 2.54 mm apart. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "70 seconds are 10 MΩ × 10 µF × 0.69; the leak of the capacitor changes it. The timer is one of the uses named on page 1, its values are not from the sheet. The curves were read by eye. The calculation does not show the swinging without 47 pF."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/l4931cz33-ap",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "L4931CZ33-AP",
+  "title": {"tr": "5 V'tan 3,3 V yapan küçük regülatör (L4931CZ33)", "en": "Small regulator that makes 3.3 V from 5 V (L4931CZ33)"},
+  "category": "power",
+  "summary": {"tr": "USB'nin 5 V'undan 3,3 V yapan, transistör boyunda bir regülatör. L78L33 bunu yapamaz, çünkü en az 5,3 V ister. 250 mA'e kadar verebilir ama gövdesi küçüktür; uzun süre 100 mA'de kalmak daha iyidir.", "en": "A regulator the size of a transistor that makes 3.3 V from the 5 V of USB. An L78L33 cannot, as it wants at least 5.3 V. It can give up to 250 mA, but its body is small; for longer times 100 mA are better."},
+  "aliases": ["L4931", "L4931CZ33", "L4931-3.3", "L4931CZ33-AP", "LDO", "low dropout", "3.3V", "3V3", "250mA", "USB", "regülatör", "regulator", "voltage regulator", "gerilim düşürücü", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "OUT", "at": [0.31, 11.7], "kind": "rail", "style": "lead", "side": "bottom", "volts": 3.3, "optional": true, "notes": [{"level": "danger", "text": {"tr": "OUT ile GND arasında en az 2,2 µF elektrolitik ya da tantal olmalı. Bu olmadan çıkış titreyebilir.", "en": "There must be at least 2.2 µF, electrolytic or tantalum, between OUT and GND. Without it the output may start to swing."}, "source": "datasheet"}]},
+    {"id": "GND", "at": [2.85, 11.7], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Kaynağın eksisi ve beslediğin devrenin GND'si burada birleşir.", "en": "The minus of the supply and the GND of the circuit meet here."}, "source": "datasheet"}]},
+    {"id": "IN", "at": [5.39, 11.7], "kind": "supply", "style": "lead", "side": "bottom", "notes": [{"level": "caution", "text": {"tr": "4,3 V ile 20 V arasında ver. 20 V kesin üst sınırdır.", "en": "Give it 4.3 V to 20 V. 20 V is the absolute upper edge."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "IN ile GND arasına 0,1 µF koy.", "en": "Put 0.1 µF between IN and GND."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["L4931", "CZ33"], "reach": 4, "title": {"tr": "Regülatör gövdesi (düz yüz)", "en": "Regulator body (flat side)"}, "info": {"tr": "Bacakları L78L33 ile aynı sırada olduğu için onun yerine takılabilir. Yalnız çıkıştaki kondansatörü büyütmen gerekir.", "en": "Its legs are in the same order as on an L78L33, so it fits in its place. You only have to make the capacitor at the output larger."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.3, "source": "datasheet", "where": "page 6, Table 4, load regulation for 0.5 to 250 mA at VI = 4.3 V", "when": {"tr": "Çıkışın 3,3 V'ta kalması için, 250 mA'e kadar.", "en": "So that the output stays at 3.3 V, up to 250 mA."}},
+    "supplyVoltsMax": {"value": 20, "source": "datasheet", "where": "page 4, Table 1, Absolute maximum ratings, DC input voltage; page 6, Table 4, operating input voltage, max", "when": {"tr": "Hem çalışma aralığının ucu hem kesin üst sınırdır. Isınmasın diye 9 V'un altında kal.", "en": "Both the end of the working range and the absolute upper edge. Stay below 9 V to keep it cool."}},
+    "supplyMilliamps": {"value": 6, "source": "datasheet", "where": "page 6, Table 4, quiescent current at IO = 250 mA, max (0.6 mA typical and 1 mA max without a load)", "when": {"tr": "250 mA verirken en çok. Boştayken en çok 1 mA.", "en": "At most, while it gives 250 mA. Idle it is 1 mA at most."}},
+    "dropoutVolts": {"value": 0.4, "source": "datasheet", "where": "page 7, Table 4 continued, dropout voltage at IO = 250 mA, typical (0.6 V max)", "when": {"tr": "Tipik değer, 250 mA çekilirken.", "en": "Typical value while 250 mA are drawn."}},
+    "railMilliampsMax": {"value": 250, "source": "datasheet", "where": "page 1, features: output current up to 250 mA; page 6, load regulation up to 250 mA", "when": {"tr": "Kısa süre için. 5 V girişle 250 mA'de çip 85 °C, 100 mA'de 34 °C ısınır.", "en": "For a short time. With 5 V at the input the chip gets 85 °C hotter at 250 mA and 34 °C at 100 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Düz, yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: OUT, GND, IN. Sıra L78L33 ile aynıdır.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: OUT, GND, IN. The order is the same as on an L78L33."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "5 V'u IN'e, GND'yi GND'ye bağla. 5 V'u kartının 5V pininden alabilirsin.", "en": "Connect 5 V to IN and GND to GND. You can take the 5 V from the 5V pin of your board."}, "pins": ["IN", "GND"]},
+    {"text": {"tr": "OUT ile GND arasına 10 µF elektrolitik koy, eksi bacağı GND'ye gelsin. IN ile GND arasına 0,1 µF ekle.", "en": "Put a 10 µF electrolytic capacitor between OUT and GND with its minus leg at GND. Add 0.1 µF between IN and GND."}, "pins": ["OUT", "GND", "IN"]},
+    {"text": {"tr": "3,3 V'luk bir hafıza kartı ya da ekran modülünü OUT ile GND arasına bağla. 5 V'luk kartın sinyal telleri için ayrıca seviye çevirici gerekir.", "en": "Connect a 3.3 V memory card or display module between OUT and GND. For the signal wires of a 5 V board you also need a level shifter."}, "pins": ["OUT", "GND"]},
+    {"text": {"tr": "Isıyı hesapla: (giriş − 3,3) × akım. 5 V ve 0,1 A için 1,7 × 0,1 = 0,17 W eder.", "en": "Work out the heat: (input − 3.3) × current. For 5 V and 0.1 A it is 1.7 × 0.1 = 0.17 W."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "L4931 very low drop voltage regulators with inhibit datasheet, STMicroelectronics (DS0913, Rev. 22, October 2024)", "url": "https://www.st.com/resource/en/datasheet/l4931.pdf", "accessed": "2026-12-31"},
+    {"id": "l78l", "title": "L78L positive voltage regulators datasheet, STMicroelectronics (DS0424, Rev. 30, August 2024)", "url": "https://www.st.com/resource/en/datasheet/l78l.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Leg order: ST datasheet DS0913, page 3, Figure 2 (TO-92, seen from below: VOUT 1, GND 2, VIN 3). The print follows the order number. Drawn 4.7 x 4.6 mm like the other TO-92 parts. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The heat is worked out from 200 °C/W (page 4, Table 2). The sheet has no picture of the print. The 2.2 µF are on page 1, the 0.1 to 10 Ω of series resistance on page 7."
+  }
+}
