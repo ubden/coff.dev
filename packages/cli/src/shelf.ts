@@ -3,6 +3,7 @@ import type { Item, Lang } from '@coff/catalog';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { KEPT, readAll } from './kept.ts';
 
 const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const KINDS = [['boards', 'board.json'], ['parts', 'part.json']] as const;
@@ -14,9 +15,11 @@ export class Shelf implements Stock {
   private readonly known = new Map<string, Item>();
   private everything: Item[] | undefined;
   private readonly root: string;
+  private readonly kept: string;
 
-  constructor(root = ROOT) {
+  constructor(root = ROOT, kept = KEPT) {
     this.root = root;
+    this.kept = kept;
   }
 
   get(id: string): Item | undefined {
@@ -40,11 +43,17 @@ export class Shelf implements Stock {
   }
 
   get all(): Item[] {
-    return (this.everything ??= KINDS.flatMap(([folder]) =>
+    if (this.everything) return this.everything;
+    const paths = KINDS.flatMap(([folder, file]) =>
       readdirSync(join(this.root, folder), { withFileTypes: true })
         .filter((brand) => brand.isDirectory())
-        .flatMap((brand) => readdirSync(join(this.root, folder, brand.name)).flatMap((model) => this.get(`${brand.name}/${model}`) ?? [])),
-    ));
+        .flatMap((brand) => readdirSync(join(this.root, folder, brand.name)).filter((model) => ID.test(`${brand.name}/${model}`)).map((model) => join(this.root, folder, brand.name, model, file)))
+        .filter((path) => existsSync(path)),
+    );
+    // One that was read already stays the same object.
+    this.everything = (readAll(paths, this.root, this.kept) as Item[]).map((item) => this.known.get(item.id) ?? item);
+    for (const item of this.everything) this.known.set(item.id, item);
+    return this.everything;
   }
 
   /** The best first. With a slip in the words those for what was most likely meant. */

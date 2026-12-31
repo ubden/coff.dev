@@ -135,3 +135,5 @@ Then ask for something like: "Build a night light with an Arduino Uno and an LDR
 | `explain_error` | Looks a message up in the fault dictionary |
 
 It reads and writes only inside the folder it was started in, and writes only `.coff`, `.svg` and `.html` files. It opens no connection to the internet.
+
+The first search keeps a copy of the catalogue in the cache folder of your user (`Coff.dev/cache` in `%LOCALAPPDATA%`, `~/Library/Caches/Coff.dev` or `~/.cache/coff.dev`), so that the next one starts sooner. You can delete it at any time.
