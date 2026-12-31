@@ -167,7 +167,8 @@ const loading = new Map<string, Promise<Item | undefined>>();
 export function loadItem(id: string): Promise<Item | undefined> {
   let p = loading.get(id);
   if (!p) {
-    p = load[id]?.().then((m) => {
+    // A file can name anything, also something that every object has, such as "constructor".
+    p = (Object.hasOwn(load, id) ? load[id] : undefined)?.().then((m) => {
       set({ items: new Map(state.items).set(id, m.default) });
       return m.default;
     }) ?? Promise.resolve(undefined);

@@ -3,6 +3,8 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+// Before everything that reads the address: it takes "?assistant=off" out of there.
+import './assistant/lock.ts';
 import { App } from './App.tsx';
 import { ask, installed, openLinksOutside } from './shell.ts';
 import { say } from './store.ts';

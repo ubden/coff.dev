@@ -1,16 +1,22 @@
-import { LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName } from '@coff/catalog';
-import { isKnob } from '@coff/project';
+import { LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName, type Text } from '@coff/catalog';
+import { checkProject, isKnob, tellCircuit, type Finding, type Items, type Project } from '@coff/project';
 import { boardOf, doesHere, isIdle, runsSketches, speaksPython } from '@coff/sketch';
+import { tellInstead, type Found, type Listed } from './find.ts';
 import type { Report, Sight } from './work.ts';
 
 const figure = (n: number, lang: Lang) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', { maximumSignificantDigits: 4 });
 
 /** A line for each item of a search. */
-export const lineOf = (item: Item, lang: Lang): string => {
+export const lineOf = (item: Listed, lang: Lang): string => {
   const title = titleOf(item)[lang];
   const model = item.brand === 'Generic' ? '' : `${item.brand} ${item.name}`;
   return `${item.id}  ${[...new Set([title, ...(model && !title.includes(item.name) ? [model] : [])])].join(', ')}. ${item.summary[lang]}`;
 };
+
+/** What a search found, the first ones of it. */
+export const tellFound = ({ found, instead }: Found<Listed>, most: number, lang: Lang): string => [...tellInstead(instead), ...(found.length ? found.slice(0, most).map((i) => lineOf(i, lang)) : ['Nothing found.']), ...(found.length > most ? [`${found.length - most} more.`] : [])].join('\n');
+
+export const noPart = (id: string, near: readonly string[]): string => `the catalogue has no "${id}"${near.length ? `. Like it: ${near.join(', ')}` : ''}`;
 
 /** What somebody has to know to wire a part, set it and program for it. */
 export function tellItem(item: Item, lang: Lang): string {
@@ -71,6 +77,22 @@ function tellSight(s: Sight, lang: Lang): string[] {
   return lines;
 }
 
+/** What meets the eye first when a circuit works, in a few words. Undefined: there is nothing to see or hear. */
+export function glanceAt(s: Sight): Text | undefined {
+  const words = (lang: Lang): string[] => {
+    const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+    const [light, ...more] = s.lights;
+    return [
+      ...(light ? [more.length ? t(`${more.length + 1} ışık yanıyor`, `${more.length + 1} lights are on`) : `${light.part} ${t('yanıyor', 'is on')}${light.milliamps === undefined ? '' : `, ${figure(light.milliamps, lang)} mA`}`] : []),
+      ...s.screens.flatMap((x) => (x.lines?.some((l) => l) ? [`${x.part}: "${x.lines.filter((l) => l).join(' / ')}"`] : [])),
+      ...s.sounds.map((x) => `${x.part} ${t('ses çıkarıyor', 'makes a sound')}`),
+      ...s.motors.map((x) => `${x.part} ${x.rpm === undefined ? `${figure(x.degrees ?? 0, lang)}°` : t('dönüyor', 'turns')}`),
+    ].slice(0, 2);
+  };
+  const [tr, en] = [words('tr').join(', '), words('en').join(', ')];
+  return tr ? { tr, en } : undefined;
+}
+
 /** What happened, for a person who reads it in a terminal and for an assistant alike. */
 export function tellReport(r: Report, lang: Lang): string {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
@@ -89,4 +111,20 @@ export function tellReport(r: Report, lang: Lang): string {
   }
   lines.push('', t(`${r.good ? 'Sorun yok' : 'Sorun var'}. Devrede ${figure(r.seconds, lang)} s geçti, hesabı ${figure(r.took, lang)} s sürdü.`, `${r.good ? 'All right' : 'Not all right'}. ${figure(r.seconds, lang)} s went by in the circuit, working it out took ${figure(r.took, lang)} s.`));
   return lines.join('\n').replace(/^\n+/, '');
+}
+
+/** What stands in the way of a circuit, in the order in which it matters. */
+export const tellFindings = (found: Finding[], lang: Lang): string[] => {
+  const level = { danger: ['Tehlike', 'Danger'], caution: ['Dikkat', 'Caution'], info: ['Bilgi', 'Note'] } as const;
+  return found.map((f) => `${level[f.level][lang === 'tr' ? 0 : 1]}: ${f.title[lang]}. ${f.text[lang]} [${f.pins.map((p) => p.join('.')).join(', ')}]`);
+};
+
+/** The same as an answer of a tool, also when there is nothing to find. */
+export const verdict = (project: Project, items: Items, lang: Lang): string => tellFindings(checkProject(project, items), lang).join('\n') || 'The check of the connections found no problem.';
+
+/** The circuit in words, with the short names that the other tools take. */
+export function tellProject(project: Project, items: Items, lang: Lang): string {
+  const names = project.items.map((p) => `- ${p.uid} = ${p.item}${p.props ? ` ${JSON.stringify(p.props)}` : ''}`);
+  const wires = project.wires.map((w) => `- ${w.from.join('.')} – ${w.to.join('.')}`);
+  return [tellCircuit(project, items, lang).replace(/\n## [^\n]*\n$/, ''), '## Short names for the tools', ...names, '', '## Wires', ...(wires.length ? wires : ['none'])].join('\n');
 }

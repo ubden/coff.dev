@@ -1,6 +1,7 @@
 import { LED_COLORS, limitOf, type Text } from '@coff/catalog';
 import { bandChoices, bandsToOhms, batteryHours, capacitorCode, divider, dividerFor, ledResistor, ohmsToBands, ohmText, TOLERANCE, type Band } from '@coff/project';
 import { useState, type ReactNode } from 'react';
+import { useLock } from '../assistant/use.ts';
 import { Button } from '../parts/Button.tsx';
 import { Icon, type IconName } from '../parts/Icon.tsx';
 import { NumberField } from '../parts/NumberField.tsx';
@@ -8,6 +9,7 @@ import { PictureTool } from '../parts/PictureTool.tsx';
 import { useNumber } from '../parts/Pins.tsx';
 import { Thumb } from '../parts/Thumb.tsx';
 import { routeHash, useApp, useItem, useText } from '../store.ts';
+import { F } from '../texts-follow.ts';
 import { BAND, TOOL } from '../texts.ts';
 
 const TOOLS: { id: string; icon: IconName; name: Text; page: () => ReactNode }[] = [
@@ -24,6 +26,7 @@ export function ToolsScreen({ id }: { id?: string }) {
   const text = useText();
   const tool = TOOLS.find((t) => t.id === id) ?? TOOLS[0]!;
   const Page = tool.page;
+  const locked = useLock();
   return (
     <div className="tools">
       <nav aria-label={text(TOOL.all)}>
@@ -33,6 +36,12 @@ export function ToolsScreen({ id }: { id?: string }) {
             {text(t.name)}
           </a>
         ))}
+        {!locked && (
+          <a href={routeHash({ screen: 'assistant' })}>
+            <Icon name="talk" />
+            {text(F.title)}
+          </a>
+        )}
       </nav>
       <section key={tool.id}>
         <h1>{text(tool.name)}</h1>

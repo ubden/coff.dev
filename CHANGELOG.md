@@ -9,6 +9,7 @@
 - Kod penceresi hatayı yerinde gösterir ve düzeltmeyi önerir. @ yazınca masadaki parçalar, # yazınca pinler gelir; 135 hazır blok tek tıkla programa eklenir.
 - 277 örnek ve 17 kit: ekranlar, robotlar, taret, konveyör, WiFi.
 - Devreleri terminalde ya da GitHub’da çalıştırıp sına. Claude Code ya da Codex de Coff.dev ile devre kurup çalıştırabilir.
+- İstersen masanın yanında bir yapay zekâ: devre kurar, hatayı bulur, alıştırma verir. Kendi anahtarınla ya da bilgisayarındaki bir modelle çalışır; sen açana kadar kapalıdır. Henüz gerçek hizmetlerle denenmedi.
 - Kendi kartını USB ile bağla, yazdıklarını terminalde oku. Henüz gerçek kartta denenmedi.
 - Program yeni sürümleri kendisi bulur ve kurmadan önce sana sorar.
 
@@ -21,5 +22,6 @@
 - The code window shows a mistake where it stands and offers to repair it. @ lists the parts on the desk and # the pins; 135 ready blocks go into the program with one click.
 - 277 examples and 17 kits: displays, robots, a turret, a conveyor belt, WiFi.
 - Run and test circuits in a terminal or on GitHub. Claude Code or Codex can build and run circuits with Coff.dev too.
+- An assistant beside the desk if you want one: it builds circuits, finds faults and gives exercises. It works with your own key or with a model on your computer, and it is off until you switch it on. It has not been tried with the real services yet.
 - Connect your own board with USB and read what it writes. This has not been tried with a real board yet.
 - The program finds new versions by itself and asks you before it installs them.

@@ -1,0 +1,20 @@
+export { FIXED, safeAddress, type Service } from './address.ts';
+export { ask, FIRST_MODEL, models, PHOTO_SIDE } from './client.ts';
+export * from './messages.ts';
+export { Trouble, type TroubleKind } from './trouble.ts';
+export * from './conversation.ts';
+export * from './desk.ts';
+export * from './roles.ts';
+export * from './commands.ts';
+export { misfit, type Schema } from './schema.ts';
+// The laboratory without a window: what the chat, the command line and its server share.
+export * from './wrong.ts';
+export * from './build.ts';
+export { guard } from './clash.ts';
+export * from './hands.ts';
+export * from './steps.ts';
+export * from './find.ts';
+export * from './specs.ts';
+export * from './tell.ts';
+export * from './work.ts';
+export { enlarge, pngOf, type Dots } from './png.ts';

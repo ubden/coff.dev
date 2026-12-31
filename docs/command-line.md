@@ -103,7 +103,7 @@ Elsewhere the lines at the top of this page do the same in every system that has
 
 ## For an assistant
 
-`coff mcp` lets an assistant look up parts, build circuits, run them and see what the displays show, with the [Model Context Protocol](https://modelcontextprotocol.io). The assistant runs on your own subscription; Coff.dev sends nothing anywhere.
+`coff mcp` lets an assistant look up parts, build circuits, run them and see what the displays show, with the [Model Context Protocol](https://modelcontextprotocol.io). The assistant runs on your own subscription; Coff.dev sends nothing anywhere. The app has the same commands ready to copy under Tools, "AI assistant", and can show a circuit while the assistant changes its file: see [The assistant](assistant.md).
 
 Claude Code, in the folder of your project:
 

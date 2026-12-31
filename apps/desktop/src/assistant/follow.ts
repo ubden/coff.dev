@@ -1,0 +1,347 @@
+import { readProject, writeProject, type Project } from '@coff/project';
+import { ask, installed } from '../shell.ts';
+
+/** What to do when the desk and the file are compared with what both of them were the last time they agreed. */
+export type Turn =
+  /** Nobody changed anything. */
+  | 'rest'
+  /** Only the desk changed: it goes into the file. */
+  | 'write'
+  /** Only the file changed: it goes onto the desk. */
+  | 'take'
+  /** Both changed, and to the same. */
+  | 'agree'
+  /** Both changed, and differently: the person decides. */
+  | 'ask'
+  /** The file is no circuit right now. Somebody may be in the middle of writing it. */
+  | 'wait';
+
+export function whoWins(before: string, desk: string, file: string | undefined): Turn {
+  if (file === undefined) return 'wait';
+  if (desk === file) return desk === before ? 'rest' : 'agree';
+  if (file === before) return 'write';
+  return desk === before ? 'take' : 'ask';
+}
+
+/** A circuit as one text, however it was written before. Undefined: this is no circuit. */
+export function plain(text: string): string | undefined {
+  try {
+    return writeProject(readProject(text.replace(/^\uFEFF/, '')));
+  } catch {
+    return undefined;
+  }
+}
+
+/** One file on the disk. */
+export interface Followed {
+  name: string;
+  /** Where it lies. A browser does not tell. */
+  path?: string;
+  /** Its text. Undefined when nobody wrote into it since the last time. */
+  read(): Promise<string | undefined>;
+  write(text: string): Promise<void>;
+}
+
+/** The desk, as much of it as this needs. */
+export interface Table {
+  /** Changes when another project is opened. */
+  id(): string;
+  project(): Project;
+  /** Reads a circuit and brings everything that it needs. */
+  load(text: string): Promise<Project>;
+  /** Opens it as a project of its own. */
+  open(project: Project): Promise<void>;
+  /** Puts it in the place of the one that is there, as one undo step. */
+  put(project: Project): void;
+}
+
+export interface Following {
+  name: string;
+  path?: string;
+  /**
+   * `both`: the desk and the file changed at once, see `takeFile` and `keepDesk`. `broken`: the file is no circuit.
+   * `gone`: it cannot be read. `unwritten`: it cannot be written.
+   */
+  state: 'calm' | 'both' | 'broken' | 'gone' | 'unwritten';
+  /** How often the desk was renewed out of the file. */
+  taken: number;
+}
+
+/** Milliseconds between two looks. */
+const LOOK = 500;
+/** Milliseconds after which the desk is written even though it is still being changed. */
+const PATIENCE = 3000;
+/** Looks that may go wrong before the person hears of it. Files are often away or half written for a moment. */
+const MISSES = 6;
+
+/** Keeps the desk and a file the same, whoever changes one of them. */
+export class Follower {
+  now: Following | null = null;
+  private readonly table: Table;
+  private readonly listeners = new Set<() => void>();
+  private file: Followed | undefined;
+  /** The project that was opened with it. The file is not for any other. */
+  private id = '';
+  /** What desk and file were when they last agreed. */
+  private before = '';
+  /** What the file is, as written there and as one text. */
+  private raw = '';
+  private there: string | undefined;
+  /** What the desk was at the last look, and since when it differs from the file. */
+  private seen: { project: Project; text: string } | undefined;
+  private lately = '';
+  private since: number | undefined;
+  private misses = 0;
+  private busy = false;
+  private timer: ReturnType<typeof setTimeout> | undefined;
+
+  constructor(table: Table) {
+    this.table = table;
+    // The timers of a page in the background are slow. Whoever comes back wants to see what is new.
+    globalThis.document?.addEventListener('visibilitychange', () => void (document.hidden || this.look()));
+  }
+
+  subscribe = (l: () => void): (() => void) => {
+    this.listeners.add(l);
+    return () => this.listeners.delete(l);
+  };
+
+  private set(next: Following | null): void {
+    const { now } = this;
+    if (now && next && now.state === next.state && now.taken === next.taken && now.name === next.name) return;
+    this.now = next;
+    for (const l of this.listeners) l();
+  }
+
+  private say(state: Following['state'], taken = this.now?.taken ?? 0): void {
+    if (this.now) this.set({ ...this.now, state, taken });
+  }
+
+  /** Opens the circuit in this file and follows it. `false`: there is none in it. */
+  async open(file: Followed): Promise<boolean> {
+    let project: Project;
+    let text: string | undefined;
+    try {
+      text = await file.read();
+      if (text === undefined || plain(text) === undefined) return false;
+      project = await this.table.load(text);
+    } catch {
+      return false;
+    }
+    this.stop();
+    await this.table.open(project);
+    this.begin(file, text);
+    return true;
+  }
+
+  /** Follows a file that was just written from the desk. */
+  begin(file: Followed, text: string): void {
+    this.stop();
+    this.file = file;
+    this.id = this.table.id();
+    this.raw = text;
+    this.before = this.there = plain(text) ?? '';
+    this.set({ name: file.name, ...(file.path !== undefined && { path: file.path }), state: 'calm', taken: 0 });
+    this.again();
+  }
+
+  stop(): void {
+    clearTimeout(this.timer);
+    this.file = undefined;
+    this.seen = this.since = undefined;
+    this.lately = '';
+    this.misses = 0;
+    this.set(null);
+  }
+
+  private again(): void {
+    clearTimeout(this.timer);
+    if (this.file) this.timer = setTimeout(() => void this.look(), LOOK);
+  }
+
+  private get desk(): string {
+    const project = this.table.project();
+    if (this.seen?.project !== project) this.seen = { project, text: plain(writeProject(project)) ?? '' };
+    return this.seen.text;
+  }
+
+  /** Compares desk and file once, and does what follows from it. */
+  async look(at = performance.now()): Promise<void> {
+    const { file } = this;
+    if (!file || this.busy) return;
+    if (this.table.id() !== this.id) return this.stop();
+    this.busy = true;
+    try {
+      await this.compare(file, at);
+    } finally {
+      this.busy = false;
+      if (this.file === file) this.again();
+    }
+  }
+
+  private async compare(file: Followed, at: number): Promise<void> {
+    try {
+      const text = await file.read();
+      if (text !== undefined) {
+        this.raw = text;
+        this.there = plain(text);
+        this.misses = 0;
+      }
+    } catch {
+      if (++this.misses >= MISSES) this.say('gone');
+      return;
+    }
+    // Somebody opened another project or stopped it meanwhile.
+    if (this.file !== file || this.table.id() !== this.id) return;
+    const { desk } = this;
+    const turn = whoWins(this.before, desk, this.there);
+    if (turn !== 'write') this.since = undefined;
+    if (turn === 'wait') {
+      if (++this.misses >= MISSES) this.say('broken');
+      return;
+    }
+    this.misses = 0;
+    if (turn === 'ask') return this.say('both');
+    if (turn === 'take') return this.take(file, desk);
+    if (turn === 'write') {
+      const calm = desk === this.lately;
+      this.lately = desk;
+      this.since ??= at;
+      if (!calm && at - this.since < PATIENCE) return this.now?.state === 'unwritten' ? undefined : this.say('calm');
+      try {
+        await file.write(desk);
+      } catch {
+        return this.say('unwritten');
+      }
+      this.raw = this.there = desk;
+      this.since = undefined;
+    }
+    this.before = desk;
+    this.say('calm');
+  }
+
+  private async take(file: Followed, desk: string): Promise<void> {
+    const { raw, there } = this;
+    const project = await this.load(raw);
+    if (!project) return;
+    // The parts took their time. If the person did something on the desk meanwhile, the next look asks.
+    if (this.file !== file || this.table.id() !== this.id || this.desk !== desk) return;
+    this.table.put(project);
+    this.before = there!;
+    this.say('calm', this.now!.taken + 1);
+  }
+
+  /** The circuit of the file with its parts. The next look tries again when one of them did not arrive. */
+  private async load(raw: string): Promise<Project | undefined> {
+    try {
+      return await this.table.load(raw.replace(/^\uFEFF/, ''));
+    } catch {
+      this.say('broken');
+      return undefined;
+    }
+  }
+
+  /** Both changed: the desk becomes what is in the file. What was on the desk is one undo step away. */
+  async takeFile(): Promise<void> {
+    if (this.now?.state !== 'both' || !this.file || this.there === undefined) return;
+    await this.take(this.file, this.desk);
+  }
+
+  /** Both changed: the file becomes what is on the desk. What was in the file is one undo step away. */
+  async keepDesk(): Promise<void> {
+    const { file, there, raw } = this;
+    if (this.now?.state !== 'both' || !file || there === undefined) return;
+    const other = await this.load(raw);
+    if (!other || this.file !== file || this.table.id() !== this.id) return;
+    const mine = this.table.project();
+    this.table.put(other);
+    this.table.put(mine);
+    this.before = there;
+    this.lately = this.desk;
+    this.say('calm');
+    await this.look();
+  }
+}
+
+// ---- Where files come from ----
+
+interface Handle extends FileSystemFileHandle {
+  requestPermission?(wish: { mode: 'readwrite' }): Promise<PermissionState>;
+}
+type Picker = (options: Record<string, unknown>) => Promise<Handle | Handle[]>;
+const picker = (name: 'showOpenFilePicker' | 'showSaveFilePicker'): Picker | undefined => (globalThis as unknown as Record<string, Picker | undefined>)[name];
+
+const KIND = { types: [{ description: 'Coff.dev', accept: { 'application/json': ['.coff'] } }], id: 'coff' };
+
+/** Some browsers do not let a page follow a file. The installed program always can. */
+export const canFollow = (): boolean => installed() || (!!picker('showOpenFilePicker') && !!picker('showSaveFilePicker'));
+
+/** A file that a page may use after the person chose it. */
+export function pageFile(handle: Handle): Followed {
+  let stamp = '';
+  return {
+    name: handle.name,
+    async read() {
+      const file = await handle.getFile();
+      const now = `${file.lastModified} ${file.size}`;
+      if (now === stamp) return undefined;
+      const text = await file.text();
+      stamp = now;
+      return text;
+    },
+    async write(text) {
+      const to = await handle.createWritable();
+      await to.write(text);
+      await to.close();
+    },
+  };
+}
+
+/** A file that the window of the installed program holds, see src-tauri/src/follow.rs. */
+function shellFile(path: string): Followed {
+  let stamp = '';
+  return {
+    name: path.split(/[\\/]/).at(-1)!,
+    path: path.replace(/^\\\\\?\\(UNC\\)?/, (_, share) => (share ? '\\\\' : '')),
+    async read() {
+      const seen = await ask<{ text: string; stamp: string } | null>('follow_read', { path, stamp });
+      if (!seen) return undefined;
+      stamp = seen.stamp;
+      return seen.text;
+    },
+    write: (text) => ask('follow_write', { path, text }),
+  };
+}
+
+/** The person closed the question, which is no mistake. */
+const closed = (e: unknown): null => {
+  if ((e as Error)?.name === 'AbortError') return null;
+  throw e;
+};
+
+/** Asks for a file. `null`: the person does not want one. */
+export async function chooseFile(): Promise<Followed | null> {
+  if (installed()) {
+    const path = await ask<string | null>('follow_open');
+    return path === null ? null : shellFile(path);
+  }
+  const picked = await picker('showOpenFilePicker')!(KIND).catch(closed);
+  const handle = picked && (Array.isArray(picked) ? picked[0]! : picked);
+  if (!handle) return null;
+  // Asked now, because a page may only ask right after a click.
+  if (handle.requestPermission && (await handle.requestPermission({ mode: 'readwrite' })) !== 'granted') return null;
+  return pageFile(handle);
+}
+
+/** Asks where a new file should go and writes this into it. */
+export async function chooseNew(name: string, text: string): Promise<Followed | null> {
+  if (installed()) {
+    const path = await ask<string | null>('follow_new', { name, text });
+    return path === null ? null : shellFile(path);
+  }
+  const picked = await picker('showSaveFilePicker')!({ ...KIND, suggestedName: name }).catch(closed);
+  if (!picked || Array.isArray(picked)) return null;
+  const file = pageFile(picked);
+  await file.write(text);
+  return file;
+}

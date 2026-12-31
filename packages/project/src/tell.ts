@@ -14,6 +14,7 @@ const WORDS = {
   tr: {
     title: 'Devrem',
     intro: "Bu, Coff.dev'de kurduğum bir elektronik devre. Yalnız bağlantılar denetlendi, devre çalıştırılmadı.",
+    ran: "Bu, Coff.dev'de kurduğum bir elektronik devre. Bağlantılar denetlendi, devre benzetimde çalıştırıldı.",
     ask: 'Kısa ve sade anlat. Listede olmayan bir değer gerekiyorsa tahmin etme, bana sor.',
     parts: 'Parçalar',
     addresses: 'I2C adresi',
@@ -35,6 +36,7 @@ const WORDS = {
   en: {
     title: 'My circuit',
     intro: 'This is an electronic circuit I built in Coff.dev. Only the connections were checked, the circuit did not run.',
+    ran: 'This is an electronic circuit I built in Coff.dev. The connections were checked, and the circuit ran in the simulation.',
     ask: 'Keep it short and simple. If you need a value that is not in the list, do not guess, ask me.',
     parts: 'Parts',
     addresses: 'I2C address',
@@ -55,13 +57,16 @@ const WORDS = {
   },
 } as const;
 
-/** The whole circuit in words, for a person or an assistant who cannot see the desk. Ends with an empty question. */
-export function tellCircuit(project: Project, items: Items, lang: Lang): string {
+/**
+ * The whole circuit in words, for a person or an assistant who cannot see the desk. Ends with an empty question.
+ * `measured`: what the running circuit shows, with a heading of its own.
+ */
+export function tellCircuit(project: Project, items: Items, lang: Lang, measured?: string): string {
   const w = WORDS[lang];
   const circuit = new Circuit(project, items);
   const names = namesOf(project, items, lang);
   const number = (n: number) => (Math.round(n * 100) / 100).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US');
-  const lines = [`# ${w.title}${project.name ? `: ${project.name}` : ''}`, '', w.intro, w.ask, '', `## ${w.parts}`];
+  const lines = [`# ${w.title}${project.name ? `: ${project.name}` : ''}`, '', measured ? w.ran : w.intro, w.ask, '', `## ${w.parts}`];
 
   for (const p of project.items) {
     const item = items.get(p.item);
@@ -105,6 +110,7 @@ export function tellCircuit(project: Project, items: Items, lang: Lang): string 
         return `- ${names.get(b.uid) ?? b.name[lang]} ${b.pin} (${number(b.volts)} V): ${drawn}${b.unknown ? `; ${w.unknown(b.unknown)}` : ''}`;
       }),
     );
+  if (measured) lines.push('', measured);
   for (const p of project.items) if (p.code?.trim()) lines.push('', `## ${w.program}: ${names.get(p.uid) ?? p.item}`, p.language === 'python' ? '```python' : '```cpp', p.code.trim(), '```');
   return [...lines, '', `## ${w.question}`, ''].join('\n');
 }

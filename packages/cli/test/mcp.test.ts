@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -83,6 +83,68 @@ describe('the tools of an assistant', { timeout: 60_000 }, () => {
     expect(use('read_circuit', { file: '../../etc/passwd' }).bad).toBe(true);
     expect(use('describe_part', { id: '../../package' }).bad).toBe(true);
     expect(use('draw_circuit', { file: 'example:alarm', to: 'alarm.html' }).bad).toBe(false);
+  });
+
+  /** A link to a file. Windows only lets some people make one. */
+  const link = (target: string, path: string): boolean => {
+    try {
+      symlinkSync(target, path, 'file');
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  it('do not follow a link that leads to nothing yet', () => {
+    // To a folder that is not there any more, which everybody may make.
+    symlinkSync(join(outer, 'gone'), join(folder, 'to-gone'), 'junction');
+    expect(use('write_circuit', { file: 'to-gone/new.coff', name: 'x' })).toMatchObject({ bad: true, text: expect.stringContaining('outside') });
+    if (link(join(outer, 'planted.coff'), join(folder, 'plant.coff'))) expect(use('write_circuit', { file: 'plant.coff', name: 'x' })).toMatchObject({ bad: true, text: expect.stringContaining('outside') });
+    expect(existsSync(join(outer, 'gone'))).toBe(false);
+    expect(existsSync(join(outer, 'planted.coff'))).toBe(false);
+  });
+
+  it('answer at once when the path is on another drive or another computer', () => {
+    // Nobody has a drive with this letter. The names behind the slashes would be asked for in the network.
+    for (const file of ['B:/x.coff', '//192.0.2.1/share/x.coff', '\\\\192.0.2.1\\share\\x.coff', '//?/C:/x.coff', '\\\\.\\pipe\\x.coff']) {
+      const at = performance.now();
+      const { bad, text } = use('read_circuit', { file });
+      expect([bad, text], file).toEqual([true, expect.stringMatching(process.platform === 'win32' ? /outside/ : /outside|cannot read/)]);
+      expect(performance.now() - at, file).toBeLessThan(5000);
+    }
+  });
+
+  it('do not hand out a file that a folder from somebody else only links to', () => {
+    const from = join(folder, 'from-somebody');
+    mkdirSync(from);
+    writeFileSync(join(from, 'diagram.json'), JSON.stringify({ version: 1, parts: [{ type: 'wokwi-arduino-uno', id: 'uno', top: 0, left: 0 }], connections: [] }));
+    writeFileSync(join(outer, 'private.txt'), 'void private() {}');
+    const planted = link(join(outer, 'private.txt'), join(from, 'a.ino'));
+    writeFileSync(join(from, 'b.ino'), 'void setup() {}\nvoid loop() {}\n');
+    const { text } = use('read_circuit', { file: 'from-somebody/diagram.json' });
+    expect(text).toContain('void setup()');
+    if (planted) expect(text).not.toContain('private');
+  });
+
+  it('never write a file that cannot be read again', () => {
+    for (const odd of [{ name: 5 }, { name: ['x'] }, { parts: { uno: { part: 'arduino/uno-r3', program: 5 } } }, { parts: { uno: { part: 'arduino/uno-r3', name: {} } } }, { parts: { uno: { part: 'arduino/uno-r3', at: ['1', '2'] } } }, { parts: { uno: null } }, { parts: [] }, { wires: 'x' }, { wires: [null] }, { cut: [['a']] }, { remove: [1] }])
+      expect(use('write_circuit', { file: 'odd.coff', ...odd }), JSON.stringify(odd)).toMatchObject({ bad: true, text: expect.stringContaining('has to') });
+    expect(existsSync(join(folder, 'odd.coff'))).toBe(false);
+    for (const given of [5, 'x', []]) expect(ask('tools/call', { name: 'list_libraries', arguments: given }).result!.isError).toBe(true);
+    const at = performance.now();
+    expect(use('write_circuit', { file: 'odd.coff', parts: Object.fromEntries(Array.from({ length: 10_000 }, (_, i) => [`r${i}`, 'generic/resistor'])) }).text).toContain('200 parts');
+    expect(performance.now() - at).toBeLessThan(5000);
+  });
+
+  it('draw a page in which the names of a project stay words', () => {
+    const evil = '</script><script>alert(1)</script><img src=x onerror=alert(1)>"\' onload=alert(1)';
+    writeFileSync(join(folder, 'evil.coff'), JSON.stringify({ format: 1, name: evil, items: [{ uid: `u${evil}`, item: 'arduino/uno-r3', at: [0, 0], rot: 0, name: evil, code: `// ${evil}` }, { uid: 'l', item: 'generic/led-5mm', at: [90, 0], rot: 0, name: evil, props: { color: evil } }], wires: [{ id: evil, from: ['l', 'A'], to: [`u${evil}`, 'D13'], color: evil }] }));
+    for (const to of ['evil.html', 'evil.svg']) {
+      expect(use('draw_circuit', { file: 'evil.coff', to })).toMatchObject({ bad: false });
+      const page = readFileSync(join(folder, to), 'utf8');
+      expect(page, to).not.toMatch(/<img|<script>alert|"\s*onload/);
+      expect(page.match(/<script/g)?.length ?? 0, to).toBe(to === 'evil.svg' ? 0 : 3);
+    }
   });
 
   it('say what is wrong with a wish, so that it can be put right', () => {

@@ -2,12 +2,16 @@ import { brandOf, titleOf, type Item } from '@coff/catalog';
 import { buildNets, checkProject, fitPart, freshId, nameOf, onlyItems, painted, pinKey, powerBudget, turnItems, WIRE_COLORS, withCopy, withoutItems, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
 import { itemsTarget, WIRE_TONES, type Target } from '@coff/canvas';
 import { useMemo, type ReactNode } from 'react';
+import { aboutFinding } from '../assistant/asks.ts';
+import { useChatReady } from '../assistant/chat-desk.ts';
 import { MOD } from '../files.ts';
 import { edit, go, useText } from '../store.ts';
 import { FEED } from '../texts-feed.ts';
+import { C } from '../texts-chat.ts';
 import { SWAP } from '../texts-swap.ts';
 import { FIT, KEYS, T, WIRE_COLOR } from '../texts.ts';
 import { Button } from './Button.tsx';
+import { ChatAsk } from './ChatAsk.tsx';
 import { FeedChoice, FeedName, FeedNow, Unpowered } from './Feed.tsx';
 import { Icon } from './Icon.tsx';
 import { Keys } from './Keys.tsx';
@@ -93,6 +97,7 @@ function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) 
   const number = useNumber();
   const findings = useMemo(() => checkProject(project, items), [project, items]);
   const budget = useMemo(() => powerBudget(project, items), [project, items]);
+  const chats = useChatReady();
   return (
     <>
       <Head title={text(T.circuit)} />
@@ -122,6 +127,7 @@ function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) 
                       {text(f.title)}
                     </button>
                     <Linked words={f.text} ends={f.pins} />
+                    {f.level !== 'info' && <ChatAsk about={aboutFinding(f)} />}
                   </span>
                 </div>
               </li>
@@ -164,7 +170,7 @@ function CircuitCard({ project, items, onPoint, onPick, power, linked }: Props) 
       <details>
         <summary>{text(T.keys)}</summary>
         <dl className="keys">
-          {KEYS.map(([key, what]) => (
+          {[...KEYS, ...(chats ? [['A', C.key] as const] : [])].map(([key, what]) => (
             <div key={key}>
               <dt>
                 <kbd>{key.replace('Mod+', MOD)}</kbd>

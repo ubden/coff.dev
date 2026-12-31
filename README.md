@@ -100,6 +100,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Examples and kits** in English and Turkish, each explained step by step. Filter them by what they are about, by board and by how hard they are. Seven need no board and no program.
 - **Fault dictionary.** Paste the message you got and read what to do.
 - **Bench tools:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, pictures for displays.
+- **An assistant, if you want one.** Say what you would like and it builds the circuit on your desk, finds a fault and proposes the repair, or gives you exercises. It needs your own key for Claude or OpenAI, or a model on your computer. What an answer did can be taken back with one press. It is off until you switch it on, and a school can [lock it](docs/assistant.md).
 - **Take it with you** as PNG, SVG, PDF or a page that opens in every browser, with a parts list and a wiring table. Circuits from Wokwi open as well.
 - **Without a window.** [Run and test circuits in a terminal or on GitHub](docs/command-line.md), or let Claude Code or Codex build and run them for you.
 
@@ -117,6 +118,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - The libraries are written by us after the public functions of the originals. A function that is rarely used can be missing.
 - Bluetooth Low Energy and camera pictures are not there yet.
 - Frequency analysis takes transistors as endlessly fast. In noise it counts resistors, diodes, transistors and op amps, but not other chips or the extra noise at very low frequencies.
+- The assistant was tried with a server of our own that answers in the way of Claude, OpenAI and Ollama, not with the services themselves yet.
 - A program cannot be uploaded to a real board from Coff.dev yet.
 
 </details>
@@ -141,12 +143,13 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `packages/project/` | Circuits: nets, wiring rules, power budget, examples, kits |
 | `packages/sketch/` | Arduino and MicroPython programs: reads them, runs them in the circuit |
 | `packages/robot/` | Robots: how they move and what their sensors notice |
+| `packages/assistant/` | The [assistant](docs/assistant.md): talks to a model and gives it tools for the circuit |
 | `packages/cli/` | The [command line](docs/command-line.md) and the server for assistants |
 | `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
 | `firmware/` | The Arduino library that shows the pins of a real board |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
 | `content/` | Examples, ready blocks, kits, fault dictionary |
-| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [version](docs/releasing.md) is released |
+| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [version](docs/releasing.md) is released, how the [assistant](docs/assistant.md) is set up or locked |
 | `data/` | Candidate boards and parts, not yet verified |
 | `site/` | The [page of the project](https://ubden.github.io/coff.dev/), written by `npm run site` |
 | `tools/` | Checks and helper scripts |

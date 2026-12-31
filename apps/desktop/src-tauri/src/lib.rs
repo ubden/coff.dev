@@ -1,7 +1,8 @@
 //! The window around the page. Everything that a page cannot do by itself is here:
-//! boards on USB, saving files, links to the browser, and updates.
+//! boards on USB, saving and following files, links to the browser, and updates.
 
 mod files;
+mod follow;
 mod serial;
 mod update;
 
@@ -24,6 +25,21 @@ fn about(app: tauri::AppHandle) -> About {
     About { version: app.package_info().version.to_string(), os: std::env::consts::OS, store: update::STORE }
 }
 
+/// An administrator lays down this file, empty or not, to keep the assistant away. See docs/assistant.md.
+const NO_ASSISTANT: &str = if cfg!(windows) {
+    r"C:\ProgramData\Coff.dev\assistant-off"
+} else if cfg!(target_os = "macos") {
+    "/Library/Application Support/Coff.dev/assistant-off"
+} else {
+    "/etc/coff.dev/assistant-off"
+};
+
+#[tauri::command]
+fn assistant_locked() -> bool {
+    // Something is there that this person may not even look at: that is a lock too.
+    std::path::Path::new(NO_ASSISTANT).try_exists().unwrap_or(true)
+}
+
 pub fn run() {
     let app = tauri::Builder::default()
         // Two windows would write over the projects of each other. This one has to come first.
@@ -38,12 +54,18 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(follow::Chosen::default())
         .manage(serial::Line::default())
         .manage(update::Found::default())
         .invoke_handler(tauri::generate_handler![
             about,
+            assistant_locked,
             files::save_file,
             files::open_link,
+            follow::follow_open,
+            follow::follow_new,
+            follow::follow_read,
+            follow::follow_write,
             serial::serial_list,
             serial::serial_open,
             serial::serial_send,

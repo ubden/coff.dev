@@ -2,8 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { change } from '../src/build.ts';
-import { handsOf } from '../src/hands.ts';
+import { change, handsOf } from '@coff/assistant';
 import { main } from '../src/main.ts';
 import type { Hands } from '@coff/project';
 import { differs, fromPng, toPng } from '../src/png.ts';
@@ -104,6 +103,11 @@ describe('the command line', { timeout: 60_000 }, () => {
     rmSync(path);
   });
 
+  it('tries the promises of an example with the program they were written for', async () => {
+    expect(await coff('test', 'example:lcd-uptime', '--lang', 'tr')).toMatchObject({ code: 0, out: expect.stringContaining('devrede') });
+    expect((await coff('run', 'example:lcd-uptime', '--for', '1.2', '--lang', 'tr')).out).toContain('Merhaba!');
+  });
+
   it('makes a folder that passes its own test, and does not write over files', async () => {
     for (const board of ['arduino/uno-r3', 'raspberry-pi/pico']) {
       const to = join(folder, board.replace('/', '-'));
@@ -139,7 +143,8 @@ describe('the command line', { timeout: 60_000 }, () => {
   });
 });
 
-describe('building in words', () => {
+// Looking for something like an id that does not exist reads the whole catalogue.
+describe('building in words', { timeout: 60_000 }, () => {
   it('puts nothing on top of something else', () => {
     const { items } = lamp();
     expect(new Set(items.map((i) => i.at.join())).size).toBe(items.length);

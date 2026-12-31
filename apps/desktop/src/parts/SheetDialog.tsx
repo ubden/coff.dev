@@ -1,6 +1,7 @@
 import { drawSheet, sheetCanvas, sheetPage, sheetSvg, WIRE_TONES, type Ground } from '@coff/canvas';
 import { partsList, seatList, tellCircuit, toCsv, wireList, type Items, type Project } from '@coff/project';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { measuredOf } from '../assistant/measured.ts';
 import { fileName } from '../files.ts';
 import { handOver } from '../save.ts';
 import { app, useApp, useText } from '../store.ts';
@@ -158,7 +159,7 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
         <section className="sheet-ask">
           <div className="sheet-title">
             <h3>{text(T.askWithCircuit)}</h3>
-            <CopyButton label={text(T.copyCircuit)} words={() => tellCircuit(project, items, lang)} />
+            <CopyButton label={text(T.copyCircuit)} words={() => tellCircuit(project, items, lang, measuredOf(project, items, lang))} />
           </div>
           <p className="quiet">{text(T.askWithCircuitText)}</p>
         </section>

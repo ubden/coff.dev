@@ -1,4 +1,4 @@
-import type { Picture } from '@coff/project';
+import type { Dots } from '@coff/assistant';
 import { crc32, deflateSync, inflateSync } from 'node:zlib';
 
 const HEAD = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -10,8 +10,6 @@ const chunk = (kind: string, data: Buffer): Buffer => {
   sum.writeUInt32BE(crc32(body));
   return Buffer.concat([length, body, sum]);
 };
-
-export type Dots = Pick<Picture, 'width' | 'height' | 'pixels'>;
 
 /** A picture as a PNG file. `times`: every dot becomes a square of this many. */
 export function toPng({ width, height, pixels }: Dots, times = 1): Buffer {

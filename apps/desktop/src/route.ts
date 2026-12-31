@@ -1,5 +1,5 @@
 export type Route =
-  | { screen: 'home' | 'desk' | 'parts' | 'about' }
+  | { screen: 'home' | 'desk' | 'parts' | 'about' | 'assistant' }
   | { screen: 'item'; id: string }
   | { screen: 'compare'; ids: string[] }
   | { screen: 'faults'; query: string }
@@ -20,7 +20,7 @@ export function parseRoute(hash: string): Route {
   }
   const [screen, ...rest] = parts;
   if (screen === 'parts' && rest.length === 2) return { screen: 'item', id: rest.join('/') };
-  if (screen === 'desk' || screen === 'parts' || screen === 'about') return { screen };
+  if (screen === 'desk' || screen === 'parts' || screen === 'about' || screen === 'assistant') return { screen };
   if (screen === 'compare') return { screen, ids: [...new Set((new URLSearchParams(search).get('with') ?? '').split(',').filter((id) => /^[a-z0-9-]+\/[a-z0-9.-]+$/.test(id)))].slice(0, 4) };
   if (screen === 'faults') return { screen, query: new URLSearchParams(search).get('q') ?? '' };
   if (screen === 'live' && rest[0]) return { screen, id: rest[0] };

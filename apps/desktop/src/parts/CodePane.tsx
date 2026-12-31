@@ -3,6 +3,7 @@ import type { Item, Text } from '@coff/catalog';
 import { nameOf, type End, type Items, type Placed, type Project } from '@coff/project';
 import { build, runsSketches, speaksPython, writtenPin, type Controller, type Language } from '@coff/sketch';
 import { lazy, Suspense, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
+import { aboutProgram } from '../assistant/asks.ts';
 import { COMMANDS } from '../commands.ts';
 import { lineAt, startOfLine } from '../code/cm-edit.ts';
 import type { Finding } from '../code/cm-findings.ts';
@@ -22,6 +23,7 @@ import { SWAP } from '../texts-swap.ts';
 import { STARTER, STARTER_PYTHON, T } from '../texts.ts';
 import type { Help } from '../writing.ts';
 import { Button, CopyButton } from './Button.tsx';
+import { ChatAsk } from './ChatAsk.tsx';
 import { Divider } from './Divider.tsx';
 import type { EditorHandle } from './Editor.tsx';
 import { Icon } from './Icon.tsx';
@@ -314,6 +316,7 @@ function Problem({ finding, line, onGo, onFix, onShow }: { finding: Finding; lin
           {text(f.label)}
         </button>
       ))}
+      {level === 'wrong' && <ChatAsk about={aboutProgram({ line, text: finding.text })} />}
     </li>
   );
 }

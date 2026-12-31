@@ -1,4 +1,4 @@
-import { Component, type ReactNode } from 'react';
+import { Component, lazy, Suspense, type ReactNode } from 'react';
 import { hasFaults, hasKits, hasLessons } from './content.ts';
 import { Button } from './parts/Button.tsx';
 import { Icon } from './parts/Icon.tsx';
@@ -17,6 +17,9 @@ import { ToolsScreen } from './screens/ToolsScreen.tsx';
 import { app, go, routeHash, say, setLang, setLook, useApp, useText, type Route } from './store.ts';
 import { LIVE } from './texts-live.ts';
 import { T, TOOL } from './texts.ts';
+
+// Most people never open it.
+const AssistantScreen = lazy(() => import('./screens/AssistantScreen.tsx').then((m) => ({ default: m.AssistantScreen })));
 
 /** Where our page is, seen from the preview that stands on it. */
 const SITE = import.meta.env['VITE_SITE'] as string | undefined;
@@ -58,6 +61,7 @@ export function App() {
   else if (route.screen === 'kits') screen = <KitsScreen {...(route.id ? { id: route.id } : {})} />;
   else if (route.screen === 'tools') screen = <ToolsScreen {...(route.id ? { id: route.id } : {})} />;
   else if (route.screen === 'about') screen = <AboutScreen />;
+  else if (route.screen === 'assistant') screen = <Suspense><AssistantScreen /></Suspense>;
   else screen = <HomeScreen />;
 
   const link = (to: Route, label: string, also: Route['screen'][] = []) => (
@@ -77,7 +81,7 @@ export function App() {
           {hasLessons && link({ screen: 'lessons' }, text(T.lessons))}
           {hasKits && link({ screen: 'kits' }, text(T.kits))}
           {link({ screen: 'parts' }, text(T.parts), ['item', 'compare'])}
-          {link({ screen: 'tools' }, text(TOOL.all))}
+          {link({ screen: 'tools' }, text(TOOL.all), ['assistant'])}
           {hasFaults && link({ screen: 'faults', query: '' }, text(T.faults))}
           {link({ screen: 'about' }, text(T.about))}
         </div>

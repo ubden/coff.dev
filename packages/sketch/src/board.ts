@@ -601,7 +601,7 @@ function hintsFor(family: Chip['family'], alone: SerialPins | undefined, item: I
 }
 
 /** Whether a board is programmed with Arduino sketches. A Raspberry Pi with Linux is not. */
-export const runsSketches = (item: Item): boolean => item.kind === 'board' && !!boardOf(item);
+export const runsSketches = (item: Pick<Item, 'kind' | 'chip'>): boolean => item.kind === 'board' && !!item.chip && !!familyOf(item.chip);
 
 /** Serial1, Serial2 and so on where the chip has them. `zero`: the line that a program reaches as Serial0. */
 const serials = (uarts: Chip['uarts'], zero: number): Library => ({ objects: Object.fromEntries(uarts.flatMap((_, i) => (i ? [[`Serial${i === zero ? 0 : i}`, ['HardwareSerial', () => new SerialLine(i)]]] : []))) });

@@ -8,6 +8,7 @@
     "coff": "coff.mjs"
   },
   "dependencies": {
+    "@coff/assistant": "*",
     "@coff/canvas": "*",
     "@coff/catalog": "*",
     "@coff/project": "*",

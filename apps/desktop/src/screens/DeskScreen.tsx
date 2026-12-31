@@ -3,17 +3,21 @@ import type { Point } from '@coff/catalog';
 import { beside, feedOf, freshId, joinWires, keyName, moveItems, nameOf, onlyItems, painted, snap, turnItems, WIRE_COLORS, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import { fitRobot, placeSuiting } from '@coff/robot';
 import type { Floor, Taken, World } from '@coff/world3d';
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { Entry } from 'virtual:catalogue';
+import { chatReady } from '../assistant/chat-desk.ts';
+import { remember } from '../assistant/measured.ts';
 import { fileName, MOD } from '../files.ts';
 import { handOver } from '../save.ts';
 import { setRoom, useRoom } from '../code/cm-kept.ts';
 import { planOf, shareAt, USUAL } from '../code/cm-room.ts';
 import { Button } from '../parts/Button.tsx';
+import { ChatToggle, toggleChat, useChatRoom, useChatting } from '../parts/ChatToggle.tsx';
 import { CodePane, type CodeHandle } from '../parts/CodePane.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
 import { Divider } from '../parts/Divider.tsx';
 import { hasSource, NoSource, SourceName } from '../parts/Feed.tsx';
+import { FollowMark } from '../parts/FollowMark.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
 import { LinkScope } from '../parts/Linked.tsx';
@@ -39,6 +43,9 @@ import { T as K } from '../texts-keys.ts';
 import { R } from '../texts-robot.ts';
 import { GRIPS, T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
+
+// Loaded when somebody opens it for the first time.
+const Chat = lazy(() => import('../parts/Chat.tsx').then((m) => ({ default: m.Chat })));
 
 /** Places where the keys and the clipboard belong to the text. */
 const TYPED = 'input, textarea, select, dialog, .cm-editor';
@@ -96,7 +103,10 @@ export function DeskScreen() {
   const coding = side === 'program';
   const setShelf = (to: boolean) => setSide(to ? 'parts' : null);
   const setCoding = (to: boolean) => (setFront('code'), setOnly(false), setSide(to ? 'program' : window.innerWidth > 820 ? 'parts' : null));
-  const wide = useWidth();
+  const chatting = useChatting();
+  const width = useWidth();
+  /** Pixels for the program and the drawing. What the chat takes beside them stands in style-chat.css too. */
+  const wide = width - (!chatting || width < 900 ? 0 : width > 1260 ? 380 : 340);
   const room = useRoom();
   /** The program has the whole window. */
   const [only, setOnly] = useState(false);
@@ -134,9 +144,12 @@ export function DeskScreen() {
     if (project.items.some((i) => i.code)) setSide('program');
   }, [id]);
 
+  useChatRoom(chatting, side, () => setSide(null), () => fitSoon());
+
   const linked = useLink(id, project, items, () => setLinking(true));
   // A real board and a simulated one never feed the drawing at the same time.
   const { run, rest } = useRun(id, on && !linked.open, project, items, hands);
+  useEffect(() => remember(run), [run]);
   const live = linked.open ? linked.source : (run?.source ?? rest);
   useEffect(() => {
     if (linked.open) (setOn(false), setMetering(false));
@@ -299,6 +312,7 @@ export function DeskScreen() {
       if (!mod && low === 'e') return act(() => switchOn(!on));
       if (!mod && low === 'p') return act(() => setCoding(!coding));
       if (!mod && low === 'm') return act(() => switchMeter(!metering));
+      if (!mod && low === 'a' && chatReady()) return act(toggleChat);
       if (mod && low === 'a') return act(() => setPicked(itemsTarget(project.items.map((i) => i.uid))));
       if (!current) return;
       const uids = uidsOf(current);
@@ -382,10 +396,11 @@ export function DeskScreen() {
 
   return (
     <LinkScope project={project} items={items} onShow={(t) => (driving && setView('flat'), setFlashed(t))} onTake={(e) => void take(e, null)}>
-      <div className={`desk ${coding ? `coding ${tabs ? `in-tabs front-${front}` : plan.shape} ${whole ? 'only' : ''}` : shelf ? '' : 'no-shelf'}`} style={{ '--code': `${plan.code}px` } as CSSProperties}>
+      <div className={`desk ${coding ? `coding ${tabs ? `in-tabs front-${front}` : plan.shape} ${whole ? 'only' : ''}` : shelf ? '' : 'no-shelf'} ${chatting ? 'chatting' : ''}`} style={{ '--code': `${plan.code}px` } as CSSProperties}>
         <div className="toolbar" role="toolbar">
           <Button look="plain" icon="panel" label={text(T.parts)} aria-pressed={shelf} onClick={() => setShelf(!shelf)} />
           <input className="title" aria-label={text(T.projectName)} placeholder={text(T.untitled)} value={project.name} onChange={(e) => edit({ ...project, name: e.target.value }, 'name')} />
+          <FollowMark onFilled={fitSoon} />
           <Button look="plain" icon="undo" label={`${text(T.undo)} (${MOD}Z)`} disabled={!canUndo} onClick={undoStep} />
           <Button look="plain" icon="redo" label={`${text(T.redo)} (${MOD}Y)`} disabled={!canRedo} onClick={redoStep} />
           <Button look="plain" icon="save" label={`${text(T.save)} (${MOD}S)`} disabled={!project.items.length} onClick={save} />
@@ -418,6 +433,7 @@ export function DeskScreen() {
             {text(T.meter)}
           </button>
           <LinkToggle open={linked.open} onOpen={() => setLinking(true)} />
+          <ChatToggle />
         </div>
         {shelf && <Shelf onTake={(e, at) => void take(e, at)} />}
         {tabs && (
@@ -535,6 +551,11 @@ export function DeskScreen() {
         <Inspector project={project} items={items} picked={current} onPick={pick} onPoint={setPointed} onWire={(e) => (setView('flat'), setWireFrom(e))} onSwap={setSwapping} onNew={fitSoon} power={power} linked={linked.open}>
           {driving && robot && <RobotPanel {...robot} onPick={(uid) => setPicked({ type: 'item', uid })} onLeave={leaveRobot} />}
         </Inspector>
+        {chatting && (
+          <Suspense fallback={<section className="chat" />}>
+            <Chat picked={current && 'uid' in current ? current.uid : undefined} onShow={(t) => (driving && setView('flat'), setFlashed(t))} onBuilt={fitSoon} />
+          </Suspense>
+        )}
       </div>
     </LinkScope>
   );

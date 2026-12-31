@@ -1,10 +1,10 @@
+import { change, PROMISED, Wrong } from '@coff/assistant';
 import type { Lang } from '@coff/catalog';
 import { writeProject, type Check, type Project } from '@coff/project';
 import { runsSketches, speaksPython } from '@coff/sketch';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { change } from './build.ts';
-import { open, Wrong } from './open.ts';
+import { open } from './open.ts';
 import type { Shelf } from './shelf.ts';
 
 const WORKFLOW = `# Checks the circuit and runs its program after every change, without a board.
@@ -67,7 +67,7 @@ function blink(id: string, shelf: Shelf, lang: Lang): { project: Project; check:
 /** Makes a folder for git: the circuit, each program in a file of its own, a first test and the workflow that runs it. */
 export function init(folder: string, { from, board = 'arduino/uno-r3' }: { from?: string | undefined; board?: string | undefined }, shelf: Shelf, lang: Lang): string[] {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
-  const { project, check } = from === undefined ? blink(board, shelf, lang) : open(from, shelf, lang);
+  const { project, check } = from === undefined ? blink(board, shelf, lang) : open(from, shelf, lang, PROMISED);
   const files = new Map<string, string>();
   const programs: Record<string, string> = {};
   const items = project.items.map((p) => {

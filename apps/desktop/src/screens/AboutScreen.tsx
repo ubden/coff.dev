@@ -1,6 +1,9 @@
 import { lazy, Suspense, useSyncExternalStore } from 'react';
+import { leaves } from '../assistant/settings.ts';
+import { useLock, useSettings } from '../assistant/use.ts';
 import { UpdateBox } from '../parts/UpdateBox.tsx';
-import { useText } from '../store.ts';
+import { routeHash, useText } from '../store.ts';
+import { F } from '../texts-follow.ts';
 import { UPDATE } from '../texts-update.ts';
 import { T } from '../texts.ts';
 import { updates } from '../update.ts';
@@ -10,6 +13,9 @@ const Licences = lazy(() => import('../parts/Licences.tsx'));
 
 export function AboutScreen() {
   const text = useText();
+  const assistant = useSettings();
+  const { on } = assistant;
+  const locked = useLock();
   const about = useSyncExternalStore(updates.subscribe, () => updates.state.about);
   return (
     <div className="page about">
@@ -26,6 +32,10 @@ export function AboutScreen() {
         <dd>
           <UpdateBox />
         </dd>
+        <dt>{text(F.title)}</dt>
+        <dd>
+          {text(locked ? F.locked : on ? F.on : F.off)}{(!locked || locked === 'password') && <> · <a href={routeHash({ screen: 'assistant' })}>{text(locked ? F.unlock : F.openPage)}</a></>}
+        </dd>
         <dt>{text(T.licence)}</dt>
         <dd>{text(T.licenceText)}</dd>
         <dt>{text(T.website)}</dt>
@@ -41,6 +51,7 @@ export function AboutScreen() {
       </dl>
       <p className="maker">Ubden®</p>
       <p>{text(T.privacy)}</p>
+      {on && !locked && leaves(assistant) && <p>{text(F.privacy)}</p>}
       <p className="quiet">{text(T.trademarks)}</p>
       <h2>{text(T.thanks)}</h2>
       <Suspense>

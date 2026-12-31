@@ -1,0 +1,115 @@
+import type { Schema } from './schema.ts';
+
+/** A tool as a model sees it. */
+export interface Spec<Name extends string = string> {
+  name: Name;
+  title: string;
+  description: string;
+  inputSchema: Schema & { type: 'object'; properties: Record<string, Schema>; additionalProperties: false };
+  annotations: { readOnlyHint: boolean; destructiveHint?: boolean; idempotentHint?: boolean; openWorldHint: false };
+}
+
+/** Tools that exist twice: for circuits in files (the server for Claude Code and Codex) and for the circuit on the desk (the chat). */
+export type SharedName = 'find_parts' | 'describe_part' | 'read_circuit' | 'write_circuit' | 'check_circuit' | 'run_circuit' | 'find_examples' | 'explain_error' | 'list_libraries';
+
+export const LOOKS = { readOnlyHint: true, openWorldHint: false } as const;
+export const WRITES = { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false } as const;
+
+/** A circuit to look at, in the folder of the server or on the desk. */
+export const FILE: Schema = { type: 'string', description: 'Path of a circuit inside the folder of the server: a .coff file or a diagram.json of Wokwi. `example:<id>` opens an example.' };
+const DESK_FILE: Schema = { type: 'string', description: 'Leave it out for the circuit on the desk. `example:<id>` looks at an example instead.' };
+
+const STEP: Schema = {
+  type: 'object',
+  description:
+    'One step of a test. "hold": what hands do from now on, by part: true presses or flips, false lets go, 0 to 1 turns a knob or lights up an LDR, {"celsius": 30} or {"lux": 5} changes what is around a sensor; describe_part tells what a part understands. "send": typed into the serial window. "run": seconds that go by. After that: "said"/"unsaid": texts the program did or did not print since the last step; "lit": {"led": true, "strip.0": "#ff0000"}; "volts", "milliamps", "hertz": {"uno.D9": [least, most]}; "degrees", "rpm", "sounds" (Hz or false): {"motor": [least, most]}; "shows": text on a display; "changed": displays with another picture than before. "visit": {"address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678"}: a phone joins the network (without one the WiFi at home) and opens the page, and "page" is text on it. "noted": words of a warning that belongs there.',
+};
+
+/** Longer than any name. A search for one of a million letters would hold up the page. */
+const WORD: Schema = { type: 'string', maxLength: 200 };
+
+/** What a change to a circuit may name. */
+export const WISH: Record<string, Schema> = {
+  name: { ...WORD, description: 'Title of the project' },
+  parts: {
+    type: 'object',
+    additionalProperties: {
+      anyOf: [
+        WORD,
+        {
+          type: 'object',
+          properties: {
+            part: WORD, name: WORD, props: { type: 'object' }, program: { type: 'string', maxLength: 200_000 }, language: { enum: ['arduino', 'python'] },
+            at: { type: 'array', items: { type: 'number' }, minItems: 2, maxItems: 2, description: 'Millimetres on the desk' }, rot: { enum: [0, 90, 180, 270] },
+            seat: { ...WORD, description: 'Hole of a breadboard for the first leg, such as bb.e10' },
+          },
+          additionalProperties: false,
+        },
+      ],
+    },
+  },
+  wires: { type: 'array', items: { type: 'array', items: WORD, minItems: 2, maxItems: 3 }, description: 'Each one [from, to] or [from, to, color]' },
+  remove: { type: 'array', items: WORD, description: 'Parts to take away, with their wires' },
+  cut: { type: 'array', items: { type: 'array', items: WORD, minItems: 2, maxItems: 2 }, description: 'Wires to take away' },
+};
+
+const HOW_TO_WRITE =
+  'What is not named stays as it is. "parts": {"uno": "arduino/uno-r3", "r1": {"part": "generic/resistor", "props": {"ohms": 220}}, "led": "generic/led-5mm"}; a part that is there already can get other props, another name or program. "wires": [["uno.13", "r1.1"], ["r1.2", "led.A"], ["led.K", "uno.GND"]]. "program": Arduino C++ or, with "language": "python", MicroPython. A place on the desk is found by itself.';
+
+/** The shared tools. Only what is said about files differs between the two places. */
+export function specsFor(place: 'files' | 'desk'): { [Name in SharedName]: Spec<Name> } {
+  const files = place === 'files';
+  const tool = <Name extends SharedName>(name: Name, title: string, description: string, properties: Record<string, Schema>, required: string[] = [], annotations: Spec['annotations'] = LOOKS): Spec<Name> => ({
+    name,
+    title,
+    description,
+    inputSchema: { type: 'object', properties, ...(required.length && { required }), additionalProperties: false },
+    annotations,
+  });
+  const circuit = { file: files ? FILE : DESK_FILE };
+  const needed = files ? ['file'] : [];
+  return {
+    find_parts: tool(
+      'find_parts',
+      'Search the catalogue',
+      'Finds boards and parts by name, model, chip or purpose, in English or Turkish. Gives their ids, which the other tools need.',
+      { words: { ...WORD, description: 'For example "temperature sensor", "HC-SR04" or "esp32 display"' }, kind: { enum: ['board', 'part'] }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 15 } },
+      ['words'],
+    ),
+    describe_part: tool(
+      'describe_part',
+      'Pins and limits of a part',
+      'Everything needed to wire a board or part right: pins and what they can do, limits with their conditions, settings, what can change around a sensor, and how to connect it. The values come from the documents of the makers.',
+      { id: { ...WORD, description: 'For example arduino/uno-r3' } },
+      ['id'],
+    ),
+    read_circuit: tool('read_circuit', 'Read a circuit', 'Tells a circuit in words: its parts with their short names, every connection, what the check found, and the programs.', circuit, needed),
+    write_circuit: tool(
+      'write_circuit',
+      'Build or change a circuit',
+      files
+        ? `Makes a new .coff file or changes one, and checks the connections. ${HOW_TO_WRITE} If something is wrong with the request, nothing is written.`
+        : `Changes the circuit on the desk in front of the person, and checks the connections. ${HOW_TO_WRITE} If something is wrong with the request, nothing is changed.`,
+      { ...(files && { file: { type: 'string', description: 'A .coff file inside the folder of the server' } }), ...WISH },
+      needed,
+      WRITES,
+    ),
+    check_circuit: tool('check_circuit', 'Check the connections', 'Looks for wiring mistakes without running anything: missing resistors, wrong voltage, shorted supplies, pins that cannot do what is asked of them.', circuit, needed),
+    run_circuit: tool(
+      'run_circuit',
+      'Run a circuit and its programs',
+      'Switches the power on in the simulation, runs the programs and tells what happened: text on the serial port, lights, displays (as pictures), sounds, motors, overloaded parts and errors in the program with their line. Every call starts from the beginning. With "steps" it presses buttons, changes what is around sensors and checks what should happen.',
+      {
+        ...circuit,
+        seconds: { type: 'number', minimum: 0, maximum: 120, description: 'How long it runs: 1 without steps; with steps this comes after the last one and is 0' },
+        steps: { type: 'array', items: STEP },
+        send: { type: 'string', description: 'Typed into the serial window at the start' },
+        measure: { type: 'array', items: WORD, description: 'Pins to measure, such as uno.D9: volts, current and how often it switches' },
+      },
+      needed,
+    ),
+    find_examples: tool('find_examples', 'Search the examples', 'Finds finished circuits with programs. `example:<id>` as a file opens one in the other tools. Without words it lists all of them.', { words: WORD }),
+    explain_error: tool('explain_error', 'Explain an error message', 'Looks up a message of the compiler, the upload or the running board in the fault dictionary: what it means and what to do.', { message: { type: 'string' } }, ['message']),
+    list_libraries: tool('list_libraries', 'Libraries for programs', 'The headers an Arduino program can include in the simulation, and the boards that run programs.', {}),
+  };
+}

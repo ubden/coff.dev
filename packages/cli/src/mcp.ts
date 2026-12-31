@@ -1,7 +1,7 @@
 import type { Readable, Writable } from 'node:stream';
 import { createInterface } from 'node:readline';
+import { misfit, Wrong } from '@coff/assistant';
 import type { Lang } from '@coff/catalog';
-import { Wrong } from './open.ts';
 import type { Shelf } from './shelf.ts';
 import { toolsOf, type Tool } from './tools.ts';
 
@@ -42,14 +42,13 @@ export function answerer(tools: Tool[], version: string): (message: unknown) => 
   const call = (params: Record<string, unknown>) => {
     const tool = tools.find((t) => t.name === params.name);
     if (!tool) throw new Refused(PARAMS, `Unknown tool: ${String(params.name)}`);
-    const given = (params.arguments ?? {}) as Record<string, unknown>;
+    const given = params.arguments ?? {};
     // The assistant can put these right itself, so they are results and not errors of the protocol.
     const fail = (text: string) => ({ content: [{ type: 'text', text }], isError: true });
-    if (typeof given !== 'object' || given === null || Array.isArray(given)) return fail('the arguments have to be an object');
-    const [unknown] = Object.keys(given).filter((k) => !Object.hasOwn(tool.inputSchema.properties, k));
-    if (unknown !== undefined) return fail(`"${unknown}" is not known. Known are: ${Object.keys(tool.inputSchema.properties).join(', ')}`);
+    const wrong = misfit(given, tool.inputSchema);
+    if (wrong) return fail(`${wrong}. Nothing was done.`);
     try {
-      return { content: tool.run(given), isError: false };
+      return { content: tool.run(given as Record<string, unknown>), isError: false };
     } catch (e) {
       if (!(e instanceof Wrong)) process.stderr.write(`${(e as Error).stack ?? String(e)}\n`);
       return fail(e instanceof Wrong ? e.message : `This did not work: ${(e as Error).message}`);

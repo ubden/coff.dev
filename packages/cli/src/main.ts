@@ -1,3 +1,4 @@
+import { libraries, lineOf, PROMISED, tellExamples, tellFindings, tellItem, tellReport, Wrong, type Report } from '@coff/assistant';
 import type { Item, Lang } from '@coff/catalog';
 import { checkProject, tellCircuit, type Finding } from '@coff/project';
 import { boardOf, runsSketches, speaksPython } from '@coff/sketch';
@@ -6,11 +7,10 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { init } from './init.ts';
 import { serve } from './mcp.ts';
-import { open, read, Wrong, type Opened } from './open.ts';
+import { open, read, type Opened } from './open.ts';
 import { Shelf } from './shelf.ts';
-import { lineOf, tellItem, tellReport } from './tell.ts';
-import { draw, examples, libraries, tellFindings } from './tools.ts';
-import { work, type Report } from './work.ts';
+import { draw, examples } from './tools.ts';
+import { work } from './work.ts';
 
 /** What the command gives back to the shell. */
 export const EXIT = { good: 0, wrong: 1, misuse: 2, late: 3 } as const;
@@ -124,7 +124,7 @@ const escape = (s: string) => s.replaceAll('%', '%25').replaceAll('\r', '%0D').r
 const mark = (file: string, words: string[]): string[] => (process.env.GITHUB_ACTIONS === 'true' ? words.map((w) => `::error file=${escape(file).replaceAll(':', '%3A').replaceAll(',', '%2C')}::${escape(w)}`) : []);
 
 /** Without the live objects that only the program itself needs. */
-const plain = ({ trial: _, called: __, ...report }: ReturnType<typeof work>): Report => report;
+const plain = ({ trial: _, called: __, vcd: ___, ...report }: ReturnType<typeof work>): Report => report;
 
 export async function main(words: string[], say: (text: string) => void = (text) => void process.stdout.write(`${text}\n`), complain: (text: string) => void = (text) => void process.stderr.write(`${text}\n`)): Promise<number> {
   let lang: Lang = /^tr\b/i.test(process.env.LC_ALL ?? process.env.LANG ?? Intl.DateTimeFormat().resolvedOptions().locale) ? 'tr' : 'en';
@@ -205,11 +205,11 @@ export async function main(words: string[], say: (text: string) => void = (text)
             if (typeof data?.circuit !== 'string') throw new Wrong(t(`${file}: "circuit" devre dosyasının adı olmalı`, `${file}: "circuit" has to be the name of a circuit file`));
             const near = (path: string) => resolve(dirname(file), path);
             const programs = typeof data.program === 'string' ? [[undefined, near(data.program)] as [undefined, string]] : Object.entries((data.program ?? {}) as Record<string, string>).map(([board, path]): [string, string] => [board, near(path)]);
-            opened = withPrograms(open(data.circuit.startsWith('example:') ? data.circuit : near(data.circuit), shelf, lang), programs, lang);
+            opened = withPrograms(open(data.circuit.startsWith('example:') ? data.circuit : near(data.circuit), shelf, lang, data.check ? lang : PROMISED), programs, lang);
             steps = data.check ?? opened.check ?? [{ run: 1 }];
             after = typeof data.seconds === 'number' ? data.seconds : undefined;
           } else {
-            opened = open(file, shelf, lang);
+            opened = open(file, shelf, lang, PROMISED);
             steps = opened.check ?? [{ run: 1 }];
           }
           const findings = checkProject(opened.project, opened.items).filter((f) => f.level !== 'info');
@@ -275,7 +275,7 @@ export async function main(words: string[], say: (text: string) => void = (text)
       case 'examples': {
         const list = examples(shelf, lang);
         if (v.json) say(JSON.stringify(list.map(({ id, title, summary }) => ({ id, title, summary })), null, 1));
-        else for (const l of list) say(`example:${l.id}  ${l.title[lang]}. ${l.summary[lang]}`);
+        else say(tellExamples({ found: list }, lang));
         return EXIT.good;
       }
       case 'init':

@@ -100,6 +100,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Örnekler ve kitler** Türkçe ve İngilizce, her biri adım adım anlatılmış. Konusuna, kartına ve zorluğuna göre süz. Yedi örnek kart da program da istemez.
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu, ekran için resim.
+- **İstersen bir yapay zekâ.** Ne istediğini yaz: devreyi masana kurar, hatayı bulup onarımı önerir ya da sana alıştırma verir. Claude ya da OpenAI için kendi anahtarın veya bilgisayarındaki bir model gerekir. Bir yanıtın yaptıklarını tek tuşla geri alırsın. Sen açana kadar kapalıdır, okullar [kilitleyebilir](docs/assistant.md) (İngilizce).
 - **Yanında götür:** PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa; malzeme listesi ve bağlantı tablosuyla. Wokwi devreleri de açılır.
 - **Penceresiz.** Devreleri [terminalde ya da GitHub'da çalıştırıp sına](docs/command-line.md), ya da Claude Code veya Codex senin için kurup çalıştırsın.
 
@@ -117,6 +118,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - Kütüphaneleri, asıllarının herkese açık fonksiyonlarına bakarak biz yazdık. Az kullanılan bir fonksiyon eksik olabilir.
 - Bluetooth Low Energy ve kamera görüntüsü henüz yok.
 - Frekans analizi transistörleri sınırsız hızlı sayar. Gürültüde dirençler, diyotlar, transistörler ve yükselteçler hesaba girer; öteki çipler ve çok düşük frekanslardaki ek gürültü girmez.
+- Yapay zekâ, Claude, OpenAI ve Ollama gibi yanıt veren kendi sunucumuzla denendi; hizmetlerin kendisiyle henüz denenmedi.
 - Coff.dev henüz gerçek karta program yükleyemiyor.
 
 </details>
@@ -141,12 +143,13 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, örnekler, kitler |
 | `packages/sketch/` | Arduino ve MicroPython programları: okur, devrede çalıştırır |
 | `packages/robot/` | Robotlar: nasıl hareket ettikleri, sensörlerinin ne gördüğü |
+| `packages/assistant/` | [Yapay zekâ](docs/assistant.md): bir modelle konuşur, ona devre için araçlar verir (İngilizce) |
 | `packages/cli/` | [Komut satırı](docs/command-line.md) ve yapay zekâ yardımcıları için sunucu |
 | `packages/canvas/`, `packages/world3d/` | Çizim olarak ve 3D masa, robotun yürüdüğü yer |
 | `firmware/` | Gerçek kartın pinlerini gösteren Arduino kütüphanesi |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
 | `content/` | Örnekler, hazır bloklar, kitler, arıza sözlüğü |
-| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
+| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [sürüm](docs/releasing.md) nasıl çıkar, [yapay zekâ](docs/assistant.md) nasıl ayarlanır ya da kilitlenir (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `site/` | Projenin [tanıtım sayfası](https://ubden.github.io/coff.dev/); `npm run site` yazar |
 | `tools/` | Denetimler ve yardımcı betikler |
