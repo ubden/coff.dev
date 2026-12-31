@@ -1,12 +1,12 @@
 import { senseOf, type Item, type Sense } from '@coff/catalog';
-import { type AllHands, buildNets, hasContacts, isFlat, isKnob, isPulse, isTwoWay, itemGrips, legsOf, nameOf, noteOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
+import { type AllHands, buildNets, hasContacts, isFlat, isKnob, isPulse, isTwoWay, itemGrips, legsOf, nameOf, noteOf, OVERLOAD, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
 import { useReducer, useRef } from 'react';
 import { useText } from '../store.ts';
 import { fedVolts, isFed, pinInProgram, pinsToSet, pulseHertz, withContact, withHands, withPin, withPressed } from '../power.ts';
 import type { Run } from '../run.ts';
 import { R } from '../texts-robot.ts';
-import { BURNT, OVERLOAD, T } from '../texts.ts';
+import { BURNT, T } from '../texts.ts';
 import { Files } from './Files.tsx';
 import { FeedNow, Unpowered } from './Feed.tsx';
 import { Icon } from './Icon.tsx';

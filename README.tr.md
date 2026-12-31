@@ -101,6 +101,7 @@ Coff.dev yeni sürümü kendi bulur, neyin değiştiğini gösterir ve sen istey
 - **Arıza sözlüğü.** Gördüğün hata metnini yapıştır, ne yapacağını oku.
 - **Araçlar:** LED direnci, direnç renkleri, gerilim bölücü, Ohm kanunu, pil ömrü, kondansatör kodu, ekran için resim.
 - **Yanında götür:** PNG, SVG, PDF ya da her tarayıcıda açılan bir sayfa; malzeme listesi ve bağlantı tablosuyla. Wokwi devreleri de açılır.
+- **Penceresiz.** Devreleri [terminalde ya da GitHub'da çalıştırıp sına](docs/command-line.md), ya da Claude Code veya Codex senin için kurup çalıştırsın.
 
 <img src="docs/images/boards.webp" alt="Katalogdaki kartlardan 40'ı">
 
@@ -140,6 +141,7 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `packages/project/` | Devreler: bağlantılar, kablo kuralları, güç bütçesi, dersler, kitler |
 | `packages/sketch/` | Arduino ve MicroPython programları: okur, devrede çalıştırır |
 | `packages/robot/` | Robotlar: nasıl hareket ettikleri, sensörlerinin ne gördüğü |
+| `packages/cli/` | [Komut satırı](docs/command-line.md) ve yapay zekâ yardımcıları için sunucu |
 | `packages/canvas/`, `packages/world3d/` | Çizim olarak ve 3D masa, robotun yürüdüğü yer |
 | `firmware/` | Gerçek kartın pinlerini gösteren Arduino kütüphanesi |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |

@@ -1,0 +1,27 @@
+name: Coff.dev circuit test
+description: Checks the wiring of circuits and runs their programs without a board.
+branding:
+  icon: zap
+  color: orange
+inputs:
+  path:
+    description: Test files or folders, one in each line. Without it every *.check.json of the repository.
+    default: .
+  lang:
+    description: Language of the messages, en or tr.
+    default: en
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - shell: bash
+      env:
+        COFF_PATH: ${{ inputs.path }}
+        COFF_LANG: ${{ inputs.lang }}
+      run: |
+        paths=()
+        while IFS= read -r line; do [ -z "$line" ] || paths+=("$line"); done <<< "$COFF_PATH"
+        node "$GITHUB_ACTION_PATH/packages/cli/coff.mjs" test --lang "$COFF_LANG" -- "${paths[@]}"

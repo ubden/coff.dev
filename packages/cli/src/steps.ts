@@ -1,0 +1,86 @@
+import type { Lang } from '@coff/catalog';
+import type { Called, Check, Hands } from '@coff/project';
+import { handsOf } from './hands.ts';
+
+/** A step of a test: what hands do, how long it runs, and what can be seen then. */
+export interface Step {
+  name?: string | undefined;
+  check: Check;
+  /** Pictures on the displays, each compared with a PNG file. */
+  looks: Record<string, string>;
+}
+
+const number = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const texts = (v: unknown): boolean => typeof v === 'string' || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
+const range = (v: unknown): boolean => Array.isArray(v) && v.length === 2 && v.every(number) && v[0]! <= v[1]!;
+
+type Names = 'none' | 'part' | 'pin' | 'light';
+/** What each word of a step may hold, and whether it names parts or pins. */
+const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [tr: string, en: string] }> = {
+  name: { fits: (v) => typeof v === 'string', names: 'none', as: ['bir yazı', 'a text'] },
+  run: { fits: (v) => number(v) && v >= 0, names: 'none', as: ['saniye olarak bir sayı', 'a number of seconds'] },
+  send: { fits: (v) => typeof v === 'string', names: 'none', as: ['bir yazı', 'a text'] },
+  said: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  unsaid: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  lit: { fits: (v) => typeof v === 'boolean' || (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)), names: 'light', as: ['true, false ya da "#ff0000" gibi bir renk', 'true, false or a color such as "#ff0000"'] },
+  volts: { fits: range, names: 'pin', as: ['[en az, en çok]', '[least, most]'] },
+  milliamps: { fits: range, names: 'pin', as: ['[en az, en çok]', '[least, most]'] },
+  hertz: { fits: range, names: 'pin', as: ['[en az, en çok]', '[least, most]'] },
+  degrees: { fits: range, names: 'part', as: ['[en az, en çok]', '[least, most]'] },
+  rpm: { fits: range, names: 'part', as: ['[en az, en çok]', '[least, most]'] },
+  sounds: { fits: (v) => v === false || range(v), names: 'part', as: ['false ya da [en az, en çok]', 'false or [least, most]'] },
+  shows: { fits: texts, names: 'part', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  drawn: { fits: range, names: 'part', as: ['[en az, en çok]', '[least, most]'] },
+  looks: { fits: (v) => typeof v === 'string' && /\.png$/i.test(v), names: 'part', as: ['bir PNG dosyasının adı', 'the name of a PNG file'] },
+};
+
+/** Reads the steps a person wrote. Everything that is wrong with them comes back at once. */
+export function readSteps(data: unknown, called: Called, lang: Lang): { steps: Step[]; wrong: string[] } {
+  const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+  const wrong: string[] = [];
+  if (!Array.isArray(data)) return { steps: [], wrong: [t('adımlar bir liste olmalı', 'the steps have to be a list')] };
+  const steps = data.map((raw: unknown, i): Step => {
+    const bad = (what: string) => wrong.push(`${t('adım', 'step')} ${i + 1}: ${what}`);
+    if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+      bad(t('bir nesne olmalı', 'has to be an object'));
+      return { check: { run: 0 }, looks: {} };
+    }
+    const nobody = (name: string) => bad(t(`devrede "${name}" yok. Olanlar: ${called.others(name)}`, `the circuit has no "${name}". There is: ${called.others(name)}`));
+    const { name, looks = {}, hold, changed, ...words } = raw as Record<string, unknown>;
+    for (const [word, value] of Object.entries({ ...words, looks, ...(name !== undefined && { name }) })) {
+      const known = Object.hasOwn(WORDS, word) ? WORDS[word]! : undefined;
+      if (!known) {
+        bad(t(`"${word}" bilinmiyor. Bilinenler: hold, changed, ${Object.keys(WORDS).join(', ')}`, `"${word}" is not known. Known are: hold, changed, ${Object.keys(WORDS).join(', ')}`));
+        continue;
+      }
+      const cannot = (what: string) => bad(t(`"${what}" ${known.as[0]} olmalı`, `"${what}" has to be ${known.as[1]}`));
+      if (known.names === 'none') {
+        if (!known.fits(value)) cannot(word);
+      } else if (typeof value !== 'object' || value === null || Array.isArray(value)) bad(t(`"${word}" parça adlarıyla bir nesne olmalı`, `"${word}" has to be an object with the names of parts`));
+      else
+        for (const [where, v] of Object.entries(value)) {
+          if (known.names === 'pin' ? !called.end(where) : known.names === 'part' ? called.part(where) === undefined : !called.split(where)) nobody(where);
+          else if (!known.fits(v)) cannot(`${word}: ${where}`);
+        }
+    }
+    const hands: Record<string, Hands> = {};
+    if (hold !== undefined && (typeof hold !== 'object' || hold === null || Array.isArray(hold))) bad(t('"hold" parça adlarıyla bir nesne olmalı', '"hold" has to be an object with the names of parts'));
+    else
+      for (const [who, value] of Object.entries(hold ?? {})) {
+        const uid = called.part(who);
+        const item = uid === undefined ? undefined : called.itemOf(uid);
+        const does = item && handsOf(value, item, lang);
+        if (!item) nobody(who);
+        else if (typeof does === 'string') bad(`${who}: ${does}`);
+        else hands[uid!] = does!;
+      }
+    if (changed !== undefined && !(Array.isArray(changed) && changed.every((x) => typeof x === 'string'))) bad(t('"changed" parça adlarından bir liste olmalı', '"changed" has to be a list of names of parts'));
+    else for (const who of (changed ?? []) as string[]) if (called.part(who) === undefined) nobody(who);
+    return {
+      name: typeof name === 'string' ? name : undefined,
+      check: { run: 0, ...words, ...(hold !== undefined && { hold: hands }), ...(changed !== undefined && { changed }) } as Check,
+      looks: looks as Record<string, string>,
+    };
+  });
+  return { steps, wrong };
+}

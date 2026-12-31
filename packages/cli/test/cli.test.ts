@@ -1,0 +1,166 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { change } from '../src/build.ts';
+import { main } from '../src/main.ts';
+import { differs, fromPng, toPng } from '../src/png.ts';
+import { Shelf } from '../src/shelf.ts';
+
+const folder = mkdtempSync(join(tmpdir(), 'coff-cli-'));
+afterAll(() => rmSync(folder, { recursive: true, force: true }));
+const file = (name: string, text?: string | object): string => {
+  const path = join(folder, name);
+  if (text !== undefined) writeFileSync(path, typeof text === 'string' ? text : JSON.stringify(text));
+  return path;
+};
+const coff = async (...words: string[]): Promise<{ code: number; out: string; err: string }> => {
+  const out: string[] = [];
+  const err: string[] = [];
+  const code = await main(['--lang', 'en', ...words], (x) => out.push(x), (x) => err.push(x));
+  return { code, out: out.join('\n'), err: err.join('\n') };
+};
+
+const shelf = new Shelf();
+const EMPTY = { format: 1, name: '', items: [], wires: [] } as const;
+const PROGRAM = 'void setup() { pinMode(8, OUTPUT); pinMode(2, INPUT_PULLUP); Serial.begin(9600); }\nvoid loop() { bool on = !digitalRead(2); digitalWrite(8, on); Serial.println(on ? "on" : "off"); delay(100); }\n';
+/** A button at D2 that switches an LED at D8. */
+const lamp = (ohms = 220, program = PROGRAM) =>
+  change({ ...EMPTY, items: [], wires: [] }, {
+    parts: { uno: { part: 'arduino/uno-r3', program }, r: { part: 'generic/resistor', props: { ohms } }, led: 'generic/led-5mm', button: 'generic/push-button-6mm' },
+    wires: [['uno.8', 'r.1'], ['r.2', 'led.A'], ['led.K', 'uno.GND'], ['button.1', 'uno.2'], ['button.3', 'uno.GND']],
+  }, shelf, 'en');
+
+describe('the command line', () => {
+  it('explains itself and says what went wrong with a number', async () => {
+    expect((await coff('help')).out).toContain('coff check');
+    expect((await coff()).code).toBe(2);
+    expect(await coff('dance')).toMatchObject({ code: 2, err: expect.stringContaining('no command "dance"') });
+    expect(await coff('check', file('none.coff'))).toMatchObject({ code: 2, err: expect.stringContaining('cannot read') });
+    expect(await coff('check', file('odd.coff', '{}'))).toMatchObject({ code: 2, err: expect.stringContaining('is no circuit') });
+    expect((await coff('run', '--fast')).code).toBe(2);
+  });
+
+  it('checks the wiring', async () => {
+    expect((await coff('check', file('good.coff', lamp()))).code).toBe(0);
+    const straight = change(lamp(), { remove: ['r'], wires: [['uno.8', 'led.A']] }, shelf, 'en');
+    const bad = await coff('check', file('bad.coff', straight));
+    expect(bad.code).toBe(1);
+    expect(bad.out).toMatch(/resistor/i);
+  });
+
+  it('runs a program from a file of its own', async () => {
+    const circuit = file('lamp.coff', lamp(220, ''));
+    const run = await coff('run', circuit, '--program', file('lamp.ino', PROGRAM), '--for', '0.3', '--expect', 'off', '--measure', 'uno.8');
+    expect(run).toMatchObject({ code: 0, out: expect.stringContaining('Dark: led') });
+    expect(run.out).toMatch(/uno\.8: 0 V/);
+    expect((await coff('run', circuit, '--program', file('lamp.ino'), '--expect', 'hello')).code).toBe(1);
+    const broken = await coff('run', circuit, '--program', file('broken.ino', 'void setup() {}\nvoid loop() { digitalWrit(8, 1); }'));
+    expect(broken).toMatchObject({ code: 1, out: expect.stringContaining('Line 2') });
+  });
+
+  it('gives a recording and numbers for other programs', async () => {
+    const blink = 'void setup() { tone(8, 1000); }\nvoid loop() {}';
+    const vcd = file('tone.vcd');
+    const run = await coff('run', file('tone.coff', lamp(220, blink)), '--for', '0.1', '--measure', 'uno.8', '--vcd', vcd, '--json');
+    expect(JSON.parse(run.out).measured[0].hertz).toBeCloseTo(1000, -1);
+    expect(readFileSync(vcd, 'utf8')).toContain('$timescale');
+  });
+
+  it('stops when it takes too long', async () => {
+    const run = await coff('run', file('lamp.coff', lamp()), '--for', '100000', '--limit', '0.2');
+    expect(run).toMatchObject({ code: 3, out: expect.stringContaining('took too long') });
+  });
+
+  it('runs tests from a file', async () => {
+    file('lamp.coff', lamp(220, ''));
+    file('lamp.ino', PROGRAM);
+    const steps = (lit: boolean) => [{ name: 'at rest', run: 0.3, said: 'off', lit: { led: false } }, { name: 'pressed', hold: { button: true }, run: 0.3, said: 'on', lit: { led: lit }, milliamps: { 'r.1': [8, 16] } }, { hold: { button: false }, run: 0.3, lit: { led: false } }];
+    expect(await coff('test', file('lamp.check.json', { circuit: 'lamp.coff', program: 'lamp.ino', check: steps(true) }))).toMatchObject({ code: 0, out: expect.stringContaining('✓') });
+    expect(await coff('test', file('lamp.check.json', { circuit: 'lamp.coff', program: { uno: 'lamp.ino' }, check: steps(false) }))).toMatchObject({ code: 1, out: expect.stringContaining('pressed: led is on') });
+    // The folder has only this one test.
+    expect((await coff('test', folder)).code).toBe(1);
+  });
+
+  it('tells every mistake in a test at once, with what there is instead', async () => {
+    file('lamp.coff', lamp());
+    const { code, err } = await coff('test', file('wrong.check.json', { circuit: 'lamp.coff', check: [{ run: 'long', lamp: 1, lit: { lamp: true }, volts: { 'uno.99': [0, 1], 'uno.8': 5 }, hold: { led: true, button: 7 } }] }));
+    expect(code).toBe(2);
+    for (const words of ['"run" has to be', '"lamp" is not known', 'no "lamp". There is: uno, r, led, button', 'no "uno.99"', '"volts: uno.8" has to be [least, most]', 'led: there is nothing to press', 'button: there is nothing to turn']) expect(err).toContain(words);
+    rmSync(file('wrong.check.json'));
+  });
+
+  it('compares the picture on a display with a file', async () => {
+    const test = { circuit: 'example:lcd-uptime', check: [{ run: 1.2, looks: { lcd: 'lcd.png' } }] };
+    const path = file('lcd.check.json', test);
+    expect(await coff('test', path)).toMatchObject({ code: 1, out: expect.stringContaining('--update') });
+    expect((await coff('test', path, '--update')).code).toBe(0);
+    expect((await coff('test', path)).code).toBe(0);
+    file('lcd.check.json', { ...test, check: [{ ...test.check[0], run: 3.2 }] });
+    expect(await coff('test', path)).toMatchObject({ code: 1, out: expect.stringContaining('of the dots differ') });
+    rmSync(path);
+  });
+
+  it('makes a folder that passes its own test, and does not write over files', async () => {
+    for (const board of ['arduino/uno-r3', 'raspberry-pi/pico']) {
+      const to = join(folder, board.replace('/', '-'));
+      expect((await coff('init', to, '--board', board)).code).toBe(0);
+      expect(await coff('test', to)).toMatchObject({ code: 0 });
+      expect(await coff('init', to)).toMatchObject({ code: 2, err: expect.stringContaining('are there already') });
+    }
+    const to = join(folder, 'from');
+    expect((await coff('init', to, '--from', 'example:doorbell-melody')).code).toBe(0);
+    expect((await coff('test', to)).code).toBe(0);
+  });
+
+  it('opens a diagram of Wokwi with the program next to it', async () => {
+    const to = mkdtempSync(join(folder, 'wokwi-'));
+    writeFileSync(join(to, 'sketch.ino'), 'void setup() { pinMode(13, OUTPUT); digitalWrite(13, HIGH); }\nvoid loop() {}');
+    writeFileSync(join(to, 'diagram.json'), JSON.stringify({ version: 1, parts: [{ type: 'wokwi-arduino-uno', id: 'uno' }, { type: 'wokwi-led', id: 'led1', attrs: { color: 'green' } }, { type: 'wokwi-resistor', id: 'r1', attrs: { value: '330' } }, { type: 'wokwi-odd-thing', id: 'x' }], connections: [['uno:13', 'r1:1', 'green', []], ['r1:2', 'led1:A', 'green', []], ['led1:C', 'uno:GND.1', 'black', []]] }));
+    const run = await coff('run', join(to, 'diagram.json'));
+    expect(run).toMatchObject({ code: 0, err: expect.stringContaining('wokwi-odd-thing') });
+    expect(run.out).toMatch(/LED 5 mm, green \d/);
+  });
+
+  it('finds parts, tells about them and draws', async () => {
+    expect((await coff('find', 'hc-sr04')).out).toMatch(/^generic\/hc-sr04 /);
+    expect((await coff('part', 'generic/hc-sr04')).out).toContain('- Trig: input');
+    expect(await coff('part', 'generic/hc-sr05')).toMatchObject({ code: 2 });
+    expect((await coff('boards')).out).toContain('arduino/uno-r3  ATmega328P');
+    const svg = file('lamp.svg');
+    expect((await coff('draw', file('lamp.coff', lamp()), svg)).code).toBe(0);
+    expect(readFileSync(svg, 'utf8')).toMatch(/^<svg /);
+  });
+});
+
+describe('building in words', () => {
+  it('puts nothing on top of something else', () => {
+    const { items } = lamp();
+    expect(new Set(items.map((i) => i.at.join())).size).toBe(items.length);
+  });
+
+  it('seats a part in a breadboard', () => {
+    const p = change({ ...EMPTY, items: [], wires: [] }, { parts: { bb: 'generic/breadboard-400', led: { part: 'generic/led-5mm', seat: 'bb.e10' }, uno: 'arduino/uno-r3', r: { part: 'generic/resistor', props: { ohms: 330 } } }, wires: [['uno.5V', 'r.1'], ['r.2', 'bb.a10'], ['bb.a11', 'uno.GND']] }, shelf, 'en');
+    file('seat.coff', p);
+    return coff('run', file('seat.coff')).then(({ out }) => expect(out).toMatch(/Lights that are on: led/));
+  });
+
+  it('changes nothing when a part of the wish cannot be done', () => {
+    const before = lamp();
+    const text = JSON.stringify(before);
+    expect(() => change(before, { parts: { x: 'generic/no-such-thing', r: { props: { ohms: -1, size: 2 } }, led: 'arduino/uno-r3', uno: { language: 'python' } }, wires: [['uno.8', 'nobody.1'], ['uno.8', 'r.1', 'pink']], cut: [['uno.8', 'led.A']], remove: ['ghost'] }, shelf, 'en')).toThrow(/no-such-thing[\s\S]*"ohms"[\s\S]*"size"[\s\S]*Remove it first[\s\S]*MicroPython[\s\S]*nobody\.1[\s\S]*pink/);
+    expect(JSON.stringify(before)).toBe(text);
+  });
+});
+
+describe('pictures as PNG', () => {
+  it('reads what it wrote', () => {
+    const pixels = new Uint8ClampedArray(5 * 3 * 4).map((_, i) => (i * 37) % 256);
+    const picture = { width: 5, height: 3, pixels };
+    expect(fromPng(toPng(picture))).toEqual(picture);
+    expect(differs(picture, fromPng(toPng(picture))!)).toBe(0);
+    expect(fromPng(toPng(picture, 3))).toMatchObject({ width: 15, height: 9 });
+    expect(fromPng(Buffer.from('no picture at all, only a text that is long enough'))).toBeUndefined();
+    expect(differs(picture, { ...picture, width: 3, height: 5 })).toBeUndefined();
+  });
+});

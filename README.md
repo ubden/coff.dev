@@ -101,6 +101,7 @@ Coff.dev looks for new versions by itself, shows what is new and installs them w
 - **Fault dictionary.** Paste the message you got and read what to do.
 - **Bench tools:** LED resistor, resistor colours, voltage divider, Ohm's law, battery life, capacitor codes, pictures for displays.
 - **Take it with you** as PNG, SVG, PDF or a page that opens in every browser, with a parts list and a wiring table. Circuits from Wokwi open as well.
+- **Without a window.** [Run and test circuits in a terminal or on GitHub](docs/command-line.md), or let Claude Code or Codex build and run them for you.
 
 <img src="docs/images/boards.webp" alt="40 of the boards in the catalogue">
 
@@ -140,6 +141,7 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `packages/project/` | Circuits: nets, wiring rules, power budget, lessons, kits |
 | `packages/sketch/` | Arduino and MicroPython programs: reads them, runs them in the circuit |
 | `packages/robot/` | Robots: how they move and what their sensors notice |
+| `packages/cli/` | The [command line](docs/command-line.md) and the server for assistants |
 | `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
 | `firmware/` | The Arduino library that shows the pins of a real board |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |

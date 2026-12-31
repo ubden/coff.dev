@@ -1,5 +1,5 @@
 import type { Category, PinKind, Text } from '@coff/catalog';
-import type { Band, FitLevel, Grip, WireColor, Trouble } from '@coff/project';
+import type { Band, FitLevel, Grip, WireColor } from '@coff/project';
 
 export const t = (tr: string, en: string): Text => ({ tr, en });
 
@@ -403,21 +403,6 @@ export const BURNT = {
   heat: t('Yandı: {1} W ısındı, en çok {2} W dayanır. Artık akım geçirmez.', 'Burnt out: it had to take {1} W and survives {2} W. No current gets through any more.'),
   again: t('Yenisini tak', 'Put in a new one'),
   hint: t('Gerçekte bu birkaç saniye ile birkaç dakika sürer, burada hızlıdır.', 'In reality this takes seconds or minutes, here it is quick.'),
-};
-
-/** What the currents break. {} stand for the place, the value and the limit. */
-export const OVERLOAD: Record<Trouble, Text> = {
-  light: t('LED yanar: içinden {1} mA geçiyor, en çok {2} mA dayanır. Önüne direnç koy ya da direnci büyüt.', 'The LED burns out: {1} mA flow through it, it survives {2} mA. Put a resistor in front of it or use a larger one.'),
-  pin: t('{0} pinine çok yük bindi: {1} mA, sınırı {2} mA.', 'Pin {0} carries too much: {1} mA, its limit is {2} mA.'),
-  rail: t('{0} hattı yetmiyor: {1} mA isteniyor, en çok {2} mA verir.', 'The {0} line is too weak: {1} mA are needed, it gives {2} mA at most.'),
-  heat: t('Fazla ısınıyor: {1} W, sınırı {2} W.', 'It gets too hot: {1} W, its limit is {2} W.'),
-  switch: t('{0} bacağından {1} mA geçiyor, en çok {2} mA dayanır.', '{1} mA flow through leg {0}, it survives {2} mA.'),
-  coil: t('Motor ısınır: {0} ucundan {1} mA geçiyor, bobini {2} mA için. Sürücünün akım ayarını düşür.', 'The motor gets hot: {1} mA flow through {0}, its coil is made for {2} mA. Turn the current of the driver down.'),
-  volts: t('Gerilim fazla: {1} V geliyor, en çok {2} V ister.', 'Too many volts: it gets {1} V and takes {2} V at most.'),
-  under: t('{0} bacağında {1} V var. Bu çip orada en az {2} V ister, daha azında sonucuna güvenilmez: gerçek devrede çıkışı ters davranabilir.', 'There are {1} V at {0}. This chip needs {2} V or more there; below that you cannot trust it: in a real circuit its output may do the opposite.'),
-  over: t('{0} bacağında {1} V var. Bu çip orada en çok {2} V anlar, daha fazlasında sonucuna güvenilmez. Besleme gerilimini yükselt ya da girişi böl.', 'There are {1} V at {0}. This chip understands {2} V there at most; above that you cannot trust it. Raise the supply or divide the input.'),
-  cable: t('Kart USB kablosundan {1} mA çekiyor, kaynağı en çok {2} mA verir. Çok akım isteyen parçayı ayrı bir pilden ya da adaptörden besle.', 'The board takes {1} mA over its USB cable, the other end gives {2} mA at most. Feed what needs that much from a battery or a supply of its own.'),
-  limited: t('Akım sınırında: devre daha çok istiyor, bu yüzden {2} V yerine {1} V veriyor. Kısa devre yoksa sınırı büyüt.', 'At its current limit: the circuit wants more, so it gives {1} V instead of {2} V. If nothing is shorted, raise the limit.'),
 };
 
 /** Plain words for functions the user meets on pins. */

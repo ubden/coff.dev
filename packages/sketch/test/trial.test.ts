@@ -43,7 +43,7 @@ describe('what a lesson promises', () => {
   });
 
   it('notices what nobody asked about', () => {
-    expect(problems([{ run: 0.2, lit: { led: true } }], 10).join()).toMatch(/carries too much/);
+    expect(problems([{ run: 0.2, lit: { led: true } }], 10).join()).toMatch(/burns out/);
     expect(problems([{ run: 0.2 }], 220, 'void setup() {}\nvoid loop() { digitalWrit(8, HIGH); }').join()).toMatch(/Line 2/);
   });
 });

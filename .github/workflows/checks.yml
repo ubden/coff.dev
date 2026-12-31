@@ -29,6 +29,15 @@ jobs:
         run: npm run items
       - name: The app builds
         run: npm run build
+      # What docs/command-line.md promises to other repositories.
+      - name: A new circuit folder
+        run: node packages/cli/coff.mjs init circuit-test
+      - name: Its test, with the action
+        uses: ./
+        with:
+          path: |
+            circuit-test
+            example:doorbell-melody
 
   # The window around the page, compiled on each system it runs on.
   shell:

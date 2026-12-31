@@ -1,0 +1,132 @@
+# Circuits without a window
+
+`packages/cli` checks circuits and runs their programs in a terminal, on GitHub, or for an assistant such as Claude Code or Codex. It works out the same things as the app: volts, currents, lights, displays, motors and text on the serial port.
+
+It needs [Node.js](https://nodejs.org) 24 or newer and a copy of this repository. Nothing has to be installed or built:
+
+```sh
+git clone --depth 1 https://github.com/ubden/coff.dev
+node coff.dev/packages/cli/coff.mjs help
+```
+
+The examples below write `coff` for `node coff.dev/packages/cli/coff.mjs`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `coff check <circuit...>` | Looks for mistakes in the wiring |
+| `coff run <circuit>` | Switches the power on and tells what happens |
+| `coff test [file or folder...]` | Runs tests |
+| `coff tell <circuit>` | The circuit in words |
+| `coff draw <circuit> <file>` | A drawing as `.svg`, or as an `.html` page that shows where each pin goes |
+| `coff find <words>`, `coff part <id>` | Searches the catalogue, tells the pins and limits of a part |
+| `coff boards`, `coff libraries`, `coff examples` | What there is |
+| `coff init <folder>` | A folder for git: a circuit, its program, a test and a workflow |
+| `coff mcp [folder]` | A server for assistants, see below |
+
+A circuit is a `.coff` file, a page saved by Coff.dev, a `diagram.json` of Wokwi with its program next to it, or `example:<name>`.
+
+`coff run` takes these options: `--for <seconds>`, `--program [board=]<file.ino or file.py>`, `--send <text>`, `--expect <text>`, `--reject <text>`, `--measure <part.pin>` and `--vcd <file>` for a recording that PulseView and GTKWave open.
+
+Everywhere: `--lang en` or `--lang tr`, `--json` for other programs, and `--limit <seconds>`, after which a run is stopped (60 without it).
+
+| Exit code | Meaning |
+|---|---|
+| 0 | All right |
+| 1 | Something is wrong with the circuit, its program or a promise of the test |
+| 2 | Wrong use, or a file that cannot be read |
+| 3 | It took too long |
+
+## Tests
+
+A test is a file that ends in `.check.json`:
+
+```json
+{
+  "circuit": "lamp.coff",
+  "program": "lamp.ino",
+  "check": [
+    { "name": "at rest", "run": 0.3, "said": "off", "lit": { "led": false } },
+    { "name": "pressed", "hold": { "button": true }, "run": 0.3, "lit": { "led": true }, "volts": { "uno.D8": [4.5, 5] } },
+    { "name": "let go", "hold": { "button": false }, "run": 0.3, "lit": { "led": false } }
+  ]
+}
+```
+
+`program` is not needed if the circuit holds its program. With several boards it names one file for each: `{ "uno": "a.ino", "esp": "b.py" }`. Paths start at the folder of the test.
+
+The steps follow each other, and the circuit goes on running between them:
+
+| Field | Meaning |
+|---|---|
+| `name` | What the step is called in the report |
+| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor |
+| `send` | Typed into the serial window |
+| `run` | Seconds that go by, 60 at most in a step |
+| `said`, `unsaid` | Texts the program printed, or did not print, since the last step |
+| `lit` | `{ "led": true, "strip.0": "#ff0000" }` |
+| `volts`, `milliamps`, `hertz` | `{ "uno.D9": [least, most] }` |
+| `degrees`, `rpm`, `sounds` | `{ "motor": [least, most] }`. `sounds` is in hertz; `false` stands for silence |
+| `shows` | Text on a display for letters |
+| `drawn`, `changed` | `{ "oled": [5, 40] }`: percent of the dots that are not the ground; displays with another picture than before |
+| `looks` | `{ "oled": "oled.png" }`: the picture on a display is the one in the file. `coff test --update` writes the files anew |
+
+A test also fails without any promise when the wiring check warns, a part carries too much, the supply is shorted or the program has a mistake.
+
+Parts are called by their name in the circuit file, by their name on the desk, or by their model as long as there is only one of it. A name that does not exist is answered with the names that do.
+
+## On GitHub
+
+```yaml
+name: circuit
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ubden/coff.dev@main
+        with:
+          path: |
+            lamp.check.json
+            robots
+```
+
+Without `path` it runs every test of the repository. Mistakes are marked in the list of changes. Until the first version is out, `@main` changes without notice; a commit id in its place keeps it as it is.
+
+Elsewhere the lines at the top of this page do the same in every system that has Node.js.
+
+## For an assistant
+
+`coff mcp` lets an assistant look up parts, build circuits, run them and see what the displays show, with the [Model Context Protocol](https://modelcontextprotocol.io). The assistant runs on your own subscription; Coff.dev sends nothing anywhere.
+
+Claude Code, in the folder of your project:
+
+```sh
+claude mcp add coff -- node /path/to/coff.dev/packages/cli/coff.mjs mcp
+```
+
+Codex, in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.coff]
+command = "node"
+args = ["/path/to/coff.dev/packages/cli/coff.mjs", "mcp", "/path/to/your/project"]
+```
+
+Then ask for something like: "Build a night light with an Arduino Uno and an LDR in `night.coff`, and run it to see whether it works." The file opens in Coff.dev.
+
+| Tool | What it does |
+|---|---|
+| `find_parts`, `describe_part` | Search the catalogue; pins, limits and wiring of a part |
+| `find_examples`, `list_libraries` | Finished circuits; headers that programs can include |
+| `write_circuit` | Builds or changes a circuit. A wish with a mistake in it changes nothing |
+| `read_circuit`, `check_circuit` | The circuit in words; mistakes in the wiring |
+| `run_circuit` | Runs it, presses buttons, warms sensors up, measures, and gives displays as pictures |
+| `draw_circuit` | A drawing for people |
+| `explain_error` | Looks a message up in the fault dictionary |
+
+It reads and writes only inside the folder it was started in, and writes only `.coff`, `.svg` and `.html` files. It opens no connection to the internet.

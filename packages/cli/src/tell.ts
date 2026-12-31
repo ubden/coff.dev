@@ -1,0 +1,80 @@
+import { LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName } from '@coff/catalog';
+import { boardOf, runsSketches, speaksPython } from '@coff/sketch';
+import type { Report, Sight } from './work.ts';
+
+const figure = (n: number, lang: Lang) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', { maximumSignificantDigits: 4 });
+
+/** A line for each item of a search. */
+export const lineOf = (item: Item, lang: Lang): string => {
+  const title = titleOf(item)[lang];
+  const model = item.brand === 'Generic' ? '' : `${item.brand} ${item.name}`;
+  return `${item.id}  ${[...new Set([title, ...(model && !title.includes(item.name) ? [model] : [])])].join(', ')}. ${item.summary[lang]}`;
+};
+
+/** What somebody has to know to wire a part, set it and program for it. */
+export function tellItem(item: Item, lang: Lang): string {
+  const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+  const lines = [`# ${item.brand === 'Generic' ? '' : `${item.brand} `}${item.name} (${item.id})`, titleOf(item)[lang], item.summary[lang]];
+  const board = item.kind === 'board' ? boardOf(item) : undefined;
+  if (item.kind === 'board') lines.push(!runsSketches(item) ? t('Program çalıştırmaz.', 'It runs no programs.') : `${t('Çip', 'Chip')}: ${item.chip}. ${t('Diller', 'Languages')}: Arduino C++${speaksPython(item) ? ', MicroPython' : ''}.`);
+
+  const limits = (Object.keys(item.limits) as LimitName[]).flatMap((name) => {
+    const limit = limitOf(item, name);
+    return limit && LIMITS[name] ? [`- ${LIMITS[name].label[lang]}: ${figure(limit.value, lang)} ${LIMITS[name].unit}${limit.when ? ` (${limit.when[lang]})` : ''}`] : [];
+  });
+  if (limits.length) lines.push('', `## ${t('Sınırlar', 'Limits')}`, ...limits);
+
+  lines.push('', `## ${t('Pinler', 'Pins')}`);
+  // The hundreds of holes of a breadboard follow a rule.
+  if (item.category === 'breadboard') lines.push(t(`${item.pins.length} delik: a1–j${Math.max(...item.pins.map((p) => Number(/\d+$/.exec(p.id)?.[0] ?? 0)))}, hatlar L+1, L-1, R+1, R-1 ve devamı. a–e ve f–j her sütunda kendi içinde birleşiktir.`, `${item.pins.length} holes: a1 to j${Math.max(...item.pins.map((p) => Number(/\d+$/.exec(p.id)?.[0] ?? 0)))}, rails L+1, L-1, R+1, R-1 and so on. a to e are one wire in each column, and so are f to j.`));
+  else
+    for (const p of item.pins) {
+      const volts = p.volts === undefined ? '' : `, ${figure(p.volts, lang)} V`;
+      const uses = [...(p.functions ?? [])].filter((f) => f !== p.id).join(' ');
+      const number = board?.numbers.get(p.id);
+      const notes = (p.notes ?? []).filter((n) => n.level !== 'info').map((n) => n.text[lang]);
+      lines.push(`- ${p.id}${p.label && p.label !== p.id ? ` "${p.label}"` : ''}: ${p.kind}${volts}${uses ? `; ${uses}` : ''}${number === undefined ? '' : `; ${t('programdaki numarası', 'number in programs')} ${number}`}${p.optional ? `; ${t('boş kalabilir', 'may stay free')}` : ''}${notes.length ? `. ${notes.join(' ')}` : ''}`);
+    }
+  const joined = item.category === 'breadboard' ? [] : (item.joined ?? []);
+  if (joined.length) lines.push(`${t('İçeride birleşik', 'Joined inside')}: ${joined.map((g) => g.join(' = ')).join('; ')}`);
+
+  const props = Object.entries(item.props ?? {}).map(([key, p]) => `- ${key}: ${p.label[lang]}, ${p.type === 'choice' ? p.options.map((o) => o.value).join(' | ') : `${figure(p.min, lang)}–${figure(p.max, lang)} ${p.unit}`}; ${t('başta', 'at first')} ${p.default}`);
+  if (props.length) lines.push('', `## ${t('Ayarlar', 'Settings')} (props)`, ...props);
+  const senses = (item.senses ?? []).map(senseOf).map((s) => `- ${s.id}: ${s.title[lang]}, ${figure(s.min, lang)}–${figure(s.max, lang)} ${s.unit}; ${t('başta', 'at first')} ${figure(s.start, lang)}`);
+  if (senses.length) lines.push('', `## ${t('Çevresinde değiştirilebilenler', 'What can change around it')} (hold)`, ...senses);
+  if (item.i2c) lines.push('', `I2C: ${item.i2c.addresses.join(', ')}`);
+  if (item.guide?.length) lines.push('', `## ${t('Nasıl bağlanır', 'How to wire it')}`, ...item.guide.map((g, i) => `${i + 1}. ${g.text[lang]}`));
+  if (item.review.open) lines.push('', `${t('Kesin olmayan', 'Not certain')}: ${item.review.open}`);
+  return lines.join('\n');
+}
+
+function tellSight(s: Sight, lang: Lang): string[] {
+  const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+  const lines: string[] = [];
+  if (s.lights.length) lines.push(`${t('Yanan ışıklar', 'Lights that are on')}: ${s.lights.map((l) => [l.part + (l.light === undefined ? '' : `.${l.light}`), l.color, l.milliamps === undefined ? undefined : `${figure(l.milliamps, lang)} mA`].filter((x) => x !== undefined).join(' ')).join(', ')}`);
+  if (s.dark.length) lines.push(`${t('Sönük', 'Dark')}: ${s.dark.join(', ')}`);
+  for (const x of s.screens) lines.push(`${x.part}${x.size ? ` (${x.size})` : ''}: ${x.lines ? JSON.stringify(x.lines) : t('bir resim gösteriyor', 'shows a picture')}`);
+  for (const x of s.sounds) lines.push(`${x.part}: ${x.hertz} Hz ${t('ses', 'sound')}`);
+  for (const x of s.motors) lines.push(`${x.part}: ${x.rpm === undefined ? `${figure(x.degrees ?? 0, lang)}°` : `${figure(x.rpm, lang)} ${t('devir/dakika', 'turns a minute')}`}`);
+  return lines;
+}
+
+/** What happened, for a person who reads it in a terminal and for an assistant alike. */
+export function tellReport(r: Report, lang: Lang): string {
+  const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
+  const lines: string[] = [];
+  for (const s of r.steps) lines.push(`${s.problems.length ? '✗' : '✓'} ${s.name}`, ...s.problems.map((p) => `    ${p}`));
+  for (const p of r.problems) lines.push(`✗ ${p}`);
+  for (const p of r.printed) if (p.text) lines.push('', `${t('Seri port', 'Serial port')}, ${p.board}:`, ...(p.text.length > 4000 ? ['…', p.text.slice(-4000)] : [p.text]).map((x) => x.trimEnd()));
+  const sees = tellSight(r.sight, lang);
+  if (sees.length) lines.push('', ...sees);
+  if (r.measured.length) {
+    lines.push('');
+    for (const m of r.measured) {
+      const swing = m.least === undefined ? '' : t(` (${figure(m.least, lang)} ile ${figure(m.most!, lang)} V arasında${m.hertz === undefined ? '' : `, ${figure(m.hertz, lang)} Hz`})`, ` (from ${figure(m.least, lang)} to ${figure(m.most!, lang)} V${m.hertz === undefined ? '' : `, ${figure(m.hertz, lang)} Hz`})`);
+      lines.push(`${m.at}: ${m.volts === undefined ? t('boşta', 'hangs in the air') : `${figure(m.volts, lang)} V`}${swing}, ${figure(m.milliamps, lang)} mA`);
+    }
+  }
+  lines.push('', t(`${r.good ? 'Sorun yok' : 'Sorun var'}. Devrede ${figure(r.seconds, lang)} s geçti, hesabı ${figure(r.took, lang)} s sürdü.`, `${r.good ? 'All right' : 'Not all right'}. ${figure(r.seconds, lang)} s went by in the circuit, working it out took ${figure(r.took, lang)} s.`));
+  return lines.join('\n').replace(/^\n+/, '');
+}
