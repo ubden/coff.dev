@@ -99,7 +99,7 @@ export interface Gives {
   holds?: number;
   /** Seconds after `holds` in which it notices nothing. */
   rests?: number;
-  /** Times in a second that the output goes to its first value and back, as the signal of a microphone does. */
+  /** Times in a second that the output goes up to its value and down by the same amount on the other side of its first one, as the signal of a microphone does. It never goes below zero. */
   swings?: number;
   /** For two pairs in `at`: the output jumps to the second value when it is reached and stays there until the first one is, as a switch for magnets does. */
   snaps?: true;

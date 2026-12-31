@@ -64,7 +64,7 @@ export function buildMover(kit: Kit): boolean {
         [memory[does], memory[ends]] = [0, Infinity];
         const [quiet, most] = [g.at[0]![1], Math.max(...g.at.map(([, v]) => v))];
         const measured = () => between(g.at, socket.sense(g.of));
-        const volts = () => (g.snaps ? g.at[memory[does] === 3 ? 1 : 0]![1] : memory[does] === 0 ? measured() : memory[does] === 1 && g.holds ? most : quiet);
+        const volts = () => (g.snaps ? g.at[memory[does] === 3 ? 1 : 0]![1] : memory[does] === 0 ? measured() : memory[does] === 1 && g.holds ? most : g.swings ? Math.max(0, 2 * quiet - measured()) : quiet);
         holds(pin, g.ohms, (supply) => (bit(0) ? Math.min(g.share ? volts() * supply : volts(), Math.max(0, supply - (g.below ?? 0))) : undefined), g.sinks);
         /** What it measures has changed. */
         const look = () => {

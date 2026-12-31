@@ -391,6 +391,17 @@ describe('Encoder', () => {
   });
 });
 
+describe('a knob next to a display', () => {
+  it('loses no step while the display is written', () => {
+    const parts = { u: UNO, e: 'generic/rotary-encoder-ky-040', d: 'generic/lcd1602-i2c' };
+    const wires = ['u:5V e:VCC', 'u:GND1 e:GND', 'u:D2 e:CLK', 'u:D3 e:DT', 'u:5V d:VCC', 'u:GND2 d:GND', 'u:A4 d:SDA', 'u:A5 d:SCL'];
+    const t = new Trial(parts, wires, '#include <Encoder.h>\n#include <LiquidCrystal_I2C.h>\nEncoder knob(2, 3);\nLiquidCrystal_I2C lcd(0x27, 16, 2);\nvoid setup() { Serial.begin(115200); lcd.init(); }\nvoid loop() { lcd.setCursor(0, 0); lcd.print("0123456789abcdef"); Serial.println(knob.read()); }').run(0.2);
+    for (let i = 1; i <= 10; i++) t.sense('e', { notches: i }).run(0.15);
+    t.run(0.1);
+    expect(Math.abs(Number(t.text.trimEnd().split('\n').at(-1)))).toBe(40);
+  });
+});
+
 describe('EEPROM', () => {
   it('can be written like a list', () => {
     const t = alone('#include <EEPROM.h>', 'EEPROM[3] = 7; EEPROM[3]++; EEPROM[4] = EEPROM[3] * 2; EEPROM[4] += 1; Serial.print(EEPROM[3]); Serial.print(" "); Serial.print(EEPROM.read(4)); if (EEPROM[3] == 8) Serial.print("!");').run(0.2);

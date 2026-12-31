@@ -155,6 +155,17 @@ describe('sensors that notice something', () => {
     });
   });
 
+  it('a microphone swings to both sides of its rest', () => {
+    const b = alone('adafruit/max4466-mic', ['VCC', 'GND'], ['OUT'], '3V3');
+    feel(b, { loudness: 100 });
+    let [low, high] = [9, 0];
+    for (let i = 0; i < 40; i++) {
+      b.run(0.0003);
+      [low, high] = [Math.min(low, volts(b, 'OUT')), Math.max(high, volts(b, 'OUT'))];
+    }
+    expect([low / 3.3, high / 3.3].map((x) => Math.round(x * 10) / 10)).toEqual([0.1, 0.9]);
+  });
+
   describe('sound sensor KY-037', () => {
     const swing = (loudness: number) => {
       const b = alone('generic/sound-sensor-ky-037', ['VCC', 'GND'], ['AO', 'DO']);
@@ -165,7 +176,7 @@ describe('sensors that notice something', () => {
         const now = volts(b, 'AO');
         [low, high] = [Math.min(low, now), Math.max(high, now)];
       }
-      return { b, size: high - low, middle: high };
+      return { b, size: high - low, middle: (low + high) / 2 };
     };
 
     it('its AO goes to and fro, more the louder it is', () => {

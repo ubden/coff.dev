@@ -12,7 +12,7 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'closedAtRest', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
@@ -186,6 +186,10 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   for (const pair of item.contacts ?? []) {
     if (pair.length !== 2 || pair[0] === pair[1]) bad('contacts', 'each entry needs two different pins');
     for (const id of pair) if (!places.has(id)) bad('contacts', `pin "${id}" does not exist`);
+  }
+  if (item.closedAtRest) {
+    if (item.contacts?.length === 2 && item.contacts[0]![0] === item.contacts[1]![0]) bad('closedAtRest', 'a switch with two ways is always closed on one side; leave it out');
+    if (!item.closedAtRest.length || new Set(item.closedAtRest).size !== item.closedAtRest.length || item.closedAtRest.some((i) => !item.contacts?.[i])) bad('closedAtRest', 'say which of the contacts, from 0');
   }
   for (const pair of item.diodes ?? []) {
     if (pair.length !== 2 || pair[0] === pair[1]) bad('diodes', 'each entry needs two different pins');

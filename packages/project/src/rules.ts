@@ -638,6 +638,10 @@ export function checkProject(project: Project, items: Items): Finding[] {
     const when = WHEN[worst(plus.stop.how, minus.stop.how)];
     const pins = [plus, minus].flatMap((s) => (s.pin ? [{ pin: s.pin, up: s === plus, by: s.stop.last }] : []));
     const silence = () => pins.forEach(({ pin }) => told.add(end(pin).join(' ')));
+    // A resistor behind a transistor holds the current: it cannot get larger than what the base allows there.
+    const behind = minus.stop.k.real.find((c) => has(c, 'SINK') && c.pin.id === 'C')?.placed;
+    const foot = behind && netOf(behind, 'E');
+    if (foot && (circuit.walk(foot, behind.uid, 'down').find((s) => s.k.grounds.length)?.ohms ?? 0) > 0) return silence();
     if (ohms <= 0) {
       silence();
       // A bench supply can hold the current as well as a resistor.

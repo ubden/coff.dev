@@ -47,3 +47,82 @@ describe('what a lesson promises', () => {
     expect(problems([{ run: 0.2 }], 220, 'void setup() {}\nvoid loop() { digitalWrit(8, HIGH); }').join()).toMatch(/Line 2/);
   });
 });
+
+type Part = string | { item: string; props?: Record<string, number>; code?: string; language?: 'python' };
+/** What is wrong with a circuit that is written down in a few words. */
+const wrong = (parts: Record<string, Part>, wires: string[], check: Check[], code = ''): string[] => {
+  const lesson = {
+    project: { format: 1 as const, name: '', items: Object.entries(parts).map(([uid, p], i) => ({ uid, at: [i * 80, 0] as [number, number], rot: 0 as const, ...(typeof p === 'string' ? { item: p } : p) })), wires: wires.map((w, i) => wire(`w${i}`, ...(w.split(' ') as [string, string]))) },
+    ...(code && { code: { tr: code, en: code } }),
+    check,
+  };
+  return tryLesson(lesson, itemsOf([lesson]));
+};
+const UNO = 'arduino/uno-r3';
+const PICO = 'raspberry-pi/pico';
+
+describe('a hand at the power and at the reset pin', () => {
+  const count = 'void setup() { Serial.begin(9600); Serial.println("start"); }\nvoid loop() { Serial.println(millis() / 100); delay(100); }';
+
+  it('starts the program anew when RESET was at ground', () => {
+    const button = { u: UNO, b: 'generic/push-button-6mm' };
+    const wires = ['u.RESET b.1', 'b.3 u.GND1'];
+    expect(wrong(button, wires, [{ run: 0.35, said: ['start', '3'] }, { hold: { b: { closed: [0] } }, run: 0.3, unsaid: ['start', '4'] }, { hold: { b: {} }, run: 0.25, said: ['start', '0', '1', '2'] }], count)).toEqual([]);
+  });
+
+  it('keeps what is in the EEPROM when the button on the board is pressed', () => {
+    const keep = '#include <EEPROM.h>\nint here = 0;\nvoid setup() { Serial.begin(9600); here++; int n = EEPROM.read(0) % 200 + 1; EEPROM.write(0, n); Serial.print(n); Serial.print(" "); Serial.println(here); }\nvoid loop() {}';
+    expect(wrong({ u: UNO }, [], [{ run: 0.1 }, { hold: { u: { pressed: ['RESET'] } }, run: 0.1, unsaid: '1' }, { hold: { u: {} }, run: 0.1, said: ' 1' }, { hold: { u: { pressed: ['RESET'] } }, run: 0.1 }, { hold: { u: {} }, run: 0.1, said: ' 1', unsaid: ' 2' }], keep)).toEqual([]);
+  });
+
+  it('knows a program that is not there without power', () => {
+    const parts = { u: UNO, b: 'generic/battery-9v', s: 'generic/slide-switch' };
+    const wires = ['b.+ s.2', 's.3 u.VIN', 'b.- u.GND1'];
+    const [off, on] = [{ s: {} }, { s: { closed: [1] } }];
+    expect(wrong(parts, wires, [{ hold: off, run: 0.2, noted: 'gets no power', unsaid: 'start' }, { hold: on, run: 0.35, said: ['start', '3'] }, { hold: off, run: 0.2 }, { hold: on, run: 0.15, said: ['start', '0'] }], count)).toEqual([]);
+    expect(wrong(parts, wires, [{ hold: off, run: 0.2 }], count)).toEqual(['u gets no power']);
+  });
+});
+
+describe('what a check can say', () => {
+  it('tells the boards apart that print at the same time', () => {
+    const say = (word: string) => `void setup() { Serial.begin(9600); }\nvoid loop() { Serial.println("${word}"); delay(100); }`;
+    const parts = { a: { item: UNO, code: say('first') }, b: { item: UNO, code: say('second') } };
+    expect(wrong(parts, ['a.GND1 b.GND1'], [{ run: 0.25, said: ['first', 'second'] }, { run: 0.2, said: ['first', 'first', 'second', 'second'] }])).toEqual([]);
+  });
+
+  it('counts the dots of a display that shines by itself', () => {
+    const show = '#include <Wire.h>\n#include <Adafruit_SSD1306.h>\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\nvoid setup() { oled.begin(SSD1306_SWITCHCAPVCC, 0x3C); oled.clearDisplay(); oled.fillRect(0, 0, 64, 32, 1); oled.display(); }\nvoid loop() {}';
+    expect(wrong({ u: UNO, d: 'generic/ssd1306-128x64-i2c' }, ['u.5V d.VCC', 'u.GND1 d.GND', 'u.A4 d.SDA', 'u.A5 d.SCL'], [{ run: 0.5, drawn: { d: [24.9, 25.1] } }], show)).toEqual([]);
+  });
+
+  it('takes a mistake that is there on purpose', () => {
+    const parts = { u: { item: PICO, language: 'python' as const, code: 'from machine import Pin, I2C\ni2c = I2C(0, sda=Pin(4), scl=Pin(5))\ntry:\n    i2c.readfrom(0x48, 2)\nexcept OSError:\n    print("no sensor")\n' }, r: 'generic/resistor' };
+    expect(wrong(parts, ['u.GP15 r.1'], [{ run: 0.2, said: 'no sensor', noted: 'Nobody answers at 0x48' }])).toEqual([]);
+    expect(wrong(parts, ['u.GP15 r.1'], [{ run: 0.2, said: 'no sensor' }]).join()).toMatch(/Nobody answers/);
+    expect(wrong(parts, ['u.GP15 r.1'], [{ run: 0.2, noted: ['Nobody answers', 'burns out'] }]).join()).toMatch(/no note with "burns out"/);
+  });
+
+  it('opens the page of a board on the phone', () => {
+    const page = '#include <WiFi.h>\n#include <WebServer.h>\nWebServer server(80);\nvoid setup() { pinMode(2, OUTPUT); WiFi.softAP("Lamp", "12345678"); server.on("/", [] { server.send(200, "text/html", "<h1>Lamba</h1>"); }); server.on("/on", HTTP_POST, [] { digitalWrite(2, HIGH); server.send(200, "text/plain", "level " + server.arg("level")); }); server.begin(); }\nvoid loop() { server.handleClient(); }';
+    const phone = { network: 'Lamp', password: '12345678' };
+    expect(wrong({ e: 'espressif/esp32-devkitc-v4', r: 'generic/resistor' }, ['e.GPIO2 r.1', 'r.2 e.GND1'], [
+      { run: 0.5, volts: { 'e.GPIO2': [0, 0.1] } },
+      { visit: { address: 'http://192.168.4.1/', ...phone }, page: 'Lamba', run: 0.1 },
+      { visit: { address: 'http://192.168.4.1/on', ...phone, method: 'POST', body: 'level=7' }, page: 'level 7', run: 0.1, volts: { 'e.GPIO2': [2.9, 3.3] } },
+    ], page)).toEqual([]);
+    expect(wrong({ e: 'espressif/esp32-devkitc-v4', r: 'generic/resistor' }, ['e.GPIO2 r.1', 'r.2 e.GND1'], [{ visit: { address: 'http://192.168.4.1/no', ...phone }, page: 'Lamba', run: 0.1 }], page).join()).toMatch(/"Lamba" is not on the page/);
+  });
+});
+
+describe('light behind a chip that lifts the signal', () => {
+  const show = '#include <Adafruit_NeoPixel.h>\nAdafruit_NeoPixel strip(8, 16, NEO_GRB + NEO_KHZ800);\nvoid setup() { strip.begin(); strip.fill(0xFF0000); strip.show(); }\nvoid loop() {}';
+  const parts = { p: PICO, c: 'texas-instruments/sn74hct125n', s: 'adafruit/neopixel-stick-8' };
+  const wires = ['p.VBUS c.VCC', 'p.GND1 c.GND', 'p.VBUS s.5V', 'p.GND2 s.GND', 'p.GP16 c.1A', 'c.1Y s.DIN'];
+  it('goes on through a gate that copies', () => {
+    expect(wrong(parts, [...wires, 'p.GND3 c.1OE'], [{ run: 0.2, lit: { 's.0': '#ff0000', 's.7': '#ff0000' } }], show)).toEqual([]);
+  });
+  it('stops at one that is closed', () => {
+    expect(wrong(parts, [...wires, 'p.3V3 c.1OE'], [{ run: 0.2 }], show).join()).toMatch(/does not answer/);
+  });
+});

@@ -14,6 +14,7 @@
     {"id": "22", "at": [28.08, 82], "kind": "passive", "style": "socket", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Aynı kontağın öteki vidası. Hangi kablonun hangi vidaya gittiği önemli değildir.", "en": "The other screw of the same contact. It does not matter which wire goes to which screw."}, "source": "datasheet"}]}
   ],
   "contacts": [["21", "22"]],
+  "closedAtRest": [0],
   "drawing": [
     {"use": "block", "at": [23, 19], "w": 26, "h": 16, "tone": "#a82c28", "r": 0.2, "height": 27.16},
     {"use": "block", "at": [23, 19], "w": 23.4, "h": 16, "tone": "#a82c28", "r": 0.2, "height": 31.06},

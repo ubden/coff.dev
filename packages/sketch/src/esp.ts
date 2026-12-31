@@ -1,7 +1,7 @@
 import { analogRead, colorWrite, format, memory, pulse, radioHas, takes } from './core.ts';
 import { chars } from './libraries/net-base.ts';
 import type { Functions, Library } from './library.ts';
-import type { Machine } from './machine.ts';
+import { FnRef, type Machine } from './machine.ts';
 import { wake, wokenBy } from './sleep.ts';
 import { TIMER_CLASSES, TIMERS } from './esp-timers.ts';
 
@@ -9,11 +9,15 @@ import { TIMER_CLASSES, TIMERS } from './esp-timers.ts';
 interface Ledc {
   pins: Map<number, { hertz: number; bits: number; channel: number; duty: number }>;
   channels: Map<number, { hertz: number; bits: number }>;
+  /** Pins on their way to another brightness, which the chip does alone. */
+  fades: Map<number, { from: number; to: number; start: number; end: number; done?: FnRef }>;
 }
+/** Microseconds between two steps of a fade. */
+const FADE_STEP = 2000;
 const ledcs = new WeakMap<Machine, Ledc>();
 const ledc = (m: Machine): Ledc => {
   let k = ledcs.get(m);
-  if (!k) ledcs.set(m, (k = { pins: new Map(), channels: new Map() }));
+  if (!k) ledcs.set(m, (k = { pins: new Map(), channels: new Map(), fades: new Map() }));
   return k;
 };
 const show = (m: Machine, pin: number): void => {
@@ -27,8 +31,33 @@ const write = (m: Machine, pin: number, duty: number): number => {
     m.world.note(`ledc ${pin}`, `ledcAttach(${pin}, …) yazılmadığı için ${pin} numaralı pinde PWM çalışmıyor.`, `There is no PWM on pin ${pin} because ledcAttach(${pin}, …) is missing.`);
     return 0;
   }
+  ledc(m).fades.delete(pin);
   p.duty = Math.min(duty, 2 ** p.bits);
   show(m, pin);
+  return 1;
+};
+/** The brightness goes from one value to another while the program does something else. */
+const fade = (m: Machine, pin: number, from: number, to: number, ms: number, done?: FnRef): number => {
+  if (!write(m, pin, from)) return 0;
+  const { fades, pins } = ledc(m);
+  fades.set(pin, { from, to, start: m.time, end: m.time + ms * 1000, ...(done && { done }) });
+  m.alarm = Math.min(m.alarm, m.time + FADE_STEP);
+  m.bell = () => {
+    for (const [n, f] of fades) {
+      const p = pins.get(n);
+      if (!p) {
+        fades.delete(n);
+        continue;
+      }
+      const share = Math.min(1, (m.time - f.start) / Math.max(1, f.end - f.start));
+      p.duty = Math.min(Math.round(f.from + (f.to - f.from) * share), 2 ** p.bits);
+      show(m, n);
+      if (share < 1) continue;
+      fades.delete(n);
+      if (f.done) m.call(f.done);
+    }
+    if (fades.size) m.alarm = m.time + FADE_STEP;
+  };
   return 1;
 };
 
@@ -170,6 +199,8 @@ export const ESP32: Library = {
       }
       return write(m, pin, duty);
     },
+    'bool ledcFade(uint8_t pin, uint32_t from, uint32_t to, int ms)': (m: Machine, pin: number, from: number, to: number, ms: number) => fade(m, pin, from, to, ms),
+    'bool ledcFadeWithInterrupt(uint8_t pin, uint32_t from, uint32_t to, int ms, function done)': (m: Machine, pin: number, from: number, to: number, ms: number, done: unknown) => fade(m, pin, from, to, ms, done instanceof FnRef ? done : undefined),
     'uint32_t ledcSetup(uint8_t channel, uint32_t hertz, uint8_t bits)': (m: Machine, channel: number, hertz: number, bits: number) => {
       ledc(m).channels.set(channel, { hertz, bits });
       for (const p of ledc(m).pins.values()) if (p.channel === channel) Object.assign(p, { hertz, bits });

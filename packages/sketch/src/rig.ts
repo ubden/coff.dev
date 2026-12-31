@@ -1,5 +1,5 @@
 import type { Item } from '@coff/catalog';
-import { isFlat, isPulse, type Bench, type PinHand } from '@coff/project';
+import { isFlat, isPulse, resetsOf, type Bench, type PinHand } from '@coff/project';
 import { wakeUp } from './avr.ts';
 import { boardOf, type Board } from './board.ts';
 import { compile, showVariable } from './compile.ts';
@@ -146,8 +146,24 @@ export class Controller implements World {
     return fromBytes(this.bytes).replace(/\r+\n|\r/g, '\n');
   }
 
+  /** What came over the serial line since the last time somebody asked. */
+  news(): string {
+    const fresh = Math.min(this.received - this.asked, this.bytes.length);
+    this.asked = this.received;
+    return fresh ? fromBytes(this.bytes.slice(-fresh)).replace(/\r+\n|\r/g, '\n') : '';
+  }
+  private asked = 0;
+
   clear(): void {
     this.bytes = '';
+  }
+
+  /** Something pulls its reset pin to ground. The program stops, and starts from the beginning when that is over. */
+  held = false;
+  hold(yes: boolean): void {
+    if (yes === this.held) return;
+    this.held = yes;
+    this.reset();
   }
 
   /** A line the person sends over the serial line. */
@@ -285,6 +301,13 @@ export class Rig {
     const placed = this.bench.project.items.find((p) => p.uid === uid);
     const item = placed && this.bench.items.get(placed.item);
     if (item && program) this.controllers.push(new Controller(this, uid, item, program));
+    this.look();
+  }
+
+  /** The reset pin of each board, if it has a wire. One is enough: they are all the same line. */
+  private resets: { c: Controller; pin: string | undefined }[] = [];
+  private look(): void {
+    this.resets = this.controllers.map((c) => ({ c, pin: c.board.ground && resetsOf(c.item).find((id) => this.bench.wired(c.uid, id)) }));
   }
 
   /** The circuit was changed while everything goes on. */
@@ -294,6 +317,7 @@ export class Rig {
     const here = new Set(bench.project.items.map((p) => p.uid));
     for (const c of this.controllers) if (!here.has(c.uid)) c.leave();
     this.controllers = this.controllers.filter((c) => here.has(c.uid));
+    this.look();
   }
 
   /** Everything on the desk that a phone can talk to right now. */
@@ -329,8 +353,12 @@ export class Rig {
       const left = stop - performance.now();
       if (left <= 0) break;
       let to = Math.min(end, bench.time + SLICE);
+      for (const { c, pin } of this.resets) {
+        const volts = pin === undefined ? undefined : bench.probe(c.uid, pin, c.board.ground!);
+        c.hold(bench.pressed(c.uid, 'RESET') || (volts !== undefined && volts < 0.3 * c.chip.volts));
+      }
       for (const c of controllers) {
-        if (c.problem) continue;
+        if (c.problem || c.held) continue;
         c.run(to, left);
         to = Math.max(bench.time, Math.min(to, c.at));
       }

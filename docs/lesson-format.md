@@ -54,7 +54,7 @@ A list of moments, one after the other, without switching off in between. Each o
 
 | Field | Meaning |
 |---|---|
-| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board. `{}` lets go |
+| `hold` | Hands on parts: `closed` contacts of a button or switch, a knob or the light on a light sensor as `turned` from 0 to 1, what there is around a sensor as `sense`, a `finger` on a display, `pressed` buttons of a board by their pin, or `RESET`. `{}` lets go |
 | `send` | Text for the serial window, with `\n` where Enter is pressed |
 | `run` | Seconds until the look, 60 at most |
 | `said`, `unsaid` | The program printed these texts since the last look, in this order; it printed none of those. Texts are the English ones |
@@ -65,6 +65,8 @@ A list of moments, one after the other, without switching off in between. Each o
 | `sounds` | The tone of a buzzer or speaker in Hz as `[from, to]`, or `false` |
 | `shows` | Texts on a display for letters |
 | `drawn`, `changed` | Percent of the dots of any other display that are not the ground; displays with another picture than at the last look |
+| `visit`, `page` | The phone opens an address, `{ "address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678" }`, and `page` stands in the answer. Without `network` it is in the WiFi at home. `method` and `body` send a form |
+| `noted` | Words of a hint or a warning that belongs to this moment: a wire that was pulled off on purpose, a part that has to burn out. All others are mistakes |
 
 A check also fails when anything else goes wrong on the way: a short circuit, a part that carries too much, a program that stops, a hint from the simulator.
 

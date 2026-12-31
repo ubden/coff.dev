@@ -272,6 +272,8 @@ export interface Wait {
 
 /** Microseconds between two looks at pins that call a function when they change. */
 const LOOK = 20;
+/** Microseconds in a library after which somebody who waits for a pin gets a look in between, for example while it writes on a display. */
+const LONG = 100;
 
 /** Runs a program step by step in the time of the circuit. */
 export class Machine {
@@ -794,10 +796,17 @@ export class Machine {
             const n = ops[pc++]!;
             sp -= n;
             save();
+            const began = time;
             const v = n < 6 ? f(this, stack[sp], n > 1 ? stack[sp + 1] : undefined, n > 2 ? stack[sp + 2] : undefined, n > 3 ? stack[sp + 3] : undefined, n > 4 ? stack[sp + 4] : undefined) : f(this, ...stack.slice(sp, sp + n));
             time = this.time;
             if (this.wait) {
               this.wait.silent = op === Op.NATIVEV;
+              return;
+            }
+            if (time - began > LONG && this.world.watching && !this.masked) {
+              // What it did is done, and the time for it goes by step by step.
+              this.wait = { until: time, late: v ?? 0, silent: op === Op.NATIVEV };
+              time = began;
               return;
             }
             if (op === Op.NATIVE) stack[sp++] = v ?? 0;

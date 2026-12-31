@@ -400,6 +400,17 @@ describe('switches and relays', () => {
     expect(at(0, 7)).toEqual([true, true]);
   });
 
+  it('the emergency stop conducts until somebody hits it', () => {
+    const b = wire({ u: uno, s: 'schneider-electric/xb4bs8442', r: ohms(330), l: 'generic/led-5mm' }, ['u:5V s:21', 's:22 r:1', 'r:2 l:A', 'l:K u:GND1']);
+    const at = (...closed: number[]) => {
+      b.setHands(hands({ s: { closed } }));
+      b.run(0.001);
+      return lit(b, 'l');
+    };
+    expect([at(), at(0), at()]).toEqual([true, false, true]);
+    expect(b.reach('u', '5V').some(([uid]) => uid === 'r')).toBe(false);
+  });
+
   it('the toggle switch chooses one of two ways', () => {
     const b = wire({ u: uno, s: 'generic/toggle-switch', r: ohms(330), q: ohms(330), l: 'generic/led-5mm', m: 'generic/led-5mm' }, ['u:5V s:2', 's:1 r:1', 'r:2 l:A', 'l:K u:GND1', 's:3 q:1', 'q:2 m:A', 'm:K u:GND2']);
     expect(itemGrips(load('generic/toggle-switch'))).toMatchObject([{ does: 'flip' }]);

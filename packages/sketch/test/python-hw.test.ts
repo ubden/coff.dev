@@ -353,6 +353,10 @@ describe('PWM and ADC', () => {
     expect(Math.abs(ns! - 250_000)).toBeLessThan(20);
     expect(prints(ESP32, 'from machine import Pin, PWM\np = PWM(Pin(4), freq=5000, duty=512)\nprint(p.duty(), p.duty_u16())')).toEqual(['512 32768']);
     expect(fails(PICO, 'from machine import Pin, PWM\nPWM(Pin(15)).duty_u16(30000)').notes).toEqual(['pwm freq 15']);
+    // Too small by a factor of 256, or only the beginning of a slow start.
+    const notes = (steps: string) => [...new Trial({ u: PICO }, [], `from machine import Pin, PWM\nimport time\np = PWM(Pin(15), freq=1000)\nfor i in ${steps}:\n    p.duty_u16(i)\n    time.sleep_ms(4)`).run(1.5).board.notes.keys()];
+    expect(notes('range(256)')).toEqual(['pwm small 15']);
+    expect(notes('range(0, 65536, 200)')).toEqual([]);
   });
 
   it('measures a knob', () => {

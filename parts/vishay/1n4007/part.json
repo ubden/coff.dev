@@ -17,7 +17,8 @@
     {"use": "diode", "id": "body", "at": [5.68, 1.55], "span": 10.16, "kind": "small", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "Akımı çizginin olduğu tarafa doğru geçirir, geri yönde durdurur. Uzun süre 1 A'e yakın akımla çalışırsa ısınır.", "en": "It lets current flow towards the line and stops it the other way. It gets hot when it carries close to 1 A for long."}}
   ],
   "limits": {
-    "forwardVolts": {"value": 1.1, "source": "datasheet", "where": "page 2, Electrical Characteristics, maximum instantaneous forward voltage at 1.0 A", "when": {"tr": "İçinden 1 A geçerken en çok. Küçük akımda daha azdır.", "en": "At most, while 1 A flows. It is less with a small current."}},
+    "forwardVolts": {"value": 0.8, "source": "datasheet", "where": "page 3, Fig. 4, typical instantaneous forward characteristics at 0.1 A", "when": {"tr": "İçinden 0,1 A geçerken yaklaşık. 1 A geçerken en çok 1,1 V.", "en": "About, while 0.1 A flows. At most 1.1 V while 1 A flows."}},
+    "forwardMilliamps": {"value": 100, "source": "datasheet", "where": "page 3, Fig. 4; the maximum of 1.1 V at 1.0 A is on page 2"},
     "forwardMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum average forward rectified current, 0.375 inch (9.5 mm) lead length at TA = 75 °C", "when": {"tr": "Ortalama akımın üst sınırı, çevredeki hava 75 °C'yi geçmezken.", "en": "The upper edge for the average current, as long as the air around it is not hotter than 75 °C."}},
     "reverseVoltsMax": {"value": 1000, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum DC blocking voltage, 1N4007", "when": {"tr": "Üst sınırdır. Aynı seride 1N4001 yalnız 50 V'a dayanır.", "en": "The upper edge. In the same series the 1N4001 survives only 50 V."}}
   },
@@ -32,5 +33,5 @@
     {"id": "datasheet", "title": "1N4001 to 1N4007 general purpose plastic rectifier datasheet, Vishay (document 88503, 29-Apr-2020)", "url": "https://www.vishay.com/docs/88503/1n4001.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Vishay datasheet 88503, page 4, DO-41: body 4.1 to 5.2 mm long and 2.0 to 2.7 mm thick, wire 0.71 to 0.86 mm. The band at K: page 1. The legs are drawn 10.16 mm apart (four breadboard holes), in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The short surge of 30 A (page 1) has no limit name. The label of forwardVolts in the app speaks of a light that is lit, which does not suit a diode."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The 0.8 V at 0.1 A are read from the typical curve on page 3 (Fig. 4). The short surge of 30 A (page 1) has no limit name. The label of forwardVolts in the app speaks of a light that is lit, which does not suit a diode."}
 }

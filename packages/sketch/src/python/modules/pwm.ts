@@ -46,7 +46,13 @@ interface Slice {
   pins: Set<Pin>;
 }
 
+/** Microseconds until a program that writes only small numbers hears about it. */
+const PATIENCE = 500_000;
+
 class PicoPwm extends Pwm {
+  /** The largest number that the program wrote, and whether somebody looks at it later. */
+  private most = 0;
+  private asked = false;
   private slice(m: Runner): Slice {
     const all = m.keep('slices', () => new Map<number, Slice>());
     const n = (this.pin.n >> 1) & 7;
@@ -104,7 +110,14 @@ class PicoPwm extends Pwm {
   }
   setU16(m: Runner, v: number): void {
     const share = Math.max(0, Math.min(65535, v));
-    if (v > 0 && v <= 255 && m.mine) m.world.note(`pwm small ${this.pin.n}`, `duty_u16 0 ile 65535 arasında bir sayı alır. ${v} neredeyse hiç demektir: yarısı için 32768 yaz.`, `duty_u16 takes a number from 0 to 65535. ${v} is next to nothing: write 32768 for half.`);
+    this.most = Math.max(this.most, v);
+    // A light that gets brighter bit by bit begins this small too. Only a program that stays there means something else.
+    if (v > 0 && v <= 255 && m.mine && !this.asked) {
+      this.asked = true;
+      m.at(m.time + PATIENCE, () => {
+        if (this.most <= 255) m.world.note(`pwm small ${this.pin.n}`, `duty_u16 0 ile 65535 arasında bir sayı alır. ${v} neredeyse hiç demektir: yarısı için 32768 yaz.`, `duty_u16 takes a number from 0 to 65535. ${v} is next to nothing: write 32768 for half.`);
+      });
+    }
     this.ask(m, (s) => Math.round((share * s.steps) / 65535));
   }
   ns(m: Runner): number {

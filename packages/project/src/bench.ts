@@ -3,7 +3,7 @@ import { buildChip, type Chip, type Turn } from './chips.ts';
 import { currentLimit, diodesOf, isCoupler, ledLimit, ledsOf, legsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import type { Fed } from './feed.ts';
-import { buttonsOf } from './grips.ts';
+import { buttonsOf, resetsOf } from './grips.ts';
 import { Block, Brake, Capacitor, Coil, Contact, Curve, junction, Line, Reader, Store, type Part } from './flow.ts';
 import { clamp, Equations, Links } from './math.ts';
 import { buildNets, pinKey, type Net } from './nets.ts';
@@ -122,6 +122,13 @@ function unlike(uid: string): number {
 
 /** Two ways, of which one is always closed. */
 export const isTwoWay = (item: Item): boolean => item.contacts?.length === 2 && item.contacts[0]![0] === item.contacts[1]![0];
+/** The contacts that conduct while a hand does this. */
+export const closedOf = (item: Item, hand: Hands | undefined): number[] => {
+  const held = hand?.closed ?? [];
+  if (isTwoWay(item)) return [held.length ? 1 : 0];
+  const rests = item.closedAtRest;
+  return rests ? item.contacts!.flatMap((_, i) => (rests.includes(i) !== held.includes(i) ? [i] : [])) : held;
+};
 export const isKnob = (item: Item): boolean => !!item.contacts && typeof propOf(item, undefined, 'ohms') === 'number';
 /** The two ends of the coil of a bare relay. */
 const coilOf = (item: Item) => (item.contacts && item.limits.coilOhms ? item.pins.filter((p) => !item.contacts!.flat().includes(p.id)) : []);
@@ -431,13 +438,23 @@ export class Bench {
     }
   }
 
-  /** Counts how often the hands changed, for those who remember what is connected. */
-  version = 0;
+  /** Counts how often that changes which a signal reaches, for those who remember what is connected. */
+  get version(): number {
+    if (this.links.length) {
+      const now = this.links.map((c) => c.linked!()).join();
+      if (now !== this.linked) [this.linked, this.turns] = [now, this.turns + 1];
+    }
+    return this.turns;
+  }
+  private turns = 0;
+  /** Chips that let a signal through, such as a 74HCT125, and which of their gates are open. */
+  private readonly links: Chip[] = [];
+  private linked = '';
 
   /** What the person does now. */
   setHands(hands: AllHands): void {
     this.hands = hands;
-    this.version++;
+    this.turns++;
     this.short = undefined;
     this.lost = false;
     for (const f of this.follow) f();
@@ -645,7 +662,7 @@ export class Bench {
 
   /**
    * Pins that a signal at this pin reaches: over wires, resistors as they stand in signal lines, closed
-   * contacts and level shifters. A line that carries a supply or ground passes nothing on.
+   * contacts, level shifters and gates that only copy. A line that carries a supply or ground passes nothing on.
    */
   reach(uid: string, pin: string): readonly End[] {
     if (this.reachedAt !== this.version) {
@@ -676,13 +693,14 @@ export class Bench {
 
   /** Pins of the same part to which a signal goes on. */
   private passes({ uid, props }: Placed, item: Item, pin: string): string[] {
+    const chip = this.links.find((c) => c.uid === uid);
+    if (chip) return chip.links!(pin);
     if (item.works?.as === 'level-shifter') {
       const [high, low] = [jobOf(item.works, 'high'), jobOf(item.works, 'low')];
       return [low[high.indexOf(pin)], high[low.indexOf(pin)]].filter((id) => id !== undefined);
     }
     if (hasContacts(item)) {
-      const closed = isTwoWay(item) ? [this.hands.get(uid)?.closed?.length ? 1 : 0] : (this.hands.get(uid)?.closed ?? []);
-      return closed.flatMap((i) => (item.contacts![i]?.includes(pin) ? item.contacts![i]!.filter((id) => id !== pin) : []));
+      return closedOf(item, this.hands.get(uid)).flatMap((i) => (item.contacts![i]?.includes(pin) ? item.contacts![i]!.filter((id) => id !== pin) : []));
     }
     const ohms = item.category === 'passive' && item.pins.length === 2 ? propOf(item, props, 'ohms') : undefined;
     return typeof ohms === 'number' && ohms <= 10_000 ? item.pins.filter((p) => p.id !== pin).map((p) => p.id) : [];
@@ -728,6 +746,8 @@ export class Bench {
         if (high) button.volts = logic;
         this.follow.push(() => (button.passes = this.pressed(uid, pin) ? 1 / CONTACT_OHMS : 0));
       }
+      // A resistor on the board holds the reset pin at 1.
+      for (const pin of resetsOf(item)) if (wired(pin) && !dead) line(uid, pin, ground.id, BUTTON_OHMS).volts = limit('logicVolts') ?? 3.3;
       if (over?.pin !== undefined && !dead) {
         // What the board and everything on its pins need comes in here.
         const load = { amps: over.amps };
@@ -833,7 +853,7 @@ export class Bench {
     else if (item.contacts) {
       const lines = item.contacts.map((pair) => line(uid, ...pair, CONTACT_OHMS));
       this.follow.push(() => {
-        const closed = isTwoWay(item) ? [hand().closed?.length ? 1 : 0] : (hand().closed ?? []);
+        const closed = closedOf(item, hand());
         lines.forEach((l, i) => (l.passes = closed.includes(i) ? 1 / CONTACT_OHMS : 0));
       });
     }
@@ -875,6 +895,7 @@ export class Bench {
         follow: (moved) => void this.follow.push(moved),
       });
       if (chip) this.chips.push(chip);
+      if (chip?.links) this.links.push(chip);
       if (chip?.share) this.shares.set(uid, () => chip.share!());
       if (item.works.as === 'stepper') return;
     }

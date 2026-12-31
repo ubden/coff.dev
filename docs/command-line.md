@@ -61,7 +61,7 @@ The steps follow each other, and the circuit goes on running between them:
 | Field | Meaning |
 |---|---|
 | `name` | What the step is called in the report |
-| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor |
+| `hold` | What hands do from now on: `true` presses a button, `false` lets it go, `0` to `1` turns a knob, `{ "celsius": 30 }` changes what is around a sensor, `{ "pressed": ["RESET"] }` holds a button of a board |
 | `send` | Typed into the serial window |
 | `run` | Seconds that go by, 60 at most in a step |
 | `said`, `unsaid` | Texts the program printed, or did not print, since the last step |
@@ -70,6 +70,8 @@ The steps follow each other, and the circuit goes on running between them:
 | `degrees`, `rpm`, `sounds` | `{ "motor": [least, most] }`. `sounds` is in hertz; `false` stands for silence |
 | `shows` | Text on a display for letters |
 | `drawn`, `changed` | `{ "oled": [5, 40] }`: percent of the dots that are not the ground; displays with another picture than before |
+| `visit`, `page` | `{ "address": "http://192.168.1.100/" }`: a phone opens this address, and `page` stands in the answer. It is in the WiFi at home unless `network` and `password` name one that a board opened; `method` and `body` send a form |
+| `noted` | Words of a warning or a note that belongs to this step, for example `gets no power` after a switch was opened. All others make the test fail |
 | `looks` | `{ "oled": "oled.png" }`: the picture on a display is the one in the file. `coff test --update` writes the files anew |
 
 A test also fails without any promise when the wiring check warns, a part carries too much, the supply is shorted or the program has a mistake.

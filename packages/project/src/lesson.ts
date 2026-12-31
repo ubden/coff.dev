@@ -48,6 +48,22 @@ export interface Check {
   drawn?: Record<string, Range>;
   /** Displays with another picture than at the last check. */
   changed?: string[];
+  /** Words from notes or warnings that belong to this moment, in either language: a wire that was pulled off on purpose, a part that burns out. All others are mistakes. */
+  noted?: string | string[];
+  /** The phone opens this address after joining the network, and `page` stands in the answer. */
+  visit?: Visit;
+  page?: string | string[];
+}
+
+/** A page that the phone opens. Without a network it is in the one at home. */
+export interface Visit {
+  address: string;
+  /** A network that a board opened. */
+  network?: string;
+  password?: string;
+  method?: string;
+  /** What a form sends, `name=Ada&age=9`. */
+  body?: string;
 }
 
 /** What a lesson can be about, and how much somebody has to know before it. The list of the app can be filtered by both. */
@@ -117,6 +133,7 @@ export function validateLesson(lesson: Lesson, items: Items): string[] {
   lesson.check?.forEach((c, i) => {
     if (!(c.run > 0 && c.run <= 60)) bad(`check ${i + 1} has to run for some seconds, 60 at most`);
     const named = [c.hold, c.lit, c.volts, c.milliamps, c.hertz, c.degrees, c.rpm, c.sounds, c.shows, c.drawn].flatMap((o) => Object.keys(o ?? {})).concat(c.changed ?? []);
+    if (c.visit ? !/^https?:\/\/\S+$/.test(c.visit.address) : c.page !== undefined) bad(`check ${i + 1} needs an address for the phone, such as "visit": {"address": "http://192.168.1.100/"}`);
     for (const name of named) if (!uids.has(name.split('.')[0]!)) bad(`check ${i + 1} looks at "${name}", which is not on the desk`);
   });
   if (lesson.code) checkCode(lesson.code, lesson.language, bad);

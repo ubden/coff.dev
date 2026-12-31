@@ -242,6 +242,7 @@ describe('checkProject', () => {
     ['a light with a switch in the minus wire', ['led-no-resistor'], { u: 'uno', s: 'press', d: 'led' }, 'u.5V-d.A d.K-s.1 s.3-u.GND1'],
     ['two lights in a row without a resistor', ['led-no-resistor'], { b: 'battery', c: 'led', d: 'led' }, 'b.PLUS-c.A c.K-d.A d.K-b.MINUS'],
     ['two blue lights in a row on 5 V', ['led-dim'], { u: 'uno', r: 'resistor', c: { item: 'led', props: { color: 'blue' } }, d: { item: 'led', props: { color: 'blue' } } }, 'u.5V-r.1 r.2-c.A c.K-d.A d.K-u.GND1'],
+    ['a light held by a transistor with a resistor at its foot', [], { b: 'battery', q: 'npn', r: ohm(330), p: ohm(100000), d: 'led' }, 'b.PLUS-d.A d.K-q.C q.E-r.1 r.2-b.MINUS b.PLUS-p.1 p.2-q.B'],
     ['a light on the wiper of a knob', ['led-no-resistor'], { u: 'uno', p: 'knob', d: 'led' }, 'u.5V-p.1 p.3-u.GND1 p.2-d.A d.K-u.GND1'],
     ['a light with a small resistor behind a switch', ['led-current'], { b: 'battery', s: 'slide', r: ohm(47), d: 'led' }, 'b.PLUS-s.2 s.1-r.1 r.2-d.A d.K-b.MINUS'],
     ['a light from 5V to a pin', ['led-no-resistor'], { u: 'uno', d: 'led' }, 'u.5V-d.A d.K-u.D2'],

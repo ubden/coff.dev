@@ -39,6 +39,9 @@ export interface Chip {
   /** Second at which it wants to do something by itself. */
   alarm: number;
   ring?(): void;
+  /** Pins to which the signal at this one goes on just now, for a chip with gates that only copy. `linked`: which of them are open. */
+  links?(pin: string): string[];
+  linked?(): string;
   /** Everything in its memory that decides how it acts on the circuit. Without it that is all of it. */
   mark?(): string;
   /** How much of its supply current it takes now, from 0 to 1. Without it that is always all of it. */
@@ -299,6 +302,12 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
       from: from.map((pin) => (pin.startsWith('.') ? pin : place(pin))),
       work: gate[name],
     }));
+    const copies = Object.entries(works.gates!).flatMap(([out, [name, from]]) => (name === 'copy' && !out.startsWith('.') && !from!.startsWith('.') && !inverts.has(out) && !inverts.has(from!) ? [{ out, from: from!, free: frees.filter((f) => f.outs.includes(out)).map((f) => f.at) }] : []));
+    if (copies.length) {
+      const open = ({ free }: (typeof copies)[number]): boolean => chip.bits[0]! && !free.some((i) => chip.bits[i]);
+      chip.links = (pin) => copies.flatMap((c) => (c.from === pin && open(c) ? [c.out] : c.out === pin && open(c) ? [c.from] : []));
+      chip.linked = () => copies.map((c) => Number(open(c))).join('');
+    }
     return () => all.forEach((g) => g.set(g.work(g.from.map((i) => (typeof i === 'string' ? !!inner.get(i) : bit(i))))));
   };
 

@@ -5,6 +5,20 @@ const ESP = 'espressif/esp32-devkitc-v4';
 const NODE = 'nodemcu/devkit-v1';
 const lines = (t: Trial): string[] => t.text.split('\n');
 
+describe('ledcFade', () => {
+  it('changes the light alone while the program goes on, and says when it is there', () => {
+    const t = new Trial({ u: ESP, r: 'generic/resistor' }, ['u:GPIO4 r:1', 'r:2 u:GND1'], 'void there() { Serial.println("there"); }\nvoid setup() { Serial.begin(115200); ledcAttach(4, 5000, 8); ledcFadeWithInterrupt(4, 0, 255, 1000, there); Serial.println("go"); }\nvoid loop() {}');
+    const share = () => (t.board.hands.get('GPIO4') as { duty: number }).duty;
+    t.run(0.25);
+    expect(share()).toBeCloseTo(0.25, 1);
+    t.run(0.5);
+    expect(share()).toBeCloseTo(0.75, 1);
+    expect(lines(t)).toEqual(['go']);
+    t.run(0.3);
+    expect(lines(t)).toEqual(['go', 'there']);
+  });
+});
+
 describe('deep sleep', () => {
   const SLEEPER = `
 #define uS_TO_S_FACTOR 1000000ULL  /* Conversion factor for micro seconds to seconds */

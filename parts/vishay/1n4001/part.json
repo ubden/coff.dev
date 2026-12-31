@@ -17,7 +17,8 @@
     {"use": "diode", "id": "body", "at": [5.68, 1.55], "span": 10.16, "kind": "small", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "Akımı çizginin olduğu tarafa doğru geçirir, geri yönde durdurur. 1N4007 ile aynı görünür; aradaki fark dayandığı gerilimdir, onu üstündeki yazıdan anlarsın.", "en": "It lets current flow towards the line and stops it the other way. It looks the same as a 1N4007; the difference is the voltage it survives, and only the print tells you."}}
   ],
   "limits": {
-    "forwardVolts": {"value": 1.1, "source": "datasheet", "where": "page 2, Electrical Characteristics, maximum instantaneous forward voltage at 1.0 A", "when": {"tr": "İçinden 1 A geçerken en çok. 0,1 A geçerken yaklaşık 0,8 V.", "en": "At most, while 1 A flows. While 0.1 A flows it is about 0.8 V."}},
+    "forwardVolts": {"value": 0.8, "source": "datasheet", "where": "page 3, Fig. 4, typical instantaneous forward characteristics at 0.1 A", "when": {"tr": "İçinden 0,1 A geçerken yaklaşık. 1 A geçerken en çok 1,1 V.", "en": "About, while 0.1 A flows. At most 1.1 V while 1 A flows."}},
+    "forwardMilliamps": {"value": 100, "source": "datasheet", "where": "page 3, Fig. 4; the maximum of 1.1 V at 1.0 A is on page 2"},
     "forwardMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, Maximum Ratings, average forward rectified current (legs 9.5 mm long, air at 75 °C)", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
     "reverseVoltsMax": {"value": 50, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum DC blocking voltage, 1N4001", "when": {"tr": "Kesin üst sınırdır. Aynı seride 1N4007 1000 V'a dayanır.", "en": "The absolute upper edge. In the same series the 1N4007 survives 1000 V."}}
   },

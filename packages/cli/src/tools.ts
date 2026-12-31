@@ -50,7 +50,7 @@ const FILE = { type: 'string', description: 'Path of a circuit inside the folder
 const STEP = {
   type: 'object',
   description:
-    'One step of a test. "hold": what hands do from now on, by part: true presses or flips, false lets go, 0 to 1 turns a knob or lights up an LDR, {"celsius": 30} or {"lux": 5} changes what is around a sensor; describe_part tells what a part understands. "send": typed into the serial window. "run": seconds that go by. After that: "said"/"unsaid": texts the program did or did not print since the last step; "lit": {"led": true, "strip.0": "#ff0000"}; "volts", "milliamps", "hertz": {"uno.D9": [least, most]}; "degrees", "rpm", "sounds" (Hz or false): {"motor": [least, most]}; "shows": text on a display; "changed": displays with another picture than before.',
+    'One step of a test. "hold": what hands do from now on, by part: true presses or flips, false lets go, 0 to 1 turns a knob or lights up an LDR, {"celsius": 30} or {"lux": 5} changes what is around a sensor; describe_part tells what a part understands. "send": typed into the serial window. "run": seconds that go by. After that: "said"/"unsaid": texts the program did or did not print since the last step; "lit": {"led": true, "strip.0": "#ff0000"}; "volts", "milliamps", "hertz": {"uno.D9": [least, most]}; "degrees", "rpm", "sounds" (Hz or false): {"motor": [least, most]}; "shows": text on a display; "changed": displays with another picture than before. "visit": {"address": "http://192.168.4.1/", "network": "Lamp", "password": "12345678"}: a phone joins the network (without one the WiFi at home) and opens the page, and "page" is text on it. "noted": words of a warning that belongs there.',
 };
 
 /** The tools for assistants. Files stay inside `folder`. */

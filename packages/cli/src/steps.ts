@@ -14,6 +14,9 @@ const number = (v: unknown): v is number => typeof v === 'number' && Number.isFi
 const texts = (v: unknown): boolean => typeof v === 'string' || (Array.isArray(v) && v.every((x) => typeof x === 'string'));
 const range = (v: unknown): boolean => Array.isArray(v) && v.length === 2 && v.every(number) && v[0]! <= v[1]!;
 
+const VISIT = ['address', 'network', 'password', 'method', 'body'];
+const isVisit = (v: unknown): boolean => typeof v === 'object' && v !== null && Object.entries(v).every(([key, x]) => VISIT.includes(key) && typeof x === 'string') && /^https?:\/\/\S+$/.test((v as { address?: string }).address ?? '');
+
 type Names = 'none' | 'part' | 'pin' | 'light';
 /** What each word of a step may hold, and whether it names parts or pins. */
 const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [tr: string, en: string] }> = {
@@ -31,6 +34,9 @@ const WORDS: Record<string, { fits: (v: unknown) => boolean; names: Names; as: [
   sounds: { fits: (v) => v === false || range(v), names: 'part', as: ['false ya da [en az, en çok]', 'false or [least, most]'] },
   shows: { fits: texts, names: 'part', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   drawn: { fits: range, names: 'part', as: ['[en az, en çok]', '[least, most]'] },
+  noted: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
+  visit: { fits: isVisit, names: 'none', as: ['{"address": "http://192.168.1.100/"} gibi bir nesne. Kartın kendi ağı için "network" ve "password", form için "method" ve "body" eklenir', 'an object such as {"address": "http://192.168.1.100/"}. Add "network" and "password" for a network of the board, "method" and "body" for a form'] },
+  page: { fits: texts, names: 'none', as: ['bir yazı ya da yazı listesi', 'a text or a list of texts'] },
   looks: { fits: (v) => typeof v === 'string' && /\.png$/i.test(v), names: 'part', as: ['bir PNG dosyasının adı', 'the name of a PNG file'] },
 };
 
@@ -74,6 +80,7 @@ export function readSteps(data: unknown, called: Called, lang: Lang): { steps: S
         else if (typeof does === 'string') bad(`${who}: ${does}`);
         else hands[uid!] = does!;
       }
+    if (words.page !== undefined && words.visit === undefined) bad(t('"page" için "visit" gerekir: telefon hangi adresi açacak', '"page" needs "visit": which address does the phone open'));
     if (changed !== undefined && !(Array.isArray(changed) && changed.every((x) => typeof x === 'string'))) bad(t('"changed" parça adlarından bir liste olmalı', '"changed" has to be a list of names of parts'));
     else for (const who of (changed ?? []) as string[]) if (called.part(who) === undefined) nobody(who);
     return {

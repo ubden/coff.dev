@@ -217,6 +217,8 @@ export interface Item {
   joined?: string[][];
   /** Pairs of pins that a button, a switch or a knob connects: ["2", "1"] and ["2", "3"] for a switch with three legs. */
   contacts?: [string, string][];
+  /** Places in `contacts` that are closed as long as nobody touches the button, and open while it is held: [0] for an emergency stop. */
+  closedAtRest?: number[];
   /** Light, heat or something else changes the resistance between the two legs. At least two steps, from one end to the other. */
   varies?: { what: Text; steps: { label: Text; ohms: number; /** For light. */ lux?: number }[]; source: string };
   /** What a person can change around the item while the power is on: how warm it is, how far the wall is. */

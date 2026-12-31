@@ -136,9 +136,10 @@ void setup() {
   if (! rtc.begin()) { Serial.println("Couldn't find RTC"); while (1) delay(10); }
   if (! rtc.initialized() || rtc.lostPower()) { Serial.println("RTC is NOT initialized, let's set the time!"); rtc.adjust(DateTime(2026, 2, 28, 23, 59, 59)); }
   rtc.start();
+  // As it comes, the chip gives out its 32768 Hz on this pin.
+  rtc.deconfigureAllTimers();
   pinMode(4, INPUT_PULLUP);
   attachInterrupt(digitalPinToInterrupt(4), ring, FALLING);
-  rtc.deconfigureAllTimers();
   rtc.enableCountdownTimer(PCF8523_FrequencySecond, 2);
 }
 void loop() {

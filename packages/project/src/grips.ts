@@ -53,6 +53,9 @@ export function pressed(item: Item): number[] {
 /** Pins that buttons on a board connect to ground, and whether a resistor next to them pulls them up. With `high` it is the other way round. */
 export const buttonsOf = (item: Item): { pin: string; pulled: boolean; high: boolean }[] => itemGrips(item).flatMap(({ pin, pulled = false, high = false }) => (pin === undefined ? [] : [{ pin, pulled, high }]));
 
+/** Pins of a board that stop its program at 0 and start it from the beginning when they are let go. */
+export const resetsOf = (item: Item): string[] => (item.kind === 'board' ? item.pins.flatMap((p) => (p.kind === 'control' && /^(ICSP_)?(N?RST|RESET|EN|RUN|3V3_EN)(_?\d)?$/i.test(p.id) ? [p.id] : [])) : []);
+
 /** What a key of the keyboard can press on an item. */
 export const keysOf = (item: Item, props: PropValues = {}): Grip[] => itemGrips(item, props).filter((g) => g.does === 'press' || g.does === 'flip' || g.does === 'feel');
 

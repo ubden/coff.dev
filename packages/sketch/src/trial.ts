@@ -1,10 +1,17 @@
 import { limitOf, type Item } from '@coff/catalog';
-import { Bench, Called, isFlat, isPulse, ledsOf, legsOf, overloadText, Supply, waveOf, type Check, type Hands, type Items, type Lesson, type Picture, type Range, type Solved } from '@coff/project';
+import { Bench, Called, isFlat, isPulse, ledsOf, legsOf, overloadText, Supply, waveOf, type Check, type Hands, type Items, type Lesson, type Picture, type Range, type Solved, type Visit, type Wave } from '@coff/project';
+import type { Program } from './engine.ts';
+import { fromBytes, toBytes } from './lex.ts';
+import type { Exchange } from './net-ask.ts';
+import { HOME_NAME, HOME_PASSWORD } from './net.ts';
 import { build, Rig } from './rig.ts';
 
 /** The mean of this many seconds is what somebody sees and what a meter shows. */
 const BLINK_OF_AN_EYE = 0.02;
 const LIT_AMPS = 2e-4;
+/** Seconds a phone needs to join a network, and those between two looks at a page that comes in. */
+const JOINING = 0.5;
+const COMES_IN = 0.01;
 
 const list = <T>(v: T | T[] | undefined): T[] => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 
@@ -27,9 +34,15 @@ export class Trial {
   private readonly items: Items;
   private hands = new Map<string, Hands>();
   private supply: Supply;
-  private printed = 0;
+  /** The programs of the boards, and those whose board has power. */
+  private readonly programs = new Map<string, Program>();
+  private readonly awake = new Set<string>();
+  /** Words of notes that are no mistake now, and those of them that came. */
+  private expected: string[] = [];
+  private readonly came = new Set<string>();
   private pictures = new Map<string, string>();
   private readonly told = new Set<string>();
+  private begun = false;
 
   constructor(lesson: Pick<Lesson, 'project' | 'code' | 'language'>, items: Items, lang: 'tr' | 'en' = 'en', { patience = Infinity }: TrialOptions = {}) {
     this.lesson = lesson;
@@ -41,7 +54,6 @@ export class Trial {
     const t = this.say;
     this.supply = new Supply(project, items);
     this.rig = new Rig(new Bench(project, items, this.hands, undefined, { fed: this.supply.fed }));
-    this.feed();
     for (const placed of project.items) {
       const item = items.get(placed.item);
       const code = placed.code ?? lesson.code?.[lang];
@@ -49,9 +61,13 @@ export class Trial {
       const { program, problem } = build(code, item, placed.code === undefined ? lesson.language : placed.language);
       const name = this.called.name(placed.uid);
       if (problem) this.problems.push(t(`${name} programı kabul etmiyor. Satır ${problem.line}: ${problem.text.tr}`, `${name} does not take its program. Line ${problem.line}: ${problem.text.en}`));
-      else if (!this.supply.has(placed.uid)) this.problems.push(t(`${name} güç almıyor`, `${name} gets no power`));
-      else this.rig.load(placed.uid, program);
+      else this.programs.set(placed.uid, program);
     }
+  }
+
+  /** The power comes when the first hands are where they belong: a door that is closed at the beginning must not set off the alarm. */
+  private begin(): void {
+    if (!this.begun) this.feed();
   }
 
   private readonly say = (tr: string, en: string): string => (this.lang === 'tr' ? tr : en);
@@ -75,12 +91,24 @@ export class Trial {
 
   /** Boards on a battery follow its voltage. */
   private feed(): void {
+    this.begun = true;
+    // What was before counts no more.
+    this.rig.bench.run(1e-6);
+    this.rig.bench.look();
     for (let i = 0; i < 4 && this.supply.look(this.rig.bench.look(), (uid, amps) => this.rig.bench.load(uid, amps)); i++)
       this.rig.move(new Bench(this.lesson.project, this.items, this.hands, this.rig.bench, { fed: this.supply.fed }));
+    for (const [uid, program] of this.programs) {
+      const on = this.supply.has(uid);
+      if (on === this.awake.has(uid)) continue;
+      this.rig.load(uid, on ? program : undefined);
+      if (on) this.awake.add(uid);
+      else this.awake.delete(uid);
+    }
   }
 
   /** Lets the time go on, and looks at the end of it. */
   run(seconds: number): Solved {
+    this.begin();
     const { bench } = this.rig;
     this.pass(Math.max(0, seconds - BLINK_OF_AN_EYE));
     bench.look();
@@ -100,23 +128,40 @@ export class Trial {
   }
 
   private complain(seen: Solved): void {
-    const t = this.say;
     const { lang, called: { name } } = this;
-    const once = (what: string) => {
-      if (!this.told.has(what)) this.problems.push(what);
-      this.told.add(what);
+    const once = (tr: string, en: string, key = en) => {
+      if (this.told.has(key)) return;
+      this.told.add(key);
+      const wanted = this.expected.filter((words) => en.includes(words) || tr.includes(words));
+      for (const words of wanted) this.came.add(words);
+      if (!wanted.length) this.problems.push(lang === 'tr' ? tr : en);
     };
-    if (seen.short) once(t(`kısa devre: ${name(seen.short.uid)} ${seen.short.pin}`, `short circuit at ${name(seen.short.uid)} ${seen.short.pin}`));
-    else if (!seen.settled) once(t('devre durulmuyor, bu yüzden hesaplanamıyor', 'the circuit does not come to rest'));
-    for (const o of seen.overloads) if (!this.told.has(`${o.uid} ${o.kind} ${o.pin}`)) (this.told.add(`${o.uid} ${o.kind} ${o.pin}`), this.problems.push(`${name(o.uid)}: ${overloadText(o, lang)}`));
+    if (seen.short) once(`kısa devre: ${name(seen.short.uid)} ${seen.short.pin}`, `short circuit at ${name(seen.short.uid)} ${seen.short.pin}`);
+    else if (!seen.settled) once('devre durulmuyor, bu yüzden hesaplanamıyor', 'the circuit does not come to rest');
+    for (const o of seen.overloads) once(`${name(o.uid)}: ${overloadText(o, 'tr')}`, `${name(o.uid)}: ${overloadText(o, 'en')}`, `${o.uid} ${o.kind} ${o.pin}`);
+    for (const uid of this.programs.keys()) if (!this.awake.has(uid)) once(`${name(uid)} güç almıyor`, `${name(uid)} gets no power`);
     for (const c of this.rig.controllers) {
-      if (c.problem) once(t(`${name(c.uid)} durdu. Satır ${c.problem.line}: ${c.problem.text.tr}`, `${name(c.uid)} stopped. Line ${c.problem.line}: ${c.problem.text.en}`));
-      for (const n of c.notes.values()) once(t(`${name(c.uid)}, satır ${n.line}: ${n.text.tr}`, `${name(c.uid)}, line ${n.line}: ${n.text.en}`));
+      if (c.problem) once(`${name(c.uid)} durdu. Satır ${c.problem.line}: ${c.problem.text.tr}`, `${name(c.uid)} stopped. Line ${c.problem.line}: ${c.problem.text.en}`);
+      for (const n of c.notes.values()) once(`${name(c.uid)}, satır ${n.line}: ${n.text.tr}`, `${name(c.uid)}, line ${n.line}: ${n.text.en}`);
     }
     for (const { uid } of this.lesson.project.items) {
       const { advice } = this.rig.wiring.device(uid) ?? {};
-      if (advice) once(`${name(uid)}: ${advice[lang]}`);
+      if (advice) once(`${name(uid)}: ${advice.tr}`, `${name(uid)}: ${advice.en}`);
     }
+  }
+
+  /** The phone joins a network and opens a page there. Gives the answer, once it is all there. */
+  private visit({ address, network = HOME_NAME, password = network === HOME_NAME ? HOME_PASSWORD : '', method, body }: Visit): Exchange {
+    const { net, bench } = this.rig;
+    const { phone } = net;
+    if (net.standing(phone, bench.time) !== 'joined' || phone.wish?.name !== network) {
+      net.joins(phone, network, password, bench.time, JOINING);
+      // The board may still have to open its network.
+      for (let i = 0; i < 20 && net.standing(phone, this.rig.bench.time) !== 'joined'; i++) this.pass(JOINING);
+    }
+    const x = net.ask(phone, { address, method, body: body && toBytes(body), ...(body !== undefined && { headers: [['Content-Type', 'application/x-www-form-urlencoded']] }) }, this.rig.bench.time);
+    for (let i = 0; i < 1000 && !x.look(this.rig.bench.time).done && !this.late; i++) this.pass(COMES_IN);
+    return x;
   }
 
   /** Does what a check says and tells what is not as it promises. */
@@ -126,16 +171,26 @@ export class Trial {
     const partOf = (name: string) => this.partOf(name);
     const uidOf = (name: string) => partOf(name)[0];
     if (check.hold) this.hold(Object.fromEntries(Object.entries(check.hold).map(([name, hands]) => [uidOf(name), hands])));
+    this.begin();
     if (check.send !== undefined) for (const c of this.rig.controllers) c.send(check.send);
     const { bench, wiring } = this.rig;
     const watched = Object.keys(check.hertz ?? {});
     const trace = watched.length ? bench.record(watched.map(partOf)) : undefined;
     const from = bench.time;
+    this.expected = list(check.noted);
+    this.came.clear();
+    const page = check.visit && this.visit(check.visit);
     const seen = this.run(check.run);
     bench.stopRecording();
+    for (const words of this.expected) if (!this.came.has(words)) bad(t(`"${words}" uyarısı gelmedi`, `there was no note with "${words}"`));
+    this.expected = [];
+    if (page) {
+      const body = fromBytes(page.reader.body);
+      if (page.trouble) bad(t(`telefon ${check.visit!.address} adresinden sayfa alamadı (${page.trouble})`, `the phone got no page from ${check.visit!.address} (${page.trouble})`));
+      else for (const words of list(check.page)) if (!body.includes(words)) bad(t(`"${words}" sayfada yok: ${JSON.stringify(body.slice(0, 300))}`, `"${words}" is not on the page: ${JSON.stringify(body.slice(0, 300))}`));
+    }
 
-    const said = this.text.slice(this.printed);
-    this.printed = this.text.length;
+    const said = this.rig.controllers.map((c) => c.news()).join('');
     let at = 0;
     for (const words of list(check.said)) {
       const found = said.indexOf(words, at);
@@ -153,7 +208,7 @@ export class Trial {
     for (const [name, want] of Object.entries(check.lit ?? {})) this.light(name, want, seen, bad);
     for (const [name, range] of Object.entries(check.volts ?? {})) within(name, seen.volts(...partOf(name)) ?? this.alone(...partOf(name)), range, ' V');
     for (const [name, range] of Object.entries(check.milliamps ?? {})) within(name, seen.amps(...partOf(name)) * 1000, range, ' mA');
-    watched.forEach((name, i) => within(name, waveOf(trace!, (k) => trace!.volts(i, k), from, bench.time)?.hertz ?? 0, check.hertz![name]!, ' Hz'));
+    watched.forEach((name, i) => within(name, hertzOf(waveOf(trace!, (k) => trace!.volts(i, k), from, bench.time)), check.hertz![name]!, ' Hz'));
     for (const [uid, range] of Object.entries(check.degrees ?? {})) within(uid, bench.turn(uidOf(uid))?.shows, range, '°');
     for (const [uid, range] of Object.entries(check.rpm ?? {})) within(uid, bench.turn(uidOf(uid))?.perMinute, range, t(' devir/dakika', ' turns a minute'));
     for (const [uid, range] of Object.entries(check.sounds ?? {})) {
@@ -219,13 +274,17 @@ function anodeOf(item: Item | undefined, seen: Solved, uid: string): string | un
   return undefined;
 }
 
+/** Waves in a second. Two of them are enough to tell, however slow they are. */
+const hertzOf = (wave: Wave | undefined): number => wave?.hertz ?? (wave?.rises.length === 2 ? 1 / (wave.rises[1]! - wave.rises[0]!) : 0);
+
 /** Percent of the dots that do not have the color most of them have. */
 function drawnOn(picture: Picture | undefined): number | undefined {
   if (!picture) return undefined;
   const colors = new Map<number, number>();
   const { pixels } = picture;
   for (let i = 0; i < pixels.length; i += 4) {
-    const color = (pixels[i]! << 16) | (pixels[i + 1]! << 8) | pixels[i + 2]!;
+    // A dark dot of a display that shines by itself is one without any color: only its fourth number says so.
+    const color = (pixels[i]! << 24) | (pixels[i + 1]! << 16) | (pixels[i + 2]! << 8) | pixels[i + 3]!;
     colors.set(color, (colors.get(color) ?? 0) + 1);
   }
   return 100 * (1 - Math.max(...colors.values()) / (pixels.length / 4));
