@@ -53,7 +53,7 @@ const KNOWN: Record<string, Known> = {
   'board-stm32-bluepill': { item: 'generic/blue-pill-f103c8' },
   'wokwi-breadboard': { item: 'generic/breadboard-830' },
   'wokwi-breadboard-half': { item: 'generic/breadboard-400' },
-  'wokwi-breadboard-mini': { item: 'generic/breadboard-400' },
+  'wokwi-breadboard-mini': { item: 'generic/breadboard-170' },
   'wokwi-led': { item: 'generic/led-5mm', pins: { C: 'K' }, size: [40, 50], marks: [['A', 25, 42], ['C', 15, 42]], props: (a) => ({ color: nearest(String(a.color ?? 'red'), ['red', 'orange', 'yellow', 'green', 'blue', 'white']) ?? 'red' }) },
   'wokwi-resistor': { item: 'generic/resistor', size: [59, 11.3], marks: [['1', 0, 5.65], ['2', 58.8, 5.65]], props: (a) => ({ ohms: amount(a.value) ?? 1000 }) },
   'wokwi-pushbutton': { item: 'generic/push-button-6mm', pins: { '1.l': '1', '1.r': '2', '2.l': '3', '2.r': '4' }, size: [67, 45], marks: [['1.l', 0, 13], ['1.r', 67, 13]] },

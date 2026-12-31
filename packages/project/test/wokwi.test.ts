@@ -73,6 +73,16 @@ describe('circuits from Wokwi', () => {
     expect(project.wires).toEqual([]);
   });
 
+  it('knows the three sizes of breadboards', () => {
+    const { project, lost } = open(
+      ['wokwi-breadboard', 'wokwi-breadboard-half', 'wokwi-breadboard-mini'].map((type, i) => part(`b${i}`, type, { left: i * 700 })),
+      [['b0:1t.a', 'b1:1b.j', 'red', []], ['b1:30t.e', 'b2:17b.f', 'black', []]],
+    );
+    expect(lost).toBe(0);
+    expect(project.items.map((i) => i.item)).toEqual(['generic/breadboard-830', 'generic/breadboard-400', 'generic/breadboard-170']);
+    expect(project.wires.map((w) => [w.from[1], w.to[1]])).toEqual([['j1', 'a1'], ['f30', 'e17']]);
+  });
+
   it('uses wires where our part has another size', () => {
     const { project } = open(
       [part('bb', 'wokwi-breadboard-half'), part('r', 'wokwi-resistor')],
