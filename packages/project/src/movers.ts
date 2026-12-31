@@ -160,14 +160,17 @@ export function buildMover(kit: Kit): boolean {
         }
         return [turns, now];
       };
-      add(
-        new Reader(uid, ends, [a, b], (v) => {
-          const [turns, now] = place();
-          const volts = v[a]! - v[b]!;
-          memory.splice(0, 4, turns, now, socket.now(), volts);
-          if (chip.alarm === Infinity && (rounds(now) || rounds(volts))) chip.alarm = socket.now() + LOOK;
-        }),
-      );
+      const on = list('in')[0] === undefined ? undefined : input(list('in')[0]!);
+      const runs = () => on === undefined || bit(on);
+      let given = 0;
+      const note = () => {
+        const [turns, now] = place();
+        const volts = runs() ? given : 0;
+        memory.splice(0, 4, turns, now, socket.now(), volts);
+        if (chip.alarm === Infinity && (rounds(now) || rounds(volts))) chip.alarm = socket.now() + LOOK;
+      };
+      add(new Reader(uid, ends, [a, b], (v) => ((given = v[a]! - v[b]!), note())));
+      if (on !== undefined) [chip.react, chip.share] = [note, () => Number(runs())];
       chip.mark = () => '';
       // The reader asks for the next look as long as it turns.
       chip.ring = () => undefined;
@@ -180,14 +183,17 @@ export function buildMover(kit: Kit): boolean {
     }
     case 'ranger': {
       const trigger = input(list('trigger')[0]!);
+      const alone = list('trigger')[0] === list('echo')[0];
       // 0: ready, 1: the sound is being sent, 2: it is under way.
       memory.push(0, 0);
-      holds(list('echo')[0]!, 200, (supply) => (chip.bits[0] ? (memory[0] === 2 ? supply : 0) : undefined));
+      // One with a single pin lets go of it when it has answered, so the board can ask again.
+      holds(list('echo')[0]!, 200, (supply) => (chip.bits[0] ? (memory[0] === 2 ? supply : alone && !memory[0] ? undefined : 0) : undefined));
+      if (alone) add(new Line(uid, [list('echo')[0]!, minus], [node(list('echo')[0]!), gnd], 1e-5));
       chip.mark = () => String(memory[0]);
       chip.react = (before) => {
         if (!bit(0)) [memory[0], chip.alarm] = [0, Infinity];
-        else if (bit(trigger) && !before[trigger]) memory[1] = socket.now();
-        else if (!bit(trigger) && before[trigger] && !memory[0] && socket.now() - memory[1]! >= 9.5e-6) {
+        else if (bit(trigger) && !before[trigger]) memory[1] = alone && memory[0] ? Infinity : socket.now();
+        else if (!bit(trigger) && before[trigger] && !memory[0] && socket.now() - memory[1]! >= (alone ? 1.9e-6 : 9.5e-6)) {
           memory[0] = 1;
           chip.alarm = socket.now() + 460e-6;
         }

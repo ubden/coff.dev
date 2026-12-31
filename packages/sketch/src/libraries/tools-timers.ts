@@ -151,14 +151,19 @@ class Ultrasonic {
  public:
   Ultrasonic(uint8_t pin) : out(pin), in(pin), most(20000) { pinMode(pin, OUTPUT); }
   Ultrasonic(uint8_t trigger, uint8_t echo, unsigned long timeout = 20000) : out(trigger), in(echo), most(timeout) { pinMode(out, OUTPUT); pinMode(in, INPUT); }
-  unsigned int read(uint8_t unit = CM) {
+  unsigned long heard(unsigned long wait) {
     if (out == in) pinMode(out, OUTPUT);
     digitalWrite(out, LOW); delayMicroseconds(2);
     digitalWrite(out, HIGH); delayMicroseconds(10);
     digitalWrite(out, LOW);
     if (out == in) pinMode(in, INPUT);
-    return pulseIn(in, HIGH, most) / unit / 2;
+    return pulseIn(in, HIGH, wait);
   }
+  unsigned int read(uint8_t unit = CM) { return heard(most) / unit / 2; }
+  // The library of Seeed has the same name and class, for a sensor with one signal pin.
+  long MeasureInCentimeters(unsigned long timeout = 1000000) { return heard(timeout) / 29 / 2; }
+  long MeasureInMillimeters(unsigned long timeout = 1000000) { return heard(timeout) * 5 / 29; }
+  long MeasureInInches(unsigned long timeout = 1000000) { return heard(timeout) / 74 / 2; }
   unsigned int distanceRead(uint8_t unit = CM) { return read(unit); }
   void setTimeout(unsigned long us) { most = us; }
   void setMaxDistance(unsigned long cm) { most = cm * CM * 2; }

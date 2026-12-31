@@ -1,7 +1,7 @@
 import { drawTurning, itemLights, itemTurning } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
 import { Bench, itemGrips, type Hands, type PinHand } from '../src/index.ts';
-import { build, Desk, load, wire } from './desk.ts';
+import { build, Desk, load, made, wire } from './desk.ts';
 
 const uno = 'arduino/uno-r3';
 const hands = (h: Record<string, Hands>) => new Map(Object.entries(h));
@@ -473,5 +473,23 @@ describe('shafts that can be seen to turn', () => {
     expect(more).toBeUndefined();
     // Something on it is not round, or nobody would see it turn.
     expect(drawTurning(piece!).length).toBeGreaterThan(1);
+  });
+});
+
+describe('a motor behind a transistor on its board', () => {
+  it('turns while its signal is 1, slower with less of the time, and takes a current only then', () => {
+    const { ...fan } = load('sunon/mf40100v1-1000u-a99');
+    const pins = [...fan.pins, { ...fan.pins[0]!, id: 'SIG', kind: 'input' as const }];
+    made.set('test/fan', { ...fan, id: 'test/fan', pins, works: { ...fan.works!, pins: { plus: '+', minus: '-', in: 'SIG' } } } as typeof fan);
+    const d = new Desk(wire({ u: uno, m: 'test/fan' }, ['u:5V m:+', 'u:GND1 m:-', 'u:D9 m:SIG']));
+    const speed = (D9: PinHand) => (d.set({ D9 }, 5), d.bench.turn('m')!.perMinute!);
+    expect(speed('low')).toBe(0);
+    expect(d.set({ D9: 'low' }).amps('m', '+')).toBeCloseTo(0, 5);
+    expect(speed('high')).toBeGreaterThan(6500);
+    expect(d.set({ D9: 'high' }).amps('m', '+')).toBeGreaterThan(0.05);
+    const slow = speed({ hertz: 490, duty: 0.85 });
+    expect(slow).toBeGreaterThan(4900);
+    expect(slow).toBeLessThan(6500);
+    expect(speed('low')).toBe(0);
   });
 });

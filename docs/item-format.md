@@ -126,7 +126,7 @@ A MOSFET between shut and open follows a square law: nothing flows below `thresh
 - `gives`: for a `sensor`, what each output does for each value of the surroundings, for example 10 mV for each degree. Points in between are worked out.
 - Next to the values an output in `gives` can have `sinks` (resistance while it pulls to ground), `holds` and `rests` (seconds that it stays at its largest value, then seconds in which it notices nothing) `swings` (times a second that it goes to its first value and back) and `snaps` (it jumps between two values and keeps the one it has in between).
 - `turns`: for motors, how far and how fast they turn, and which pulse means which angle.
-- `spins`: for a `motor`, turns a minute without a load at some voltages. The first pair has 0 turns and is the voltage at which the motor just stands still.
+- `spins`: for a `motor`, turns a minute without a load at some voltages. The first pair has 0 turns and is the voltage at which the motor just stands still. A motor on a module whose signal pin switches it through a transistor names that pin in `pins` as `in`.
 - `light`: for a `photodiode` or a `solar` panel, microamperes at some values of lux. A panel also has `volts`: what it reaches in its brightest light when nothing is connected.
 - `sizes` and `amps`: for a `step-driver`, the parts of a step for each setting of its pins, and the current that the knob on the board is set to.
 

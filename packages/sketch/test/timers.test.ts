@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import type { Item } from '@coff/catalog';
+import { load, made } from '../../project/test/desk.ts';
 import { Trial } from './show.ts';
 
 const UNO = 'arduino/uno-r3';
@@ -68,6 +70,29 @@ void setup() { Serial.begin(9600); }
 void loop() { Serial.println(distanceSensor.measureDistanceCm()); delay(500); }`).sense('d', { centimetres: 50 }).run(0.3);
     expect(Number(b.text)).toBeGreaterThan(48.5);
     expect(Number(b.text)).toBeLessThan(51.5);
+  });
+
+  it('a distance sensor with one signal pin answers on the pin that asked', () => {
+    const { ...item } = load('generic/hc-sr04') as Item;
+    const pins = item.pins.filter((p) => p.id !== 'Echo').map((p) => (p.id === 'Trig' ? { ...p, id: 'SIG', kind: 'io' as const } : p));
+    made.set('test/one-pin', { ...item, id: 'test/one-pin', pins, works: { ...item.works!, pins: { trigger: 'SIG', echo: 'SIG' } } });
+    const t = new Trial({ u: UNO, d: 'test/one-pin' }, ['u:5V d:VCC', 'u:GND1 d:GND', 'u:D7 d:SIG'], `
+#include <Ultrasonic.h>
+Ultrasonic eye(7);
+void setup() { Serial.begin(9600); }
+void loop() {
+  Serial.println(eye.MeasureInCentimeters()); delay(30);
+  Serial.println(eye.MeasureInInches()); delay(30);
+  // The short pulse of the maker's own example.
+  pinMode(7, OUTPUT); digitalWrite(7, LOW); delayMicroseconds(2); digitalWrite(7, HIGH); delayMicroseconds(5); digitalWrite(7, LOW);
+  pinMode(7, INPUT); Serial.println(pulseIn(7, HIGH) / 58); delay(500);
+}`).sense('d', { centimetres: 50 }).run(0.3);
+    const [cm, inches, own] = t.text.trim().split('\n').map(Number);
+    expect(cm).toBeGreaterThan(48);
+    expect(cm).toBeLessThan(52);
+    expect(inches).toBe(19);
+    expect(own).toBe(cm);
+    expect(t.notes).toEqual([]);
   });
 });
 

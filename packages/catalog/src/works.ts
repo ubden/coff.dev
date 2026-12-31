@@ -205,13 +205,14 @@ export const WORKS = {
   /** Shows the current from `plus` to `minus` as a voltage around half the supply, see `perAmp` and `ohms`: ACS712. */
   'current-sensor': { plus: 'many', minus: 'many', out: 'one' },
   /** A pulse at `trigger` sends a sound, and `echo` is 1 for as long as the sound is under way. */
+  /** Tells the distance by the length of a pulse. One with a single signal pin names that pin twice. */
   ranger: { trigger: 'one', echo: 'one' },
   /** Goes to the place that the length of the pulses says, see `turns`. */
   servo: { signal: 'one' },
   /** The coils in the order of the steps. With `common` they share one leg, otherwise each coil has two ends one after the other. */
   stepper: { coils: 'many', common: 'maybe' },
-  /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. */
-  motor: { plus: 'one', minus: 'one' },
+  /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. `in`: a transistor on the board gives it that voltage only while this is 1. */
+  motor: { plus: 'one', minus: 'one', in: 'maybe' },
   /** Sends a beam of light straight ahead as long as it has its voltage. */
   laser: { plus: 'one', minus: 'one' },
   /** Lets a current through from its cathode to its anode that grows with the light, see `light`. */
@@ -406,7 +407,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);

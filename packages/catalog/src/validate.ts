@@ -260,7 +260,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
         }
       });
     cites('works', item.works.source);
-    for (const kind of ['supply', 'ground']) if (!NO_SUPPLY.has(item.works.as) && !item.pins.some((p) => p.kind === kind)) bad('works', `needs a pin of the kind "${kind}"`);
+    for (const kind of ['supply', 'ground']) if (!(NO_SUPPLY.has(item.works.as) && !(item.works.as === 'motor' && jobOf(item.works, 'in').length)) && !item.pins.some((p) => p.kind === kind)) bad('works', `needs a pin of the kind "${kind}"`);
   }
 
   // Props
