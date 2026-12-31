@@ -57,6 +57,14 @@ const SUPPLY_SEEPS = 1e-6;
 const regulated = (under: number, most = Infinity): number => (under < 0 ? under * SUPPLY_SEEPS : Math.min(under / SOURCE_OHMS, most + under * SUPPLY_SEEPS));
 /** Typical for an output of a chip: at 5 V an ATmega328P loses half a volt when 20 mA go through its pin. */
 const PIN_OHMS = 25;
+/** The share of the power that a converter with a coil passes on. Most reach 85 to 95 % with a usual load. */
+const CONVERTS = 0.9;
+/** What such a converter loses from its input to its output while it does not work: a coil and a Schottky diode. */
+const THROUGH_VOLTS = 0.3;
+/** Above this voltage at its enable leg a regulator works, below half of it it is off. Usual for legs that a chip with 1.8 V can switch too. */
+const ENABLE_VOLTS = 1;
+/** The resistor to the input that holds this leg up when nothing is on it. */
+const ENABLE_OHMS = 100_000;
 const CONTACT_OHMS = 0.05;
 /** The resistor to plus inside a chip; 20 to 50 kΩ in an ATmega328P, 45 kΩ in an ESP32, 50 to 80 kΩ in an RP2040. */
 const PULL_OHMS = 45_000;
@@ -751,14 +759,20 @@ export class Bench {
         else this.source(uid, p.id, base, own, SOURCE_OHMS, limitOf(item, 'railMilliampsMax', { ...placed, pin: p })?.value);
         continue;
       }
-      // It takes from its input what it gives. One that switches turns volts into amperes instead of heat.
       const less = limit('dropoutVolts') ?? 0;
-      const switching = !!set && 'prop' in set;
-      const give = ([i, b, o]: readonly number[]) => regulated(Math.min(b! + own - o!, i! - less - o!));
-      this.block(uid, [into.id, base, p.id], (at) => {
-        const amps = give(at);
-        const takes = switching ? amps * clamp((at[2]! - at[1]!) / Math.max(1, at[0]! - at[1]!)) : amps;
-        return [takes, amps - takes, -amps];
+      const least = limit('supplyVoltsMin') ?? 1;
+      const off = p.enable !== undefined && wired(p.enable) ? p.enable : undefined;
+      // Its own resistor holds the leg up while nothing else pulls at it.
+      if (off) line(uid, into.id, off, ENABLE_OHMS);
+      this.block(uid, [into.id, base, p.id, ...(off ? [off] : [])], ([i, b, o, e]) => {
+        const comes = i! - b!;
+        const on = e === undefined ? 1 : clamp((e - b! - ENABLE_VOLTS / 2) / (ENABLE_VOLTS / 2));
+        // One that lifts gives up when too little comes in. Then, or switched off, its input reaches the output through its coil and a diode.
+        const makes = p.converts === 'up' ? Math.max(own * on * clamp((comes / least - 0.6) / 0.2), comes - THROUGH_VOLTS) : Math.min(own * on, comes - less);
+        const amps = regulated(b! + makes - o!);
+        // It takes from its input what it gives. One that switches turns volts into amperes instead of heat.
+        const takes = p.converts ? amps * clamp((o! - b!) / (Math.max(1, comes) * CONVERTS), 0, p.converts === 'up' ? 20 : 1) : amps;
+        return [takes, amps - takes, -amps, ...(off ? [0] : [])];
       });
     }
 
@@ -939,7 +953,8 @@ export class Bench {
       return;
     }
     // What a servo takes depends on what it does.
-    const needs = item.works?.as === 'servo' ? undefined : limit('supplyMilliamps');
+    // The heater of a gas sensor takes the same all the time. Where its maker only gives the most, that is the number.
+    const needs = item.works?.as === 'servo' ? undefined : (limit('supplyMilliamps') ?? (item.works?.as === 'sensor' ? limit('supplyMilliampsPeak') : undefined));
     if (item.category === 'motor' && item.pins.length === 2) {
       const top = limit('supplyVoltsMax');
       if (needs && top) line(uid, first!.id, second!.id, top / (needs / 1000));

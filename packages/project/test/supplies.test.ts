@@ -37,6 +37,40 @@ describe('supplies', () => {
   });
 });
 
+describe('a converter with a coil', () => {
+  it('that gives less than comes in takes less current too', () => {
+    const s = seen(wire({ a: lab(12), m: ['generic/lm2596-module', { volts: 5 }], l: r(10) }, ['a:+ m:IN+', 'a:- m:IN-', 'm:OUT+ l:1', 'l:2 m:OUT-']));
+    expect(s.volts('m', 'OUT+')).toBeCloseTo(5, 1);
+    expect(s.amps('l', '1')).toBeCloseTo(0.5, 2);
+    // 2.5 W go out, a tenth is lost on the way.
+    expect(-s.amps('a', '+')).toBeCloseTo(2.5 / 0.9 / 12, 2);
+  });
+
+  it('is off while its enable leg is at ground, and works with nothing on it', () => {
+    const b = wire({ a: lab(12), m: 'pololu/d24v50f5', k: 'generic/push-button-6mm', l: r(10) }, ['a:+ m:VIN', 'a:- m:GND1', 'm:OUT l:1', 'l:2 m:GND2', 'm:EN k:1', 'k:3 m:GND1']);
+    const volts = [[], [0], []].map((closed) => {
+      b.setHands(new Map([['k', { closed }]]));
+      return Math.round(seen(b).volts('l', '1')! * 10) / 10;
+    });
+    expect(volts).toEqual([5, 0, 5]);
+  });
+
+  it('that gives more than comes in takes more current, and gives up when too little comes', () => {
+    const { project, items } = build({ a: lab(3.7), m: 'generic/lm2596-module', l: r(50) }, ['a:+ m:IN+', 'a:- m:IN-', 'm:OUT+ l:1', 'l:2 m:OUT-']);
+    const module = items.get('generic/lm2596-module')!;
+    const up = { ...module, limits: { supplyVoltsMin: { ...module.limits.supplyVoltsMin!, value: 2 } }, pins: module.pins.map((p) => (p.kind === 'rail' ? { ...p, converts: 'up' as const } : p)) };
+    const at = (volts: number) => {
+      const own = { ...project, items: project.items.map((p) => (p.uid === 'a' ? { ...p, props: { ...p.props, volts } } : p)) };
+      const s = seen(new Bench(own, new Map(items).set(module.id, up)));
+      return [s.volts('m', 'OUT+')!, -s.amps('a', '+')] as const;
+    };
+    const [volts, amps] = at(3.7);
+    expect(volts).toBeCloseTo(5, 1);
+    expect(amps).toBeCloseTo((volts * volts) / 50 / 0.9 / 3.7, 2);
+    expect(at(1)[0]).toBeLessThan(0.8);
+  });
+});
+
 describe('a bridge of diodes', () => {
   it('has volts behind it in every moment, also while all of them are shut', () => {
     const b = wire({ s: ['uni-t/utg932e', { shape: 'sine', hertz: 50, volts: 20 }], g: 'vishay/w06g', c: ['generic/capacitor-electrolytic', { microfarads: 100 }], l: r(1000) }, ['s:CH1 g:AC1', 's:GND1 g:AC2', 'g:+ c:+', 'g:- c:-', 'g:+ l:1', 'g:- l:2']);

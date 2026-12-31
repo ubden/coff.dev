@@ -89,6 +89,8 @@ export interface Gives {
   at: [value: number, volts: number][];
   /** The volts are shares of the supply: 1 is all of it. */
   share?: true;
+  /** Volts that always stay between the output and the supply, as a light sensor with a transistor needs them for itself. */
+  below?: number;
   /** Resistance of the output. */
   ohms: number;
   /** Resistance while it pulls to ground, where that is another one: an open collector with a resistor to plus. */
@@ -459,9 +461,9 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   for (const [out, g] of Object.entries(works.gives ?? {})) {
     if (!pins.has(out)) bad(`pin "${out}" does not exist`);
     if (!senses.has(g.of)) bad(`"${out}" shows "${g.of}", which is not in "senses"`);
-    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'ohms', 'sinks', 'holds', 'rests', 'swings', 'snaps'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
+    for (const key of Object.keys(g)) if (!['of', 'at', 'share', 'below', 'ohms', 'sinks', 'holds', 'rests', 'swings', 'snaps'].includes(key)) bad(`unknown field "${key}" at "${out}"`);
     if (!(g.ohms > 0)) bad(`"${out}" needs the resistance of the output`);
-    for (const key of ['sinks', 'holds', 'rests', 'swings'] as const) if (g[key] !== undefined && !(g[key] > 0)) bad(`"${key}" at "${out}" has to be larger than 0`);
+    for (const key of ['below', 'sinks', 'holds', 'rests', 'swings'] as const) if (g[key] !== undefined && !(g[key] > 0)) bad(`"${key}" at "${out}" has to be larger than 0`);
     if ((g.rests && !g.holds) || (g.swings && g.holds)) bad(`"${out}" cannot do both: "rests" goes with "holds", and "swings" stands alone`);
     if (g.snaps && (g.at?.length !== 2 || g.holds || g.swings)) bad(`"snaps" at "${out}" needs two pairs and stands alone`);
     if (!(g.at?.length >= 2) || g.at.some(([x, v], i) => !(v >= 0) || (g.share && v > 1) || (i > 0 && x <= g.at[i - 1]![0]))) bad(`"${out}" needs two pairs or more with rising values`);

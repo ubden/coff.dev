@@ -62,7 +62,7 @@ export const catalogue: Items = new Map(
     item('zener', { category: 'semiconductor', volts: { forwardVolts: 1, zenerVolts: 5.1, powerWattsMax: 0.5 }, pins: [pin('A', 'passive', [1, 9]), pin('K', 'passive', [3, 9])] }),
     item('expander', { category: 'chip', volts: { supplyVoltsMin: 2.5, supplyVoltsMax: 6, ioMilliampsSafe: 10, ioMilliampsUp: 0.3 }, pins: [pin('VCC', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('P0', 'io', [5, 9], { optional: true })] }),
     item('adjust', { category: 'power', volts: { supplyVoltsMin: 4, supplyVoltsMax: 40, dropoutVolts: 3 }, pins: [pin('ADJ', 'passive', [1, 9]), pin('OUT', 'rail', [3, 9], { adjustable: { pin: 'ADJ', volts: 1.25 } }), pin('IN', 'supply', [5, 9])] }),
-    item('screw', { category: 'power', volts: { supplyVoltsMin: 4, supplyVoltsMax: 30 }, props: { volts: { type: 'number', label: text, unit: 'V', default: 5, min: 1.25, max: 26 } }, pins: [pin('IN', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('OUT', 'rail', [5, 9], { adjustable: { prop: 'volts' } })] }),
+    item('screw', { category: 'power', volts: { supplyVoltsMin: 4, supplyVoltsMax: 30 }, props: { volts: { type: 'number', label: text, unit: 'V', default: 5, min: 1.25, max: 26 } }, pins: [pin('IN', 'supply', [1, 9]), pin('GND', 'ground', [3, 9]), pin('OUT', 'rail', [5, 9], { converts: 'down', adjustable: { prop: 'volts' } })] }),
     item('cap', { category: 'passive', volts: { voltsMax: 25 }, props: { microfarads: { type: 'number', label: text, unit: 'µF', default: 100, min: 0.0001, max: 10000 } }, pins: [pin('+', 'passive', [1, 9]), pin('-', 'passive', [3, 9])] }),
     item('timer', {
       category: 'chip', volts: { supplyVoltsMin: 4.5, supplyVoltsMax: 16 },

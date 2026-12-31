@@ -133,7 +133,7 @@ describe('solveCircuit', () => {
     expect(low.volts('a', 'OUT')).toBeCloseTo(2, 1);
     const screw = solve({ m: 'mains', s: 'screw', r: ohms(100) }, 'm.PLUS-s.IN m.MINUS-s.GND s.OUT-r.1 r.2-m.MINUS');
     expect(screw.volts('r', '1')).toBeCloseTo(5, 1);
-    expect(screw.amps('m', 'PLUS')).toBeCloseTo((-0.05 * 5) / 12, 3);
+    expect(screw.amps('m', 'PLUS')).toBeCloseTo((-0.05 * 5) / 12 / 0.9, 3);
   });
 
   it('pulls a relay that a pin switches', () => {

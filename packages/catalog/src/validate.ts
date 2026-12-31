@@ -13,7 +13,7 @@ const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact'
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
-const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
+const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'converts', 'enable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
 const NO_SUPPLY: ReadonlySet<string> = new Set(['pull-downs', 'stepper', 'motor', 'photodiode', 'solar', 'shunt', 'signal', 'thyristor']);
@@ -144,6 +144,8 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
       if ('prop' in p.adjustable ? item.props?.[p.adjustable.prop]?.type !== 'number' : !item.pins.some((o) => o.id === (p.adjustable as { pin: string }).pin) || !(p.adjustable.volts > 0)) bad(where, '"adjustable" needs a prop with a number, or another pin and its volts');
       if ('most' in p.adjustable && item.props?.[p.adjustable.most!]?.type !== 'number') bad(where, '"most" needs a prop with a number');
     }
+    if (p.converts !== undefined && (p.kind !== 'rail' || !['down', 'up'].includes(p.converts) || !item.pins.some((o) => o.kind === 'supply'))) bad(where, '"converts" is "down" or "up" and belongs to a rail of an item with a supply pin');
+    if (p.enable !== undefined && (p.kind !== 'rail' || !item.pins.some((o) => o.id === p.enable && o.kind === 'control'))) bad(where, '"enable" belongs to a rail and names a control pin');
     if (p.ownSupply && p.kind !== 'supply') bad(where, '"ownSupply" only makes sense for a supply pin');
     if (point(where, p.at)) {
       const [x, y] = p.at;

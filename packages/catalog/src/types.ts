@@ -67,6 +67,14 @@ export interface Pin {
    * keeps at. `most`: the setting with the milliamperes that it never gives more of.
    */
   adjustable?: { prop: string; most?: string } | { pin: string; volts: number };
+  /**
+   * A `rail` behind a coil that is switched on and off, so that hardly anything of the power is lost: `down` gives less
+   * than comes in and takes less current than it gives, `up` gives more and takes more. Without it a `rail` with a
+   * supply turns what is too much into heat.
+   */
+  converts?: 'down' | 'up';
+  /** The leg that switches this `rail` off while it is at 0. With nothing on it the `rail` works. */
+  enable?: string;
   /** Power input that never comes from a board, for example the motor supply of a driver. */
   ownSupply?: true;
   /** Limits of this pin where they differ from those of the whole item. */

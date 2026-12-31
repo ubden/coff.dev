@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Bench, Hands } from '../src/index.ts';
-import { wire } from './desk.ts';
+import { load, made, wire } from './desk.ts';
 
 const uno = 'arduino/uno-r3';
 const hands = (h: Record<string, Hands>) => new Map(Object.entries(h));
@@ -82,6 +82,24 @@ describe('sensors whose voltage follows what is around them', () => {
     const b = wire({ u: uno, s: 'generic/tcrt5000-module' }, ['u:GND1 s:GND', 'u:A0 s:AO', 'u:A1 s:DO']);
     feel(b, { white: 0 });
     expect(volts(b, 'AO') ?? 0).toBeCloseTo(0, 2);
+  });
+});
+
+describe('a sensor with a part that takes its share', () => {
+  it('stays below its supply by what that part needs', () => {
+    const soil = load('dfrobot/sen0193');
+    const [out] = Object.values(soil.works!.gives!);
+    made.set('test/bright', { ...soil, id: 'test/bright', works: { ...soil.works!, gives: { A: { ...out!, at: [[0, 0], [100, 9]], below: 0.4 } } } });
+    const b = alone('test/bright', ['VCC', 'GND'], ['A']);
+    const at = (moisture: number) => (feel(b, { moisture }), volts(b, 'A'));
+    expect(at(20)).toBeCloseTo(1.8, 1);
+    expect(at(100)).toBeCloseTo(4.6, 1);
+  });
+
+  it('takes the current of its heater all the time', () => {
+    const b = wire({ a: ['korad/ka3005d', { volts: 5, milliamps: 5000 }], s: 'seeed/grove-gas-mq2' }, ['a:+ s:VCC', 'a:- s:GND']);
+    b.run(0.005);
+    expect(-b.look().amps('a', '+') * 1000).toBeGreaterThan(180);
   });
 });
 
