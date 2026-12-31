@@ -111,8 +111,10 @@ describe('a machine that draws', () => {
 
 describe('a drone', () => {
   const body = fit(undefined, ...four(quick), at('g', gyro, 50, 50), at('u', sonar, 50, 160));
+  /** What its motors reach with their propellers. */
+  const TOP = 45_000 * 0.68;
   const WAYS: Record<string, number> = { fl: 1, fr: -1, bl: -1, br: 1 };
-  const spin = (share: Record<string, number>) => Object.fromEntries(Object.entries(WAYS).map(([uid, way]) => [uid, way * 45_000 * share[uid]!]));
+  const spin = (share: Record<string, number>) => Object.fromEntries(Object.entries(WAYS).map(([uid, way]) => [uid, way * TOP * share[uid]!]));
   const same = (share: number) => spin({ fl: share, fr: share, bl: share, br: share });
   /** Half of its lift carries it. */
   const HOVER = Math.sqrt(0.5);

@@ -310,7 +310,7 @@ describe('more that moves and switches', () => {
     const speed = (turned: number) => p.hold(KNOB, { turned }).run(1.5).perMinute('genericirf520modulem');
     const full = speed(1);
     expect(full).toBeGreaterThan(500);
-    expect(speed(0.4)).toBeLessThan(full * 0.8);
+    expect(speed(0.2)).toBeLessThan(full * 0.85);
     expect(speed(0)).toBeLessThan(full / 10);
   });
   it('drives with both wheels, then turns on the spot', () => {

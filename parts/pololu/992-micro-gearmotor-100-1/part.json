@@ -44,10 +44,11 @@
     "supplyMilliamps": {"value": 40, "source": "datasheet", "where": "page 4, performance summary, 100:1 LP 6V, no-load current 40 mA (±50 %)", "when": {"tr": "6 V ile boşta dönerken. Yük altında artar.", "en": "At 6 V running free. Under load it is more."}},
     "supplyMilliampsPeak": {"value": 360, "source": "datasheet", "where": "page 4, performance summary, LP 6V, stall current 0.36 A", "when": {"tr": "6 V ile mil tutulup dönemediğinde. Üretici bu değeri hesapla bulmuştur.", "en": "At 6 V when the shaft is held and cannot turn. The maker worked this value out."}}
   },
+  "senses": [{"id": "load"}],
   "works": {
     "as": "motor",
     "pins": {"plus": "M1", "minus": "M2"},
-    "spins": [[0.67, 0], [6, 130]],
+    "spins": [[0.67, 0], [6, 130]], "draws": {"at": 6, "free": 40, "held": 360, "torque": 73},
     "source": "datasheet",
     "where": "Page 4, 100:1 LP 6V: 130 turns a minute without a load at 6 V. It stands still below 0.67 V (own calculation): that is what its 40 mA without a load need, when 0.36 A flow at 6 V with the shaft held"
   },

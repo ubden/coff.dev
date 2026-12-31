@@ -357,8 +357,8 @@ export function ItemNow(props: Place) {
   const { placed, item, solved, run } = props;
   const text = useText();
   const number = useNumber();
-  const facts = useFacts(item, placed.uid, solved);
   const stands = run.stands(placed.uid);
+  const facts = useFacts(item, placed.uid, solved, stands?.perMinute);
   if (stands?.perMinute !== undefined) {
     // Three digits are enough, the rest only flickers.
     const speed = Math.abs(stands.perMinute);
@@ -388,7 +388,7 @@ export function ItemNow(props: Place) {
   );
 }
 
-function useFacts(item: Item, uid: string, solved: Solved): [string, string][] {
+function useFacts(item: Item, uid: string, solved: Solved, perMinute?: number): [string, string][] {
   const text = useText();
   const round = useRound();
   const milliamps = (amps: number) => (Math.abs(amps) > 5e-7 ? `${round(Math.abs(amps) * 1000)} mA` : text(T.noCurrent));
@@ -418,7 +418,11 @@ function useFacts(item: Item, uid: string, solved: Solved): [string, string][] {
       const volts = x === undefined || y === undefined ? 0 : Math.abs(x - y);
       const least = item.limits.supplyVoltsMin?.value ?? 0;
       const back = x !== undefined && y !== undefined && x < y;
-      out.push([text(T.motor), text(volts < 0.3 ? T.motorStands : volts < least * 0.9 ? T.motorWeak : back ? T.motorBack : T.motorTurns)]);
+      // How it turns is known for most motors, the others go by their voltage.
+      const turns = perMinute === undefined ? volts >= Math.max(0.3, least * 0.9) : Math.abs(perMinute) >= 1;
+      const starts = item.works?.as === 'motor' ? item.works.spins?.[0]?.[0] : undefined;
+      const held = perMinute !== undefined && starts !== undefined && volts > starts;
+      out.push([text(T.motor), text(turns ? (back ? T.motorBack : T.motorTurns) : volts < 0.3 ? T.motorStands : held ? T.motorHeld : T.motorWeak)]);
     }
   } else {
     const fed = fedVolts(item, uid, solved);

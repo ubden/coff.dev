@@ -35,10 +35,11 @@
     "supplyMilliamps": {"value": 120, "source": "product", "where": "Technical details, running current at no load 120 mA (6 V)", "when": {"tr": "6 V ile boşta dönerken. 4,8 V ile 100 mA.", "en": "At 6 V running free. 100 mA at 4.8 V."}},
     "supplyMilliampsPeak": {"value": 650, "source": "product", "where": "Technical details, stall current 650 mA (6 V)", "when": {"tr": "6 V ile mil dönemediğinde. 4,8 V ile 550 mA.", "en": "At 6 V when the shaft cannot turn. 550 mA at 4.8 V."}}
   },
+  "senses": [{"id": "load"}],
   "works": {
     "as": "motor",
     "pins": {"plus": "M1", "minus": "M2"},
-    "spins": [[0.9, 0], [4.8, 110], [6, 130]],
+    "spins": [[0.9, 0], [4.8, 110], [6, 130]], "draws": {"at": 4.8, "free": 100, "held": 550, "torque": 127},
     "source": "product",
     "where": "Technical details, no-load speed 110 rpm at 4.8 V and 130 rpm at 6 V. It stands still below 0.9 V (own calculation): that is what its 100 mA without a load need, when 550 mA flow at 4.8 V with the shaft held"
   },

@@ -98,20 +98,22 @@ describe('chips of the catalogue', () => {
   });
 
   it.each([
-    ['stmicroelectronics/l293d', ['ENABLE1', 'INPUT1', 'INPUT2'], ['OUTPUT1', 'OUTPUT2'], ['b:+ h:VS', 'u:5V h:VSS', 'u:GND1 h:GND1'], 2],
-    ['pololu/tb6612fng-carrier', ['PWMA', 'AIN1', 'AIN2'], ['AO1', 'AO2'], ['b:+ h:VMOT', 'u:5V h:VCC', 'u:GND1 h:GND1', 'u:5V h:STBY'], 0.3],
-  ] as const)('%s turns a motor both ways', (id, [on, one, two], [a, b], power, lost) => {
+    ['stmicroelectronics/l293d', ['ENABLE1', 'INPUT1', 'INPUT2'], ['OUTPUT1', 'OUTPUT2'], ['b:+ h:VS', 'u:5V h:VSS', 'u:GND1 h:GND1'], 2, 0.87],
+    ['pololu/tb6612fng-carrier', ['PWMA', 'AIN1', 'AIN2'], ['AO1', 'AO2'], ['b:+ h:VMOT', 'u:5V h:VCC', 'u:GND1 h:GND1', 'u:5V h:STBY'], 0.3, 0.5],
+  ] as const)('%s turns a motor both ways', (id, [on, one, two], [a, b], power, lost, share) => {
     const d = new Desk(wire({ u: uno, b: 'generic/battery-aa-4', h: id, m: 'generic/dc-motor-130' }, [...power, 'b:- u:GND2', `u:D9 h:${on}`, `u:D7 h:${one}`, `u:D8 h:${two}`, `h:${a} m:M1`, `h:${b} m:M2`]));
     const across = (s: Solved) => s.volts('m', 'M1')! - s.volts('m', 'M2')!;
-    const forward = across(d.set({ D9: 'high', D7: 'high', D8: 'low' }));
-    expect(6 - forward).toBeGreaterThan(lost * 0.3);
+    // It takes much more current until it runs.
+    const forward = across(d.set({ D9: 'high', D7: 'high', D8: 'low' }, 0.5));
+    expect(6 - forward).toBeGreaterThan(lost * 0.15);
     expect(6 - forward).toBeLessThan(lost + 0.3);
-    expect(across(d.set({ D7: 'low', D8: 'high' }))).toBeCloseTo(-forward, 1);
-    expect(Math.abs(d.set({ D9: 'low' }).amps('m', 'M1'))).toBeLessThan(1e-4);
-    // Half the time gives about half the voltage.
-    const half = across(d.mean({ D9: { duty: 0.5, hertz: 490 } }, 0.2));
-    expect(half / -forward).toBeGreaterThan(0.4);
-    expect(half / -forward).toBeLessThan(0.6);
+    expect(across(d.set({ D7: 'low', D8: 'high' }, 0.5))).toBeCloseTo(-forward, 1);
+    expect(Math.abs(d.set({ D9: 'low' }, 1).amps('m', 'M1'))).toBeLessThan(1e-4);
+    // Half the time gives half the voltage when the driver brakes in the pauses. When it lets go of the motor, it
+    // runs on and loses little.
+    d.set({ D9: { duty: 0.5, hertz: 490 } }, 1);
+    const half = across(d.mean({}, 0.2));
+    expect(half / -forward).toBeCloseTo(share, 1);
   });
 
   it('CD4051BE connects the chosen channel', () => {
@@ -122,8 +124,9 @@ describe('chips of the catalogue', () => {
 
   it('ULN2003AN switches a load that is too much for a pin', () => {
     const d = new Desk(wire({ u: uno, n: `${TI}uln2003an`, m: 'generic/dc-motor-130', b: 'generic/battery-aa-4' }, ['u:GND1 n:E', 'b:- u:GND2', 'b:+ n:COM', 'b:+ m:M1', 'm:M2 n:1C', 'u:D8 n:1B']));
-    const s = d.set({ D8: 'high' });
-    expect(Math.abs(s.amps('m', 'M1')) * 1000).toBeGreaterThan(150);
+    expect(Math.abs(d.set({ D8: 'high' }).amps('m', 'M1')) * 1000).toBeGreaterThan(400);
+    const s = d.set({}, 0.5);
+    expect(Math.abs(s.amps('m', 'M1')) * 1000).toBeGreaterThan(100);
     expect(s.volts('n', '1C')).toBeGreaterThan(0.7);
     expect(s.volts('n', '1C')).toBeLessThan(1.3);
     expect(Math.abs(s.amps('u', 'D8')) * 1000).toBeCloseTo(1.3, 0);

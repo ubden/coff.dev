@@ -39,7 +39,7 @@ describe('the picture of a circuit', () => {
       }
     }
     expect(over).toEqual([]);
-  });
+  }, 90_000);
 
   it('gives equal parts side by side one name and their numbers', () => {
     const { ops } = drawSheet(build({ a: { item: 'led' }, b: { item: 'led', at: [12, 0] }, c: { item: 'led', at: [200, 0] } }), catalogue, { lang: 'en' });

@@ -85,10 +85,14 @@ const ZENER_OHMS = 6;
 const LEAK = 1e-10;
 /** More than this out of a supply is a short circuit, unless the supply is made for as much. */
 const SHORT_AMPS = 5;
+/** Seconds over which that counts. Motors take several times their usual current until they run, which is no short circuit. */
+const SHORT_TIME = 0.1;
 /** Time a chip needs to answer. Real ones take 5 to 200 ns; it keeps chips that drive themselves from running in place. */
 const ANSWER = 2e-8;
 /** How often chips answer each other in one moment. Those that still want to change after that swing faster than anybody can see. */
 const ROUNDS = 100;
+/** So often a motor looks at its supply again on its way to the speed that it keeps. */
+const SETTLES = 40;
 /** Such a chip gets to answer once in this time, which leaves room for everything else. */
 const NAP = 1e-3;
 /** A chip that loses its supply this soon after it started was starved by its own motor. It would try again and again, so it gets a nap too. */
@@ -1015,6 +1019,7 @@ export class Bench {
     // What a servo takes depends on what it does.
     // The heater of a gas sensor takes the same all the time. Where its maker only gives the most, that is the number.
     const needs = item.works?.as === 'servo' ? undefined : (limit('supplyMilliamps') ?? (item.works?.as === 'sensor' ? limit('supplyMilliampsPeak') : undefined));
+    if (item.works?.draws) return;
     if (item.category === 'motor' && item.pins.length === 2) {
       const top = limit('supplyVoltsMax');
       if (needs && top) line(uid, first!.id, second!.id, top / (needs / 1000));
@@ -1529,7 +1534,7 @@ export class Bench {
     }
     for (let i = 0; i < watts.length; i++) meter.heat[i]! += ((warm[i]! + watts[i]!) / 2) * h;
     for (const s of this.supplies) {
-      const slow = Math.exp(-h / 0.01);
+      const slow = Math.exp(-h / SHORT_TIME);
       s.heavy = s.heavy * slow + Math.abs(amps[s.end]!) * (1 - slow);
       if (s.heavy > s.most) this.short = { uid: s.uid, pin: s.pin };
     }
@@ -1554,6 +1559,8 @@ export class Bench {
   /** Everything after it has settled, without going there step by step: capacitors are full and let nothing through, coils are only their wire. */
   rest(): Solved {
     this.jump(true);
+    // A motor that runs up takes less and less, which lets its supply come up again.
+    for (let i = 0; i < SETTLES && !this.lost && this.chips.filter((c) => c.rest?.()).length; i++) this.jump(true);
     this.checkShort();
     return this.look();
   }

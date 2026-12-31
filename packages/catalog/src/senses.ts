@@ -73,6 +73,8 @@ export const SENSES = {
   notches: { title: { tr: 'Düğmenin dönüşü', en: 'Turn of the knob' }, unit: '', min: -60, max: 60, start: 0, step: 1 },
   /** Drivers of step motors: the top of the wave. The usual start is the setting of the examples, for small motors. */
   amps: { title: { tr: 'Bobin akımı, karttan ayarlanır', en: 'Current of a coil, set on the board' }, unit: 'A', min: 0.1, max: 2, start: 0.4, step: 0.05 },
+  /** For motors: how much holds the shaft back, of what stops it at the voltage of its maker. */
+  load: { title: { tr: 'Mile binen yük, 100 mili durdurur', en: 'Load on the shaft, 100 stops it' }, unit: '%', min: 0, max: 100, start: 0, step: 1 },
   /** The small remote control that comes with most kits. */
   remote: { title: { tr: 'Kumandada basılan düğme', en: 'Button pressed on the remote' }, unit: '', min: 0, max: 21, start: 0, step: 1, buttons: ['CH−', 'CH', 'CH+', '|<<', '>>|', '>||', '−', '+', 'EQ', '0', '100+', '200+', '1', '2', '3', '4', '5', '6', '7', '8', '9'] },
   card: { title: { tr: 'Kart okuyucunun üstünde', en: 'A card lies on the reader' }, unit: '', min: 0, max: 1, start: 0, step: 1, flips: true },

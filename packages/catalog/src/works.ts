@@ -56,6 +56,19 @@ export interface Works {
    * voltage at which it just stands still, so it has 0 turns. Above the last pair it goes on along the same line.
    */
   spins?: [volts: number, turns: number][];
+  /**
+   * For "motor": the milliamps it takes at the voltage `at`, `free` when nothing holds its shaft and `held` when the shaft
+   * cannot turn. With them it is a real motor: it takes much while it starts, more the harder it has to work, and
+   * makes a voltage itself while it turns. Without them it takes the current of its limits all the time, as a fan with
+   * a chip inside does. `torque`: newton-millimetres that hold it at that voltage, for motors with gears that move
+   * something (1 kg·cm is 98 of them).
+   */
+  draws?: { at: number; free: number; held: number; torque?: number };
+  /**
+   * For a "motor" with two sensors on its back, at the pins `a` and `b`: how often the two of them change together
+   * while the shaft turns once. `a` changes first when the motor turns the way it does with plus at `plus`.
+   */
+  steps?: number;
   /** For "photodiode" and "solar": microamperes that light makes, at some values of `lux`. Flat outside. */
   light?: [lux: number, microamps: number][];
   /** For "step-driver": the parts of a step by the number at `size`: [1, 2, 4, 8, …]. */
@@ -220,7 +233,7 @@ export const WORKS = {
   /** The coils in the order of the steps. With `common` they share one leg, otherwise each coil has two ends one after the other. */
   stepper: { coils: 'many', common: 'maybe' },
   /** A motor that runs as long as there is a voltage, see `spins`. The current it takes comes from its limits. `in`: a transistor on the board gives it that voltage only while this is 1. */
-  motor: { plus: 'one', minus: 'one', in: 'maybe' },
+  motor: { plus: 'one', minus: 'one', in: 'maybe', a: 'maybe', b: 'maybe' },
   /** Sends a beam of light straight ahead as long as it has its voltage. */
   laser: { plus: 'one', minus: 'one' },
   /** Lets a current through from its cathode to its anode that grows with the light, see `light`. */
@@ -416,7 +429,7 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   const all: Record<string, Record<string, Job>> = { ...WORKS, ...DEVICES };
   const jobs = Object.hasOwn(all, works.as) ? all[works.as] : undefined;
   if (!jobs) return bad(`unknown behaviour "${works.as}"`);
-  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
+  for (const key of Object.keys(works)) if (!['as', 'pins', 'gates', 'inverts', 'frees', 'waits', 'counts', 'places', 'tails', 'until', 'gain', 'both', 'reach', 'volts', 'perAmp', 'ohms', 'levels', 'open', 'drive', 'gives', 'lamp', 'turns', 'spins', 'draws', 'steps', 'light', 'sizes', 'amps', 'source', 'where'].includes(key)) bad(`unknown field "${key}"`);
   for (const job of Object.keys(works.pins ?? {})) if (!Object.hasOwn(jobs, job)) bad(`"${works.as}" has no pin for "${job}"`);
   for (const [job, count] of Object.entries(jobs)) {
     const list = jobOf(works, job);
@@ -483,6 +496,12 @@ export function checkWorks(works: Works, pins: ReadonlySet<string>, senses: Read
   }
   if ((works.as === 'motor') !== !!works.spins) bad('"spins" belongs to the behaviour "motor"');
   if (works.spins && (works.spins.length < 2 || works.spins[0]![1] !== 0 || !rises(works.spins))) bad('"spins" needs two rising pairs or more, and the first one has 0 turns');
+  if (works.steps !== undefined ? !works.draws || !(works.steps > 0) || !jobOf(works, 'a').length || !jobOf(works, 'b').length : works.as === 'motor' && jobOf(works, 'a').length + jobOf(works, 'b').length) bad('"steps" belongs to a "motor" with "draws" and with pins for "a" and "b"');
+  if (works.draws) {
+    const { at, free, held, torque = 1 } = works.draws;
+    if (!works.spins || jobOf(works, 'in').length || !senses.has('load')) bad('"draws" belongs to a "motor" without a transistor in front of it, and needs "load" in "senses"');
+    if (!(at > 0) || !(free > 0) || !(held > free) || !(torque > 0)) bad('"draws" needs a voltage "at", and "held" above "free"');
+  }
   if (['photodiode', 'solar'].includes(works.as) !== !!works.light) bad('"light" belongs to the behaviours "photodiode" and "solar"');
   if (works.light && (works.light.length < 2 || !rises(works.light) || !senses.has('lux'))) bad('"light" needs two rising pairs or more, and "lux" in "senses"');
   if (works.amps !== undefined && (works.as !== 'step-driver' || !(works.amps > 0))) bad('"amps" is the current of a "step-driver"');

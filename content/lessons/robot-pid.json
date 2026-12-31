@@ -941,8 +941,8 @@
         "en": "Run the lap"
       },
       "text": {
-        "tr": "Programı main.py adıyla Pico'ya kaydet, elektriği ver ve \"Robotu izle\" düğmesine bas. Buradaki pistte bir tur yaklaşık 10,5 saniye sürer; üç gözlü robot aynı turu 14,7 saniyede bitirir. Göz sırasının ortası çizgiden en çok 26 mm uzaklaşır; üç gözlü robotta bu 58 mm'dir. Gerçek robotun üstüne küçük bir power bank koy ve Pico'yu USB kablosuyla ona tak. Önce SPEED'i 50, D'yi 0 yap ve P'yi robot çizgide kalana kadar büyüt. Sallanıyorsa D'yi artır, en son hızı yükselt.",
-        "en": "Save the program on the Pico as main.py, turn the power on and press \"Follow\". On this track one lap takes about 10.5 seconds; the robot with three eyes needs 14.7 seconds for it. The middle of the row of eyes gets 26 mm away from the line at most, with three eyes it was 58 mm. Put a small power bank on the real robot and plug the Pico into it with a USB cable. First set SPEED to 50 and D to 0, and make P larger until the robot stays on the line. If it swings, raise D; raise the speed last."
+        "tr": "Programı main.py adıyla Pico'ya kaydet, elektriği ver ve \"Robotu izle\" düğmesine bas. Buradaki pistte bir tur yaklaşık 11 saniye sürer; üç gözlü robot aynı turu 15 saniyede bitirir. Göz sırasının ortası çizgiden en çok 20 mm uzaklaşır; üç gözlü robotta bu 80 mm'dir. Gerçek robotun üstüne küçük bir power bank koy ve Pico'yu USB kablosuyla ona tak. Önce SPEED'i 50, D'yi 0 yap ve P'yi robot çizgide kalana kadar büyüt. Sallanıyorsa D'yi artır, en son hızı yükselt.",
+        "en": "Save the program on the Pico as main.py, turn the power on and press \"Follow\". On this track one lap takes about 11 seconds; the robot with three eyes needs 15 seconds for it. The middle of the row of eyes gets 20 mm away from the line at most, with three eyes it was 80 mm. Put a small power bank on the real robot and plug the Pico into it with a USB cable. First set SPEED to 50 and D to 0, and make P larger until the robot stays on the line. If it swings, raise D; raise the speed last."
       }
     }
   ],

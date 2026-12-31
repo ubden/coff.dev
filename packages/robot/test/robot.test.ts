@@ -1,5 +1,5 @@
 import type { Item } from '@coff/catalog';
-import { Bench, type AllHands, type Drive, type End, type Hands, type Placed, type Project, type Things } from '@coff/project';
+import { Bench, type AllHands, type Drive, type End, type Placed, type Project, type Things } from '@coff/project';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -220,10 +220,10 @@ describe('places', () => {
 
 describe('Life', () => {
   it('drives with the voltage at the motors and tells the sensors what is there', () => {
-    // Both motors at 5 V through pins that hold; the right one the wrong way round.
+    // Both motors at 5 V; the right one the wrong way round.
     const p = car([put('u', UNO, 0, 100), put('s', SONAR, 50, 200)], { place: 'room', seats: { r: { flipped: true } } });
-    p.wires = ([[['l', 'M1'], ['u', 'D2']], [['l', 'M2'], ['u', 'GND1']], [['r', 'M2'], ['u', 'D3']], [['r', 'M1'], ['u', 'GND1']]] as [End, End][]).map(([from, to], i) => ({ id: `w${i}`, from, to, color: 'red' }));
-    const hands: AllHands = new Map<string, Hands>([['u', { pins: { D2: 'high', D3: 'high' } }]]);
+    p.wires = ([[['l', 'M1'], ['u', '5V']], [['l', 'M2'], ['u', 'GND1']], [['r', 'M2'], ['u', '5V']], [['r', 'M1'], ['u', 'GND1']]] as [End, End][]).map(([from, to], i) => ({ id: `w${i}`, from, to, color: 'red' }));
+    const hands: AllHands = new Map();
     const life = new Life(fitOf(p), placeFor(p.drive));
     const bench = new Bench(p, items, life.hands(hands));
     const before = bench.sense('s', 'centimetres');

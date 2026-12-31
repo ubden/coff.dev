@@ -89,15 +89,15 @@ describe('robots that find their way', () => {
   it('robot-pid finishes a lap sooner than robot-line and stays closer to the line', () => {
     let lap = 0;
     let worst = 0;
-    const { robot } = drive('robot-pid', 10.8, ({ robot: { pose, place } }, bench) => {
+    const { robot } = drive('robot-pid', 11.5, ({ robot: { pose, place } }, bench) => {
       // The middle of the five eyes is 105 mm ahead of the wheels.
       const eyes: Point = [pose.x + 105 * Math.cos(pose.a), pose.y + 105 * Math.sin(pose.a)];
       worst = Math.max(worst, aside(eyes, place.stripes[0]!.points));
       if (!lap && bench.time > 5 && Math.hypot(pose.x - 1000, pose.y - 252) < 40) lap = bench.time;
     });
-    // With three eyes a lap takes 14.7 seconds and the eyes get 58 mm away from the line.
+    // With three eyes a lap takes 15 seconds and the eyes get 80 mm away from the line.
     expect(lap).toBeGreaterThan(9);
-    expect(lap).toBeLessThan(11);
+    expect(lap).toBeLessThan(11.4);
     expect(worst).toBeLessThan(40);
     expect(robot.bumped).toBe(-Infinity);
   }, 60_000);

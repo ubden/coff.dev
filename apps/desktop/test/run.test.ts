@@ -114,10 +114,10 @@ describe('a running circuit', () => {
     const car: Project = {
       ...project,
       items: [place('u', 'arduino/uno-r3'), { ...place('l', 'dfrobot/fit0016-gearmotor'), at: [-100, 0] }, { ...place('m', 'dfrobot/fit0016-gearmotor'), at: [100, 0] }, place('s', 'generic/hc-sr04')],
-      wires: (['l', 'm'] as const).flatMap((uid, i) => [wire(`a${i}`, [uid, 'M1'], ['u', `D${8 + i}`]), wire(`b${i}`, [uid, 'M2'], ['u', 'GND1'])]),
+      wires: (['l', 'm'] as const).flatMap((uid, i) => [wire(`a${i}`, [uid, 'M1'], ['u', '5V']), wire(`b${i}`, [uid, 'M2'], ['u', 'GND1'])]),
       drive: { place: 'room' },
     };
-    const both: AllHands = new Map([['u', { pins: { D8: 'high', D9: 'high' } }]]);
+    const both: AllHands = new Map();
     const run = new Run(car, cars, both, () => undefined);
     const { x } = run.life!.robot.pose;
     const far = run.noticed('s')!.sense!.centimetres!;

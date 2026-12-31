@@ -43,7 +43,8 @@
     "supplyMilliamps": {"value": 170, "source": "product", "where": "Specification, max. no-load current (6V) 170 mA", "when": {"tr": "6 V ile boşta dönerken en çok. Arabayı çekerken daha çok akım çeker.", "en": "At most, at 6 V and running free. Moving a car it draws more."}},
     "supplyMilliampsPeak": {"value": 2800, "source": "product", "where": "Specification, max. stall current 2.8 A", "when": {"tr": "Mil dönemediğinde. Motor sürücünü buna göre seç ve tekerleği elle durdurma.", "en": "When the shaft cannot turn. Choose your motor driver for it and do not stop the wheel by hand."}}
   },
-  "works": {"as": "motor", "pins": {"plus": "M1", "minus": "M2"}, "spins": [[0.36, 0], [3, 90], [6, 160]], "source": "product", "where": "Specification, no-load speed 90 turns a minute at 3 V and 160 at 6 V. It stands still below 0.36 V: that is what its 170 mA without a load need, when 2.8 A flow at 6 V with the shaft held"},
+  "senses": [{"id": "load"}],
+  "works": {"as": "motor", "pins": {"plus": "M1", "minus": "M2"}, "spins": [[0.68, 0], [3, 90], [6, 160]], "draws": {"at": 6, "free": 170, "held": 1500, "torque": 78}, "source": "product", "where": "Specification, no-load speed 90 turns a minute at 3 V and 160 at 6 V. 0.8 kg·cm hold its shaft. The maker only names 2.8 A as the most that then flows; Adafruit measured 1.5 A at 6 V on a motor of the same build, item 3777. It stands still below 0.68 V (own calculation): that is what its 170 mA without a load need"},
   "guide": [
     {"text": {"tr": "Motorun iki kablosunu motor sürücünün bir motor çıkışına bağla, örneğin L298N kartında OUT1 ve OUT2'ye.", "en": "Connect the two wires of the motor to one motor output of a driver, for example OUT1 and OUT2 of an L298N board."}, "pins": ["M1", "M2"]},
     {"text": {"tr": "Sürücüye motorlar için ayrı bir pil bağla; 4 tane AA pil 6 V verir. Pilin eksisini kartın GND pinine de bağla.", "en": "Give the driver a separate battery for the motors; four AA cells give 6 V. Also connect the minus of the battery to GND of the board."}},
@@ -51,6 +52,7 @@
     {"text": {"tr": "Hızı sürücünün PWM pini ile ayarla. Çok düşük değerde motor vızıldar ama dönmez; değeri biraz artır.", "en": "Set the speed with the PWM pin of the driver. At a very low value the motor hums but does not turn; use a slightly higher one."}}
   ],
   "sources": [
+    {"id": "twin", "title": "DC Gearbox Motor, TT Motor, 200 rpm, 3 to 6 V DC, item 3777, Adafruit (a motor of the same build, measured)", "url": "https://www.adafruit.com/product/3777", "accessed": "2026-12-31"},
     {"id": "product", "title": "TT Geared Motor with Back Shaft (160rpm 6v L Shape), SKU FIT0016, DFRobot", "url": "https://www.dfrobot.com/product-100.html", "accessed": "2026-12-30"},
     {"id": "forum", "title": "Torque and stall current for Micro DC Geared Motor with Back Shaft (FIT0016), DFRobot Forum (quotes the size and replies of the maker)", "url": "https://www.dfrobot.com/forum/topic/1195", "accessed": "2026-12-30"}
   ],

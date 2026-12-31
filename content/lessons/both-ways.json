@@ -483,8 +483,8 @@
     "en": "Why not connect the motor to the buttons directly?"
    },
    "answer": {
-    "tr": "Motor yaklaşık 180 mA ister, bu küçük düğme en çok 50 mA taşır. Çip büyük akımı üstüne alır, düğmeler yalnız ona ne yapacağını söyler. Yarın düğmelerin yerine bir kartın pinlerini bağlarsan aynı devre bir robotun tekerleğini sürer.",
-    "en": "The motor needs about 180 mA, this small button carries 50 mA at most. The chip handles the big current, the buttons only tell it what to do. Put the pins of a board in place of the buttons and the same circuit drives the wheel of a robot."
+    "tr": "Motor dönerken yaklaşık 110 mA, kalkarken bunun birkaç katını ister; bu küçük düğme en çok 50 mA taşır. Çip büyük akımı üstüne alır, düğmeler yalnız ona ne yapacağını söyler. Yarın düğmelerin yerine bir kartın pinlerini bağlarsan aynı devre bir robotun tekerleğini sürer.",
+    "en": "The motor needs about 110 mA while it turns and several times as much when it starts; this small button carries 50 mA at most. The chip handles the big current, the buttons only tell it what to do. Put the pins of a board in place of the buttons and the same circuit drives the wheel of a robot."
    }
   }
  ],

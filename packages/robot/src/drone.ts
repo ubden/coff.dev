@@ -14,7 +14,9 @@ export const DRONE = {
 } as const;
 
 const GRAVITY = 9810;
-/** All four motors at the speed they reach without a load lift this many times its weight. */
+/** The share of its free speed that a motor reaches with a propeller: 30,500 of 45,000 turns with one of 8.5 x 20 mm. */
+const PROP = 0.68;
+/** All four motors at the speed they reach with their propellers lift this many times its weight. */
 const LIFT = 2;
 /** Seconds that a propeller needs for most of a change of its speed. */
 const LAG = 0.045;
@@ -92,6 +94,8 @@ export class Drone extends Robot {
     const steps = Math.max(1, Math.ceil(seconds / STEP));
     const dt = seconds / steps;
     for (let i = 0; i < steps; i++) this.step(dt, wanted);
+    // The air holds a propeller back with the square of its speed.
+    this.fit.wheels.forEach(({ uid, fastest = 1 }, i) => this.loads.set(uid, Math.round(((1000 * (1 - PROP)) / PROP ** 2) * (this.props[i]! / fastest) ** 2) / 10));
     this.props.forEach((speed, i) => (this.turned[i] = (this.turned[i]! + (WAYS[i]! * speed * seconds) / 60) % 1));
     const [cp, sp, cr, sr] = [Math.cos(this.pitch), Math.sin(this.pitch), Math.cos(this.roll), Math.sin(this.roll)];
     this.up = [-sp * cr, -sr, cp * cr];
@@ -99,7 +103,7 @@ export class Drone extends Robot {
   }
 
   private step(dt: number, wanted: readonly number[]): void {
-    const shares = this.fit.wheels.map(({ fastest = 1 }, i) => (this.props[i]! += (wanted[i]! - this.props[i]!) * Math.min(1, dt / LAG)) / fastest);
+    const shares = this.fit.wheels.map(({ fastest = 1 }, i) => (this.props[i]! += (wanted[i]! - this.props[i]!) * Math.min(1, dt / LAG)) / (fastest * PROP));
     const lifts = shares.map((share) => ((share > 0 ? 1 : WRONG) * share * share * LIFT) / 4) as [number, number, number, number];
     if (this.crashed) return this.fall(dt);
     const [fl, fr, bl, br] = lifts;

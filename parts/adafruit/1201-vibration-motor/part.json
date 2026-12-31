@@ -29,7 +29,8 @@
     "supplyMilliamps": {"value": 100, "source": "product", "where": "Technical details, 5V current draw 100mA, 3V 60mA, 2V 40mA", "when": {"tr": "5 V ile. 3 V ile yaklaşık 60 mA.", "en": "At 5 V. At 3 V it is about 60 mA."}},
     "supplyMilliampsPeak": {"value": 120, "source": "datasheet", "where": "page 6, 3-7 starting current 120 mA or less", "when": {"tr": "Kalkarken, 3 V ile, en çok.", "en": "While it starts, at 3 V, at most."}}
   },
-  "works": {"as": "motor", "pins": {"plus": "+", "minus": "-"}, "spins": [[0, 0], [3, 11000]], "source": "datasheet", "where": "Pages 4 and 5: rated speed 11000 ±3000 rpm at the rated voltage of 3.0 V; other voltages are counted in proportion"},
+  "senses": [{"id": "load"}],
+  "works": {"as": "motor", "pins": {"plus": "+", "minus": "-"}, "spins": [[0, 0], [3, 11000]], "draws": {"at": 3, "free": 60, "held": 120}, "source": "datasheet", "where": "Pages 4 and 5: rated speed 11000 ±3000 rpm at the rated voltage of 3.0 V; other voltages are counted in proportion"},
   "guide": [
     {"text": {"tr": "Mavi kabloyu bir NPN transistörün (örneğin 2N2222) C'sine, kırmızı kabloyu 3,3 V'a bağla. UNO'nun 3,3 V pini bunun için zayıftır, orada 5 V kullan. E, GND'ye gider.", "en": "Connect the blue wire to C of an NPN transistor (for example a 2N2222) and the red wire to 3.3 V. The 3.3 V pin of an UNO is too weak for it, use 5 V there. E goes to GND."}, "pins": ["+", "-"]},
     {"text": {"tr": "Kartın pini ile transistörün B'si arasına 1 kΩ koy.", "en": "Put 1 kΩ between the pin of the board and B of the transistor."}},

@@ -550,8 +550,8 @@
    "run": 4,
    "rpm": {
     "motor": [
-     -1,
-     1
+     -5,
+     5
     ]
    },
    "unsaid": "Emergency stop"

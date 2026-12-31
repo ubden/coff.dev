@@ -188,10 +188,10 @@ describe('circuits without a program do what their lesson says', () => {
   });
   it('both-ways: about 4 V one way or the other, nothing with both buttons', () => {
     const c = start('both-ways');
-    const turn = (hands: Record<string, Hands>) => (c.hold(hands), c.run(0.01), c.now().amps('motor', 'M1') * 1000);
+    const turn = (hands: Record<string, Hands>) => (c.hold(hands), c.run(1), c.now(), c.run(0.01), c.now().amps('motor', 'M1') * 1000);
     expect(turn({})).toBeCloseTo(0, 3);
-    expect(turn({ b1: pressed })).toBeCloseTo(-176, -1);
-    expect(turn({ b2: pressed })).toBeCloseTo(176, -1);
+    expect(turn({ b1: pressed })).toBeCloseTo(-110, -1);
+    expect(turn({ b2: pressed })).toBeCloseTo(110, -1);
     expect(turn({ b1: pressed, b2: pressed })).toBeCloseTo(0, 3);
   });
 });

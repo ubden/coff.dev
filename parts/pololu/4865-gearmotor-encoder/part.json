@@ -76,7 +76,8 @@
     "supplyVoltsMax": {"value": 20, "source": "datasheet", "where": "page 4, wire table, blue: encoder power (3.5 V to 20 V); also page 5", "when": {"tr": "Enkoder için üst sınır. Motora 12 V ver.", "en": "The upper edge for the encoder. Give the motor 12 V."}},
     "supplyMilliamps": {"value": 10, "source": "datasheet", "where": "page 5, maximum current of the encoder 10 mA", "when": {"tr": "Enkoder, en çok. Motor boşta 100 mA, mili tutulunca 1800 mA çeker.", "en": "The encoder, at most. The motor draws 100 mA running free and 1800 mA with its shaft held."}}
   },
-  "works": {"as": "motor", "pins": {"plus": "M1", "minus": "M2"}, "spins": [[0.67, 0], [6, 85], [12, 170]], "source": "specs", "where": "No-load speed 170 rpm at 12 V and 85 rpm at 6 V. It stands still below 0.67 V (own calculation): that is what its 0.10 A without a load need, when 1.8 A flow at 12 V with the shaft held"},
+  "senses": [{"id": "load"}],
+  "works": {"as": "motor", "pins": {"plus": "M1", "minus": "M2", "a": "A", "b": "B"}, "steps": 2248.86, "spins": [[0.67, 0], [6, 85], [12, 170]], "draws": {"at": 12, "free": 100, "held": 1800, "torque": 628}, "source": "specs", "where": "No-load speed 170 rpm at 12 V and 85 rpm at 6 V. It stands still below 0.67 V (own calculation): that is what its 0.10 A without a load need, when 1.8 A flow at 12 V with the shaft held. 6.4 kg·cm hold it. The encoder counts 48 for each turn of the motor and 2248.86 for one of the shaft"},
   "guide": [
     {"text": {"tr": "Kırmızı ve siyah kabloyu bir motor sürücünün iki çıkışına bağla, örneğin TB6612FNG'de AO1 ve AO2. Sürücüye 12 V ver.", "en": "Connect the red and the black wire to the two outputs of a motor driver, for example AO1 and AO2 of a TB6612FNG. Give the driver 12 V."}, "pins": ["M1", "M2"]},
     {"text": {"tr": "Mavi kabloyu 5 V'a, yeşil kabloyu GND'ye bağla.", "en": "Connect the blue wire to 5 V and the green wire to GND."}, "pins": ["VCC", "GND"]},
@@ -89,5 +90,5 @@
     {"id": "datasheet", "title": "25D Metal Gearmotors data sheet, Pololu (July 2026, revision 2.0)", "url": "https://www.pololu.com/file/0J1829/pololu-25d-metal-gearmotors.pdf", "accessed": "2026-12-30"}
   ],
   "drawingSource": "Pololu data sheet, page 2: shaft 4 mm wide and 12.5 mm long, gearbox 25 x 21 mm, motor 24.4 x 30.8 mm, encoder cap 14.7 mm, six wires with a 1x6 plug of 2.54 mm; page 4: colours and their order. The wires are 20 cm long in reality and drawn short. Shades of the metal: judged by eye. The small wheel on the shaft and the letters on the plug are only in this drawing. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The laboratory turns the motor but shows no pulses at A and B yet, does not count its current and lets it run on when a driver lets go of both wires. The current without a load may differ by half. Places in the plug are read from a picture. Motors named JGA25-370 may have other colours and encoders."}
+  "review": {"state": "checked", "date": "2026-12-30", "open": "The current without a load may differ by half. Places in the plug are read from a picture. Motors named JGA25-370 may have other colours and encoders."}
 }

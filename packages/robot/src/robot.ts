@@ -2,7 +2,7 @@ import { senseOf, type Point, type SenseName } from '@coff/catalog';
 import type { Cube } from '@coff/project';
 import { aimsOf, faceOf, walk, type Aim } from './aims.ts';
 import { Cover } from './cover.ts';
-import { PLATES, type Eye, type Fit, type Lamp } from './fit.ts';
+import { PLATES, type Eye, type Fit, type Lamp, type Wheel } from './fit.ts';
 import { blockAt, keep, looseOf, settle, type Loose } from './cubes.ts';
 import { fenceOf, type Place } from './places.ts';
 import { awayFrom, blockOf, degrees, radians, rayAt, type Block, type Hit } from './shapes.ts';
@@ -170,6 +170,14 @@ export abstract class Robot {
   }
 
   protected abstract move(seconds: number, motors: Motors): void;
+
+  /** How much of what stops them holds each of its motors back just now, in percent. */
+  readonly loads = new Map<string, number>();
+
+  /** Newtons that hold a wheel back at its rim, as a load on the shaft of its motor. */
+  protected weigh({ uid, torque }: Wheel, newtons: number, across: number): void {
+    if (torque) this.loads.set(uid, Math.round(clamp((newtons * across * 50) / torque, 0, 100)));
+  }
 
   /** Pushes the robot out of the walls. */
   protected abstract collide(): void;

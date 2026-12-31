@@ -15,6 +15,12 @@ const CORNER = 14;
 const STEP = 4e-3;
 /** Tracks have to scrape sideways over the floor when they turn. The robot then turns as if they were this much further apart. */
 export const SCRUB = 1.5;
+/** Newtons with which it stands on the floor: 600 g with its motors, batteries and board. */
+const WEIGHT = 5.9;
+/** Shares of its weight: what it takes to roll, to turn wheels on the spot at a wall, and to pull tracks sideways. */
+const ROLLS = 0.05;
+const GRIPS = 0.7;
+const SCRAPES = 0.5;
 /** From the middle to where wheels or tracks touch the floor. */
 const REACH = { wheels: 58, tracks: 75 } as const;
 /** The front wheels of a car turn so far to each side. */
@@ -32,7 +38,8 @@ const LIES = 105;
 
 /**
  * A robot with wheels or tracks on a floor. They turn as fast as their motors and do not slide while they
- * roll; at a wall the robot stops and they slide. How heavy it is plays no part yet.
+ * roll; at a wall the robot stops and they slide. Its weight holds the motors back: a little on a flat floor, more
+ * uphill and where tracks scrape sideways, and most of all at a wall.
  */
 export class Rover extends Robot {
   /** Turns of each wheel so far, for the drawing. */
@@ -66,6 +73,7 @@ export class Rover extends Robot {
     const dt = seconds / steps;
     // Uphill it is as quick along the slope, which is less seen from above.
     const ahead = fast * Math.sqrt(1 - this.up[0] ** 2);
+    const from = { x: pose.x, y: pose.y };
     for (let i = 0; i < steps && (ahead || left || spin); i++) {
       const half = pose.a + (spin * dt) / 2;
       const [cos, sin] = [Math.cos(half), Math.sin(half)];
@@ -76,9 +84,23 @@ export class Rover extends Robot {
       this.shove();
     }
     this.lean();
+    this.strain(fast, left, spin, Math.hypot(pose.x - from.x, pose.y - from.y) / Math.max(1e-6, Math.hypot(ahead, left) * seconds));
     this.cover?.clear(pose.x, pose.y, BRUSH);
     if (fit.fans) this.blow(seconds, motors);
     if (this.beyond(pose.x, pose.y)) this.tip(pose);
+  }
+
+  /** What holds its motors back. `went`: the share of its way that it really made, less than all of it at a wall. */
+  private strain(ahead: number, left: number, spin: number, went: number): void {
+    const { fit } = this;
+    const [straight, round] = [Math.hypot(ahead, left), Math.abs(spin * TRACK) / 2];
+    const slope = Math.max(0, this.up[0] * Math.sign(ahead)) * (straight > 1 ? 1 : 0);
+    // Wheels that stand behind each other are pulled over the floor sideways while the robot turns.
+    const long = fit.body === 'tracks' ? 2 * REACH.tracks : fit.body === 'wheels' && fit.wheels.length > 2 ? 2 * REACH.wheels : 0;
+    const scrapes = straight + round > 1 ? ((SCRAPES * long) / (4 * TRACK)) * (round / (straight + round)) : 0;
+    const slides = straight > 1 && this.bumped >= this.time ? GRIPS * (1 - clamp(went, 0, 1)) : 0;
+    const each = (WEIGHT * (ROLLS + slope + slides)) / fit.wheels.length + (WEIGHT * scrapes * 2) / fit.wheels.length;
+    for (const wheel of fit.wheels) this.weigh(wheel, each, WHEEL.across);
   }
 
   /** What its wheels make of the turns of their motors: millimetres a second ahead and to the left, radians a second. */

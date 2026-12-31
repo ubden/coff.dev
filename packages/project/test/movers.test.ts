@@ -240,15 +240,20 @@ describe('motors that run', () => {
 
   describe('small motor 130', () => {
     const desk = () => wire({ b: 'generic/battery-aa-4', m: 'generic/dc-motor-130', k: 'generic/toggle-switch' }, ['b:+ k:2', 'k:1 m:M1', 'm:M2 b:-']);
+    const desk0 = (yes: boolean) => {
+      const b = desk();
+      b.setHands(hands({ k: { closed: yes ? [] : [1] } }));
+      return b;
+    };
     const on = (b: Bench, yes: boolean, seconds: number) => {
       b.setHands(hands({ k: { closed: yes ? [] : [1] } }));
       b.run(seconds);
       return spin(b).perMinute;
     };
 
-    it('takes some tenths of a second to run up and to stop', () => {
+    it('runs up quickly, and rolls on for a while when its wire is cut', () => {
       const b = desk();
-      const soon = on(b, true, 0.05);
+      const soon = on(b, true, 0.03);
       const full = on(b, true, 1);
       expect(soon).toBeGreaterThan(full * 0.2);
       expect(soon).toBeLessThan(full * 0.6);
@@ -256,9 +261,9 @@ describe('motors that run', () => {
       expect(full).toBeGreaterThan(16_000);
       expect(full).toBeLessThan(18_000);
       const slower = on(b, false, 0.1);
-      expect(slower).toBeGreaterThan(0);
-      expect(slower).toBeLessThan(full * 0.6);
-      expect(on(b, false, 1)).toBe(0);
+      expect(slower).toBeGreaterThan(full * 0.7);
+      expect(slower).toBeLessThan(full * 0.95);
+      expect(on(b, false, 1.5)).toBe(0);
       // It rests, and there is nothing left to work out.
       expect(b.still).toBe(true);
       const at = spin(b).turn;
@@ -281,10 +286,85 @@ describe('motors that run', () => {
       }
     });
 
-    it('takes the same current as before it could turn', () => {
+    /** The mean of the next moment. */
+    const amps = (b: Bench) => (b.look(), b.run(0.01), Math.abs(b.look().amps('m', 'M1')) * 1000);
+    const loaded = (b: Bench, load: number, seconds = 1) => (b.setHands(hands({ k: { closed: [] }, m: { sense: { load } } })), b.run(seconds));
+
+    it('takes a lot while it starts and little once it runs', () => {
       const b = desk();
+      on(b, true, 0);
+      b.run(0.002);
+      // 0.9 A at 3 V with the shaft held, so nearly twice that at 6 V.
+      const first = Math.abs(b.look().amps('m', 'M1')) * 1000;
+      expect(first).toBeGreaterThan(1300);
+      expect(first).toBeLessThan(1850);
       on(b, true, 1);
-      expect(Math.abs(b.look().amps('m', 'M1')) * 1000).toBeCloseTo(250, -1);
+      expect(amps(b)).toBeCloseTo(110, -1);
+      // The same without going there step by step.
+      expect(Math.abs(desk0(true).rest().amps('m', 'M1')) * 1000).toBeCloseTo(110, -1);
+    });
+
+    it('slows down under a load and takes more, until it stands still and gets hot', () => {
+      const b = desk();
+      const full = on(b, true, 1);
+      loaded(b, 40);
+      const [half, more] = [spin(b).perMinute, amps(b)];
+      expect(half).toBeLessThan(full * 0.9);
+      expect(half).toBeGreaterThan(full * 0.6);
+      // 40 of 100 parts of what lies between 0.11 A and 0.9 A.
+      expect(more).toBeCloseTo(110 + 0.4 * 790, -1);
+      // Twice the voltage of its maker is twice as strong, so a hand that holds it at 3 V only slows it down here.
+      loaded(b, 100);
+      expect(spin(b).perMinute).toBeGreaterThan(0);
+      loaded(b, 0);
+      expect(spin(b).perMinute).toBeCloseTo(full, -2);
+    });
+
+    it('stops at once when its own two wires touch, and not when they hang in the air', () => {
+      const after = (...wires: string[]) => {
+        const b = wire({ b: 'generic/battery-aa-4', m: 'generic/dc-motor-130', k: 'generic/toggle-switch' }, ['b:+ k:1', 'k:2 m:M1', 'm:M2 b:-', ...wires]);
+        const full = on(b, true, 1);
+        return on(b, false, 0.15) / full;
+      };
+      expect(after()).toBeGreaterThan(0.6);
+      expect(after('k:3 m:M2')).toBeLessThan(0.1);
+    });
+  });
+
+  describe('gear motor with an encoder', () => {
+    const three = { b: 'generic/battery-aa-4', c: 'generic/battery-aa-4', u: uno, m: 'pololu/4865-gearmotor-encoder' };
+    const desk = (plus: string, minus: string, more = ['u:5V m:VCC']) => wire(three, ['b:- c:+', `b:+ ${plus}`, `c:- ${minus}`, 'u:GND1 m:GND', 'c:- u:GND2', 'm:A u:D2', 'm:B u:D3', ...more]);
+    const edges = (b: Bench, seconds: number) => {
+      const seen: string[] = [];
+      let was = '';
+      const end = b.time + seconds;
+      while (b.time < end) {
+        b.run(2e-5);
+        const now = ['D2', 'D3'].map((pin) => ((b.probe('u', pin, 'GND1') ?? 0) > 2.5 ? 1 : 0)).join('');
+        if (was && now !== was) seen.push(was + now);
+        was = now;
+      }
+      return seen;
+    };
+
+    it('counts 2249 changes for one turn of the shaft, in the order that tells which way it goes', () => {
+      const b = desk('m:M1', 'm:M2');
+      b.run(1);
+      expect(spin(b).perMinute).toBeCloseTo(170, -1);
+      const seen = edges(b, 0.1);
+      expect(seen.length / 0.1).toBeCloseTo((spin(b).perMinute / 60) * 2248.86, -2);
+      // A goes up first, then B.
+      expect(new Set(seen)).toEqual(new Set(['0010', '1011', '1101', '0100']));
+      const back = desk('m:M2', 'm:M1');
+      back.run(1);
+      expect(new Set(edges(back, 0.02))).toEqual(new Set(['0001', '0111', '1110', '1000']));
+    });
+
+    it('turns without counting when the encoder has no supply', () => {
+      const b = desk('m:M1', 'm:M2', []);
+      b.run(1);
+      expect(spin(b).perMinute).toBeGreaterThan(150);
+      expect(edges(b, 0.02)).toEqual([]);
     });
   });
 

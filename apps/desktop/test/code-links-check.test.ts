@@ -43,7 +43,7 @@ describe('programs of the lessons', () => {
       }
     }
     expect(count).toBeGreaterThan(150);
-  });
+  }, 90_000);
 
   it('fit them on a board that brings its own', () => {
     let count = 0;

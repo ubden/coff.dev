@@ -1,4 +1,4 @@
-import { senseOf } from '@coff/catalog';
+import { senseOf, type Works } from '@coff/catalog';
 import type { Kit } from './chips.ts';
 import { Block, Curve, junction, Line, Reader } from './flow.ts';
 import { above, clamp } from './math.ts';
@@ -22,11 +22,14 @@ const LIGHTS = 2;
 /** Sound: microseconds for the way to a thing one centimetre away and back, at 20 °C. */
 const ECHO = 58.3;
 
-/** Seconds in which a motor comes about two thirds of the way to a new speed. After three times that it is there. */
-const RUN_UP = 0.12;
+/** Seconds in which a motor comes about two thirds of the way to a new speed. After three times that it is there. A fan has to turn its heavy wheel too, and one with gears mostly carries something. */
+const RUN_UP = { motor: 0.05, geared: 0.1, fan: 0.12 } as const;
 
-/** A motor that turns wants to be looked at again after this many seconds. */
+/** A motor that turns wants to be looked at again after this many seconds, and sooner while its speed changes. */
 const LOOK = 0.02;
+const SOON = 5e-3;
+/** The voltage that a motor makes goes up and down in so many steps. */
+const GRAINS = 2000;
 
 /** How gently the current of a solar cell falls near its highest voltage, as a share of that voltage: from the measured curve of the Voltaic P123. */
 const BEND = 0.0925;
@@ -149,7 +152,7 @@ export function buildMover(kit: Kit): boolean {
     case 'motor': {
       const ends = [list('plus')[0]!, list('minus')[0]!] as const;
       const [a, b] = [node(ends[0]), node(ends[1])];
-      const spins = works.spins!;
+      const { spins, draws } = works as { spins: [number, number][]; draws?: Works['draws'] };
       const [[x, y], [last, most]] = spins.slice(-2) as [[number, number], [number, number]];
       /** Turns in a minute at a steady voltage. */
       const rounds = (volts: number): number => Math.sign(volts) * (Math.abs(volts) > last ? most + ((most - y) * (Math.abs(volts) - last)) / (last - x) : between(spins, Math.abs(volts)));
@@ -157,37 +160,92 @@ export function buildMover(kit: Kit): boolean {
       // or to run backwards. So a quick motor is shown slower, always by the same number: at its highest voltage it
       // is as quick as the eye can follow, and half the speed still looks like half. A slow one is shown as it is.
       const shown = Math.min(1, (FOLLOWS * 60) / rounds(item.limits.supplyVoltsMax?.value ?? last));
+      // Held fast it is only the resistance of its wire. While it turns it also makes a voltage, against the one that
+      // drives it: the quicker, the more. So it takes little when it runs freely, much when it starts, and brakes when
+      // its two wires touch each other.
+      const ohms = draws ? (draws.at / draws.held) * 1000 : 0;
+      // Of the voltage of a speed its own friction needs this much, all the rest is what it makes itself.
+      const rubs = draws ? (draws.free / 1000) * ohms : 0;
+      const grain = draws ? draws.at / GRAINS : 0;
+      const lag = RUN_UP[!draws ? 'fan' : draws.torque ? 'geared' : 'motor'];
+      const coil = draws && add(new Line(uid, ends, [a, b], 1 / ohms));
       // Turns so far, the voltage its speed belongs to by now, when that was, and the volts across it since then.
       memory.push(0, 0, 0, 0);
+      /** What the load on the shaft takes off the voltage. */
+      const strain = () => (draws ? (socket.sense('load') / 100) * (draws.at - spins[0]![0]) : 0);
+      /** Where its speed is heading from here. A load only slows it down, it never turns it back. */
+      const goal = (now: number, volts: number): number => {
+        const way = Math.sign(rounds(now)) || Math.sign(volts);
+        const left = volts * way - strain();
+        return left < 0 && (!rounds(now) || volts * way >= 0) ? 0 : left * way;
+      };
       const place = (): [turns: number, now: number] => {
         const [turned, was, since, volts] = memory as [number, number, number, number];
         const seconds = socket.now() - since;
-        if (seconds <= 0 || (!rounds(was) && !rounds(volts))) return [turned, seconds > 0 ? volts + (was - volts) * Math.exp(-seconds / RUN_UP) : was];
+        const to = goal(was, volts);
+        if (seconds <= 0 || (!rounds(was) && !rounds(to))) return [turned, seconds > 0 ? to + (was - to) * Math.exp(-seconds / lag) : was];
         // The mass of the motor evens out the voltage, so quick pulses act like their mean.
         const parts = Math.ceil(Math.min(seconds, 1) / 5e-3);
-        const share = Math.exp(-seconds / parts / RUN_UP);
+        const share = Math.exp(-seconds / parts / lag);
         let [turns, now] = [turned, was];
         for (let i = 0; i < parts; i++) {
-          const next = volts + (now - volts) * share;
+          const heads = goal(now, volts);
+          const next = heads + (now - heads) * share;
           turns += (rounds((now + next) / 2) * seconds) / parts / 60;
-          now = next;
+          now = Math.abs(next) < grain && !heads ? 0 : next;
         }
         return [turns, now];
       };
       const on = list('in')[0] === undefined ? undefined : input(list('in')[0]!);
       const runs = () => on === undefined || bit(on);
       let given = 0;
+      const steps = works.steps ?? 0;
+      let seen = 0;
       const note = () => {
         const [turns, now] = place();
         const volts = runs() ? given : 0;
         memory.splice(0, 4, turns, now, socket.now(), volts);
-        if (chip.alarm === Infinity && (rounds(now) || rounds(volts))) chip.alarm = socket.now() + LOOK;
+        const to = goal(now, volts);
+        if (!rounds(now) && !rounds(to)) return;
+        let next = coil && Math.abs(to - now) > 0.01 * draws!.at ? SOON : LOOK;
+        if (steps && bit(0)) {
+          // The two sensors on its back see the next edge of the magnet when the shaft has come so far.
+          const [at, way] = [turns * steps, rounds(now) * steps];
+          const left = way > 0 ? Math.floor(at + 1e-6) + 1 - at : at - Math.ceil(at - 1e-6) + 1;
+          if (way) next = Math.min(next, Math.max(1e-6, (left * 60) / Math.abs(way)));
+        }
+        chip.alarm = Math.min(chip.alarm, socket.now() + next);
+      };
+      /** Lets the circuit feel how quick it is by now, in small steps, so that states which come again are not worked out again. */
+      const feel = (now: number): boolean => {
+        const volts = Math.sign(now) * Math.trunc(Math.max(0, Math.abs(now) - rubs) / grain) * grain;
+        if (!coil || coil.volts === volts) return false;
+        coil.volts = volts;
+        return true;
       };
       add(new Reader(uid, ends, [a, b], (v) => ((given = v[a]! - v[b]!), note())));
       if (on !== undefined) [chip.react, chip.share] = [note, () => Number(runs())];
-      chip.mark = () => '';
+      if (coil) {
+        chip.react = () => void feel(place()[1]);
+        chip.rest = () => {
+          const to = goal(given, given);
+          memory.splice(1, 3, to, socket.now(), given);
+          return feel(to);
+        };
+        socket.follow(() => void feel(place()[1]));
+      }
+      chip.mark = () => (coil ? `${Math.round(coil.volts / grain)}${steps ? `.${seen}` : ''}` : '');
       // The reader asks for the next look as long as it turns.
-      chip.ring = () => undefined;
+      chip.ring = () => {
+        const [turns, now] = place();
+        feel(now);
+        if (steps) seen = ((Math.floor(turns * steps + 1e-3) % 4) + 4) % 4;
+      };
+      if (steps) {
+        // 1 at A in the first half of a wave, at B a quarter later. Resistors on its board pull them up to its supply.
+        holds(list('a')[0]!, 10_000, (supply) => (bit(0) ? (seen === 1 || seen === 2 ? supply : 0) : undefined), 30);
+        holds(list('b')[0]!, 10_000, (supply) => (bit(0) ? (seen === 2 || seen === 3 ? supply : 0) : undefined), 30);
+      }
       chip.turn = () => {
         const [turns, now] = place();
         const turn = ((turns * shown) % 1) * 360;

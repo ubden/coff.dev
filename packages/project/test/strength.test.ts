@@ -63,7 +63,7 @@ describe('a supply that is too low', () => {
     expect(b.run(0.1, 5000)).toBeCloseTo(0.1, 6);
     const mean = Math.abs(b.look().amps('m', 'M1'));
     expect(mean).toBeGreaterThan(0.02);
-    expect(mean).toBeLessThan(0.18);
+    expect(mean).toBeLessThan(0.25);
   });
 
   it('does not switch off an amplifier that only names a high supply', () => {

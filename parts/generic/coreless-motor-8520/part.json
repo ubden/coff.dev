@@ -28,10 +28,11 @@
     "supplyMilliamps": {"value": 1750, "source": "amazon", "where": "table, rated load current 1750 mA max", "when": {"tr": "Pervaneyle dönerken en çok. Pervanesiz en çok 200 mA.", "en": "At most while it turns its propeller. Without one at most 200 mA."}},
     "supplyMilliampsPeak": {"value": 2000, "source": "abra", "where": "Specifications, max current 2 A", "when": {"tr": "Kalkarken en çok.", "en": "At most when it starts."}}
   },
+  "senses": [{"id": "load"}],
   "works": {
     "as": "motor",
     "pins": {"plus": "+", "minus": "-"},
-    "spins": [[0.8, 0], [3.2, 45000]],
+    "spins": [[0.8, 0], [3.2, 45000]], "draws": {"at": 3.2, "free": 200, "held": 5010},
     "source": "amazon",
     "where": "Table: 45,000 turns a minute without a load at the rated 3.2 V; starting voltage 0.8 V. In between a straight line. With the propeller it is 30,500"
   },

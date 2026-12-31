@@ -219,8 +219,8 @@
     "en": "Connect the motor"
    },
    "text": {
-    "tr": "Motorun 70 mA'i C'den E'ye geçer. Düğmeden B'ye giren akım bundan yüzlerce kat küçüktür. Motorun almadığı gerilim transistörde ısı olur.",
-    "en": "The 70 mA of the motor go from C to E. What flows from the knob into B is hundreds of times smaller. The voltage that the motor does not get turns into heat in the transistor."
+    "tr": "Motorun 110 mA'i C'den E'ye geçer. Düğmeden B'ye giren akım bundan yüzlerce kat küçüktür. Motorun almadığı gerilim transistörde ısı olur.",
+    "en": "The 110 mA of the motor go from C to E. What flows from the knob into B is hundreds of times smaller. The voltage that the motor does not get turns into heat in the transistor."
    },
    "pins": [
     [
@@ -296,8 +296,8 @@
      0.05
     ],
     "motor.M1": [
-     64,
-     78
+     100,
+     120
     ]
    }
   },

@@ -217,6 +217,7 @@ export const T = {
   motorBack: t('ters yöne dönüyor', 'turning the other way'),
   motorWeak: t('gerilim az, dönmeyebilir', 'too few volts, it may not turn'),
   motorStands: t('duruyor', 'standing still'),
+  motorHeld: t('yük mili durduruyor', 'the load holds the shaft'),
   stands: t('Dönüş açısı', 'Turned to'),
   speed: t('Hız', 'Speed'),
   stepsLost: t('Adım motoru bobinlerine yetişemiyor, olduğu yerde titriyor. Programda hızı düşür. Yavaşken de dönmüyorsa pinlerin sırasını değiştir: 28BYJ-48 ile Stepper kütüphanesinde sıra IN1, IN3, IN2, IN4 olmalı.', 'The step motor cannot keep up with its coils and only trembles. Make it slower in the program. If it does not turn slowly either, change the order of the pins: for a 28BYJ-48 the Stepper library needs IN1, IN3, IN2, IN4.'),

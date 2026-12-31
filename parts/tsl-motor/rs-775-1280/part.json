@@ -74,10 +74,11 @@
     "supplyMilliamps": {"value": 535, "source": "maker", "where": "table 775 DC Motor Datasheet, column TSL-RS-775-1280-100T, no-load current 0.535 A", "when": {"tr": "12 V ile boşta dönerken. İş yaparken birkaç amper çeker.", "en": "At 12 V running free. Doing work it draws a few amperes."}},
     "supplyMilliampsPeak": {"value": 29146, "source": "maker", "where": "table 775 DC Motor Datasheet, column TSL-RS-775-1280-100T, stall current 29.146 A", "when": {"tr": "12 V ile mil dönemediğinde. İlk kalkışta da kısa süre buna yaklaşır.", "en": "At 12 V when the shaft cannot turn. It also comes near this for a moment when it starts."}}
   },
+  "senses": [{"id": "load"}],
   "works": {
     "as": "motor",
     "pins": {"plus": "M1", "minus": "M2"},
-    "spins": [[0.22, 0], [12, 8000]],
+    "spins": [[0.22, 0], [12, 8000]], "draws": {"at": 12, "free": 535, "held": 29146},
     "source": "maker",
     "where": "Table, TSL-RS-775-1280-100T at 12 V: 8000 turns a minute without a load. It stands still below 0.22 V (own calculation): that is what its 0.535 A without a load need, when 29.146 A flow at 12 V with the shaft held"
   },

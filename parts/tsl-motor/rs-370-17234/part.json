@@ -57,10 +57,11 @@
     "supplyMilliamps": {"value": 42, "source": "maker", "where": "table RS-370 DC Motor Datasheet, column RS-370-17234, no-load current 0.042 A", "when": {"tr": "12 V ile boşta dönerken. İş yaparken 235 mA dolayında en verimlidir.", "en": "At 12 V running free. Doing work it is at its best at about 235 mA."}},
     "supplyMilliampsPeak": {"value": 1310, "source": "maker", "where": "table RS-370 DC Motor Datasheet, column RS-370-17234, stall current 1.31 A", "when": {"tr": "12 V ile mil dönemediğinde. İlk kalkışta da kısa süre buna yaklaşır.", "en": "At 12 V when the shaft cannot turn. It also comes near this for a moment when it starts."}}
   },
+  "senses": [{"id": "load"}],
   "works": {
     "as": "motor",
     "pins": {"plus": "M1", "minus": "M2"},
-    "spins": [[0.38, 0], [12, 6000]],
+    "spins": [[0.38, 0], [12, 6000]], "draws": {"at": 12, "free": 42, "held": 1310},
     "source": "maker",
     "where": "Table, RS-370-17234 at 12 V: 6000 turns a minute without a load. It stands still below 0.38 V (own calculation): that is what its 0.042 A without a load need, when 1.31 A flow at 12 V with the shaft held"
   },

@@ -66,7 +66,8 @@
     "supplyMilliamps": {"value": 50, "source": "openimpulse", "where": "Specifications, free-run current 50 mA at 12 V", "when": {"tr": "12 V ile boşta dönerken. Yük bindikçe artar.", "en": "At 12 V and running free. It rises with the load."}},
     "supplyMilliampsPeak": {"value": 1200, "source": "openimpulse", "where": "Specifications, stall current 1200 mA at 12 V", "when": {"tr": "Mil dönemediğinde. İlk kalkışta da kısa süre bu kadar çekebilir. Sürücünü buna göre seç.", "en": "When the shaft cannot turn. It may also draw this for a moment when it starts. Choose your driver for it."}}
   },
-  "works": {"as": "motor", "pins": {"plus": "M1", "minus": "M2"}, "spins": [[0.5, 0], [12, 35]], "source": "openimpulse", "where": "Free-run speed 35 rpm at 12 V. It stands still below 0.5 V (own calculation): that is what its 50 mA without a load need, when 1.2 A flow at 12 V with the shaft held"},
+  "senses": [{"id": "load"}],
+  "works": {"as": "motor", "pins": {"plus": "M1", "minus": "M2"}, "spins": [[0.5, 0], [12, 35]], "draws": {"at": 12, "free": 50, "held": 1200, "torque": 981}, "source": "openimpulse", "where": "Free-run speed 35 rpm at 12 V. It stands still below 0.5 V (own calculation): that is what its 50 mA without a load need, when 1.2 A flow at 12 V with the shaft held"},
   "guide": [
     {"text": {"tr": "Motorun iki ucunu bir sürücünün motor çıkışına bağla, örneğin L298N kartında OUT1 ve OUT2'ye. Uçlara kablo lehimlemen gerekir.", "en": "Connect the two ends of the motor to a motor output of a driver, for example OUT1 and OUT2 of an L298N board. You have to solder wires to them."}, "pins": ["M1", "M2"]},
     {"text": {"tr": "Sürücüye 12 V'luk bir adaptör bağla ve adaptörün eksisini kartın GND pinine de bağla.", "en": "Give the driver a 12 V adapter and connect its minus to GND of the board too."}},

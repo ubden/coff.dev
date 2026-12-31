@@ -24,7 +24,7 @@ describe('loose parts in real circuits', () => {
   it('BD139 carries a motor that is too much for a pin', () => {
     const parts = { u: uno, q: 'onsemi/bd139', b: 'generic/battery-aa-4', m: 'generic/dc-motor-130', r: ohms(220), k: 'vishay/1n4007' };
     const d = new Desk(wire(parts, ['b:+ m:M1', 'm:M2 q:C', 'q:E b:-', 'b:- u:GND1', 'u:D8 r:1', 'r:2 q:B', 'k:A q:C', 'k:K b:+']));
-    const on = d.set({ D8: 'high' });
+    const on = d.set({ D8: 'high' }, 0.5);
     expect(on.volts('q', 'C')).toBeLessThan(0.5);
     expect(mA(on.amps('u', 'D8'))).toBeLessThan(20);
     expect(mA(d.set({ D8: 'low' }).amps('m', 'M1'))).toBeLessThan(0.01);

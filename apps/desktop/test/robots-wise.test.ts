@@ -38,7 +38,7 @@ describe('robots that know where they are', { timeout: 120_000 }, () => {
 
   it('robot-hills turns up the slope and stops on top of the hill', () => {
     let said = '';
-    const { robot } = drive('robot-hills', 5, (_life, _bench, rig) => (said = rig.controllers[0]!.text));
+    const { robot } = drive('robot-hills', 8, (_life, _bench, rig) => (said = rig.controllers[0]!.text));
     expect(said).toContain('On top');
     expect(robot.pace).toBeCloseTo(0);
     const [hill] = robot.place.hills!;
@@ -51,7 +51,7 @@ describe('robots that know where they are', { timeout: 120_000 }, () => {
 
   it('robot-square comes back to its start although one motor is weak', () => {
     let said = '';
-    const { robot } = drive('robot-square', 14.5, (_life, _bench, rig) => (said = rig.controllers[0]!.text));
+    const { robot } = drive('robot-square', 16, (_life, _bench, rig) => (said = rig.controllers[0]!.text));
     const off = linesOf(said).map((line) => Number(line.split(': ')[1]));
     expect(off).toHaveLength(4);
     for (const degrees of off) expect(Math.abs(degrees)).toBeLessThan(4);
@@ -96,7 +96,7 @@ describe('robots that know where they are', { timeout: 120_000 }, () => {
     // How far it has come around the middle of the track.
     let [round, last] = [0, NaN];
     const paces: { straight: number[]; bend: number[] } = { straight: [], bend: [] };
-    const { robot } = drive('robot-race', 16, ({ robot }, bench) => {
+    const { robot } = drive('robot-race', 17, ({ robot }, bench) => {
       const [wide, deep] = robot.place.size;
       const at = Math.atan2(robot.pose.y - deep / 2, robot.pose.x - wide / 2);
       if (!Number.isNaN(last)) round += Math.atan2(Math.sin(at - last), Math.cos(at - last));

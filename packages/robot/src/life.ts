@@ -68,6 +68,7 @@ export class Life {
   /** Looks again, for example after the robot was moved. */
   feel(): boolean {
     this.readings = this.robot.feel(this.bearing);
+    for (const [uid, load] of this.robot.loads) this.readings.set(uid, { sense: { load } });
     const now = JSON.stringify([...this.readings]);
     if (now === this.told) return false;
     this.told = now;

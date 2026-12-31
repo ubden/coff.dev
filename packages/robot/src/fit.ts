@@ -56,6 +56,8 @@ export interface Wheel {
   flipped: boolean;
   /** Turns a minute that the motor of a propeller reaches without a load. */
   fastest?: number;
+  /** Newton-millimetres that stop its motor at the voltage of its maker. */
+  torque?: number;
 }
 
 export type EyeKind =
@@ -331,6 +333,10 @@ export function fitRobot(project: Project, items: Items): Fit | undefined {
     if (!seats[first.uid]?.at) first.at = [plate.front + 16, 0];
   }
   const rolls = ROLLS.has(body);
+  for (const wheel of wheels) {
+    const torque = motors.find((p) => p.placed.uid === wheel.uid)?.item.works?.draws?.torque;
+    if (torque) wheel.torque = torque;
+  }
   return { body, build, builds, joints, wheels, eyes, ...(first ? { neck: servo } : rolls && servo && { pen: servo }), ...(rolls && quick.length > 0 && { fans: quick.map((p) => p.placed.uid) }) };
 }
 

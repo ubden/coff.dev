@@ -41,6 +41,8 @@ export interface Chip {
   /** Second at which it wants to do something by itself. */
   alarm: number;
   ring?(): void;
+  /** Goes straight to where it would end with the voltages of now, for the state after everything has settled. True: it was not there yet. */
+  rest?(): boolean;
   /** Pins to which the signal at this one goes on just now, for a chip with gates that only copy. `linked`: which of them are open. */
   links?(pin: string): string[];
   linked?(): string;
