@@ -26,6 +26,7 @@
       {
         "uid": "pico",
         "item": "raspberry-pi/pico",
+        "feed": "computer",
         "at": [
           16.79,
           1.15

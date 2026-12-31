@@ -17,6 +17,7 @@
       {
         "uid": "uno",
         "item": "arduino/uno-r3",
+        "feed": "computer",
         "at": [
           6,
           34

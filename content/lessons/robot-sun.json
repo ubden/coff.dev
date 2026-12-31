@@ -26,6 +26,7 @@
       {
         "uid": "esp",
         "item": "doit/esp32-devkit-v1",
+        "feed": "computer",
         "at": [
           16,
           20
