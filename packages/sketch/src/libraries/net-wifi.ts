@@ -63,6 +63,7 @@ function heard(m: Machine, how: Standing): void {
   const { world } = m;
   if (how === 'joined') {
     const link = hostOf(m).link!;
+    if (link.to.like) world.note('adopted', `Bu laboratuvarın ev ağı, programın çalışsın diye "${r.name}" adını da kabul etti. Gerçek kartta yakında gerçekten bu adda bir ağ olmalı ve parolası da doğru yazılmalı.`, `The home network of this lab also took the name "${r.name}", so that your program runs. With a real board there has to be a network with this name nearby, and the password has to be right.`);
     const base = link.to.gateway.replace(/\d+$/, '');
     if (!link.ip.startsWith(base)) world.note('config', `${link.ip} adresi bu ağa uymuyor, karta kimse ulaşamaz. Buradaki adresler ${base}2 ile ${base}254 arasındadır.`, `The address ${link.ip} does not belong to this network, so nobody can reach the board. The addresses here go from ${base}2 to ${base}254.`);
     happened(m, EVENT.connected);
@@ -75,7 +76,7 @@ function heard(m: Machine, how: Standing): void {
   if (how === 'missing' && near) world.note(`missing ${r.name}`, `"${r.name}" bulunamadı, ama "${near.name}" var. Büyük ve küçük harfler ağ adında farklıdır.`, `"${r.name}" was not found, but there is "${near.name}". Capital and small letters are different in the name of a network.`);
   else if (how === 'missing') world.note(`missing ${r.name}`, `"${r.name}" adında bir ağ burada yok. Bu laboratuvar evindeki gerçek ağı bilmez. Burada ev ağının adı "${HOME_NAME}", parolası "${HOME_PASSWORD}". Gerçek karta yüklerken kendi ağının adını yaz.`, `There is no network called "${r.name}" here. This lab does not know the real one in your home. Here the home network is called "${HOME_NAME}" and its password is "${HOME_PASSWORD}". Write the name of your own network when you load the program onto a real board.`);
   else if (how === 'refused' && near && near.guests.size >= near.most) world.note('full', `"${r.name}" ağında yer kalmadı: en çok ${near.most} cihaz girebilir.`, `There is no room left in the network "${r.name}": it takes ${near.most} devices.`);
-  else if (how === 'refused') world.note('password', near?.host ? `"${r.name}" ağının parolası yanlış. Ağı açan kartın programındaki parolayı yaz.` : `"${r.name}" ağının parolası yanlış. Burada parola "${HOME_PASSWORD}".`, near?.host ? `The password for the network "${r.name}" is wrong. Write the one from the program of the board that opens it.` : `The password for the network "${r.name}" is wrong. Here it is "${HOME_PASSWORD}".`);
+  else if (how === 'refused') world.note('password', near?.host ? `"${r.name}" ağının parolası yanlış. Ağı açan kartın programındaki parolayı yaz.` : `"${r.name}" ağının parolası yanlış. Burada parola "${near?.password ?? HOME_PASSWORD}".`, near?.host ? `The password for the network "${r.name}" is wrong. Write the one from the program of the board that opens it.` : `The password for the network "${r.name}" is wrong. Here it is "${near?.password ?? HOME_PASSWORD}".`);
   happened(m, EVENT.disconnected, REASON[how] ?? 8);
   if (how === 'lost') keepLooking(m);
 }

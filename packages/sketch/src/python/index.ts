@@ -32,6 +32,7 @@ export function readPython(source: string, chip: Chip): Program {
   const names = variables(body);
   return {
     language: 'python',
+    source,
     warnings: check(body, code, chip.family),
     lines: code.lines,
     start: (world) => new Runner(code, source, world),

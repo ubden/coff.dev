@@ -38,8 +38,8 @@ export function timeServer(m: Machine): boolean {
   const { net } = m.world;
   net.tend(clock(m));
   const { link } = hostOf(m);
-  if (link && link.to !== net.home) m.world.note('time home', 'Saat bilgisi yalnız ev ağından gelir. Başka bir kartın açtığı ağda internet saati olmaz.', 'The time only comes over the home network. The network of another board has no clock from the internet.');
-  if (link?.to !== net.home) return false;
+  if (link && !net.atHome(link.to)) m.world.note('time home', 'Saat bilgisi yalnız ev ağından gelir. Başka bir kartın açtığı ağda internet saati olmaz.', 'The time only comes over the home network. The network of another board has no clock from the internet.');
+  if (!net.atHome(link?.to)) return false;
   m.world.note('time from', 'Saat burada internetten değil, bilgisayarının saatinden gelir. Gerçek kartta internetteki bir saat sunucusundan gelir.', 'The time here comes from the clock of your computer, not from the internet. On a real board it comes from a time server on the internet.');
   return true;
 }

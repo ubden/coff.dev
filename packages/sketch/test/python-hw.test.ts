@@ -811,6 +811,10 @@ print(w.ifconfig()[0])
     const pico = new Trial({ u: PICO_W }, [], wrong).run(9);
     expect(pico.lines).toEqual(['-3', '-2']);
     expect(pico.notes).toEqual(['password', 'missing MyHome']);
+    // With a password that a network can have, the lab takes the name of the one at home.
+    const home = new Trial({ u: PICO_W }, [], wrong.replace('"x"', '"x1234567"')).run(9);
+    expect(home.lines).toEqual(['-3', '3']);
+    expect(home.notes).toEqual(['password', 'adopted']);
     expect(new Trial({ u: D1 }, [], wrong).run(9).lines).toEqual(['2', '3']);
     expect(fails(PICO, 'import network')).toMatchObject({ says: "ImportError: no module named 'network'" });
     expect(fails(PICO, 'import network').en).toContain('Pico with a W');

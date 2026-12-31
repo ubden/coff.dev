@@ -174,7 +174,7 @@ void loop() {}`,
     expect(rest).toEqual(['192.168.1.100', 'Coff-WiFi', '1', '17', '192.168.1.1', 'lamba', '6']);
   });
   test('another name or password: the real number, and the note says what works here', () => {
-    const d = put({ u: [ESP32, '#include <WiFi.h>\nvoid setup() { Serial.begin(115200); WiFi.begin("Ev", "gizli123"); delay(4000); Serial.println(WiFi.status()); WiFi.begin("Coff-WiFi", "gizli123"); delay(4000); Serial.println(WiFi.status()); }\nvoid loop() {}'] });
+    const d = put({ u: [ESP32, '#include <WiFi.h>\nvoid setup() { Serial.begin(115200); WiFi.begin("Cof-WiFi", "coffcoff"); delay(4000); Serial.println(WiFi.status()); WiFi.begin("Coff-WiFi", "gizli123"); delay(4000); Serial.println(WiFi.status()); }\nvoid loop() {}'] });
     d.run(9);
     expect(d.lines()).toEqual([String(1), String(4)]);
     expect(d.notes()).toContain('Coff-WiFi');
@@ -244,6 +244,28 @@ void loop() {}`,
     });
     d.run(0.5);
     expect(d.lines()).toEqual(['n=5', '192.168.1.5', '192.168.1.9', '5', '1', 'read 10.0.0.7', 'closed']);
+  });
+  test('the network of a real home is there under the name in the program, for every board that names it', () => {
+    const web = '#include <WiFi.h>\n#include <WebServer.h>\nWebServer server(80);\nvoid setup() { Serial.begin(115200); WiFi.begin("EvAgi", "gizli1234"); while (WiFi.status() != WL_CONNECTED) delay(100); Serial.println(WiFi.SSID()); Serial.println(WiFi.localIP()); server.on("/", []() { server.send(200, "text/plain", "hi"); }); server.begin(); }\nvoid loop() { server.handleClient(); }';
+    const d = put({
+      u: [ESP32, web],
+      b: [ESP32, '#include <WiFi.h>\n#include <HTTPClient.h>\nvoid setup() { Serial.begin(115200); WiFi.begin("EvAgi", "gizli1234"); while (WiFi.status() != WL_CONNECTED) delay(100); delay(4000); HTTPClient http; http.begin("http://192.168.1.100/"); Serial.println(http.GET()); Serial.println(http.getString()); }\nvoid loop() {}'],
+    });
+    d.run(10);
+    const [name, ip] = d.lines();
+    expect(name).toBe('EvAgi');
+    expect(ip).toMatch(/^192\.168\.1\.10[01]$/);
+    expect(d.lines('b')).toEqual(ip === '192.168.1.100' ? ['200', 'hi'] : expect.anything());
+    expect(d.notes()).toMatch(/EvAgi/);
+    // The phone is in the same network, whatever it calls it.
+    d.join();
+    expect(d.ask(ip!).body).toBe('hi');
+  });
+  test('a slip in the name of the network here stays one', () => {
+    const d = put({ u: [ESP32, '#include <WiFi.h>\nvoid setup() { Serial.begin(115200); WiFi.begin("coff-wifi", "coffcoff"); }\nvoid loop() { WiFi.status(); delay(100); }'] });
+    d.run(5);
+    expect(d.notes()).toMatch(/Büyük ve küçük harfler|Capital and small/);
+    expect(d.net.points().map((p) => p.name)).toEqual([HOME_NAME]);
   });
   test('a board that starts again takes everything back that it opened', () => {
     const d = put({ u: [ESP32, '#include <WiFi.h>\n#include <WebServer.h>\nWebServer server(80);\nvoid setup() { delay(1000); WiFi.softAP("Kart"); server.on("/", []() { server.send(200, "text/plain", "hi"); }); server.begin(); }\nvoid loop() { server.handleClient(); }'] });

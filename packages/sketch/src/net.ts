@@ -2,6 +2,7 @@ import type { World } from './machine.ts';
 import { Exchange, type Question } from './net-ask.ts';
 import { readAddress } from './net-http.ts';
 import { Broker } from './net-mqtt.ts';
+import { closest } from './problem.ts';
 import { AccessPoint, Host, ONE_WAY, Server, Socket, Way, type Packet, type Standing } from './net-way.ts';
 
 /** The network at home that this lab plays. It cannot know the real one. */
@@ -84,6 +85,10 @@ export class Net {
   readonly broker = new Broker();
   /** Seconds since 1970, as the clock of the computer has it. */
   clock: () => number = () => Date.now() / 1000;
+  /** Whether another board on the desk is about to open a network with this name. */
+  opening: (name: string, host: Host) => boolean = () => false;
+  /** Names from programs under which the network at home answers as well, and who asked for them. */
+  private readonly others = new Map<string, { point: AccessPoint; by: Host }>();
   private readonly hosts = new Map<World, Host>();
   /** Who waits for WebSockets, by board and port. */
   private readonly hubs = new Map<Host, Map<number, Hub[]>>();
@@ -119,7 +124,26 @@ export class Net {
 
   /** The networks in the air. */
   points(): AccessPoint[] {
-    return [this.home, ...this.boards.flatMap((h) => (h.own ? [h.own] : []))];
+    return [this.home, ...[...this.others.values()].map((o) => o.point), ...this.boards.flatMap((h) => (h.own ? [h.own] : []))];
+  }
+
+  /** The way out into the world, under whatever name. */
+  atHome(point: AccessPoint | undefined): boolean {
+    return !!point && (point === this.home || point.like === this.home);
+  }
+
+  /**
+   * A program that was written for a real home names the network there. The lab takes that name as well, so that the program
+   * runs as it is. A slip in a name that is known here stays one, and a network needs a password of eight letters or none.
+   */
+  private adopt(host: Host, name: string, password: string): void {
+    if (host === this.phone || !name || (password && password.length < 8)) return;
+    const known = this.others.get(name);
+    if (known ? known.by !== host || known.point.password === password : this.points().some((p) => p.name === name)) return;
+    if (closest(name, this.points().map((p) => p.name)) || this.opening(name, host)) return;
+    const { channel, gateway, most } = this.home;
+    this.others.set(name, { point: new AccessPoint(name, password, { channel, gateway, most }, this.home), by: host });
+    this.version++;
   }
 
   /** A board opens a network of its own. */
@@ -142,6 +166,7 @@ export class Net {
   /** Somebody wants to join a network. `took`: seconds until it knows how that ends. */
   joins(host: Host, name: string, password: string, now: number, took: number): void {
     this.parts(host);
+    this.adopt(host, name, password);
     host.wish = { name, password, took, ready: now + took, standing: 'trying' };
   }
 

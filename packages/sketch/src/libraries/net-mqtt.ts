@@ -32,7 +32,7 @@ class Mqtt {
     if (!this.host) m.world.note('mqtt server', 'Önce hangi sunucu olduğunu söyle: client.setServer("broker.hivemq.com", 1883);', 'Say which server first: client.setServer("broker.hivemq.com", 1883);');
     if (!this.host || !inNetwork(m)) return (this.state = FAILED), 0;
     const near = net.near(host, this.host) || /\.local$/i.test(this.host);
-    if (!near && host.link?.to !== net.home) {
+    if (!near && !net.atHome(host.link?.to)) {
       m.world.note('mqtt home', 'MQTT sunucusuna yalnız ev ağından ulaşılır. Kart başka bir ağda.', 'The MQTT server can only be reached from the home network. The board is in another one.');
       this.state = FAILED;
       return 0;

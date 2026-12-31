@@ -29,6 +29,8 @@ export interface Engine {
 /** A program that was read and can be started as often as one likes. */
 export interface Program {
   readonly language: Language;
+  /** What the person wrote. */
+  readonly source: string;
   readonly warnings: readonly Problem[];
   /** Lines at which it can stop. */
   readonly lines: ReadonlySet<number>;

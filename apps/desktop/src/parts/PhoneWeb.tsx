@@ -113,7 +113,7 @@ function Networks({ run, phone, asking, onJoin }: { run: Run; phone: Browser; as
         <ul aria-label={text(NET.networks)}>
           {net
             .points()
-            .filter((p) => !p.hidden)
+            .filter((p) => !p.hidden && !p.like)
             .map((p) => {
               const here = net.phone.link?.to === p;
               const about = here ? NET.joined : refused?.full && refused.name === p.name ? NET.full : p === net.home ? NET.home : undefined;

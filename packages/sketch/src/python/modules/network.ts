@@ -93,12 +93,15 @@ function active(m: Runner, w: Wlan, v: Value): Value {
 function heard(m: Runner, how: Standing, name: string): void {
   const { world } = m;
   const net = netOf(m);
-  if (how === 'joined') return;
+  if (how === 'joined') {
+    if (host(m).link?.to.like) world.note('adopted', `Bu laboratuvarın ev ağı, programın çalışsın diye "${name}" adını da kabul etti. Gerçek kartta yakında gerçekten bu adda bir ağ olmalı ve parolası da doğru yazılmalı.`, `The home network of this lab also took the name "${name}", so that your program runs. With a real board there has to be a network with this name nearby, and the password has to be right.`);
+    return;
+  }
   const near = net.points().find((p) => p.name.toLowerCase() === name.toLowerCase());
   if (how === 'missing' && near) world.note(`missing ${name}`, `"${name}" bulunamadı, ama "${near.name}" var. Büyük ve küçük harfler ağ adında farklıdır.`, `"${name}" was not found, but there is "${near.name}". Capital and small letters are different in the name of a network.`);
   else if (how === 'missing') world.note(`missing ${name}`, `"${name}" adında bir ağ burada yok. Bu laboratuvar evindeki gerçek ağı bilmez. Burada ev ağının adı "${HOME_NAME}", parolası "${HOME_PASSWORD}". Gerçek karta yüklerken kendi ağının adını yaz.`, `There is no network called "${name}" here. This lab does not know the real one in your home. Here the home network is called "${HOME_NAME}" and its password is "${HOME_PASSWORD}". Write the name of your own network when you load the program onto a real board.`);
   else if (how === 'refused' && near && near.guests.size >= near.most) world.note('full', `"${name}" ağında yer kalmadı: en çok ${near.most} cihaz girebilir.`, `There is no room left in the network "${name}": it takes ${near.most} devices.`);
-  else if (how === 'refused') world.note('password', near?.host ? `"${name}" ağının parolası yanlış. Ağı açan kartın programındaki parolayı yaz.` : `"${name}" ağının parolası yanlış. Burada parola "${HOME_PASSWORD}".`, near?.host ? `The password for the network "${name}" is wrong. Write the one from the program of the board that opens it.` : `The password for the network "${name}" is wrong. Here it is "${HOME_PASSWORD}".`);
+  else if (how === 'refused') world.note('password', near?.host ? `"${name}" ağının parolası yanlış. Ağı açan kartın programındaki parolayı yaz.` : `"${name}" ağının parolası yanlış. Burada parola "${near?.password ?? HOME_PASSWORD}".`, near?.host ? `The password for the network "${name}" is wrong. Write the one from the program of the board that opens it.` : `The password for the network "${name}" is wrong. Here it is "${near?.password ?? HOME_PASSWORD}".`);
 }
 
 const word = (v: Value): string => (typeof v === 'string' ? v : decode(data(v)));

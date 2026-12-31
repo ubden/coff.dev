@@ -149,7 +149,7 @@ class Client extends Instance {
     if (!online(m)) nowhere();
     const [net, me] = [netOf(m), host(m)];
     const near = net.near(me, this.server) || /\.local$/i.test(this.server);
-    if (!near && me.link?.to !== net.home) {
+    if (!near && !net.atHome(me.link?.to)) {
       m.world.note('mqtt home', 'MQTT sunucusuna yalnız ev ağından ulaşılır. Kart başka bir ağda.', 'The MQTT server can only be reached from the home network. The board is in another one.');
       nowhere(this.server);
     }
@@ -263,7 +263,7 @@ const Y2K = 946_684_800;
 function* askTime(m: Runner): Steps<number> {
   if (!online(m)) nowhere();
   const [net, { link }] = [netOf(m), host(m)];
-  if (link?.to !== net.home) {
+  if (!net.atHome(link?.to)) {
     failed(m, 'ETIMEDOUT', 'Saat bilgisi yalnız ev ağından gelir. Başka bir kartın açtığı ağda internet saati olmaz.', 'The time only comes over the home network. The network of another board has no clock from the internet.');
   }
   m.world.note('time from', 'Saat burada internetten değil, bilgisayarının saatinden gelir. Gerçek kartta internetteki bir saat sunucusundan gelir.', 'The time here comes from the clock of your computer, not from the internet. On a real board it comes from a time server on the internet.');

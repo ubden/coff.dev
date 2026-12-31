@@ -31,6 +31,7 @@ export function build(source: string, item: Item, language: Language = 'arduino'
     return {
       program: {
         language,
+        source,
         warnings,
         lines,
         start: (world) => {
@@ -297,6 +298,7 @@ export class Rig {
   constructor(bench: Bench, programs: ReadonlyMap<string, Program> = new Map()) {
     this.bench = bench;
     this.wiring = new Wiring(bench, () => this.controllers);
+    this.net.opening = (name, host) => this.controllers.some((c) => c.uid !== host.uid && /softAP|AP_IF|beginAP|autoConnect/.test(c.program.source) && c.program.source.includes(name));
     for (const [uid, program] of programs) this.load(uid, program);
   }
 

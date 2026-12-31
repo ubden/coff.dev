@@ -165,13 +165,18 @@ export class AccessPoint {
   readonly hidden: boolean;
   /** So many can join. */
   readonly most: number;
-  readonly guests = new Map<Host, string>();
+  /** This is only another name for that one. Who joins either of them is in both. */
+  readonly like: AccessPoint | undefined;
+  readonly guests: Map<Host, string>;
   /** Who comes again gets the same address again. */
-  private readonly leases = new Map<string, string>();
+  private readonly leases: Map<string, string>;
   private readonly first: number;
   private open = true;
 
-  constructor(name: string, password: string, { channel = 1, gateway = '192.168.4.1', host, hidden = false, most = 4, first = 2 }: { channel?: number; gateway?: string; host?: Host; hidden?: boolean; most?: number; first?: number } = {}) {
+  constructor(name: string, password: string, { channel = 1, gateway = '192.168.4.1', host, hidden = false, most = 4, first = 2 }: { channel?: number; gateway?: string; host?: Host; hidden?: boolean; most?: number; first?: number } = {}, like?: AccessPoint) {
+    this.like = like;
+    this.guests = like?.guests ?? new Map();
+    this.leases = like?.leases ?? new Map();
     this.name = name;
     this.password = password;
     this.channel = channel;
@@ -179,7 +184,7 @@ export class AccessPoint {
     this.host = host;
     this.hidden = hidden;
     this.most = most;
-    this.first = first;
+    this.first = like?.first ?? first;
   }
 
   get up(): boolean {
