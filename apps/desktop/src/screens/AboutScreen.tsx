@@ -1,6 +1,7 @@
 import { lazy, Suspense, useSyncExternalStore } from 'react';
 import { leaves } from '../assistant/settings.ts';
 import { useLock, useSettings } from '../assistant/use.ts';
+import { Report } from '../parts/Report.tsx';
 import { UpdateBox } from '../parts/UpdateBox.tsx';
 import { routeHash, useText } from '../store.ts';
 import { F } from '../texts-follow.ts';
@@ -53,6 +54,7 @@ export function AboutScreen() {
       <p>{text(T.privacy)}</p>
       {on && !locked && leaves(assistant) && <p>{text(F.privacy)}</p>}
       <p className="quiet">{text(T.trademarks)}</p>
+      <Report about={about} />
       <h2>{text(T.thanks)}</h2>
       <Suspense>
         <Licences />

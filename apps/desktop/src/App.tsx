@@ -2,7 +2,9 @@ import { Component, lazy, Suspense, type ReactNode } from 'react';
 import { hasFaults, hasKits, hasLessons } from './content.ts';
 import { Button } from './parts/Button.tsx';
 import { Icon } from './parts/Icon.tsx';
+import { Report } from './parts/Report.tsx';
 import { UpdateFlag } from './parts/UpdateBox.tsx';
+import { noteTrouble } from './report.ts';
 import { AboutScreen } from './screens/AboutScreen.tsx';
 import { CompareScreen, FIRST_BOARDS } from './screens/CompareScreen.tsx';
 import { DeskScreen } from './screens/DeskScreen.tsx';
@@ -17,6 +19,7 @@ import { ToolsScreen } from './screens/ToolsScreen.tsx';
 import { app, go, routeHash, say, setLang, setLook, useApp, useText, type Route } from './store.ts';
 import { LIVE } from './texts-live.ts';
 import { T, TOOL } from './texts.ts';
+import { updates } from './update.ts';
 
 // Most people never open it.
 const AssistantScreen = lazy(() => import('./screens/AssistantScreen.tsx').then((m) => ({ default: m.AssistantScreen })));
@@ -110,6 +113,7 @@ class Guard extends Component<{ children: ReactNode }, { error: string | null }>
   override state = { error: null as string | null };
 
   static getDerivedStateFromError(e: unknown): { error: string } {
+    noteTrouble(e);
     return { error: e instanceof Error ? `${e.name}: ${e.message}` : String(e) };
   }
 
@@ -128,6 +132,7 @@ function Crashed({ error }: { error: string }) {
       <div className="actions">
         <Button look="main" label={text(T.home)} onClick={() => go({ screen: 'home' })} />
       </div>
+      <Report about={updates.state.about} />
     </div>
   );
 }

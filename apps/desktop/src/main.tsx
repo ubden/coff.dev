@@ -6,6 +6,7 @@ import { createRoot } from 'react-dom/client';
 // Before everything that reads the address: it takes "?assistant=off" out of there.
 import './assistant/lock.ts';
 import { App } from './App.tsx';
+import { noteTrouble } from './report.ts';
 import { ask, installed, openLinksOutside } from './shell.ts';
 import { say } from './store.ts';
 import './style.css';
@@ -22,8 +23,11 @@ void updates.start((version) => say({ tr: UPDATE.updated.tr.replace('{}', versio
 
 // A piece of the page did not arrive: the line was cut, or a new version has taken its place since the page was opened.
 window.addEventListener('unhandledrejection', ({ reason }) => {
+  noteTrouble(reason);
   if (/dynamically imported module|module script failed/i.test(String(reason))) say(T.notThere, { label: T.loadAgain, run: () => location.reload() });
 });
+
+window.addEventListener('error', ({ error, message }) => noteTrouble(error ?? message));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
