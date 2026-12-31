@@ -1,0 +1,79 @@
+{
+ "id": "joystick",
+ "topic": "sense",
+ "order": 20,
+ "title": {
+  "tr": "Joystick’i oku",
+  "en": "Read a joystick"
+ },
+ "summary": {
+  "tr": "Kolun yatay ve dikey yerini ve basılıp basılmadığını yazar. Ortada iki sayı da 0’a yakındır.",
+  "en": "It prints where the stick is and whether it is pressed. In the middle both numbers are close to 0."
+ },
+ "parts": {
+  "ids": [
+   "generic/joystick-ky-023"
+  ]
+ },
+ "slots": [
+  {
+   "name": "STICK_X",
+   "title": {
+    "tr": "VRx (yatay)",
+    "en": "VRx (across)"
+   },
+   "can": "analog",
+   "part": "VRx"
+  },
+  {
+   "name": "STICK_Y",
+   "title": {
+    "tr": "VRy (dikey)",
+    "en": "VRy (up and down)"
+   },
+   "can": "analog",
+   "part": "VRy"
+  },
+  {
+   "name": "STICK_BUTTON",
+   "title": {
+    "tr": "SW (düğme)",
+    "en": "SW (button)"
+   },
+   "can": "digital",
+   "part": "SW"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int STICK_X = {{STICK_X}};\nconst int STICK_Y = {{STICK_Y}};\nconst int STICK_BUTTON = {{STICK_BUTTON}};\nunsigned long lastStick = 0;",
+   "setup": "pinMode(STICK_BUTTON, INPUT_PULLUP);\nSerial.begin({{BAUD}});",
+   "loop": "if (millis() - lastStick >= 200) {\n  lastStick = millis();\n  int across = map(analogRead(STICK_X), 0, {{ANALOG_MAX}}, -100, 100);\n  int upDown = map(analogRead(STICK_Y), 0, {{ANALOG_MAX}}, -100, 100);\n  Serial.print(\"Yatay: \");\n  Serial.print(across);\n  Serial.print(\" Dikey: \");\n  Serial.print(upDown);\n  Serial.println(digitalRead(STICK_BUTTON) == LOW ? \" basılı\" : \"\");\n}"
+  },
+  "en": {
+   "top": "const int STICK_X = {{STICK_X}};\nconst int STICK_Y = {{STICK_Y}};\nconst int STICK_BUTTON = {{STICK_BUTTON}};\nunsigned long lastStick = 0;",
+   "setup": "pinMode(STICK_BUTTON, INPUT_PULLUP);\nSerial.begin({{BAUD}});",
+   "loop": "if (millis() - lastStick >= 200) {\n  lastStick = millis();\n  int across = map(analogRead(STICK_X), 0, {{ANALOG_MAX}}, -100, 100);\n  int upDown = map(analogRead(STICK_Y), 0, {{ANALOG_MAX}}, -100, 100);\n  Serial.print(\"Across: \");\n  Serial.print(across);\n  Serial.print(\" Up and down: \");\n  Serial.print(upDown);\n  Serial.println(digitalRead(STICK_BUTTON) == LOW ? \" pressed\" : \"\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "STICK_X = {{STICK_X}}\nSTICK_Y = {{STICK_Y}}\nSTICK_BUTTON = {{STICK_BUTTON}}\nstick_x = ADC(Pin(STICK_X){{FULL_RANGE}})\nstick_y = ADC(Pin(STICK_Y){{FULL_RANGE}})\nstick_button = Pin(STICK_BUTTON, Pin.IN, Pin.PULL_UP)\nlast_stick = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_stick) >= 200:\n    last_stick = time.ticks_ms()\n    across = stick_x.read_u16() * 200 // 65535 - 100\n    up_down = stick_y.read_u16() * 200 // 65535 - 100\n    print(\"Yatay:\", across, \"Dikey:\", up_down, \"basılı\" if stick_button.value() == 0 else \"\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "STICK_X = {{STICK_X}}\nSTICK_Y = {{STICK_Y}}\nSTICK_BUTTON = {{STICK_BUTTON}}\nstick_x = ADC(Pin(STICK_X){{FULL_RANGE}})\nstick_y = ADC(Pin(STICK_Y){{FULL_RANGE}})\nstick_button = Pin(STICK_BUTTON, Pin.IN, Pin.PULL_UP)\nlast_stick = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_stick) >= 200:\n    last_stick = time.ticks_ms()\n    across = stick_x.read_u16() * 200 // 65535 - 100\n    up_down = stick_y.read_u16() * 200 // 65535 - 100\n    print(\"Across:\", across, \"Up and down:\", up_down, \"pressed\" if stick_button.value() == 0 else \"\")"
+  }
+ }
+}

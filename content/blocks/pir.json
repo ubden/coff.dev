@@ -1,0 +1,60 @@
+{
+ "id": "pir",
+ "topic": "sense",
+ "order": 13,
+ "title": {
+  "tr": "Hareketi fark et",
+  "en": "Notice movement"
+ },
+ "summary": {
+  "tr": "PIR sensörü biri geçince haber verir. Güç verildikten sonra ısınması bir dakikayı bulur.",
+  "en": "The PIR sensor tells when somebody walks by. After power on it needs up to a minute to warm up."
+ },
+ "parts": {
+  "ids": [
+   "generic/hc-sr501",
+   "generic/rcwl-0516",
+   "seeed/grove-digital-pir",
+   "dfrobot/sen0171"
+  ]
+ },
+ "slots": [
+  {
+   "name": "PIR_PIN",
+   "title": {
+    "tr": "Çıkış (OUT)",
+    "en": "Output (OUT)"
+   },
+   "can": "digital",
+   "part": "OUT | SIG | D"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int PIR_PIN = {{PIR_PIN}};\nbool moving = false;",
+   "setup": "pinMode(PIR_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "bool movingNow = digitalRead(PIR_PIN) == HIGH;\nif (movingNow != moving) {  // yalnız değişince yaz\n  moving = movingNow;\n  Serial.println(moving ? \"Hareket var\" : \"Hareket bitti\");\n}"
+  },
+  "en": {
+   "top": "const int PIR_PIN = {{PIR_PIN}};\nbool moving = false;",
+   "setup": "pinMode(PIR_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "bool movingNow = digitalRead(PIR_PIN) == HIGH;\nif (movingNow != moving) {  // print only when it changes\n  moving = movingNow;\n  Serial.println(moving ? \"Something moves\" : \"All quiet again\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "PIR_PIN = {{PIR_PIN}}\nmoving_sensor = Pin(PIR_PIN, Pin.IN)\nmoving = False",
+   "loop": "moving_now = moving_sensor.value() == 1\nif moving_now != moving:  # yalnız değişince yaz\n    moving = moving_now\n    print(\"Hareket var\" if moving else \"Hareket bitti\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "PIR_PIN = {{PIR_PIN}}\nmoving_sensor = Pin(PIR_PIN, Pin.IN)\nmoving = False",
+   "loop": "moving_now = moving_sensor.value() == 1\nif moving_now != moving:  # print only when it changes\n    moving = moving_now\n    print(\"Something moves\" if moving else \"All quiet again\")"
+  }
+ }
+}

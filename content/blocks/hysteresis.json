@@ -1,0 +1,53 @@
+{
+ "id": "hysteresis",
+ "topic": "logic",
+ "order": 5,
+ "title": {
+  "tr": "İki sınırla aç ve kapat",
+  "en": "Switch with two limits"
+ },
+ "summary": {
+  "tr": "Üst sınırda açılır, alt sınırda kapanır. Değer tek bir sınırın çevresinde titrerken durmadan açılıp kapanmaz.",
+  "en": "It switches on at the upper limit and off at the lower one. So it does not flicker while the value trembles around a single limit."
+ },
+ "slots": [
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nconst int ON_ABOVE = {{ANALOG_MAX}} * 0.6;   // bunun üstünde aç\nconst int OFF_BELOW = {{ANALOG_MAX}} * 0.4;  // bunun altında kapat\nbool switchedOn = false;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "int level = analogRead(SENSOR_PIN);\nif (!switchedOn && level > ON_ABOVE) {\n  switchedOn = true;\n  Serial.println(\"Açıldı\");    // buraya röle ya da ışık\n} else if (switchedOn && level < OFF_BELOW) {\n  switchedOn = false;\n  Serial.println(\"Kapandı\");\n}"
+  },
+  "en": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nconst int ON_ABOVE = {{ANALOG_MAX}} * 0.6;   // switch on above this\nconst int OFF_BELOW = {{ANALOG_MAX}} * 0.4;  // switch off below this\nbool switchedOn = false;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "int level = analogRead(SENSOR_PIN);\nif (!switchedOn && level > ON_ABOVE) {\n  switchedOn = true;\n  Serial.println(\"On\");    // a relay or a light goes here\n} else if (switchedOn && level < OFF_BELOW) {\n  switchedOn = false;\n  Serial.println(\"Off\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nON_ABOVE = 39000   # bunun üstünde aç\nOFF_BELOW = 26000  # bunun altında kapat\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nswitched_on = False",
+   "loop": "level = sensor.read_u16()\nif not switched_on and level > ON_ABOVE:\n    switched_on = True\n    print(\"Açıldı\")  # buraya röle ya da ışık\nelif switched_on and level < OFF_BELOW:\n    switched_on = False\n    print(\"Kapandı\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nON_ABOVE = 39000   # switch on above this\nOFF_BELOW = 26000  # switch off below this\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nswitched_on = False",
+   "loop": "level = sensor.read_u16()\nif not switched_on and level > ON_ABOVE:\n    switched_on = True\n    print(\"On\")  # a relay or a light goes here\nelif switched_on and level < OFF_BELOW:\n    switched_on = False\n    print(\"Off\")"
+  }
+ }
+}

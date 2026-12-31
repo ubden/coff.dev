@@ -1,0 +1,83 @@
+{
+ "id": "rgb-led",
+ "topic": "light",
+ "order": 7,
+ "title": {
+  "tr": "Üç renkli LED ile renk geçişi",
+  "en": "Change colours with an RGB LED"
+ },
+ "summary": {
+  "tr": "Kırmızı, yeşil ve mavi parçayı karıştırıp bütün renkleri gezer. LED’in ortak bacağı GND’ye gider.",
+  "en": "It mixes the red, green and blue part and goes through all colours. The common leg of the LED goes to GND."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-rgb-5mm"
+  ]
+ },
+ "slots": [
+  {
+   "name": "RED_PIN",
+   "title": {
+    "tr": "Kırmızı bacak",
+    "en": "Red leg"
+   },
+   "can": "pwm",
+   "part": "R"
+  },
+  {
+   "name": "GREEN_PIN",
+   "title": {
+    "tr": "Yeşil bacak",
+    "en": "Green leg"
+   },
+   "can": "pwm",
+   "part": "G"
+  },
+  {
+   "name": "BLUE_PIN",
+   "title": {
+    "tr": "Mavi bacak",
+    "en": "Blue leg"
+   },
+   "can": "pwm",
+   "part": "B"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int RED_PIN = {{RED_PIN}};\nconst int GREEN_PIN = {{GREEN_PIN}};\nconst int BLUE_PIN = {{BLUE_PIN}};",
+   "setup": "pinMode(RED_PIN, OUTPUT);\npinMode(GREEN_PIN, OUTPUT);\npinMode(BLUE_PIN, OUTPUT);",
+   "loop": "int hue = millis() / 8 % 768;  // renk çemberindeki yer, 6 saniyede bir tur\nif (hue < 256) {\n  showColor(255 - hue, hue, 0);        // kırmızıdan yeşile\n} else if (hue < 512) {\n  showColor(0, 511 - hue, hue - 256);  // yeşilden maviye\n} else {\n  showColor(hue - 512, 0, 767 - hue);  // maviden kırmızıya\n}",
+   "below": "// Üç rengin parlaklığı, her biri 0 ile 255 arası.\nvoid showColor(int red, int green, int blue) {\n  analogWrite(RED_PIN, red);\n  analogWrite(GREEN_PIN, green);\n  analogWrite(BLUE_PIN, blue);\n}"
+  },
+  "en": {
+   "top": "const int RED_PIN = {{RED_PIN}};\nconst int GREEN_PIN = {{GREEN_PIN}};\nconst int BLUE_PIN = {{BLUE_PIN}};",
+   "setup": "pinMode(RED_PIN, OUTPUT);\npinMode(GREEN_PIN, OUTPUT);\npinMode(BLUE_PIN, OUTPUT);",
+   "loop": "int hue = millis() / 8 % 768;  // place on the colour wheel, one turn in 6 seconds\nif (hue < 256) {\n  showColor(255 - hue, hue, 0);        // from red to green\n} else if (hue < 512) {\n  showColor(0, 511 - hue, hue - 256);  // from green to blue\n} else {\n  showColor(hue - 512, 0, 767 - hue);  // from blue to red\n}",
+   "below": "// Brightness of the three colours, each from 0 to 255.\nvoid showColor(int red, int green, int blue) {\n  analogWrite(RED_PIN, red);\n  analogWrite(GREEN_PIN, green);\n  analogWrite(BLUE_PIN, blue);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "RED_PIN = {{RED_PIN}}\nGREEN_PIN = {{GREEN_PIN}}\nBLUE_PIN = {{BLUE_PIN}}\nred = PWM(Pin(RED_PIN), freq=1000)\ngreen = PWM(Pin(GREEN_PIN), freq=1000)\nblue = PWM(Pin(BLUE_PIN), freq=1000)",
+   "loop": "hue = time.ticks_ms() // 8 % 768  # renk çemberindeki yer, 6 saniyede bir tur\nif hue < 256:\n    show_color(255 - hue, hue, 0)      # kırmızıdan yeşile\nelif hue < 512:\n    show_color(0, 511 - hue, hue - 256)  # yeşilden maviye\nelse:\n    show_color(hue - 512, 0, 767 - hue)  # maviden kırmızıya",
+   "below": "def show_color(r, g, b):  # her biri 0 ile 255 arası\n    red.duty_u16(r * 257)\n    green.duty_u16(g * 257)\n    blue.duty_u16(b * 257)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "RED_PIN = {{RED_PIN}}\nGREEN_PIN = {{GREEN_PIN}}\nBLUE_PIN = {{BLUE_PIN}}\nred = PWM(Pin(RED_PIN), freq=1000)\ngreen = PWM(Pin(GREEN_PIN), freq=1000)\nblue = PWM(Pin(BLUE_PIN), freq=1000)",
+   "loop": "hue = time.ticks_ms() // 8 % 768  # place on the colour wheel, one turn in 6 seconds\nif hue < 256:\n    show_color(255 - hue, hue, 0)      # from red to green\nelif hue < 512:\n    show_color(0, 511 - hue, hue - 256)  # from green to blue\nelse:\n    show_color(hue - 512, 0, 767 - hue)  # from blue to red",
+   "below": "def show_color(r, g, b):  # each from 0 to 255\n    red.duty_u16(r * 257)\n    green.duty_u16(g * 257)\n    blue.duty_u16(b * 257)"
+  }
+ }
+}

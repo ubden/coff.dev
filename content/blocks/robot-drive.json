@@ -1,0 +1,112 @@
+{
+ "id": "robot-drive",
+ "topic": "move",
+ "order": 6,
+ "title": {
+  "tr": "İki motorlu robotu sür",
+  "en": "Drive a robot with two motors"
+ },
+ "summary": {
+  "tr": "Robot ileri gider, sonra olduğu yerde döner ve yeniden gider. İki tekerleğin hızını ayrı ayrı verirsin.",
+  "en": "The robot drives forward, then turns on the spot and drives on. You give each wheel its own speed."
+ },
+ "parts": {
+  "ids": [
+   "generic/l298n-module",
+   "stmicroelectronics/l293d",
+   "texas-instruments/sn754410ne"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SPEED_A",
+   "title": {
+    "tr": "ENA (hız)",
+    "en": "ENA (speed)"
+   },
+   "can": "pwm",
+   "part": "ENA | ENABLE1 | EN12"
+  },
+  {
+   "name": "IN1_PIN",
+   "title": {
+    "tr": "IN1 (yön)",
+    "en": "IN1 (direction)"
+   },
+   "can": "digital",
+   "part": "IN1 | INPUT1 | 1A"
+  },
+  {
+   "name": "IN2_PIN",
+   "title": {
+    "tr": "IN2 (yön)",
+    "en": "IN2 (direction)"
+   },
+   "can": "digital",
+   "part": "IN2 | INPUT2 | 2A"
+  },
+  {
+   "name": "IN3_PIN",
+   "title": {
+    "tr": "IN3 (yön)",
+    "en": "IN3 (direction)"
+   },
+   "can": "digital",
+   "part": "IN3 | INPUT3 | 3A"
+  },
+  {
+   "name": "IN4_PIN",
+   "title": {
+    "tr": "IN4 (yön)",
+    "en": "IN4 (direction)"
+   },
+   "can": "digital",
+   "part": "IN4 | INPUT4 | 4A"
+  },
+  {
+   "name": "SPEED_B",
+   "title": {
+    "tr": "ENB (hız)",
+    "en": "ENB (speed)"
+   },
+   "can": "pwm",
+   "part": "ENB | ENABLE2 | EN34"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SPEED_A = {{SPEED_A}};\nconst int IN1_PIN = {{IN1_PIN}};\nconst int IN2_PIN = {{IN2_PIN}};\nconst int IN3_PIN = {{IN3_PIN}};\nconst int IN4_PIN = {{IN4_PIN}};\nconst int SPEED_B = {{SPEED_B}};",
+   "setup": "pinMode(SPEED_A, OUTPUT);\npinMode(IN1_PIN, OUTPUT);\npinMode(IN2_PIN, OUTPUT);\npinMode(IN3_PIN, OUTPUT);\npinMode(IN4_PIN, OUTPUT);\npinMode(SPEED_B, OUTPUT);",
+   "loop": "if (millis() % 3000 < 2000) {\n  drive(180, 180);   // iki tekerlek de ileri\n} else {\n  drive(150, -150);  // biri ileri, biri geri: yerinde döner\n}",
+   "below": "// Hızlar -255 ile 255 arası: eksi geri, 0 dur.\nvoid drive(int left, int right) {\n  turnWheel(SPEED_A, IN1_PIN, IN2_PIN, left);\n  turnWheel(SPEED_B, IN3_PIN, IN4_PIN, right);\n}\n\nvoid turnWheel(int speedPin, int forwardPin, int backPin, int speed) {\n  digitalWrite(forwardPin, speed > 0);  // yönü iki pin birlikte seçer\n  digitalWrite(backPin, speed < 0);\n  analogWrite(speedPin, abs(speed));\n}"
+  },
+  "en": {
+   "top": "const int SPEED_A = {{SPEED_A}};\nconst int IN1_PIN = {{IN1_PIN}};\nconst int IN2_PIN = {{IN2_PIN}};\nconst int IN3_PIN = {{IN3_PIN}};\nconst int IN4_PIN = {{IN4_PIN}};\nconst int SPEED_B = {{SPEED_B}};",
+   "setup": "pinMode(SPEED_A, OUTPUT);\npinMode(IN1_PIN, OUTPUT);\npinMode(IN2_PIN, OUTPUT);\npinMode(IN3_PIN, OUTPUT);\npinMode(IN4_PIN, OUTPUT);\npinMode(SPEED_B, OUTPUT);",
+   "loop": "if (millis() % 3000 < 2000) {\n  drive(180, 180);   // both wheels forward\n} else {\n  drive(150, -150);  // one forward, one back: it turns on the spot\n}",
+   "below": "// Speeds from -255 to 255: minus is backwards, 0 stops.\nvoid drive(int left, int right) {\n  turnWheel(SPEED_A, IN1_PIN, IN2_PIN, left);\n  turnWheel(SPEED_B, IN3_PIN, IN4_PIN, right);\n}\n\nvoid turnWheel(int speedPin, int forwardPin, int backPin, int speed) {\n  digitalWrite(forwardPin, speed > 0);  // two pins choose the direction together\n  digitalWrite(backPin, speed < 0);\n  analogWrite(speedPin, abs(speed));\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "SPEED_A = {{SPEED_A}}\nIN1_PIN = {{IN1_PIN}}\nIN2_PIN = {{IN2_PIN}}\nIN3_PIN = {{IN3_PIN}}\nIN4_PIN = {{IN4_PIN}}\nSPEED_B = {{SPEED_B}}\n# Her tekerlek: hız, ileri, geri\nleft_wheel = (PWM(Pin(SPEED_A), freq=1000, duty_u16=0), Pin(IN1_PIN, Pin.OUT), Pin(IN2_PIN, Pin.OUT))\nright_wheel = (PWM(Pin(SPEED_B), freq=1000, duty_u16=0), Pin(IN3_PIN, Pin.OUT), Pin(IN4_PIN, Pin.OUT))",
+   "loop": "if time.ticks_ms() % 3000 < 2000:\n    turn_wheel(left_wheel, 70)    # iki tekerlek de ileri\n    turn_wheel(right_wheel, 70)\nelse:\n    turn_wheel(left_wheel, 60)    # biri ileri, biri geri: yerinde döner\n    turn_wheel(right_wheel, -60)",
+   "below": "def turn_wheel(wheel, speed):  # -100 ile 100 arası: eksi geri, 0 dur\n    power, forward, back = wheel\n    forward.value(speed > 0)\n    back.value(speed < 0)\n    power.duty_u16(abs(speed) * 65535 // 100)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "SPEED_A = {{SPEED_A}}\nIN1_PIN = {{IN1_PIN}}\nIN2_PIN = {{IN2_PIN}}\nIN3_PIN = {{IN3_PIN}}\nIN4_PIN = {{IN4_PIN}}\nSPEED_B = {{SPEED_B}}\n# Each wheel: speed, forward, back\nleft_wheel = (PWM(Pin(SPEED_A), freq=1000, duty_u16=0), Pin(IN1_PIN, Pin.OUT), Pin(IN2_PIN, Pin.OUT))\nright_wheel = (PWM(Pin(SPEED_B), freq=1000, duty_u16=0), Pin(IN3_PIN, Pin.OUT), Pin(IN4_PIN, Pin.OUT))",
+   "loop": "if time.ticks_ms() % 3000 < 2000:\n    turn_wheel(left_wheel, 70)    # both wheels forward\n    turn_wheel(right_wheel, 70)\nelse:\n    turn_wheel(left_wheel, 60)    # one forward, one back: it turns on the spot\n    turn_wheel(right_wheel, -60)",
+   "below": "def turn_wheel(wheel, speed):  # from -100 to 100: minus is backwards, 0 stops\n    power, forward, back = wheel\n    forward.value(speed > 0)\n    back.value(speed < 0)\n    power.duty_u16(abs(speed) * 65535 // 100)"
+  }
+ }
+}

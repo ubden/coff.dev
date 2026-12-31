@@ -1,0 +1,41 @@
+{
+ "id": "read-page",
+ "topic": "radio",
+ "order": 6,
+ "title": {
+  "tr": "İnternetten bir sayfa oku",
+  "en": "Read a page from the internet"
+ },
+ "summary": {
+  "tr": "On saniyede bir verdiğin adresi açar ve geleni seri ekrana yazar. Açılışta WiFi’ye bağlanmayı bekler.",
+  "en": "It opens the address you give every ten seconds and prints what comes back. At the start it waits for the WiFi."
+ },
+ "chips": [
+  "esp32"
+ ],
+ "own": [
+  "WIFI_NAME",
+  "WIFI_PASSWORD",
+  "PAGE_ADDRESS"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "WiFi.h",
+    "HTTPClient.h"
+   ],
+   "top": "const char* WIFI_NAME = \"Coff-WiFi\";     // kendi ağının adı\nconst char* WIFI_PASSWORD = \"coffcoff\";  // ve parolası\nconst char* PAGE_ADDRESS = \"http://example.com/\";\nunsigned long lastFetch = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.begin(WIFI_NAME, WIFI_PASSWORD);\nwhile (WiFi.status() != WL_CONNECTED) {  // bağlanana kadar bekle\n  delay(250);\n  Serial.print(\".\");\n}\nSerial.println();\nSerial.println(WiFi.localIP());  // kartın adresi",
+   "loop": "if (millis() - lastFetch >= 10000) {\n  lastFetch = millis();\n  HTTPClient web;\n  web.begin(PAGE_ADDRESS);\n  int answer = web.GET();  // 200: sayfa geldi\n  Serial.println(answer == 200 ? web.getString() : \"Sayfa gelmedi\");\n  web.end();\n}"
+  },
+  "en": {
+   "include": [
+    "WiFi.h",
+    "HTTPClient.h"
+   ],
+   "top": "const char* WIFI_NAME = \"Coff-WiFi\";     // the name of your network\nconst char* WIFI_PASSWORD = \"coffcoff\";  // and its password\nconst char* PAGE_ADDRESS = \"http://example.com/\";\nunsigned long lastFetch = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.begin(WIFI_NAME, WIFI_PASSWORD);\nwhile (WiFi.status() != WL_CONNECTED) {  // wait until it is connected\n  delay(250);\n  Serial.print(\".\");\n}\nSerial.println();\nSerial.println(WiFi.localIP());  // the address of the board",
+   "loop": "if (millis() - lastFetch >= 10000) {\n  lastFetch = millis();\n  HTTPClient web;\n  web.begin(PAGE_ADDRESS);\n  int answer = web.GET();  // 200: the page is here\n  Serial.println(answer == 200 ? web.getString() : \"The page did not come\");\n  web.end();\n}"
+  }
+ }
+}

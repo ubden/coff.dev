@@ -1,0 +1,60 @@
+{
+ "id": "blink",
+ "topic": "light",
+ "order": 1,
+ "title": {
+  "tr": "Işığı yakıp söndür",
+  "en": "Blink a light"
+ },
+ "summary": {
+  "tr": "Işık yarım saniye yanar, yarım saniye söner. Programı bekletmez, yanına başka işler ekleyebilirsin.",
+  "en": "The light is on for half a second and off for half a second. It does not hold up the program, so you can add other jobs beside it."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm",
+   "seeed/grove-led"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int LED_PIN = {{LED_PIN}};\nconst unsigned long BLINK_TIME = 500;  // iki değişim arası, milisaniye\nunsigned long lastBlink = 0;\nbool ledOn = false;",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "if (millis() - lastBlink >= BLINK_TIME) {  // süre doldu mu?\n  lastBlink = millis();\n  ledOn = !ledOn;\n  digitalWrite(LED_PIN, ledOn);\n}"
+  },
+  "en": {
+   "top": "const int LED_PIN = {{LED_PIN}};\nconst unsigned long BLINK_TIME = 500;  // time between two changes, in milliseconds\nunsigned long lastBlink = 0;\nbool ledOn = false;",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "if (millis() - lastBlink >= BLINK_TIME) {  // is the time up?\n  lastBlink = millis();\n  ledOn = !ledOn;\n  digitalWrite(LED_PIN, ledOn);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\nBLINK_TIME = 500  # iki değişim arası, milisaniye\nled = Pin(LED_PIN, Pin.OUT)\nlast_blink = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_blink) >= BLINK_TIME:  # süre doldu mu?\n    last_blink = time.ticks_ms()\n    led.value(not led.value())"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\nBLINK_TIME = 500  # time between two changes, in milliseconds\nled = Pin(LED_PIN, Pin.OUT)\nlast_blink = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_blink) >= BLINK_TIME:  # is the time up?\n    last_blink = time.ticks_ms()\n    led.value(not led.value())"
+  }
+ }
+}

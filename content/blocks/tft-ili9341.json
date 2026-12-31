@@ -1,0 +1,68 @@
+{
+ "id": "tft-ili9341",
+ "topic": "display",
+ "order": 16,
+ "title": {
+  "tr": "Renkli ekran ILI9341",
+  "en": "Colour screen ILI9341"
+ },
+ "summary": {
+  "tr": "Büyük renkli ekranda bir yazı ve bir çerçeve çıkar. Verisi SPI pinlerinden gider.",
+  "en": "Text and a frame appear on the large colour screen. Its data goes over the SPI pins."
+ },
+ "parts": {
+  "works": "ili9341",
+  "ids": [
+   "adafruit/ili9341-tft-22"
+  ]
+ },
+ "slots": [
+  {
+   "name": "TFT_CS",
+   "title": {
+    "tr": "CS",
+    "en": "CS"
+   },
+   "can": "digital",
+   "part": "select"
+  },
+  {
+   "name": "TFT_DC",
+   "title": {
+    "tr": "DC (komut ya da veri)",
+    "en": "DC (order or data)"
+   },
+   "can": "digital",
+   "part": "command"
+  },
+  {
+   "name": "TFT_RST",
+   "title": {
+    "tr": "RST (sıfırlama)",
+    "en": "RST (reset)"
+   },
+   "can": "digital",
+   "part": "reset"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "SPI.h",
+    "Adafruit_GFX.h",
+    "Adafruit_ILI9341.h"
+   ],
+   "top": "const int TFT_CS = {{TFT_CS}};\nconst int TFT_DC = {{TFT_DC}};\nconst int TFT_RST = {{TFT_RST}};\nAdafruit_ILI9341 tft(TFT_CS, TFT_DC, TFT_RST);",
+   "setup": "tft.begin();\ntft.setRotation(1);  // yan yatmış ekran\ntft.fillScreen(ILI9341_BLACK);\ntft.setTextColor(ILI9341_YELLOW, ILI9341_BLACK);  // yazı ve arkası\ntft.setTextSize(2);\ntft.setCursor(8, 8);\ntft.print(\"Merhaba\");\ntft.drawRect(8, 32, 60, 20, ILI9341_CYAN);"
+  },
+  "en": {
+   "include": [
+    "SPI.h",
+    "Adafruit_GFX.h",
+    "Adafruit_ILI9341.h"
+   ],
+   "top": "const int TFT_CS = {{TFT_CS}};\nconst int TFT_DC = {{TFT_DC}};\nconst int TFT_RST = {{TFT_RST}};\nAdafruit_ILI9341 tft(TFT_CS, TFT_DC, TFT_RST);",
+   "setup": "tft.begin();\ntft.setRotation(1);  // the screen lies on its side\ntft.fillScreen(ILI9341_BLACK);\ntft.setTextColor(ILI9341_YELLOW, ILI9341_BLACK);  // the text and what is behind it\ntft.setTextSize(2);\ntft.setCursor(8, 8);\ntft.print(\"Hello\");\ntft.drawRect(8, 32, 60, 20, ILI9341_CYAN);"
+  }
+ }
+}

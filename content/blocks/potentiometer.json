@@ -1,0 +1,65 @@
+{
+ "id": "potentiometer",
+ "topic": "sense",
+ "order": 6,
+ "title": {
+  "tr": "Ayar düğmesini oku",
+  "en": "Read a knob"
+ },
+ "summary": {
+  "tr": "Potansiyometrenin yüzde kaç çevrildiğini seri ekrana yazar.",
+  "en": "It prints how far the potentiometer is turned, in percent."
+ },
+ "parts": {
+  "ids": [
+   "generic/potentiometer",
+   "bourns/3296w",
+   "bourns/pta4543",
+   "seeed/grove-rotary-angle",
+   "seeed/grove-slide-potentiometer"
+  ]
+ },
+ "slots": [
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int KNOB_PIN = {{KNOB_PIN}};\nunsigned long lastKnob = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastKnob >= 300) {\n  lastKnob = millis();\n  int reading = analogRead(KNOB_PIN);           // 0 ile {{ANALOG_MAX}} arası\n  Serial.print(\"Düğme %: \");\n  Serial.println(map(reading, 0, {{ANALOG_MAX}}, 0, 100));\n}"
+  },
+  "en": {
+   "top": "const int KNOB_PIN = {{KNOB_PIN}};\nunsigned long lastKnob = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastKnob >= 300) {\n  lastKnob = millis();\n  int reading = analogRead(KNOB_PIN);           // from 0 to {{ANALOG_MAX}}\n  Serial.print(\"Knob %: \");\n  Serial.println(map(reading, 0, {{ANALOG_MAX}}, 0, 100));\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "KNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_knob = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_knob) >= 300:\n    last_knob = time.ticks_ms()\n    print(\"Düğme %:\", knob.read_u16() * 100 // 65535)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "KNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_knob = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_knob) >= 300:\n    last_knob = time.ticks_ms()\n    print(\"Knob %:\", knob.read_u16() * 100 // 65535)"
+  }
+ }
+}

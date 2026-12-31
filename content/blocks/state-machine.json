@@ -1,0 +1,45 @@
+{
+ "id": "state-machine",
+ "topic": "logic",
+ "order": 1,
+ "title": {
+  "tr": "Durum makinesi",
+  "en": "State machine"
+ },
+ "summary": {
+  "tr": "Program her an tek bir durumdadır: bekle, çalış ya da dinlen. Karışık işleri böyle düzenli yazarsın.",
+  "en": "The program is in one state at a time: wait, work or rest. That keeps complicated things in order."
+ },
+ "arduino": {
+  "tr": {
+   "top": "enum State { WAITING, WORKING, RESTING };\nState state = WAITING;\nunsigned long stateSince = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "unsigned long inState = millis() - stateSince;  // kaç milisaniyedir bu durumda?\nswitch (state) {\n  case WAITING:\n    if (inState > 2000) enter(WORKING);  // buraya bir düğme ya da sensör koyabilirsin\n    break;\n  case WORKING:\n    if (inState > 3000) enter(RESTING);\n    break;\n  case RESTING:\n    if (inState > 1000) enter(WAITING);\n    break;\n}",
+   "below": "// Yeni duruma geçerken bir kez yapılacak işler buraya.\nvoid enter(State next) {\n  state = next;\n  stateSince = millis();\n  Serial.print(\"Durum: \");\n  Serial.println(state);\n}"
+  },
+  "en": {
+   "top": "enum State { WAITING, WORKING, RESTING };\nState state = WAITING;\nunsigned long stateSince = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "unsigned long inState = millis() - stateSince;  // for how many milliseconds in this state?\nswitch (state) {\n  case WAITING:\n    if (inState > 2000) enter(WORKING);  // a button or a sensor could stand here\n    break;\n  case WORKING:\n    if (inState > 3000) enter(RESTING);\n    break;\n  case RESTING:\n    if (inState > 1000) enter(WAITING);\n    break;\n}",
+   "below": "// What has to be done once when a new state begins.\nvoid enter(State next) {\n  state = next;\n  stateSince = millis();\n  Serial.print(\"State: \");\n  Serial.println(state);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time"
+   ],
+   "top": "state = \"bekle\"\nstate_since = time.ticks_ms()",
+   "loop": "in_state = time.ticks_diff(time.ticks_ms(), state_since)  # kaç milisaniyedir bu durumda?\nif state == \"bekle\" and in_state > 2000:  # buraya bir düğme ya da sensör koyabilirsin\n    enter(\"calis\")\nelif state == \"calis\" and in_state > 3000:\n    enter(\"dinlen\")\nelif state == \"dinlen\" and in_state > 1000:\n    enter(\"bekle\")",
+   "below": "def enter(new_state):  # yeni duruma geçerken bir kez yapılacak işler buraya\n    global state, state_since\n    state = new_state\n    state_since = time.ticks_ms()\n    print(\"Durum:\", state)"
+  },
+  "en": {
+   "include": [
+    "time"
+   ],
+   "top": "state = \"wait\"\nstate_since = time.ticks_ms()",
+   "loop": "in_state = time.ticks_diff(time.ticks_ms(), state_since)  # for how many milliseconds in this state?\nif state == \"wait\" and in_state > 2000:  # a button or a sensor could stand here\n    enter(\"work\")\nelif state == \"work\" and in_state > 3000:\n    enter(\"rest\")\nelif state == \"rest\" and in_state > 1000:\n    enter(\"wait\")",
+   "below": "def enter(new_state):  # what has to be done once when a new state begins\n    global state, state_since\n    state = new_state\n    state_since = time.ticks_ms()\n    print(\"State:\", state)"
+  }
+ }
+}

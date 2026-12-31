@@ -1,0 +1,55 @@
+{
+ "id": "map-limits",
+ "topic": "logic",
+ "order": 4,
+ "title": {
+  "tr": "Aralığı değiştir ve sınırla",
+  "en": "Change the range and set limits"
+ },
+ "summary": {
+  "tr": "Bir ölçümü istediğin aralığa çevirir ve sınırın dışına çıkmasına izin vermez.",
+  "en": "It turns a measurement into the range you want and does not let it leave that range."
+ },
+ "slots": [
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nconst int SENSOR_LOW = {{ANALOG_MAX}} * 0.1;   // ölçümün en küçüğü ve en büyüğü\nconst int SENSOR_HIGH = {{ANALOG_MAX}} * 0.9;\nunsigned long lastRangePrint = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastRangePrint >= 200) {\n  lastRangePrint = millis();\n  int measured = constrain(analogRead(SENSOR_PIN), SENSOR_LOW, SENSOR_HIGH);  // dışarı taşanı sınıra çek\n  int percent = map(measured, SENSOR_LOW, SENSOR_HIGH, 0, 100);\n  Serial.println(percent);\n}"
+  },
+  "en": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nconst int SENSOR_LOW = {{ANALOG_MAX}} * 0.1;   // smallest and largest measurement\nconst int SENSOR_HIGH = {{ANALOG_MAX}} * 0.9;\nunsigned long lastRangePrint = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastRangePrint >= 200) {\n  lastRangePrint = millis();\n  int measured = constrain(analogRead(SENSOR_PIN), SENSOR_LOW, SENSOR_HIGH);  // bring what is outside to the limit\n  int percent = map(measured, SENSOR_LOW, SENSOR_HIGH, 0, 100);\n  Serial.println(percent);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nSENSOR_LOW = 6500    # ölçümün en küçüğü ve en büyüğü\nSENSOR_HIGH = 59000\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nlast_range_print = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_range_print) >= 200:\n    last_range_print = time.ticks_ms()\n    measured = max(SENSOR_LOW, min(SENSOR_HIGH, sensor.read_u16()))  # dışarı taşanı sınıra çek\n    print((measured - SENSOR_LOW) * 100 // (SENSOR_HIGH - SENSOR_LOW))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nSENSOR_LOW = 6500    # smallest and largest measurement\nSENSOR_HIGH = 59000\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nlast_range_print = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_range_print) >= 200:\n    last_range_print = time.ticks_ms()\n    measured = max(SENSOR_LOW, min(SENSOR_HIGH, sensor.read_u16()))  # bring what is outside to the limit\n    print((measured - SENSOR_LOW) * 100 // (SENSOR_HIGH - SENSOR_LOW))"
+  }
+ }
+}

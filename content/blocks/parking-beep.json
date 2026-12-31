@@ -1,0 +1,90 @@
+{
+ "id": "parking-beep",
+ "topic": "sound",
+ "order": 7,
+ "title": {
+  "tr": "Yaklaştıkça hızlanan bip",
+  "en": "Beeps that get faster when you come near"
+ },
+ "summary": {
+  "tr": "Mesafe sensörü engeli ölçer. Engel yaklaştıkça bipler sıklaşır, arabaların park sesi gibi.",
+  "en": "The distance sensor measures how far away something is. The nearer, the faster the beeps, like in a car that parks."
+ },
+ "parts": {
+  "works": "ranger",
+  "ids": [
+   "generic/hc-sr04"
+  ]
+ },
+ "slots": [
+  {
+   "name": "TRIG_PIN",
+   "title": {
+    "tr": "Trig: sesi başlatır",
+    "en": "Trig: starts the sound"
+   },
+   "can": "digital",
+   "part": "trigger"
+  },
+  {
+   "name": "ECHO_PIN",
+   "title": {
+    "tr": "Echo: yankıyı bildirir",
+    "en": "Echo: reports the echo"
+   },
+   "can": "digital",
+   "part": "echo"
+  },
+  {
+   "name": "BUZZER_PIN",
+   "title": {
+    "tr": "Buzzer",
+    "en": "Buzzer"
+   },
+   "can": "digital",
+   "part": "+ | -",
+   "on": {
+    "ids": [
+     "generic/buzzer-passive",
+     "generic/speaker-8ohm"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int TRIG_PIN = {{TRIG_PIN}};\nconst int ECHO_PIN = {{ECHO_PIN}};\nconst int BUZZER_PIN = {{BUZZER_PIN}};\nunsigned long lastWarn = 0;",
+   "setup": "pinMode(TRIG_PIN, OUTPUT);\npinMode(ECHO_PIN, INPUT);\npinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "int space = readDistance();\nif (space > 0 && space < 60 && millis() - lastWarn >= 60 + space * 12UL) {  // yakında kısa ara\n  lastWarn = millis();\n  tone(BUZZER_PIN, 1500, 50);\n}",
+   "below": "// Engelin uzaklığı santimetre olarak. Yankı gelmezse 0.\nint readDistance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 25000) / 58;  // ses 1 santimetreye 58 mikrosaniyede gidip gelir\n}"
+  },
+  "en": {
+   "top": "const int TRIG_PIN = {{TRIG_PIN}};\nconst int ECHO_PIN = {{ECHO_PIN}};\nconst int BUZZER_PIN = {{BUZZER_PIN}};\nunsigned long lastWarn = 0;",
+   "setup": "pinMode(TRIG_PIN, OUTPUT);\npinMode(ECHO_PIN, INPUT);\npinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "int space = readDistance();\nif (space > 0 && space < 60 && millis() - lastWarn >= 60 + space * 12UL) {  // short gaps when it is near\n  lastWarn = millis();\n  tone(BUZZER_PIN, 1500, 50);\n}",
+   "below": "// How far away it is in centimetres. 0 without an echo.\nint readDistance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 25000) / 58;  // sound needs 58 microseconds for 1 centimetre and back\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "hcsr04.HCSR04",
+    "time"
+   ],
+   "top": "TRIG_PIN = {{TRIG_PIN}}\nECHO_PIN = {{ECHO_PIN}}\nBUZZER_PIN = {{BUZZER_PIN}}\nranger = HCSR04(trigger_pin=TRIG_PIN, echo_pin=ECHO_PIN)\nbuzzer = PWM(Pin(BUZZER_PIN), freq=1500, duty_u16=0)\nlast_warn = time.ticks_ms()",
+   "loop": "try:\n    space = ranger.distance_cm()\nexcept OSError:          # yankı gelmedi\n    space = 400\nsince_warn = time.ticks_diff(time.ticks_ms(), last_warn)\nif space < 60 and since_warn >= 60 + space * 12:  # yakında kısa ara\n    last_warn = time.ticks_ms()\n    buzzer.duty_u16(32768)\nelif since_warn >= 50:\n    buzzer.duty_u16(0)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "hcsr04.HCSR04",
+    "time"
+   ],
+   "top": "TRIG_PIN = {{TRIG_PIN}}\nECHO_PIN = {{ECHO_PIN}}\nBUZZER_PIN = {{BUZZER_PIN}}\nranger = HCSR04(trigger_pin=TRIG_PIN, echo_pin=ECHO_PIN)\nbuzzer = PWM(Pin(BUZZER_PIN), freq=1500, duty_u16=0)\nlast_warn = time.ticks_ms()",
+   "loop": "try:\n    space = ranger.distance_cm()\nexcept OSError:          # no echo came back\n    space = 400\nsince_warn = time.ticks_diff(time.ticks_ms(), last_warn)\nif space < 60 and since_warn >= 60 + space * 12:  # short gaps when it is near\n    last_warn = time.ticks_ms()\n    buzzer.duty_u16(32768)\nelif since_warn >= 50:\n    buzzer.duty_u16(0)"
+  }
+ }
+}

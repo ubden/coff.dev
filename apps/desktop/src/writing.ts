@@ -48,7 +48,7 @@ export function indentOfPartner(above: string, line: string): string | undefined
 export const wordStart = (value: string, at: number): number => at - BEFORE.exec(value.slice(0, at))![0].length;
 
 /** Inside a comment or a text nothing is suggested. */
-function isPlain(value: string, at: number, python: boolean): boolean {
+export function isPlain(value: string, at: number, python: boolean): boolean {
   let done = 0;
   for (const [words, ink] of highlight(value.slice(0, at), python)) {
     done += words.length;
@@ -57,7 +57,7 @@ function isPlain(value: string, at: number, python: boolean): boolean {
   return true;
 }
 
-export function suggest(words: Words, value: string, start: number, at: number, python: boolean, item: Item): Word[] {
+export function suggest(words: Words, value: string, start: number, at: number, python: boolean, item: Item, most = 8): Word[] {
   if (!isPlain(value, at, python)) return [];
   const typed = value.slice(start, at);
   const owner = value[start - 1] === '.' ? /([\p{L}\p{N}_]+)\.$/u.exec(value.slice(0, start))?.[1] : undefined;
@@ -82,7 +82,7 @@ export function suggest(words: Words, value: string, start: number, at: number, 
     .map((w) => ({ w, place: known(w) }))
     .map(({ w, place }) => ({ w, place, at: rank(w, typed, place >= 0) + last(w) }))
     .sort((a, b) => a.at - b.at || (typed ? 0 : a.place - b.place) || a.w.name.length - b.w.name.length || a.w.name.localeCompare(b.w.name))
-    .slice(0, 8)
+    .slice(0, most)
     .map(({ w }) => w);
 }
 
@@ -103,7 +103,9 @@ export function helpAt(words: Words, value: string, caret: number, python: boole
     const word = owner ? words.members.get(owner)?.get(name) : words.all.get(name);
     const full = owner ? `${owner}.${name}` : name;
     if (!word || (word.kind === 'own' && !(name in COMMANDS))) return !owner && Object.hasOwn(COMMANDS, name) ? { name } : null;
-    return { name: owner && !Object.hasOwn(COMMANDS, full) ? name : full, way: word.ways[0] && plainWay(word.ways[0]) };
+    const known = owner && !Object.hasOwn(COMMANDS, full) ? name : full;
+    // A bare name explains nothing.
+    return word.ways[0] || Object.hasOwn(COMMANDS, known) ? { name: known, way: word.ways[0] && plainWay(word.ways[0]) } : null;
   };
   if (!isPlain(value, caret, python)) return null;
   const end = caret + BEHIND.exec(value.slice(caret))![0].length;

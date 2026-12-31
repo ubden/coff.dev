@@ -1,0 +1,75 @@
+{
+ "id": "night-light",
+ "topic": "light",
+ "order": 14,
+ "title": {
+  "tr": "Karanlıkta yanan ışık",
+  "en": "A light for the dark"
+ },
+ "summary": {
+  "tr": "Işık sensörü karanlığı görünce ışık yanar, ortam aydınlanınca söner. LDR’nin bir bacağını artıya, öbürünü bir dirençle GND’ye bağla.",
+  "en": "The light comes on when the sensor sees that it is dark and goes off when it is bright. Connect one leg of the LDR to plus and the other one to GND through a resistor."
+ },
+ "parts": {
+  "ids": [
+   "generic/ldr-5mm",
+   "seeed/grove-light"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LIGHT_PIN",
+   "title": {
+    "tr": "Işık sensörü",
+    "en": "Light sensor"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT | 1 | 2"
+  },
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int LIGHT_PIN = {{LIGHT_PIN}};\nconst int LED_PIN = {{LED_PIN}};\nconst int DARK = {{ANALOG_MAX}} * 0.35;    // bunun altı karanlık\nconst int BRIGHT = {{ANALOG_MAX}} * 0.45;  // bunun üstü aydınlık",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "int daylight = analogRead(LIGHT_PIN);\nif (daylight < DARK) {\n  digitalWrite(LED_PIN, HIGH);\n} else if (daylight > BRIGHT) {  // arada kalırsa değişmez, ışık titremez\n  digitalWrite(LED_PIN, LOW);\n}"
+  },
+  "en": {
+   "top": "const int LIGHT_PIN = {{LIGHT_PIN}};\nconst int LED_PIN = {{LED_PIN}};\nconst int DARK = {{ANALOG_MAX}} * 0.35;    // below this it is dark\nconst int BRIGHT = {{ANALOG_MAX}} * 0.45;  // above this it is bright",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "int daylight = analogRead(LIGHT_PIN);\nif (daylight < DARK) {\n  digitalWrite(LED_PIN, HIGH);\n} else if (daylight > BRIGHT) {  // in between nothing changes, so it does not flicker\n  digitalWrite(LED_PIN, LOW);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "LIGHT_PIN = {{LIGHT_PIN}}\nLED_PIN = {{LED_PIN}}\nDARK = 23000    # bunun altı karanlık\nBRIGHT = 30000  # bunun üstü aydınlık\neye = ADC(Pin(LIGHT_PIN){{FULL_RANGE}})\nled = Pin(LED_PIN, Pin.OUT)",
+   "loop": "daylight = eye.read_u16()\nif daylight < DARK:\n    led.on()\nelif daylight > BRIGHT:  # arada kalırsa değişmez, ışık titremez\n    led.off()"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "LIGHT_PIN = {{LIGHT_PIN}}\nLED_PIN = {{LED_PIN}}\nDARK = 23000    # below this it is dark\nBRIGHT = 30000  # above this it is bright\neye = ADC(Pin(LIGHT_PIN){{FULL_RANGE}})\nled = Pin(LED_PIN, Pin.OUT)",
+   "loop": "daylight = eye.read_u16()\nif daylight < DARK:\n    led.on()\nelif daylight > BRIGHT:  # in between nothing changes, so it does not flicker\n    led.off()"
+  }
+ }
+}

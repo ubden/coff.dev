@@ -1,0 +1,40 @@
+{
+ "id": "internet-time",
+ "topic": "radio",
+ "order": 5,
+ "title": {
+  "tr": "Saati internetten al",
+  "en": "Get the time from the internet"
+ },
+ "summary": {
+  "tr": "Kart WiFi’ye bağlanır ve saati bir zaman sunucusundan öğrenir. Saat modülü gerekmez. Açılışta bağlanana kadar bekler.",
+  "en": "The board joins the WiFi and asks a time server for the time. No clock module is needed. At the start it waits for the WiFi."
+ },
+ "chips": [
+  "esp32"
+ ],
+ "own": [
+  "WIFI_NAME",
+  "WIFI_PASSWORD"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "WiFi.h",
+    "time.h"
+   ],
+   "top": "const char* WIFI_NAME = \"Coff-WiFi\";     // kendi ağının adı\nconst char* WIFI_PASSWORD = \"coffcoff\";  // ve parolası\nconst long TIME_ZONE = 3 * 3600;  // Türkiye saati: 3 saat ileri, saniye olarak\nunsigned long lastNetTime = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.begin(WIFI_NAME, WIFI_PASSWORD);\nwhile (WiFi.status() != WL_CONNECTED) {  // bağlanana kadar bekle\n  delay(250);\n  Serial.print(\".\");\n}\nSerial.println();\nSerial.println(WiFi.localIP());  // kartın adresi\nconfigTime(TIME_ZONE, 0, \"pool.ntp.org\");",
+   "loop": "if (millis() - lastNetTime >= 1000) {\n  lastNetTime = millis();\n  struct tm netTime;\n  if (getLocalTime(&netTime, 10)) {  // saat daha gelmediyse bekleme\n    Serial.println(&netTime, \"%d.%m.%Y %H:%M:%S\");\n  }\n}"
+  },
+  "en": {
+   "include": [
+    "WiFi.h",
+    "time.h"
+   ],
+   "top": "const char* WIFI_NAME = \"Coff-WiFi\";     // the name of your network\nconst char* WIFI_PASSWORD = \"coffcoff\";  // and its password\nconst long TIME_ZONE = 3 * 3600;  // hours before or behind Greenwich, in seconds\nunsigned long lastNetTime = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.begin(WIFI_NAME, WIFI_PASSWORD);\nwhile (WiFi.status() != WL_CONNECTED) {  // wait until it is connected\n  delay(250);\n  Serial.print(\".\");\n}\nSerial.println();\nSerial.println(WiFi.localIP());  // the address of the board\nconfigTime(TIME_ZONE, 0, \"pool.ntp.org\");",
+   "loop": "if (millis() - lastNetTime >= 1000) {\n  lastNetTime = millis();\n  struct tm netTime;\n  if (getLocalTime(&netTime, 10)) {  // do not wait when it has not come yet\n    Serial.println(&netTime, \"%d.%m.%Y %H:%M:%S\");\n  }\n}"
+  }
+ }
+}

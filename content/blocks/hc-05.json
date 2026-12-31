@@ -1,0 +1,75 @@
+{
+ "id": "hc-05",
+ "topic": "radio",
+ "order": 10,
+ "title": {
+  "tr": "HC-05 ile ışığı telefondan yak",
+  "en": "Switch a light over an HC-05"
+ },
+ "summary": {
+  "tr": "Telefondan 1 gelince ışık yanar, 0 gelince söner. Modülün RXD bacağı 3,3 V ister, araya gerilim bölücü koy.",
+  "en": "The light goes on when the phone sends 1 and off when it sends 0. The leg RXD of the module needs 3.3 V, put a voltage divider in between."
+ },
+ "parts": {
+  "works": "hc-05",
+  "ids": [
+   "generic/hc-05-module"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BT_RX",
+   "title": {
+    "tr": "TXD’den gelen",
+    "en": "From TXD"
+   },
+   "can": "digital",
+   "part": "TXD"
+  },
+  {
+   "name": "BT_TX",
+   "title": {
+    "tr": "RXD’ye giden",
+    "en": "To RXD"
+   },
+   "can": "digital",
+   "part": "RXD"
+  },
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led"
+    ]
+   }
+  }
+ ],
+ "chips": [
+  "avr"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "SoftwareSerial.h"
+   ],
+   "top": "const int BT_RX = {{BT_RX}};  // modülün TXD bacağı\nconst int BT_TX = {{BT_TX}};  // modülün RXD bacağı\nconst int LED_PIN = {{LED_PIN}};\nSoftwareSerial phone(BT_RX, BT_TX);",
+   "setup": "phone.begin(9600);\npinMode(LED_PIN, OUTPUT);",
+   "loop": "if (phone.available()) {\n  char message = phone.read();\n  if (message == '1') digitalWrite(LED_PIN, HIGH);\n  if (message == '0') digitalWrite(LED_PIN, LOW);\n}"
+  },
+  "en": {
+   "include": [
+    "SoftwareSerial.h"
+   ],
+   "top": "const int BT_RX = {{BT_RX}};  // the leg TXD of the module\nconst int BT_TX = {{BT_TX}};  // the leg RXD of the module\nconst int LED_PIN = {{LED_PIN}};\nSoftwareSerial phone(BT_RX, BT_TX);",
+   "setup": "phone.begin(9600);\npinMode(LED_PIN, OUTPUT);",
+   "loop": "if (phone.available()) {\n  char message = phone.read();\n  if (message == '1') digitalWrite(LED_PIN, HIGH);\n  if (message == '0') digitalWrite(LED_PIN, LOW);\n}"
+  }
+ }
+}

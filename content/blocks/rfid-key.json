@@ -1,0 +1,79 @@
+{
+ "id": "rfid-key",
+ "topic": "sense",
+ "order": 19,
+ "title": {
+  "tr": "Tanıdık kartla ışığı aç",
+  "en": "Switch a light with a known card"
+ },
+ "summary": {
+  "tr": "Yalnız MY_CARD numaralı kart ışığı açar ve kapatır. Tanımadığı kartın numarasını seri ekrana yazar, kendi kartını oradan öğrenirsin.",
+  "en": "Only the card with the number MY_CARD switches the light. It prints the number of any other card, so you can find out that of your own."
+ },
+ "parts": {
+  "works": "mfrc522",
+  "ids": [
+   "generic/rfid-rc522"
+  ]
+ },
+ "slots": [
+  {
+   "name": "RFID_CS",
+   "title": {
+    "tr": "SDA (seçme pini)",
+    "en": "SDA (select pin)"
+   },
+   "can": "digital",
+   "part": "select"
+  },
+  {
+   "name": "RFID_RST",
+   "title": {
+    "tr": "RST (sıfırlama)",
+    "en": "RST (reset)"
+   },
+   "can": "digital",
+   "part": "reset"
+  },
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led"
+    ]
+   }
+  }
+ ],
+ "own": [
+  "MY_CARD"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "SPI.h",
+    "MFRC522.h"
+   ],
+   "top": "const int RFID_CS = {{RFID_CS}};\nconst int RFID_RST = {{RFID_RST}};\nMFRC522 reader(RFID_CS, RFID_RST);\nconst char* MY_CARD = \"DE AD BE EF\";  // kendi kartının numarası\nconst int LED_PIN = {{LED_PIN}};\nbool lockOpen = false;",
+   "setup": "Serial.begin({{BAUD}});\nSPI.begin();\nreader.PCD_Init();\npinMode(LED_PIN, OUTPUT);",
+   "loop": "if (reader.PICC_IsNewCardPresent() && reader.PICC_ReadCardSerial()) {\n  if (cardNumber() == MY_CARD) {\n    lockOpen = !lockOpen;\n    digitalWrite(LED_PIN, lockOpen);\n  } else {\n    Serial.println(cardNumber());  // yabancı kart\n  }\n  reader.PICC_HaltA();  // aynı kart durmadan okunmasın\n}",
+   "below": "// Kartın numarası yazı olarak: \"DE AD BE EF\".\nString cardNumber() {\n  String number = \"\";\n  for (int i = 0; i < reader.uid.size; i++) {\n    if (i > 0) number += \" \";\n    if (reader.uid.uidByte[i] < 16) number += \"0\";\n    number += String(reader.uid.uidByte[i], HEX);\n  }\n  number.toUpperCase();\n  return number;\n}"
+  },
+  "en": {
+   "include": [
+    "SPI.h",
+    "MFRC522.h"
+   ],
+   "top": "const int RFID_CS = {{RFID_CS}};\nconst int RFID_RST = {{RFID_RST}};\nMFRC522 reader(RFID_CS, RFID_RST);\nconst char* MY_CARD = \"DE AD BE EF\";  // the number of your card\nconst int LED_PIN = {{LED_PIN}};\nbool lockOpen = false;",
+   "setup": "Serial.begin({{BAUD}});\nSPI.begin();\nreader.PCD_Init();\npinMode(LED_PIN, OUTPUT);",
+   "loop": "if (reader.PICC_IsNewCardPresent() && reader.PICC_ReadCardSerial()) {\n  if (cardNumber() == MY_CARD) {\n    lockOpen = !lockOpen;\n    digitalWrite(LED_PIN, lockOpen);\n  } else {\n    Serial.println(cardNumber());  // a card it does not know\n  }\n  reader.PICC_HaltA();  // do not read the same card again and again\n}",
+   "below": "// The number of the card as text: \"DE AD BE EF\".\nString cardNumber() {\n  String number = \"\";\n  for (int i = 0; i < reader.uid.size; i++) {\n    if (i > 0) number += \" \";\n    if (reader.uid.uidByte[i] < 16) number += \"0\";\n    number += String(reader.uid.uidByte[i], HEX);\n  }\n  number.toUpperCase();\n  return number;\n}"
+  }
+ }
+}

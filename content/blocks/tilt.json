@@ -1,0 +1,83 @@
+{
+ "id": "tilt",
+ "topic": "sense",
+ "order": 15,
+ "title": {
+  "tr": "MPU6050 ile eğim",
+  "en": "Tilt with an MPU6050"
+ },
+ "summary": {
+  "tr": "Sensörün öne ve yana kaç derece eğik olduğunu yazar.",
+  "en": "It prints how many degrees the sensor leans forward and to the side."
+ },
+ "parts": {
+  "works": "mpu6050",
+  "ids": [
+   "generic/gy-521"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "MPU6050_light.h"
+   ],
+   "top": "MPU6050 motion(Wire);\nunsigned long lastTilt = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (motion.begin() != 0) {\n  Serial.println(\"MPU6050 bulunamadı, kabloları denetle\");\n}",
+   "loop": "motion.update();  // her turda oku, açı böyle doğru kalır\nif (millis() - lastTilt >= 200) {\n  lastTilt = millis();\n  Serial.print(\"Öne: \");\n  Serial.print(motion.getAngleX(), 0);\n  Serial.print(\" Yana: \");\n  Serial.println(motion.getAngleY(), 0);\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "MPU6050_light.h"
+   ],
+   "top": "MPU6050 motion(Wire);\nunsigned long lastTilt = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (motion.begin() != 0) {\n  Serial.println(\"No MPU6050 found, check the wires\");\n}",
+   "loop": "motion.update();  // read it in every round, that keeps the angle right\nif (millis() - lastTilt >= 200) {\n  lastTilt = millis();\n  Serial.print(\"Forward: \");\n  Serial.print(motion.getAngleX(), 0);\n  Serial.print(\" Sideways: \");\n  Serial.println(motion.getAngleY(), 0);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "mpu6050.MPU6050",
+    "time",
+    "math"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nmotion = MPU6050(i2c)\nlast_tilt = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_tilt) >= 200:\n    last_tilt = time.ticks_ms()\n    pull = motion.read_accel_data()  # yer çekimi hangi yönde?\n    forward = math.degrees(math.atan2(pull[\"y\"], pull[\"z\"]))\n    sideways = math.degrees(math.atan2(-pull[\"x\"], pull[\"z\"]))\n    print(\"Öne:\", round(forward), \"Yana:\", round(sideways))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "mpu6050.MPU6050",
+    "time",
+    "math"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nmotion = MPU6050(i2c)\nlast_tilt = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_tilt) >= 200:\n    last_tilt = time.ticks_ms()\n    pull = motion.read_accel_data()  # where does gravity pull?\n    forward = math.degrees(math.atan2(pull[\"y\"], pull[\"z\"]))\n    sideways = math.degrees(math.atan2(-pull[\"x\"], pull[\"z\"]))\n    print(\"Forward:\", round(forward), \"Sideways:\", round(sideways))"
+  }
+ }
+}

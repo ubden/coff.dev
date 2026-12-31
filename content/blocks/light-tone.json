@@ -1,0 +1,79 @@
+{
+ "id": "light-tone",
+ "topic": "sound",
+ "order": 6,
+ "title": {
+  "tr": "Işıkla çalınan çalgı",
+  "en": "An instrument played with light"
+ },
+ "summary": {
+  "tr": "Elini ışık sensörünün üzerinde gezdir, ses incelip kalınlaşsın. LDR’nin bir bacağını artıya, öbürünü bir dirençle GND’ye bağla.",
+  "en": "Move your hand over the light sensor and the sound goes up and down. Connect one leg of the LDR to plus and the other one to GND through a resistor."
+ },
+ "parts": {
+  "ids": [
+   "generic/buzzer-passive",
+   "generic/speaker-8ohm"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BUZZER_PIN",
+   "title": {
+    "tr": "Buzzer",
+    "en": "Buzzer"
+   },
+   "can": "digital",
+   "part": "+ | -"
+  },
+  {
+   "name": "LIGHT_PIN",
+   "title": {
+    "tr": "Işık sensörü",
+    "en": "Light sensor"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT | 1 | 2",
+   "on": {
+    "ids": [
+     "generic/ldr-5mm",
+     "seeed/grove-light"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\nconst int LIGHT_PIN = {{LIGHT_PIN}};\nunsigned long lastTone = 0;",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "if (millis() - lastTone >= 30) {\n  lastTone = millis();\n  int daylight = analogRead(LIGHT_PIN);\n  tone(BUZZER_PIN, map(daylight, 0, {{ANALOG_MAX}}, 200, 2000));  // aydınlıkta ince, karanlıkta kalın\n}"
+  },
+  "en": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\nconst int LIGHT_PIN = {{LIGHT_PIN}};\nunsigned long lastTone = 0;",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "if (millis() - lastTone >= 30) {\n  lastTone = millis();\n  int daylight = analogRead(LIGHT_PIN);\n  tone(BUZZER_PIN, map(daylight, 0, {{ANALOG_MAX}}, 200, 2000));  // high in the light, low in the dark\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nLIGHT_PIN = {{LIGHT_PIN}}\nbuzzer = PWM(Pin(BUZZER_PIN), freq=440, duty_u16=32768)\neye = ADC(Pin(LIGHT_PIN){{FULL_RANGE}})\nlast_tone = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_tone) >= 30:\n    last_tone = time.ticks_ms()\n    buzzer.freq(200 + eye.read_u16() * 1800 // 65535)  # aydınlıkta ince, karanlıkta kalın"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nLIGHT_PIN = {{LIGHT_PIN}}\nbuzzer = PWM(Pin(BUZZER_PIN), freq=440, duty_u16=32768)\neye = ADC(Pin(LIGHT_PIN){{FULL_RANGE}})\nlast_tone = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_tone) >= 30:\n    last_tone = time.ticks_ms()\n    buzzer.freq(200 + eye.read_u16() * 1800 // 65535)  # high in the light, low in the dark"
+  }
+ }
+}

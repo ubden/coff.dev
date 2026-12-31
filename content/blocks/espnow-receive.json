@@ -1,0 +1,38 @@
+{
+ "id": "espnow-receive",
+ "topic": "radio",
+ "order": 8,
+ "title": {
+  "tr": "ESP-NOW ile al",
+  "en": "Receive with ESP-NOW"
+ },
+ "summary": {
+  "tr": "Başka bir ESP32’nin “ESP-NOW ile gönder” bloğundan gelen sayıları yazar.",
+  "en": "It prints the numbers that come from the block “Send with ESP-NOW” on another ESP32."
+ },
+ "chips": [
+  "esp32"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "WiFi.h",
+    "esp_now.h"
+   ],
+   "top": "struct Message {  // iki kartta da aynı olmalı\n  int number;\n  float value;\n};\nMessage incoming;\nvolatile bool messageCame = false;",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.mode(WIFI_STA);\nesp_now_init();\nesp_now_register_recv_cb(keepMessage);  // mesaj gelince bunu çağır",
+   "loop": "if (messageCame) {\n  messageCame = false;\n  Serial.print(\"Geldi: \");\n  Serial.print(incoming.number);\n  Serial.print(\" \");\n  Serial.println(incoming.value);\n}",
+   "below": "void keepMessage(const esp_now_recv_info_t* sender, const uint8_t* data, int length) {\n  memcpy(&incoming, data, sizeof(incoming));\n  messageCame = true;  // yazma işi loop içinde yapılır\n}"
+  },
+  "en": {
+   "include": [
+    "WiFi.h",
+    "esp_now.h"
+   ],
+   "top": "struct Message {  // it has to be the same on both boards\n  int number;\n  float value;\n};\nMessage incoming;\nvolatile bool messageCame = false;",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.mode(WIFI_STA);\nesp_now_init();\nesp_now_register_recv_cb(keepMessage);  // call this when a message comes",
+   "loop": "if (messageCame) {\n  messageCame = false;\n  Serial.print(\"Received: \");\n  Serial.print(incoming.number);\n  Serial.print(\" \");\n  Serial.println(incoming.value);\n}",
+   "below": "void keepMessage(const esp_now_recv_info_t* sender, const uint8_t* data, int length) {\n  memcpy(&incoming, data, sizeof(incoming));\n  messageCame = true;  // the printing is done in loop\n}"
+  }
+ }
+}

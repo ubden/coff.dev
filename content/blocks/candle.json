@@ -1,0 +1,64 @@
+{
+ "id": "candle",
+ "topic": "light",
+ "order": 12,
+ "title": {
+  "tr": "Mum gibi titreyen ışık",
+  "en": "A light that flickers like a candle"
+ },
+ "summary": {
+  "tr": "Parlaklık rastgele değişir, ışık mum alevi gibi titrer.",
+  "en": "The brightness changes by chance, so the light flickers like a flame."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm",
+   "seeed/grove-led"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "pwm",
+   "part": "A | SIG"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int LED_PIN = {{LED_PIN}};\nunsigned long nextFlicker = 0;",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "if (millis() >= nextFlicker) {\n  analogWrite(LED_PIN, random(60, 256));         // bazen kısık, bazen parlak\n  nextFlicker = millis() + random(30, 130);      // bir sonraki titreme ne zaman?\n}"
+  },
+  "en": {
+   "top": "const int LED_PIN = {{LED_PIN}};\nunsigned long nextFlicker = 0;",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "if (millis() >= nextFlicker) {\n  analogWrite(LED_PIN, random(60, 256));         // sometimes dim, sometimes bright\n  nextFlicker = millis() + random(30, 130);      // when is the next flicker?\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time",
+    "random.randint"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\nglow = PWM(Pin(LED_PIN), freq=1000)\nlast_flicker = time.ticks_ms()\nflicker_time = 50",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_flicker) >= flicker_time:\n    last_flicker = time.ticks_ms()\n    flicker_time = randint(30, 130)        # bir sonraki titreme ne zaman?\n    glow.duty_u16(randint(15000, 65535))   # bazen kısık, bazen parlak"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time",
+    "random.randint"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\nglow = PWM(Pin(LED_PIN), freq=1000)\nlast_flicker = time.ticks_ms()\nflicker_time = 50",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_flicker) >= flicker_time:\n    last_flicker = time.ticks_ms()\n    flicker_time = randint(30, 130)        # when is the next flicker?\n    glow.duty_u16(randint(15000, 65535))   # sometimes dim, sometimes bright"
+  }
+ }
+}

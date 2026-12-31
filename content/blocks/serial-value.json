@@ -1,0 +1,41 @@
+{
+ "id": "serial-value",
+ "topic": "start",
+ "order": 2,
+ "title": {
+  "tr": "Bir değeri sürekli yaz",
+  "en": "Keep printing a value"
+ },
+ "summary": {
+  "tr": "Seçtiğin değer yarım saniyede bir seri ekrana yazılır. Programın içinde ne olduğunu böyle görürsün.",
+  "en": "The value you choose is printed every half second. That is how you see what goes on inside a program."
+ },
+ "arduino": {
+  "tr": {
+   "top": "const unsigned long PRINT_TIME = 500;  // iki yazı arası, milisaniye\nunsigned long lastPrint = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastPrint >= PRINT_TIME) {\n  lastPrint = millis();\n  Serial.print(\"Geçen saniye: \");\n  Serial.println(millis() / 1000);  // buraya kendi değerini koy\n}"
+  },
+  "en": {
+   "top": "const unsigned long PRINT_TIME = 500;  // time between two lines, in milliseconds\nunsigned long lastPrint = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastPrint >= PRINT_TIME) {\n  lastPrint = millis();\n  Serial.print(\"Seconds so far: \");\n  Serial.println(millis() / 1000);  // put your own value here\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time"
+   ],
+   "top": "PRINT_TIME = 500  # iki yazı arası, milisaniye\nlast_print = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_print) >= PRINT_TIME:\n    last_print = time.ticks_ms()\n    print(\"Geçen saniye:\", time.ticks_ms() // 1000)  # buraya kendi değerini koy"
+  },
+  "en": {
+   "include": [
+    "time"
+   ],
+   "top": "PRINT_TIME = 500  # time between two lines, in milliseconds\nlast_print = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_print) >= PRINT_TIME:\n    last_print = time.ticks_ms()\n    print(\"Seconds so far:\", time.ticks_ms() // 1000)  # put your own value here"
+  }
+ }
+}

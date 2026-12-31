@@ -145,8 +145,8 @@ Then open the address it shows. For the program in its own window see [docs/rele
 | `packages/canvas/`, `packages/world3d/` | The desk as a drawing and in 3D, the floor of the robot |
 | `firmware/` | The Arduino library that shows the pins of a real board |
 | `boards/`, `parts/` | One folder per product: values, sources, drawing |
-| `content/` | Examples, kits, fault dictionary |
-| `docs/` | How [items](docs/item-format.md) and [examples](docs/lesson-format.md) are written, how a [version](docs/releasing.md) is released |
+| `content/` | Examples, ready blocks, kits, fault dictionary |
+| `docs/` | How [items](docs/item-format.md), [examples](docs/lesson-format.md) and [ready blocks](docs/block-format.md) are written, how a [version](docs/releasing.md) is released |
 | `data/` | Candidate boards and parts, not yet verified |
 | `site/` | The [page of the project](https://ubden.github.io/coff.dev/), written by `npm run site` |
 | `tools/` | Checks and helper scripts |

@@ -1,0 +1,59 @@
+{
+ "id": "infrared-thermometer",
+ "topic": "sense",
+ "order": 35,
+ "title": {
+  "tr": "Uzaktan sıcaklık ölç",
+  "en": "Measure warmth from a distance"
+ },
+ "summary": {
+  "tr": "MLX90614 baktığı şeyin sıcaklığını dokunmadan ölçer.",
+  "en": "The MLX90614 measures how warm the thing in front of it is without touching it."
+ },
+ "parts": {
+  "works": "mlx90614",
+  "ids": [
+   "generic/gy-906"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "Adafruit_MLX90614.h"
+   ],
+   "top": "Adafruit_MLX90614 farThermometer;\nunsigned long lastFar = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (!farThermometer.begin()) {\n  Serial.println(\"MLX90614 bulunamadı, kabloları denetle\");\n}",
+   "loop": "if (millis() - lastFar >= 500) {\n  lastFar = millis();\n  Serial.print(\"Karşıdaki: \");\n  Serial.print(farThermometer.readObjectTempC(), 1);\n  Serial.print(\" Oda: \");\n  Serial.println(farThermometer.readAmbientTempC(), 1);\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "Adafruit_MLX90614.h"
+   ],
+   "top": "Adafruit_MLX90614 farThermometer;\nunsigned long lastFar = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (!farThermometer.begin()) {\n  Serial.println(\"No MLX90614 found, check the wires\");\n}",
+   "loop": "if (millis() - lastFar >= 500) {\n  lastFar = millis();\n  Serial.print(\"Object: \");\n  Serial.print(farThermometer.readObjectTempC(), 1);\n  Serial.print(\" Room: \");\n  Serial.println(farThermometer.readAmbientTempC(), 1);\n}"
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "smooth",
+ "topic": "logic",
+ "order": 3,
+ "title": {
+  "tr": "Değeri yumuşat",
+  "en": "Make a value smooth"
+ },
+ "summary": {
+  "tr": "Yeni ölçümün yalnız onda birini alır, değer yavaş yavaş değişir. Ortalamadan daha az yer tutar.",
+  "en": "It only takes a tenth of each new measurement, so the value changes slowly. It needs less memory than the mean."
+ },
+ "slots": [
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nfloat smoothValue = 0;\nunsigned long lastSmooth = 0;",
+   "setup": "Serial.begin({{BAUD}});\nsmoothValue = analogRead(SENSOR_PIN);  // ilk değer ölçümün kendisi",
+   "loop": "if (millis() - lastSmooth >= 20) {\n  lastSmooth = millis();\n  smoothValue += (analogRead(SENSOR_PIN) - smoothValue) * 0.1;  // 0.1: küçük sayı daha yumuşak\n  Serial.print(\"yumuşak:\");\n  Serial.println(smoothValue);\n}"
+  },
+  "en": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nfloat smoothValue = 0;\nunsigned long lastSmooth = 0;",
+   "setup": "Serial.begin({{BAUD}});\nsmoothValue = analogRead(SENSOR_PIN);  // the first value is the measurement itself",
+   "loop": "if (millis() - lastSmooth >= 20) {\n  lastSmooth = millis();\n  smoothValue += (analogRead(SENSOR_PIN) - smoothValue) * 0.1;  // 0.1: a small number is smoother\n  Serial.print(\"smooth:\");\n  Serial.println(smoothValue);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nsmooth_value = sensor.read_u16()  # ilk değer ölçümün kendisi\nlast_smooth = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_smooth) >= 20:\n    last_smooth = time.ticks_ms()\n    smooth_value += (sensor.read_u16() - smooth_value) * 0.1  # 0.1: küçük sayı daha yumuşak\n    print(\"yumuşak:{:.0f}\".format(smooth_value))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nsmooth_value = sensor.read_u16()  # the first value is the measurement itself\nlast_smooth = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_smooth) >= 20:\n    last_smooth = time.ticks_ms()\n    smooth_value += (sensor.read_u16() - smooth_value) * 0.1  # 0.1: a small number is smoother\n    print(\"smooth:{:.0f}\".format(smooth_value))"
+  }
+ }
+}

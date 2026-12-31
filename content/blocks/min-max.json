@@ -1,0 +1,53 @@
+{
+ "id": "min-max",
+ "topic": "logic",
+ "order": 9,
+ "title": {
+  "tr": "En küçüğü ve en büyüğü sakla",
+  "en": "Keep the smallest and the largest"
+ },
+ "summary": {
+  "tr": "Ölçümün şimdiye kadarki en küçük ve en büyük değerini tutar.",
+  "en": "It remembers the smallest and the largest value it has measured so far."
+ },
+ "slots": [
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nint smallest = {{ANALOG_MAX}};  // ilk ölçüm bundan küçük olur\nint largest = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "int current = analogRead(SENSOR_PIN);\nif (current < smallest || current > largest) {  // yalnız yeni bir rekor gelince yaz\n  smallest = min(smallest, current);\n  largest = max(largest, current);\n  Serial.print(\"en küçük \");\n  Serial.print(smallest);\n  Serial.print(\", en büyük \");\n  Serial.println(largest);\n}"
+  },
+  "en": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nint smallest = {{ANALOG_MAX}};  // the first measurement will be smaller\nint largest = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "int current = analogRead(SENSOR_PIN);\nif (current < smallest || current > largest) {  // print only when there is a new record\n  smallest = min(smallest, current);\n  largest = max(largest, current);\n  Serial.print(\"smallest \");\n  Serial.print(smallest);\n  Serial.print(\", largest \");\n  Serial.println(largest);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nsmallest = 65535  # ilk ölçüm bundan küçük olur\nlargest = 0",
+   "loop": "current = sensor.read_u16()\nif current < smallest or current > largest:  # yalnız yeni bir rekor gelince yaz\n    smallest = min(smallest, current)\n    largest = max(largest, current)\n    print(\"en küçük\", smallest, \"en büyük\", largest)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nsmallest = 65535  # the first measurement will be smaller\nlargest = 0",
+   "loop": "current = sensor.read_u16()\nif current < smallest or current > largest:  # print only when there is a new record\n    smallest = min(smallest, current)\n    largest = max(largest, current)\n    print(\"smallest\", smallest, \"largest\", largest)"
+  }
+ }
+}

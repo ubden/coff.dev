@@ -1,0 +1,94 @@
+{
+ "id": "motor-tb6612",
+ "topic": "move",
+ "order": 7,
+ "title": {
+  "tr": "DC motor, TB6612 ile",
+  "en": "DC motor with a TB6612"
+ },
+ "summary": {
+  "tr": "Motor iki saniye ileri, iki saniye geri döner, arada durur. STBY pini çipi uyandırır.",
+  "en": "The motor turns two seconds forward and two seconds back and stops in between. The pin STBY wakes the chip."
+ },
+ "parts": {
+  "ids": [
+   "adafruit/tb6612-breakout",
+   "pololu/tb6612fng-carrier",
+   "sparkfun/tb6612fng-driver"
+  ]
+ },
+ "slots": [
+  {
+   "name": "PWMA_PIN",
+   "title": {
+    "tr": "PWMA (hız)",
+    "en": "PWMA (speed)"
+   },
+   "can": "pwm",
+   "part": "PWMA"
+  },
+  {
+   "name": "AIN1_PIN",
+   "title": {
+    "tr": "AIN1 (yön)",
+    "en": "AIN1 (direction)"
+   },
+   "can": "digital",
+   "part": "AIN1"
+  },
+  {
+   "name": "AIN2_PIN",
+   "title": {
+    "tr": "AIN2 (yön)",
+    "en": "AIN2 (direction)"
+   },
+   "can": "digital",
+   "part": "AIN2"
+  },
+  {
+   "name": "STBY_PIN",
+   "title": {
+    "tr": "STBY (uyandırma)",
+    "en": "STBY (wake up)"
+   },
+   "can": "digital",
+   "part": "STBY"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int PWMA_PIN = {{PWMA_PIN}};\nconst int AIN1_PIN = {{AIN1_PIN}};\nconst int AIN2_PIN = {{AIN2_PIN}};\nconst int STBY_PIN = {{STBY_PIN}};",
+   "setup": "pinMode(PWMA_PIN, OUTPUT);\npinMode(AIN1_PIN, OUTPUT);\npinMode(AIN2_PIN, OUTPUT);\npinMode(STBY_PIN, OUTPUT);\ndigitalWrite(STBY_PIN, HIGH);  // 0 iken çip uyur",
+   "loop": "int part = millis() / 2000 % 4;  // her parça 2 saniye\nif (part == 0) {\n  drive(180);    // ileri\n} else if (part == 2) {\n  drive(-180);   // geri\n} else {\n  drive(0);      // yön değiştirmeden önce dur\n}",
+   "below": "// Hız -255 ile 255 arası: eksi geri, 0 dur.\nvoid drive(int speed) {\n  digitalWrite(AIN1_PIN, speed > 0);  // yönü iki pin birlikte seçer\n  digitalWrite(AIN2_PIN, speed < 0);\n  analogWrite(PWMA_PIN, abs(speed));\n}"
+  },
+  "en": {
+   "top": "const int PWMA_PIN = {{PWMA_PIN}};\nconst int AIN1_PIN = {{AIN1_PIN}};\nconst int AIN2_PIN = {{AIN2_PIN}};\nconst int STBY_PIN = {{STBY_PIN}};",
+   "setup": "pinMode(PWMA_PIN, OUTPUT);\npinMode(AIN1_PIN, OUTPUT);\npinMode(AIN2_PIN, OUTPUT);\npinMode(STBY_PIN, OUTPUT);\ndigitalWrite(STBY_PIN, HIGH);  // the chip sleeps while it is 0",
+   "loop": "int part = millis() / 2000 % 4;  // each part takes 2 seconds\nif (part == 0) {\n  drive(180);    // forward\n} else if (part == 2) {\n  drive(-180);   // backwards\n} else {\n  drive(0);      // stop before turning round\n}",
+   "below": "// Speed from -255 to 255: minus is backwards, 0 stops.\nvoid drive(int speed) {\n  digitalWrite(AIN1_PIN, speed > 0);  // two pins choose the direction together\n  digitalWrite(AIN2_PIN, speed < 0);\n  analogWrite(PWMA_PIN, abs(speed));\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "PWMA_PIN = {{PWMA_PIN}}\nAIN1_PIN = {{AIN1_PIN}}\nAIN2_PIN = {{AIN2_PIN}}\nSTBY_PIN = {{STBY_PIN}}\npower = PWM(Pin(PWMA_PIN), freq=1000, duty_u16=0)\nforward = Pin(AIN1_PIN, Pin.OUT)\nbackward = Pin(AIN2_PIN, Pin.OUT)\nawake = Pin(STBY_PIN, Pin.OUT, value=1)  # 0 iken çip uyur",
+   "loop": "part = time.ticks_ms() // 2000 % 4  # her parça 2 saniye\nif part == 0:\n    drive(70)    # ileri\nelif part == 2:\n    drive(-70)   # geri\nelse:\n    drive(0)     # yön değiştirmeden önce dur",
+   "below": "def drive(speed):  # -100 ile 100 arası: eksi geri, 0 dur\n    forward.value(speed > 0)  # yönü iki pin birlikte seçer\n    backward.value(speed < 0)\n    power.duty_u16(abs(speed) * 65535 // 100)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "PWMA_PIN = {{PWMA_PIN}}\nAIN1_PIN = {{AIN1_PIN}}\nAIN2_PIN = {{AIN2_PIN}}\nSTBY_PIN = {{STBY_PIN}}\npower = PWM(Pin(PWMA_PIN), freq=1000, duty_u16=0)\nforward = Pin(AIN1_PIN, Pin.OUT)\nbackward = Pin(AIN2_PIN, Pin.OUT)\nawake = Pin(STBY_PIN, Pin.OUT, value=1)  # the chip sleeps while it is 0",
+   "loop": "part = time.ticks_ms() // 2000 % 4  # each part takes 2 seconds\nif part == 0:\n    drive(70)    # forward\nelif part == 2:\n    drive(-70)   # backwards\nelse:\n    drive(0)     # stop before turning round",
+   "below": "def drive(speed):  # from -100 to 100: minus is backwards, 0 stops\n    forward.value(speed > 0)  # two pins choose the direction together\n    backward.value(speed < 0)\n    power.duty_u16(abs(speed) * 65535 // 100)"
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "id": "tmp36",
+ "topic": "sense",
+ "order": 27,
+ "title": {
+  "tr": "TMP36 ile sıcaklık",
+  "en": "Temperature with a TMP36"
+ },
+ "summary": {
+  "tr": "TMP36 sıcaklığı gerilime çevirir: 0 derecede 0,5 V, her derecede 0,01 V daha.",
+  "en": "A TMP36 turns warmth into volts: 0.5 V at 0 degrees and 0.01 V more for each degree."
+ },
+ "parts": {
+  "ids": [
+   "analog-devices/tmp36gt9z"
+  ]
+ },
+ "slots": [
+  {
+   "name": "THERMO_PIN",
+   "title": {
+    "tr": "Çıkış bacağı",
+    "en": "Output leg"
+   },
+   "can": "analog",
+   "part": "VOUT | OUT | A | ANALOG OUT"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int THERMO_PIN = {{THERMO_PIN}};\nunsigned long lastThermo = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastThermo >= 300) {\n  lastThermo = millis();\n  float volts = analogRead(THERMO_PIN) * {{VOLTS}} / {{ANALOG_MAX}};\n  Serial.print(\"Sıcaklık: \");\n  Serial.println((volts - 0.5) * 100, 1);\n}"
+  },
+  "en": {
+   "top": "const int THERMO_PIN = {{THERMO_PIN}};\nunsigned long lastThermo = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastThermo >= 300) {\n  lastThermo = millis();\n  float volts = analogRead(THERMO_PIN) * {{VOLTS}} / {{ANALOG_MAX}};\n  Serial.print(\"Temperature: \");\n  Serial.println((volts - 0.5) * 100, 1);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "THERMO_PIN = {{THERMO_PIN}}\nthermo = ADC(Pin(THERMO_PIN){{FULL_RANGE}})\nlast_thermo = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_thermo) >= 300:\n    last_thermo = time.ticks_ms()\n    volts = thermo.read_u16() * {{VOLTS}} / 65535\n    print(\"Sıcaklık:\", round((volts - 0.5) * 100, 1))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "THERMO_PIN = {{THERMO_PIN}}\nthermo = ADC(Pin(THERMO_PIN){{FULL_RANGE}})\nlast_thermo = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_thermo) >= 300:\n    last_thermo = time.ticks_ms()\n    volts = thermo.read_u16() * {{VOLTS}} / 65535\n    print(\"Temperature:\", round((volts - 0.5) * 100, 1))"
+  }
+ }
+}

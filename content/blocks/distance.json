@@ -1,0 +1,73 @@
+{
+ "id": "distance",
+ "topic": "sense",
+ "order": 11,
+ "title": {
+  "tr": "HC-SR04 ile mesafe",
+  "en": "Distance with an HC-SR04"
+ },
+ "summary": {
+  "tr": "Öndeki şeyin kaç santimetre uzakta olduğunu yazar. 3,3 V ile çalışan kartlarda Echo pinine gerilim bölücü ya da seviye dönüştürücü gerekir.",
+  "en": "It prints how many centimetres away something is. A 3.3 V board needs a voltage divider or a level converter at the Echo pin."
+ },
+ "parts": {
+  "works": "ranger",
+  "ids": [
+   "generic/hc-sr04"
+  ]
+ },
+ "slots": [
+  {
+   "name": "TRIG_PIN",
+   "title": {
+    "tr": "Trig: sesi başlatır",
+    "en": "Trig: starts the sound"
+   },
+   "can": "digital",
+   "part": "trigger"
+  },
+  {
+   "name": "ECHO_PIN",
+   "title": {
+    "tr": "Echo: yankıyı bildirir",
+    "en": "Echo: reports the echo"
+   },
+   "can": "digital",
+   "part": "echo"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int TRIG_PIN = {{TRIG_PIN}};\nconst int ECHO_PIN = {{ECHO_PIN}};\nunsigned long lastRange = 0;",
+   "setup": "pinMode(TRIG_PIN, OUTPUT);\npinMode(ECHO_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "if (millis() - lastRange >= 200) {\n  lastRange = millis();\n  int centimeters = readDistance();\n  Serial.print(\"Mesafe: \");\n  Serial.println(centimeters);  // 0: yankı gelmedi\n}",
+   "below": "// Engelin uzaklığı santimetre olarak. Yankı gelmezse 0.\nint readDistance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 25000) / 58;  // ses 1 santimetreye 58 mikrosaniyede gidip gelir\n}"
+  },
+  "en": {
+   "top": "const int TRIG_PIN = {{TRIG_PIN}};\nconst int ECHO_PIN = {{ECHO_PIN}};\nunsigned long lastRange = 0;",
+   "setup": "pinMode(TRIG_PIN, OUTPUT);\npinMode(ECHO_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "if (millis() - lastRange >= 200) {\n  lastRange = millis();\n  int centimeters = readDistance();\n  Serial.print(\"Distance: \");\n  Serial.println(centimeters);  // 0: no echo came back\n}",
+   "below": "// How far away it is in centimetres. 0 without an echo.\nint readDistance() {\n  digitalWrite(TRIG_PIN, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(TRIG_PIN, LOW);\n  return pulseIn(ECHO_PIN, HIGH, 25000) / 58;  // sound needs 58 microseconds for 1 centimetre and back\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "hcsr04.HCSR04",
+    "time"
+   ],
+   "top": "TRIG_PIN = {{TRIG_PIN}}\nECHO_PIN = {{ECHO_PIN}}\nranger = HCSR04(trigger_pin=TRIG_PIN, echo_pin=ECHO_PIN)\nlast_range = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_range) >= 200:\n    last_range = time.ticks_ms()\n    try:\n        print(\"Mesafe:\", round(ranger.distance_cm()))\n    except OSError:\n        print(\"Yankı gelmedi\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "hcsr04.HCSR04",
+    "time"
+   ],
+   "top": "TRIG_PIN = {{TRIG_PIN}}\nECHO_PIN = {{ECHO_PIN}}\nranger = HCSR04(trigger_pin=TRIG_PIN, echo_pin=ECHO_PIN)\nlast_range = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_range) >= 200:\n    last_range = time.ticks_ms()\n    try:\n        print(\"Distance:\", round(ranger.distance_cm()))\n    except OSError:\n        print(\"No echo came back\")"
+  }
+ }
+}

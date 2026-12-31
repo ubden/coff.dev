@@ -1,0 +1,68 @@
+{
+ "id": "dht",
+ "topic": "sense",
+ "order": 8,
+ "title": {
+  "tr": "DHT ile sıcaklık ve nem",
+  "en": "Temperature and humidity with a DHT"
+ },
+ "summary": {
+  "tr": "DHT11 ya da DHT22 sensörünü iki saniyede bir okur ve seri ekrana yazar.",
+  "en": "It reads a DHT11 or DHT22 every two seconds and prints the values."
+ },
+ "parts": {
+  "works": "dht",
+  "ids": [
+   "aosong/dht22"
+  ]
+ },
+ "slots": [
+  {
+   "name": "DHT_PIN",
+   "title": {
+    "tr": "Veri bacağı",
+    "en": "Data leg"
+   },
+   "can": "digital",
+   "part": "data"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "DHT.h"
+   ],
+   "top": "const int DHT_PIN = {{DHT_PIN}};\nDHT climate(DHT_PIN, {{DHT:DHT22}});  // sensörün çeşidi: DHT11 ya da DHT22\nunsigned long lastClimate = 0;",
+   "setup": "climate.begin();\nSerial.begin({{BAUD}});",
+   "loop": "if (millis() - lastClimate >= 2000) {\n  lastClimate = millis();\n  float temperature = climate.readTemperature();\n  float humidity = climate.readHumidity();\n  if (isnan(temperature) || isnan(humidity)) {  // isnan: sayı gelmedi\n    Serial.println(\"DHT cevap vermiyor, kabloları denetle\");\n  } else {\n    Serial.print(\"Sıcaklık: \");\n    Serial.print(temperature, 1);\n    Serial.print(\" Nem: \");\n    Serial.println(humidity, 0);\n  }\n}"
+  },
+  "en": {
+   "include": [
+    "DHT.h"
+   ],
+   "top": "const int DHT_PIN = {{DHT_PIN}};\nDHT climate(DHT_PIN, {{DHT:DHT22}});  // the kind of sensor: DHT11 or DHT22\nunsigned long lastClimate = 0;",
+   "setup": "climate.begin();\nSerial.begin({{BAUD}});",
+   "loop": "if (millis() - lastClimate >= 2000) {\n  lastClimate = millis();\n  float temperature = climate.readTemperature();\n  float humidity = climate.readHumidity();\n  if (isnan(temperature) || isnan(humidity)) {  // isnan: no number came\n    Serial.println(\"The DHT does not answer, check the wires\");\n  } else {\n    Serial.print(\"Temperature: \");\n    Serial.print(temperature, 1);\n    Serial.print(\" Humidity: \");\n    Serial.println(humidity, 0);\n  }\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "dht.{{DHT:DHT22}}",
+    "time"
+   ],
+   "top": "DHT_PIN = {{DHT_PIN}}\nclimate = {{DHT:DHT22}}(Pin(DHT_PIN))\nlast_climate = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_climate) >= 2000:\n    last_climate = time.ticks_ms()\n    try:\n        climate.measure()\n        print(\"Sıcaklık:\", climate.temperature(), \"Nem:\", climate.humidity())\n    except OSError:\n        print(\"DHT cevap vermiyor, kabloları denetle\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "dht.{{DHT:DHT22}}",
+    "time"
+   ],
+   "top": "DHT_PIN = {{DHT_PIN}}\nclimate = {{DHT:DHT22}}(Pin(DHT_PIN))\nlast_climate = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_climate) >= 2000:\n    last_climate = time.ticks_ms()\n    try:\n        climate.measure()\n        print(\"Temperature:\", climate.temperature(), \"Humidity:\", climate.humidity())\n    except OSError:\n        print(\"The DHT does not answer, check the wires\")"
+  }
+ }
+}

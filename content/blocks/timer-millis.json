@@ -1,0 +1,41 @@
+{
+ "id": "timer-millis",
+ "topic": "time",
+ "order": 1,
+ "title": {
+  "tr": "Belli aralıkla bir iş yap",
+  "en": "Do something at regular times"
+ },
+ "summary": {
+  "tr": "Zamanlayıcı gibi her saniye bir kez bir iş yapar. Arada beklemez, programın geri kalanı durmaz.",
+  "en": "Like a timer, it does something once a second. It does not wait in between, so the rest of the program goes on."
+ },
+ "arduino": {
+  "tr": {
+   "top": "const unsigned long EVERY = 1000;  // iki iş arası, milisaniye\nunsigned long lastTime = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastTime >= EVERY) {  // süre doldu mu?\n  lastTime = millis();\n  Serial.println(\"Bir saniye geçti\");  // buraya kendi işini yaz\n}"
+  },
+  "en": {
+   "top": "const unsigned long EVERY = 1000;  // time between two times, in milliseconds\nunsigned long lastTime = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastTime >= EVERY) {  // is the time up?\n  lastTime = millis();\n  Serial.println(\"One second has gone by\");  // put your own job here\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time"
+   ],
+   "top": "EVERY = 1000  # iki iş arası, milisaniye\nlast_time = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_time) >= EVERY:  # süre doldu mu?\n    last_time = time.ticks_ms()\n    print(\"Bir saniye geçti\")  # buraya kendi işini yaz"
+  },
+  "en": {
+   "include": [
+    "time"
+   ],
+   "top": "EVERY = 1000  # time between two times, in milliseconds\nlast_time = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_time) >= EVERY:  # is the time up?\n    last_time = time.ticks_ms()\n    print(\"One second has gone by\")  # put your own job here"
+  }
+ }
+}

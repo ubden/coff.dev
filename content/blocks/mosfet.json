@@ -1,0 +1,83 @@
+{
+ "id": "mosfet",
+ "topic": "move",
+ "order": 12,
+ "title": {
+  "tr": "MOSFET ile gücü ayarla",
+  "en": "Set the power with a MOSFET"
+ },
+ "summary": {
+  "tr": "Ayar düğmesi bir pervanenin, şerit ışığın ya da motorun gücünü değiştirir. Yük kendi pilinden beslenir, GND’ler birleşir.",
+  "en": "The knob changes the power of a fan, a light strip or a motor. The load has its own battery, all GNDs are joined."
+ },
+ "parts": {
+  "ids": [
+   "generic/irf520-module",
+   "generic/aod4184-module",
+   "adafruit/mosfet-driver",
+   "infineon/irlz44n",
+   "infineon/irf520n"
+  ]
+ },
+ "slots": [
+  {
+   "name": "POWER_PIN",
+   "title": {
+    "tr": "MOSFET’in girişi",
+    "en": "Input of the MOSFET"
+   },
+   "can": "pwm",
+   "part": "in | G"
+  },
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT",
+   "on": {
+    "ids": [
+     "generic/potentiometer",
+     "bourns/3296w",
+     "bourns/pta4543",
+     "seeed/grove-rotary-angle",
+     "seeed/grove-slide-potentiometer"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int POWER_PIN = {{POWER_PIN}};\nconst int KNOB_PIN = {{KNOB_PIN}};",
+   "setup": "pinMode(POWER_PIN, OUTPUT);",
+   "loop": "analogWrite(POWER_PIN, map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, 255));  // 0 kapalı, 255 tam güç"
+  },
+  "en": {
+   "top": "const int POWER_PIN = {{POWER_PIN}};\nconst int KNOB_PIN = {{KNOB_PIN}};",
+   "setup": "pinMode(POWER_PIN, OUTPUT);",
+   "loop": "analogWrite(POWER_PIN, map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, 255));  // 0 is off, 255 is full power"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "machine.ADC"
+   ],
+   "top": "POWER_PIN = {{POWER_PIN}}\nKNOB_PIN = {{KNOB_PIN}}\npower = PWM(Pin(POWER_PIN), freq=1000)\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})",
+   "loop": "power.duty_u16(knob.read_u16())  # 0 kapalı, 65535 tam güç"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "machine.ADC"
+   ],
+   "top": "POWER_PIN = {{POWER_PIN}}\nKNOB_PIN = {{KNOB_PIN}}\npower = PWM(Pin(POWER_PIN), freq=1000)\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})",
+   "loop": "power.duty_u16(knob.read_u16())  # 0 is off, 65535 is full power"
+  }
+ }
+}

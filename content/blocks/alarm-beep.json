@@ -1,0 +1,59 @@
+{
+ "id": "alarm-beep",
+ "topic": "sound",
+ "order": 4,
+ "title": {
+  "tr": "Aktif buzzer ile alarm",
+  "en": "Alarm with an active buzzer"
+ },
+ "summary": {
+  "tr": "Alarm değişkeni doğru (true) olduğu sürece buzzer saniyede bir kısa kısa öter.",
+  "en": "The buzzer gives a short beep once a second as long as the variable for the alarm is true."
+ },
+ "parts": {
+  "ids": [
+   "generic/buzzer-active"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BUZZER_PIN",
+   "title": {
+    "tr": "Buzzer",
+    "en": "Buzzer"
+   },
+   "can": "digital",
+   "part": "+ | -"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\nbool alarmOn = true;  // alarmı buradan aç ve kapat",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "// Her saniyenin ilk 150 milisaniyesinde öter.\ndigitalWrite(BUZZER_PIN, alarmOn && millis() % 1000 < 150);"
+  },
+  "en": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\nbool alarmOn = true;  // switch the alarm on and off here",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "// It beeps in the first 150 milliseconds of every second.\ndigitalWrite(BUZZER_PIN, alarmOn && millis() % 1000 < 150);"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nbuzzer = Pin(BUZZER_PIN, Pin.OUT)\nalarm_on = True  # alarmı buradan aç ve kapat",
+   "loop": "# Her saniyenin ilk 150 milisaniyesinde öter.\nbuzzer.value(alarm_on and time.ticks_ms() % 1000 < 150)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nbuzzer = Pin(BUZZER_PIN, Pin.OUT)\nalarm_on = True  # switch the alarm on and off here",
+   "loop": "# It beeps in the first 150 milliseconds of every second.\nbuzzer.value(alarm_on and time.ticks_ms() % 1000 < 150)"
+  }
+ }
+}

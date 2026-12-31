@@ -1,0 +1,88 @@
+{
+ "id": "neopixel-meter",
+ "topic": "light",
+ "order": 11,
+ "title": {
+  "tr": "Bir ölçümü NeoPixel ile göster",
+  "en": "Show a measurement on NeoPixel lights"
+ },
+ "summary": {
+  "tr": "Ayar düğmesi ne kadar çevrilirse o kadar ışık yanar, azken yeşil, çokken kırmızı.",
+  "en": "The further the knob, the more lights come on, green for little and red for much."
+ },
+ "parts": {
+  "works": "ws2812",
+  "ids": [
+   "adafruit/neopixel-stick-8"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LIGHTS_PIN",
+   "title": {
+    "tr": "Renkli ışıkların girişi",
+    "en": "Data line of the lights"
+   },
+   "can": "digital",
+   "part": "data"
+  },
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT",
+   "on": {
+    "ids": [
+     "generic/potentiometer",
+     "bourns/3296w",
+     "bourns/pta4543",
+     "seeed/grove-rotary-angle",
+     "seeed/grove-slide-potentiometer"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Adafruit_NeoPixel.h"
+   ],
+   "top": "const int LIGHTS_PIN = {{LIGHTS_PIN}};\nconst int LIGHT_COUNT = {{LIGHTS:8}};  // kaç ışık var?\nAdafruit_NeoPixel lights(LIGHT_COUNT, LIGHTS_PIN, NEO_GRB + NEO_KHZ800);\nconst int KNOB_PIN = {{KNOB_PIN}};\nunsigned long lastMeter = 0;",
+   "setup": "lights.begin();\nlights.setBrightness(60);  // 0 ile 255 arası; hepsi tam parlarsa çok akım çeker",
+   "loop": "if (millis() - lastMeter >= 50) {\n  lastMeter = millis();\n  int filled = map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, LIGHT_COUNT);\n  lights.clear();\n  for (int i = 0; i < filled; i++) {\n    int red = 255 * i / LIGHT_COUNT;  // sona doğru kırmızı artar\n    lights.setPixelColor(i, lights.Color(red, 255 - red, 0));\n  }\n  lights.show();\n}"
+  },
+  "en": {
+   "include": [
+    "Adafruit_NeoPixel.h"
+   ],
+   "top": "const int LIGHTS_PIN = {{LIGHTS_PIN}};\nconst int LIGHT_COUNT = {{LIGHTS:8}};  // how many lights are there?\nAdafruit_NeoPixel lights(LIGHT_COUNT, LIGHTS_PIN, NEO_GRB + NEO_KHZ800);\nconst int KNOB_PIN = {{KNOB_PIN}};\nunsigned long lastMeter = 0;",
+   "setup": "lights.begin();\nlights.setBrightness(60);  // from 0 to 255; all at full need a lot of current",
+   "loop": "if (millis() - lastMeter >= 50) {\n  lastMeter = millis();\n  int filled = map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, LIGHT_COUNT);\n  lights.clear();\n  for (int i = 0; i < filled; i++) {\n    int red = 255 * i / LIGHT_COUNT;  // more red towards the end\n    lights.setPixelColor(i, lights.Color(red, 255 - red, 0));\n  }\n  lights.show();\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "neopixel.NeoPixel",
+    "time"
+   ],
+   "top": "LIGHTS_PIN = {{LIGHTS_PIN}}\nLIGHT_COUNT = {{LIGHTS:8}}  # kaç ışık var?\nlights = NeoPixel(Pin(LIGHTS_PIN), LIGHT_COUNT)\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_meter = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_meter) >= 50:\n    last_meter = time.ticks_ms()\n    filled = round(knob.read_u16() / 65535 * LIGHT_COUNT)\n    for i in range(LIGHT_COUNT):\n        amount = 80 * i // LIGHT_COUNT  # sona doğru kırmızı artar\n        lights[i] = (amount, 80 - amount, 0) if i < filled else (0, 0, 0)\n    lights.write()"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "neopixel.NeoPixel",
+    "time"
+   ],
+   "top": "LIGHTS_PIN = {{LIGHTS_PIN}}\nLIGHT_COUNT = {{LIGHTS:8}}  # how many lights are there?\nlights = NeoPixel(Pin(LIGHTS_PIN), LIGHT_COUNT)\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_meter = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_meter) >= 50:\n    last_meter = time.ticks_ms()\n    filled = round(knob.read_u16() / 65535 * LIGHT_COUNT)\n    for i in range(LIGHT_COUNT):\n        amount = 80 * i // LIGHT_COUNT  # more red towards the end\n        lights[i] = (amount, 80 - amount, 0) if i < filled else (0, 0, 0)\n    lights.write()"
+  }
+ }
+}

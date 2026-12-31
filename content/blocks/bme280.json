@@ -1,0 +1,83 @@
+{
+ "id": "bme280",
+ "topic": "sense",
+ "order": 9,
+ "title": {
+  "tr": "BME280 ile hava ölçümü",
+  "en": "Weather with a BME280"
+ },
+ "summary": {
+  "tr": "Sıcaklık, nem ve hava basıncını iki saniyede bir seri ekrana yazar.",
+  "en": "It prints temperature, humidity and air pressure every two seconds."
+ },
+ "parts": {
+  "works": "bme280",
+  "ids": [
+   "generic/bme280-module"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "Adafruit_Sensor.h",
+    "Adafruit_BME280.h"
+   ],
+   "top": "Adafruit_BME280 weather;\nunsigned long lastWeather = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (!weather.begin({{ADDRESS:0x76}})) {  // sensörün adresi\n  Serial.println(\"BME280 bulunamadı, kabloları denetle\");\n}",
+   "loop": "if (millis() - lastWeather >= 2000) {\n  lastWeather = millis();\n  Serial.print(\"Sıcaklık: \");\n  Serial.print(weather.readTemperature(), 1);\n  Serial.print(\" Nem: \");\n  Serial.print(weather.readHumidity(), 0);\n  Serial.print(\" Basınç: \");\n  Serial.println(weather.readPressure() / 100, 0);  // hektopaskal\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "Adafruit_Sensor.h",
+    "Adafruit_BME280.h"
+   ],
+   "top": "Adafruit_BME280 weather;\nunsigned long lastWeather = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (!weather.begin({{ADDRESS:0x76}})) {  // address of the sensor\n  Serial.println(\"No BME280 found, check the wires\");\n}",
+   "loop": "if (millis() - lastWeather >= 2000) {\n  lastWeather = millis();\n  Serial.print(\"Temperature: \");\n  Serial.print(weather.readTemperature(), 1);\n  Serial.print(\" Humidity: \");\n  Serial.print(weather.readHumidity(), 0);\n  Serial.print(\" Pressure: \");\n  Serial.println(weather.readPressure() / 100, 0);  // hectopascals\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "bme280.BME280",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nweather = BME280(i2c=i2c, address={{ADDRESS:0x76}})\nlast_weather = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_weather) >= 2000:\n    last_weather = time.ticks_ms()\n    warmth, pressure, damp = weather.values  # üçü de yazı olarak gelir\n    print(\"Sıcaklık:\", warmth, \"Nem:\", damp, \"Basınç:\", pressure)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "bme280.BME280",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nweather = BME280(i2c=i2c, address={{ADDRESS:0x76}})\nlast_weather = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_weather) >= 2000:\n    last_weather = time.ticks_ms()\n    warmth, pressure, damp = weather.values  # all three come as text\n    print(\"Temperature:\", warmth, \"Humidity:\", damp, \"Pressure:\", pressure)"
+  }
+ }
+}

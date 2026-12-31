@@ -1,0 +1,74 @@
+{
+ "id": "button-light",
+ "topic": "sense",
+ "order": 1,
+ "title": {
+  "tr": "Düğmeye basınca ışık yansın",
+  "en": "Light while a button is down"
+ },
+ "summary": {
+  "tr": "Işık yalnız düğme basılıyken yanar. Düğmenin öbür ucu GND’ye gider.",
+  "en": "The light is on only while the button is down. The other side of the button goes to GND."
+ },
+ "parts": {
+  "ids": [
+   "generic/push-button-6mm",
+   "omron/ss-5gl",
+   "adafruit/558-led-ring-button"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BUTTON_PIN",
+   "title": {
+    "tr": "Düğme",
+    "en": "Button"
+   },
+   "can": "digital",
+   "part": "1 | 2 | 3 | 4 | COM | NO | C1 | NO1"
+  },
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BUTTON_PIN = {{BUTTON_PIN}};\nconst int LED_PIN = {{LED_PIN}};",
+   "setup": "pinMode(BUTTON_PIN, INPUT_PULLUP);  // düğmenin öbür ucu GND'de\npinMode(LED_PIN, OUTPUT);",
+   "loop": "digitalWrite(LED_PIN, digitalRead(BUTTON_PIN) == LOW);  // basılınca 0 okunur"
+  },
+  "en": {
+   "top": "const int BUTTON_PIN = {{BUTTON_PIN}};\nconst int LED_PIN = {{LED_PIN}};",
+   "setup": "pinMode(BUTTON_PIN, INPUT_PULLUP);  // the other side of the button is on GND\npinMode(LED_PIN, OUTPUT);",
+   "loop": "digitalWrite(LED_PIN, digitalRead(BUTTON_PIN) == LOW);  // 0 while it is pressed"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "BUTTON_PIN = {{BUTTON_PIN}}\nLED_PIN = {{LED_PIN}}\nbutton = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)  # düğmenin öbür ucu GND'de\nled = Pin(LED_PIN, Pin.OUT)",
+   "loop": "led.value(button.value() == 0)  # basılınca 0 okunur"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "BUTTON_PIN = {{BUTTON_PIN}}\nLED_PIN = {{LED_PIN}}\nbutton = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)  # the other side of the button is on GND\nled = Pin(LED_PIN, Pin.OUT)",
+   "loop": "led.value(button.value() == 0)  # 0 while it is pressed"
+  }
+ }
+}

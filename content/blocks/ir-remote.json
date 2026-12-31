@@ -1,0 +1,48 @@
+{
+ "id": "ir-remote",
+ "topic": "radio",
+ "order": 11,
+ "title": {
+  "tr": "Kızılötesi kumandayı oku",
+  "en": "Read an infrared remote"
+ },
+ "summary": {
+  "tr": "Televizyon kumandasında bastığın tuşun numarasını yazar. Tuşların numarasını böyle öğrenirsin.",
+  "en": "It prints the number of the key you press on a TV remote. That is how you learn the numbers of the keys."
+ },
+ "parts": {
+  "works": "ir-receiver",
+  "ids": [
+   "vishay/tsop38238"
+  ]
+ },
+ "slots": [
+  {
+   "name": "IR_PIN",
+   "title": {
+    "tr": "Alıcının çıkışı",
+    "en": "Output of the receiver"
+   },
+   "can": "digital",
+   "part": "out"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "IRremote.hpp"
+   ],
+   "top": "const int IR_PIN = {{IR_PIN}};",
+   "setup": "Serial.begin({{BAUD}});\nIrReceiver.begin(IR_PIN);",
+   "loop": "if (IrReceiver.decode()) {\n  if (!(IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT)) {  // tuş basılı tutulunca gelen tekrarları atla\n    Serial.print(\"Tuş: \");\n    Serial.println(IrReceiver.decodedIRData.command);\n  }\n  IrReceiver.resume();  // sıradaki tuşa hazır ol\n}"
+  },
+  "en": {
+   "include": [
+    "IRremote.hpp"
+   ],
+   "top": "const int IR_PIN = {{IR_PIN}};",
+   "setup": "Serial.begin({{BAUD}});\nIrReceiver.begin(IR_PIN);",
+   "loop": "if (IrReceiver.decode()) {\n  if (!(IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT)) {  // leave out the repeats while the key is held\n    Serial.print(\"Key: \");\n    Serial.println(IrReceiver.decodedIRData.command);\n  }\n  IrReceiver.resume();  // be ready for the next key\n}"
+  }
+ }
+}

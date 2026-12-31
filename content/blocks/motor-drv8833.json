@@ -1,0 +1,76 @@
+{
+ "id": "motor-drv8833",
+ "topic": "move",
+ "order": 8,
+ "title": {
+  "tr": "DC motor, DRV8833 ile",
+  "en": "DC motor with a DRV8833"
+ },
+ "summary": {
+  "tr": "Bu sürücüde hız pini yoktur: ileri için bir pin, geri için öbürü PWM alır. DRV8833’te SLP pini 3,3 V’a bağlı olmalı.",
+  "en": "This driver has no speed pin: one pin gets PWM for forward, the other for back. On a DRV8833 the pin SLP has to be on 3.3 V."
+ },
+ "parts": {
+  "ids": [
+   "adafruit/drv8833-breakout",
+   "adafruit/drv8871-breakout",
+   "generic/mx1508-module"
+  ]
+ },
+ "slots": [
+  {
+   "name": "FORWARD_PIN",
+   "title": {
+    "tr": "İleri (AIN1)",
+    "en": "Forward (AIN1)"
+   },
+   "can": "pwm",
+   "part": "AIN1 | IN1"
+  },
+  {
+   "name": "BACK_PIN",
+   "title": {
+    "tr": "Geri (AIN2)",
+    "en": "Back (AIN2)"
+   },
+   "can": "pwm",
+   "part": "AIN2 | IN2"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int FORWARD_PIN = {{FORWARD_PIN}};\nconst int BACK_PIN = {{BACK_PIN}};",
+   "setup": "pinMode(FORWARD_PIN, OUTPUT);\npinMode(BACK_PIN, OUTPUT);",
+   "loop": "int part = millis() / 2000 % 4;  // her parça 2 saniye\nif (part == 0) {\n  drive(180);    // ileri\n} else if (part == 2) {\n  drive(-180);   // geri\n} else {\n  drive(0);      // yön değiştirmeden önce dur\n}",
+   "below": "// Hız -255 ile 255 arası: eksi geri, 0 dur.\nvoid drive(int speed) {\n  analogWrite(FORWARD_PIN, max(speed, 0));\n  analogWrite(BACK_PIN, max(-speed, 0));\n}"
+  },
+  "en": {
+   "top": "const int FORWARD_PIN = {{FORWARD_PIN}};\nconst int BACK_PIN = {{BACK_PIN}};",
+   "setup": "pinMode(FORWARD_PIN, OUTPUT);\npinMode(BACK_PIN, OUTPUT);",
+   "loop": "int part = millis() / 2000 % 4;  // each part takes 2 seconds\nif (part == 0) {\n  drive(180);    // forward\n} else if (part == 2) {\n  drive(-180);   // backwards\n} else {\n  drive(0);      // stop before turning round\n}",
+   "below": "// Speed from -255 to 255: minus is backwards, 0 stops.\nvoid drive(int speed) {\n  analogWrite(FORWARD_PIN, max(speed, 0));\n  analogWrite(BACK_PIN, max(-speed, 0));\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "FORWARD_PIN = {{FORWARD_PIN}}\nBACK_PIN = {{BACK_PIN}}\nforward = PWM(Pin(FORWARD_PIN), freq=1000, duty_u16=0)\nbackward = PWM(Pin(BACK_PIN), freq=1000, duty_u16=0)",
+   "loop": "part = time.ticks_ms() // 2000 % 4  # her parça 2 saniye\nif part == 0:\n    drive(70)    # ileri\nelif part == 2:\n    drive(-70)   # geri\nelse:\n    drive(0)     # yön değiştirmeden önce dur",
+   "below": "def drive(speed):  # -100 ile 100 arası: eksi geri, 0 dur\n    forward.duty_u16(max(speed, 0) * 65535 // 100)\n    backward.duty_u16(max(-speed, 0) * 65535 // 100)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "FORWARD_PIN = {{FORWARD_PIN}}\nBACK_PIN = {{BACK_PIN}}\nforward = PWM(Pin(FORWARD_PIN), freq=1000, duty_u16=0)\nbackward = PWM(Pin(BACK_PIN), freq=1000, duty_u16=0)",
+   "loop": "part = time.ticks_ms() // 2000 % 4  # each part takes 2 seconds\nif part == 0:\n    drive(70)    # forward\nelif part == 2:\n    drive(-70)   # backwards\nelse:\n    drive(0)     # stop before turning round",
+   "below": "def drive(speed):  # from -100 to 100: minus is backwards, 0 stops\n    forward.duty_u16(max(speed, 0) * 65535 // 100)\n    backward.duty_u16(max(-speed, 0) * 65535 // 100)"
+  }
+ }
+}

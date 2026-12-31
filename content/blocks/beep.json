@@ -1,0 +1,64 @@
+{
+ "id": "beep",
+ "topic": "sound",
+ "order": 1,
+ "title": {
+  "tr": "Bip sesi",
+  "en": "A beep"
+ },
+ "summary": {
+  "tr": "Kart açılınca kısa bir bip duyulur. beep(...) satırını istediğin yerde kullanabilirsin. Pasif buzzer ister.",
+  "en": "A short beep sounds when the board starts. You can use beep(...) wherever you want. It needs a passive buzzer."
+ },
+ "parts": {
+  "ids": [
+   "generic/buzzer-passive",
+   "generic/speaker-8ohm"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BUZZER_PIN",
+   "title": {
+    "tr": "Buzzer",
+    "en": "Buzzer"
+   },
+   "can": "digital",
+   "part": "+ | -"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);\nbeep(1000, 150);  // 1000 titreşim, 150 milisaniye",
+   "below": "// Sesin yüksekliği ve süresi. Program sesin bitmesini beklemez.\nvoid beep(int hertz, int ms) {\n  tone(BUZZER_PIN, hertz, ms);\n}"
+  },
+  "en": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);\nbeep(1000, 150);  // 1000 swings a second for 150 milliseconds",
+   "below": "// How high and how long. The program does not wait for the end of the sound.\nvoid beep(int hertz, int ms) {\n  tone(BUZZER_PIN, hertz, ms);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nbuzzer = PWM(Pin(BUZZER_PIN), freq=1000, duty_u16=0)",
+   "setup": "beep(1000, 150)  # 1000 titreşim, 150 milisaniye",
+   "below": "def beep(hertz, ms):         # ses bitene kadar program bekler\n    buzzer.freq(hertz)\n    buzzer.duty_u16(32768)  # zamanın yarısı açık, en yüksek ses\n    time.sleep_ms(ms)\n    buzzer.duty_u16(0)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nbuzzer = PWM(Pin(BUZZER_PIN), freq=1000, duty_u16=0)",
+   "setup": "beep(1000, 150)  # 1000 swings a second for 150 milliseconds",
+   "below": "def beep(hertz, ms):         # the program waits until the sound ends\n    buzzer.freq(hertz)\n    buzzer.duty_u16(32768)  # on half of the time, the loudest\n    time.sleep_ms(ms)\n    buzzer.duty_u16(0)"
+  }
+ }
+}

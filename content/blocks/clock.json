@@ -1,0 +1,81 @@
+{
+ "id": "clock",
+ "topic": "time",
+ "order": 7,
+ "title": {
+  "tr": "DS3231 ile gerçek saat",
+  "en": "The real time with a DS3231"
+ },
+ "summary": {
+  "tr": "Tarihi ve saati her saniye yazar. Modülün pili sayesinde kart kapalıyken de saat işler.",
+  "en": "It prints the date and the time every second. The battery on the module keeps the clock going while the board is off."
+ },
+ "parts": {
+  "works": "ds3231",
+  "ids": [
+   "generic/ds3231-zs-042"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "RTClib.h"
+   ],
+   "top": "RTC_DS3231 rtc;\nunsigned long lastClock = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nrtc.begin();\nif (rtc.lostPower()) {  // pili bitmiş, saati bilmiyor\n  rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // programın yüklendiği an\n}",
+   "loop": "if (millis() - lastClock >= 1000) {\n  lastClock = millis();\n  DateTime now = rtc.now();\n  char stamp[] = \"DD.MM.YYYY hh:mm:ss\";  // bu harflerin yerine sayılar gelir\n  Serial.println(now.toString(stamp));\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "RTClib.h"
+   ],
+   "top": "RTC_DS3231 rtc;\nunsigned long lastClock = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nrtc.begin();\nif (rtc.lostPower()) {  // the battery was empty, it does not know the time\n  rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // the moment the program was made\n}",
+   "loop": "if (millis() - lastClock >= 1000) {\n  lastClock = millis();\n  DateTime now = rtc.now();\n  char stamp[] = \"DD.MM.YYYY hh:mm:ss\";  // numbers take the place of these letters\n  Serial.println(now.toString(stamp));\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ds3231.DS3231",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nrtc = DS3231(i2c)\nlast_clock = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_clock) >= 1000:\n    last_clock = time.ticks_ms()\n    year, month, day, weekday, hour, minute, second = rtc.datetime()[:7]\n    print(\"{:02d}.{:02d}.{} {:02d}:{:02d}:{:02d}\".format(day, month, year, hour, minute, second))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ds3231.DS3231",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nrtc = DS3231(i2c)\nlast_clock = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_clock) >= 1000:\n    last_clock = time.ticks_ms()\n    year, month, day, weekday, hour, minute, second = rtc.datetime()[:7]\n    print(\"{:02d}.{:02d}.{} {:02d}:{:02d}:{:02d}\".format(day, month, year, hour, minute, second))"
+  }
+ }
+}

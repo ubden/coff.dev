@@ -1,0 +1,43 @@
+{
+ "id": "serial-plot",
+ "topic": "start",
+ "order": 3,
+ "title": {
+  "tr": "İki değeri grafiğe çiz",
+  "en": "Draw two values as a graph"
+ },
+ "summary": {
+  "tr": "Seri ekranın grafik görünümünde iki eğri çıkar: bir dalga ve bir sınır çizgisi. Adı ve değeri olan her satır grafiğe girer.",
+  "en": "The graph view of the serial monitor shows two curves: a wave and a limit. Every line with a name and a value gets into the graph."
+ },
+ "arduino": {
+  "tr": {
+   "top": "unsigned long lastPoint = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastPoint >= 100) {\n  lastPoint = millis();\n  float wave = 50 + 40 * sin(millis() / 1000.0);  // kendi ölçümünü buraya koy\n  Serial.print(\"dalga:\");\n  Serial.print(wave);\n  Serial.println(\" sınır:70\");\n}"
+  },
+  "en": {
+   "top": "unsigned long lastPoint = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastPoint >= 100) {\n  lastPoint = millis();\n  float wave = 50 + 40 * sin(millis() / 1000.0);  // put your own measurement here\n  Serial.print(\"wave:\");\n  Serial.print(wave);\n  Serial.println(\" limit:70\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time",
+    "math"
+   ],
+   "top": "last_point = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_point) >= 100:\n    last_point = time.ticks_ms()\n    wave = 50 + 40 * math.sin(time.ticks_ms() / 1000)  # kendi ölçümünü buraya koy\n    print(\"dalga:{:.1f} sınır:70\".format(wave))"
+  },
+  "en": {
+   "include": [
+    "time",
+    "math"
+   ],
+   "top": "last_point = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_point) >= 100:\n    last_point = time.ticks_ms()\n    wave = 50 + 40 * math.sin(time.ticks_ms() / 1000)  # put your own measurement here\n    print(\"wave:{:.1f} limit:70\".format(wave))"
+  }
+ }
+}

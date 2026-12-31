@@ -1,0 +1,77 @@
+{
+ "id": "lcd-text",
+ "topic": "display",
+ "order": 4,
+ "title": {
+  "tr": "LCD ekrana yazı (I2C)",
+  "en": "Text on an LCD (I2C)"
+ },
+ "summary": {
+  "tr": "İki kabloyla bağlanan LCD ekranda iki satır yazı çıkar.",
+  "en": "Two lines of text appear on the LCD with the two-wire board on its back."
+ },
+ "parts": {
+  "works": "hd44780-i2c",
+  "ids": [
+   "generic/lcd1602-i2c"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "LiquidCrystal_I2C.h"
+   ],
+   "top": "LiquidCrystal_I2C lcd({{ADDRESS:0x27}}, {{COLUMNS:16}}, {{ROWS:2}});  // adres, sütun, satır",
+   "setup": "Wire.begin();\nlcd.init();\nlcd.backlight();\nlcd.setCursor(0, 0);  // sütun, satır; saymaya 0'dan başlanır\nlcd.print(\"Merhaba\");\nlcd.setCursor(0, 1);\nlcd.print(\"Ikinci satir\");"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "LiquidCrystal_I2C.h"
+   ],
+   "top": "LiquidCrystal_I2C lcd({{ADDRESS:0x27}}, {{COLUMNS:16}}, {{ROWS:2}});  // address, columns, rows",
+   "setup": "Wire.begin();\nlcd.init();\nlcd.backlight();\nlcd.setCursor(0, 0);  // column, row; counting begins at 0\nlcd.print(\"Hello\");\nlcd.setCursor(0, 1);\nlcd.print(\"Second line\");"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "machine_i2c_lcd.I2cLcd"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nlcd = I2cLcd(i2c, {{ADDRESS:0x27}}, {{ROWS:2}}, {{COLUMNS:16}})  # adres, satır, sütun",
+   "setup": "lcd.move_to(0, 0)  # sütun, satır; saymaya 0'dan başlanır\nlcd.putstr(\"Merhaba\")\nlcd.move_to(0, 1)\nlcd.putstr(\"Ikinci satir\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "machine_i2c_lcd.I2cLcd"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nlcd = I2cLcd(i2c, {{ADDRESS:0x27}}, {{ROWS:2}}, {{COLUMNS:16}})  # address, rows, columns",
+   "setup": "lcd.move_to(0, 0)  # column, row; counting begins at 0\nlcd.putstr(\"Hello\")\nlcd.move_to(0, 1)\nlcd.putstr(\"Second line\")"
+  }
+ }
+}

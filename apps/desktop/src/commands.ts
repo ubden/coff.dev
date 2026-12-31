@@ -248,6 +248,7 @@ export const COMMANDS: Record<string, Text> = Object.assign(Object.create(Object
   ledcWriteTone: t('ESP32’de pinden ses sinyali verir.', 'Sends a sound signal out of a pin of an ESP32.'),
   bitRead: t('Sayının tek bir basamağını (0 ya da 1) verir.', 'Gives a single bit (0 or 1) of a number.'),
   bitWrite: t('Sayının tek bir basamağını değiştirir.', 'Changes a single bit of a number.'),
+  Wire: t('Kartın I2C hattı. Ekranlar ve birçok sensör iki kabloyla onun üzerinden konuşur: SDA ve SCL.', 'The I2C bus of the board. Displays and many sensors talk over its two wires, SDA and SCL.'),
   Serial: t('USB kablosundan bilgisayarla yazışır. Yazdıkları seri ekranda görünür.', 'Talks to the computer over the USB cable. What it writes shows in the serial monitor.'),
   'Serial.begin': t('Yazışmayı başlatır. Seri ekranla aynı hız yazılır, burada hız kendiliğinden uyar.', 'Starts the connection. The serial monitor needs the same speed; here it follows by itself.'),
   'Serial.print': t('Seri ekrana yazar, satırı bitirmez.', 'Writes to the serial monitor without ending the line.'),

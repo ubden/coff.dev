@@ -1,0 +1,57 @@
+{
+ "id": "obstacle",
+ "topic": "sense",
+ "order": 17,
+ "title": {
+  "tr": "Engeli fark et",
+  "en": "Notice an obstacle"
+ },
+ "summary": {
+  "tr": "Kızılötesi sensörün önüne bir şey gelince haber verir.",
+  "en": "It tells when something comes in front of the infrared sensor."
+ },
+ "parts": {
+  "ids": [
+   "generic/fc-51-module"
+  ]
+ },
+ "slots": [
+  {
+   "name": "NEAR_PIN",
+   "title": {
+    "tr": "Çıkış (OUT)",
+    "en": "Output (OUT)"
+   },
+   "can": "digital",
+   "part": "OUT"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int NEAR_PIN = {{NEAR_PIN}};\nbool blocked = false;",
+   "setup": "pinMode(NEAR_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "bool blockedNow = digitalRead(NEAR_PIN) == LOW;  // engel varken 0 okunur\nif (blockedNow != blocked) {  // yalnız değişince yaz\n  blocked = blockedNow;\n  Serial.println(blocked ? \"Önünde engel var\" : \"Yol açık\");\n}"
+  },
+  "en": {
+   "top": "const int NEAR_PIN = {{NEAR_PIN}};\nbool blocked = false;",
+   "setup": "pinMode(NEAR_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "bool blockedNow = digitalRead(NEAR_PIN) == LOW;  // 0 when something is there\nif (blockedNow != blocked) {  // print only when it changes\n  blocked = blockedNow;\n  Serial.println(blocked ? \"Something is in the way\" : \"The way is free\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "NEAR_PIN = {{NEAR_PIN}}\nblocked_sensor = Pin(NEAR_PIN, Pin.IN)\nblocked = False",
+   "loop": "blocked_now = blocked_sensor.value() == 0  # engel varken 0 okunur\nif blocked_now != blocked:  # yalnız değişince yaz\n    blocked = blocked_now\n    print(\"Önünde engel var\" if blocked else \"Yol açık\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "NEAR_PIN = {{NEAR_PIN}}\nblocked_sensor = Pin(NEAR_PIN, Pin.IN)\nblocked = False",
+   "loop": "blocked_now = blocked_sensor.value() == 0  # 0 when something is there\nif blocked_now != blocked:  # print only when it changes\n    blocked = blocked_now\n    print(\"Something is in the way\" if blocked else \"The way is free\")"
+  }
+ }
+}

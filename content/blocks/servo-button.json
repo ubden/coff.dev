@@ -1,0 +1,84 @@
+{
+ "id": "servo-button",
+ "topic": "move",
+ "order": 4,
+ "title": {
+  "tr": "Düğmeyle açılan kapak",
+  "en": "A lid that opens with a button"
+ },
+ "summary": {
+  "tr": "Düğme basılıyken servo motor 90 dereceye gider, bırakınca 0’a döner. Düğmenin öbür ucu GND’ye gider.",
+  "en": "The servo goes to 90 degrees while the button is down and back to 0 when you let go. The other side of the button goes to GND."
+ },
+ "parts": {
+  "works": "servo",
+  "ids": [
+   "towerpro/sg90"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SERVO_PIN",
+   "title": {
+    "tr": "Servo motorun sinyali",
+    "en": "Signal of the servo"
+   },
+   "can": "pwm",
+   "part": "signal"
+  },
+  {
+   "name": "BUTTON_PIN",
+   "title": {
+    "tr": "Düğme",
+    "en": "Button"
+   },
+   "can": "digital",
+   "part": "1 | 2 | 3 | 4 | COM | NO | C1 | NO1",
+   "on": {
+    "ids": [
+     "generic/push-button-6mm",
+     "omron/ss-5gl",
+     "adafruit/558-led-ring-button"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Servo.h"
+   ],
+   "top": "const int SERVO_PIN = {{SERVO_PIN}};\nconst int BUTTON_PIN = {{BUTTON_PIN}};\nServo arm;",
+   "setup": "arm.attach(SERVO_PIN);\npinMode(BUTTON_PIN, INPUT_PULLUP);  // düğmenin öbür ucu GND'de",
+   "loop": "if (digitalRead(BUTTON_PIN) == LOW) {  // basılınca 0 okunur\n  arm.write(90);                       // açık\n} else {\n  arm.write(0);                        // kapalı\n}"
+  },
+  "en": {
+   "include": [
+    "Servo.h"
+   ],
+   "top": "const int SERVO_PIN = {{SERVO_PIN}};\nconst int BUTTON_PIN = {{BUTTON_PIN}};\nServo arm;",
+   "setup": "arm.attach(SERVO_PIN);\npinMode(BUTTON_PIN, INPUT_PULLUP);  // the other side of the button is on GND",
+   "loop": "if (digitalRead(BUTTON_PIN) == LOW) {  // 0 while it is pressed\n  arm.write(90);                       // open\n} else {\n  arm.write(0);                        // shut\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM"
+   ],
+   "top": "SERVO_PIN = {{SERVO_PIN}}\narm = PWM(Pin(SERVO_PIN), freq=50)  # servo saniyede 50 işaret bekler\nBUTTON_PIN = {{BUTTON_PIN}}\nbutton = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)  # düğmenin öbür ucu GND'de",
+   "loop": "turn(arm, 90 if button.value() == 0 else 0)  # basılınca 0 okunur",
+   "below": "def turn(motor, angle):  # 0 derece 0,5 ms, 180 derece 2,5 ms\n    motor.duty_ns(500000 + angle * 2000000 // 180)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM"
+   ],
+   "top": "SERVO_PIN = {{SERVO_PIN}}\narm = PWM(Pin(SERVO_PIN), freq=50)  # a servo waits for 50 signals a second\nBUTTON_PIN = {{BUTTON_PIN}}\nbutton = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)  # the other side of the button is on GND",
+   "loop": "turn(arm, 90 if button.value() == 0 else 0)  # 0 while it is pressed",
+   "below": "def turn(motor, angle):  # 0 degrees are 0.5 ms, 180 degrees 2.5 ms\n    motor.duty_ns(500000 + angle * 2000000 // 180)"
+  }
+ }
+}

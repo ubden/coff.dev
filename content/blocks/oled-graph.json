@@ -1,0 +1,105 @@
+{
+ "id": "oled-graph",
+ "topic": "display",
+ "order": 3,
+ "title": {
+  "tr": "OLED’de kayan grafik",
+  "en": "Moving graph on an OLED"
+ },
+ "summary": {
+  "tr": "Ölçümün son 128 değeri ekranda soldan sağa bir çizgi olur.",
+  "en": "The last 128 values of a measurement become a line across the screen."
+ },
+ "parts": {
+  "works": "ssd1306",
+  "ids": [
+   "generic/ssd1306-128x64-i2c"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  },
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT",
+   "on": {
+    "ids": [
+     "generic/potentiometer",
+     "bourns/3296w",
+     "bourns/pta4543",
+     "seeed/grove-rotary-angle",
+     "seeed/grove-slide-potentiometer"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h"
+   ],
+   "top": "Adafruit_SSD1306 screen({{WIDTH:128}}, {{HEIGHT:64}}, &Wire, -1);\nconst int KNOB_PIN = {{KNOB_PIN}};\nbyte heights[128];   // her sütun için bir yükseklik\nunsigned long lastGraph = 0;",
+   "setup": "Wire.begin();\nscreen.begin(SSD1306_SWITCHCAPVCC, {{ADDRESS:0x3C}});  // ekranın adresi\nscreen.setTextColor(SSD1306_WHITE);",
+   "loop": "if (millis() - lastGraph >= 50) {\n  lastGraph = millis();\n  for (int x = 0; x < 127; x++) {\n    heights[x] = heights[x + 1];  // hepsi bir sola kayar\n  }\n  heights[127] = map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, {{HEIGHT:64}} - 1, 0);  // 0 aşağıda olsun\n  screen.clearDisplay();\n  for (int x = 1; x < 128; x++) {\n    screen.drawLine(x - 1, heights[x - 1], x, heights[x], SSD1306_WHITE);\n  }\n  screen.display();\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h"
+   ],
+   "top": "Adafruit_SSD1306 screen({{WIDTH:128}}, {{HEIGHT:64}}, &Wire, -1);\nconst int KNOB_PIN = {{KNOB_PIN}};\nbyte heights[128];   // one height for each column\nunsigned long lastGraph = 0;",
+   "setup": "Wire.begin();\nscreen.begin(SSD1306_SWITCHCAPVCC, {{ADDRESS:0x3C}});  // address of the screen\nscreen.setTextColor(SSD1306_WHITE);",
+   "loop": "if (millis() - lastGraph >= 50) {\n  lastGraph = millis();\n  for (int x = 0; x < 127; x++) {\n    heights[x] = heights[x + 1];  // all of them move one to the left\n  }\n  heights[127] = map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, {{HEIGHT:64}} - 1, 0);  // 0 should be at the bottom\n  screen.clearDisplay();\n  for (int x = 1; x < 128; x++) {\n    screen.drawLine(x - 1, heights[x - 1], x, heights[x], SSD1306_WHITE);\n  }\n  screen.display();\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ssd1306.SSD1306_I2C",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nscreen = SSD1306_I2C({{WIDTH:128}}, {{HEIGHT:64}}, i2c, {{ADDRESS:0x3C}})\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_graph = time.ticks_ms()",
+   "setup": "screen.fill(0)",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_graph) >= 50:\n    last_graph = time.ticks_ms()\n    screen.scroll(-1, 0)              # bütün resim bir sola kayar\n    screen.vline(127, 0, {{HEIGHT:64}}, 0)       # boşalan sütunu temizle\n    screen.pixel(127, {{HEIGHT:64}} - 1 - knob.read_u16() * ({{HEIGHT:64}} - 1) // 65535, 1)\n    screen.show()"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ssd1306.SSD1306_I2C",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nscreen = SSD1306_I2C({{WIDTH:128}}, {{HEIGHT:64}}, i2c, {{ADDRESS:0x3C}})\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_graph = time.ticks_ms()",
+   "setup": "screen.fill(0)",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_graph) >= 50:\n    last_graph = time.ticks_ms()\n    screen.scroll(-1, 0)              # the whole picture moves one to the left\n    screen.vline(127, 0, {{HEIGHT:64}}, 0)       # clear the free column\n    screen.pixel(127, {{HEIGHT:64}} - 1 - knob.read_u16() * ({{HEIGHT:64}} - 1) // 65535, 1)\n    screen.show()"
+  }
+ }
+}

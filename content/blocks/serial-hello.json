@@ -1,0 +1,29 @@
+{
+ "id": "serial-hello",
+ "topic": "start",
+ "order": 1,
+ "title": {
+  "tr": "Bilgisayara yazı yolla",
+  "en": "Send words to the computer"
+ },
+ "summary": {
+  "tr": "Program başlayınca seri ekrana bir yazı gelir. Kartın çalıştığını böyle anlarsın.",
+  "en": "A line appears in the serial monitor when the program starts. That is how you know that the board is alive."
+ },
+ "arduino": {
+  "tr": {
+   "setup": "Serial.begin({{BAUD}});\nSerial.println(\"Merhaba, program başladı\");"
+  },
+  "en": {
+   "setup": "Serial.begin({{BAUD}});\nSerial.println(\"Hello, the program has started\");"
+  }
+ },
+ "python": {
+  "tr": {
+   "setup": "print(\"Merhaba, program başladı\")"
+  },
+  "en": {
+   "setup": "print(\"Hello, the program has started\")"
+  }
+ }
+}

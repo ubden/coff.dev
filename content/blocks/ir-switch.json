@@ -1,0 +1,66 @@
+{
+ "id": "ir-switch",
+ "topic": "radio",
+ "order": 12,
+ "title": {
+  "tr": "Kumandayla ışığı yak",
+  "en": "Switch a light with a remote"
+ },
+ "summary": {
+  "tr": "LIGHT_KEY numaralı tuş ışığı yakar ve söndürür. Öbür tuşların numarasını seri ekrana yazar, oradan seçebilirsin.",
+  "en": "The key with the number LIGHT_KEY switches the light. It prints the numbers of the other keys, so you can choose one of them."
+ },
+ "parts": {
+  "works": "ir-receiver",
+  "ids": [
+   "vishay/tsop38238"
+  ]
+ },
+ "slots": [
+  {
+   "name": "IR_PIN",
+   "title": {
+    "tr": "Alıcının çıkışı",
+    "en": "Output of the receiver"
+   },
+   "can": "digital",
+   "part": "out"
+  },
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led"
+    ]
+   }
+  }
+ ],
+ "own": [
+  "LIGHT_KEY"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "IRremote.hpp"
+   ],
+   "top": "const int IR_PIN = {{IR_PIN}};\nconst int LED_PIN = {{LED_PIN}};\nconst int LIGHT_KEY = 69;  // kendi kumandandaki tuşun numarası\nbool irLight = false;",
+   "setup": "Serial.begin({{BAUD}});\nIrReceiver.begin(IR_PIN);\npinMode(LED_PIN, OUTPUT);",
+   "loop": "if (IrReceiver.decode()) {\n  int irKey = IrReceiver.decodedIRData.command;\n  bool again = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;  // tuş basılı tutuluyor\n  if (irKey == LIGHT_KEY && !again) {\n    irLight = !irLight;\n    digitalWrite(LED_PIN, irLight);\n  } else if (!again) {\n    Serial.println(irKey);\n  }\n  IrReceiver.resume();  // sıradaki tuşa hazır ol\n}"
+  },
+  "en": {
+   "include": [
+    "IRremote.hpp"
+   ],
+   "top": "const int IR_PIN = {{IR_PIN}};\nconst int LED_PIN = {{LED_PIN}};\nconst int LIGHT_KEY = 69;  // the number of the key on your remote\nbool irLight = false;",
+   "setup": "Serial.begin({{BAUD}});\nIrReceiver.begin(IR_PIN);\npinMode(LED_PIN, OUTPUT);",
+   "loop": "if (IrReceiver.decode()) {\n  int irKey = IrReceiver.decodedIRData.command;\n  bool again = IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT;  // the key is held\n  if (irKey == LIGHT_KEY && !again) {\n    irLight = !irLight;\n    digitalWrite(LED_PIN, irLight);\n  } else if (!again) {\n    Serial.println(irKey);\n  }\n  IrReceiver.resume();  // be ready for the next key\n}"
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "id": "running-light",
+ "topic": "light",
+ "order": 5,
+ "title": {
+  "tr": "Koşan ışık",
+  "en": "Running light"
+ },
+ "summary": {
+  "tr": "Yan yana beş ışık sırayla yanar, sona gelince geri döner.",
+  "en": "Five lights in a row come on one after the other and turn back at the end."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm",
+   "seeed/grove-led"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LED1_PIN",
+   "title": {
+    "tr": "1. ışık",
+    "en": "Light 1"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "LED2_PIN",
+   "title": {
+    "tr": "2. ışık",
+    "en": "Light 2"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "LED3_PIN",
+   "title": {
+    "tr": "3. ışık",
+    "en": "Light 3"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "LED4_PIN",
+   "title": {
+    "tr": "4. ışık",
+    "en": "Light 4"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "LED5_PIN",
+   "title": {
+    "tr": "5. ışık",
+    "en": "Light 5"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int ROW_PINS[] = {{{LED1_PIN}}, {{LED2_PIN}}, {{LED3_PIN}}, {{LED4_PIN}}, {{LED5_PIN}}};\nconst int ROW_COUNT = 5;\nint rowPlace = 0;  // hangi ışık yanıyor?\nint rowStep = 1;   // 1 ileri, -1 geri\nunsigned long lastRun = 0;",
+   "setup": "for (int i = 0; i < ROW_COUNT; i++) {\n  pinMode(ROW_PINS[i], OUTPUT);\n}",
+   "loop": "if (millis() - lastRun >= 120) {\n  lastRun = millis();\n  digitalWrite(ROW_PINS[rowPlace], LOW);\n  if (rowPlace + rowStep < 0 || rowPlace + rowStep >= ROW_COUNT) {\n    rowStep = -rowStep;  // uçta yön değiştir\n  }\n  rowPlace += rowStep;\n  digitalWrite(ROW_PINS[rowPlace], HIGH);\n}"
+  },
+  "en": {
+   "top": "const int ROW_PINS[] = {{{LED1_PIN}}, {{LED2_PIN}}, {{LED3_PIN}}, {{LED4_PIN}}, {{LED5_PIN}}};\nconst int ROW_COUNT = 5;\nint rowPlace = 0;  // which light is on?\nint rowStep = 1;   // 1 forward, -1 back\nunsigned long lastRun = 0;",
+   "setup": "for (int i = 0; i < ROW_COUNT; i++) {\n  pinMode(ROW_PINS[i], OUTPUT);\n}",
+   "loop": "if (millis() - lastRun >= 120) {\n  lastRun = millis();\n  digitalWrite(ROW_PINS[rowPlace], LOW);\n  if (rowPlace + rowStep < 0 || rowPlace + rowStep >= ROW_COUNT) {\n    rowStep = -rowStep;  // turn round at the end\n  }\n  rowPlace += rowStep;\n  digitalWrite(ROW_PINS[rowPlace], HIGH);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "ROW_PINS = ({{LED1_PIN}}, {{LED2_PIN}}, {{LED3_PIN}}, {{LED4_PIN}}, {{LED5_PIN}})\nrow = [Pin(n, Pin.OUT) for n in ROW_PINS]\nrow_place = 0  # hangi ışık yanıyor?\nrow_step = 1   # 1 ileri, -1 geri\nlast_run = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_run) >= 120:\n    last_run = time.ticks_ms()\n    row[row_place].off()\n    if not 0 <= row_place + row_step < len(row):\n        row_step = -row_step  # uçta yön değiştir\n    row_place += row_step\n    row[row_place].on()"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "ROW_PINS = ({{LED1_PIN}}, {{LED2_PIN}}, {{LED3_PIN}}, {{LED4_PIN}}, {{LED5_PIN}})\nrow = [Pin(n, Pin.OUT) for n in ROW_PINS]\nrow_place = 0  # which light is on?\nrow_step = 1   # 1 forward, -1 back\nlast_run = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_run) >= 120:\n    last_run = time.ticks_ms()\n    row[row_place].off()\n    if not 0 <= row_place + row_step < len(row):\n        row_step = -row_step  # turn round at the end\n    row_place += row_step\n    row[row_place].on()"
+  }
+ }
+}

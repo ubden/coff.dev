@@ -96,10 +96,13 @@ export function SwapDialog({ project, items, uid, onSwap, onClose }: { project: 
                     <span>{text(SWAP.stops)}</span>
                   </p>
                 ) : (
-                  <p className="note good">
-                    <Icon name="good" />
-                    <span>{text(old.code === undefined ? SWAP.intro : SWAP.runs)}</span>
-                  </p>
+                  // With lines left to change it is not ready yet.
+                  plan.left.length === 0 && (
+                    <p className="note good">
+                      <Icon name="good" />
+                      <span>{text(old.code === undefined ? SWAP.intro : SWAP.runs)}</span>
+                    </p>
+                  )
                 )}
                 {todo > 0 && (
                   <>

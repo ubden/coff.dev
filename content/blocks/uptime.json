@@ -1,0 +1,41 @@
+{
+ "id": "uptime",
+ "topic": "time",
+ "order": 4,
+ "title": {
+  "tr": "Kaç saattir çalışıyor?",
+  "en": "How long has it been running?"
+ },
+ "summary": {
+  "tr": "Programın ne kadardır çalıştığını saat, dakika ve saniye olarak yazar.",
+  "en": "It prints for how long the program has been running, in hours, minutes and seconds."
+ },
+ "arduino": {
+  "tr": {
+   "top": "unsigned long lastUptime = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastUptime >= 1000) {\n  lastUptime = millis();\n  unsigned long total = millis() / 1000;\n  char clockText[12];\n  sprintf(clockText, \"%02lu:%02lu:%02lu\", total / 3600, total / 60 % 60, total % 60);  // %02lu: hep iki hane\n  Serial.println(clockText);\n}"
+  },
+  "en": {
+   "top": "unsigned long lastUptime = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastUptime >= 1000) {\n  lastUptime = millis();\n  unsigned long total = millis() / 1000;\n  char clockText[12];\n  sprintf(clockText, \"%02lu:%02lu:%02lu\", total / 3600, total / 60 % 60, total % 60);  // %02lu: always two digits\n  Serial.println(clockText);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time"
+   ],
+   "top": "last_uptime = time.ticks_ms()\nuptime = 0",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_uptime) >= 1000:\n    last_uptime = time.ticks_add(last_uptime, 1000)  # böylece saat kaymaz\n    uptime += 1\n    print(\"{:02d}:{:02d}:{:02d}\".format(uptime // 3600, uptime // 60 % 60, uptime % 60))  # hep iki hane"
+  },
+  "en": {
+   "include": [
+    "time"
+   ],
+   "top": "last_uptime = time.ticks_ms()\nuptime = 0",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_uptime) >= 1000:\n    last_uptime = time.ticks_add(last_uptime, 1000)  # that keeps the clock exact\n    uptime += 1\n    print(\"{:02d}:{:02d}:{:02d}\".format(uptime // 3600, uptime // 60 % 60, uptime % 60))  # always two digits"
+  }
+ }
+}

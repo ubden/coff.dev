@@ -1,0 +1,58 @@
+{
+ "id": "tft-st7789-no-cs",
+ "topic": "display",
+ "order": 15,
+ "title": {
+  "tr": "CS pini olmayan ST7789",
+  "en": "ST7789 without a CS pin"
+ },
+ "summary": {
+  "tr": "CS pini olmayan 1,3 inç ekran içindir. Bu ekran SPI’nın 3 numaralı biçimini ister.",
+  "en": "For the 1.3 inch screen without a CS pin. This screen needs mode 3 of SPI."
+ },
+ "parts": {
+  "ids": [
+   "generic/st7789-ips-13"
+  ]
+ },
+ "slots": [
+  {
+   "name": "TFT_DC",
+   "title": {
+    "tr": "DC (komut ya da veri)",
+    "en": "DC (order or data)"
+   },
+   "can": "digital",
+   "part": "command"
+  },
+  {
+   "name": "TFT_RST",
+   "title": {
+    "tr": "RST (sıfırlama)",
+    "en": "RST (reset)"
+   },
+   "can": "digital",
+   "part": "reset"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "SPI.h",
+    "Adafruit_GFX.h",
+    "Adafruit_ST7789.h"
+   ],
+   "top": "const int TFT_DC = {{TFT_DC}};\nconst int TFT_RST = {{TFT_RST}};\nAdafruit_ST7789 tft(-1, TFT_DC, TFT_RST);  // -1: CS pini yok",
+   "setup": "tft.init({{WIDTH:240}}, {{HEIGHT:240}}, SPI_MODE3);  // ekranın eni ve boyu, nokta olarak\ntft.setRotation(1);  // yan yatmış ekran\ntft.fillScreen(ST77XX_BLACK);\ntft.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);  // yazı ve arkası\ntft.setTextSize(2);\ntft.setCursor(8, 8);\ntft.print(\"Merhaba\");\ntft.drawRect(8, 32, 60, 20, ST77XX_CYAN);"
+  },
+  "en": {
+   "include": [
+    "SPI.h",
+    "Adafruit_GFX.h",
+    "Adafruit_ST7789.h"
+   ],
+   "top": "const int TFT_DC = {{TFT_DC}};\nconst int TFT_RST = {{TFT_RST}};\nAdafruit_ST7789 tft(-1, TFT_DC, TFT_RST);  // -1: there is no CS pin",
+   "setup": "tft.init({{WIDTH:240}}, {{HEIGHT:240}}, SPI_MODE3);  // width and height of the screen in dots\ntft.setRotation(1);  // the screen lies on its side\ntft.fillScreen(ST77XX_BLACK);\ntft.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);  // the text and what is behind it\ntft.setTextSize(2);\ntft.setCursor(8, 8);\ntft.print(\"Hello\");\ntft.drawRect(8, 32, 60, 20, ST77XX_CYAN);"
+  }
+ }
+}

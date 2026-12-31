@@ -1,0 +1,62 @@
+{
+ "id": "melody",
+ "topic": "sound",
+ "order": 2,
+ "title": {
+  "tr": "Melodi çal",
+  "en": "Play a melody"
+ },
+ "summary": {
+  "tr": "Küçük bir ezgi çalar, biraz susar ve baştan başlar. Program bu sırada çalışmayı sürdürür. Pasif buzzer ister.",
+  "en": "It plays a little tune, rests and starts again. The program keeps running meanwhile. It needs a passive buzzer."
+ },
+ "parts": {
+  "ids": [
+   "generic/buzzer-passive",
+   "generic/speaker-8ohm"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BUZZER_PIN",
+   "title": {
+    "tr": "Buzzer",
+    "en": "Buzzer"
+   },
+   "can": "digital",
+   "part": "+ | -"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\n// Notaların titreşimi: do re mi fa sol fa mi re do. 0 susar.\nconst int NOTES[] = {262, 294, 330, 349, 392, 349, 330, 294, 262, 0};\nconst unsigned int NOTE_TIMES[] = {200, 200, 200, 200, 400, 200, 200, 200, 400, 1500};\nint notePlace = -1;\nunsigned long noteStart = 0;",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "if (notePlace < 0 || millis() - noteStart >= NOTE_TIMES[notePlace]) {  // sıradaki nota\n  notePlace = (notePlace + 1) % 10;\n  noteStart = millis();\n  if (NOTES[notePlace] > 0) {\n    tone(BUZZER_PIN, NOTES[notePlace], NOTE_TIMES[notePlace] * 0.9);  // aradaki boşluk notaları ayırır\n  }\n}"
+  },
+  "en": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\n// Swings of the notes: C D E F G F E D C. 0 is silence.\nconst int NOTES[] = {262, 294, 330, 349, 392, 349, 330, 294, 262, 0};\nconst unsigned int NOTE_TIMES[] = {200, 200, 200, 200, 400, 200, 200, 200, 400, 1500};\nint notePlace = -1;\nunsigned long noteStart = 0;",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "if (notePlace < 0 || millis() - noteStart >= NOTE_TIMES[notePlace]) {  // the next note\n  notePlace = (notePlace + 1) % 10;\n  noteStart = millis();\n  if (NOTES[notePlace] > 0) {\n    tone(BUZZER_PIN, NOTES[notePlace], NOTE_TIMES[notePlace] * 0.9);  // the gap keeps the notes apart\n  }\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\n# Titreşim ve süre: do re mi fa sol fa mi re do. 0 susar.\nNOTES = (\n    (262, 200), (294, 200), (330, 200), (349, 200), (392, 400),\n    (349, 200), (330, 200), (294, 200), (262, 400), (0, 1500),\n)\nbuzzer = PWM(Pin(BUZZER_PIN), freq=1000, duty_u16=0)\nnote_place = -1\nnote_start = time.ticks_ms()",
+   "loop": "if note_place < 0 or time.ticks_diff(time.ticks_ms(), note_start) >= NOTES[note_place][1]:  # sıradaki nota\n    note_place = (note_place + 1) % len(NOTES)\n    note_start = time.ticks_ms()\n    if NOTES[note_place][0] > 0:\n        buzzer.freq(NOTES[note_place][0])\n        buzzer.duty_u16(32768)\n    else:\n        buzzer.duty_u16(0)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\n# Swings and time: C D E F G F E D C. 0 is silence.\nNOTES = (\n    (262, 200), (294, 200), (330, 200), (349, 200), (392, 400),\n    (349, 200), (330, 200), (294, 200), (262, 400), (0, 1500),\n)\nbuzzer = PWM(Pin(BUZZER_PIN), freq=1000, duty_u16=0)\nnote_place = -1\nnote_start = time.ticks_ms()",
+   "loop": "if note_place < 0 or time.ticks_diff(time.ticks_ms(), note_start) >= NOTES[note_place][1]:  # the next note\n    note_place = (note_place + 1) % len(NOTES)\n    note_start = time.ticks_ms()\n    if NOTES[note_place][0] > 0:\n        buzzer.freq(NOTES[note_place][0])\n        buzzer.duty_u16(32768)\n    else:\n        buzzer.duty_u16(0)"
+  }
+ }
+}

@@ -24,6 +24,13 @@ export function useRun(desk: string, on: boolean, project: Run['project'], items
     }
   } else if (run.current) run.current.follow(project, items, hands);
   else run.current = new Run(project, items, hands, show, last.current?.run);
-  useEffect(() => () => run.current?.stop(), []);
+  useEffect(() => {
+    // While somebody works on the app, React takes a new screen down once and puts it back. The run has to start again then.
+    if (on && !run.current) show();
+    return () => {
+      run.current?.stop();
+      run.current = null;
+    };
+  }, []);
   return { run: run.current, rest: run.current ? null : (last.current?.rest ?? null) };
 }

@@ -1,0 +1,36 @@
+{
+ "id": "espnow-send",
+ "topic": "radio",
+ "order": 7,
+ "title": {
+  "tr": "ESP-NOW ile gönder",
+  "en": "Send with ESP-NOW"
+ },
+ "summary": {
+  "tr": "Bir ESP32 öbürlerine WiFi ağı olmadan sayı yollar. Mesaj yakındaki bütün kartlara gider, öbür karta “ESP-NOW ile al” bloğunu ekle.",
+  "en": "One ESP32 sends numbers to others without a WiFi network. The message goes to all boards nearby. Add the block “Receive with ESP-NOW” to the other one."
+ },
+ "chips": [
+  "esp32"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "WiFi.h",
+    "esp_now.h"
+   ],
+   "top": "struct Message {  // iki kartta da aynı olmalı\n  int number;\n  float value;\n};\nuint8_t EVERYBODY[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};  // yakındaki bütün kartlar\nMessage outgoing;\nunsigned long lastSent = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.mode(WIFI_STA);\nesp_now_init();\nesp_now_peer_info_t peer = {};\nmemcpy(peer.peer_addr, EVERYBODY, 6);\nesp_now_add_peer(&peer);",
+   "loop": "if (millis() - lastSent >= 1000) {\n  lastSent = millis();\n  outgoing.number++;\n  outgoing.value = millis() / 1000.0;  // buraya kendi ölçümünü koy\n  esp_now_send(EVERYBODY, (uint8_t*)&outgoing, sizeof(outgoing));\n  Serial.print(\"Gönderildi: \");\n  Serial.println(outgoing.number);\n}"
+  },
+  "en": {
+   "include": [
+    "WiFi.h",
+    "esp_now.h"
+   ],
+   "top": "struct Message {  // it has to be the same on both boards\n  int number;\n  float value;\n};\nuint8_t EVERYBODY[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};  // all boards nearby\nMessage outgoing;\nunsigned long lastSent = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.mode(WIFI_STA);\nesp_now_init();\nesp_now_peer_info_t peer = {};\nmemcpy(peer.peer_addr, EVERYBODY, 6);\nesp_now_add_peer(&peer);",
+   "loop": "if (millis() - lastSent >= 1000) {\n  lastSent = millis();\n  outgoing.number++;\n  outgoing.value = millis() / 1000.0;  // put your own measurement here\n  esp_now_send(EVERYBODY, (uint8_t*)&outgoing, sizeof(outgoing));\n  Serial.print(\"Sent: \");\n  Serial.println(outgoing.number);\n}"
+  }
+ }
+}

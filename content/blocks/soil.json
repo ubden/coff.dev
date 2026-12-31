@@ -1,0 +1,61 @@
+{
+ "id": "soil",
+ "topic": "sense",
+ "order": 14,
+ "title": {
+  "tr": "Toprağın nemi",
+  "en": "Moisture of the soil"
+ },
+ "summary": {
+  "tr": "Toprağın yüzde kaç nemli olduğunu ve sensörün ölçtüğü sayıyı yazar. Sensörünü bir havada, bir de suda ölç, çıkan sayıları DRY ve WET yerine yaz.",
+  "en": "It prints how wet the soil is in percent, and the number that the sensor measures. Measure once in the air and once in water, then write those numbers in place of DRY and WET."
+ },
+ "parts": {
+  "ids": [
+   "dfrobot/sen0193"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SOIL_PIN",
+   "title": {
+    "tr": "Nem sensörü",
+    "en": "Moisture sensor"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SOIL_PIN = {{SOIL_PIN}};\nconst int DRY = {{MEASURES:2.5}};  // sensör havadayken ölçülen sayı\nconst int WET = {{MEASURES:1.3}};  // sensör sudayken ölçülen sayı\nunsigned long lastSoil = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastSoil >= 300) {\n  lastSoil = millis();\n  int soil = analogRead(SOIL_PIN);\n  int moisture = map(soil, DRY, WET, 0, 100);\n  Serial.print(\"Nem %: \");\n  Serial.print(constrain(moisture, 0, 100));\n  Serial.print(\" Ölçülen: \");\n  Serial.println(soil);\n}"
+  },
+  "en": {
+   "top": "const int SOIL_PIN = {{SOIL_PIN}};\nconst int DRY = {{MEASURES:2.5}};  // the number while the sensor is in the air\nconst int WET = {{MEASURES:1.3}};  // the number while it is in water\nunsigned long lastSoil = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastSoil >= 300) {\n  lastSoil = millis();\n  int soil = analogRead(SOIL_PIN);\n  int moisture = map(soil, DRY, WET, 0, 100);\n  Serial.print(\"Moisture %: \");\n  Serial.print(constrain(moisture, 0, 100));\n  Serial.print(\" Measured: \");\n  Serial.println(soil);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SOIL_PIN = {{SOIL_PIN}}\nDRY = {{MEASURES:2.5}}  # sensör havadayken ölçülen sayı\nWET = {{MEASURES:1.3}}  # sensör sudayken ölçülen sayı\nsoil = ADC(Pin(SOIL_PIN){{FULL_RANGE}})\nlast_soil = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_soil) >= 300:\n    last_soil = time.ticks_ms()\n    soil_now = soil.read_u16()\n    moisture = (DRY - soil_now) * 100 // (DRY - WET)\n    print(\"Nem %:\", max(0, min(100, moisture)), \"Ölçülen:\", soil_now)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SOIL_PIN = {{SOIL_PIN}}\nDRY = {{MEASURES:2.5}}  # the number while the sensor is in the air\nWET = {{MEASURES:1.3}}  # the number while it is in water\nsoil = ADC(Pin(SOIL_PIN){{FULL_RANGE}})\nlast_soil = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_soil) >= 300:\n    last_soil = time.ticks_ms()\n    soil_now = soil.read_u16()\n    moisture = (DRY - soil_now) * 100 // (DRY - WET)\n    print(\"Moisture %:\", max(0, min(100, moisture)), \"Measured:\", soil_now)"
+  }
+ }
+}

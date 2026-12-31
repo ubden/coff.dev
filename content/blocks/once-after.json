@@ -1,0 +1,41 @@
+{
+ "id": "once-after",
+ "topic": "time",
+ "order": 3,
+ "title": {
+  "tr": "Bir süre sonra bir kez yap",
+  "en": "Do something once, later"
+ },
+ "summary": {
+  "tr": "Program başladıktan beş saniye sonra bir iş yapar ve bir daha yapmaz.",
+  "en": "It does something five seconds after the start and never again."
+ },
+ "arduino": {
+  "tr": {
+   "top": "const unsigned long WAIT_TIME = 5000;  // kaç milisaniye sonra?\nbool alreadyDone = false;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (!alreadyDone && millis() >= WAIT_TIME) {\n  alreadyDone = true;  // bir daha buraya girme\n  Serial.println(\"Beş saniye oldu\");\n}"
+  },
+  "en": {
+   "top": "const unsigned long WAIT_TIME = 5000;  // after how many milliseconds?\nbool alreadyDone = false;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (!alreadyDone && millis() >= WAIT_TIME) {\n  alreadyDone = true;  // do not come here again\n  Serial.println(\"Five seconds are over\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time"
+   ],
+   "top": "WAIT_TIME = 5000  # kaç milisaniye sonra?\nalready_done = False\nstarted = time.ticks_ms()",
+   "loop": "if not already_done and time.ticks_diff(time.ticks_ms(), started) >= WAIT_TIME:\n    already_done = True  # bir daha buraya girme\n    print(\"Beş saniye oldu\")"
+  },
+  "en": {
+   "include": [
+    "time"
+   ],
+   "top": "WAIT_TIME = 5000  # after how many milliseconds?\nalready_done = False\nstarted = time.ticks_ms()",
+   "loop": "if not already_done and time.ticks_diff(time.ticks_ms(), started) >= WAIT_TIME:\n    already_done = True  # do not come here again\n    print(\"Five seconds are over\")"
+  }
+ }
+}

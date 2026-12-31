@@ -1,0 +1,74 @@
+{
+ "id": "clap",
+ "topic": "sense",
+ "order": 30,
+ "title": {
+  "tr": "Alkışla ışığı aç",
+  "en": "Switch a light by clapping"
+ },
+ "summary": {
+  "tr": "Ses sensörü yüksek bir ses duyunca ışığı açar ya da kapatır. Ne kadar kolay duyacağını sensörün vidasıyla ayarlarsın.",
+  "en": "The sound sensor switches the light on or off when it hears a loud sound. Set how much it hears with the screw on the sensor."
+ },
+ "parts": {
+  "ids": [
+   "generic/sound-sensor-ky-037"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SOUND_PIN",
+   "title": {
+    "tr": "Dijital çıkış (DO)",
+    "en": "Digital output (DO)"
+   },
+   "can": "digital",
+   "part": "DO"
+  },
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SOUND_PIN = {{SOUND_PIN}};\nconst int LED_PIN = {{LED_PIN}};\nbool clapLight = false;\nunsigned long lastClap = 0;",
+   "setup": "pinMode(SOUND_PIN, INPUT);\npinMode(LED_PIN, OUTPUT);",
+   "loop": "if (digitalRead(SOUND_PIN) == HIGH && millis() - lastClap > 300) {  // bir alkış bir kez sayılsın\n  lastClap = millis();\n  clapLight = !clapLight;\n  digitalWrite(LED_PIN, clapLight);\n}"
+  },
+  "en": {
+   "top": "const int SOUND_PIN = {{SOUND_PIN}};\nconst int LED_PIN = {{LED_PIN}};\nbool clapLight = false;\nunsigned long lastClap = 0;",
+   "setup": "pinMode(SOUND_PIN, INPUT);\npinMode(LED_PIN, OUTPUT);",
+   "loop": "if (digitalRead(SOUND_PIN) == HIGH && millis() - lastClap > 300) {  // one clap counts once\n  lastClap = millis();\n  clapLight = !clapLight;\n  digitalWrite(LED_PIN, clapLight);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "SOUND_PIN = {{SOUND_PIN}}\nLED_PIN = {{LED_PIN}}\near = Pin(SOUND_PIN, Pin.IN)\nled = Pin(LED_PIN, Pin.OUT)\nlast_clap = time.ticks_ms()",
+   "loop": "if ear.value() == 1 and time.ticks_diff(time.ticks_ms(), last_clap) > 300:  # bir alkış bir kez sayılsın\n    last_clap = time.ticks_ms()\n    led.value(not led.value())"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "SOUND_PIN = {{SOUND_PIN}}\nLED_PIN = {{LED_PIN}}\near = Pin(SOUND_PIN, Pin.IN)\nled = Pin(LED_PIN, Pin.OUT)\nlast_clap = time.ticks_ms()",
+   "loop": "if ear.value() == 1 and time.ticks_diff(time.ticks_ms(), last_clap) > 300:  # one clap counts once\n    last_clap = time.ticks_ms()\n    led.value(not led.value())"
+  }
+ }
+}

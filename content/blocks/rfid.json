@@ -1,0 +1,61 @@
+{
+ "id": "rfid",
+ "topic": "sense",
+ "order": 18,
+ "title": {
+  "tr": "RFID kartını oku",
+  "en": "Read an RFID card"
+ },
+ "summary": {
+  "tr": "Okuyucuya yaklaştırılan kartın numarasını yazar. Verisi SPI pinlerinden gider.",
+  "en": "It prints the number of a card that comes near the reader. Its data goes over the SPI pins."
+ },
+ "parts": {
+  "works": "mfrc522",
+  "ids": [
+   "generic/rfid-rc522"
+  ]
+ },
+ "slots": [
+  {
+   "name": "RFID_CS",
+   "title": {
+    "tr": "SDA (seçme pini)",
+    "en": "SDA (select pin)"
+   },
+   "can": "digital",
+   "part": "select"
+  },
+  {
+   "name": "RFID_RST",
+   "title": {
+    "tr": "RST (sıfırlama)",
+    "en": "RST (reset)"
+   },
+   "can": "digital",
+   "part": "reset"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "SPI.h",
+    "MFRC522.h"
+   ],
+   "top": "const int RFID_CS = {{RFID_CS}};\nconst int RFID_RST = {{RFID_RST}};\nMFRC522 reader(RFID_CS, RFID_RST);",
+   "setup": "Serial.begin({{BAUD}});\nSPI.begin();\nreader.PCD_Init();",
+   "loop": "if (reader.PICC_IsNewCardPresent() && reader.PICC_ReadCardSerial()) {\n  Serial.print(\"Kart: \");\n  Serial.println(cardNumber());\n  reader.PICC_HaltA();  // aynı kart durmadan okunmasın\n}",
+   "below": "// Kartın numarası yazı olarak: \"DE AD BE EF\".\nString cardNumber() {\n  String number = \"\";\n  for (int i = 0; i < reader.uid.size; i++) {\n    if (i > 0) number += \" \";\n    if (reader.uid.uidByte[i] < 16) number += \"0\";\n    number += String(reader.uid.uidByte[i], HEX);\n  }\n  number.toUpperCase();\n  return number;\n}"
+  },
+  "en": {
+   "include": [
+    "SPI.h",
+    "MFRC522.h"
+   ],
+   "top": "const int RFID_CS = {{RFID_CS}};\nconst int RFID_RST = {{RFID_RST}};\nMFRC522 reader(RFID_CS, RFID_RST);",
+   "setup": "Serial.begin({{BAUD}});\nSPI.begin();\nreader.PCD_Init();",
+   "loop": "if (reader.PICC_IsNewCardPresent() && reader.PICC_ReadCardSerial()) {\n  Serial.print(\"Card: \");\n  Serial.println(cardNumber());\n  reader.PICC_HaltA();  // do not read the same card again and again\n}",
+   "below": "// The number of the card as text: \"DE AD BE EF\".\nString cardNumber() {\n  String number = \"\";\n  for (int i = 0; i < reader.uid.size; i++) {\n    if (i > 0) number += \" \";\n    if (reader.uid.uidByte[i] < 16) number += \"0\";\n    number += String(reader.uid.uidByte[i], HEX);\n  }\n  number.toUpperCase();\n  return number;\n}"
+  }
+ }
+}

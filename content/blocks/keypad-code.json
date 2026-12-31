@@ -1,0 +1,131 @@
+{
+ "id": "keypad-code",
+ "topic": "sense",
+ "order": 22,
+ "title": {
+  "tr": "Tuş takımıyla şifre",
+  "en": "A code on a keypad"
+ },
+ "summary": {
+  "tr": "Şifreni yazıp # tuşuna basınca doğru olup olmadığını söyler. * yazılanı siler.",
+  "en": "Type your code and press #, and it tells whether it is right. * clears what you typed."
+ },
+ "parts": {
+  "ids": [
+   "generic/keypad-4x4"
+  ]
+ },
+ "slots": [
+  {
+   "name": "ROW1_PIN",
+   "title": {
+    "tr": "1. satır",
+    "en": "Row 1"
+   },
+   "can": "digital",
+   "part": "R1"
+  },
+  {
+   "name": "ROW2_PIN",
+   "title": {
+    "tr": "2. satır",
+    "en": "Row 2"
+   },
+   "can": "digital",
+   "part": "R2"
+  },
+  {
+   "name": "ROW3_PIN",
+   "title": {
+    "tr": "3. satır",
+    "en": "Row 3"
+   },
+   "can": "digital",
+   "part": "R3"
+  },
+  {
+   "name": "ROW4_PIN",
+   "title": {
+    "tr": "4. satır",
+    "en": "Row 4"
+   },
+   "can": "digital",
+   "part": "R4"
+  },
+  {
+   "name": "COL1_PIN",
+   "title": {
+    "tr": "1. sütun",
+    "en": "Column 1"
+   },
+   "can": "digital",
+   "part": "C1"
+  },
+  {
+   "name": "COL2_PIN",
+   "title": {
+    "tr": "2. sütun",
+    "en": "Column 2"
+   },
+   "can": "digital",
+   "part": "C2"
+  },
+  {
+   "name": "COL3_PIN",
+   "title": {
+    "tr": "3. sütun",
+    "en": "Column 3"
+   },
+   "can": "digital",
+   "part": "C3"
+  },
+  {
+   "name": "COL4_PIN",
+   "title": {
+    "tr": "4. sütun",
+    "en": "Column 4"
+   },
+   "can": "digital",
+   "part": "C4"
+  }
+ ],
+ "own": [
+  "SECRET_CODE"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Keypad.h"
+   ],
+   "top": "char KEYS[4][4] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\nbyte rowPins[4] = {{{ROW1_PIN}}, {{ROW2_PIN}}, {{ROW3_PIN}}, {{ROW4_PIN}}};\nbyte colPins[4] = {{{COL1_PIN}}, {{COL2_PIN}}, {{COL3_PIN}}, {{COL4_PIN}}};\nKeypad keypad(makeKeymap(KEYS), rowPins, colPins, 4, 4);\nconst char* SECRET_CODE = \"2580\";  // kendi şifreni yaz\nString typedCode = \"\";",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "char codeKey = keypad.getKey();\nif (codeKey == '#') {\n  Serial.println(typedCode == SECRET_CODE ? \"Şifre doğru\" : \"Şifre yanlış\");\n  typedCode = \"\";\n} else if (codeKey == '*') {\n  typedCode = \"\";\n} else if (codeKey) {\n  typedCode += codeKey;  // tuşu sona ekle\n}"
+  },
+  "en": {
+   "include": [
+    "Keypad.h"
+   ],
+   "top": "char KEYS[4][4] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\nbyte rowPins[4] = {{{ROW1_PIN}}, {{ROW2_PIN}}, {{ROW3_PIN}}, {{ROW4_PIN}}};\nbyte colPins[4] = {{{COL1_PIN}}, {{COL2_PIN}}, {{COL3_PIN}}, {{COL4_PIN}}};\nKeypad keypad(makeKeymap(KEYS), rowPins, colPins, 4, 4);\nconst char* SECRET_CODE = \"2580\";  // write your own code\nString typedCode = \"\";",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "char codeKey = keypad.getKey();\nif (codeKey == '#') {\n  Serial.println(typedCode == SECRET_CODE ? \"The code is right\" : \"The code is wrong\");\n  typedCode = \"\";\n} else if (codeKey == '*') {\n  typedCode = \"\";\n} else if (codeKey) {\n  typedCode += codeKey;  // put the key at the end\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "KEYS = (\"123A\", \"456B\", \"789C\", \"*0#D\")\nROW_PINS = ({{ROW1_PIN}}, {{ROW2_PIN}}, {{ROW3_PIN}}, {{ROW4_PIN}})\nCOL_PINS = ({{COL1_PIN}}, {{COL2_PIN}}, {{COL3_PIN}}, {{COL4_PIN}})\npad_rows = [Pin(n, Pin.OUT, value=1) for n in ROW_PINS]\npad_cols = [Pin(n, Pin.IN, Pin.PULL_UP) for n in COL_PINS]\nlast_key = None\nSECRET_CODE = \"2580\"  # kendi şifreni yaz\ntyped_code = \"\"",
+   "loop": "code_key = read_key()\nif code_key and code_key != last_key:  # her basış bir kez sayılır\n    if code_key == \"#\":\n        print(\"Şifre doğru\" if typed_code == SECRET_CODE else \"Şifre yanlış\")\n        typed_code = \"\"\n    elif code_key == \"*\":\n        typed_code = \"\"\n    else:\n        typed_code += code_key\nlast_key = code_key",
+   "below": "def read_key():  # basılı tuş, yoksa None\n    found = None\n    for y in range(4):\n        pad_rows[y].off()  # satırları tek tek 0 yap ve sütunlara bak\n        for x in range(4):\n            if pad_cols[x].value() == 0:\n                found = KEYS[y][x]\n        pad_rows[y].on()\n    return found"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "KEYS = (\"123A\", \"456B\", \"789C\", \"*0#D\")\nROW_PINS = ({{ROW1_PIN}}, {{ROW2_PIN}}, {{ROW3_PIN}}, {{ROW4_PIN}})\nCOL_PINS = ({{COL1_PIN}}, {{COL2_PIN}}, {{COL3_PIN}}, {{COL4_PIN}})\npad_rows = [Pin(n, Pin.OUT, value=1) for n in ROW_PINS]\npad_cols = [Pin(n, Pin.IN, Pin.PULL_UP) for n in COL_PINS]\nlast_key = None\nSECRET_CODE = \"2580\"  # write your own code\ntyped_code = \"\"",
+   "loop": "code_key = read_key()\nif code_key and code_key != last_key:  # each press counts once\n    if code_key == \"#\":\n        print(\"The code is right\" if typed_code == SECRET_CODE else \"The code is wrong\")\n        typed_code = \"\"\n    elif code_key == \"*\":\n        typed_code = \"\"\n    else:\n        typed_code += code_key\nlast_key = code_key",
+   "below": "def read_key():  # the key that is down, or None\n    found = None\n    for y in range(4):\n        pad_rows[y].off()  # make one row 0 at a time and look at the columns\n        for x in range(4):\n            if pad_cols[x].value() == 0:\n                found = KEYS[y][x]\n        pad_rows[y].on()\n    return found"
+  }
+ }
+}

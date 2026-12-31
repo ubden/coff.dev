@@ -1,0 +1,58 @@
+{
+ "id": "start-signal",
+ "topic": "start",
+ "order": 4,
+ "title": {
+  "tr": "Başladığını ışıkla haber ver",
+  "en": "Show with a light that it has started"
+ },
+ "summary": {
+  "tr": "Kart açılınca ışık üç kez yanıp söner, sonra program sürer. Başlangıç bu yüzden bir saniye kadar uzar.",
+  "en": "The light flashes three times when the board starts, then the program goes on. The start takes about a second longer."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm",
+   "seeed/grove-led"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int LED_PIN = {{LED_PIN}};",
+   "setup": "pinMode(LED_PIN, OUTPUT);\nfor (int i = 0; i < 3; i++) {\n  digitalWrite(LED_PIN, HIGH);\n  delay(150);\n  digitalWrite(LED_PIN, LOW);\n  delay(150);\n}"
+  },
+  "en": {
+   "top": "const int LED_PIN = {{LED_PIN}};",
+   "setup": "pinMode(LED_PIN, OUTPUT);\nfor (int i = 0; i < 3; i++) {\n  digitalWrite(LED_PIN, HIGH);\n  delay(150);\n  digitalWrite(LED_PIN, LOW);\n  delay(150);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\nled = Pin(LED_PIN, Pin.OUT)",
+   "setup": "for i in range(3):\n    led.on()\n    time.sleep_ms(150)\n    led.off()\n    time.sleep_ms(150)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\nled = Pin(LED_PIN, Pin.OUT)",
+   "setup": "for i in range(3):\n    led.on()\n    time.sleep_ms(150)\n    led.off()\n    time.sleep_ms(150)"
+  }
+ }
+}

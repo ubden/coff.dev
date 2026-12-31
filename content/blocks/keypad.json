@@ -1,0 +1,128 @@
+{
+ "id": "keypad",
+ "topic": "sense",
+ "order": 21,
+ "title": {
+  "tr": "Tuş takımını oku",
+  "en": "Read a keypad"
+ },
+ "summary": {
+  "tr": "Basılan tuşu seri ekrana yazar. 4x4 tuş takımı sekiz pin ister.",
+  "en": "It prints the key that is pressed. A 4x4 keypad needs eight pins."
+ },
+ "parts": {
+  "ids": [
+   "generic/keypad-4x4"
+  ]
+ },
+ "slots": [
+  {
+   "name": "ROW1_PIN",
+   "title": {
+    "tr": "1. satır",
+    "en": "Row 1"
+   },
+   "can": "digital",
+   "part": "R1"
+  },
+  {
+   "name": "ROW2_PIN",
+   "title": {
+    "tr": "2. satır",
+    "en": "Row 2"
+   },
+   "can": "digital",
+   "part": "R2"
+  },
+  {
+   "name": "ROW3_PIN",
+   "title": {
+    "tr": "3. satır",
+    "en": "Row 3"
+   },
+   "can": "digital",
+   "part": "R3"
+  },
+  {
+   "name": "ROW4_PIN",
+   "title": {
+    "tr": "4. satır",
+    "en": "Row 4"
+   },
+   "can": "digital",
+   "part": "R4"
+  },
+  {
+   "name": "COL1_PIN",
+   "title": {
+    "tr": "1. sütun",
+    "en": "Column 1"
+   },
+   "can": "digital",
+   "part": "C1"
+  },
+  {
+   "name": "COL2_PIN",
+   "title": {
+    "tr": "2. sütun",
+    "en": "Column 2"
+   },
+   "can": "digital",
+   "part": "C2"
+  },
+  {
+   "name": "COL3_PIN",
+   "title": {
+    "tr": "3. sütun",
+    "en": "Column 3"
+   },
+   "can": "digital",
+   "part": "C3"
+  },
+  {
+   "name": "COL4_PIN",
+   "title": {
+    "tr": "4. sütun",
+    "en": "Column 4"
+   },
+   "can": "digital",
+   "part": "C4"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Keypad.h"
+   ],
+   "top": "char KEYS[4][4] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\nbyte rowPins[4] = {{{ROW1_PIN}}, {{ROW2_PIN}}, {{ROW3_PIN}}, {{ROW4_PIN}}};\nbyte colPins[4] = {{{COL1_PIN}}, {{COL2_PIN}}, {{COL3_PIN}}, {{COL4_PIN}}};\nKeypad keypad(makeKeymap(KEYS), rowPins, colPins, 4, 4);",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "char pressedKey = keypad.getKey();\nif (pressedKey) {  // tuş yoksa boş gelir\n  Serial.print(\"Tuş: \");\n  Serial.println(pressedKey);\n}"
+  },
+  "en": {
+   "include": [
+    "Keypad.h"
+   ],
+   "top": "char KEYS[4][4] = {\n  {'1', '2', '3', 'A'},\n  {'4', '5', '6', 'B'},\n  {'7', '8', '9', 'C'},\n  {'*', '0', '#', 'D'}\n};\nbyte rowPins[4] = {{{ROW1_PIN}}, {{ROW2_PIN}}, {{ROW3_PIN}}, {{ROW4_PIN}}};\nbyte colPins[4] = {{{COL1_PIN}}, {{COL2_PIN}}, {{COL3_PIN}}, {{COL4_PIN}}};\nKeypad keypad(makeKeymap(KEYS), rowPins, colPins, 4, 4);",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "char pressedKey = keypad.getKey();\nif (pressedKey) {  // it is empty without a key\n  Serial.print(\"Key: \");\n  Serial.println(pressedKey);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "KEYS = (\"123A\", \"456B\", \"789C\", \"*0#D\")\nROW_PINS = ({{ROW1_PIN}}, {{ROW2_PIN}}, {{ROW3_PIN}}, {{ROW4_PIN}})\nCOL_PINS = ({{COL1_PIN}}, {{COL2_PIN}}, {{COL3_PIN}}, {{COL4_PIN}})\npad_rows = [Pin(n, Pin.OUT, value=1) for n in ROW_PINS]\npad_cols = [Pin(n, Pin.IN, Pin.PULL_UP) for n in COL_PINS]\nlast_key = None",
+   "loop": "pressed_key = read_key()\nif pressed_key and pressed_key != last_key:  # basılı tuşu bir kez yaz\n    print(\"Tuş:\", pressed_key)\nlast_key = pressed_key",
+   "below": "def read_key():  # basılı tuş, yoksa None\n    found = None\n    for y in range(4):\n        pad_rows[y].off()  # satırları tek tek 0 yap ve sütunlara bak\n        for x in range(4):\n            if pad_cols[x].value() == 0:\n                found = KEYS[y][x]\n        pad_rows[y].on()\n    return found"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "KEYS = (\"123A\", \"456B\", \"789C\", \"*0#D\")\nROW_PINS = ({{ROW1_PIN}}, {{ROW2_PIN}}, {{ROW3_PIN}}, {{ROW4_PIN}})\nCOL_PINS = ({{COL1_PIN}}, {{COL2_PIN}}, {{COL3_PIN}}, {{COL4_PIN}})\npad_rows = [Pin(n, Pin.OUT, value=1) for n in ROW_PINS]\npad_cols = [Pin(n, Pin.IN, Pin.PULL_UP) for n in COL_PINS]\nlast_key = None",
+   "loop": "pressed_key = read_key()\nif pressed_key and pressed_key != last_key:  # print a key only once while it is down\n    print(\"Key:\", pressed_key)\nlast_key = pressed_key",
+   "below": "def read_key():  # the key that is down, or None\n    found = None\n    for y in range(4):\n        pad_rows[y].off()  # make one row 0 at a time and look at the columns\n        for x in range(4):\n            if pad_cols[x].value() == 0:\n                found = KEYS[y][x]\n        pad_rows[y].on()\n    return found"
+  }
+ }
+}

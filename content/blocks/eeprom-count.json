@@ -1,0 +1,32 @@
+{
+ "id": "eeprom-count",
+ "topic": "store",
+ "order": 1,
+ "title": {
+  "tr": "Kaç kez açıldığını say",
+  "en": "Count how often it was started"
+ },
+ "summary": {
+  "tr": "Sayı kartın kalıcı belleğinde (EEPROM) durur, güç kesilince silinmez.",
+  "en": "The number stays in the permanent memory of the board (EEPROM), even without power."
+ },
+ "chips": [
+  "avr"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "EEPROM.h"
+   ],
+   "top": "const int STARTS_PLACE = 0;  // bellekteki yeri; başka bir kayıt başka yer ister",
+   "setup": "Serial.begin({{BAUD}});\nunsigned int starts;\nEEPROM.get(STARTS_PLACE, starts);\nif (starts == 65535) starts = 0;  // hiç yazılmamış bellek 65535 okunur\nstarts++;\nEEPROM.put(STARTS_PLACE, starts);\nSerial.print(\"Açılış sayısı: \");\nSerial.println(starts);"
+  },
+  "en": {
+   "include": [
+    "EEPROM.h"
+   ],
+   "top": "const int STARTS_PLACE = 0;  // its place in the memory; another value needs another place",
+   "setup": "Serial.begin({{BAUD}});\nunsigned int starts;\nEEPROM.get(STARTS_PLACE, starts);\nif (starts == 65535) starts = 0;  // memory that was never written reads 65535\nstarts++;\nEEPROM.put(STARTS_PLACE, starts);\nSerial.print(\"Starts: \");\nSerial.println(starts);"
+  }
+ }
+}

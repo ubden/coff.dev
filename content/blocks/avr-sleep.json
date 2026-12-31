@@ -1,0 +1,32 @@
+{
+ "id": "avr-sleep",
+ "topic": "power",
+ "order": 3,
+ "title": {
+  "tr": "Arduino’yu uyut",
+  "en": "Put an Arduino to sleep"
+ },
+ "summary": {
+  "tr": "Kart her işten sonra sekiz saniye uyur ve az akım çeker. Uyurken millis() ilerlemez, bu yüzden süre ölçen bloklarla birlikte kullanma.",
+  "en": "The board sleeps for eight seconds after each job and needs little current. millis() stands still meanwhile, so do not use it with blocks that measure time."
+ },
+ "chips": [
+  "avr"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "LowPower.h"
+   ],
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "Serial.println(\"Uyandım, işimi yapıyorum\");\nSerial.flush();  // yazı bitmeden uyuma\nLowPower.powerDown(SLEEP_8S, ADC_OFF, BOD_OFF);  // 8 saniye, bundan uzunu yok"
+  },
+  "en": {
+   "include": [
+    "LowPower.h"
+   ],
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "Serial.println(\"Awake, doing my job\");\nSerial.flush();  // do not sleep before the text is out\nLowPower.powerDown(SLEEP_8S, ADC_OFF, BOD_OFF);  // 8 seconds, longer is not possible"
+  }
+ }
+}

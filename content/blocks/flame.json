@@ -1,0 +1,57 @@
+{
+ "id": "flame",
+ "topic": "sense",
+ "order": 32,
+ "title": {
+  "tr": "Alevi fark et",
+  "en": "Notice a flame"
+ },
+ "summary": {
+  "tr": "Alev sensörü ateşin yaydığı kızılötesi ışığı görünce haber verir.",
+  "en": "The flame sensor tells when it sees the infrared light of a fire."
+ },
+ "parts": {
+  "ids": [
+   "generic/flame-sensor-module"
+  ]
+ },
+ "slots": [
+  {
+   "name": "FLAME_PIN",
+   "title": {
+    "tr": "Dijital çıkış (DO)",
+    "en": "Digital output (DO)"
+   },
+   "can": "digital",
+   "part": "DO"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int FLAME_PIN = {{FLAME_PIN}};\nbool burning = false;",
+   "setup": "pinMode(FLAME_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "bool burningNow = digitalRead(FLAME_PIN) == LOW;  // alev varken 0 okunur\nif (burningNow != burning) {  // yalnız değişince yaz\n  burning = burningNow;\n  Serial.println(burning ? \"Alev var\" : \"Alev yok\");\n}"
+  },
+  "en": {
+   "top": "const int FLAME_PIN = {{FLAME_PIN}};\nbool burning = false;",
+   "setup": "pinMode(FLAME_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "bool burningNow = digitalRead(FLAME_PIN) == LOW;  // 0 when there is a flame\nif (burningNow != burning) {  // print only when it changes\n  burning = burningNow;\n  Serial.println(burning ? \"There is a flame\" : \"No flame\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "FLAME_PIN = {{FLAME_PIN}}\nburning_sensor = Pin(FLAME_PIN, Pin.IN)\nburning = False",
+   "loop": "burning_now = burning_sensor.value() == 0  # alev varken 0 okunur\nif burning_now != burning:  # yalnız değişince yaz\n    burning = burning_now\n    print(\"Alev var\" if burning else \"Alev yok\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "FLAME_PIN = {{FLAME_PIN}}\nburning_sensor = Pin(FLAME_PIN, Pin.IN)\nburning = False",
+   "loop": "burning_now = burning_sensor.value() == 0  # 0 when there is a flame\nif burning_now != burning:  # print only when it changes\n    burning = burning_now\n    print(\"There is a flame\" if burning else \"No flame\")"
+  }
+ }
+}

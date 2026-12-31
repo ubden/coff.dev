@@ -1,0 +1,81 @@
+{
+ "id": "bh1750",
+ "topic": "sense",
+ "order": 26,
+ "title": {
+  "tr": "BH1750 ile lüks ölç",
+  "en": "Measure lux with a BH1750"
+ },
+ "summary": {
+  "tr": "Işığı lüks olarak ölçer. Bulutlu bir gün 1000, oda ışığı 100 ile 300 lüks kadardır.",
+  "en": "It measures light in lux. A cloudy day has about 1000, a lamp in a room 100 to 300 lux."
+ },
+ "parts": {
+  "works": "bh1750",
+  "ids": [
+   "generic/bh1750-gy-302"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "BH1750.h"
+   ],
+   "top": "BH1750 lightMeter({{ADDRESS:0x23}});\nunsigned long lastLux = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nlightMeter.begin();",
+   "loop": "if (millis() - lastLux >= 500) {\n  lastLux = millis();\n  Serial.print(\"Işık lx: \");\n  Serial.println(lightMeter.readLightLevel(), 0);\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "BH1750.h"
+   ],
+   "top": "BH1750 lightMeter({{ADDRESS:0x23}});\nunsigned long lastLux = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nlightMeter.begin();",
+   "loop": "if (millis() - lastLux >= 500) {\n  lastLux = millis();\n  Serial.print(\"Light lx: \");\n  Serial.println(lightMeter.readLightLevel(), 0);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nLIGHT_ADDRESS = {{ADDRESS:0x23}}\nlast_lux = time.ticks_ms()",
+   "setup": "i2c.writeto(LIGHT_ADDRESS, b\"\\x10\")  # 0x10: durmadan ölç",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_lux) >= 500:\n    last_lux = time.ticks_ms()\n    high, low = i2c.readfrom(LIGHT_ADDRESS, 2)\n    print(\"Işık lx:\", round((high * 256 + low) / 1.2))  # 1,2 veri sayfasından"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nLIGHT_ADDRESS = {{ADDRESS:0x23}}\nlast_lux = time.ticks_ms()",
+   "setup": "i2c.writeto(LIGHT_ADDRESS, b\"\\x10\")  # 0x10: keep measuring",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_lux) >= 500:\n    last_lux = time.ticks_ms()\n    high, low = i2c.readfrom(LIGHT_ADDRESS, 2)\n    print(\"Light lx:\", round((high * 256 + low) / 1.2))  # 1.2 is from the data sheet"
+  }
+ }
+}

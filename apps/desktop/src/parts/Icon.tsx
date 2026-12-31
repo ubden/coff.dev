@@ -1,4 +1,4 @@
-const PATHS = {
+export const PATHS = {
   back: 'M15 5l-7 7 7 7',
   close: 'M6 6l12 12M18 6L6 18',
   undo: 'M9 7L4 12l5 5M4 12h10a5 5 0 0 1 0 10h-1',
@@ -42,6 +42,12 @@ const PATHS = {
   sound: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11',
   mute: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5',
   link: 'M14 5h5v5M19 5l-8 8M17 14v5H5V7h5',
+  blocks: 'M4 5h9v6H4zM11 13h9v6h-9z',
+  letters: 'M3 18l4.5-11L12 18M4.6 14.2h5.8M14 18l3-7 3 7M15 15.8h4',
+  wide: 'M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5M4 4l6 6M20 4l-6 6M4 20l6-6M20 20l-6-6',
+  narrow: 'M10 5v5H5M14 5v5h5M10 19v-5H5M14 19v-5h5M10 10L4 4M14 10l6-6M10 14l-6 6M14 14l6 6',
+  up: 'M6 15l6-6 6 6',
+  down: 'M6 9l6 6 6-6',
 } as const;
 
 export type IconName = keyof typeof PATHS;

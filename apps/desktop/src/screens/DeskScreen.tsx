@@ -3,13 +3,16 @@ import type { Point } from '@coff/catalog';
 import { beside, feedOf, freshId, joinWires, keyName, moveItems, nameOf, onlyItems, painted, snap, turnItems, WIRE_COLORS, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import { fitRobot, placeSuiting } from '@coff/robot';
 import type { Floor, Taken, World } from '@coff/world3d';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { Entry } from 'virtual:catalogue';
 import { fileName, MOD } from '../files.ts';
 import { handOver } from '../save.ts';
+import { setRoom, useRoom } from '../code/cm-kept.ts';
+import { planOf, shareAt, USUAL } from '../code/cm-room.ts';
 import { Button } from '../parts/Button.tsx';
-import { CodePane } from '../parts/CodePane.tsx';
+import { CodePane, type CodeHandle } from '../parts/CodePane.tsx';
 import { DeskView } from '../parts/DeskView.tsx';
+import { Divider } from '../parts/Divider.tsx';
 import { hasSource, NoSource, SourceName } from '../parts/Feed.tsx';
 import { Icon } from '../parts/Icon.tsx';
 import { duplicate, Inspector } from '../parts/Inspector.tsx';
@@ -29,12 +32,26 @@ import { Fingers, keyOf, keyText, pressedBy } from '../keys.ts';
 import { link, speedIn } from '../link.ts';
 import { withFeed } from '../sources.ts';
 import { app, circuitIn, edit, loadItem, redoStep, say, takeSwap, undoStep, useApp, useProjectReady, useText } from '../store.ts';
+import { CODE } from '../texts-code.ts';
 import { FEED } from '../texts-feed.ts';
 import { LINK } from '../texts-link.ts';
 import { T as K } from '../texts-keys.ts';
 import { R } from '../texts-robot.ts';
 import { GRIPS, T } from '../texts.ts';
 import { useRun } from '../use-run.ts';
+
+/** Places where the keys and the clipboard belong to the text. */
+const TYPED = 'input, textarea, select, dialog, .cm-editor';
+
+function useWidth(): number {
+  const [width, setWidth] = useState(window.innerWidth);
+  useEffect(() => {
+    const look = () => setWidth(window.innerWidth);
+    window.addEventListener('resize', look);
+    return () => window.removeEventListener('resize', look);
+  }, []);
+  return width;
+}
 
 export function DeskScreen() {
   const text = useText();
@@ -74,11 +91,31 @@ export function DeskScreen() {
   /** The steps to connect a real board. */
   const [linking, setLinking] = useState(false);
   /** The left column holds the parts or the program. */
-  const [side, setSide] = useState<'parts' | 'program' | null>(() => (window.innerWidth <= 820 ? null : project.items.some((i) => i.code) ? 'program' : 'parts'));
+  const [side, setSide] = useState<'parts' | 'program' | null>(() => (project.items.some((i) => i.code) ? 'program' : window.innerWidth <= 820 ? null : 'parts'));
   const shelf = side === 'parts';
   const coding = side === 'program';
   const setShelf = (to: boolean) => setSide(to ? 'parts' : null);
-  const setCoding = (to: boolean) => setSide(to ? 'program' : window.innerWidth > 820 ? 'parts' : null);
+  const setCoding = (to: boolean) => (setFront('code'), setOnly(false), setSide(to ? 'program' : window.innerWidth > 820 ? 'parts' : null));
+  const wide = useWidth();
+  const room = useRoom();
+  /** The program has the whole window. */
+  const [only, setOnly] = useState(false);
+  /** Ready blocks stand beside the program. */
+  const [blocks, setBlocks] = useState(false);
+  const plan = planOf(wide, room.share, blocks);
+  const tabs = coding && plan.shape === 'tabs';
+  /** Where there is room for one of them only: the tab that is open. */
+  const [front, setFront] = useState<'code' | 'drawing'>('drawing');
+  const whole = coding && only && !tabs;
+  const code = useRef<CodeHandle>(null);
+  /** Somebody who opens only the drawing does not wait for the editor. */
+  const met = useRef(false);
+  if (coding && (!tabs || front === 'code')) met.current = true;
+  if (!coding) met.current = false;
+  /** Where the pointer went down while the cursor stood in the program. */
+  const writing = useRef<{ x: number; y: number } | null>(null);
+  /** What could be written there for the pin that was clicked. */
+  const [pinWords, setPinWords] = useState<{ x: number; y: number; words: string[] } | null>(null);
 
   // Forget what is picked when it is gone, for example after an undo step.
   const alive = !picked || (picked.type === 'wire' ? project.wires.some((w) => w.id === picked.id) : uidsOf(picked).every((uid) => project.items.some((i) => i.uid === uid)));
@@ -92,7 +129,9 @@ export function DeskScreen() {
   }, [id]);
   // A circuit that comes with a program shows it.
   useEffect(() => {
-    if (window.innerWidth > 820 && project.items.some((i) => i.code)) setSide('program');
+    setFront('drawing');
+    setOnly(false);
+    if (project.items.some((i) => i.code)) setSide('program');
   }, [id]);
 
   const linked = useLink(id, project, items, () => setLinking(true));
@@ -127,6 +166,16 @@ export function DeskScreen() {
     edit(rest);
     setView('flat');
   };
+  // The drawing shows everything again when it gets more or less room. Twice, because it hears about its new size after the first picture.
+  const refit = () => requestAnimationFrame(() => requestAnimationFrame(() => stage()?.fit()));
+  const shape = coding ? `${plan.shape}${whole}${blocks}` : '';
+  const known = useRef(shape);
+  useEffect(() => {
+    setPinWords(null);
+    if (known.current === shape) return;
+    known.current = shape;
+    refit();
+  }, [shape, id]);
   const solved = run?.solved;
   const power = run && { hands, setHands, solved: run.solved, run, metering };
   const placedLeads = useMemo(() => onDesk(leads, project), [leads, project]);
@@ -208,6 +257,10 @@ export function DeskScreen() {
       return setLeads(touch(placedLeads, [t.uid, t.pin], blackNext));
     }
     if (metering && t?.type === 'wire') setClamps(clampOn(clamps, t.id));
+    if (t?.type === 'pin' && writing.current) {
+      const words = [...new Set(code.current?.pinsFor([t.uid, t.pin]))].slice(0, 2);
+      if (words.length) setPinWords({ ...writing.current, words });
+    }
     pick(t);
   };
   /** A hand on a button, a knob or a display while the power is on. */
@@ -236,12 +289,12 @@ export function DeskScreen() {
       };
       if (mod && low === 's') return act(save);
       if (mod && e.key === 'Enter' && !e.defaultPrevented && !(e.target as HTMLElement).closest('dialog')) return act(() => (on ? switchOn(false) : undefined, switchOn(true)));
-      if ((e.target as HTMLElement).closest('input, textarea, select, dialog')) return;
+      if ((e.target as HTMLElement).closest(TYPED)) return;
       if (mod && low === 'z') return act(e.shiftKey ? redoStep : undoStep);
       if (mod && low === 'y') return act(redoStep);
       const own = run && keyOf(e);
       if (own && fingers.current.press(own, () => pressedBy(own, project, items).map(({ uid, grip }) => holding(uid, grip, grip.at, false)))) return e.preventDefault();
-      if (e.key === 'Escape') return act(() => (desk.current?.cancel() ? undefined : setPicked(null)));
+      if (e.key === 'Escape') return act(() => (setPinWords(null), desk.current?.cancel() ? undefined : setPicked(null)));
       if (!mod && low === 'f') return act(() => stage()?.fit());
       if (!mod && low === 'e') return act(() => switchOn(!on));
       if (!mod && low === 'p') return act(() => setCoding(!coding));
@@ -271,7 +324,7 @@ export function DeskScreen() {
     };
     // The clipboard holds the text of a project, so parts can go to another window or into a message.
     const clip = (e: ClipboardEvent) => {
-      if ((e.target as Element | null)?.closest?.('input, textarea, select, dialog')) return;
+      if ((e.target as Element | null)?.closest?.(TYPED)) return;
       if (e.type === 'paste') {
         const words = e.clipboardData?.getData('text/plain') ?? '';
         if (!words.trimStart().startsWith('{')) return;
@@ -329,7 +382,7 @@ export function DeskScreen() {
 
   return (
     <LinkScope project={project} items={items} onShow={(t) => (driving && setView('flat'), setFlashed(t))} onTake={(e) => void take(e, null)}>
-      <div className={`desk ${coding ? 'coding' : shelf ? '' : 'no-shelf'}`}>
+      <div className={`desk ${coding ? `coding ${tabs ? `in-tabs front-${front}` : plan.shape} ${whole ? 'only' : ''}` : shelf ? '' : 'no-shelf'}`} style={{ '--code': `${plan.code}px` } as CSSProperties}>
         <div className="toolbar" role="toolbar">
           <Button look="plain" icon="panel" label={text(T.parts)} aria-pressed={shelf} onClick={() => setShelf(!shelf)} />
           <input className="title" aria-label={text(T.projectName)} placeholder={text(T.untitled)} value={project.name} onChange={(e) => edit({ ...project, name: e.target.value }, 'name')} />
@@ -367,20 +420,62 @@ export function DeskScreen() {
           <LinkToggle open={linked.open} onOpen={() => setLinking(true)} />
         </div>
         {shelf && <Shelf onTake={(e, at) => void take(e, at)} />}
-        {coding && (
+        {tabs && (
+          <div className="code-tabs switch" role="group">
+            <button type="button" aria-pressed={front === 'code'} onClick={() => setFront('code')}>
+              {text(T.program)}
+            </button>
+            <button type="button" aria-pressed={front === 'drawing'} onClick={() => setFront('drawing')}>
+              {text(CODE.drawing)}
+            </button>
+          </div>
+        )}
+        {coding && !tabs && !only && (
+          <Divider
+            way="x"
+            label={text(CODE.divider)}
+            hint={text(CODE.dividerHint)}
+            value={(plan.code / wide) * 100}
+            onDrag={(x) => setRoom({ share: shareAt(x, wide, blocks) })}
+            onStep={(way) => setRoom({ share: shareAt(plan.code + way * 24, wide, blocks) })}
+            onReset={() => setRoom({ share: USUAL.share })}
+            onDone={refit}
+          />
+        )}
+        {met.current && (
           <CodePane
+            handle={code}
             project={project}
             items={items}
             run={run}
             picked={current && 'uid' in current ? current.uid : undefined}
-            onCode={(uid, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? { ...i, code } : i)) }, `code.${uid}`)}
-            onLanguage={(uid, language, code) => edit({ ...project, items: project.items.map((i) => (i.uid === uid ? withLanguage({ ...i, code }, language) : i)) })}
+            onCode={(uid, code) => {
+              // The editor speaks a moment after the last key. The desk may be another one by then.
+              const { history, id: open } = app();
+              if (open === id) edit({ ...history.now, items: history.now.items.map((i) => (i.uid === uid ? { ...i, code } : i)) }, `code.${uid}`);
+            }}
+            onLanguage={(uid, language, code) => {
+              const { now } = app().history;
+              edit({ ...now, items: now.items.map((i) => (i.uid === uid ? withLanguage({ ...i, code }, language) : i)) });
+            }}
             onSwap={setSwapping}
             onPower={switchOn}
             onClose={() => setCoding(false)}
+            onShow={(ends) => setFlashed(ends.map(([uid, pin]): Target => (pin ? { type: 'pin', uid, pin } : { type: 'item', uid })))}
+            only={whole}
+            onOnly={tabs ? undefined : setOnly}
+            blocks={blocks}
+            onBlocks={setBlocks}
           />
         )}
-        <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
+        <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}
+          onPointerDownCapture={(e) => {
+            if ((e.target as Element).closest('.pin-words')) return;
+            const box = e.currentTarget.getBoundingClientRect();
+            writing.current = document.activeElement?.closest('.cm-editor') ? { x: e.clientX - box.left, y: e.clientY - box.top } : null;
+            setPinWords(null);
+          }}
+        >
           {driving && robot ? (
             <RobotView {...robot} floor={floor} picked={current} onPick={setPicked} />
           ) : solid ? (
@@ -404,10 +499,20 @@ export function DeskScreen() {
           </div>
           {metering && run && <Meter run={run} leads={placedLeads} project={project} items={items} blackNext={blackNext} setBlackNext={setBlackNext} setLeads={setLeads} clamps={clamps} setClamps={setClamps} onClose={() => switchMeter(false)} />}
           {linked.open && <LinkPane id={id} linked={linked} onSteps={() => setLinking(true)} onTake={(e) => void take(e, null)} />}
-          {tip && view === 'flat' && !wiring && (
+          {tip && view === 'flat' && !wiring && !pinWords && (
             <div className="tip" style={{ left: tip.x, top: tip.y }}>
               <strong>{tip.title}</strong>
               {tip.note && <span>{tip.note}</span>}
+            </div>
+          )}
+          {pinWords && (
+            <div className="pin-words" style={{ left: `min(${pinWords.x}px, 100% - 190px)`, top: `min(${pinWords.y}px, 100% - ${pinWords.words.length * 38 + 24}px)` }}>
+              {pinWords.words.map((words) => (
+                <button key={words} type="button" onClick={() => (code.current?.write(words), setPinWords(null))}>
+                  <Icon name="code" size={16} />
+                  {text(CODE.insert).replace('{}', words)}
+                </button>
+              ))}
             </div>
           )}
         </div>

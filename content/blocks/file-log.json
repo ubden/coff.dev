@@ -1,0 +1,43 @@
+{
+ "id": "file-log",
+ "topic": "store",
+ "order": 5,
+ "title": {
+  "tr": "Ölçümleri dosyaya yaz",
+  "en": "Write measurements into a file"
+ },
+ "summary": {
+  "tr": "Beş saniyede bir ölçümü kartın kendi belleğindeki log.csv dosyasına ekler. Kart yeniden açılınca dosya durur.",
+  "en": "It adds a measurement to the file log.csv in the memory of the board every five seconds. The file is still there after a restart."
+ },
+ "slots": [
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nlast_log = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_log) >= 5000:\n    last_log = time.ticks_ms()\n    with open(\"log.csv\", \"a\") as log:  # a: sonuna ekle\n        log.write(\"{},{}\\n\".format(time.time(), sensor.read_u16()))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nlast_log = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_log) >= 5000:\n    last_log = time.ticks_ms()\n    with open(\"log.csv\", \"a\") as log:  # a: add to the end\n        log.write(\"{},{}\\n\".format(time.time(), sensor.read_u16()))"
+  }
+ }
+}

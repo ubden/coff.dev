@@ -1,0 +1,92 @@
+{
+ "id": "stepper-uln2003",
+ "topic": "move",
+ "order": 9,
+ "title": {
+  "tr": "Adım motoru, ULN2003 ile",
+  "en": "Stepper motor with a ULN2003"
+ },
+ "summary": {
+  "tr": "28BYJ-48 motor bir tam tur atar, sonra geri döner. Program bu sırada çalışmayı sürdürür.",
+  "en": "The 28BYJ-48 motor makes a full turn and then turns back. The program keeps running meanwhile."
+ },
+ "parts": {
+  "ids": [
+   "generic/uln2003-stepper-driver"
+  ]
+ },
+ "slots": [
+  {
+   "name": "COIL1_PIN",
+   "title": {
+    "tr": "IN1",
+    "en": "IN1"
+   },
+   "can": "digital",
+   "part": "IN1 | 1B"
+  },
+  {
+   "name": "COIL2_PIN",
+   "title": {
+    "tr": "IN2",
+    "en": "IN2"
+   },
+   "can": "digital",
+   "part": "IN2 | 2B"
+  },
+  {
+   "name": "COIL3_PIN",
+   "title": {
+    "tr": "IN3",
+    "en": "IN3"
+   },
+   "can": "digital",
+   "part": "IN3 | 3B"
+  },
+  {
+   "name": "COIL4_PIN",
+   "title": {
+    "tr": "IN4",
+    "en": "IN4"
+   },
+   "can": "digital",
+   "part": "IN4 | 4B"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "AccelStepper.h"
+   ],
+   "top": "const long FULL_TURN = 2048;  // 28BYJ-48 bir turda 2048 adım atar\nAccelStepper stepper(AccelStepper::FULL4WIRE, {{COIL1_PIN}}, {{COIL3_PIN}}, {{COIL2_PIN}}, {{COIL4_PIN}});  // IN1, IN3, IN2, IN4: sıra bilerek böyle",
+   "setup": "stepper.setMaxSpeed(500);       // saniyede en çok 500 adım\nstepper.setAcceleration(400);\nstepper.moveTo(FULL_TURN);",
+   "loop": "if (stepper.distanceToGo() == 0) {\n  stepper.moveTo(stepper.currentPosition() == 0 ? FULL_TURN : 0);  // vardı, geri dön\n}\nstepper.run();  // zamanı geldiyse bir adım at; her turda çağır"
+  },
+  "en": {
+   "include": [
+    "AccelStepper.h"
+   ],
+   "top": "const long FULL_TURN = 2048;  // a 28BYJ-48 makes 2048 steps in a turn\nAccelStepper stepper(AccelStepper::FULL4WIRE, {{COIL1_PIN}}, {{COIL3_PIN}}, {{COIL2_PIN}}, {{COIL4_PIN}});  // IN1, IN3, IN2, IN4: this order is right",
+   "setup": "stepper.setMaxSpeed(500);       // at most 500 steps a second\nstepper.setAcceleration(400);\nstepper.moveTo(FULL_TURN);",
+   "loop": "if (stepper.distanceToGo() == 0) {\n  stepper.moveTo(stepper.currentPosition() == 0 ? FULL_TURN : 0);  // it is there, go back\n}\nstepper.run();  // makes a step when it is time; call it in every round"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "COIL_PINS = ({{COIL1_PIN}}, {{COIL2_PIN}}, {{COIL3_PIN}}, {{COIL4_PIN}})\nFULL_TURN = 2048  # 28BYJ-48 bir turda 2048 adım atar\nCOIL_STEPS = (0b0011, 0b0110, 0b1100, 0b1001)  # her adımda iki bobin açık\ncoils = [Pin(n, Pin.OUT) for n in COIL_PINS]\nstepper_place = 0\nstepper_way = 1\nlast_step = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_step) >= 3:  # iki adım arası 3 milisaniye\n    last_step = time.ticks_ms()\n    stepper_place += stepper_way\n    for i in range(4):\n        coils[i].value((COIL_STEPS[stepper_place % 4] >> i) & 1)\n    if stepper_place == FULL_TURN or stepper_place == 0:\n        stepper_way = -stepper_way  # vardı, geri dön"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "COIL_PINS = ({{COIL1_PIN}}, {{COIL2_PIN}}, {{COIL3_PIN}}, {{COIL4_PIN}})\nFULL_TURN = 2048  # a 28BYJ-48 makes 2048 steps in a turn\nCOIL_STEPS = (0b0011, 0b0110, 0b1100, 0b1001)  # two coils are on in each step\ncoils = [Pin(n, Pin.OUT) for n in COIL_PINS]\nstepper_place = 0\nstepper_way = 1\nlast_step = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_step) >= 3:  # 3 milliseconds between two steps\n    last_step = time.ticks_ms()\n    stepper_place += stepper_way\n    for i in range(4):\n        coils[i].value((COIL_STEPS[stepper_place % 4] >> i) & 1)\n    if stepper_place == FULL_TURN or stepper_place == 0:\n        stepper_way = -stepper_way  # it is there, go back"
+  }
+ }
+}

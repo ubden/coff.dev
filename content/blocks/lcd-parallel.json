@@ -1,0 +1,93 @@
+{
+ "id": "lcd-parallel",
+ "topic": "display",
+ "order": 7,
+ "title": {
+  "tr": "LCD ekrana yazı (çok kablolu)",
+  "en": "Text on an LCD (many wires)"
+ },
+ "summary": {
+  "tr": "Arkasında I2C kartı olmayan 16x2 LCD içindir. Altı pin ister, RW bacağı GND’ye gider.",
+  "en": "For a 16x2 LCD without the I2C board on its back. It needs six pins, the leg RW goes to GND."
+ },
+ "parts": {
+  "works": "hd44780",
+  "ids": [
+   "generic/lcd1602-parallel"
+  ]
+ },
+ "slots": [
+  {
+   "name": "RS_PIN",
+   "title": {
+    "tr": "RS",
+    "en": "RS"
+   },
+   "can": "digital",
+   "part": "RS"
+  },
+  {
+   "name": "E_PIN",
+   "title": {
+    "tr": "E",
+    "en": "E"
+   },
+   "can": "digital",
+   "part": "E"
+  },
+  {
+   "name": "D4_PIN",
+   "title": {
+    "tr": "D4 (veri)",
+    "en": "D4 (data)"
+   },
+   "can": "digital",
+   "part": "D4"
+  },
+  {
+   "name": "D5_PIN",
+   "title": {
+    "tr": "D5 (veri)",
+    "en": "D5 (data)"
+   },
+   "can": "digital",
+   "part": "D5"
+  },
+  {
+   "name": "D6_PIN",
+   "title": {
+    "tr": "D6 (veri)",
+    "en": "D6 (data)"
+   },
+   "can": "digital",
+   "part": "D6"
+  },
+  {
+   "name": "D7_PIN",
+   "title": {
+    "tr": "D7 (veri)",
+    "en": "D7 (data)"
+   },
+   "can": "digital",
+   "part": "D7"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "LiquidCrystal.h"
+   ],
+   "top": "LiquidCrystal lcd({{RS_PIN}}, {{E_PIN}}, {{D4_PIN}}, {{D5_PIN}}, {{D6_PIN}}, {{D7_PIN}});  // RS, E, D4, D5, D6, D7\nunsigned long lastSeconds = 0;",
+   "setup": "lcd.begin(16, 2);     // sütun, satır\nlcd.print(\"Gecen sure\");",
+   "loop": "if (millis() - lastSeconds >= 1000) {\n  lastSeconds = millis();\n  lcd.setCursor(0, 1);  // ikinci satırın başı\n  lcd.print(millis() / 1000);\n}"
+  },
+  "en": {
+   "include": [
+    "LiquidCrystal.h"
+   ],
+   "top": "LiquidCrystal lcd({{RS_PIN}}, {{E_PIN}}, {{D4_PIN}}, {{D5_PIN}}, {{D6_PIN}}, {{D7_PIN}});  // RS, E, D4, D5, D6, D7\nunsigned long lastSeconds = 0;",
+   "setup": "lcd.begin(16, 2);     // columns, rows\nlcd.print(\"Time so far\");",
+   "loop": "if (millis() - lastSeconds >= 1000) {\n  lastSeconds = millis();\n  lcd.setCursor(0, 1);  // start of the second row\n  lcd.print(millis() / 1000);\n}"
+  }
+ }
+}

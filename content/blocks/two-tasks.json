@@ -1,0 +1,41 @@
+{
+ "id": "two-tasks",
+ "topic": "time",
+ "order": 2,
+ "title": {
+  "tr": "Aynı anda iki iş",
+  "en": "Two things at once"
+ },
+ "summary": {
+  "tr": "Biri hızlı, biri yavaş iki iş birbirini beklemeden yürür.",
+  "en": "A fast and a slow job run side by side and do not wait for each other."
+ },
+ "arduino": {
+  "tr": {
+   "top": "unsigned long lastFast = 0;\nunsigned long lastSlow = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastFast >= 500) {\n  lastFast = millis();\n  Serial.println(\"hızlı iş\");  // saniyede iki kez\n}\nif (millis() - lastSlow >= 2000) {\n  lastSlow = millis();\n  Serial.println(\"yavaş iş\");  // iki saniyede bir\n}"
+  },
+  "en": {
+   "top": "unsigned long lastFast = 0;\nunsigned long lastSlow = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastFast >= 500) {\n  lastFast = millis();\n  Serial.println(\"the fast job\");  // twice a second\n}\nif (millis() - lastSlow >= 2000) {\n  lastSlow = millis();\n  Serial.println(\"the slow job\");  // every two seconds\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time"
+   ],
+   "top": "last_fast = time.ticks_ms()\nlast_slow = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_fast) >= 500:\n    last_fast = time.ticks_ms()\n    print(\"hızlı iş\")  # saniyede iki kez\nif time.ticks_diff(time.ticks_ms(), last_slow) >= 2000:\n    last_slow = time.ticks_ms()\n    print(\"yavaş iş\")  # iki saniyede bir"
+  },
+  "en": {
+   "include": [
+    "time"
+   ],
+   "top": "last_fast = time.ticks_ms()\nlast_slow = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_fast) >= 500:\n    last_fast = time.ticks_ms()\n    print(\"the fast job\")  # twice a second\nif time.ticks_diff(time.ticks_ms(), last_slow) >= 2000:\n    last_slow = time.ticks_ms()\n    print(\"the slow job\")  # every two seconds"
+  }
+ }
+}

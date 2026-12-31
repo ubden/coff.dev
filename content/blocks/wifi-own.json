@@ -1,0 +1,54 @@
+{
+ "id": "wifi-own",
+ "topic": "radio",
+ "order": 2,
+ "title": {
+  "tr": "Kendi WiFi ağını kur",
+  "en": "Make your own WiFi network"
+ },
+ "summary": {
+  "tr": "Kart kendi ağını açar. Telefonunla ona bağlanıp kartın sayfalarını görebilirsin, internete gerek yok.",
+  "en": "The board opens a network of its own. Join it with your phone to see the pages of the board, without the internet."
+ },
+ "chips": [
+  "esp32",
+  "esp8266",
+  "rp2040"
+ ],
+ "own": [
+  "AP_NAME",
+  "AP_PASSWORD"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "WiFi.h"
+   ],
+   "top": "const char* AP_NAME = \"Coff-Kart\";\nconst char* AP_PASSWORD = \"kendi-parolan\";  // en az 8 karakter",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.softAP(AP_NAME, AP_PASSWORD);\nSerial.println(WiFi.softAPIP());  // telefonda bu adresi aç"
+  },
+  "en": {
+   "include": [
+    "WiFi.h"
+   ],
+   "top": "const char* AP_NAME = \"Coff-Board\";\nconst char* AP_PASSWORD = \"your-password\";  // at least 8 characters",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.softAP(AP_NAME, AP_PASSWORD);\nSerial.println(WiFi.softAPIP());  // open this address on the phone"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "network"
+   ],
+   "top": "AP_NAME = \"Coff-Kart\"\nAP_PASSWORD = \"kendi-parolan\"  # en az 8 karakter\nown_net = network.WLAN(network.AP_IF)",
+   "setup": "own_net.config(essid=AP_NAME, password=AP_PASSWORD{{LOCKED}})\nown_net.active(True)\nprint(own_net.ifconfig()[0])  # telefonda bu adresi aç"
+  },
+  "en": {
+   "include": [
+    "network"
+   ],
+   "top": "AP_NAME = \"Coff-Board\"\nAP_PASSWORD = \"your-password\"  # at least 8 characters\nown_net = network.WLAN(network.AP_IF)",
+   "setup": "own_net.config(essid=AP_NAME, password=AP_PASSWORD{{LOCKED}})\nown_net.active(True)\nprint(own_net.ifconfig()[0])  # open this address on the phone"
+  }
+ }
+}

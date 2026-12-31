@@ -1,0 +1,62 @@
+{
+ "id": "ldr",
+ "topic": "sense",
+ "order": 7,
+ "title": {
+  "tr": "Işığı ölç",
+  "en": "Measure light"
+ },
+ "summary": {
+  "tr": "LDR ile ortamın aydınlığını ölçer. LDR’nin bir bacağını artıya, öbürünü bir dirençle GND’ye bağla.",
+  "en": "It measures how bright it is with an LDR. Connect one leg of the LDR to plus and the other one to GND through a resistor."
+ },
+ "parts": {
+  "ids": [
+   "generic/ldr-5mm",
+   "seeed/grove-light"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LIGHT_PIN",
+   "title": {
+    "tr": "Işık sensörü",
+    "en": "Light sensor"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT | 1 | 2"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int LIGHT_PIN = {{LIGHT_PIN}};\nunsigned long lastEye = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastEye >= 300) {\n  lastEye = millis();\n  int brightness = analogRead(LIGHT_PIN);  // büyük sayı aydınlık, küçük sayı karanlık\n  Serial.print(\"Işık: \");\n  Serial.println(brightness);\n}"
+  },
+  "en": {
+   "top": "const int LIGHT_PIN = {{LIGHT_PIN}};\nunsigned long lastEye = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastEye >= 300) {\n  lastEye = millis();\n  int brightness = analogRead(LIGHT_PIN);  // a large number is bright, a small one is dark\n  Serial.print(\"Light: \");\n  Serial.println(brightness);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "LIGHT_PIN = {{LIGHT_PIN}}\neye = ADC(Pin(LIGHT_PIN){{FULL_RANGE}})\nlast_eye = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_eye) >= 300:\n    last_eye = time.ticks_ms()\n    print(\"Işık:\", eye.read_u16())  # büyük sayı aydınlık, küçük sayı karanlık"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "LIGHT_PIN = {{LIGHT_PIN}}\neye = ADC(Pin(LIGHT_PIN){{FULL_RANGE}})\nlast_eye = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_eye) >= 300:\n    last_eye = time.ticks_ms()\n    print(\"Light:\", eye.read_u16())  # a large number is bright, a small one is dark"
+  }
+ }
+}

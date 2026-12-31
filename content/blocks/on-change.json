@@ -1,0 +1,53 @@
+{
+ "id": "on-change",
+ "topic": "logic",
+ "order": 10,
+ "title": {
+  "tr": "Yalnız değişince yaz",
+  "en": "Print only when it changes"
+ },
+ "summary": {
+  "tr": "Değer belirgin biçimde değişince seri ekrana yazar, ekran boş yere dolmaz.",
+  "en": "It only prints when the value has really changed, so the monitor does not fill up for nothing."
+ },
+ "slots": [
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nconst int BIG_CHANGE = {{ANALOG_MAX}} / 50;  // bundan küçük değişimleri boş ver\nint shownValue = -BIG_CHANGE;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "int newValue = analogRead(SENSOR_PIN);\nif (abs(newValue - shownValue) >= BIG_CHANGE) {\n  shownValue = newValue;\n  Serial.println(shownValue);\n}"
+  },
+  "en": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nconst int BIG_CHANGE = {{ANALOG_MAX}} / 50;  // smaller changes do not count\nint shownValue = -BIG_CHANGE;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "int newValue = analogRead(SENSOR_PIN);\nif (abs(newValue - shownValue) >= BIG_CHANGE) {\n  shownValue = newValue;\n  Serial.println(shownValue);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nBIG_CHANGE = 1300  # bundan küçük değişimleri boş ver\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nshown_value = -BIG_CHANGE",
+   "loop": "new_value = sensor.read_u16()\nif abs(new_value - shown_value) >= BIG_CHANGE:\n    shown_value = new_value\n    print(shown_value)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nBIG_CHANGE = 1300  # smaller changes do not count\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nshown_value = -BIG_CHANGE",
+   "loop": "new_value = sensor.read_u16()\nif abs(new_value - shown_value) >= BIG_CHANGE:\n    shown_value = new_value\n    print(shown_value)"
+  }
+ }
+}

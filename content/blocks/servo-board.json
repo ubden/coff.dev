@@ -1,0 +1,61 @@
+{
+ "id": "servo-board",
+ "topic": "move",
+ "order": 13,
+ "title": {
+  "tr": "PCA9685 ile çok sayıda servo",
+  "en": "Many servos with a PCA9685"
+ },
+ "summary": {
+  "tr": "Tek kartla 16 servoya kadar yönetirsin. Üç servo art arda dalga gibi hareket eder. Servolar kendi 5 V kaynağından beslenir.",
+  "en": "One board controls up to 16 servos. Three of them move like a wave. The servos have their own 5 V supply."
+ },
+ "parts": {
+  "works": "pca9685",
+  "ids": [
+   "adafruit/pca9685-servo-driver"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "Adafruit_PWMServoDriver.h"
+   ],
+   "top": "Adafruit_PWMServoDriver servos({{ADDRESS:0x40}});\nconst int SERVO_COUNT = 3;\nunsigned long lastWave = 0;",
+   "setup": "Wire.begin();\nservos.begin();\nservos.setPWMFreq(50);  // servo saniyede 50 işaret bekler",
+   "loop": "if (millis() - lastWave >= 20) {\n  lastWave = millis();\n  for (int i = 0; i < SERVO_COUNT; i++) {\n    turnServo(i, 90 + 60 * sin(millis() / 600.0 + i));  // her servo biraz sonra başlar\n  }\n}",
+   "below": "// Kaçıncı servo, kaç derece?\nvoid turnServo(int number, int angle) {\n  servos.writeMicroseconds(number, map(angle, 0, 180, 500, 2500));\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "Adafruit_PWMServoDriver.h"
+   ],
+   "top": "Adafruit_PWMServoDriver servos({{ADDRESS:0x40}});\nconst int SERVO_COUNT = 3;\nunsigned long lastWave = 0;",
+   "setup": "Wire.begin();\nservos.begin();\nservos.setPWMFreq(50);  // a servo waits for 50 signals a second",
+   "loop": "if (millis() - lastWave >= 20) {\n  lastWave = millis();\n  for (int i = 0; i < SERVO_COUNT; i++) {\n    turnServo(i, 90 + 60 * sin(millis() / 600.0 + i));  // each servo starts a little later\n  }\n}",
+   "below": "// Which servo, how many degrees?\nvoid turnServo(int number, int angle) {\n  servos.writeMicroseconds(number, map(angle, 0, 180, 500, 2500));\n}"
+  }
+ }
+}

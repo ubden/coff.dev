@@ -1,0 +1,74 @@
+{
+ "id": "ds18b20",
+ "topic": "sense",
+ "order": 10,
+ "title": {
+  "tr": "DS18B20 ile sıcaklık",
+  "en": "Temperature with a DS18B20"
+ },
+ "summary": {
+  "tr": "Sensörü saniyede bir okur ve bu sırada programı bekletmez. Veri bacağından artıya 4,7 kΩ direnç gerekir.",
+  "en": "It reads the sensor once a second without holding up the program. A resistor of 4.7 kΩ goes from the data leg to plus."
+ },
+ "parts": {
+  "works": "ds18b20",
+  "ids": [
+   "analog-devices/ds18b20"
+  ]
+ },
+ "slots": [
+  {
+   "name": "THERMO_PIN",
+   "title": {
+    "tr": "Veri bacağı",
+    "en": "Data leg"
+   },
+   "can": "digital",
+   "part": "data"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "OneWire.h",
+    "DallasTemperature.h"
+   ],
+   "top": "const int THERMO_PIN = {{THERMO_PIN}};\nOneWire thermoLine(THERMO_PIN);\nDallasTemperature thermometer(&thermoLine);\nunsigned long lastThermo = 0;",
+   "setup": "Serial.begin({{BAUD}});\nthermometer.begin();\nthermometer.setWaitForConversion(false);  // ölçüm sürerken program beklemesin\nthermometer.requestTemperatures();",
+   "loop": "if (millis() - lastThermo >= 1000) {\n  lastThermo = millis();\n  float degrees = thermometer.getTempCByIndex(0);  // bir saniye önce başlayan ölçüm\n  if (degrees == DEVICE_DISCONNECTED_C) {\n    Serial.println(\"DS18B20 bulunamadı, kabloları denetle\");\n  } else {\n    Serial.print(\"Sıcaklık: \");\n    Serial.println(degrees, 1);\n  }\n  thermometer.requestTemperatures();               // sıradakini başlat\n}"
+  },
+  "en": {
+   "include": [
+    "OneWire.h",
+    "DallasTemperature.h"
+   ],
+   "top": "const int THERMO_PIN = {{THERMO_PIN}};\nOneWire thermoLine(THERMO_PIN);\nDallasTemperature thermometer(&thermoLine);\nunsigned long lastThermo = 0;",
+   "setup": "Serial.begin({{BAUD}});\nthermometer.begin();\nthermometer.setWaitForConversion(false);  // the program does not wait while it measures\nthermometer.requestTemperatures();",
+   "loop": "if (millis() - lastThermo >= 1000) {\n  lastThermo = millis();\n  float degrees = thermometer.getTempCByIndex(0);  // the measurement that began a second ago\n  if (degrees == DEVICE_DISCONNECTED_C) {\n    Serial.println(\"No DS18B20 found, check the wires\");\n  } else {\n    Serial.print(\"Temperature: \");\n    Serial.println(degrees, 1);\n  }\n  thermometer.requestTemperatures();               // start the next one\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "onewire.OneWire",
+    "ds18x20.DS18X20",
+    "time"
+   ],
+   "top": "THERMO_PIN = {{THERMO_PIN}}\nthermometer = DS18X20(OneWire(Pin(THERMO_PIN)))\nlast_thermo = time.ticks_ms()",
+   "setup": "thermo_found = thermometer.scan()  # hatta hangi sensörler var?\nif thermo_found:\n    thermometer.convert_temp()\nelse:\n    print(\"DS18B20 bulunamadı, kabloları denetle\")",
+   "loop": "if thermo_found and time.ticks_diff(time.ticks_ms(), last_thermo) >= 1000:\n    last_thermo = time.ticks_ms()\n    print(\"Sıcaklık:\", thermometer.read_temp(thermo_found[0]))\n    thermometer.convert_temp()  # sıradaki ölçümü başlat"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "onewire.OneWire",
+    "ds18x20.DS18X20",
+    "time"
+   ],
+   "top": "THERMO_PIN = {{THERMO_PIN}}\nthermometer = DS18X20(OneWire(Pin(THERMO_PIN)))\nlast_thermo = time.ticks_ms()",
+   "setup": "thermo_found = thermometer.scan()  # which sensors are on the line?\nif thermo_found:\n    thermometer.convert_temp()\nelse:\n    print(\"No DS18B20 found, check the wires\")",
+   "loop": "if thermo_found and time.ticks_diff(time.ticks_ms(), last_thermo) >= 1000:\n    last_thermo = time.ticks_ms()\n    print(\"Temperature:\", thermometer.read_temp(thermo_found[0]))\n    thermometer.convert_temp()  # start the next measurement"
+  }
+ }
+}

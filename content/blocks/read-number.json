@@ -1,0 +1,45 @@
+{
+ "id": "read-number",
+ "topic": "logic",
+ "order": 7,
+ "title": {
+  "tr": "Seri ekrandan sayı oku",
+  "en": "Read a number from the serial line"
+ },
+ "summary": {
+  "tr": "Seri ekrana yazdığın sayıyı alır ve iki katını yazar. Sayıyı bir motorun açısı ya da ışığın parlaklığı yapabilirsin.",
+  "en": "It takes the number you type and prints twice its value. The number could be the angle of a motor or the brightness of a light."
+ },
+ "arduino": {
+  "tr": {
+   "top": "String typedText = \"\";",
+   "setup": "Serial.begin({{BAUD}});\nSerial.println(\"Bir sayı yaz ve gönder\");",
+   "loop": "while (Serial.available() > 0) {\n  char letter = Serial.read();\n  if (letter != '\\n') {\n    typedText += letter;                    // satır bitene kadar biriktir\n  } else {\n    int typedNumber = typedText.toInt();    // yazıyı sayıya çevir\n    typedText = \"\";\n    Serial.print(\"İki katı: \");\n    Serial.println(typedNumber * 2);\n  }\n}"
+  },
+  "en": {
+   "top": "String typedText = \"\";",
+   "setup": "Serial.begin({{BAUD}});\nSerial.println(\"Type a number and send it\");",
+   "loop": "while (Serial.available() > 0) {\n  char letter = Serial.read();\n  if (letter != '\\n') {\n    typedText += letter;                    // collect until the line ends\n  } else {\n    int typedNumber = typedText.toInt();    // turn the text into a number\n    typedText = \"\";\n    Serial.print(\"Twice as much: \");\n    Serial.println(typedNumber * 2);\n  }\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "sys",
+    "select"
+   ],
+   "top": "keyboard = select.poll()\nkeyboard.register(sys.stdin, select.POLLIN)\ntyped_text = \"\"",
+   "setup": "print(\"Bir sayı yaz ve gönder\")",
+   "loop": "if keyboard.poll(0):\n    letter = sys.stdin.read(1)\n    if letter not in \"\\r\\n\":\n        typed_text += letter  # satır bitene kadar biriktir\n    elif typed_text:\n        try:\n            print(\"İki katı:\", int(typed_text) * 2)\n        except ValueError:\n            print(\"Bu bir sayı değil\")\n        typed_text = \"\""
+  },
+  "en": {
+   "include": [
+    "sys",
+    "select"
+   ],
+   "top": "keyboard = select.poll()\nkeyboard.register(sys.stdin, select.POLLIN)\ntyped_text = \"\"",
+   "setup": "print(\"Type a number and send it\")",
+   "loop": "if keyboard.poll(0):\n    letter = sys.stdin.read(1)\n    if letter not in \"\\r\\n\":\n        typed_text += letter  # collect until the line ends\n    elif typed_text:\n        try:\n            print(\"Twice as much:\", int(typed_text) * 2)\n        except ValueError:\n            print(\"That is not a number\")\n        typed_text = \"\""
+  }
+ }
+}

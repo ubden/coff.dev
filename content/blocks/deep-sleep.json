@@ -1,0 +1,47 @@
+{
+ "id": "deep-sleep",
+ "topic": "power",
+ "order": 1,
+ "title": {
+  "tr": "Uyu, uyan, yeniden uyu",
+  "en": "Sleep, wake up, sleep again"
+ },
+ "summary": {
+  "tr": "Kart işini yapar, on saniye derin uykuya dalar ve baştan başlar. Pil böyle aylarca dayanır. Uyurken programın geri kalanı çalışmaz.",
+  "en": "The board does its job, sleeps deeply for ten seconds and starts again. That makes a battery last for months. The rest of the program does not run while it sleeps."
+ },
+ "chips": [
+  "esp32",
+  "rp2040"
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SLEEP_SECONDS = 10;\nRTC_DATA_ATTR int wakeUps = 0;  // uykuda silinmeyen bellek",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "wakeUps++;\nSerial.print(\"Uyanma sayısı: \");\nSerial.println(wakeUps);  // ölçümü ve göndermeyi burada yap\nSerial.flush();           // yazı bitmeden uyuma\nesp_sleep_enable_timer_wakeup(SLEEP_SECONDS * 1000000ULL);\nesp_deep_sleep_start();   // uyanınca setup() baştan başlar"
+  },
+  "en": {
+   "top": "const int SLEEP_SECONDS = 10;\nRTC_DATA_ATTR int wakeUps = 0;  // memory that stays during the sleep",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "wakeUps++;\nSerial.print(\"Woken up: \");\nSerial.println(wakeUps);  // measure and send here\nSerial.flush();           // do not sleep before the text is out\nesp_sleep_enable_timer_wakeup(SLEEP_SECONDS * 1000000ULL);\nesp_deep_sleep_start();   // setup() starts again when it wakes up"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine",
+    "time"
+   ],
+   "top": "SLEEP_SECONDS = 10",
+   "loop": "print(\"Uyandım, işimi yapıyorum\")  # ölçümü ve göndermeyi burada yap\ntime.sleep(1)  # programı durdurmak için bir an kalsın\nmachine.deepsleep(SLEEP_SECONDS * 1000)  # uyanınca program baştan başlar"
+  },
+  "en": {
+   "include": [
+    "machine",
+    "time"
+   ],
+   "top": "SLEEP_SECONDS = 10",
+   "loop": "print(\"Awake, doing my job\")  # measure and send here\ntime.sleep(1)  # leaves a moment to stop the program\nmachine.deepsleep(SLEEP_SECONDS * 1000)  # the program starts again when it wakes up"
+  }
+ }
+}

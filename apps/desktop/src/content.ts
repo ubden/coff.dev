@@ -1,6 +1,7 @@
 import type { Fault } from '@coff/catalog';
 import type { Kit, Lesson } from '@coff/project';
 import { useEffect, useState } from 'react';
+import type { Block } from './code/types.ts';
 
 const faultFile = Object.values(import.meta.glob<{ default: Fault[] }>('../../../content/faults.json'))[0];
 const lessonFiles = import.meta.glob<{ default: Lesson }>('../../../content/lessons/*.json');
@@ -59,3 +60,4 @@ export function useLessons(ids: readonly string[]): Lesson[] {
   }, [ids.join()]);
   return lessons;
 }
+export const useBlocks = (): Block[] => useOnce(async () => (await import('./code/all-blocks.ts')).all, []);

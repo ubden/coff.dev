@@ -1,0 +1,67 @@
+{
+ "id": "encoder",
+ "topic": "sense",
+ "order": 23,
+ "title": {
+  "tr": "Döner kodlayıcı ile say",
+  "en": "Count with a rotary encoder"
+ },
+ "summary": {
+  "tr": "Düğmeyi sağa çevirince sayı artar, sola çevirince azalır. Sonsuza kadar dönebilir.",
+  "en": "The number goes up when you turn to the right and down when you turn to the left. It can turn for ever."
+ },
+ "parts": {
+  "works": "encoder",
+  "ids": [
+   "generic/rotary-encoder-ky-040"
+  ]
+ },
+ "slots": [
+  {
+   "name": "TURN_A",
+   "title": {
+    "tr": "CLK (A)",
+    "en": "CLK (A)"
+   },
+   "can": "digital",
+   "part": "a"
+  },
+  {
+   "name": "TURN_B",
+   "title": {
+    "tr": "DT (B)",
+    "en": "DT (B)"
+   },
+   "can": "digital",
+   "part": "b"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int TURN_A = {{TURN_A}};\nconst int TURN_B = {{TURN_B}};\nint turnCount = 0;\nint lastA = HIGH;",
+   "setup": "pinMode(TURN_A, INPUT_PULLUP);\npinMode(TURN_B, INPUT_PULLUP);\nSerial.begin({{BAUD}});",
+   "loop": "int a = digitalRead(TURN_A);\nif (a == LOW && lastA == HIGH) {  // bir tık döndü\n  turnCount += digitalRead(TURN_B) == HIGH ? 1 : -1;  // yönü öbür pin söyler\n  Serial.println(turnCount);\n}\nlastA = a;"
+  },
+  "en": {
+   "top": "const int TURN_A = {{TURN_A}};\nconst int TURN_B = {{TURN_B}};\nint turnCount = 0;\nint lastA = HIGH;",
+   "setup": "pinMode(TURN_A, INPUT_PULLUP);\npinMode(TURN_B, INPUT_PULLUP);\nSerial.begin({{BAUD}});",
+   "loop": "int a = digitalRead(TURN_A);\nif (a == LOW && lastA == HIGH) {  // it turned by one click\n  turnCount += digitalRead(TURN_B) == HIGH ? 1 : -1;  // the other pin tells the direction\n  Serial.println(turnCount);\n}\nlastA = a;"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "TURN_A = {{TURN_A}}\nTURN_B = {{TURN_B}}\nturn_a = Pin(TURN_A, Pin.IN, Pin.PULL_UP)\nturn_b = Pin(TURN_B, Pin.IN, Pin.PULL_UP)\nturn_count = 0\nlast_a = 1",
+   "loop": "a = turn_a.value()\nif a == 0 and last_a == 1:  # bir tık döndü\n    turn_count += 1 if turn_b.value() == 1 else -1  # yönü öbür pin söyler\n    print(turn_count)\nlast_a = a"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "TURN_A = {{TURN_A}}\nTURN_B = {{TURN_B}}\nturn_a = Pin(TURN_A, Pin.IN, Pin.PULL_UP)\nturn_b = Pin(TURN_B, Pin.IN, Pin.PULL_UP)\nturn_count = 0\nlast_a = 1",
+   "loop": "a = turn_a.value()\nif a == 0 and last_a == 1:  # it turned by one click\n    turn_count += 1 if turn_b.value() == 1 else -1  # the other pin tells the direction\n    print(turn_count)\nlast_a = a"
+  }
+ }
+}

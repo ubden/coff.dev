@@ -1,0 +1,88 @@
+{
+ "id": "servo-knob",
+ "topic": "move",
+ "order": 3,
+ "title": {
+  "tr": "Servoyu ayar düğmesiyle çevir",
+  "en": "Turn a servo with a knob"
+ },
+ "summary": {
+  "tr": "Ayar düğmesini ne kadar çevirirsen servo motor da o kadar döner.",
+  "en": "The servo follows the knob."
+ },
+ "parts": {
+  "works": "servo",
+  "ids": [
+   "towerpro/sg90"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SERVO_PIN",
+   "title": {
+    "tr": "Servo motorun sinyali",
+    "en": "Signal of the servo"
+   },
+   "can": "pwm",
+   "part": "signal"
+  },
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT",
+   "on": {
+    "ids": [
+     "generic/potentiometer",
+     "bourns/3296w",
+     "bourns/pta4543",
+     "seeed/grove-rotary-angle",
+     "seeed/grove-slide-potentiometer"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Servo.h"
+   ],
+   "top": "const int SERVO_PIN = {{SERVO_PIN}};\nconst int KNOB_PIN = {{KNOB_PIN}};\nServo arm;",
+   "setup": "arm.attach(SERVO_PIN);",
+   "loop": "arm.write(map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, 180));  // düğmenin 0-{{ANALOG_MAX}} sayısı 0-180 derece olur"
+  },
+  "en": {
+   "include": [
+    "Servo.h"
+   ],
+   "top": "const int SERVO_PIN = {{SERVO_PIN}};\nconst int KNOB_PIN = {{KNOB_PIN}};\nServo arm;",
+   "setup": "arm.attach(SERVO_PIN);",
+   "loop": "arm.write(map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, 180));  // 0-{{ANALOG_MAX}} of the knob become 0-180 degrees"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "machine.ADC"
+   ],
+   "top": "SERVO_PIN = {{SERVO_PIN}}\narm = PWM(Pin(SERVO_PIN), freq=50)  # servo saniyede 50 işaret bekler\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})",
+   "loop": "turn(arm, knob.read_u16() * 180 // 65535)  # düğmenin 0-65535 sayısı 0-180 derece olur",
+   "below": "def turn(motor, angle):  # 0 derece 0,5 ms, 180 derece 2,5 ms\n    motor.duty_ns(500000 + angle * 2000000 // 180)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "machine.ADC"
+   ],
+   "top": "SERVO_PIN = {{SERVO_PIN}}\narm = PWM(Pin(SERVO_PIN), freq=50)  # a servo waits for 50 signals a second\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})",
+   "loop": "turn(arm, knob.read_u16() * 180 // 65535)  # 0-65535 of the knob become 0-180 degrees",
+   "below": "def turn(motor, angle):  # 0 degrees are 0.5 ms, 180 degrees 2.5 ms\n    motor.duty_ns(500000 + angle * 2000000 // 180)"
+  }
+ }
+}

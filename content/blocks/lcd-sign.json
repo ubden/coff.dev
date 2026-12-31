@@ -1,0 +1,77 @@
+{
+ "id": "lcd-sign",
+ "topic": "display",
+ "order": 6,
+ "title": {
+  "tr": "LCD’de kendi işaretin",
+  "en": "Your own sign on an LCD"
+ },
+ "summary": {
+  "tr": "Beşe sekiz noktadan bir kalp çizer ve onu ekranda gösterir. Noktaları değiştirip başka bir işaret yapabilirsin.",
+  "en": "It draws a heart of five by eight dots and shows it. Change the dots to make another sign."
+ },
+ "parts": {
+  "works": "hd44780-i2c",
+  "ids": [
+   "generic/lcd1602-i2c"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "LiquidCrystal_I2C.h"
+   ],
+   "top": "LiquidCrystal_I2C lcd({{ADDRESS:0x27}}, {{COLUMNS:16}}, {{ROWS:2}});  // adres, sütun, satır\nbyte heartSign[8] = {  // 1 yanan nokta, 0 sönük nokta\n  0b00000,\n  0b01010,\n  0b11111,\n  0b11111,\n  0b01110,\n  0b00100,\n  0b00000,\n  0b00000\n};",
+   "setup": "Wire.begin();\nlcd.init();\nlcd.backlight();\nlcd.createChar(0, heartSign);  // ekran sekiz işaret saklar, bu 0 numara\nlcd.setCursor(0, 0);\nlcd.print(\"Coff \");\nlcd.write(0);"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "LiquidCrystal_I2C.h"
+   ],
+   "top": "LiquidCrystal_I2C lcd({{ADDRESS:0x27}}, {{COLUMNS:16}}, {{ROWS:2}});  // address, columns, rows\nbyte heartSign[8] = {  // 1 is a dot that is on, 0 one that is off\n  0b00000,\n  0b01010,\n  0b11111,\n  0b11111,\n  0b01110,\n  0b00100,\n  0b00000,\n  0b00000\n};",
+   "setup": "Wire.begin();\nlcd.init();\nlcd.backlight();\nlcd.createChar(0, heartSign);  // the screen keeps eight signs, this is number 0\nlcd.setCursor(0, 0);\nlcd.print(\"Coff \");\nlcd.write(0);"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "machine_i2c_lcd.I2cLcd"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nlcd = I2cLcd(i2c, {{ADDRESS:0x27}}, {{ROWS:2}}, {{COLUMNS:16}})  # adres, satır, sütun\n# 1 yanan nokta, 0 sönük nokta\nHEART_SIGN = bytearray([0b00000, 0b01010, 0b11111, 0b11111, 0b01110, 0b00100, 0b00000, 0b00000])",
+   "setup": "lcd.custom_char(0, HEART_SIGN)  # ekran sekiz işaret saklar, bu 0 numara\nlcd.move_to(0, 0)\nlcd.putstr(\"Coff \")\nlcd.putchar(chr(0))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "machine_i2c_lcd.I2cLcd"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nlcd = I2cLcd(i2c, {{ADDRESS:0x27}}, {{ROWS:2}}, {{COLUMNS:16}})  # address, rows, columns\n# 1 is a dot that is on, 0 one that is off\nHEART_SIGN = bytearray([0b00000, 0b01010, 0b11111, 0b11111, 0b01110, 0b00100, 0b00000, 0b00000])",
+   "setup": "lcd.custom_char(0, HEART_SIGN)  # the screen keeps eight signs, this is number 0\nlcd.move_to(0, 0)\nlcd.putstr(\"Coff \")\nlcd.putchar(chr(0))"
+  }
+ }
+}

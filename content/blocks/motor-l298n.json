@@ -1,0 +1,85 @@
+{
+ "id": "motor-l298n",
+ "topic": "move",
+ "order": 5,
+ "title": {
+  "tr": "DC motor, L298N ile",
+  "en": "DC motor with an L298N"
+ },
+ "summary": {
+  "tr": "Motor iki saniye ileri, iki saniye geri döner, arada durur. L298N modülünde ENA üzerindeki köprüyü çıkar.",
+  "en": "The motor turns two seconds forward and two seconds back and stops in between. Take the jumper on ENA of an L298N module off."
+ },
+ "parts": {
+  "ids": [
+   "generic/l298n-module",
+   "stmicroelectronics/l293d",
+   "texas-instruments/sn754410ne"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SPEED_A",
+   "title": {
+    "tr": "ENA (hız)",
+    "en": "ENA (speed)"
+   },
+   "can": "pwm",
+   "part": "ENA | ENABLE1 | EN12"
+  },
+  {
+   "name": "IN1_PIN",
+   "title": {
+    "tr": "IN1 (yön)",
+    "en": "IN1 (direction)"
+   },
+   "can": "digital",
+   "part": "IN1 | INPUT1 | 1A"
+  },
+  {
+   "name": "IN2_PIN",
+   "title": {
+    "tr": "IN2 (yön)",
+    "en": "IN2 (direction)"
+   },
+   "can": "digital",
+   "part": "IN2 | INPUT2 | 2A"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SPEED_A = {{SPEED_A}};\nconst int IN1_PIN = {{IN1_PIN}};\nconst int IN2_PIN = {{IN2_PIN}};",
+   "setup": "pinMode(SPEED_A, OUTPUT);\npinMode(IN1_PIN, OUTPUT);\npinMode(IN2_PIN, OUTPUT);",
+   "loop": "int part = millis() / 2000 % 4;  // her parça 2 saniye\nif (part == 0) {\n  drive(180);    // ileri\n} else if (part == 2) {\n  drive(-180);   // geri\n} else {\n  drive(0);      // yön değiştirmeden önce dur\n}",
+   "below": "// Hız -255 ile 255 arası: eksi geri, 0 dur.\nvoid drive(int speed) {\n  digitalWrite(IN1_PIN, speed > 0);  // yönü iki pin birlikte seçer\n  digitalWrite(IN2_PIN, speed < 0);\n  analogWrite(SPEED_A, abs(speed));\n}"
+  },
+  "en": {
+   "top": "const int SPEED_A = {{SPEED_A}};\nconst int IN1_PIN = {{IN1_PIN}};\nconst int IN2_PIN = {{IN2_PIN}};",
+   "setup": "pinMode(SPEED_A, OUTPUT);\npinMode(IN1_PIN, OUTPUT);\npinMode(IN2_PIN, OUTPUT);",
+   "loop": "int part = millis() / 2000 % 4;  // each part takes 2 seconds\nif (part == 0) {\n  drive(180);    // forward\n} else if (part == 2) {\n  drive(-180);   // backwards\n} else {\n  drive(0);      // stop before turning round\n}",
+   "below": "// Speed from -255 to 255: minus is backwards, 0 stops.\nvoid drive(int speed) {\n  digitalWrite(IN1_PIN, speed > 0);  // two pins choose the direction together\n  digitalWrite(IN2_PIN, speed < 0);\n  analogWrite(SPEED_A, abs(speed));\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "SPEED_A = {{SPEED_A}}\nIN1_PIN = {{IN1_PIN}}\nIN2_PIN = {{IN2_PIN}}\npower = PWM(Pin(SPEED_A), freq=1000, duty_u16=0)\nforward = Pin(IN1_PIN, Pin.OUT)\nbackward = Pin(IN2_PIN, Pin.OUT)",
+   "loop": "part = time.ticks_ms() // 2000 % 4  # her parça 2 saniye\nif part == 0:\n    drive(70)    # ileri\nelif part == 2:\n    drive(-70)   # geri\nelse:\n    drive(0)     # yön değiştirmeden önce dur",
+   "below": "def drive(speed):  # -100 ile 100 arası: eksi geri, 0 dur\n    forward.value(speed > 0)  # yönü iki pin birlikte seçer\n    backward.value(speed < 0)\n    power.duty_u16(abs(speed) * 65535 // 100)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "SPEED_A = {{SPEED_A}}\nIN1_PIN = {{IN1_PIN}}\nIN2_PIN = {{IN2_PIN}}\npower = PWM(Pin(SPEED_A), freq=1000, duty_u16=0)\nforward = Pin(IN1_PIN, Pin.OUT)\nbackward = Pin(IN2_PIN, Pin.OUT)",
+   "loop": "part = time.ticks_ms() // 2000 % 4  # each part takes 2 seconds\nif part == 0:\n    drive(70)    # forward\nelif part == 2:\n    drive(-70)   # backwards\nelse:\n    drive(0)     # stop before turning round",
+   "below": "def drive(speed):  # from -100 to 100: minus is backwards, 0 stops\n    forward.value(speed > 0)  # two pins choose the direction together\n    backward.value(speed < 0)\n    power.duty_u16(abs(speed) * 65535 // 100)"
+  }
+ }
+}

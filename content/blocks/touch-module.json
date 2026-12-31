@@ -1,0 +1,58 @@
+{
+ "id": "touch-module",
+ "topic": "sense",
+ "order": 25,
+ "title": {
+  "tr": "Dokunma modülü",
+  "en": "Touch module"
+ },
+ "summary": {
+  "tr": "TTP223 modülüne dokununca ve bırakınca haber verir. Her kartla çalışır.",
+  "en": "It tells when you touch the TTP223 module and when you let go. It works with every board."
+ },
+ "parts": {
+  "ids": [
+   "generic/ttp223-touch-module",
+   "dfrobot/dfr0030"
+  ]
+ },
+ "slots": [
+  {
+   "name": "PAD_PIN",
+   "title": {
+    "tr": "Çıkış (SIG)",
+    "en": "Output (SIG)"
+   },
+   "can": "digital",
+   "part": "SIG | D"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int PAD_PIN = {{PAD_PIN}};\nbool padTouched = false;",
+   "setup": "pinMode(PAD_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "bool padTouchedNow = digitalRead(PAD_PIN) == HIGH;\nif (padTouchedNow != padTouched) {  // yalnız değişince yaz\n  padTouched = padTouchedNow;\n  Serial.println(padTouched ? \"Dokunuldu\" : \"Bırakıldı\");\n}"
+  },
+  "en": {
+   "top": "const int PAD_PIN = {{PAD_PIN}};\nbool padTouched = false;",
+   "setup": "pinMode(PAD_PIN, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "bool padTouchedNow = digitalRead(PAD_PIN) == HIGH;\nif (padTouchedNow != padTouched) {  // print only when it changes\n  padTouched = padTouchedNow;\n  Serial.println(padTouched ? \"Touched\" : \"Let go\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "PAD_PIN = {{PAD_PIN}}\npad_touched_sensor = Pin(PAD_PIN, Pin.IN)\npad_touched = False",
+   "loop": "pad_touched_now = pad_touched_sensor.value() == 1\nif pad_touched_now != pad_touched:  # yalnız değişince yaz\n    pad_touched = pad_touched_now\n    print(\"Dokunuldu\" if pad_touched else \"Bırakıldı\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "PAD_PIN = {{PAD_PIN}}\npad_touched_sensor = Pin(PAD_PIN, Pin.IN)\npad_touched = False",
+   "loop": "pad_touched_now = pad_touched_sensor.value() == 1\nif pad_touched_now != pad_touched:  # print only when it changes\n    pad_touched = pad_touched_now\n    print(\"Touched\" if pad_touched else \"Let go\")"
+  }
+ }
+}

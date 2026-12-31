@@ -1,0 +1,43 @@
+{
+ "id": "serial-menu",
+ "topic": "logic",
+ "order": 6,
+ "title": {
+  "tr": "Seri ekrandan komut al",
+  "en": "Take orders from the serial monitor"
+ },
+ "summary": {
+  "tr": "Seri ekrana 1, 0 ya da ? yazınca program ona göre davranır.",
+  "en": "Type 1, 0 or ? into the serial monitor and the program does what you say."
+ },
+ "arduino": {
+  "tr": {
+   "setup": "Serial.begin({{BAUD}});\nSerial.println(\"1: aç, 0: kapat, ?: yardım\");",
+   "loop": "if (Serial.available() > 0) {  // bir harf geldi mi?\n  char order = Serial.read();\n  if (order == '1') {\n    Serial.println(\"Açıldı\");  // buraya kendi işini yaz\n  } else if (order == '0') {\n    Serial.println(\"Kapandı\");\n  } else if (order == '?') {\n    Serial.println(\"1: aç, 0: kapat, ?: yardım\");\n  }\n}"
+  },
+  "en": {
+   "setup": "Serial.begin({{BAUD}});\nSerial.println(\"1: on, 0: off, ?: help\");",
+   "loop": "if (Serial.available() > 0) {  // has a letter come in?\n  char order = Serial.read();\n  if (order == '1') {\n    Serial.println(\"On\");  // put your own job here\n  } else if (order == '0') {\n    Serial.println(\"Off\");\n  } else if (order == '?') {\n    Serial.println(\"1: on, 0: off, ?: help\");\n  }\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "sys",
+    "select"
+   ],
+   "top": "keyboard = select.poll()\nkeyboard.register(sys.stdin, select.POLLIN)",
+   "setup": "print(\"1: aç, 0: kapat, ?: yardım\")",
+   "loop": "if keyboard.poll(0):  # bir harf geldi mi? 0: bekleme\n    order = sys.stdin.read(1)\n    if order == \"1\":\n        print(\"Açıldı\")  # buraya kendi işini yaz\n    elif order == \"0\":\n        print(\"Kapandı\")\n    elif order == \"?\":\n        print(\"1: aç, 0: kapat, ?: yardım\")"
+  },
+  "en": {
+   "include": [
+    "sys",
+    "select"
+   ],
+   "top": "keyboard = select.poll()\nkeyboard.register(sys.stdin, select.POLLIN)",
+   "setup": "print(\"1: on, 0: off, ?: help\")",
+   "loop": "if keyboard.poll(0):  # has a letter come in? 0: do not wait\n    order = sys.stdin.read(1)\n    if order == \"1\":\n        print(\"On\")  # put your own job here\n    elif order == \"0\":\n        print(\"Off\")\n    elif order == \"?\":\n        print(\"1: on, 0: off, ?: help\")"
+  }
+ }
+}

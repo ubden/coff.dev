@@ -1,0 +1,55 @@
+{
+ "id": "mean",
+ "topic": "logic",
+ "order": 2,
+ "title": {
+  "tr": "Ölçümlerin ortalaması",
+  "en": "Mean of measurements"
+ },
+ "summary": {
+  "tr": "Son on ölçümün ortalamasını alır, titreyen değerler yatışır.",
+  "en": "It takes the mean of the last ten measurements, so values that jump become calm."
+ },
+ "slots": [
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nconst int SAMPLE_COUNT = 10;   // kaç ölçüm?\nint samples[SAMPLE_COUNT];\nint samplePlace = 0;\nunsigned long lastSample = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastSample >= 50) {\n  lastSample = millis();\n  samples[samplePlace] = analogRead(SENSOR_PIN);\n  samplePlace = (samplePlace + 1) % SAMPLE_COUNT;  // en eski ölçümün yerine yenisi gelir\n  long sum = 0;\n  for (int i = 0; i < SAMPLE_COUNT; i++) {\n    sum += samples[i];\n  }\n  Serial.print(\"ortalama:\");\n  Serial.println(sum / SAMPLE_COUNT);\n}"
+  },
+  "en": {
+   "top": "const int SENSOR_PIN = {{SENSOR_PIN}};\nconst int SAMPLE_COUNT = 10;   // how many measurements?\nint samples[SAMPLE_COUNT];\nint samplePlace = 0;\nunsigned long lastSample = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastSample >= 50) {\n  lastSample = millis();\n  samples[samplePlace] = analogRead(SENSOR_PIN);\n  samplePlace = (samplePlace + 1) % SAMPLE_COUNT;  // the new one takes the place of the oldest\n  long sum = 0;\n  for (int i = 0; i < SAMPLE_COUNT; i++) {\n    sum += samples[i];\n  }\n  Serial.print(\"mean:\");\n  Serial.println(sum / SAMPLE_COUNT);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nSAMPLE_COUNT = 10  # kaç ölçüm?\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nsamples = []\nlast_sample = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_sample) >= 50:\n    last_sample = time.ticks_ms()\n    samples.append(sensor.read_u16())\n    if len(samples) > SAMPLE_COUNT:\n        samples.pop(0)  # en eskisi gider\n    print(\"ortalama:{}\".format(sum(samples) // len(samples)))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "SENSOR_PIN = {{SENSOR_PIN}}\nSAMPLE_COUNT = 10  # how many measurements?\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})\nsamples = []\nlast_sample = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_sample) >= 50:\n    last_sample = time.ticks_ms()\n    samples.append(sensor.read_u16())\n    if len(samples) > SAMPLE_COUNT:\n        samples.pop(0)  # the oldest one goes\n    print(\"mean:{}\".format(sum(samples) // len(samples)))"
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "id": "neopixel-chase",
+ "topic": "light",
+ "order": 10,
+ "title": {
+  "tr": "NeoPixel üzerinde dönen nokta",
+  "en": "A dot that runs over NeoPixel lights"
+ },
+ "summary": {
+  "tr": "Tek bir ışık sıra boyunca ya da halkanın çevresinde koşar.",
+  "en": "A single light runs along the strip or around the ring."
+ },
+ "parts": {
+  "works": "ws2812",
+  "ids": [
+   "adafruit/neopixel-stick-8"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LIGHTS_PIN",
+   "title": {
+    "tr": "Renkli ışıkların girişi",
+    "en": "Data line of the lights"
+   },
+   "can": "digital",
+   "part": "data"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Adafruit_NeoPixel.h"
+   ],
+   "top": "const int LIGHTS_PIN = {{LIGHTS_PIN}};\nconst int LIGHT_COUNT = {{LIGHTS:8}};  // kaç ışık var?\nAdafruit_NeoPixel lights(LIGHT_COUNT, LIGHTS_PIN, NEO_GRB + NEO_KHZ800);\nint chasePlace = 0;\nunsigned long lastChase = 0;",
+   "setup": "lights.begin();\nlights.setBrightness(60);  // 0 ile 255 arası; hepsi tam parlarsa çok akım çeker",
+   "loop": "if (millis() - lastChase >= 80) {\n  lastChase = millis();\n  lights.clear();\n  lights.setPixelColor(chasePlace, lights.Color(255, 60, 0));\n  lights.show();\n  chasePlace = (chasePlace + 1) % LIGHT_COUNT;  // sondan sonra başa dön\n}"
+  },
+  "en": {
+   "include": [
+    "Adafruit_NeoPixel.h"
+   ],
+   "top": "const int LIGHTS_PIN = {{LIGHTS_PIN}};\nconst int LIGHT_COUNT = {{LIGHTS:8}};  // how many lights are there?\nAdafruit_NeoPixel lights(LIGHT_COUNT, LIGHTS_PIN, NEO_GRB + NEO_KHZ800);\nint chasePlace = 0;\nunsigned long lastChase = 0;",
+   "setup": "lights.begin();\nlights.setBrightness(60);  // from 0 to 255; all at full need a lot of current",
+   "loop": "if (millis() - lastChase >= 80) {\n  lastChase = millis();\n  lights.clear();\n  lights.setPixelColor(chasePlace, lights.Color(255, 60, 0));\n  lights.show();\n  chasePlace = (chasePlace + 1) % LIGHT_COUNT;  // after the last one start again\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "neopixel.NeoPixel",
+    "time"
+   ],
+   "top": "LIGHTS_PIN = {{LIGHTS_PIN}}\nLIGHT_COUNT = {{LIGHTS:8}}  # kaç ışık var?\nlights = NeoPixel(Pin(LIGHTS_PIN), LIGHT_COUNT)\nchase_place = 0\nlast_chase = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_chase) >= 80:\n    last_chase = time.ticks_ms()\n    lights.fill((0, 0, 0))\n    lights[chase_place] = (80, 20, 0)\n    lights.write()\n    chase_place = (chase_place + 1) % LIGHT_COUNT  # sondan sonra başa dön"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "neopixel.NeoPixel",
+    "time"
+   ],
+   "top": "LIGHTS_PIN = {{LIGHTS_PIN}}\nLIGHT_COUNT = {{LIGHTS:8}}  # how many lights are there?\nlights = NeoPixel(Pin(LIGHTS_PIN), LIGHT_COUNT)\nchase_place = 0\nlast_chase = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_chase) >= 80:\n    last_chase = time.ticks_ms()\n    lights.fill((0, 0, 0))\n    lights[chase_place] = (80, 20, 0)\n    lights.write()\n    chase_place = (chase_place + 1) % LIGHT_COUNT  # after the last one start again"
+  }
+ }
+}

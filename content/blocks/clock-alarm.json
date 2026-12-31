@@ -1,0 +1,79 @@
+{
+ "id": "clock-alarm",
+ "topic": "time",
+ "order": 8,
+ "title": {
+  "tr": "Her gün aynı saatte",
+  "en": "Every day at the same time"
+ },
+ "summary": {
+  "tr": "DS3231 saati seçtiğin saate gelince bir iş yapar, örneğin çiçekleri sular.",
+  "en": "It does something when the DS3231 clock reaches the time you choose, such as watering the plants."
+ },
+ "parts": {
+  "works": "ds3231",
+  "ids": [
+   "generic/ds3231-zs-042"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "RTClib.h"
+   ],
+   "top": "RTC_DS3231 rtc;\nconst int ALARM_HOUR = 8;     // sabah 8.30\nconst int ALARM_MINUTE = 30;\nint lastAlarmDay = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nrtc.begin();\nif (rtc.lostPower()) {  // pili bitmiş, saati bilmiyor\n  rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // programın yüklendiği an\n}",
+   "loop": "DateTime moment = rtc.now();\nif (moment.hour() == ALARM_HOUR && moment.minute() == ALARM_MINUTE && moment.day() != lastAlarmDay) {\n  lastAlarmDay = moment.day();  // günde yalnız bir kez\n  Serial.println(\"Zamanı geldi\");\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "RTClib.h"
+   ],
+   "top": "RTC_DS3231 rtc;\nconst int ALARM_HOUR = 8;     // 8:30 in the morning\nconst int ALARM_MINUTE = 30;\nint lastAlarmDay = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nrtc.begin();\nif (rtc.lostPower()) {  // the battery was empty, it does not know the time\n  rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));  // the moment the program was made\n}",
+   "loop": "DateTime moment = rtc.now();\nif (moment.hour() == ALARM_HOUR && moment.minute() == ALARM_MINUTE && moment.day() != lastAlarmDay) {\n  lastAlarmDay = moment.day();  // only once a day\n  Serial.println(\"It is time\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ds3231.DS3231"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nrtc = DS3231(i2c)\nALARM_TIME = (8, 30)  # sabah 8.30\nlast_alarm_day = 0",
+   "loop": "moment = rtc.datetime()\nif (moment[4], moment[5]) == ALARM_TIME and moment[2] != last_alarm_day:\n    last_alarm_day = moment[2]  # günde yalnız bir kez\n    print(\"Zamanı geldi\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ds3231.DS3231"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nrtc = DS3231(i2c)\nALARM_TIME = (8, 30)  # 8:30 in the morning\nlast_alarm_day = 0",
+   "loop": "moment = rtc.datetime()\nif (moment[4], moment[5]) == ALARM_TIME and moment[2] != last_alarm_day:\n    last_alarm_day = moment[2]  # only once a day\n    print(\"It is time\")"
+  }
+ }
+}

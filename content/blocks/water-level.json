@@ -1,0 +1,61 @@
+{
+ "id": "water-level",
+ "topic": "sense",
+ "order": 31,
+ "title": {
+  "tr": "Su seviyesini ölç",
+  "en": "Measure the water level"
+ },
+ "summary": {
+  "tr": "Sensör suya girdikçe sayı büyür. Sensörü sürekli suda bırakma, çizgileri paslanır.",
+  "en": "The number grows the deeper the sensor is in the water. Do not leave it in water for ever, its lines will rust."
+ },
+ "parts": {
+  "ids": [
+   "generic/water-level-sensor"
+  ]
+ },
+ "slots": [
+  {
+   "name": "WATER_PIN",
+   "title": {
+    "tr": "Çıkış (S)",
+    "en": "Output (S)"
+   },
+   "can": "analog",
+   "part": "S"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int WATER_PIN = {{WATER_PIN}};\nunsigned long lastWater = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastWater >= 300) {\n  lastWater = millis();\n  int level = analogRead(WATER_PIN);\n  Serial.print(\"Su: \");\n  Serial.println(level);\n}"
+  },
+  "en": {
+   "top": "const int WATER_PIN = {{WATER_PIN}};\nunsigned long lastWater = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastWater >= 300) {\n  lastWater = millis();\n  int level = analogRead(WATER_PIN);\n  Serial.print(\"Water: \");\n  Serial.println(level);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "WATER_PIN = {{WATER_PIN}}\nwater = ADC(Pin(WATER_PIN){{FULL_RANGE}})\nlast_water = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_water) >= 300:\n    last_water = time.ticks_ms()\n    print(\"Su:\", water.read_u16())"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "WATER_PIN = {{WATER_PIN}}\nwater = ADC(Pin(WATER_PIN){{FULL_RANGE}})\nlast_water = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_water) >= 300:\n    last_water = time.ticks_ms()\n    print(\"Water:\", water.read_u16())"
+  }
+ }
+}

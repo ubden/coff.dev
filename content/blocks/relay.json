@@ -1,0 +1,66 @@
+{
+ "id": "relay",
+ "topic": "move",
+ "order": 11,
+ "title": {
+  "tr": "Röleyi aç ve kapat",
+  "en": "Switch a relay"
+ },
+ "summary": {
+  "tr": "Röle üç saniyede bir açılıp kapanır. Bunu tek bir fonksiyon yapar, onu istediğin yerden çağırabilirsin. Şebeke elektriğini yalnız bir yetişkin bağlar.",
+  "en": "The relay switches every three seconds. One function does it, and you can call it from anywhere. Only an adult connects mains power."
+ },
+ "parts": {
+  "ids": [
+   "generic/relay-module-5v-1",
+   "generic/relay-module-5v-2",
+   "generic/relay-module-5v-4",
+   "adafruit/stemma-relay",
+   "seeed/grove-relay",
+   "seeed/grove-relay-2-channel"
+  ]
+ },
+ "slots": [
+  {
+   "name": "RELAY_PIN",
+   "title": {
+    "tr": "Rölenin girişi",
+    "en": "Input of the relay"
+   },
+   "can": "digital",
+   "part": "select | IN | SIG | In"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int RELAY_PIN = {{RELAY_PIN}};\nconst int RELAY_ON = {{RELAY_ON:HIGH}};  // bu röle hangi değerle açılır?\nbool relayOn = false;\nunsigned long lastRelay = 0;",
+   "setup": "pinMode(RELAY_PIN, OUTPUT);\nswitchRelay(false);",
+   "loop": "if (millis() - lastRelay >= 3000) {\n  lastRelay = millis();\n  switchRelay(!relayOn);\n}",
+   "below": "void switchRelay(bool on) {\n  relayOn = on;\n  digitalWrite(RELAY_PIN, on ? RELAY_ON : !RELAY_ON);\n}"
+  },
+  "en": {
+   "top": "const int RELAY_PIN = {{RELAY_PIN}};\nconst int RELAY_ON = {{RELAY_ON:HIGH}};  // which value switches this relay on?\nbool relayOn = false;\nunsigned long lastRelay = 0;",
+   "setup": "pinMode(RELAY_PIN, OUTPUT);\nswitchRelay(false);",
+   "loop": "if (millis() - lastRelay >= 3000) {\n  lastRelay = millis();\n  switchRelay(!relayOn);\n}",
+   "below": "void switchRelay(bool on) {\n  relayOn = on;\n  digitalWrite(RELAY_PIN, on ? RELAY_ON : !RELAY_ON);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "RELAY_PIN = {{RELAY_PIN}}\nRELAY_ON = {{RELAY_ON:1}}  # bu röle hangi değerle açılır?\nrelay = Pin(RELAY_PIN, Pin.OUT, value=not RELAY_ON)\nlast_relay = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_relay) >= 3000:\n    last_relay = time.ticks_ms()\n    relay.value(not relay.value())"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "RELAY_PIN = {{RELAY_PIN}}\nRELAY_ON = {{RELAY_ON:1}}  # which value switches this relay on?\nrelay = Pin(RELAY_PIN, Pin.OUT, value=not RELAY_ON)\nlast_relay = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_relay) >= 3000:\n    last_relay = time.ticks_ms()\n    relay.value(not relay.value())"
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "door",
+ "topic": "sense",
+ "order": 33,
+ "title": {
+  "tr": "Kapı açıldı mı?",
+  "en": "Is the door open?"
+ },
+ "summary": {
+  "tr": "Kapıdaki mıknatıs uzaklaşınca manyetik anahtar açılır ve haber gelir. Anahtarın öbür ucu GND’ye gider.",
+  "en": "When the magnet on the door moves away, the magnetic switch opens and you are told. The other side of the switch goes to GND."
+ },
+ "parts": {
+  "ids": [
+   "generic/reed-switch"
+  ]
+ },
+ "slots": [
+  {
+   "name": "DOOR_PIN",
+   "title": {
+    "tr": "Manyetik anahtar",
+    "en": "Magnetic switch"
+   },
+   "can": "digital",
+   "part": "1 | 2"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int DOOR_PIN = {{DOOR_PIN}};\nbool doorShut = false;",
+   "setup": "pinMode(DOOR_PIN, INPUT_PULLUP);\nSerial.begin({{BAUD}});",
+   "loop": "bool doorShutNow = digitalRead(DOOR_PIN) == LOW;  // mıknatıs yakınken 0 okunur\nif (doorShutNow != doorShut) {  // yalnız değişince yaz\n  doorShut = doorShutNow;\n  Serial.println(doorShut ? \"Kapı kapandı\" : \"Kapı açıldı\");\n}"
+  },
+  "en": {
+   "top": "const int DOOR_PIN = {{DOOR_PIN}};\nbool doorShut = false;",
+   "setup": "pinMode(DOOR_PIN, INPUT_PULLUP);\nSerial.begin({{BAUD}});",
+   "loop": "bool doorShutNow = digitalRead(DOOR_PIN) == LOW;  // 0 while the magnet is near\nif (doorShutNow != doorShut) {  // print only when it changes\n  doorShut = doorShutNow;\n  Serial.println(doorShut ? \"The door is shut\" : \"The door is open\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "DOOR_PIN = {{DOOR_PIN}}\ndoor_shut_sensor = Pin(DOOR_PIN, Pin.IN, Pin.PULL_UP)\ndoor_shut = False",
+   "loop": "door_shut_now = door_shut_sensor.value() == 0  # mıknatıs yakınken 0 okunur\nif door_shut_now != door_shut:  # yalnız değişince yaz\n    door_shut = door_shut_now\n    print(\"Kapı kapandı\" if door_shut else \"Kapı açıldı\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin"
+   ],
+   "top": "DOOR_PIN = {{DOOR_PIN}}\ndoor_shut_sensor = Pin(DOOR_PIN, Pin.IN, Pin.PULL_UP)\ndoor_shut = False",
+   "loop": "door_shut_now = door_shut_sensor.value() == 0  # 0 while the magnet is near\nif door_shut_now != door_shut:  # print only when it changes\n    door_shut = door_shut_now\n    print(\"The door is shut\" if door_shut else \"The door is open\")"
+  }
+ }
+}

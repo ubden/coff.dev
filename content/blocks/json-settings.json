@@ -1,0 +1,27 @@
+{
+ "id": "json-settings",
+ "topic": "store",
+ "order": 6,
+ "title": {
+  "tr": "Ayarları dosyada sakla",
+  "en": "Keep settings in a file"
+ },
+ "summary": {
+  "tr": "Ayarları settings.json dosyasından okur, dosya yoksa yazar. Güç kesilince silinmez.",
+  "en": "It reads settings from the file settings.json and writes the file when it is missing. They stay without power."
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "json"
+   ],
+   "setup": "try:\n    with open(\"settings.json\") as file:\n        settings = json.load(file)\nexcept OSError:  # dosya daha yok\n    settings = {\"starts\": 0}\nsettings[\"starts\"] += 1\nwith open(\"settings.json\", \"w\") as file:\n    json.dump(settings, file)\nprint(\"Ayarlar:\", settings)"
+  },
+  "en": {
+   "include": [
+    "json"
+   ],
+   "setup": "try:\n    with open(\"settings.json\") as file:\n        settings = json.load(file)\nexcept OSError:  # there is no file yet\n    settings = {\"starts\": 0}\nsettings[\"starts\"] += 1\nwith open(\"settings.json\", \"w\") as file:\n    json.dump(settings, file)\nprint(\"Settings:\", settings)"
+  }
+ }
+}

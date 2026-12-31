@@ -1,0 +1,58 @@
+{
+ "id": "touch",
+ "topic": "sense",
+ "order": 24,
+ "title": {
+  "tr": "ESP32 pinine dokunma",
+  "en": "Touch a pin of an ESP32"
+ },
+ "summary": {
+  "tr": "Parça istemez: pine bağlı bir kabloya ya da metale dokununca haber verir. Kart açılırken dokunma, o sırada boş değeri ölçer.",
+  "en": "No part needed: it tells when you touch a wire or metal on the pin. Do not touch it at the start, that is when it measures the empty value."
+ },
+ "slots": [
+  {
+   "name": "TOUCH_PIN",
+   "title": {
+    "tr": "Dokunma pini",
+    "en": "Touch pin"
+   },
+   "can": "touch"
+  }
+ ],
+ "chips": [
+  "esp32"
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int TOUCH_PIN = {{TOUCH_PIN}};\nint untouched = 0;       // kimse dokunmazken ölçülen değer\nbool touching = false;",
+   "setup": "Serial.begin({{BAUD}});\nuntouched = touchRead(TOUCH_PIN);",
+   "loop": "bool touchNow = abs(touchRead(TOUCH_PIN) - untouched) > untouched / 4;  // dörtte birden çok değişti mi?\nif (touchNow != touching) {\n  touching = touchNow;\n  Serial.println(touching ? \"Dokunuldu\" : \"Bırakıldı\");\n}"
+  },
+  "en": {
+   "top": "const int TOUCH_PIN = {{TOUCH_PIN}};\nint untouched = 0;       // the value when nobody touches it\nbool touching = false;",
+   "setup": "Serial.begin({{BAUD}});\nuntouched = touchRead(TOUCH_PIN);",
+   "loop": "bool touchNow = abs(touchRead(TOUCH_PIN) - untouched) > untouched / 4;  // did it change by more than a quarter?\nif (touchNow != touching) {\n  touching = touchNow;\n  Serial.println(touching ? \"Touched\" : \"Let go\");\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.TouchPad"
+   ],
+   "top": "TOUCH_PIN = {{TOUCH_PIN}}\ntouch_pad = TouchPad(Pin(TOUCH_PIN))\ntouching = False",
+   "setup": "untouched = touch_pad.read()  # kimse dokunmazken ölçülen değer",
+   "loop": "touch_now = abs(touch_pad.read() - untouched) > untouched // 4  # dörtte birden çok değişti mi?\nif touch_now != touching:\n    touching = touch_now\n    print(\"Dokunuldu\" if touching else \"Bırakıldı\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.TouchPad"
+   ],
+   "top": "TOUCH_PIN = {{TOUCH_PIN}}\ntouch_pad = TouchPad(Pin(TOUCH_PIN))\ntouching = False",
+   "setup": "untouched = touch_pad.read()  # the value when nobody touches it",
+   "loop": "touch_now = abs(touch_pad.read() - untouched) > untouched // 4  # did it change by more than a quarter?\nif touch_now != touching:\n    touching = touch_now\n    print(\"Touched\" if touching else \"Let go\")"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "eeprom-setting",
+ "topic": "store",
+ "order": 2,
+ "title": {
+  "tr": "Bir ayarı sakla",
+  "en": "Keep a setting"
+ },
+ "summary": {
+  "tr": "Ayar düğmesinin son yeri EEPROM’da saklanır, kart yeniden açılınca geri gelir. Bellek çabuk yıpranmasın diye değer durulunca bir kez yazılır.",
+  "en": "The last place of the knob is kept in the EEPROM and comes back after a restart. It is written once when the value has settled, because the memory wears out."
+ },
+ "parts": {
+  "ids": [
+   "generic/potentiometer",
+   "bourns/3296w",
+   "bourns/pta4543",
+   "seeed/grove-rotary-angle",
+   "seeed/grove-slide-potentiometer"
+  ]
+ },
+ "slots": [
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT"
+  }
+ ],
+ "chips": [
+  "avr"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "EEPROM.h"
+   ],
+   "top": "const int KNOB_PIN = {{KNOB_PIN}};\nconst int SETTING_PLACE = 10;  // bellekteki yeri\nint setting = 0;\nint savedSetting = 0;\nunsigned long settingChanged = 0;",
+   "setup": "Serial.begin({{BAUD}});\nEEPROM.get(SETTING_PLACE, savedSetting);\nif (savedSetting < 0) savedSetting = 0;  // hiç yazılmamış bellek -1 okunur\nSerial.print(\"Kayıtlı ayar: \");\nSerial.println(savedSetting);",
+   "loop": "int turned = analogRead(KNOB_PIN) / 10;\nif (turned != setting) {\n  setting = turned;\n  settingChanged = millis();\n}\nif (setting != savedSetting && millis() - settingChanged > 2000) {  // 2 saniyedir değişmedi\n  savedSetting = setting;\n  EEPROM.put(SETTING_PLACE, savedSetting);\n  Serial.println(\"Kaydedildi\");\n}"
+  },
+  "en": {
+   "include": [
+    "EEPROM.h"
+   ],
+   "top": "const int KNOB_PIN = {{KNOB_PIN}};\nconst int SETTING_PLACE = 10;  // its place in the memory\nint setting = 0;\nint savedSetting = 0;\nunsigned long settingChanged = 0;",
+   "setup": "Serial.begin({{BAUD}});\nEEPROM.get(SETTING_PLACE, savedSetting);\nif (savedSetting < 0) savedSetting = 0;  // memory that was never written reads -1\nSerial.print(\"Saved setting: \");\nSerial.println(savedSetting);",
+   "loop": "int turned = analogRead(KNOB_PIN) / 10;\nif (turned != setting) {\n  setting = turned;\n  settingChanged = millis();\n}\nif (setting != savedSetting && millis() - settingChanged > 2000) {  // no change for 2 seconds\n  savedSetting = setting;\n  EEPROM.put(SETTING_PLACE, savedSetting);\n  Serial.println(\"Saved\");\n}"
+  }
+ }
+}

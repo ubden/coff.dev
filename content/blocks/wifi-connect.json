@@ -1,0 +1,56 @@
+{
+ "id": "wifi-connect",
+ "topic": "radio",
+ "order": 1,
+ "title": {
+  "tr": "WiFi ağına bağlan",
+  "en": "Join a WiFi network"
+ },
+ "summary": {
+  "tr": "Kart evdeki WiFi ağına bağlanır ve adresini yazar. Program bağlanana kadar bekler.",
+  "en": "The board joins the WiFi at home and prints its address. The program waits until it is connected."
+ },
+ "chips": [
+  "esp32",
+  "esp8266",
+  "rp2040"
+ ],
+ "own": [
+  "WIFI_NAME",
+  "WIFI_PASSWORD"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "WiFi.h"
+   ],
+   "top": "const char* WIFI_NAME = \"Coff-WiFi\";     // kendi ağının adı\nconst char* WIFI_PASSWORD = \"coffcoff\";  // ve parolası",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.begin(WIFI_NAME, WIFI_PASSWORD);\nwhile (WiFi.status() != WL_CONNECTED) {  // bağlanana kadar bekle\n  delay(250);\n  Serial.print(\".\");\n}\nSerial.println();\nSerial.println(WiFi.localIP());  // kartın adresi"
+  },
+  "en": {
+   "include": [
+    "WiFi.h"
+   ],
+   "top": "const char* WIFI_NAME = \"Coff-WiFi\";     // the name of your network\nconst char* WIFI_PASSWORD = \"coffcoff\";  // and its password",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.begin(WIFI_NAME, WIFI_PASSWORD);\nwhile (WiFi.status() != WL_CONNECTED) {  // wait until it is connected\n  delay(250);\n  Serial.print(\".\");\n}\nSerial.println();\nSerial.println(WiFi.localIP());  // the address of the board"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "network",
+    "time"
+   ],
+   "top": "WIFI_NAME = \"Coff-WiFi\"     # kendi ağının adı\nWIFI_PASSWORD = \"coffcoff\"  # ve parolası\nwifi = network.WLAN(network.STA_IF)",
+   "setup": "wifi.active(True)\nwifi.connect(WIFI_NAME, WIFI_PASSWORD)\nwhile not wifi.isconnected():  # bağlanana kadar bekle\n    time.sleep_ms(250)\nprint(wifi.ifconfig()[0])  # kartın adresi"
+  },
+  "en": {
+   "include": [
+    "network",
+    "time"
+   ],
+   "top": "WIFI_NAME = \"Coff-WiFi\"     # the name of your network\nWIFI_PASSWORD = \"coffcoff\"  # and its password\nwifi = network.WLAN(network.STA_IF)",
+   "setup": "wifi.active(True)\nwifi.connect(WIFI_NAME, WIFI_PASSWORD)\nwhile not wifi.isconnected():  # wait until it is connected\n    time.sleep_ms(250)\nprint(wifi.ifconfig()[0])  # the address of the board"
+  }
+ }
+}

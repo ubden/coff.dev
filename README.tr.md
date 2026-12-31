@@ -145,8 +145,8 @@ Sonra yazdığı adresi aç. Kendi penceresinde açılan program için [docs/rel
 | `packages/canvas/`, `packages/world3d/` | Çizim olarak ve 3D masa, robotun yürüdüğü yer |
 | `firmware/` | Gerçek kartın pinlerini gösteren Arduino kütüphanesi |
 | `boards/`, `parts/` | Her ürün için bir klasör: değerler, kaynaklar, çizim |
-| `content/` | Örnekler, kitler, arıza sözlüğü |
-| `docs/` | [Parça](docs/item-format.md) ve [örnek](docs/lesson-format.md) dosyası nasıl yazılır, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
+| `content/` | Örnekler, hazır bloklar, kitler, arıza sözlüğü |
+| `docs/` | [Parça](docs/item-format.md), [örnek](docs/lesson-format.md) ve [hazır blok](docs/block-format.md) dosyası nasıl yazılır, [sürüm](docs/releasing.md) nasıl çıkar (İngilizce) |
 | `data/` | Aday kart ve parçalar, henüz doğrulanmadı |
 | `site/` | Projenin [tanıtım sayfası](https://ubden.github.io/coff.dev/); `npm run site` yazar |
 | `tools/` | Denetimler ve yardımcı betikler |

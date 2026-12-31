@@ -1,0 +1,68 @@
+{
+ "id": "tft-st7789",
+ "topic": "display",
+ "order": 14,
+ "title": {
+  "tr": "Renkli ekran ST7789",
+  "en": "Colour screen ST7789"
+ },
+ "summary": {
+  "tr": "Renkli IPS ekranda bir yazı ve bir çerçeve çıkar. Verisi SPI pinlerinden gider.",
+  "en": "Text and a frame appear on the colour IPS screen. Its data goes over the SPI pins."
+ },
+ "parts": {
+  "works": "st7789",
+  "ids": [
+   "adafruit/st7789-tft-13"
+  ]
+ },
+ "slots": [
+  {
+   "name": "TFT_CS",
+   "title": {
+    "tr": "CS",
+    "en": "CS"
+   },
+   "can": "digital",
+   "part": "select"
+  },
+  {
+   "name": "TFT_DC",
+   "title": {
+    "tr": "DC (komut ya da veri)",
+    "en": "DC (order or data)"
+   },
+   "can": "digital",
+   "part": "command"
+  },
+  {
+   "name": "TFT_RST",
+   "title": {
+    "tr": "RST (sıfırlama)",
+    "en": "RST (reset)"
+   },
+   "can": "digital",
+   "part": "reset"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "SPI.h",
+    "Adafruit_GFX.h",
+    "Adafruit_ST7789.h"
+   ],
+   "top": "const int TFT_CS = {{TFT_CS}};\nconst int TFT_DC = {{TFT_DC}};\nconst int TFT_RST = {{TFT_RST}};\nAdafruit_ST7789 tft(TFT_CS, TFT_DC, TFT_RST);",
+   "setup": "tft.init({{WIDTH:240}}, {{HEIGHT:240}});  // ekranın eni ve boyu, nokta olarak\ntft.setRotation(1);  // yan yatmış ekran\ntft.fillScreen(ST77XX_BLACK);\ntft.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);  // yazı ve arkası\ntft.setTextSize(2);\ntft.setCursor(8, 8);\ntft.print(\"Merhaba\");\ntft.drawRect(8, 32, 60, 20, ST77XX_CYAN);"
+  },
+  "en": {
+   "include": [
+    "SPI.h",
+    "Adafruit_GFX.h",
+    "Adafruit_ST7789.h"
+   ],
+   "top": "const int TFT_CS = {{TFT_CS}};\nconst int TFT_DC = {{TFT_DC}};\nconst int TFT_RST = {{TFT_RST}};\nAdafruit_ST7789 tft(TFT_CS, TFT_DC, TFT_RST);",
+   "setup": "tft.init({{WIDTH:240}}, {{HEIGHT:240}});  // width and height of the screen in dots\ntft.setRotation(1);  // the screen lies on its side\ntft.fillScreen(ST77XX_BLACK);\ntft.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);  // the text and what is behind it\ntft.setTextSize(2);\ntft.setCursor(8, 8);\ntft.print(\"Hello\");\ntft.drawRect(8, 32, 60, 20, ST77XX_CYAN);"
+  }
+ }
+}

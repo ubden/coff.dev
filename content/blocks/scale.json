@@ -1,0 +1,57 @@
+{
+ "id": "scale",
+ "topic": "sense",
+ "order": 34,
+ "title": {
+  "tr": "HX711 ile terazi",
+  "en": "A scale with an HX711"
+ },
+ "summary": {
+  "tr": "Yük hücresinin üzerindeki ağırlığı gram olarak yazar. Açılışta terazi boş dursun. Bildiğin bir ağırlıkla SCALE sayısını ayarla.",
+  "en": "It prints the weight on the load cell in grams. Leave the scale empty at the start. Set SCALE with a weight that you know."
+ },
+ "parts": {
+  "works": "hx711",
+  "ids": [
+   "generic/hx711-module"
+  ]
+ },
+ "slots": [
+  {
+   "name": "WEIGHT_DATA",
+   "title": {
+    "tr": "DT (veri)",
+    "en": "DT (data)"
+   },
+   "can": "digital",
+   "part": "data"
+  },
+  {
+   "name": "WEIGHT_CLOCK",
+   "title": {
+    "tr": "SCK (saat)",
+    "en": "SCK (clock)"
+   },
+   "can": "digital",
+   "part": "clock"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "HX711.h"
+   ],
+   "top": "const int WEIGHT_DATA = {{WEIGHT_DATA}};\nconst int WEIGHT_CLOCK = {{WEIGHT_CLOCK}};\nconst float SCALE = 430;  // bir gram kaç birim?\nHX711 scale;",
+   "setup": "Serial.begin({{BAUD}});\nscale.begin(WEIGHT_DATA, WEIGHT_CLOCK);\nscale.set_scale(SCALE);\nscale.tare();  // şimdiki ağırlık 0 sayılsın",
+   "loop": "if (scale.is_ready()) {  // yeni ölçüm var mı? Saniyede 10 tane gelir.\n  Serial.print(\"Ağırlık g: \");\n  Serial.println(scale.get_units(), 1);\n}"
+  },
+  "en": {
+   "include": [
+    "HX711.h"
+   ],
+   "top": "const int WEIGHT_DATA = {{WEIGHT_DATA}};\nconst int WEIGHT_CLOCK = {{WEIGHT_CLOCK}};\nconst float SCALE = 430;  // how many units is one gram?\nHX711 scale;",
+   "setup": "Serial.begin({{BAUD}});\nscale.begin(WEIGHT_DATA, WEIGHT_CLOCK);\nscale.set_scale(SCALE);\nscale.tare();  // the weight now counts as 0",
+   "loop": "if (scale.is_ready()) {  // is there a new value? 10 come in a second.\n  Serial.print(\"Weight g: \");\n  Serial.println(scale.get_units(), 1);\n}"
+  }
+ }
+}

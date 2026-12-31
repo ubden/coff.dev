@@ -1,0 +1,64 @@
+{
+ "id": "neopixel-color",
+ "topic": "light",
+ "order": 8,
+ "title": {
+  "tr": "Renkli ışıkları tek renk yak",
+  "en": "One colour on NeoPixel lights"
+ },
+ "summary": {
+  "tr": "Bütün ışıklar seçtiğin renkte yanar. Üç sayı kırmızı, yeşil ve mavinin miktarıdır.",
+  "en": "All lights shine in the colour you choose. The three numbers are the amounts of red, green and blue."
+ },
+ "parts": {
+  "works": "ws2812",
+  "ids": [
+   "adafruit/neopixel-stick-8"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LIGHTS_PIN",
+   "title": {
+    "tr": "Renkli ışıkların girişi",
+    "en": "Data line of the lights"
+   },
+   "can": "digital",
+   "part": "data"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Adafruit_NeoPixel.h"
+   ],
+   "top": "const int LIGHTS_PIN = {{LIGHTS_PIN}};\nconst int LIGHT_COUNT = {{LIGHTS:8}};  // kaç ışık var?\nAdafruit_NeoPixel lights(LIGHT_COUNT, LIGHTS_PIN, NEO_GRB + NEO_KHZ800);",
+   "setup": "lights.begin();\nlights.setBrightness(60);  // 0 ile 255 arası; hepsi tam parlarsa çok akım çeker\nlights.fill(lights.Color(0, 120, 255));  // kırmızı, yeşil, mavi\nlights.show();                           // renkler ancak şimdi görünür"
+  },
+  "en": {
+   "include": [
+    "Adafruit_NeoPixel.h"
+   ],
+   "top": "const int LIGHTS_PIN = {{LIGHTS_PIN}};\nconst int LIGHT_COUNT = {{LIGHTS:8}};  // how many lights are there?\nAdafruit_NeoPixel lights(LIGHT_COUNT, LIGHTS_PIN, NEO_GRB + NEO_KHZ800);",
+   "setup": "lights.begin();\nlights.setBrightness(60);  // from 0 to 255; all at full need a lot of current\nlights.fill(lights.Color(0, 120, 255));  // red, green, blue\nlights.show();                           // the colours only appear now"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "neopixel.NeoPixel"
+   ],
+   "top": "LIGHTS_PIN = {{LIGHTS_PIN}}\nLIGHT_COUNT = {{LIGHTS:8}}  # kaç ışık var?\nlights = NeoPixel(Pin(LIGHTS_PIN), LIGHT_COUNT)",
+   "setup": "lights.fill((0, 30, 60))  # kırmızı, yeşil, mavi; küçük sayı az parlar\nlights.write()            # renkler ancak şimdi görünür"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "neopixel.NeoPixel"
+   ],
+   "top": "LIGHTS_PIN = {{LIGHTS_PIN}}\nLIGHT_COUNT = {{LIGHTS:8}}  # how many lights are there?\nlights = NeoPixel(Pin(LIGHTS_PIN), LIGHT_COUNT)",
+   "setup": "lights.fill((0, 30, 60))  # red, green, blue; small numbers shine less\nlights.write()            # the colours only appear now"
+  }
+ }
+}

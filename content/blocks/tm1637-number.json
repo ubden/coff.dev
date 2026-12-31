@@ -1,0 +1,79 @@
+{
+ "id": "tm1637-number",
+ "topic": "display",
+ "order": 8,
+ "title": {
+  "tr": "Dört haneli göstergede sayı",
+  "en": "A number on four digits"
+ },
+ "summary": {
+  "tr": "TM1637 göstergesinde her saniye bir artan bir sayı görünür. number yerine kendi ölçümünü koy.",
+  "en": "The TM1637 display shows a number that grows by one every second. Put your own measurement in place of number."
+ },
+ "parts": {
+  "works": "tm1637",
+  "ids": [
+   "generic/tm1637-4-digit"
+  ]
+ },
+ "slots": [
+  {
+   "name": "CLK_PIN",
+   "title": {
+    "tr": "CLK",
+    "en": "CLK"
+   },
+   "can": "digital",
+   "part": "clock"
+  },
+  {
+   "name": "DIO_PIN",
+   "title": {
+    "tr": "DIO",
+    "en": "DIO"
+   },
+   "can": "digital",
+   "part": "data"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "TM1637Display.h"
+   ],
+   "top": "const int CLK_PIN = {{CLK_PIN}};\nconst int DIO_PIN = {{DIO_PIN}};\nTM1637Display digits(CLK_PIN, DIO_PIN);\nint shownNumber = 0;\nunsigned long lastNumber = 0;",
+   "setup": "digits.setBrightness(4);  // 0 ile 7 arası\ndigits.showNumberDec(shownNumber);",
+   "loop": "if (millis() - lastNumber >= 1000) {\n  lastNumber = millis();\n  shownNumber++;\n  digits.showNumberDec(shownNumber);\n}"
+  },
+  "en": {
+   "include": [
+    "TM1637Display.h"
+   ],
+   "top": "const int CLK_PIN = {{CLK_PIN}};\nconst int DIO_PIN = {{DIO_PIN}};\nTM1637Display digits(CLK_PIN, DIO_PIN);\nint shownNumber = 0;\nunsigned long lastNumber = 0;",
+   "setup": "digits.setBrightness(4);  // from 0 to 7\ndigits.showNumberDec(shownNumber);",
+   "loop": "if (millis() - lastNumber >= 1000) {\n  lastNumber = millis();\n  shownNumber++;\n  digits.showNumberDec(shownNumber);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "tm1637.TM1637",
+    "time"
+   ],
+   "top": "CLK_PIN = {{CLK_PIN}}\nDIO_PIN = {{DIO_PIN}}\ndigits = TM1637(clk=Pin(CLK_PIN), dio=Pin(DIO_PIN))\nshown_number = 0\nlast_number = time.ticks_ms()",
+   "setup": "digits.brightness(4)  # 0 ile 7 arası\ndigits.number(shown_number)",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_number) >= 1000:\n    last_number = time.ticks_ms()\n    shown_number += 1\n    digits.number(shown_number)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "tm1637.TM1637",
+    "time"
+   ],
+   "top": "CLK_PIN = {{CLK_PIN}}\nDIO_PIN = {{DIO_PIN}}\ndigits = TM1637(clk=Pin(CLK_PIN), dio=Pin(DIO_PIN))\nshown_number = 0\nlast_number = time.ticks_ms()",
+   "setup": "digits.brightness(4)  # from 0 to 7\ndigits.number(shown_number)",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_number) >= 1000:\n    last_number = time.ticks_ms()\n    shown_number += 1\n    digits.number(shown_number)"
+  }
+ }
+}

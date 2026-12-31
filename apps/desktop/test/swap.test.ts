@@ -26,9 +26,6 @@ const lessons = readdirSync(resolve(root, 'content/lessons')).flatMap((file) => 
 /** What a person is told for these lessons, and rightly so: pins that are worked out from other numbers or stand in a list, a blue LED at 3.3 V, a display that pulls a line up to 5 V, a joystick that gives 5 V. */
 const TOLD: Record<string, { left?: number[]; fresh?: string[] }> = {
   'binary-counter': { left: [5, 11], fresh: ['led-dim'] },
-  'robot-pid': { left: [8] },
-  'robot-plotter': { left: [8, 9] },
-  'robot-writer': { left: [11, 12] },
   'breathing-light': { fresh: ['led-dim'] },
   'lcd-uptime': { fresh: ['bus-volts'] },
   'alarm-clock': { fresh: ['too-many-volts', 'bus-volts'] },
@@ -37,7 +34,6 @@ const TOLD: Record<string, { left?: number[]; fresh?: string[] }> = {
   'colour-menu': { fresh: ['bus-volts', 'led-dim'] },
   'foggy-window': { fresh: ['led-dim'] },
   'joystick-drawing': { fresh: ['too-many-volts', 'too-many-volts', 'too-many-volts'] },
-  'pico-light-wave': { left: [5] },
   'pocket-calculator': { fresh: ['bus-volts'] },
   'remote-dimmer': { fresh: ['led-dim'] },
   'resistor-tester': { fresh: ['bus-volts'] },

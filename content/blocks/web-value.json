@@ -1,0 +1,80 @@
+{
+ "id": "web-value",
+ "topic": "radio",
+ "order": 4,
+ "title": {
+  "tr": "Ölçümü web sayfasında göster",
+  "en": "Show a measurement on a web page"
+ },
+ "summary": {
+  "tr": "Aynı ağdaki telefondan kartın adresini açınca ölçüm görünür, sayfa üç saniyede bir yenilenir. Kart açılırken WiFi’ye bağlanmayı bekler.",
+  "en": "Open the address of the board on a phone in the same network to see the measurement. The page renews itself every three seconds. At the start the board waits for the WiFi."
+ },
+ "slots": [
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "chips": [
+  "esp32",
+  "esp8266",
+  "rp2040"
+ ],
+ "own": [
+  "WIFI_NAME",
+  "WIFI_PASSWORD"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "WiFi.h",
+    "WebServer.h"
+   ],
+   "top": "const char* WIFI_NAME = \"Coff-WiFi\";     // kendi ağının adı\nconst char* WIFI_PASSWORD = \"coffcoff\";  // ve parolası\nconst int SENSOR_PIN = {{SENSOR_PIN}};\nWebServer server(80);",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.begin(WIFI_NAME, WIFI_PASSWORD);\nwhile (WiFi.status() != WL_CONNECTED) {  // bağlanana kadar bekle\n  delay(250);\n  Serial.print(\".\");\n}\nSerial.println();\nSerial.println(WiFi.localIP());  // kartın adresi\nserver.on(\"{{PATH}}\", showValue);\nserver.begin();",
+   "loop": "server.handleClient();  // telefondan istek geldi mi?",
+   "below": "void showValue() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='3'>\";  // 3 saniyede bir yenile\n  page += \"<h1>Ölçüm: \" + String(analogRead(SENSOR_PIN)) + \"</h1>\";\n  server.send(200, \"text/html\", page);\n}"
+  },
+  "en": {
+   "include": [
+    "WiFi.h",
+    "WebServer.h"
+   ],
+   "top": "const char* WIFI_NAME = \"Coff-WiFi\";     // the name of your network\nconst char* WIFI_PASSWORD = \"coffcoff\";  // and its password\nconst int SENSOR_PIN = {{SENSOR_PIN}};\nWebServer server(80);",
+   "setup": "Serial.begin({{BAUD}});\nWiFi.begin(WIFI_NAME, WIFI_PASSWORD);\nwhile (WiFi.status() != WL_CONNECTED) {  // wait until it is connected\n  delay(250);\n  Serial.print(\".\");\n}\nSerial.println();\nSerial.println(WiFi.localIP());  // the address of the board\nserver.on(\"{{PATH}}\", showValue);\nserver.begin();",
+   "loop": "server.handleClient();  // has the phone asked for something?",
+   "below": "void showValue() {\n  String page = \"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\";\n  page += \"<meta http-equiv='refresh' content='3'>\";  // again every 3 seconds\n  page += \"<h1>Measurement: \" + String(analogRead(SENSOR_PIN)) + \"</h1>\";\n  server.send(200, \"text/html\", page);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "network",
+    "socket",
+    "time",
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "WIFI_NAME = \"Coff-WiFi\"     # kendi ağının adı\nWIFI_PASSWORD = \"coffcoff\"  # ve parolası\nwifi = network.WLAN(network.STA_IF)\nSENSOR_PIN = {{SENSOR_PIN}}\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})",
+   "setup": "wifi.active(True)\nwifi.connect(WIFI_NAME, WIFI_PASSWORD)\nwhile not wifi.isconnected():  # bağlanana kadar bekle\n    time.sleep_ms(250)\nprint(wifi.ifconfig()[0])  # kartın adresi\ndoor = socket.socket()\ndoor.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\ndoor.bind((\"0.0.0.0\", 80))  # web sayfalarının kapısı 80\ndoor.listen(2)\ndoor.setblocking(False)     # kimse yoksa bekleme",
+   "loop": "try:\n    phone, who = door.accept()\n    phone.settimeout(1)  # bağlanıp susan telefonu en çok 1 saniye bekle\n    phone.recv(512)\nexcept OSError:\n    phone = None  # kimse yok\nif phone:\n    phone.send(\"HTTP/1.0 200 OK\\r\\nContent-Type: text/html\\r\\n\\r\\n\")\n    phone.send(\"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\")\n    phone.send(\"<meta http-equiv='refresh' content='3'>\")\n    phone.send(\"<h1>Ölçüm: {}</h1>\".format(sensor.read_u16()))\n    phone.close()"
+  },
+  "en": {
+   "include": [
+    "network",
+    "socket",
+    "time",
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "WIFI_NAME = \"Coff-WiFi\"     # the name of your network\nWIFI_PASSWORD = \"coffcoff\"  # and its password\nwifi = network.WLAN(network.STA_IF)\nSENSOR_PIN = {{SENSOR_PIN}}\nsensor = ADC(Pin(SENSOR_PIN){{FULL_RANGE}})",
+   "setup": "wifi.active(True)\nwifi.connect(WIFI_NAME, WIFI_PASSWORD)\nwhile not wifi.isconnected():  # wait until it is connected\n    time.sleep_ms(250)\nprint(wifi.ifconfig()[0])  # the address of the board\ndoor = socket.socket()\ndoor.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\ndoor.bind((\"0.0.0.0\", 80))  # web pages use door number 80\ndoor.listen(2)\ndoor.setblocking(False)     # do not wait when nobody is there",
+   "loop": "try:\n    phone, who = door.accept()\n    phone.settimeout(1)  # a phone that says nothing: wait 1 second at most\n    phone.recv(512)\nexcept OSError:\n    phone = None  # nobody is there\nif phone:\n    phone.send(\"HTTP/1.0 200 OK\\r\\nContent-Type: text/html\\r\\n\\r\\n\")\n    phone.send(\"<!doctype html><meta charset='utf-8'><meta name='viewport' content='width=device-width'>\")\n    phone.send(\"<meta http-equiv='refresh' content='3'>\")\n    phone.send(\"<h1>Measurement: {}</h1>\".format(sensor.read_u16()))\n    phone.close()"
+  }
+ }
+}

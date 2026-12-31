@@ -1,0 +1,64 @@
+{
+ "id": "fade",
+ "topic": "light",
+ "order": 2,
+ "title": {
+  "tr": "Işığı yavaşça aç ve kıs",
+  "en": "Fade a light"
+ },
+ "summary": {
+  "tr": "Işık nefes alır gibi yavaşça parlar ve söner. PWM yapabilen bir pin ister.",
+  "en": "The light slowly gets brighter and darker, like breathing. It needs a pin with PWM."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm",
+   "seeed/grove-led"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "pwm",
+   "part": "A | SIG"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int LED_PIN = {{LED_PIN}};\nconst unsigned long BREATH_TIME = 3000;  // bir nefes, milisaniye",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "// Dalga 0 ile 1 arasında gider gelir, geçişi yumuşatır.\nfloat wave = (1 - cos(millis() % BREATH_TIME * TWO_PI / BREATH_TIME)) / 2;\nanalogWrite(LED_PIN, wave * 255);"
+  },
+  "en": {
+   "top": "const int LED_PIN = {{LED_PIN}};\nconst unsigned long BREATH_TIME = 3000;  // one breath, in milliseconds",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "// The wave goes from 0 to 1 and back, that makes it smooth.\nfloat wave = (1 - cos(millis() % BREATH_TIME * TWO_PI / BREATH_TIME)) / 2;\nanalogWrite(LED_PIN, wave * 255);"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time",
+    "math"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\nBREATH_TIME = 3000  # bir nefes, milisaniye\nglow = PWM(Pin(LED_PIN), freq=1000)",
+   "loop": "# Dalga 0 ile 1 arasında gider gelir, geçişi yumuşatır.\nwave = (1 - math.cos(time.ticks_ms() % BREATH_TIME * 2 * math.pi / BREATH_TIME)) / 2\nglow.duty_u16(int(wave * 255) * 257)  # 255 basamak, sonuncusu 65535"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time",
+    "math"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\nBREATH_TIME = 3000  # one breath, in milliseconds\nglow = PWM(Pin(LED_PIN), freq=1000)",
+   "loop": "# The wave goes from 0 to 1 and back, that makes it smooth.\nwave = (1 - math.cos(time.ticks_ms() % BREATH_TIME * 2 * math.pi / BREATH_TIME)) / 2\nglow.duty_u16(int(wave * 255) * 257)  # 255 steps, the last one is 65535"
+  }
+ }
+}

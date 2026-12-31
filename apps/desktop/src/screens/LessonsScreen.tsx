@@ -8,7 +8,7 @@ import { FACETS, findLessons, SORTS, sortLessons, type Facet, type Listed, type 
 import { highlight } from '../highlight.ts';
 import { EMPTY, isFiltered, pagesOf, PER, readView, withPer, withPick, writeView, type View } from '../lesson-pages.ts';
 import { Button, CopyButton } from '../parts/Button.tsx';
-import { Ink } from '../parts/Editor.tsx';
+import { Ink } from '../code/Ink.tsx';
 import { ExampleFilters, PickedFilters } from '../parts/ExampleFilters.tsx';
 import { Linked, LinkScope } from '../parts/Linked.tsx';
 import { LessonCards } from '../parts/LessonCards.tsx';
@@ -195,8 +195,8 @@ function LessonPage({ lesson, listed }: { lesson: Lesson; listed: Listed | undef
             </p>
           )}
           <div className="actions">
-            <Button look="main" icon="wire" label={text(T.startLesson)} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
-            {code && <Button icon="swap" label={text(SWAP.lesson)} onClick={() => (wantSwap(), void openProject({ ...structuredClone(project), name: text(lesson.title) }))} />}
+            <Button look="main" icon="wire" label={text(T.startLesson)} disabled={!ready} onClick={() => void openProject({ ...structuredClone(project), name: text(lesson.title) })} />
+            {code && <Button icon="swap" label={text(SWAP.lesson)} disabled={!ready} onClick={() => (wantSwap(), void openProject({ ...structuredClone(project), name: text(lesson.title) }))} />}
           </div>
           {ready && (
             <p className="need-line">

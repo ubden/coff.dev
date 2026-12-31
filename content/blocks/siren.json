@@ -1,0 +1,62 @@
+{
+ "id": "siren",
+ "topic": "sound",
+ "order": 3,
+ "title": {
+  "tr": "Siren",
+  "en": "Siren"
+ },
+ "summary": {
+  "tr": "Ses durmadan incelir ve kalınlaşır. Pasif buzzer ister.",
+  "en": "The sound keeps going up and down. It needs a passive buzzer."
+ },
+ "parts": {
+  "ids": [
+   "generic/buzzer-passive",
+   "generic/speaker-8ohm"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BUZZER_PIN",
+   "title": {
+    "tr": "Buzzer",
+    "en": "Buzzer"
+   },
+   "can": "digital",
+   "part": "+ | -"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\nunsigned long lastSiren = 0;",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "if (millis() - lastSiren >= 10) {\n  lastSiren = millis();\n  int turn = millis() % 1000;                      // bir saniyede bir tur\n  int height = turn < 500 ? turn : 1000 - turn;    // önce çıkar, sonra iner\n  tone(BUZZER_PIN, 600 + height);\n}"
+  },
+  "en": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\nunsigned long lastSiren = 0;",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);",
+   "loop": "if (millis() - lastSiren >= 10) {\n  lastSiren = millis();\n  int turn = millis() % 1000;                      // one round a second\n  int height = turn < 500 ? turn : 1000 - turn;    // first up, then down\n  tone(BUZZER_PIN, 600 + height);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nbuzzer = PWM(Pin(BUZZER_PIN), freq=1000, duty_u16=32768)\nlast_siren = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_siren) >= 10:\n    last_siren = time.ticks_ms()\n    turn = time.ticks_ms() % 1000                    # bir saniyede bir tur\n    height = turn if turn < 500 else 1000 - turn     # önce çıkar, sonra iner\n    buzzer.freq(600 + height)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM",
+    "time"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nbuzzer = PWM(Pin(BUZZER_PIN), freq=1000, duty_u16=32768)\nlast_siren = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_siren) >= 10:\n    last_siren = time.ticks_ms()\n    turn = time.ticks_ms() % 1000                    # one round a second\n    height = turn if turn < 500 else 1000 - turn     # first up, then down\n    buzzer.freq(600 + height)"
+  }
+ }
+}

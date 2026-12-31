@@ -1,0 +1,77 @@
+{
+ "id": "tm1637-timer",
+ "topic": "display",
+ "order": 9,
+ "title": {
+  "tr": "Dakika ve saniye göstergesi",
+  "en": "Minutes and seconds on four digits"
+ },
+ "summary": {
+  "tr": "TM1637 göstergesi programın kaç dakikadır ve saniyedir çalıştığını gösterir, ortadaki iki nokta yanıp söner.",
+  "en": "The TM1637 display shows for how many minutes and seconds the program has been running. The two dots in the middle blink."
+ },
+ "parts": {
+  "works": "tm1637",
+  "ids": [
+   "generic/tm1637-4-digit"
+  ]
+ },
+ "slots": [
+  {
+   "name": "CLK_PIN",
+   "title": {
+    "tr": "CLK",
+    "en": "CLK"
+   },
+   "can": "digital",
+   "part": "clock"
+  },
+  {
+   "name": "DIO_PIN",
+   "title": {
+    "tr": "DIO",
+    "en": "DIO"
+   },
+   "can": "digital",
+   "part": "data"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "TM1637Display.h"
+   ],
+   "top": "const int CLK_PIN = {{CLK_PIN}};\nconst int DIO_PIN = {{DIO_PIN}};\nTM1637Display digits(CLK_PIN, DIO_PIN);\nunsigned long lastDigits = 0;",
+   "setup": "digits.setBrightness(4);  // 0 ile 7 arası",
+   "loop": "if (millis() - lastDigits >= 500) {\n  lastDigits = millis();\n  unsigned long total = millis() / 1000;\n  int number = total / 60 % 100 * 100 + total % 60;    // 3 dakika 25 saniye için 325\n  byte dots = millis() % 1000 < 500 ? 0b01000000 : 0;  // iki noktanın biti\n  digits.showNumberDecEx(number, dots, true);\n}"
+  },
+  "en": {
+   "include": [
+    "TM1637Display.h"
+   ],
+   "top": "const int CLK_PIN = {{CLK_PIN}};\nconst int DIO_PIN = {{DIO_PIN}};\nTM1637Display digits(CLK_PIN, DIO_PIN);\nunsigned long lastDigits = 0;",
+   "setup": "digits.setBrightness(4);  // from 0 to 7",
+   "loop": "if (millis() - lastDigits >= 500) {\n  lastDigits = millis();\n  unsigned long total = millis() / 1000;\n  int number = total / 60 % 100 * 100 + total % 60;    // 325 for 3 minutes 25 seconds\n  byte dots = millis() % 1000 < 500 ? 0b01000000 : 0;  // the bit of the two dots\n  digits.showNumberDecEx(number, dots, true);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "tm1637.TM1637",
+    "time"
+   ],
+   "top": "CLK_PIN = {{CLK_PIN}}\nDIO_PIN = {{DIO_PIN}}\ndigits = TM1637(clk=Pin(CLK_PIN), dio=Pin(DIO_PIN))\nlast_digits = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_digits) >= 500:\n    last_digits = time.ticks_ms()\n    total = time.ticks_ms() // 1000\n    digits.numbers(total // 60 % 100, total % 60, time.ticks_ms() % 1000 < 500)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "tm1637.TM1637",
+    "time"
+   ],
+   "top": "CLK_PIN = {{CLK_PIN}}\nDIO_PIN = {{DIO_PIN}}\ndigits = TM1637(clk=Pin(CLK_PIN), dio=Pin(DIO_PIN))\nlast_digits = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_digits) >= 500:\n    last_digits = time.ticks_ms()\n    total = time.ticks_ms() // 1000\n    digits.numbers(total // 60 % 100, total % 60, time.ticks_ms() % 1000 < 500)"
+  }
+ }
+}

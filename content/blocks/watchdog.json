@@ -1,0 +1,50 @@
+{
+ "id": "watchdog",
+ "topic": "power",
+ "order": 4,
+ "title": {
+  "tr": "Bekçi: takılırsa yeniden başlat",
+  "en": "Watchdog: restart when it hangs"
+ },
+ "summary": {
+  "tr": "Program iki saniye boyunca bekçiye haber vermezse kart yeniden başlar. Uzun beklemeleri kısalt.",
+  "en": "The board restarts when the program does not report to the watchdog for two seconds. Make long waits shorter."
+ },
+ "chips": [
+  "avr",
+  "esp32",
+  "rp2040"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "avr/wdt.h"
+   ],
+   "setup": "wdt_enable(WDTO_2S);  // 2 saniye",
+   "loop": "wdt_reset();  // ben çalışıyorum"
+  },
+  "en": {
+   "include": [
+    "avr/wdt.h"
+   ],
+   "setup": "wdt_enable(WDTO_2S);  // 2 seconds",
+   "loop": "wdt_reset();  // I am still working"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.WDT"
+   ],
+   "top": "watchdog = WDT(timeout=2000)  # 2 saniye",
+   "loop": "watchdog.feed()  # ben çalışıyorum"
+  },
+  "en": {
+   "include": [
+    "machine.WDT"
+   ],
+   "top": "watchdog = WDT(timeout=2000)  # 2 seconds",
+   "loop": "watchdog.feed()  # I am still working"
+  }
+ }
+}

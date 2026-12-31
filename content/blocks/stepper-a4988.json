@@ -1,0 +1,75 @@
+{
+ "id": "stepper-a4988",
+ "topic": "move",
+ "order": 10,
+ "title": {
+  "tr": "Adım motoru, A4988 ile",
+  "en": "Stepper motor with an A4988"
+ },
+ "summary": {
+  "tr": "Motor bir tam tur atar, sonra geri döner. DRV8825, TMC2209 ve TB6600 ile de çalışır. Sürücünün akımını önceden ayarla.",
+  "en": "The motor makes a full turn and then turns back. It works with DRV8825, TMC2209 and TB6600 too. Set the current of the driver first."
+ },
+ "parts": {
+  "works": "step-driver",
+  "ids": [
+   "pololu/a4988-carrier"
+  ]
+ },
+ "slots": [
+  {
+   "name": "STEP_PIN",
+   "title": {
+    "tr": "STEP (adım)",
+    "en": "STEP (steps)"
+   },
+   "can": "digital",
+   "part": "step"
+  },
+  {
+   "name": "DIR_PIN",
+   "title": {
+    "tr": "DIR (yön)",
+    "en": "DIR (direction)"
+   },
+   "can": "digital",
+   "part": "direction"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "AccelStepper.h"
+   ],
+   "top": "const int STEP_PIN = {{STEP_PIN}};\nconst int DIR_PIN = {{DIR_PIN}};\nconst long FULL_TURN = 200;  // çoğu motor bir turda 200 adım atar\nAccelStepper stepper(AccelStepper::DRIVER, STEP_PIN, DIR_PIN);",
+   "setup": "stepper.setMaxSpeed(400);       // saniyede en çok 400 adım\nstepper.setAcceleration(400);\nstepper.moveTo(FULL_TURN);",
+   "loop": "if (stepper.distanceToGo() == 0) {\n  stepper.moveTo(stepper.currentPosition() == 0 ? FULL_TURN : 0);  // vardı, geri dön\n}\nstepper.run();  // zamanı geldiyse bir adım at; her turda çağır"
+  },
+  "en": {
+   "include": [
+    "AccelStepper.h"
+   ],
+   "top": "const int STEP_PIN = {{STEP_PIN}};\nconst int DIR_PIN = {{DIR_PIN}};\nconst long FULL_TURN = 200;  // most motors make 200 steps in a turn\nAccelStepper stepper(AccelStepper::DRIVER, STEP_PIN, DIR_PIN);",
+   "setup": "stepper.setMaxSpeed(400);       // at most 400 steps a second\nstepper.setAcceleration(400);\nstepper.moveTo(FULL_TURN);",
+   "loop": "if (stepper.distanceToGo() == 0) {\n  stepper.moveTo(stepper.currentPosition() == 0 ? FULL_TURN : 0);  // it is there, go back\n}\nstepper.run();  // makes a step when it is time; call it in every round"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "STEP_PIN = {{STEP_PIN}}\nDIR_PIN = {{DIR_PIN}}\nFULL_TURN = 200  # çoğu motor bir turda 200 adım atar\nstep = Pin(STEP_PIN, Pin.OUT)\ndirection = Pin(DIR_PIN, Pin.OUT)\nsteps_left = FULL_TURN\nlast_step = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_step) >= 5:  # iki adım arası 5 milisaniye\n    last_step = time.ticks_ms()\n    step.on()\n    time.sleep_us(5)\n    step.off()\n    steps_left -= 1\n    if steps_left == 0:  # vardı, geri dön\n        steps_left = FULL_TURN\n        direction.value(not direction.value())"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "STEP_PIN = {{STEP_PIN}}\nDIR_PIN = {{DIR_PIN}}\nFULL_TURN = 200  # most motors make 200 steps in a turn\nstep = Pin(STEP_PIN, Pin.OUT)\ndirection = Pin(DIR_PIN, Pin.OUT)\nsteps_left = FULL_TURN\nlast_step = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_step) >= 5:  # 5 milliseconds between two steps\n    last_step = time.ticks_ms()\n    step.on()\n    time.sleep_us(5)\n    step.off()\n    steps_left -= 1\n    if steps_left == 0:  # it is there, go back\n        steps_left = FULL_TURN\n        direction.value(not direction.value())"
+  }
+ }
+}

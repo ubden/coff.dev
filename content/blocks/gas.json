@@ -1,0 +1,61 @@
+{
+ "id": "gas",
+ "topic": "sense",
+ "order": 29,
+ "title": {
+  "tr": "Gaz ve dumanı fark et",
+  "en": "Notice gas and smoke"
+ },
+ "summary": {
+  "tr": "MQ-2 sensörünün değeri sınırı geçince uyarır. Sensör ilk dakikalarda ısınır, sayılar o sırada düşer.",
+  "en": "It warns when the MQ-2 sensor goes over the limit. The sensor warms up in the first minutes and the numbers fall meanwhile."
+ },
+ "parts": {
+  "ids": [
+   "generic/mq-2-module"
+  ]
+ },
+ "slots": [
+  {
+   "name": "GAS_PIN",
+   "title": {
+    "tr": "Analog çıkış (AO)",
+    "en": "Analog output (AO)"
+   },
+   "can": "analog",
+   "part": "AO"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int GAS_PIN = {{GAS_PIN}};\nunsigned long lastGas = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastGas >= 300) {\n  lastGas = millis();\n  const int GAS_LIMIT = {{ANALOG_MAX}} * 0.4;  // temiz havadaki değerin biraz üstü\n  int smoke = analogRead(GAS_PIN);\n  Serial.print(\"Gaz: \");\n  Serial.println(smoke);\n  if (smoke > GAS_LIMIT) {\n    Serial.println(\"Dikkat, sınır aşıldı\");\n  }\n}"
+  },
+  "en": {
+   "top": "const int GAS_PIN = {{GAS_PIN}};\nunsigned long lastGas = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastGas >= 300) {\n  lastGas = millis();\n  const int GAS_LIMIT = {{ANALOG_MAX}} * 0.4;  // a little above the value in clean air\n  int smoke = analogRead(GAS_PIN);\n  Serial.print(\"Gas: \");\n  Serial.println(smoke);\n  if (smoke > GAS_LIMIT) {\n    Serial.println(\"Careful, over the limit\");\n  }\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "GAS_PIN = {{GAS_PIN}}\ngas = ADC(Pin(GAS_PIN){{FULL_RANGE}})\nlast_gas = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_gas) >= 300:\n    last_gas = time.ticks_ms()\n    smoke = gas.read_u16()\n    print(\"Gaz:\", smoke)\n    if smoke > 26000:  # temiz havadaki değerin biraz üstü\n        print(\"Dikkat, sınır aşıldı\")"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "GAS_PIN = {{GAS_PIN}}\ngas = ADC(Pin(GAS_PIN){{FULL_RANGE}})\nlast_gas = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_gas) >= 300:\n    last_gas = time.ticks_ms()\n    smoke = gas.read_u16()\n    print(\"Gas:\", smoke)\n    if smoke > 26000:  # a little above the value in clean air\n        print(\"Careful, over the limit\")"
+  }
+ }
+}

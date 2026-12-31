@@ -1,0 +1,59 @@
+{
+ "id": "color-sensor",
+ "topic": "sense",
+ "order": 36,
+ "title": {
+  "tr": "Rengi tanı",
+  "en": "Tell a colour"
+ },
+ "summary": {
+  "tr": "TCS34725 önündeki şeyin kırmızı, yeşil ya da mavi olduğunu söyler.",
+  "en": "The TCS34725 tells whether the thing in front of it is red, green or blue."
+ },
+ "parts": {
+  "works": "tcs34725",
+  "ids": [
+   "adafruit/tcs34725-breakout"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "Adafruit_TCS34725.h"
+   ],
+   "top": "Adafruit_TCS34725 colorEye(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);\nunsigned long lastColor = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (!colorEye.begin()) {\n  Serial.println(\"TCS34725 bulunamadı, kabloları denetle\");\n}",
+   "loop": "if (millis() - lastColor >= 500) {\n  lastColor = millis();\n  uint16_t red, green, blue, clear;\n  colorEye.getRawData(&red, &green, &blue, &clear);\n  if (red > green && red > blue) {\n    Serial.println(\"Kırmızı\");\n  } else if (green > blue) {\n    Serial.println(\"Yeşil\");\n  } else {\n    Serial.println(\"Mavi\");\n  }\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "Adafruit_TCS34725.h"
+   ],
+   "top": "Adafruit_TCS34725 colorEye(TCS34725_INTEGRATIONTIME_50MS, TCS34725_GAIN_4X);\nunsigned long lastColor = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (!colorEye.begin()) {\n  Serial.println(\"No TCS34725 found, check the wires\");\n}",
+   "loop": "if (millis() - lastColor >= 500) {\n  lastColor = millis();\n  uint16_t red, green, blue, clear;\n  colorEye.getRawData(&red, &green, &blue, &clear);\n  if (red > green && red > blue) {\n    Serial.println(\"Red\");\n  } else if (green > blue) {\n    Serial.println(\"Green\");\n  } else {\n    Serial.println(\"Blue\");\n  }\n}"
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "ina219",
+ "topic": "sense",
+ "order": 37,
+ "title": {
+  "tr": "Akım ve gerilim ölç",
+  "en": "Measure current and voltage"
+ },
+ "summary": {
+  "tr": "INA219 bir devrenin gerilimini ve çektiği akımı yazar.",
+  "en": "The INA219 prints the voltage of a circuit and the current it takes."
+ },
+ "parts": {
+  "works": "ina219",
+  "ids": [
+   "adafruit/ina219-breakout"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "Adafruit_INA219.h"
+   ],
+   "top": "Adafruit_INA219 powerMeter({{ADDRESS:0x40}});\nunsigned long lastPower = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (!powerMeter.begin()) {\n  Serial.println(\"INA219 bulunamadı, kabloları denetle\");\n}",
+   "loop": "if (millis() - lastPower >= 500) {\n  lastPower = millis();\n  Serial.print(\"Gerilim V: \");\n  Serial.print(powerMeter.getBusVoltage_V(), 2);\n  Serial.print(\" Akım mA: \");\n  Serial.println(powerMeter.getCurrent_mA(), 1);\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "Adafruit_INA219.h"
+   ],
+   "top": "Adafruit_INA219 powerMeter({{ADDRESS:0x40}});\nunsigned long lastPower = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nif (!powerMeter.begin()) {\n  Serial.println(\"No INA219 found, check the wires\");\n}",
+   "loop": "if (millis() - lastPower >= 500) {\n  lastPower = millis();\n  Serial.print(\"Voltage V: \");\n  Serial.print(powerMeter.getBusVoltage_V(), 2);\n  Serial.print(\" Current mA: \");\n  Serial.println(powerMeter.getCurrent_mA(), 1);\n}"
+  }
+ }
+}

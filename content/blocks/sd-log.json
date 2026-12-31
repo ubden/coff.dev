@@ -1,0 +1,58 @@
+{
+ "id": "sd-log",
+ "topic": "store",
+ "order": 4,
+ "title": {
+  "tr": "SD karta ölçüm kaydet",
+  "en": "Write measurements to an SD card"
+ },
+ "summary": {
+  "tr": "Saniyede bir ölçümü log.csv dosyasına yazar. Dosyayı bilgisayarda tablo olarak açabilirsin. Modülün verisi SPI pinlerinden gider.",
+  "en": "It writes a measurement into the file log.csv every second. You can open the file as a table on a computer. The data goes over the SPI pins."
+ },
+ "parts": {
+  "works": "sd-card",
+  "ids": [
+   "generic/microsd-module"
+  ]
+ },
+ "slots": [
+  {
+   "name": "CARD_CS",
+   "title": {
+    "tr": "CS (seçme pini)",
+    "en": "CS (select pin)"
+   },
+   "can": "digital",
+   "part": "select"
+  },
+  {
+   "name": "SENSOR_PIN",
+   "title": {
+    "tr": "Ölçülecek pin",
+    "en": "Pin to measure"
+   },
+   "can": "analog"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "SPI.h",
+    "SD.h"
+   ],
+   "top": "const int CARD_CS = {{CARD_CS}};\nconst int SENSOR_PIN = {{SENSOR_PIN}};\nbool cardReady = false;\nunsigned long lastLog = 0;",
+   "setup": "Serial.begin({{BAUD}});\ncardReady = SD.begin(CARD_CS);\nSerial.println(cardReady ? \"SD kart hazır\" : \"SD kart bulunamadı\");",
+   "loop": "if (cardReady && millis() - lastLog >= 1000) {\n  lastLog = millis();\n  File logFile = SD.open(\"/log.csv\", {{FILE_APPEND}});  // sonuna ekle\n  if (logFile) {\n    logFile.print(millis() / 1000);\n    logFile.print(\",\");\n    logFile.println(analogRead(SENSOR_PIN));\n    logFile.close();  // kapatınca gerçekten yazılır\n  }\n}"
+  },
+  "en": {
+   "include": [
+    "SPI.h",
+    "SD.h"
+   ],
+   "top": "const int CARD_CS = {{CARD_CS}};\nconst int SENSOR_PIN = {{SENSOR_PIN}};\nbool cardReady = false;\nunsigned long lastLog = 0;",
+   "setup": "Serial.begin({{BAUD}});\ncardReady = SD.begin(CARD_CS);\nSerial.println(cardReady ? \"The SD card is ready\" : \"No SD card found\");",
+   "loop": "if (cardReady && millis() - lastLog >= 1000) {\n  lastLog = millis();\n  File logFile = SD.open(\"/log.csv\", {{FILE_APPEND}});  // add to the end\n  if (logFile) {\n    logFile.print(millis() / 1000);\n    logFile.print(\",\");\n    logFile.println(analogRead(SENSOR_PIN));\n    logFile.close();  // it is really written when you close it\n  }\n}"
+  }
+ }
+}

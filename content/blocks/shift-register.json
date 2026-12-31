@@ -1,0 +1,82 @@
+{
+ "id": "shift-register",
+ "topic": "light",
+ "order": 15,
+ "title": {
+  "tr": "74HC595 ile sekiz ışık",
+  "en": "Eight lights with a 74HC595"
+ },
+ "summary": {
+  "tr": "Üç pinle sekiz ışığı yönetir. Yanan ışık sırayla kayar.",
+  "en": "Three pins control eight lights. The light that is on moves along the row."
+ },
+ "parts": {
+  "ids": [
+   "texas-instruments/sn74hc595n",
+   "texas-instruments/tpic6b595n"
+  ]
+ },
+ "slots": [
+  {
+   "name": "DATA_PIN",
+   "title": {
+    "tr": "Veri (SER)",
+    "en": "Data (SER)"
+   },
+   "can": "digital",
+   "part": "data"
+  },
+  {
+   "name": "CLOCK_PIN",
+   "title": {
+    "tr": "Saat (SRCLK)",
+    "en": "Clock (SRCLK)"
+   },
+   "can": "digital",
+   "part": "clock"
+  },
+  {
+   "name": "LATCH_PIN",
+   "title": {
+    "tr": "Göster (RCLK)",
+    "en": "Show (RCLK)"
+   },
+   "can": "digital",
+   "part": "latch"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int DATA_PIN = {{DATA_PIN}};\nconst int CLOCK_PIN = {{CLOCK_PIN}};\nconst int LATCH_PIN = {{LATCH_PIN}};\nint shiftPlace = 0;\nunsigned long lastShift = 0;",
+   "setup": "pinMode(DATA_PIN, OUTPUT);\npinMode(CLOCK_PIN, OUTPUT);\npinMode(LATCH_PIN, OUTPUT);",
+   "loop": "if (millis() - lastShift >= 150) {\n  lastShift = millis();\n  showByte(1 << shiftPlace);  // sekiz bitten yalnız biri 1\n  shiftPlace = (shiftPlace + 1) % 8;\n}",
+   "below": "// Sekiz biti çipe yollar, sonra hepsini birden gösterir.\nvoid showByte(byte bits) {\n  digitalWrite(LATCH_PIN, LOW);\n  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, bits);\n  digitalWrite(LATCH_PIN, HIGH);\n}"
+  },
+  "en": {
+   "top": "const int DATA_PIN = {{DATA_PIN}};\nconst int CLOCK_PIN = {{CLOCK_PIN}};\nconst int LATCH_PIN = {{LATCH_PIN}};\nint shiftPlace = 0;\nunsigned long lastShift = 0;",
+   "setup": "pinMode(DATA_PIN, OUTPUT);\npinMode(CLOCK_PIN, OUTPUT);\npinMode(LATCH_PIN, OUTPUT);",
+   "loop": "if (millis() - lastShift >= 150) {\n  lastShift = millis();\n  showByte(1 << shiftPlace);  // only one of the eight bits is 1\n  shiftPlace = (shiftPlace + 1) % 8;\n}",
+   "below": "// Sends eight bits to the chip, then shows them all at once.\nvoid showByte(byte bits) {\n  digitalWrite(LATCH_PIN, LOW);\n  shiftOut(DATA_PIN, CLOCK_PIN, MSBFIRST, bits);\n  digitalWrite(LATCH_PIN, HIGH);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "DATA_PIN = {{DATA_PIN}}\nCLOCK_PIN = {{CLOCK_PIN}}\nLATCH_PIN = {{LATCH_PIN}}\ndata = Pin(DATA_PIN, Pin.OUT)\nclock = Pin(CLOCK_PIN, Pin.OUT)\nlatch = Pin(LATCH_PIN, Pin.OUT)\nshift_place = 0\nlast_shift = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_shift) >= 150:\n    last_shift = time.ticks_ms()\n    show_byte(1 << shift_place)  # sekiz bitten yalnız biri 1\n    shift_place = (shift_place + 1) % 8",
+   "below": "def show_byte(bits):\n    latch.off()\n    for i in range(7, -1, -1):  # en büyük bit önce gider\n        data.value((bits >> i) & 1)\n        clock.on()\n        clock.off()\n    latch.on()                  # hepsi birden görünsün"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "DATA_PIN = {{DATA_PIN}}\nCLOCK_PIN = {{CLOCK_PIN}}\nLATCH_PIN = {{LATCH_PIN}}\ndata = Pin(DATA_PIN, Pin.OUT)\nclock = Pin(CLOCK_PIN, Pin.OUT)\nlatch = Pin(LATCH_PIN, Pin.OUT)\nshift_place = 0\nlast_shift = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_shift) >= 150:\n    last_shift = time.ticks_ms()\n    show_byte(1 << shift_place)  # only one of the eight bits is 1\n    shift_place = (shift_place + 1) % 8",
+   "below": "def show_byte(bits):\n    latch.off()\n    for i in range(7, -1, -1):  # the largest bit goes first\n        data.value((bits >> i) & 1)\n        clock.on()\n        clock.off()\n    latch.on()                  # show them all at once"
+  }
+ }
+}

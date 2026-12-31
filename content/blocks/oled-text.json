@@ -1,0 +1,79 @@
+{
+ "id": "oled-text",
+ "topic": "display",
+ "order": 1,
+ "title": {
+  "tr": "OLED ekrana yazı",
+  "en": "Text on an OLED"
+ },
+ "summary": {
+  "tr": "Ekranda iki satır yazı çıkar. Ekranın kendi yazı tipinde ç, ğ, ı, ö, ş ve ü yoktur.",
+  "en": "Two lines of text appear on the screen. The font of the screen only has plain English letters."
+ },
+ "parts": {
+  "works": "ssd1306",
+  "ids": [
+   "generic/ssd1306-128x64-i2c"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h"
+   ],
+   "top": "Adafruit_SSD1306 screen({{WIDTH:128}}, {{HEIGHT:64}}, &Wire, -1);",
+   "setup": "Wire.begin();\nscreen.begin(SSD1306_SWITCHCAPVCC, {{ADDRESS:0x3C}});  // ekranın adresi\nscreen.setTextColor(SSD1306_WHITE);\nscreen.clearDisplay();\nscreen.setTextSize(2);\nscreen.setCursor(0, 0);       // soldan ve yukarıdan kaç nokta?\nscreen.print(\"Merhaba\");\nscreen.setTextSize(1);\nscreen.setCursor(0, 22);\nscreen.print(\"Program calisiyor\");\nscreen.display();             // yazılanlar ancak şimdi görünür"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h"
+   ],
+   "top": "Adafruit_SSD1306 screen({{WIDTH:128}}, {{HEIGHT:64}}, &Wire, -1);",
+   "setup": "Wire.begin();\nscreen.begin(SSD1306_SWITCHCAPVCC, {{ADDRESS:0x3C}});  // address of the screen\nscreen.setTextColor(SSD1306_WHITE);\nscreen.clearDisplay();\nscreen.setTextSize(2);\nscreen.setCursor(0, 0);       // how many dots from the left and the top?\nscreen.print(\"Hello\");\nscreen.setTextSize(1);\nscreen.setCursor(0, 22);\nscreen.print(\"The program runs\");\nscreen.display();             // only now does it appear"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ssd1306.SSD1306_I2C"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nscreen = SSD1306_I2C({{WIDTH:128}}, {{HEIGHT:64}}, i2c, {{ADDRESS:0x3C}})",
+   "setup": "screen.fill(0)\nscreen.text(\"Merhaba\", 0, 0)       # soldan ve yukarıdan kaç nokta?\nscreen.text(\"Calisiyor\", 0, 16)\nscreen.show()                      # yazılanlar ancak şimdi görünür"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ssd1306.SSD1306_I2C"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nscreen = SSD1306_I2C({{WIDTH:128}}, {{HEIGHT:64}}, i2c, {{ADDRESS:0x3C}})",
+   "setup": "screen.fill(0)\nscreen.text(\"Hello\", 0, 0)       # how many dots from the left and the top?\nscreen.text(\"It runs\", 0, 16)\nscreen.show()                      # only now does it appear"
+  }
+ }
+}

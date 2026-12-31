@@ -1,0 +1,62 @@
+{
+ "id": "gps",
+ "topic": "radio",
+ "order": 13,
+ "title": {
+  "tr": "GPS ile yerini bul",
+  "en": "Find your place with GPS"
+ },
+ "summary": {
+  "tr": "Uydulardan enlem ve boylamı alır ve yazar. Açık havada ilk yer bir dakika kadar sürebilir.",
+  "en": "It gets latitude and longitude from satellites and prints them. Outside, the first place can take about a minute."
+ },
+ "parts": {
+  "works": "gps",
+  "ids": [
+   "generic/neo-6m-gy-gps6mv2"
+  ]
+ },
+ "slots": [
+  {
+   "name": "GPS_RX",
+   "title": {
+    "tr": "TX’ten gelen",
+    "en": "From TX"
+   },
+   "can": "digital",
+   "part": "TX"
+  },
+  {
+   "name": "GPS_TX",
+   "title": {
+    "tr": "RX’e giden",
+    "en": "To RX"
+   },
+   "can": "digital",
+   "part": "RX"
+  }
+ ],
+ "chips": [
+  "avr"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "SoftwareSerial.h",
+    "TinyGPSPlus.h"
+   ],
+   "top": "const int GPS_RX = {{GPS_RX}};  // modülün TX bacağı\nconst int GPS_TX = {{GPS_TX}};\nSoftwareSerial satellites(GPS_RX, GPS_TX);\nTinyGPSPlus gps;\nunsigned long lastPlace = 0;",
+   "setup": "Serial.begin({{BAUD}});\nsatellites.begin(9600);",
+   "loop": "while (satellites.available()) {\n  gps.encode(satellites.read());  // gelen harflerden yeri çöz\n}\nif (gps.location.isValid() && millis() - lastPlace >= 1000) {\n  lastPlace = millis();\n  Serial.print(gps.location.lat(), 5);\n  Serial.print(\", \");\n  Serial.println(gps.location.lng(), 5);\n}"
+  },
+  "en": {
+   "include": [
+    "SoftwareSerial.h",
+    "TinyGPSPlus.h"
+   ],
+   "top": "const int GPS_RX = {{GPS_RX}};  // the leg TX of the module\nconst int GPS_TX = {{GPS_TX}};\nSoftwareSerial satellites(GPS_RX, GPS_TX);\nTinyGPSPlus gps;\nunsigned long lastPlace = 0;",
+   "setup": "Serial.begin({{BAUD}});\nsatellites.begin(9600);",
+   "loop": "while (satellites.available()) {\n  gps.encode(satellites.read());  // work out the place from the letters\n}\nif (gps.location.isValid() && millis() - lastPlace >= 1000) {\n  lastPlace = millis();\n  Serial.print(gps.location.lat(), 5);\n  Serial.print(\", \");\n  Serial.println(gps.location.lng(), 5);\n}"
+  }
+ }
+}

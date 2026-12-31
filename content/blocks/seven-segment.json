@@ -1,0 +1,119 @@
+{
+ "id": "seven-segment",
+ "topic": "display",
+ "order": 17,
+ "title": {
+  "tr": "Tek haneli gösterge",
+  "en": "One digit"
+ },
+ "summary": {
+  "tr": "Gösterge 0’dan 9’a sayar. Her çubuğa bir direnç, ortak eksi bacaklara GND gerekir.",
+  "en": "The digit counts from 0 to 9. Each bar needs a resistor, the common minus legs go to GND."
+ },
+ "parts": {
+  "ids": [
+   "kingbright/sc56-11"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BAR_A",
+   "title": {
+    "tr": "a çubuğu",
+    "en": "Bar a"
+   },
+   "can": "digital",
+   "part": "a"
+  },
+  {
+   "name": "BAR_B",
+   "title": {
+    "tr": "b çubuğu",
+    "en": "Bar b"
+   },
+   "can": "digital",
+   "part": "b"
+  },
+  {
+   "name": "BAR_C",
+   "title": {
+    "tr": "c çubuğu",
+    "en": "Bar c"
+   },
+   "can": "digital",
+   "part": "c"
+  },
+  {
+   "name": "BAR_D",
+   "title": {
+    "tr": "d çubuğu",
+    "en": "Bar d"
+   },
+   "can": "digital",
+   "part": "d"
+  },
+  {
+   "name": "BAR_E",
+   "title": {
+    "tr": "e çubuğu",
+    "en": "Bar e"
+   },
+   "can": "digital",
+   "part": "e"
+  },
+  {
+   "name": "BAR_F",
+   "title": {
+    "tr": "f çubuğu",
+    "en": "Bar f"
+   },
+   "can": "digital",
+   "part": "f"
+  },
+  {
+   "name": "BAR_G",
+   "title": {
+    "tr": "g çubuğu",
+    "en": "Bar g"
+   },
+   "can": "digital",
+   "part": "g"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BAR_PINS[7] = {{{BAR_A}}, {{BAR_B}}, {{BAR_C}}, {{BAR_D}}, {{BAR_E}}, {{BAR_F}}, {{BAR_G}}};  // a'dan g'ye\n// Hangi rakamda hangi çubuklar yanar? Sağdaki ilk bit a çubuğu.\nconst byte DIGITS[10] = {\n  0b0111111, 0b0000110, 0b1011011, 0b1001111, 0b1100110,\n  0b1101101, 0b1111101, 0b0000111, 0b1111111, 0b1101111\n};\nint digit = 0;\nunsigned long lastDigit = 0;",
+   "setup": "for (int i = 0; i < 7; i++) {\n  pinMode(BAR_PINS[i], OUTPUT);\n}\nshowDigit(digit);",
+   "loop": "if (millis() - lastDigit >= 1000) {\n  lastDigit = millis();\n  digit = (digit + 1) % 10;\n  showDigit(digit);\n}",
+   "below": "void showDigit(int number) {\n  for (int i = 0; i < 7; i++) {\n    digitalWrite(BAR_PINS[i], bitRead(DIGITS[number], i));\n  }\n}"
+  },
+  "en": {
+   "top": "const int BAR_PINS[7] = {{{BAR_A}}, {{BAR_B}}, {{BAR_C}}, {{BAR_D}}, {{BAR_E}}, {{BAR_F}}, {{BAR_G}}};  // from a to g\n// Which bars are on for which digit? The first bit from the right is bar a.\nconst byte DIGITS[10] = {\n  0b0111111, 0b0000110, 0b1011011, 0b1001111, 0b1100110,\n  0b1101101, 0b1111101, 0b0000111, 0b1111111, 0b1101111\n};\nint digit = 0;\nunsigned long lastDigit = 0;",
+   "setup": "for (int i = 0; i < 7; i++) {\n  pinMode(BAR_PINS[i], OUTPUT);\n}\nshowDigit(digit);",
+   "loop": "if (millis() - lastDigit >= 1000) {\n  lastDigit = millis();\n  digit = (digit + 1) % 10;\n  showDigit(digit);\n}",
+   "below": "void showDigit(int number) {\n  for (int i = 0; i < 7; i++) {\n    digitalWrite(BAR_PINS[i], bitRead(DIGITS[number], i));\n  }\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "BAR_PINS = ({{BAR_A}}, {{BAR_B}}, {{BAR_C}}, {{BAR_D}}, {{BAR_E}}, {{BAR_F}}, {{BAR_G}})  # a'dan g'ye\n# Hangi rakamda hangi çubuklar yanar? Sağdaki ilk bit a çubuğu.\nDIGITS = (\n    0b0111111, 0b0000110, 0b1011011, 0b1001111, 0b1100110,\n    0b1101101, 0b1111101, 0b0000111, 0b1111111, 0b1101111,\n)\nbars = [Pin(n, Pin.OUT) for n in BAR_PINS]\ndigit = 0\nlast_digit = time.ticks_ms()",
+   "setup": "show_digit(digit)",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_digit) >= 1000:\n    last_digit = time.ticks_ms()\n    digit = (digit + 1) % 10\n    show_digit(digit)",
+   "below": "def show_digit(number):\n    for i in range(7):\n        bars[i].value((DIGITS[number] >> i) & 1)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "BAR_PINS = ({{BAR_A}}, {{BAR_B}}, {{BAR_C}}, {{BAR_D}}, {{BAR_E}}, {{BAR_F}}, {{BAR_G}})  # from a to g\n# Which bars are on for which digit? The first bit from the right is bar a.\nDIGITS = (\n    0b0111111, 0b0000110, 0b1011011, 0b1001111, 0b1100110,\n    0b1101101, 0b1111101, 0b0000111, 0b1111111, 0b1101111,\n)\nbars = [Pin(n, Pin.OUT) for n in BAR_PINS]\ndigit = 0\nlast_digit = time.ticks_ms()",
+   "setup": "show_digit(digit)",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_digit) >= 1000:\n    last_digit = time.ticks_ms()\n    digit = (digit + 1) % 10\n    show_digit(digit)",
+   "below": "def show_digit(number):\n    for i in range(7):\n        bars[i].value((DIGITS[number] >> i) & 1)"
+  }
+ }
+}

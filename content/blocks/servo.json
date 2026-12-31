@@ -1,0 +1,66 @@
+{
+ "id": "servo",
+ "topic": "move",
+ "order": 1,
+ "title": {
+  "tr": "Servo motoru bir açıya çevir",
+  "en": "Turn a servo to an angle"
+ },
+ "summary": {
+  "tr": "Servo motor açılışta 90 dereceye döner ve orada durur. Aynı satırı başka bir sayıyla programın başka yerine de yazabilirsin.",
+  "en": "The servo turns to 90 degrees at the start and stays there. Write the same line with another number anywhere in the program to turn it again."
+ },
+ "parts": {
+  "works": "servo",
+  "ids": [
+   "towerpro/sg90"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SERVO_PIN",
+   "title": {
+    "tr": "Servo motorun sinyali",
+    "en": "Signal of the servo"
+   },
+   "can": "pwm",
+   "part": "signal"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Servo.h"
+   ],
+   "top": "const int SERVO_PIN = {{SERVO_PIN}};\nServo arm;",
+   "setup": "arm.attach(SERVO_PIN);\narm.write(90);  // 0 ile 180 derece arası"
+  },
+  "en": {
+   "include": [
+    "Servo.h"
+   ],
+   "top": "const int SERVO_PIN = {{SERVO_PIN}};\nServo arm;",
+   "setup": "arm.attach(SERVO_PIN);\narm.write(90);  // from 0 to 180 degrees"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM"
+   ],
+   "top": "SERVO_PIN = {{SERVO_PIN}}\narm = PWM(Pin(SERVO_PIN), freq=50)  # servo saniyede 50 işaret bekler",
+   "setup": "turn(arm, 90)  # 0 ile 180 derece arası",
+   "below": "def turn(motor, angle):  # 0 derece 0,5 ms, 180 derece 2,5 ms\n    motor.duty_ns(500000 + angle * 2000000 // 180)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM"
+   ],
+   "top": "SERVO_PIN = {{SERVO_PIN}}\narm = PWM(Pin(SERVO_PIN), freq=50)  # a servo waits for 50 signals a second",
+   "setup": "turn(arm, 90)  # from 0 to 180 degrees",
+   "below": "def turn(motor, angle):  # 0 degrees are 0.5 ms, 180 degrees 2.5 ms\n    motor.duty_ns(500000 + angle * 2000000 // 180)"
+  }
+ }
+}

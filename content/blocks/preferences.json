@@ -1,0 +1,46 @@
+{
+ "id": "preferences",
+ "topic": "store",
+ "order": 3,
+ "title": {
+  "tr": "ESP32’de değer sakla",
+  "en": "Keep a value on an ESP32"
+ },
+ "summary": {
+  "tr": "Kartın kaç kez açıldığını sayar. Preferences kütüphanesi değeri adıyla saklar, güç kesilince silinmez.",
+  "en": "It counts how often the board was started. The library Preferences keeps the value under a name, even without power."
+ },
+ "chips": [
+  "esp32"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Preferences.h"
+   ],
+   "top": "Preferences memory;",
+   "setup": "Serial.begin({{BAUD}});\nmemory.begin(\"coff\", false);                  // defterin adı; false: yazabilirsin\nint starts = memory.getInt(\"starts\", 0) + 1;  // hiç yazılmadıysa 0\nmemory.putInt(\"starts\", starts);\nSerial.print(\"Açılış sayısı: \");\nSerial.println(starts);"
+  },
+  "en": {
+   "include": [
+    "Preferences.h"
+   ],
+   "top": "Preferences memory;",
+   "setup": "Serial.begin({{BAUD}});\nmemory.begin(\"coff\", false);                  // name of the notebook; false: you may write\nint starts = memory.getInt(\"starts\", 0) + 1;  // 0 when it was never written\nmemory.putInt(\"starts\", starts);\nSerial.print(\"Starts: \");\nSerial.println(starts);"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "esp32"
+   ],
+   "setup": "memory = esp32.NVS(\"coff\")  # defterin adı\ntry:\n    starts = memory.get_i32(\"starts\") + 1\nexcept OSError:             # hiç yazılmamış\n    starts = 1\nmemory.set_i32(\"starts\", starts)\nmemory.commit()             # şimdi gerçekten yaz\nprint(\"Açılış sayısı:\", starts)"
+  },
+  "en": {
+   "include": [
+    "esp32"
+   ],
+   "setup": "memory = esp32.NVS(\"coff\")  # name of the notebook\ntry:\n    starts = memory.get_i32(\"starts\") + 1\nexcept OSError:             # it was never written\n    starts = 1\nmemory.set_i32(\"starts\", starts)\nmemory.commit()             # now really write it\nprint(\"Starts:\", starts)"
+  }
+ }
+}

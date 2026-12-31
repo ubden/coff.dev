@@ -1,0 +1,114 @@
+{
+ "id": "light-bar",
+ "topic": "light",
+ "order": 6,
+ "title": {
+  "tr": "Işıklardan gösterge çubuğu",
+  "en": "Bar of lights"
+ },
+ "summary": {
+  "tr": "Ayar düğmesini çevirdikçe beş ışık alttan üste yanar. Düğme yerine başka bir ölçüm de koyabilirsin.",
+  "en": "Turn the knob and five lights fill up from the bottom. You can put another measurement in place of the knob."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm",
+   "seeed/grove-led"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LED1_PIN",
+   "title": {
+    "tr": "1. ışık",
+    "en": "Light 1"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "LED2_PIN",
+   "title": {
+    "tr": "2. ışık",
+    "en": "Light 2"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "LED3_PIN",
+   "title": {
+    "tr": "3. ışık",
+    "en": "Light 3"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "LED4_PIN",
+   "title": {
+    "tr": "4. ışık",
+    "en": "Light 4"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "LED5_PIN",
+   "title": {
+    "tr": "5. ışık",
+    "en": "Light 5"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  },
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT",
+   "on": {
+    "ids": [
+     "generic/potentiometer",
+     "bourns/3296w",
+     "bourns/pta4543",
+     "seeed/grove-rotary-angle",
+     "seeed/grove-slide-potentiometer"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BAR_PINS[] = {{{LED1_PIN}}, {{LED2_PIN}}, {{LED3_PIN}}, {{LED4_PIN}}, {{LED5_PIN}}};\nconst int BAR_COUNT = 5;\nconst int KNOB_PIN = {{KNOB_PIN}};",
+   "setup": "for (int i = 0; i < BAR_COUNT; i++) {\n  pinMode(BAR_PINS[i], OUTPUT);\n}",
+   "loop": "int level = map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, BAR_COUNT);  // kaç ışık yanacak?\nfor (int i = 0; i < BAR_COUNT; i++) {\n  digitalWrite(BAR_PINS[i], i < level);\n}"
+  },
+  "en": {
+   "top": "const int BAR_PINS[] = {{{LED1_PIN}}, {{LED2_PIN}}, {{LED3_PIN}}, {{LED4_PIN}}, {{LED5_PIN}}};\nconst int BAR_COUNT = 5;\nconst int KNOB_PIN = {{KNOB_PIN}};",
+   "setup": "for (int i = 0; i < BAR_COUNT; i++) {\n  pinMode(BAR_PINS[i], OUTPUT);\n}",
+   "loop": "int level = map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, BAR_COUNT);  // how many lights?\nfor (int i = 0; i < BAR_COUNT; i++) {\n  digitalWrite(BAR_PINS[i], i < level);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "BAR_PINS = ({{LED1_PIN}}, {{LED2_PIN}}, {{LED3_PIN}}, {{LED4_PIN}}, {{LED5_PIN}})\nKNOB_PIN = {{KNOB_PIN}}\nbar = [Pin(n, Pin.OUT) for n in BAR_PINS]\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})",
+   "loop": "level = round(knob.read_u16() / 65535 * len(bar))  # kaç ışık yanacak?\nfor i in range(len(bar)):\n    bar[i].value(i < level)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC"
+   ],
+   "top": "BAR_PINS = ({{LED1_PIN}}, {{LED2_PIN}}, {{LED3_PIN}}, {{LED4_PIN}}, {{LED5_PIN}})\nKNOB_PIN = {{KNOB_PIN}}\nbar = [Pin(n, Pin.OUT) for n in BAR_PINS]\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})",
+   "loop": "level = round(knob.read_u16() / 65535 * len(bar))  # how many lights?\nfor i in range(len(bar)):\n    bar[i].value(i < level)"
+  }
+ }
+}

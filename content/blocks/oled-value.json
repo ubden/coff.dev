@@ -1,0 +1,103 @@
+{
+ "id": "oled-value",
+ "topic": "display",
+ "order": 2,
+ "title": {
+  "tr": "OLED’de büyük sayı ve çubuk",
+  "en": "Big number and bar on an OLED"
+ },
+ "summary": {
+  "tr": "Ayar düğmesinin değeri büyük bir sayı ve dolan bir çubuk olur. Başka bir ölçümü göstermek için percent değişkenini değiştir.",
+  "en": "The value of the knob becomes a big number and a bar that fills up. Change percent to show another measurement."
+ },
+ "parts": {
+  "works": "ssd1306",
+  "ids": [
+   "generic/ssd1306-128x64-i2c"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  },
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT",
+   "on": {
+    "ids": [
+     "generic/potentiometer",
+     "bourns/3296w",
+     "bourns/pta4543",
+     "seeed/grove-rotary-angle",
+     "seeed/grove-slide-potentiometer"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h"
+   ],
+   "top": "Adafruit_SSD1306 screen({{WIDTH:128}}, {{HEIGHT:64}}, &Wire, -1);\nconst int KNOB_PIN = {{KNOB_PIN}};\nunsigned long lastDrawn = 0;",
+   "setup": "Wire.begin();\nscreen.begin(SSD1306_SWITCHCAPVCC, {{ADDRESS:0x3C}});  // ekranın adresi\nscreen.setTextColor(SSD1306_WHITE);",
+   "loop": "if (millis() - lastDrawn >= 100) {\n  lastDrawn = millis();\n  int percent = map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, 100);\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(\"%\");\n  screen.print(percent);\n  screen.drawRect(0, 20, 104, 10, SSD1306_WHITE);        // çerçeve\n  screen.fillRect(2, 22, percent, 6, SSD1306_WHITE);     // dolu kısım\n  screen.display();\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "Adafruit_GFX.h",
+    "Adafruit_SSD1306.h"
+   ],
+   "top": "Adafruit_SSD1306 screen({{WIDTH:128}}, {{HEIGHT:64}}, &Wire, -1);\nconst int KNOB_PIN = {{KNOB_PIN}};\nunsigned long lastDrawn = 0;",
+   "setup": "Wire.begin();\nscreen.begin(SSD1306_SWITCHCAPVCC, {{ADDRESS:0x3C}});  // address of the screen\nscreen.setTextColor(SSD1306_WHITE);",
+   "loop": "if (millis() - lastDrawn >= 100) {\n  lastDrawn = millis();\n  int percent = map(analogRead(KNOB_PIN), 0, {{ANALOG_MAX}}, 0, 100);\n  screen.clearDisplay();\n  screen.setTextSize(2);\n  screen.setCursor(0, 0);\n  screen.print(percent);\n  screen.print(\"%\");\n  screen.drawRect(0, 20, 104, 10, SSD1306_WHITE);        // the frame\n  screen.fillRect(2, 22, percent, 6, SSD1306_WHITE);     // the part that is full\n  screen.display();\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ssd1306.SSD1306_I2C",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nscreen = SSD1306_I2C({{WIDTH:128}}, {{HEIGHT:64}}, i2c, {{ADDRESS:0x3C}})\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_drawn = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_drawn) >= 100:\n    last_drawn = time.ticks_ms()\n    percent = knob.read_u16() * 100 // 65535\n    screen.fill(0)\n    screen.text(\"%{}\".format(percent), 0, 4)\n    screen.rect(0, 20, 104, 10, 1)            # çerçeve\n    screen.fill_rect(2, 22, percent, 6, 1)    # dolu kısım\n    screen.show()"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "ssd1306.SSD1306_I2C",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nscreen = SSD1306_I2C({{WIDTH:128}}, {{HEIGHT:64}}, i2c, {{ADDRESS:0x3C}})\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_drawn = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_drawn) >= 100:\n    last_drawn = time.ticks_ms()\n    percent = knob.read_u16() * 100 // 65535\n    screen.fill(0)\n    screen.text(\"{}%\".format(percent), 0, 4)\n    screen.rect(0, 20, 104, 10, 1)            # the frame\n    screen.fill_rect(2, 22, percent, 6, 1)    # the part that is full\n    screen.show()"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "id": "deep-sleep-button",
+ "topic": "power",
+ "order": 2,
+ "title": {
+  "tr": "Düğmeyle uyandır",
+  "en": "Wake up with a button"
+ },
+ "summary": {
+  "tr": "ESP32 beş saniye çalışır, sonra derin uykuya dalar. Düğmeye basınca uyanır. Düğmenin öbür ucu GND’ye gider.",
+  "en": "The ESP32 works for five seconds and then sleeps deeply. Pressing the button wakes it. The other side of the button goes to GND."
+ },
+ "parts": {
+  "ids": [
+   "generic/push-button-6mm",
+   "omron/ss-5gl",
+   "adafruit/558-led-ring-button"
+  ]
+ },
+ "slots": [
+  {
+   "name": "WAKE_PIN",
+   "title": {
+    "tr": "Uyandıran düğme",
+    "en": "Button that wakes it"
+   },
+   "can": "wake",
+   "part": "1 | 2 | 3 | 4 | COM | NO | C1 | NO1"
+  }
+ ],
+ "chips": [
+  "esp32"
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int WAKE_PIN = {{WAKE_PIN}};  // her pin kartı uyandıramaz",
+   "setup": "Serial.begin({{BAUD}});\npinMode(WAKE_PIN, INPUT_PULLUP);\nSerial.println(\"Uyandım\");",
+   "loop": "if (millis() > 5000) {\n  Serial.println(\"Uyuyorum, düğmeye bas\");\n  Serial.flush();\n  esp_sleep_enable_ext0_wakeup((gpio_num_t)WAKE_PIN, LOW);  // pin 0 olunca uyan\n  esp_deep_sleep_start();\n}"
+  },
+  "en": {
+   "top": "const int WAKE_PIN = {{WAKE_PIN}};  // not every pin can wake the board",
+   "setup": "Serial.begin({{BAUD}});\npinMode(WAKE_PIN, INPUT_PULLUP);\nSerial.println(\"Awake\");",
+   "loop": "if (millis() > 5000) {\n  Serial.println(\"Sleeping, press the button\");\n  Serial.flush();\n  esp_sleep_enable_ext0_wakeup((gpio_num_t)WAKE_PIN, LOW);  // wake up when the pin is 0\n  esp_deep_sleep_start();\n}"
+  }
+ }
+}

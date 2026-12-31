@@ -1,0 +1,59 @@
+{
+ "id": "laser-distance",
+ "topic": "sense",
+ "order": 12,
+ "title": {
+  "tr": "VL53L0X ile hassas mesafe",
+  "en": "Exact distance with a VL53L0X"
+ },
+ "summary": {
+  "tr": "Lazerle iki metreye kadar milimetre milimetre ölçer.",
+  "en": "It measures up to two metres with a laser, to the millimetre."
+ },
+ "parts": {
+  "works": "vl53l0x",
+  "ids": [
+   "pololu/vl53l0x-carrier"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "VL53L0X.h"
+   ],
+   "top": "VL53L0X laser;\nunsigned long lastLaser = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nlaser.setTimeout(500);\nif (laser.init()) {\n  laser.startContinuous();  // durmadan ölçsün\n} else {\n  Serial.println(\"VL53L0X bulunamadı, kabloları denetle\");\n}",
+   "loop": "if (millis() - lastLaser >= 200) {\n  lastLaser = millis();\n  Serial.print(\"Mesafe mm: \");\n  Serial.println(laser.readRangeContinuousMillimeters());\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "VL53L0X.h"
+   ],
+   "top": "VL53L0X laser;\nunsigned long lastLaser = 0;",
+   "setup": "Serial.begin({{BAUD}});\nWire.begin();\nlaser.setTimeout(500);\nif (laser.init()) {\n  laser.startContinuous();  // keep measuring\n} else {\n  Serial.println(\"No VL53L0X found, check the wires\");\n}",
+   "loop": "if (millis() - lastLaser >= 200) {\n  lastLaser = millis();\n  Serial.print(\"Distance mm: \");\n  Serial.println(laser.readRangeContinuousMillimeters());\n}"
+  }
+ }
+}

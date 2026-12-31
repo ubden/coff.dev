@@ -1,0 +1,60 @@
+{
+ "id": "sos",
+ "topic": "light",
+ "order": 13,
+ "title": {
+  "tr": "Işıkla SOS",
+  "en": "SOS with a light"
+ },
+ "summary": {
+  "tr": "Işık yardım işaretini verir: üç kısa, üç uzun, üç kısa. Sonra biraz bekler ve baştan başlar.",
+  "en": "The light gives the call for help: three short, three long, three short. Then it rests a little and starts again."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm",
+   "seeed/grove-led"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LED_PIN",
+   "title": {
+    "tr": "Işık",
+    "en": "Light"
+   },
+   "can": "digital",
+   "part": "A | SIG"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int LED_PIN = {{LED_PIN}};\n// Yanma ve sönme süreleri sırayla. 200 kısa, 600 uzun.\nconst unsigned int SOS_TIMES[] = {\n  200, 200, 200, 200, 200, 600,  // üç kısa\n  600, 200, 600, 200, 600, 600,  // üç uzun\n  200, 200, 200, 200, 200, 1400  // üç kısa, sonra uzun ara\n};\nint sosPlace = 0;\nunsigned long sosStart = 0;",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "digitalWrite(LED_PIN, sosPlace % 2 == 0);  // çift sırada yanar, tek sırada söner\nif (millis() - sosStart >= SOS_TIMES[sosPlace]) {\n  sosStart = millis();\n  sosPlace = (sosPlace + 1) % 18;\n}"
+  },
+  "en": {
+   "top": "const int LED_PIN = {{LED_PIN}};\n// Times on and off, one after the other. 200 is short, 600 is long.\nconst unsigned int SOS_TIMES[] = {\n  200, 200, 200, 200, 200, 600,  // three short\n  600, 200, 600, 200, 600, 600,  // three long\n  200, 200, 200, 200, 200, 1400  // three short, then a long rest\n};\nint sosPlace = 0;\nunsigned long sosStart = 0;",
+   "setup": "pinMode(LED_PIN, OUTPUT);",
+   "loop": "digitalWrite(LED_PIN, sosPlace % 2 == 0);  // on at even places, off at odd ones\nif (millis() - sosStart >= SOS_TIMES[sosPlace]) {\n  sosStart = millis();\n  sosPlace = (sosPlace + 1) % 18;\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\n# Yanma ve sönme süreleri sırayla. 200 kısa, 600 uzun.\nSOS_TIMES = (\n    200, 200, 200, 200, 200, 600,   # üç kısa\n    600, 200, 600, 200, 600, 600,   # üç uzun\n    200, 200, 200, 200, 200, 1400,  # üç kısa, sonra uzun ara\n)\nled = Pin(LED_PIN, Pin.OUT)\nsos_place = 0\nsos_start = time.ticks_ms()",
+   "loop": "led.value(sos_place % 2 == 0)  # çift sırada yanar, tek sırada söner\nif time.ticks_diff(time.ticks_ms(), sos_start) >= SOS_TIMES[sos_place]:\n    sos_start = time.ticks_ms()\n    sos_place = (sos_place + 1) % len(SOS_TIMES)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "LED_PIN = {{LED_PIN}}\n# Times on and off, one after the other. 200 is short, 600 is long.\nSOS_TIMES = (\n    200, 200, 200, 200, 200, 600,   # three short\n    600, 200, 600, 200, 600, 600,   # three long\n    200, 200, 200, 200, 200, 1400,  # three short, then a long rest\n)\nled = Pin(LED_PIN, Pin.OUT)\nsos_place = 0\nsos_start = time.ticks_ms()",
+   "loop": "led.value(sos_place % 2 == 0)  # on at even places, off at odd ones\nif time.ticks_diff(time.ticks_ms(), sos_start) >= SOS_TIMES[sos_place]:\n    sos_start = time.ticks_ms()\n    sos_place = (sos_place + 1) % len(SOS_TIMES)"
+  }
+ }
+}

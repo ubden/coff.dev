@@ -1,0 +1,103 @@
+{
+ "id": "lcd-value",
+ "topic": "display",
+ "order": 5,
+ "title": {
+  "tr": "LCD’de değişen değer (I2C)",
+  "en": "A changing value on an LCD (I2C)"
+ },
+ "summary": {
+  "tr": "Ayar düğmesinin değeri ekranda yerinde değişir. Ekran her seferinde silinmediği için titremez.",
+  "en": "The value of the knob changes in its place. The screen is not cleared each time, so it does not flicker."
+ },
+ "parts": {
+  "works": "hd44780-i2c",
+  "ids": [
+   "generic/lcd1602-i2c"
+  ]
+ },
+ "slots": [
+  {
+   "name": "SDA_PIN",
+   "title": {
+    "tr": "SDA",
+    "en": "SDA"
+   },
+   "can": "sda",
+   "part": "I2C SDA"
+  },
+  {
+   "name": "SCL_PIN",
+   "title": {
+    "tr": "SCL",
+    "en": "SCL"
+   },
+   "can": "scl",
+   "part": "I2C SCL"
+  },
+  {
+   "name": "KNOB_PIN",
+   "title": {
+    "tr": "Ayar düğmesi",
+    "en": "Knob"
+   },
+   "can": "analog",
+   "part": "ANALOG OUT",
+   "on": {
+    "ids": [
+     "generic/potentiometer",
+     "bourns/3296w",
+     "bourns/pta4543",
+     "seeed/grove-rotary-angle",
+     "seeed/grove-slide-potentiometer"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Wire.h",
+    "LiquidCrystal_I2C.h"
+   ],
+   "top": "LiquidCrystal_I2C lcd({{ADDRESS:0x27}}, {{COLUMNS:16}}, {{ROWS:2}});  // adres, sütun, satır\nconst int KNOB_PIN = {{KNOB_PIN}};\nunsigned long lastShown = 0;",
+   "setup": "Wire.begin();\nlcd.init();\nlcd.backlight();\nlcd.setCursor(0, 0);\nlcd.print(\"Deger\");",
+   "loop": "if (millis() - lastShown >= 200) {\n  lastShown = millis();\n  lcd.setCursor(0, 1);\n  lcd.print(analogRead(KNOB_PIN));\n  lcd.print(\"    \");  // eski uzun sayının artığını siler\n}"
+  },
+  "en": {
+   "include": [
+    "Wire.h",
+    "LiquidCrystal_I2C.h"
+   ],
+   "top": "LiquidCrystal_I2C lcd({{ADDRESS:0x27}}, {{COLUMNS:16}}, {{ROWS:2}});  // address, columns, rows\nconst int KNOB_PIN = {{KNOB_PIN}};\nunsigned long lastShown = 0;",
+   "setup": "Wire.begin();\nlcd.init();\nlcd.backlight();\nlcd.setCursor(0, 0);\nlcd.print(\"Value\");",
+   "loop": "if (millis() - lastShown >= 200) {\n  lastShown = millis();\n  lcd.setCursor(0, 1);\n  lcd.print(analogRead(KNOB_PIN));\n  lcd.print(\"    \");  // wipes the rest of a longer old number\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "machine_i2c_lcd.I2cLcd",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nlcd = I2cLcd(i2c, {{ADDRESS:0x27}}, {{ROWS:2}}, {{COLUMNS:16}})  # adres, satır, sütun\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_shown = time.ticks_ms()",
+   "setup": "lcd.move_to(0, 0)\nlcd.putstr(\"Deger\")",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_shown) >= 200:\n    last_shown = time.ticks_ms()\n    lcd.move_to(0, 1)\n    lcd.putstr(\"{:<5}\".format(knob.read_u16()))  # hep beş harf, eski sayının artığı kalmaz"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.I2C",
+    "machine_i2c_lcd.I2cLcd",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "i2c = I2C({{I2C}}, sda=Pin({{SDA_PIN}}), scl=Pin({{SCL_PIN}}))\nlcd = I2cLcd(i2c, {{ADDRESS:0x27}}, {{ROWS:2}}, {{COLUMNS:16}})  # address, rows, columns\nKNOB_PIN = {{KNOB_PIN}}\nknob = ADC(Pin(KNOB_PIN){{FULL_RANGE}})\nlast_shown = time.ticks_ms()",
+   "setup": "lcd.move_to(0, 0)\nlcd.putstr(\"Value\")",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_shown) >= 200:\n    last_shown = time.ticks_ms()\n    lcd.move_to(0, 1)\n    lcd.putstr(\"{:<5}\".format(knob.read_u16()))  # always five letters, nothing is left of the old number"
+  }
+ }
+}

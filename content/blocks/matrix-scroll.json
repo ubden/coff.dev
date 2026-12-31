@@ -1,0 +1,75 @@
+{
+ "id": "matrix-scroll",
+ "topic": "display",
+ "order": 12,
+ "title": {
+  "tr": "Matriste kayan yazı",
+  "en": "Moving text on a matrix"
+ },
+ "summary": {
+  "tr": "Yazı dörtlü matrisin üzerinde sağdan sola kayar.",
+  "en": "The text moves from right to left over the four matrices."
+ },
+ "parts": {
+  "ids": [
+   "generic/max7219-4in1"
+  ]
+ },
+ "slots": [
+  {
+   "name": "CS_PIN",
+   "title": {
+    "tr": "CS",
+    "en": "CS"
+   },
+   "can": "digital",
+   "part": "select"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "MD_Parola.h",
+    "MD_MAX72xx.h",
+    "SPI.h"
+   ],
+   "top": "const int CS_PIN = {{CS_PIN}};\nMD_Parola sign(MD_MAX72XX::FC16_HW, CS_PIN, 4);  // 4 modül yan yana",
+   "setup": "sign.begin();\nsign.setIntensity(4);  // parlaklık, 0 ile 15 arası\nsign.displayText(\"Merhaba\", PA_LEFT, 60, 0, PA_SCROLL_LEFT, PA_SCROLL_LEFT);  // 60: küçük sayı hızlı kayar",
+   "loop": "if (sign.displayAnimate()) {  // yazı geçip gitti mi?\n  sign.displayReset();\n}"
+  },
+  "en": {
+   "include": [
+    "MD_Parola.h",
+    "MD_MAX72xx.h",
+    "SPI.h"
+   ],
+   "top": "const int CS_PIN = {{CS_PIN}};\nMD_Parola sign(MD_MAX72XX::FC16_HW, CS_PIN, 4);  // 4 modules side by side",
+   "setup": "sign.begin();\nsign.setIntensity(4);  // brightness, from 0 to 15\nsign.displayText(\"Hello\", PA_LEFT, 60, 0, PA_SCROLL_LEFT, PA_SCROLL_LEFT);  // 60: a small number is fast",
+   "loop": "if (sign.displayAnimate()) {  // has the text gone by?\n  sign.displayReset();\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.SPI",
+    "max7219.Matrix8x8",
+    "time"
+   ],
+   "top": "CS_PIN = {{CS_PIN}}\nSIGN_TEXT = \"Merhaba\"\nspi = SPI({{SPI}}, sck=Pin({{SCK}}), mosi=Pin({{MOSI}}), miso=Pin({{MISO}}))\nsign = Matrix8x8(spi, Pin(CS_PIN, Pin.OUT), 4)  # 4 modül yan yana\nsign_x = 32\nlast_sign = time.ticks_ms()",
+   "setup": "sign.brightness(4)  # 0 ile 15 arası",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_sign) >= 60:\n    last_sign = time.ticks_ms()\n    sign_x -= 1\n    if sign_x < -8 * len(SIGN_TEXT):  # her harf 8 nokta geniş\n        sign_x = 32\n    sign.fill(0)\n    sign.text(SIGN_TEXT, sign_x, 0)\n    sign.show()"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.SPI",
+    "max7219.Matrix8x8",
+    "time"
+   ],
+   "top": "CS_PIN = {{CS_PIN}}\nSIGN_TEXT = \"Hello\"\nspi = SPI({{SPI}}, sck=Pin({{SCK}}), mosi=Pin({{MOSI}}), miso=Pin({{MISO}}))\nsign = Matrix8x8(spi, Pin(CS_PIN, Pin.OUT), 4)  # 4 modules side by side\nsign_x = 32\nlast_sign = time.ticks_ms()",
+   "setup": "sign.brightness(4)  # from 0 to 15",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_sign) >= 60:\n    last_sign = time.ticks_ms()\n    sign_x -= 1\n    if sign_x < -8 * len(SIGN_TEXT):  # each letter is 8 dots wide\n        sign_x = 32\n    sign.fill(0)\n    sign.text(SIGN_TEXT, sign_x, 0)\n    sign.show()"
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "id": "battery",
+ "topic": "power",
+ "order": 5,
+ "title": {
+  "tr": "Pilin gerilimini ölç",
+  "en": "Measure a battery"
+ },
+ "summary": {
+  "tr": "İki eşit direnç pilin geriliminin yarısını pine verir, program iki katını alır. Böylece kartın ölçebildiğinin iki katına kadar ölçersin.",
+  "en": "Two equal resistors give half of the voltage of the battery to the pin, the program doubles it. So you can measure twice as much as the pin can take."
+ },
+ "slots": [
+  {
+   "name": "BATTERY_PIN",
+   "title": {
+    "tr": "İki direncin ortası",
+    "en": "Middle of the two resistors"
+   },
+   "can": "analog"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BATTERY_PIN = {{BATTERY_PIN}};\nunsigned long lastBattery = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastBattery >= 2000) {\n  lastBattery = millis();\n  float battery = analogRead(BATTERY_PIN) * {{VOLTS}} / {{ANALOG_MAX}} * 2;  // pine yarısı gelir\n  Serial.print(\"Pil V: \");\n  Serial.println(battery, 2);\n}"
+  },
+  "en": {
+   "top": "const int BATTERY_PIN = {{BATTERY_PIN}};\nunsigned long lastBattery = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (millis() - lastBattery >= 2000) {\n  lastBattery = millis();\n  float battery = analogRead(BATTERY_PIN) * {{VOLTS}} / {{ANALOG_MAX}} * 2;  // half of it comes to the pin\n  Serial.print(\"Battery V: \");\n  Serial.println(battery, 2);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "BATTERY_PIN = {{BATTERY_PIN}}\nbattery_sensor = ADC(Pin(BATTERY_PIN){{FULL_RANGE}})\nlast_battery = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_battery) >= 2000:\n    last_battery = time.ticks_ms()\n    battery = battery_sensor.read_u16() * {{VOLTS}} / 65535 * 2  # pine yarısı gelir\n    print(\"Pil V:\", round(battery, 2))"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.ADC",
+    "time"
+   ],
+   "top": "BATTERY_PIN = {{BATTERY_PIN}}\nbattery_sensor = ADC(Pin(BATTERY_PIN){{FULL_RANGE}})\nlast_battery = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_battery) >= 2000:\n    last_battery = time.ticks_ms()\n    battery = battery_sensor.read_u16() * {{VOLTS}} / 65535 * 2  # half of it comes to the pin\n    print(\"Battery V:\", round(battery, 2))"
+  }
+ }
+}

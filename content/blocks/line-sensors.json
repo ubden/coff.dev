@@ -1,0 +1,78 @@
+{
+ "id": "line-sensors",
+ "topic": "sense",
+ "order": 16,
+ "title": {
+  "tr": "Üç gözle çizgiyi bul",
+  "en": "Find a line with three eyes"
+ },
+ "summary": {
+  "tr": "Üç çizgi sensörü yerdeki koyu çizginin solda mı, ortada mı, sağda mı olduğunu söyler.",
+  "en": "Three line sensors tell whether the dark line on the floor is left, in the middle or right."
+ },
+ "parts": {
+  "ids": [
+   "generic/tcrt5000-module",
+   "seeed/grove-line-finder"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LEFT_EYE",
+   "title": {
+    "tr": "Soldaki göz",
+    "en": "Left eye"
+   },
+   "can": "digital",
+   "part": "DO | SIG"
+  },
+  {
+   "name": "MIDDLE_EYE",
+   "title": {
+    "tr": "Ortadaki göz",
+    "en": "Middle eye"
+   },
+   "can": "digital",
+   "part": "DO | SIG"
+  },
+  {
+   "name": "RIGHT_EYE",
+   "title": {
+    "tr": "Sağdaki göz",
+    "en": "Right eye"
+   },
+   "can": "digital",
+   "part": "DO | SIG"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int LEFT_EYE = {{LEFT_EYE}};\nconst int MIDDLE_EYE = {{MIDDLE_EYE}};\nconst int RIGHT_EYE = {{RIGHT_EYE}};\nint linePlace = 0;  // -1 solda, 0 ortada, 1 sağda\nunsigned long lastLine = 0;",
+   "setup": "pinMode(LEFT_EYE, INPUT);\npinMode(MIDDLE_EYE, INPUT);\npinMode(RIGHT_EYE, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "if (digitalRead(MIDDLE_EYE) == HIGH) {  // koyu yerde 1 okunur\n  linePlace = 0;\n} else if (digitalRead(LEFT_EYE) == HIGH) {\n  linePlace = -1;\n} else if (digitalRead(RIGHT_EYE) == HIGH) {\n  linePlace = 1;\n}  // hiçbiri görmezse son yer kalır\nif (millis() - lastLine >= 200) {\n  lastLine = millis();\n  Serial.print(\"Çizgi: \");\n  Serial.println(linePlace);\n}"
+  },
+  "en": {
+   "top": "const int LEFT_EYE = {{LEFT_EYE}};\nconst int MIDDLE_EYE = {{MIDDLE_EYE}};\nconst int RIGHT_EYE = {{RIGHT_EYE}};\nint linePlace = 0;  // -1 left, 0 middle, 1 right\nunsigned long lastLine = 0;",
+   "setup": "pinMode(LEFT_EYE, INPUT);\npinMode(MIDDLE_EYE, INPUT);\npinMode(RIGHT_EYE, INPUT);\nSerial.begin({{BAUD}});",
+   "loop": "if (digitalRead(MIDDLE_EYE) == HIGH) {  // 1 above something dark\n  linePlace = 0;\n} else if (digitalRead(LEFT_EYE) == HIGH) {\n  linePlace = -1;\n} else if (digitalRead(RIGHT_EYE) == HIGH) {\n  linePlace = 1;\n}  // when none sees it, the last place stays\nif (millis() - lastLine >= 200) {\n  lastLine = millis();\n  Serial.print(\"Line: \");\n  Serial.println(linePlace);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "LEFT_EYE = {{LEFT_EYE}}\nMIDDLE_EYE = {{MIDDLE_EYE}}\nRIGHT_EYE = {{RIGHT_EYE}}\nleft_eye = Pin(LEFT_EYE, Pin.IN)\nmiddle_eye = Pin(MIDDLE_EYE, Pin.IN)\nright_eye = Pin(RIGHT_EYE, Pin.IN)\nline_place = 0  # -1 solda, 0 ortada, 1 sağda\nlast_line = time.ticks_ms()",
+   "loop": "if middle_eye.value() == 1:  # koyu yerde 1 okunur\n    line_place = 0\nelif left_eye.value() == 1:\n    line_place = -1\nelif right_eye.value() == 1:\n    line_place = 1\nif time.ticks_diff(time.ticks_ms(), last_line) >= 200:\n    last_line = time.ticks_ms()\n    print(\"Çizgi:\", line_place)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "LEFT_EYE = {{LEFT_EYE}}\nMIDDLE_EYE = {{MIDDLE_EYE}}\nRIGHT_EYE = {{RIGHT_EYE}}\nleft_eye = Pin(LEFT_EYE, Pin.IN)\nmiddle_eye = Pin(MIDDLE_EYE, Pin.IN)\nright_eye = Pin(RIGHT_EYE, Pin.IN)\nline_place = 0  # -1 left, 0 middle, 1 right\nlast_line = time.ticks_ms()",
+   "loop": "if middle_eye.value() == 1:  # 1 above something dark\n    line_place = 0\nelif left_eye.value() == 1:\n    line_place = -1\nelif right_eye.value() == 1:\n    line_place = 1\nif time.ticks_diff(time.ticks_ms(), last_line) >= 200:\n    last_line = time.ticks_ms()\n    print(\"Line:\", line_place)"
+  }
+ }
+}

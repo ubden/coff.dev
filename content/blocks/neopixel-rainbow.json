@@ -1,0 +1,70 @@
+{
+ "id": "neopixel-rainbow",
+ "topic": "light",
+ "order": 9,
+ "title": {
+  "tr": "NeoPixel gökkuşağı",
+  "en": "NeoPixel rainbow"
+ },
+ "summary": {
+  "tr": "Gökkuşağı renkleri ışıkların üzerinde durmadan akar.",
+  "en": "The colours of the rainbow keep flowing over the lights."
+ },
+ "parts": {
+  "works": "ws2812",
+  "ids": [
+   "adafruit/neopixel-stick-8"
+  ]
+ },
+ "slots": [
+  {
+   "name": "LIGHTS_PIN",
+   "title": {
+    "tr": "Renkli ışıkların girişi",
+    "en": "Data line of the lights"
+   },
+   "can": "digital",
+   "part": "data"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "Adafruit_NeoPixel.h"
+   ],
+   "top": "const int LIGHTS_PIN = {{LIGHTS_PIN}};\nconst int LIGHT_COUNT = {{LIGHTS:8}};  // kaç ışık var?\nAdafruit_NeoPixel lights(LIGHT_COUNT, LIGHTS_PIN, NEO_GRB + NEO_KHZ800);\nunsigned long lastRainbow = 0;",
+   "setup": "lights.begin();\nlights.setBrightness(60);  // 0 ile 255 arası; hepsi tam parlarsa çok akım çeker",
+   "loop": "if (millis() - lastRainbow >= 20) {  // saniyede 50 resim yeter\n  lastRainbow = millis();\n  uint16_t hue = millis() * 13;      // 65536 bir tam tur, yaklaşık 5 saniye\n  lights.rainbow(hue);\n  lights.show();\n}"
+  },
+  "en": {
+   "include": [
+    "Adafruit_NeoPixel.h"
+   ],
+   "top": "const int LIGHTS_PIN = {{LIGHTS_PIN}};\nconst int LIGHT_COUNT = {{LIGHTS:8}};  // how many lights are there?\nAdafruit_NeoPixel lights(LIGHT_COUNT, LIGHTS_PIN, NEO_GRB + NEO_KHZ800);\nunsigned long lastRainbow = 0;",
+   "setup": "lights.begin();\nlights.setBrightness(60);  // from 0 to 255; all at full need a lot of current",
+   "loop": "if (millis() - lastRainbow >= 20) {  // 50 pictures a second are enough\n  lastRainbow = millis();\n  uint16_t hue = millis() * 13;      // 65536 is a full turn, about 5 seconds\n  lights.rainbow(hue);\n  lights.show();\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "neopixel.NeoPixel",
+    "time"
+   ],
+   "top": "LIGHTS_PIN = {{LIGHTS_PIN}}\nLIGHT_COUNT = {{LIGHTS:8}}  # kaç ışık var?\nlights = NeoPixel(Pin(LIGHTS_PIN), LIGHT_COUNT)\nlast_rainbow = time.ticks_ms()\nrainbow_place = 0",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_rainbow) >= 40:\n    last_rainbow = time.ticks_ms()\n    rainbow_place = (rainbow_place + 3) % 256\n    for i in range(LIGHT_COUNT):\n        lights[i] = rainbow_color(rainbow_place + i * 256 // LIGHT_COUNT)\n    lights.write()",
+   "below": "def rainbow_color(place):  # 0 ile 255 arası bir yer, bir renk\n    place = place % 256\n    if place < 85:\n        return (85 - place, place, 0)\n    if place < 170:\n        return (0, 170 - place, place - 85)\n    return (place - 170, 0, 255 - place)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "neopixel.NeoPixel",
+    "time"
+   ],
+   "top": "LIGHTS_PIN = {{LIGHTS_PIN}}\nLIGHT_COUNT = {{LIGHTS:8}}  # how many lights are there?\nlights = NeoPixel(Pin(LIGHTS_PIN), LIGHT_COUNT)\nlast_rainbow = time.ticks_ms()\nrainbow_place = 0",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_rainbow) >= 40:\n    last_rainbow = time.ticks_ms()\n    rainbow_place = (rainbow_place + 3) % 256\n    for i in range(LIGHT_COUNT):\n        lights[i] = rainbow_color(rainbow_place + i * 256 // LIGHT_COUNT)\n    lights.write()",
+   "below": "def rainbow_color(place):  # a place from 0 to 255, one colour\n    place = place % 256\n    if place < 85:\n        return (85 - place, place, 0)\n    if place < 170:\n        return (0, 170 - place, place - 85)\n    return (place - 170, 0, 255 - place)"
+  }
+ }
+}

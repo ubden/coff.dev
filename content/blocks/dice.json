@@ -1,0 +1,43 @@
+{
+ "id": "dice",
+ "topic": "logic",
+ "order": 8,
+ "title": {
+  "tr": "Zar at",
+  "en": "Roll a dice"
+ },
+ "summary": {
+  "tr": "İki saniyede bir 1 ile 6 arasında rastgele bir sayı yazar.",
+  "en": "It prints a number from 1 to 6 by chance every two seconds."
+ },
+ "arduino": {
+  "tr": {
+   "top": "unsigned long lastRoll = 0;",
+   "setup": "Serial.begin({{BAUD}});\nrandomSeed(analogRead({{ANALOG_PIN}}));  // boş pinin gürültüsü her açılışta başka sayılar getirir",
+   "loop": "if (millis() - lastRoll >= 2000) {\n  lastRoll = millis();\n  int dice = random(1, 7);  // 1 dahil, 7 dahil değil\n  Serial.print(\"Zar: \");\n  Serial.println(dice);\n}"
+  },
+  "en": {
+   "top": "unsigned long lastRoll = 0;",
+   "setup": "Serial.begin({{BAUD}});\nrandomSeed(analogRead({{ANALOG_PIN}}));  // the noise of a free pin brings other numbers at each start",
+   "loop": "if (millis() - lastRoll >= 2000) {\n  lastRoll = millis();\n  int dice = random(1, 7);  // 1 can come, 7 cannot\n  Serial.print(\"Dice: \");\n  Serial.println(dice);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time",
+    "random.randint"
+   ],
+   "top": "last_roll = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_roll) >= 2000:\n    last_roll = time.ticks_ms()\n    print(\"Zar:\", randint(1, 6))  # 1 ve 6 dahil"
+  },
+  "en": {
+   "include": [
+    "time",
+    "random.randint"
+   ],
+   "top": "last_roll = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), last_roll) >= 2000:\n    last_roll = time.ticks_ms()\n    print(\"Dice:\", randint(1, 6))  # 1 and 6 can both come"
+  }
+ }
+}

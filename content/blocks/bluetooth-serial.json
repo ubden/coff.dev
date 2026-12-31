@@ -1,0 +1,37 @@
+{
+ "id": "bluetooth-serial",
+ "topic": "radio",
+ "order": 9,
+ "title": {
+  "tr": "Bluetooth ile konuş",
+  "en": "Talk over Bluetooth"
+ },
+ "summary": {
+  "tr": "Telefondaki Bluetooth terminal uygulamasından gelen yazıyı seri ekrana, seri ekrandan yazdığını telefona yollar. Yalnız ilk ESP32’lerde vardır.",
+  "en": "It brings text from a Bluetooth terminal app on a phone to the serial monitor and back. Only the first kind of ESP32 has it."
+ },
+ "chips": [
+  "esp32"
+ ],
+ "own": [
+  "BLUETOOTH_NAME"
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "BluetoothSerial.h"
+   ],
+   "top": "const char* BLUETOOTH_NAME = \"Coff-Kart\";  // telefonda bu adla görünür\nBluetoothSerial bluetooth;",
+   "setup": "Serial.begin({{BAUD}});\nbluetooth.begin(BLUETOOTH_NAME);",
+   "loop": "if (bluetooth.available()) {\n  Serial.write(bluetooth.read());   // telefondan bilgisayara\n}\nif (Serial.available()) {\n  bluetooth.write(Serial.read());   // bilgisayardan telefona\n}"
+  },
+  "en": {
+   "include": [
+    "BluetoothSerial.h"
+   ],
+   "top": "const char* BLUETOOTH_NAME = \"Coff-Board\";  // the phone shows this name\nBluetoothSerial bluetooth;",
+   "setup": "Serial.begin({{BAUD}});\nbluetooth.begin(BLUETOOTH_NAME);",
+   "loop": "if (bluetooth.available()) {\n  Serial.write(bluetooth.read());   // from the phone to the computer\n}\nif (Serial.available()) {\n  bluetooth.write(Serial.read());   // from the computer to the phone\n}"
+  }
+ }
+}

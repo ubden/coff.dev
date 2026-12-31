@@ -1,0 +1,67 @@
+{
+ "id": "max7219-digits",
+ "topic": "display",
+ "order": 10,
+ "title": {
+  "tr": "Sekiz haneli göstergede sayı",
+  "en": "A number on eight digits"
+ },
+ "summary": {
+  "tr": "MAX7219 göstergesinde geçen saniyeler sayılır. showDigits(...) ile istediğin sayıyı yazdırabilirsin.",
+  "en": "The MAX7219 display counts the seconds. With showDigits(...) you can show any number."
+ },
+ "parts": {
+  "ids": [
+   "generic/max7219-8-digit"
+  ]
+ },
+ "slots": [
+  {
+   "name": "DIN_PIN",
+   "title": {
+    "tr": "DIN",
+    "en": "DIN"
+   },
+   "can": "digital",
+   "part": "data"
+  },
+  {
+   "name": "CLK_PIN",
+   "title": {
+    "tr": "CLK",
+    "en": "CLK"
+   },
+   "can": "digital",
+   "part": "clock"
+  },
+  {
+   "name": "CS_PIN",
+   "title": {
+    "tr": "CS",
+    "en": "CS"
+   },
+   "can": "digital",
+   "part": "select"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "LedControl.h"
+   ],
+   "top": "const int DIN_PIN = {{DIN_PIN}};\nconst int CLK_PIN = {{CLK_PIN}};\nconst int CS_PIN = {{CS_PIN}};\nLedControl numbers(DIN_PIN, CLK_PIN, CS_PIN, 1);  // 1 gösterge\nunsigned long lastCount = 0;",
+   "setup": "numbers.shutdown(0, false);  // çip uykuda başlar, uyandır\nnumbers.setIntensity(0, 4);  // parlaklık, 0 ile 15 arası\nnumbers.clearDisplay(0);\nshowDigits(0);",
+   "loop": "if (millis() - lastCount >= 1000) {\n  lastCount = millis();\n  showDigits(millis() / 1000);\n}",
+   "below": "void showDigits(unsigned long number) {\n  for (int place = 0; place < 8; place++) {\n    if (number > 0 || place == 0) {\n      numbers.setDigit(0, place, number % 10, false);  // sağdaki hane\n    } else {\n      numbers.setChar(0, place, ' ', false);           // öndeki sıfırlar görünmesin\n    }\n    number /= 10;\n  }\n}"
+  },
+  "en": {
+   "include": [
+    "LedControl.h"
+   ],
+   "top": "const int DIN_PIN = {{DIN_PIN}};\nconst int CLK_PIN = {{CLK_PIN}};\nconst int CS_PIN = {{CS_PIN}};\nLedControl numbers(DIN_PIN, CLK_PIN, CS_PIN, 1);  // 1 display\nunsigned long lastCount = 0;",
+   "setup": "numbers.shutdown(0, false);  // the chip starts asleep, wake it up\nnumbers.setIntensity(0, 4);  // brightness, from 0 to 15\nnumbers.clearDisplay(0);\nshowDigits(0);",
+   "loop": "if (millis() - lastCount >= 1000) {\n  lastCount = millis();\n  showDigits(millis() / 1000);\n}",
+   "below": "void showDigits(unsigned long number) {\n  for (int place = 0; place < 8; place++) {\n    if (number > 0 || place == 0) {\n      numbers.setDigit(0, place, number % 10, false);  // the digit on the right\n    } else {\n      numbers.setChar(0, place, ' ', false);           // no zeros in front\n    }\n    number /= 10;\n  }\n}"
+  }
+ }
+}

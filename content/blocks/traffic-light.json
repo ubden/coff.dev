@@ -1,0 +1,112 @@
+{
+ "id": "traffic-light",
+ "topic": "light",
+ "order": 4,
+ "title": {
+  "tr": "Trafik ışığı",
+  "en": "Traffic light"
+ },
+ "summary": {
+  "tr": "Kırmızı, sarı ve yeşil ışık gerçek bir kavşaktaki sırayla yanar.",
+  "en": "Red, yellow and green come on in the order of a real crossing."
+ },
+ "parts": {
+  "ids": [
+   "generic/led-5mm",
+   "seeed/grove-led",
+   "generic/traffic-light-module"
+  ],
+  "props": {
+   "color": "red"
+  }
+ },
+ "slots": [
+  {
+   "name": "RED_PIN",
+   "title": {
+    "tr": "Kırmızı ışık",
+    "en": "Red light"
+   },
+   "can": "digital",
+   "part": "R | A",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led",
+     "generic/traffic-light-module"
+    ],
+    "props": {
+     "color": "red"
+    }
+   }
+  },
+  {
+   "name": "YELLOW_PIN",
+   "title": {
+    "tr": "Sarı ışık",
+    "en": "Yellow light"
+   },
+   "can": "digital",
+   "part": "Y | A",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led",
+     "generic/traffic-light-module"
+    ],
+    "props": {
+     "color": "yellow"
+    }
+   }
+  },
+  {
+   "name": "GREEN_PIN",
+   "title": {
+    "tr": "Yeşil ışık",
+    "en": "Green light"
+   },
+   "can": "digital",
+   "part": "G | A",
+   "on": {
+    "ids": [
+     "generic/led-5mm",
+     "seeed/grove-led",
+     "generic/traffic-light-module"
+    ],
+    "props": {
+     "color": "green"
+    }
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int RED_PIN = {{RED_PIN}};\nconst int YELLOW_PIN = {{YELLOW_PIN}};\nconst int GREEN_PIN = {{GREEN_PIN}};\n// Kırmızı, kırmızı ve sarı, yeşil, sarı: her biri kaç milisaniye?\nconst unsigned long PHASE_TIMES[] = {4000, 1000, 4000, 1000};\nint phase = 0;\nunsigned long phaseStart = 0;",
+   "setup": "pinMode(RED_PIN, OUTPUT);\npinMode(YELLOW_PIN, OUTPUT);\npinMode(GREEN_PIN, OUTPUT);",
+   "loop": "if (millis() - phaseStart >= PHASE_TIMES[phase]) {\n  phaseStart = millis();\n  phase = (phase + 1) % 4;  // 3'ten sonra yine 0\n}\ndigitalWrite(RED_PIN, phase == 0 || phase == 1);\ndigitalWrite(YELLOW_PIN, phase == 1 || phase == 3);\ndigitalWrite(GREEN_PIN, phase == 2);"
+  },
+  "en": {
+   "top": "const int RED_PIN = {{RED_PIN}};\nconst int YELLOW_PIN = {{YELLOW_PIN}};\nconst int GREEN_PIN = {{GREEN_PIN}};\n// Red, red and yellow, green, yellow: how many milliseconds each?\nconst unsigned long PHASE_TIMES[] = {4000, 1000, 4000, 1000};\nint phase = 0;\nunsigned long phaseStart = 0;",
+   "setup": "pinMode(RED_PIN, OUTPUT);\npinMode(YELLOW_PIN, OUTPUT);\npinMode(GREEN_PIN, OUTPUT);",
+   "loop": "if (millis() - phaseStart >= PHASE_TIMES[phase]) {\n  phaseStart = millis();\n  phase = (phase + 1) % 4;  // after 3 comes 0 again\n}\ndigitalWrite(RED_PIN, phase == 0 || phase == 1);\ndigitalWrite(YELLOW_PIN, phase == 1 || phase == 3);\ndigitalWrite(GREEN_PIN, phase == 2);"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "RED_PIN = {{RED_PIN}}\nYELLOW_PIN = {{YELLOW_PIN}}\nGREEN_PIN = {{GREEN_PIN}}\n# Kırmızı, kırmızı ve sarı, yeşil, sarı: her biri kaç milisaniye?\nPHASE_TIMES = (4000, 1000, 4000, 1000)\nred = Pin(RED_PIN, Pin.OUT)\nyellow = Pin(YELLOW_PIN, Pin.OUT)\ngreen = Pin(GREEN_PIN, Pin.OUT)\nphase = 0\nphase_start = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), phase_start) >= PHASE_TIMES[phase]:\n    phase_start = time.ticks_ms()\n    phase = (phase + 1) % 4  # 3'ten sonra yine 0\nred.value(phase == 0 or phase == 1)\nyellow.value(phase == 1 or phase == 3)\ngreen.value(phase == 2)"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "time"
+   ],
+   "top": "RED_PIN = {{RED_PIN}}\nYELLOW_PIN = {{YELLOW_PIN}}\nGREEN_PIN = {{GREEN_PIN}}\n# Red, red and yellow, green, yellow: how many milliseconds each?\nPHASE_TIMES = (4000, 1000, 4000, 1000)\nred = Pin(RED_PIN, Pin.OUT)\nyellow = Pin(YELLOW_PIN, Pin.OUT)\ngreen = Pin(GREEN_PIN, Pin.OUT)\nphase = 0\nphase_start = time.ticks_ms()",
+   "loop": "if time.ticks_diff(time.ticks_ms(), phase_start) >= PHASE_TIMES[phase]:\n    phase_start = time.ticks_ms()\n    phase = (phase + 1) % 4  # after 3 comes 0 again\nred.value(phase == 0 or phase == 1)\nyellow.value(phase == 1 or phase == 3)\ngreen.value(phase == 2)"
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "countdown",
+ "topic": "time",
+ "order": 6,
+ "title": {
+  "tr": "Geri sayım",
+  "en": "Countdown"
+ },
+ "summary": {
+  "tr": "Ondan geriye sayar, sıfıra gelince haber verir.",
+  "en": "It counts down from ten and tells when it reaches zero."
+ },
+ "arduino": {
+  "tr": {
+   "top": "int secondsLeft = 10;  // kaçtan başlasın?\nunsigned long lastDown = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (secondsLeft > 0 && millis() - lastDown >= 1000) {\n  lastDown = millis();\n  secondsLeft--;\n  Serial.println(secondsLeft);\n  if (secondsLeft == 0) {\n    Serial.println(\"Süre doldu\");\n  }\n}"
+  },
+  "en": {
+   "top": "int secondsLeft = 10;  // where should it start?\nunsigned long lastDown = 0;",
+   "setup": "Serial.begin({{BAUD}});",
+   "loop": "if (secondsLeft > 0 && millis() - lastDown >= 1000) {\n  lastDown = millis();\n  secondsLeft--;\n  Serial.println(secondsLeft);\n  if (secondsLeft == 0) {\n    Serial.println(\"Time is up\");\n  }\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "time"
+   ],
+   "top": "seconds_left = 10  # kaçtan başlasın?\nlast_down = time.ticks_ms()",
+   "loop": "if seconds_left > 0 and time.ticks_diff(time.ticks_ms(), last_down) >= 1000:\n    last_down = time.ticks_ms()\n    seconds_left -= 1\n    print(seconds_left)\n    if seconds_left == 0:\n        print(\"Süre doldu\")"
+  },
+  "en": {
+   "include": [
+    "time"
+   ],
+   "top": "seconds_left = 10  # where should it start?\nlast_down = time.ticks_ms()",
+   "loop": "if seconds_left > 0 and time.ticks_diff(time.ticks_ms(), last_down) >= 1000:\n    last_down = time.ticks_ms()\n    seconds_left -= 1\n    print(seconds_left)\n    if seconds_left == 0:\n        print(\"Time is up\")"
+  }
+ }
+}

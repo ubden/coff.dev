@@ -1,0 +1,84 @@
+{
+ "id": "matrix-heart",
+ "topic": "display",
+ "order": 11,
+ "title": {
+  "tr": "8x8 matriste kalp",
+  "en": "A heart on an 8x8 matrix"
+ },
+ "summary": {
+  "tr": "Matriste bir kalp görünür. 1 ve 0’ları değiştirip kendi resmini çizebilirsin.",
+  "en": "A heart appears on the matrix. Change the ones and zeros to draw your own picture."
+ },
+ "parts": {
+  "ids": [
+   "generic/max7219-8x8",
+   "generic/max7219-4in1"
+  ]
+ },
+ "slots": [
+  {
+   "name": "DIN_PIN",
+   "title": {
+    "tr": "DIN",
+    "en": "DIN"
+   },
+   "can": "digital",
+   "part": "data"
+  },
+  {
+   "name": "CLK_PIN",
+   "title": {
+    "tr": "CLK",
+    "en": "CLK"
+   },
+   "can": "digital",
+   "part": "clock"
+  },
+  {
+   "name": "CS_PIN",
+   "title": {
+    "tr": "CS",
+    "en": "CS"
+   },
+   "can": "digital",
+   "part": "select"
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "include": [
+    "LedControl.h"
+   ],
+   "top": "const int DIN_PIN = {{DIN_PIN}};\nconst int CLK_PIN = {{CLK_PIN}};\nconst int CS_PIN = {{CS_PIN}};\nLedControl matrix(DIN_PIN, CLK_PIN, CS_PIN, 1);  // 1 modül\nconst byte HEART[8] = {  // 1 yanan nokta, 0 sönük nokta\n  0b01100110,\n  0b11111111,\n  0b11111111,\n  0b11111111,\n  0b01111110,\n  0b00111100,\n  0b00011000,\n  0b00000000\n};",
+   "setup": "matrix.shutdown(0, false);  // çip uykuda başlar, uyandır\nmatrix.setIntensity(0, 4);  // parlaklık, 0 ile 15 arası\nmatrix.clearDisplay(0);\nfor (int row = 0; row < 8; row++) {\n  matrix.setRow(0, row, HEART[row]);\n}"
+  },
+  "en": {
+   "include": [
+    "LedControl.h"
+   ],
+   "top": "const int DIN_PIN = {{DIN_PIN}};\nconst int CLK_PIN = {{CLK_PIN}};\nconst int CS_PIN = {{CS_PIN}};\nLedControl matrix(DIN_PIN, CLK_PIN, CS_PIN, 1);  // 1 module\nconst byte HEART[8] = {  // 1 is a dot that is on, 0 one that is off\n  0b01100110,\n  0b11111111,\n  0b11111111,\n  0b11111111,\n  0b01111110,\n  0b00111100,\n  0b00011000,\n  0b00000000\n};",
+   "setup": "matrix.shutdown(0, false);  // the chip starts asleep, wake it up\nmatrix.setIntensity(0, 4);  // brightness, from 0 to 15\nmatrix.clearDisplay(0);\nfor (int row = 0; row < 8; row++) {\n  matrix.setRow(0, row, HEART[row]);\n}"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.SPI",
+    "max7219.Matrix8x8"
+   ],
+   "top": "CS_PIN = {{CS_PIN}}\nspi = SPI({{SPI}}, sck=Pin({{SCK}}), mosi=Pin({{MOSI}}), miso=Pin({{MISO}}))\nmatrix = Matrix8x8(spi, Pin(CS_PIN, Pin.OUT), 1)  # 1 modül\nHEART = (  # 1 yanan nokta, 0 sönük nokta\n    \"01100110\",\n    \"11111111\",\n    \"11111111\",\n    \"11111111\",\n    \"01111110\",\n    \"00111100\",\n    \"00011000\",\n    \"00000000\",\n)",
+   "setup": "matrix.brightness(4)  # 0 ile 15 arası\nmatrix.fill(0)\nfor y in range(8):\n    for x in range(8):\n        matrix.pixel(x, y, int(HEART[y][x]))\nmatrix.show()"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.SPI",
+    "max7219.Matrix8x8"
+   ],
+   "top": "CS_PIN = {{CS_PIN}}\nspi = SPI({{SPI}}, sck=Pin({{SCK}}), mosi=Pin({{MOSI}}), miso=Pin({{MISO}}))\nmatrix = Matrix8x8(spi, Pin(CS_PIN, Pin.OUT), 1)  # 1 module\nHEART = (  # 1 is a dot that is on, 0 one that is off\n    \"01100110\",\n    \"11111111\",\n    \"11111111\",\n    \"11111111\",\n    \"01111110\",\n    \"00111100\",\n    \"00011000\",\n    \"00000000\",\n)",
+   "setup": "matrix.brightness(4)  # from 0 to 15\nmatrix.fill(0)\nfor y in range(8):\n    for x in range(8):\n        matrix.pixel(x, y, int(HEART[y][x]))\nmatrix.show()"
+  }
+ }
+}

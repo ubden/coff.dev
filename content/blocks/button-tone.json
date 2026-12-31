@@ -1,0 +1,76 @@
+{
+ "id": "button-tone",
+ "topic": "sound",
+ "order": 5,
+ "title": {
+  "tr": "Düğmeye basınca ses",
+  "en": "A sound while a button is down"
+ },
+ "summary": {
+  "tr": "Düğme basılı kaldıkça bir nota çalar. Birkaç kez ekleyip küçük bir piyano yapabilirsin.",
+  "en": "A note plays as long as the button is down. Add it a few times and you have a little piano."
+ },
+ "parts": {
+  "ids": [
+   "generic/buzzer-passive",
+   "generic/speaker-8ohm"
+  ]
+ },
+ "slots": [
+  {
+   "name": "BUZZER_PIN",
+   "title": {
+    "tr": "Buzzer",
+    "en": "Buzzer"
+   },
+   "can": "digital",
+   "part": "+ | -"
+  },
+  {
+   "name": "BUTTON_PIN",
+   "title": {
+    "tr": "Düğme",
+    "en": "Button"
+   },
+   "can": "digital",
+   "part": "1 | 2 | 3 | 4 | COM | NO | C1 | NO1",
+   "on": {
+    "ids": [
+     "generic/push-button-6mm",
+     "omron/ss-5gl",
+     "adafruit/558-led-ring-button"
+    ]
+   }
+  }
+ ],
+ "arduino": {
+  "tr": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\nconst int BUTTON_PIN = {{BUTTON_PIN}};\nbool sounding = false;",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);\npinMode(BUTTON_PIN, INPUT_PULLUP);  // düğmenin öbür ucu GND'de",
+   "loop": "bool keyDown = digitalRead(BUTTON_PIN) == LOW;  // basılınca 0 okunur\nif (keyDown && !sounding) {\n  tone(BUZZER_PIN, 440);  // la notası\n} else if (!keyDown && sounding) {\n  noTone(BUZZER_PIN);\n}\nsounding = keyDown;"
+  },
+  "en": {
+   "top": "const int BUZZER_PIN = {{BUZZER_PIN}};\nconst int BUTTON_PIN = {{BUTTON_PIN}};\nbool sounding = false;",
+   "setup": "pinMode(BUZZER_PIN, OUTPUT);\npinMode(BUTTON_PIN, INPUT_PULLUP);  // the other side of the button is on GND",
+   "loop": "bool keyDown = digitalRead(BUTTON_PIN) == LOW;  // 0 while it is pressed\nif (keyDown && !sounding) {\n  tone(BUZZER_PIN, 440);  // the note A\n} else if (!keyDown && sounding) {\n  noTone(BUZZER_PIN);\n}\nsounding = keyDown;"
+  }
+ },
+ "python": {
+  "tr": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nBUTTON_PIN = {{BUTTON_PIN}}\nbuzzer = PWM(Pin(BUZZER_PIN), freq=440, duty_u16=0)  # la notası\nkey = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)           # düğmenin öbür ucu GND'de",
+   "loop": "buzzer.duty_u16(32768 if key.value() == 0 else 0)  # basılınca 0 okunur"
+  },
+  "en": {
+   "include": [
+    "machine.Pin",
+    "machine.PWM"
+   ],
+   "top": "BUZZER_PIN = {{BUZZER_PIN}}\nBUTTON_PIN = {{BUTTON_PIN}}\nbuzzer = PWM(Pin(BUZZER_PIN), freq=440, duty_u16=0)  # the note A\nkey = Pin(BUTTON_PIN, Pin.IN, Pin.PULL_UP)           # the other side of the button is on GND",
+   "loop": "buzzer.duty_u16(32768 if key.value() == 0 else 0)  # 0 while it is pressed"
+  }
+ }
+}
