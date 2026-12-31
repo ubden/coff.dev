@@ -11,6 +11,7 @@ The types with all fields are in [types.ts](../packages/catalog/src/types.ts). C
 
 ```
 node tools/check-items.ts --svg out <part of the folder name>     then open out/gallery.html
+node tools/check-links.ts <part of the folder name>             asks whether its sources are still there
 ```
 
 ## Rules
