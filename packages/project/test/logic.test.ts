@@ -103,6 +103,19 @@ describe('chips that remember', () => {
     expect(ones(d.set({ D3: 'high' }), ['Q3', 'Q2', 'Q1', 'Q0', 'CO', 'BO'])).toBe('111111');
     expect(ones(d.set({ D2: 'low' }), ['CO', 'BO'])).toBe('01');
     expect(ones(d.set({ D2: 'high' }), ['Q3', 'Q2', 'Q1', 'Q0'])).toBe('0000');
+    // Neither clock counts while the other one is 0.
+    d.set({ D2: 'low' });
+    d.set({ D3: 'low' });
+    expect(ones(d.set({ D2: 'high' }), ['Q3', 'Q2', 'Q1', 'Q0'])).toBe('0000');
+    d.set({ D2: 'low' });
+    expect(ones(d.set({ D3: 'high' }), ['Q3', 'Q2', 'Q1', 'Q0'])).toBe('0000');
+  });
+
+  it('knows its states apart however many inputs it has', () => {
+    const many = list('P', 58);
+    const c = chip({ as: 'gates', gates: { W: ['or', ...many], Y: ['nor', 'A', 'A'], Z: ['copy', 'B'] } }, ['W', 'Y', 'Z']);
+    const d = on(c, 'D2 A', [...many.map((p) => `u:5V c:${p}`), 'c:Y c:B']);
+    for (const level of ['high', 'low', 'high', 'low'] as const) expect(ones(d.set({ D2: level }), ['W', 'Y', 'Z'])).toBe(level === 'high' ? '100' : '111');
   });
 
   it('keeps bytes in latches, with and without set and clear', () => {

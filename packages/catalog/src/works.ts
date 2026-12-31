@@ -149,7 +149,7 @@ export const WORKS = {
   /**
    * Counts the rising clocks, one counter for each pin of `clock`. The other lists have the pins of the first counter
    * first. It counts while all of `on` are 1 and all of `stop` are 0, backwards while `down` is 1, and `back` is a second
-   * clock that always counts backwards. `clear` works at 1, `load` takes over `in` at 1. `carry` is 1 at the last number
+   * clock that always counts backwards; each of the two counts only while the other is 1. `clear` works at 1, `load` takes over `in` at 1. `carry` is 1 at the last number
    * while the last pin of `on` is 1. With `back` the first `carry` belongs to `clock`, the second to `back`, and they
    * wait until that clock is 0.
    */

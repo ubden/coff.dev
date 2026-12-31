@@ -1198,9 +1198,14 @@ export class Bench {
     for (const [part, p] of this.pulses) if (p.on) key += `^${part.nodes[0]}`;
     for (const s of this.signals) key += `~${s.line.volts}`;
     for (const c of this.chips) {
+      key += ';';
       let bits = 0;
-      for (const b of c.bits) bits = 2 * bits + (b ? 1 : 0);
-      key += `;${bits}.${c.mark ? c.mark() : c.memory.join('.')}`;
+      for (let i = 0; i < c.bits.length; i++) {
+        // A number holds 53 bits. Some chips look at more than that.
+        if (i && i % 48 === 0) [key, bits] = [`${key}${bits},`, 0];
+        bits = 2 * bits + (c.bits[i] ? 1 : 0);
+      }
+      key += `${bits}.${c.mark ? c.mark() : c.memory.join('.')}`;
     }
     // An amplifier that drives its own plus input stays on the side where it is, and so do transistors that hold each other.
     for (const n of this.pulls) key += this.v[n]! > 0.9 ? '+' : this.v[n]! < -0.9 ? '-' : '0';

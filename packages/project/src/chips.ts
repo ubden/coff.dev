@@ -445,8 +445,9 @@ export function buildChip(works: Works, socket: Socket): Chip | undefined {
           else if (zero && (tick || !clearWaits)) memory[i] = 0;
           else if (takes && (tick || !loadWaits)) memory[i] = number(from.map((n) => (loadWaits ? before[n]! : bit(n))));
           else if (!zero && !takes && ons[i]!.every((n) => before[n]) && !stops[i]!.some((n) => before[n])) {
-            if (tick) step(down !== undefined && before[down] ? -1 : 1);
-            else if (rises(back)) step(-1);
+            // Of two clocks each one counts only while the other is 1.
+            if (tick && (back === undefined || before[back])) step(down !== undefined && before[down] ? -1 : 1);
+            else if (rises(back) && before[clock]) step(-1);
           }
           places.forEach((n, k) => out[first + k]!(!!((memory[i]! >> n) & 1)));
           const most = memory[i] === count - 1;
