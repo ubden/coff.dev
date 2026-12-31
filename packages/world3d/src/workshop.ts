@@ -19,6 +19,29 @@ export interface Frame {
 
 export type ItemOf = (uid: string) => Item | undefined;
 export type Spot = readonly [x: number, y: number, z: number];
+
+/** Loose cable between two places that move against each other. */
+export interface Slack {
+  /** Millimetres that the cable is longer than the way from here to the next place. */
+  spare?: number;
+  /** Where the loop goes, or away from the upright axis of a turntable. Without this it hangs down. */
+  loop?: Spot | 'round';
+}
+
+/** A place that a cable passes, on something that may move. */
+export interface Tie extends Slack {
+  node: THREE.Object3D;
+  at: Spot;
+  /** The direction in which its wires lie next to each other, to the right without this. */
+  side?: Spot;
+}
+
+/** Where the cable of a motor comes out of it, and its direction there. */
+export interface Lead extends Tie {
+  out: Spot;
+  side: Spot;
+}
+
 type More = Omit<THREE.MeshStandardMaterialParameters, 'color'>;
 
 export const METAL: More = { metalness: 0.8, roughness: 0.35 };
@@ -29,6 +52,9 @@ export class Workshop {
   readonly node = new THREE.Group();
   private readonly pieces: Piece[] = [];
   private readonly looks = new Map<string, THREE.MeshStandardMaterial>();
+  /** The cables of the parts in this frame, and where they are tied on their way to the boards. */
+  readonly leads = new Map<string, Lead>();
+  readonly ties = new Map<string, Tie[]>();
 
   look(color: string, more: More = {}): THREE.MeshStandardMaterial {
     const key = color + JSON.stringify(more);
@@ -78,6 +104,15 @@ export class Workshop {
   /** Puts everything together (0) or takes it apart (1). */
   apart(share: number): void {
     for (const { node, home, out } of this.pieces) node.position.copy(home).addScaledVector(out, share);
+  }
+
+  lead(uid: string, node: THREE.Object3D, at: Spot, out: Spot, side: Spot, slack: Slack = {}): void {
+    this.leads.set(uid, { node, at, out, side, ...slack });
+  }
+
+  /** The cable of this part passes here, after all places that were named before. */
+  tie(uid: string | undefined, node: THREE.Object3D, at: Spot, slack: Slack & Pick<Tie, 'side'> = {}): void {
+    if (uid !== undefined) this.ties.set(uid, [...(this.ties.get(uid) ?? []), { node, at, ...slack }]);
   }
 
   dispose(): void {
@@ -154,5 +189,6 @@ export function servo(shop: Workshop, uid: string, item: Item | undefined, to: T
   shop.put(new THREE.BoxGeometry(s.ear, 2.2, s.wide), s.color, [x, -4 - tall * 0.28, 0], node, { roughness: 0.4 });
   shop.put(new THREE.CylinderGeometry(s.wide / 2, s.wide / 2, 4, 24), s.color, [0, -2.5, 0], node, { roughness: 0.4 });
   shop.put(new THREE.CylinderGeometry(2.4, 2.4, 4, 16), '#f0efe9', [0, 0, 0], node);
+  shop.lead(uid, node, [x - s.long / 2, -4 - tall + 4, 0], [-1, 0, 0], [0, 0, 1]);
   return node;
 }

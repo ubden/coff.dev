@@ -89,18 +89,27 @@ export function itemHeight(item: Item, props?: PropValues, owner?: string): numb
   return Math.max(base, ...solids.map((s) => base + topOf(s.solid)));
 }
 
-/** Height of the surface that is seen from above at a point of the item. */
-export function heightAt(item: Item, props: PropValues | undefined, [x, y]: Point): number {
+/** Tells the height of the surface that is seen from above at each point of an item. */
+export function surfaceOf(item: Item, props?: PropValues): (at: Point) => number {
   const base = item.pcb ? standing(item) + PCB_THICKNESS : 0;
-  const under = itemSolids(item, props).filter(({ solid: o, at, rot }) => {
+  const tops = itemSolids(item, props).flatMap(({ solid, at, rot }) => {
     const a = (-rot * Math.PI) / 180;
-    const [dx, dy] = [x - at[0], y - at[1]];
-    const [u, v] = [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
-    if (o.body === 'box') return Math.abs(u - o.at[0]) <= o.size[0] / 2 && Math.abs(v - o.at[1]) <= o.size[1] / 2;
-    return (o.body === 'cylinder' || o.body === 'dome') && Math.hypot(u - o.at[0], v - o.at[1]) <= o.r;
+    return solid.body === 'rod' ? [] : [{ solid, at, cos: Math.cos(a), sin: Math.sin(a), top: base + topOf(solid) }];
   });
-  return Math.max(base, ...under.map((s) => base + topOf(s.solid)));
+  return ([x, y]) => {
+    let high = base;
+    for (const { solid: o, at, cos, sin, top } of tops) {
+      if (top <= high) continue;
+      const [dx, dy] = [x - at[0], y - at[1]];
+      const [u, v] = [dx * cos - dy * sin - o.at[0], dx * sin + dy * cos - o.at[1]];
+      if (o.body === 'box' ? Math.abs(u) <= o.size[0] / 2 && Math.abs(v) <= o.size[1] / 2 : Math.hypot(u, v) <= o.r) high = top;
+    }
+    return high;
+  };
 }
+
+/** Height of the surface that is seen from above at a point of the item. */
+export const heightAt = (item: Item, props: PropValues | undefined, at: Point): number => surfaceOf(item, props)(at);
 
 function shapesOf(d: string): THREE.Shape[] {
   const { paths } = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`);

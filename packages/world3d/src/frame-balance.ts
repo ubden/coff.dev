@@ -16,10 +16,13 @@ export function balanceFrame(fit: Fit, itemOf: ItemOf): Frame {
     const out = side === 'left' ? -1 : 1;
     const node = shop.loose(shop.group([0, RADIUS, out * (TRACK / 2 - WHEEL.wide / 2)]), 0, 0, out * 34);
     node.userData.uid = uid;
-    if (itemOf(uid)?.works?.as === 'stepper') shop.put(new THREE.CylinderGeometry(14, 14, 24, 32).rotateX(Math.PI / 2), '#b9bfc4', [0, 0, out * -15], node, { metalness: 0.7, roughness: 0.4 });
-    else {
+    if (itemOf(uid)?.works?.as === 'stepper') {
+      shop.put(new THREE.CylinderGeometry(14, 14, 24, 32).rotateX(Math.PI / 2), '#b9bfc4', [0, 0, out * -15], node, { metalness: 0.7, roughness: 0.4 });
+      shop.lead(uid, node, [0, 13.5, out * -20], [0, 1, 0], [1, 0, 0]);
+    } else {
       shop.put(new RoundedBoxGeometry(18, 50, 22, 3, 3), YELLOW, [0, 13, out * -13], node);
       shop.put(new THREE.CylinderGeometry(9.5, 9.5, 24, 24), '#c3c8cc', [0, 50, out * -13], node, METAL);
+      shop.lead(uid, node, [0, 62, out * -13], [0, 1, 0], [1, 0, 0]);
     }
     return { uid, node: wheel(shop, uid, 0, out) };
   });

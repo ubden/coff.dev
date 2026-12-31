@@ -377,7 +377,7 @@ export function DeskScreen() {
         )}
         <div className={`stage ${linked.open ? 'linked' : metering ? 'metering' : ''}`} onPointerLeave={() => setTip(null)}>
           {driving && robot ? (
-            <RobotView {...robot} floor={floor} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
+            <RobotView {...robot} floor={floor} picked={current} onPick={(uid) => setPicked(uid === null ? null : { type: 'item', uid })} />
           ) : solid ? (
             <WorldView world={world} project={project} items={items} picked={current} flashed={flashed} live={live} onPick={click} onHold={hold} />
           ) : (

@@ -60,7 +60,10 @@ export function beltFrame(fit: Fit, itemOf: ItemOf): Frame {
   shop.node.add(marks);
 
   // The motor sits on the axle at the far end, behind the belt.
-  motor(shop, fit.wheels[0]!.uid, itemOf, FAR, -1, SIDE + 14, AXLE);
+  const drive = fit.wheels[0]!.uid;
+  const motored = motor(shop, drive, itemOf, FAR, -1, SIDE + 14, AXLE);
+  if (itemOf(drive)?.works?.as !== 'stepper') shop.lead(drive, motored, [-50, -5, 2], [0, -0.3, -1], [1, 0, 0]);
+  shop.ties.set(drive, [{ node: shop.node, at: [FAR - 58, 2, -SIDE - 30] }]);
 
   // The slope where cubes wait, a little higher at its beginning.
   const row = shop.loose(shop.group([-HALF - 4, BELT.up - 2, 0]), -60, 0, 0);
@@ -88,6 +91,9 @@ export function beltFrame(fit: Fit, itemOf: ItemOf): Frame {
     shop.put(floorSheet(outline([[-22, -8], [14, -8], [14, 14], [-22, 14]], 4)), wood, [0, BELT.up - 14, 0], stand);
     box([5, BELT.up - 14, 14], wood[0]!, [-19, (BELT.up - 14) / 2, -5], stand);
     servo(shop, uid, itemOf(uid), stand, 20).position.set(0, BELT.up + 3, 0);
+    const side = [1, 0, 0] as const;
+    shop.lead(uid, stand, [-9, BELT.up - 6, -6], [0, 0, -1], side);
+    for (const [y, z] of [[BELT.up - 9, -17], [4, -20]] as const) shop.tie(uid, stand, [-9, y, z], { side });
     const arm = shop.group([0, BELT.up + 5, 0], stand);
     shop.put(sheet(drill(outline([[-8, 0], [BELT.arm, 0], [BELT.arm, 15], [-8, 20]], 4)), 5), '#ea7b3c', [0, 0, 0], arm, { roughness: 0.55 });
     shop.put(new THREE.CylinderGeometry(7, 7, 6, 28), '#f0efe9', [0, 0, 0], arm);
@@ -119,6 +125,9 @@ export function beltFrame(fit: Fit, itemOf: ItemOf): Frame {
   for (const eye of fit.eyes) {
     const bridge = shop.loose(shop.group([eye.at[0], 0, 0]), 0, 46, 0);
     const high = BELT.up + (eye.kind === 'sonar' || eye.kind === 'beam' ? BELT.far : BELT.near) + 5;
+    // The cable goes over the end of the bridge and down behind its leg.
+    const ways = eye.down ? [[high + 6, -SIDE - 8], [high + 5, -SIDE - 18], [high - 8, -SIDE - 19], [14, -SIDE - 19], [4, -SIDE - 21]] : [[BELT.up - 20, -BELT.aside - 15], [4, -BELT.aside - 16]];
+    for (const [y, z] of ways) shop.tie(eye.uid, bridge, [0, y!, z!], { side: [1, 0, 0] });
     if (!eye.down) box([22, BELT.up + 2, 4], wood[0]!, [0, (BELT.up + 2) / 2, -BELT.aside - 6], bridge);
     else {
       for (const side of [-1, 1]) box([12, high, 4], wood[0]!, [0, high / 2, side * (SIDE + 13)], bridge);

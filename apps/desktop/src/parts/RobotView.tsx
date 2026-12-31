@@ -1,4 +1,5 @@
 import '../style-robot.css';
+import type { Target } from '@coff/canvas';
 import type { Point } from '@coff/catalog';
 import type { Drive, Items, Project } from '@coff/project';
 import { degrees, Life, placeFor, thingsOf, type Fit, type Pose } from '@coff/robot';
@@ -43,8 +44,8 @@ export function carry({ run, setDrive }: Pick<RobotState, 'run' | 'setDrive'>, f
   setDrive({ start: [tidy(x), tidy(y), tidy(degrees(a))] }, 'robot.start');
 }
 
-export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; onPick: (uid: string | null) => void; /** Shows its numbers in the scene. */ facts?: boolean }) {
-  const { project, items, fit, run, taken, inking } = props;
+export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; /** The item or pin whose cables stand out. */ picked: Target | null; onPick: (uid: string | null) => void; /** Shows its numbers in the scene. */ facts?: boolean }) {
+  const { project, items, fit, run, taken, inking, picked } = props;
   const text = useText();
   const look = useApp((s) => s.look);
   const host = useRef<HTMLDivElement>(null);
@@ -52,6 +53,7 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
   const [failed, setFailed] = useState(false);
   const [sight, setSight] = useState<Eyesight>('free');
   const [apart, setApart] = useState(0);
+  const [cables, setCables] = useState(true);
   const place = useMemo(() => placeFor(project.drive), [project.drive]);
   // Without power it only stands there.
   const waiting = useMemo(() => new Life(fit, place), [fit, place]);
@@ -130,6 +132,11 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
   useEffect(() => scene?.setSight(sight), [scene, sight]);
   useEffect(() => scene?.setInking(inking), [scene, inking]);
   useEffect(() => scene?.setApart(apart), [scene, apart]);
+  useEffect(() => scene?.setCables(cables), [scene, cables]);
+  useEffect(() => {
+    if (picked && 'uid' in picked) scene?.light(picked.uid, picked.type === 'pin' ? picked.pin : undefined);
+    else scene?.light();
+  }, [scene, picked]);
 
   const sights: [Eyesight, string][] = [
     ['free', text(R.free)],
@@ -152,6 +159,10 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
         <label className="apart">
           {text(R.apart)}
           <input type="range" min={0} max={1} step={0.01} value={apart} onChange={(e) => setApart(+e.target.value)} />
+        </label>
+        <label className="cables">
+          <input type="checkbox" checked={cables} onChange={(e) => setCables(e.target.checked)} />
+          {text(R.cables)}
         </label>
       </div>
       {props.facts && run?.life && <RobotFacts robot={run.life.robot} />}

@@ -24,12 +24,20 @@ export function bipedFrame(fit: Fit, itemOf: ItemOf): Frame {
     }
   shop.loose(shop.put(new RoundedBoxGeometry(70, 5, 84, 3, 2), ORANGE, [0, 6, 0], undefined, { roughness: 0.6 }), 0, 54, 0);
 
+  // Cables from the inside come out of a hole at the back.
+  const leave = (uid: string, y: number, z: number) => {
+    shop.put(new RoundedBoxGeometry(1.6, 5, 9, 3, 0.8), DARK, [-35, y, z], shell);
+    shop.tie(uid, shell, [-36, y, z]);
+  };
+  for (const [i, { uid }] of fit.eyes.entries()) leave(uid, 52, i * 14);
+
   const legs = ([1, -1] as const).map((side, n) => {
     const z = -side * BIPED.hip;
     const hipUid = uidOf('hip', n);
     // It hangs upside down in the body.
     const motor = servo(shop, hipUid, itemOf(hipUid), shop.loose(shop.group([0, 0, z]), 0, 66, -side * 26));
     motor.rotation.set(Math.PI, 0, 0);
+    leave(hipUid, 34, z * 0.5);
     const hip = shop.loose(shop.group([0, 0, z]), 0, 26, 0);
     // A frame around the servo of the foot.
     shop.put(floorSheet(outline([[-17, -13], [13, -13], [13, 13], [-17, 13]], 5)), WHITE, [0, -5, 0], hip);
@@ -37,6 +45,10 @@ export function bipedFrame(fit: Fit, itemOf: ItemOf): Frame {
     const footUid = uidOf('foot', n);
     const turn = servo(shop, footUid, itemOf(footUid), shop.group([12, -BIPED.leg, 0], hip), 24);
     turn.rotation.set(0, 0, -Math.PI / 2);
+    // It leaves the leg at the back and has some length to spare for the hip.
+    shop.lead(footUid, hip, [-10.5, -20, 0], [-1, 0.2, 0], [0, 0, 1]);
+    shop.tie(footUid, hip, [-23, -14, 0], { spare: 12, loop: [-1, -0.3, 0] });
+    shop.tie(footUid, shell, [-38, 16, z * 1.1]);
 
     const foot = shop.loose(shop.group([0, -BIPED.leg, 0], hip), 0, -26, 0);
     const { long, wide, ahead, ankle } = BIPED;

@@ -38,6 +38,10 @@ export function handFrame(fit: Fit, itemOf: ItemOf): Frame {
     const [y, z] = i < 2 ? [middle + 30, (i - 0.5) * 34] : [middle - 26, (i - 3) * 24];
     const node = shop.loose(shop.group([8, y, z]), 52, 0, 0);
     servo(shop, uid, itemOf(uid), node, 26).rotation.set(0, 0, -Math.PI / 2);
+    // Through the back and down to the board beside the arm.
+    shop.tie(uid, shop.node, [-26, y + 14, z * 0.8]);
+    shop.tie(uid, shop.node, [-28 - i * 1.5, 24, z * 0.7]);
+    shop.tie(uid, shop.node, [-28 - i * 6, 12, -50], { side: [1, 0, 0] });
     shop.put(new THREE.CylinderGeometry(8.5, 8.5, 3, 32).rotateZ(Math.PI / 2), '#f0efe9', [3, 0, 0], node, { roughness: 0.4 });
     shop.put(new THREE.CylinderGeometry(9, 9, 0.8, 32).rotateZ(Math.PI / 2), '#c9ced3', [1.2, 0, 0], node, METAL);
   });

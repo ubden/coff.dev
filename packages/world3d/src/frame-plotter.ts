@@ -26,6 +26,8 @@ export function plotterFrame(fit: Fit, itemOf: ItemOf): Frame {
     const flat = (itemOf(uid)?.size[0] ?? 0) < 36 || (itemOf(uid)?.name ?? '').includes('28BYJ');
     if (flat) shop.put(new THREE.CylinderGeometry(14, 14, 19, 36), '#b9bfc4', [0, 0, 0], node, METAL);
     else shop.put(new RoundedBoxGeometry(small ? 30 : 36, 26, small ? 30 : 36, 3, 3), DARK, [0, 0, 0], node, { roughness: 0.4 });
+    if (small) shop.lead(uid, node, [flat ? -14 : -15, -6, 0], [-1, 0, 0], [0, 0, 1]);
+    else shop.lead(uid, node, [0, -6, flat ? -14 : -18], [0, 0, -1], [1, 0, 0]);
     const wheel = shop.group([0, 17, 0], node);
     shop.put(new THREE.CylinderGeometry(6.4, 6.4, 7, 28), '#aeb5ba', undefined, wheel, METAL);
     shop.put(new THREE.BoxGeometry(2, 7.4, 6), '#e0352b', [0, 0, 4.4], wheel);
@@ -48,9 +50,18 @@ export function plotterFrame(fit: Fit, itemOf: ItemOf): Frame {
   const right = stepper(second!.uid, 0, HIGH - 2, sides[1]! + 26, bridge, true);
   for (const x of [-6.5, 6.5]) shop.put(new THREE.BoxGeometry(1.2, 5, across - 10), '#16191b', [x, HIGH + 15, 8], bridge);
 
+  // Both cables that travel with the bridge leave it at its end, in a loop that is long enough for the whole paper.
+  const leave = (uid: string, x: number) => {
+    shop.tie(uid, bridge, [x, HIGH + 4, sides[0]!], { spare: 24, loop: [0, 1, -0.4] });
+    shop.tie(uid, shop.node, [x - 16, 5, sides[0]! - 12]);
+  };
+  for (const z of sides) shop.tie(second!.uid, bridge, [-22, HIGH - 8, z * 0.85]);
+  leave(second!.uid, -13);
   const carriage = shop.group([0, 0, 0], bridge);
   shop.put(new RoundedBoxGeometry(36, 20, 30, 2, 3), '#ea7b3c', [0, HIGH, 0], carriage, { roughness: 0.55 });
   if (fit.pen) servo(shop, fit.pen, itemOf(fit.pen), shop.loose(shop.group([8, HIGH + 40, 0], carriage), 0, 40, 0), 24);
+  shop.tie(fit.pen, carriage, [-21, HIGH + 18, 0], { spare: 14, loop: [0, 1, 0] });
+  if (fit.pen) leave(fit.pen, 4);
   const pen = shop.group([26, 0, 0], carriage);
   shop.put(new THREE.CylinderGeometry(4.4, 4.4, 84, 24), '#2f6fd0', [0, 56, 0], pen, { roughness: 0.35 });
   shop.put(new THREE.CylinderGeometry(4.4, 0.7, 12, 24), '#dfe3e6', [0, 8, 0], pen, METAL);

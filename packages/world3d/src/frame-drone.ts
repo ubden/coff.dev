@@ -24,6 +24,9 @@ export function droneFrame(fit: Fit, _: ItemOf): Frame {
     beam.rotation.y = -Math.atan2(az, ax);
     shop.put(new THREE.CylinderGeometry(7, 7, 22, 28), DARK, [ax, ARMS + 3, az], arm);
     shop.put(new THREE.CylinderGeometry(4.3, 4.3, 24, 28), '#c6cbcf', [ax, ARMS + 5, az], arm, METAL);
+    const [dx, dz] = [ax / DRONE.arm, az / DRONE.arm];
+    shop.lead(uid, arm, [ax - dx * 5, ARMS + 5, az - dz * 5], [-dx, 0.3, -dz], [dx, 0, -dz]);
+    shop.tie(uid, arm, [ax * 0.8, ARMS + 4.2, az * 0.8], { side: [dx, 0, -dz] });
     // Its foot.
     shop.put(new THREE.CylinderGeometry(2.6, 3.6, ARMS - 5, 16), '#ea7b3c', [ax, (ARMS - 5) / 2, az], arm, { roughness: 0.6 });
     // The front has other colors, or nobody would know where it looks.
@@ -38,6 +41,8 @@ export function droneFrame(fit: Fit, _: ItemOf): Frame {
     disc.castShadow = false;
     return { blades, disc };
   });
+  // The cables of what hangs below it go around its side.
+  for (const { uid, down } of fit.eyes) if (down) shop.tie(uid, shop.node, [-10, ARMS - 8, -wide / 2 + 3]);
   return {
     shop,
     show(robot: Robot) {

@@ -39,20 +39,28 @@ export function armFrame(fit: Fit, itemOf: ItemOf): Frame {
   const stick = (length: number, width: number, z: number, to: THREE.Object3D) => shop.put(sheet(rod(length, width)), wood, [0, 0, z], to);
 
   shop.put(floorSheet(rounded(116, 116, 14)), wood);
-  shop.loose(shop.put(floorSheet(drill(rounded(100, 100, 12), [0, 0, 9])), wood, [0, 25, 0]), 0, 14, 0);
+  const floor = shop.loose(shop.put(floorSheet(drill(rounded(100, 100, 12), [0, 0, 9])), wood, [0, 25, 0]), 0, 14, 0);
   for (const x of [-42, 42]) for (const z of [-42, 42]) shop.put(new THREE.CylinderGeometry(3, 3, 22, 6), BRASS, [x, 14, z], undefined, METAL);
   motor('base', shop.loose(shop.group([0, 30, 0]), 0, 7, 0), 24);
+  shop.tie(uidOf('base'), shop.node, [-62, 5, 0]);
 
   const table = shop.loose(shop.group([0, TABLE, 0]), 0, 34, 0);
   shop.put(new THREE.CylinderGeometry(46, 46, 3, 64), wood[0]!, [0, 1.5, 0], table);
   const [sx, sy] = SHOULDER;
+  /** From the back of the turntable over the edge of the sheet below it, long enough for a turn to both sides. */
+  const leave = (role: Role, z: number) => {
+    shop.tie(uidOf(role), table, [-44, 8, z * 18], { spare: 62, loop: 'round' });
+    shop.tie(uidOf(role), floor, [-55, 8, z * 18]);
+  };
   const cheek = () => drill(outline([[-30, 3], [40, 3], [32, 22], [24, 38], [sx + BACK[0] + 8, sy + BACK[1] + 6], [sx + BACK[0] - 8, sy + BACK[1] + 6], [-22, 34]], 5), [sx, sy, 5], [-14, 16, 5]);
   for (const side of [-1, 1]) shop.loose(shop.put(sheet(cheek()), wood, [0, 0, side * 29], table), 0, 0, side * 26);
   shop.put(new THREE.BoxGeometry(3, 22, 55), wood[0]!, [-22, 14, 0], table);
   const pull = motor('shoulder', shop.loose(shop.group([sx, sy, -26], table), 0, 0, -62));
   pull.rotation.x = Math.PI / 2;
+  leave('shoulder', -1);
   const push = motor('elbow', shop.loose(shop.group([sx, sy, 26], table), 0, 0, 62));
   push.rotation.x = -Math.PI / 2;
+  leave('elbow', 1);
 
   const upper = shop.group([sx, sy, 0], table);
   for (const z of [-15, 15]) stick(ARM.upper, 18, z, upper);
@@ -83,6 +91,16 @@ export function armFrame(fit: Fit, itemOf: ItemOf): Frame {
   shop.put(floorSheet(drill(rounded(40, 46, 6, PIVOT - 4, 0), [PIVOT, COG, 2.4], [PIVOT, -COG, 2.4])), wood, [0, -1.5, 0], hand);
   const squeeze = motor('claw', shop.loose(shop.group([PIVOT, -3, COG], hand), 0, 40, 0), 20);
   squeeze.rotation.set(Math.PI, 0, 0);
+  // Its cable lies on both rods of the arm, with a small arch over each joint.
+  const claw = uidOf('claw');
+  const arch = { spare: 4, loop: [0, 1, 0] } as const;
+  Object.assign(shop.leads.get(claw)!, arch);
+  for (const x of [ARM.fore - 20, ARM.fore / 2]) shop.tie(claw, fore, [x, 9, 2]);
+  shop.tie(claw, fore, [18, 9, 2], arch);
+  for (const x of [ARM.upper - 18, ARM.upper / 2]) shop.tie(claw, upper, [x, 11, 2]);
+  shop.tie(claw, upper, [18, 11, 2], { spare: 10, loop: [-1, 0.5, 0] });
+  shop.tie(claw, table, [-29, 30, 0]);
+  leave('claw', 0);
   const jaws = [-1, 1].map((side) => {
     const carrier = shop.group([PIVOT, -6, side * COG], hand);
     shop.put(floorSheet(cog(COG, 18)).rotateY(side > 0 ? Math.PI / 18 : 0), wood, [0, 0, 0], carrier);

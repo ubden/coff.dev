@@ -18,3 +18,4 @@ export * from './plotter.ts';
 export * from './drone.ts';
 export * from './life.ts';
 export * from './deck.ts';
+export { cablesOf, type Cable } from './cables.ts';

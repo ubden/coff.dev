@@ -19,8 +19,10 @@ export function withExtras(make: (fit: Fit, itemOf: ItemOf) => Frame): (fit: Fit
       shop.put(new THREE.BoxGeometry(6, FAN - 8, 12), DARK, [-6, (8 - FAN) / 2 - 8, 0], node);
       const wide = Math.max(...(itemOf(uid)?.size ?? [20]));
       // One with a frame of its own is a fan already, a bare motor gets a propeller.
-      if (wide >= 38 && itemOf(uid)?.category !== 'motor') shop.put(new RoundedBoxGeometry(10, 40, 40, 2, 2), DARK, [0, 0, 0], node, { roughness: 0.6 });
+      const framed = wide >= 38 && itemOf(uid)?.category !== 'motor';
+      if (framed) shop.put(new RoundedBoxGeometry(10, 40, 40, 2, 2), DARK, [0, 0, 0], node, { roughness: 0.6 });
       else shop.put(new THREE.CylinderGeometry(10, 10, 27, 28).rotateZ(Math.PI / 2), '#c3c8cc', [-12, 0, 0], node, METAL);
+      shop.lead(uid, node, framed ? [-5, -15, 12] : [-25.5, 2, 0], [-1, 0, 0], [0, 0, 1]);
       const blades = shop.group([8, 0, 0], node);
       shop.put(new THREE.CylinderGeometry(4, 5, 7, 20).rotateZ(-Math.PI / 2), '#ea7b3c', undefined, blades);
       for (let k = 0; k < 3; k++) {
@@ -36,6 +38,8 @@ export function withExtras(make: (fit: Fit, itemOf: ItemOf) => Frame): (fit: Fit
       const holder = shop.group([0, 0, 0]);
       shop.put(new RoundedBoxGeometry(16, 14, 16, 2, 3), DARK, [0, up - 12, 0], holder);
       servo(shop, fit.pen, itemOf(fit.pen), shop.group([20, up - 6, 0], holder), 16);
+      // Its cable goes around the pen and leaves behind the wheels.
+      for (const at of [[-1, up - 22, -12], [-12, up - 18, -13], [-26, up - 9, -18]] as const) shop.tie(fit.pen, holder, at);
       pen = shop.group([0, 0, 0], holder);
       shop.put(new THREE.CylinderGeometry(4.6, 4.6, up - 16, 24), '#2f6fd0', [0, 10 + (up - 16) / 2, 0], pen, { roughness: 0.35 });
       shop.put(new THREE.CylinderGeometry(4.6, 0.8, 10, 24), '#dfe3e6', [0, 5.5, 0], pen, METAL);

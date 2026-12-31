@@ -124,6 +124,7 @@ export const R = {
   slope: t('Eğim', 'Slope'),
   level: t('Yer yüksekliği', 'Floor level'),
   apart: t('Parçalarına ayır', 'Take apart'),
+  cables: t('Kablolar', 'Cables'),
   leftWheel: t('Sol', 'Left'),
   rightWheel: t('Sağ', 'Right'),
   middle: t('Orta', 'Middle'),

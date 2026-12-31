@@ -7,14 +7,19 @@ const RADIUS = WHEEL.across / 2;
 const YELLOW = '#f0b62c';
 
 /** A gear motor whose shaft comes out at the wheel, `out` is 1 on the right. */
-export function motor(shop: Workshop, uid: string, itemOf: ItemOf, x: number, out: number, inner: number, up = RADIUS): void {
+export function motor(shop: Workshop, uid: string, itemOf: ItemOf, x: number, out: number, inner: number, up = RADIUS): THREE.Object3D {
   const node = shop.loose(shop.group([x, up, out * inner]), 0, 0, out * 28);
   node.userData.uid = uid;
-  if (itemOf(uid)?.works?.as === 'stepper') shop.put(new THREE.CylinderGeometry(14, 14, 24, 32).rotateX(Math.PI / 2), '#b9bfc4', [0, 0, out * -15], node, { metalness: 0.7, roughness: 0.4 });
-  else {
+  if (itemOf(uid)?.works?.as === 'stepper') {
+    shop.put(new THREE.CylinderGeometry(14, 14, 24, 32).rotateX(Math.PI / 2), '#b9bfc4', [0, 0, out * -15], node, { metalness: 0.7, roughness: 0.4 });
+    shop.lead(uid, node, [0, 13.5, out * -20], [0, 1, 0], [1, 0, 0]);
+  } else {
     shop.put(new RoundedBoxGeometry(64, 18, 22, 3, 3), YELLOW, [-20, 0, out * -13], node);
     shop.put(new THREE.CylinderGeometry(9.5, 9.5, 22, 24).rotateZ(Math.PI / 2), '#c3c8cc', [-62, 0, out * -13], node, METAL);
+    shop.lead(uid, node, [-73, 3, out * -13], [-1, 0, 0], [0, 0, 1]);
+    shop.tie(uid, node, [-80, 7, out * -13]);
   }
+  return node;
 }
 
 /** A wheel with its tyre, `out` is 1 on the right and `away` how far it is from the middle. */
@@ -107,7 +112,11 @@ export function trackFrame(fit: Fit, itemOf: ItemOf): Frame {
   const tracks = (['left', 'right'] as const).map((side) => {
     const out = side === 'left' ? -1 : 1;
     const motors = fit.wheels.filter((w) => w.side === side);
-    motors.forEach(({ uid }, i) => motor(shop, uid, itemOf, i ? AXLE : -AXLE, out, TRACK / 2 - BELT / 2 - 2));
+    motors.forEach(({ uid }, i) => {
+      motor(shop, uid, itemOf, i ? AXLE : -AXLE, out, TRACK / 2 - BELT / 2 - 2);
+      // The cable of one in front leaves the tub at the back.
+      if (i) shop.tie(uid, shop.node, [back + 11, 46, out * 12]);
+    });
     const node = shop.loose(shop.group([0, 0, (out * TRACK) / 2]), 0, 0, out * 80);
     node.userData.uid = motors[0]?.uid;
     shop.put(sheet(rod(2 * AXLE, 2 * RADIUS - 9), BELT - 4).translate(-AXLE, 0, 0), '#24282b', [0, RADIUS, 0], node, { roughness: 0.9 });

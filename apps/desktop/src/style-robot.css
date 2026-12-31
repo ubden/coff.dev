@@ -1,8 +1,9 @@
 .sights { position: absolute; left: 16px; right: 68px; bottom: 16px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
 .sights > * { pointer-events: auto; }
 .sights .switch { margin: 0; border: 1px solid var(--edge); }
-.sights .apart { display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--panel); font-size: 14px; }
+.sights :is(.apart, .cables) { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border: 1px solid var(--edge); border-radius: var(--radius); background: var(--panel); font-size: 14px; }
 .sights .apart input { width: 110px; }
+.sights .cables { gap: 8px; cursor: pointer; }
 .robot-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
 .robot-panel p, .robot-panel dl, .robot-panel ul { margin: 0; padding: 0; list-style: none; }
 .robot-panel h3 { margin: 8px 0 0; }
