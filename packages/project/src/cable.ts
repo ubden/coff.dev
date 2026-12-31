@@ -35,7 +35,7 @@ const turn = ([x, y]: Point, degrees: number): Point => {
 const go = ([x, y]: Point, [dx, dy]: Point, far: number): Point => [x + dx * far, y + dy * far];
 
 /** Opening of the socket on the board and the way out of it, in degrees clockwise from the bottom. */
-function mouthOf(item: Item): { at: Point; rot: number; type: Plug } {
+export function mouthOf(item: Item): { at: Point; rot: number; type: Plug } {
   const [w, h] = item.size;
   const sockets = item.drawing.filter((s) => s.use === 'usb');
   // Boards with two of them: the one for the power, or the one behind which the serial line of the program is.

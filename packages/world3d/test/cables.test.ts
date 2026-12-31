@@ -1,5 +1,5 @@
 import { buildNets, type Project } from '@coff/project';
-import { fitRobot, Life, placeFor, TURRET, type Fit } from '@coff/robot';
+import { fitRobot, Life, placeFor, PLATES, TURRET, type Fit } from '@coff/robot';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { Cables, lineOf, ringsOf } from '../src/cables.ts';
@@ -154,8 +154,33 @@ describe('cables on a robot', () => {
     expect(plan({ items: all.map((i, n) => (n ? i : { ...i, at: [i.at[0] + 5, i.at[1]] })) })).not.toBe(was);
   });
 
+  it('bring the power of a board from the bank that rides along', () => {
+    for (const id of ['robot-hills', 'robot-maze', 'robot-hexapod', 'robot-biped', 'robot-balance']) {
+      const { rig, strands } = build(LESSONS.get(id)!);
+      const bank = rig.seating.rows.flat().find((r) => r.placed.uid === 'feed:esp')!;
+      const cord = strands.find((s) => s.id === 'feed:esp')!;
+      expect(cord.ends, id).toEqual([['feed:esp', 'usb'], ['esp', 'usb']]);
+      // Nothing else lies where it lies.
+      const box = (r: typeof bank) => new THREE.Box3(new THREE.Vector3(1, 0.5, 1), new THREE.Vector3(r.item.size[0] - 1, 5, r.item.size[1] - 1)).applyMatrix4(r.matrix);
+      expect(rig.seating.rows.flat().filter((r) => r !== bank && box(r).intersectsBox(box(bank))).map((r) => r.placed.uid), id).toEqual([]);
+    }
+    const line = LESSONS.get('robot-line')!;
+    expect(build(line).strands.some((s) => s.id.startsWith('feed:'))).toBe(false);
+  });
+
+  it('lead over the edge of the table when a computer feeds the board', () => {
+    const { rig, fit } = build(LESSONS.get('robot-arm')!);
+    const cord = strandsOf(LESSONS.get('robot-arm')!, items, { ...rig, leave: (from, way) => from.clone().addScaledVector(way, 200) }).find((s) => s.id === 'feed:uno')!;
+    const long = lineIn(rig.root, cord);
+    if (cord.ends[0][0] === 'uno') long.reverse();
+    const edge = PLATES[fit.body].back - 200 + (PLATES[fit.body].front - PLATES[fit.body].back) / 2;
+    expect(long[0]!.y).toBeLessThan(-50);
+    for (const p of long) if (p.x > edge + 6) expect(p.y).toBeGreaterThan(1);
+  });
+
   it('has none when nothing is wired', () => {
-    const { rig, strands } = build({ ...LESSONS.get('robot-drive')!, wires: [] });
+    const robot = LESSONS.get('robot-drive')!;
+    const { rig, strands } = build({ ...robot, items: robot.items.map((i) => (items.get(i.item)?.kind === 'board' ? { ...i, feed: 'none' } : i)), wires: [] });
     const cables = new Cables(rig.root);
     cables.show(strands);
     expect([cables.count, cables.follow()]).toEqual([0, false]);

@@ -13,7 +13,7 @@ const GREY = new THREE.Color('#5b6266');
 const DOWN = [0, -1, 0] as const;
 /** No cable goes through the floor. A robot on legs has its origin above that. */
 const FLOOR = 1;
-const SIZES = { plug: [2.4, 2.4], sleeve: [2, 2] } as const;
+const SIZES = { plug: [2.4, 2.4], sleeve: [2, 2], usb: [8, 8] } as const;
 
 interface Node {
   object: THREE.Object3D;
@@ -74,9 +74,11 @@ export function lineOf(strand: Strand, rings: Tube['rings'], long: readonly numb
     const hb = 3 * t2 - 2 * t3;
     const ha = 1 - hb;
     const loop = loops[i];
+    // One that hangs over the edge of the table still lies on it before that.
+    const least = strand.radius ? Math.min(strand.radius, a.y, b.y) : low;
     const sag = loop ? (1 - Math.cos(2 * Math.PI * t)) / 2 : 0;
     to[n++] = ha * a.x + hu * p.x + hb * b.x + hv * q.x + (loop ? sag * loop.x : 0);
-    to[n++] = Math.max(low, ha * a.y + hu * p.y + hb * b.y + hv * q.y + (loop ? sag * loop.y : 0));
+    to[n++] = Math.max(least, ha * a.y + hu * p.y + hb * b.y + hv * q.y + (loop ? sag * loop.y : 0));
     to[n++] = ha * a.z + hu * p.z + hb * b.z + hv * q.z + (loop ? sag * loop.z : 0);
   }
 }
@@ -215,7 +217,7 @@ export class Cables {
     for (const tube of this.tubes) {
       if (!tube.nodes.some((i) => nodes[i]!.moved)) continue;
       lineOf(tube.strand, tube.rings, tube.long, tube.nodes.map((i) => nodes[i]!.place), line);
-      const radius = tube.lit ? THICK : RADIUS;
+      const radius = (tube.strand.radius ?? RADIUS) * (tube.lit ? THICK / RADIUS : 1);
       const count = tube.rings.length;
       // A direction across the cable is carried along from ring to ring, or the tube would twist.
       let ax = 0;

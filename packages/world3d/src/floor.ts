@@ -1,7 +1,7 @@
 import type { Item, Point } from '@coff/catalog';
 import type { Look } from '@coff/canvas';
 import type { Items, PinSource, Project } from '@coff/project';
-import { fenceOf, PLATES, degrees, radians, STAYS, Turret, TURRET, Walker, Life, type Body, type Eye, type Fit, type Loose, type Place, type Plate } from '@coff/robot';
+import { fenceOf, PLATES, degrees, radians, STAYS, Turret, TURRET, Walker, Life, type Body, type Eye, type Fit, type Loose, type Place, type Plate, type Pose } from '@coff/robot';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Cables } from './cables.ts';
@@ -60,6 +60,15 @@ const PLATES_OF: Record<Body, THREE.MeshStandardMaterialParameters> = {
 const GAZE: Partial<Record<Body, readonly [up: number, radius: number]>> = { arm: [90, 260], turret: [90, 260], belt: [40, 380], balance: [90, 260], hand: [140, 260], plotter: [20, 200] };
 
 const up = new THREE.Vector3(0, 1, 0);
+
+/** Leads from a robot that stands on a table to the edge of it, seen from the robot. */
+const edgeOf = ({ size }: Place, { x, y, a }: Pose) => (from: THREE.Vector3, way: THREE.Vector3): THREE.Vector3 => {
+  // z of the robot goes to its right, y of the table away from the viewer.
+  const on = (p: THREE.Vector3): Point => [p.x * Math.cos(a) + p.z * Math.sin(a), p.x * Math.sin(a) - p.z * Math.cos(a)];
+  const [at, to] = [on(from), on(way)];
+  const far = [0, 1].map((i) => (Math.abs(to[i]!) < 1e-6 ? Infinity : ((to[i]! > 0 ? size[i as 0 | 1] : 0) - at[i]! - [x, y][i]!) / to[i]!));
+  return from.clone().addScaledVector(way, Math.max(0, Math.min(...far)));
+};
 
 /** A robot and the floor it drives on. y of the floor goes away from the viewer. */
 export class Floor extends Stage {
@@ -338,7 +347,7 @@ export class Floor extends Stage {
     const { shop } = this.mechanics;
     this.mechanics.show(new Life(fit, place).robot);
     shop.apart(0);
-    this.cables.show(strandsOf(project, items, { root: this.lean, deck: this.deck.group, head: this.head, crown: this.crown, shop, seating, fit }));
+    this.cables.show(strandsOf(project, items, { root: this.lean, deck: this.deck.group, head: this.head, crown: this.crown, shop, seating, fit, ...(place.open && { leave: edgeOf(place, new Life(fit, place).robot.pose) }) }));
     this.spreadOut();
     this.renderer.shadowMap.needsUpdate = true;
 

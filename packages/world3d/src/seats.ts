@@ -26,7 +26,7 @@ export interface Seating {
 
 /** Everything that a robot is built from. Whoever writes on its program does not build it anew with every letter. */
 export function planOf({ items: all, wires, drive }: Project, items: Items, { body, build }: Fit): string {
-  return JSON.stringify([body, build, drive?.seats, wires, all.map(({ uid, item, at, rot, props }) => [uid, item, at, rot, props, items.has(item)])]);
+  return JSON.stringify([body, build, drive?.seats, wires, all.map(({ uid, item, at, rot, props, feed }) => [uid, item, at, rot, props, feed, items.has(item)])]);
 }
 
 /** Puts every item of a circuit onto its robot, except for motors: those belong to the frame. */

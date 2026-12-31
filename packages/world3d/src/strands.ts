@@ -1,9 +1,9 @@
 import { WIRE_TONES } from '@coff/canvas';
-import type { Item, Pin } from '@coff/catalog';
-import type { End, Items, Project } from '@coff/project';
-import { cablesOf, PLATES, STAYS, type Fit } from '@coff/robot';
+import { BANK_SIZE, PCB_THICKNESS, USB, type Item, type Pin } from '@coff/catalog';
+import { boardOfCable, cableId, feedOf, mouthOf, type End, type Items, type Project } from '@coff/project';
+import { BANK, cablesOf, PLATES, STAYS, type Fit } from '@coff/robot';
 import * as THREE from 'three';
-import { itemHeight, pinTop, surfaceOf } from './body.ts';
+import { itemHeight, pinTop, standing, surfaceOf } from './body.ts';
 import type { Role } from './cast.ts';
 import type { Seating } from './seats.ts';
 import type { Slack, Spot, Workshop } from './workshop.ts';
@@ -23,7 +23,7 @@ export interface Tip {
   from: Vec;
   out: Vec;
   long: number;
-  look: 'plug' | 'sleeve' | 'none';
+  look: 'plug' | 'sleeve' | 'usb' | 'none';
 }
 
 export interface Strand {
@@ -31,6 +31,8 @@ export interface Strand {
   /** The pins it joins. */
   ends: readonly [End, End];
   color: string;
+  /** From its middle to its skin, when it is no thin wire. */
+  radius?: number;
   tips: readonly [Tip, Tip];
   /** From the end of one plug to the end of the other. */
   knots: Knot[];
@@ -45,6 +47,8 @@ export interface Rig {
   shop: Workshop;
   seating: Seating;
   fit: Fit;
+  /** The way from here to the edge of the table, for the cable of a robot that stays where it is. */
+  leave?: (from: Vec, way: Vec) => Vec;
 }
 
 /** An end of a cable before its way is known. `at` and `out` are seen from the root. */
@@ -57,6 +61,14 @@ interface Stub {
   /** Its place among the wires of the same motor, in millimetres from the middle. */
   shift: number;
   slack: Slack;
+  /** What it passes before it comes to the plates. */
+  over?: Knot[];
+}
+
+/** A cable of the circuit, or one that brings the power. */
+interface Cord extends Pick<Strand, 'id' | 'color' | 'radius'> {
+  from: End;
+  to: End;
 }
 
 /** Between the middles of cables that lie side by side. */
@@ -98,6 +110,18 @@ function tipAt({ item, matrix }: Role, pin: Pin, node: THREE.Object3D): Tip {
   if (style === 'contact') return make([x, lies ? pinTop(item, style) : 0, y], [0, lies ? 1 : -1, 0], 1.6, 'sleeve');
   // The pins of a module that stands upright are at its back.
   return lies ? make([x, pinTop(item, style), y], [0, 1, 0], PLUG, 'plug') : make([x, 0, y], [0, -1, 0], PLUG + 2, 'plug');
+}
+
+/** What the end of a USB cable is called. No pin has this name. */
+const SOCKET = 'usb';
+const CORD = { color: '#30383d', radius: 1.5 } as const;
+
+/** The plug of a USB cable in the socket of a board, or of the power bank. */
+function plugAt({ item, matrix }: Role, node: THREE.Object3D): Tip {
+  const { at, rot, type } = item === BANK ? { at: [BANK_SIZE[0] / 2, 0] as const, rot: 180, type: 'c' as const } : mouthOf(item);
+  const high = item === BANK ? itemHeight(item) / 2 : (item.pcb ? standing(item) + PCB_THICKNESS : 0) + USB[type][2] / 2;
+  const a = (rot * Math.PI) / 180;
+  return { node, from: vec([at[0], high, at[1]]).applyMatrix4(matrix), out: vec([-Math.sin(a), 0, Math.cos(a)]).transformDirection(matrix), long: 13, look: 'usb' };
 }
 
 /** The height of everything on a plate, in small squares. */
@@ -173,7 +197,10 @@ export function strandsOf(project: Project, items: Items, rig: Rig): Strand[] {
     const lead = shop.leads.get(uid)!;
     return vec(lead.at).applyMatrix4(frameOf(lead.node));
   };
-  const cables = cablesOf(project, items, stands, (a, b) => middle(a).distanceTo(middle(b)));
+  const cables: Cord[] = cablesOf(project, items, stands, (a, b) => middle(a).distanceTo(middle(b)));
+  for (const [uid, { role }] of roles) if (role.item === BANK) cables.push({ id: uid, from: [uid, SOCKET], to: [boardOfCable(uid), SOCKET], ...CORD });
+    // The computer does not fit on the table. Its cable comes over the edge.
+    else if (stays && rig.leave && role.item.kind === 'board' && ['computer', 'charger'].includes(feedOf(project, items, role.placed))) cables.push({ id: cableId(uid), from: [cableId(uid), SOCKET], to: [uid, SOCKET], ...CORD });
 
   // The wires of a motor leave it side by side, in the order of its pins.
   const wired = new Map<string, string[]>();
@@ -188,8 +215,16 @@ export function strandsOf(project: Project, items: Items, rig: Rig): Strand[] {
     const level = plates.findLastIndex((p) => y > p - 1);
     return level < 0 ? undefined : level;
   };
+  const away = (uid: string): Stub => {
+    const plate = new THREE.Vector3((front + back) / 2, 0, -aside);
+    const edge = rig.leave!(plate, plate.clone().normalize()).setY(2);
+    const out = plate.clone().normalize();
+    const at = edge.clone().addScaledVector(out, 7).setY(-60);
+    return { uid, tip: { node: root, from: at, out: new THREE.Vector3(0, 1, 0), long: 0, look: 'none' }, at, level: undefined, shift: 0, slack: {}, over: [knot(root, edge.clone().addScaledVector(out, 5).setY(-4)), knot(root, edge.clone().addScaledVector(out, -8))] };
+  };
   const stubOf = ([uid, id]: End, key: string): Stub => {
     const seat = roles.get(uid);
+    if (id === SOCKET && !seat) return away(uid);
     const lead = shop.leads.get(uid);
     if (!seat && lead) {
       const keys = wired.get(uid)!;
@@ -199,7 +234,7 @@ export function strandsOf(project: Project, items: Items, rig: Rig): Strand[] {
       const at = from.clone().applyMatrix4(frameOf(lead.node));
       return { uid, tip, at, shift, slack: lead, level: shop.ties.has(uid) || fit.body === 'legs' ? undefined : levelOf(at) };
     }
-    const tip = tipAt(seat!.role, seat!.role.item.pins.find((p) => p.id === id)!, seat!.node);
+    const tip = id === SOCKET ? plugAt(seat!.role, seat!.node) : tipAt(seat!.role, seat!.role.item.pins.find((p) => p.id === id)!, seat!.node);
     const at = tip.from.clone().addScaledVector(tip.out, tip.long).applyMatrix4(frameOf(seat!.node));
     const { pins } = seat!.role.item;
     const shift = (pins.findIndex((p) => p.id === id) - (pins.length - 1) / 2) * PITCH;
@@ -290,7 +325,7 @@ export function strandsOf(project: Project, items: Items, rig: Rig): Strand[] {
   };
 
   /** The ties of a part, each wire a little beside the next one. */
-  const tiesOf = (s: Stub): Knot[] => (shop.ties.get(s.uid) ?? []).map(({ node, at, side = [0, 0, 1], spare, loop }) => ({ node, at: vec(at).addScaledVector(vec(side).normalize(), s.shift), ...(spare !== undefined && { spare }), ...(loop && { loop }) }));
+  const tiesOf = (s: Stub): Knot[] => s.over ?? (shop.ties.get(s.uid) ?? []).map(({ node, at, side = [0, 0, 1], spare, loop }) => ({ node, at: vec(at).addScaledVector(vec(side).normalize(), s.shift), ...(spare !== undefined && { spare }), ...(loop && { loop }) }));
   const first = (s: Stub): Knot => {
     const { spare, loop } = s.slack;
     return { node: s.tip.node, at: s.tip.from.clone().addScaledVector(s.tip.out, s.tip.long), ...(spare !== undefined && { spare }), ...(loop && { loop }) };
@@ -317,7 +352,7 @@ export function strandsOf(project: Project, items: Items, rig: Rig): Strand[] {
     return (((pairs.get(key)! * 2) % 5) - 2) * 0.045;
   };
   const strands: Strand[] = [];
-  const add = ({ cable: { id, from, to, color }, a, b }: (typeof routes)[number], knots: Knot[]) => strands.push({ id, ends: [from, to], color: WIRE_TONES[color] ?? WIRE_TONES.green!, tips: [a.tip, b.tip], knots });
+  const add = ({ cable: { id, from, to, color, radius }, a, b }: (typeof routes)[number], knots: Knot[]) => strands.push({ id, ends: [from, to], color: WIRE_TONES[color] ?? color, ...(radius && { radius }), tips: [a.tip, b.tip], knots });
 
   // The short ones lie below the long ones.
   const near = routes.filter(({ a, b }) => a.level !== undefined && a.level === b.level).sort((p, q) => flatWay(p.a.at, p.b.at) - flatWay(q.a.at, q.b.at));
@@ -398,7 +433,8 @@ export function strandsOf(project: Project, items: Items, rig: Rig): Strand[] {
       // Beside something that stays where it is, a long way leads over the table.
       if (stays && start === undefined && flatWay(last, at) > 45) {
         const go = at.clone().sub(last).setY(0).normalize();
-        way.push(last.clone().addScaledVector(go, Math.min(24, 6 + last.y)).setY(1), at.clone().addScaledVector(inwards, -12).setY(1));
+        const lies = route.cable.radius ?? 1;
+        way.push(last.clone().addScaledVector(go, Math.min(24, 6 + last.y)).setY(lies), at.clone().addScaledVector(inwards, -12).setY(lies));
       }
       if (start !== undefined) way.push(...over(low.at, at.clone().addScaledVector(inwards, 9).setY(bottom + 4), start, 0), at.clone().setY(bottom + 5));
       // Outside of all plates between both ends, from below or from above.

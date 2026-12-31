@@ -1,7 +1,7 @@
 import '../style-robot.css';
 import type { Target } from '@coff/canvas';
 import type { Point } from '@coff/catalog';
-import type { Drive, Items, Project } from '@coff/project';
+import { boardOfCable, cableId, type Drive, type Items, type Project } from '@coff/project';
 import { degrees, Life, placeFor, thingsOf, type Fit, type Pose } from '@coff/robot';
 import type { Eyesight, Floor, Taken } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
@@ -44,7 +44,7 @@ export function carry({ run, setDrive }: Pick<RobotState, 'run' | 'setDrive'>, f
   setDrive({ start: [tidy(x), tidy(y), tidy(degrees(a))] }, 'robot.start');
 }
 
-export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; /** The item or pin whose cables stand out. */ picked: Target | null; onPick: (uid: string | null) => void; /** Shows its numbers in the scene. */ facts?: boolean }) {
+export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; /** The item or pin whose cables stand out. */ picked: Target | null; onPick: (target: Target | null) => void; /** Shows its numbers in the scene. */ facts?: boolean }) {
   const { project, items, fit, run, taken, inking, picked } = props;
   const text = useText();
   const look = useApp((s) => s.look);
@@ -71,7 +71,9 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
           pick(what) {
             const { setTaken, onPick } = latest.current;
             setTaken(!what || what.what === 'item' ? null : what);
-            onPick(what?.what === 'item' ? what.uid : null);
+            const uid = what?.what === 'item' ? what.uid : null;
+            const board = uid && boardOfCable(uid);
+            onPick(uid && board ? { type: uid === board ? 'item' : 'feed', uid: board } : null);
           },
           move(what, at, done) {
             const { life, place, setDrive, run } = latest.current;
@@ -134,7 +136,8 @@ export function RobotView(props: RobotState & { floor: RefObject<Floor | null>; 
   useEffect(() => scene?.setApart(apart), [scene, apart]);
   useEffect(() => scene?.setCables(cables), [scene, cables]);
   useEffect(() => {
-    if (picked && 'uid' in picked) scene?.light(picked.uid, picked.type === 'pin' ? picked.pin : undefined);
+    if (picked?.type === 'feed') scene?.light(cableId(picked.uid));
+    else if (picked && 'uid' in picked) scene?.light(picked.uid, picked.type === 'pin' ? picked.pin : undefined);
     else scene?.light();
   }, [scene, picked]);
 
