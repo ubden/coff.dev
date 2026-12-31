@@ -56,12 +56,19 @@ export const isSignal = (c: Contact): boolean => c.pin.kind === 'io' || c.pin.ki
 export const isDiode = (item: Item): boolean => item.category === 'semiconductor' && item.pins.length === 2 && item.pins.some((p) => p.id === 'A') && item.pins.some((p) => p.id === 'K');
 /** Both legs of every diode in the item, anode first. */
 export const diodesOf = (item: Item): [string, string][] => item.diodes ?? (isDiode(item) ? [['A', 'K']] : []);
+/** Light in it carries a signal from one side to the other, which opens like a transistor. Its `contacts` are the collector and the emitter of each channel. */
+export const isCoupler = (item: Item): boolean => !!item.leds && !!item.contacts?.every(([c]) => item.pins.find((p) => p.id === c)?.functions?.includes('SINK'));
 /** Plus and minus leg of every light in the item. */
 export const ledsOf = (item: Item): [string, string][] => item.leds ?? (item.category === 'led' ? [['A', 'K']] : []);
 
+/** The pins that stand for a light: its own legs, or the pin in front of the resistor that it has on the item. */
+export const legsOf = (item: Item, light: readonly string[]): string[] =>
+  light.flatMap((id) => (id.startsWith('.') ? (item.resistors ?? []).flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : [])) : [id])).filter((id) => !id.startsWith('.'));
+
 /** Limit of one light: its own when the lights of the item differ, otherwise the one of the item. */
 export function ledLimit(item: Item, name: 'forwardVolts' | 'forwardMilliampsMax', placed: Placed, light: [string, string]): number | undefined {
-  const pin = item.pins.find((p) => light.includes(p.id) && p.limits?.[name]);
+  const legs = legsOf(item, light);
+  const pin = item.pins.find((p) => legs.includes(p.id) && p.limits?.[name]);
   return limitOf(item, name, { ...placed, ...(pin ? { pin } : {}) })?.value;
 }
 
@@ -199,6 +206,7 @@ export class Circuit {
     };
     for (const light of ledsOf(item)) join(...light, 'diode', 0, ledLimit(item, 'forwardVolts', placed, light) ?? 0);
     for (const pair of diodesOf(item)) join(...pair, 'diode', 0, limitOf(item, 'forwardVolts', placed)?.value ?? 0, !!item.diodes);
+    for (const [from, to, ohms] of item.resistors ?? []) join(from, to, 'resistor', ohms);
     const ohms = propOf(item, placed.props, 'ohms');
     const [first, second] = item.pins as [Pin, Pin];
     // The current it measures goes through 0.1 Ω or less, as good as a wire.

@@ -12,7 +12,7 @@ const PIN_KINDS = ['io', 'input', 'output', 'control', 'supply', 'rail', 'ground
 const PIN_STYLES = ['header', 'hole', 'castellated', 'socket', 'lead', 'contact', 'flat'];
 const SIDES = ['left', 'right', 'top', 'bottom'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'senses', 'leds', 'diodes', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
+const ITEM_KEYS = ['$schema', 'format', 'id', 'kind', 'brand', 'name', 'title', 'category', 'summary', 'chip', 'aliases', 'size', 'pcb', 'props', 'pins', 'internal', 'joined', 'contacts', 'varies', 'senses', 'leds', 'diodes', 'resistors', 'drawing', 'limits', 'features', 'i2c', 'works', 'guide', 'sources', 'drawingSource', 'review'];
 const PIN_KEYS = ['id', 'label', 'at', 'kind', 'style', 'side', 'volts', 'functions', 'notes', 'limits', 'optional', 'adjustable', 'ownSupply'];
 
 /** Behaviours that work without a supply of their own. */
@@ -173,13 +173,21 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
     }
   }
 
+  const inside = (item.resistors ?? []).flatMap(([from, to]) => [from, to]).filter((id) => id.startsWith('.'));
+  const places = new Set([...pins, ...inside]);
+  for (const [from, to, ohms] of item.resistors ?? []) {
+    if (from === to) bad('resistors', 'each entry needs two different places');
+    for (const id of [from, to]) if (!places.has(id)) bad('resistors', `pin "${id}" does not exist`);
+    if (!(ohms >= 0.01)) bad('resistors', `the one from "${from}" to "${to}" needs its ohms`);
+  }
+  for (const id of new Set(inside)) if (![...inside.filter((o) => o === id), ...[...(item.leds ?? []), ...(item.diodes ?? []), ...(item.contacts ?? [])].flat().filter((o) => o === id)][1]) bad('resistors', `nothing else is connected to "${id}"`);
   for (const pair of item.contacts ?? []) {
     if (pair.length !== 2 || pair[0] === pair[1]) bad('contacts', 'each entry needs two different pins');
-    for (const id of pair) if (!pins.has(id)) bad('contacts', `pin "${id}" does not exist`);
+    for (const id of pair) if (!places.has(id)) bad('contacts', `pin "${id}" does not exist`);
   }
   for (const pair of item.diodes ?? []) {
     if (pair.length !== 2 || pair[0] === pair[1]) bad('diodes', 'each entry needs two different pins');
-    for (const id of pair) if (!pins.has(id)) bad('diodes', `pin "${id}" does not exist`);
+    for (const id of pair) if (!places.has(id)) bad('diodes', `pin "${id}" does not exist`);
     if (item.limits?.forwardVolts === undefined) bad('diodes', 'needs the limit "forwardVolts"');
   }
   if (item.varies) {
@@ -208,7 +216,7 @@ function check(data: unknown, folder: string | undefined, problems: string[]): v
   }
   for (const pair of item.leds ?? []) {
     if (pair.length !== 2 || pair[0] === pair[1]) bad('leds', 'each entry needs two different pins');
-    for (const id of pair) if (!pins.has(id)) bad('leds', `pin "${id}" does not exist`);
+    for (const id of pair) if (!places.has(id)) bad('leds', `pin "${id}" does not exist`);
   }
   if (item.category === 'led' && !item.leds) for (const id of ['A', 'K']) if (!pins.has(id)) bad('pins', `the legs of an LED are named "A" and "K", "${id}" is missing`);
   const low = item.limits?.supplyVoltsMin?.value;

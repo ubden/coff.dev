@@ -11,19 +11,21 @@
   "size": [21.1, 56],
   "pcb": {"outline": {"shape": "path", "d": "M5.05 0H16.05L17.05 1V34.4L16.05 35.4H13.05V47.7H20.1L21.1 48.7V55L20.1 56H1L0 55V48.7L1 47.7H8.05V35.4H5.05L4.05 34.4V1Z"}, "color": "black", "pinText": null},
   "pins": [
-    {"id": "G", "at": [6.74, 54.5], "kind": "input", "side": "bottom", "functions": ["Green"], "notes": [{"level": "info", "text": {"tr": "Yeşil lamba.", "en": "The green lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}]},
-    {"id": "Y", "at": [9.28, 54.5], "kind": "input", "side": "bottom", "functions": ["Yellow"], "notes": [{"level": "info", "text": {"tr": "Sarı lamba.", "en": "The yellow lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}]},
-    {"id": "R", "at": [11.82, 54.5], "kind": "input", "side": "bottom", "functions": ["Red"], "notes": [{"level": "info", "text": {"tr": "Kırmızı lamba.", "en": "The red lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}]},
+    {"id": "G", "at": [6.74, 54.5], "kind": "input", "side": "bottom", "functions": ["Green"], "notes": [{"level": "info", "text": {"tr": "Yeşil lamba.", "en": "The green lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}], "limits": {"forwardVolts": {"value": 2.1, "source": "lat", "where": "table of the three colours, LED voltage"}}},
+    {"id": "Y", "at": [9.28, 54.5], "kind": "input", "side": "bottom", "functions": ["Yellow"], "notes": [{"level": "info", "text": {"tr": "Sarı lamba.", "en": "The yellow lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}], "limits": {"forwardVolts": {"value": 2.0, "source": "lat", "where": "table of the three colours, LED voltage"}}},
+    {"id": "R", "at": [11.82, 54.5], "kind": "input", "side": "bottom", "functions": ["Red"], "notes": [{"level": "info", "text": {"tr": "Kırmızı lamba.", "en": "The red lamp."}, "source": "anu"}, {"level": "info", "text": {"tr": "Direnci modülün üstündedir, doğrudan kartın pinine bağlanır.", "en": "Its resistor is on the module, so it goes straight to a pin of the board."}, "source": "anu"}], "limits": {"forwardVolts": {"value": 1.9, "source": "lat", "where": "table of the three colours, LED voltage"}}},
     {"id": "GND", "at": [14.36, 54.5], "kind": "ground", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Üç lambanın ortak eksisi.", "en": "The common minus of the three lamps."}, "source": "anu"}]}
   ],
+  "leds": [[".g", "GND"], [".y", "GND"], [".r", "GND"]],
+  "resistors": [["G", ".g", 220], ["Y", ".y", 220], ["R", ".r", 220]],
   "drawing": [
     {"use": "leg", "at": [6.74, 55], "to": [0, 4.7], "width": 0.64},
     {"use": "leg", "at": [9.28, 55], "to": [0, 4.7], "width": 0.64},
     {"use": "leg", "at": [11.82, 55], "to": [0, 4.7], "width": 0.64},
     {"use": "leg", "at": [14.36, 55], "to": [0, 4.7], "width": 0.64},
-    {"use": "led", "id": "lamp-red", "at": [10.55, 6.5], "color": "red", "d": 8, "light": "pin:R", "title": {"tr": "Kırmızı lamba", "en": "Red lamp"}, "info": {"tr": "8 mm'lik LED. R pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin R gets the signal voltage of the board."}},
-    {"use": "led", "id": "lamp-yellow", "at": [10.55, 17.9], "color": "yellow", "d": 8, "light": "pin:Y", "title": {"tr": "Sarı lamba", "en": "Yellow lamp"}, "info": {"tr": "8 mm'lik LED. Y pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin Y gets the signal voltage of the board."}},
-    {"use": "led", "id": "lamp-green", "at": [10.55, 29.3], "color": "green", "d": 8, "light": "pin:G", "title": {"tr": "Yeşil lamba", "en": "Green lamp"}, "info": {"tr": "8 mm'lik LED. G pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin G gets the signal voltage of the board."}},
+    {"use": "led", "id": "lamp-red", "at": [10.55, 6.5], "color": "red", "d": 8, "light": "light:R", "title": {"tr": "Kırmızı lamba", "en": "Red lamp"}, "info": {"tr": "8 mm'lik LED. R pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin R gets the signal voltage of the board."}},
+    {"use": "led", "id": "lamp-yellow", "at": [10.55, 17.9], "color": "yellow", "d": 8, "light": "light:Y", "title": {"tr": "Sarı lamba", "en": "Yellow lamp"}, "info": {"tr": "8 mm'lik LED. Y pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin Y gets the signal voltage of the board."}},
+    {"use": "led", "id": "lamp-green", "at": [10.55, 29.3], "color": "green", "d": 8, "light": "light:G", "title": {"tr": "Yeşil lamba", "en": "Green lamp"}, "info": {"tr": "8 mm'lik LED. G pinine kartın sinyal gerilimi gelince yanar.", "en": "An LED of 8 mm. It is on while pin G gets the signal voltage of the board."}},
     {"use": "passive", "at": [10.55, 12.2], "rot": 0, "kind": "r", "size": "0805"},
     {"use": "passive", "at": [10.55, 23.6], "rot": 0, "kind": "r", "size": "0805"},
     {"use": "passive", "at": [10.55, 34.45], "rot": 0, "kind": "r", "size": "0805"},
@@ -35,18 +37,26 @@
     {"use": "silk-text", "at": [14.36, 51.7], "text": "GND", "size": 1.15, "weight": 700, "color": "#e6e9eb"}
   ],
   "limits": {
-    "ioVoltsMax": {"value": 5, "source": "anu", "where": "Specifications, operating voltage 5 V; the HIT page writes 3.3 to 5 V", "when": {"tr": "G, Y ve R için çalışma aralığının üst ucu. 12 V'luk kule lambası değildir.", "en": "Upper end of the working range for G, Y and R. It is not a 12 V tower light."}}
+    "ioVoltsMax": {"value": 5, "source": "anu", "where": "Specifications, operating voltage 5 V; the HIT page writes 3.3 to 5 V", "when": {"tr": "G, Y ve R için çalışma aralığının üst ucu. 12 V'luk kule lambası değildir.", "en": "Upper end of the working range for G, Y and R. It is not a 12 V tower light."}},
+    "forwardVolts": {"value": 2.0, "source": "lat", "where": "table of the three colours, LED voltage, yellow; each pin has its own"},
+    "forwardMilliamps": {"value": 13.6, "source": "lat", "where": "table of the three colours, current through 220 Ω at 5 V"},
+    "forwardMilliampsMax": {"value": 20, "source": "lat", "where": "all three are well below the 20 mA of a pin; taken for the lamps as well", "when": {"tr": "8 mm’lik LED’lerin olağan sınırı. 5 V’ta lambadan bunun altında akım geçer.", "en": "The usual limit of an LED of 8 mm. At 5 V less than this passes through a lamp."}}
   },
   "guide": [
     {"text": {"tr": "GND'yi kartın GND pinine, G, Y ve R pinlerini üç dijital pine bağla.", "en": "Connect GND to GND of the board and G, Y and R to three digital pins."}, "pins": ["GND", "G", "Y", "R"]},
     {"text": {"tr": "Pini HIGH yapınca lamba yanar, LOW yapınca söner.", "en": "HIGH on a pin switches its lamp on, LOW switches it off."}, "pins": ["G", "Y", "R"]},
-    {"text": {"tr": "5 V'ta her lambadan 10-15 mA geçer. 3,3 V'luk kartta lambalar daha soluk yanar ve hepsi aynı ölçüde solmaz.", "en": "At 5 V each lamp takes 10 to 15 mA. On a 3.3 V board they are dimmer, and not all of them by the same amount."}, "pins": ["G", "Y", "R"]},
+    {"text": {"tr": "5 V'ta her lambadan yaklaşık 13 mA geçer. 3,3 V'luk kartta 6 mA kadar geçer, lambalar daha soluk yanar.", "en": "At 5 V about 13 mA pass through each lamp. On a 3.3 V board it is about 6 mA and they are dimmer."}, "pins": ["G", "Y", "R"]},
     {"text": {"tr": "Program takılırsa lamba son durumunda kalır. Çalışırken yeşili sürekli yakmak yerine saniyede bir kısa söndür; yanıp sönmüyorsa program durmuştur.", "en": "If the program hangs a lamp stays as it was. Instead of keeping green on all the time let it blink off once a second; when it stops blinking the program has stopped."}, "pins": ["G"]}
   ],
   "sources": [
     {"id": "anu", "title": "Traffic Light LED Module 5V, Anu Electronics (shop page with data)", "url": "https://anuelectronics.com/products/traffic-light-led-module-5v", "accessed": "2026-12-30"},
-    {"id": "hit", "title": "Traffic light LED module, 8 mm, red yellow green, HIT (shop page with currents)", "url": "https://hit.ps/product/traffic-light-led-module-8mm-red-yellow-green", "accessed": "2026-12-30"}
+    {"id": "hit", "title": "Traffic light LED module, 8 mm, red yellow green, HIT (shop page with currents)", "url": "https://hit.ps/product/traffic-light-led-module-8mm-red-yellow-green", "accessed": "2026-12-30"},
+    {"id": "lat", "title": "Traffic light LED module with Arduino: wiring, pins and code (learnarduino.tech)", "url": "https://learnarduino.tech/learn/traffic-light-led-module", "accessed": "2026-12-31"}
   ],
   "drawingSource": "Board 56 x 21 mm with LEDs of 8 mm: shop pages. Outline, places of the lamps, the holes, the resistors and the order G, Y, R, GND: measured in the shop photos, not given in numbers. The pins stick out a little less than on the real module. Drawn from scratch.",
-  "review": {"state": "checked", "date": "2026-12-30", "open": "The current of the lamps is not calculated; a shop gives 10 to 15 mA each at 5 V and another 330 Ω in front of each lamp. Some versions have other resistors or the pins in the other order, so read the print on yours."}
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The resistors are 220 Ω in one description, which fits the 10 to 15 mA of a shop; another shop gives 330 Ω, and on some cheap boards the green or the yellow lamp has another value. Some versions have the pins in the other order, so read the print on yours."
+  }
 }

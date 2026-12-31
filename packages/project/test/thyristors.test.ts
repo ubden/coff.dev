@@ -66,6 +66,65 @@ describe('thyristors and triacs', () => {
   });
 });
 
+describe('a part with resistors of its own', () => {
+  it('lights its lamps with the current that they allow', () => {
+    const lamps = part('lamps', ['G=PWM', 'R=PWM', 'GND'], { category: 'module', resistors: [['G', '.g', 330], ['R', '.r', 330]], leds: [['.g', 'GND'], ['.r', 'GND']] }, { forwardVolts: 2, forwardMilliampsMax: 20 });
+    const d = new Desk(wire({ u: uno, m: lamps }, ['u:GND1 m:GND', 'u:D8 m:G', 'u:D9 m:R']));
+    const s = d.set({ D8: 'high', D9: 'low' });
+    expect(s.light('m', 'G')! * 1000).toBeCloseTo(8.4, 0);
+    expect(s.light('m', 'R')! * 1000).toBeCloseTo(0, 3);
+    expect(s.amps('m', 'G')).toBeCloseTo(s.light('m', 'G')!, 5);
+    expect(s.overloads).toEqual([]);
+    const strong = new Desk(wire({ p: 'generic/battery-9v', m: lamps }, ['p:- m:GND', 'p:+ m:G'])).set({});
+    expect(strong.overloads.map((o) => [o.kind, o.pin])).toContainEqual(['light', 'G']);
+  });
+
+  it('a traffic light takes the current that its board allows', () => {
+    const s = new Desk(wire({ u: uno, m: 'generic/traffic-light-module' }, ['u:GND1 m:GND', 'u:D8 m:G', 'u:D9 m:Y', 'u:D10 m:R'])).set({ D8: 'high', D9: 'low', D10: 'high' });
+    expect(s.light('m', 'G')! * 1000).toBeGreaterThan(11);
+    expect(s.light('m', 'R')! * 1000).toBeLessThan(15);
+    expect(s.light('m', 'Y')! * 1000).toBeCloseTo(0, 3);
+    expect(s.overloads).toEqual([]);
+  });
+
+  it('a button holds its pin down by itself', () => {
+    const button = part('button', ['SIG', 'VCC', 'GND'], { category: 'switch', resistors: [['SIG', 'GND', 10_000]], contacts: [['SIG', 'VCC']] }, {});
+    const b = wire({ u: uno, m: button }, ['u:GND1 m:GND', 'u:5V m:VCC', 'u:D8 m:SIG']);
+    const press = (closed: number[]) => (b.setHands(new Map([['m', { closed }]])), b.run(0.001), b.look().volts('m', 'SIG'));
+    expect(press([])).toBeCloseTo(0, 2);
+    expect(press([0])).toBeCloseTo(5, 1);
+  });
+});
+
+describe('light that carries a signal', () => {
+  it('every channel follows its own light', () => {
+    const two = part('coupler', ['A1', 'K1', 'A2', 'K2', 'E1', 'C1=SINK', 'E2', 'C2=SINK'], { leds: [['A1', 'K1'], ['A2', 'K2']], contacts: [['C1', 'E1'], ['C2', 'E2']] }, { forwardVolts: 1.2, forwardMilliampsMax: 50, transferPercent: 100 });
+    const d = new Desk(wire({ u: uno, o: two, a: r(330), b: r(330), x: r(10_000), y: r(10_000) }, ['u:D8 a:1', 'a:2 o:A1', 'u:D9 b:1', 'b:2 o:A2', 'o:K1 u:GND1', 'o:K2 u:GND1', 'u:5V x:1', 'x:2 o:C1', 'u:5V y:1', 'y:2 o:C2', 'o:E1 u:GND2', 'o:E2 u:GND2']));
+    const s = d.set({ D8: 'high', D9: 'low' });
+    expect(s.volts('o', 'C1')).toBeLessThan(0.3);
+    expect(s.volts('o', 'C2')).toBeGreaterThan(4.9);
+    const t = d.set({ D8: 'low', D9: 'high' });
+    expect(t.volts('o', 'C1')).toBeGreaterThan(4.9);
+    expect(t.volts('o', 'C2')).toBeLessThan(0.3);
+  });
+
+  it('two lights back to back see either direction', () => {
+    const both = part('ac', ['1', '2', 'E', 'C=SINK'], { leds: [['1', '2'], ['2', '1']], contacts: [['C', 'E']] }, { forwardVolts: 1.2, forwardMilliampsMax: 50, transferPercent: 100 });
+    for (const [a, b] of [['1', '2'], ['2', '1']]) {
+      const s = new Desk(wire({ u: uno, o: both, a: r(330), x: r(10_000) }, ['u:5V a:1', `a:2 o:${a}`, `o:${b} u:GND1`, 'u:5V x:1', 'x:2 o:C', 'o:E u:GND2'])).set({});
+      expect(s.volts('o', 'C')).toBeLessThan(0.3);
+    }
+  });
+
+  it('a light opens a triac, which then stays open', () => {
+    const moc = part('moc', ['A', 'K', 'MT1', 'MT2'], { leds: [['A', 'K']], works: { as: 'thyristor', pins: { anode: 'MT2', cathode: 'MT1' }, both: true, source: 'x' } }, { forwardVolts: 1.2, forwardMilliampsMax: 60, gateMilliamps: 8, holdMilliamps: 0.1 });
+    const d = new Desk(wire({ u: uno, o: moc, a: r(270), l: r(1000), p: 'generic/battery-9v' }, ['u:D8 a:1', 'a:2 o:A', 'o:K u:GND1', 'p:+ l:1', 'l:2 o:MT2', 'o:MT1 p:-', 'p:- u:GND2']));
+    expect(d.set({ D8: 'low' }).amps('o', 'MT2')! * 1000).toBeCloseTo(0, 3);
+    expect(d.set({ D8: 'high' }).amps('o', 'MT2')! * 1000).toBeGreaterThan(7);
+    expect(d.set({ D8: 'low' }).amps('o', 'MT2')! * 1000).toBeGreaterThan(7);
+  });
+});
+
 describe('several diodes in one case', () => {
   it('a bridge gives plus at + whichever way it is fed', () => {
     for (const [a, b] of [['AC1', 'AC2'], ['AC2', 'AC1']]) {

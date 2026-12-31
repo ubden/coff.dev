@@ -1,5 +1,5 @@
 import { limitOf, propOf, type Item } from '@coff/catalog';
-import { currentLimit, diodesOf, ledLimit, ledsOf } from './circuit.ts';
+import { currentLimit, diodesOf, ledLimit, ledsOf, legsOf } from './circuit.ts';
 import { Equations } from './math.ts';
 import { buildNets, buildPieces, pinKey, type Net } from './nets.ts';
 import type { End, Items, Placed, Project } from './project.ts';
@@ -79,7 +79,7 @@ export function overloadsOf(present: { placed: Placed; item: Item }[], solved: S
     const { uid } = placed;
     const milliamps = (pin: string) => solved.most(uid, pin) * 1000;
     for (const pair of ledsOf(item)) {
-      const pin = pair.find((p) => solved.light(uid, p) !== undefined);
+      const pin = legsOf(item, pair).find((p) => solved.light(uid, p) !== undefined);
       if (pin !== undefined) check('light', uid, milliamps(pin), ledLimit(item, 'forwardMilliampsMax', placed, pair), pin);
     }
     const pairs = diodesOf(item);

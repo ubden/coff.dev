@@ -1,6 +1,6 @@
 import { isDevice, jobOf, limitOf, propOf, senseOf, shuntsOf, sliderOf, type Item } from '@coff/catalog';
 import { buildChip, type Chip, type Turn } from './chips.ts';
-import { currentLimit, diodesOf, ledLimit, ledsOf } from './circuit.ts';
+import { currentLimit, diodesOf, isCoupler, ledLimit, ledsOf, legsOf } from './circuit.ts';
 import { earOf, type Ear, type Sound } from './ears.ts';
 import { buttonsOf } from './grips.ts';
 import { Block, Brake, Capacitor, Coil, Contact, Curve, junction, Line, Reader, Store, type Part } from './flow.ts';
@@ -116,7 +116,7 @@ const apart = (item: Item): boolean => item.contacts!.flat().every((id) => item.
 /** A contact that the item closes itself when its input gets a signal or its coil a voltage. */
 const isRelay = (item: Item): boolean => !!item.contacts && item.category !== 'switch' && ((item.pins.some((p) => p.kind === 'input') && apart(item)) || coilOf(item).length === 2);
 /** Contacts a person closes: buttons, switches, a magnet switch. */
-export const hasContacts = (item: Item): boolean => !!item.contacts && !isKnob(item) && !isRelay(item) && !item.leds;
+export const hasContacts = (item: Item): boolean => !!item.contacts && !isKnob(item) && !isRelay(item) && !isCoupler(item);
 
 /** Average of everything over a stretch of time. */
 class Meter {
@@ -741,8 +741,9 @@ export class Bench {
     const leg = (id: string) => item.pins.find((p) => p.id === id)?.id;
     const passes = (limit('switchMilliampsMax') ?? 500) / 500;
 
+    for (const [from, to, ohms] of item.resistors ?? []) line(uid, from, to, ohms);
     const pairs = ledsOf(item);
-    for (const pair of pairs) {
+    const lamps = pairs.map((pair) => {
       const volts = ledLimit(item, 'forwardVolts', placed, pair) ?? 2;
       // Datasheets give the voltage of a small light at about 10 mA and that of a strong one at its full current.
       const full = (ledLimit(item, 'forwardMilliampsMax', placed, pair) ?? 30) / 1000;
@@ -750,9 +751,10 @@ export class Bench {
       const ohms = (LED_OHMS * 0.01) / amps;
       const part = this.diode(uid, ...pair, junction(volts - amps * ohms, amps, 0.05), ohms);
       // The leg that only this light has stands for it.
-      const others = pairs.filter((o) => o !== pair).flat();
-      for (const id of pair) if (!others.includes(id)) this.lights.set(pinKey(uid, id), part);
-    }
+      const others = pairs.filter((o) => o !== pair).flatMap((o) => legsOf(item, o));
+      for (const id of legsOf(item, pair)) if (!others.includes(id)) this.lights.set(pinKey(uid, id), part);
+      return part;
+    });
 
     const [first, second] = item.pins;
     if (isKnob(item)) {
@@ -769,19 +771,25 @@ export class Bench {
     const coil = limit('coilOhms');
     const heard = earOf(item);
     if (heard && wired(heard.plus) && wired(heard.minus)) this.ears.set(uid, { ear: heard.ear, plus: this.nodeOf(uid, heard.plus), minus: this.nodeOf(uid, heard.minus) });
-    const lit = item.leds?.[0];
-    const light = lit && this.lights.get(pinKey(uid, lit[0]));
-    if (light && has('SINK') && leg('C') && leg('E')) {
+    /** Amperes through some of its lights, whose nodes stand one after the other in `at`. */
+    const shines = (some: readonly Curve[]) => (at: readonly number[]) => some.reduce((sum, l, i) => sum + Math.max(0, l.pass(at[2 * i]! - at[2 * i + 1]!)), 0);
+    if (isCoupler(item)) {
       const share = (limit('transferPercent') ?? TRANSFER) / 100;
-      const [a, k] = light.nodes;
       const least = CONDUCTS * (limit('forwardVolts') ?? 2);
-      this.opens.push((v) => v[a]! - v[k]! > least);
-      const sides = this.add(new Block(uid, [undefined, lit[1], 'C', 'E'], [...light.nodes, this.nodeOf(uid, 'C'), this.nodeOf(uid, 'E')], ([a, k, c, e]) => {
-        // A little more with more voltage. Without that no current would be the right one where the light is fed through its own other side.
-        const amps = share * Math.max(0, light.pass(a! - k!)) * (Math.tanh((c! - e!) / 0.1) + (c! - e!) / 1000);
-        return [0, 0, amps, -amps];
-      }));
-      sides.apart = [[0, 1], [2, 3]];
+      item.contacts!.forEach(([collector, emitter], channel) => {
+        // Two lights in one channel stand back to back, for either direction.
+        const own = lamps.filter((_, i) => i % item.contacts!.length === channel);
+        for (const { nodes } of own) this.opens.push((v) => v[nodes[0]!]! - v[nodes[1]!]! > least);
+        const [count, amps] = [2 * own.length, shines(own)];
+        const dark = Array.from({ length: count }, () => 0);
+        const sides = this.add(new Block(uid, [...dark.map(() => undefined), collector, emitter], [...own.flatMap((l) => [...l.nodes]), this.nodeOf(uid, collector), this.nodeOf(uid, emitter)], (at) => {
+          const over = at[count]! - at[count + 1]!;
+          // A little more with more voltage. Without that no current would be the right one where the light is fed through its own other side.
+          const through = share * amps(at) * (Math.tanh(over / 0.1) + over / 1000);
+          return [...dark, through, -through];
+        }));
+        sides.apart = [dark.map((_, i) => i), [count, count + 1]];
+      });
     } else if (isRelay(item)) this.relay(uid, item, coil);
     else if (item.contacts) {
       const lines = item.contacts.map((pair) => line(uid, ...pair, CONTACT_OHMS));
@@ -821,7 +829,7 @@ export class Bench {
         node: (pin) => this.nodeOf(uid, pin),
         wired,
         add: this.add,
-        ...(light && { lit: (v: Float64Array) => light.pass(v[light.nodes[0]!]! - v[light.nodes[1]!]!) }),
+        ...(lamps.length && { lit: (v: Float64Array) => shines(lamps)(lamps.flatMap((l) => l.nodes.map((n) => v[n]!))) }),
         inner: () => (this.pulls.push(this.count), this.count++),
         now: () => this.time,
         sense: (id) => this.sense(uid, id),

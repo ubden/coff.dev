@@ -1,5 +1,5 @@
 import { senseOf, type Item, type Sense } from '@coff/catalog';
-import { type AllHands, buildNets, hasContacts, isFlat, isKnob, isPulse, isTwoWay, itemGrips, nameOf, noteOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
+import { type AllHands, buildNets, hasContacts, isFlat, isKnob, isPulse, isTwoWay, itemGrips, legsOf, nameOf, noteOf, pressed, variedOhms, wattsOf, type Items, type Overload, type Placed, type Project, type Solved } from '@coff/project';
 import type { Target } from '@coff/canvas';
 import { useReducer, useRef } from 'react';
 import { useText } from '../store.ts';
@@ -393,7 +393,7 @@ function useFacts(item: Item, uid: string, solved: Solved): [string, string][] {
   const out: [string, string][] = [];
   const lamps = item.leds ?? (item.category === 'led' ? [['A', 'K'] as [string, string]] : []);
   for (const pair of lamps) {
-    const pin = pair.find((p) => solved.light(uid, p) !== undefined);
+    const pin = legsOf(item, pair).find((p) => solved.light(uid, p) !== undefined);
     const amps = pin && solved.light(uid, pin);
     if (typeof amps !== 'number') continue;
     const how = amps > 5e-4 ? T.lampOn : amps > 2e-5 ? T.lampDim : T.lampOff;

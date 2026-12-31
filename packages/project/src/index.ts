@@ -14,6 +14,7 @@ export * from './wokwi.ts';
 export * from './calc.ts';
 export * from './tell.ts';
 export { SHAPES, signalsOf, type Setting, type Shape, type Swing } from './signal.ts';
+export { legsOf } from './circuit.ts';
 export * from './solved.ts';
 export * from './bench.ts';
 export * from './grips.ts';
