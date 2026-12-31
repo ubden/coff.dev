@@ -6,7 +6,7 @@
   "name": "GST25A12-P1J 12 V 2.08 A desk adapter with screw terminal plug",
   "title": {"tr": "12 V 2 A adaptör, vidalı uçla (GST25A12)", "en": "12 V 2 A adapter with screw ends (GST25A12)"},
   "category": "power",
-  "summary": {"tr": "Hazır, kapalı bir güç kaynağı: yuvarlak fişinden 12 V doğru akım çıkar. Fişe takılan küçük vidalı uç sayesinde taşıyıcı bant motorunu, step motor sürücüsünü ya da şerit LED'i kabloyla bağlarsın.", "en": "A ready-made, closed power supply that gives 12 V DC at its round plug. With the small screw adapter on the plug you can wire up a conveyor motor, a stepper driver or an LED strip."},
+  "summary": {"tr": "Hazır, kapalı bir güç kaynağı: yuvarlak fişinden 12 V doğru akım çıkar. Fişe takılan küçük vidalı uç sayesinde taşıyıcı bant motorunu, adım motoru sürücüsünü ya da şerit LED'i kabloyla bağlarsın.", "en": "A ready-made, closed power supply that gives 12 V DC at its round plug. With the small screw adapter on the plug you can wire up a conveyor motor, a stepper driver or an LED strip."},
   "aliases": ["12V", "12 V 2 A", "adaptör", "adapter", "güç kaynağı", "power supply", "DC jack", "DC jak", "barrel jack", "5.5x2.1", "GST25A12", "GST25A12-P1J", "vidalı DC fiş", "screw terminal adapter", "368"],
   "size": [158, 54],
   "pins": [

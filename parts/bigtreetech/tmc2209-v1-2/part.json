@@ -4,7 +4,7 @@
   "kind": "part",
   "brand": "BIGTREETECH",
   "name": "TMC2209 V1.2 stepper driver",
-  "title": {"tr": "Sessiz step motor sürücü (TMC2209)", "en": "Quiet stepper motor driver (TMC2209)"},
+  "title": {"tr": "Sessiz adım motoru sürücüsü (TMC2209)", "en": "Quiet stepper motor driver (TMC2209)"},
   "category": "driver",
   "summary": {"tr": "A4988 ile aynı şekilde, STEP ve DIR ile çalışır, ama motoru neredeyse sessiz döndürür. 3D yazıcılarda çok kullanılır. Dönen kule ya da kamera kaydırıcı gibi ses istemeyen işler için iyidir.", "en": "It works with STEP and DIR like an A4988 but turns the motor almost without noise. It is common in 3D printers and good for things that should be quiet, such as a turning turret or a camera slider."},
   "chip": "TMC2209",

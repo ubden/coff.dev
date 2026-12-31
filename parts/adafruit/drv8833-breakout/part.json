@@ -6,7 +6,7 @@
   "name": "DRV8833 motor driver breakout (3297)",
   "title": {"tr": "Motor sürücü (DRV8833)", "en": "Motor driver (DRV8833)"},
   "category": "driver",
-  "summary": {"tr": "İki küçük motoru ileri ve geri döndüren ya da bir step motoru süren kart. 2,7 V ile de çalıştığı için birkaç pille çalışan küçük robotlara uyar.", "en": "A board that turns two small motors forwards and backwards or drives one stepper motor. It already works from 2.7 V, so it suits small robots that run on a few batteries."},
+  "summary": {"tr": "İki küçük motoru ileri ve geri döndüren ya da bir adım motorunu süren kart. 2,7 V ile de çalıştığı için birkaç pille çalışan küçük robotlara uyar.", "en": "A board that turns two small motors forwards and backwards or drives one stepper motor. It already works from 2.7 V, so it suits small robots that run on a few batteries."},
   "chip": "DRV8833",
   "aliases": ["3297", "DRV8833", "motor sürücü", "motor driver", "H köprüsü", "H-bridge", "DC motor", "step motor", "stepper", "robot", "Texas Instruments"],
   "size": [25.4, 17.78],
