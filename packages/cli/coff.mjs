@@ -3,9 +3,11 @@
 // even where nobody ran `npm install`.
 import { registerHooks } from 'node:module';
 
-const OWN = /^@coff\/(catalog|project|sketch)$/;
+const OWN = /^@coff\/(catalog|project|robot|sketch)$/;
 registerHooks({
   resolve: (name, context, next) => (OWN.test(name) ? { url: new URL(`../${OWN.exec(name)[1]}/src/index.ts`, import.meta.url).href, format: 'module-typescript', shortCircuit: true } : next(name, context)),
 });
+// Whoever reads the output may stop in the middle of it, as `head` does.
+process.stdout.on('error', (e) => process.exit(e.code === 'EPIPE' ? 0 : 1));
 const { main } = await import('./src/main.ts');
 process.exitCode = await main(process.argv.slice(2));

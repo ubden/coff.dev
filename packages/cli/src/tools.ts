@@ -50,7 +50,7 @@ const FILE = { type: 'string', description: 'Path of a circuit inside the folder
 const STEP = {
   type: 'object',
   description:
-    'One step of a test. "hold": what hands do from now on, by part: true presses or flips, false lets go, 0 to 1 turns a knob, {"celsius": 30} changes what is around a sensor. "send": typed into the serial window. "run": seconds that go by. After that: "said"/"unsaid": texts the program did or did not print since the last step; "lit": {"led": true, "strip.0": "#ff0000"}; "volts", "milliamps", "hertz": {"uno.D9": [least, most]}; "degrees", "rpm", "sounds" (Hz or false): {"motor": [least, most]}; "shows": text on a display; "changed": displays with another picture than before.',
+    'One step of a test. "hold": what hands do from now on, by part: true presses or flips, false lets go, 0 to 1 turns a knob or lights up an LDR, {"celsius": 30} or {"lux": 5} changes what is around a sensor; describe_part tells what a part understands. "send": typed into the serial window. "run": seconds that go by. After that: "said"/"unsaid": texts the program did or did not print since the last step; "lit": {"led": true, "strip.0": "#ff0000"}; "volts", "milliamps", "hertz": {"uno.D9": [least, most]}; "degrees", "rpm", "sounds" (Hz or false): {"motor": [least, most]}; "shows": text on a display; "changed": displays with another picture than before.',
 };
 
 /** The tools for assistants. Files stay inside `folder`. */
@@ -202,7 +202,8 @@ export function toolsOf(shelf: Shelf, folder: string, lang: Lang): Tool[] {
         const opened = get(file);
         const done = work(opened, { lang, seconds, steps: steps ?? (seconds === undefined ? opened.check : []), send: send as string | undefined, measure: measure as string[] | undefined });
         const shown = opened.project.items.flatMap((p) => done.trial.rig.wiring.picture(p.uid) ?? []).slice(0, 4);
-        return [...say(tellReport(done, lang)), ...shown.map((p): Content => ({ type: 'image', data: pictureOf(p).toString('base64'), mimeType: 'image/png' }))];
+        const wrong = tellFindings(checkProject(opened.project, opened.items).filter((f) => f.level !== 'info'), lang);
+        return [...say(tellReport(done, lang), ...(wrong.length ? ['', ...wrong] : [])), ...shown.map((p): Content => ({ type: 'image', data: pictureOf(p).toString('base64'), mimeType: 'image/png' }))];
       },
     },
     {

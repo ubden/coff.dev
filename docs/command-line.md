@@ -115,7 +115,10 @@ Codex, in `~/.codex/config.toml`:
 [mcp_servers.coff]
 command = "node"
 args = ["/path/to/coff.dev/packages/cli/coff.mjs", "mcp", "/path/to/your/project"]
+default_tools_approval_mode = "approve"
 ```
+
+The last line lets Codex write circuit files into that folder without asking each time. Leave it out if you want to be asked; `codex exec`, which nobody can answer, then only reads.
 
 Then ask for something like: "Build a night light with an Arduino Uno and an LDR in `night.coff`, and run it to see whether it works." The file opens in Coff.dev.
 

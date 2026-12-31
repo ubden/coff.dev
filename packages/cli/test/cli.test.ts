@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { change } from '../src/build.ts';
+import { handsOf } from '../src/hands.ts';
 import { main } from '../src/main.ts';
 import { differs, fromPng, toPng } from '../src/png.ts';
 import { Shelf } from '../src/shelf.ts';
@@ -125,6 +126,8 @@ describe('the command line', { timeout: 60_000 }, () => {
 
   it('finds parts, tells about them and draws', async () => {
     expect((await coff('find', 'hc-sr04')).out).toMatch(/^generic\/hc-sr04 /);
+    expect((await coff('find', 'arduino uno')).out).toMatch(/^arduino\/uno-r3 /);
+    expect((await coff('part', 'generic/ldr-5mm')).out).toMatch(/hold\)[\s\S]*0\.5 = [^;]* 10 lux/);
     expect((await coff('part', 'generic/hc-sr04')).out).toContain('- Trig: input');
     expect(await coff('part', 'generic/hc-sr05')).toMatchObject({ code: 2 });
     expect((await coff('boards')).out).toContain('arduino/uno-r3  ATmega328P');
@@ -144,6 +147,13 @@ describe('building in words', () => {
     const p = change({ ...EMPTY, items: [], wires: [] }, { parts: { bb: 'generic/breadboard-400', led: { part: 'generic/led-5mm', seat: 'bb.e10' }, uno: 'arduino/uno-r3', r: { part: 'generic/resistor', props: { ohms: 330 } } }, wires: [['uno.5V', 'r.1'], ['r.2', 'bb.a10'], ['bb.a11', 'uno.GND']] }, shelf, 'en');
     file('seat.coff', p);
     return coff('run', file('seat.coff')).then(({ out }) => expect(out).toMatch(/Lights that are on: led/));
+  });
+
+  it('takes a light sensor in lux and says what else it takes', () => {
+    const ldr = shelf.get('generic/ldr-5mm')!;
+    expect(handsOf({ lux: 10 }, ldr, 'en')).toEqual({ turned: 0.5 });
+    expect(handsOf({ lux: 0 }, ldr, 'en')).toEqual({ turned: 0 });
+    expect(handsOf({ light: 10 }, ldr, 'en')).toMatch(/number from 0 \(Dark\) to 1 \(.*\) or \{"lux": …\}/);
   });
 
   it('changes nothing when a part of the wish cannot be done', () => {

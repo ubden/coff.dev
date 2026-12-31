@@ -11,6 +11,7 @@
     "@coff/canvas": "*",
     "@coff/catalog": "*",
     "@coff/project": "*",
+    "@coff/robot": "*",
     "@coff/sketch": "*"
   }
 }

@@ -51,12 +51,16 @@ export class Shelf {
   find(words: string, { lang, kind }: { lang: Lang; kind?: Item['kind'] | undefined }): Item[] {
     const wanted = fold(words).split(/\s+/).filter(Boolean);
     const score = (item: Item): number => {
-      const names = [`${item.brand} ${item.name}`, titleOf(item)[lang], item.id, ...(item.aliases ?? [])].map(fold);
+      const own = [item.name, `${item.brand} ${item.name}`, titleOf(item)[lang], item.id].map(fold);
+      const names = [...own, ...(item.aliases ?? []).map(fold)];
       const rest = fold([item.chip ?? '', item.category, item.summary.tr, item.summary.en, titleOf(item).tr, titleOf(item).en].join(' '));
       if (!wanted.every((w) => names.some((n) => n.includes(w)) || rest.includes(w))) return 0;
       const whole = wanted.join(' ');
-      // What stands in brackets behind a title only tells which one it is.
-      if (names.some((n) => n.replace(/ \(.*/, '') === whole) || item.id === words.trim()) return 5;
+      // What stands in brackets behind a title only tells which one it is. A name counts more than what others call it or compare it with.
+      const bare = (n: string) => n.replace(/ \(.*/, '') === whole;
+      if (own.some(bare)) return 7;
+      if (own.some((n) => n.startsWith(whole))) return 6;
+      if (names.some(bare)) return 5;
       if (names.some((n) => n.startsWith(whole))) return 4;
       if (names.some((n) => wanted.every((w) => n.includes(w)))) return 3;
       return wanted.every((w) => names.some((n) => n.includes(w))) ? 2 : 1;

@@ -1,5 +1,6 @@
 import { senseOf, type Item, type Lang } from '@coff/catalog';
 import { isKnob, isTwoWay, type Hands } from '@coff/project';
+import { shareAt } from '@coff/robot';
 
 const number = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const share = (v: unknown): boolean => number(v) && v >= 0 && v <= 1;
@@ -20,7 +21,9 @@ const LONG: Record<string, (v: unknown) => boolean> = {
 export function handsOf(value: unknown, item: Item, lang: Lang): Hands | string {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
   const senses = new Map((item.senses ?? []).map((s) => [s.id as string, senseOf(s)]));
-  const only = senses.size ? t(`; yalnız şunları: ${[...senses.keys()].join(', ')}`, `, only ${[...senses.keys()].join(', ')}`) : '';
+  const steps = item.varies?.steps ?? [];
+  const light = steps.filter((s) => s.lux).length > 1;
+  const only = item.varies ? t(`; 0 (${steps[0]!.label.tr}) ile 1 (${steps.at(-1)!.label.tr}) arasında bir sayı${light ? ' ya da {"lux": …}' : ''} ister`, `, it takes a number from 0 (${steps[0]!.label.en}) to 1 (${steps.at(-1)!.label.en})${light ? ' or {"lux": …}' : ''}`) : senses.size ? t(`; yalnız şunları: ${[...senses.keys()].join(', ')}`, `, only ${[...senses.keys()].join(', ')}`) : '';
   if (value === false || value === null) return {};
   if (value === true) {
     if (item.contacts && !isKnob(item)) return { closed: [isTwoWay(item) ? 1 : 0] };
@@ -35,6 +38,7 @@ export function handsOf(value: unknown, item: Item, lang: Lang): Hands | string 
   if (typeof value !== 'object' || Array.isArray(value)) return t('true, false, bir sayı ya da bir nesne olmalı', 'this has to be true, false, a number or an object');
 
   const { sense: around, ...rest } = value as Record<string, unknown>;
+  if (light && 'lux' in rest && Object.keys(rest).length === 1) return number(rest.lux) && rest.lux >= 0 ? { turned: shareAt(steps, rest.lux) } : t('"lux" 0 ya da daha büyük olmalı', '"lux" goes from 0 up');
   const hands: Record<string, unknown> = {};
   const sense: Record<string, number> = {};
   for (const [key, v] of [...Object.entries(rest), ...Object.entries((around ?? {}) as Record<string, unknown>)]) {

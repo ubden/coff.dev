@@ -1,4 +1,5 @@
 import { LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName } from '@coff/catalog';
+import { isKnob } from '@coff/project';
 import { boardOf, runsSketches, speaksPython } from '@coff/sketch';
 import type { Report, Sight } from './work.ts';
 
@@ -14,7 +15,7 @@ export const lineOf = (item: Item, lang: Lang): string => {
 /** What somebody has to know to wire a part, set it and program for it. */
 export function tellItem(item: Item, lang: Lang): string {
   const t = (tr: string, en: string) => (lang === 'tr' ? tr : en);
-  const lines = [`# ${item.brand === 'Generic' ? '' : `${item.brand} `}${item.name} (${item.id})`, titleOf(item)[lang], item.summary[lang]];
+  const lines = [`# ${item.brand === 'Generic' || item.name.startsWith(item.brand) ? '' : `${item.brand} `}${item.name} (${item.id})`, titleOf(item)[lang], item.summary[lang]];
   const board = item.kind === 'board' ? boardOf(item) : undefined;
   if (item.kind === 'board') lines.push(!runsSketches(item) ? t('Program çalıştırmaz.', 'It runs no programs.') : `${t('Çip', 'Chip')}: ${item.chip}. ${t('Diller', 'Languages')}: Arduino C++${speaksPython(item) ? ', MicroPython' : ''}.`);
 
@@ -41,7 +42,9 @@ export function tellItem(item: Item, lang: Lang): string {
   const props = Object.entries(item.props ?? {}).map(([key, p]) => `- ${key}: ${p.label[lang]}, ${p.type === 'choice' ? p.options.map((o) => o.value).join(' | ') : `${figure(p.min, lang)}–${figure(p.max, lang)} ${p.unit}`}; ${t('başta', 'at first')} ${p.default}`);
   if (props.length) lines.push('', `## ${t('Ayarlar', 'Settings')} (props)`, ...props);
   const senses = (item.senses ?? []).map(senseOf).map((s) => `- ${s.id}: ${s.title[lang]}, ${figure(s.min, lang)}–${figure(s.max, lang)} ${s.unit}; ${t('başta', 'at first')} ${figure(s.start, lang)}`);
-  if (senses.length) lines.push('', `## ${t('Çevresinde değiştirilebilenler', 'What can change around it')} (hold)`, ...senses);
+  if (item.varies) senses.push(`- ${t('0 ile 1 arasında bir sayı', 'a number from 0 to 1')} (${item.varies.what[lang]}): ${item.varies.steps.map((s, i, all) => `${figure(i / (all.length - 1), lang)} = ${s.label[lang]}, ${figure(s.ohms, lang)} Ω`).join('; ')}${item.varies.steps.some((s) => s.lux) ? t('. {"lux": 100} de olur', '. {"lux": 100} works too') : ''}`);
+  else if (item.contacts && !item.pins.some((p) => p.kind === 'supply')) senses.push(isKnob(item) ? t('- 0 ile 1 arasında bir sayı çevirir', '- a number from 0 to 1 turns it') : t('- true basar ya da öbür yana alır, false bırakır', '- true presses or flips it, false lets go'));
+  if (senses.length) lines.push('', `## ${t('Elle değiştirilebilenler', 'What hands can change')} (hold)`, ...senses);
   if (item.i2c) lines.push('', `I2C: ${item.i2c.addresses.join(', ')}`);
   if (item.guide?.length) lines.push('', `## ${t('Nasıl bağlanır', 'How to wire it')}`, ...item.guide.map((g, i) => `${i + 1}. ${g.text[lang]}`));
   if (item.review.open) lines.push('', `${t('Kesin olmayan', 'Not certain')}: ${item.review.open}`);
