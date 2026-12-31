@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { solveCircuit, variedOhms, type Hands } from '../src/index.ts';
-import { wire } from './desk.ts';
+import { load, made, wire } from './desk.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const ohms = (value: number) => ({ item: 'resistor', props: { ohms: value } });
@@ -52,6 +52,20 @@ describe('solveCircuit', () => {
     const s = solve({ u: 'uno', r: ohms(220) }, 'u.5V-u.GND1 u.3V3-r.1 r.2-u.GND2');
     expect(s.short).toEqual({ uid: 'u', pin: '5V' });
     expect(s.volts('u', '5V')).toBeUndefined();
+  });
+
+  it('a supply made for more is not short at five amperes', () => {
+    const cell = load('generic/battery-holder-18650');
+    /** So many resistors of 1 Ω side by side. */
+    const amps = (id: string, count: number) => {
+      const all = Array.from({ length: count }, (_, i) => `r${i}`);
+      return wire({ p: id, ...Object.fromEntries(all.map((r) => [r, ['generic/resistor', { ohms: 1 }]])) }, all.flatMap((r) => [`p:+ ${r}:1`, `${r}:2 p:-`])).rest();
+    };
+    made.set('test/strong-cell', { ...cell, id: 'test/strong-cell', limits: { ...cell.limits, railMilliampsMax: { value: 10_000, source: 'x' } } } as typeof cell);
+    expect(amps(cell.id, 2).short).toEqual({ uid: 'p', pin: '+' });
+    expect(amps('test/strong-cell', 2).short).toBeUndefined();
+    expect(amps('test/strong-cell', 2).amps('r0', '1')).toBeGreaterThan(3);
+    expect(amps('test/strong-cell', 6).short).toEqual({ uid: 'p', pin: '+' });
   });
 
   it('keeps the supply when a pin that comes first in the drawing sits on it', () => {

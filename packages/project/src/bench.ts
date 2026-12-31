@@ -70,6 +70,7 @@ const TRANSFER = 50;
 const ZENER_MILLIAMPS = 5;
 const ZENER_OHMS = 6;
 const LEAK = 1e-10;
+/** More than this out of a supply is a short circuit, unless the supply is made for as much. */
 const SHORT_AMPS = 5;
 /** Time a chip needs to answer. Real ones take 5 to 200 ns; it keeps chips that drive themselves from running in place. */
 const ANSWER = 2e-8;
@@ -267,7 +268,7 @@ export class Bench {
   /** How much of it a part takes that switches something on its own board: a relay, a buzzer. */
   private readonly shares = new Map<string, () => number>();
   /** `end`: place of its current in the list of all of them. */
-  private readonly supplies: { part: Line; uid: string; pin: string; heavy: number; end: number }[] = [];
+  private readonly supplies: { part: Line; uid: string; pin: string; heavy: number; end: number; most: number }[] = [];
   private readonly skipped: string[] = [];
   /** Parts that make a sound, with the nodes of their two ends. */
   private readonly ears = new Map<string, { ear: Ear; plus: number; minus: number }>();
@@ -484,10 +485,10 @@ export class Bench {
 
   private block = (uid: string, pins: string[], pass: (at: readonly number[]) => number[]): Block => this.add(new Block(uid, pins, pins.map((p) => this.nodeOf(uid, p)), pass));
 
-  private source(uid: string, plus: string, minus: string, volts: number, ohms = SOURCE_OHMS): Line {
+  private source(uid: string, plus: string, minus: string, volts: number, ohms = SOURCE_OHMS, milliamps = 0): Line {
     const part = this.line(uid, plus, minus, ohms);
     part.volts = volts;
-    this.supplies.push({ part, uid, pin: plus, heavy: 0, end: 0 });
+    this.supplies.push({ part, uid, pin: plus, heavy: 0, end: 0, most: Math.max(SHORT_AMPS, (1.5 * milliamps) / 1000) });
     return part;
   }
 
@@ -723,7 +724,7 @@ export class Bench {
         const most = currentLimit({ placed, item, pin: p });
         // Above its current it lowers the voltage, and it never takes anything back.
         if (most !== undefined) this.block(uid, [p.id, base], ([o, b]) => ((amps) => [-amps, amps])(Math.max(0, Math.min(most / 1000, (own - (o! - b!)) / SOURCE_OHMS))));
-        else this.source(uid, p.id, base, own);
+        else this.source(uid, p.id, base, own, SOURCE_OHMS, limitOf(item, 'railMilliampsMax', { ...placed, pin: p })?.value);
         continue;
       }
       // It takes from its input what it gives. One that switches turns volts into amperes instead of heat.
@@ -1406,7 +1407,7 @@ export class Bench {
     for (const s of this.supplies) {
       const slow = Math.exp(-h / 0.01);
       s.heavy = s.heavy * slow + Math.abs(amps[s.end]!) * (1 - slow);
-      if (s.heavy > SHORT_AMPS) this.short = { uid: s.uid, pin: s.pin };
+      if (s.heavy > s.most) this.short = { uid: s.uid, pin: s.pin };
     }
   }
 
@@ -1545,7 +1546,7 @@ export class Bench {
   }
 
   private checkShort(): void {
-    const shorted = this.supplies.find((s) => Math.abs(this.flows.amps[s.end]!) > SHORT_AMPS);
+    const shorted = this.supplies.find((s) => Math.abs(this.flows.amps[s.end]!) > s.most);
     if (shorted) this.short = { uid: shorted.uid, pin: shorted.pin };
   }
 
