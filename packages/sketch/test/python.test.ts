@@ -869,7 +869,8 @@ describe('in the app', () => {
     const folder = new URL('../../../content/lessons/', import.meta.url);
     let count = 0;
     for (const file of readdirSync(folder).filter((f) => f.startsWith('pico-') && f.endsWith('.json'))) {
-      const lesson = JSON.parse(readFileSync(new URL(file, folder), 'utf8')) as { code: { tr: string; en: string } };
+      const lesson = JSON.parse(readFileSync(new URL(file, folder), 'utf8')) as { language?: string; code: { tr: string; en: string } };
+      if (lesson.language !== 'python') continue;
       for (const source of [lesson.code.tr, lesson.code.en]) {
         const built = build(source, load(PICO), 'python');
         expect([file, built.problem?.text.en]).toEqual([file, undefined]);

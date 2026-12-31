@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Item } from '@coff/catalog';
 import { describe, expect, it } from 'vitest';
-import { Bench, buildNets, solveCircuit, validateKit, validateLesson, waveOf, type Hands, type Kit, type Lesson } from '../src/index.ts';
+import { Bench, buildNets, solveCircuit, validateKit, validateLesson, waveOf, type Contact, type Hands, type Kit, type Lesson } from '../src/index.ts';
 
 const root = resolve(import.meta.dirname, '../../..');
 const folder = join(root, 'content/lessons');
@@ -33,9 +33,12 @@ describe('every lesson', () => {
           for (const { uid, item: id } of project.items) {
             const item = items.get(id)!;
             // An output that a button, a sensor or a second pin works against is a mistake in the program, not in the circuit.
+            // A sensor may also work against it through the resistors that make its voltage smaller.
+            const quiet = (c: Contact) => !c.item.contacts && c.pin.kind !== 'output' && c.pin.kind !== 'rail';
+            const behind = (c: Contact) => (c.item.category === 'passive' ? c.item.pins.filter((p) => p.id !== c.pin.id).flatMap((p) => nets.of(c.placed.uid, p.id)?.contacts ?? []) : []);
             const free = item.pins.filter((p) => {
               const others = (nets.of(uid, p.id)?.contacts ?? []).filter((c) => c.placed.uid !== uid);
-              return p.kind === 'io' && others.length > 0 && others.every((c) => !c.item.contacts && c.pin.kind !== 'output' && c.pin.kind !== 'rail');
+              return p.kind === 'io' && others.length > 0 && others.every((c) => quiet(c) && behind(c).every((far) => far.pin.kind !== 'output'));
             });
             hands.set(uid, { ...(state && item.kind === 'board' ? { pins: Object.fromEntries(free.map((p) => [p.id, state])) } : {}), ...(pressed && item.category === 'switch' ? { closed: [0] } : {}) });
           }
