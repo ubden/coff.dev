@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "bourns/3362p",
+  "kind": "part",
+  "brand": "Bourns",
+  "name": "3362P-1-103",
+  "title": {"tr": "Tek turlu trimpot (3362P, 10 kΩ)", "en": "Single turn trimmer (3362P, 10 kΩ)"},
+  "category": "passive",
+  "summary": {"tr": "Üstünden tornavidayla çevrilen küçük kare direnç. Bir uçtan öbürüne tek hareketle, 240 derecede gider; LCD ekranın kontrastı ya da bir sensörün sınırı gibi hızlı ayarlar için uygundur. İnce ayar gerekiyorsa çok turlu 3296W daha iyidir.", "en": "A small square resistor that you turn from above with a screwdriver. It goes from one end to the other in a single move of 240 degrees; good for quick settings such as the contrast of an LCD or the threshold of a sensor. For fine setting the multiturn 3296W is better."},
+  "aliases": ["trimpot", "trimmer", "potansiyometre", "potentiometer", "tek turlu", "single turn", "3362", "3362P", "3362P-1-103LF", "103", "10k", "kontrast ayarı", "contrast", "ayarlı direnç", "variable resistor", "RM065"],
+  "size": [6.6, 6.99],
+  "props": {"ohms": {"type": "number", "label": {"tr": "Toplam direnç", "en": "Total resistance"}, "unit": "Ω", "default": 10000, "min": 10, "max": 2000000}},
+  "pins": [
+    {"id": "1", "at": [0.76, 3.46], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Direncin bir ucu. Vidayı sola çevirdikçe ortadaki bacak bu uca yaklaşır.", "en": "One end of the resistor. Turning the screw to the left brings the middle leg closer to this end."}, "source": "datasheet"}]},
+    {"id": "2", "at": [3.3, 0.92], "kind": "passive", "style": "lead", "side": "top", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Kayan uç. Gerilimi 1 ile 3'ün gerilimleri arasındadır. Öbür iki bacakla aynı sırada değildir.", "en": "The wiper. Its voltage lies between those of 1 and 3. It does not stand in line with the other two legs."}, "source": "datasheet"}]},
+    {"id": "3", "at": [5.84, 3.46], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Direncin öbür ucu. Vidayı sağa çevirdikçe ortadaki bacak bu uca yaklaşır.", "en": "The other end of the resistor. Turning the screw to the right brings the middle leg closer to this end."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["2", "1"], ["2", "3"]],
+  "drawing": [
+    {"use": "trimmer", "id": "screw", "hand": "turn", "at": [3.3, 3.5], "w": 6.6, "h": 6.99, "title": {"tr": "Ayar vidası", "en": "Setting screw"}, "info": {"tr": "Yıldız ya da düz küçük bir tornavidayla çevrilir. Baştan sona 240 derece döner ve iki uçta durur; sonunda zorlama, içi kırılabilir. Yaklaşık 200 kez baştan sona çevrilmeye dayanır.", "en": "Turn it with a small cross or flat screwdriver. It turns 240 degrees from end to end and stops there; do not force it at the end, it can break inside. It lasts for about 200 trips from one end to the other."}},
+    {"use": "silk-text", "at": [1, 6.25], "text": "1", "size": 1.1, "weight": 700, "color": "#dfe9f7"},
+    {"use": "silk-text", "at": [3.3, 6.3], "text": "103", "size": 1.15, "weight": 700, "color": "#dfe9f7"},
+    {"use": "silk-text", "at": [5.6, 6.25], "text": "3", "size": 1.1, "weight": 700, "color": "#dfe9f7"}
+  ],
+  "limits": {
+    "tolerancePercent": {"value": 10, "source": "datasheet", "where": "page 1, Electrical Characteristics, Resistance Tolerance ±10 % std."},
+    "supplyVoltsMax": {"value": 70, "source": "datasheet", "where": "page 1, Power Rating 0.50 watt at 70 °C (300 volts max.): with 10 kΩ the 0.5 W are reached at about 70 V", "when": {"tr": "1 ve 3 arasında, 10 kΩ için kesin üst sınırdır. Daha küçük dirençte sınır daha düşüktür. Kartının kendi gerilimini kullan.", "en": "Between 1 and 3, the absolute upper edge for 10 kΩ. It is lower for a smaller resistance. Use the voltage of your board."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Power Rating, 70 °C: 0.50 watt", "when": {"tr": "Kesin üst sınırdır, çevresindeki hava 70 °C'yi geçmediği sürece.", "en": "The absolute upper edge, as long as the air around it is not hotter than 70 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "1 ve 3 yazan kenarı kendine çevir. 1 solda, 3 sağda, 2 arkada ortadadır; üç bacak bir üçgen yapar.", "en": "Turn the edge with the 1 and the 3 towards you. 1 is on the left, 3 on the right and 2 in the middle at the back; the three legs make a triangle."}, "pins": ["1", "2", "3"]},
+    {"text": {"tr": "LCD kontrastı için 1'i GND'ye, 3'ü 5 V'a, 2'yi ekranın V0 pinine bağla. Yazılar belirene kadar yavaşça çevir.", "en": "For the contrast of an LCD connect 1 to GND, 3 to 5 V and 2 to pin V0 of the display. Turn slowly until the letters appear."}, "pins": ["1", "2", "3"]},
+    {"text": {"tr": "Bir değeri elle seçmek için 2 numaralı bacağı kartın analog pinine bağla. 3 numaralı bacağa kartın kendi gerilimini ver.", "en": "To choose a value by hand connect leg 2 to an analog pin of the board. Give leg 3 the voltage of the board itself."}, "pins": ["2", "3"]},
+    {"text": {"tr": "Sağa çevirince değer azalıyorsa 1 ile 3 kablolarının yerini değiştir. Parça bozulmaz, yalnız yön döner.", "en": "If the value falls when you turn it to the right, swap the wires of 1 and 3. Nothing breaks, only the direction changes."}, "pins": ["1", "3"]},
+    {"text": {"tr": "Her gün çevrilecek bir ses düğmesi için kullanma; ömrü yaklaşık 200 turdur. Orada mili olan normal bir potansiyometre gerekir.", "en": "Do not use it as a volume knob that is turned every day; it lasts for about 200 turns. That job needs a normal potentiometer with a shaft."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "3362 1/4 inch square Trimpot trimming potentiometer datasheet, Bourns", "url": "https://www.bourns.com/docs/Product-Datasheets/3362.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Bourns datasheet 3362, page 1: body 6.60 x 6.99 x 4.88 mm, screw with cross slot, model 3362P (top adjust) with legs 1 and 3 5.08 mm apart and leg 2 2.54 mm behind them. The sheet shows the legs from below; here the trimmer is seen from above. The legs sit under the body. The white screw is larger than the real one. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 70 V are worked out from 0.5 W and 10 kΩ. Cheap look-alikes such as the RM065 have the same triangle of legs but their own values; they were not checked."
+  }
+}

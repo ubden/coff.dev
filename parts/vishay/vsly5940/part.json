@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "vishay/vsly5940",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "VSLY5940",
+  "title": {"tr": "Kızılötesi LED, uzun menzilli (VSLY5940)", "en": "Infrared LED, long range (VSLY5940)"},
+  "category": "led",
+  "summary": {"tr": "Işığını iğne gibi dar bir demette (±3°) toplayan 5 mm'lik kızılötesi LED. Aynı akımla öne, sıradan bir kızılötesi LED'den kat kat güçlü ışık verir. Koridorun karşı ucuna uzanan bir ışık bariyeri için uygundur.", "en": "An infrared LED of 5 mm that gathers its light in a beam as narrow as a needle (±3°). With the same current it gives many times more light to the front than an ordinary one. It suits a light barrier that reaches the other end of a corridor."},
+  "aliases": ["IR LED", "IR", "kızılötesi", "kızılötesi verici", "infrared", "infrared emitter", "940 nm", "VSLY", "TSAL6200", "uzun menzil", "long range", "ışık bariyeri", "light barrier", "alarm", "5 mm"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "A", "label": "+", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. Parça yeniyken uzun olan budur.", "en": "The plus leg. On a new part it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Dirençsiz bağlama. Akımı sınırlayan bir şey kalmaz ve LED bozulur; yanıp yanmadığını gözünle de göremezsin.", "en": "Never connect it without a resistor. Nothing limits the current and the LED breaks; you cannot see with your eyes whether it is on."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. Parça yeniyken kısa olan budur ve gövdenin düz kenarı bu taraftadır.", "en": "The minus leg. On a new part it is the shorter one, and the flat edge of the body is on this side."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [-0.75, 2.4]},
+    {"use": "leg", "at": [0.88, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.88, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.63, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 5.8, "h": 5.8, "d": "M2.55 -1.38A2.9 2.9 0 1 0 2.55 1.38z", "fill": true, "color": "#bcc7cc"},
+    {"use": "disc", "id": "lens", "at": [2.9, 2.9], "d": 5, "tone": "#dfe7ea", "height": 8.6, "title": {"tr": "Saydam gövde", "en": "Clear body"}, "info": {"tr": "Uzun, kubbeli merceği ışığı dar bir demette toplar. LED eğri durursa ışık hedefi kaçırır. Halkanın düz kenarı eksi bacağı gösterir.", "en": "The long domed lens gathers the light in a narrow beam. If the LED sits crooked the light misses its target. The flat edge of the ring shows the minus leg."}},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "d": "M-0.75 -0.8L0.2 -0.8L0.2 0.8L-0.75 0.8z", "fill": true, "color": "#8d989e"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "d": "M0.45 -1.1L1.05 -1.1L1.05 1.1L0.45 1.1z", "fill": true, "color": "#8d989e"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "width": 0.38, "color": "#ffffff", "d": "M-1.5 -0.88A1.75 1.75 0 0 1 -0.15 -1.75"}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.65, "source": "datasheet", "where": "page 2, Basic Characteristics, forward voltage at IF = 100 mA, tp = 20 ms, typ", "when": {"tr": "Tipik değer, 100 mA'lik kısa darbede. En çok 1,9 V.", "en": "Typical value in a short pulse of 100 mA. At most it is 1.9 V."}},
+    "forwardMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward current", "when": {"tr": "Sürekli yanarken kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge while it is on all the time, not a working value."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır. Üretici ters yönde çalıştırılmasını istemiyor.", "en": "The absolute upper edge. The maker does not want it to run backwards."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bacaklar kesilmişse gövdenin düz kenarına bak: eksi bacak o taraftadır.", "en": "The long leg is plus, the short leg is minus. If the legs have been cut, look for the flat edge of the body: the minus leg is on that side."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Bağlantı: 5V → 100 Ω → uzun bacak, kısa bacak → 2N2222A'nın C'si, E → GND, kartın pini → 1 kΩ → B. LED'den yaklaşık 35 mA geçer.", "en": "Wiring: 5V → 100 Ω → long leg, short leg → C of a 2N2222A, E → GND, board pin → 1 kΩ → B. About 35 mA flow through the LED."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Karşı uca bir TSOP38238 koy ve LED'i saniyede 38 bin kez yakıp söndür. Alıcı gün ışığına değil yalnız bu ışığa bakar.", "en": "Put a TSOP38238 at the other end and switch the LED 38 thousand times a second. The receiver then looks at this light only and not at daylight."}},
+    {"text": {"tr": "Nişan almak zordur: 3 metrede ışık lekesi yalnız yaklaşık 30 cm genişliktedir. LED'i oynamayacak şekilde sabitle.", "en": "Aiming is hard: at 3 metres the spot of light is only about 30 cm wide. Fix the LED so that it cannot move."}},
+    {"text": {"tr": "Işığı görünmez ama güçlüdür. Yakından içine bakma ve kimsenin gözüne tutma.", "en": "You cannot see its light, but it is strong. Do not look into it from close up and never point it at anybody's eyes."}},
+    {"text": {"tr": "Çalışıp çalışmadığını bazı telefon kameralarıyla görebilirsin: ekranda soluk mor bir ışık belirir. LED güçlü yanarken içine yakından bakma.", "en": "Some phone cameras let you check it: a pale purple light appears on the screen. Do not look into the LED from close up while a strong current flows through it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "VSLY5940 high speed infrared emitting diode, 940 nm, surface emitter technology, data sheet, Vishay (document 84240, Rev. 1.2, 29-May-15)", "url": "https://www.vishay.com/docs/84240/vsly5940.pdf", "accessed": "2026-12-31"},
+    {"id": "receiver", "title": "TSOP382.., TSOP384.. IR receiver modules for remote control systems, data sheet, Vishay (document 82491, Rev. 2.1, 27-May-2025)", "url": "https://www.vishay.com/docs/82491/tsop382.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay data sheet 84240, page 4: body 5 mm with a parabolic lens, ring 5.75 mm, 8.6 mm high, legs 2.54 mm apart, flat side at the cathode, longer leg at the anode; clear plastic. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The spot of 30 cm is worked out from ±3°, the angle at which half of the strength is left. \"Many times more\" compares 600 mW/sr with the 36 mW/sr of the TSAL4400 at 100 mA. The barrier circuit is common practice."
+  }
+}

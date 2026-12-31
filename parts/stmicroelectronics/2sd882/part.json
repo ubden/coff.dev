@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/2sd882",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "2SD882",
+  "title": {"tr": "NPN transistör (2SD882)", "en": "NPN transistor (2SD882)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Üstünde D882 yazan, 3 A'lik NPN transistör. Az B akımıyla tam açılır, bu yüzden oyuncaklarda, el fenerlerinde ve ucuz güç kaynaklarında çok görülür. 6 V'luk motorlar için iyidir.", "en": "The 3 A NPN transistor that says D882. It opens fully with little current at B, so you see it in many toys, torches and cheap power supplies. It is good for 6 V motors."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "D882", "KSD882", "2SD882P", "2SB772", "B772", "BD139", "motor", "oyuncak", "toy", "fener", "torch", "anahtar", "switch", "TO-126", "TO-225", "güç transistörü", "power transistor"],
+  "size": [7.8, 18.4],
+  "pins": [
+    {"id": "E", "at": [1.36, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [3.9, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Gövdenin arkasındaki metal yüzey de C'ye bağlıdır. Başka bir metale değerse kısa devre olabilir.", "en": "The metal surface at the back of the body is connected to C too. If it touches other metal it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "B", "at": [6.44, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.36, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [3.9, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [6.44, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "block", "id": "body", "at": [3.9, 5.7], "w": 7.6, "h": 10.8, "tone": "#2c2f33", "r": 0.35, "height": 2.7, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "Japon numaralarında baştaki 2S basılmaz: D882 yazıyorsa 2SD882'dir.", "en": "On parts with Japanese numbers the 2S in front is not printed: D882 means 2SD882."}},
+    {"use": "disc", "at": [3.9, 4.25], "d": 3.7, "tone": "#3b3f44", "height": 2.75},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "d": "M-1.55 0A1.55 1.55 0 1 0 1.55 0A1.55 1.55 0 1 0 -1.55 0z", "fill": true, "color": "#050607"},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "width": 0.14, "color": "#8c9299", "d": "M-1.4 0.45A1.47 1.47 0 0 0 1.4 0.45"},
+    {"use": "silk-text", "at": [3.9, 8.4], "text": "D882", "size": 1.75, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 2, Table 2, collector current", "when": {"tr": "Kesin üst sınırdır ve ancak soğutucuyla geçerlidir. Kartın pini 220 Ω ile onu 5 V'ta yaklaşık 360 mA'e, 3,3 V'ta 200 mA'e kadar tam açar.", "en": "The absolute upper edge, and only with a heat sink. Through 220 Ω a board pin opens it fully up to about 360 mA at 5 V and 200 mA at 3.3 V."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, Table 2, collector-emitter voltage, IB = 0", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 100, "source": "datasheet", "where": "page 3, Table 4, DC current gain at IC = 100 mA, VCE = 2 V, min", "when": {"tr": "0,1 A geçerken en az bu kadar. Kimi parçada 300'e kadar çıkar, 3 A'de 30'a kadar düşebilir.", "en": "At least this much while 0.1 A flows. Some parts reach 300; at 3 A it can fall to 30."}},
+    "baseVolts": {"value": 0.72, "source": "datasheet", "where": "page 4, Figure 5, base-emitter saturation voltage at IC = 60 mA, 25 °C, read from the curve", "when": {"tr": "60 mA geçerken tipik.", "en": "Typical while 60 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, C, B.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: E, C, B."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "Kartın pini → 220 Ω direnç → B. 5 V'luk kartta B'ye yaklaşık 19 mA girer. Kartının pini bu kadar veremiyorsa 1 kΩ kullan; o zaman 80 mA'e kadar olan yükleri açar.", "en": "Board pin → 220 Ω resistor → B. On a 5 V board about 19 mA goes into B. If a pin of your board cannot give that much use 1 kΩ; it then switches loads up to 80 mA."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Dört pille çalışan motoru pillerin artısı ile C arasına koy. İki ucu arasına bir 1N4007 ekle; çizgili ucu artı tarafa gelsin.", "en": "Put a motor that runs on four batteries between their plus and C. Add a 1N4007 across its two ends, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "360 mA'de kendinde 0,4 V'tan az tutar; motor hemen hemen bütün pil gerilimini alır. 24 V'un üstünde kullanma: 30 V'tan çoğuna dayanmaz.", "en": "At 360 mA it keeps less than 0.4 V for itself, so the motor gets nearly all of the battery voltage. Do not use it above 24 V: it does not survive more than 30 V."}, "pins": ["C", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2SD882 NPN medium power transistor datasheet, STMicroelectronics (Rev 3, October 2007)", "url": "https://www.st.com/resource/en/datasheet/2sd882.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ST datasheet: page 1 (picture and leg numbers 1 base, 2 collector, 3 emitter) and page 6 (SOT-32: 7.4 to 7.8 mm wide, 10.5 to 11.05 mm high, legs 2.04 to 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 360, 200 and 80 mA are worked out with the ratio 20 of the test at 1 A, where 0.4 V at most stay (page 3). The 12.5 W of page 2 need a case kept at 25 °C and are left out. Where it is found is common knowledge."
+  }
+}

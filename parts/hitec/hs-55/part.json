@@ -1,0 +1,65 @@
+{
+  "format": 1,
+  "id": "hitec/hs-55",
+  "kind": "part",
+  "brand": "Hitec",
+  "name": "HS-55",
+  "title": {"tr": "Tüy kadar hafif servo (HS-55)", "en": "Feather light servo (HS-55)"},
+  "category": "motor",
+  "summary": {"tr": "Yalnız 8 gram gelen küçük servo. Küçük model uçakların kanatlarını oynatmak için yapılmıştır; ibre, maske gözü gibi hafif işlerde de iyidir. Ağır kol taşıtma: 4,8 V ile 1 cm uzakta 1,2 kg tutar.", "en": "A small servo of only 8 grams. It was made to move the wings of small model aeroplanes and is also good for light jobs such as a pointer or the eyes of a mask. Do not give it a heavy arm: at 4.8 V it holds 1.2 kg at 1 cm."},
+  "aliases": ["HS-55", "HS55", "31055S", "Hitec servo", "mikro servo", "micro servo", "feather servo", "8 gram", "küçük servo", "model uçak"],
+  "size": [15.5, 55.1],
+  "pins": [
+    {"id": "GND", "at": [5.21, 53.5], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır.", "en": "The black wire. It goes to the minus of the servo supply and also to GND of the board."}, "source": "colours"}]},
+    {"id": "VCC", "at": [7.75, 53.5], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8-6 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Zorlanıp dönemeyince 450 mA çeker. Bir tanesi USB ile beslenen kartta çalışabilir ama kart yeniden başlıyorsa ayrı bir 5 V kaynak kullan.", "en": "The red wire. When it is blocked it draws 450 mA. One of them may run from a board fed by USB, but if the board restarts use a separate 5 V supply."}, "source": "hitec"}]},
+    {"id": "Signal", "at": [10.29, 53.5], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Sarı kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler. Vuruş 3 V ile 5 V arasında olabilir.", "en": "The yellow wire. The board sends short pulses here, and the length of the pulse sets the angle. The pulse may be 3 V to 5 V high."}, "source": "city"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [6.45, 37.8], "color": "#1f2326", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [7.75, 37.8], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [9.05, 37.8], "color": "#e8c02a", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "block", "at": [7.75, 16.8], "w": 11, "h": 32.6, "tone": "#2c63c8", "r": 0.6, "height": 17.6},
+    {"use": "block", "at": [7.75, 2.55], "w": 2, "h": 2, "tone": "#0d0f11", "r": 0.95, "height": 17.7},
+    {"use": "block", "at": [7.75, 31.05], "w": 2, "h": 2, "tone": "#0d0f11", "r": 0.95, "height": 17.7},
+    {"use": "block", "id": "body", "at": [7.75, 16.8], "w": 11.5, "h": 22.6, "tone": "#2c63c8", "r": 0.6, "height": 22.4, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "22,6 × 11,5 mm gövde, mavi ve yarı saydamdır. Rulmanı yoktur, mil doğrudan plastik gövdede döner.", "en": "A body of 22.6 × 11.5 mm, blue and half clear. It has no bearing, the shaft turns right in the plastic case."}},
+    {"use": "block", "at": [7.75, 16.8], "w": 9.1, "h": 20.2, "tone": "#3871d8", "r": 1.6, "height": 22.5},
+    {"use": "disc", "at": [7.75, 22.05], "d": 9, "tone": "#3f79de", "height": 23},
+    {"use": "disc", "at": [7.75, 22.05], "d": 6.12, "tone": "#3f79de", "height": 23.4},
+    {"use": "silk-text", "at": [4.3, 12.33], "text": "HS-55", "size": 2.1, "weight": 700, "color": "#ffffff", "rot": 90},
+    {"use": "shaft", "id": "shaft", "at": [7.75, 22.05], "d": 4, "tone": "#e9e7df", "from": 23.4, "height": 27, "arm": 11, "title": {"tr": "Dişli mil ve kol", "en": "Toothed shaft and arm"}, "info": {"tr": "Kolu küçük vidasıyla tuttur. Elinle zorla çevirme, incecik plastik dişliler kırılır.", "en": "Hold the arm with its small screw. Do not force it by hand, the thin plastic gears break."}},
+    {"use": "block", "id": "plug", "at": [7.75, 46.9], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [7.75, 53.5], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "city", "where": "specifications, voltage range 4.8V - 6.0V"},
+    "supplyVoltsMax": {"value": 6, "source": "city", "where": "specifications, voltage range 4.8V - 6.0V", "when": {"tr": "Üst sınır. 5 V ya da 6 V bir kaynak uygundur, 7,4 V pil paketi fazladır.", "en": "The upper edge. A supply of 5 V or 6 V is fine, a 7.4 V battery pack is too much."}},
+    "supplyMilliamps": {"value": 150, "source": "city", "where": "specifications, current drain, no-load (4.8V) 150 mA; at 6 V 180 mA", "when": {"tr": "4,8 V ile, yüksüz dönerken. Yük arttıkça akım da artar.", "en": "At 4.8 V while it turns without a load. With a load it draws more."}},
+    "supplyMilliampsPeak": {"value": 450, "source": "hitec", "where": "specifications, stall current draw 450 mA", "when": {"tr": "Zorlanıp dönemediğinde. Üretici bunun kaç voltta olduğunu yazmaz.", "en": "When it is blocked and cannot turn. The maker does not say at how many volts."}}
+  },
+  "works": {
+    "as": "servo",
+    "pins": {"signal": "Signal"},
+    "levels": {"up": 2, "down": 1, "of": "volts"},
+    "turns": {"pulse": [615, 2390], "degrees": 203, "speed": 333},
+    "source": "city",
+    "where": "Max PWM signal range 615-2390 µs, max rotation 203°, 0.18 s for 60° at 4.8 V, pulse amplitude 3-5 V. The exact switching levels are not stated and are set as for the SG90"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu ayrı bir 5 V ile 6 V kaynağın artısına, siyah kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply, and the black wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Sarı kabloyu kartın PWM verebilen bir pinine doğrudan bağla.", "en": "Connect the yellow wire straight to a pin of the board that can give PWM."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kütüphanede vuruş sınırını 615 ve 2390 olarak yaz. Kol o zaman 203 derece döner; daha az istiyorsan aralığı daralt. Vuruş uzadıkça gerçek HS-55 saat yönünde döner; buradaki çizimde kol ters yöne döner.", "en": "Give the library the pulse limits 615 and 2390. The arm then turns 203 degrees; if you want less, use a smaller range. As the pulse gets longer a real HS-55 turns clockwise; in the drawing here the arm turns the other way."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kablosu kısadır, satıcıya göre 16 ile 20 cm arasındadır. Uzatırken renk sırasını koru: siyah, kırmızı, sarı.", "en": "Its cable is short, 16 to 20 cm depending on the seller. When you make it longer keep the order of the colours: black, red, yellow."}, "pins": ["GND", "VCC", "Signal"]}
+  ],
+  "sources": [
+    {"id": "city", "title": "HS-55 servo, ServoCity (specifications and dimension drawing)", "url": "https://www.servocity.com/hs-55-servo/", "accessed": "2026-12-31"},
+    {"id": "hitec", "title": "HS-55 Economy Feather Servo, Hitec RCD (product page)", "url": "https://hitecrcd.com/hs-55-economy-feather-servo/", "accessed": "2026-12-31"},
+    {"id": "colours", "title": "Hobby servo tutorial, SparkFun (table of wire colours: Hitec black, red, yellow)", "url": "https://learn.sparkfun.com/tutorials/hobby-servo-tutorial/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Dimension drawing on the ServoCity page: body 22.6 x 11.5 mm, 32.6 mm over the ears, holes 28.5 mm apart, shaft 9 mm from the hole, underside of the ears at 16.6 mm, 24.5 mm to the top of the round part. Label: judged from the photos. The cable is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The stall current stands without a voltage. At how many volts the signal counts as 1 is not stated."
+  }
+}

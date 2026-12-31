@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "adafruit/372-thermistor",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "10K precision epoxy thermistor, B3950 (372)",
+  "title": {"tr": "Kablolu sıcaklık sensörü (10 kΩ NTC, B3950)", "en": "Temperature sensor on a cable (10 kΩ NTC, B3950)"},
+  "category": "sensor",
+  "summary": {"tr": "Ucu epoksiyle kaplı, 45 cm kablolu bir NTC. Isındıkça direnci düşer. Nemli toprağa, buzdolabına ya da su kabına uzatabilirsin; kart kuru yerde kalır. Akvaryum ve sera için kullanışlıdır.", "en": "An NTC with an epoxy tip on a cable of 45 cm. Its resistance falls when it gets warmer. You can put it into damp soil, a fridge or a bowl of water while the board stays dry. It is handy for an aquarium or a greenhouse."},
+  "aliases": ["372", "NTC", "termistör", "thermistor", "10K", "10 kΩ", "B3950", "3950", "103 3950", "kablolu NTC", "su geçirmez sıcaklık sensörü", "waterproof temperature sensor", "akvaryum", "aquarium", "sera", "sıcaklık sensörü", "temperature probe"],
+  "size": [8, 40],
+  "pins": [
+    {"id": "1", "at": [2.73, 39.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yönü yoktur, iki telden hangisi olduğu fark etmez.", "en": "It has no direction; it does not matter which of the two wires you take."}, "source": "learn"}]},
+    {"id": "2", "at": [5.27, 39.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Sıcaklık", "en": "Temperature"}, "steps": [{"label": {"tr": "0 °C, buzlu su", "en": "0 °C, ice water"}, "ohms": 31770}, {"label": {"tr": "25 °C, oda", "en": "25 °C, room"}, "ohms": 10000}, {"label": {"tr": "50 °C, sıcak su", "en": "50 °C, hot water"}, "ohms": 3592}, {"label": {"tr": "100 °C, kaynar su", "en": "100 °C, boiling water"}, "ohms": 674.4}], "source": "table"},
+  "drawing": [
+    {"use": "leg", "at": [2.73, 35], "to": [0, 5], "width": 0.45},
+    {"use": "leg", "at": [5.27, 35], "to": [0, 5], "width": 0.45},
+    {"use": "cable", "at": [3.85, 21], "color": "#202327", "width": 2, "z": 1, "points": [[0.15, -8], [-0.4, -6.91], [-0.72, -5.8], [-0.84, -4.67], [-0.79, -3.52], [-0.63, -2.35], [-0.37, -1.18], [-0.07, 0], [0.24, 1.18], [0.52, 2.35], [0.73, 3.52], [0.84, 4.67], [0.8, 5.8], [0.59, 6.91], [0.15, 8]]},
+    {"use": "cable", "at": [3.21, 32.3], "color": "#24282c", "width": 1, "z": 1, "points": [[0.49, -3.7], [0.43, -3.21], [0.37, -2.77], [0.29, -2.36], [0.21, -1.97], [0.11, -1.59], [0.02, -1.2], [-0.07, -0.79], [-0.17, -0.35], [-0.25, 0.14], [-0.33, 0.68], [-0.39, 1.3], [-0.44, 2], [-0.47, 2.79], [-0.48, 3.7]]},
+    {"use": "cable", "at": [4.79, 32.3], "color": "#24282c", "width": 1, "z": 1, "points": [[-0.49, -3.7], [-0.43, -3.21], [-0.37, -2.77], [-0.29, -2.36], [-0.21, -1.97], [-0.11, -1.59], [-0.02, -1.2], [0.07, -0.79], [0.17, -0.35], [0.25, 0.14], [0.33, 0.68], [0.39, 1.3], [0.44, 2], [0.47, 2.79], [0.48, 3.7]]},
+    {"use": "block", "at": [4, 13], "w": 2.6, "h": 5, "tone": "#15171a", "r": 1.2, "height": 2.6},
+    {"use": "block", "id": "tip", "at": [4, 6.6], "w": 3.5, "h": 12.6, "tone": "#15171a", "r": 1.7, "height": 3.5, "title": {"tr": "Ölçen uç", "en": "Tip that measures"}, "info": {"tr": "Isıya duyarlı parça epoksinin içindedir. Yeni sıcaklığa alışması için 15 saniye kadar bekle.", "en": "The part that reacts to heat sits inside the epoxy. Wait about 15 seconds until it has got used to a new temperature."}},
+    {"use": "silk-path", "at": [3.3, 6.2], "w": 0.7, "h": 8, "width": 0.35, "color": "#6d757c", "d": "M0.1 -3.8Q-0.3 0 0 3.8"}
+  ],
+  "limits": {
+
+  },
+  "guide": [
+    {"text": {"tr": "Bir teli kartın 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla.", "en": "Connect one wire to the 3.3 V pin of the board, on a 5 V board to 5 V."}, "pins": ["1"]},
+    {"text": {"tr": "Öbür teli analog okuyan bir pine bağla ve bu noktadan GND'ye 10 kΩ direnç koy. 25 °C'de gerilimin yarısını okursun.", "en": "Connect the other wire to a pin that reads analog values and put 10 kΩ from this point to GND. At 25 °C you read half of the voltage."}, "pins": ["2"]},
+    {"text": {"tr": "Programdaki termistör hesabına iki sayı yaz: 25 °C'deki direnç 10.000 Ω ve B değeri 3950. B'yi yanlış yazarsan 25 °C'de doğru, uzak sıcaklıklarda yanlış sonuç çıkar.", "en": "Give two numbers to the thermistor calculation in your program: 10,000 Ω at 25 °C and a B value of 3950. With a wrong B the result is right at 25 °C and wrong far away from it."}},
+    {"text": {"tr": "Kablosu en çok 105 °C'ye dayanır. Kaynar su olur; kızgın yağ, fırın ve lehim ucu olmaz.", "en": "Its cable stands 105 °C at most. Boiling water is fine; hot oil, an oven or a soldering iron are not."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "10K Precision Epoxy Thermistor, 3950 NTC, product 372, Adafruit", "url": "https://www.adafruit.com/product/372", "accessed": "2026-12-31"},
+    {"id": "learn", "title": "Thermistor, overview, Adafruit Learning System", "url": "https://learn.adafruit.com/thermistor/overview", "accessed": "2026-12-31"},
+    {"id": "table", "title": "Resistance table of the 10 kΩ thermistor with B25/50 = 3950 K", "url": "https://cdn-shop.adafruit.com/datasheets/103_3950_lookuptable.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Learning page: tip 3.5 mm thick, cable 45 cm long. The length of the tip (about 15 mm with its thin end) and the black colour: photo on the product page with a coin beside it. The cable is drawn much shorter than it is, and its ends are 2.54 mm apart for the breadboard. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page gives no highest voltage and no highest power, so there are no limits here. It allows the tip for liquids but gives no protection class; how long it may stay under water is not known. The two pages of the shop differ in the thickness of the tip: 3.3 and 3.5 mm."
+  }
+}

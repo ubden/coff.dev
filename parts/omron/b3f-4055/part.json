@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "omron/b3f-4055",
+  "kind": "part",
+  "brand": "Omron",
+  "name": "B3F-4055",
+  "title": {"tr": "Büyük düğme, 12 mm (B3F-4055)", "en": "Large push button, 12 mm (B3F-4055)"},
+  "category": "switch",
+  "summary": {"tr": "12 x 12 mm gövdeli, mavi kare uçlu düğme. Üstüne renkli başlık takılabildiği için oyun kumandası ve yarışma zili gibi parmakla sık basılan işlerde sever kullanılır. Küçük 6 mm düğmeden daha sert basılır, yanlışlıkla basılması zordur.", "en": "A button with a 12 x 12 mm body and a blue square tip. Coloured caps fit on the tip, so it is popular in game pads and quiz buzzers that are pressed a lot. It needs a firmer press than a small 6 mm button, so it is hard to press by accident."},
+  "aliases": ["düğme", "buton", "tact switch", "tactile switch", "12 mm buton", "12mm button", "12x12", "B3F", "B3F-4055", "B3F-4050", "B3F-4000", "TSA12110", "PTS125", "başlıklı düğme", "button with cap", "oyun düğmesi", "game button"],
+  "size": [14, 12],
+  "pins": [
+    {"id": "4", "at": [0.65, 3.46], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "3 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 3 inside."}, "source": "datasheet"}]},
+    {"id": "2", "at": [0.65, 8.54], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "1 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 1 inside."}, "source": "datasheet"}]},
+    {"id": "3", "at": [13.35, 3.46], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "4 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 4 inside."}, "source": "datasheet"}]},
+    {"id": "1", "at": [13.35, 8.54], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "2 numaralı bacakla içeride hep bağlıdır.", "en": "Always connected to leg 2 inside."}, "source": "datasheet"}]}
+  ],
+  "joined": [["1", "2"], ["3", "4"]],
+  "contacts": [["2", "4"]],
+  "drawing": [
+    {"use": "leg", "at": [1.6, 3.46], "to": [-0.95, 0], "width": 1},
+    {"use": "leg", "at": [1.6, 8.54], "to": [-0.95, 0], "width": 1},
+    {"use": "leg", "at": [12.4, 3.46], "to": [0.95, 0], "width": 1},
+    {"use": "leg", "at": [12.4, 8.54], "to": [0.95, 0], "width": 1},
+    {"use": "push-button", "at": [7, 6], "size": 12, "capColor": "#23262a"},
+    {"use": "block", "id": "cap", "at": [7, 6], "w": 3.8, "h": 3.8, "tone": "#2f6fd0", "r": 0.3, "height": 7.3, "material": "plastic-blue", "title": {"tr": "Düğme ucu", "en": "Tip of the button"}, "info": {"tr": "3,8 mm'lik kare uç. Üstüne B32 serisinin renkli başlıkları oturur. Basınca yaklaşık 0,3 mm iner ve parmağında bir tık hissedersin.", "en": "A square tip of 3.8 mm. Coloured caps of the series B32 fit on it. It goes down about 0.3 mm and you feel a click in your finger."}}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 24, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Rating (resistive load): 3 to 24 VDC", "when": {"tr": "Doğru akım için üst sınır.", "en": "The upper edge for direct current."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 3, Ratings/Characteristics, Rating (resistive load): 1 to 50 mA", "when": {"tr": "Direnç gibi sade yükler için. Motoru ya da röleyi bununla doğrudan açma.", "en": "For plain loads such as a resistor. Do not switch a motor or a relay with it directly."}}
+  },
+  "guide": [
+    {"text": {"tr": "Dört bacağı ama iki ucu vardır: karşılıklı duran 1 ile 2 birdir, 3 ile 4 de öyle. Basınca bu iki uç birleşir.", "en": "It has four legs but two ends: 1 and 2, which face each other, are the same, and so are 3 and 4. Pressing joins the two ends."}, "pins": ["1", "2", "3", "4"]},
+    {"text": {"tr": "Delikli tahtada orta oluğun üstüne tak. Aynı yandaki iki bacak (2 ile 4) ayrı uçlardır; ikisini kullanmak yeter.", "en": "On a breadboard put it over the middle gap. The two legs on the same side (2 and 4) are different ends; using these two is enough."}, "pins": ["2", "4"]},
+    {"text": {"tr": "2 numaralı bacağı GND'ye, 4 numaralı bacağı kartın bir pinine bağla ve pini INPUT_PULLUP yap. Basılıyken 0 okursun.", "en": "Connect leg 2 to GND and leg 4 to a pin of the board with INPUT_PULLUP. You read a 0 while it is pressed."}, "pins": ["2", "4"]},
+    {"text": {"tr": "Yarışma zili yaparken ilk basanı bulmak için bütün düğmeleri döngüde ara vermeden oku; delay() kullanırsan kısa basışlar kaçar.", "en": "For a quiz buzzer read all buttons in the loop without a pause to find who was first; with delay() you miss short presses."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "B3F tactile switch datasheet, Omron", "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Omron B3F datasheet, page 6, models B3F-4050 and B3F-4055: body 12 x 12 mm, square tip 3.8 mm at a height of 7.3 mm, legs 12.5 x 5 mm apart (drawn on the 12.7 x 5.08 mm hole grid), terminal arrangement seen from above. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Leg numbers are those of the Omron data sheet; nothing is printed on the button. The sheet names caps of the series B32 for this tip, they are sold separately and their shapes were not looked up. The legs are drawn on the 2.54 mm grid (12.7 x 5.08 mm instead of 12.5 x 5 mm)."
+  }
+}

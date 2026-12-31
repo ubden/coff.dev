@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "infineon/irfp260n",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRFP260N",
+  "title": {"tr": "N kanal MOSFET (IRFP260N)", "en": "N-channel MOSFET (IRFP260N)"},
+  "category": "semiconductor",
+  "summary": {"tr": "IRFP250N'nin daha güçlüsü: 200 V'a dayanan, açıkken 0,04 Ω kalan büyük gövdeli N kanallı MOSFET. Büyük bobinleri ve güçlü 24 V motorları açar. G'de 10 V ister.", "en": "The stronger version of the IRFP250N: an N-channel MOSFET in a big body that survives 200 V, with 0.04 Ω left when open. It switches big coils and strong 24 V motors. It wants 10 V at G."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "IRFP260", "IRFP250N", "anahtar", "switch", "indüksiyon", "induction heater", "motor", "bobin", "coil", "24 V", "IRFP260NPbF", "TO-247"],
+  "size": [16.2, 33],
+  "pins": [
+    {"id": "G", "at": [2.65, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V ya da 5 V tam açmaya yetmez. Üretici direncini yalnız 10 V için verir. 5 V ile yapılan bir deneme çalışıyor gibi görünebilir, ama MOSFET yarım açıktır ve ısınır.", "en": "3.3 V or 5 V is not enough to open it fully. The maker gives its resistance only for 10 V. A test with 5 V may seem to work, but the MOSFET is only half open and gets hot."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "24 V'luk bir kaynağı buraya doğrudan bağlama. G ile S arasında 20 V'tan fazlası MOSFET'i bozar.", "en": "Do not connect a 24 V supply straight to this leg. More than 20 V between G and S destroys the MOSFET."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla geniştir; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too wide for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]},
+    {"id": "D", "at": [8.1, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Arkadaki metal yüz de D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal face at the back is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [13.55, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.65, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [8.1, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [13.55, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [2.65, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [8.1, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [13.55, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "block", "id": "body", "at": [8.1, 10.45], "w": 16, "h": 20.7, "tone": "#2c2f33", "r": 0.6, "height": 5, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "Aynı işte IRFP250N'nin yaklaşık yarısı kadar ısınır. Yükün 24 V ya da daha azıyla çalışıyorsa IRF1405 bundan da az ısınır.", "en": "In the same job it makes about half the heat of an IRFP250N. If your load runs on 24 V or less an IRF1405 stays cooler still."}},
+    {"use": "block", "at": [0.55, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "block", "at": [15.65, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "disc", "at": [8.1, 6.25], "d": 7.2, "tone": "#34383d", "height": 5.05},
+    {"use": "disc", "at": [8.1, 6.25], "d": 3.6, "tone": "#0b0c0d", "height": 5.1},
+    {"use": "silk-text", "at": [8.1, 13.6], "text": "IRFP260N", "size": 2.2, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance, 0.04 Ω max at VGS = 10 V, ID = 28 A", "when": {"tr": "G'de 10 V varken direnci en çok 0,04 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With 10 V at G its resistance is 0.04 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 35000, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 100 °C, VGS at 10 V", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa ve G'de 10 V varsa. Soğutucusuz 5 A'i geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less and with 10 V at G. Without a heat sink do not go above 5 A."}},
+    "switchVoltsMax": {"value": 200, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 200 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 3, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate threshold voltage at ID = 250 µA: 2.0 V min, 4.0 V max; the middle of both", "when": {"tr": "Üretici 2 V ile 4 V arasını veriyor, bu ortası. Elindeki parçanınki arada herhangi bir değer olabilir.", "en": "The maker says between 2 V and 4 V, this is the middle. Yours can be anywhere in between."}},
+    "onOhms": {"value": 0.04, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance at VGS = 10 V, ID = 28 A, max", "when": {"tr": "En çok: G'de 10 V varken, 28 A geçerken.", "en": "At most: with 10 V at G, while 28 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "24 V'luk yükte G'nin gerilimini iki dirençle yarıya indir: 24 V → 10 kΩ → G ve G → 10 kΩ → S. G böylece 12 V alır.", "en": "With a 24 V load halve the voltage for G with two resistors: 24 V → 10 kΩ → G and G → 10 kΩ → S. G then gets 12 V."}, "pins": ["G", "S"]},
+    {"text": {"tr": "Kartın bunu açıp kapatması için: bir 2N2222A'nın C'si → G, E'si → GND, kartın pini → 1 kΩ → B'si. Pin 0 iken yük çalışır, 1 iken durur. Kart açılırken de yük çalışır, buna dikkat et.", "en": "To let the board switch it: C of a 2N2222A → G, its E → GND, board pin → 1 kΩ → its B. The load runs while the pin is 0 and stops while it is 1. It also runs while the board starts, so be careful."}, "pins": ["G"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motorun iki ucu arasına motorun akımını taşıyabilen bir diyot koy (3 A'e kadar 1N5408); çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Across a motor put a diode that can carry its current (1N5408 up to 3 A), with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,04 Ω. 5 A için 1 W eder. 12 A için 5,8 W eder, soğutucu şarttır.", "en": "Work out the heat: current × current × 0.04 Ω. For 5 A it is 1 W. For 12 A it is 5.8 W, and a heat sink is a must."}, "pins": ["D", "S"]},
+    {"text": {"tr": "200 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 200 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRFP260NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2024-10-08)", "url": "https://www.infineon.com/dgdl/irfp260npbf.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (leg order gate, drain, source, back = drain) and page 8 (TO-247: legs 5.45 mm apart and up to 1.4 mm wide). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "At 5 V a typical part already opens a good deal (page 3, Fig. 1), but the sheet promises nothing there. The current without a heat sink is judged from 40 °C/W. The circuit with resistors and an NPN is common practice, for slow switching."
+  }
+}

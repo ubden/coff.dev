@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "towerpro/sg5010",
+  "kind": "part",
+  "brand": "Tower Pro",
+  "name": "SG-5010",
+  "title": {"tr": "Standart servo (SG-5010)", "en": "Standard servo (SG-5010)"},
+  "category": "motor",
+  "summary": {"tr": "Dişlileri naylon olan standart boy servo. 4,8 V ile 1 cm uzakta 5,5 kg tutar. Kapı sürgüsü, robot boynu gibi orta ağırlıkta işler için uygundur. Metal dişli değildir, darbe alan yerde kullanma.", "en": "A servo of the standard size with nylon gears. At 4.8 V it holds 5.5 kg at 1 cm. It suits jobs of medium weight such as a door bolt or the neck of a robot. The gears are not metal, do not use it where it gets knocks."},
+  "aliases": ["SG5010", "SG-5010", "Tower Pro", "TowerPro", "standart servo", "standard servo", "Adafruit 155", "servo", "naylon dişli", "nylon gear"],
+  "size": [24.3, 77.5],
+  "pins": [
+    {"id": "GND", "at": [9.61, 75.9], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır.", "en": "The brown wire. It goes to the minus of the servo supply and also to GND of the board."}, "source": "adafruit"}]},
+    {"id": "VCC", "at": [12.15, 75.9], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8-6 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Üretici akımı yazmaz. Zorlanan servo, boşta dönenden çok daha fazla akım çeker. Kartın pininden besleme, ayrı bir kaynak kullan.", "en": "The red wire. The maker does not state the current. A blocked servo draws much more than a free one. Do not feed it from the board, use a separate supply."}, "source": "maker"}]},
+    {"id": "Signal", "at": [14.69, 75.9], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Turuncu kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler. Vuruş 1,5 milisaniye olunca kol ortadadır.", "en": "The orange wire. The board sends short pulses here, and the length of the pulse sets the angle. With a pulse of 1.5 milliseconds the arm is in the middle."}, "source": "adafruit"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [10.85, 60.2], "color": "#7b4a2b", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [12.15, 60.2], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [13.45, 60.2], "color": "#f08a24", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "block", "at": [12.15, 28], "w": 18.6, "h": 55, "tone": "#24272a", "r": 0.6, "height": 30.3},
+    {"use": "block", "at": [7.15, 3.25], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 30.4},
+    {"use": "block", "at": [17.15, 3.25], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 30.4},
+    {"use": "block", "at": [7.15, 52.75], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 30.4},
+    {"use": "block", "at": [17.15, 52.75], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 30.4},
+    {"use": "block", "id": "body", "at": [12.15, 28], "w": 20.3, "h": 40.7, "tone": "#24272a", "r": 0.9, "height": 36.5, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "40,6 × 20,5 mm gövde, 47 gram. Kulaklardaki dört delikten vidalanır.", "en": "A body of 40.6 × 20.5 mm, 47 grams. Screws go through the four holes in the ears."}},
+    {"use": "block", "at": [12.15, 28], "w": 17.9, "h": 38.3, "tone": "#2b2f33", "r": 1.6, "height": 36.6},
+    {"use": "disc", "at": [12.15, 38.2], "d": 13, "tone": "#303439", "height": 37.1},
+    {"use": "disc", "at": [12.15, 38.2], "d": 8.84, "tone": "#25282b", "height": 37.5},
+    {"use": "block", "at": [12.15, 19.68], "w": 13.6, "h": 12.5, "tone": "#c9ccd0", "r": 0.4, "height": 36.7},
+    {"use": "silk-text", "at": [12.15, 22.28], "text": "TowerPro", "size": 2.1, "weight": 700, "color": "#1b1d1f", "rot": 180},
+    {"use": "silk-text", "at": [12.15, 17.48], "text": "SG-5010", "size": 2.4, "weight": 700, "color": "#1b1d1f", "rot": 180},
+    {"use": "shaft", "id": "shaft", "at": [12.15, 38.2], "d": 5.9, "tone": "#e9e7df", "from": 37.5, "height": 43, "arm": 11, "title": {"tr": "Dişli mil ve kol", "en": "Toothed shaft and arm"}, "info": {"tr": "Kutudan birkaç kol çıkar. Kolu takmadan önce programa 90 derece verdir ki orta yerini bilesin.", "en": "Several arms come with it. Let the program give 90 degrees before you put on the arm, so that you know the middle."}},
+    {"use": "block", "id": "plug", "at": [12.15, 69.3], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [12.15, 75.9], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "maker", "where": "Specifications, operating voltage 4.8-6 V"},
+    "supplyVoltsMax": {"value": 6, "source": "maker", "where": "Specifications, operating voltage 4.8-6 V", "when": {"tr": "Üst sınır. 5 V ya da 6 V bir kaynak uygundur, 7,4 V pil paketi fazladır.", "en": "The upper edge. A supply of 5 V or 6 V is fine, a 7.4 V battery pack is too much."}}
+  },
+  "works": {
+    "as": "servo",
+    "pins": {"signal": "Signal"},
+    "levels": {"up": 2, "down": 1, "of": "volts"},
+    "turns": {"pulse": [750, 2250], "degrees": 180, "speed": 316},
+    "source": "adafruit",
+    "where": "Rotates about 180°, 1.5 ms is the middle; may not give a full 180°, try 0.75 to 2.25 ms. Maker page: 0.19 s for 60° at 4.8 V. The exact switching levels are not stated and are set as for the SG90"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu ayrı bir 5 V ile 6 V kaynağın artısına, kahverengi kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply, and the brown wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Turuncu kabloyu kartın PWM verebilen bir pinine bağla.", "en": "Connect the orange wire to a pin of the board that can give PWM."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kütüphanede vuruş sınırını 750 ve 2250 olarak yaz ve önce 90 derece ver. Uçlarda vızıldıyorsa aralığı daralt.", "en": "Give the library the pulse limits 750 and 2250 and start with 90 degrees. If it buzzes near the ends make the range smaller."}, "pins": ["Signal"]},
+    {"text": {"tr": "6 V ile hem hızlanır (0,15 saniyede 60 derece) hem kuvvetlenir (6,5 kg). Kartın kendisini 6 V ile besleme, 6 V yalnız servoya gitsin.", "en": "With 6 V it is faster (60 degrees in 0.15 seconds) and stronger (6.5 kg). Do not feed the board itself with 6 V, only the servo."}, "pins": ["VCC"]}
+  ],
+  "sources": [
+    {"id": "maker", "title": "SG5010, Tower Pro (product page)", "url": "https://towerpro.com.tw/product/sg5010-4/", "accessed": "2026-12-31"},
+    {"id": "adafruit", "title": "Standard servo, TowerPro SG-5010, item 155, Adafruit", "url": "https://www.adafruit.com/product/155", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Dimension table on the Tower Pro page: body 40.7 x 20 mm, 38 mm high, 55 mm over the ears, underside of the ears at 27.8 mm. Holes, label and arm: judged from the photos. The cable is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The maker states no current, no pulse range and no signal voltage. Pulse range and angle come from the seller, who writes that it may not reach the full 180 degrees."
+  }
+}

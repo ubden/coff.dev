@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "dsservo/ds3225",
+  "kind": "part",
+  "brand": "DSSERVO",
+  "name": "DS3225",
+  "title": {"tr": "Güçlü servo, 25 kg (DS3225)", "en": "Strong servo, 25 kg (DS3225)"},
+  "category": "motor",
+  "summary": {"tr": "DS3218 ile aynı gövdede daha kuvvetli kardeşi: 6,8 V ile 1 cm uzakta 24,5 kg. Metal dişlidir ve IP66 suya karşı korunur. Ağır robot kollarında ve dış mekândaki model araçlarda kullanılır. Parmağını kolun yanında tutma.", "en": "The stronger brother of the DS3218 in the same body: 24.5 kg at 1 cm with 6.8 V. It has metal gears and is protected against water (IP66). It is used in heavy robot arms and in model cars outdoors. Keep your fingers away from the arm."},
+  "aliases": ["DS3225", "DS3225MG", "25KG", "25 kg", "digital servo", "dijital servo", "yüksek tork", "high torque", "su geçirmez", "waterproof", "robot kol", "robot arm"],
+  "size": [24, 77],
+  "pins": [
+    {"id": "GND", "at": [9.46, 75.4], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır.", "en": "The brown wire. It goes to the minus of the servo supply and also to GND of the board."}, "source": "photo"}]},
+    {"id": "VCC", "at": [12, 75.4], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8-6.8 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Servo zorlanıp dönemeyince 5 V ile 1,9 A çeker. Kartın 5 V pini bunu veremez, kart zarar görebilir. Ayrı bir kaynak kullan.", "en": "The red wire. When it is blocked it draws 1.9 A at 5 V. The 5 V pin of a board cannot give that and the board may be damaged. Use a separate supply."}, "source": "datasheet"}]},
+    {"id": "Signal", "at": [14.54, 75.4], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Turuncu kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler. Vuruş 3,3 V ile 5 V arasında olabilir.", "en": "The orange wire. The board sends short pulses here, and the length of the pulse sets the angle. The pulse may be 3.3 V to 5 V high."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [10.7, 59.7], "color": "#7b4a2b", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [12, 59.7], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [13.3, 59.7], "color": "#f08a24", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "block", "at": [12, 27.75], "w": 17.8, "h": 54.5, "tone": "#24272a", "r": 0.6, "height": 27.7},
+    {"use": "block", "at": [7, 3], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 27.8},
+    {"use": "block", "at": [17, 3], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 27.8},
+    {"use": "block", "at": [7, 52.5], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 27.8},
+    {"use": "block", "at": [17, 52.5], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 27.8},
+    {"use": "block", "id": "body", "at": [12, 27.75], "w": 20, "h": 40, "tone": "#26292c", "r": 0.9, "height": 38, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "İçinde metal dişliler ve iki rulman vardır, 60 gramdır. Gövdenin ortası metaldir ve ısıyı dışarı verir; uzun süre zorlanınca elini yakacak kadar ısınabilir.", "en": "Inside are metal gears and two bearings; it weighs 60 grams. The middle of the body is metal and gives off heat; after hard work it can get hot to the touch."}},
+    {"use": "block", "at": [12, 27.75], "w": 17.6, "h": 37.6, "tone": "#2b2e32", "r": 1.6, "height": 38.1},
+    {"use": "disc", "at": [12, 37.75], "d": 15.5, "tone": "#303439", "height": 38.6},
+    {"use": "disc", "at": [12, 37.75], "d": 10.54, "tone": "#25282b", "height": 39},
+    {"use": "block", "at": [12, 18.88], "w": 14.4, "h": 11.2, "tone": "#df5a26", "r": 0.4, "height": 38.2},
+    {"use": "silk-text", "at": [12, 21.18], "text": "DS3225", "size": 2.7, "weight": 700, "color": "#ffffff", "rot": 180},
+    {"use": "silk-text", "at": [12, 16.57], "text": "25 kg", "size": 2.7, "weight": 700, "color": "#ffffff", "rot": 180},
+    {"use": "shaft", "id": "shaft", "at": [12, 37.75], "d": 5.9, "tone": "#cdb36a", "from": 39, "height": 42.7, "arm": 11, "title": {"tr": "Dişli mil ve kol", "en": "Toothed shaft and arm"}, "info": {"tr": "Kol metal mile takılır ve vidayla tutturulur. Aynı servo 180 ve 270 derecelik olarak satılır.", "en": "The arm goes onto the metal shaft and is held by a screw. The same servo is sold for 180 and for 270 degrees."}},
+    {"use": "block", "id": "plug", "at": [12, 68.8], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [12, 75.4], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "datasheet", "where": "page 1, 1-3, operating voltage range 4.8-6.8 V"},
+    "supplyVoltsMax": {"value": 6.8, "source": "datasheet", "where": "page 1, 1-3, operating voltage range 4.8-6.8 V", "when": {"tr": "Üst sınır. 5 V ya da 6 V bir kaynak uygundur, 7,4 V pil paketi fazladır.", "en": "The upper edge. A supply of 5 V or 6 V is fine, a 7.4 V battery pack is too much."}},
+    "supplyMilliampsPeak": {"value": 2300, "source": "datasheet", "where": "page 2, 3-4, stall current 1.9 A at 5 V, 2.3 A at 6.8 V", "when": {"tr": "Zorlanıp dönemediğinde, 6,8 V ile. 5 V ile 1900 mA.", "en": "When it is blocked and cannot turn, at 6.8 V. At 5 V it is 1900 mA."}}
+  },
+  "works": {
+    "as": "servo",
+    "pins": {"signal": "Signal"},
+    "levels": {"up": 2, "down": 1, "of": "volts"},
+    "turns": {"pulse": [500, 2500], "degrees": 180, "speed": 400},
+    "source": "datasheet",
+    "where": "page 2, 4-2 to 4-4: 500 to 2500 µs, middle 1500 µs, 180° version; 3-2: 0.15 s for 60° at 5 V; section 5: pulses of 3.3 to 5 V. The exact switching levels are not stated and are set as for the SG90"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu en az 3 A verebilen ayrı bir 5 V ile 6 V kaynağın artısına, kahverengi kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply that can give at least 3 A, and the brown wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Turuncu kabloyu kartın PWM verebilen bir pinine doğrudan bağla.", "en": "Connect the orange wire straight to a pin of the board that can give PWM."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kütüphanede vuruş sınırını 500 ve 2500 olarak yaz. 270 derecelik modelde programın 90 derecesi gerçekte 135 derece olur.", "en": "Give the library the pulse limits 500 and 2500. On the model for 270 degrees, 90 in the program is really 135 degrees."}, "pins": ["Signal"]},
+    {"text": {"tr": "5 V ile 1 cm uzakta 21 kg, 20 cm uzakta yalnız 1 kg kalır. Kolun kendi ağırlığını da hesaba kat.", "en": "At 5 V it is 21 kg at 1 cm but only about 1 kg at 20 cm. Count the weight of the arm itself too."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "DS3225 product datasheet, Dongguan City Dsservo Technology", "url": "https://dsservo.com/d_file/DS3225%20datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "photo", "title": "DS3218 servo with aluminium middle case, Dsservo (product page with photo; same housing and wires)", "url": "https://dsservo.com/show_imgnews.asp?id=418", "accessed": "2026-12-31"},
+    {"id": "seller", "title": "DSServo DS3225 digital servo with metal gears, Flymod (seller page)", "url": "https://flymod.net/en/item/servo_ds3225", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Drawing in the data sheet: body 40 x 20 mm, 54.5 mm over the ears, holes 49.5 x 10 mm, 40.4 mm high, underside of the ears at 27.7 mm less their thickness. Colours, label and wires as on the DS3218 of the same family. The 30 cm cable is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives the current while standing still and while blocked, but not while turning. Gears and case come from a seller page, which also gives higher force and current. Wire colours were seen on the photo of the DS3218. The file describes the version for 180 degrees."
+  }
+}

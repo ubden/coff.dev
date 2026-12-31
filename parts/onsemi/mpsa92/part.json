@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "onsemi/mpsa92",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MPSA92",
+  "title": {"tr": "PNP transistör (MPSA92)", "en": "PNP transistor (MPSA92)"},
+  "category": "semiconductor",
+  "summary": {"tr": "300 V'a dayanan küçük PNP transistör. Asıl yeri eski ekranların ve ışıklı tüp göstergelerin yüksek gerilimli katlarıdır. Düşük gerilimde sıradan bir PNP gibi çalışır, ama büyütmesi azdır.", "en": "A small PNP transistor that survives 300 V. Its home is the high voltage stages of old screens and glowing tube displays. At low voltage it works like an ordinary PNP, but with little gain."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "MPSA92G", "MPSA93", "MPSA42", "KSP92", "A92", "yüksek gerilim", "high voltage", "300 V", "nixie", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "E", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 24 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve lamba sürekli yanar.", "en": "With E at 24 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the light stays on all the time."}, "source": "sparkfun"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her transistörde aynı değildir. Burada soldan sağa E, B, C; onsemi BC550'de ise C, B, E.", "en": "The order of the legs is not the same for every transistor. Here it is E, B, C from left to right, but the onsemi BC550 has C, B, E."}, "source": "bc550"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["MPS", "A92"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. NPN eşi MPSA42'dir; ikisini yalnız yazıdan ayırırsın.", "en": "The printed side is flat, the back is round. Its NPN partner is the MPSA42; only the print tells them apart."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 2, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır, ama büyütmesi 30 mA'e kadar verilmiştir; onun altında kal.", "en": "The absolute upper edge, but the gain is given only up to 30 mA; stay below that."}},
+    "switchVoltsMax": {"value": 300, "source": "datasheet", "where": "page 2, Maximum Ratings, collector-emitter voltage, MPSA92", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 2, Maximum Ratings, total device dissipation at TA = 25 °C", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 40, "source": "datasheet", "where": "page 3, On Characteristics, DC current gain at IC = -10 mA, VCE = -10 V, min", "when": {"tr": "10 mA geçerken en az bu kadar.", "en": "At least this much while 10 mA flow."}},
+    "baseVolts": {"value": 0.7, "source": "datasheet", "where": "page 5, Figure 4, VBE(on) at IC = 10 mA, 25 °C, read from the curve", "when": {"tr": "10 mA geçerken tipik.", "en": "Typical while 10 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, B, C.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: E, B, C."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "24 V'luk küçük bir gösterge lambası için: E → 24 V, lamba C ile GND arasında (en çok 20 mA).", "en": "For a small 24 V indicator light: E → 24 V, the light between C and GND (20 mA at most)."}, "pins": ["E", "C"]},
+    {"text": {"tr": "Kartın pini B'yi kendisi süremez. Araya bir NPN (2N3904) koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 10 kΩ → MPSA92'nin B'si.", "en": "The board pin cannot drive B itself. Put an NPN (2N3904) in between: board pin → 1 kΩ → its B, its E → GND, its C → 10 kΩ → B of the MPSA92."}, "pins": ["B"]},
+    {"text": {"tr": "B ile E arasına 10 kΩ koy, transistör tam kapansın. Pin 1 olunca lamba yanar, 0 olunca söner.", "en": "Put 10 kΩ between B and E so that the transistor closes fully. The light is on while the pin is 1 and off while it is 0."}, "pins": ["B", "E"]},
+    {"text": {"tr": "300 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 300 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MPSA92, MPSA93 PNP high voltage transistors datasheet, onsemi (MPSA92/D, Rev. 6, July 2010)", "url": "https://www.onsemi.com/pdf/datasheet/mpsa92-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bc550", "title": "BC546, BC547, BC548, BC549, BC550 NPN epitaxial silicon transistor datasheet, onsemi (BC550/D, Rev. 6, February 2026)", "url": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet MPSA92/D: page 2 (leg order 1 emitter, 2 base, 3 collector and print) and page 6 (TO-92, case 29-11). The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The gain is 25 at least at 1 mA and 30 mA, 40 at 10 mA (page 3). The base current of about 2 mA is worked out for 24 V. The values of the maker have a minus sign. The use in displays and the circuit are common practice."
+  }
+}

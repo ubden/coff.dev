@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "vishay/bav21",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "BAV21",
+  "title": {"tr": "Küçük diyot 200 V (BAV21)", "en": "Small diode 200 V (BAV21)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Küçük cam gövdede 200 V'a dayanan diyot. 24 V ve 48 V'luk rölelerin bobinine ya da bir ölçü girişinin önüne, 1N4148'in sınırının az kaldığı yere konur.", "en": "A diode in a small glass body that survives 200 V. It goes across the coil of 24 V and 48 V relays or in front of a measuring input, where the limit of a 1N4148 leaves too little room."},
+  "aliases": ["diyot", "diode", "sinyal diyodu", "signal diode", "yüksek gerilim", "high voltage", "BAV20", "BAV19", "1N4148", "DO-35", "24 V", "48 V", "röle", "relay"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki siyah çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The black band on the glass marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "1N4148 gibi görünür ama iki kattan çok gerilime dayanır. Üstündeki yazıyı büyüteçle oku.", "en": "It looks like a 1N4148 but survives more than twice the voltage. Read the print with a magnifying glass."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 100 mA, max", "when": {"tr": "İçinden 100 mA geçerken en çok.", "en": "At most, while 100 mA flow."}},
+    "forwardMilliampsMax": {"value": 250, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward continuous current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "reverseVoltsMax": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage, BAV21", "when": {"tr": "Kesin üst sınırdır. BAV20 150 V'a, BAV19 100 V'a dayanır.", "en": "The absolute upper edge. A BAV20 survives 150 V, a BAV19 100 V."}},
+    "forwardMilliamps": {"value": 100, "source": "datasheet", "where": "page 2, forward voltage at IF = 100 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the black band is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Röle bobinine ters bağla: K → bobinin artı ucu, A → transistöre giden ucu. Röle bırakınca bobinden sıçrayan gerilimi diyot yutar.", "en": "Connect it backwards across a relay coil: K → plus end of the coil, A → the end that goes to the transistor. When the relay lets go the diode swallows the voltage peak of the coil."}, "pins": ["K", "A"]},
+    {"text": {"tr": "24 V'luk bir röle bobini çoğunda 20 ile 40 mA arası çeker; bu diyot onu rahat taşır.", "en": "The coil of a 24 V relay often draws 20 to 40 mA; this diode carries that easily."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Hızı 1N4148'den azdır: 50 ns'de kapanır. Radyo ya da çok hızlı veri hattı için 1N4148 seç.", "en": "It is slower than a 1N4148: it closes within 50 ns. For radio or very fast data lines choose a 1N4148."}},
+    {"text": {"tr": "200 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 200 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BAV17, BAV18, BAV19, BAV20, BAV21 small signal diodes, high voltage datasheet, Vishay (document 85543, Rev. 2.3, 22-May-2025)", "url": "https://www.vishay.com/docs/85543/bav17.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (black band at the cathode) and page 3 (DO-35, glass 3.1 to 3.9 mm long and 1.3 to 1.7 mm thick, wire 0.4 to 0.6 mm). The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 20 to 40 mA of a relay coil and the circuit are common knowledge. The recovery time of 50 ns (page 2) has no limit name in the app."
+  }
+}

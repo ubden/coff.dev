@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "kingbright/wp59egw",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "WP59EGW",
+  "title": {"tr": "Kırmızı ve yeşil LED, 3 bacaklı (WP59EGW)", "en": "Red and green LED with 3 legs (WP59EGW)"},
+  "category": "led",
+  "summary": {"tr": "Tek gövdede iki ışık: biri kırmızı, biri yeşil. Şarj aletindeki gibi \"doluyor\" ve \"doldu\" ışığını tek LED ile yaparsın. İkisi birlikte yanınca turuncuya yakın bir renk görürsün. Eksi bacağı ortaktır ve ortadadır.", "en": "Two lights in one body: one red, one green. With a single LED you make a \"charging\" and \"full\" light like the one on a charger. Both together look close to orange. The shared minus leg is in the middle."},
+  "aliases": ["iki renkli LED", "bicolor LED", "bi-color", "kırmızı yeşil LED", "red green LED", "3 bacaklı LED", "ortak katot", "common cathode", "WP59EGW", "ışık", "light"],
+  "size": [5.88, 13],
+  "pins": [
+    {"id": "R", "at": [0.4, 12.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Red"], "limits": {"forwardVolts": {"value": 2, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 2.5 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}}, "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Çalışırken 10 mA yeter.", "en": "The absolute upper edge at 25 °C. For normal use 10 mA is enough."}}}, "notes": [{"level": "danger", "text": {"tr": "Bu bacağa kendi direncini koy. Kırmızı ışığın artı bacağıdır. Dirençsiz bağlarsan fazla akım bu rengi bozar.", "en": "Give this leg its own resistor. It is the plus leg of the red light. Without a resistor too much current destroys this colour."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [2.94, 12.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Common minus"], "notes": [{"level": "info", "text": {"tr": "İki rengin ortak eksi bacağı. En uzun bacak budur, GND'ye bağlanır.", "en": "The shared minus leg of both colours. It is the longest leg and goes to GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Direnci buraya değil, renk bacaklarına koy. Ortak dirençle iki rengi birlikte yakarsan ikisi de sönükleşir.", "en": "Put the resistors at the colour legs and not here. With one shared resistor both colours get dimmer when you light them together."}, "source": "datasheet"}]},
+    {"id": "G", "at": [5.48, 12.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Green"], "limits": {"forwardVolts": {"value": 2.2, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 2.5 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}}, "forwardMilliampsMax": {"value": 25, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Çalışırken 10 mA yeter.", "en": "The absolute upper edge at 25 °C. For normal use 10 mA is enough."}}}, "notes": [{"level": "danger", "text": {"tr": "Bu bacağa kendi direncini koy. Yeşil ışığın artı bacağıdır.", "en": "Give this leg its own resistor. It is the plus leg of the green light."}, "source": "datasheet"}]}
+  ],
+  "leds": [["R", "K"], ["G", "K"]],
+  "drawing": [
+    {"use": "leg", "at": [0.6, 3.4], "to": [-0.2, 2.2]},
+    {"use": "leg", "at": [0.4, 5.6], "to": [0, 7.1]},
+    {"use": "leg", "at": [2.94, 5], "to": [-0.7, 2.6]},
+    {"use": "leg", "at": [2.24, 7.6], "to": [0, 2.3]},
+    {"use": "leg", "at": [2.24, 9.9], "to": [0.7, 0.9]},
+    {"use": "leg", "at": [2.94, 10.8], "to": [0, 1.9]},
+    {"use": "leg", "at": [5.28, 3.4], "to": [0.2, 2.2]},
+    {"use": "leg", "at": [5.48, 5.6], "to": [0, 7.1]},
+    {"use": "led", "at": [2.94, 2.95], "rot": 180, "color": "red", "d": 4.2, "light": "pin:R"},
+    {"use": "led", "at": [2.94, 2.95], "rot": 180, "color": "green", "d": 4, "light": "pin:G"},
+    {"use": "led", "id": "lens", "at": [2.94, 2.95], "rot": 180, "color": "white", "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Süt beyazı gövdenin içinde bir kırmızı, bir yeşil ışık vardır. Alttaki halkanın düz kenarı kırmızı bacağın tarafındadır.", "en": "In the milky white body are one red and one green light. The flat edge of the ring at the bottom is on the side of the red leg."}}
+  ],
+  "limits": {
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. İki renk için de aynıdır.", "en": "The absolute upper edge at 25 °C, the same for both colours."}}
+  },
+  "guide": [
+    {"text": {"tr": "En uzun bacak ortadadır ve ortak eksidir. Gövdenin düz kenarı sola gelsin; soldan sağa: kırmızı, eksi, yeşil.", "en": "The longest leg is in the middle and is the shared minus. Turn the flat edge of the body to the left; from left to right: red, minus, green."}, "pins": ["R", "K", "G"]},
+    {"text": {"tr": "Ortadaki bacağı GND'ye bağla.", "en": "Connect the middle leg to GND."}, "pins": ["K"]},
+    {"text": {"tr": "Pin 9 → 330 Ω → kırmızı bacak, pin 10 → 330 Ω → yeşil bacak. 5 V'ta her renkten yaklaşık 9 mA geçer.", "en": "Pin 9 → 330 Ω → red leg, pin 10 → 330 Ω → green leg. At 5 V about 9 mA flows through each colour."}, "pins": ["R", "G"]},
+    {"text": {"tr": "Pin 9 1 ve pin 10 0 olunca kırmızı, tersi olunca yeşil yanar. İkisi de 0 olunca LED söner.", "en": "With pin 9 at 1 and pin 10 at 0 it is red, the other way round green. With both at 0 the LED is dark."}, "pins": ["R", "G"]},
+    {"text": {"tr": "Arada bir renk için pinleri analogWrite ile kıs: çok kırmızı ve az yeşil turuncu, eşit miktar sarımsı görünür.", "en": "For colours in between dim the pins with analogWrite: much red and little green looks orange, equal parts look yellowish."}, "pins": ["R", "G"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "WP59EGW T-1 3/4 (5 mm) bi-color indicator lamp datasheet, Kingbright (DSAF1657, Rev. V.14A, 18 August 2025)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP59EGW.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: lens 5 mm, ring 5.9 mm (drawn 5.8 mm), three legs 2.54 mm apart in the order red anode, cathode, green anode, longest leg in the middle, flat side at leg 1. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The mixed colours in the guide are general knowledge, not from the sheet. There are also two colour LEDs with a shared plus and with only two legs; only this model was checked."
+  }
+}

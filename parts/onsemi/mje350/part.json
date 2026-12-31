@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "onsemi/mje350",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MJE350",
+  "title": {"tr": "PNP transistör (MJE350)", "en": "PNP transistor (MJE350)"},
+  "category": "semiconductor",
+  "summary": {"tr": "MJE340'ın PNP eşi: 300 V'a dayanır, en çok 0,5 A taşır. Yükselteçlerde çıkış transistörlerini süren katta durur. 24 V'luk küçük bir ışığın artı tarafını da açar.", "en": "The PNP partner of the MJE340: it survives 300 V and carries 0.5 A at most. In amplifiers it sits in the stage that drives the output transistors. It also switches the plus side of a small 24 V light."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "MJE350G", "JE350", "KSE350", "MJE340", "yüksek gerilim", "high voltage", "high side switch", "artı taraf anahtarı", "24 V", "ses yükselteci", "audio amplifier", "TO-126", "TO-225", "güç transistörü", "power transistor"],
+  "size": [7.8, 18.4],
+  "pins": [
+    {"id": "E", "at": [1.36, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 24 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve ışık sürekli yanar; araya bir NPN transistör koy.", "en": "With E at 24 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the light stays on; put an NPN transistor in between."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [3.9, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Gövdenin arkasındaki metal yüzey de C'ye bağlıdır. Başka bir metale değerse kısa devre olabilir.", "en": "The metal surface at the back of the body is connected to C too. If it touches other metal it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "B", "at": [6.44, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.36, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [3.9, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [6.44, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "block", "id": "body", "at": [3.9, 5.7], "w": 7.6, "h": 10.8, "tone": "#2c2f33", "r": 0.35, "height": 2.7, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "Yazısı MJE340'ınkinden tek rakamla ayrılır. Yükselteci onarırken ikisinin yerini not al.", "en": "Its print differs from that of the MJE340 by one digit. When you repair an amplifier write down which one sat where."}},
+    {"use": "disc", "at": [3.9, 4.25], "d": 3.7, "tone": "#3b3f44", "height": 2.75},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "d": "M-1.55 0A1.55 1.55 0 1 0 1.55 0A1.55 1.55 0 1 0 -1.55 0z", "fill": true, "color": "#050607"},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "width": 0.14, "color": "#8c9299", "d": "M-1.4 0.45A1.47 1.47 0 0 0 1.4 0.45"},
+    {"use": "silk-text", "at": [3.9, 8.4], "text": "MJE350", "size": 1.45, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "PDF page 2, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır ve ancak soğutucuyla geçerlidir. Aşağıdaki devrede 100 mA'in altında kal.", "en": "The absolute upper edge, and only with a heat sink. In the circuit below stay under 100 mA."}},
+    "switchVoltsMax": {"value": 300, "source": "datasheet", "where": "PDF page 2, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 30, "source": "datasheet", "where": "PDF page 2, DC current gain at VCE = -10 V, IC = -50 mA, min", "when": {"tr": "50 mA geçerken en az bu kadar. Kimi parçada 240'a kadar çıkar.", "en": "At least this much while 50 mA flow. Some parts reach 240."}},
+    "baseVolts": {"value": 0.7, "source": "datasheet", "where": "PDF page 3, Figure 2, VBE(sat) at IC = 10 mA, read from the curve", "when": {"tr": "10 mA geçerken tipik.", "en": "Typical while 10 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, C, B.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: E, C, B."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "E'yi 24 V'a bağla, B ile E arasına 10 kΩ koy. 24 V'un eksisi ile kartın GND'si birleşmeli.", "en": "Connect E to 24 V and put 10 kΩ between B and E. The minus of the 24 V and the GND of the board must be joined."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Araya küçük bir NPN (2N2222A) koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 2,2 kΩ (yarım wattlık) → MJE350'nin B'si.", "en": "Put a small NPN (2N2222A) in between: board pin → 1 kΩ → its B, its E → GND, its C → 2.2 kΩ (half watt) → B of the MJE350."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 10 mA çıkar; bu 100 mA'e kadar olan bir 24 V'luk ışığa yeter. Işık C ile GND arasına gelir.", "en": "About 10 mA leaves at B; that is enough for a 24 V light up to 100 mA. The light goes between C and GND."}, "pins": ["B", "C"]},
+    {"text": {"tr": "300 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 300 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MJE350 PNP epitaxial silicon transistor datasheet, Fairchild Semiconductor, now onsemi (Rev. A1, February 2001)", "url": "https://www.onsemi.com/pdf/datasheet/mje350-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Fairchild datasheet: PDF page 2 (leg order 1 emitter, 2 collector, 3 base) and PDF page 4 (TO-126 drawing). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 10 mA are worked out for 24 V, the 100 mA with the ratio 10 of Figure 2. The 20 W of the sheet need a case kept at 25 °C and are left out. The values of the maker have a minus sign. The use in amplifiers is common knowledge."
+  }
+}

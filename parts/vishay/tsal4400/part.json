@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "vishay/tsal4400",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "TSAL4400",
+  "title": {"tr": "Kızılötesi LED 3 mm, geniş açılı (TSAL4400)", "en": "Infrared LED 3 mm, wide beam (TSAL4400)"},
+  "category": "led",
+  "summary": {"tr": "Işığını geniş bir açıya (±25°) yayan 3 mm'lik kızılötesi LED. Küçük bir uzaktan kumanda için uygundur: televizyona tam nişan almasan da ışık alıcıya ulaşır.", "en": "An infrared LED of 3 mm that spreads its light over a wide angle (±25°). It suits a small remote control: the light reaches the receiver even when you do not aim exactly at the TV."},
+  "aliases": ["IR LED", "IR", "kızılötesi", "kızılötesi verici", "infrared", "infrared emitter", "940 nm", "TSAL", "uzaktan kumanda", "remote control", "kumanda ledi", "TSOP38238", "3 mm"],
+  "size": [4.2, 10.6],
+  "pins": [
+    {"id": "A", "label": "+", "at": [0.83, 10.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. Parça yeniyken uzun olan budur.", "en": "The plus leg. On a new part it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Dirençsiz bağlama. Akımı sınırlayan bir şey kalmaz ve LED bozulur; yanıp yanmadığını gözünle de göremezsin.", "en": "Never connect it without a resistor. Nothing limits the current and the LED breaks; you cannot see with your eyes whether it is on."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [3.37, 10.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. Parça yeniyken kısa olan budur ve gövdenin düz kenarı bu taraftadır.", "en": "The minus leg. On a new part it is the shorter one, and the flat edge of the body is on this side."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.83, 3], "to": [-0.35, 2.4]},
+    {"use": "leg", "at": [0.48, 5.4], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.48, 7.2], "to": [0.35, 1.1]},
+    {"use": "leg", "at": [0.83, 8.3], "to": [0, 2]},
+    {"use": "leg", "at": [3.37, 3], "to": [0, 3.6]},
+    {"use": "leg", "at": [3.37, 6.6], "to": [0, 3.7]},
+    {"use": "silk-path", "at": [2.1, 2.1], "w": 4.1, "h": 4.1, "d": "M1.76 -0.95A2 2 0 1 0 1.76 0.95z", "fill": true, "color": "#5d6b80"},
+    {"use": "disc", "id": "lens", "at": [2.1, 2.1], "d": 3, "tone": "#8d9cb3", "height": 4.4, "title": {"tr": "Mavimsi gri gövde", "en": "Blue-gray body"}, "info": {"tr": "Işık buradan geniş bir demet hâlinde çıkar ve gözle görünmez. Halkanın düz kenarı eksi bacağı gösterir.", "en": "The light leaves here in a wide beam and the eye cannot see it. The flat edge of the ring shows the minus leg."}},
+    {"use": "silk-path", "at": [2.1, 2.1], "w": 2.4, "h": 2.4, "d": "M-0.45 -0.48L0.12 -0.48L0.12 0.48L-0.45 0.48z", "fill": true, "color": "#53617a"},
+    {"use": "silk-path", "at": [2.1, 2.1], "w": 2.4, "h": 2.4, "d": "M0.27 -0.66L0.63 -0.66L0.63 0.66L0.27 0.66z", "fill": true, "color": "#53617a"},
+    {"use": "silk-path", "at": [2.1, 2.1], "w": 2.4, "h": 2.4, "width": 0.23, "color": "#f3f6fa", "d": "M-0.9 -0.528A1.05 1.05 0 0 1 -0.09 -1.05"}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.35, "source": "datasheet", "where": "page 2, Basic Characteristics, forward voltage at IF = 100 mA, tp = 20 ms, typ", "when": {"tr": "Tipik değer, 100 mA'lik kısa darbede. En çok 1,6 V.", "en": "Typical value in a short pulse of 100 mA. At most it is 1.6 V."}},
+    "forwardMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward current; page 2, Fig. 2", "when": {"tr": "Sürekli yanarken kesin üst sınırdır, çalışma değeri değildir. Hava 50 °C'den sıcaksa daha azdır.", "en": "The absolute upper edge while it is on all the time, not a working value. It is less when the air is hotter than 50 °C."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Ters bağlanırsa dayandığı kesin üst sınır.", "en": "The absolute upper edge it survives when connected backwards."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bacaklar kesilmişse gövdenin düz kenarına bak: eksi bacak o taraftadır.", "en": "The long leg is plus, the short leg is minus. If the legs have been cut, look for the flat edge of the body: the minus leg is on that side."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Denemek için kartın pini → 220 Ω → uzun bacak, kısa bacak → GND. 5 V'luk kartta yaklaşık 17 mA geçer.", "en": "To try it: board pin → 220 Ω → long leg, short leg → GND. On a 5 V board about 17 mA flow."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kumanda için bir 2N2222A kullan: 5V → 68 Ω → uzun bacak, kısa bacak → C, E → GND, kartın pini → 1 kΩ → B. LED'den yaklaşık 50 mA geçer.", "en": "For a remote control use a 2N2222A: 5V → 68 Ω → long leg, short leg → C, E → GND, board pin → 1 kΩ → B. About 50 mA flow through the LED."}, "pins": ["A", "K"]},
+    {"text": {"tr": "TSOP38238 alıcısı, saniyede yaklaşık 38 bin kez yanıp sönen ışığı görür. Kızılötesi kütüphanesi bu yanıp sönmeyi senin yerine yapar.", "en": "The TSOP38238 receiver sees light that blinks about 38 thousand times a second. An infrared library does the blinking for you."}},
+    {"text": {"tr": "Çalışıp çalışmadığını bazı telefon kameralarıyla görebilirsin: ekranda soluk mor bir ışık belirir. LED güçlü yanarken içine yakından bakma.", "en": "Some phone cameras let you check it: a pale purple light appears on the screen. Do not look into the LED from close up while a strong current flows through it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TSAL4400 high power infrared emitting diode, 940 nm, data sheet, Vishay (document 81006, Rev. 2.0, 17-Mar-2025)", "url": "https://www.vishay.com/docs/81006/tsal4400.pdf", "accessed": "2026-12-31"},
+    {"id": "receiver", "title": "TSOP382.., TSOP384.. IR receiver modules for remote control systems, data sheet, Vishay (document 82491, Rev. 2.1, 27-May-2025)", "url": "https://www.vishay.com/docs/82491/tsop382.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay data sheet 81006, page 4: body 2.9 mm, ring 3.2 mm (drawn a little wider), 4.4 mm high, legs 2.54 mm apart, flat side at the cathode, longer leg at the anode. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The remote control circuit is worked out and not in the sheet. That phone cameras show the light is common experience."
+  }
+}

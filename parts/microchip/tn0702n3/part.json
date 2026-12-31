@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "microchip/tn0702n3",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "TN0702N3",
+  "title": {"tr": "Küçük MOSFET (TN0702N3)", "en": "Small MOSFET (TN0702N3)"},
+  "category": "semiconductor",
+  "summary": {"tr": "3,3 V'luk kartlar için küçük N kanallı MOSFET: üretici direncini 2 V ve 3 V için bile verir. ESP32, Pico ya da micro:bit pini onu tam açar; 5 V'luk röle, buzzer ya da küçük bir motor için uygundur.", "en": "A small N-channel MOSFET for 3.3 V boards: the maker gives its resistance even for 2 V and 3 V. A pin of an ESP32, a Pico or a micro:bit opens it fully; it suits a 5 V relay, a buzzer or a small motor."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "TN0702", "TN0702N3-G", "logic level", "3.3 V", "ESP32", "Raspberry Pi Pico", "micro:bit", "röle", "relay", "anahtar", "switch", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "S", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "BS170'in yerine aynı yönde takma: onda soldan sağa D, G, S vardır, burada S, G, D. Ters takılırsa yük hiç kapanmaz.", "en": "Do not put it in place of a BS170 the same way round: that one has D, G, S from left to right, this one S, G, D. The wrong way round the load never switches off."}, "source": "bs170"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "Statik elektrik bu bacağı bozabilir. Parçayı tutmadan önce topraklı bir metale dokun.", "en": "Static electricity can destroy this leg. Touch grounded metal before you pick the part up."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["TN", "0702"], "reach": 4, "title": {"tr": "MOSFET gövdesi (düz yüz)", "en": "MOSFET body (flat side)"}, "info": {"tr": "Yalnız 20 V'a dayanır. 5 V ve 12 V'luk yükler içindir, 24 V için değil.", "en": "It survives only 20 V. It is for 5 V and 12 V loads, not for 24 V."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 3, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-state resistance, 2.5 Ω max at VGS = 3 V, ID = 200 mA", "when": {"tr": "3 V'ta direnci en çok 2,5 Ω, yani 3,3 V'luk pin yeter. 5 V'ta 1,3 Ω'a iner.", "en": "At 3 V its resistance is 2.5 Ω at most, so a 3.3 V pin is enough. At 5 V it falls to 1.3 Ω."}},
+    "switchMilliampsMax": {"value": 530, "source": "datasheet", "where": "page 3, Thermal Characteristics, continuous drain current, TO-92", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. 300 mA'in altında kal.", "en": "The absolute upper edge, not a working value. Stay below 300 mA."}},
+    "switchVoltsMax": {"value": 20, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 20 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 0.8, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate threshold voltage, typ", "when": {"tr": "Tipik. Parçadan parçaya 0,5 V ile 1 V arasında değişir.", "en": "Typical. From part to part it lies between 0.5 V and 1 V."}},
+    "onOhms": {"value": 1.9, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-state resistance at VGS = 3 V, ID = 200 mA, typ", "when": {"tr": "G'de 3 V varken tipik. En çok 2,5 Ω.", "en": "Typical with 3 V at G. At most 2.5 Ω."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: S, G, D.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: S, G, D."}, "pins": ["S", "G", "D"]},
+    {"text": {"tr": "Kartın pinini G'ye bağla. G ile S arasına da 10 kΩ koy: kart açılırken pin boşta kalınca MOSFET kendiliğinden açılmasın.", "en": "Connect the board pin to G. Also put 10 kΩ between G and S, so that the MOSFET stays off while the board starts and its pin is floating."}, "pins": ["G", "S"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Röle ya da motorun iki ucu arasına bir 1N4148 ya da 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Put a 1N4148 or a 1N4007 across a relay or a motor, with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 2,5 Ω. 200 mA için 0,1 W eder. 300 mA'den büyük yük için IRLB8743 gibi büyük bir MOSFET seç.", "en": "Work out the heat: current × current × 2.5 Ω. For 200 mA it is 0.1 W. For loads above 300 mA choose a big MOSFET such as an IRLB8743."}, "pins": ["D", "S"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TN0702 N-channel enhancement-mode vertical DMOS FET datasheet, Microchip (DS20005941A)", "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/TN0702-N-Channel-Enhancement-Mode-Vertical-DMOS-FET-Data-Sheet-20005941A.pdf", "accessed": "2026-12-31"},
+    {"id": "bs170", "title": "BS170, MMBF170 N-channel enhancement mode MOSFET datasheet, onsemi (MMBF170/D, Rev. 9, February 2026)", "url": "https://www.onsemi.com/pdf/datasheet/mmbf170-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Microchip datasheet, page 6 (Table 3-1, legs: 1 source, 2 gate, 3 drain) and page 9 (TO-92 case, legs 1.27 mm apart where they leave the body). They are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The print on the body is simplified. The 300 mA are our judgement, from 132 °C/W and a resistance that grows with heat. The 10 kΩ between G and S are common practice."
+  }
+}

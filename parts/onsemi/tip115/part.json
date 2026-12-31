@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "onsemi/tip115",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP115",
+  "title": {"tr": "PNP Darlington transistör (TIP115)", "en": "PNP Darlington transistor (TIP115)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TIP110'un PNP eşi (Darlington, en çok 2 A, 60 V). Bir sensör grubunun 12 V'unu gerekmediğinde kesmek ya da küçük bir motoru artı taraftan beslemek için uygundur.", "en": "The PNP partner of the TIP110 (a Darlington, 2 A and 60 V at most). It suits cutting the 12 V of a group of sensors while they are not needed, or feeding a small motor from the plus side."},
+  "aliases": ["Darlington", "transistör", "transistor", "PNP", "BJT", "TIP115G", "TIP116", "TIP117", "TIP110", "TIP125", "high side switch", "artı taraf anahtarı", "sensör", "sensor", "12 V", "anahtar", "switch", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["TIP115"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "TIP117 aynı parçanın 100 V'a dayananıdır. Üstteki metal parça C'dir.", "en": "The TIP117 is the same part for 100 V. The metal tab is C."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 2000, "source": "datasheet", "where": "page 2, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 2, Maximum Ratings, collector-emitter voltage, TIP110, TIP115", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 2, Maximum Ratings, total power dissipation at TA = 25 °C", "when": {"tr": "Soğutucusuz ve çevresindeki hava 25 °C iken kesin üst sınırdır.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C."}},
+    "currentGain": {"value": 2500, "source": "datasheet", "where": "page 1, features, hFE at IC = 1.0 A, typ", "when": {"tr": "1 A geçerken tipik; en az 1000'dir. 2 A'de en az 500'dür.", "en": "Typical while 1 A flows; at least 1000. At 2 A it is at least 500."}},
+    "baseVolts": {"value": 1.28, "source": "datasheet", "where": "page 6, Figure 11, VBE at VCE = 3.0 V, IC = 40 mA, 25 °C, PNP, read from the curve", "when": {"tr": "40 mA geçerken tipik. İçinde art arda iki transistör var, bu yüzden öteki transistörlerin iki katıdır.", "en": "Typical while 40 mA flow. There are two transistors in a row inside, so it is twice as much as in others."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'yi 12 V'a bağla; 12 V'un eksisi ile kartın GND'si birleşmeli.", "en": "Connect E to 12 V; the minus of the 12 V and the GND of the board must be joined."}, "pins": ["E"]},
+    {"text": {"tr": "Araya küçük bir NPN (2N2222A) koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 4,7 kΩ → TIP115'in B'si.", "en": "Put a small NPN (2N2222A) in between: board pin → 1 kΩ → its B, its E → GND, its C → 4.7 kΩ → B of the TIP115."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 2 mA çıkar; bu 0,5 A'e kadar yeter. Sensörlerin artısı C'ye, eksisi GND'ye gider.", "en": "About 2 mA leaves at B; that is enough up to 0.5 A. The plus of the sensors goes to C, their minus to GND."}, "pins": ["B", "C"]},
+    {"text": {"tr": "Sensörlere 12 V yerine yaklaşık 11 V gelir. Buna razı değilsen IRF9540N kullan; onda neredeyse hiç kayıp olmaz.", "en": "The sensors get about 11 V instead of 12 V. If that is not good enough use an IRF9540N, which loses almost nothing."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Pine 1 yazıp birkaç saniye bekle, ölç, sonra 0 yaz. Pille çalışan bir düzende pil çok daha uzun gider.", "en": "Write 1 to the pin, wait a few seconds, measure, then write 0. In a set-up that runs on batteries they last much longer."}, "pins": ["B"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP110, TIP111, TIP112 (NPN), TIP115, TIP116, TIP117 (PNP) plastic medium-power complementary silicon transistors datasheet, onsemi (TIP110/D, Rev. 9, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip110-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet TIP110/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 9 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 2 mA are worked out for 12 V, the 0.5 A with the ratio 250 of the test (page 2). The 11 V are what the app calculates. The 1 A without a heat sink is judged from the 2 W. The NPN circuit is common practice."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "onsemi/mur120",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MUR120",
+  "title": {"tr": "Çok hızlı diyot 1 A (MUR120)", "en": "Ultrafast diode 1 A (MUR120)"},
+  "category": "semiconductor",
+  "summary": {"tr": "35 ns'de kapanan 1 A'lik diyot (200 V). UF4007'den daha az gerilim yer: 1 A'de en çok 0,875 V. Saniyede binlerce kez açılan bobinlerin ve küçük güç devrelerinin diyodudur.", "en": "A 1 A diode that closes within 35 ns (200 V). It eats less voltage than a UF4007: 0.875 V at most at 1 A. It is the diode for coils that are switched thousands of times a second and for small power circuits."},
+  "aliases": ["diyot", "diode", "hızlı diyot", "ultrafast", "MUR110", "MUR115", "MUR140", "MUR160", "UF4003", "DO-41", "PWM", "buck", "boost"],
+  "size": [11.36, 3.1],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.55], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.55], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.55], "span": 10.16, "kind": "small", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "Yazısında sondaki 20 sayısı 200 V'u anlatır: MUR110 100 V, MUR160 600 V'tur.", "en": "The 20 at the end of the name stands for 200 V: a MUR110 is for 100 V, a MUR160 for 600 V."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.875, "source": "datasheet", "where": "page 2, Electrical Characteristics, maximum instantaneous forward voltage at iF = 1.0 A, TJ = 25 °C, MUR105 to MUR120", "when": {"tr": "İçinden 1 A geçerken en çok.", "en": "At most, while 1 A flows."}},
+    "forwardMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 2, Maximum Ratings, average rectified forward current, MUR120 at TA = 130 °C", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 200, "source": "datasheet", "where": "page 2, Maximum Ratings, DC blocking voltage, MUR120", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motorun iki ucu arasına ters bağla: K → artı uç, A → öbür uç. Kartın PWM'i için fazlasıyla hızlıdır.", "en": "Connect it backwards across the motor: K → plus end, A → the other end. It is more than fast enough for the PWM of a board."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Kendi yükseltici devreni kuruyorsan: bobin ile transistörün C'si arasındaki nokta → A, K → çıkış kondansatörünün artısı.", "en": "If you build your own boost circuit: the point between the coil and C of the transistor → A, K → plus of the output capacitor."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Çıkış 30 V'un altındaysa 1N5819 daha az ısınır. Yükseldikçe MUR120'ye dön; Schottky o gerilimlere dayanmaz.", "en": "If the output stays below 30 V a 1N5819 is cooler. Above that go back to the MUR120; the Schottky does not survive such voltages."}, "pins": ["K"]},
+    {"text": {"tr": "200 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 200 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MUR105 to MUR160 switch-mode power rectifiers datasheet, onsemi (MUR120/D, Rev. 13, September 2025)", "url": "https://www.onsemi.com/pdf/datasheet/mur120-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet, page 8 (case 59-10, DO-41: body 4.1 to 5.2 mm long and 2.0 to 2.7 mm thick, wire 0.71 to 0.86 mm, band at the cathode). The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The recovery time of 35 ns (page 2) has no limit name, so the app cannot tell this diode from a slow one. The boost circuit is common practice and not in the sheet."
+  }
+}

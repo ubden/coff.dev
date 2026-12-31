@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "generic/dip-switch-4",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "DIP switch, 4 ways",
+  "title": {"tr": "DIP anahtar (4'lü)", "en": "DIP switch (4 ways)"},
+  "category": "switch",
+  "summary": {"tr": "Tek gövdede dört minik anahtar. Aynı programı yüklediğin birkaç karta 0'dan 15'e kadar ayrı numara vermek için uygundur; böylece her sensör düğümü kendi adını sürgülerden öğrenir.", "en": "Four tiny switches in one body. It is good for giving several boards with the same program their own number from 0 to 15, so each sensor node learns its name from the sliders."},
+  "aliases": ["DIP switch", "dip anahtar", "dip switch 4", "ayar anahtarı", "switch", "anahtar", "CTS 206-4", "206-4", "SPST", "4'lü dip switch", "adres seçme", "address select", "ikilik sayı", "binary"],
+  "size": [12.34, 9.78],
+  "pins": [
+    {"id": "1A", "at": [2.36, 1.08], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "1 numaralı anahtarın bir ucu, ON yazan taraftaki sırada.", "en": "One end of switch 1, in the row on the ON side."}, "source": "datasheet"}]},
+    {"id": "2A", "at": [4.9, 1.08], "kind": "passive", "style": "lead", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "2 numaralı anahtarın bir ucu, ON yazan taraftaki sırada.", "en": "One end of switch 2, in the row on the ON side."}, "source": "datasheet"}]},
+    {"id": "3A", "at": [7.44, 1.08], "kind": "passive", "style": "lead", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "3 numaralı anahtarın bir ucu, ON yazan taraftaki sırada.", "en": "One end of switch 3, in the row on the ON side."}, "source": "datasheet"}]},
+    {"id": "4A", "at": [9.98, 1.08], "kind": "passive", "style": "lead", "side": "top", "optional": true, "notes": [{"level": "info", "text": {"tr": "4 numaralı anahtarın bir ucu, ON yazan taraftaki sırada.", "en": "One end of switch 4, in the row on the ON side."}, "source": "datasheet"}]},
+    {"id": "1B", "at": [2.36, 8.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "1 numaralı anahtarın öbür ucu. Anahtar ON yönündeyken üstteki bacakla birleşir.", "en": "The other end of switch 1. It is joined with the leg above it while the switch points to ON."}, "source": "datasheet"}]},
+    {"id": "2B", "at": [4.9, 8.7], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "2 numaralı anahtarın öbür ucu. Anahtar ON yönündeyken üstteki bacakla birleşir.", "en": "The other end of switch 2. It is joined with the leg above it while the switch points to ON."}, "source": "datasheet"}]},
+    {"id": "3B", "at": [7.44, 8.7], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "3 numaralı anahtarın öbür ucu. Anahtar ON yönündeyken üstteki bacakla birleşir.", "en": "The other end of switch 3. It is joined with the leg above it while the switch points to ON."}, "source": "datasheet"}]},
+    {"id": "4B", "at": [9.98, 8.7], "kind": "passive", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "4 numaralı anahtarın öbür ucu. Anahtar ON yönündeyken üstteki bacakla birleşir.", "en": "The other end of switch 4. It is joined with the leg above it while the switch points to ON."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["1A", "1B"], ["2A", "2B"], ["3A", "3B"], ["4A", "4B"]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [6.17, 4.89], "w": 12.34, "h": 9.78, "tone": "#4f97c9", "r": 0.2, "height": 7.6, "title": {"tr": "Gövde", "en": "Body"}, "info": {"tr": "Her beyaz sürgü bir anahtardır. Sürgüyü ON yazısının yanındaki okun gösterdiği yöne itersen anahtar, karşı karşıya duran iki bacağını birleştirir. Bacaklar gövdenin altındadır.", "en": "Each white slider is one switch. Push it the way the arrow next to ON points: the switch is on and joins its two legs, which face each other. The legs are under the body."}},
+    {"use": "silk-path", "at": [2.36, 4.9], "w": 1.27, "h": 4.06, "d": "M-0.635 -2.03H0.635V2.03H-0.635z", "fill": true, "color": "#17242e"},
+    {"use": "silk-path", "at": [4.9, 4.9], "w": 1.27, "h": 4.06, "d": "M-0.635 -2.03H0.635V2.03H-0.635z", "fill": true, "color": "#17242e"},
+    {"use": "silk-path", "at": [7.44, 4.9], "w": 1.27, "h": 4.06, "d": "M-0.635 -2.03H0.635V2.03H-0.635z", "fill": true, "color": "#17242e"},
+    {"use": "silk-path", "at": [9.98, 4.9], "w": 1.27, "h": 4.06, "d": "M-0.635 -2.03H0.635V2.03H-0.635z", "fill": true, "color": "#17242e"},
+    {"use": "block", "id": "slider-1", "hand": "flip:0", "moves": [0, -2.03], "at": [2.36, 5.92], "w": 1.2, "h": 2.03, "tone": "#f3f5f4", "r": 0.08, "height": 8.49, "title": {"tr": "Sürgü 1", "en": "Slider 1"}, "info": {"tr": "ON tarafına itersen 1A ile 1B bacaklarını birleştirir, geri çekersen ayırır.", "en": "Pushed to the ON side it joins the legs 1A and 1B; pulled back it opens them."}},
+    {"use": "block", "id": "slider-2", "hand": "flip:1", "moves": [0, -2.03], "at": [4.9, 5.92], "w": 1.2, "h": 2.03, "tone": "#f3f5f4", "r": 0.08, "height": 8.49, "title": {"tr": "Sürgü 2", "en": "Slider 2"}, "info": {"tr": "ON tarafına itersen 2A ile 2B bacaklarını birleştirir, geri çekersen ayırır.", "en": "Pushed to the ON side it joins the legs 2A and 2B; pulled back it opens them."}},
+    {"use": "block", "id": "slider-3", "hand": "flip:2", "moves": [0, -2.03], "at": [7.44, 5.92], "w": 1.2, "h": 2.03, "tone": "#f3f5f4", "r": 0.08, "height": 8.49, "title": {"tr": "Sürgü 3", "en": "Slider 3"}, "info": {"tr": "ON tarafına itersen 3A ile 3B bacaklarını birleştirir, geri çekersen ayırır.", "en": "Pushed to the ON side it joins the legs 3A and 3B; pulled back it opens them."}},
+    {"use": "block", "id": "slider-4", "hand": "flip:3", "moves": [0, -2.03], "at": [9.98, 5.92], "w": 1.2, "h": 2.03, "tone": "#f3f5f4", "r": 0.08, "height": 8.49, "title": {"tr": "Sürgü 4", "en": "Slider 4"}, "info": {"tr": "ON tarafına itersen 4A ile 4B bacaklarını birleştirir, geri çekersen ayırır.", "en": "Pushed to the ON side it joins the legs 4A and 4B; pulled back it opens them."}},
+    {"use": "silk-text", "at": [2.36, 1.55], "text": "1", "size": 1.45, "weight": 700, "color": "#0c1a24"},
+    {"use": "silk-text", "at": [4.9, 1.55], "text": "2", "size": 1.45, "weight": 700, "color": "#0c1a24"},
+    {"use": "silk-text", "at": [7.44, 1.55], "text": "3", "size": 1.45, "weight": 700, "color": "#0c1a24"},
+    {"use": "silk-text", "at": [9.98, 1.55], "text": "4", "size": 1.45, "weight": 700, "color": "#0c1a24"},
+    {"use": "silk-text", "at": [0.88, 1.5], "text": "O", "size": 1.25, "weight": 700, "color": "#0c1a24"},
+    {"use": "silk-text", "at": [0.88, 2.85], "text": "N", "size": 1.25, "weight": 700, "color": "#0c1a24"},
+    {"use": "silk-path", "at": [0.88, 5.2], "w": 0.8, "h": 2.8, "width": 0.24, "color": "#0c1a24", "d": "M0 1.4V-1.2M-0.35 -0.7L0 -1.3L0.35 -0.7"},
+    {"use": "silk-path", "at": [0.88, 8.2], "w": 0.8, "h": 0.8, "d": "M-0.4 -0.4H0.4V0.4H-0.4z", "fill": true, "color": "#0c1a24"},
+    {"use": "silk-text", "at": [6.17, 8.2], "text": "206-4", "size": 1.25, "weight": 600, "color": "#0c1a24"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 24, "source": "datasheet", "where": "page 2, Actuation Life (206): 10,000 cycles switching 50 mA at 24 VDC", "when": {"tr": "Açıp kaparken üst sınır, doğru akım.", "en": "The upper edge while switching, direct current."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Actuation Life (206): 10,000 cycles switching 50 mA at 24 VDC", "when": {"tr": "Tek anahtar için, açıp kaparken. Hiç oynatılmayan kapalı bir anahtar 100 mA taşır.", "en": "For one switch, while switching. A closed switch that nobody moves carries 100 mA."}}
+  },
+  "guide": [
+    {"text": {"tr": "Delikli tahtanın orta boşluğunun üstüne tak. Aynı numaralı iki bacak karşı karşıya durur.", "en": "Plug it in across the gap in the middle of the breadboard. The two legs with the same number face each other."}, "pins": ["1A", "1B"]},
+    {"text": {"tr": "Alt sırayı (1B-4B) GND'ye, üst sırayı kartın dört pinine bağla. Programda INPUT_PULLUP kullan.", "en": "Connect the lower row (1B to 4B) to GND and the upper row to four pins of the board. Use INPUT_PULLUP in the program."}, "pins": ["1A", "2A", "3A", "4A", "1B", "2B", "3B", "4B"]},
+    {"text": {"tr": "Sürgülere 1, 2, 4 ve 8 değerini ver ve ON olanları topla: 1 ve 3 ON ise numara 1 + 4 = 5 olur.", "en": "Give the sliders the values 1, 2, 4 and 8 and add up those that are ON: with 1 and 3 ON the number is 1 + 4 = 5."}, "pins": ["1A", "2A", "3A", "4A"]},
+    {"text": {"tr": "ON olan sürgünün pini 0 okunur, bu yüzden programda değeri ters çevir: !digitalRead(pin).", "en": "The pin of a slider that is ON reads 0, so turn the value round in the program: !digitalRead(pin)."}},
+    {"text": {"tr": "Kart çalışırken sürgüye dokunma alışkanlığı edinme. İki sürgüyü değiştirirken arada yanlış bir numara okunur.", "en": "Do not get used to moving sliders while the board runs. Between the moves of two sliders a wrong number is read."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Series 206 through-hole DIP switch datasheet, CTS (16 December 2020, Rev. G)", "url": "https://www.ctscorp.com/Files/DataSheets/Switches/DIP-Switches/CTS-Switches-DIP-206-Series-Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "CTS Series 206 datasheet: page 3 body width 9.78 mm, height 7.60 mm, sliders 0.89 mm above it, slots 1.27 x 4.06 mm, way of the slider 2.03 mm, legs 2.54 mm apart in two rows 7.62 mm apart, print; page 5 length 12.34 mm for 4 ways; page 1 photo for the colours. The maker's name is left out. All sliders are drawn in the off position. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Measured for one real switch, CTS 206-4. The sheet gives the legs no numbers; the names 1A to 4A (ON side) and 1B to 4B are ours. Other makers may print ON and the numbers at another place."
+  }
+}

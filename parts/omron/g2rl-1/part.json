@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "omron/g2rl-1",
+  "kind": "part",
+  "brand": "Omron",
+  "name": "G2RL-1 DC12",
+  "title": {"tr": "Güçlü röle, 12 V bobin (G2RL-1)", "en": "Strong relay with a 12 V coil (G2RL-1)"},
+  "category": "module",
+  "summary": {"tr": "Uzun ve alçak kutulu, 12 A taşıyabilen röle. Araba aküsünden beslenen büyük bir lambayı ya da ısıtıcı minderi açıp kapatmak için uygundur. Bobinle kontakları birbirinden uzak yapılmıştır, bu yüzden güvenliğe önem verilen aletlerde kullanılır.", "en": "A long, low relay that can carry 12 A. It suits a big lamp or a heating pad that runs from a car battery. Its coil and contacts are far apart inside, so it is used in devices where safety counts."},
+  "aliases": ["röle", "relay", "G2RL", "G2RL-1", "G2RL-1 DC12", "12 V röle", "12V relay", "12 A", "güç rölesi", "power relay", "bobin", "coil", "SPDT"],
+  "size": [29, 12.7],
+  "pins": [
+    {"id": "COIL1", "at": [2.4, 2.6], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "5 numaralı bacak. Bobinin bir ucu. Bobinin artısı eksisi yoktur, iki ucu yer değiştirebilir.", "en": "Leg 5. One end of the coil. The coil has no plus and minus, the two ends can be swapped."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Bobin 12 V ister, bir pin bunu veremez; 12 V pine ulaşırsa kart bozulur. Araya transistör koy.", "en": "Do not connect it straight to a board pin. The coil needs 12 V, a pin cannot give that; if 12 V reach the pin the board breaks. Put a transistor in between."}, "source": "datasheet"}]},
+    {"id": "COIL2", "at": [2.4, 10.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "1 numaralı bacak. Bobinin öbür ucu.", "en": "Leg 1. The other end of the coil."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bobinin iki ucu arasına bir 1N4148 ya da 1N4007 koy, çizgili ucu 12 V tarafına gelsin. Röle bırakırken bobinde kalan enerji bu diyottan boşalır; diyot olmazsa transistör bozulabilir.", "en": "Put a 1N4148 or 1N4007 across the two ends of the coil, with the line towards 12 V. When the relay lets go the energy left in the coil runs out through this diode; without it the transistor can break."}, "source": "uln2003a"}]},
+    {"id": "COM", "at": [22.4, 2.6], "kind": "passive", "style": "lead", "side": "top", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "4 numaralı bacak. Ortak bacak. Röle bunu ya NC ya da NO ile birleştirir.", "en": "Leg 4. The common leg. The relay joins it either with NC or with NO."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 24 V DC. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [18.9, 10.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "2 numaralı bacak. Bobinden akım geçmezken COM ile birleşiktir, röle çekince ayrılır.", "en": "Leg 2. Joined with COM while no current flows through the coil; it opens when the relay pulls in."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım. Prizdeki elektrik burada hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 24 V DC. Mains voltage is never used here."}, "source": "datasheet"}]},
+    {"id": "NO", "at": [25.9, 10.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "3 numaralı bacak. Bobinden akım geçmezken boştadır, röle çekince COM ile birleşir. Çoğu projede bu kullanılır.", "en": "Leg 3. Open while no current flows through the coil; joined with COM when the relay pulls in. Most projects use this one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım. Prizdeki elektrik burada hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 24 V DC. Mains voltage is never used here."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["COM", "NC"], ["COM", "NO"]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [14.5, 6.35], "w": 29, "h": 12.7, "tone": "#26292d", "r": 0.5, "height": 15.7, "title": {"tr": "Rölenin kutusu", "en": "Case of the relay"}, "info": {"tr": "İçinde bir bobin ve bir metal kol vardır. Bobinden akım geçince mıknatıs olur, kolu çeker ve \"tık\" sesi duyulur. Kol COM bacağını NC yerine NO ile birleştirir. Bacaklar kutunun altındadır.", "en": "Inside are a coil and a metal arm. When current flows the coil becomes a magnet, pulls the arm and you hear a click. The arm then joins COM with NO instead of NC. The legs are under the case."}},
+    {"use": "silk-frame", "at": [14.5, 6.35], "w": 27.4, "h": 11.1, "r": 0.4, "width": 0.12, "color": "#4a4f54"},
+    {"use": "silk-text", "at": [14.5, 3.6], "text": "OMRON", "size": 1.7, "weight": 700, "color": "#e8eaec"},
+    {"use": "silk-text", "at": [14.5, 6.4], "text": "G2RL-1", "size": 2.2, "weight": 700, "color": "#e8eaec"},
+    {"use": "silk-text", "at": [14.5, 9.2], "text": "12VDC", "size": 1.7, "weight": 700, "color": "#e8eaec"},
+    {"use": "silk-path", "at": [4.6, 6.35], "w": 1.2, "h": 3.6, "d": "M-0.6 -1.8H0.6V1.8H-0.6Z", "fill": true, "color": "#dfe2e4"}
+  ],
+  "limits": {
+    "coilOhms": {"value": 360, "source": "datasheet", "where": "page 2, coil ratings, standard type, 12 V DC: 360 Ω, 33.3 mA; tolerance ±10 %", "when": {"tr": "Bobinin direnci, 324 ile 396 Ω arasında olabilir. 12 V'ta yaklaşık 33 mA çeker.", "en": "The resistance of the coil, it can be 324 to 396 Ω. At 12 V it draws about 33 mA."}},
+    "supplyVoltsMin": {"value": 12, "source": "datasheet", "where": "page 2, coil ratings: rated voltage 12 V, must operate voltage 70 % of it at most", "when": {"tr": "Bobinin normal gerilimi. Röle en geç 8,4 V'ta çeker.", "en": "The normal voltage of the coil. The relay pulls in at 8.4 V at the latest."}},
+    "supplyVoltsMax": {"value": 15.6, "source": "datasheet", "where": "page 2, coil ratings, max. voltage 130 % of 12 V (at 85 °C)", "when": {"tr": "Bobin için kesin üst sınır; normali 12 V'tur.", "en": "The absolute upper edge for the coil; the normal value is 12 V."}},
+    "switchVoltsMax": {"value": 24, "source": "datasheet", "where": "page 2, contacts, rated load 12 A at 24 V DC", "when": {"tr": "Doğru akımda üst sınır; akım sınırı da bu gerilim için verilmiştir. Bu laboratuvarda şebeke gerilimi hiçbir zaman kullanılmaz.", "en": "The upper edge for direct current; the current limit is given for this voltage too. This laboratory never uses mains voltage."}},
+    "switchMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 5, electrical endurance, G2RL-1: 5 A at 30 V DC with L/R = 7 ms (NO); page 2, rated load 12 A at 24 V DC resistive", "when": {"tr": "Motor ve bobin gibi yükler için. Lamba teli gibi yalnız direnç olan yüklerde 12 A'e kadar.", "en": "For loads such as motors and coils. For loads that are only a resistance, such as a lamp wire, up to 12 A."}}
+  },
+  "guide": [
+    {"text": {"tr": "COIL1 ucunu 12 V kaynağın artısına, COIL2 ucunu bir NPN transistörün C bacağına bağla. 2N2222A uygundur; E bacağı GND'ye gider. Kaynağın eksisini kartın GND'siyle birleştir.", "en": "Connect COIL1 to the plus of the 12 V supply and COIL2 to leg C of an NPN transistor. A 2N2222A is fine; its leg E goes to GND. Join the minus of the supply with GND of the board."}, "pins": ["COIL1", "COIL2"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ → transistörün B bacağı. Pin 1 olunca röle çeker ve \"tık\" sesi duyulur.", "en": "Board pin → 1 kΩ → leg B of the transistor. When the pin is 1 the relay pulls in and you hear a click."}},
+    {"text": {"tr": "Bobinin iki ucu arasına bir 1N4148 ya da 1N4007 koy. Çizgili ucu 12 V tarafında, COIL1'de olmalı.", "en": "Put a 1N4148 or 1N4007 across the two ends of the coil. The end with the line must be on the 12 V side, at COIL1."}, "pins": ["COIL1", "COIL2"]},
+    {"text": {"tr": "12 V artıyı COM'a, lambanın bir ucunu NO'ya bağla. 5 A üstünde kalın kablo kullan; ince jumper kablo ısınır ve erir.", "en": "Connect 12 V to COM and one end of the lamp to NO. Above 5 A use thick wire; a thin jumper wire gets hot and melts."}, "pins": ["COM", "NO"]},
+    {"text": {"tr": "Yalnız pil ya da düşük gerilimli adaptör kullan. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Use only a battery or a low voltage adapter. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "pins": ["COM", "NC", "NO"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "G2RL PCB power relay data sheet, Omron", "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf", "accessed": "2026-12-31"},
+    {"id": "uln2003a", "title": "ULN2003A seven Darlington transistor arrays datasheet, Texas Instruments (SLRS027T, revised March 2025), sections 7.3 and 8.1: diodes for relays and other coils", "url": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Omron data sheet, page 5, G2RL-1: case 29 x 12.7 x 15.7 mm at most, five legs: the two of the coil 7.5 mm apart, the contacts 16.5, 20 and 23.5 mm from them. The sheet shows the legs from below; here the relay is seen from above. Print on the case shortened. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The highest coil voltage is given at 85 °C. The laboratory pulls in at 75 % of the coil voltage, the sheet promises 70 %. The mains ratings are left out on purpose. The names of the legs are ours; the relay has numbers only."
+  }
+}

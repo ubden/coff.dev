@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "onsemi/mbr1645",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MBR1645",
+  "title": {"tr": "Schottky diyot 16 A (MBR1645)", "en": "Schottky diode 16 A (MBR1645)"},
+  "category": "semiconductor",
+  "summary": {"tr": "16 A'lik Schottky diyot (45 V). Güneş paneli ile 12 V'luk akü arasında durur ve gece akünün panele boşalmasını önler. Metal sırtından soğutucuya vidalanır.", "en": "A 16 A Schottky diode (45 V). It sits between a solar panel and a 12 V battery and keeps the battery from emptying into the panel at night. Its metal back is screwed onto a heat sink."},
+  "aliases": ["diyot", "diode", "Schottky", "B1645", "MBR1635", "MBR1045", "MBR1645G", "güneş paneli", "solar panel", "akü", "battery", "12 V", "16A diyot", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "K", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Katot. Yazılı yüzden bakınca soldaki bacaktır. Akım buradan çıkar.", "en": "The cathode. It is the left leg seen from the printed side. Current leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da K'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to K too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "A", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Yazılı yüzden bakınca sağdaki bacaktır. Akım buradan girer.", "en": "The anode, the plus side. It is the right leg seen from the printed side. Current enters here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.56, 14.5], "to": [0, 3.6], "width": 1.3},
+    {"use": "leg", "at": [7.64, 14.5], "to": [0, 3.6], "width": 1.3},
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["B1645"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Kısa ve kalın kablo kullan; 10 A'de ince kablo diyottan çok ısınır.", "en": "Use short and thick cables; at 10 A a thin cable gets hotter than the diode."}, "legs": 0},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.57, "source": "datasheet", "where": "page 2, Electrical Characteristics, instantaneous forward voltage at iF = 16 A, TC = 125 °C, max", "when": {"tr": "İçinden 16 A geçerken en çok, çip 125 °C'deyken. Soğukken en çok 0,63 V.", "en": "At most, while 16 A flow and the chip is at 125 °C. When cold it is 0.63 V at most."}},
+    "forwardMilliampsMax": {"value": 16000, "source": "datasheet", "where": "page 1, Maximum Ratings, average rectified forward current at TC = 163 °C", "when": {"tr": "Ortalama akımın üst sınırı: büyük bir soğutucuyla. Soğutucusuz 2 A'i geçme.", "en": "The upper edge for the average current, with a big heat sink. Without a heat sink do not go above 2 A."}},
+    "reverseVoltsMax": {"value": 45, "source": "datasheet", "where": "page 1, Maximum Ratings, DC blocking voltage", "when": {"tr": "Kesin üst sınırdır. Sondaki 45 sayısı bunu gösterir.", "en": "The absolute upper edge. The number 45 at the end shows it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldaki K, sağdaki A'dır. Üstünde çizgi aramaya gerek yok.", "en": "Turn the printed side towards you with the legs pointing down. The left leg is K, the right one is A. There is no line to look for."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Panelin artısı → A, K → akünün artısı. Panel ile akünün eksilerini birleştir.", "en": "Plus of the panel → A, K → plus of the battery. Join the minus sides of the panel and the battery."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Panelin boştaki gerilimi 45 V'u geçmemeli. 12 V'luk panel yaklaşık 22 V verir, 24 V'luk panel sınıra yaklaşır.", "en": "The voltage of the panel without a load must not go above 45 V. A 12 V panel gives about 22 V, a 24 V panel comes close to the limit."}, "pins": ["A"]},
+    {"text": {"tr": "Isıyı hesapla: 8 A × 0,57 V = 4,6 W. Soğutucu şarttır.", "en": "Work out the heat: 8 A × 0.57 V = 4.6 W. A heat sink is a must."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Diyot aküyü aşırı şarjdan korumaz. Panel büyükse araya bir şarj kontrol cihazı koy.", "en": "The diode does not protect the battery from being overcharged. With a big panel put a charge controller in between."}, "pins": ["K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MBR1635, MBR1645 switch-mode power rectifiers datasheet, onsemi (MBR1635/D, Rev. 13, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/mbr1635-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet: page 1 (marking B1645) and page 4 (case 221B-04, style 1: pin 1 cathode on the left, pin 3 anode on the right, tab = cathode, legs 4.83 to 5.33 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The voltages of solar panels are common knowledge. The 2 A without a heat sink are our judgement for this case. The leakage, 40 mA at most at 125 °C, has no limit name. The circuit is common practice."
+  }
+}

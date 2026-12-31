@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "diodes-incorporated/zvp3306a",
+  "kind": "part",
+  "brand": "Diodes Incorporated",
+  "name": "ZVP3306A",
+  "title": {"tr": "Küçük P kanal MOSFET (ZVP3306A)", "en": "Small P-channel MOSFET (ZVP3306A)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Çok küçük yüklerin artı tarafını açan P kanallı MOSFET (60 V, en çok 160 mA). 12 V'luk bir LED grubunun ya da sensörün beslemesini kesmek içindir. Tam açılmak için 10 V ister.", "en": "A P-channel MOSFET that switches the plus side of very small loads (60 V, 160 mA at most). It is for cutting the supply of a group of LEDs or a sensor at 12 V. It wants 10 V to open fully."},
+  "aliases": ["MOSFET", "transistör", "transistor", "P-channel", "P kanal", "PMOS", "ZVP3306", "ZVP3306ASTZ", "ZVP2106A", "BS250P", "high side switch", "artı taraf anahtarı", "sensör", "sensor", "LED", "anahtar", "switch", "12 V", "E-Line", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "D", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir. MOSFET açılınca akım S'den girer, buradan çıkar.", "en": "The plus end of the load goes here, its minus end to GND. When the MOSFET opens the current enters at S and leaves here."}, "source": "datasheet"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. S 12 V'tayken pin 5 V verse bile G, S'den 7 V aşağıda kalır ve MOSFET kapanmaz. G ile S arasındaki direnç 12 V'u pine de taşır, pin bozulabilir.", "en": "Do not connect it straight to a board pin. With S at 12 V even a pin at 5 V leaves G 7 V below S and the MOSFET does not switch off. The resistor between G and S also carries the 12 V to the pin, which can destroy it."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Statik elektrik bu bacağı bozabilir. Parçayı tutmadan önce topraklı bir metale dokun.", "en": "Static electricity can destroy this leg. Touch grounded metal before you pick the part up."}, "source": "datasheet"}]},
+    {"id": "S", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün kaynağının artısına bağlanır, örneğin 12 V'a. G'nin gerilimi bu bacağa göre sayılır.", "en": "It goes to the plus of the load supply, for example 12 V. The voltage at G is counted from this leg."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "N kanallı MOSFET'in tersidir: orada S GND'ye gelir, burada artıya. D ile S yer değiştirirse yük hiç kapanmaz.", "en": "It is the other way round than an N-channel MOSFET: there S goes to GND, here to plus. If D and S are swapped the load never switches off."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Yazı, yan köşeleri yuvarlak yüzdedir. Yazılı yüzden bakınca sıra D, G, S, arkadan bakınca S, G, D'dir. Başka TO-92 parçalarda yazı düz yüzdedir; karıştırma.", "en": "The print is on the side with the rounded edges. Seen from the printed side the order is D, G, S, from the back it is S, G, D. Other TO-92 parts carry the print on the flat side; do not mix them up."}, "source": "mark"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.58, 3.8], "to": [0, 1.6]},
+    {"use": "leg", "at": [4.12, 3.8], "to": [0, 1.6]},
+    {"use": "leg", "at": [1.58, 5.4], "to": [-1.27, 1.35]},
+    {"use": "leg", "at": [4.12, 5.4], "to": [1.27, 1.35]},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 3.8], "to": [0, 3.2]},
+    {"use": "leg", "at": [2.85, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]},
+    {"use": "block", "id": "body", "at": [2.85, 2.15], "w": 4.57, "h": 3.9, "tone": "#26292d", "r": 0.25, "height": 2.3, "text": ["ZVP", "3306A"], "textColor": "#d5d8db", "textSize": 1.15, "title": {"tr": "MOSFET gövdesi (yan köşeleri yuvarlak yüz)", "en": "MOSFET body (side with the rounded edges)"}, "info": {"tr": "ZVP2106A'nın zayıf kardeşidir: açıkken 14 Ω'a kadar direnç kalır.", "en": "The weak brother of the ZVP2106A: up to 14 Ω are left when it is open."}}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 1, static drain-source on-state resistance, 14 Ω max at VGS = -10 V, ID = -200 mA", "when": {"tr": "G, S'den 10 V aşağıdayken direnci en çok 14 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With G 10 V below S its resistance is 14 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 160, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at Tamb = 25 °C, -160 mA", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. 100 mA'in altında kal.", "en": "The absolute upper edge with the air around it at 25 °C. Stay below 100 mA."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, drain-source voltage", "when": {"tr": "S ile D arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between S and D while the MOSFET is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation at Tamb = 25 °C", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}},
+    "thresholdVolts": {"value": 2.5, "source": "datasheet", "where": "page 1, gate-source threshold voltage at ID = -1 mA: -1.5 V to -3.5 V; the middle of both", "when": {"tr": "G, S'den bu kadar düşük olunca açılmaya başlar. Üretici 1,5 V ile 3,5 V arasını veriyor, bu ortası.", "en": "It starts to open when G is this much lower than S. The maker says between 1.5 V and 3.5 V, this is the middle."}},
+    "onOhms": {"value": 14, "source": "datasheet", "where": "page 1, static drain-source on-state resistance at VGS = -10 V, ID = -200 mA, max", "when": {"tr": "En çok: G, S'den 10 V düşükken, 0,2 A geçerken.", "en": "At most: with G 10 V lower than S, while 0.2 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Gövdenin iki geniş yüzünden birinin yan köşeleri yuvarlak, öbürününki keskindir. Yazı, köşeleri yuvarlak yüzdedir. Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: D, G, S.", "en": "One of the two wide sides of the body has rounded side edges, the other has sharp ones. The print is on the side with the rounded edges. Turn the printed side towards you with the legs pointing down. From left to right: D, G, S."}, "pins": ["D", "G", "S"]},
+    {"text": {"tr": "S'yi yükün kaynağının artısına (12 V) bağla. Yükün artı ucu D'ye, eksi ucu GND'ye gelir. Kaynağın eksisi ile kartın GND'si birleşmeli.", "en": "Connect S to the plus of the load supply (12 V). The plus end of the load goes to D, its minus end to GND. The minus of the supply and the GND of the board must be joined."}, "pins": ["S", "D"]},
+    {"text": {"tr": "G ile S arasına 10 kΩ koy. Bu direnç G'yi S ile aynı gerilimde tutar ve MOSFET kapalı kalır.", "en": "Put 10 kΩ between G and S. This resistor keeps G at the same voltage as S, and the MOSFET stays off."}, "pins": ["G", "S"]},
+    {"text": {"tr": "G'yi bir NPN transistörün (2N2222A) C bacağına bağla, onun E bacağını GND'ye. Kartın pini 1 kΩ ile B'ye gider. Pin 1 olunca yük çalışır, 0 olunca durur.", "en": "Connect G to leg C of an NPN transistor (2N2222A) and its leg E to GND. The board pin goes to its leg B through 1 kΩ. The load runs while the pin is 1 and stops while it is 0."}, "pins": ["G"]},
+    {"text": {"tr": "Üstünde kalan gerilimi hesapla: 60 mA × 14 Ω = en çok 0,84 V. 100 mA'i aşan yük için ZVP2106A seç.", "en": "Work out the voltage it keeps: 60 mA × 14 Ω = 0.84 V at most. For loads above 100 mA choose a ZVP2106A."}, "pins": ["D", "S"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "ZVP3306A P-channel enhancement mode vertical DMOS FET datasheet, Diodes Incorporated (Zetex, Issue 2, March 1994)", "url": "https://www.diodes.com/assets/Datasheets/ZVP3306A.pdf", "accessed": "2026-12-31"},
+    {"id": "eline", "title": "ZTX450, ZTX451 datasheet, Diodes Incorporated (DS33267 Rev. 3-2, August 2026), page 4: E-Line outline", "url": "https://www.diodes.com/assets/Datasheets/ZTX450.pdf", "accessed": "2026-12-31"},
+    {"id": "mark", "title": "ZTX651 60 V NPN medium power transistor in E-Line datasheet, Diodes Incorporated (DS33283 Rev. 3-2, May 2013), page 1: print on the rounded face", "url": "https://www.diodes.com/assets/Datasheets/ZTX651.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Diodes Incorporated datasheet, page 1 (leg order in the picture: drain, gate, source from the side with the rounded edges); outline of the case from the ZTX450 sheet, page 4 (E-Line: 4.57 x 3.90 mm, 2.28 mm deep, legs bent to 2.54 mm on taped parts); print on the rounded face from the ZTX651 sheet, page 1. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The maker writes the values with a minus sign, here they stand without it. This sheet does not say which side carries the print; that comes from the ZTX651 sheet. The 100 mA are our judgement. The 10 kΩ and the NPN are common practice."
+  }
+}

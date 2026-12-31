@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "joy-it/ky-012",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "KY-012",
+  "title": {"tr": "Buzzer modülü (KY-012)", "en": "Buzzer module (KY-012)"},
+  "category": "sound",
+  "summary": {"tr": "Pin 1 olunca öten, takması kolay buzzer kartı. 37 parçalık sensör setlerinden tanıdıktır. Üstünde transistör yoktur, buzzer akımını doğrudan S pininden alır; bu yüzden güçlü çıkışı olan kartlarla kullanılır.", "en": "A buzzer board that is easy to plug in and beeps when its pin is 1. You know it from sensor kits with 37 parts. It has no transistor; the buzzer takes its current straight from pin S, so it needs a board with strong outputs."},
+  "aliases": ["KY-012", "KY012", "buzzer", "aktif buzzer", "active buzzer", "buzzer modülü", "buzzer module", "zil", "sensor kit", "37 sensör", "KY-006", "alarm"],
+  "size": [19, 15.5],
+  "pcb": {"outline": {"shape": "path", "d": "M0 0H19V15H0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [1.6, 5.21], "kind": "supply", "side": "left", "functions": ["Signal", "On/off"], "notes": [{"level": "info", "text": {"tr": "Kartta S yazar. 1 olunca buzzer öter, 0 olunca susar.", "en": "Marked S on the board. The buzzer beeps at 1 and is silent at 0."}, "source": "ky"}, {"level": "caution", "text": {"tr": "30 mA'e kadar akım çeker ve bunun hepsi bu pinden gelir. Kartının pini bu kadar veremiyorsa araya bir transistör koy.", "en": "It draws up to 30 mA and all of it comes through this pin. If a pin of your board cannot give that much, put a transistor in between."}, "source": "ky"}]},
+    {"id": "GND", "label": "−", "at": [1.6, 10.29], "kind": "ground", "side": "left", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "S'den en uzaktaki pin, GND'ye bağlanır.", "en": "The pin farthest from S, it goes to GND."}, "source": "ky"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0, 5.21], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 7.75], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 10.29], "to": [-3.8, 0], "width": 0.64},
+    {"use": "block", "id": "header", "at": [1.6, 7.75], "w": 2.4, "h": 7.6, "tone": "#17191c", "r": 0.2, "height": 2.5, "title": {"tr": "Üç pin", "en": "Three pins"}, "info": {"tr": "S sinyal, uzak uçtaki GND. Ortadaki pin bu modülde kullanılmaz, boş bırak.", "en": "S is the signal, the far end is GND. The pin in the middle is not used on this module, leave it open."}},
+    {"use": "silk-text", "at": [4, 2.45], "text": "S", "size": 1.7, "weight": 700, "color": "#ffffff"},
+    {"use": "mounting-hole", "at": [17.2, 1.8], "d": 2},
+    {"use": "mounting-hole", "at": [17.2, 13.7], "d": 2},
+    {"use": "buzzer", "id": "buzzer", "at": [10.2, 7.75], "d": 12, "title": {"tr": "Buzzer", "en": "Buzzer"}, "info": {"tr": "Kendi tonunu üreten aktif buzzer, yaklaşık 2500 Hz. Melodi çalamaz; ona benzeyen KY-006 ise pasiftir ve ton gönderilmesini bekler.", "en": "An active buzzer that makes its own tone, about 2500 Hz. It cannot play melodies; the KY-006 looks the same but is passive and waits for a tone."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "ky", "where": "Technical data, operating voltage 3.3 V - 5 V"},
+    "supplyVoltsMax": {"value": 5, "source": "ky", "where": "Technical data, operating voltage 3.3 V - 5 V"},
+    "supplyMilliamps": {"value": 30, "source": "ky", "where": "Technical data, maximum current 30 mA", "when": {"tr": "En çok.", "en": "At most."}},
+    "toneHertz": {"value": 2500, "source": "ky", "where": "Technical data, tone 2.5 kHz ± 300 Hz", "when": {"tr": "Tek tek ürünlerde 300 Hz aşağıda ya da yukarıda olabilir.", "en": "It can be 300 Hz lower or higher from one piece to another."}}
+  },
+  "guide": [
+    {"text": {"tr": "S pinini kartın bir dijital pinine, öbür uçtaki pini GND'ye bağla. Ortadaki pin boş kalır.", "en": "Connect S to a digital pin of the board and the pin at the other end to GND. The pin in the middle stays free."}, "pins": ["S", "GND"]},
+    {"text": {"tr": "digitalWrite(pin, HIGH) ötürür, LOW susturur. tone() komutuna gerek yoktur.", "en": "digitalWrite(pin, HIGH) makes it beep, LOW stops it. You do not need tone()."}, "pins": ["S"]},
+    {"text": {"tr": "Uno'nun pini 20 mA için önerilir, bu buzzer 30 mA'e kadar çekebilir. Uzun süre ötecekse NPN transistör kullan: 5 V → S, − pini → C, E → GND.", "en": "A pin of the Uno is recommended for 20 mA, this buzzer can draw up to 30 mA. If it beeps for long use an NPN transistor: 5 V → S, the − pin → C, E → GND."}, "pins": ["S", "GND"]},
+    {"text": {"tr": "Setten çıkan iki benzer modülü ayırmak için kısa süre 5 V ver: hemen öten KY-012, yalnız tık diyen KY-006'dır.", "en": "To tell the two modules of a kit apart give them 5 V for a moment: the KY-012 beeps at once, the KY-006 only clicks."}, "pins": ["S", "GND"]}
+  ],
+  "sources": [
+    {"id": "ky", "title": "KY-012 Active Piezo-Buzzer, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/en/sensors/ky-012", "accessed": "2026-12-31"},
+    {"id": "uno", "title": "Arduino Uno Rev3, Tech specs, Arduino store", "url": "https://store.arduino.cc/products/arduino-uno-rev3", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Joy-IT page for the KY-012: size 19 x 15.5 x 11 mm and the photo with three pins at one edge, S at the end of the row and holes in the two far corners. Places measured by eye from the photo. The drawing leaves out the pin in the middle as a place for a wire. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page calls it a piezo buzzer, but the photo shows the usual 12 mm magnetic body. The page names +V for the middle pin, its wiring picture leaves that pin free; boards of other makers may use it for plus."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "vishay/sfh617a-3",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "SFH617A-3",
+  "title": {"tr": "Optokuplör (SFH617A-3)", "en": "Optocoupler (SFH617A-3)"},
+  "category": "semiconductor",
+  "summary": {"tr": "PC817 ile aynı bacaklara sahip, gücü daha dar sınıflanmış optokuplör: LED akımının en az bir, en çok iki katını geçirir. Kart ile motor sürücüsünün GND'lerini ayırırken sonucu önceden hesaplayabilirsin.", "en": "An optocoupler with the same legs as a PC817 but sorted more tightly: it passes at least once and at most twice the LED current. When you keep the grounds of a board and a motor driver apart, you can work out the result beforehand."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "yalıtım", "isolation", "SFH617A", "SFH617A-1", "SFH617A-2", "SFH617A-4", "SFH615A", "PC817", "motor sürücü", "motor driver", "GND ayırma", "DIP-4"],
+  "size": [8.42, 5.08],
+  "pins": [
+    {"id": "A", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Kartın pinini 330 Ω ile bağla; direnç olmazsa LED ya da pin bozulabilir.", "en": "The plus end of the LED inside. Connect the board pin through 330 Ω; without a resistor the LED or the pin can be damaged."}, "source": "datasheet"}]},
+    {"id": "K", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu (katot).", "en": "The minus end of the LED inside (cathode)."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile sürücünün 5 V'u arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and 5 V of the driver."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["A", "K"]],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 2.54], "pins": 4},
+    {"use": "block", "id": "chip", "at": [4.21, 2.54], "w": 6.5, "h": 4.6, "tone": "#24272b", "r": 0.25, "text": ["SFH", "617A-3"], "textColor": "#c3c8cd", "textSize": 1.1, "height": 4, "material": "chip", "title": {"tr": "Optokuplör", "en": "Optocoupler"}, "info": {"tr": "Köşedeki nokta A bacağını gösterir. Nokta sol üstteyken solda A ve K, sağda C ve E vardır.", "en": "The dot in the corner marks leg A. With the dot at the top left, A and K are on the left, C and E on the right."}},
+    {"use": "disc", "at": [2.05, 1.3], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.35, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 60 mA, typ", "when": {"tr": "İçerideki LED için, 60 mA'de tipik. En çok 1,65 V.", "en": "For the LED inside, typical at 60 mA. At most it is 1.65 V."}},
+    "forwardMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. 5 ile 10 mA yeter.", "en": "The absolute upper edge for the LED inside, not a working value. 5 to 10 mA is enough."}},
+    "reverseVoltsMax": {"value": 6, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır; 12 V'u ters bağlamak LED'i bozar.", "en": "When the LED inside is connected backwards. This is the absolute upper edge; 12 V the wrong way round destroys the LED."}},
+    "switchVoltsMax": {"value": 70, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, collector emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. LED'den 10 mA geçerken C'den 10 ile 20 mA arası geçer.", "en": "The absolute upper edge. With 10 mA through the LED 10 to 20 mA can flow at C."}},
+    "powerWattsMax": {"value": 0.15, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output power dissipation at 25 °C: 150 mW", "when": {"tr": "Transistör tarafı için kesin üst sınırdır.", "en": "The absolute upper edge for the transistor side."}},
+    "transferPercent": {"value": 100, "source": "datasheet", "where": "page 3, Current Transfer Ratio, SFH617A-3 at IF = 10 mA, VCE = 5 V, min", "when": {"tr": "LED'den 10 mA geçerken en az; en çok 200. 1 mA'de tipik 70, en az 34.", "en": "At least this much with 10 mA through the LED; at most 200. At 1 mA it is typically 70 and at least 34."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda yukarıdan aşağı A ve K, sağda yukarıdan aşağı C ve E durur.", "en": "Turn the dot to the top left. From top to bottom there are A and K on the left, C and E on the right."}, "pins": ["A", "K", "C", "E"]},
+    {"text": {"tr": "Kart tarafı: pin → 330 Ω → A, K → kartın GND'si. LED'den 5 V'luk kartta yaklaşık 11 mA, 3,3 V'luk kartta yaklaşık 6 mA geçer.", "en": "Board side: pin → 330 Ω → A, K → GND of the board. About 11 mA flow through the LED from a 5 V board and about 6 mA from a 3.3 V board."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Sürücü tarafı: E → sürücünün GND'si, C → 10 kΩ → sürücünün 5 V'u. C'yi sürücünün IN girişine bağla.", "en": "Driver side: E → GND of the driver, C → 10 kΩ → 5 V of the driver. Connect C to the IN input of the driver."}, "pins": ["E", "C"]},
+    {"text": {"tr": "Sinyal tersine döner: kartın pini 1 iken C 0 olur. Programda 1 ile 0'ı değiştir.", "en": "The signal is flipped: while the board pin is 1, C is 0. Swap 1 and 0 in your program."}, "pins": ["A", "C"]},
+    {"text": {"tr": "Kartın GND'si ile sürücünün GND'sini birleştirme. Birleştirirsen motor gürültüsü yine karta gelir.", "en": "Do not join GND of the board and GND of the driver. If you join them the motor noise reaches the board again."}, "pins": ["K", "E"]},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SFH617A optocoupler, phototransistor output, high reliability datasheet, Vishay (document 83740, Rev. 2.5, 18-Aug-2025)", "url": "https://www.vishay.com/docs/83740/sfh617a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet, page 1 (legs 1 A, 2 cathode, 3 E, 4 C) and page 7 (DIP-4: rows 7.62 mm apart, legs 2.54 mm apart). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The circuit with the motor driver, the 330 Ω and the 10 kΩ are common practice and not in the sheet. The PC817 is compared with the figures of its own part here."
+  }
+}

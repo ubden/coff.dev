@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "same-sky/cms-402811-28sp",
+  "kind": "part",
+  "brand": "Same Sky",
+  "name": "CMS-402811-28SP",
+  "title": {"tr": "Vidalı hoparlör (8 Ω, 2 W)", "en": "Speaker with screw holes (8 Ω, 2 W)"},
+  "category": "sound",
+  "summary": {"tr": "Dört köşesinde vida deliği olan, 40 x 28 mm'lik dikdörtgen hoparlör. Kutunun kapağına sıkıca vidalandığı için oyuncak, kapı zili ya da ev telefonu gibi projelere uygundur. Sıradan 0,5 W'lık mini hoparlörden dört kat fazla güç kaldırır.", "en": "A rectangular speaker of 40 x 28 mm with a screw hole in each corner. It sits firmly on the lid of a box, good for a toy, a door bell or an intercom. It takes four times the power of a common mini speaker of 0.5 W."},
+  "aliases": ["hoparlör", "speaker", "8 ohm", "2 W", "dikdörtgen hoparlör", "rectangular speaker", "oval speaker", "ses", "sound", "zil", "door bell", "CMS-402811", "interkom"],
+  "size": [28.3, 53.5],
+  "pins": [
+    {"id": "+", "at": [12.88, 53.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Speaker +"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. 5 V'luk pinde 5 ÷ 8 = 0,625 A akım isterdi; bu, bir pinin verebileceğinin çok üstündedir. Araya yükselteç ya da transistör koy.", "en": "Never connect it straight to a board pin. At 5 V it would ask for 5 ÷ 8 = 0.625 A, far more than a pin can give. Put an amplifier or a transistor in between."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Uçların yanında − ve + yazar. Tek hoparlörde yer değiştirmeleri sesi bozmaz.", "en": "The terminals are marked − and +. With one speaker you may swap them."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [15.42, 53.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Speaker −"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. 5 V'luk pinde 5 ÷ 8 = 0,625 A akım isterdi; bu, bir pinin verebileceğinin çok üstündedir. Araya yükselteç ya da transistör koy.", "en": "Never connect it straight to a board pin. At 5 V it would ask for 5 ÷ 8 = 0.625 A, far more than a pin can give. Put an amplifier or a transistor in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [12.2, 38], "points": [[0, 0], [-0.8, 6], [0.68, 10], [0.68, 13.9]], "color": "#c8382f", "width": 1.3},
+    {"use": "cable", "at": [16.1, 38], "points": [[0, 0], [0.8, 6], [-0.68, 10], [-0.68, 13.9]], "color": "#26292d", "width": 1.3},
+    {"use": "block", "at": [14.15, 20], "w": 28.3, "h": 40, "tone": "#22252a", "r": 0.4, "height": 3.2},
+    {"use": "mounting-hole", "at": [2.9, 3], "d": 3.1},
+    {"use": "mounting-hole", "at": [25.4, 3], "d": 3.1},
+    {"use": "mounting-hole", "at": [2.9, 37], "d": 3.1},
+    {"use": "mounting-hole", "at": [25.4, 37], "d": 3.1},
+    {"use": "block", "at": [14.15, 20], "w": 24, "h": 35.4, "tone": "#31353b", "r": 12, "height": 4},
+    {"use": "block", "id": "cone", "at": [14.15, 20], "w": 20.4, "h": 31.8, "tone": "#17191c", "r": 10.2, "height": 4.6, "title": {"tr": "Kumaş zar", "en": "Cloth cone"}, "info": {"tr": "Ses bu kumaş zarın titreşmesiyle çıkar. Suya ve parmağa karşı korumasızdır; kutunun içine alırken önüne ince delikler ya da kumaş koy.", "en": "The sound comes from the shaking of this cloth cone. It has no protection from water or fingers; put small holes or cloth in front of it when you build it into a box."}},
+    {"use": "block", "at": [14.15, 20], "w": 15.6, "h": 27, "tone": "#2a2e33", "r": 7.8, "height": 5},
+    {"use": "block", "at": [14.15, 20], "w": 13.8, "h": 25.2, "tone": "#1b1e21", "r": 6.9, "height": 5.2},
+    {"use": "disc", "at": [14.15, 20], "d": 10.4, "tone": "#33383e", "height": 6},
+    {"use": "disc", "at": [14.15, 20], "d": 5.2, "tone": "#40464d", "height": 6.6},
+    {"use": "leg", "at": [12.88, 51.7], "to": [0, 1.5]},
+    {"use": "leg", "at": [15.42, 51.7], "to": [0, 1.5]}
+  ],
+  "limits": {
+    "coilOhms": {"value": 8, "source": "datasheet", "where": "page 1, Specifications, impedance at 1.0 kHz: 8 Ω (6.8 to 9.2 Ω)", "when": {"tr": "Ses çalarken. Doğru akımda biraz daha azdır.", "en": "While it plays a sound. A little less with a steady current."}},
+    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 1, Specifications, input power: 2.0 W typical, 3.0 W maximum (1 minute on, 2 minutes off, 10 cycles)", "when": {"tr": "Sürekli çalışırken. 3 W'a yalnız 1 dakika açık, 2 dakika kapalı çalışırken dayanır.", "en": "For steady use. It survives 3 W only with 1 minute on and 2 minutes off."}}
+  },
+  "guide": [
+    {"text": {"tr": "Kablosu yoktur. Arkasındaki − ve + yazan iki uca birer kablo lehimle; havyayı 3 saniyeden uzun tutma.", "en": "It comes without wires. Solder a wire to each of the two terminals marked − and + on its back; do not hold the iron on them for more than 3 seconds."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Kapağa 34 x 22,5 mm aralıkla dört delik aç, 3 mm vida kullan. Hoparlörün önünü kapatma: kapağın o bölümünü kes ya da bol bol küçük delik aç.", "en": "Drill four holes in the lid, 34 x 22.5 mm apart, for 3 mm screws. Do not cover its front: cut the lid open there or drill many small holes."}},
+    {"text": {"tr": "MAX98357A ya da DFPlayer Mini gibi hazır bir yükselteçle çal. Hoparlörün iki ucu yalnız yükseltecin çıkışına gider, GND'ye değil.", "en": "Play it with a ready amplifier such as a MAX98357A or a DFPlayer Mini. Both ends go only to the output of the amplifier, not to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Bas sesler beklediğin gibi çıkmazsa parça bozuk değildir: 450 Hz'in altında ses giderek zayıflar. Uyarı ve konuşma için 500 Hz'in üstünü kullan.", "en": "If low notes sound poor the part is not broken: below 450 Hz the sound fades. Use more than 500 Hz for warnings and speech."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CMS-402811-28SP speaker datasheet, Same Sky (11 September 2024)", "url": "https://www.sameskydevices.com/product/resource/cms-402811-28sp.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Same Sky datasheet, page 2: frame 28.3 x 40 mm, 11.5 mm deep, screw holes of 3.1 mm 22.5 x 34 mm apart, oval cone, two solder terminals marked − and + at one short edge of the back. The speaker comes without wires; they are drawn so that it can be connected. The colours are a guess from the word cloth cone. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives a response from 200 Hz to 20 kHz and a resonance of 450 Hz; that sound fades below it is read from this. The colours were not checked with a photo."
+  }
+}

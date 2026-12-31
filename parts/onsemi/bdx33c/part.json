@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "onsemi/bdx33c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BDX33C",
+  "title": {"tr": "NPN Darlington transistör (BDX33C)", "en": "NPN Darlington transistor (BDX33C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TO-220 kılıfta 10 A'lik NPN Darlington, TIP122'nin iki katı. Araba sileceği ya da büyük su pompası gibi 12 V'luk ve 24 V'luk motorlar için; soğutucusunu baştan hesaba kat.", "en": "A 10 A NPN Darlington in the TO-220 case, twice a TIP122. For 12 V and 24 V motors such as a car wiper or a big water pump; plan its heat sink from the start."},
+  "aliases": ["Darlington", "transistör", "transistor", "NPN", "BJT", "BDX33", "BDX33B", "BDX33CG", "BDX34C", "TIP122", "TIP142", "motor", "pompa", "pump", "24 V", "anahtar", "switch", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BDX33C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Gövde TIP122 ile aynı büyüklüktedir, yani ısıyı ondan iyi atamaz. 10 A yalnız büyük bir soğutucuyla mümkündür.", "en": "The body is as big as that of a TIP122, so it does not get rid of heat any better. The 10 A are possible only with a big heat sink."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BDX33C", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 2500, "source": "datasheet", "where": "page 1, features, high DC current gain, hFE = 2500 (typ) at IC = 4.0 A", "when": {"tr": "4 A geçerken tipik. 3 A'de en az 750'dir.", "en": "Typical while 4 A flow. At 3 A it is at least 750."}},
+    "baseVolts": {"value": 1.3, "source": "datasheet", "where": "page 4, Figure 7, VBE at VCE = 4.0 V, IC = 0.2 A, 25 °C, NPN, read from the curve", "when": {"tr": "0,2 A geçerken tipik. İçinde art arda iki transistör var, bu yüzden öteki transistörlerin iki katıdır.", "en": "Typical while 0.2 A flow. There are two transistors in a row inside, so it is twice as much as in others."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Küçük yük: kartın pini → 1 kΩ → B. 5 V'luk kartta 0,8 A'e, 3,3 V'luk kartta 0,4 A'e kadar yeter.", "en": "A small load: board pin → 1 kΩ → B. That is enough up to 0.8 A on a 5 V board and 0.4 A on a 3.3 V board."}, "pins": ["B"]},
+    {"text": {"tr": "3 A'lik yük: öne bir 2N2222A koy. Pin → 1 kΩ → onun B'si, 5V → 220 Ω → onun C'si, onun E'si → BDX33C'nin B'si. B'ye yaklaşık 13 mA girer.", "en": "A 3 A load: put a 2N2222A in front. Pin → 1 kΩ → its B, 5V → 220 Ω → its C, its E → B of the BDX33C. About 13 mA goes into B."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Yükü kaynağın artısı ile C arasına koy. Motorun iki ucu arasına 3 A'lik bir 1N5408 ekle; çizgili ucu artı tarafa gelsin.", "en": "Put the load between the plus of the supply and C. Across the two ends of the motor add a 1N5408, which takes 3 A, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "Isıyı hesapla: 3 A'de kendinde yaklaşık 1,1 V, en çok 2,5 V tutar; bu 3 ile 7,5 W arasında ısı eder. Soğutucusuz birkaç saniyede yanabilir.", "en": "Work out the heat: at 3 A it keeps about 1.1 V for itself, 2.5 V at most; that makes 3 to 7.5 W. Without a heat sink it can burn out within seconds."}, "pins": ["C", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BDX33B, BDX33C (NPN), BDX34B, BDX34C (PNP) Darlington complementary silicon power transistors datasheet, onsemi (BDX33B/D, Rev. 15, November 2024)", "url": "https://www.onsemi.com/pdf/datasheet/bdx33b-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet BDX33B/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 6 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 0.8 and 0.4 A are worked out with the ratio 250 of the curves on page 4, the 13 mA for the circuit. 2.5 V at 3 A with 6 mA: page 2. The 1 A without a heat sink is judged. The 70 W of page 1 need a cooled case."
+  }
+}

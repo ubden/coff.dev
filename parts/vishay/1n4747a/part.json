@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "vishay/1n4747a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "1N4747A",
+  "title": {"tr": "Zener diyot 20 V (1N4747A)", "en": "Zener diode 20 V (1N4747A)"},
+  "category": "semiconductor",
+  "summary": {"tr": "20 V'luk zener diyot. Röle bobininin yanındaki diyotla birlikte takılınca röle daha çabuk bırakır. 24 V'luk röle ve selenoidlerde, hız gerektiğinde kullanılır.", "en": "A 20 V Zener diode. Put in line with the diode across a relay coil it makes the relay let go faster. It is used with 24 V relays and solenoids when speed matters."},
+  "aliases": ["zener", "zener diyot", "Zener diode", "20 V zener", "20V zener", "20V", "1N47xx", "1 W zener", "BZX55C20", "BZX85C20", "1N4746A", "1N4748A", "röle", "relay", "selenoid", "solenoid", "bobin", "24 V", "DO-41", "diyot"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. Zener olarak kullanırken eksi tarafa bakar, çoğunda GND'ye bağlanır.", "en": "The anode. When it works as a Zener it points to the minus side and mostly goes to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki koyu çizgi bu bacağı gösterir. Zener olarak kullanırken artı tarafa bakar.", "en": "The cathode. The dark band on the glass marks this leg. When it works as a Zener it points to plus."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Beslemeyi buraya dirençsiz bağlama. Gerilim 20 V'u geçince akımı yalnız direnç sınırlar; direnç yoksa diyot yanabilir.", "en": "Never connect a supply here without a resistor. Above 20 V only the resistor limits the current; without one the diode can burn out."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "Kalın bir cam boru. 4747 sayısı gerilim değildir; 20 V'u tablodan öğrenirsin.", "en": "A thicker glass tube. The number 4747 is not the voltage; you learn the 20 V from the table."}}
+  ],
+  "limits": {
+    "tolerancePercent": {"value": 5, "source": "datasheet", "where": "page 1, Features, standard Zener voltage tolerance"},
+    "zenerVolts": {"value": 20, "source": "datasheet", "where": "page 2, Electrical Characteristics, Zener voltage nominal at IZT1 = 12.5 mA, 1N4747A; tolerance 5 % on page 1", "when": {"tr": "12,5 mA geçerken; diyottan diyoda 19 ile 21 V arasında değişir.", "en": "At 12.5 mA; it is between 19 and 21 V from one diode to the next."}},
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA", "when": {"tr": "Ters takılırsa, yani A artıda ise, 200 mA'de en çok. O zaman 20 V'ta tutmaz.", "en": "At most at 200 mA when it is the wrong way round, with A at plus. Then it does not hold 20 V."}},
+    "powerWattsMax": {"value": 1.3, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case kept at 25 °C", "when": {"tr": "Kesin üst sınırdır, bacakları 25 °C'de kalırsa. Üretici bu tür için en çok 45 mA'e izin verir.", "en": "The absolute upper edge, while its legs stay at 25 °C. The maker allows 45 mA at most for this type."}},
+    "zenerMilliamps": {"value": 12.5, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IZT1, 1N4747A"},
+    "zenerOhms": {"value": 22, "source": "datasheet", "where": "page 2, Electrical Characteristics, dynamic resistance ZZT at IZT1, 1N4747A, typ", "when": {"tr": "12,5 mA'de tipik. Akım azalınca büyür: 0,25 mA'de 750 Ω'a kadar çıkar.", "en": "Typical at 12.5 mA. It grows when the current gets smaller, up to 750 Ω at 0.25 mA."}},
+    "forwardMilliamps": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage at IF = 200 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K'dir ve artı tarafa bakar. Normal diyotla karşılaştırırsan ters durur; doğrusu budur.", "en": "The end with the band is K and points to plus. Compared with a normal diode it sits backwards; that is right."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Hızlı bırakma: bu diyodun A'sı → bobinin artı ucu; K'si → bir 1N4007'nin K'si; 1N4007'nin A'sı → bobinin transistöre giden ucu.", "en": "Fast release: A of this diode → plus end of the coil; its K → K of a 1N4007; A of the 1N4007 → the end of the coil that goes to the transistor."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Bobin bırakırken transistörün üstünde 24 + 20 + 1 = 45 V oluşur. IRLZ44N 55 V'a dayanır; 40 V'luk 2N2222A bunun için uygun değildir.", "en": "When the coil lets go the transistor gets 24 + 20 + 1 = 45 V. An IRLZ44N survives 55 V; a 2N2222A with its 40 V is not suited."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Hız gerekmiyorsa yalnız 1N4007 kullan. Transistöre en az gerilim öyle gelir.", "en": "If speed does not matter use only the 1N4007. That puts the least voltage on the transistor."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N4728A to 1N4761A Zener diodes datasheet, Vishay (document 85816, Rev. 2.7, 07-Nov-2024)", "url": "https://www.vishay.com/docs/85816/1n4728a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet: page 3 (DO-41 glass, 3.3 to 4.1 mm long and 2.1 to 2.6 mm thick, wire 0.7 to 0.86 mm, band at the cathode) and the photo on page 1 (orange glass with a dark band). The body is drawn slightly thinner than it is. The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The app does not work out how fast a relay lets go, and with the transistor off it gives no voltages for this circuit yet. The 45 V are worked out by hand. The range of the voltage is worked out from the 5 % of page 1. The circuit is common practice."
+  }
+}

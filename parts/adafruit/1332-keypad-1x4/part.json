@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "adafruit/1332-keypad-1x4",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Membrane 1x4 keypad",
+  "title": {"tr": "Dört tuşlu şerit (Adafruit 1332)", "en": "Strip with four keys (Adafruit 1332)"},
+  "category": "switch",
+  "summary": {"tr": "Kâğıt gibi ince, arkası yapışkanlı dört tuş. Bir kutunun kapağına yapıştırılır, kablosu ince bir yarıktan içeri girer. Her tuşun kendi teli vardır, bu yüzden kütüphane gerekmez; dört ayrı düğme gibi okunur.", "en": "Four keys as thin as card with a sticky back. You stick it on the lid of a box and lead the ribbon in through a thin slot. Each key has its own wire, so no library is needed; you read it like four separate buttons."},
+  "aliases": ["keypad", "tuş takımı", "membran tuş takımı", "1x4 keypad", "4 tuşlu", "four keys", "1332", "matrix keypad", "yapışkanlı tuş", "menü tuşları", "menu keys"],
+  "size": [69.14, 45],
+  "pins": [
+    {"id": "COM", "at": [29.49, 1.6], "kind": "passive", "style": "socket", "side": "top", "functions": ["Common"], "notes": [{"level": "info", "text": {"tr": "Dört tuşun ortak ucu. GND'ye bağlanır. Tuşlar düz dururken kablonun en solundadır.", "en": "The shared end of all four keys. It goes to GND. With the keys upright it is the leftmost end of the ribbon."}, "source": "pinout"}, {"level": "caution", "text": {"tr": "Başka satıcılarda ortak uç sıranın öbür başında olabilir. Emin değilsen ölçü aletiyle, hangi ucun her tuşta birleştiğini bul.", "en": "With other sellers the shared end may be at the other side of the row. If you are not sure find with a meter which end is joined at every key."}, "source": "pinout"}]},
+    {"id": "K2", "at": [32.03, 1.6], "kind": "passive", "style": "socket", "side": "top", "functions": ["Key 2"], "notes": [{"level": "info", "text": {"tr": "2 tuşunun teli. Tuşa basınca COM ile birleşir. Uçların sırası tuşların sırası gibi değildir: 2, 1, 4, 3.", "en": "The wire of key 2. It is joined with COM while the key is pressed. The ends are not in the order of the keys: 2, 1, 4, 3."}, "source": "pinout"}]},
+    {"id": "K1", "at": [34.57, 1.6], "kind": "passive", "style": "socket", "side": "top", "functions": ["Key 1"], "notes": [{"level": "info", "text": {"tr": "1 tuşunun teli. Tuşa basınca COM ile birleşir.", "en": "The wire of key 1. It is joined with COM while the key is pressed."}, "source": "pinout"}]},
+    {"id": "K4", "at": [37.11, 1.6], "kind": "passive", "style": "socket", "side": "top", "functions": ["Key 4"], "notes": [{"level": "info", "text": {"tr": "4 tuşunun teli. Tuşa basınca COM ile birleşir.", "en": "The wire of key 4. It is joined with COM while the key is pressed."}, "source": "pinout"}]},
+    {"id": "K3", "at": [39.65, 1.6], "kind": "passive", "style": "socket", "side": "top", "functions": ["Key 3"], "notes": [{"level": "info", "text": {"tr": "3 tuşunun teli. Tuşa basınca COM ile birleşir.", "en": "The wire of key 3. It is joined with COM while the key is pressed."}, "source": "pinout"}]}
+  ],
+  "contacts": [["COM", "K1"], ["COM", "K2"], ["COM", "K3"], ["COM", "K4"]],
+  "drawing": [
+    {"use": "block", "at": [34.57, 18], "w": 14.28, "h": 15, "tone": "#a9adb0", "r": 0.2, "height": 0.4},
+    {"use": "cable", "at": [29.49, 18], "points": [[0, -7], [0, 7]], "color": "#d4d7d9", "width": 2, "z": 0.6},
+    {"use": "cable", "at": [32.03, 18], "points": [[0, -7], [0, 7]], "color": "#d4d7d9", "width": 1.3, "z": 0.6},
+    {"use": "cable", "at": [34.57, 18], "points": [[0, -7], [0, 7]], "color": "#d4d7d9", "width": 1.3, "z": 0.6},
+    {"use": "cable", "at": [37.11, 18], "points": [[0, -7], [0, 7]], "color": "#d4d7d9", "width": 1.3, "z": 0.6},
+    {"use": "cable", "at": [39.65, 18], "points": [[0, -7], [0, 7]], "color": "#d4d7d9", "width": 1.3, "z": 0.6},
+    {"use": "keypad", "id": "keys", "hand": "keys", "at": [34.57, 34.9], "w": 69.14, "h": 20.07, "cols": 4, "rows": 1, "keys": ["1", "2", "3", "4"], "tone": "#25282c", "keyTone": "#2f8fd8", "height": 1, "title": {"tr": "Tuşlar", "en": "Keys"}, "info": {"tr": "Her tuşun altında iki ince iletken tabaka vardır. Bastığında tabakalar değer ve tuşun teli ortak tele bağlanır. Parmağında tık hissetmezsin.", "en": "Under each key are two thin conducting sheets. When you press they touch and the wire of the key is joined with the shared one. You do not feel a click."}},
+    {"use": "block", "id": "plug", "at": [34.57, 6.3], "w": 13, "h": 12.6, "tone": "#1b1e21", "r": 0.4, "height": 2.5, "title": {"tr": "Kablonun ucu", "en": "End of the ribbon"}, "info": {"tr": "5 delikli dişi bağlantı, delikler 2,54 mm aralıklı. Erkek uçlu kabloyla karta ya da delikli tahtaya bağlanır.", "en": "A socket with 5 holes, 2.54 mm apart. Use wires with male ends to connect it to the board or a breadboard."}},
+    {"use": "silk-text", "at": [29.49, 7.3], "text": "COM", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [32.03, 7.3], "text": "K2", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [34.57, 7.3], "text": "K1", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [37.11, 7.3], "text": "K4", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [39.65, 7.3], "text": "K3", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "header", "at": [34.57, 1.6], "cols": 5, "rows": 1, "kind": "female", "height": 2.6}
+  ],
+  "limits": {
+
+  },
+  "guide": [
+    {"text": {"tr": "COM ucunu GND'ye bağla. Kabloyu yukarı alıp tuşlara önden bakarken bu en soldaki uçtur.", "en": "Connect COM to GND. With the ribbon at the top and the keys in front of you it is the leftmost end."}, "pins": ["COM"]},
+    {"text": {"tr": "Öbür dört ucu kartın dört pinine bağla. Uçlar soldan sağa 2, 1, 4, 3 numaralı tuşlarındır; programda buna göre yaz.", "en": "Connect the other four ends to four pins of the board. From left to right they belong to keys 2, 1, 4 and 3; write your program accordingly."}, "pins": ["K2", "K1", "K4", "K3"]},
+    {"text": {"tr": "Pinleri INPUT_PULLUP yap. Tuş basılıyken 0, boştayken 1 okursun.", "en": "Set the pins to INPUT_PULLUP. You read 0 while a key is pressed and 1 while it is free."}, "pins": ["K1", "K2", "K3", "K4"]},
+    {"text": {"tr": "Yapıştırmadan önce hepsini dene. Yapışkan güçlüdür; söküp yeniden takınca iletken yollar kırılabilir.", "en": "Test everything before you stick it on. The glue is strong; pulling it off again can break the conducting tracks."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "Membrane 1x4 Keypad + Extras, Adafruit product page 1332", "url": "https://www.adafruit.com/product/1332", "accessed": "2026-12-31"},
+    {"id": "pinout", "title": "Matrix Keypad guide, page Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/matrix-keypad/pinouts", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Adafruit product page: keys 69.14 x 20.07 mm, connector 14.28 mm wide with five ends 2.54 mm apart; ribbon and connector are 87.31 mm long and drawn much shorter. Order of the ends and colours: photo for product 1332 on the page Pinouts. The names on the connector are only in this drawing. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Adafruit gives no voltage or current for the keys, so no limit is written; with a board only a fraction of a milliampere flows. Other sites describe strips of this kind with the shared end last. That pulling it off can break the tracks is common experience."
+  }
+}

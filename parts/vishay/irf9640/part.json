@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "vishay/irf9640",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "IRF9640",
+  "title": {"tr": "P kanal MOSFET (IRF9640)", "en": "P-channel MOSFET (IRF9640)"},
+  "category": "semiconductor",
+  "summary": {"tr": "200 V'a dayanan P kanallı MOSFET: bobinli yüklerin artı tarafını açarken gerilim sıçramalarına karşı bol pay bırakır. 1 A dolayındaki yükler içindir; daha büyük akımda IRF9540N daha az ısınır.", "en": "A P-channel MOSFET that survives 200 V: it leaves plenty of room for voltage peaks when it switches the plus side of loads with a coil. It is for loads of about 1 A; with bigger currents an IRF9540N stays cooler."},
+  "aliases": ["MOSFET", "transistör", "transistor", "P-channel", "P kanal", "PMOS", "IRF640N", "IRF9540N", "high side switch", "artı taraf anahtarı", "anahtar", "switch", "bobin", "coil", "ses", "audio", "IRF9640PbF", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. S 12 V'tayken pin 5 V verse bile G, S'den 7 V aşağıda kalır ve MOSFET kapanmaz. G ile S arasındaki direnç 12 V'u pine de taşır, pin bozulabilir.", "en": "Do not connect it straight to a board pin. With S at 12 V even a pin at 5 V leaves G 7 V below S and the MOSFET does not switch off. The resistor between G and S also carries the 12 V to the pin, which can destroy it."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "3,3 V ya da 5 V tam açmaya yetmez. Üretici direncini 10 V için veriyor; 5 V'ta yarım açılır ve ısınır.", "en": "3.3 V or 5 V is not enough to open it fully. The maker gives its resistance for 10 V; at 5 V it opens half way and gets hot."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir. MOSFET açılınca akım S'den girer, buradan çıkar.", "en": "The plus end of the load goes here, its minus end to GND. When the MOSFET opens the current enters at S and leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün kaynağının artısına bağlanır, örneğin 12 V'a. G'nin gerilimi bu bacağa göre sayılır.", "en": "It goes to the plus of the load supply, for example 12 V. The voltage at G is counted from this leg."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "N kanallı MOSFET'in tersidir: orada S GND'ye gelir, burada artıya. D ile S yer değiştirirse yük hiç kapanmaz.", "en": "It is the other way round than an N-channel MOSFET: there S goes to GND, here to plus. If D and S are swapped the load never switches off."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRF9640"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "IRF640'ın P kanallı eşidir; ikisi bazı ses yükselteçlerinde birlikte kullanılır.", "en": "It is the P-channel partner of the IRF640; some audio amplifiers use the two together."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Specifications, drain-source on-state resistance, 0.5 Ω max at VGS = -10 V, ID = -6.6 A", "when": {"tr": "G, S'den 10 V aşağıdayken direnci en çok 0,5 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With G 10 V below S its resistance is 0.5 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 6800, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 100 °C, VGS at -10 V", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less. Without a heat sink do not go above 1 A."}},
+    "switchVoltsMax": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, drain-source voltage -200 V", "when": {"tr": "S ile D arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between S and D while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 3, "source": "datasheet", "where": "page 2, Specifications, gate-source threshold voltage at ID = -250 µA: -2.0 V to -4.0 V; the middle of both", "when": {"tr": "G, S'den bu kadar düşük olunca açılmaya başlar. Üretici 2 V ile 4 V arasını veriyor, bu ortası.", "en": "It starts to open when G is this much lower than S. The maker says between 2 V and 4 V, this is the middle."}},
+    "onOhms": {"value": 0.5, "source": "datasheet", "where": "page 2, Specifications, drain-source on-state resistance at VGS = -10 V, ID = -6.6 A, max", "when": {"tr": "En çok: G, S'den 10 V düşükken, 6,6 A geçerken.", "en": "At most: with G 10 V lower than S, while 6.6 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "S'yi yükün kaynağının artısına (12 V) bağla. Yükün artı ucu D'ye, eksi ucu GND'ye gelir. Kaynağın eksisi ile kartın GND'si birleşmeli.", "en": "Connect S to the plus of the load supply (12 V). The plus end of the load goes to D, its minus end to GND. The minus of the supply and the GND of the board must be joined."}, "pins": ["S", "D"]},
+    {"text": {"tr": "G ile S arasına 10 kΩ koy. Bu direnç G'yi S ile aynı gerilimde tutar ve MOSFET kapalı kalır.", "en": "Put 10 kΩ between G and S. This resistor keeps G at the same voltage as S, and the MOSFET stays off."}, "pins": ["G", "S"]},
+    {"text": {"tr": "G'yi bir NPN transistörün (2N2222A) C bacağına bağla, onun E bacağını GND'ye. Kartın pini 1 kΩ ile B'ye gider. Pin 1 olunca yük çalışır, 0 olunca durur.", "en": "Connect G to leg C of an NPN transistor (2N2222A) and its leg E to GND. The board pin goes to its leg B through 1 kΩ. The load runs while the pin is 1 and stops while it is 0."}, "pins": ["G"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,5 Ω. 1 A için 0,5 W eder. 2,5 A için 3,1 W eder, soğutucu şarttır.", "en": "Work out the heat: current × current × 0.5 Ω. For 1 A it is 0.5 W. For 2.5 A it is 3.1 W, and a heat sink is a must."}, "pins": ["D", "S"]},
+    {"text": {"tr": "200 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 200 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRF9640 power MOSFET datasheet, Vishay Siliconix (document 91086, S21-0867-Rev. D, 16-Aug-2021)", "url": "https://www.vishay.com/docs/91086/irf9640.pdf", "accessed": "2026-12-31"},
+    {"id": "case", "title": "IRF530NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-17), page 8: measures of the TO-220 case", "url": "https://www.infineon.com/dgdl/irf530npbf.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet, page 1 (leg order G, D, S, tab = drain); the measures of the TO-220 case come from page 8 of the Infineon IRF530N sheet (legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The maker writes the values with a minus sign, here they stand without it. The use in amplifiers is common knowledge. The 1 A without a heat sink is judged from 62 °C/W and 0.50 Ω. The 10 kΩ and the NPN are common practice."
+  }
+}

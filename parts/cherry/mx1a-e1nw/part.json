@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "cherry/mx1a-e1nw",
+  "kind": "part",
+  "brand": "Cherry",
+  "name": "MX1A-E1NW",
+  "title": {"tr": "Klavye tuşu, mavi (Cherry MX1A-E1NW)", "en": "Keyboard key switch, blue (Cherry MX1A-E1NW)"},
+  "category": "switch",
+  "summary": {"tr": "Mekanik klavyelerde kullanılan tuş. 4 mm yol alır, yarı yolda parmağına bir tık verir ve sesi duyulur. Kendi kısayol klavyeni ya da büyük bir oyun düğmesini yaparken kullanılır; 20 milyon basış dayanır.", "en": "The key switch of mechanical keyboards. It travels 4 mm, gives your finger a click halfway down and can be heard. You use it for a shortcut keyboard of your own or a large game button; it lasts for 20 million presses."},
+  "aliases": ["Cherry MX", "MX Blue", "MX1A-E1NW", "klavye tuşu", "mekanik klavye", "mechanical keyboard", "key switch", "keyswitch", "makro klavye", "macro pad", "mavi switch", "blue switch", "düğme", "button"],
+  "size": [15.6, 15.6],
+  "pins": [
+    {"id": "1", "at": [3.99, 5.26], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Kontağın bir ucu. Tuşa basınca 2 ile birleşir, bırakınca ayrılır.", "en": "One end of the contact. It is joined with 2 while the key is pressed."}, "source": "datasheet"}]},
+    {"id": "2", "at": [10.34, 2.72], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "Kontağın öbür ucu. İki uç yer değiştirebilir.", "en": "The other end of the contact. The two ends can be swapped."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["1", "2"]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [7.8, 7.8], "w": 15.6, "h": 15.6, "tone": "#1f2225", "r": 0.8, "height": 6.6, "title": {"tr": "Gövde", "en": "Body"}, "info": {"tr": "Gövde, 14 mm'lik kare bir deliğe oturur. İçinde bir yay ile bir kontak vardır. Bacaklar altta, ortadaki kalın pimin yanındadır.", "en": "The body fits a square hole of 14 mm. Inside are a spring and a contact. The legs are underneath, next to the thick post in the middle."}},
+    {"use": "block", "at": [7.8, 7.8], "w": 13.4, "h": 12.6, "tone": "#2b2f33", "r": 1, "height": 9},
+    {"use": "block", "at": [7.8, 7.8], "w": 7.2, "h": 5.6, "tone": "#2458b8", "r": 0.5, "height": 10.4, "material": "plastic-blue"},
+    {"use": "block", "id": "stem", "at": [7.8, 7.8], "w": 4.1, "h": 1.2, "tone": "#3d78e0", "r": 0.1, "height": 14.6, "material": "plastic-blue", "title": {"tr": "Mavi artı", "en": "Blue cross"}, "info": {"tr": "Tuş başlığı buraya geçer. Mavi renk \"tıklayan\" tür demektir; kırmızı olanı sessiz ve düzdür.", "en": "The keycap goes on here. Blue means the type that clicks; the red one is smooth and quiet."}},
+    {"use": "block", "at": [7.8, 7.8], "w": 1.2, "h": 4.1, "tone": "#3d78e0", "r": 0.1, "height": 14.6, "material": "plastic-blue"}
+  ],
+  "limits": {
+    "switchVoltsMax": {"value": 12, "source": "datasheet", "where": "page 10-2, Specifications, Voltage: 12 VAC/DC max., 2 VDC min.", "when": {"tr": "Kontak için üst sınır. En az 2 V ister.", "en": "The upper edge for the contact. It wants at least 2 V."}},
+    "switchMilliampsMax": {"value": 10, "source": "datasheet", "where": "page 10-2, Specifications, Current: 10 mA AC/DC max.", "when": {"tr": "Kontak için üst sınır. Yalnız sinyal içindir; LED şerit ya da motor bağlama.", "en": "The upper edge for the contact. It is for signals only; do not connect an LED strip or a motor."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bir bacağı GND'ye, öbürünü kartın bir pinine bağla ve pini INPUT_PULLUP yap. Basılıyken 0 okursun.", "en": "Connect one leg to GND and the other to a pin of the board with INPUT_PULLUP. You read a 0 while it is pressed."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Bacakların aralığı delikli tahtaya uymaz. Kablo lehimle ya da bu tuş için yapılmış küçük bir kart kullan.", "en": "Its legs do not match the holes of a breadboard. Solder wires to them or use a small board made for this switch."}, "pins": ["1", "2"]},
+    {"text": {"tr": "Kontak 5 milisaniyeye kadar titrer. İlk değişimden sonra biraz bekle, yoksa bir harf iki kez yazılır.", "en": "The contact bounces for up to 5 milliseconds. Wait a little after the first change, otherwise a letter is typed twice."}},
+    {"text": {"tr": "Kısayol klavyesi için USB'de klavye gibi davranabilen bir kart seç, örneğin Pro Micro ya da Pico. Uno bunu yapamaz.", "en": "For a shortcut keyboard choose a board that can act as a USB keyboard, such as a Pro Micro or a Pico. An Uno cannot."}},
+    {"text": {"tr": "Çok tuş varsa satır ve sütun halinde bağla ve her tuşa bir 1N4148 koy. Böylece aynı anda basılan tuşlar karışmaz.", "en": "With many keys wire them in rows and columns and give each key a 1N4148. Keys pressed at the same time then do not get mixed up."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MX Series keyswitch catalogue pages 10-2 to 10-5, Cherry (copy at SparkFun)", "url": "https://cdn.sparkfun.com/datasheets/Components/Switches/MX%20Series.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Cherry catalogue, page 10-2: body 15.6 x 15.6 mm, 11.6 mm high with the stem 3.6 mm above it; page 10-3: legs 3.81 mm to the left and 2.54 mm above the middle, and 2.54 mm to the right and 5.08 mm above it (grid 1.27 mm). The legs sit under the body. Colours and the shape of the stem from the photos. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The legs have no numbers in the sheet; 1 and 2 are ours. The sheet is an older catalogue that SparkFun links for its blue switch; newer data of the maker may promise more presses. That the red type is smooth and quiet is general knowledge."
+  }
+}

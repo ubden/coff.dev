@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "onsemi/ss9013",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "SS9013",
+  "title": {"tr": "NPN transistör (SS9013)", "en": "NPN transistor (SS9013)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Hazır transistör kutularında mutlaka çıkan küçük NPN (en çok 500 mA). Buzzer, küçük motor ve LED grubu açmak için S8050'nin yakın akrabasıdır; gerilimi 12 V'ta tutmak iyi olur.", "en": "A small NPN that comes in ready-made transistor boxes (500 mA at most). For switching a buzzer, a small motor or a group of LEDs it is a close relative of the S8050; it is best kept at 12 V or less."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "S9013", "9013", "SS9013H", "SS9012", "S8050", "buzzer", "motor", "LED", "radyo", "radio", "anahtar", "switch", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "E", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her transistörde aynı değildir. Burada soldan sağa E, B, C; onsemi BC550'de ise C, B, E.", "en": "The order of the legs is not the same for every transistor. Here it is E, B, C from left to right, but the onsemi BC550 has C, B, E."}, "source": "bc550"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["S9013"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. Üstünde yalnız S9013 yazar; son sayıya bak.", "en": "The printed side is flat, the back is round. It says only S9013; look at the last digit."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. B'de 330 Ω varken 5 V'luk kartta 130 mA'e, 3,3 V'luk kartta 75 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 330 Ω at B it opens fully up to 130 mA from a 5 V board and up to 75 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector power dissipation", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 120, "source": "datasheet", "where": "page 1, Electrical Characteristics, DC current gain at VCE = 1 V, IC = 50 mA, typ", "when": {"tr": "50 mA geçerken tipik. Parçadan parçaya 64 ile 202 arasında değişir.", "en": "Typical while 50 mA flow. From part to part it is between 64 and 202."}},
+    "baseVolts": {"value": 0.67, "source": "datasheet", "where": "page 1, Electrical Characteristics, base-emitter on voltage at VCE = 1 V, IC = 10 mA, typ", "when": {"tr": "10 mA geçerken tipik.", "en": "Typical while 10 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, B, C.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: E, B, C."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ → B. Bu, LED ve buzzer için yeter (40 mA'e kadar). Küçük bir motor için 330 Ω kullan (130 mA'e kadar).", "en": "Board pin → 1 kΩ → B. That is enough for LEDs and a buzzer (up to 40 mA). For a small motor use 330 Ω (up to 130 mA)."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Yükü artı besleme ile C arasına koy. Yük bir motor ya da röle bobiniyse iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Put the load between the plus supply and C. If the load is a motor or a relay coil put a 1N4007 across its two ends, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "Motor çalışınca kart yeniden başlıyorsa motoru kartın 5V'undan değil, dört kalem pilden besle; pillerin eksisi GND'ye bağlansın.", "en": "If the board restarts when the motor starts, feed the motor from four AA batteries instead of the 5V of the board, with their minus at GND."}, "pins": ["C", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SS9013 NPN epitaxial silicon transistor datasheet, Fairchild Semiconductor, now onsemi", "url": "https://mouser.com/datasheet/2/149/fairchild%20semiconductor_ss9013-320657.pdf", "accessed": "2026-12-31"},
+    {"id": "bc550", "title": "BC546, BC547, BC548, BC549, BC550 NPN epitaxial silicon transistor datasheet, onsemi (BC550/D, Rev. 6, February 2026)", "url": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Fairchild datasheet: page 1 (leg order 1 emitter, 2 base, 3 collector) and page 3 (TO-92 drawing). The short print is the usual one. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet is a copy at a distributor. The 40, 130 and 75 mA are worked out with the ratio 10 of the test (page 1). That a motor can restart a board and the 12 V advice are common knowledge."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "tsl-motor/rs-370-17234",
+  "kind": "part",
+  "brand": "TSL Motor",
+  "name": "RS-370-17234 DC motor, size 370, 12 V",
+  "title": {"tr": "Orta boy DC motor, 12 V (370)", "en": "Medium DC motor, 12 V (370)"},
+  "category": "motor",
+  "summary": {"tr": "Elektronik kapı kilitlerinde, perde motorlarında ve masaj aletlerinde bulunan metal gövdeli motor. 12 V ile boşta dakikada 6000 tur atar. Oyuncak motordan kuvvetlidir ama boşta az akım çeker; ağır iş için önüne dişli kutusu ister.", "en": "The motor in a metal case that is found in electronic door locks, curtain drives and massage devices. At 12 V it makes 6000 turns a minute without a load. It is stronger than a toy motor yet draws little current running free; for heavy work it wants a gearbox in front."},
+  "aliases": ["370", "370 motor", "RS370", "RS-370", "TSL-RS-370", "RS-370-17234", "DC motor", "12 V motor", "kapı kilidi motoru", "lock motor", "perde motoru", "curtain motor", "fırçalı motor", "brushed motor", "metal gövdeli motor"],
+  "size": [24.4, 50],
+  "pins": [
+    {"id": "M1", "at": [2.35, 48.6], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Boşta 42 mA görünür ama kalkarken ve sıkışınca 1,3 A çeker; bir pin bunu veremez. Araya MOSFET ya da motor sürücü koy.", "en": "Do not connect it straight to a pin of the board. Running free it is only 42 mA, but it draws 1.3 A when it starts or is blocked; a pin cannot give that. Put a MOSFET or a motor driver in between."}, "source": "maker"}, {"level": "info", "text": {"tr": "Üreticinin çiziminde (+) yazan bacak. Yalnız dönüş yönünü anlatır: kabloları değiştirirsen motor ters döner.", "en": "The contact marked (+) in the drawing of the maker. It only tells the direction: with the wires swapped the motor turns the other way."}, "source": "maker"}]},
+    {"id": "M2", "at": [22.05, 48.6], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Boşta 42 mA görünür ama kalkarken ve sıkışınca 1,3 A çeker; bir pin bunu veremez. Araya MOSFET ya da motor sürücü koy.", "en": "Do not connect it straight to a pin of the board. Running free it is only 42 mA, but it draws 1.3 A when it starts or is blocked; a pin cannot give that. Put a MOSFET or a motor driver in between."}, "source": "maker"}, {"level": "caution", "text": {"tr": "Aynı görünen 370 motorlar 6 V, 12 V ve 24 V için yapılır. Etiketine bakmadan 12 V verme: 6 V için olan 12 V ile çok ısınır ve yanabilir.", "en": "Motors of size 370 that look the same are made for 6 V, 12 V and 24 V. Look at the label before you give it 12 V: one for 6 V gets very hot at 12 V and can burn out."}, "source": "maker"}]}
+  ],
+  "drawing": [
+    {"use": "block", "at": [2.35, 46.4], "w": 1, "h": 6.4, "tone": "#cfa94e", "r": 0.3, "height": 15, "material": "gold"},
+    {"use": "block", "at": [22.05, 46.4], "w": 1, "h": 6.4, "tone": "#cfa94e", "r": 0.3, "height": 15, "material": "gold"},
+    {"use": "cable", "at": [12.2, 6], "color": "#d5d9dc", "width": 2, "z": 12.2, "points": [[0, -5], [0, 5]]},
+    {"use": "shaft", "id": "turning", "at": [12.2, 3.8], "d": 6.5, "tone": "#ffffff", "from": 13.6, "height": 14.6, "cross": true, "title": {"tr": "Milin dönüşü", "en": "How the shaft turns"}, "info": {"tr": "Bu küçük çark milin ucunu önden gösterir, gerçek motorda yoktur. Motor 12 V ile saniyede 100 tur atar; göz izleyebilsin diye çark burada yaklaşık 33 kat yavaş döner. Yönü ve hızın azalıp artması gerçektir.", "en": "This small wheel shows the end of the shaft from the front; the real motor has none. At 12 V the motor makes 100 turns a second, so for your eye the wheel turns about 33 times slower here. Its direction and how the speed rises and falls are real."}},
+    {"use": "block", "at": [12.2, 11.6], "w": 6.4, "h": 1.8, "tone": "#b3b8bc", "r": 0.2, "height": 13.224, "material": "metal"},
+    {"use": "block", "at": [12.2, 11.6], "w": 5.76, "h": 1.8, "tone": "#b3b8bc", "r": 0.2, "height": 14.184, "material": "metal"},
+    {"use": "block", "at": [12.2, 11.6], "w": 4.48, "h": 1.8, "tone": "#b3b8bc", "r": 0.2, "height": 14.92, "material": "metal"},
+    {"use": "block", "at": [12.2, 11.6], "w": 2.432, "h": 1.8, "tone": "#b3b8bc", "r": 0.2, "height": 15.4, "material": "metal"},
+    {"use": "silk-path", "at": [12.2, 11.6], "w": 6.2, "h": 1.6, "d": "M-3.1 -0.8H3.1V0.8H-3.1Z", "fill": true, "color": "#686b6d"},
+    {"use": "silk-path", "at": [12.06, 11.6], "w": 5.46, "h": 1.6, "d": "M-2.73 -0.8H2.73V0.8H-2.73Z", "fill": true, "color": "#8c9093"},
+    {"use": "silk-path", "at": [11.88, 11.6], "w": 4.28, "h": 1.6, "d": "M-2.14 -0.8H2.14V0.8H-2.14Z", "fill": true, "color": "#acb1b4"},
+    {"use": "silk-path", "at": [11.53, 11.6], "w": 2.68, "h": 1.6, "d": "M-1.34 -0.8H1.34V0.8H-1.34Z", "fill": true, "color": "#c1c5c8"},
+    {"use": "silk-path", "at": [11.21, 11.6], "w": 1.02, "h": 1.6, "d": "M-0.51 -0.8H0.51V0.8H-0.51Z", "fill": true, "color": "#d1d4d7"},
+    {"use": "block", "at": [12.2, 44.4], "w": 10, "h": 2.4, "tone": "#a9afb4", "r": 0.2, "height": 13.8, "material": "metal"},
+    {"use": "block", "at": [12.2, 44.4], "w": 9, "h": 2.4, "tone": "#a9afb4", "r": 0.2, "height": 15.3, "material": "metal"},
+    {"use": "block", "at": [12.2, 44.4], "w": 7, "h": 2.4, "tone": "#a9afb4", "r": 0.2, "height": 16.45, "material": "metal"},
+    {"use": "block", "at": [12.2, 44.4], "w": 3.8, "h": 2.4, "tone": "#a9afb4", "r": 0.2, "height": 17.2, "material": "metal"},
+    {"use": "silk-path", "at": [12.2, 44.4], "w": 9.8, "h": 2.2, "d": "M-4.9 -1.1H4.9V1.1H-4.9Z", "fill": true, "color": "#626668"},
+    {"use": "silk-path", "at": [11.98, 44.4], "w": 8.65, "h": 2.2, "d": "M-4.325 -1.1H4.325V1.1H-4.325Z", "fill": true, "color": "#84888c"},
+    {"use": "silk-path", "at": [11.7, 44.4], "w": 6.8, "h": 2.2, "d": "M-3.4 -1.1H3.4V1.1H-3.4Z", "fill": true, "color": "#a2a8ad"},
+    {"use": "silk-path", "at": [11.15, 44.4], "w": 4.3, "h": 2.2, "d": "M-2.15 -1.1H2.15V1.1H-2.15Z", "fill": true, "color": "#b8bdc2"},
+    {"use": "silk-path", "at": [10.65, 44.4], "w": 1.7, "h": 2.2, "d": "M-0.85 -1.1H0.85V1.1H-0.85Z", "fill": true, "color": "#cbcfd2"},
+    {"use": "block", "id": "motor", "at": [12.2, 27.9], "w": 24.4, "h": 30.8, "tone": "#bfc4c8", "r": 0.2, "height": 16.104, "material": "metal", "title": {"tr": "Motor gövdesi", "en": "Motor body"}, "info": {"tr": "Metal kutunun önünde 17 mm aralıklı iki M3 vida deliği vardır. Uzun vida içeri girip sargıya değebilir; kısa vida kullan. Mili 2 mm kalınlığındadır.", "en": "In front of the metal case are two M3 screw holes 17 mm apart. A long screw can go in and touch the winding, so use short ones. The shaft is 2 mm thick."}},
+    {"use": "block", "at": [12.2, 27.9], "w": 21.96, "h": 30.8, "tone": "#bfc4c8", "r": 0.2, "height": 19.764, "material": "metal"},
+    {"use": "block", "at": [12.2, 27.9], "w": 17.08, "h": 30.8, "tone": "#bfc4c8", "r": 0.2, "height": 22.57, "material": "metal"},
+    {"use": "block", "at": [12.2, 27.9], "w": 9.272, "h": 30.8, "tone": "#bfc4c8", "r": 0.2, "height": 24.4, "material": "metal"},
+    {"use": "silk-path", "at": [12.2, 27.9], "w": 24.2, "h": 30.6, "d": "M-12.1 -15.3H12.1V15.3H-12.1Z", "fill": true, "color": "#6f7274"},
+    {"use": "silk-path", "at": [11.66, 27.9], "w": 21.39, "h": 30.6, "d": "M-10.695 -15.3H10.695V15.3H-10.695Z", "fill": true, "color": "#95999c"},
+    {"use": "silk-path", "at": [10.98, 27.9], "w": 16.88, "h": 30.6, "d": "M-8.44 -15.3H8.44V15.3H-8.44Z", "fill": true, "color": "#b7bcc0"},
+    {"use": "silk-path", "at": [9.64, 27.9], "w": 10.78, "h": 30.6, "d": "M-5.39 -15.3H5.39V15.3H-5.39Z", "fill": true, "color": "#cbcfd2"},
+    {"use": "silk-path", "at": [8.42, 27.9], "w": 4.44, "h": 30.6, "d": "M-2.22 -15.3H2.22V15.3H-2.22Z", "fill": true, "color": "#d9dcde"},
+    {"use": "block", "at": [12.2, 36.8], "w": 8, "h": 2.6, "tone": "#2b2f33", "r": 1.2, "height": 24.45},
+    {"use": "disc", "at": [2.35, 48.6], "d": 0.9, "tone": "#20252a", "height": 15.1},
+    {"use": "disc", "at": [22.05, 48.6], "d": 0.9, "tone": "#20252a", "height": 15.1},
+    {"use": "silk-text", "at": [4.6, 40.4], "text": "+", "size": 2.8, "weight": 700, "color": "#c5332a"},
+    {"use": "silk-text", "at": [12.2, 26.5], "text": "370", "size": 3.8, "weight": 700, "color": "#5c6369"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 9, "source": "maker", "where": "table RS-370 DC Motor Datasheet, column RS-370-17234, operating voltage range 9.0-14.0 V"},
+    "supplyVoltsMax": {"value": 14, "source": "maker", "where": "table RS-370 DC Motor Datasheet, column RS-370-17234, operating voltage range 9.0-14.0 V", "when": {"tr": "Çalışma aralığının üst ucu. Motor 12 V için yapılmıştır.", "en": "Upper end of the working range. The motor is made for 12 V."}},
+    "supplyMilliamps": {"value": 42, "source": "maker", "where": "table RS-370 DC Motor Datasheet, column RS-370-17234, no-load current 0.042 A", "when": {"tr": "12 V ile boşta dönerken. İş yaparken 235 mA dolayında en verimlidir.", "en": "At 12 V running free. Doing work it is at its best at about 235 mA."}},
+    "supplyMilliampsPeak": {"value": 1310, "source": "maker", "where": "table RS-370 DC Motor Datasheet, column RS-370-17234, stall current 1.31 A", "when": {"tr": "12 V ile mil dönemediğinde. İlk kalkışta da kısa süre buna yaklaşır.", "en": "At 12 V when the shaft cannot turn. It also comes near this for a moment when it starts."}}
+  },
+  "works": {
+    "as": "motor",
+    "pins": {"plus": "M1", "minus": "M2"},
+    "spins": [[0.38, 0], [12, 6000]],
+    "source": "maker",
+    "where": "Table, RS-370-17234 at 12 V: 6000 turns a minute without a load. It stands still below 0.38 V (own calculation): that is what its 0.042 A without a load need, when 1.31 A flow at 12 V with the shaft held"
+  },
+  "guide": [
+    {"text": {"tr": "Tek yönde döndürmek için bir IRLZ44N yeter: M1'i 12 V artıya, M2'yi MOSFET'in D bacağına, G bacağını kartın bir pinine bağla. S bacağını, kaynağın eksisini ve kartın GND pinini birleştir.", "en": "To turn it one way only an IRLZ44N is enough: M1 to plus 12 V, M2 to D of the MOSFET, G to a pin of the board. Join S, the minus of the supply and GND of the board."}, "pins": ["M1", "M2"]},
+    {"text": {"tr": "İki bacağın arasına bir 1N4007 koy, çizgisi M1'e baksın. Motor kapanırken oluşan gerilim vuruşunu bu diyot söndürür.", "en": "Put a 1N4007 across the two contacts with its ring towards M1. This diode catches the voltage spike that the motor makes when it is switched off."}, "pins": ["M1", "M2"]},
+    {"text": {"tr": "Kapı kilidi gibi iki yönlü bir işte L298N kullan. Bu motorun en büyük akımı 1,3 A'dir, o sürücü buna dayanır.", "en": "For work in two directions, like a door lock, use an L298N. The largest current of this motor is 1.3 A, which that driver can bear."}},
+    {"text": {"tr": "Kilit sonuna dayanınca motoru hemen durdur. Bir sınır anahtarı koy ya da motora yalnız yarım saniye akım ver.", "en": "Stop the motor as soon as the lock reaches its end. Add a limit switch or give the motor current for half a second only."}}
+  ],
+  "sources": [
+    {"id": "maker", "title": "Ø24.4 x 30 mm Brushed DC Motor TSL-RS-370, page with data and drawings, TSL Motor", "url": "https://micronixmotor.com/shop/24mm-brushed-dc-motor-tsl-rs-370-dc-motor", "accessed": "2026-12-31"},
+    {"id": "sheet", "title": "RS370 Brushed High Speed DC Motor, FAM1071, data specs, Handson Technology (used for the shape)", "url": "https://www.handsontec.com/dataspecs/motor_fan/370-Motor.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Page of the maker, outline drawing for one shaft: body 24.4 mm thick and 30.8 mm long, shaft 2 mm thick, screw holes 17 mm apart. Shaft of 10 mm, length and distance of the contacts and the air slot: from the drawing and photos of an equal motor at Handson Technology, partly measured by eye. The + and the number 370 are only in this drawing, like the small wheel on the shaft. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The drawing of the maker shows a shorter shaft and offers several lengths; 10 mm and the contacts are those of an equal motor at Handson. Other makers' 370 motors have other values. At 12 V the laboratory shows 36 mA running free instead of 42 mA."
+  }
+}

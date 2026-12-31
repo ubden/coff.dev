@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "vishay/bpw46",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "BPW46",
+  "title": {"tr": "Fotodiyot, yandan bakışlı (BPW46)", "en": "Photodiode with side view (BPW46)"},
+  "category": "sensor",
+  "summary": {"tr": "Karta dik takılınca yana bakan yassı fotodiyot. Çok geniş bir açıyı (±65°) görür. Karşıdan gelen ışığı ölçen robotlarda ve oda ışığını izleyen devrelerde kullanılır.", "en": "A flat photodiode that looks sideways when it stands on the board. It sees a very wide angle (±65°). It is used in robots that measure the light in front of them and in circuits that watch the light of a room."},
+  "aliases": ["fotodiyot", "photodiode", "foto diyot", "ışık sensörü", "light sensor", "BPW34", "BPW41N", "yandan bakışlı", "side view", "geniş açı", "wide angle", "robot", "kızılötesi", "infrared"],
+  "size": [5.4, 12.6],
+  "pins": [
+    {"id": "A", "at": [1.43, 12.3], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Anot. Işıkla oluşan akım buradan çıkar; 47 kΩ ile GND'ye bağlanır ve gerilim burada ölçülür.", "en": "The anode. The current made by the light leaves here; it goes to GND through 47 kΩ and the voltage is measured here."}, "source": "datasheet"}]},
+    {"id": "K", "at": [3.97, 12.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Katot. Işık alan yüze bakınca sağdaki bacaktır; veri sayfasında adı C'dir. Bu devrede artı beslemeye bağlanır.", "en": "The cathode. It is the right leg when you look at the face that takes the light; the datasheet calls it C. In this circuit it goes to the plus supply."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED gibi bağlama. A artıya, K eksiye gelirse düz bir diyot gibi iletir ve akımı sınırlayan bir şey yoksa bozulur.", "en": "Do not connect it like an LED. With A at plus and K at minus it conducts like an ordinary diode and breaks if nothing limits the current."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.43, 6.4], "to": [0, 5.9]},
+    {"use": "leg", "at": [3.97, 6.4], "to": [0, 5.9]},
+    {"use": "block", "at": [2.7, 6.55], "w": 4.4, "h": 0.8, "tone": "#c5cfd3", "height": 2.6},
+    {"use": "block", "id": "body", "at": [2.7, 3.3], "w": 5, "h": 6.1, "tone": "#dfe7ea", "r": 0.5, "height": 3, "title": {"tr": "Saydam gövde", "en": "Clear body"}, "info": {"tr": "Yassı ve saydamdır; ışığı ince ucundan değil, bu geniş yüzünden alır. Bu yüze bakınca soldaki bacak A, sağdaki K'dir.", "en": "Flat and clear; it takes light in through this wide face, not through its thin end. Seen from this face the left leg is A and the right one K."}},
+    {"use": "block", "id": "chip", "at": [2.7, 3.3], "w": 2.9, "h": 2.9, "tone": "#28303f", "r": 0.05, "height": 3.05, "title": {"tr": "Işığa duyarlı alan", "en": "Light sensitive area"}, "info": {"tr": "Işığı akıma çeviren silisyum parçası. 1000 lükste yaklaşık 75 µA verir.", "en": "The piece of silicon that turns light into current. It gives about 75 µA at 1000 lux."}},
+    {"use": "silk-path", "at": [2.7, 3.3], "w": 2.8, "h": 2.8, "fill": true, "color": "#3f4b62", "d": "M-1.2 1.2V-0.4L-0.4 -1.2H0.5L-1.2 0.5z"}
+  ],
+  "limits": {
+    "reverseVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "K artıda, A eksideyken kesin üst sınır. 3,3 V ve 5 V için hiç sorun değildir.", "en": "The absolute upper edge with K at plus and A at minus. 3.3 V and 5 V are no problem at all."}},
+    "powerWattsMax": {"value": 0.215, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation at 25 °C or less", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "senses": [
+    {"id": "lux", "min": 10, "max": 8000, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "photodiode",
+    "pins": {"anode": "A", "cathode": "K"},
+    "light": [[10, 0.75], [8000, 600]],
+    "source": "datasheet",
+    "where": "Page 2, reverse light current 75 µA at 1 klx and 5 V, typical; page 3, Fig. 4, straight from 10 to about 8000 lx"
+  },
+  "guide": [
+    {"text": {"tr": "K bacağını kartın sinyal gerilimine bağla: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3. Fotodiyot LED'in tersi yönde çalışır, yani katot artıya gelir.", "en": "Connect K to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board. A photodiode works the other way round than an LED, so the cathode goes to plus."}, "pins": ["K"]},
+    {"text": {"tr": "A bacağını 47 kΩ ile GND'ye bağla. A ile direncin birleştiği yeri kartın analog bir pinine götür.", "en": "Connect A to GND through 47 kΩ. Run a wire from the point where A and the resistor meet to an analog pin of the board."}, "pins": ["A"]},
+    {"text": {"tr": "1000 lükste yaklaşık 75 µA geçer: 0,000075 × 47.000 = 3,5 V. Loş odada 100 lüks yalnız 0,35 V eder; orada 470 kΩ kullan.", "en": "At 1000 lux about 75 µA flow: 0.000075 × 47,000 = 3.5 V. In a dim room 100 lux make only 0.35 V; use 470 kΩ there."}, "pins": ["A"]},
+    {"text": {"tr": "Işığa giden robot: iki tanesini sağa ve sola bakacak şekilde tak, gerilimi yüksek olan tarafa dön.", "en": "A robot that goes to the light: mount two of them looking right and left and turn to the side with the higher voltage."}},
+    {"text": {"tr": "Kızılötesini gözden çok daha iyi görür. Güneş ve akkor lamba altında, gözüne aynı görünen LED ışığından daha yüksek değer verir.", "en": "It sees infrared far better than the eye. Under the sun or a filament lamp it reads higher than under LED light that looks the same to you."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BPW46 silicon PIN photodiode data sheet, Vishay (document 81524, Rev. 1.8, 03-Jun-14)", "url": "https://www.vishay.com/docs/81524/bpw46.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay data sheet 81524, page 4: front view with A on the left and C on the right, body 5 mm wide, 6.4 mm high and 3 mm thick, sensitive area about 3 x 3 mm, legs 2.54 mm apart. Clear plastic: page 1; the colours are judged. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The end of the straight line at about 8000 lx is read from the curve. The resistors are worked out. The robot and the remark about lamps are common knowledge; the sheet shows only the highest sensitivity near 900 nm."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "everlight/ir333-a",
+  "kind": "part",
+  "brand": "Everlight",
+  "name": "IR333-A",
+  "title": {"tr": "Kızılötesi LED 5 mm (IR333-A)", "en": "Infrared LED 5 mm (IR333-A)"},
+  "category": "led",
+  "summary": {"tr": "Setlerden ve ucuz modüllerden çıkan mavi gövdeli 5 mm kızılötesi LED. Işığı dar bir demettir (yaklaşık 20°). Karşısına bir SFH203 fotodiyot koyunca kapıdan geçeni sayan bir ışık bariyeri olur.", "en": "The 5 mm infrared LED with a blue body that comes in kits and cheap modules. Its light is a narrow beam (about 20°). With an SFH203 photodiode facing it you get a light barrier that counts who goes through a door."},
+  "aliases": ["IR LED", "IR", "kızılötesi", "kızılötesi verici", "infrared", "infrared emitter", "940 nm", "IR333", "IR333C", "ışık bariyeri", "light barrier", "engel sensörü", "obstacle", "5 mm"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "A", "label": "+", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. Parça yeniyken uzun olan budur.", "en": "The plus leg. On a new part it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Dirençsiz bağlama. Akımı sınırlayan bir şey kalmaz ve LED bozulur; yanıp yanmadığını gözünle de göremezsin.", "en": "Never connect it without a resistor. Nothing limits the current and the LED breaks; you cannot see with your eyes whether it is on."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. Parça yeniyken kısa olan budur ve gövdenin düz kenarı bu taraftadır.", "en": "The minus leg. On a new part it is the shorter one, and the flat edge of the body is on this side."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [-0.75, 2.4]},
+    {"use": "leg", "at": [0.88, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.88, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.63, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 5.8, "h": 5.8, "d": "M2.55 -1.38A2.9 2.9 0 1 0 2.55 1.38z", "fill": true, "color": "#33446f"},
+    {"use": "disc", "id": "lens", "at": [2.9, 2.9], "d": 5, "tone": "#4a5f96", "height": 8.6, "title": {"tr": "Mavi gövde", "en": "Blue body"}, "info": {"tr": "Mavi plastik kızılötesi ışığı geçirir. Işık buradan öne doğru çıkar ama gözle görünmez. Halkanın düz kenarı eksi bacağı gösterir.", "en": "The blue plastic lets infrared light through. The light leaves here to the front but the eye cannot see it. The flat edge of the ring shows the minus leg."}},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "d": "M-0.75 -0.8L0.2 -0.8L0.2 0.8L-0.75 0.8z", "fill": true, "color": "#25335a"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "d": "M0.45 -1.1L1.05 -1.1L1.05 1.1L0.45 1.1z", "fill": true, "color": "#25335a"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "width": 0.38, "color": "#eef2fb", "d": "M-1.5 -0.88A1.75 1.75 0 0 1 -0.15 -1.75"}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 3, Electro-Optical Characteristics, forward voltage at IF = 20 mA, typ", "when": {"tr": "Tipik değer, 20 mA'de. En çok 1,5 V.", "en": "Typical value at 20 mA. At most it is 1.5 V."}},
+    "forwardMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, continuous forward current", "when": {"tr": "Sürekli yanarken kesin üst sınırdır, çalışma değeri değildir. Hava 25 °C'den sıcaksa daha azdır.", "en": "The absolute upper edge while it is on all the time, not a working value. It is less when the air is hotter than 25 °C."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Ters bağlanırsa dayandığı kesin üst sınır.", "en": "The absolute upper edge it survives when connected backwards."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, forward voltage at IF = 20 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bacaklar kesilmişse gövdenin düz kenarına bak: eksi bacak o taraftadır.", "en": "The long leg is plus, the short leg is minus. If the legs have been cut, look for the flat edge of the body: the minus leg is on that side."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Bağlantı: kartın pini → 220 Ω → uzun bacak, kısa bacak → GND. 5 V'luk kartta (5 − 1,2) ÷ 220 = 17 mA geçer.", "en": "Wiring: board pin → 220 Ω → long leg, short leg → GND. On a 5 V board (5 − 1.2) ÷ 220 = 17 mA flow."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Işık bariyeri: SFH203'ü birkaç santimetre karşısına, tam ona bakacak şekilde koy. Araya bir şey girince fotodiyodun gerilimi düşer.", "en": "Light barrier: put the SFH203 a few centimetres away, facing it exactly. When something comes in between, the voltage of the photodiode falls."}},
+    {"text": {"tr": "Gün ışığında da kızılötesi vardır ve ölçümü şaşırtır. LED'i yakıp söndür, iki ölçümün farkına bak.", "en": "Daylight holds infrared too and confuses the reading. Switch the LED on and off and look at the difference of the two readings."}},
+    {"text": {"tr": "Çalışıp çalışmadığını bazı telefon kameralarıyla görebilirsin: ekranda soluk mor bir ışık belirir. LED güçlü yanarken içine yakından bakma.", "en": "Some phone cameras let you check it: a pale purple light appears on the screen. Do not look into the LED from close up while a strong current flows through it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IR333-A 5.0 mm infrared LED datasheet, Everlight (DIR-0000930, V5, 13-Dec-2016)", "url": "https://everlightamericas.com/datasheets/IR333-A.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Everlight datasheet, page 2: body 5 mm, ring 5.9 mm, 8.6 mm high, legs 2.54 mm apart, flat side at the cathode, longer leg at the anode; blue lens. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The beam angle is on page 3. The light barrier and the trick with daylight are common practice and not in the sheet. That phone cameras show the light is common experience."
+  }
+}

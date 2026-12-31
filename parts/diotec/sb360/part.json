@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "diotec/sb360",
+  "kind": "part",
+  "brand": "Diotec",
+  "name": "SB360",
+  "title": {"tr": "Schottky diyot 3 A (SB360)", "en": "Schottky diode 3 A (SB360)"},
+  "category": "semiconductor",
+  "summary": {"tr": "3 A'lik, 60 V'a dayanan Schottky diyot. 24 V'luk motorların yanında ve gerilim düşürücü devrelerde kullanılır. 1N5822'nin 40 V'u yetmediğinde bunu seç.", "en": "A 3 A Schottky diode that survives 60 V. It is used next to 24 V motors and in step-down converters. Choose it when the 40 V of a 1N5822 are not enough."},
+  "aliases": ["diyot", "diode", "Schottky", "SB340", "SB350", "SB3100", "1N5822", "1N5820", "1N5821", "DO-201", "24 V", "motor", "buck", "3A diyot"],
+  "size": [16.44, 5.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 2.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [15.84, 2.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla kalındır; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too thick for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [8.22, 2.8], "span": 15.24, "kind": "big", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N5822 ile aynı işi görür. Burada çizilenden biraz daha ince olabilir.", "en": "It does the same job as a 1N5822. It can be a little thinner than drawn here."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.68, "source": "datasheet", "where": "page 2, forward voltage at IF = 3.0 A, SB350 to SB360, max", "when": {"tr": "İçinden 3 A geçerken en çok. SB340 0,49 V'ta kalır.", "en": "At most, while 3 A flow. An SB340 stays at 0.49 V."}},
+    "forwardMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, max. average forward rectified current at TA = 75 °C, legs 10 mm from the case at ambient temperature", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, repetitive peak reverse voltage, SB360", "when": {"tr": "Kesin üst sınırdır. SB340 40 V'a, SB3100 100 V'a dayanır.", "en": "The absolute upper edge. An SB340 survives 40 V, an SB3100 100 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motorun iki ucu arasına ters bağla: K → artı uç, A → öbür uç. PWM ile de iyi çalışır, çünkü Schottky diyotlar çok hızlıdır.", "en": "Connect it backwards across the motor: K → plus end, A → the other end. It works well with PWM too, because Schottky diodes are very fast."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Isıyı hesapla: 2 A × 0,68 V = en çok 1,4 W. Bacakları uzun bırakırsan ısı onlardan dağılır.", "en": "Work out the heat: 2 A × 0.68 V = 1.4 W at most. If you leave the legs long they carry the heat away."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Ters bağlantıya karşı koruma: kaynağın artısı → A, K → devrenin artısı.", "en": "Protection against swapped cables: plus of the supply → A, K → plus of the circuit."}, "pins": ["A", "K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SB320 to SB3100 Schottky barrier rectifier diodes datasheet, Diotec Semiconductor (version 2026-01-28)", "url": "https://diotec.com/request/datasheet/sb320.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Diotec datasheet, page 2 (~DO-201: body 7.5 mm long and 4.5 mm thick, wire 1.2 mm, band at the cathode); the symbol is a little thicker. The legs are drawn 15.24 mm apart, in reality they are longer and get bent. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The leakage current, 0.5 mA at most at 60 V (page 2), has no limit name in the app. The uses are common practice."
+  }
+}

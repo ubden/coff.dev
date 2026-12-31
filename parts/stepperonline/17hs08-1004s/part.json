@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "id": "stepperonline/17hs08-1004s",
+  "kind": "part",
+  "brand": "StepperOnline",
+  "name": "17HS08-1004S",
+  "title": {"tr": "İnce step motor, NEMA 17 (17HS08-1004S)", "en": "Flat stepper motor, NEMA 17 (17HS08-1004S)"},
+  "category": "motor",
+  "summary": {"tr": "Yüzü öteki NEMA 17 motorlarla aynı ama yalnız 20,5 mm derin olan yassı step motor. Dişli kutusuyla birlikte 3D yazıcı ekstruderinde çok kullanılır. Kuvveti 0,16 Nm'dir; ağır bir ekseni tek başına taşıtma.", "en": "A flat stepper motor with the face of other NEMA 17 motors but only 20.5 mm deep. Together with a gearbox it is common in the extruder of 3D printers. It holds 0.16 Nm; do not let it carry a heavy axis on its own."},
+  "aliases": ["NEMA 17", "NEMA17", "pancake", "pankek motor", "ince step motor", "step motor", "stepper motor", "adım motoru", "bipolar", "42 mm", "17HS08", "ekstruder", "extruder"],
+  "size": [42.3, 66.7],
+  "pins": [
+    {"id": "A+", "at": [17.34, 66.3], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo. Yeşil kabloyla birlikte A bobinini oluşturur; ikisi sürücüde aynı çifte gider.", "en": "The black wire. Together with the green wire it is coil A; both go to the same pair of the driver."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 1000 mA çeker; bir pin bu kadar akım veremez, bozulabilir. Araya step motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 1000 mA; a pin cannot give that much and may be damaged. Put a stepper driver in between."}, "source": "sheet"}]},
+    {"id": "A-", "label": "A−", "at": [19.88, 66.3], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "Yeşil kablo. Siyah kabloyla birlikte A bobinini oluşturur; ikisi sürücüde aynı çifte gider.", "en": "The green wire. Together with the black wire it is coil A; both go to the same pair of the driver."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 1000 mA çeker; bir pin bu kadar akım veremez, bozulabilir. Araya step motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 1000 mA; a pin cannot give that much and may be damaged. Put a stepper driver in between."}, "source": "sheet"}]},
+    {"id": "B+", "at": [22.42, 66.3], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo. Mavi kabloyla birlikte B bobinini oluşturur; ikisi sürücüde aynı çifte gider.", "en": "The red wire. Together with the blue wire it is coil B; both go to the same pair of the driver."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 1000 mA çeker; bir pin bu kadar akım veremez, bozulabilir. Araya step motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 1000 mA; a pin cannot give that much and may be damaged. Put a stepper driver in between."}, "source": "sheet"}]},
+    {"id": "B-", "label": "B−", "at": [24.96, 66.3], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "Mavi kablo. Kırmızı kabloyla birlikte B bobinini oluşturur; ikisi sürücüde aynı çifte gider.", "en": "The blue wire. Together with the red wire it is coil B; both go to the same pair of the driver."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 1000 mA çeker; bir pin bu kadar akım veremez, bozulabilir. Araya step motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 1000 mA; a pin cannot give that much and may be damaged. Put a stepper driver in between."}, "source": "sheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [17.34, 61.3], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [17.97, 52.05], "color": "#23272b", "width": 1.4, "z": 3, "points": [[0.63, -8.25], [0.63, -2.887], [-0.63, 3.3], [-0.63, 8.25]]},
+    {"use": "leg", "at": [19.88, 61.3], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [20.09, 52.05], "color": "#2f9e4f", "width": 1.4, "z": 3, "points": [[0.21, -8.25], [0.21, -2.887], [-0.21, 3.3], [-0.21, 8.25]]},
+    {"use": "leg", "at": [22.42, 61.3], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [22.21, 52.05], "color": "#d0332a", "width": 1.4, "z": 3, "points": [[-0.21, -8.25], [-0.21, -2.887], [0.21, 3.3], [0.21, 8.25]]},
+    {"use": "leg", "at": [24.96, 61.3], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [24.33, 52.05], "color": "#2f5fd0", "width": 1.4, "z": 3, "points": [[-0.63, -8.25], [-0.63, -2.887], [0.63, 3.3], [0.63, 8.25]]},
+    {"use": "block", "at": [21.15, 43.1], "w": 8.4, "h": 2.8, "tone": "#e9e6dc", "r": 0.4, "height": 6, "material": "plastic-white"},
+    {"use": "block", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "tone": "#aeb3b7", "r": 8.9, "height": 20.5, "material": "metal"},
+    {"use": "silk-path", "id": "body", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "fill": true, "color": "#c6cacd", "d": "M-15.9 -21.15H15.9L21.15 -15.9V15.9L15.9 21.15H-15.9L-21.15 15.9V-15.9Z", "title": {"tr": "Motor gövdesi", "en": "Motor body"}, "info": {"tr": "Kare yüz 42,3 mm kenarlıdır (NEMA 17), derinliği 20,5 mm, ağırlığı 140 gramdır. Vida delikleri yalnız 2,5 mm derindir; uzun vida içeriyi bozar. Motor dururken de akım çeker ve ısınır; üretici gövdenin ortamdan 80 °C'ye kadar daha sıcak olabileceğini yazar, dokunma.", "en": "The square face is 42.3 mm wide (NEMA 17), it is 20.5 mm deep and weighs 140 grams. The screw holes are only 2.5 mm deep; a long screw damages the inside. The motor draws current and gets hot even while it stands still; the maker states a rise of up to 80 °C above the room, so do not touch it."}},
+    {"use": "silk-path", "at": [21.15, 21.15], "w": 42.3, "h": 42.3, "width": 0.35, "color": "#7d8489", "d": "M-15.9 -20.95H15.9L20.95 -15.9V15.9L15.9 20.95H-15.9L-20.95 15.9V-15.9Z"},
+    {"use": "silk-path", "at": [5.65, 5.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [5.65, 5.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [5.65, 36.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [5.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [36.65, 5.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [36.65, 5.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "silk-path", "at": [36.65, 36.65], "w": 3.8, "h": 3.8, "fill": true, "color": "#9da3a7", "d": "M-1.9 0A1.9 1.9 0 1 1 1.9 0A1.9 1.9 0 1 1 -1.9 0Z"},
+    {"use": "silk-path", "at": [36.65, 36.65], "w": 2.9, "h": 2.9, "fill": true, "color": "#1d2124", "d": "M-1.45 0A1.45 1.45 0 1 1 1.45 0A1.45 1.45 0 1 1 -1.45 0Z"},
+    {"use": "disc", "at": [21.15, 21.15], "d": 22, "tone": "#d3d6d9", "height": 22.5, "material": "metal"},
+    {"use": "disc", "at": [21.15, 21.15], "d": 9, "tone": "#8d9397", "height": 22.6, "material": "metal"},
+    {"use": "shaft", "id": "shaft", "at": [21.15, 21.15], "d": 5, "tone": "#e4e7e9", "from": 22.6, "height": 40.5, "cut": 0.5, "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "5 mm kalınlığında ve 20 mm uzunluğundadır, ucundaki 16,5 mm düz kesilmiştir. Küçük dişlinin vidası bu düz yüze sıkılır.", "en": "It is 5 mm thick and 20 mm long; the last 16.5 mm have a flat side. The screw of a small gear is tightened onto this flat side."}}
+  ],
+  "limits": {
+    "coilOhms": {"value": 3.7, "source": "sheet", "where": "table, resistance/phase 3.70 Ω ±10 % at 25 °C"},
+    "supplyMilliamps": {"value": 1000, "source": "sheet", "where": "table, amps/phase 1.00", "when": {"tr": "Her bobin için. Sürücünün akım sınırını bu değere ya da altına ayarla. Motor dururken de akım çeker.", "en": "For each coil. Set the current limit of the driver to this value or lower. The motor draws current while it stands still too."}}
+  },
+  "works": {
+    "as": "stepper",
+    "pins": {"coils": ["A+", "A-", "B+", "B-"]},
+    "turns": {"degrees": 1.8, "speed": 6100},
+    "source": "sheet",
+    "where": "Step angle 1.8°; table \"when facing mounting end\", order of the steps. The speed is worked out from 0.16 Nm, 1 A and 12 V: at about 3380 steps in a second the motor itself makes as much voltage as the supply. With a load it loses steps much earlier"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah ile yeşil kablo bir bobin, kırmızı ile mavi kablo öteki bobindir. Emin olmak için ölç: aynı bobinin iki ucu arasında yaklaşık 3,7 Ω vardır.", "en": "The black and green wires are one coil, the red and blue wires the other. To be sure, measure: there are about 3.7 Ω between the two ends of one coil."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "Güç kapalıyken A4988 sürücüde siyahı 1A, yeşili 1B, kırmızıyı 2A, maviyi 2B pinine bağla. Motor çalışırken kabloyu asla çıkarma.", "en": "With the power off connect black to 1A, green to 1B, red to 2A and blue to 2B of an A4988 driver. Never pull a wire out while the motor runs."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "Sürücünün akım sınırını 1 A yap. Pololu A4988 kartında VREF bunun için 0,54 V olur ve bu, soğutucusuz sürücünün de sınırıdır.", "en": "Set the current limit of the driver to 1 A. On the Pololu A4988 board VREF is then 0.54 V, and this is also the limit of the driver without a heat sink."}},
+    {"text": {"tr": "Motor küçük olduğu için çabuk ısınır. Dokunulmayacak kadar ısınıyorsa akımı 0,7 A yap; biraz kuvvet yitirir ama serinler.", "en": "Because the motor is small it gets hot quickly. If it is too hot to touch set 0.7 A; it loses some force but stays cooler."}},
+    {"text": {"tr": "Motor ters dönüyorsa yalnız bir bobinin iki kablosunu yer değiştir. Titriyor ama dönmüyorsa bobinler karışmıştır, yeniden ölç.", "en": "If the motor turns the wrong way, swap the two wires of one coil only. If it shakes but does not turn the coils are mixed up; measure again."}, "pins": ["A+", "A-"]}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "17HS08-1004S stepper motor, data sheet and dimension drawing, StepperOnline", "url": "https://www.stepperonline.co.uk/download/17HS08-1004S.pdf", "accessed": "2026-12-31"},
+    {"id": "a4988", "title": "A4988 Stepper Motor Driver Carrier, item 1182, Pololu (formula for the current limit, supply 8 V to 35 V)", "url": "https://www.pololu.com/product/1182", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "StepperOnline data sheet: face 42.3 mm square with cut corners, four M3 holes 31 mm apart, centre ring 22 mm, shaft 5 mm wide and 20 mm long with a flat side, body 20.5 mm deep, wires at the lower edge. The wires are 40 cm long in reality and are drawn short. Colour of the metal: judged by eye. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet names no highest supply voltage, so none is given. The speed is an own calculation from holding force, current and supply, not a value of the maker; the figures were worked out again and agree."
+  }
+}

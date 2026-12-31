@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "onsemi/mje2955t",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MJE2955T",
+  "title": {"tr": "PNP güç transistörü (MJE2955T)", "en": "PNP power transistor (MJE2955T)"},
+  "category": "semiconductor",
+  "summary": {"tr": "MJ2955'in breadboard'a takılan, düz gövdeli hâli (PNP, en çok 10 A) ve MJE3055T'nin eşi. 12 V'luk bir pompa ya da korna gibi yüklerin artı tarafını açar.", "en": "The flat version of the MJ2955 that fits a breadboard (PNP, 10 A at most) and the partner of the MJE3055T. It switches the plus side of loads such as a 12 V pump or horn."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "MJE2955", "MJE2955TG", "MJ2955", "TIP2955", "MJE3055T", "2N2955", "high side switch", "artı taraf anahtarı", "pompa", "pump", "12 V", "anahtar", "switch", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["MJE2955T"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Üstteki metal parça C'dir. MJE3055T ile aynı görünür; sondaki T, TO-220 kılıfı demektir.", "en": "The metal tab is C. It looks the same as the MJE3055T; the T at the end stands for the TO-220 case."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. B akımının 10 katına kadar tam açılır.", "en": "The absolute upper edge, and only with a big heat sink. It opens fully up to 10 times the current at B."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 20, "source": "datasheet", "where": "page 2, On Characteristics, DC current gain at IC = 4.0 A, VCE = 4.0 V, min", "when": {"tr": "4 A geçerken en az bu kadar. Kimi parçada 100'e kadar çıkar.", "en": "At least this much while 4 A flow. Some parts reach 100."}},
+    "baseVolts": {"value": 0.67, "source": "datasheet", "where": "page 3, Figure 4, VBE(sat) at IC = 0.2 A, 25 °C, read from the curve", "when": {"tr": "0,2 A geçerken tipik. 4 A'de en çok 1,8 V olur.", "en": "Typical while 0.2 A flow. At 4 A it is 1.8 V at most."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'yi yükün kaynağının artısına (12 V) bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. B ile E arasına 10 kΩ koy; transistör açılmadığı sürece kapalı kalsın.", "en": "Connect E to the plus of the load supply (12 V). The minus of the supply and the GND of the board must be joined. Put 10 kΩ between B and E, so that the transistor stays off until it is switched on."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Araya küçük bir NPN (2N2222A) koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 220 Ω (1 W'lık) → MJE2955T'nin B'si.", "en": "Put a small NPN (2N2222A) in between: board pin → 1 kΩ → its B, its E → GND, its C → 220 Ω (1 W) → B of the MJE2955T."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 50 mA çıkar, bununla 500 mA'e kadar tam açılır. Pine 1 yazınca yük çalışır, 0 yazınca durur.", "en": "About 50 mA leaves at B, enough to open fully up to 500 mA. Write 1 to the pin and the load runs, write 0 and it stops."}, "pins": ["B"]},
+    {"text": {"tr": "Yükü C ile GND arasına koy. Motorun ya da bobinin iki ucu arasına bir 1N4007 ekle; çizgili ucu C tarafına gelsin. Kaynağın eksisi ile kartın GND'si birleşmeli.", "en": "Put the load between C and GND. Across the two ends of a motor or a coil add a 1N4007, with the line towards C. The minus of the supply and the GND of the board must be joined."}, "pins": ["C"]},
+    {"text": {"tr": "60 V'tan çoğuna dayanmaz. TIP42C 100 V'a dayanır ama daha az akım taşır.", "en": "It does not survive more than 60 V. A TIP42C survives 100 V but carries less current."}, "pins": ["E", "C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MJE2955T (PNP), MJE3055T (NPN) complementary silicon plastic power transistors datasheet, onsemi (MJE2955T/D, Rev. 13, March 2026)", "url": "https://www.onsemi.com/pdf/datasheet/mje2955t-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet MJE2955T/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 5 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 50 and 500 mA are worked out for 12 V with a tenth of the load current at the base, as in the test on page 2. The circuit is common practice. The 75 W of page 1 need a case kept at 25 °C. The values of the TIP42C are in its sheet."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "onsemi/bdx34c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BDX34C",
+  "title": {"tr": "PNP Darlington transistör (BDX34C)", "en": "PNP Darlington transistor (BDX34C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BDX33C'nin PNP eşi (en çok 10 A). 12 V'luk büyük bir motorun artı tarafını açar ya da BDX33C ile birlikte güçlü bir ses yükseltecinin çıkışını kurar.", "en": "The PNP partner of the BDX33C (10 A at most). It switches the plus side of a big 12 V motor, or forms the output of a strong sound amplifier together with the BDX33C."},
+  "aliases": ["Darlington", "transistör", "transistor", "PNP", "BJT", "BDX34", "BDX34B", "BDX34CG", "BDX33C", "TIP127", "TIP147", "high side switch", "artı taraf anahtarı", "motor", "12 V", "yükselteç", "amplifier", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BDX34C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Üstteki metal parça C'dir; yük çalışırken yaklaşık 11 V'ta durur. BDX33C ile aynı soğutucuya araya yalıtkan koymadan vidalama.", "en": "The metal tab is C; while the load runs it sits at about 11 V. Do not screw it to the same heat sink as a BDX33C without an insulator."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 10000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BDX34C", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 2500, "source": "datasheet", "where": "page 1, features, high DC current gain, hFE = 2500 (typ) at IC = 4.0 A", "when": {"tr": "4 A geçerken tipik. 3 A'de en az 750'dir.", "en": "Typical while 4 A flow. At 3 A it is at least 750."}},
+    "baseVolts": {"value": 1.3, "source": "datasheet", "where": "page 4, Figure 7, VBE at VCE = 4.0 V, IC = 0.2 A, 25 °C, PNP, read from the curve", "when": {"tr": "0,2 A geçerken tipik. İçinde art arda iki transistör var, bu yüzden öteki transistörlerin iki katıdır.", "en": "Typical while 0.2 A flow. There are two transistors in a row inside, so it is twice as much as in others."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'yi yükün kaynağının artısına (12 V) bağla; kaynağın eksisi ile kartın GND'si birleşmeli.", "en": "Connect E to the plus of the load supply (12 V); the minus of the supply and the GND of the board must be joined."}, "pins": ["E"]},
+    {"text": {"tr": "Araya küçük bir NPN (2N2222A) koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 1 kΩ → BDX34C'nin B'si.", "en": "Put a small NPN (2N2222A) in between: board pin → 1 kΩ → its B, its E → GND, its C → 1 kΩ → B of the BDX34C."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 10 mA çıkar; bu 2,5 A'e kadar olan yüklere yeter. Pine 1 yazınca yük çalışır, 0 yazınca durur.", "en": "About 10 mA leaves at B; that is enough for loads up to 2.5 A. Write 1 to the pin and the load runs, write 0 and it stops."}, "pins": ["B"]},
+    {"text": {"tr": "Motoru C ile GND arasına koy. İki ucu arasına bir 1N5408 ekle; çizgili ucu C tarafına gelsin.", "en": "Put the motor between C and GND. Add a 1N5408 across its two ends, with the line towards C."}, "pins": ["C"]},
+    {"text": {"tr": "2 A'de kendinde yaklaşık 1,1 V tutar: 2 W'ın üstünde ısı demektir, soğutucu tak.", "en": "At 2 A it keeps about 1.1 V for itself: that is more than 2 W of heat, so fit a heat sink."}, "pins": ["C", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BDX33B, BDX33C (NPN), BDX34B, BDX34C (PNP) Darlington complementary silicon power transistors datasheet, onsemi (BDX33B/D, Rev. 15, November 2024)", "url": "https://www.onsemi.com/pdf/datasheet/bdx33b-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet BDX33B/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 6 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 10 mA are worked out for 12 V, the 2.5 A with the ratio 250 of the curves on page 4; the sheet guarantees 2.5 V at 3 A with 6 mA (page 2). The 1 A without a heat sink is judged. The NPN circuit is common practice. The sheet lists the part as discontinued (page 5)."
+  }
+}

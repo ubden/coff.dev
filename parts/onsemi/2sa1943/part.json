@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "onsemi/2sa1943",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "2SA1943",
+  "title": {"tr": "PNP güç transistörü (2SA1943)", "en": "PNP power transistor (2SA1943)"},
+  "category": "semiconductor",
+  "summary": {"tr": "2SC5200'ün PNP eşi (en çok 17 A, 250 V). Yükselteçte sesin eksi yarısını o taşır. Biri yanınca ikisini birden değiştirmek gerekir, çünkü çoğu zaman öbürünü de yorar.", "en": "The PNP partner of the 2SC5200 (17 A and 250 V at most). In an amplifier it carries the minus half of the sound. When one burns out both should be replaced, because it usually strains the other one too."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "A1943", "2SA1943OTU", "FJL4215", "2SC5200", "C5200", "ses yükselteci", "audio amplifier", "anfi", "high side switch", "artı taraf anahtarı", "TO-264", "güç transistörü", "power transistor"],
+  "size": [20.2, 38.4],
+  "pins": [
+    {"id": "B", "at": [4.65, 38.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla geniştir; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too wide for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]},
+    {"id": "C", "at": [10.1, 38.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Arkadaki metal yüz de C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal face at the back is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [15.55, 38.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [4.65, 26], "to": [0, 4.3], "width": 2.5},
+    {"use": "leg", "at": [10.1, 26], "to": [0, 4.3], "width": 2.5},
+    {"use": "leg", "at": [15.55, 26], "to": [0, 4.3], "width": 2.5},
+    {"use": "leg", "at": [4.65, 30], "to": [0, 8.1], "width": 1.1},
+    {"use": "leg", "at": [10.1, 30], "to": [0, 8.1], "width": 1.1},
+    {"use": "leg", "at": [15.55, 30], "to": [0, 8.1], "width": 1.1},
+    {"use": "block", "id": "body", "at": [10.1, 13.2], "w": 20, "h": 26, "tone": "#2c2f33", "r": 0.6, "height": 5, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "Üstünde A1943 yazar. 2SC5200 ile gövdesi aynıdır; ilk harfe bak: C olan NPN, A olan PNP'dir.", "en": "It says A1943. The body is that of the 2SC5200; look at the first letter: C is the NPN, A is the PNP."}},
+    {"use": "disc", "at": [10.1, 6.2], "d": 7.4, "tone": "#34383d", "height": 5.05},
+    {"use": "disc", "at": [10.1, 6.2], "d": 3.3, "tone": "#0b0c0d", "height": 5.1},
+    {"use": "silk-text", "at": [10.1, 15.5], "text": "A1943O", "size": 3, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 17000, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector current (DC)", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 0,3 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 250, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 80, "source": "datasheet", "where": "page 1, hFE Classification, group O (80 to 160), min; page 2, DC current gain at VCE = -5 V, IC = -1 A", "when": {"tr": "1 A geçerken en az bu kadar (O grubu). Kimi parçada 160'a kadar çıkar.", "en": "At least this much while 1 A flows (group O). Some parts reach 160."}},
+    "baseVolts": {"value": 0.62, "source": "datasheet", "where": "page 3, Figure 6, base-emitter voltage at VCE = -5 V, IC = -0.3 A, 25 °C, read from the curve", "when": {"tr": "0,3 A geçerken tipik.", "en": "Typical while 0.3 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Elindeki parçayı denemek için: E → 5V, B → 470 Ω → GND, C → 47 Ω (yarım wattlık) → GND.", "en": "To test the part you have: E → 5V, B → 470 Ω → GND, C → 47 Ω (half watt) → GND."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "C'de yaklaşık 4,9 V ölçmelisin. B'nin telini çıkarınca 0 V'a inmeli.", "en": "You should measure about 4.9 V at C. When you take off the wire at B it must fall to 0 V."}, "pins": ["C", "B"]},
+    {"text": {"tr": "Yükselteçte 2SC5200 ile aynı soğutucuya vidalanır; C'leri ayrı yerlere bağlı olduğundan araya yalıtkan konur.", "en": "In an amplifier it is screwed to the same heat sink as the 2SC5200; an insulator goes in between because their legs C are connected to different places."}, "pins": ["C"]},
+    {"text": {"tr": "Üretici bu tipi son kez satıyor. Yerine geçecek parçayı seçerken akımına, gerilimine ve bacak sırasına bak.", "en": "The maker is selling this type for the last time. When you choose a replacement check its current, its voltage and the order of its legs."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2SA1943, FJL4215 PNP epitaxial silicon transistor datasheet, onsemi (FJL4215/D, Rev. 5, May 2026)", "url": "https://www.onsemi.com/pdf/datasheet/fjl4215-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet FJL4215/D: page 1 (leg order 1 base, 2 collector, 3 emitter, marking A1943) and page 6 (TO-264, case 340CA: body 20 x 26 mm, legs 5.45 mm apart and 0.9 to 1.25 mm wide). The two notches at each side are left out. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet lists this type under last shipments. The 0.3 A without a heat sink are judged. The 150 W of page 1 need a case kept at 25 °C. The 4.9 V are worked out and tried in the app. The rule of replacing both is common practice."
+  }
+}

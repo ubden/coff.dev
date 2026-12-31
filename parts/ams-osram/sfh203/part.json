@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "ams-osram/sfh203",
+  "kind": "part",
+  "brand": "ams-OSRAM",
+  "name": "SFH 203",
+  "title": {"tr": "Fotodiyot, LED biçimli (SFH 203)", "en": "Photodiode shaped like an LED (SFH 203)"},
+  "category": "sensor",
+  "summary": {"tr": "Saydam 5 mm'lik LED'e benzeyen fotodiyot. Merceği yalnız öne baktığı için kızılötesi LED'le karşılıklı duran ışık bariyerlerinde iyidir. Çok hızlıdır; ışıkla veri almaya bile yeter.", "en": "A photodiode that looks like a clear 5 mm LED. Its lens looks only to the front, which makes it good for light barriers with an infrared LED facing it. It is very fast, fast enough even to receive data by light."},
+  "aliases": ["fotodiyot", "photodiode", "foto diyot", "ışık sensörü", "light sensor", "SFH203", "SFH203FA", "SFH 203 FA", "BPW34", "kızılötesi", "infrared", "ışık bariyeri", "light barrier", "5 mm"],
+  "size": [5.8, 12],
+  "pins": [
+    {"id": "A", "at": [1.63, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Anot. Işıkla oluşan akım buradan çıkar; 47 kΩ ile GND'ye bağlanır ve gerilim burada ölçülür.", "en": "The anode. The current made by the light leaves here; it goes to GND through 47 kΩ and the voltage is measured here."}, "source": "datasheet"}]},
+    {"id": "K", "at": [4.17, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdenin düz kenarı ve kısa bacak bu taraftadır. Bu devrede artı beslemeye bağlanır.", "en": "The cathode. The flat edge of the body and the shorter leg are on this side. In this circuit it goes to the plus supply."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED gibi bağlama. A artıya, K eksiye gelirse düz bir diyot gibi iletir ve akımı sınırlayan bir şey yoksa bozulur.", "en": "Do not connect it like an LED. With A at plus and K at minus it conducts like an ordinary diode and breaks if nothing limits the current."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.63, 4.4], "to": [-0.75, 2.4]},
+    {"use": "leg", "at": [0.88, 6.8], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.88, 8.6], "to": [0.75, 1.1]},
+    {"use": "leg", "at": [1.63, 9.7], "to": [0, 2]},
+    {"use": "leg", "at": [4.17, 4.4], "to": [0, 7.3]},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 5.8, "h": 5.8, "d": "M2.55 -1.38A2.9 2.9 0 1 0 2.55 1.38z", "fill": true, "color": "#bcc7cc"},
+    {"use": "disc", "id": "lens", "at": [2.9, 2.9], "d": 5, "tone": "#dfe7ea", "height": 8.5, "title": {"tr": "Saydam gövde", "en": "Clear body"}, "info": {"tr": "Saydam bir LED'e benzer ama ışık vermez, ışık alır. Mercek yalnız önden gelen ışığı toplar. Düz kenar katodu (K) gösterir.", "en": "It looks like a clear LED but takes light in instead of giving it. The lens gathers only the light from the front. The flat edge shows the cathode (K)."}},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "d": "M-1 -1h2v2h-2z", "fill": true, "color": "#2b3344"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "d": "M-0.85 0.85V-0.2L-0.2 -0.85H0.4L-0.85 0.4z", "fill": true, "color": "#46536b"},
+    {"use": "silk-path", "at": [2.9, 2.9], "w": 4, "h": 4, "width": 0.38, "color": "#ffffff", "d": "M-1.5 -0.88A1.75 1.75 0 0 1 -0.15 -1.75"}
+  ],
+  "limits": {
+    "reverseVoltsMax": {"value": 20, "source": "datasheet", "where": "page 4, Maximum Ratings, reverse voltage", "when": {"tr": "K artıda, A eksideyken kesin üst sınır. 3,3 V ve 5 V için hiç sorun değildir.", "en": "The absolute upper edge with K at plus and A at minus. 3.3 V and 5 V are no problem at all."}},
+    "powerWattsMax": {"value": 0.15, "source": "datasheet", "where": "page 4, Maximum Ratings, total power dissipation: 150 mW", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "senses": [
+    {"id": "lux", "min": 2, "max": 6000, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "photodiode",
+    "pins": {"anode": "A", "cathode": "K"},
+    "light": [[2, 0.16], [1000, 80], [6000, 480]],
+    "source": "datasheet",
+    "where": "Page 5, photocurrent 80 µA at 1000 lx and 5 V, typical; page 7, diagram Photocurrent, straight from 2 to about 6000 lx"
+  },
+  "guide": [
+    {"text": {"tr": "K bacağını kartın sinyal gerilimine bağla: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3. Fotodiyot LED'in tersi yönde çalışır, yani katot artıya gelir.", "en": "Connect K to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board. A photodiode works the other way round than an LED, so the cathode goes to plus."}, "pins": ["K"]},
+    {"text": {"tr": "A bacağını 47 kΩ ile GND'ye bağla. A ile direncin birleştiği yeri kartın analog bir pinine götür.", "en": "Connect A to GND through 47 kΩ. Run a wire from the point where A and the resistor meet to an analog pin of the board."}, "pins": ["A"]},
+    {"text": {"tr": "1000 lükste yaklaşık 80 µA geçer: 0,00008 × 47.000 = 3,8 V. 3,3 V'luk kartta 22 kΩ kullan.", "en": "At 1000 lux about 80 µA flow: 0.00008 × 47,000 = 3.8 V. On a 3.3 V board use 22 kΩ."}, "pins": ["A"]},
+    {"text": {"tr": "LED ile karıştırma. İkisi yan yana aynı görünür; bu parça ışık vermez, A'sını artıya bağlarsan ölçüm de yapamaz.", "en": "Do not mix it up with an LED. Side by side they look the same; this part gives no light, and with A at plus it cannot measure either."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Yandan gelen ışığı az görür. Oda ışığını ölçeceksen BPW46 gibi geniş açılı bir tür seç.", "en": "It hardly sees light from the side. To measure the light of a room choose a wide-angle type such as the BPW46."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SFH 203 silicon PIN photodiode datasheet, ams-OSRAM (2022-08-10)", "url": "https://mouser.com/datasheet/3/5912/1/SFH_203_EN.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ams-OSRAM datasheet, page 9: body 4.9 mm, ring 5.85 mm, 8.5 mm high, legs 2.54 mm apart, longer leg = anode, flat side = cathode; clear plastic. The colours are judged. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet was opened at a seller. The end of the straight line at about 6000 lx is read from the curve. The SFH 203 FA has a black body and sees infrared only. The resistors are worked out."
+  }
+}

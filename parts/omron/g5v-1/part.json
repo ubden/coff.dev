@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "omron/g5v-1",
+  "kind": "part",
+  "brand": "Omron",
+  "name": "G5V-1 DC5",
+  "title": {"tr": "Minik sinyal rölesi, 5 V (G5V-1)", "en": "Tiny signal relay, 5 V (G5V-1)"},
+  "category": "module",
+  "summary": {"tr": "Tırnak boyunda, 5 V ve yalnız 30 mA ile çeken röle. Ses ve ölçü sinyali gibi küçük akımları bir yoldan öbürüne aktarmak için yapılmıştır; altın alaşımlı kontakları zayıf sinyali bozmaz. Motor taşıtma, en çok 1 A içindir.", "en": "A relay as small as a fingernail that pulls in with 5 V and only 30 mA. It is made to send small currents such as sound or measuring signals one way or the other; its gold alloy contacts do not spoil a weak signal. Do not use it for motors, it is for 1 A at most."},
+  "aliases": ["röle", "relay", "G5V-1", "G5V-1 DC5", "sinyal rölesi", "signal relay", "5 V röle", "5V relay", "mini röle", "bobin", "coil", "SPDT", "30 mA"],
+  "size": [12.5, 7.5],
+  "pins": [
+    {"id": "COIL1", "at": [3.71, 1.21], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "9 numaralı bacak. Bobinin bir ucu. Bobinin artısı eksisi yoktur, iki ucu yer değiştirebilir.", "en": "Leg 9. One end of the coil. The coil has no plus and minus, the two ends can be swapped."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Bobin 5 V'ta 30 mA çeker, bu bir Uno pini için fazla, ESP32 ve Pico için çok fazladır. Araya transistör koy.", "en": "Do not connect it straight to a board pin. The coil draws 30 mA at 5 V, too much for a pin of an Uno and far too much for an ESP32 or a Pico. Put a transistor in between."}, "source": "datasheet"}]},
+    {"id": "COIL2", "at": [3.71, 6.29], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "2 numaralı bacak. Bobinin öbür ucu.", "en": "Leg 2. The other end of the coil."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bobinin iki ucu arasına bir 1N4148 ya da 1N4007 koy, çizgili ucu 5 V tarafına gelsin. Röle bırakırken bobinde kalan enerji bu diyottan boşalır; diyot olmazsa transistör bozulabilir.", "en": "Put a 1N4148 or 1N4007 across the two ends of the coil, with the line towards 5 V. When the relay lets go the energy left in the coil runs out through this diode; without it the transistor can break."}, "source": "uln2003a"}]},
+    {"id": "COM", "at": [11.33, 6.29], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "5 numaralı bacak. Ortak bacak. Röle bunu ya NC ya da NO ile birleştirir.", "en": "Leg 5. The common leg. The relay joins it either with NC or with NO."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Rölenin 6 numaralı bacağı da içeride buna bağlıdır, ikisi tek tel gibidir. O bacak burada gösterilmez; plaketinde ona başka bir şey bağlama.", "en": "Leg 6 of the relay is joined with this one inside, the two are like one wire. That leg is not shown here; do not connect anything else to it on your board."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 24 V DC. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [1.17, 6.29], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "1 numaralı bacak. Bobinden akım geçmezken COM ile birleşiktir, röle çekince ayrılır.", "en": "Leg 1. Joined with COM while no current flows through the coil; it opens when the relay pulls in."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım. Prizdeki elektrik burada hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 24 V DC. Mains voltage is never used here."}, "source": "datasheet"}]},
+    {"id": "NO", "at": [1.17, 1.21], "kind": "passive", "style": "lead", "side": "top", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "10 numaralı bacak. Bobinden akım geçmezken boştadır, röle çekince COM ile birleşir. Çoğu projede bu kullanılır.", "en": "Leg 10. Open while no current flows through the coil; joined with COM when the relay pulls in. Most projects use this one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 24 V doğru akım. Prizdeki elektrik burada hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 24 V DC. Mains voltage is never used here."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["COM", "NC"], ["COM", "NO"]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [6.25, 3.75], "w": 12.5, "h": 7.5, "tone": "#26292d", "r": 0.5, "height": 10, "title": {"tr": "Rölenin kutusu", "en": "Case of the relay"}, "info": {"tr": "İçinde bir bobin ve bir metal kol vardır. Bobinden akım geçince mıknatıs olur, kolu çeker ve \"tık\" sesi duyulur. Kol COM bacağını NC yerine NO ile birleştirir. Bacaklar kutunun altındadır.", "en": "Inside are a coil and a metal arm. When current flows the coil becomes a magnet, pulls the arm and you hear a click. The arm then joins COM with NO instead of NC. The legs are under the case."}},
+    {"use": "silk-frame", "at": [6.25, 3.75], "w": 11.6, "h": 6.6, "r": 0.4, "width": 0.12, "color": "#4a4f54"},
+    {"use": "silk-text", "at": [7.15, 2.8], "text": "G5V-1", "size": 1.7, "weight": 700, "color": "#e8eaec"},
+    {"use": "silk-text", "at": [7.15, 5], "text": "5VDC", "size": 1.4, "weight": 700, "color": "#e8eaec"},
+    {"use": "silk-path", "at": [1.2, 3.75], "w": 0.7, "h": 2.2, "d": "M-0.35 -1.1H0.35V1.1H-0.35Z", "fill": true, "color": "#dfe2e4"}
+  ],
+  "limits": {
+    "coilOhms": {"value": 167, "source": "datasheet", "where": "page 1, coil ratings, G5V-1, 5 V DC: 167 Ω ±10 %, 30 mA", "when": {"tr": "Bobinin direnci, 150,3 ile 183,7 Ω arasında olabilir. 5 V'ta yaklaşık 30 mA çeker.", "en": "The resistance of the coil, it can be 150.3 to 183.7 Ω. At 5 V it draws about 30 mA."}},
+    "supplyVoltsMin": {"value": 5, "source": "datasheet", "where": "page 1, coil ratings: rated voltage 5 V, must operate voltage 80 % of it at most", "when": {"tr": "Bobinin normal gerilimi. Röle en geç 4 V'ta çeker; 3,3 V yetmeyebilir.", "en": "The normal voltage of the coil. The relay pulls in at 4 V at the latest; 3.3 V may not be enough."}},
+    "supplyVoltsMax": {"value": 10, "source": "datasheet", "where": "page 1, coil ratings, max. voltage 200 % of 5 V at 23 °C", "when": {"tr": "23 °C'de bobin için kesin üst sınır; normali 5 V'tur.", "en": "The absolute upper edge for the coil at 23 °C; the normal value is 5 V."}},
+    "switchVoltsMax": {"value": 24, "source": "datasheet", "where": "page 1, contacts, rated load 1 A at 24 V DC", "when": {"tr": "Doğru akımda üst sınır; akım sınırı da bu gerilim için verilmiştir. Bu laboratuvarda şebeke gerilimi hiçbir zaman kullanılmaz.", "en": "The upper edge for direct current; the current limit is given for this voltage too. This laboratory never uses mains voltage."}},
+    "switchMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, contacts, rated load 1 A at 24 V DC, max. switching current 1 A", "when": {"tr": "Yalnız direnç olan yükler için üst sınır.", "en": "The upper edge for loads that are only a resistance."}}
+  },
+  "guide": [
+    {"text": {"tr": "COIL1 ucunu 5 V'a, COIL2 ucunu bir NPN transistörün C bacağına bağla. BC547B yeter; E bacağı GND'ye gider.", "en": "Connect COIL1 to 5 V and COIL2 to leg C of an NPN transistor. A BC547B is enough; its leg E goes to GND."}, "pins": ["COIL1", "COIL2"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ → transistörün B bacağı. Pin 1 olunca röle çeker ve \"tık\" sesi duyulur.", "en": "Board pin → 1 kΩ → leg B of the transistor. When the pin is 1 the relay pulls in and you hear a click."}},
+    {"text": {"tr": "Bobinin iki ucu arasına bir 1N4148 ya da 1N4007 koy. Çizgili ucu 5 V tarafında, COIL1'de olmalı.", "en": "Put a 1N4148 or 1N4007 across the two ends of the coil. The end with the line must be on the 5 V side, at COIL1."}, "pins": ["COIL1", "COIL2"]},
+    {"text": {"tr": "Ses sinyalini COM'a ver; röle kapalıyken NC'den, çekince NO'dan çıkar. Böylece bir kaynağı iki hoparlör girişi arasında gezdirebilirsin.", "en": "Feed the sound signal to COM; it comes out at NC while the relay is off and at NO when it pulls in. This way you can send one source to either of two amplifier inputs."}, "pins": ["COM", "NC", "NO"]},
+    {"text": {"tr": "Bacak sıraları 5,08 mm aralıklıdır, bu yüzden delikli tahtada karşılıklı bacaklar aynı sıraya düşer ve birleşir. Delikli plakete lehimle.", "en": "The two rows of legs are 5.08 mm apart, so on a breadboard legs that face each other land in the same row and are joined. Solder it on a perfboard."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "G5V-1 low signal relay data sheet, Omron", "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf", "accessed": "2026-12-31"},
+    {"id": "uln2003a", "title": "ULN2003A seven Darlington transistor arrays datasheet, Texas Instruments (SLRS027T, revised March 2025), sections 7.3 and 8.1: diodes for relays and other coils", "url": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Omron data sheet, page 4: case 12.5 x 7.5 x 10 mm at most, six legs on a grid of 2.54 mm, rows 5.08 mm apart. The sheet shows the legs from below; here the relay is seen from above. Print on the case shortened. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Legs 5 and 6 are one wire inside; only leg 5 is shown as COM, because the calculation would take a further leg for part of the coil. The calculation pulls in at 75 % of 5 V, the sheet promises 80 %. The names of the legs are ours."
+  }
+}

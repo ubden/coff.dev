@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "id": "adafruit/3885-stemma-speaker",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Adafruit STEMMA Speaker",
+  "title": {"tr": "Hoparlör modülü (Adafruit 3885)", "en": "Speaker module (Adafruit 3885)"},
+  "category": "sound",
+  "summary": {"tr": "1 W'lık hoparlörü ve yükselteci tek kartta. Konuşma, müzik ve ton çalar. 3,3 V ile de çalıştığı için DAC ya da PWM çıkışı olan küçük kartlarla uyumludur; giyilebilir projelere timsah ağızlı kabloyla da bağlanır.", "en": "A 1 W speaker and its amplifier on one board. It plays speech, music and tones. It also runs from 3.3 V, so it suits small boards with a DAC or PWM output; in wearable projects it can be connected with alligator clips too."},
+  "chip": "PAM8302A",
+  "aliases": ["3885", "STEMMA Speaker", "hoparlör", "speaker", "PAM8302", "class D", "yükselteç", "amplifier", "JST PH", "ses", "müzik", "music", "Circuit Playground", "micro:bit"],
+  "size": [30.48, 36.83],
+  "pcb": {"outline": {"shape": "path", "d": "M0 2.54V34.29A2.54 2.54 0 0 0 2.54 36.83H27.94A2.54 2.54 0 0 0 30.48 34.29V2.54A2.54 2.54 0 0 0 27.94 0H2.54A2.54 2.54 0 0 0 0 2.54Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "SIG", "label": "Signal", "at": [13.24, 35.4], "kind": "input", "style": "socket", "side": "bottom", "functions": ["Sound signal"], "notes": [{"level": "info", "text": {"tr": "Kablonun beyaz teli. Ses sinyali, 0 V ile besleme gerilimi arasında olabilir. Araya kondansatör koyman gerekmez, kartta vardır.", "en": "The white wire of the cable. The sound signal, it may lie between 0 V and the supply voltage. You need no capacitor in between, there is one on the board."}, "source": "overview"}]},
+    {"id": "V+", "at": [15.24, 35.4], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["3.3 V", "5 V"], "notes": [{"level": "info", "text": {"tr": "Kablonun kırmızı teli. 5 V ile ses daha yüksek çıkar.", "en": "The red wire of the cable. It is louder with 5 V."}, "source": "overview"}]},
+    {"id": "GND", "at": [17.24, 35.4], "kind": "ground", "style": "socket", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kablonun siyah teli.", "en": "The black wire of the cable."}, "source": "pinouts"}]}
+  ],
+  "drawing": [
+    {"use": "mounting-hole", "at": [2.54, 2.54], "d": 2, "ring": 0.6},
+    {"use": "mounting-hole", "at": [27.94, 2.54], "d": 2, "ring": 0.6},
+    {"use": "mounting-hole", "at": [2.54, 34.29], "d": 2, "ring": 0.6},
+    {"use": "mounting-hole", "at": [27.94, 34.29], "d": 2, "ring": 0.6},
+    {"use": "silk-path", "at": [22.61, 2.67], "w": 5.4, "h": 5.4, "fill": true, "color": "#d9b45a", "d": "M-2.7 0A2.7 2.7 0 1 1 2.7 0A2.7 2.7 0 1 1 -2.7 0Z"},
+    {"use": "mounting-hole", "at": [22.61, 2.67], "d": 3},
+    {"use": "silk-path", "at": [15.37, 2.67], "w": 5.4, "h": 5.4, "fill": true, "color": "#d9b45a", "d": "M-2.7 0A2.7 2.7 0 1 1 2.7 0A2.7 2.7 0 1 1 -2.7 0Z"},
+    {"use": "mounting-hole", "at": [15.37, 2.67], "d": 3},
+    {"use": "silk-path", "at": [7.75, 2.67], "w": 5.4, "h": 5.4, "fill": true, "color": "#d9b45a", "d": "M-2.7 0A2.7 2.7 0 1 1 2.7 0A2.7 2.7 0 1 1 -2.7 0Z"},
+    {"use": "mounting-hole", "at": [7.75, 2.67], "d": 3},
+    {"use": "silk-text", "at": [7.75, 6.6], "text": "SIG", "size": 1.3, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [15.37, 6.7], "text": "+", "size": 1.8, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [22.61, 6.7], "text": "−", "size": 1.8, "weight": 700, "color": "#ffffff"},
+    {"use": "chip", "id": "amp", "at": [8.26, 33.4], "w": 3, "h": 3, "sides": [0, 4], "pitch": 0.65, "height": 1, "title": {"tr": "Yükselteç (PAM8302A)", "en": "Amplifier (PAM8302A)"}, "info": {"tr": "D sınıfı yükselteç: çok hızlı açılıp kapanarak çalışır, bu yüzden az ısınır ve pili az harcar.", "en": "A class D amplifier: it works by switching on and off very fast, so it stays cool and saves the battery."}},
+    {"use": "passive", "kind": "c", "size": "0805", "at": [5.3, 33.4], "rot": 90},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [23.75, 30.35]},
+    {"use": "passive", "kind": "c", "size": "0603", "at": [21.46, 29.6], "rot": 90},
+    {"use": "trimmer", "id": "volume", "at": [23, 33.6], "w": 3.1, "h": 3.1, "title": {"tr": "Ses ayarı", "en": "Volume"}, "info": {"tr": "Gerçek kartta küçük bir tornavidayla çevrilir. Buradaki çizimde sabittir.", "en": "On the real board you turn it with a small screwdriver. In this drawing it stays where it is."}},
+    {"use": "silk-text", "at": [26, 33.4], "text": "Volume", "size": 1, "weight": 700, "color": "#ffffff", "rot": -90},
+    {"use": "block", "at": [4.7, 28.1], "w": 7.2, "h": 4.1, "tone": "#1d2023", "r": 0.2, "height": 3.4},
+    {"use": "block", "id": "plug", "at": [15.24, 32.4], "w": 10, "h": 7.6, "tone": "#17191c", "r": 0.3, "height": 5, "title": {"tr": "Kablo yuvası (JST PH)", "en": "Cable plug (JST PH)"}, "info": {"tr": "Üç telli STEMMA kablosu buraya takılır: beyaz sinyal, kırmızı besleme, siyah GND.", "en": "The STEMMA cable with three wires goes here: white signal, red supply, black GND."}},
+    {"use": "block", "at": [15.24, 34.9], "w": 7.6, "h": 2, "tone": "#2e3338", "r": 0.2, "height": 5.02},
+    {"use": "block", "at": [13.24, 34.9], "w": 0.5, "h": 1.8, "tone": "#d9dcdf", "r": 0.05, "height": 5.04, "material": "metal"},
+    {"use": "block", "at": [15.24, 34.9], "w": 0.5, "h": 1.8, "tone": "#d9dcdf", "r": 0.05, "height": 5.04, "material": "metal"},
+    {"use": "block", "at": [17.24, 34.9], "w": 0.5, "h": 1.8, "tone": "#d9dcdf", "r": 0.05, "height": 5.04, "material": "metal"},
+    {"use": "block", "at": [15.24, 17.4], "w": 30, "h": 20, "tone": "#d5d9dc", "r": 9.9, "height": 5.5, "material": "metal"},
+    {"use": "block", "id": "speaker", "at": [15.24, 17.4], "w": 25.4, "h": 15.4, "tone": "#24272b", "r": 7.6, "height": 6, "title": {"tr": "Hoparlör (8 Ω, 1 W)", "en": "Speaker (8 Ω, 1 W)"}, "info": {"tr": "Ses bu oval zardan çıkar. Ses cızırdıyorsa ses ayarını kıs; yükselteç hoparlörün taşıyabildiğinden fazlasını verebilir.", "en": "The sound comes from this oval cone. If it sounds rough turn the volume down; the amplifier can give more than the speaker can take."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "overview", "where": "Overview: you only need ground, 3 to 5V power, and audio signal"},
+    "supplyVoltsMax": {"value": 5, "source": "overview", "where": "Overview: you only need ground, 3 to 5V power, and audio signal"}
+  },
+  "works": {
+    "as": "switched",
+    "pins": {"in": "SIG"},
+    "source": "overview",
+    "where": "Overview: ground, power and audio signal; good for music, tones and speech"
+  },
+  "guide": [
+    {"text": {"tr": "Kabloyu tak: siyah GND'ye, kırmızı 3V3 ya da 5V pinine, beyaz sinyal pinine gider.", "en": "Plug in the cable: black goes to GND, red to 3V3 or 5V and white to the signal pin."}, "pins": ["GND", "V+", "SIG"]},
+    {"text": {"tr": "Arduino Uno'da tone(pin, 440) ile dene. Ses dosyası ya da konuşma için DAC çıkışı olan bir kart seç, örneğin ESP32'nin 25 numaralı pini.", "en": "On an Arduino Uno try it with tone(pin, 440). For sound files or speech choose a board with a DAC output, for example pin 25 of an ESP32."}, "pins": ["SIG"]},
+    {"text": {"tr": "Timsah ağızlı kabloyla da bağlanır: üst kenardaki üç büyük delik bunun içindir, soldan sağa SIG, + ve − uçlarıdır.", "en": "Alligator clips work too: the three large holes at the top edge are made for them, from left to right SIG, + and −."}, "pins": ["SIG", "V+", "GND"]},
+    {"text": {"tr": "Önce GND ile beslemeyi, en son sinyali bağla. Çalışırken kablo sökmek yüksek bir pat sesi çıkarır.", "en": "Connect GND and the supply first and the signal last. Pulling wires while it runs makes a loud pop."}, "pins": ["GND", "V+", "SIG"]}
+  ],
+  "sources": [
+    {"id": "overview", "title": "Adafruit STEMMA Speaker guide, Overview, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-stemma-speaker", "accessed": "2026-12-31"},
+    {"id": "pinouts", "title": "Adafruit STEMMA Speaker guide, Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/adafruit-stemma-speaker/pinouts", "accessed": "2026-12-31"},
+    {"id": "board", "title": "Adafruit STEMMA Speaker, Eagle board file", "url": "https://github.com/adafruit/Adafruit-STEMMA-Speaker-PCB", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Outline, holes, plug, trimmer, chip and pads: read from the board file on GitHub. Look of the speaker: photos on product page 3885. The speaker is drawn 2 mm lower than in the board file, as in the photo. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The guide names no current; none is written. The Pinouts page speaks of a 0 to 3 V signal, the Overview of one up to the supply voltage. That it is louder with 5 V, the pop and the advice on rough sound are general knowledge."
+  }
+}

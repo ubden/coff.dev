@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "adafruit/3490-arcade-button-30mm",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Arcade button with LED, 30 mm, translucent blue (3490)",
+  "title": {"tr": "Işıklı oyun salonu butonu, 30 mm (Adafruit 3490)", "en": "Arcade button with a light, 30 mm (Adafruit 3490)"},
+  "category": "switch",
+  "summary": {"tr": "Oyun makinelerindeki iri, yumuşak basılan buton. İçinde mavi ışığı da vardır. Kutuda 30 mm'lik deliğe vidalanır; refleks oyunu, yarışma zili ya da küçük çocuklar için kumanda yapmaya uygundur.", "en": "The big button of game machines that presses softly. It has a blue light inside. It is screwed into a 30 mm hole in a box and is good for a reaction game, a quiz buzzer or controls for small children."},
+  "aliases": ["3490", "arcade", "arcade button", "oyun butonu", "oyun salonu butonu", "atari butonu", "30 mm", "büyük buton", "big button", "ışıklı buton", "LED button", "yarışma butonu", "quiz button", "push button", "pushbutton", "joystick"],
+  "size": [34, 40.6],
+  "pins": [
+    {"id": "SW1", "at": [9.38, 40.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Butonun iki kontağından biri. Basınca öbürüyle birleşir, bırakınca ayrılır; yönü yoktur.", "en": "One of the two contacts of the button. It joins the other one while you press; it has no direction."}, "source": "product"}]},
+    {"id": "SW2", "at": [14.46, 40.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Butonun iki kontağından biri. Basınca öbürüyle birleşir, bırakınca ayrılır; yönü yoktur.", "en": "One of the two contacts of the button. It joins the other one while you press; it has no direction."}, "source": "product"}]},
+    {"id": "LED+", "label": "+", "at": [19.54, 40.2], "kind": "supply", "style": "lead", "side": "bottom", "functions": ["3.3 V", "5 V"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Işığın artısı. Direnci içindedir: 5 V verirsen 10 mA çeker, 3,3 V ile yalnız 2 mA çeker ve sönük yanar.", "en": "Plus of the light. Its resistor is inside: on 5 V it draws 10 mA, on 3.3 V only 2 mA and it shines dimly."}, "source": "product"}, {"level": "caution", "text": {"tr": "5 V'tan fazlasını verme; içindeki direnç bunun için seçilmiştir.", "en": "Do not give it more than 5 V; the resistor inside is chosen for that."}, "source": "product"}]},
+    {"id": "LED-", "label": "−", "at": [24.62, 40.2], "kind": "ground", "style": "lead", "side": "bottom", "optional": true, "notes": [{"level": "info", "text": {"tr": "Işığın eksisi, GND'ye gider. Butonun kontaklarıyla bağlantısı yoktur.", "en": "Minus of the light, it goes to GND. It has no connection with the contacts of the button."}, "source": "product"}]}
+  ],
+  "contacts": [["SW1", "SW2"]],
+  "drawing": [
+    {"use": "leg", "at": [9.38, 31], "to": [0, 9.2], "width": 2.8},
+    {"use": "silk-path", "at": [9.38, 38.4], "w": 1.1, "h": 1.1, "fill": true, "color": "#3b3223", "d": "M-0.55 0A0.55 0.55 0 1 1 0.55 0A0.55 0.55 0 1 1 -0.55 0Z"},
+    {"use": "leg", "at": [14.46, 31], "to": [0, 9.2], "width": 2.8},
+    {"use": "silk-path", "at": [14.46, 38.4], "w": 1.1, "h": 1.1, "fill": true, "color": "#3b3223", "d": "M-0.55 0A0.55 0.55 0 1 1 0.55 0A0.55 0.55 0 1 1 -0.55 0Z"},
+    {"use": "leg", "at": [19.54, 31], "to": [0, 9.2], "width": 2.8},
+    {"use": "silk-path", "at": [19.54, 38.4], "w": 1.1, "h": 1.1, "fill": true, "color": "#3b3223", "d": "M-0.55 0A0.55 0.55 0 1 1 0.55 0A0.55 0.55 0 1 1 -0.55 0Z"},
+    {"use": "leg", "at": [24.62, 31], "to": [0, 9.2], "width": 2.8},
+    {"use": "silk-path", "at": [24.62, 38.4], "w": 1.1, "h": 1.1, "fill": true, "color": "#3b3223", "d": "M-0.55 0A0.55 0.55 0 1 1 0.55 0A0.55 0.55 0 1 1 -0.55 0Z"},
+    {"use": "disc", "at": [17, 17], "d": 33.3, "tone": "#1c53c9", "height": 4.7},
+    {"use": "disc", "at": [17, 17], "d": 30.4, "tone": "#2a66df", "height": 5.4},
+    {"use": "silk-path", "at": [17, 17], "w": 31.6, "h": 31.6, "width": 0.35, "color": "#5f93f3", "d": "M-15.8 0A15.8 15.8 0 1 1 15.8 0A15.8 15.8 0 1 1 -15.8 0Z"},
+    {"use": "disc", "at": [17, 17], "d": 24.6, "tone": "#143c94", "height": 5.6},
+    {"use": "disc", "id": "press", "at": [17, 17], "d": 22.65, "tone": "#3f8df0", "height": 9.55, "light": "power", "shines": "blue", "hand": "press:0", "title": {"tr": "Düğme", "en": "Button"}, "info": {"tr": "Basınca SW1 ile SW2 birleşir, bırakınca ayrılır. Işık bu parçanın altındadır ve kendi kablolarıyla yanar; basınca kendiliğinden yanmaz.", "en": "While you press it SW1 and SW2 are joined. The light sits under it and has wires of its own; pressing alone does not switch it on."}},
+    {"use": "silk-path", "at": [17, 17], "w": 19.6, "h": 19.6, "width": 0.3, "color": "#8dbcf8", "d": "M-9.8 0A9.8 9.8 0 1 1 9.8 0A9.8 9.8 0 1 1 -9.8 0Z"},
+    {"use": "silk-path", "at": [13.4, 12.6], "w": 9, "h": 5, "width": 0.7, "color": "#b9d6fb", "d": "M-4.2 2.2Q-2.6 -1.6 3.6 -2.2"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "product", "where": "Description, you can go down to 3.3V power", "when": {"tr": "Işık için; bu gerilimde sönük yanar.", "en": "For the light; it is dim at this voltage."}},
+    "supplyVoltsMax": {"value": 5, "source": "product", "where": "Technical details, supply voltage 5V", "when": {"tr": "Işık için.", "en": "For the light."}},
+    "supplyMilliamps": {"value": 10, "source": "product", "where": "Technical details, 5V @ 10mA", "when": {"tr": "Işık için, 5 V ile.", "en": "For the light, on 5 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "SW1'i GND'ye, SW2'yi bir dijital pine bağla ve pini INPUT_PULLUP yap. Basılıyken 0 okursun.", "en": "Connect SW1 to GND and SW2 to a digital pin and set the pin to INPUT_PULLUP. You read a 0 while it is pressed."}, "pins": ["SW1", "SW2"]},
+    {"text": {"tr": "Işık hep yansın istersen + ucunu 5 V'a, − ucunu GND'ye bağla.", "en": "To keep the light on connect + to 5 V and − to GND."}, "pins": ["LED+", "LED-"]},
+    {"text": {"tr": "Işığı programla yakmak için + ucunu bir çıkış pinine bağla. 10 mA çektiğinden Uno'nun pini buna yeter ve ek direnç gerekmez.", "en": "To light it from the program connect + to an output pin. It draws 10 mA, so a pin of an Uno is enough and no extra resistor is needed."}, "pins": ["LED+"]},
+    {"text": {"tr": "Işık yanmıyorsa iki kablosunu değiştir: LED ters bağlıyken yanmaz.", "en": "If the light stays dark, swap its two wires: an LED does not shine the wrong way round."}, "pins": ["LED+", "LED-"]},
+    {"text": {"tr": "Kutuya 30 mm delik aç, somunu arkadan sık. Kalınlığı 20 mm'ye kadar olan tahtaya takılır. Kabloları 2,8 mm'lik geçme uçla tak.", "en": "Make a 30 mm hole in the box and tighten the nut from behind. It fits into wood up to about 20 mm thick. Use push-on terminals of 2.8 mm for the wires."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Arcade Button with LED, 30mm Translucent Blue, product 3490, Adafruit", "url": "https://www.adafruit.com/product/3490", "accessed": "2026-12-31"},
+    {"id": "diagram", "title": "Dimension drawing of the 30 mm LED button, Adafruit", "url": "https://cdn-shop.adafruit.com/product-files/3490/30mm+LED+button+diagram.jpeg", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Dimension drawing: rim 33.3 mm, button 22.65 mm, 4.7 mm and 4.85 mm high, contacts 2.8 mm wide. Colours: product photo. The four contacts stand on the back in two pairs; here they are drawn in one row, pointing down, so that you can see them. The nut sits behind the panel and is not drawn. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The page does not say which of the two light contacts is plus, and gives no rating for the button contacts except that they are gold plated. The names SW1, SW2, + and − are not printed on the part. At 3.3 V the laboratory still counts 10 mA for the light, the page says 2 mA."
+  }
+}

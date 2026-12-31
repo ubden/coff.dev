@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "vishay/uf5404",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "UF5404",
+  "title": {"tr": "Hızlı diyot 3 A (UF5404)", "en": "Fast diode 3 A (UF5404)"},
+  "category": "semiconductor",
+  "summary": {"tr": "1N5404'ün hızlı kardeşi: 3 A taşır, 400 V'a dayanır ve 50 ns'de kapanır. 48 V'luk bir motorun PWM sürücüsünde, 40 ve 60 V'luk Schottky diyotların sınırı dar geldiğinde kullanılır.", "en": "The fast brother of the 1N5404: it carries 3 A, survives 400 V and closes within 50 ns. It is used in the PWM driver of a 48 V motor, where the limit of 40 V and 60 V Schottky diodes gets too tight."},
+  "aliases": ["diyot", "diode", "hızlı diyot", "ultrafast", "UF5400", "UF5402", "UF5408", "1N5404", "DO-201AD", "PWM", "motor", "48 V", "3A diyot"],
+  "size": [16.44, 5.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 2.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [15.84, 2.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla kalındır; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too thick for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [8.22, 2.8], "span": 15.24, "kind": "big", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N5408 ile aynı kalın gövde; UF harfleri hızlı olduğunu gösterir.", "en": "The same thick body as the 1N5408; the letters UF show that it is a fast one."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1, "source": "datasheet", "where": "page 2, Electrical Characteristics, maximum instantaneous forward voltage at 3.0 A, UF5400 to UF5404", "when": {"tr": "İçinden 3 A geçerken en çok. UF5405'ten sonrakilerde 1,7 V'a çıkar.", "en": "At most, while 3 A flow. From UF5405 on it goes up to 1.7 V."}},
+    "forwardMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum average forward rectified current, air at 55 °C", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 400, "source": "datasheet", "where": "page 1, Maximum Ratings, maximum DC blocking voltage, UF5404", "when": {"tr": "Kesin üst sınırdır. UF5408 1000 V'a dayanır ama daha çok ısınır.", "en": "The absolute upper edge. A UF5408 survives 1000 V but gets hotter."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motorun iki ucu arasına ters bağla: K → artı uç, A → öbür uç. Motorun çalışma akımı 3 A'in altında olsun.", "en": "Connect it backwards across the motor: K → plus end, A → the other end. The running current of the motor should be below 3 A."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Neden bu, neden UF5408 değil? Aynı akımda 1 V yerine 1,7 V düşüren UF5408 neredeyse iki kat ısınır. Gereğinden yüksek gerilimlisini alma.", "en": "Why this one and not a UF5408? At the same current the UF5408 drops 1.7 V instead of 1 V and makes almost twice the heat. Do not buy more voltage than you need."}, "pins": ["A", "K"]},
+    {"text": {"tr": "24 V'un altında SB360 daha serin çalışır.", "en": "Below 24 V an SB360 stays cooler."}},
+    {"text": {"tr": "400 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 400 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "UF5400 to UF5408 ultrafast plastic rectifier datasheet, Vishay (document 88756, 31-Mar-2022)", "url": "https://www.vishay.com/docs/88756/uf5400.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet, page 3 (DO-201AD: body 7.2 to 9.5 mm long and 4.8 to 5.3 mm thick, wire 1.22 to 1.32 mm, band at the cathode). The legs are drawn 15.24 mm apart, in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The recovery time (50 ns up to UF5404, 75 ns above) has no limit name in the app. The uses are common practice."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "same-sky/cem-1212c",
+  "kind": "part",
+  "brand": "Same Sky",
+  "name": "CEM-1212C",
+  "title": {"tr": "Buzzer, 12 V (CEM-1212C)", "en": "Buzzer, 12 V (CEM-1212C)"},
+  "category": "sound",
+  "summary": {"tr": "12 V verince kendi kendine öten ses parçası. 12 V ile çalışan alarm, su deposu uyarısı ya da motor kumandası gibi projelerde gerilimi düşürmeden kullanılır. Kartın pini onu çalıştıramaz, araya bir transistör girer.", "en": "A sounder that beeps by itself when it gets 12 V. In projects that run on 12 V, such as an alarm, a water tank warning or a motor control, you use it without lowering the voltage. A board pin cannot drive it; a transistor goes in between."},
+  "aliases": ["buzzer", "12 V buzzer", "12V buzzer", "aktif buzzer", "active buzzer", "zil", "siren", "beeper", "alarm", "TMB12A12", "CEM-1212C", "CUI", "CMI-1295-1285T"],
+  "size": [12.3, 17.3],
+  "pins": [
+    {"id": "+", "at": [2.34, 17], "kind": "supply", "style": "lead", "side": "bottom", "volts": 12, "notes": [{"level": "info", "text": {"tr": "Artı bacak. Uzun olan budur: 4,5 mm, öbürü 3,5 mm.", "en": "The plus leg. It is the longer one: 4.5 mm, the other is 3.5 mm."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bunu kartın 5 V hattına değil, 12 V kaynağın artısına bağla. 8 V'un altı için yapılmamıştır, 5 V ile sesi zayıf kalır ya da hiç çıkmaz.", "en": "Connect it to the plus of the 12 V supply, not to the 5 V line of the board. It is not made for less than 8 V; at 5 V it stays weak or silent."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [9.96, 17], "kind": "ground", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. Doğrudan 12 V kaynağın eksisine giderse hep öter. Programla açıp kapamak için NPN transistörün C bacağına bağla.", "en": "The minus leg. Straight to the minus of the 12 V supply it beeps all the time. To switch it from a program connect it to leg C of an NPN transistor."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.34, 8.5], "to": [0, 8.5], "width": 0.6},
+    {"use": "leg", "at": [9.96, 8.5], "to": [0, 8.5], "width": 0.6},
+    {"use": "buzzer", "id": "body", "at": [6.15, 6.15], "d": 12, "title": {"tr": "Buzzer gövdesi", "en": "Buzzer body"}, "info": {"tr": "İçinde sesi üreten devre hazırdır. Ses 2,2 mm'lik delikten çıkar. Deliğin üstündeki etiket fabrikada koruma içindir; takılı kalırsa ses kısılır.", "en": "The circuit that makes the tone is inside. The sound leaves through a hole of 2.2 mm. The sticker over the hole protects it in the factory; left on it makes the sound quieter."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 8, "source": "datasheet", "where": "page 1, Specifications, operating voltage, minimum"},
+    "supplyVoltsMax": {"value": 16, "source": "datasheet", "where": "page 1, Specifications, operating voltage, maximum", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "The upper end of the working range."}},
+    "supplyMilliamps": {"value": 35, "source": "datasheet", "where": "page 1, Specifications, current consumption at rated voltage, maximum", "when": {"tr": "12 V ile en çok.", "en": "At most, at 12 V."}},
+    "toneHertz": {"value": 2300, "source": "datasheet", "where": "page 1, Specifications, rated frequency, typical", "when": {"tr": "Tek tek ürünlerde 2000 ile 2600 Hz arasında değişir.", "en": "Between 2000 and 2600 Hz from one piece to another."}}
+  },
+  "guide": [
+    {"text": {"tr": "Artı bacağı 12 V kaynağın artısına, eksi bacağı bir NPN transistörün (örneğin 2N2222A) C bacağına bağla.", "en": "Connect the plus leg to the plus of the 12 V supply and the minus leg to C of an NPN transistor (a 2N2222A, for example)."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Transistörün E bacağını GND'ye, B bacağını 1 kΩ üzerinden kartın bir pinine bağla. Pin 1 olunca öter.", "en": "Connect E of the transistor to GND and B through 1 kΩ to a pin of the board. It beeps when the pin is 1."}},
+    {"text": {"tr": "12 V kaynağın eksisini kartın GND pinine de bağla. Ortak GND yoksa transistör açılmaz ve hiç ses çıkmaz.", "en": "Connect the minus of the 12 V supply to GND of the board too. Without a common GND the transistor never opens and there is no sound."}, "pins": ["-"]},
+    {"text": {"tr": "Eksi bacağı transistör olmadan kartın pinine bağlama. Boşta kalan pine buzzer üzerinden 12 V gelir ve kart bozulabilir.", "en": "Do not connect the minus leg to a board pin without the transistor. 12 V reaches the free pin through the buzzer and can break the board."}, "pins": ["-"]},
+    {"text": {"tr": "Yalnız kendi tonunu çıkarır. Uyarıları ayırt etmek için sesi değil, bipin uzunluğunu ve sayısını değiştir.", "en": "It only makes its own tone. To tell warnings apart change the length and the number of the beeps, not the tone."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CEM-1212C magnetic buzzer indicator datasheet, Same Sky (11 September 2024)", "url": "https://www.sameskydevices.com/product/resource/cem-1212c.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Same Sky datasheet, page 2: body 12 mm wide and 9.5 mm high, sound hole 2.2 mm, legs 0.6 mm thick and 7.6 mm apart (here 7.62 mm), plus leg 1 mm longer. Here both legs are drawn equally long and sticking out below so that they can be seen. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "That 5 V gives a weak sound or none is concluded from the lower limit of 8 V; it was not measured. Whether a + sign stands on the body is not shown in the sheet."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "id": "joy-it/ky-019",
+  "kind": "part",
+  "brand": "Joy-IT",
+  "name": "KY-019",
+  "title": {"tr": "Röle modülü (KY-019)", "en": "Relay module (KY-019)"},
+  "category": "module",
+  "summary": {"tr": "37 parçalık sensör setlerinden çıkan tek röle. S pini 1 olunca çeker, ters mantığı yoktur; ilk röle denemesi için bu yüzden kolaydır. Işıkla ayıran çipi olmadığı için kart ile röle aynı 5 V'u ve GND'yi paylaşır.", "en": "The single relay from sensor kits with 37 parts. It switches on when S is 1, not the other way round, which makes it easy for a first try. It has no optocoupler, so your board and the relay share the same 5 V and GND."},
+  "aliases": ["KY-019", "KY019", "röle", "relay", "röle modülü", "relay module", "tek kanal röle", "1 channel relay", "SRD-05VDC-SL-C", "sensor kit", "37 sensör", "5V röle", "anahtar"],
+  "size": [43, 28],
+  "pcb": {"outline": {"shape": "path", "d": "M1 0H42A1 1 0 0 1 43 1V27A1 1 0 0 1 42 28H1A1 1 0 0 1 0 27V1A1 1 0 0 1 1 0Z"}, "color": "black", "pinText": null},
+  "pins": [
+    {"id": "S", "at": [3.2, 11.46], "kind": "input", "side": "left", "functions": ["Switch signal (1 = on)"], "notes": [{"level": "info", "text": {"tr": "1 olunca röle çeker, 0 olunca bırakır.", "en": "At 1 the relay switches on, at 0 it lets go."}, "source": "ky"}]},
+    {"id": "+V", "at": [3.2, 14], "kind": "supply", "side": "left", "volts": 5, "functions": ["5 V"], "notes": [{"level": "caution", "text": {"tr": "Röle bobini buradan beslenir. Kartın 3,3 V pini yetmez, 5 V ver.", "en": "The relay coil is fed from here. The 3.3 V pin of a board is not enough, give it 5 V."}, "source": "ky"}]},
+    {"id": "GND", "label": "−", "at": [3.2, 16.54], "kind": "ground", "side": "left", "functions": ["GND"]},
+    {"id": "NC", "at": [34.4, 8.92], "kind": "passive", "style": "socket", "side": "right", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Röle çekmiyorken COM ile birleşiktir, çekince ayrılır.", "en": "Joined with COM while the relay is off; it opens when the relay switches on."}, "source": "ky"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Connect only low voltage to these screws: a battery or at most 28 V DC. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "source": "ky"}]},
+    {"id": "COM", "at": [34.4, 14], "kind": "passive", "style": "socket", "side": "right", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Ortak uç. Röle bunu ya NC ya da NO ile birleştirir.", "en": "The shared contact. The relay joins it either with NC or with NO."}, "source": "ky"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Connect only low voltage to these screws: a battery or at most 28 V DC. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "source": "ky"}]},
+    {"id": "NO", "at": [34.4, 19.08], "kind": "passive", "style": "socket", "side": "right", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Röle çekince COM ile birleşir. Çoğu projede bu kullanılır.", "en": "It joins COM when the relay switches on. Most projects use this one."}, "source": "ky"}, {"level": "caution", "text": {"tr": "Pilin artısını COM, eksisini NO vidasına bağlama: röle çekince pil kısa devre olur. Arada hep bir lamba ya da motor olmalı.", "en": "Do not connect the plus of a battery to COM and its minus to NO: the battery is shorted when the relay switches on. A lamp or a motor must always be in between."}, "source": "ky"}, {"level": "danger", "text": {"tr": "Bu vidalara yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Connect only low voltage to these screws: a battery or at most 28 V DC. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "source": "ky"}]}
+  ],
+  "contacts": [["COM", "NC"], ["COM", "NO"]],
+  "drawing": [
+    {"use": "mounting-hole", "at": [3.2, 3.6], "d": 3},
+    {"use": "mounting-hole", "at": [39.6, 3.6], "d": 3},
+    {"use": "mounting-hole", "at": [3.2, 24.4], "d": 3},
+    {"use": "mounting-hole", "at": [39.6, 24.4], "d": 3},
+    {"use": "leg", "at": [3.2, 11.46], "to": [-6.6, 0], "width": 0.64},
+    {"use": "leg", "at": [3.2, 14], "to": [-6.6, 0], "width": 0.64},
+    {"use": "leg", "at": [3.2, 16.54], "to": [-6.6, 0], "width": 0.64},
+    {"use": "block", "at": [3.2, 14], "w": 2.4, "h": 7.6, "tone": "#17191c", "r": 0.2, "height": 2.5},
+    {"use": "silk-text", "at": [5.6, 11.46], "text": "S", "size": 1.6, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [5.9, 16.54], "text": "−", "size": 1.6, "weight": 700, "color": "#ffffff"},
+    {"use": "passive", "kind": "r", "size": "0805", "at": [5.6, 7.6], "rot": 90},
+    {"use": "led-chip", "id": "led", "color": "green", "size": "0805", "at": [2.6, 7.6], "light": "pin:S", "rot": 90, "title": {"tr": "Röle ışığı", "en": "Relay light"}, "info": {"tr": "S 1 olunca yanar. Yanıyor ama tık sesi yoksa 5 V hattı zayıftır.", "en": "Lit while S is 1. If it is lit but you hear no click, the 5 V line is too weak."}},
+    {"use": "block", "id": "diode", "at": [8.2, 3.3], "w": 4.4, "h": 2.6, "tone": "#1b1e21", "r": 0.2, "height": 2.3, "title": {"tr": "Diyot", "en": "Diode"}, "info": {"tr": "Röle bırakırken bobinde oluşan gerilim sıçramasını yutar. Çıplak rölede bunu kendin takarsın.", "en": "Swallows the voltage spike of the coil when the relay lets go. With a bare relay you add it yourself."}},
+    {"use": "sot23", "pins": 3, "at": [7.2, 21], "rot": 90},
+    {"use": "block", "id": "relay", "text": ["SRD-05VDC-SL-C", "5 V"], "textColor": "#eef3fb", "textSize": 1.75, "at": [18.6, 14], "w": 19.1, "h": 15.5, "tone": "#1f86d6", "r": 0.4, "height": 15.3, "material": "plastic-blue", "title": {"tr": "Röle (SRD-05VDC-SL-C)", "en": "Relay (SRD-05VDC-SL-C)"}, "info": {"tr": "İçindeki bobin mıknatıs olunca metal kolu çeker ve tık sesi duyulur. Bobin 5 V ile yaklaşık 71 mA çeker.", "en": "The coil inside becomes a magnet, pulls a metal arm and you hear a click. The coil draws about 71 mA at 5 V."}},
+    {"use": "terminal", "id": "load", "ways": 3, "pitch": 5.08, "at": [35.2, 14], "rot": -90, "tone": "#1f7fd0", "title": {"tr": "Anahtar vidaları", "en": "Switch screws"}, "info": {"tr": "Açıp kapatmak istediğin devre buraya bağlanır. Kart ile arasında elektrik bağlantısı yoktur. Yalnız pil gibi düşük gerilimli kaynaklar kullan.", "en": "The circuit you want to switch goes here. It has no electric connection to the board. Use only low voltage sources such as batteries."}},
+    {"use": "silk-text", "at": [40.7, 9.4], "text": "NC", "size": 1.3, "weight": 700, "color": "#ffffff", "rot": -90},
+    {"use": "silk-text", "at": [40.7, 14], "text": "COM", "size": 1.3, "weight": 700, "color": "#ffffff", "rot": -90},
+    {"use": "silk-text", "at": [40.7, 18.6], "text": "NO", "size": 1.3, "weight": 700, "color": "#ffffff", "rot": -90}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 5, "source": "ky", "where": "Pin assignment table, 5 V at +V", "when": {"tr": "Sayfa yalnız 5 V yazar.", "en": "The page names only 5 V."}},
+    "supplyVoltsMax": {"value": 5, "source": "ky", "where": "Pin assignment table, 5 V at +V", "when": {"tr": "Sayfa yalnız 5 V yazar.", "en": "The page names only 5 V."}},
+    "supplyMilliamps": {"value": 71.4, "source": "songle", "where": "coil data chart, SRD-05VDC: nominal current 71.4 mA", "when": {"tr": "Röle çekiliyken yalnız bobinin akımı.", "en": "The coil alone, while the relay is on."}},
+    "switchVoltsMax": {"value": 28, "source": "ky", "where": "Technical data, voltage range (DC) 0 V - 28 V at 10 A", "when": {"tr": "Doğru akım, dayandığı üst uç. Bu laboratuvarda şebeke gerilimi hiçbir zaman kullanılmaz.", "en": "Direct current, the upper end it withstands. This laboratory never uses mains voltage."}},
+    "switchMilliampsMax": {"value": 3000, "source": "songle", "where": "section 7, contact capacity, form C, inductive load, 28 V DC", "when": {"tr": "Motor gibi yüklerde. Lamba gibi yüklerde aynı tablo 7 A yazar, modülün sayfası 10 A der.", "en": "For loads such as motors. For loads such as lamps the same table says 7 A, the page of the module says 10 A."}}
+  },
+  "guide": [
+    {"text": {"tr": "+V'yi kartın 5V pinine, − pinini GND'ye, S'yi bir dijital pine bağla.", "en": "Connect +V to the 5V pin of the board, the − pin to GND and S to a digital pin."}, "pins": ["+V", "GND", "S"]},
+    {"text": {"tr": "digitalWrite(pin, HIGH) yaz ve tık sesini dinle. Bu modülde 1 açar, 0 kapatır; çok röleli kartların çoğu ters çalışır.", "en": "Write digitalWrite(pin, HIGH) and listen for the click. On this module 1 is on and 0 is off; most boards with several relays work the other way round."}, "pins": ["S"]},
+    {"text": {"tr": "Pilin artısını COM'a, NO'yu lambaya, lambanın öteki ucunu pilin eksisine bağla. Lamba, S 1 olunca yanar.", "en": "Connect the plus of the battery to COM, NO to the lamp and the other end of the lamp to the minus of the battery. The lamp is lit while S is 1."}, "pins": ["COM", "NO"]},
+    {"text": {"tr": "Lamba kart kapalıyken yansın, kart çalışınca sönsün istersen NO yerine NC kullan.", "en": "If the lamp should be lit while the board is off and go out when the board says so, use NC instead of NO."}, "pins": ["NC"]}
+  ],
+  "sources": [
+    {"id": "ky", "title": "KY-019 5V Relais, SensorKit, Joy-IT", "url": "https://sensorkit.joy-it.net/en/sensors/ky-019", "accessed": "2026-12-31"},
+    {"id": "songle", "title": "SRD relay data sheet, Songle (copy at Handson Technology)", "url": "https://www.handsontec.com/dataspecs/relay/SRD-05VDC-SL-C.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Photo on the Joy-IT page: order of the pins and screws, small parts and holes. The page gives 53 x 18 x 20 mm, but next to the relay (19.1 x 15.5 mm, Songle sheet) the board in the photo is wider and shorter; it is drawn 43 x 28 mm, measured by eye. Drawn from scratch, without the logo of the maker.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The size does not agree with the page, see the drawing note. The 15 to 20 mA of the page is not clearly the current of S or of the coil and is left out. From which voltage S switches is not named."
+  }
+}

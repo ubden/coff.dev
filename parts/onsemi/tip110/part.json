@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "onsemi/tip110",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP110",
+  "title": {"tr": "NPN Darlington transistör (TIP110)", "en": "NPN Darlington transistor (TIP110)"},
+  "category": "semiconductor",
+  "summary": {"tr": "En küçük TIP Darlington (NPN, en çok 2 A, 60 V). ESP32 gibi 3,3 V'luk kartlarla 12 V'luk bir vanayı ya da birkaç röleyi birden açmaya yeter; TIP120'ye göre daha küçük akımlar içindir.", "en": "The smallest TIP Darlington (NPN, 2 A and 60 V at most). It is enough to switch a 12 V valve or several relays at once from 3.3 V boards such as the ESP32; it is meant for smaller currents than a TIP120."},
+  "aliases": ["Darlington", "transistör", "transistor", "NPN", "BJT", "TIP110G", "TIP111", "TIP112", "TIP115", "TIP120", "vana", "valve", "röle", "relay", "solenoid", "12 V", "anahtar", "switch", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["TIP110"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "TIP112 aynı parçanın 100 V'a dayananıdır. İçinde iki transistör, iki direnç ve bir ters diyot vardır.", "en": "The TIP112 is the same part for 100 V. Inside are two transistors, two resistors and a reverse diode."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 2000, "source": "datasheet", "where": "page 2, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 2, Maximum Ratings, collector-emitter voltage, TIP110, TIP115", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 2, Maximum Ratings, total power dissipation at TA = 25 °C", "when": {"tr": "Soğutucusuz ve çevresindeki hava 25 °C iken kesin üst sınırdır.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C."}},
+    "currentGain": {"value": 2500, "source": "datasheet", "where": "page 1, features, hFE at IC = 1.0 A, typ", "when": {"tr": "1 A geçerken tipik; en az 1000'dir. 2 A'de en az 500'dür.", "en": "Typical while 1 A flows; at least 1000. At 2 A it is at least 500."}},
+    "baseVolts": {"value": 1.22, "source": "datasheet", "where": "page 6, Figure 11, VBE at VCE = 3.0 V, IC = 40 mA, 25 °C, NPN, read from the curve", "when": {"tr": "40 mA geçerken tipik. İçinde art arda iki transistör var, bu yüzden öteki transistörlerin iki katıdır.", "en": "Typical while 40 mA flow. There are two transistors in a row inside, so it is twice as much as in others."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. 3,3 V'luk kartta B'ye yaklaşık 2 mA girer; bu 0,5 A'e, 5 V'luk kartta 3,5 mA ile 0,8 A'e kadar yeter.", "en": "Board pin → 1 kΩ resistor → B. On a 3.3 V board about 2 mA goes into B, enough up to 0.5 A; on a 5 V board 3.5 mA is enough up to 0.8 A."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Vanayı 12 V ile C arasına koy. İki ucu arasına bir 1N4007 ekle; çizgili ucu 12 V tarafına gelsin.", "en": "Put the valve between 12 V and C. Add a 1N4007 across its two ends, with the line towards 12 V."}, "pins": ["C"]},
+    {"text": {"tr": "Açıkken kendinde yaklaşık 1 V tutar; 12 V'luk vanaya 11 V kalır, bu yeter. 5 V'luk rölede kayıp çok olur, orada tek transistör (2N2222A) kullan.", "en": "When open it keeps about 1 V for itself; a 12 V valve gets 11 V, which is enough. With a 5 V relay too much is lost, use a single transistor (2N2222A) there."}, "pins": ["C", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP110, TIP111, TIP112 (NPN), TIP115, TIP116, TIP117 (PNP) plastic medium-power complementary silicon transistors datasheet, onsemi (TIP110/D, Rev. 9, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip110-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet TIP110/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 9 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 0.5 and 0.8 A are worked out with the ratio 250 of load to base current of the test (page 2). A loss of about 1 V is usual for a Darlington; the app calculates 0.7 V. The 1 A is judged from the 2 W."
+  }
+}

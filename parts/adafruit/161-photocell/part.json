@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "adafruit/161-photocell",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "CdS photocell MJ5516 (161)",
+  "title": {"tr": "Işık sensörü, aydınlık yerler için (LDR 5516)", "en": "Light sensor for bright places (LDR 5516)"},
+  "category": "sensor",
+  "summary": {"tr": "Işık arttıkça direnci düşen sensör. Çok satılan GL5528'den daha düşük dirençlidir: 10 lükste 5 ile 10 kΩ arasındadır. Bahçe lambasını akşam yakmak ya da çizgi izleyen araçta parlak ve koyu zemini ayırmak için uygundur.", "en": "A sensor whose resistance falls when the light grows. It has less resistance than the common GL5528: 5 to 10 kΩ at 10 lux. It is good for switching on a garden light in the evening or for telling a bright floor from a dark one on a line follower."},
+  "aliases": ["161", "LDR", "5516", "GL5516", "MJ5516", "fotodirenç", "ışık sensörü", "ışığa duyarlı direnç", "photoresistor", "photocell", "light sensor", "CdS", "gece lambası", "night light"],
+  "size": [5.1, 11],
+  "pins": [
+    {"id": "1", "at": [1.28, 10.7], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "at": [3.82, 10.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Işık", "en": "Light"}, "steps": [{"label": {"tr": "Karanlık", "en": "Dark"}, "ohms": 500000}, {"label": {"tr": "Loş oda, 10 lüks", "en": "Dim room, 10 lux"}, "ohms": 7500, "lux": 10}, {"label": {"tr": "Aydınlık oda, 100 lüks", "en": "Bright room, 100 lux"}, "ohms": 1900, "lux": 100}], "source": "sheet"},
+  "drawing": [
+    {"use": "leg", "at": [0.85, 3], "to": [0, 3.2], "width": 0.5},
+    {"use": "leg", "at": [0.85, 6.2], "to": [0.43, 1.4], "width": 0.5},
+    {"use": "leg", "at": [1.28, 7.6], "to": [0, 3.1], "width": 0.5},
+    {"use": "leg", "at": [4.25, 3], "to": [0, 3.2], "width": 0.5},
+    {"use": "leg", "at": [4.25, 6.2], "to": [-0.43, 1.4], "width": 0.5},
+    {"use": "leg", "at": [3.82, 7.6], "to": [0, 3.1], "width": 0.5},
+    {"use": "ldr", "id": "face", "at": [2.55, 2.2], "d": 5.1, "title": {"tr": "Işığı gören yüz", "en": "Face that sees the light"}, "info": {"tr": "Kıvrımlı çizginin olduğu yüzü ışığa çevir. Üstünü siyah bir boruyla çevrelersen yandan gelen ışığı görmez, yalnız baktığı yönü ölçer.", "en": "Turn the face with the winding line towards the light. With a black tube around it, it does not see light from the side and measures only the direction it looks in."}}
+  ],
+  "limits": {
+    "powerWattsMax": {"value": 0.1, "source": "sheet", "where": "page 2, table, power dissipation at 25 °C: 100 mW", "when": {"tr": "Üst sınırdır, çevredeki hava 25 °C iken. 5 V ile ve 1 kΩ dirençle bunun çok altında kalırsın.", "en": "The upper edge, with the air around it at 25 °C. With 5 V and a 1 kΩ resistor you stay far below it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yönü yoktur. Bir bacağını kartın 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla.", "en": "It has no direction. Connect one leg to the 3.3 V pin of the board, on a 5 V board to 5 V."}, "pins": ["1"]},
+    {"text": {"tr": "Öbür bacağını analog okuyan bir pine bağla. Bu noktadan GND'ye de bir direnç koy.", "en": "Connect the other leg to a pin that reads analog values. Put a resistor from this point to GND."}, "pins": ["2"]},
+    {"text": {"tr": "Direnci ışığa göre seç. Akşam karanlığını yakalamak için 10 kΩ, aydınlık odadaki farkları görmek için 1 kΩ koy. 10 kΩ ile aydınlık odada okunan değer hep yukarıya yakın kalır.", "en": "Choose the resistor for the light. Take 10 kΩ to catch the dusk and 1 kΩ to see differences in a bright room. With 10 kΩ the reading stays close to the top in a bright room."}},
+    {"text": {"tr": "Kesin lüks ölçmek için kullanma: aynı ışıkta iki parça 5 kΩ ya da 10 kΩ gösterebilir. Eşik değerini kendi parçanla deneyerek bul.", "en": "Do not use it to measure exact lux: in the same light one piece may show 5 kΩ and another 10 kΩ. Find your threshold by trying it with your own piece."}}
+  ],
+  "sources": [
+    {"id": "product", "title": "Photo cell (CdS photoresistor), product 161, Adafruit", "url": "https://www.adafruit.com/product/161", "accessed": "2026-12-31"},
+    {"id": "sheet", "title": "MJ5516 CdS photoresistor specification, HaiWang", "url": "https://cdn-shop.adafruit.com/product-files/161/C2255-001_MFG_PN__HaiWang_MJ5516.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Photos on the product page: with the coin beside it the body is about 5 mm wide and the legs leave it about 3.5 mm apart, as with the finished 5 mm sensor, whose shape is used here. The legs are bent to 2.54 mm for the breadboard and drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "7.5 kΩ is the middle of the 5 to 10 kΩ of the sheet, 1.9 kΩ at 100 lux is worked out with its gamma value of 0.6. 0.5 MΩ is the dark value of the sheet; the shop page speaks of only about 10 kΩ in the dark. The highest voltage, 150 V, has no fitting limit name."
+  }
+}

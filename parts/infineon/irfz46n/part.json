@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "infineon/irfz46n",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRFZ46N",
+  "title": {"tr": "N kanal MOSFET (IRFZ46N)", "en": "N-channel MOSFET (IRFZ46N)"},
+  "category": "semiconductor",
+  "summary": {"tr": "IRFZ44N ile IRFZ48N arasındaki N kanallı MOSFET (55 V, açıkken 0,0165 Ω). Sökülmüş araba elektroniğinden sık çıkar ve IRFZ44N'nin yerine düz takılır. G'de 10 V ister.", "en": "The N-channel MOSFET between the IRFZ44N and the IRFZ48N (55 V, 0.0165 Ω when open). It often comes out of salvaged car electronics and goes straight into the place of an IRFZ44N. It wants 10 V at G."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "IRFZ46", "IRFZ44N", "IRFZ48N", "anahtar", "switch", "motor", "araba", "car", "12 V", "IRFZ46NPbF", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V ya da 5 V tam açmaya yetmez. Üretici direncini yalnız 10 V için verir. 5 V ile yapılan bir deneme çalışıyor gibi görünebilir, ama MOSFET yarım açıktır ve ısınır.", "en": "3.3 V or 5 V is not enough to open it fully. The maker gives its resistance only for 10 V. A test with 5 V may seem to work, but the MOSFET is only half open and gets hot."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "24 V'luk bir kaynağı buraya doğrudan bağlama. G ile S arasında 20 V'tan fazlası MOSFET'i bozar.", "en": "Do not connect a 24 V supply straight to this leg. More than 20 V between G and S destroys the MOSFET."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRFZ46N"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Üretici çip için 53 A, kılıf için 39 A yazar; küçük olan geçerlidir.", "en": "The maker gives 53 A for the chip and 39 A for the case; the smaller number counts."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance, 0.0165 Ω max at VGS = 10 V, ID = 28 A", "when": {"tr": "G'de 10 V varken direnci en çok 0,0165 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With 10 V at G its resistance is 0.0165 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 37000, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 100 °C, VGS at 10 V", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa ve G'de 10 V varsa. Soğutucusuz 5 A'i geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less and with 10 V at G. Without a heat sink do not go above 5 A."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 55 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 3, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate threshold voltage at ID = 250 µA: 2.0 V min, 4.0 V max; the middle of both", "when": {"tr": "Üretici 2 V ile 4 V arasını veriyor, bu ortası. Elindeki parçanınki arada herhangi bir değer olabilir.", "en": "The maker says between 2 V and 4 V, this is the middle. Yours can be anywhere in between."}},
+    "onOhms": {"value": 0.0165, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance at VGS = 10 V, ID = 28 A, max", "when": {"tr": "En çok: G'de 10 V varken, 28 A geçerken.", "en": "At most: with 10 V at G, while 28 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "G'ye 12 V'u şöyle ver: 12 V → 10 kΩ → G; bir 2N2222A'nın C'si → G, E'si → GND; kartın pini → 1 kΩ → onun B'si. Pin 0 iken yük çalışır, 1 iken durur. Kart açılırken de yük çalışır, buna dikkat et.", "en": "Give G its 12 V like this: 12 V → 10 kΩ → G; C of a 2N2222A → G, its E → GND; board pin → 1 kΩ → its B. The load runs while the pin is 0 and stops while it is 1. It also runs while the board starts, so be careful."}, "pins": ["G"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motorun iki ucu arasına motorun akımını taşıyabilen bir diyot koy (3 A'e kadar 1N5408); çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Across a motor put a diode that can carry its current (1N5408 up to 3 A), with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,0165 Ω. 5 A için 0,41 W eder. 15 A için 3,7 W eder, soğutucu şarttır.", "en": "Work out the heat: current × current × 0.0165 Ω. For 5 A it is 0.41 W. For 15 A it is 3.7 W, and a heat sink is a must."}, "pins": ["D", "S"]},
+    {"text": {"tr": "Sökülmüş parçayı dene: G'yi S'ye değdirince yük durmalı. Durmuyorsa D ile S arası yanmıştır.", "en": "Test a salvaged part: the load must stop when G touches S. If it does not, the way from D to S is burnt through."}, "pins": ["G", "S"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRFZ46NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-08-17)", "url": "https://www.infineon.com/dgdl/irfz46npbf.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (leg order gate, drain, source, tab = drain) and page 8 (TO-220: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The case limit of 39 A is in the notes on page 2. Where it is found and the test are common knowledge. The 5 A without a heat sink are judged from 62 °C/W. At 5 V the sheet promises nothing. The NPN circuit is common practice."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format": 1,
+  "id": "adafruit/2941-servo-body-motor",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "DC motor in micro servo body (2941)",
+  "title": {"tr": "Mikro servo gövdeli DC motor (Adafruit 2941)", "en": "DC motor in a micro servo body (Adafruit 2941)"},
+  "category": "motor",
+  "summary": {"tr": "Mikro servo kutusuna konmuş dişli motor. Servo yuvası olan gövdeye tam oturur ve küçük robotun tekerleğini döndürür; 6 V ile dakikada 130 tur atar. Açı bilmez, Servo kütüphanesiyle çalışmaz: yalnız gerilim verince döner.", "en": "A gear motor in the case of a micro servo. It fits where a micro servo fits and drives the wheel of a small robot; at 6 V it makes 130 turns a minute. It knows no angles and does not work with the Servo library: it simply turns when it gets a voltage."},
+  "aliases": ["2941", "servo gövdeli motor", "motor in servo body", "micro servo motor", "sürekli dönen", "continuous rotation", "dişli motor", "gear motor", "tekerlek motoru", "wheel motor", "robot araba motoru", "robot car motor", "DC motor", "mavi motor"],
+  "size": [12.3, 62],
+  "pins": [
+    {"id": "M1", "at": [4.88, 60.7], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Servo gibi görünür ama servo değildir: içinde elektronik yoktur. Kartın pinine doğrudan bağlama; mili tutulunca 650 mA çeker. Araya L293D ya da TB6612 gibi bir motor sürücü koy.", "en": "It looks like a servo but is none: there are no electronics inside. Do not connect it straight to a pin of the board; with the shaft held it draws 650 mA. Put a motor driver such as an L293D or a TB6612 in between."}, "source": "product"}, {"level": "info", "text": {"tr": "Kırmızı tel. İki tel yer değiştirirse motor ters döner, bozulmaz.", "en": "The red wire. With the two wires swapped the motor turns the other way; nothing breaks."}, "source": "product"}]},
+    {"id": "M2", "at": [7.42, 60.7], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Servo gibi görünür ama servo değildir: içinde elektronik yoktur. Kartın pinine doğrudan bağlama; mili tutulunca 650 mA çeker. Araya L293D ya da TB6612 gibi bir motor sürücü koy.", "en": "It looks like a servo but is none: there are no electronics inside. Do not connect it straight to a pin of the board; with the shaft held it draws 650 mA. Put a motor driver such as an L293D or a TB6612 in between."}, "source": "product"}, {"level": "info", "text": {"tr": "Siyah tel. GND olmak zorunda değildir: geri gitmek için sürücü artıyı bu tele verir.", "en": "The black wire. It need not be GND: to go backwards the driver gives plus to this wire."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [5.25, 41.5], "color": "#d0402e", "width": 1.2, "z": 7, "points": [[0.25, -10.5], [0.25, -4], [-0.3, 5], [-0.37, 9]]},
+    {"use": "cable", "at": [7.05, 41.5], "color": "#1f2326", "width": 1.2, "z": 7, "points": [[-0.25, -10.5], [-0.25, -4], [0.3, 5], [0.37, 9]]},
+    {"use": "block", "id": "ears", "at": [6.15, 16.15], "w": 12.3, "h": 32.3, "tone": "#1f4fb4", "r": 0.4, "height": 18, "title": {"tr": "Vida kulakları", "en": "Screw ears"}, "info": {"tr": "Bir mikro servonun kulaklarıyla aynı yerdedir. İki küçük vida ve somunla gövdeye tutturulur.", "en": "They are where those of a micro servo are. Two small screws and nuts hold it to the body of the robot."}},
+    {"use": "mounting-hole", "at": [6.15, 2.3], "d": 2.2},
+    {"use": "mounting-hole", "at": [6.15, 30], "d": 2.2},
+    {"use": "block", "id": "gearbox", "at": [6.15, 16.15], "w": 12.3, "h": 22.6, "tone": "#2b66d6", "r": 0.4, "height": 22.5, "title": {"tr": "Saydam mavi gövde", "en": "Clear blue body"}, "info": {"tr": "İçinde küçük bir DC motor ve plastik dişliler vardır. Tekerleği elinle çevirme, sıkışınca da motoru çalıştırmaya devam etme; plastik dişler kırılabilir.", "en": "Inside are a small DC motor and plastic gears. Do not turn the wheel by hand and do not keep it running when it is stuck; plastic teeth can break."}},
+    {"use": "disc", "at": [6.15, 13.4], "d": 9, "tone": "#4c8df0", "height": 24.5},
+    {"use": "disc", "at": [6.15, 13.4], "d": 2, "tone": "#2b66d6", "height": 24.6},
+    {"use": "disc", "at": [6.15, 21.3], "d": 11.6, "tone": "#5b9bf5", "height": 26.5},
+    {"use": "silk-path", "at": [6.15, 21.3], "w": 10.4, "h": 10.4, "width": 0.35, "color": "#2f6fd9", "d": "M-5.2 0A5.2 5.2 0 1 1 5.2 0A5.2 5.2 0 1 1 -5.2 0Z"},
+    {"use": "silk-path", "at": [6.15, 13.4], "w": 7.8, "h": 7.8, "width": 0.3, "color": "#2f6fd9", "d": "M-3.9 0A3.9 3.9 0 1 1 3.9 0A3.9 3.9 0 1 1 -3.9 0Z"},
+    {"use": "shaft", "id": "turning", "at": [6.15, 21.3], "d": 5, "tone": "#ffffff", "from": 26.5, "height": 29.9, "title": {"tr": "Dişli mil", "en": "Toothed shaft"}, "info": {"tr": "21 dişli beyaz mil. Adafruit'in küçük tekerleği buna geçer ve ortadan bir vidayla tutulur. Kırmızı çizgi yalnız bu çizimdedir, dönüşü gösterir. Mil burada gerçek hızıyla döner.", "en": "A white shaft with 21 teeth. The small wheel from Adafruit goes on it and one screw in the middle holds it. The red line is only in this drawing and shows how it turns. Here the shaft turns at its real speed."}},
+    {"use": "block", "id": "plug", "at": [6.15, 56], "w": 5.4, "h": 11.8, "tone": "#1c1f22", "r": 0.4, "height": 2.6, "title": {"tr": "İki delikli fiş", "en": "Plug with two holes"}, "info": {"tr": "Dişi fiştir, jumper kablonun erkek ucu girer. Üç delikli servo fişinden farklıdır; karta servo gibi takılmaz.", "en": "A female plug; the pin of a jumper wire fits in. It is not the three-way plug of a servo and does not go where a servo goes."}},
+    {"use": "header", "at": [6.15, 60.7], "cols": 2, "rows": 1, "kind": "female", "height": 2.6}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4, "source": "product", "where": "Description, runs from 4-6 VDC"},
+    "supplyVoltsMax": {"value": 6, "source": "product", "where": "Description, runs from 4-6 VDC", "when": {"tr": "Çalışma aralığının üst ucu.", "en": "Upper end of the working range."}},
+    "supplyMilliamps": {"value": 120, "source": "product", "where": "Technical details, running current at no load 120 mA (6 V)", "when": {"tr": "6 V ile boşta dönerken. 4,8 V ile 100 mA.", "en": "At 6 V running free. 100 mA at 4.8 V."}},
+    "supplyMilliampsPeak": {"value": 650, "source": "product", "where": "Technical details, stall current 650 mA (6 V)", "when": {"tr": "6 V ile mil dönemediğinde. 4,8 V ile 550 mA.", "en": "At 6 V when the shaft cannot turn. 550 mA at 4.8 V."}}
+  },
+  "works": {
+    "as": "motor",
+    "pins": {"plus": "M1", "minus": "M2"},
+    "spins": [[0.9, 0], [4.8, 110], [6, 130]],
+    "source": "product",
+    "where": "Technical details, no-load speed 110 rpm at 4.8 V and 130 rpm at 6 V. It stands still below 0.9 V (own calculation): that is what its 100 mA without a load need, when 550 mA flow at 4.8 V with the shaft held"
+  },
+  "guide": [
+    {"text": {"tr": "Fişin iki deliğini motor sürücünün bir çıkışına bağla, örneğin TB6612 kartında AO1 ve AO2 uçlarına.", "en": "Connect the two holes of the plug to one output of a motor driver, for example AO1 and AO2 of a TB6612 board."}, "pins": ["M1", "M2"]},
+    {"text": {"tr": "Sürücüye 4 tane şarjlı NiMH pil bağla: 4,8 V eder ve bu motora uyar. Pilin eksisini kartın GND pinine de bağla.", "en": "Give the driver four rechargeable NiMH cells: they make 4.8 V, which suits this motor. Also connect the minus of the battery to GND of the board."}},
+    {"text": {"tr": "Hızı sürücünün PWM ucuyla, yönü öteki iki ucuyla ayarla. Servo kütüphanesi burada işe yaramaz.", "en": "Set the speed with the PWM input of the driver and the direction with its other two. The Servo library is of no use here."}},
+    {"text": {"tr": "İki tekerlekli robotta motorlar karşılıklı durur ve biri ters döner. O motorun fişini ters çevir.", "en": "In a robot with two wheels the motors face each other and one turns the wrong way. Turn the plug of that motor around."}, "pins": ["M1", "M2"]}
+  ],
+  "sources": [
+    {"id": "product", "title": "DC Motor in Micro Servo Body, product 2941, Adafruit", "url": "https://www.adafruit.com/product/2941", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Adafruit page: 32.3 x 12.3 x 29.9 mm, spline with 21 teeth. Length of the body between the ears, gears, place of the shaft, wires and plug: measured by eye on the product photos. The wires are drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The heights of the ears and of the body are estimates; the page only gives 29.9 mm over all. That it stands still below 0.9 V is worked out from the currents. At 4.8 V the laboratory shows 96 mA running free, the page says 100 mA."
+  }
+}

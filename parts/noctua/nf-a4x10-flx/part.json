@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "id": "noctua/nf-a4x10-flx",
+  "kind": "part",
+  "brand": "Noctua",
+  "name": "NF-A4x10 FLX fan, 40 x 40 x 10 mm, 12 V, 3-pin",
+  "title": {"tr": "Sessiz soğutma fanı, 40 mm 12 V (NF-A4x10 FLX)", "en": "Quiet cooling fan, 40 mm 12 V (NF-A4x10 FLX)"},
+  "category": "motor",
+  "summary": {"tr": "3D yazıcının ya da küçük bir kutunun gürültülü fanı yerine takılan sessiz 12 V fan. Üçüncü teli kaç tur attığını bildirir; böylece program fanın durduğunu anlayabilir. 5 V ile dönmez, kalkmak için en az 8 V ister.", "en": "A quiet 12 V fan that replaces the noisy one of a 3D printer or a small box. Its third wire reports the turns, so a program can notice that the fan has stopped. It does not run from 5 V: it needs at least 8 V to start."},
+  "aliases": ["NF-A4x10", "NF-A4x10 FLX", "Noctua", "fan", "40 mm fan", "4010", "12 V fan", "soğutma fanı", "cooling fan", "sessiz fan", "quiet fan", "3-pin fan", "3D yazıcı fanı", "3D printer fan", "tacho", "fırçasız", "brushless"],
+  "size": [40, 63],
+  "pins": [
+    {"id": "GND", "at": [17.46, 61.7], "kind": "ground", "style": "socket", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Siyah tel, 1 numaralı uç. Ters bağlanınca fan çalışmaz; üretici buna yalnız 5 saniye dayanacağını yazar.", "en": "The black wire, pin 1. When plus and minus are swapped the fan does not run; the maker says it survives that for 5 seconds only."}, "source": "datasheet"}]},
+    {"id": "VCC", "at": [20, 61.7], "kind": "supply", "style": "socket", "side": "bottom", "functions": ["12 V"], "notes": [{"level": "info", "text": {"tr": "Kırmızı tel, 2 numaralı uç: 12 V. Kaynağın GND ucunu kartın GND pinine de bağla.", "en": "The red wire, pin 2: 12 V. Also connect GND of the supply to GND of the board."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "13,2 V üst sınırdır, 8 V altında ise kalkmaz. 5 V hattı olan bir karta takacaksan aynı fanın 5 V türünü al.", "en": "13.2 V is the upper edge, and below 8 V it does not start. For a board that only has 5 V buy the 5 V version of the same fan."}, "source": "datasheet"}]},
+    {"id": "RPM", "at": [22.54, 61.7], "kind": "output", "style": "socket", "side": "bottom", "functions": ["Tacho"], "optional": true, "notes": [{"level": "info", "text": {"tr": "Sarı tel, hız sinyali: her turda iki kez GND'ye çeker, kendisi gerilim vermez. Kartın pinini INPUT_PULLUP yap ve sayıyı ikiye böl.", "en": "The yellow wire, speed signal: it pulls to GND twice in each turn and gives no voltage of its own. Set the pin of the board to INPUT_PULLUP and divide the count by two."}, "source": "whitepaper"}, {"level": "caution", "text": {"tr": "En çok 5 mA taşır, LED bağlama. Bu programda fan döner ama hız sinyali oluşmaz.", "en": "It carries 5 mA at most, so do not connect an LED. In this program the fan turns but the speed signal is not made."}, "source": "whitepaper"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [20, 45], "color": "#17191b", "width": 4.2, "z": 3, "points": [[0, -6], [0, 3.6]]},
+    {"use": "cable", "at": [18.1, 50], "color": "#23272b", "width": 1.1, "z": 3, "points": [[0.8, -2.4], [-0.5, 2.6]]},
+    {"use": "cable", "at": [20, 50], "color": "#d0332a", "width": 1.1, "z": 3, "points": [[0, -2.4], [0, 2.6]]},
+    {"use": "cable", "at": [21.9, 50], "color": "#e8bf1f", "width": 1.1, "z": 3, "points": [[-0.8, -2.4], [0.5, 2.6]]},
+    {"use": "block", "id": "frame", "at": [20, 20], "w": 40, "h": 40, "tone": "#d8c3a2", "r": 2, "height": 10, "title": {"tr": "Çerçeve", "en": "Frame"}, "info": {"tr": "Köşelerinde 32 mm aralıklı dört vida deliği vardır. Kahverengi köşe lastikleri titreşimi keser; onlarla birlikte kalınlığı 12 mm olur.", "en": "In its corners are four screw holes 32 mm apart. The brown rubber pads at the corners stop vibration; with them it is 12 mm thick."}},
+    {"use": "disc", "at": [20, 20], "d": 38, "tone": "#2a2421", "height": 10.05},
+    {"use": "silk-path", "at": [20, 20], "w": 36, "h": 36, "fill": true, "color": "#83402f", "d": "M-2.48 -8.65Q-4.87 -12.05 -3.94 -17.05A17.5 17.5 0 0 1 7.94 -15.59Q3.14 -12.61 2.78 -8.56Z"},
+    {"use": "silk-path", "at": [20, 20], "w": 36, "h": 36, "fill": true, "color": "#7a372d", "d": "M5.22 -7.33Q6.39 -11.32 10.88 -13.71A17.5 17.5 0 0 1 17.14 -3.51Q11.82 -5.41 8.43 -3.16Z"},
+    {"use": "silk-path", "at": [20, 20], "w": 36, "h": 36, "fill": true, "color": "#83402f", "d": "M8.99 -0.49Q12.83 -2.07 17.50 -0.04A17.5 17.5 0 0 1 13.43 11.22Q11.60 5.87 7.73 4.62Z"},
+    {"use": "silk-path", "at": [20, 20], "w": 36, "h": 36, "fill": true, "color": "#7a372d", "d": "M5.99 6.72Q9.62 8.75 10.95 13.65A17.5 17.5 0 0 1 -0.39 17.50Q2.64 12.73 1.21 8.92Z"},
+    {"use": "silk-path", "at": [20, 20], "w": 36, "h": 36, "fill": true, "color": "#83402f", "d": "M-1.52 8.87Q-0.84 12.97 -3.85 17.07A17.5 17.5 0 0 1 -13.92 10.60Q-8.31 10.00 -6.22 6.51Z"},
+    {"use": "silk-path", "at": [20, 20], "w": 36, "h": 36, "fill": true, "color": "#7a372d", "d": "M-7.88 4.34Q-10.67 7.43 -15.75 7.63A17.5 17.5 0 0 1 -16.97 -4.28Q-13.00 -0.26 -8.96 -0.81Z"},
+    {"use": "silk-path", "at": [20, 20], "w": 36, "h": 36, "fill": true, "color": "#83402f", "d": "M-8.31 -3.45Q-12.46 -3.71 -15.79 -7.55A17.5 17.5 0 0 1 -7.24 -15.93Q-7.90 -10.32 -4.96 -7.51Z"},
+    {"use": "block", "at": [3.8, 3.8], "w": 7.6, "h": 7.6, "tone": "#70302a", "r": 2, "height": 12, "material": "rubber"},
+    {"use": "block", "at": [3.8, 36.2], "w": 7.6, "h": 7.6, "tone": "#70302a", "r": 2, "height": 12, "material": "rubber"},
+    {"use": "block", "at": [36.2, 3.8], "w": 7.6, "h": 7.6, "tone": "#70302a", "r": 2, "height": 12, "material": "rubber"},
+    {"use": "block", "at": [36.2, 36.2], "w": 7.6, "h": 7.6, "tone": "#70302a", "r": 2, "height": 12, "material": "rubber"},
+    {"use": "mounting-hole", "at": [4, 4], "d": 4.3},
+    {"use": "mounting-hole", "at": [4, 36], "d": 4.3},
+    {"use": "mounting-hole", "at": [36, 4], "d": 4.3},
+    {"use": "mounting-hole", "at": [36, 36], "d": 4.3},
+    {"use": "disc", "at": [20, 20], "d": 19, "tone": "#7d392e", "height": 10.1},
+    {"use": "silk-path", "at": [20, 20], "w": 16.4, "h": 16.4, "width": 0.3, "color": "#95503f", "d": "M-8.2 0A8.2 8.2 0 1 1 8.2 0A8.2 8.2 0 1 1 -8.2 0Z"},
+    {"use": "shaft", "id": "turning", "at": [20, 20], "d": 14, "tone": "#ffffff", "from": 10.1, "height": 10.6, "cross": true, "title": {"tr": "Pervanenin dönüşü", "en": "How the blades turn"}, "info": {"tr": "Bu çark pervanenin dönüşünü gösterir, gerçek fanda yoktur. Pervane 12 V ile dakikada 4500 tur atar; göz izleyebilsin diye çark burada yaklaşık 24 kat yavaş döner.", "en": "This wheel shows how the blades turn; the real fan has none. At 12 V they make 4500 turns a minute, so for your eye the wheel turns about 24 times slower here."}},
+    {"use": "block", "id": "plug", "at": [20, 57.4], "w": 8, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 4.5, "title": {"tr": "Üç delikli fiş", "en": "Plug with three holes"}, "info": {"tr": "Bilgisayar fanlarının üç uçlu fişidir. Deliklere jumper kablonun erkek ucu girer. Harfler yalnız bu çizimdedir.", "en": "The three-way plug of computer fans. The pin of a jumper wire fits into the holes. The letters are only in this drawing."}},
+    {"use": "header", "at": [20, 61.7], "cols": 3, "rows": 1, "kind": "female", "height": 4.5},
+    {"use": "silk-text", "at": [17.46, 58.6], "text": "−", "size": 1.5, "weight": 700, "color": "#e6e9eb"},
+    {"use": "silk-text", "at": [20, 58.6], "text": "+", "size": 1.5, "weight": 700, "color": "#ff7a6b"},
+    {"use": "silk-text", "at": [22.54, 58.6], "text": "S", "size": 1.5, "weight": 700, "color": "#f0cf4a"}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 8, "source": "datasheet", "where": "Electrical specifications, starting voltage 8 V"},
+    "supplyVoltsMax": {"value": 13.2, "source": "datasheet", "where": "Electrical specifications, max. operating voltage 13.2 V", "when": {"tr": "Çalışma geriliminin üst sınırı. Fan 12 V için yapılmıştır.", "en": "Upper edge of the working voltage. The fan is made for 12 V."}},
+    "supplyMilliamps": {"value": 50, "source": "datasheet", "where": "Electrical specifications, input current (max) 0.05 A", "when": {"tr": "12 V ile en çok. Tipik 22 mA.", "en": "At most, at 12 V. 22 mA is typical."}}
+  },
+  "works": {
+    "as": "motor",
+    "pins": {"plus": "VCC", "minus": "GND"},
+    "spins": [[7.9, 0], [8, 3000], [12, 4500]],
+    "source": "datasheet",
+    "where": "Performance specifications: 4500 rpm; electrical specifications: starting voltage 8 V. 3000 at 8 V is counted in proportion"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı teli 12 V kaynağın artısına, siyah teli eksisine bağla: fan sürekli döner.", "en": "Connect the red wire to plus of a 12 V supply and the black wire to minus: the fan runs all the time."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Isınınca açmak için siyah teli bir IRLZ44N'in D bacağına bağla. S bacağı GND'ye, G kartın pinine gider. O zaman hız teli doğru saymaz; hızı da ölçeceksen siyah teli değil, artı teli açıp kapat.", "en": "To switch it on when things get warm connect the black wire to D of an IRLZ44N. S goes to GND and G to a pin of the board. The speed wire does not count right then; to measure the speed as well, switch the plus wire on and off instead of the black one."}, "pins": ["GND"]},
+    {"text": {"tr": "Hızı okumak için sarı teli kesme girişi olan bir pine bağla ve bir saniyedeki vuruşları say. Vuruş × 30, dakikadaki tur sayısıdır.", "en": "To read the speed connect the yellow wire to a pin that can take interrupts and count the pulses in one second. Pulses × 30 is the number of turns a minute."}, "pins": ["RPM"]},
+    {"text": {"tr": "Hızını düşürmek için kutudan çıkan ara kabloyu kullan: 3700 tura iner. Bu üç telli fanda PWM teli yoktur.", "en": "To make it slower use the small adaptor cable from the box: it goes down to 3700 turns. This fan with three wires has no PWM wire."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "NF-A4x10 FLX, specifications, Noctua", "url": "https://www.noctua.at/en/products/nf-a4x10-flx/specifications", "accessed": "2026-12-31"},
+    {"id": "whitepaper", "title": "Noctua PWM specifications white paper, page 3, tachometer output signal", "url": "https://cdn.noctua.at/media/Noctua_PWM_specifications_white_paper.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Noctua specification: 40 x 40 x 10 mm, holes 32 mm apart, black, red and yellow wire on a 2510 three-way plug. Blades, hub, corner pads and colours: judged by eye from the product photo. The cable is 20 cm long in reality and drawn short. The white wheel in the middle and the signs on the plug are only in this drawing. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The maker's page was read in a web archive copy of June 2026. The speed at 8 V is worked out in proportion. The real fan turns counter-clockwise and stands still when plus and minus are swapped; the wheel here turns clockwise, or backwards when swapped. The speed signal is not calculated."
+  }
+}

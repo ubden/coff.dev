@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "hitec/hs-485hb",
+  "kind": "part",
+  "brand": "Hitec",
+  "name": "HS-485HB",
+  "title": {"tr": "Servo motor, sert plastik dişli (HS-485HB)", "en": "Servo motor with hard plastic gears (HS-485HB)"},
+  "category": "motor",
+  "summary": {"tr": "HS-422 ile aynı boydadır ama daha kuvvetlidir: 4,8 V ile 1 cm uzakta 4,8 kg tutar. Dişlileri Karbonite denen sert bir plastiktendir, mil üstte bir bilyalı rulmanla tutulur. Yürüyen robotların bacaklarına uygundur.", "en": "It has the size of the HS-422 but is stronger: at 4.8 V it holds 4.8 kg at 1 cm. The gears are of a hard plastic called Karbonite, and a ball bearing holds the shaft at the top. It suits the legs of walking robots."},
+  "aliases": ["HS-485HB", "HS485HB", "HS-485", "33485S", "Hitec servo", "Karbonite", "servo", "rulmanlı servo", "ball bearing servo", "robot bacağı", "walking robot"],
+  "size": [24, 75.9],
+  "pins": [
+    {"id": "GND", "at": [9.46, 74.3], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır.", "en": "The black wire. It goes to the minus of the servo supply and also to GND of the board."}, "source": "colours"}]},
+    {"id": "VCC", "at": [12, 74.3], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8-6 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Boşta dönerken 150 mA, zorlanıp dönemeyince 1200 mA çeker. Kartın 5 V pininden besleme, ayrı bir kaynak kullan.", "en": "The red wire. It draws 150 mA without a load and 1200 mA when it is blocked. Do not feed it from the 5 V pin of the board, use a separate supply."}, "source": "sheet"}]},
+    {"id": "Signal", "at": [14.54, 74.3], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Sarı kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler. Vuruş 3 V ile 5 V arasında olabilir.", "en": "The yellow wire. The board sends short pulses here, and the length of the pulse sets the angle. The pulse may be 3 V to 5 V high."}, "source": "city"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [10.7, 58.6], "color": "#1f2326", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [12, 58.6], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [13.3, 58.6], "color": "#e8c02a", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "block", "at": [12, 27.2], "w": 18.4, "h": 53.4, "tone": "#24272a", "r": 0.6, "height": 29.2},
+    {"use": "block", "at": [7.05, 3.1], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 29.3},
+    {"use": "block", "at": [16.95, 3.1], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 29.3},
+    {"use": "block", "at": [7.05, 51.3], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 29.3},
+    {"use": "block", "at": [16.95, 51.3], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 29.3},
+    {"use": "block", "id": "body", "at": [12, 27.2], "w": 20, "h": 40.8, "tone": "#24272a", "r": 0.9, "height": 36, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "Standart boy gövde. Karbonite dişliler sıradan plastikten daha geç aşınır ama metal kadar sağlam değildir.", "en": "A body of the standard size. Karbonite gears wear more slowly than normal plastic but are not as strong as metal."}},
+    {"use": "block", "at": [12, 27.2], "w": 17.6, "h": 38.4, "tone": "#2b2f33", "r": 1.6, "height": 36.1},
+    {"use": "disc", "at": [12, 37.3], "d": 13, "tone": "#303439", "height": 36.6},
+    {"use": "disc", "at": [12, 37.3], "d": 8.84, "tone": "#25282b", "height": 37},
+    {"use": "block", "at": [12, 18.8], "w": 13.6, "h": 12.5, "tone": "#d8b22c", "r": 0.4, "height": 36.2},
+    {"use": "silk-text", "at": [12, 21.4], "text": "HITEC", "size": 2.5, "weight": 700, "color": "#1b1d1f", "rot": 180},
+    {"use": "silk-text", "at": [12, 16.4], "text": "485HB", "size": 2.9, "weight": 700, "color": "#1b1d1f", "rot": 180},
+    {"use": "shaft", "id": "shaft", "at": [12, 37.3], "d": 5.9, "tone": "#e9e7df", "from": 37, "height": 41.9, "arm": 11, "title": {"tr": "Dişli mil ve kol", "en": "Toothed shaft and arm"}, "info": {"tr": "Mil 24 dişlidir. Kolu tak, sonra ortadaki vidayı sık; vidasız kol yük altında yerinden çıkar.", "en": "The shaft has 24 teeth. Push on the arm, then tighten the screw in the middle; without the screw the arm comes off under a load."}},
+    {"use": "block", "id": "plug", "at": [12, 67.7], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [12, 74.3], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "city", "where": "specifications, voltage range 4.8V - 6.0V"},
+    "supplyVoltsMax": {"value": 6, "source": "city", "where": "specifications, voltage range 4.8V - 6.0V", "when": {"tr": "Üst sınır. 5 V ya da 6 V bir kaynak uygundur, 7,4 V pil paketi fazladır.", "en": "The upper edge. A supply of 5 V or 6 V is fine, a 7.4 V battery pack is too much."}},
+    "supplyMilliamps": {"value": 150, "source": "city", "where": "specifications, current drain, no-load (4.8V) 150 mA; at 6 V 180 mA", "when": {"tr": "4,8 V ile, yüksüz dönerken. Yük arttıkça akım da artar.", "en": "At 4.8 V while it turns without a load. With a load it draws more."}},
+    "supplyMilliampsPeak": {"value": 1200, "source": "sheet", "where": "table, stall current 1000 mA at 4.8 V, 1200 mA at 6 V", "when": {"tr": "6 V ile, zorlanıp dönemediğinde. 4,8 V ile 1000 mA.", "en": "At 6 V when it is blocked and cannot turn. At 4.8 V it is 1000 mA."}}
+  },
+  "works": {
+    "as": "servo",
+    "pins": {"signal": "Signal"},
+    "levels": {"up": 2, "down": 1, "of": "volts"},
+    "turns": {"pulse": [553, 2425], "degrees": 190, "speed": 273},
+    "source": "city",
+    "where": "Max PWM signal range 553-2425 µs, max rotation 190°, 0.22 s for 60° at 4.8 V, pulse amplitude 3-5 V. The exact switching levels are not stated and are set as for the SG90"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu en az 1,5 A verebilen ayrı bir 5 V ile 6 V kaynağın artısına, siyah kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply that can give at least 1.5 A, and the black wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Sarı kabloyu kartın PWM verebilen bir pinine doğrudan bağla.", "en": "Connect the yellow wire straight to a pin of the board that can give PWM."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kütüphanede vuruş sınırını 553 ve 2425 olarak yaz. Daha kısa ya da daha uzun vuruşta motor sınıra dayanır, vızıldar ve ısınır.", "en": "Give the library the pulse limits 553 and 2425. With a shorter or longer pulse the motor pushes against its end stop, buzzes and gets hot."}, "pins": ["Signal"]},
+    {"text": {"tr": "Vuruş uzadıkça gerçek HS-485HB saat yönünde döner; buradaki çizimde kol ters yöne döner. Robotunda servo değiştirirsen yönü yeniden dene.", "en": "As the pulse gets longer a real HS-485HB turns clockwise; in the drawing here the arm turns the other way. If you change a servo in your robot, test the direction again."}, "pins": ["Signal"]}
+  ],
+  "sources": [
+    {"id": "city", "title": "HS-485HB servo, ServoCity (specifications)", "url": "https://www.servocity.com/hs-485hb-servo/", "accessed": "2026-12-31"},
+    {"id": "sheet", "title": "HS-485HB servo specifications v2.2, Hitec (PDF)", "url": "https://www.hiteccs.com/public/uploads/data_sheet/HRC_HS-485HB_Specsheetv2.2_1-1729891456.pdf", "accessed": "2026-12-31"},
+    {"id": "colours", "title": "Hobby servo tutorial, SparkFun (table of wire colours: Hitec black, red, yellow)", "url": "https://learn.sparkfun.com/tutorials/hobby-servo-tutorial/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Same housing size as the HS-422 of the same maker; measures taken from the HS-422 drawing on ServoCity, label from the photos of the HS-485HB. The 30 cm cable is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Current without a load: 150 mA at the seller, 180 mA in the sheet of the maker (both at 4.8 V). At how many volts the signal counts as 1 is not stated."
+  }
+}

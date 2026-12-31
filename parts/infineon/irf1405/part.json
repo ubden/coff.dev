@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "infineon/irf1405",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRF1405",
+  "title": {"tr": "N kanal MOSFET (IRF1405)", "en": "N-channel MOSFET (IRF1405)"},
+  "category": "semiconductor",
+  "summary": {"tr": "24 V'luk büyük motorlar için N kanallı MOSFET: 55 V'a dayanır ve açıkken yalnız 0,0053 Ω kalır. IRF1404'ün 24 V'ta daha çok pay bırakan kardeşidir. G'de 10 V ister.", "en": "An N-channel MOSFET for big 24 V motors: it survives 55 V and only 0.0053 Ω is left when it is open. It is the brother of the IRF1404 that leaves more room at 24 V. It wants 10 V at G."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "IRF1404", "IRF3205", "anahtar", "switch", "motor", "24 V", "otomotiv", "automotive", "yüksek akım", "high current", "IRF1405PbF", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V ya da 5 V tam açmaya yetmez. Üretici direncini yalnız 10 V için verir. 5 V ile yapılan bir deneme çalışıyor gibi görünebilir, ama MOSFET yarım açıktır ve ısınır.", "en": "3.3 V or 5 V is not enough to open it fully. The maker gives its resistance only for 10 V. A test with 5 V may seem to work, but the MOSFET is only half open and gets hot."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "24 V'luk bir kaynağı buraya doğrudan bağlama. G ile S arasında 20 V'tan fazlası MOSFET'i bozar.", "en": "Do not connect a 24 V supply straight to this leg. More than 20 V between G and S destroys the MOSFET."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRF1405"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Başlıktaki 169 A çipin değeridir. Üretici kılıf için 75 A sınırını koyar.", "en": "The 169 A in the headline belong to the chip. For the case the maker sets a limit of 75 A."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance, 0.0053 Ω max at VGS = 10 V, ID = 101 A", "when": {"tr": "G'de 10 V varken direnci en çok 0,0053 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With 10 V at G its resistance is 0.0053 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 75000, "source": "datasheet", "where": "page 2, notes: calculated continuous current based on maximum allowable junction temperature, package limitation current is 75 A", "when": {"tr": "Kesin üst sınırdır ve bunu çip değil bacaklar koyar; ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 10 A'i geçme.", "en": "The absolute upper edge, set by the legs and not by the chip, and only with a big heat sink. Without a heat sink do not go above 10 A."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 55 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 3, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate threshold voltage at ID = 250 µA: 2.0 V min, 4.0 V max; the middle of both", "when": {"tr": "Üretici 2 V ile 4 V arasını veriyor, bu ortası. Elindeki parçanınki arada herhangi bir değer olabilir.", "en": "The maker says between 2 V and 4 V, this is the middle. Yours can be anywhere in between."}},
+    "onOhms": {"value": 0.0046, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-resistance at VGS = 10 V, ID = 101 A, typ", "when": {"tr": "G'de 10 V varken tipik. En çok 0,0053 Ω.", "en": "Typical with 10 V at G. At most 0.0053 Ω."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "24 V'luk yükte G'nin gerilimini iki dirençle yarıya indir: 24 V → 10 kΩ → G ve G → 10 kΩ → S. G böylece 12 V alır.", "en": "With a 24 V load halve the voltage for G with two resistors: 24 V → 10 kΩ → G and G → 10 kΩ → S. G then gets 12 V."}, "pins": ["G", "S"]},
+    {"text": {"tr": "Kartın bunu açıp kapatması için: bir 2N2222A'nın C'si → G, E'si → GND, kartın pini → 1 kΩ → B'si. Pin 0 iken yük çalışır, 1 iken durur. Kart açılırken de yük çalışır, buna dikkat et.", "en": "To let the board switch it: C of a 2N2222A → G, its E → GND, board pin → 1 kΩ → its B. The load runs while the pin is 0 and stops while it is 1. It also runs while the board starts, so be careful."}, "pins": ["G"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motorun iki ucu arasına motorun akımını taşıyabilen bir diyot koy (3 A'e kadar 1N5408); çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Across a motor put a diode that can carry its current (1N5408 up to 3 A), with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,0053 Ω. 10 A için 0,53 W eder. 25 A için 3,3 W eder, soğutucu şarttır.", "en": "Work out the heat: current × current × 0.0053 Ω. For 10 A it is 0.53 W. For 25 A it is 3.3 W, and a heat sink is a must."}, "pins": ["D", "S"]},
+    {"text": {"tr": "Motor durunca bir süre üreteç gibi çalışır ve kaynağa akım geri basar. Pilden besle ya da kaynağın önüne bir diyot koy.", "en": "A stopping motor works as a generator for a moment and pushes current back into the supply. Feed it from a battery or put a diode in front of the supply."}, "pins": ["D"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRF1405PbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-20)", "url": "https://www.infineon.com/dgdl/irf1405pbf.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (leg order gate, drain, source, tab = drain) and page 8 (TO-220: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The advice on a motor that pushes current back is common knowledge. The 10 A without a heat sink are judged from 62 °C/W. At 5 V the sheet promises nothing. The circuit with resistors and an NPN is common practice, for slow switching."
+  }
+}

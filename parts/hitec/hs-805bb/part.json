@@ -1,0 +1,69 @@
+{
+  "format": 1,
+  "id": "hitec/hs-805bb",
+  "kind": "part",
+  "brand": "Hitec",
+  "name": "HS-805BB",
+  "title": {"tr": "Çok büyük servo (HS-805BB)", "en": "Very large servo (HS-805BB)"},
+  "category": "motor",
+  "summary": {"tr": "Sıradan bir servodan bir buçuk kat uzun, 152 gramlık servo. 6 V ile 1 cm uzakta 24,7 kg tutar. Büyük model araçların direksiyonunda ve ağır robot eklemlerinde kullanılır. Parmağını ezebilir, çalışırken uzak dur.", "en": "A servo of 152 grams, about one and a half times as long as a normal one. At 6 V it holds 24.7 kg at 1 cm. It is used in the steering of large model cars and in heavy robot joints. It can crush a finger, keep away while it moves."},
+  "aliases": ["HS-805BB", "HS805BB", "31805S", "mega servo", "Hitec servo", "büyük servo", "giant servo", "quarter scale servo", "25 kg", "yüksek tork", "high torque"],
+  "size": [33.9, 105.4],
+  "pins": [
+    {"id": "GND", "at": [14.41, 103.8], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır.", "en": "The black wire. It goes to the minus of the servo supply and also to GND of the board."}, "source": "colours"}]},
+    {"id": "VCC", "at": [16.95, 103.8], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8-6 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Boşta dönerken bile 700 mA çeker. Zorlanınca ne çektiği yazmaz; metal dişli kardeşi HS-805MG 6 A çeker. Kartın 5 V pininden besleme; kalın kablolu, güçlü ve ayrı bir kaynak kullan.", "en": "The red wire. It draws 700 mA even without a load. What it draws when blocked is not stated; its sister with metal gears, the HS-805MG, draws 6 A. Do not feed it from the 5 V pin of a board; use a strong, separate supply with thick wires."}, "source": "sister"}]},
+    {"id": "Signal", "at": [19.49, 103.8], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Sarı kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler. Vuruş 3 V ile 5 V arasında olabilir.", "en": "The yellow wire. The board sends short pulses here, and the length of the pulse sets the angle. The pulse may be 3 V to 5 V high."}, "source": "city"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [15.65, 88.1], "color": "#1f2326", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [16.95, 88.1], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [18.25, 88.1], "color": "#e8c02a", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "block", "at": [16.95, 41.95], "w": 29.5, "h": 82.9, "tone": "#24272a", "r": 0.6, "height": 46},
+    {"use": "block", "at": [8.05, 4.5], "w": 5, "h": 5, "tone": "#0d0f11", "r": 2.45, "height": 46.1},
+    {"use": "block", "at": [25.85, 4.5], "w": 5, "h": 5, "tone": "#0d0f11", "r": 2.45, "height": 46.1},
+    {"use": "block", "at": [8.05, 79.4], "w": 5, "h": 5, "tone": "#0d0f11", "r": 2.45, "height": 46.1},
+    {"use": "block", "at": [25.85, 79.4], "w": 5, "h": 5, "tone": "#0d0f11", "r": 2.45, "height": 46.1},
+    {"use": "block", "id": "body", "at": [16.95, 41.95], "w": 29.9, "h": 65.9, "tone": "#24272a", "r": 0.9, "height": 57, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "66 × 30 mm gövde. Dişliler kalın naylondandır, mil iki bilyalı rulmanla tutulur. Standart servo yuvalarına sığmaz.", "en": "A body of 66 × 30 mm. The gears are of thick nylon, and two ball bearings hold the shaft. It does not fit the holes made for standard servos."}},
+    {"use": "block", "at": [16.95, 41.95], "w": 27.5, "h": 63.5, "tone": "#2b2f33", "r": 1.6, "height": 57.1},
+    {"use": "disc", "at": [16.95, 60.5], "d": 19, "tone": "#303439", "height": 57.6},
+    {"use": "disc", "at": [16.95, 60.5], "d": 12.92, "tone": "#25282b", "height": 58},
+    {"use": "block", "at": [16.95, 30], "w": 20, "h": 20, "tone": "#c3262b", "r": 0.4, "height": 57.2},
+    {"use": "silk-text", "at": [16.95, 34], "text": "HITEC", "size": 3.8, "weight": 700, "color": "#ffffff", "rot": 180},
+    {"use": "silk-text", "at": [16.95, 26.6], "text": "HS-805BB", "size": 3.4, "weight": 700, "color": "#ffffff", "rot": 180},
+    {"use": "shaft", "id": "shaft", "at": [16.95, 60.5], "d": 10, "tone": "#e9e7df", "from": 58, "height": 64.7, "arm": 18, "title": {"tr": "Dişli mil ve kol", "en": "Toothed shaft and arm"}, "info": {"tr": "Mil 10 mm kalınlığında ve 15 dişlidir. Küçük servoların kolları buna uymaz.", "en": "The shaft is 10 mm thick and has 15 teeth. The arms of small servos do not fit it."}},
+    {"use": "block", "id": "plug", "at": [16.95, 97.2], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [16.95, 103.8], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "city", "where": "specifications, voltage range 4.8V - 6.0V"},
+    "supplyVoltsMax": {"value": 6, "source": "city", "where": "specifications, voltage range 4.8V - 6.0V", "when": {"tr": "Üst sınır. 5 V ya da 6 V bir kaynak uygundur, 7,4 V pil paketi fazladır.", "en": "The upper edge. A supply of 5 V or 6 V is fine, a 7.4 V battery pack is too much."}},
+    "supplyMilliamps": {"value": 700, "source": "city", "where": "specifications, current drain, no-load (4.8V) 700 mA; at 6 V 830 mA", "when": {"tr": "4,8 V ile, yüksüz dönerken. Yük arttıkça akım da artar.", "en": "At 4.8 V while it turns without a load. With a load it draws more."}}
+  },
+  "works": {
+    "as": "servo",
+    "pins": {"signal": "Signal"},
+    "levels": {"up": 2, "down": 1, "of": "volts"},
+    "turns": {"pulse": [556, 2420], "degrees": 199, "speed": 316},
+    "source": "city",
+    "where": "Max PWM signal range 556-2420 µs, max rotation 199°, 0.19 s for 60° at 4.8 V, pulse amplitude 3-5 V. The exact switching levels are not stated and are set as for the SG90"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu ayrı bir 5 V ile 6 V kaynağın artısına, siyah kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply, and the black wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Sarı kabloyu kartın PWM verebilen bir pinine doğrudan bağla. Sinyal kablosundan çok az akım geçer.", "en": "Connect the yellow wire straight to a pin of the board that can give PWM. Very little current flows through the signal wire."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kütüphanede vuruş sınırını 556 ve 2420 olarak yaz; kol bu aralıkta 199 derece döner. Vuruş uzadıkça gerçek HS-805BB saat yönünde döner; buradaki çizimde kol ters yöne döner.", "en": "Give the library the pulse limits 556 and 2420; the arm turns 199 degrees over this range. As the pulse gets longer a real HS-805BB turns clockwise; in the drawing here the arm turns the other way."}, "pins": ["Signal"]},
+    {"text": {"tr": "Önce gövdeyi dört vidayla sıkıca tuttur. Boşta duran servo, kol dönerken kendisi savrulur.", "en": "First fix the body firmly with four screws. A loose servo throws itself around when the arm turns."}},
+    {"text": {"tr": "İlk denemede kola yük bağlama ve elini uzak tut. Program açılınca kol birden döner.", "en": "In the first test put no load on the arm and keep your hand away. When the program starts the arm turns suddenly."}}
+  ],
+  "sources": [
+    {"id": "city", "title": "HS-805BB servo, stock rotation, ServoCity (specifications and dimension drawing)", "url": "https://www.servocity.com/hs-805bb-servo/", "accessed": "2026-12-31"},
+    {"id": "colours", "title": "Hobby servo tutorial, SparkFun (table of wire colours: Hitec black, red, yellow)", "url": "https://learn.sparkfun.com/tutorials/hobby-servo-tutorial/all", "accessed": "2026-12-31"},
+    {"id": "sister", "title": "HS-805MG servo specifications v2.2, Hitec Commercial Solutions (PDF, the same servo with metal gears)", "url": "https://www.hiteccs.com/public/uploads/data_sheet/HCS_HS-805MG_Specsheetv2.2_1-1729894776.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Dimension drawing on the ServoCity page: body 65.9 x 29.9 mm, 82.9 mm over the ears, holes 74.9 x 17.8 mm, shaft 18.9 mm from the hole, underside of the ears at 42 mm, 59.3 mm to the top of the round part. Width of the ears and label: judged from the photos. The twisted cable is drawn straight and short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The stall current of the BB model is not stated, so no peak is given; the sheet of the metal gear model says 4.8 A at 4.8 V and 6 A at 6 V. At how many volts the signal counts as 1 is not stated."
+  }
+}

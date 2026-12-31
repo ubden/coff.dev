@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "diotec/sb160",
+  "kind": "part",
+  "brand": "Diotec",
+  "name": "SB160",
+  "title": {"tr": "Schottky diyot 1 A (SB160)", "en": "Schottky diode 1 A (SB160)"},
+  "category": "semiconductor",
+  "summary": {"tr": "60 V'a dayanan 1 A'lik Schottky diyot. 1N5819'un 40 V'unun az kaldığı 24 V'luk devrelerde onun yerini alır: LED şeridi kısan devrelerde ve küçük gerilim düşürücülerde.", "en": "A 1 A Schottky diode that survives 60 V. It takes the place of a 1N5819 in 24 V circuits, where 40 V leave too little room: in LED dimmers and small step-down converters."},
+  "aliases": ["diyot", "diode", "Schottky", "SB120", "SB140", "SB150", "SB1100", "1N5819", "DO-15", "DO-41", "24 V", "buck", "LED"],
+  "size": [13.9, 3.4],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.7], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [13.3, 1.7], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla kalındır; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too thick for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.6, 1.7], "to": [3.48, 0], "width": 0.8},
+    {"use": "leg", "at": [13.3, 1.7], "to": [-3.48, 0], "width": 0.8},
+    {"use": "block", "id": "body", "at": [6.95, 1.7], "w": 6.3, "h": 3, "tone": "#24272b", "r": 0.4, "height": 3, "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N5819'dan biraz kalın siyah bir gövde. Başka üreticilerin SB160'ı biraz daha ince olabilir.", "en": "A black body a little thicker than a 1N5819. The SB160 of other makers may be a little thinner."}},
+    {"use": "block", "at": [8.9, 1.7], "w": 0.9, "h": 3, "tone": "#c3c8ce", "r": 0.08, "height": 3.02}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.7, "source": "datasheet", "where": "page 2, forward voltage at IF = 1.0 A, SB150, SB160, max", "when": {"tr": "İçinden 1 A geçerken en çok. SB120 ile SB140 arası 0,5 V'ta kalır.", "en": "At most, while 1 A flows. The types SB120 to SB140 stay at 0.5 V."}},
+    "forwardMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, max. average forward rectified current at TA = 75 °C, legs 10 mm from the case at ambient temperature", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, repetitive peak reverse voltage, SB160", "when": {"tr": "Kesin üst sınırdır. SB140 40 V'a, SB1100 100 V'a dayanır.", "en": "The absolute upper edge. An SB140 survives 40 V, an SB1100 100 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motorun iki ucu arasına ters bağla: K → artı uç, A → öbür uç. 24 V'luk küçük motorlarda da 60 V'luk sınırı rahat yeter.", "en": "Connect it backwards across the motor: K → plus end, A → the other end. Its limit of 60 V is plenty for small 24 V motors too."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Besleme 12 V ya da daha azsa 1N5817 veya 1N5819 seç; daha az gerilim yer.", "en": "With a supply of 12 V or less choose a 1N5817 or 1N5819; they eat less voltage."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kapalıyken de biraz sızdırır: 60 V'ta en çok 0,5 mA, sıcakken 5 mA. Pille çalışan devrede bunu unutma.", "en": "It leaks a little even when closed: 0.5 mA at most at 60 V, 5 mA when hot. Do not forget this in a battery circuit."}, "pins": ["K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SB120 to SB1100 Schottky barrier rectifier diodes datasheet, Diotec Semiconductor (version 2026-08-13)", "url": "https://diotec.com/request/datasheet/sb120.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Diotec datasheet, page 2 (~DO-15: body 6.3 mm long and 3 mm thick, wire 0.8 mm, band at the cathode). The legs are drawn 12.7 mm apart (five breadboard holes), in reality they are longer and get bent. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The leakage current (page 2, 0.5 mA at 25 °C and 5 mA at 100 °C) has no limit name in the app. The uses are common practice."
+  }
+}

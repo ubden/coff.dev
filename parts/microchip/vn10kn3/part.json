@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "microchip/vn10kn3",
+  "kind": "part",
+  "brand": "Microchip",
+  "name": "VN10KN3",
+  "title": {"tr": "Küçük MOSFET (VN10KN3)", "en": "Small MOSFET (VN10KN3)"},
+  "category": "semiconductor",
+  "summary": {"tr": "2N7000 ile aynı işi gören eski ve bilinen küçük N kanallı MOSFET (60 V). Tek bir röle, buzzer ya da birkaç LED içindir. Üretici direncini 5 V için de verir, yani 5 V'luk pin onu açar.", "en": "An old and well-known small N-channel MOSFET (60 V) that does the job of a 2N7000. It is for one relay, a buzzer or a few LEDs. The maker gives its resistance for 5 V too, so a 5 V pin opens it."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "VN10K", "VN10KN3-G", "VN10KM", "VN10LP", "2N7000", "BS170", "röle", "relay", "anahtar", "switch", "5 V", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "S", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "BS170'in yerine aynı yönde takma: onda soldan sağa D, G, S vardır, burada S, G, D. Ters takılırsa yük hiç kapanmaz.", "en": "Do not put it in place of a BS170 the same way round: that one has D, G, S from left to right, this one S, G, D. The wrong way round the load never switches off."}, "source": "bs170"}]},
+    {"id": "G", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, gate-to-source voltage ±30 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V'a güvenme: açılmaya 2,5 V'ta başlayan parçalar da vardır ve üretici 3,3 V için değer vermez.", "en": "Do not count on 3.3 V: some parts only start to open at 2.5 V, and the maker gives no value for 3.3 V."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Statik elektrik bu bacağı bozabilir. Parçayı tutmadan önce topraklı bir metale dokun.", "en": "Static electricity can destroy this leg. Touch grounded metal before you pick the part up."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["VN10", "K"], "reach": 4, "title": {"tr": "MOSFET gövdesi (düz yüz)", "en": "MOSFET body (flat side)"}, "info": {"tr": "Yanında metal sırtı yoktur; ısıyı yalnız gövdesi ve bacakları atar.", "en": "It has no metal back; only the body and the legs get rid of the heat."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 5, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-state resistance, 7.5 Ω max at VGS = 5 V, ID = 200 mA", "when": {"tr": "Üreticinin değer verdiği en düşük gerilim: 5 V'ta en çok 7,5 Ω. 10 V'ta 5 Ω'a iner.", "en": "The lowest voltage the maker gives a value for: 7.5 Ω at most at 5 V. At 10 V it falls to 5 Ω."}},
+    "switchMilliampsMax": {"value": 310, "source": "datasheet", "where": "page 3, Thermal Characteristics, continuous drain current, TO-92", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir. 200 mA'in altında kal.", "en": "The absolute upper edge, not a working value. Stay below 200 mA."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 60 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 1.65, "source": "datasheet", "where": "page 2, Electrical Characteristics, gate threshold voltage at ID = 1 mA: 0.8 V min, 2.5 V max; the middle of both", "when": {"tr": "Üretici 0,8 V ile 2,5 V arasını veriyor, bu ortası. Elindeki parçanınki arada herhangi bir değer olabilir.", "en": "The maker says between 0.8 V and 2.5 V, this is the middle. Yours can be anywhere in between."}},
+    "onOhms": {"value": 7.5, "source": "datasheet", "where": "page 2, Electrical Characteristics, static drain-to-source on-state resistance at VGS = 5 V, ID = 200 mA, max", "when": {"tr": "En çok: G'de 5 V varken, 0,2 A geçerken.", "en": "At most: with 5 V at G, while 0.2 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: S, G, D.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: S, G, D."}, "pins": ["S", "G", "D"]},
+    {"text": {"tr": "Kartın pinini G'ye bağla. G ile S arasına da 10 kΩ koy: kart açılırken pin boşta kalınca MOSFET kendiliğinden açılmasın.", "en": "Connect the board pin to G. Also put 10 kΩ between G and S, so that the MOSFET stays off while the board starts and its pin is floating."}, "pins": ["G", "S"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Röle ya da motorun iki ucu arasına bir 1N4148 ya da 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Put a 1N4148 or a 1N4007 across a relay or a motor, with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Üstünde kalan gerilimi hesapla: 100 mA × 7,5 Ω = en çok 0,75 V. 5 V'luk röleye bu yüzden 4,25 V kalabilir; röle çekmezse TN0604N3 dene.", "en": "Work out the voltage it keeps: 100 mA × 7.5 Ω = 0.75 V at most. A 5 V relay may then get only 4.25 V; if it does not pull in, try a TN0604N3."}, "pins": ["D", "S"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "VN10K N-channel enhancement-mode vertical DMOS FET datasheet, Microchip (DS20005983A, 2021)", "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/APID/ProductDocuments/DataSheets/VN10K-N-Channel-Enhancement-Mode-Vertical-DMOS-FET-Data-Sheet-20005983A.pdf", "accessed": "2026-12-31"},
+    {"id": "bs170", "title": "BS170, MMBF170 N-channel enhancement mode MOSFET datasheet, onsemi (MMBF170/D, Rev. 9, February 2026)", "url": "https://www.onsemi.com/pdf/datasheet/mmbf170-d.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Microchip datasheet, page 6 (Table 3-1, legs: 1 source, 2 gate, 3 drain) and page 9 (TO-92 case, legs 1.27 mm apart where they leave the body). They are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The print on the body is simplified. The sheet gives no typical resistance. The 200 mA are our judgement from 132 °C/W and 7.5 Ω. The 10 kΩ are common practice."
+  }
+}

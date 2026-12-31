@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/bat48",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "BAT48",
+  "title": {"tr": "Küçük Schottky diyot (BAT48)", "en": "Small Schottky diode (BAT48)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Küçük cam gövdede 350 mA taşıyan Schottky diyot (40 V). Küçük bir güneş panelinden pile giden hatta kullanılır: 50 mA'de en çok 0,5 V düşürür ve gece pilin panele boşalmasını önler.", "en": "A Schottky diode in a small glass body that carries 350 mA (40 V). It is used between a small solar panel and a battery: at 50 mA it drops 0.5 V at most and keeps the battery from emptying into the panel at night."},
+  "aliases": ["diyot", "diode", "Schottky", "BAT85", "BAT43", "BAT42", "BAT48RL", "DO-35", "güneş paneli", "solar panel", "pil", "battery", "ters akım"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki siyah çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The black band on the glass marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "BAT85 ve BAT43 ile aynı görünür; bu en çok akım taşıyanıdır.", "en": "It looks the same as a BAT85 and a BAT43; this one carries the most current."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.5, "source": "datasheet", "where": "page 3, static electrical characteristics, forward voltage drop at IF = 50 mA, max", "when": {"tr": "İçinden 50 mA geçerken en çok. 10 mA'de 0,4 V, 200 mA'de 0,75 V.", "en": "At most, while 50 mA flow. It is 0.4 V at 10 mA and 0.75 V at 200 mA."}},
+    "forwardMilliampsMax": {"value": 350, "source": "datasheet", "where": "page 2, absolute ratings, continuous forward current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "reverseVoltsMax": {"value": 40, "source": "datasheet", "where": "page 2, absolute ratings, repetitive peak reverse voltage", "when": {"tr": "Kesin üst sınırdır. 24 V'luk sistemde payı azdır.", "en": "The absolute upper edge. In a 24 V system that leaves little room."}},
+    "forwardMilliamps": {"value": 50, "source": "datasheet", "where": "page 3, forward voltage drop at IF = 50 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the black band is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Güneş paneli → pil: panelin artısı → A, K → pilin artısı, eksiler birleşir. Gündüz akım pile gider, gece geri dönemez.", "en": "Solar panel → battery: plus of the panel → A, K → plus of the battery, the minus sides are joined. By day the current goes into the battery, at night it cannot come back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Panel, pilin geriliminden en az 0,5 V fazlasını vermeli. 4,8 V'luk NiMH pil paketi için 6 V'luk panel uygundur; lityum pil için mutlaka şarj devresi kullan.", "en": "The panel must give at least 0.5 V more than the battery. For a 4.8 V NiMH pack a 6 V panel fits; for a lithium battery always use a charger circuit."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Schottky diyot kapalıyken de azıcık sızdırır: 40 V'ta en çok 25 µA. Aylarca bekleyen pilde bunu hesaba kat.", "en": "A Schottky diode leaks a little even when closed: 25 µA at most at 40 V. Keep that in mind for a battery that waits for months."}, "pins": ["K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BAT48 small signal Schottky diode datasheet, STMicroelectronics (Doc ID 12634, Rev. 2, July 2011)", "url": "https://www.st.com/resource/en/datasheet/bat48.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ST datasheet: page 6, Table 8 (DO-35: glass 3.05 to 4.50 mm long and 1.53 to 2.00 mm thick, wire 0.46 to 0.56 mm). The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The band at the cathode is shown on page 1; that it is black is judged from other glass diodes. The solar circuit and the voltages of batteries are common knowledge. That it carries the most current is a comparison with the Vishay sheets of BAT85S and BAT43."
+  }
+}

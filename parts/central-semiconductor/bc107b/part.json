@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "central-semiconductor/bc107b",
+  "kind": "part",
+  "brand": "Central Semiconductor",
+  "name": "BC107B",
+  "title": {"tr": "NPN transistör (BC107B)", "en": "NPN transistor (BC107B)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Küçük metal kutulu klasik NPN transistör. 1960'lardan beri radyo ve ses devrelerinde kullanılır; plastik BC547B bugün aynı işi yapar. Eski bir devreyi onarırken ya da eski bir şemayı kurarken işine yarar.", "en": "The classic NPN transistor in a small metal can. It has been used in radio and sound circuits since the 1960s; the plastic BC547B does the same job today. It helps when you repair an old circuit or build from an old diagram."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "BC107", "BC107A", "BC108", "BC109", "BC108C", "BC109C", "BC547B", "metal kutu", "metal can", "radyo", "radio", "yükselteç", "amplifier", "TO-18"],
+  "size": [6.3, 11.15],
+  "pins": [
+    {"id": "E", "at": [0.61, 10.85], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]},
+    {"id": "B", "at": [3.15, 10.85], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.69, 10.85], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Metal kutunun kendisi de C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal can itself is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.88, 3.75], "to": [0, 2.6], "width": 0.45},
+    {"use": "leg", "at": [4.42, 3.75], "to": [0, 2.6], "width": 0.45},
+    {"use": "leg", "at": [1.88, 6.35], "to": [-1.27, 1.2], "width": 0.45},
+    {"use": "leg", "at": [4.42, 6.35], "to": [1.27, 1.2], "width": 0.45},
+    {"use": "leg", "at": [0.61, 7.55], "to": [0, 3.3], "width": 0.45},
+    {"use": "leg", "at": [3.15, 4.45], "to": [0, 6.4], "width": 0.45},
+    {"use": "leg", "at": [5.69, 7.55], "to": [0, 3.3], "width": 0.45},
+    {"use": "silk-path", "at": [3.15, 3.15], "w": 6.2, "h": 6.2, "d": "M-2.12 -1.41L-2.66 -1.96L-1.96 -2.66L-1.41 -2.12z", "fill": true, "color": "#a9afb5"},
+    {"use": "disc", "at": [3.15, 3.15], "d": 5.6, "tone": "#a9afb5", "height": 0.5, "material": "metal"},
+    {"use": "disc", "id": "body", "at": [3.15, 3.15], "d": 4.75, "tone": "#c3c8cd", "height": 4.8, "material": "metal", "title": {"tr": "Metal kutu (üstten)", "en": "Metal can (from above)"}, "info": {"tr": "Kenarındaki çıkıntı E'yi gösterir. Metal kutu C'ye bağlıdır; yan yana duran iki transistörün kutuları birbirine değmesin.", "en": "The tab at the rim shows E. The metal can is connected to C; the cans of two transistors side by side must not touch."}},
+    {"use": "silk-text", "at": [3.15, 2.47], "text": "BC", "size": 1.05, "weight": 600, "color": "#3a3f45"},
+    {"use": "silk-text", "at": [3.15, 3.83], "text": "107B", "size": 1.05, "weight": 600, "color": "#3a3f45"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 200, "source": "datasheet", "where": "page 1, Maximum Ratings, continuous collector current", "when": {"tr": "Kesin üst sınırdır. B'de 1 kΩ varken 5 V'luk kartta 40 mA'e, 3,3 V'luk kartta 25 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 1 kΩ at B it opens fully up to 40 mA from a 5 V board and up to 25 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 45, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BC107", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.6, "source": "datasheet", "where": "page 1, Maximum Ratings, power dissipation", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 200, "source": "datasheet", "where": "page 1, Electrical Characteristics, hFE at VCE = 5.0 V, IC = 2.0 mA, group B, min", "when": {"tr": "2 mA geçerken en az bu kadar. Kimi parçada 450'ye kadar çıkar.", "en": "At least this much while 2 mA flow. Some parts reach 450."}},
+    "baseVolts": {"value": 0.62, "source": "datasheet", "where": "page 1, Electrical Characteristics, VBE(on) at VCE = 5.0 V, IC = 2.0 mA: 0.55 V min, 0.70 V max; about the middle of both", "when": {"tr": "2 mA geçerken: üretici 0,55 V ile 0,70 V arasını veriyor, bu ortasıdır.", "en": "While 2 mA flow: the maker says between 0.55 V and 0.70 V, this is the middle."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yukarıdan bak: kenardaki küçük metal çıkıntı E'nin yanındadır. Çıkıntı sol üstteyken bacaklar soldan sağa E, B, C'dir.", "en": "Look from above: the small metal tab at the rim is next to E. With the tab at the top left the legs are E, B, C from left to right."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ direnç → B. Bu direnç, kartın pininden çıkan akımı 5 mA'in altında tutar.", "en": "Board pin → 1 kΩ resistor → B. This resistor keeps the current from the board pin below 5 mA."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Yükü artı besleme ile C arasına koy. LED için: artı → 330 Ω → LED'in uzun bacağı, kısa bacak → C.", "en": "Put the load between the plus supply and C. For an LED: plus → 330 Ω → long leg of the LED, short leg → C."}, "pins": ["C"]},
+    {"text": {"tr": "Eski şemalarda BC107, BC108 ve BC109 geçer. BC108 ile BC109 yalnız 25 V'a dayanır; BC109 en az hışırtı yapandır, mikrofon girişine konur.", "en": "Old diagrams name BC107, BC108 and BC109. BC108 and BC109 survive only 25 V; the BC109 hisses the least and is put at the microphone input."}},
+    {"text": {"tr": "Yerine BC547B takacaksan bacaklara dikkat et: onun plastik gövdesinde sıra soldan sağa C, B, E'dir.", "en": "If you put a BC547B in its place watch the legs: in its plastic body the order is C, B, E from left to right."}, "pins": ["E", "B", "C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BC107, BC108, BC109 series silicon NPN transistors datasheet, Central Semiconductor (R1, 16-August-2012)", "url": "https://my.centralsemi.com/datasheets/BC107.PDF", "accessed": "2026-12-31"},
+    {"id": "bc550", "title": "BC546, BC547, BC548, BC549, BC550 NPN epitaxial silicon transistor datasheet, onsemi (BC550/D, Rev. 6, February 2026)", "url": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Central Semiconductor datasheet, page 2 (TO-18: rim 5.31 to 5.84 mm, can 4.52 to 4.95 mm wide and 4.32 to 5.33 mm high, legs on a circle of 2.54 mm; lead 1 emitter next to the tab, 2 base, 3 collector). Seen from above, with the legs bent to 2.54 mm in one row. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 40 and 25 mA are worked out with the ratio 10 of load to base current. The 0.6 W and the 25 V are on page 1, the noise (4 dB at most for the BC109, 10 dB for the others) is on page 2. The history is common knowledge."
+  }
+}

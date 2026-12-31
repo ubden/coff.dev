@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "same-sky/cms-40504n-l152",
+  "kind": "part",
+  "brand": "Same Sky",
+  "name": "CMS-40504N-L152",
+  "title": {"tr": "Hoparlör (4 Ω, 2 W)", "en": "Speaker (4 Ω, 2 W)"},
+  "category": "sound",
+  "summary": {"tr": "40 mm çapında, yalnız 5 mm kalınlığında, kabloları hazır hoparlör. 4 Ω olduğu için aynı gerilimde 8 Ω'luk hoparlörün iki katı güç alır ve daha yüksek ses verir; kablosuz hoparlör ya da konuşan saat gibi pilli projelerde işe yarar.", "en": "A speaker 40 mm wide and only 5 mm deep that comes with wires. With 4 Ω it takes twice the power of an 8 Ω speaker at the same voltage and is louder; handy in battery projects such as a wireless speaker or a talking clock."},
+  "aliases": ["hoparlör", "speaker", "4 ohm", "4R", "2 W", "3W 4 ohm", "ses", "sound", "müzik", "loudspeaker", "CMS-40504N", "40 mm", "DFPlayer hoparlör"],
+  "size": [53.8, 53.5],
+  "pins": [
+    {"id": "+", "at": [25.63, 53.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Speaker +"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. 5 V'luk pinde 5 ÷ 4 = 1,25 A akım isterdi; bu, bir pinin verebileceğinin çok üstündedir. Araya yükselteç ya da transistör koy.", "en": "Never connect it straight to a board pin. At 5 V it would ask for 5 ÷ 4 = 1.25 A, far more than a pin can give. Put an amplifier or a transistor in between."}, "source": "datasheet"}, {"level": "info", "text": {"tr": "Kırmızı kablo artıdır. Tek hoparlörde iki ucun yerini değiştirmen sesi bozmaz; iki hoparlör kullanıyorsan ikisini aynı yönde bağla.", "en": "The red wire is plus. With one speaker you may swap the ends; with two speakers connect both the same way round."}, "source": "datasheet"}]},
+    {"id": "-", "label": "−", "at": [28.17, 53.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Speaker −"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. 5 V'luk pinde 5 ÷ 4 = 1,25 A akım isterdi; bu, bir pinin verebileceğinin çok üstündedir. Araya yükselteç ya da transistör koy.", "en": "Never connect it straight to a board pin. At 5 V it would ask for 5 ÷ 4 = 1.25 A, far more than a pin can give. Put an amplifier or a transistor in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [24.6, 37], "points": [[0, 0], [-1.6, 6], [1.03, 11], [1.03, 14.9]], "color": "#c8382f", "width": 1.3},
+    {"use": "cable", "at": [29.2, 37], "points": [[0, 0], [1.6, 6], [-1.03, 11], [-1.03, 14.9]], "color": "#26292d", "width": 1.3},
+    {"use": "silk-path", "at": [26.9, 20], "w": 53.8, "h": 20, "d": "M-26.9 0C-26.9 -4 -23 -4.6 -20 -5.6L-14 -10H14L20 -5.6C23 -4.6 26.9 -4 26.9 0C26.9 4 23 4.6 20 5.6L14 10H-14L-20 5.6C-23 4.6 -26.9 4 -26.9 0Z", "fill": true, "color": "#aeb4ba"},
+    {"use": "disc", "at": [26.9, 20], "d": 40, "tone": "#aeb4ba", "height": 1.5, "material": "metal"},
+    {"use": "disc", "at": [26.9, 20], "d": 38.8, "tone": "#3a3e43", "height": 3},
+    {"use": "disc", "id": "cone", "at": [26.9, 20], "d": 35.8, "tone": "#24272b", "height": 4, "title": {"tr": "Zar (koni)", "en": "Cone"}, "info": {"tr": "Bobinden akım geçince bu ince plastik zar öne arkaya hareket eder ve ses çıkarır. Üstündeki kıvrımlar rahat hareket etsin diyedir. Parmağınla bastırma.", "en": "When current flows through the coil this thin plastic cone moves to and fro and makes the sound. The folds in it let it move freely. Do not press it with a finger."}},
+    {"use": "silk-path", "at": [26.9, 20], "w": 32, "h": 32, "width": 0.35, "color": "#454a51", "d": "M9.00 0.00Q12.91 1.56 14.61 6.52 M8.69 2.33Q12.06 4.84 12.42 10.08 M7.79 4.50Q10.40 7.80 9.39 12.95 M6.36 6.36Q8.03 10.23 5.72 14.94 M4.50 7.79Q5.11 11.96 1.65 15.91 M2.33 8.69Q1.84 12.87 -2.52 15.80 M0.00 9.00Q-1.56 12.91 -6.52 14.61 M-2.33 8.69Q-4.84 12.06 -10.08 12.42 M-4.50 7.79Q-7.80 10.40 -12.95 9.39 M-6.36 6.36Q-10.23 8.03 -14.94 5.72 M-7.79 4.50Q-11.96 5.11 -15.91 1.65 M-8.69 2.33Q-12.87 1.84 -15.80 -2.52 M-9.00 0.00Q-12.91 -1.56 -14.61 -6.52 M-8.69 -2.33Q-12.06 -4.84 -12.42 -10.08 M-7.79 -4.50Q-10.40 -7.80 -9.39 -12.95 M-6.36 -6.36Q-8.03 -10.23 -5.72 -14.94 M-4.50 -7.79Q-5.11 -11.96 -1.65 -15.91 M-2.33 -8.69Q-1.84 -12.87 2.52 -15.80 M-0.00 -9.00Q1.56 -12.91 6.52 -14.61 M2.33 -8.69Q4.84 -12.06 10.08 -12.42 M4.50 -7.79Q7.80 -10.40 12.95 -9.39 M6.36 -6.36Q10.23 -8.03 14.94 -5.72 M7.79 -4.50Q11.96 -5.11 15.91 -1.65 M8.69 -2.33Q12.87 -1.84 15.80 2.52"},
+    {"use": "disc", "at": [26.9, 20], "d": 15.6, "tone": "#2b2f34", "height": 4.6},
+    {"use": "disc", "at": [26.9, 20], "d": 6, "tone": "#3b4047", "height": 5},
+    {"use": "mounting-hole", "at": [3.25, 20], "d": 3.3},
+    {"use": "mounting-hole", "at": [50.55, 20], "d": 3.3},
+    {"use": "leg", "at": [25.63, 51.7], "to": [0, 1.5]},
+    {"use": "leg", "at": [28.17, 51.7], "to": [0, 1.5]}
+  ],
+  "limits": {
+    "coilOhms": {"value": 4, "source": "datasheet", "where": "page 1, Specifications, impedance at 2.0 kHz: 4 Ω (3.4 to 4.6 Ω)", "when": {"tr": "Ses çalarken. Doğru akımda biraz daha azdır.", "en": "While it plays a sound. A little less with a steady current."}},
+    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 1, Specifications, input power: 2.0 W typical, 2.5 W maximum (60 s on, 120 s off, 10 cycles)", "when": {"tr": "Sürekli çalışırken. 2,5 W'a yalnız 1 dakika açık, 2 dakika kapalı çalışırken dayanır.", "en": "For steady use. It survives 2.5 W only with 1 minute on and 2 minutes off."}}
+  },
+  "guide": [
+    {"text": {"tr": "Hazır kabloları kullan: kırmızı artı, siyah eksidir. Uçları incedir, delikli tahtaya takmadan önce lehimle ya da bir bağlantı ucu ekle.", "en": "Use the wires that are on it: red is plus, black is minus. Their ends are thin; tin them or add a plug before you push them into a breadboard."}, "pins": ["+", "-"]},
+    {"text": {"tr": "MP3 çalmak için iki kablosunu DFPlayer Mini'nin SPK_1 ve SPK_2 pinlerine bağla. Bu iki pinin hiçbirini GND'ye bağlama.", "en": "To play MP3 files connect its two wires to SPK_1 and SPK_2 of a DFPlayer Mini. Connect neither of these two pins to GND."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Yükseltecin en az kaç ohm istediğine bak. \"En az 8 Ω\" yazıyorsa bu hoparlörü tek başına bağlama; ondan iki tanesini arka arkaya bağlarsan 8 Ω eder.", "en": "Look up the lowest resistance your amplifier allows. If it says \"8 Ω or more\" do not connect this speaker alone; two of them one after the other make 8 Ω."}},
+    {"text": {"tr": "Yalnız ton için: 5 V → 100 Ω → hoparlör → NPN transistörün C bacağı, E → GND, kartın pini → 1 kΩ → B. İki ucu arasına da bir 1N4148 koy, çizgili ucu artıya gelsin.", "en": "For plain tones: 5 V → 100 Ω → speaker → leg C of an NPN transistor, E → GND, board pin → 1 kΩ → B. Put a 1N4148 across its ends too, with the line towards plus."}, "pins": ["+", "-"]},
+    {"text": {"tr": "Boşta duran hoparlörün sesi cılızdır. Kenarlarını bir kutunun deliğine kapatacak biçimde vidala, ses belirgin biçimde artar.", "en": "A speaker lying free sounds thin. Screw it over a hole in a box so that its rim closes the hole; the sound grows clearly."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "CMS-40504N-L152 speaker series datasheet, Same Sky (5 February 2025)", "url": "https://www.sameskydevices.com/product/resource/cms-40504n-l152.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Same Sky datasheet, page 2, drawing \"wire leads, no connector\": frame 40 mm wide and 5 mm deep, fixing ears 47.3 mm apart with holes of 3.3 mm, 53.8 mm over all, cone 35.8 mm, red wire plus, black wire minus. The wires are 152 mm long and leave the frame at the side; here they are short and drawn below. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "That a speaker in a box is louder and the 100 Ω circuit are general knowledge, not from this sheet. With 100 Ω about 48 mA flows (worked out). The names SPK_1 and SPK_2 are those of the DFPlayer Mini file."
+  }
+}

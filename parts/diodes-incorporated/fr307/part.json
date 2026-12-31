@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "diodes-incorporated/fr307",
+  "kind": "part",
+  "brand": "Diodes Incorporated",
+  "name": "FR307",
+  "title": {"tr": "Hızlı diyot 3 A (FR307)", "en": "Fast diode 3 A (FR307)"},
+  "category": "semiconductor",
+  "summary": {"tr": "3 A taşıyan, 1000 V'a dayanan hızlı diyot. PWM ile sürülen orta boy bir motorun ya da selenoidin yanında 1N5408'den daha serin çalışır, çünkü daha çabuk kapanır.", "en": "A fast diode that carries 3 A and survives 1000 V. Next to a medium motor or a solenoid driven with PWM it stays cooler than a 1N5408, because it closes faster."},
+  "aliases": ["diyot", "diode", "hızlı diyot", "fast recovery", "1N5408", "UF5408", "FR304", "FR305", "FR306", "PR3007", "DO-201AD", "PWM", "motor", "3A diyot"],
+  "size": [16.44, 5.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 2.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [15.84, 2.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla kalındır; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too thick for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [8.22, 2.8], "span": 15.24, "kind": "big", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N5408 ile aynı kalın gövde; üstünde FR307 yazar.", "en": "The same thick body as the 1N5408; it says FR307."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.3, "source": "datasheet", "where": "page 1, maximum instantaneous forward voltage at 3.0 A DC", "when": {"tr": "İçinden 3 A geçerken en çok.", "en": "At most, while 3 A flow."}},
+    "forwardMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, maximum average forward rectified current, legs 9.5 mm long, air at 75 °C", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 1000, "source": "datasheet", "where": "page 1, maximum DC blocking voltage, FR307", "when": {"tr": "Kesin üst sınırdır. FR304 400 V'a, FR305 600 V'a dayanır.", "en": "The absolute upper edge. An FR304 survives 400 V, an FR305 600 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motorun iki ucu arasına ters bağla: K → artı uç, A → öbür uç. Motorun çalışma akımı 3 A'in altında olsun.", "en": "Connect it backwards across the motor: K → plus end, A → the other end. The running current of the motor should be below 3 A."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Isıyı hesapla: 2 A sürekli geçerse 2 × 1,3 = 2,6 W'a kadar ısı çıkar. Bacakları uzun bırak, ısı onlardan dağılır.", "en": "Work out the heat: with 2 A all the time it makes up to 2 × 1.3 = 2.6 W. Leave the legs long, they carry the heat away."}, "pins": ["A", "K"]},
+    {"text": {"tr": "12 V'luk kaynakta SB360 gibi bir Schottky daha az ısınır. FR307 yüksek gerilimler içindir.", "en": "With a 12 V supply a Schottky such as the SB360 stays cooler. The FR307 is for higher voltages."}},
+    {"text": {"tr": "1000 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 1000 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "FR301 to FR307 3.0 A fast recovery rectifier datasheet, Diodes Incorporated (DS26003 Rev. 5-3)", "url": "https://www.diodes.com/assets/Datasheets/ds26003.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Diodes Incorporated datasheet, page 1 (DO-201AD: body 7.2 to 9.5 mm long and 4.8 to 5.3 mm thick, wire 1.2 to 1.3 mm, colour band at the cathode). The legs are drawn 15.24 mm apart, in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "This maker recommends its PR3007G for new designs. It closes within 500 ns (page 1); the recovery time has no limit name in the app. That a faster diode stays cooler with PWM is general knowledge. The 2.6 W are a worst case."
+  }
+}

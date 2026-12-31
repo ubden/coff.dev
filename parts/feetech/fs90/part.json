@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "feetech/fs90",
+  "kind": "part",
+  "brand": "FEETECH",
+  "name": "FS90",
+  "title": {"tr": "Küçük servo, 120 derece (FS90)", "en": "Small servo, 120 degrees (FS90)"},
+  "category": "motor",
+  "summary": {"tr": "SG90 boyunda, 9 gramlık servo. 900 ile 2100 mikrosaniye arasındaki vuruşlarla 120 derece döner. FS90R ile karıştırma: o durmadan döner, bu ise bir açıya gidip orada kalır.", "en": "A servo of 9 grams with the size of an SG90. Pulses from 900 to 2100 microseconds turn it by 120 degrees. Do not mix it up with the FS90R: that one keeps turning, this one goes to an angle and stays there."},
+  "aliases": ["FS90", "FS90-C", "FEETECH", "Pololu 2818", "mikro servo", "micro servo", "9g", "servo", "SG90", "120 derece"],
+  "size": [16.5, 55.1],
+  "pins": [
+    {"id": "GND", "at": [5.71, 53.5], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır.", "en": "The brown wire. It goes to the minus of the servo supply and also to GND of the board."}, "source": "pololu"}]},
+    {"id": "VCC", "at": [8.25, 53.5], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8-6 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Zorlanıp dönemeyince 4,8 V ile 700 mA çeker. Kartın pininden besleme, kart yeniden başlayabilir. Ayrı bir 5 V kaynak kullan.", "en": "The red wire. When it is blocked it draws 700 mA at 4.8 V. Do not feed it from the board: the board may restart. Use a separate 5 V supply."}, "source": "datasheet"}]},
+    {"id": "Signal", "at": [10.79, 53.5], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Turuncu kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler. Sayfa 5 V ve 3,3 V sinyalin de çalıştığını yazar.", "en": "The orange wire. The board sends short pulses here, and the length of the pulse sets the angle. The page says that signals of 5 V and of 3.3 V both work."}, "source": "pololu"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [6.95, 37.8], "color": "#7b4a2b", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [8.25, 37.8], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [9.55, 37.8], "color": "#f08a24", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "block", "at": [8.25, 16.8], "w": 11.8, "h": 32.6, "tone": "#24272a", "r": 0.6, "height": 18.8},
+    {"use": "block", "at": [8.25, 3.3], "w": 2.1, "h": 2.1, "tone": "#0d0f11", "r": 1, "height": 18.9},
+    {"use": "block", "at": [8.25, 30.3], "w": 2.1, "h": 2.1, "tone": "#0d0f11", "r": 1, "height": 18.9},
+    {"use": "block", "id": "body", "at": [8.25, 16.8], "w": 12.5, "h": 23.2, "tone": "#24272a", "r": 0.6, "height": 23, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "23,2 × 12,5 mm gövde. Rulmanı yoktur, dişlileri plastiktir. Suya karşı korunmaz.", "en": "A body of 23.2 × 12.5 mm. It has no bearings and plastic gears. It is not protected against water."}},
+    {"use": "block", "at": [8.25, 16.8], "w": 10.1, "h": 20.8, "tone": "#2c3034", "r": 1.6, "height": 23.1},
+    {"use": "disc", "at": [8.25, 22.15], "d": 11.5, "tone": "#30343a", "height": 23.6},
+    {"use": "disc", "at": [8.25, 22.15], "d": 7.82, "tone": "#30343a", "height": 24},
+    {"use": "silk-text", "at": [4.5, 11.6], "text": "FS90", "size": 2.2, "weight": 700, "color": "#ffffff", "rot": 90},
+    {"use": "shaft", "id": "shaft", "at": [8.25, 22.15], "d": 4.8, "tone": "#e9e7df", "from": 24, "height": 30, "arm": 13, "title": {"tr": "Dişli mil ve kol", "en": "Toothed shaft and arm"}, "info": {"tr": "Mil 20 dişlidir, kolu bir vidayla tutturulur. Kolu elinle zorla çevirme, dişliler kırılır.", "en": "The shaft has 20 teeth and the arm is held by a screw. Do not force the arm by hand, the gears break."}},
+    {"use": "block", "id": "plug", "at": [8.25, 46.9], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [8.25, 53.5], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "datasheet", "where": "page 1, section 4, operating voltage columns 4.8 V and 6 V"},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 1, section 4, operating voltage columns 4.8 V and 6 V", "when": {"tr": "Üst sınır. 5 V ya da 6 V bir kaynak uygundur, 7,4 V pil paketi fazladır.", "en": "The upper edge. A supply of 5 V or 6 V is fine, a 7.4 V battery pack is too much."}},
+    "supplyMilliamps": {"value": 100, "source": "datasheet", "where": "page 1, 4-3, running current at no load 100 mA at 4.8 V, 120 mA at 6 V", "when": {"tr": "4,8 V ile, yüksüz dönerken. Yük arttıkça akım da artar.", "en": "At 4.8 V while it turns without a load. With a load it draws more."}},
+    "supplyMilliampsPeak": {"value": 800, "source": "datasheet", "where": "page 1, 4-5, stall current 700 mA at 4.8 V, 800 mA at 6 V", "when": {"tr": "Zorlanıp dönemediğinde, 6 V ile. 4,8 V ile 700 mA.", "en": "When it is blocked and cannot turn, at 6 V. At 4.8 V it is 700 mA."}}
+  },
+  "works": {
+    "as": "servo",
+    "pins": {"signal": "Signal"},
+    "levels": {"up": 2, "down": 1, "of": "volts"},
+    "turns": {"pulse": [900, 2100], "degrees": 120, "speed": 500},
+    "source": "datasheet",
+    "where": "page 2, 5-3 to 5-5: 900 to 2100 µs, middle 1500 µs, 120°; page 1, 4-2: 0.12 s for 60° at 4.8 V. The exact switching levels are not stated and are set as for the SG90"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu en az 1 A verebilen ayrı bir 5 V ile 6 V kaynağın artısına, kahverengi kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply that can give at least 1 A, and the brown wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Turuncu kabloyu kartın PWM verebilen bir pinine doğrudan bağla.", "en": "Connect the orange wire straight to a pin of the board that can give PWM."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kütüphanede vuruş sınırını 900 ve 2100 olarak yaz. O zaman programdaki 0 ile 180 arası, kolun gerçek 120 derecesine yayılır; 90 yine ortadır.", "en": "Give the library the pulse limits 900 and 2100. Then 0 to 180 in the program is spread over the real 120 degrees of the arm; 90 is still the middle."}, "pins": ["Signal"]},
+    {"text": {"tr": "Uçlarda vızıldıyorsa sınıra dayanmıştır. Vuruş aralığını biraz daralt.", "en": "If it buzzes near the ends it has hit its limit. Make the pulse range a little smaller."}, "pins": ["Signal"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "FS90 analog servo, specification of product V1.0, FEETECH RC Model (copy at Pololu)", "url": "https://www.pololu.com/file/0J1435/FS90-specs.pdf", "accessed": "2026-12-31"},
+    {"id": "pololu", "title": "FEETECH FS90 Micro Servo, item 2818, Pololu (wires and signal)", "url": "https://www.pololu.com/product/2818", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "FEETECH specification, page 2: body 23.2 x 12.5 mm, 32.6 mm over the ears, ears 11.8 mm wide, holes 27 mm apart, underside of the ears at 16.4 mm, case 23 mm high. Colour, label and arm: photos on the Pololu page. The 20 cm cable is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "At how many volts the signal counts as 1 is not stated. The 120 degrees are for 900 to 2100 µs; how far it goes with longer pulses is not stated."
+  }
+}

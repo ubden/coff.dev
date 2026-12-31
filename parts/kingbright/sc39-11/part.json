@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "kingbright/sc39-11",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "SC39-11EWA",
+  "title": {"tr": "Küçük sayı göstergesi (SC39-11EWA)", "en": "Small number display (SC39-11EWA)"},
+  "category": "display",
+  "summary": {"tr": "Yalnız 10 mm yüksekliğinde bir rakam gösterir; bacakları iki yandadır. Bir çip gibi delikli tahtanın ortasına oturur ve her bacağı ayrı sıraya düşer. Küçük bir zar ya da sayaç yapmak için uygundur. Eksi bacağı ortaktır.", "en": "Shows a digit only 10 mm high and has its legs at the two sides. Like a chip it sits across the middle of a breadboard and each leg gets its own row. It suits a small dice or counter. Its minus leg is shared."},
+  "aliases": ["7 segment", "seven segment", "yedi parçalı gösterge", "küçük rakam ekranı", "ortak katot", "common cathode", "SC39-11", "0.39 inch", "9.9 mm", "5161AS", "3161AS", "zar", "dice", "display"],
+  "size": [10, 13],
+  "pins": [
+    {"id": "g", "at": [1.19, 1.42], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Ortadaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → g.", "en": "The bar in the middle. Connect it with its own resistor: pin → 330 Ω → g."}, "source": "datasheet"}]},
+    {"id": "f", "at": [1.19, 3.96], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Sol üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → f.", "en": "The bar at the upper left. Connect it with its own resistor: pin → 330 Ω → f."}, "source": "datasheet"}]},
+    {"id": "K1", "label": "−", "at": [1.19, 6.5], "kind": "passive", "style": "lead", "side": "left", "functions": ["Common minus"], "notes": [{"level": "info", "text": {"tr": "Sekiz ışığın ortak eksisi. GND'ye bağlanır. Öbür − bacakla içeride birdir, birini bağlaman yeter.", "en": "The shared minus of all eight lights. It goes to GND. Inside it is the same wire as the other − leg; connecting one of them is enough."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Buraya tek bir ortak direnç koyma; o zaman yanan çubuk sayısı değiştikçe parlaklık da değişir. Direnci her çubuğun kendi bacağına koy.", "en": "Do not put one shared resistor here; the brightness would change with the number of lit bars. Put a resistor at the leg of each bar."}, "source": "datasheet"}]},
+    {"id": "e", "at": [1.19, 9.04], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Sol alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → e.", "en": "The bar at the lower left. Connect it with its own resistor: pin → 330 Ω → e."}, "source": "datasheet"}]},
+    {"id": "d", "at": [1.19, 11.58], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "caution", "text": {"tr": "Alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → d.", "en": "The bar at the bottom. Connect it with its own resistor: pin → 330 Ω → d."}, "source": "datasheet"}]},
+    {"id": "a", "at": [8.81, 1.42], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → a.", "en": "The bar at the top. Connect it with its own resistor: pin → 330 Ω → a."}, "source": "datasheet"}]},
+    {"id": "b", "at": [8.81, 3.96], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Sağ üstteki çubuk. Kendi direnciyle bağla: pin → 330 Ω → b.", "en": "The bar at the upper right. Connect it with its own resistor: pin → 330 Ω → b."}, "source": "datasheet"}]},
+    {"id": "K2", "label": "−", "at": [8.81, 6.5], "kind": "passive", "style": "lead", "side": "right", "functions": ["Common minus"], "optional": true, "notes": [{"level": "info", "text": {"tr": "K1 bacağıyla içeride birdir, boş kalabilir.", "en": "Inside it is the same wire as leg K1; it can stay empty."}, "source": "datasheet"}]},
+    {"id": "c", "at": [8.81, 9.04], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "caution", "text": {"tr": "Sağ alttaki çubuk. Kendi direnciyle bağla: pin → 330 Ω → c.", "en": "The bar at the lower right. Connect it with its own resistor: pin → 330 Ω → c."}, "source": "datasheet"}]},
+    {"id": "DP", "at": [8.81, 11.58], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "Sağ alttaki nokta. Kendi direnciyle bağla: pin → 330 Ω → DP.", "en": "The dot at the lower right. Connect it with its own resistor: pin → 330 Ω → DP."}, "source": "datasheet"}]}
+  ],
+  "joined": [["K1", "K2"]],
+  "leds": [["a", "K1"], ["b", "K1"], ["c", "K1"], ["d", "K1"], ["e", "K1"], ["f", "K1"], ["g", "K1"], ["DP", "K1"]],
+  "drawing": [
+    {"use": "digits", "id": "display", "by": "pin", "at": [5, 6.5], "count": 1, "w": 10, "h": 13, "digit": [5.6, 9.9], "pitch": 10, "tone": "#7d858c", "off": "#f1f2ee", "height": 7, "title": {"tr": "Rakam", "en": "The digit"}, "info": {"tr": "Çubukların harfleri üstten başlar ve saat yönünde gider: a üstte, b ve c sağda, d altta, e ve f solda, g ortada. Örneğin 1 için b ile c, 8 için yedi çubuğun hepsi yanar.", "en": "The letters of the bars start at the top and go clockwise: a at the top, b and c on the right, d at the bottom, e and f on the left, g in the middle. For a 1 the bars b and c light up, for an 8 all seven."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.9, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 10 mA, typical (max 2.3 V)", "when": {"tr": "Her çubuk için tipik değer, 10 mA'de.", "en": "Typical value for each bar at 10 mA."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Tek çubuk için kesin üst sınırdır, 25 °C'de. Çalışırken 5-10 mA yeter.", "en": "The absolute upper edge for one bar at 25 °C. For normal use 5 to 10 mA is enough."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Tek çubuk için kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge for one bar at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sağ alta getir. Sol taraf yukarıdan aşağıya: g, f, −, e, d. Sağ taraf yukarıdan aşağıya: a, b, −, c, DP. Büyük göstergelerde bacaklar altta ve üsttedir, sıra oradan kopyalanamaz.", "en": "Turn it so that the dot is at the lower right. Left side from the top down: g, f, −, e, d. Right side from the top down: a, b, −, c, DP. Larger displays have their legs at the top and bottom, so do not copy the order from there."}, "pins": ["g", "f", "K1", "e", "d", "a", "b", "K2", "c", "DP"]},
+    {"text": {"tr": "İki − bacağından birini GND'ye bağla.", "en": "Connect one of the two − legs to GND."}, "pins": ["K1"]},
+    {"text": {"tr": "Yedi çubuğun her birini kendi direnciyle bir dijital pine bağla: pin → 330 Ω → bacak. 5 V'ta her çubuktan (5 − 1,9) ÷ 330 = yaklaşık 9 mA geçer.", "en": "Connect each of the seven bars to a digital pin with its own resistor: pin → 330 Ω → leg. At 5 V about (5 − 1.9) ÷ 330 = 9 mA flows through each bar."}, "pins": ["a", "b", "c", "d", "e", "f", "g"]},
+    {"text": {"tr": "Pini 1 yapınca çubuk yanar. Zar için sayılar: 1 için b ve c, 2 için a, b, g, e, d, 3 için a, b, g, c, d.", "en": "A bar lights up when its pin is 1. For a dice: 1 is b and c, 2 is a, b, g, e, d, 3 is a, b, g, c, d."}, "pins": ["a", "b", "c", "d", "e", "f", "g"]},
+    {"text": {"tr": "Yedi pin çoksa araya bir 74HC595 koy: kartın üç pini sekiz ışığı yönetir. O çiple 560 Ω'luk dirençler kullan.", "en": "If seven pins are too many put a 74HC595 in between: three pins of the board then control all eight lights. Use 560 Ω resistors with that chip."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SC39-11EWA 9.9 mm (0.39 inch) single digit numeric display datasheet, Kingbright (DSAP8407, Rev. V.1A, 11 March 2020)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/SC39-11EWA.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: body 10 x 13 mm, 7 mm deep, digit 9.9 mm high, two columns of five legs 7.62 mm apart, grid 2.54 mm. The legs sit under the body and cannot be seen from the front; the pins show where they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Only the red EWA version was checked; other colours need other voltages. The numbers for the dice are general knowledge, not from the sheet."
+  }
+}

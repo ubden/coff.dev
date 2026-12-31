@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "isocom/tlp521-1",
+  "kind": "part",
+  "brand": "Isocom",
+  "name": "TLP521",
+  "title": {"tr": "Optokuplör (TLP521-1)", "en": "Optocoupler (TLP521-1)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Eski makinelerde ve hazır giriş kartlarında çok görülen dört bacaklı optokuplör. Bozulanın yerine takmak ya da 12 V'luk bir sensörü karta bağlamak için kullanılır. PC817'den en önemli farkı 55 V'luk sınırıdır.", "en": "An optocoupler with four legs that you often meet in old machines and ready-made input boards. It is used to replace a broken one or to connect a 12 V sensor to a board. The main difference from a PC817 is its limit of 55 V."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "yalıtım", "isolation", "TLP521", "TLP521-2", "TLP521-4", "TLP521GB", "TLP621", "PC817", "sensör", "sensor", "12V algılama", "DIP-4"],
+  "size": [8.42, 5.08],
+  "pins": [
+    {"id": "A", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Önüne direnç koy: 12 V için 1 kΩ, 5 V için 330 Ω. Direnç olmazsa LED bozulur.", "en": "The plus end of the LED inside. Put a resistor in front of it: 1 kΩ for 12 V, 330 Ω for 5 V. Without one the LED burns out."}, "source": "datasheet"}]},
+    {"id": "K", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu (katot).", "en": "The minus end of the LED inside (cathode)."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. 1 okumak için C ile kartın sinyal gerilimi arasına 10 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. To read a 1 put 10 kΩ between C and the signal voltage of the board."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["A", "K"]],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 2.54], "pins": 4},
+    {"use": "block", "id": "chip", "at": [4.21, 2.54], "w": 6.5, "h": 4.6, "tone": "#24272b", "r": 0.25, "text": ["TLP521"], "textColor": "#c3c8cd", "textSize": 1.1, "height": 4, "material": "chip", "title": {"tr": "Optokuplör", "en": "Optocoupler"}, "info": {"tr": "Köşedeki nokta A bacağını gösterir. Nokta sol üstteyken solda A ve K, sağda C ve E vardır.", "en": "The dot in the corner marks leg A. With the dot at the top left, A and K are on the left, C and E on the right."}},
+    {"use": "disc", "at": [2.05, 1.3], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 3, Electrical Characteristics, input, forward voltage at IF = 20 mA, typ", "when": {"tr": "İçerideki LED için, 20 mA'de tipik. En çok 1,4 V.", "en": "For the LED inside, typical at 20 mA. At most it is 1.4 V."}},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input, forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. 5 ile 10 mA yeter.", "en": "The absolute upper edge for the LED inside, not a working value. 5 to 10 mA is enough."}},
+    "reverseVoltsMax": {"value": 6, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, input, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır; 12 V'u ters bağlamak LED'i bozar.", "en": "When the LED inside is connected backwards. This is the absolute upper edge; 12 V the wrong way round destroys the LED."}},
+    "switchVoltsMax": {"value": 55, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, collector to emitter voltage", "when": {"tr": "C ile E arasında, LED sönükken. Kesin üst sınırdır.", "en": "Between C and E while the LED is dark. This is the absolute upper edge."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, collector current", "when": {"tr": "Kesin üst sınırdır. LED'den 5 mA geçerken C'den en az 2,5 mA geçeceğine güvenebilirsin.", "en": "The absolute upper edge. With 5 mA through the LED you can rely on at least 2.5 mA at C."}},
+    "powerWattsMax": {"value": 0.15, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, power dissipation: 150 mW", "when": {"tr": "Transistör tarafı için kesin üst sınırdır.", "en": "The absolute upper edge for the transistor side."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, Electrical Characteristics, input, forward voltage at IF = 20 mA"},
+    "transferPercent": {"value": 50, "source": "datasheet", "where": "page 4, Electrical Characteristics, current transfer ratio at IF = 5 mA, VCE = 5 V, min", "when": {"tr": "LED'den 5 mA geçerken en az. Kimi parçada 600'e kadar çıkar; GB yazanlarda en az 100'dür.", "en": "At least this much with 5 mA through the LED. Some parts reach 600; those marked GB have at least 100."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda yukarıdan aşağı A ve K, sağda yukarıdan aşağı C ve E durur.", "en": "Turn the dot to the top left. From top to bottom there are A and K on the left, C and E on the right."}, "pins": ["A", "K", "C", "E"]},
+    {"text": {"tr": "Sensör tarafı: sensörün 12 V'luk çıkışı → 1 kΩ → A, K → sensörün eksisi. LED'den yaklaşık 11 mA geçer.", "en": "Sensor side: 12 V output of the sensor → 1 kΩ → A, K → minus of the sensor. About 11 mA flow through the LED."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kart tarafı: E → kartın GND'si, C → 10 kΩ → kartın sinyal gerilimi. C'yi bir dijital pine de bağla.", "en": "Board side: E → GND of the board, C → 10 kΩ → signal voltage of the board. Connect C to a digital pin as well."}, "pins": ["E", "C"]},
+    {"text": {"tr": "Sinyal tersine döner: sensör 12 V verirken pin 0, vermezken 1 okur.", "en": "The signal is flipped: the pin reads 0 while the sensor gives 12 V and 1 while it does not."}, "pins": ["C"]},
+    {"text": {"tr": "TLP521-2'de iki, TLP521-4'te dört tane yan yana durur ve bacakları farklıdır. Bu çizim yalnız tekli olan içindir.", "en": "A TLP521-2 holds two and a TLP521-4 four of them side by side, with other legs. This drawing is for the single one only."}},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TLP521, TLP521-2, TLP521-4 optocouplers datasheet, Isocom Components (DE93330, 07/10/24)", "url": "https://isocom.com/wp-content/uploads/2026/04/DE93330_TLP521_-2_-4_071024.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Isocom datasheet, page 1 (legs 1 anode, 2 cathode, 3 emitter, 4 collector) and the package drawing on pages 11 to 13 (rows 7.62 mm apart, legs 2.54 mm apart). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The name comes from Toshiba; the sheet used here is from Isocom. Where it is found, the resistors and the sensor circuit are common knowledge and not in the sheet. The sheet gives no typical transfer ratio, so the smallest is used."
+  }
+}

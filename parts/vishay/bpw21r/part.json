@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "id": "vishay/bpw21r",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "BPW21R",
+  "title": {"tr": "Lüksmetre fotodiyodu (BPW21R)", "en": "Lux meter photodiode (BPW21R)"},
+  "category": "sensor",
+  "summary": {"tr": "Işığı göz gibi gören ölçüm fotodiyodu. Camındaki süzgeç kızılötesini tutar ve akımı ışıkla tam orantılı büyür. Kendi lüksmetreni ya da fotoğraf için ışıkölçerini yapmaya uygundur.", "en": "A photodiode for measuring that sees light much like the eye. A filter in its glass holds infrared back, and its current grows exactly in step with the light. It suits building your own lux meter or a light meter for photos."},
+  "aliases": ["fotodiyot", "photodiode", "foto diyot", "ışık sensörü", "light sensor", "BPW21", "lüksmetre", "lux meter", "ışıkölçer", "light meter", "fotoğraf", "photo", "TO-5"],
+  "size": [9.8, 14.2],
+  "pins": [
+    {"id": "A", "at": [2.36, 13.9], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["ANALOG OUT"], "notes": [{"level": "info", "text": {"tr": "Anot. Işıkla oluşan akım buradan çıkar; 330 kΩ ile GND'ye bağlanır ve gerilim burada ölçülür.", "en": "The anode. The current made by the light leaves here; it goes to GND through 330 kΩ and the voltage is measured here."}, "source": "datasheet"}]},
+    {"id": "K", "at": [7.44, 13.9], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Katot. Metal kılıfa bağlı olan bacaktır. Bu devrede artı beslemeye bağlanır.", "en": "The cathode. It is the leg that is joined to the metal can. In this circuit it goes to the plus supply."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED gibi bağlama. A artıya, K eksiye gelirse düz bir diyot gibi iletir ve akımı sınırlayan bir şey yoksa bozulur.", "en": "Do not connect it like an LED. With A at plus and K at minus it conducts like an ordinary diode and breaks if nothing limits the current."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.36, 8.2], "to": [0, 5.7], "width": 0.45},
+    {"use": "leg", "at": [7.44, 8.2], "to": [0, 5.7], "width": 0.45},
+    {"use": "silk-path", "at": [4.9, 4.9], "w": 9.7, "h": 9.7, "d": "M-3.29 -2.72L-3.82 -3.25L-3.25 -3.82L-2.72 -3.29z", "fill": true, "color": "#a9afb5"},
+    {"use": "disc", "at": [4.9, 4.9], "d": 9.1, "tone": "#a9afb5", "height": 0.5, "material": "metal"},
+    {"use": "disc", "id": "body", "at": [4.9, 4.9], "d": 8.13, "tone": "#c3c8cd", "height": 3, "material": "metal", "title": {"tr": "Metal kılıf", "en": "Metal can"}, "info": {"tr": "Metal kılıf K bacağına bağlıdır; başka tellere değmesin. Küçük çıkıntı A bacağının yanındadır.", "en": "The metal can is connected to leg K; do not let it touch other wires. The small tab is next to leg A."}},
+    {"use": "disc", "id": "window", "at": [4.9, 4.9], "d": 5.9, "tone": "#9fc4b4", "height": 3.1, "title": {"tr": "Renk süzgeçli cam", "en": "Glass with colour filter"}, "info": {"tr": "Camdaki süzgeç kızılötesini tutar. Böylece sensör ışığı göze yakın bir biçimde görür.", "en": "The filter in the glass holds infrared back. That way the sensor sees light much like the eye does."}},
+    {"use": "silk-path", "at": [4.9, 4.9], "w": 3.2, "h": 3.2, "d": "M-1.35 -1.35h2.7v2.7h-2.7z", "fill": true, "color": "#5f8577"},
+    {"use": "silk-path", "at": [4.9, 4.9], "w": 5.6, "h": 5.6, "width": 0.3, "color": "#e8f4ee", "d": "M-2.2 -1A2.4 2.4 0 0 1 -0.7 -2.3"}
+  ],
+  "limits": {
+    "reverseVoltsMax": {"value": 10, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "K artıda, A eksideyken kesin üst sınır. 12 V'a bağlama.", "en": "The absolute upper edge with K at plus and A at minus. Do not connect it to 12 V."}},
+    "powerWattsMax": {"value": 0.3, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation up to 50 °C: 300 mW", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}}
+  },
+  "senses": [
+    {"id": "lux", "min": 1, "max": 100000, "source": "datasheet"}
+  ],
+  "works": {
+    "as": "photodiode",
+    "pins": {"anode": "A", "cathode": "K"},
+    "light": [[1, 0.009], [100000, 900]],
+    "source": "datasheet",
+    "where": "Page 2, Optical Characteristics, sensitivity 9 nA/lx at 5 V from 0.01 to 100,000 lx, typical"
+  },
+  "guide": [
+    {"text": {"tr": "K bacağını kartın sinyal gerilimine bağla: 5 V'luk kartta 5V, 3,3 V'luk kartta 3V3. Fotodiyot LED'in tersi yönde çalışır, yani katot artıya gelir.", "en": "Connect K to the signal voltage of the board: 5V on a 5 V board, 3V3 on a 3.3 V board. A photodiode works the other way round than an LED, so the cathode goes to plus."}, "pins": ["K"]},
+    {"text": {"tr": "A bacağını 330 kΩ ile GND'ye bağla ve bir kabloyla kartın analog pinine götür. A ile GND arasına 100 nF koy; bu kadar büyük dirençte analog pin yoksa oynak okur.", "en": "Connect A to GND through 330 kΩ and run a wire to an analog pin of the board. Put 100 nF between A and GND; with such a big resistor the analog pin is shaky without it."}, "pins": ["A"]},
+    {"text": {"tr": "Lüksü hesapla: ölçtüğün gerilimi 337 ile çarp. 1,5 V yaklaşık 500 lüks eder, iyi aydınlatılmış bir masa kadar.", "en": "Work out the lux: multiply the measured voltage by 337. 1.5 V is about 500 lux, as on a well-lit desk."}, "pins": ["A"]},
+    {"text": {"tr": "Pencere önü ve dışarısı için direnci küçült: 10 kΩ ile 5 V'luk kart yaklaşık 50.000 lükse kadar ölçer.", "en": "For a window or outdoors make the resistor smaller: with 10 kΩ a 5 V board measures up to about 50,000 lux."}, "pins": ["A"]},
+    {"text": {"tr": "Parçadan parçaya fark vardır; aynı ışıkta 9 yerine 4,5 nA veren de olabilir. Bilinen bir lüksmetreyle bir kez karşılaştır ve çarpanı düzelt.", "en": "Parts differ; one may give 4.5 nA instead of 9 in the same light. Compare it once with a known lux meter and correct the factor."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BPW21R silicon PN photodiode datasheet, Vishay (document 81519, Rev. 1.5, 13-Nov-06)", "url": "https://mouser.com/datasheet/2/427/bpw21r-1211301.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet, page 4: can 9.1 mm and 8.13 mm wide, window 5.9 mm, 3.1 mm high, legs 5.08 mm apart, tab next to the plus leg. The page shows the legs from below; here the part is seen from above. The colours are judged. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet marks the legs + and − and says on page 1 that the cathode sits on the case; the leg without a glass ring is the minus one, so + is the anode. The 330 kΩ, the 337 and the 500 lux of a desk are worked out or common knowledge. The sheet was opened at a seller."
+  }
+}

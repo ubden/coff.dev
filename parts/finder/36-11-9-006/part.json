@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "finder/36-11-9-006",
+  "kind": "part",
+  "brand": "Finder",
+  "name": "36.11.9.006.4011",
+  "title": {"tr": "Röle, 6 V bobin (Finder 36.11)", "en": "Relay with a 6 V coil (Finder 36.11)"},
+  "category": "module",
+  "summary": {"tr": "Küp şeker boyunda, bobini 6 V olan röle. Dört kalem pille ya da motosikletin 6 V aküsüyle çalışan işlerde kullanılır. Bacakları mavi SRD rölelerle aynı yerdedir, onların yerine takılabilir; ama bobin gerilimi aynı olmalı.", "en": "A relay the size of a sugar cube with a 6 V coil. It is used where four AA cells or the 6 V battery of a motorbike give the power. Its legs sit where those of the blue SRD relays are, so it can replace one; but the coil voltage must be the same."},
+  "aliases": ["röle", "relay", "36.11", "36.11.9.006.4011", "6 V röle", "6V relay", "Finder", "bobin", "coil", "SPDT", "sugar cube"],
+  "size": [18.8, 15.2],
+  "pins": [
+    {"id": "COIL1", "at": [3.2, 1.6], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "A2 numaralı bacak. Bobinin bir ucu. Bobinin artısı eksisi yoktur, iki ucu yer değiştirebilir.", "en": "Leg A2. One end of the coil. The coil has no plus and minus, the two ends can be swapped."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Bobin 6 V'ta yaklaşık 60 mA çeker, bir pin bunu veremez. Araya transistör koy.", "en": "Do not connect it straight to a board pin. The coil draws about 60 mA at 6 V, a pin cannot give that. Put a transistor in between."}, "source": "datasheet"}]},
+    {"id": "COIL2", "at": [3.2, 13.6], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "A1 numaralı bacak. Bobinin öbür ucu.", "en": "Leg A1. The other end of the coil."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bobinin iki ucu arasına bir 1N4148 ya da 1N4007 koy, çizgili ucu 6 V tarafına gelsin. Röle bırakırken bobinde kalan enerji bu diyottan boşalır; diyot olmazsa transistör bozulabilir.", "en": "Put a 1N4148 or 1N4007 across the two ends of the coil, with the line towards 6 V. When the relay lets go the energy left in the coil runs out through this diode; without it the transistor can break."}, "source": "uln2003a"}]},
+    {"id": "COM", "at": [1.2, 7.6], "kind": "passive", "style": "lead", "side": "left", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "11 numaralı bacak. Ortak bacak. Röle bunu ya NC ya da NO ile birleştirir.", "en": "Leg 11. The common leg. The relay joins it either with NC or with NO."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 28 V DC. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [15.4, 1.6], "kind": "passive", "style": "lead", "side": "top", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "12 numaralı bacak. Bobinden akım geçmezken COM ile birleşiktir, röle çekince ayrılır.", "en": "Leg 12. Joined with COM while no current flows through the coil; it opens when the relay pulls in."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik burada hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 28 V DC. Mains voltage is never used here."}, "source": "datasheet"}]},
+    {"id": "NO", "at": [15.4, 13.6], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "14 numaralı bacak. Bobinden akım geçmezken boştadır, röle çekince COM ile birleşir. Çoğu projede bu kullanılır.", "en": "Leg 14. Open while no current flows through the coil; joined with COM when the relay pulls in. Most projects use this one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik burada hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 28 V DC. Mains voltage is never used here."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["COM", "NC"], ["COM", "NO"]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [9.4, 7.6], "w": 18.8, "h": 15.2, "tone": "#c9cdc9", "r": 0.5, "height": 15.5, "title": {"tr": "Rölenin kutusu", "en": "Case of the relay"}, "info": {"tr": "İçinde bir bobin ve bir metal kol vardır. Bobinden akım geçince mıknatıs olur, kolu çeker ve \"tık\" sesi duyulur. Kol COM bacağını NC yerine NO ile birleştirir. Bacaklar kutunun altındadır.", "en": "Inside are a coil and a metal arm. When current flows the coil becomes a magnet, pulls the arm and you hear a click. The arm then joins COM with NO instead of NC. The legs are under the case."}},
+    {"use": "silk-frame", "at": [9.4, 7.6], "w": 17.2, "h": 13.6, "r": 0.4, "width": 0.12, "color": "#a9aeaa"},
+    {"use": "silk-text", "at": [9.4, 4.6], "text": "finder", "size": 2, "weight": 700, "color": "#3a4043"},
+    {"use": "silk-text", "at": [9.4, 7.4], "text": "36.11.9.006.4011", "size": 1.5, "weight": 700, "color": "#3a4043"},
+    {"use": "silk-text", "at": [9.4, 9.8], "text": "6 V DC", "size": 1.5, "weight": 700, "color": "#3a4043"}
+  ],
+  "limits": {
+    "coilOhms": {"value": 100, "source": "datasheet", "where": "page 5, DC coil data, 6 V: 100 Ω, 60 mA", "when": {"tr": "Bobinin direnci, 90 ile 110 Ω arasında olabilir. 6 V'ta yaklaşık 60 mA çeker.", "en": "The resistance of the coil, it can be 90 to 110 Ω. At 6 V it draws about 60 mA."}},
+    "supplyVoltsMin": {"value": 6, "source": "datasheet", "where": "page 5, DC coil data: nominal voltage 6 V, Umin 4.5 V", "when": {"tr": "Bobinin normal gerilimi. Röle en geç 4,5 V'ta çeker; 5 V ile de çalışabilir ama sıcakta zorlanır.", "en": "The normal voltage of the coil. The relay pulls in at 4.5 V at the latest; it may work with 5 V but struggles when it is hot."}},
+    "supplyVoltsMax": {"value": 7.8, "source": "datasheet", "where": "page 5, DC coil data, 6 V: Umax 7.8 V", "when": {"tr": "Bobin için kesin üst sınır; normali 6 V'tur.", "en": "The absolute upper edge for the coil; the normal value is 6 V."}},
+    "switchVoltsMax": {"value": 28, "source": "datasheet", "where": "page 3, breaking capacity DC1: 28 V", "when": {"tr": "Doğru akımda üst sınır; akım sınırı da bu gerilim için verilmiştir. Bu laboratuvarda şebeke gerilimi hiçbir zaman kullanılmaz.", "en": "The upper edge for direct current; the current limit is given for this voltage too. This laboratory never uses mains voltage."}},
+    "switchMilliampsMax": {"value": 5000, "source": "datasheet", "where": "page 3, rated current 10 A (NO), 5 A (NC); breaking capacity DC1 at 28 V: 10 A (NO)", "when": {"tr": "NC bacağı için üst sınır. NO bacağı yalnız direnç olan yüklerde 10 A'e kadar dayanır; motorda daha azını kullan.", "en": "The upper edge for the NC leg. The NO leg stands up to 10 A for loads that are only a resistance; use less with a motor."}}
+  },
+  "guide": [
+    {"text": {"tr": "COIL1 ucunu dört kalem pilin artısına (6 V), COIL2 ucunu bir NPN transistörün C bacağına bağla. 2N2222A uygundur; E bacağı GND'ye gider. Pillerin eksisini de kartın GND'siyle birleştir.", "en": "Connect COIL1 to the plus of four AA cells (6 V) and COIL2 to leg C of an NPN transistor. A 2N2222A is fine; its leg E goes to GND. Join the minus of the cells with GND of the board too."}, "pins": ["COIL1", "COIL2"]},
+    {"text": {"tr": "Kartın pini → 1 kΩ → transistörün B bacağı. Pin 1 olunca röle çeker ve \"tık\" sesi duyulur.", "en": "Board pin → 1 kΩ → leg B of the transistor. When the pin is 1 the relay pulls in and you hear a click."}},
+    {"text": {"tr": "Bobinin iki ucu arasına bir 1N4148 ya da 1N4007 koy. Çizgili ucu 6 V tarafında, COIL1'de olmalı.", "en": "Put a 1N4148 or 1N4007 across the two ends of the coil. The end with the line must be on the 6 V side, at COIL1."}, "pins": ["COIL1", "COIL2"]},
+    {"text": {"tr": "Lamba ya da motor için pilin artısını COM'a, yükün bir ucunu NO'ya bağla. Öteki uç pilin eksisine gider.", "en": "For a lamp or motor connect the plus of the battery to COM and one end of the load to NO. The other end goes to the minus of the battery."}, "pins": ["COM", "NO"]},
+    {"text": {"tr": "Yalnız pil ya da düşük gerilimli adaptör kullan. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Use only a battery or a low voltage adapter. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "pins": ["COM", "NC", "NO"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "36 series miniature PCB relays 10 A, data sheet II-2026, Finder", "url": "https://cdn.findernet.com/app/uploads/S36EN.pdf", "accessed": "2026-12-31"},
+    {"id": "uln2003a", "title": "ULN2003A seven Darlington transistor arrays datasheet, Texas Instruments (SLRS027T, revised March 2025), sections 7.3 and 8.1: diodes for relays and other coils", "url": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Finder data sheet, pages 3 and 5: case 18.8 x 15.2 x 15.5 mm, legs 2, 12.2 and 3.4 mm apart in one direction and 6 + 6 mm in the other, connection diagram seen from the copper side; here the relay is seen from above. Print on the case shortened. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet does not state the tolerance of the coil resistance; the ±10 % in the text is that of similar relays. The mains ratings are left out on purpose. The names COIL1 and COIL2 are ours."
+  }
+}

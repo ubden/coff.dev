@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "onsemi/ss9018",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "SS9018",
+  "title": {"tr": "NPN transistör (SS9018)", "en": "NPN transistor (SS9018)"},
+  "category": "semiconductor",
+  "summary": {"tr": "FM radyo yapanların transistörü: saniyede yüz milyon kez değişen sinyalleri büyütebilen küçük bir NPN. Cep radyolarının anten katında bulunur. Röle ya da motor için uygun değildir.", "en": "The transistor of people who build FM radios: a small NPN that can make signals bigger which change a hundred million times a second. You find it in the aerial stage of pocket radios. It does not suit relays or motors."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "S9018", "9018", "SS9018HBU", "KSP10", "RF", "yüksek frekans", "high frequency", "FM", "AM", "radyo", "radio", "osilatör", "oscillator", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "E", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her transistörde aynı değildir. Burada soldan sağa E, B, C; onsemi BC550'de ise C, B, E.", "en": "The order of the legs is not the same for every transistor. Here it is E, B, C from left to right, but the onsemi BC550 has C, B, E."}, "source": "bc550"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["S9018"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. Üstünde S9018 yazar ve S9012, S9013, S9014 ile S9015'le aynı görünür; son sayıyı oku.", "en": "The printed side is flat, the back is round. It says S9018 and looks the same as S9012, S9013, S9014 and S9015; read the last digit."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "PDF page 2, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. Üretici 1 ile 10 mA arasında ölçer; orada kal.", "en": "The absolute upper edge. The maker tests it between 1 and 10 mA; stay there."}},
+    "switchVoltsMax": {"value": 15, "source": "datasheet", "where": "PDF page 2, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.4, "source": "datasheet", "where": "PDF page 2, Absolute Maximum Ratings, collector power dissipation", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 100, "source": "datasheet", "where": "PDF page 2, Electrical Characteristics, DC current gain at VCE = 5 V, IC = 1.0 mA, typ", "when": {"tr": "1 mA geçerken tipik. Parçadan parçaya 28 ile 198 arasında değişir.", "en": "Typical while 1 mA flows. From part to part it is between 28 and 198."}},
+    "baseVolts": {"value": 0.8, "source": "datasheet", "where": "PDF page 3, Figure 3, VBE(sat) at IC = 1 mA, read from the curve", "when": {"tr": "1 mA geçerken tipik.", "en": "Typical while 1 mA flows."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, B, C.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: E, B, C."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "Denemek için: kartın pini → 1 kΩ → B, E → GND, 5V → 470 Ω → LED'in uzun bacağı, kısa bacak → C. LED'den 6 mA dolayında geçer.", "en": "To test it: board pin → 1 kΩ → B, E → GND, 5V → 470 Ω → long leg of the LED, short leg → C. About 6 mA flow through the LED."}, "pins": ["B", "E", "C"]},
+    {"text": {"tr": "Yalnız 15 V'a dayanır. 12 V'luk bir röle bobini kapanırken bundan çok daha yüksek bir gerilim üretir ve transistörü bozar.", "en": "It survives only 15 V. The coil of a 12 V relay makes much more than that when it switches off, and destroys the transistor."}, "pins": ["C"]},
+    {"text": {"tr": "Radyo devresinde bacakları kısa kes ve parçaları birbirine yakın lehimle. Breadboard'da FM devresi çoğu zaman çalışmaz.", "en": "In a radio circuit cut the legs short and solder the parts close together. On a breadboard an FM circuit usually does not work."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SS9018 NPN epitaxial silicon transistor datasheet, Fairchild Semiconductor, now onsemi (Rev. A4, November 2002)", "url": "https://www.onsemi.com/pdf/datasheet/ss9018-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bc550", "title": "BC546, BC547, BC548, BC549, BC550 NPN epitaxial silicon transistor datasheet, onsemi (BC550/D, Rev. 6, February 2026)", "url": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet SS9018: PDF page 2 (leg order 1 emitter, 2 base, 3 collector) and the TO-92 drawing on PDF page 4. The short print S9018 is the usual one. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The app calculates how it conducts, not how fast it is. The sheet gives 1100 MHz typical and names AM/FM amplifiers and the oscillator of FM/VHF tuners (PDF page 2). The 6 mA are worked out; the advice is common practice."
+  }
+}

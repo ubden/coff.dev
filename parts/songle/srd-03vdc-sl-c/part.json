@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "songle/srd-03vdc-sl-c",
+  "kind": "part",
+  "brand": "Songle",
+  "name": "SRD-03VDC-SL-C",
+  "title": {"tr": "Röle, 3 V bobin (SRD-03VDC-SL-C)", "en": "Relay with a 3 V coil (SRD-03VDC-SL-C)"},
+  "category": "module",
+  "summary": {"tr": "Bobini 3 V ile çalışan röle. İki kalem pille beslenen küçük bir oyuncakta motoru açıp kapatmak için uygundur. Bobini 120 mA çeker; bu, 5 V olanından çok daha fazladır, pili çabuk bitirir.", "en": "A relay whose coil runs at 3 V. It suits a small toy with two AA cells that has to switch a motor. The coil draws 120 mA, much more than the 5 V version, and empties the cells quickly."},
+  "aliases": ["röle", "relay", "SRD", "SRD-03VDC", "3 V röle", "3V relay", "bobin", "coil", "SPDT", "3.3 V", "2 pil"],
+  "size": [19.2, 15.6],
+  "pins": [
+    {"id": "COIL1", "at": [3.6, 1.8], "kind": "passive", "style": "lead", "side": "top", "notes": [{"level": "info", "text": {"tr": "Bobinin bir ucu. Bobinin artısı eksisi yoktur, iki ucu yer değiştirebilir.", "en": "One end of the coil. The coil has no plus and minus, the two ends can be swapped."}, "source": "older"}, {"level": "danger", "text": {"tr": "Kartın pinine doğrudan bağlama. Bobin 3 V'ta yaklaşık 120 mA çeker, bir pin bunu veremez. Araya transistör koy.", "en": "Do not connect it straight to a board pin. The coil draws about 120 mA at 3 V, a pin cannot give that. Put a transistor in between."}, "source": "older"}]},
+    {"id": "COIL2", "at": [3.6, 13.8], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Bobinin öbür ucu.", "en": "The other end of the coil."}, "source": "older"}, {"level": "caution", "text": {"tr": "Bobinin iki ucu arasına bir 1N4148 ya da 1N4007 koy, çizgili ucu 3 V tarafına gelsin. Röle bırakırken bobinde kalan enerji bu diyottan boşalır; diyot olmazsa transistör bozulabilir.", "en": "Put a 1N4148 or 1N4007 across the two ends of the coil, with the line towards 3 V. When the relay lets go the energy left in the coil runs out through this diode; without it the transistor can break."}, "source": "uln2003a"}]},
+    {"id": "COM", "at": [1.6, 7.8], "kind": "passive", "style": "lead", "side": "left", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Ortak bacak. Röle bunu ya NC ya da NO ile birleştirir.", "en": "The common leg. The relay joins it either with NC or with NO."}, "source": "older"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 28 V DC. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "source": "older"}]},
+    {"id": "NC", "at": [15.8, 1.8], "kind": "passive", "style": "lead", "side": "top", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Bobinden akım geçmezken COM ile birleşiktir, röle çekince ayrılır.", "en": "Joined with COM while no current flows through the coil; it opens when the relay pulls in."}, "source": "older"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik burada hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 28 V DC. Mains voltage is never used here."}, "source": "older"}]},
+    {"id": "NO", "at": [15.8, 13.8], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Contact"], "notes": [{"level": "info", "text": {"tr": "Bobinden akım geçmezken boştadır, röle çekince COM ile birleşir. Çoğu projede bu kullanılır.", "en": "Open while no current flows through the coil; joined with COM when the relay pulls in. Most projects use this one."}, "source": "older"}, {"level": "danger", "text": {"tr": "Yalnız düşük gerilim bağla: pil ya da en çok 28 V doğru akım. Prizdeki elektrik burada hiçbir zaman kullanılmaz.", "en": "Connect only low voltage: a battery or at most 28 V DC. Mains voltage is never used here."}, "source": "older"}]}
+  ],
+  "contacts": [["COM", "NC"], ["COM", "NO"]],
+  "drawing": [
+    {"use": "block", "id": "case", "at": [9.6, 7.8], "w": 19.2, "h": 15.6, "tone": "#2a5fd0", "r": 0.5, "height": 15.8, "material": "plastic-blue", "title": {"tr": "Rölenin kutusu", "en": "Case of the relay"}, "info": {"tr": "İçinde bir bobin ve bir metal kol vardır. Bobinden akım geçince mıknatıs olur, kolu çeker ve \"tık\" sesi duyulur. Kol COM bacağını NC yerine NO ile birleştirir. Bacaklar kutunun altındadır.", "en": "Inside are a coil and a metal arm. When current flows the coil becomes a magnet, pulls the arm and you hear a click. The arm then joins COM with NO instead of NC. The legs are under the case."}},
+    {"use": "silk-frame", "at": [9.6, 7.8], "w": 17.6, "h": 14, "r": 0.4, "width": 0.12, "color": "#5b86e4"},
+    {"use": "silk-text", "at": [9.6, 6.7], "text": "SRD-03VDC-SL-C", "size": 1.75, "weight": 700, "color": "#eef3fb"},
+    {"use": "silk-text", "at": [9.6, 9.2], "text": "3 V", "size": 1.75, "weight": 700, "color": "#eef3fb"}
+  ],
+  "limits": {
+    "coilOhms": {"value": 25, "source": "older", "where": "page 2, Section 6, Coil Data Chart, high sensitivity (0.36 W), 3 V: 25 Ω ±10 %, 120 mA", "when": {"tr": "Bobinin direnci, 22,5 ile 27,5 Ω arasında olabilir. 3 V'ta yaklaşık 120 mA çeker.", "en": "The resistance of the coil, it can be 22.5 to 27.5 Ω. At 3 V it draws about 120 mA."}},
+    "supplyVoltsMin": {"value": 3, "source": "older", "where": "page 2, Section 6, Coil Data Chart: nominal voltage 3 V, pull-in voltage 75 % of it at most", "when": {"tr": "Bobinin normal gerilimi. Röle en geç 2,25 V'ta çeker, bu yüzden azalmış iki kalem pille de çalışır.", "en": "The normal voltage of the coil. The relay pulls in at 2.25 V at the latest, so it still works with two tired AA cells."}},
+    "supplyVoltsMax": {"value": 3.6, "source": "older", "where": "page 2, Section 6, Coil Data Chart, max. allowable voltage of the high sensitivity type (0.36 W): 120 % of 3 V", "when": {"tr": "Bobin için kesin üst sınır; normali 3 V'tur.", "en": "The absolute upper edge for the coil; the normal value is 3 V."}},
+    "switchVoltsMax": {"value": 28, "source": "older", "where": "page 2, Section 7, contact rating, form C, 28 V DC", "when": {"tr": "Doğru akımda üst sınır; akım sınırı da bu gerilim için verilmiştir. Bu laboratuvarda şebeke gerilimi hiçbir zaman kullanılmaz.", "en": "The upper edge for direct current; the current limit is given for this voltage too. This laboratory never uses mains voltage."}},
+    "switchMilliampsMax": {"value": 3000, "source": "older", "where": "page 2, Section 7, contact rating, form C, inductive load 3 A at 28 V DC, resistive load 7 A", "when": {"tr": "Motor ve bobin gibi yükler için üst sınır. Isıtıcı teli gibi yalnız direnç olan yüklerde 7 A'dir.", "en": "The upper edge for loads such as motors and coils. For loads that are only a resistance, such as a heating wire, it is 7 A."}}
+  },
+  "guide": [
+    {"text": {"tr": "COIL1 ucunu iki kalem pilin artısına (3 V), COIL2 ucunu bir NPN transistörün C bacağına bağla. 2N2222A uygundur; E bacağı GND'ye gider. Pillerin eksisini de kartın GND'siyle birleştir.", "en": "Connect COIL1 to the plus of two AA cells (3 V) and COIL2 to leg C of an NPN transistor. A 2N2222A is fine; its leg E goes to GND. Join the minus of the cells with GND of the board too."}, "pins": ["COIL1", "COIL2"]},
+    {"text": {"tr": "Kartın pini → 330 Ω → transistörün B bacağı. 5 V bağlama: bobin en çok 3,6 V içindir, 5 V ile çok ısınır.", "en": "Board pin → 330 Ω → leg B of the transistor. Do not use 5 V: the coil is for 3.6 V at most and gets very hot at 5 V."}, "pins": ["COIL1"]},
+    {"text": {"tr": "Bobinin iki ucu arasına bir 1N4148 ya da 1N4007 koy. Çizgili ucu 3 V tarafında, COIL1'de olmalı.", "en": "Put a 1N4148 or 1N4007 across the two ends of the coil. The end with the line must be on the 3 V side, at COIL1."}, "pins": ["COIL1", "COIL2"]},
+    {"text": {"tr": "Açıp kapatacağın devrede pilin artısını COM'a, motorun bir ucunu NO'ya bağla. Motorun öteki ucu pilin eksisine gider.", "en": "In the circuit you want to switch, connect the plus of the battery to COM and one end of the motor to NO. The other end of the motor goes to the minus of the battery."}, "pins": ["COM", "NO"]},
+    {"text": {"tr": "Yalnız pil ya da düşük gerilimli adaptör kullan. Prizdeki elektrik (şebeke gerilimi) öldürücüdür, bu laboratuvarda hiçbir zaman kullanılmaz.", "en": "Use only a battery or a low voltage adapter. Mains voltage from a wall socket can kill and is never used in this laboratory."}, "pins": ["COM", "NC", "NO"]}
+  ],
+  "sources": [
+    {"id": "older", "title": "SRD relay data sheet, Songle, older issue (copy at Handson Technology)", "url": "https://www.handsontec.com/dataspecs/relay/SRD-05VDC-SL-C.pdf", "accessed": "2026-12-31"},
+    {"id": "datasheet", "title": "SRD series subminiature high power relay data sheet, Songle (copy at Core Electronics)", "url": "https://core-electronics.com.au/attachments/uploads/Songle-SRD-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "uln2003a", "title": "ULN2003A seven Darlington transistor arrays datasheet, Texas Instruments (SLRS027T, revised March 2025), sections 7.3 and 8.1: diodes for relays and other coils", "url": "https://www.ti.com/lit/ds/symlink/uln2003a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Songle SRD data sheet, page 2: case 19.2 x 15.6 x 15.8 mm at most, legs 3.4, 12.2 and 2 mm apart in one direction and 12 mm in the other. The sheet shows the legs from below; here the relay is seen from above, so left and right are swapped. Print on the case shortened. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 3 V type stands only in the older data sheet; the newer one starts at 5 V. The names of the legs are ours, the sheet shows them only as a diagram."
+  }
+}

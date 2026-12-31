@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "generic/buzzer-module-low-trigger",
+  "kind": "part",
+  "brand": "Generic",
+  "name": "Active buzzer module, low level trigger",
+  "title": {"tr": "Buzzer modülü (0 olunca öter)", "en": "Buzzer module (beeps at 0)"},
+  "category": "sound",
+  "summary": {"tr": "Üç pinli mavi buzzer kartı. Üstündeki transistör sayesinde kartın pini zorlanmaz. Tersine çalışır: pin 0 olunca öter, 1 olunca susar. Bunu bilmeyenler modülü taktığı anda susmayan bir sesle karşılaşır.", "en": "A blue buzzer board with three pins. Its transistor keeps the load off the board pin. It works the other way round: it beeps at 0 and is silent at 1. If you do not know this you meet a sound that never stops."},
+  "aliases": ["buzzer", "buzzer modülü", "buzzer module", "aktif buzzer", "active buzzer", "low level trigger", "S8550", "MH-FMD", "3 pin buzzer", "3 pinli buzzer", "zil", "alarm", "susmayan buzzer"],
+  "size": [32, 13],
+  "pcb": {"outline": {"shape": "path", "d": "M0 0H32V13H0Z"}, "color": "blue", "pinText": null},
+  "pins": [
+    {"id": "VCC", "at": [1.6, 3.96], "kind": "supply", "side": "left", "functions": ["3.3 V", "5 V"], "notes": [{"level": "caution", "text": {"tr": "Kartın sinyal gerilimiyle aynı olsun: 5 V'luk kartta 5 V, ESP32 ve Pico gibi 3,3 V'luk kartta 3,3 V. 5 V verip 3,3 V sinyalle sürersen transistör tam kapanmaz, buzzer susmayabilir.", "en": "Use the same voltage as the signals of your board: 5 V with a 5 V board, 3.3 V with a 3.3 V board such as an ESP32 or a Pico. With 5 V and a 3.3 V signal the transistor does not close fully and the buzzer may never stop."}, "source": "shop"}]},
+    {"id": "IO", "label": "I/O", "at": [1.6, 6.5], "kind": "input", "side": "left", "functions": ["Signal (0 = sound)"], "notes": [{"level": "info", "text": {"tr": "0 olunca buzzer öter, 1 olunca susar.", "en": "The buzzer sounds at 0 and is silent at 1."}, "source": "shop"}]},
+    {"id": "GND", "at": [1.6, 9.04], "kind": "ground", "side": "left", "functions": ["GND"]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0, 3.96], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 6.5], "to": [-3.8, 0], "width": 0.64},
+    {"use": "leg", "at": [0, 9.04], "to": [-3.8, 0], "width": 0.64},
+    {"use": "block", "at": [1.6, 6.5], "w": 2.4, "h": 7.6, "tone": "#17191c", "r": 0.2, "height": 2.5},
+    {"use": "silk-text", "at": [5.1, 3.96], "text": "VCC", "size": 1.35, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [4.8, 6.5], "text": "I/O", "size": 1.35, "weight": 700, "color": "#ffffff"},
+    {"use": "silk-text", "at": [5.1, 9.04], "text": "GND", "size": 1.35, "weight": 700, "color": "#ffffff"},
+    {"use": "sot23", "id": "q1", "pins": 3, "at": [10.6, 5.4], "rot": 180, "title": {"tr": "Transistör (S8550)", "en": "Transistor (S8550)"}, "info": {"tr": "Buzzer'ın akımını bu PNP transistör açıp kapatır. PNP olduğu için pin 0 iken açılır.", "en": "This PNP transistor switches the current of the buzzer. Being a PNP it opens while the pin is 0."}},
+    {"use": "passive", "id": "r1", "kind": "r", "size": "0805", "at": [10.6, 9.9], "title": {"tr": "Direnç (1 kΩ)", "en": "Resistor (1 kΩ)"}, "info": {"tr": "Kartın pininden geçen akımı birkaç mA ile sınırlar.", "en": "Keeps the current through the board pin at a few mA."}},
+    {"use": "silk-path", "at": [16.2, 6.5], "w": 4.6, "h": 4.6, "width": 0.25, "color": "#ffffff", "d": "M-2.3 0A2.3 2.3 0 1 1 2.3 0A2.3 2.3 0 1 1 -2.3 0Z"},
+    {"use": "mounting-hole", "at": [16.2, 6.5], "d": 3},
+    {"use": "buzzer", "id": "buzzer", "at": [25.3, 6.5], "d": 12, "title": {"tr": "Buzzer", "en": "Buzzer"}, "info": {"tr": "Kendi tonunu üretir, yaklaşık 2300 Hz. Melodi çalamaz.", "en": "It makes its own tone, about 2300 Hz. It cannot play melodies."}}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3.3, "source": "shop", "where": "Specifications, operating voltage 3.3-5V"},
+    "supplyVoltsMax": {"value": 5, "source": "shop", "where": "Specifications, operating voltage 3.3-5V"},
+    "supplyMilliamps": {"value": 30, "source": "shop2", "where": "Technical Specifications, Current Draw: active 25 mA to 30 mA, standby 0 mA", "when": {"tr": "Öterken en çok. Susarken sıfıra yakındır.", "en": "At most, while it sounds. Close to zero while it is silent."}},
+    "toneHertz": {"value": 2300, "source": "shop2", "where": "Technical Specifications, Acoustic Resonant Frequency 2300 Hz ± 300 Hz", "when": {"tr": "Tek tek ürünlerde 300 Hz aşağıda ya da yukarıda olabilir.", "en": "It can be 300 Hz lower or higher from one piece to another."}}
+  },
+  "works": {
+    "as": "switched",
+    "pins": {"in": "IO"},
+    "inverts": ["IO"],
+    "open": ["IO"],
+    "levels": {"up": 0.86, "down": 0.8},
+    "source": "shop",
+    "where": "Instructions for Use: when the I/O port is input low, the buzzer sounds. Levels worked out for a PNP transistor between VCC and the buzzer: it stays on until the pin comes within about 0.7 V of VCC"
+  },
+  "guide": [
+    {"text": {"tr": "VCC'yi 5 V'a (3,3 V'luk kartta 3,3 V'a), GND'yi GND'ye, I/O pinini kartın bir dijital pinine bağla.", "en": "Connect VCC to 5 V (3.3 V on a 3.3 V board), GND to GND and I/O to a digital pin of the board."}, "pins": ["VCC", "GND", "IO"]},
+    {"text": {"tr": "setup() içinde önce digitalWrite(pin, HIGH), sonra pinMode(pin, OUTPUT) yaz. Sıra ters olursa açılışta kısa bir bip duyarsın.", "en": "In setup() write digitalWrite(pin, HIGH) first and pinMode(pin, OUTPUT) after it. The other way round you hear a short beep at the start."}, "pins": ["IO"]},
+    {"text": {"tr": "Ötürmek için digitalWrite(pin, LOW), susturmak için HIGH kullan. Hazır örneklerin çoğu tersini varsayar.", "en": "Use digitalWrite(pin, LOW) to make it beep and HIGH to stop it. Most ready examples assume the opposite."}, "pins": ["IO"]},
+    {"text": {"tr": "Aynı görünen \"high level trigger\" türü de vardır. Emin olmak için I/O pinini kısa süre GND'ye bağla: ötüyorsa bu türdür.", "en": "There is a type that looks the same but beeps at 1 (\"high level trigger\"). To be sure connect I/O to GND for a moment: if it beeps it is this one."}, "pins": ["IO", "GND"]}
+  ],
+  "sources": [
+    {"id": "shop", "title": "Active buzzer module 3.3-5 V, low level trigger, S8550, C.B. Electronics", "url": "https://cb-electronics.com/products/buzzer-board", "accessed": "2026-12-31"},
+    {"id": "shop2", "title": "Active Buzzer Alarm Module 3.3V-5V, iFuture Technology", "url": "https://ifuturetech.org/product/active-buzzer-alarm-module/", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Shop page of C.B. Electronics: size 32 x 13 mm and photo with the pins VCC, I/O and GND at one end, transistor, resistor, fixing hole and the 12 mm buzzer. Places measured by eye from the photo, which was turned so that the pins are on the left. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The iFuture page describes boards of both kinds; only current and tone are taken from it. At which voltage the buzzer falls silent is not named anywhere; it is worked out from the PNP transistor. The advice for 3.3 V boards follows from the same."
+  }
+}

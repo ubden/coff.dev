@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "everlight/ir204-a",
+  "kind": "part",
+  "brand": "Everlight",
+  "name": "IR204-A-L",
+  "title": {"tr": "Kızılötesi LED 3 mm (IR204-A)", "en": "Infrared LED 3 mm (IR204-A)"},
+  "category": "led",
+  "summary": {"tr": "Küçük, 3 mm'lik kızılötesi LED. Çizgi izleyen robotun altına ya da dar bir yuvaya sığar. Işığı yere vurur; beyaz zemin geri yansıtır, siyah çizgi yutar.", "en": "A small infrared LED of 3 mm. It fits under a line-following robot or into a narrow slot. Its light hits the ground; a white floor sends it back, a black line swallows it."},
+  "aliases": ["IR LED", "IR", "kızılötesi", "kızılötesi verici", "infrared", "infrared emitter", "940 nm", "IR204", "IR204C", "çizgi izleyen", "line follower", "robot", "3 mm"],
+  "size": [4.2, 10.6],
+  "pins": [
+    {"id": "A", "label": "+", "at": [0.83, 10.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. Parça yeniyken uzun olan budur.", "en": "The plus leg. On a new part it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Dirençsiz bağlama. Akımı sınırlayan bir şey kalmaz ve LED bozulur; yanıp yanmadığını gözünle de göremezsin.", "en": "Never connect it without a resistor. Nothing limits the current and the LED breaks; you cannot see with your eyes whether it is on."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [3.37, 10.3], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. Parça yeniyken kısa olan budur ve gövdenin düz kenarı bu taraftadır.", "en": "The minus leg. On a new part it is the shorter one, and the flat edge of the body is on this side."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [0.83, 3], "to": [-0.35, 2.4]},
+    {"use": "leg", "at": [0.48, 5.4], "to": [0, 1.8]},
+    {"use": "leg", "at": [0.48, 7.2], "to": [0.35, 1.1]},
+    {"use": "leg", "at": [0.83, 8.3], "to": [0, 2]},
+    {"use": "leg", "at": [3.37, 3], "to": [0, 3.6]},
+    {"use": "leg", "at": [3.37, 6.6], "to": [0, 3.7]},
+    {"use": "silk-path", "at": [2.1, 2.1], "w": 4.1, "h": 4.1, "d": "M1.76 -0.95A2 2 0 1 0 1.76 0.95z", "fill": true, "color": "#33446f"},
+    {"use": "disc", "id": "lens", "at": [2.1, 2.1], "d": 3, "tone": "#4a5f96", "height": 5.2, "title": {"tr": "Mavi gövde", "en": "Blue body"}, "info": {"tr": "Mavi plastik kızılötesi ışığı geçirir. Işık buradan yaklaşık 35° genişlikte bir demetle çıkar. Halkanın düz kenarı eksi bacağı gösterir.", "en": "The blue plastic lets infrared light through. The light leaves here in a beam about 35° wide. The flat edge of the ring shows the minus leg."}},
+    {"use": "silk-path", "at": [2.1, 2.1], "w": 2.4, "h": 2.4, "d": "M-0.45 -0.48L0.12 -0.48L0.12 0.48L-0.45 0.48z", "fill": true, "color": "#25335a"},
+    {"use": "silk-path", "at": [2.1, 2.1], "w": 2.4, "h": 2.4, "d": "M0.27 -0.66L0.63 -0.66L0.63 0.66L0.27 0.66z", "fill": true, "color": "#25335a"},
+    {"use": "silk-path", "at": [2.1, 2.1], "w": 2.4, "h": 2.4, "width": 0.23, "color": "#eef2fb", "d": "M-0.9 -0.528A1.05 1.05 0 0 1 -0.09 -1.05"}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 3, Electro-Optical Characteristics, forward voltage at IF = 20 mA, typ", "when": {"tr": "Tipik değer, 20 mA'de. En çok 1,5 V.", "en": "Typical value at 20 mA. At most it is 1.5 V."}},
+    "forwardMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, continuous forward current", "when": {"tr": "Sürekli yanarken kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge while it is on all the time, not a working value."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 3, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Ters bağlanırsa dayandığı kesin üst sınır.", "en": "The absolute upper edge it survives when connected backwards."}},
+    "forwardMilliamps": {"value": 20, "source": "datasheet", "where": "page 3, forward voltage at IF = 20 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bacaklar kesilmişse gövdenin düz kenarına bak: eksi bacak o taraftadır.", "en": "The long leg is plus, the short leg is minus. If the legs have been cut, look for the flat edge of the body: the minus leg is on that side."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Bağlantı: kartın pini → 220 Ω → uzun bacak, kısa bacak → GND. 3,3 V'luk kartta (3,3 − 1,2) ÷ 220 = 10 mA geçer.", "en": "Wiring: board pin → 220 Ω → long leg, short leg → GND. On a 3.3 V board (3.3 − 1.2) ÷ 220 = 10 mA flow."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Çizgi sensörü: LED ile bir fotodiyodu yan yana, yere 5 mm uzakta tut. Aralarına ince siyah bir karton koy, ışık doğrudan geçmesin.", "en": "Line sensor: hold the LED and a photodiode side by side, 5 mm above the ground. Put thin black card between them so that no light gets across directly."}},
+    {"text": {"tr": "Üç dört LED'i tek pinden besleme. Hepsini 5V'a bağla ve GND tarafını bir 2N2222A ile aç kapa.", "en": "Do not feed three or four LEDs from one pin. Connect them all to 5V and switch the GND side with a 2N2222A."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Çalışıp çalışmadığını bazı telefon kameralarıyla görebilirsin: ekranda soluk mor bir ışık belirir. LED güçlü yanarken içine yakından bakma.", "en": "Some phone cameras let you check it: a pale purple light appears on the screen. Do not look into the LED from close up while a strong current flows through it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IR204-A-L 3.0 mm infrared LED datasheet, Everlight (DIR-0000113, Rev. 3, 24-Apr-2017)", "url": "https://everlightamericas.com/datasheets/IR204-A-L.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Everlight datasheet, page 2: body 3 mm, ring 4 mm, 5.2 mm high, legs 2.54 mm apart, flat side at the cathode, longer leg at the anode; blue lens. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The line sensor, the 5 mm and the card are common practice and not in the sheet. That phone cameras show the light is common experience."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "format": 1,
+  "id": "stepperonline/23hs22-2804s",
+  "kind": "part",
+  "brand": "StepperOnline",
+  "name": "23HS22-2804S",
+  "title": {"tr": "Büyük step motor, NEMA 23 (23HS22-2804S)", "en": "Large stepper motor, NEMA 23 (23HS22-2804S)"},
+  "category": "motor",
+  "summary": {"tr": "CNC tezgâhı ve taşıyıcı bant döndüren büyük step motor. 1,2 Nm tutar, yani 1 cm uzakta yaklaşık 12 kg. Her bobini 2,8 A ister; A4988 gibi küçük sürücüler bunu veremez.", "en": "A large stepper motor that turns CNC machines and conveyor belts. It holds 1.2 Nm, about 12 kg at 1 cm. Each coil wants 2.8 A; small drivers such as the A4988 cannot give that."},
+  "aliases": ["NEMA 23", "NEMA23", "step motor", "stepper motor", "adım motoru", "bipolar", "57 mm", "23HS22", "CNC", "router", "taşıyıcı bant", "conveyor", "2.8 A"],
+  "size": [57.3, 83.2],
+  "pins": [
+    {"id": "A+", "at": [23.25, 82.8], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "Siyah kablo. Yeşil kabloyla birlikte A bobinini oluşturur; ikisi sürücüde aynı çifte gider.", "en": "The black wire. Together with the green wire it is coil A; both go to the same pair of the driver."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 2,8 A çeker ve direnci yalnız 0,9 Ω'dur; kaynağa doğrudan bağlansa bile yanar. Araya TB6600 gibi akım ayarlı bir sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 2.8 A and has only 0.9 Ω; even straight on a power supply it burns. Put a driver that sets the current in between, such as a TB6600."}, "source": "sheet"}]},
+    {"id": "A-", "label": "A−", "at": [26.85, 82.8], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil A"], "notes": [{"level": "info", "text": {"tr": "Yeşil kablo. Siyah kabloyla birlikte A bobinini oluşturur; ikisi sürücüde aynı çifte gider.", "en": "The green wire. Together with the black wire it is coil A; both go to the same pair of the driver."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 2,8 A çeker ve direnci yalnız 0,9 Ω'dur; kaynağa doğrudan bağlansa bile yanar. Araya TB6600 gibi akım ayarlı bir sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 2.8 A and has only 0.9 Ω; even straight on a power supply it burns. Put a driver that sets the current in between, such as a TB6600."}, "source": "sheet"}]},
+    {"id": "B+", "at": [30.45, 82.8], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "Kırmızı kablo. Mavi kabloyla birlikte B bobinini oluşturur; ikisi sürücüde aynı çifte gider.", "en": "The red wire. Together with the blue wire it is coil B; both go to the same pair of the driver."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 2,8 A çeker ve direnci yalnız 0,9 Ω'dur; kaynağa doğrudan bağlansa bile yanar. Araya TB6600 gibi akım ayarlı bir sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 2.8 A and has only 0.9 Ω; even straight on a power supply it burns. Put a driver that sets the current in between, such as a TB6600."}, "source": "sheet"}]},
+    {"id": "B-", "label": "B−", "at": [34.05, 82.8], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Coil B"], "notes": [{"level": "info", "text": {"tr": "Mavi kablo. Kırmızı kabloyla birlikte B bobinini oluşturur; ikisi sürücüde aynı çifte gider.", "en": "The blue wire. Together with the red wire it is coil B; both go to the same pair of the driver."}, "source": "sheet"}, {"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Bobin 2,8 A çeker ve direnci yalnız 0,9 Ω'dur; kaynağa doğrudan bağlansa bile yanar. Araya TB6600 gibi akım ayarlı bir sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. A coil draws 2.8 A and has only 0.9 Ω; even straight on a power supply it burns. Put a driver that sets the current in between, such as a TB6600."}, "source": "sheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [23.25, 77.8], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [24.67, 67.8], "color": "#23272b", "width": 1.4, "z": 3, "points": [[1.425, -9], [1.425, -3.15], [-1.425, 3.6], [-1.425, 9]]},
+    {"use": "leg", "at": [26.85, 77.8], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [27.32, 67.8], "color": "#2f9e4f", "width": 1.4, "z": 3, "points": [[0.475, -9], [0.475, -3.15], [-0.475, 3.6], [-0.475, 9]]},
+    {"use": "leg", "at": [30.45, 77.8], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [29.98, 67.8], "color": "#d0332a", "width": 1.4, "z": 3, "points": [[-0.475, -9], [-0.475, -3.15], [0.475, 3.6], [0.475, 9]]},
+    {"use": "leg", "at": [34.05, 77.8], "to": [0, 5], "width": 0.8},
+    {"use": "cable", "at": [32.62, 67.8], "color": "#2f5fd0", "width": 1.4, "z": 3, "points": [[-1.425, -9], [-1.425, -3.15], [1.425, 3.6], [1.425, 9]]},
+    {"use": "block", "at": [28.65, 58.1], "w": 8.4, "h": 2.8, "tone": "#e9e6dc", "r": 0.4, "height": 6, "material": "plastic-white"},
+    {"use": "block", "at": [28.65, 28.65], "w": 57.3, "h": 57.3, "tone": "#aeb3b7", "r": 1.4, "height": 56, "material": "metal"},
+    {"use": "silk-path", "id": "body", "at": [28.65, 28.65], "w": 57.3, "h": 57.3, "fill": true, "color": "#3a3e42", "d": "M-27.85 -28.65H27.85L28.65 -27.85V27.85L27.85 28.65H-27.85L-28.65 27.85V-27.85Z", "title": {"tr": "Motor gövdesi", "en": "Motor body"}, "info": {"tr": "Kare yüz 57,3 mm kenarlıdır, bu boya NEMA 23 denir. 47,14 mm aralıklı dört deliği 5,2 mm genişliğindedir ve baştan sona açıktır, M5 vida geçer. Motor dururken de akım çeker ve ısınır; üretici gövdenin ortamdan 80 °C'ye kadar daha sıcak olabileceğini yazar, dokunma.", "en": "The square face is 57.3 mm wide; this size is called NEMA 23. Its four holes are 47.14 mm apart, 5.2 mm wide and go right through, for M5 screws. The motor draws current and gets hot even while it stands still; the maker states a rise of up to 80 °C above the room, so do not touch it."}},
+    {"use": "silk-path", "at": [28.65, 28.65], "w": 57.3, "h": 57.3, "width": 0.35, "color": "#24272a", "d": "M-27.85 -28.45H27.85L28.45 -27.85V27.85L27.85 28.45H-27.85L-28.45 27.85V-27.85Z"},
+    {"use": "silk-path", "at": [5.08, 5.08], "w": 6.1, "h": 6.1, "fill": true, "color": "#9da3a7", "d": "M-3.05 0A3.05 3.05 0 1 1 3.05 0A3.05 3.05 0 1 1 -3.05 0Z"},
+    {"use": "silk-path", "at": [5.08, 5.08], "w": 5.2, "h": 5.2, "fill": true, "color": "#1d2124", "d": "M-2.6 0A2.6 2.6 0 1 1 2.6 0A2.6 2.6 0 1 1 -2.6 0Z"},
+    {"use": "silk-path", "at": [5.08, 52.22], "w": 6.1, "h": 6.1, "fill": true, "color": "#9da3a7", "d": "M-3.05 0A3.05 3.05 0 1 1 3.05 0A3.05 3.05 0 1 1 -3.05 0Z"},
+    {"use": "silk-path", "at": [5.08, 52.22], "w": 5.2, "h": 5.2, "fill": true, "color": "#1d2124", "d": "M-2.6 0A2.6 2.6 0 1 1 2.6 0A2.6 2.6 0 1 1 -2.6 0Z"},
+    {"use": "silk-path", "at": [52.22, 5.08], "w": 6.1, "h": 6.1, "fill": true, "color": "#9da3a7", "d": "M-3.05 0A3.05 3.05 0 1 1 3.05 0A3.05 3.05 0 1 1 -3.05 0Z"},
+    {"use": "silk-path", "at": [52.22, 5.08], "w": 5.2, "h": 5.2, "fill": true, "color": "#1d2124", "d": "M-2.6 0A2.6 2.6 0 1 1 2.6 0A2.6 2.6 0 1 1 -2.6 0Z"},
+    {"use": "silk-path", "at": [52.22, 52.22], "w": 6.1, "h": 6.1, "fill": true, "color": "#9da3a7", "d": "M-3.05 0A3.05 3.05 0 1 1 3.05 0A3.05 3.05 0 1 1 -3.05 0Z"},
+    {"use": "silk-path", "at": [52.22, 52.22], "w": 5.2, "h": 5.2, "fill": true, "color": "#1d2124", "d": "M-2.6 0A2.6 2.6 0 1 1 2.6 0A2.6 2.6 0 1 1 -2.6 0Z"},
+    {"use": "silk-path", "at": [3.95, 13.05], "w": 5, "h": 5, "fill": true, "color": "#b9bec2", "d": "M-2.5 0A2.5 2.5 0 1 1 2.5 0A2.5 2.5 0 1 1 -2.5 0Z"},
+    {"use": "silk-path", "at": [3.95, 13.05], "w": 3, "h": 3, "width": 0.6, "color": "#5d6468", "d": "M-1.4 0H1.4M0 -1.4V1.4"},
+    {"use": "silk-path", "at": [3.95, 44.25], "w": 5, "h": 5, "fill": true, "color": "#b9bec2", "d": "M-2.5 0A2.5 2.5 0 1 1 2.5 0A2.5 2.5 0 1 1 -2.5 0Z"},
+    {"use": "silk-path", "at": [3.95, 44.25], "w": 3, "h": 3, "width": 0.6, "color": "#5d6468", "d": "M-1.4 0H1.4M0 -1.4V1.4"},
+    {"use": "silk-path", "at": [53.35, 13.05], "w": 5, "h": 5, "fill": true, "color": "#b9bec2", "d": "M-2.5 0A2.5 2.5 0 1 1 2.5 0A2.5 2.5 0 1 1 -2.5 0Z"},
+    {"use": "silk-path", "at": [53.35, 13.05], "w": 3, "h": 3, "width": 0.6, "color": "#5d6468", "d": "M-1.4 0H1.4M0 -1.4V1.4"},
+    {"use": "silk-path", "at": [53.35, 44.25], "w": 5, "h": 5, "fill": true, "color": "#b9bec2", "d": "M-2.5 0A2.5 2.5 0 1 1 2.5 0A2.5 2.5 0 1 1 -2.5 0Z"},
+    {"use": "silk-path", "at": [53.35, 44.25], "w": 3, "h": 3, "width": 0.6, "color": "#5d6468", "d": "M-1.4 0H1.4M0 -1.4V1.4"},
+    {"use": "disc", "at": [28.65, 28.65], "d": 38.1, "tone": "#d3d6d9", "height": 58, "material": "metal"},
+    {"use": "disc", "at": [28.65, 28.65], "d": 11.4, "tone": "#8d9397", "height": 58.1, "material": "metal"},
+    {"use": "shaft", "id": "shaft", "at": [28.65, 28.65], "d": 6.35, "tone": "#e4e7e9", "from": 58.1, "height": 77, "cut": 0.5, "title": {"tr": "Mil", "en": "Shaft"}, "info": {"tr": "6,35 mm (çeyrek inç) kalınlığında ve 21 mm uzunluğundadır, bir yanı düzdür. NEMA 17 için alınan 5 mm delikli kasnak buna girmez.", "en": "It is 6.35 mm (a quarter of an inch) thick and 21 mm long with one flat side. A pulley with a 5 mm hole for a NEMA 17 does not fit."}}
+  ],
+  "limits": {
+    "coilOhms": {"value": 0.9, "source": "sheet", "where": "table, resistance/phase 0.90 Ω ±10 % at 25 °C"},
+    "supplyMilliamps": {"value": 2800, "source": "sheet", "where": "table, amps/phase 2.80", "when": {"tr": "Her bobin için. Sürücünün akım sınırını bu değere ya da altına ayarla. Motor dururken de akım çeker.", "en": "For each coil. Set the current limit of the driver to this value or lower. The motor draws current while it stands still too."}}
+  },
+  "works": {
+    "as": "stepper",
+    "pins": {"coils": ["A+", "A-", "B+", "B-"]},
+    "turns": {"degrees": 1.8, "speed": 4500},
+    "source": "sheet",
+    "where": "Step angle 1.8°; table \"when facing mounting end\", order of the steps. The speed is worked out from 1.2 Nm, 2.8 A and 24 V: at about 2520 steps in a second the motor itself makes as much voltage as the supply. With a load it loses steps much earlier"
+  },
+  "guide": [
+    {"text": {"tr": "Siyah ile yeşil kablo bir bobin, kırmızı ile mavi kablo öteki bobindir. Direnç 1 Ω bile olmadığı için ölçü aletinin kendi kabloları sonucu bozabilir; renklere güven.", "en": "The black and green wires are one coil, the red and blue wires the other. The resistance is less than 1 Ω, so the leads of your meter can spoil the reading; trust the colours."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "Güç kapalıyken TB6600 sürücüde siyahı A+, yeşili A−, kırmızıyı B+, maviyi B− vidasına bağla.", "en": "With the power off connect black to A+, green to A−, red to B+ and blue to B− of a TB6600 driver."}, "pins": ["A+", "A-", "B+", "B-"]},
+    {"text": {"tr": "Sürücünün küçük anahtarlarında akımı 2,8 A yap: DFRobot TB6600 kutusunda S4 ve S5 OFF, S6 ON.", "en": "Set the current with the small switches of the driver to 2.8 A: on the DFRobot TB6600 box S4 and S5 OFF, S6 ON."}},
+    {"text": {"tr": "24 V ve en az 4 A veren bir kaynak kullan. 12 V ile de döner ama hızlanınca adım kaçırır. Buradaki TB6600 en küçük akım ayarındadır, o yüzden motor burada da zayıftır.", "en": "Use a supply of 24 V that gives at least 4 A. It turns with 12 V too but loses steps when it gets fast. The TB6600 here stands at its smallest current, so the motor is weak here as well."}},
+    {"text": {"tr": "Motor ters dönüyorsa yalnız bir bobinin iki kablosunu yer değiştir. Titriyor ama dönmüyorsa bobinler karışmıştır, yeniden ölç.", "en": "If the motor turns the wrong way, swap the two wires of one coil only. If it shakes but does not turn the coils are mixed up; measure again."}, "pins": ["A+", "A-"]}
+  ],
+  "sources": [
+    {"id": "sheet", "title": "23HS22-2804S stepper motor, data sheet and dimension drawing, StepperOnline", "url": "https://www.stepperonline.co.uk/download/23HS22-2804S.pdf", "accessed": "2026-12-31"},
+    {"id": "tb6600", "title": "TB6600 Stepper Motor Driver User Guide V1.2, DFRobot (table of the current switches)", "url": "https://dfimg.dfrobot.com/nobody/wiki/0bcc0b661ce7750ff7d0134bfc3e88b3.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "StepperOnline data sheet: face 57.3 mm square, four holes 5.2 mm wide and 47.14 mm apart, four cross head screws at the sides, centre ring 38.1 mm, shaft 6.35 mm wide and 21 mm long with a flat side, body 56 mm deep, wires at the lower edge. The wires are 50 cm long in reality and are drawn short. Colours of the metal: judged by eye. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet names no highest supply voltage. The speed is an own calculation. With the TB6600 of this catalogue (fixed at 0.5 A) the motor gets less than a fifth of its current: on 24 V it follows 50 steps, on 12 V it loses some."
+  }
+}

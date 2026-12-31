@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "id": "onsemi/tip3055",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP3055",
+  "title": {"tr": "NPN güç transistörü (TIP3055)", "en": "NPN power transistor (TIP3055)"},
+  "category": "semiconductor",
+  "summary": {"tr": "2N3055'in düz, plastik gövdeli hâli (NPN, en çok 15 A). Metal kutuya göre soğutucuya takması çok daha kolaydır: tek vida yeter. Ayarlı güç kaynaklarında akımı taşır.", "en": "The 2N3055 in a flat plastic body (NPN, 15 A at most). It is much easier to fix to a heat sink than the metal can: one screw is enough. It carries the current in adjustable supplies."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "TIP3055G", "2N3055", "MJE3055T", "TIP2955", "3055", "güç kaynağı", "power supply", "ayarlı kaynak", "adjustable supply", "ses yükselteci", "audio amplifier", "TO-247", "güç transistörü", "power transistor"],
+  "size": [16.2, 33],
+  "pins": [
+    {"id": "B", "at": [2.65, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısını ya da kartın pinini buraya dirençsiz bağlama. Direnç akımı sınırlamazsa transistör bozulabilir.", "en": "Do not connect the plus of the supply or a board pin here without a resistor. Without one to limit the current the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [8.1, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Bu devrede kaynağın artısı buraya gelir. Akım buradan girip E'den çıkar.", "en": "In this circuit the plus of the supply goes here. The current enters here and leaves at E."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Arkadaki metal yüz de C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal face at the back is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [13.55, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya gelir, eksi ucu GND'ye. E'deki gerilim B'dekinden yaklaşık 0,7 V azdır.", "en": "The plus end of the load goes here, its minus end to GND. The voltage at E is about 0.7 V lower than at B."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.65, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [8.1, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [13.55, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [2.65, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [8.1, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [13.55, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "block", "id": "body", "at": [8.1, 10.45], "w": 16, "h": 20.7, "tone": "#2c2f33", "r": 0.6, "height": 5, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "İçindeki parça 2N3055 ile aynı sınıftadır; üretici eğriler için onun sayfasını gösterir.", "en": "The part inside is of the same class as the 2N3055; for the curves the maker points to that sheet."}},
+    {"use": "block", "at": [0.55, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "block", "at": [15.65, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "disc", "at": [8.1, 6.25], "d": 7.2, "tone": "#34383d", "height": 5.05},
+    {"use": "disc", "at": [8.1, 6.25], "d": 3.6, "tone": "#0b0c0d", "height": 5.1},
+    {"use": "silk-text", "at": [8.1, 13.6], "text": "TIP3055", "size": 2.6, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 15000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 0,3 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 20, "source": "datasheet", "where": "page 2, DC current gain at VCE = 4.0 V, IC = 4.0 A, min", "when": {"tr": "4 A geçerken en az bu kadar. Kimi parçada 70'e kadar çıkar.", "en": "At least this much while 4 A flow. Some parts reach 70."}},
+    "baseVolts": {"value": 0.67, "source": "curves", "where": "page 3, Figure 7 of the 2N3055, to which the TIP3055 sheet points: VBE(sat) at IC = 0.3 A, 25 °C, read from the curve", "when": {"tr": "0,3 A geçerken tipik. 4 A'de en çok 1,8 V olur.", "en": "Typical while 0.3 A flow. At 4 A it is 1.8 V at most."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Ayarlı kaynak: 1 kΩ'luk potansiyometrenin bir ucunu 12 V'a, öbür ucunu GND'ye, orta bacağını küçük bir 2N2222A'nın B'sine bağla.", "en": "An adjustable supply: connect one end of a 1 kΩ potentiometer to 12 V, the other end to GND and its middle leg to B of a small 2N2222A."}},
+    {"text": {"tr": "2N2222A'nın C'si 12 V'a, E'si TIP3055'in B'sine gider. TIP3055'in C'si de 12 V'a bağlanır. B ile E arasına 1 kΩ koy.", "en": "C of the 2N2222A goes to 12 V, its E to B of the TIP3055. C of the TIP3055 connects to 12 V too. Put 1 kΩ between B and E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Yük E ile GND arasındadır. Potansiyometreyi çevirince 0 ile yaklaşık 10,5 V arasında gezer. Bir ölçü aletiyle bak, yükü sonra bağla.", "en": "The load sits between E and GND. Turning the potentiometer moves it between 0 and about 10.5 V. Check it with a meter first, then connect the load."}, "pins": ["E"]},
+    {"text": {"tr": "En çok ısı düşük gerilimde çıkar: 3 V'ta 0,5 A için (12 − 3) × 0,5 = 4,5 W. Soğutucu tak.", "en": "The most heat comes at a low voltage: for 0.5 A at 3 V it is (12 − 3) × 0.5 = 4.5 W. Fit a heat sink."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Çıkışı GND'ye değdirme: bu basit devrede akımı sınırlayan bir şey yoktur. 12 V'un önüne 1 A'lik bir sigorta koy.", "en": "Do not let the output touch GND: nothing limits the current in this simple circuit. Put a 1 A fuse in front of the 12 V."}, "pins": ["E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP3055 (NPN), TIP2955 (PNP) complementary silicon power transistors datasheet, onsemi (TIP3055/D, Rev. 8, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip3055-d.pdf", "accessed": "2026-12-31"},
+    {"id": "curves", "title": "2N3055 (NPN), MJ2955 (PNP) complementary silicon power transistors datasheet, onsemi (2N3055/D, Rev. 7, October 2024)", "url": "https://www.onsemi.com/pdf/datasheet/2n3055-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet TIP3055/D: page 1 (leg order 1 base, 2 and back collector, 3 emitter) and page 5 (TO-247, case 340L: legs 5.45 mm apart and 1.0 to 1.4 mm wide). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The supply circuit is common practice, worked out and tried in the app with 22 Ω. The 0.3 A without a heat sink are judged for this circuit. The 90 W of page 1 need a case kept at 25 °C."
+  }
+}

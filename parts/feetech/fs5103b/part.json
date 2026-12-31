@@ -1,0 +1,68 @@
+{
+  "format": 1,
+  "id": "feetech/fs5103b",
+  "kind": "part",
+  "brand": "FEETECH",
+  "name": "FS5103B",
+  "title": {"tr": "Standart servo, 3 kg (FS5103B)", "en": "Standard servo, 3 kg (FS5103B)"},
+  "category": "motor",
+  "summary": {"tr": "Orta boy ve hafif servo, dişlileri plastik. 6 V ile 1 cm uzakta 3,2 kg tutar: kamera çevirmek, küçük bir kapı açmak gibi işlere yeter. Mikro servo yetmediğinde ilk denenecek boydur.", "en": "A medium size, light servo with plastic gears. At 6 V it holds 3.2 kg at 1 cm: enough to turn a camera or open a small door. It is the first size to try when a micro servo is too weak."},
+  "aliases": ["FS5103B", "FEETECH", "Pololu 3424", "servo", "standart servo", "standard servo", "3 kg", "kamera", "pan tilt", "180 derece"],
+  "size": [24.15, 76.5],
+  "pins": [
+    {"id": "GND", "at": [9.53, 74.9], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır. Bazı servolarda siyahtır; o zaman beyaz kablo sinyaldir.", "en": "The brown wire. It goes to the minus of the servo supply and also to GND of the board. On some servos it is black; then the white wire is the signal."}, "source": "pololu"}]},
+    {"id": "VCC", "at": [12.07, 74.9], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8-6 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Zorlanıp dönemeyince 4,8 V ile 0,9 A çeker. Kartın 5 V pininden besleme, kart yeniden başlayabilir. Ayrı bir kaynak kullan.", "en": "The red wire. When it is blocked it draws 0.9 A at 4.8 V. Do not feed it from the 5 V pin of the board: the board may restart. Use a separate supply."}, "source": "datasheet"}]},
+    {"id": "Signal", "at": [14.61, 74.9], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Turuncu kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler. Yüksek seviye 2 V ile 5 V arasında olabilir.", "en": "The orange wire. The board sends short pulses here, and the length of the pulse sets the angle. The high level may be 2 V to 5 V."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [10.77, 59.2], "color": "#7b4a2b", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [12.07, 59.2], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [13.37, 59.2], "color": "#f08a24", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "block", "at": [12.07, 27.5], "w": 18.8, "h": 54, "tone": "#24272a", "r": 0.6, "height": 28.4},
+    {"use": "block", "at": [7.07, 2.75], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 28.5},
+    {"use": "block", "at": [17.07, 2.75], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 28.5},
+    {"use": "block", "at": [7.07, 52.25], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 28.5},
+    {"use": "block", "at": [17.07, 52.25], "w": 3.4, "h": 3.4, "tone": "#0d0f11", "r": 1.65, "height": 28.5},
+    {"use": "block", "id": "body", "at": [12.07, 27.5], "w": 20.15, "h": 40.15, "tone": "#24272a", "r": 0.9, "height": 36.2, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "40 × 20 mm gövde, 41,5 gram. Standart boy olduğu için servo tutucularının çoğuna uyar.", "en": "A body of 40 × 20 mm that weighs 41.5 grams. Because it has the standard size it fits most servo brackets."}},
+    {"use": "block", "at": [12.07, 27.5], "w": 17.75, "h": 37.75, "tone": "#2b2f33", "r": 1.6, "height": 36.3},
+    {"use": "disc", "at": [12.07, 37.55], "d": 13, "tone": "#303439", "height": 36.8},
+    {"use": "disc", "at": [12.07, 37.55], "d": 8.84, "tone": "#25282b", "height": 37.2},
+    {"use": "block", "at": [12.07, 19.24], "w": 13.6, "h": 12.5, "tone": "#e6e8ea", "r": 0.4, "height": 36.4},
+    {"use": "silk-text", "at": [12.07, 21.84], "text": "FEETECH", "size": 2.1, "weight": 700, "color": "#1b1d1f", "rot": 180},
+    {"use": "silk-text", "at": [12.07, 17.04], "text": "FS5103B", "size": 2.4, "weight": 700, "color": "#1b1d1f", "rot": 180},
+    {"use": "shaft", "id": "shaft", "at": [12.07, 37.55], "d": 5.9, "tone": "#e9e7df", "from": 37.2, "height": 42.2, "arm": 11, "title": {"tr": "Dişli mil ve kol", "en": "Toothed shaft and arm"}, "info": {"tr": "Kol dişli mile takılır, ortadan bir vidayla tutturulur. Önce programa 90 derece verdir, kolu sonra tak; böylece iki yana da eşit döner.", "en": "The arm goes onto the toothed shaft and is held by a screw. First let the program give 90 degrees and then put on the arm, so that it turns the same amount to both sides."}},
+    {"use": "block", "id": "plug", "at": [12.07, 68.3], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [12.07, 74.9], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 4.8, "source": "datasheet", "where": "page 3, 5-1 operating voltage, columns 4.8 V and 6 V"},
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 3, 5-1 operating voltage, columns 4.8 V and 6 V", "when": {"tr": "Üst sınır. Üretici değerleri yalnız 4,8 V ve 6 V için verir. 5 V ya da 6 V bir kaynak kullan.", "en": "The upper edge. The maker gives values only for 4.8 V and 6 V. Use a supply of 5 V or 6 V."}},
+    "supplyMilliamps": {"value": 130, "source": "datasheet", "where": "page 3, 5-3, running current (no load) 130 mA at 4.8 V, 170 mA at 6 V", "when": {"tr": "4,8 V ile, yüksüz dönerken. Yük arttıkça akım da artar.", "en": "At 4.8 V while it turns without a load. With a load it draws more."}},
+    "supplyMilliampsPeak": {"value": 1100, "source": "datasheet", "where": "page 3, 5-5, stall current 0.9 A at 4.8 V, 1.1 A at 6 V", "when": {"tr": "Zorlanıp dönemediğinde, 6 V ile. 4,8 V ile 900 mA.", "en": "When it is blocked and cannot turn, at 6 V. At 4.8 V it is 900 mA."}}
+  },
+  "works": {
+    "as": "servo",
+    "pins": {"signal": "Signal"},
+    "levels": {"up": 2, "down": 0.45, "of": "volts"},
+    "turns": {"pulse": [600, 2400], "degrees": 180, "speed": 390},
+    "source": "datasheet",
+    "where": "page 4: 180° for 600 to 2400 µs, middle 1500 µs; page 3, 5-2: 0.154 s for 60° at 4.8 V; page 7: signal high 2 to 5 V, low 0 to 0.45 V"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu en az 1,5 A verebilen ayrı bir 5 V ile 6 V kaynağın artısına, kahverengi kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply that can give at least 1.5 A, and the brown wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Turuncu kabloyu kartın PWM verebilen bir pinine doğrudan bağla. Uno da ESP32 ve Pico da uygundur.", "en": "Connect the orange wire straight to a pin of the board that can give PWM. An Uno, an ESP32 and a Pico are all fine."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kütüphanede vuruş sınırını 600 ve 2400 olarak yaz; kol bu aralıkta 180 derece döner.", "en": "Give the library the pulse limits 600 and 2400; the arm turns 180 degrees over this range."}, "pins": ["Signal"]},
+    {"text": {"tr": "Sayfadaki 3,2 kg yalnız 6 V ile ve 1 cm uzakta geçerlidir. 4,8 V ile 5 cm uzakta en çok 520 gram kalır; rahat çalışsın diye bunun yarısını geçme.", "en": "The 3.2 kg on the sheet hold only at 6 V and at 1 cm. At 4.8 V and 5 cm at most 520 grams are left; stay below half of that so that it works easily."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "FS5103B product specification, edition A/0, 22 July 2021, FEETECH (copy at Pololu)", "url": "https://www.pololu.com/file/0J1431/FS5103B-specs.pdf", "accessed": "2026-12-31"},
+    {"id": "pololu", "title": "FEETECH Standard Servo FS5103B, item 3424, Pololu (wires and photos)", "url": "https://www.pololu.com/product/3424", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "FEETECH specification, page 5: body 40.15 x 20.15 mm, 54 mm over the ears, ears 18.8 mm wide, holes 49.5 x 10 mm, shaft 10.05 mm from the middle, underside of the ears at 25.9 mm, 37.2 mm high, 42.2 mm with the shaft. Label and wires: photos on the Pololu page. The cable is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Row 5-7 of the sheet names an input of 4 to 8.4 V and a picture 4.8 to 7.4 V, but all values are for 4.8 and 6 V; the limit stays at 6 V. The 520 grams at 5 cm are worked out from 2.6 kg·cm."
+  }
+}

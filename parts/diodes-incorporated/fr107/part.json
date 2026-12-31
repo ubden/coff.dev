@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "diodes-incorporated/fr107",
+  "kind": "part",
+  "brand": "Diodes Incorporated",
+  "name": "FR107",
+  "title": {"tr": "Hızlı diyot 1 A (FR107)", "en": "Fast diode 1 A (FR107)"},
+  "category": "semiconductor",
+  "summary": {"tr": "1N4007 gibi 1000 V'a ve 1 A'e dayanan, ama daha çabuk kapanan ucuz diyot. Ucuz adaptörlerin içinden sık çıkar. PWM ile sürülen küçük motorların yanına uygundur.", "en": "A cheap diode that survives 1000 V and 1 A like a 1N4007 but closes faster. It often comes out of cheap adapters. It suits small motors that are driven with PWM."},
+  "aliases": ["diyot", "diode", "hızlı diyot", "fast recovery", "1N4007", "UF4007", "FR104", "FR105", "FR106", "PR1007", "DO-41", "PWM", "motor"],
+  "size": [11.36, 3.1],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.55], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.55], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.55], "span": 10.16, "kind": "small", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "1N4007 ile aynı siyah gövde; üstünde FR107 yazar.", "en": "The same black body as the 1N4007; it says FR107."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.3, "source": "datasheet", "where": "page 1, maximum forward voltage at 1.0 A", "when": {"tr": "İçinden 1 A geçerken en çok.", "en": "At most, while 1 A flows."}},
+    "forwardMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, maximum average forward rectified current, legs 9.5 mm long, air at 75 °C", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 1000, "source": "datasheet", "where": "page 1, maximum DC blocking voltage, FR107", "when": {"tr": "Kesin üst sınırdır. FR106 800 V'a dayanır.", "en": "The absolute upper edge. An FR106 survives 800 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motorun iki ucu arasına ters bağla: K → artı uç, A → öbür uç. Arduino'nun PWM'i için yeterince hızlıdır.", "en": "Connect it backwards across the motor: K → plus end, A → the other end. It is fast enough for the PWM of an Arduino."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Hızını karşılaştır: FR107 en çok 500 ns'de kapanır. UF4007 75 ns ister, yani çok daha hızlıdır; saniyede on binlerce kez açılan devrede onu seç.", "en": "Compare the speed: an FR107 closes within 500 ns. A UF4007 needs 75 ns, so it is much faster; choose that one for circuits that switch tens of thousands of times a second."}},
+    {"text": {"tr": "Pilin ters takılmasına karşı kullanma; 1 V'tan çok gerilim yer. Orada 1N5819 gibi bir Schottky daha iyidir.", "en": "Do not use it against a battery put in backwards; it eats more than 1 V. A Schottky such as the 1N5819 is better there."}, "pins": ["A", "K"]},
+    {"text": {"tr": "1000 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 1000 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "FR106, FR107 1.0 A fast recovery rectifier datasheet, Diodes Incorporated (DS26001 Rev. 5-3)", "url": "https://www.diodes.com/assets/Datasheets/ds26001.pdf", "accessed": "2026-12-31"},
+    {"id": "uf4007", "title": "UF4001 to UF4007 ultrafast plastic rectifier datasheet, Vishay (document 88755, 06-Apr-2020)", "url": "https://www.vishay.com/docs/88755/uf4001.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Diodes Incorporated datasheet, page 1 (DO-41: body 4.1 to 5.2 mm long and 2.0 to 2.7 mm thick, wire 0.71 to 0.86 mm, colour band at the cathode). The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "This maker recommends its PR1007G for new designs; other makers go on with the FR107. The recovery time has no limit name, so the app cannot tell this diode from a slow one. The 75 ns are on page 2 of the UF4007 sheet. Where it is found is common knowledge."
+  }
+}

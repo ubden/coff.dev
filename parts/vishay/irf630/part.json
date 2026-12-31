@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "vishay/irf630",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "IRF630",
+  "title": {"tr": "N kanal MOSFET (IRF630)", "en": "N-channel MOSFET (IRF630)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Eski monitör ve televizyonlardan sık sökülen N kanallı MOSFET: 200 V'a dayanır, açıkken 0,4 Ω kalır. 24 V'luk selenoid ve röle gibi bobinli yüklerde sağlam bir seçimdir. G'de 10 V ister.", "en": "An N-channel MOSFET that often comes out of old monitors and televisions: it survives 200 V, and 0.4 Ω is left when it is open. For 24 V loads with a coil, such as solenoids and relays, it is a sturdy choice. It wants 10 V at G."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "IRF640", "IRF640N", "IRF610", "anahtar", "switch", "selenoid", "solenoid", "bobin", "coil", "24 V", "IRF630PbF", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V ya da 5 V tam açmaya yetmez. Üretici direncini yalnız 10 V için verir. 5 V ile yapılan bir deneme çalışıyor gibi görünebilir, ama MOSFET yarım açıktır ve ısınır.", "en": "3.3 V or 5 V is not enough to open it fully. The maker gives its resistance only for 10 V. A test with 5 V may seem to work, but the MOSFET is only half open and gets hot."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "24 V'luk bir kaynağı buraya doğrudan bağlama. G ile S arasında 20 V'tan fazlası MOSFET'i bozar.", "en": "Do not connect a 24 V supply straight to this leg. More than 20 V between G and S destroys the MOSFET."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRF630"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "IRF640N ile aynı bacak sırasındadır ama ondan daha çok ısınır.", "en": "It has the same leg order as an IRF640N but gets hotter than that one."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 10, "source": "datasheet", "where": "page 2, Specifications, drain-source on-state resistance, 0.4 Ω max at VGS = 10 V, ID = 5.4 A", "when": {"tr": "G'de 10 V varken direnci en çok 0,4 Ω. Veri sayfası daha düşük gerilim için bir değer vermez.", "en": "With 10 V at G its resistance is 0.4 Ω at most. The data sheet gives no value for a lower voltage."}},
+    "switchMilliampsMax": {"value": 5700, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, continuous drain current at TC = 100 °C, VGS at 10 V", "when": {"tr": "Kesin üst sınır: gövde soğutucuyla en çok 100 °C'de tutulursa ve G'de 10 V varsa. Soğutucusuz 1,5 A'i geçme.", "en": "The absolute upper edge: with a heat sink that keeps the case at 100 °C or less and with 10 V at G. Without a heat sink do not go above 1.5 A."}},
+    "switchVoltsMax": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, drain-source voltage 200 V", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 3, "source": "datasheet", "where": "page 2, Specifications, gate-source threshold voltage at ID = 250 µA: 2.0 V to 4.0 V; the middle of both", "when": {"tr": "Üretici 2 V ile 4 V arasını veriyor, bu ortası. Elindeki parçanınki arada herhangi bir değer olabilir.", "en": "The maker says between 2 V and 4 V, this is the middle. Yours can be anywhere in between."}},
+    "onOhms": {"value": 0.4, "source": "datasheet", "where": "page 2, Specifications, drain-source on-state resistance at VGS = 10 V, ID = 5.4 A, max", "when": {"tr": "En çok: G'de 10 V varken, 5,4 A geçerken.", "en": "At most: with 10 V at G, while 5.4 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "24 V'luk yükte G'nin gerilimini iki dirençle yarıya indir: 24 V → 10 kΩ → G ve G → 10 kΩ → S. G böylece 12 V alır.", "en": "With a 24 V load halve the voltage for G with two resistors: 24 V → 10 kΩ → G and G → 10 kΩ → S. G then gets 12 V."}, "pins": ["G", "S"]},
+    {"text": {"tr": "Kartın bunu açıp kapatması için: bir 2N2222A'nın C'si → G, E'si → GND, kartın pini → 1 kΩ → B'si. Pin 0 iken yük çalışır, 1 iken durur. Kart açılırken de yük çalışır, buna dikkat et.", "en": "To let the board switch it: C of a 2N2222A → G, its E → GND, board pin → 1 kΩ → its B. The load runs while the pin is 0 and stops while it is 1. It also runs while the board starts, so be careful."}, "pins": ["G"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motor ya da bobinin iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Put a 1N4007 across the two ends of a motor or a coil, with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,4 Ω. 1 A için 0,4 W eder. 3 A için 3,6 W eder, soğutucu şarttır.", "en": "Work out the heat: current × current × 0.4 Ω. For 1 A it is 0.4 W. For 3 A it is 3.6 W, and a heat sink is a must."}, "pins": ["D", "S"]},
+    {"text": {"tr": "200 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 200 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRF630 power MOSFET datasheet, Vishay Siliconix (document 91031, Rev. C, 02-Aug-2021)", "url": "https://www.vishay.com/docs/91031/irf630.pdf", "accessed": "2026-12-31"},
+    {"id": "case", "title": "IRF530NPbF HEXFET power MOSFET datasheet, Infineon (Rev. 2.1, 2026-07-17), page 8: measures of the TO-220 case", "url": "https://www.infineon.com/dgdl/irf530npbf.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet, page 1 (leg order G, D, S, tab = drain); the measures of the TO-220 case come from page 8 of the Infineon IRF530N sheet (legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Where it is found is common knowledge. The 1.5 A without a heat sink are judged from 62 °C/W. At 5 V the sheet promises nothing. The circuit with resistors and an NPN is common practice, for slow switching."
+  }
+}

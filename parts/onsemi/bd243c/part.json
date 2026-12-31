@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "onsemi/bd243c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BD243C",
+  "title": {"tr": "NPN güç transistörü (BD243C)", "en": "NPN power transistor (BD243C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TIP41C sınıfında NPN güç transistörü (en çok 6 A). Burada anahtar değil, gerilim düşürücü olarak anlatılır: 12 V'luk adaptörden 6 V'luk, dört pilli bir oyuncağı besler.", "en": "An NPN power transistor in the class of a TIP41C (6 A at most). Here it is shown not as a switch but as a voltage reducer: it feeds a 6 V toy made for four batteries from a 12 V adapter."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "BD243", "BD243CG", "BD243B", "BD244C", "TIP41C", "gerilim düşürücü", "regulator", "güç kaynağı", "power supply", "emitter follower", "yükselteç", "amplifier", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısını ya da kartın pinini buraya dirençsiz bağlama. Direnç akımı sınırlamazsa transistör bozulabilir.", "en": "Do not connect the plus of the supply or a board pin here without a resistor. Without one to limit the current the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Bu devrede kaynağın artısı buraya gelir. Akım buradan girip E'den çıkar.", "en": "In this circuit the plus of the supply goes here. The current enters here and leaves at E."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya gelir, eksi ucu GND'ye. E'deki gerilim B'dekinden yaklaşık 0,7 V azdır.", "en": "The plus end of the load goes here, its minus end to GND. The voltage at E is about 0.7 V lower than at B."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BD243C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Yükün almadığı gerilim burada ısıya döner. Metal sırtı bir soğutucuya vidala ve çalışırken dokunma.", "en": "The voltage that the load does not get turns into heat here. Screw the metal back to a heat sink and do not touch it while it works."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 6000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 0,2 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 0.2 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BD243C", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 30, "source": "datasheet", "where": "page 2, DC current gain at IC = 0.3 A, VCE = 4.0 V, min", "when": {"tr": "0,3 A geçerken en az bu kadar. 3 A'de 15'e kadar düşebilir.", "en": "At least this much while 0.3 A flow. At 3 A it can fall to 15."}},
+    "baseVolts": {"value": 0.65, "source": "datasheet", "where": "page 4, Figure 10, VBE at VCE = 4.0 V, IC = 120 mA, 25 °C, read from the curve", "when": {"tr": "120 mA geçerken tipik. 6 A'de en çok 2 V olur.", "en": "Typical while 120 mA flow. At 6 A it is 2 V at most."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "12 V → 220 Ω (yarım wattlık) → B. Bir 1N4736A koy: çizgili ucu B'ye, öbür ucu GND'ye. B yaklaşık 6,8 V'ta durur.", "en": "12 V → 220 Ω (half watt) → B. Add a 1N4736A: its end with the band to B, the other end to GND. B stays at about 6.8 V."}, "pins": ["B"]},
+    {"text": {"tr": "C'yi 12 V'a, oyuncağın artısını E'ye, eksisini GND'ye bağla. Oyuncağa yaklaşık 6 V gelir. Pilleri çıkar; ikisi birden bağlı olmasın.", "en": "Connect C to 12 V, the plus of the toy to E and its minus to GND. The toy gets about 6 V. Take the batteries out; never connect both at once."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Isıyı hesapla: 0,5 A'de (12 − 6) × 0,5 = 3 W. Soğutucu şarttır.", "en": "Work out the heat: at 0.5 A it is (12 − 6) × 0.5 = 3 W. A heat sink is a must."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Çıkışı GND'ye değdirme: burada akımı sınırlayan bir şey yoktur. 12 V'un önüne 1 A'lik bir sigorta koy.", "en": "Do not let the output touch GND: nothing limits the current here. Put a 1 A fuse in front of the 12 V."}, "pins": ["E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BD243B, BD243C (NPN), BD244B, BD244C (PNP) complementary silicon plastic power transistors datasheet, onsemi (BD243B/D, Rev. 16, April 2024)", "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet BD243B/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 6 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 6 V circuit is common practice, worked out and tried in the app with 12 Ω as the load. The 0.2 A without a heat sink are judged for this circuit (1.2 W). The 65 W of page 1 need a case kept at 25 °C and are left out."
+  }
+}

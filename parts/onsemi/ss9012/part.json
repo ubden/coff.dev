@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "onsemi/ss9012",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "SS9012",
+  "title": {"tr": "PNP transistör (SS9012)", "en": "PNP transistor (SS9012)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Cep radyolarının çıkış katından tanınan PNP transistör (en çok 500 mA). Ortak anotlu, çok haneli yedi parçalı göstergelerde her hanenin artısını açıp kapatmak için çok kullanılır.", "en": "A PNP transistor known from the output stage of pocket radios (500 mA at most). It is often used with seven segment displays of several digits and a common anode, to switch the plus of each digit."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "S9012", "9012", "SS9012H", "SS9013", "S8550", "gösterge", "display", "7 segment", "hane", "digit", "radyo", "radio", "anahtar", "switch", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "E", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "Kartın sinyal geriliminden yüksek bir gerilime bağlama. 5 V'luk kart, E'si 12 V'a bağlı bir PNP'yi kapatamaz; yük sürekli çalışır.", "en": "Do not connect it to more than the signal voltage of the board. A 5 V board cannot switch off a PNP with E at 12 V; the load runs all the time."}, "source": "sparkfun"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her transistörde aynı değildir. Burada soldan sağa E, B, C; onsemi BC550'de ise C, B, E.", "en": "The order of the legs is not the same for every transistor. Here it is E, B, C from left to right, but the onsemi BC550 has C, B, E."}, "source": "bc550"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["S9012"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. S9012 PNP, S9013 NPN'dir; kutuda karışmasın.", "en": "The printed side is flat, the back is round. S9012 is PNP, S9013 is NPN; do not mix them up in the box."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 500, "source": "datasheet", "where": "PDF page 2, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. B'de 330 Ω varken 5 V'luk kartta 130 mA'e, 3,3 V'luk kartta 75 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 330 Ω at B it opens fully up to 130 mA from a 5 V board and up to 75 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 20, "source": "datasheet", "where": "PDF page 2, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.625, "source": "datasheet", "where": "PDF page 2, Absolute Maximum Ratings, collector power dissipation", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 120, "source": "datasheet", "where": "PDF page 2, Electrical Characteristics, DC current gain at VCE = -1 V, IC = -50 mA, typ", "when": {"tr": "50 mA geçerken tipik. Parçadan parçaya 64 ile 202 arasında değişir.", "en": "Typical while 50 mA flow. From part to part it is between 64 and 202."}},
+    "baseVolts": {"value": 0.67, "source": "datasheet", "where": "PDF page 2, Electrical Characteristics, base-emitter on voltage at VCE = -1 V, IC = -10 mA, typ", "when": {"tr": "10 mA geçerken tipik.", "en": "Typical while 10 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, B, C.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: E, B, C."}, "pins": ["E", "B", "C"]},
+    {"text": {"tr": "E → 5V, C → göstergenin ortak anodu. Kartın pini → 1 kΩ → B.", "en": "E → 5V, C → common anode of the display. Board pin → 1 kΩ → B."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "Her parçanın (a, b, c …) kendi 330 Ω direnci olsun. Sekiz parça birden yanınca C'den yaklaşık 70 mA geçer; o zaman B'ye 330 Ω koy.", "en": "Give each segment (a, b, c …) its own 330 Ω resistor. With all eight on about 70 mA flows out of C; then use 330 Ω at B."}, "pins": ["C", "B"]},
+    {"text": {"tr": "Pine 0 yazınca hane yanar, 1 yazınca söner. Haneleri sırayla çok hızlı açarsan hepsi birden yanıyor görünür.", "en": "Write 0 to the pin and the digit lights, write 1 and it goes out. Switch the digits one after another very fast and all seem to light at once."}, "pins": ["B"]},
+    {"text": {"tr": "Yalnız 20 V'a dayanır: 24 V'luk işlerde kullanma.", "en": "It survives only 20 V: do not use it for 24 V jobs."}, "pins": ["E", "C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "SS9012 PNP epitaxial silicon transistor datasheet, Fairchild Semiconductor, now onsemi (Rev. A4, November 2002)", "url": "https://www.onsemi.com/pdf/datasheet/ss9012-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bc550", "title": "BC546, BC547, BC548, BC549, BC550 NPN epitaxial silicon transistor datasheet, onsemi (BC550/D, Rev. 6, February 2026)", "url": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet SS9012: PDF page 2 (leg order 1 emitter, 2 base, 3 collector) and PDF page 4 (TO-92 drawing). The short print is the usual one. The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 70 mA are worked out for red segments of 2 V. The 130 and 75 mA use the ratio 10 of the test (page 2). The sheet names a 1 W push-pull output for portable radios. The use with displays is common practice."
+  }
+}

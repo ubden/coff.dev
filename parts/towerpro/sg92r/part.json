@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "id": "towerpro/sg92r",
+  "kind": "part",
+  "brand": "Tower Pro",
+  "name": "SG92R",
+  "title": {"tr": "Küçük servo, karbon dişli (SG92R)", "en": "Small servo with carbon gears (SG92R)"},
+  "category": "motor",
+  "summary": {"tr": "SG90 ile aynı boyda, ondan daha kuvvetli küçük servo. Dişlilerinin plastiğine karbon lifi katılmıştır. 4,8 V ile 1 cm uzakta 2,5 kg tutar. Yine de plastiktir, kolu elinle zorlama.", "en": "A small servo with the size of an SG90 but stronger. Carbon fibre is mixed into the plastic of its gears. At 4.8 V it holds 2.5 kg at 1 cm. It is still plastic, do not force the arm by hand."},
+  "aliases": ["SG92R", "SG92", "SG 92R", "Tower Pro", "TowerPro", "mikro servo", "micro servo", "9g", "karbon", "carbon fiber", "Adafruit 169", "servo"],
+  "size": [16.2, 55],
+  "pins": [
+    {"id": "GND", "at": [5.56, 53.4], "kind": "ground", "style": "lead", "side": "bottom", "functions": ["GND"], "notes": [{"level": "info", "text": {"tr": "Kahverengi kablo. Hem servo kaynağının eksisine hem de kartın GND pinine bağlanır.", "en": "The brown wire. It goes to the minus of the servo supply and also to GND of the board."}, "source": "adafruit"}]},
+    {"id": "VCC", "at": [8.1, 53.4], "kind": "supply", "style": "lead", "side": "bottom", "ownSupply": true, "functions": ["4.8 V"], "notes": [{"level": "danger", "text": {"tr": "Kırmızı kablo. Üretici akımı yazmaz. Servo zorlanınca akımı birden artar. Kartın pininden besleme, ayrı bir 5 V kaynak kullan.", "en": "The red wire. The maker does not state the current. When it is blocked its current jumps up. Do not feed it from the board, use a separate 5 V supply."}, "source": "maker"}]},
+    {"id": "Signal", "at": [10.64, 53.4], "kind": "input", "style": "lead", "side": "bottom", "functions": ["PWM"], "notes": [{"level": "info", "text": {"tr": "Turuncu kablo. Kart buradan kısa vuruşlar gönderir, vuruşun uzunluğu açıyı belirler. Vuruş 1,5 milisaniye olunca kol ortadadır.", "en": "The orange wire. The board sends short pulses here, and the length of the pulse sets the angle. With a pulse of 1.5 milliseconds the arm is in the middle."}, "source": "adafruit"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [6.8, 37.7], "color": "#7b4a2b", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [8.1, 37.7], "color": "#d5382c", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "cable", "at": [9.4, 37.7], "color": "#f08a24", "width": 1.35, "z": 5, "points": [[0, -4.3], [0, 4.3]]},
+    {"use": "block", "at": [8.1, 16.75], "w": 11.8, "h": 32.5, "tone": "#2b55c4", "r": 0.6, "height": 18.5},
+    {"use": "block", "at": [8.1, 2.95], "w": 2.2, "h": 2.2, "tone": "#0d0f11", "r": 1.05, "height": 18.6},
+    {"use": "block", "at": [8.1, 30.55], "w": 2.2, "h": 2.2, "tone": "#0d0f11", "r": 1.05, "height": 18.6},
+    {"use": "block", "id": "body", "at": [8.1, 16.75], "w": 12.2, "h": 23, "tone": "#2b55c4", "r": 0.6, "height": 23, "title": {"tr": "Servo gövdesi", "en": "Servo body"}, "info": {"tr": "23 × 12,2 mm gövde, 9 gram. SG90 için yapılmış her yuvaya uyar.", "en": "A body of 23 × 12.2 mm, 9 grams. It fits every bracket made for the SG90."}},
+    {"use": "block", "at": [8.1, 16.75], "w": 9.8, "h": 20.6, "tone": "#3664d8", "r": 1.6, "height": 23.1},
+    {"use": "disc", "at": [8.1, 22], "d": 11.6, "tone": "#3f6fe0", "height": 23.6},
+    {"use": "disc", "at": [8.1, 22], "d": 7.89, "tone": "#3f6fe0", "height": 24},
+    {"use": "silk-text", "at": [4.44, 11.53], "text": "SG92R", "size": 2.1, "weight": 700, "color": "#e8eaec", "rot": 90},
+    {"use": "shaft", "id": "shaft", "at": [8.1, 22], "d": 4.8, "tone": "#e9e7df", "from": 24, "height": 29, "arm": 13, "title": {"tr": "Dişli mil ve kol", "en": "Toothed shaft and arm"}, "info": {"tr": "Kol bir vidayla tutturulur. Kutudan çıkan kollardan işine uyanı seç.", "en": "The arm is held by a screw. Choose the one that suits you from the arms in the bag."}},
+    {"use": "block", "id": "plug", "at": [8.1, 46.8], "w": 7.62, "h": 11, "tone": "#1c1f22", "r": 0.4, "height": 2.5, "title": {"tr": "Kablo ucu", "en": "Cable plug"}, "info": {"tr": "Üç delikli dişi uç. Jumper kabloyu ya da pin sırasını buraya takarsın. Ortadaki artıdır.", "en": "A plug with three holes. You push jumper wires or a pin strip into it. The middle one is plus."}},
+    {"use": "header", "at": [8.1, 53.4], "cols": 3, "rows": 1, "kind": "female", "height": 2.5}
+  ],
+  "limits": {
+    "supplyVoltsMin": {"value": 3, "source": "adafruit", "where": "Technical Details, power 3 V to 6 V DC"},
+    "supplyVoltsMax": {"value": 6, "source": "adafruit", "where": "Technical Details, power 3 V to 6 V DC", "when": {"tr": "Satıcının yazdığı üst sınır. Üretici yalnız 4,8 V değerlerini verir.", "en": "The upper edge named by the seller. The maker gives values only for 4.8 V."}}
+  },
+  "works": {
+    "as": "servo",
+    "pins": {"signal": "Signal"},
+    "levels": {"up": 2, "down": 1, "of": "volts"},
+    "turns": {"pulse": [750, 2250], "degrees": 180, "speed": 600},
+    "source": "adafruit",
+    "where": "Rotates about 180°, 1.5 ms is the middle; may not give a full 180°, try 0.75 to 2.25 ms. Maker page: 0.1 s for 60° at 4.8 V. The exact switching levels are not stated and are set as for the SG90"
+  },
+  "guide": [
+    {"text": {"tr": "Kırmızı kabloyu ayrı bir 5 V ile 6 V kaynağın artısına, kahverengi kabloyu eksisine bağla.", "en": "Connect the red wire to the plus of a separate 5 V to 6 V supply, and the brown wire to its minus."}, "pins": ["VCC", "GND"]},
+    {"text": {"tr": "Kaynağın eksisini kartın GND pinine de bağla. GND ortak olmazsa servo titrer ya da hiç dönmez.", "en": "Also connect the minus of that supply to GND of the board. Without a common GND the servo jitters or does not turn."}, "pins": ["GND"]},
+    {"text": {"tr": "Turuncu kabloyu kartın PWM verebilen bir pinine bağla.", "en": "Connect the orange wire to a pin of the board that can give PWM."}, "pins": ["Signal"]},
+    {"text": {"tr": "Kütüphanede vuruş sınırını 750 ve 2250 olarak yaz ve önce 90 derece ver. Kol uçlara kadar gitmiyorsa aralığı azar azar genişlet, vızıldarsa geri al.", "en": "Give the library the pulse limits 750 and 2250 and start with 90 degrees. If the arm does not reach the ends widen the range little by little; if it buzzes go back."}, "pins": ["Signal"]},
+    {"text": {"tr": "SG90 zayıf kalıyorsa yerine bunu tak: kablolama ve program aynı kalır.", "en": "If an SG90 is too weak put this one in its place: the wiring and the program stay the same."}}
+  ],
+  "sources": [
+    {"id": "maker", "title": "SG92R, Tower Pro (product page)", "url": "https://towerpro.com.tw/product/sg92r-7/", "accessed": "2026-12-31"},
+    {"id": "adafruit", "title": "Micro servo, TowerPro SG92R, item 169, Adafruit", "url": "https://www.adafruit.com/product/169", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Dimension table on the Tower Pro page: body 23 x 12.2 mm, 27 mm high, 32.5 mm over the ears, underside of the ears at about 16 mm. Place of the holes, label, colours and arm: judged from the photos. The 25 cm cable is drawn short. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The maker states no current, no pulse range and no signal voltage. Pulse range and angle come from the seller, who writes that it may not reach the full 180 degrees. The two weights on the page of the maker differ (9 and 12 g)."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "infineon/irlb3813",
+  "kind": "part",
+  "brand": "Infineon",
+  "name": "IRLB3813",
+  "title": {"tr": "N kanal MOSFET (IRLB3813)", "en": "N-channel MOSFET (IRLB3813)"},
+  "category": "semiconductor",
+  "summary": {"tr": "5 V'luk kartın piniyle açılan en düşük dirençli MOSFET'lerden: G'de 4,5 V varken en çok 0,0026 Ω. 12 V'luk büyük ısıtıcı ve motorlar içindir. Yalnız 30 V'a dayanır.", "en": "One of the MOSFETs with the least resistance that a pin of a 5 V board opens: 0.0026 Ω at most with 4.5 V at G. It is meant for big 12 V heaters and motors. It survives only 30 V."},
+  "aliases": ["MOSFET", "transistör", "transistor", "N-channel", "N kanal", "NMOS", "logic level", "IRLB8743", "IRLB3034", "anahtar", "switch", "ısıtıcı", "heater", "motor", "12 V", "5 V", "yüksek akım", "high current", "IRLB3813PbF", "TO-220"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "G", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["GATE"], "limits": {"ioVoltsMax": {"value": 20, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, gate-to-source voltage ±20 V", "when": {"tr": "G ile S arasında. Bu kesin üst sınırdır.", "en": "Between G and S. This is the absolute upper edge."}}}, "notes": [{"level": "caution", "text": {"tr": "3,3 V'luk kartlarda dikkat: üretici tam açılmayı en az 4,5 V için garanti ediyor. 3,3 V'ta küçük akımları açabilir, büyük akımda ısınır.", "en": "Take care with 3.3 V boards: the maker guarantees full opening from 4.5 V. At 3.3 V it can switch small currents but gets hot with big ones."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bu bacağa 20 V'tan fazlası gelmemeli. 24 V'luk bir beslemeye doğrudan bağlama.", "en": "This leg must not get more than 20 V. Never connect it straight to a 24 V supply."}, "source": "datasheet"}]},
+    {"id": "D", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. MOSFET açılınca akım buradan girip S'den çıkar.", "en": "The minus end of the load goes here. When the MOSFET opens the current enters here and leaves at S."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da D'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to D too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "S", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır. G'nin gerilimi bu bacağa göre sayılır.", "en": "Connects to GND. The voltage at G is counted from this leg."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["IRLB3813"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Başlıktaki 260 A çipin değeridir; kılıf 120 A'de sınırlıdır ve o da ancak çok iyi soğutmayla.", "en": "The 260 A in the headline belong to the chip; the case is limited to 120 A, and that only with very good cooling."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "turnOnVolts": {"value": 4.5, "source": "datasheet", "where": "page 2, static drain-to-source on-resistance, 0.0026 Ω max at VGS = 4.5 V, ID = 48 A", "when": {"tr": "Üreticinin değer verdiği en düşük gerilim: 4,5 V'ta en çok 0,0026 Ω. 10 V'ta 0,00195 Ω'a iner.", "en": "The lowest voltage the maker gives a value for: 0.0026 Ω at most at 4.5 V. At 10 V it falls to 0.00195 Ω."}},
+    "switchMilliampsMax": {"value": 120000, "source": "datasheet", "where": "page 9, notes: calculated continuous current based on maximum allowable junction temperature, package limitation current is 120 A", "when": {"tr": "Kesin üst sınırdır ve bunu çip değil bacaklar koyar; ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 10 A'i geçme.", "en": "The absolute upper edge, set by the legs and not by the chip, and only with a big heat sink. Without a heat sink do not go above 10 A."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, Electrical Characteristics, drain-to-source breakdown voltage, 30 V min", "when": {"tr": "D ile S arasında, MOSFET kapalıyken. Kesin üst sınırdır.", "en": "Between D and S while the MOSFET is off. This is the absolute upper edge."}},
+    "thresholdVolts": {"value": 1.9, "source": "datasheet", "where": "page 2, gate threshold voltage at ID = 150 µA, typ", "when": {"tr": "Tipik. Parçadan parçaya 1,35 V ile 2,35 V arasında değişir.", "en": "Typical. From part to part it lies between 1.35 V and 2.35 V."}},
+    "onOhms": {"value": 0.002, "source": "datasheet", "where": "page 2, static drain-to-source on-resistance at VGS = 4.5 V, ID = 48 A, typ", "when": {"tr": "G'de 4,5 V varken tipik. En çok 0,0026 Ω.", "en": "Typical with 4.5 V at G. At most 0.0026 Ω."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: G, D, S.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: G, D, S."}, "pins": ["G", "D", "S"]},
+    {"text": {"tr": "Kartın pinini G'ye bağla. G ile S arasına da 10 kΩ koy: kart açılırken pin boşta kalınca MOSFET kendiliğinden açılmasın.", "en": "Connect the board pin to G. Also put 10 kΩ between G and S, so that the MOSFET stays off while the board starts and its pin is floating."}, "pins": ["G", "S"]},
+    {"text": {"tr": "S'yi GND'ye, yükün eksi ucunu D'ye, artı ucunu kendi kaynağına bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. Motorun iki ucu arasına motorun akımını taşıyabilen bir diyot koy (3 A'e kadar 1N5408); çizgili ucu artı tarafa gelsin.", "en": "Connect S to GND, the minus end of the load to D and its plus end to its own supply. The minus of the supply and the GND of the board must be joined. Across a motor put a diode that can carry its current (1N5408 up to 3 A), with the line towards plus."}, "pins": ["S", "D"]},
+    {"text": {"tr": "Isıyı hesapla: akım × akım × 0,0026 Ω. 10 A için 0,26 W eder. 30 A için 2,3 W eder, soğutucu şarttır.", "en": "Work out the heat: current × current × 0.0026 Ω. For 10 A it is 0.26 W. For 30 A it is 2.3 W, and a heat sink is a must."}, "pins": ["D", "S"]},
+    {"text": {"tr": "Bu akımlarda zayıf nokta MOSFET değil kablodur. Kalın kablo kullan, kaynağın önüne bir sigorta koy.", "en": "At such currents the weak point is not the MOSFET but the cable. Use a thick one and put a fuse in front of the supply."}, "pins": ["D", "S"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "IRLB3813PbF HEXFET power MOSFET datasheet, International Rectifier, now Infineon (PD-97407, July 2009)", "url": "https://www.infineon.com/dgdl/irlb3813pbf.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Infineon datasheet: page 1 (leg order gate, drain, source, tab = drain) and page 8 (TO-220: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The heat uses the largest value of 0.0026 Ω. The 10 A without a heat sink are judged from 62 °C/W and from thin wires. The 10 kΩ between G and S and the fuse are common practice."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "format": 1,
+  "id": "onsemi/mj15004",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MJ15004",
+  "title": {"tr": "PNP güç transistörü (MJ15004)", "en": "PNP power transistor (MJ15004)"},
+  "category": "semiconductor",
+  "summary": {"tr": "MJ15003'ün PNP eşi (en çok 20 A, 140 V). Büyük yükselteçlerin çıkışında biri sesin yukarı, öbürü aşağı giden yarısını taşır. Tek başına çok güçlü bir artı taraf anahtarı olur.", "en": "The PNP partner of the MJ15003 (20 A and 140 V at most). In the output of big amplifiers one carries the upward half of the sound, the other the downward half. Alone it makes a very strong switch for the plus side."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "MJ15004G", "MJ15003", "MJ2955", "ses yükselteci", "audio amplifier", "high side switch", "artı taraf anahtarı", "metal kutu", "metal can", "TO-3", "TO-204", "güç transistörü", "power transistor"],
+  "size": [27.2, 39.8],
+  "pins": [
+    {"id": "B", "at": [8.14, 18.1], "kind": "passive", "style": "lead", "side": "left", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Buraya dirençsiz bir şey bağlama. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Connect nothing here without a resistor. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "E", "at": [19.06, 18.1], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [13.6, 34.98], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Üçüncü bacak yoktur: C, gövdenin kendisidir. Telini vida deliğine bir halka uçla bağla. Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "There is no third leg: C is the body itself. Fix its wire at a screw hole with a ring terminal. The plus end of the load goes here, its minus end to GND."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Gövdenin her yeri C'ye bağlıdır. Soğutucu başka bir metale değiyorsa araya yalıtkan pul koy.", "en": "All of the body is connected to C. If the heat sink touches other metal put an insulating washer in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "id": "body", "at": [13.6, 19.9], "w": 26.7, "h": 39.4, "d": "M-10.87 -7.72L-3.75 -17.74A4.6 4.6 0 0 1 3.75 -17.74L10.87 -7.72A13.33 13.33 0 0 1 10.87 7.72L3.75 17.74A4.6 4.6 0 0 1 -3.75 17.74L-10.87 7.72A13.33 13.33 0 0 1 -10.87 -7.72z", "fill": true, "color": "#aeb4ba", "title": {"tr": "Metal gövde (bacak tarafı)", "en": "Metal body (leg side)"}, "info": {"tr": "Yazı öbür yüzdeki metal kapaktadır. MJ15003 ile aynı görünür; ikisini karıştırmak yükselteci yakar.", "en": "The print is on the metal can at the other side. It looks the same as the MJ15003; mixing the two up burns out the amplifier."}},
+    {"use": "silk-path", "at": [13.6, 19.9], "w": 26.7, "h": 39.4, "d": "M-10.87 -7.72L-3.75 -17.74A4.6 4.6 0 0 1 3.75 -17.74L10.87 -7.72A13.33 13.33 0 0 1 10.87 7.72L3.75 17.74A4.6 4.6 0 0 1 -3.75 17.74L-10.87 7.72A13.33 13.33 0 0 1 -10.87 -7.72z", "width": 0.25, "color": "#7e858c"},
+    {"use": "mounting-hole", "at": [13.6, 4.82], "d": 4, "ring": 0},
+    {"use": "mounting-hole", "at": [13.6, 34.98], "d": 4, "ring": 0},
+    {"use": "disc", "at": [8.14, 18.1], "d": 3.2, "tone": "#3c4247", "height": 1.8},
+    {"use": "disc", "at": [8.14, 18.1], "d": 1.1, "tone": "#d9dcdf", "height": 3.5},
+    {"use": "disc", "at": [19.06, 18.1], "d": 3.2, "tone": "#3c4247", "height": 1.8},
+    {"use": "disc", "at": [19.06, 18.1], "d": 1.1, "tone": "#d9dcdf", "height": 3.5}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 20000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 140, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 25, "source": "datasheet", "where": "page 2, DC current gain at IC = 5.0 A, VCE = 2.0 V, min", "when": {"tr": "5 A geçerken en az bu kadar. Kimi parçada 150'ye kadar çıkar.", "en": "At least this much while 5 A flow. Some parts reach 150."}},
+    "baseVolts": {"value": 0.73, "source": "datasheet", "where": "page 3, Figure 7, VBE(sat) at IC = 0.4 A, 25 °C, PNP, read from the curve", "when": {"tr": "0,4 A geçerken tipik.", "en": "Typical while 0.4 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bacaklar sana baksın ve yakın oldukları vida deliği yukarıda olsun: soldaki B, sağdaki E'dir. Metal gövde C'dir.", "en": "Hold it with the legs towards you and with the screw hole they are closer to at the top: the left one is B, the right one is E. The metal body is C."}, "pins": ["B", "E", "C"]},
+    {"text": {"tr": "E'yi 12 V'a bağla, B ile E arasına 1 kΩ koy. Kaynağın eksisi ile kartın GND'si birleşmeli.", "en": "Connect E to 12 V and put 1 kΩ between B and E. The minus of the supply and the GND of the board must be joined."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Araya bir BD139 koy: kartın pini → 330 Ω → onun B'si, E'si → GND, C'si → 100 Ω (2 W'lık) → MJ15004'ün B'si. B'den yaklaşık 110 mA çıkar, bu 1 A'lik yüke yeter.", "en": "Put a BD139 in between: board pin → 330 Ω → its B, its E → GND, its C → 100 Ω (2 W) → B of the MJ15004. About 110 mA leaves at B, enough for a 1 A load."}, "pins": ["B"]},
+    {"text": {"tr": "Yükü gövde (C) ile GND arasına koy. Motorun iki ucu arasına bir 1N5408 ekle; çizgili ucu C tarafına gelsin.", "en": "Put the load between the body (C) and GND. Across the two ends of a motor add a 1N5408, with the line towards C."}, "pins": ["C"]},
+    {"text": {"tr": "Yalnız açık tutmak için 110 mA harcar ve 100 Ω 1 W'tan çok ısınır. Yalnız anahtar gerekiyorsa IRF9540N ya da IRF4905 daha iyidir.", "en": "Just to stay on it uses 110 mA, and the 100 Ω gets more than 1 W of heat. If you only need a switch the IRF9540N or the IRF4905 is better."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MJ15003 (NPN), MJ15004 (PNP) complementary silicon power transistors datasheet, onsemi (MJ15003/D, Rev. 17, December 2024)", "url": "https://www.onsemi.com/pdf/datasheet/mj15003-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet MJ15003/D, page 4 (case 1-07, TO-204AA, style 1: 1 base, 2 emitter, case = collector; flange 39.37 x 26.67 mm, holes 30.15 mm apart, legs 10.92 mm apart, seen from the leg side). The flange is drawn as seen from the legs; the can is behind it. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 110 mA are worked out for 12 V; the 1 A uses the ratio 10 of the test (page 2). The 1 A without a heat sink is judged. The 250 W of page 1 need a case kept at 25 °C. The circuit is common practice."
+  }
+}

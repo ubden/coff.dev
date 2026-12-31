@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "pololu/993-micro-gearmotor-30-1",
+  "kind": "part",
+  "brand": "Pololu",
+  "name": "30:1 Micro Metal Gearmotor LP 6V (993)",
+  "title": {"tr": "Minik dişli motor, 6 V 450 devir (N20, 30:1)", "en": "Tiny gear motor, 6 V 450 rpm (N20, 30:1)"},
+  "category": "motor",
+  "summary": {"tr": "Robot arabalara takılan, metal dişlili minicik motor. Bu türü hızlıdır: 6 V ile boşta dakikada 450 tur atar. 32 mm tekerlekle bu, saniyede yaklaşık 75 cm eder; araba ağırsa daha yavaş gider. Hızlı olanın kuvveti azdır, bu yüzden hafif araba için seç.", "en": "A tiny motor with metal gears for robot cars. This kind is the fast one: 450 turns a minute at 6 V running free. With a 32 mm wheel that is about 75 cm a second; a heavy car goes slower. What is fast has little force, so choose it for a light car."},
+  "aliases": ["993", "Pololu 993", "N20", "N20 motor", "N20 450 rpm", "30:1", "micro metal gearmotor", "mikro metal dişli motor", "redüktörlü motor", "gear motor", "robot araba motoru", "robot car motor", "DC motor", "LP 6V", "450 RPM"],
+  "size": [12, 36.4],
+  "pins": [
+    {"id": "M1", "at": [2.55, 35.8], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Boşta 40 mA, mili tutulunca 360 mA çeker; bir pin bunu veremez. Araya motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. It draws 40 mA running free and 360 mA with the shaft held; a pin cannot give that. Put a motor driver in between."}, "source": "product"}, {"level": "info", "text": {"tr": "Arka kapakta yanında + işareti olan bacak. İşaret yalnız ayırt etmek içindir; iki kablo yer değiştirirse motor ters döner, bozulmaz.", "en": "The contact with a + beside it on the end cap. The sign only helps to tell them apart; with the two wires swapped the motor turns the other way and nothing breaks."}, "source": "datasheet"}]},
+    {"id": "M2", "at": [9.45, 35.8], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["Motor"], "notes": [{"level": "danger", "text": {"tr": "Motoru kartın pinine doğrudan bağlama. Boşta 40 mA, mili tutulunca 360 mA çeker; bir pin bunu veremez. Araya motor sürücü koy.", "en": "Do not connect the motor straight to a pin of the board. It draws 40 mA running free and 360 mA with the shaft held; a pin cannot give that. Put a motor driver in between."}, "source": "product"}, {"level": "caution", "text": {"tr": "Kuvveti azdır: 1 cm uzunluğunda bir kolun ucunda en çok 290 gramı tutabilir. Araba yokuşta duruyorsa 100:1 dişlisi olanı seç.", "en": "It has little force: at the end of an arm of 1 cm it can hold 290 grams at most. If the car stops on a slope take the one with 100:1 gears."}, "source": "product"}]}
+  ],
+  "drawing": [
+    {"use": "cable", "at": [6, 5.25], "color": "#d5d9dc", "width": 3, "z": 5, "points": [[0, -3.75], [0, 3.75]]},
+    {"use": "silk-path", "at": [6.9, 5], "w": 0.5, "h": 8.6, "d": "M-0.25 -4.3H0.25V4.3H-0.25Z", "fill": true, "color": "#8f969c"},
+    {"use": "shaft", "id": "turning", "at": [6, 3], "d": 5, "tone": "#ffffff", "from": 6.6, "height": 7.6, "cross": true, "title": {"tr": "Milin dönüşü", "en": "How the shaft turns"}, "info": {"tr": "Bu küçük çark milin ucunu önden gösterir, gerçek motorda yoktur. Mil 6 V ile saniyede 7 turdan fazla atar; göz izleyebilsin diye çark burada yaklaşık 2 kat yavaş döner. Yönü ve hızın azalıp artması gerçektir.", "en": "This small wheel shows the end of the shaft from the front; the real motor has none. At 6 V the shaft makes more than 7 turns a second, so for your eye the wheel turns about 2 times slower here. Its direction and how the speed rises and falls are real."}},
+    {"use": "block", "at": [6, 9.7], "w": 4, "h": 0.7, "tone": "#c9a24a", "r": 0.2, "height": 7, "material": "gold"},
+    {"use": "block", "at": [6, 14.4], "w": 9.2, "h": 7, "tone": "#7f858a", "r": 0.2, "height": 7.6, "material": "metal"},
+    {"use": "silk-path", "at": [6, 12.1], "w": 9, "h": 1.6, "width": 0.22, "color": "#4c5257", "d": "M-3.85 -0.75V0.75M-3.15 -0.75V0.75M-2.45 -0.75V0.75M-1.75 -0.75V0.75M-1.05 -0.75V0.75M-0.35 -0.75V0.75M0.35 -0.75V0.75M1.05 -0.75V0.75M1.75 -0.75V0.75M2.45 -0.75V0.75M3.15 -0.75V0.75M3.85 -0.75V0.75"},
+    {"use": "silk-path", "at": [6, 16.4], "w": 9, "h": 2, "width": 0.22, "color": "#4c5257", "d": "M-4.2 -0.95V0.95M-3.5 -0.95V0.95M-2.8 -0.95V0.95M-2.1 -0.95V0.95M-1.4 -0.95V0.95M-0.7 -0.95V0.95M-8.88178e-16 -0.95V0.95M0.7 -0.95V0.95M1.4 -0.95V0.95M2.1 -0.95V0.95M2.8 -0.95V0.95M3.5 -0.95V0.95M4.2 -0.95V0.95"},
+    {"use": "silk-path", "at": [6, 13.5], "w": 9.2, "h": 0.5, "d": "M-4.6 -0.25H4.6V0.25H-4.6Z", "fill": true, "color": "#33383c"},
+    {"use": "block", "at": [1.4, 14.5], "w": 1.8, "h": 8, "tone": "#c9a24a", "r": 0.4, "height": 8.6, "material": "gold"},
+    {"use": "block", "at": [10.6, 14.5], "w": 1.8, "h": 8, "tone": "#c9a24a", "r": 0.4, "height": 8.6, "material": "gold"},
+    {"use": "block", "at": [6, 10.4], "w": 12, "h": 0.8, "tone": "#d1aa50", "r": 0.1, "height": 10, "material": "gold"},
+    {"use": "block", "at": [6, 15.2], "w": 12, "h": 0.8, "tone": "#d1aa50", "r": 0.1, "height": 10, "material": "gold"},
+    {"use": "block", "id": "gearbox", "at": [6, 18.6], "w": 12, "h": 0.8, "tone": "#d1aa50", "r": 0.1, "height": 10, "material": "gold", "title": {"tr": "Metal dişli kutusu", "en": "Metal gearbox"}, "info": {"tr": "Pirinç plakaların arasında açıkta duran çelik dişliler hızı yaklaşık 30 kat düşürür. Aralarına saç, iplik ve kum girmesin.", "en": "Steel gears stand in the open between brass plates and make the speed about 30 times lower. Keep hair, thread and sand out of them."}},
+    {"use": "block", "at": [6, 26], "w": 12, "h": 14, "tone": "#aeb4b9", "r": 0.2, "height": 7.6, "material": "metal"},
+    {"use": "block", "at": [6, 26], "w": 10, "h": 14, "tone": "#c3c8cc", "r": 0.2, "height": 9.2, "material": "metal"},
+    {"use": "block", "id": "motor", "at": [6, 26], "w": 7, "h": 14, "tone": "#d3d7da", "r": 0.2, "height": 10, "material": "metal", "title": {"tr": "Motor", "en": "Motor"}, "info": {"tr": "Fırçalı küçük DC motor. Boşta 40 mA, mili tutulunca 360 mA çeker. Mili tutulu kalırsa birkaç saniyede bozulacak kadar ısınabilir.", "en": "A small DC motor with brushes. It draws 40 mA running free and 360 mA with the shaft held. When it is blocked it can get hot enough to be damaged within seconds."}},
+    {"use": "silk-path", "at": [4.4, 26], "w": 0.5, "h": 9, "d": "M-0.25 -4.5H0.25V4.5H-0.25Z", "fill": true, "color": "#b1b7bc"},
+    {"use": "silk-path", "at": [7.6, 26], "w": 0.5, "h": 9, "d": "M-0.25 -4.5H0.25V4.5H-0.25Z", "fill": true, "color": "#b1b7bc"},
+    {"use": "block", "at": [6, 33.5], "w": 11.8, "h": 1, "tone": "#1d2023", "r": 0.2, "height": 9.9},
+    {"use": "block", "at": [6, 32.4], "w": 2.4, "h": 1.2, "tone": "#1d2023", "r": 0.1, "height": 10.05},
+    {"use": "block", "at": [6, 34.6], "w": 5, "h": 1.2, "tone": "#1d2023", "r": 0.2, "height": 7.5},
+    {"use": "block", "at": [2.55, 34.9], "w": 0.6, "h": 1.9, "tone": "#d9dde0", "r": 0.1, "height": 5.8, "material": "metal"},
+    {"use": "block", "at": [9.45, 34.9], "w": 0.6, "h": 1.9, "tone": "#d9dde0", "r": 0.1, "height": 5.8, "material": "metal"},
+    {"use": "silk-text", "at": [2.55, 31.3], "text": "+", "size": 2.2, "weight": 700, "color": "#5c6369"}
+  ],
+  "limits": {
+    "supplyVoltsMax": {"value": 6, "source": "datasheet", "where": "page 4, performance summary, Low-Power (LP 6V), rated voltage 6 V; the sentence about its life stands on the product page", "when": {"tr": "Anma gerilimi. Üretici daha yüksek gerilimin motorun ömrünü kısaltabileceğini yazar.", "en": "The rated voltage. The maker writes that a higher one could shorten the life of the motor."}},
+    "supplyMilliamps": {"value": 40, "source": "datasheet", "where": "page 4, performance summary, 30:1 LP 6V, no-load current 40 mA (±50 %)", "when": {"tr": "6 V ile boşta dönerken. Yük altında artar.", "en": "At 6 V running free. Under load it is more."}},
+    "supplyMilliampsPeak": {"value": 360, "source": "datasheet", "where": "page 4, performance summary, LP 6V, stall current 0.36 A", "when": {"tr": "6 V ile mil tutulup dönemediğinde. Üretici bu değeri hesapla bulmuştur.", "en": "At 6 V when the shaft is held and cannot turn. The maker worked this value out."}}
+  },
+  "works": {
+    "as": "motor",
+    "pins": {"plus": "M1", "minus": "M2"},
+    "spins": [[0.67, 0], [6, 450]],
+    "source": "datasheet",
+    "where": "Page 4, 30:1 LP 6V: 450 turns a minute without a load at 6 V. It stands still below 0.67 V (own calculation): that is what its 40 mA without a load need, when 0.36 A flow at 6 V with the shaft held"
+  },
+  "guide": [
+    {"text": {"tr": "Bacaklarına birer kablo lehimle. Bacaklar incedir; kablo asılınca kopmasınlar diye kabloyu motorun gövdesine bantla.", "en": "Solder a wire to each contact. The contacts are thin; tape the wires to the body so that a pull does not break them."}, "pins": ["M1", "M2"]},
+    {"text": {"tr": "İki kabloyu bir motor sürücünün çıkışına bağla, örneğin TB6612FNG kartında AO1 ve AO2 uçlarına. Bu küçük motorlar için o sürücü yeter.", "en": "Connect the two wires to the output of a motor driver, for example AO1 and AO2 of a TB6612FNG board. That driver is enough for these small motors."}, "pins": ["M1", "M2"]},
+    {"text": {"tr": "Sürücüye motor için 6 V ver; dört AA pil bunu verir. Pilin eksisini kartın GND pinine de bağla.", "en": "Give the driver 6 V for the motor, four AA cells will do. Also connect the minus of the battery to GND of the board."}},
+    {"text": {"tr": "Hızlı bir arabayı yavaş sürmek zordur: PWM değerini çok düşürürsen motor vızıldar ama kalkmaz. Yavaş ve düzgün gitmek istiyorsan 100:1 dişlisi olanı kullan.", "en": "A fast car is hard to drive slowly: with a very low PWM value the motor hums but does not start. To go slowly and evenly use the one with 100:1 gears."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "Micro Metal Gearmotors, Rev 6.2, February 2026, Pololu", "url": "https://www.pololu.com/file/0J1487/pololu-micro-metal-gearmotors-rev-6-2.pdf", "accessed": "2026-12-31"},
+    {"id": "product", "title": "30:1 Micro Metal Gearmotor LP 6V, item 993, Pololu", "url": "https://www.pololu.com/product/993", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Pololu sheet, page 8, drawing of the versions with precious metal brushes and no encoder: 12 x 10 mm, shaft 3 mm thick and 10 mm long, gearbox 9 mm, motor 15 mm, contacts 6.9 mm apart. Gears, colours and the place of the + sign: judged from the product photo. The contacts are drawn thicker than they are. The small wheel on the shaft is only in this drawing. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The sheet gives no lowest voltage, so none is entered. The driver named in the guide was chosen by its use; the maker names another one. The way of the car is worked out from the speed without a load and the size of the wheel. On which side the + stands was judged from a photo."
+  }
+}

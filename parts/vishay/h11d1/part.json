@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "id": "vishay/h11d1",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "H11D1",
+  "title": {"tr": "Yüksek gerilimli optokuplör (H11D1)", "en": "High voltage optocoupler (H11D1)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Çıkışı yüksek gerilime dayanan optokuplör. 48 V'luk bir akünün ya da hattın yanında küçük bir sinyali açıp kapatır; PC817'nin 80 V'luk sınırının dar geldiği yerde rahat pay bırakır.", "en": "An optocoupler whose output stands high voltage. It switches a small signal next to a 48 V battery or line and leaves plenty of room where the 80 V limit of a PC817 gets tight."},
+  "aliases": ["optokuplör", "optocoupler", "opto", "photocoupler", "yalıtım", "isolation", "H11D2", "H11D3", "4N38", "yüksek gerilim", "high voltage", "48 V", "akü", "battery", "DIP-6"],
+  "size": [8.42, 7.62],
+  "pins": [
+    {"id": "A", "at": [0.4, 1.27], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "danger", "text": {"tr": "İçerideki LED'in artı ucu. Kartın pinini 330 Ω ile bağla; direnç olmazsa LED ya da pin bozulabilir.", "en": "The plus end of the LED inside. Connect the board pin through 330 Ω; without a resistor the LED or the pin can be damaged."}, "source": "datasheet"}]},
+    {"id": "K", "at": [0.4, 3.81], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçerideki LED'in eksi ucu (katot).", "en": "The minus end of the LED inside (cathode)."}, "source": "datasheet"}]},
+    {"id": "NC", "at": [0.4, 6.35], "kind": "nc", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "İçeride bir yere bağlı değildir. Boş bırak.", "en": "It is not connected inside. Leave it free."}, "source": "datasheet"}]},
+    {"id": "E", "at": [8.02, 6.35], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Akım transistörden bu bacakla çıkar. Okuyan devrenin GND'sine bağlanır.", "en": "The current leaves the transistor at this leg. It connects to GND of the circuit that reads."}, "source": "datasheet"}]},
+    {"id": "C", "at": [8.02, 3.81], "kind": "passive", "style": "lead", "side": "right", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "LED yanınca E'ye bağlanır, sönünce boşta kalır. Çok az akım geçirir: 48 V'luk hatta C'nin önüne en az 47 kΩ koy.", "en": "It is joined with E while the LED shines and open while it is dark. It passes very little current: on a 48 V line put at least 47 kΩ in front of C."}, "source": "datasheet"}]},
+    {"id": "B", "at": [8.02, 1.27], "kind": "passive", "style": "lead", "side": "right", "optional": true, "notes": [{"level": "caution", "text": {"tr": "İçerideki transistörün base bacağı. Boş bırak: transistörü ışık açar. Buraya bağlanan uzun kablo parazit toplar.", "en": "The base of the transistor inside. Leave it free: the light opens the transistor. A long wire here picks up noise."}, "source": "datasheet"}]}
+  ],
+  "contacts": [["C", "E"]],
+  "leds": [["A", "K"]],
+  "drawing": [
+    {"use": "dip", "at": [4.21, 3.81], "pins": 6},
+    {"use": "block", "id": "chip", "at": [4.21, 3.81], "w": 6.5, "h": 7.2, "tone": "#24272b", "r": 0.25, "text": ["H11D1"], "textColor": "#c3c8cd", "textSize": 1.3, "height": 4, "material": "chip", "title": {"tr": "Optokuplör", "en": "Optocoupler"}, "info": {"tr": "Köşedeki nokta A bacağını gösterir. Nokta sol üstteyken solda A, K ve boş bacak, sağda yukarıdan aşağı B, C ve E vardır.", "en": "The dot in the corner marks leg A. With the dot at the top left there are A, K and an unused leg on the left and B, C and E from top to bottom on the right."}},
+    {"use": "disc", "at": [2.05, 1.27], "d": 0.8, "tone": "#0f1113", "height": 4.05}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 10 mA, typ", "when": {"tr": "İçerideki LED için, 10 mA'de tipik. En çok 1,5 V.", "en": "For the LED inside, typical at 10 mA. At most it is 1.5 V."}},
+    "forwardMilliampsMax": {"value": 60, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, forward current", "when": {"tr": "İçerideki LED için kesin üst sınırdır, çalışma değeri değildir. 5 ile 10 mA yeter.", "en": "The absolute upper edge for the LED inside, not a working value. 5 to 10 mA is enough."}},
+    "reverseVoltsMax": {"value": 6, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "İçerideki LED ters bağlanırsa. Kesin üst sınırdır; 12 V'u ters bağlamak LED'i bozar.", "en": "When the LED inside is connected backwards. This is the absolute upper edge; 12 V the wrong way round destroys the LED."}},
+    "switchVoltsMax": {"value": 300, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, collector emitter voltage, H11D1", "when": {"tr": "Kesin üst sınırdır. Üretici bunu B ile E arasında 1 MΩ varken sınıyor. Burada yalnız düşük gerilimle çalış.", "en": "The absolute upper edge. The maker tests it with 1 MΩ between B and E. Here work with low voltage only."}},
+    "switchMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, collector current", "when": {"tr": "Kesin üst sınırdır. LED'den 10 mA geçerken C'den yalnız 2 mA geçeceğine güvenebilirsin.", "en": "The absolute upper edge. With 10 mA through the LED you can rely on only 2 mA at C."}},
+    "powerWattsMax": {"value": 0.15, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, output, power dissipation: 150 mW", "when": {"tr": "Transistör tarafı için kesin üst sınırdır.", "en": "The absolute upper edge for the transistor side."}},
+    "forwardMilliamps": {"value": 10, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 10 mA"},
+    "transferPercent": {"value": 20, "source": "datasheet", "where": "page 3, Current Transfer Ratio at IF = 10 mA, VCE = 10 V, min", "when": {"tr": "LED'den 10 mA geçerken en az. Sayfa tipik değer vermiyor.", "en": "At least this much with 10 mA through the LED. The sheet gives no typical value."}}
+  },
+  "guide": [
+    {"text": {"tr": "Noktayı sol üste getir. Solda A, K ve boş bacak, sağda yukarıdan aşağı B, C ve E durur.", "en": "Turn the dot to the top left. On the left are A, K and the unused leg, on the right B, C and E from top to bottom."}, "pins": ["A", "K", "B", "C", "E"]},
+    {"text": {"tr": "Kart tarafı: pin → 330 Ω → A, K → kartın GND'si. 5 V'luk pinden yaklaşık 11 mA geçer.", "en": "Board side: pin → 330 Ω → A, K → GND of the board. About 11 mA flow from a 5 V pin."}, "pins": ["A", "K"]},
+    {"text": {"tr": "48 V tarafı: E → o devrenin eksisi, C → 47 kΩ → 48 V. Dirençten yalnız 1 mA geçer.", "en": "48 V side: E → minus of that circuit, C → 47 kΩ → 48 V. Only 1 mA flows through the resistor."}, "pins": ["E", "C"]},
+    {"text": {"tr": "Röle ya da lamba bağlama; güvenle geçirdiği akım 2 mA'dir. Yük için C'den sonra bir transistör kullan.", "en": "Do not connect a relay or a lamp; the current it passes for sure is 2 mA. For a load use a transistor after C."}, "pins": ["C"]},
+    {"text": {"tr": "48 V'a dokunmadan önce beslemeyi kapat. Bu gerilim kısa devrede çok ısı ve kıvılcım çıkarır.", "en": "Switch the supply off before you touch the 48 V side. A short circuit at this voltage makes a lot of heat and sparks."}},
+    {"text": {"tr": "Yüksek yalıtım değeri prizdeki elektrikle çalışabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "The high isolation value does not mean you may work with mains voltage. In this laboratory work only with batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "H11D1, H11D2, H11D3 optocoupler, phototransistor output, with base connection, high BVCEO voltage datasheet, Vishay (document 83611, Rev. 1.9, 18-Jun-2019)", "url": "https://www.vishay.com/docs/83611/h11d1.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet, page 1 (legs 1 A, 2 cathode, 3 NC, 4 E, 5 C, 6 B) and page 6 (DIP-6: rows 7.62 mm apart, legs 2.54 mm apart). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The part is known for circuits on the mains; this program is not about the mains, so only a 48 V use is shown. The circuit, the 47 kΩ and the advice about leg B are common practice and not in the sheet."
+  }
+}

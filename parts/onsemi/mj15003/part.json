@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "onsemi/mj15003",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MJ15003",
+  "title": {"tr": "NPN güç transistörü (MJ15003)", "en": "NPN power transistor (MJ15003)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Büyük ses yükselteçlerinin metal kutulu NPN çıkış transistörü (en çok 20 A, 140 V). 2N3055'in daha güçlüsüdür. Evde kurulan ayarlı bir güç kaynağında da akımı rahatça taşır.", "en": "The NPN output transistor of big sound amplifiers in a metal can (20 A and 140 V at most). It is a stronger 2N3055. It also carries the current with ease in a home-built power supply."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "MJ15003G", "MJ15004", "2N3055", "2N3773", "ses yükselteci", "audio amplifier", "güç kaynağı", "power supply", "metal kutu", "metal can", "TO-3", "TO-204", "güç transistörü", "power transistor"],
+  "size": [27.2, 39.8],
+  "pins": [
+    {"id": "B", "at": [8.14, 18.1], "kind": "passive", "style": "lead", "side": "left", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısını ya da kartın pinini buraya dirençsiz bağlama. Direnç akımı sınırlamazsa transistör bozulabilir.", "en": "Do not connect the plus of the supply or a board pin here without a resistor. Without one to limit the current the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "E", "at": [19.06, 18.1], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya gelir, eksi ucu GND'ye. E'deki gerilim B'dekinden yaklaşık 0,7 V azdır.", "en": "The plus end of the load goes here, its minus end to GND. The voltage at E is about 0.7 V lower than at B."}, "source": "datasheet"}]},
+    {"id": "C", "at": [13.6, 34.98], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Üçüncü bacak yoktur: C, gövdenin kendisidir. Telini vida deliğine bir halka uçla bağla. Bu devrede buraya kaynağın artısı gelir.", "en": "There is no third leg: C is the body itself. Fix its wire at a screw hole with a ring terminal. In this circuit the plus of the supply goes here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Gövdenin her yeri C'ye bağlıdır. Soğutucu başka bir metale değiyorsa araya yalıtkan pul koy.", "en": "All of the body is connected to C. If the heat sink touches other metal put an insulating washer in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "id": "body", "at": [13.6, 19.9], "w": 26.7, "h": 39.4, "d": "M-10.87 -7.72L-3.75 -17.74A4.6 4.6 0 0 1 3.75 -17.74L10.87 -7.72A13.33 13.33 0 0 1 10.87 7.72L3.75 17.74A4.6 4.6 0 0 1 -3.75 17.74L-10.87 7.72A13.33 13.33 0 0 1 -10.87 -7.72z", "fill": true, "color": "#aeb4ba", "title": {"tr": "Metal gövde (bacak tarafı)", "en": "Metal body (leg side)"}, "info": {"tr": "Isı bu metal yüzden çıkar. Soğutucuyla arasına ısı ileten macun sür; yoksa çok daha azına dayanır.", "en": "The heat leaves through this metal face. Put heat paste between it and the heat sink; without it, it stands much less."}},
+    {"use": "silk-path", "at": [13.6, 19.9], "w": 26.7, "h": 39.4, "d": "M-10.87 -7.72L-3.75 -17.74A4.6 4.6 0 0 1 3.75 -17.74L10.87 -7.72A13.33 13.33 0 0 1 10.87 7.72L3.75 17.74A4.6 4.6 0 0 1 -3.75 17.74L-10.87 7.72A13.33 13.33 0 0 1 -10.87 -7.72z", "width": 0.25, "color": "#7e858c"},
+    {"use": "mounting-hole", "at": [13.6, 4.82], "d": 4, "ring": 0},
+    {"use": "mounting-hole", "at": [13.6, 34.98], "d": 4, "ring": 0},
+    {"use": "disc", "at": [8.14, 18.1], "d": 3.2, "tone": "#3c4247", "height": 1.8},
+    {"use": "disc", "at": [8.14, 18.1], "d": 1.1, "tone": "#d9dcdf", "height": 3.5},
+    {"use": "disc", "at": [19.06, 18.1], "d": 3.2, "tone": "#3c4247", "height": 1.8},
+    {"use": "disc", "at": [19.06, 18.1], "d": 1.1, "tone": "#d9dcdf", "height": 3.5}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 20000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 0,3 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 140, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 25, "source": "datasheet", "where": "page 2, DC current gain at IC = 5.0 A, VCE = 2.0 V, min", "when": {"tr": "5 A geçerken en az bu kadar. Kimi parçada 150'ye kadar çıkar.", "en": "At least this much while 5 A flow. Some parts reach 150."}},
+    "baseVolts": {"value": 0.72, "source": "datasheet", "where": "page 3, Figure 3, VBE(sat) at IC = 0.4 A, 25 °C, NPN, read from the curve", "when": {"tr": "0,4 A geçerken tipik.", "en": "Typical while 0.4 A flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bacaklar sana baksın ve yakın oldukları vida deliği yukarıda olsun: soldaki B, sağdaki E'dir. Metal gövde C'dir.", "en": "Hold it with the legs towards you and with the screw hole they are closer to at the top: the left one is B, the right one is E. The metal body is C."}, "pins": ["B", "E", "C"]},
+    {"text": {"tr": "12 V'tan 8,4 V yap: 12 V → 68 Ω (yarım wattlık) → B. Bir 1N4739A koy: çizgili ucu B'ye, öbür ucu GND'ye. B yaklaşık 9 V'ta durur.", "en": "Make 8.4 V from 12 V: 12 V → 68 Ω (half watt) → B. Add a 1N4739A: its end with the band to B, the other end to GND. B stays at about 9 V."}, "pins": ["B"]},
+    {"text": {"tr": "C'yi 12 V'a, yükü E ile GND arasına bağla. 9 V'luk pille çalışan bir cihazı böyle besleyebilirsin.", "en": "Connect C to 12 V and the load between E and GND. This way you can feed a device made for a 9 V battery."}, "pins": ["C", "E"]},
+    {"text": {"tr": "Isıyı hesapla: 0,5 A'de (12 − 8,4) × 0,5 = 1,8 W. Soğutucuya vidala.", "en": "Work out the heat: at 0.5 A it is (12 − 8.4) × 0.5 = 1.8 W. Screw it to a heat sink."}, "pins": ["C"]},
+    {"text": {"tr": "Çıkışı GND'ye değdirme: bu basit devrede akımı sınırlayan bir şey yoktur. 12 V'un önüne 1 A'lik bir sigorta koy.", "en": "Do not let the output touch GND: nothing limits the current in this simple circuit. Put a 1 A fuse in front of the 12 V."}, "pins": ["E"]},
+    {"text": {"tr": "Kartın piniyle motor açmak için uygun değildir: 5 A için B'ye 0,5 A ister. Orada IRLZ44N seç.", "en": "It does not suit switching a motor with a board pin: for 5 A it wants 0.5 A at B. Choose an IRLZ44N there."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MJ15003 (NPN), MJ15004 (PNP) complementary silicon power transistors datasheet, onsemi (MJ15003/D, Rev. 17, December 2024)", "url": "https://www.onsemi.com/pdf/datasheet/mj15003-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet MJ15003/D, page 4 (case 1-07, TO-204AA, style 1: 1 base, 2 emitter, case = collector; flange 39.37 x 26.67 mm, holes 30.15 mm apart, legs 10.92 mm apart, seen from the leg side). The flange is drawn as seen from the legs; the can is behind it. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The supply circuit is common practice, worked out and tried in the app. The 0.3 A without a heat sink are judged for this circuit. The 250 W of page 1 need a case kept at 25 °C. The 0.5 A at the base: test on page 2. Heat paste is common practice."
+  }
+}

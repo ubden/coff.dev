@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "vishay/1n4745a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "1N4745A",
+  "title": {"tr": "Zener diyot 16 V (1N4745A)", "en": "Zener diode 16 V (1N4745A)"},
+  "category": "semiconductor",
+  "summary": {"tr": "16 V'luk zener diyot. Bir güç transistörüyle birlikte 24 V'tan yaklaşık 15 V yapar; ses yükselteçlerinin ve eski ölçü aletlerinin istediği gerilimdir.", "en": "A 16 V Zener diode. Together with a power transistor it makes about 15 V from 24 V; that is the voltage many audio amplifiers and old measuring instruments want."},
+  "aliases": ["zener", "zener diyot", "Zener diode", "16 V zener", "16V zener", "16V", "1N47xx", "1 W zener", "BZX55C16", "BZX85C16", "1N4744A", "1N4746A", "15 V", "2N3773", "24 V", "ses", "audio", "DO-41", "diyot"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. Zener olarak kullanırken eksi tarafa bakar, çoğunda GND'ye bağlanır.", "en": "The anode. When it works as a Zener it points to the minus side and mostly goes to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki koyu çizgi bu bacağı gösterir. Zener olarak kullanırken artı tarafa bakar.", "en": "The cathode. The dark band on the glass marks this leg. When it works as a Zener it points to plus."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Beslemeyi buraya dirençsiz bağlama. Gerilim 16 V'u geçince akımı yalnız direnç sınırlar; direnç yoksa diyot yanabilir.", "en": "Never connect a supply here without a resistor. Above 16 V only the resistor limits the current; without one the diode can burn out."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "Kalın bir cam boru. 4745 sayısı gerilim değildir; 16 V'u tablodan öğrenirsin.", "en": "A thicker glass tube. The number 4745 is not the voltage; you learn the 16 V from the table."}}
+  ],
+  "limits": {
+    "tolerancePercent": {"value": 5, "source": "datasheet", "where": "page 1, Features, standard Zener voltage tolerance"},
+    "zenerVolts": {"value": 16, "source": "datasheet", "where": "page 2, Electrical Characteristics, Zener voltage nominal at IZT1 = 15.5 mA, 1N4745A; tolerance 5 % on page 1", "when": {"tr": "15,5 mA geçerken; diyottan diyoda 15,2 ile 16,8 V arasında değişir.", "en": "At 15.5 mA; it is between 15.2 and 16.8 V from one diode to the next."}},
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA", "when": {"tr": "Ters takılırsa, yani A artıda ise, 200 mA'de en çok. O zaman 16 V'ta tutmaz.", "en": "At most at 200 mA when it is the wrong way round, with A at plus. Then it does not hold 16 V."}},
+    "powerWattsMax": {"value": 1.3, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case kept at 25 °C", "when": {"tr": "Kesin üst sınırdır, bacakları 25 °C'de kalırsa. Üretici bu tür için en çok 57 mA'e izin verir.", "en": "The absolute upper edge, while its legs stay at 25 °C. The maker allows 57 mA at most for this type."}},
+    "zenerMilliamps": {"value": 15.5, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IZT1, 1N4745A"},
+    "zenerOhms": {"value": 16, "source": "datasheet", "where": "page 2, Electrical Characteristics, dynamic resistance ZZT at IZT1, 1N4745A, typ", "when": {"tr": "15,5 mA'de tipik. Akım azalınca büyür: 0,25 mA'de 700 Ω'a kadar çıkar.", "en": "Typical at 15.5 mA. It grows when the current gets smaller, up to 700 Ω at 0.25 mA."}},
+    "forwardMilliamps": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage at IF = 200 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K'dir ve artı tarafa bakar. Normal diyotla karşılaştırırsan ters durur; doğrusu budur.", "en": "The end with the band is K and points to plus. Compared with a normal diode it sits backwards; that is right."}, "pins": ["K", "A"]},
+    {"text": {"tr": "15 V kaynağı: 24 V → 220 Ω → K, A → GND. K → 2N3773'ün B'si, 24 V → C'si. Yük, E ile GND arasına gelir.", "en": "A 15 V supply: 24 V → 220 Ω → K, A → GND. K → B of a 2N3773, 24 V → its C. The load goes between E and GND."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Dirençten (24 − 16) ÷ 220 = 36 mA geçer, 0,3 W ısınır; yarım wattlık direnç kullan.", "en": "(24 − 16) ÷ 220 = 36 mA flow through the resistor, which makes 0.3 W; use a half-watt one."}, "pins": ["K"]},
+    {"text": {"tr": "Zenere en çok 57 mA geçebilir. Direnci 150 Ω'un altına indirme; yük bağlı değilken bütün akım zenerden geçer.", "en": "The Zener takes 57 mA at most. Do not go below 150 Ω; without a load all the current flows through the Zener."}, "pins": ["K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N4728A to 1N4761A Zener diodes datasheet, Vishay (document 85816, Rev. 2.7, 07-Nov-2024)", "url": "https://www.vishay.com/docs/85816/1n4728a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet: page 3 (DO-41 glass, 3.3 to 4.1 mm long and 2.1 to 2.6 mm thick, wire 0.7 to 0.86 mm, band at the cathode) and the photo on page 1 (orange glass with a dark band). The body is drawn slightly thinner than it is. The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The voltages that amplifiers and instruments want are common knowledge. The range of the voltage is worked out from the 5 % of page 1. The circuit is common practice."
+  }
+}

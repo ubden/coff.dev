@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "kingbright/wp813id",
+  "kind": "part",
+  "brand": "Kingbright",
+  "name": "WP813ID",
+  "title": {"tr": "10 mm kırmızı LED (WP813ID)", "en": "10 mm red LED (WP813ID)"},
+  "category": "led",
+  "summary": {"tr": "Parmak ucu kadar büyük kırmızı LED. Maket trafik lambası, oyun düğmesi ya da uyarı ışığı gibi uzaktan görülecek yerlerde kullanılır. Kutusu büyüktür ama içindeki ışık küçük LED'lerle aynıdır: sınırı yine 30 mA'dir.", "en": "A red LED as big as a fingertip. It is used where people see it from a distance: a model traffic light, a game button or a warning lamp. The body is big but the light inside is like that of a small LED: the limit is still 30 mA."},
+  "aliases": ["10 mm LED", "LED 10mm", "büyük LED", "big LED", "jumbo LED", "T-3", "WP813ID", "kırmızı LED", "red LED", "ışık", "light", "trafik lambası", "traffic light"],
+  "size": [11.2, 18],
+  "pins": [
+    {"id": "A", "label": "+", "at": [4.33, 17.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı bacak. LED yeniyken uzun olan budur.", "en": "The plus leg. On a new LED it is the longer one."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "LED'i dirençsiz bağlama. Büyük olması onu dayanıklı yapmaz; fazla akım bunu da bozar.", "en": "Never connect the LED without a resistor. Being big does not make it tough; too much current destroys it as well."}, "source": "datasheet"}]},
+    {"id": "K", "label": "−", "at": [6.87, 17.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Eksi bacak. LED yeniyken kısa olan budur.", "en": "The minus leg. On a new LED it is the shorter one."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [4.33, 8.35], "to": [-0.6, 3.24]},
+    {"use": "leg", "at": [3.73, 11.59], "to": [0, 3.51]},
+    {"use": "leg", "at": [3.73, 15.1], "to": [0.6, 0.9]},
+    {"use": "leg", "at": [4.33, 16], "to": [0, 1.7]},
+    {"use": "leg", "at": [6.87, 8.35], "to": [0, 4.675]},
+    {"use": "leg", "at": [6.87, 13.025], "to": [0, 4.675]},
+    {"use": "led", "id": "lens", "at": [5.6, 5.6], "color": "red", "d": 10, "title": {"tr": "Işık veren gövde", "en": "Lamp body"}, "info": {"tr": "Işığını 30 derecelik bir koni içinde yayar. Boyalı mercek ışığı dağıtır, bu yüzden gövdenin tamamı parlar.", "en": "It spreads its light in a cone of 30 degrees. The coloured lens spreads the light, so the whole body glows."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 2, "source": "datasheet", "where": "page 2, Electrical / Optical Characteristics, forward voltage at 20 mA, typical (max 2.5 V)", "when": {"tr": "Tipik değer, 20 mA'de.", "en": "Typical value at 20 mA."}},
+    "forwardMilliampsMax": {"value": 30, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, DC forward current", "when": {"tr": "Kesin üst sınırdır, 25 °C'de. Uno pini için 10-15 mA'de kal.", "en": "The absolute upper edge at 25 °C. With a pin of an Uno stay at 10 to 15 mA."}},
+    "reverseVoltsMax": {"value": 5, "source": "datasheet", "where": "page 2, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır, 25 °C'de.", "en": "The absolute upper edge at 25 °C."}}
+  },
+  "guide": [
+    {"text": {"tr": "Uzun bacak artı, kısa bacak eksidir. Bu LED'in halkası tam yuvarlaktır, düz kenarı yoktur. Bacaklar kesilmişse iki kalem pil (3 V) ve 330 Ω ile dene: yalnız doğru yönde yanar.", "en": "The long leg is plus, the short leg is minus. The ring of this LED is fully round, it has no flat edge. If the legs have been cut try it with two AA cells (3 V) and 330 Ω: it lights up in the right direction only."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Kartın pini → 220 Ω → uzun bacak, kısa bacak → GND. 5 V'ta (5 − 2) ÷ 220 = yaklaşık 14 mA geçer.", "en": "Board pin → 220 Ω → long leg, short leg → GND. At 5 V about (5 − 2) ÷ 220 = 14 mA flows."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Gövde 11 mm geniştir, delikli tahtada dört sütun örter: bacakların takıldığı iki sütun ve yanlarındaki birer sütun. Komşu parçaları uzağa koy ya da LED'i kabloyla bağla.", "en": "The body is 11 mm wide and covers four columns on a breadboard: the two with its legs and one on each side. Put other parts further away or use wires for the LED."}},
+    {"text": {"tr": "Işığı 30 derecelik dar bir konidedir: karşıdan parlak, yandan sönük görünür. Trafik lambasını sana bakacak biçimde yerleştir.", "en": "Its light comes in a narrow cone of 30 degrees: bright from the front, dim from the side. Point a traffic light at the people who should see it."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "WP813ID 10 mm solid state lamp datasheet, Kingbright (DSAE9418, Rev. V.10A, 25 June 2024)", "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP813ID.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Kingbright datasheet, page 1: lens 10 mm, ring 11 mm (drawn 10.8 mm), legs 2.54 mm apart, shorter leg at the cathode. The sheet shows a round ring; the small flat edge belongs to the drawing shared by all LEDs. The legs are drawn shorter than they are; the kink stands for the longer leg. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The small flat edge in the picture comes from the shared LED drawing, the real ring is round. At 14 mA the voltage is a little lower than the 2.0 V that the sheet gives for 20 mA. Only the red model was checked."
+  }
+}

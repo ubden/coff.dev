@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "onsemi/bd244c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BD244C",
+  "title": {"tr": "PNP güç transistörü (BD244C)", "en": "PNP power transistor (BD244C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BD243C'nin PNP eşi (en çok 6 A). Eski ses yükselteçlerinin çıkışında ikisi yan yana durur. Tek başına 12 V'luk bir lambanın ya da ısıtıcı telin artı tarafını açar.", "en": "The PNP partner of the BD243C (6 A at most). In the output of old sound amplifiers the two stand side by side. Alone it switches the plus side of a 12 V lamp or heating wire."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "BD244", "BD244CG", "BD244B", "BD243C", "TIP42C", "high side switch", "artı taraf anahtarı", "lamba", "lamp", "12 V", "anahtar", "switch", "yükselteç", "amplifier", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BD244C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Üstteki metal parça C'dir. Yükselteçte iki eş transistör aynı soğutucuya araya yalıtkan konarak vidalanır.", "en": "The metal tab is C. In an amplifier the two partners are screwed to the same heat sink with an insulator in between."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 6000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. B akımının 10 katına kadar tam açılır.", "en": "The absolute upper edge, and only with a big heat sink. It opens fully up to 10 times the current at B."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BD244C", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 30, "source": "datasheet", "where": "page 2, DC current gain at IC = 0.3 A, VCE = 4.0 V, min", "when": {"tr": "0,3 A geçerken en az bu kadar. 3 A'de 15'e kadar düşebilir.", "en": "At least this much while 0.3 A flow. At 3 A it can fall to 15."}},
+    "baseVolts": {"value": 0.65, "source": "datasheet", "where": "page 4, Figure 10, VBE at VCE = 4.0 V, IC = 120 mA, 25 °C, read from the curve", "when": {"tr": "120 mA geçerken tipik.", "en": "Typical while 120 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'yi yükün kaynağının artısına (12 V) bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. B ile E arasına 10 kΩ koy; transistör açılmadığı sürece kapalı kalsın.", "en": "Connect E to the plus of the load supply (12 V). The minus of the supply and the GND of the board must be joined. Put 10 kΩ between B and E, so that the transistor stays off until it is switched on."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Araya küçük bir NPN (2N2222A) koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 220 Ω (1 W'lık) → BD244C'nin B'si.", "en": "Put a small NPN (2N2222A) in between: board pin → 1 kΩ → its B, its E → GND, its C → 220 Ω (1 W) → B of the BD244C."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 50 mA çıkar, bununla 500 mA'e kadar tam açılır. Lamba soğukken bunun birkaç katını çeker; etikette 250 mA'i geçmeyen bir lamba seç.", "en": "About 50 mA leaves at B, enough to open fully up to 500 mA. A cold lamp draws several times its normal current; choose one with 250 mA at most on its label."}, "pins": ["B", "C"]},
+    {"text": {"tr": "Lambayı C ile GND arasına koy. Pine 1 yazınca yanar, 0 yazınca söner.", "en": "Put the lamp between C and GND. Write 1 to the pin and it lights, write 0 and it goes out."}, "pins": ["C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BD243B, BD243C (NPN), BD244B, BD244C (PNP) complementary silicon plastic power transistors datasheet, onsemi (BD243B/D, Rev. 16, April 2024)", "url": "https://www.onsemi.com/pdf/datasheet/bd243b-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet BD243B/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 6 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 50 and 500 mA are worked out for 12 V with a tenth of the load current at the base, as in Figure 10 on page 4. That a cold lamp draws more is common knowledge. The 65 W of page 1 need a case kept at 25 °C."
+  }
+}

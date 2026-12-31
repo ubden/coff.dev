@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "vishay/1n4150",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "1N4150",
+  "title": {"tr": "Hızlı diyot (1N4150)", "en": "Fast diode (1N4150)"},
+  "category": "semiconductor",
+  "summary": {"tr": "1N4148'in daha güçlü kardeşi: 200 mA'de bile en çok 1 V düşürür ve 4 ns'de kapanır. Küçük röle bobinlerinin yanına ya da hızlı sinyallere konur. 50 V'a dayanır.", "en": "The stronger brother of the 1N4148: even at 200 mA it drops 1 V at most, and it closes within 4 ns. It goes next to small relay coils or into fast signals. It survives 50 V."},
+  "aliases": ["diyot", "diode", "sinyal diyodu", "signal diode", "hızlı diyot", "1N4148", "1N4448", "1N3600", "DO-35", "röle", "relay"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki siyah çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The black band on the glass marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "1N4148 ile aynı cam boru; ikisini yalnız üstündeki yazı ayırır.", "en": "The same glass tube as the 1N4148; only the print tells the two apart."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1, "source": "datasheet", "where": "page 2, Electrical Characteristics, forward voltage at IF = 200 mA, max", "when": {"tr": "İçinden 200 mA geçerken en çok. 10 mA'de en çok 0,74 V.", "en": "At most, while 200 mA flow. At 10 mA it is 0.74 V at most."}},
+    "forwardMilliampsMax": {"value": 300, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward continuous current", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "reverseVoltsMax": {"value": 50, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, reverse voltage", "when": {"tr": "Kesin üst sınırdır. 1N4148 daha çoğuna, 75 V'a dayanır.", "en": "The absolute upper edge. A 1N4148 survives more, 75 V."}},
+    "forwardMilliamps": {"value": 200, "source": "datasheet", "where": "page 2, forward voltage at IF = 200 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the black band is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Röle bobinine ters bağla: K → bobinin artı ucu, A → transistöre giden ucu. Röle bırakınca bobinden sıçrayan gerilimi diyot yutar.", "en": "Connect it backwards across a relay coil: K → plus end of the coil, A → the end that goes to the transistor. When the relay lets go the diode swallows the voltage peak of the coil."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Bobinin akımını ölç ya da hesapla: 5 V ÷ 70 Ω = 71 mA. 200 mA'i geçen bobinde 1N4007 kullan.", "en": "Measure or work out the current of the coil: 5 V ÷ 70 Ω = 71 mA. For a coil above 200 mA use a 1N4007."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Besleme 24 V'u geçiyorsa bunu değil BAV21'i ya da 1N4007'yi seç; 50 V sınırı azdır.", "en": "If the supply goes above 24 V do not choose this one but a BAV21 or a 1N4007; its limit of 50 V is small."}, "pins": ["K"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N4150 small signal fast switching diode datasheet, Vishay (document 85522, Rev. 2.3, 07-Nov-2024)", "url": "https://www.vishay.com/docs/85522/1n4150.pdf", "accessed": "2026-12-31"},
+    {"id": "1n4148", "title": "1N4148 small signal fast switching diode datasheet, Vishay (document 81857, Rev. 1.6, 07-Nov-2024)", "url": "https://www.vishay.com/docs/81857/1n4148.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet: page 1 (black band at the cathode) and page 2 (DO-35, glass 3.1 to 3.9 mm long and 1.3 to 1.7 mm thick, wire 0.4 to 0.6 mm). The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The recovery time of 4 ns (page 2) has no limit name in the app. The 70 Ω of the coil are only an example. The circuit is common practice and not in the sheet."
+  }
+}

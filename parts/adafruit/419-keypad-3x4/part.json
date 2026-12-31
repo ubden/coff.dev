@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "id": "adafruit/419-keypad-3x4",
+  "kind": "part",
+  "brand": "Adafruit",
+  "name": "Membrane 3x4 matrix keypad",
+  "title": {"tr": "Telefon düzeninde 12 tuş (Adafruit 419)", "en": "Keypad with 12 keys like a phone (Adafruit 419)"},
+  "category": "switch",
+  "summary": {"tr": "Telefon gibi dizilmiş on iki tuş: 0-9, * ve #. Şifreli kilit ya da sayaç kurmak için uygundur; harf tuşları yoktur. Yedi tel yeter, çünkü tuşlar dört satır ve üç sütun halinde bağlıdır. Arkası yapışkanlıdır.", "en": "Twelve keys laid out like a phone: 0-9, * and #. It suits a lock with a code or a timer; there are no letter keys. Seven wires are enough because the keys are wired in four rows and three columns. The back is sticky."},
+  "aliases": ["keypad", "tuş takımı", "membran tuş takımı", "matrix keypad", "3x4", "4x3", "12 tuş", "12 keys", "419", "telefon tuşları", "phone keypad", "şifre", "password", "kapı kilidi", "door lock"],
+  "size": [70, 110],
+  "pins": [
+    {"id": "R1", "at": [27.38, 108.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Row 1"], "notes": [{"level": "info", "text": {"tr": "Birinci satır: 1, 2 ve 3 tuşları. Tuşlara önden bakarken en soldaki uçtur.", "en": "First row: the keys 1, 2 and 3. It is the leftmost end when you look at the keys from the front."}, "source": "pinout"}]},
+    {"id": "R2", "at": [29.92, 108.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Row 2"], "notes": [{"level": "info", "text": {"tr": "İkinci satır: 4, 5 ve 6 tuşları.", "en": "Second row: the keys 4, 5 and 6."}, "source": "pinout"}]},
+    {"id": "R3", "at": [32.46, 108.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Row 3"], "notes": [{"level": "info", "text": {"tr": "Üçüncü satır: 7, 8 ve 9 tuşları.", "en": "Third row: the keys 7, 8 and 9."}, "source": "pinout"}]},
+    {"id": "R4", "at": [35, 108.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Row 4"], "notes": [{"level": "info", "text": {"tr": "Dördüncü satır: *, 0 ve # tuşları.", "en": "Fourth row: the keys *, 0 and #."}, "source": "pinout"}]},
+    {"id": "C1", "at": [37.54, 108.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Column 1"], "notes": [{"level": "info", "text": {"tr": "Birinci sütun: 1, 4, 7 ve * tuşları.", "en": "First column: the keys 1, 4, 7 and *."}, "source": "pinout"}]},
+    {"id": "C2", "at": [40.08, 108.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Column 2"], "notes": [{"level": "info", "text": {"tr": "İkinci sütun: 2, 5, 8 ve 0 tuşları.", "en": "Second column: the keys 2, 5, 8 and 0."}, "source": "pinout"}]},
+    {"id": "C3", "at": [42.62, 108.4], "kind": "passive", "style": "socket", "side": "bottom", "functions": ["Column 3"], "notes": [{"level": "info", "text": {"tr": "Üçüncü sütun: 3, 6, 9 ve # tuşları.", "en": "Third column: the keys 3, 6, 9 and #."}, "source": "pinout"}]}
+  ],
+  "contacts": [["R1", "C1"], ["R1", "C2"], ["R1", "C3"], ["R2", "C1"], ["R2", "C2"], ["R2", "C3"], ["R3", "C1"], ["R3", "C2"], ["R3", "C3"], ["R4", "C1"], ["R4", "C2"], ["R4", "C3"]],
+  "drawing": [
+    {"use": "block", "at": [35, 87], "w": 17.8, "h": 24, "tone": "#a9adb0", "r": 0.2, "height": 0.4},
+    {"use": "cable", "at": [27.38, 87], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2, "z": 0.6},
+    {"use": "cable", "at": [29.92, 87], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2, "z": 0.6},
+    {"use": "cable", "at": [32.46, 87], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2, "z": 0.6},
+    {"use": "cable", "at": [35, 87], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2, "z": 0.6},
+    {"use": "cable", "at": [37.54, 87], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2, "z": 0.6},
+    {"use": "cable", "at": [40.08, 87], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2, "z": 0.6},
+    {"use": "cable", "at": [42.62, 87], "points": [[0, -11], [0, 11]], "color": "#d4d7d9", "width": 2, "z": 0.6},
+    {"use": "keypad", "id": "keys", "hand": "keys", "at": [35, 38.5], "w": 70, "h": 77, "cols": 3, "rows": 4, "keys": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"], "tone": "#25282c", "keyTone": "#3f9fe0", "height": 1, "title": {"tr": "Tuşlar", "en": "Keys"}, "info": {"tr": "Her tuş bir satır ile bir sütunun kesiştiği yerdedir. Basınca o ikisini birbirine bağlar. Örneğin 5 tuşu R2 ile C2 uçlarını birleştirir.", "en": "Each key sits where a row and a column cross. Pressing it connects those two. The key 5 for example joins R2 and C2."}},
+    {"use": "silk-frame", "at": [35, 38.5], "w": 66, "h": 73, "r": 2.6, "width": 0.7, "color": "#dfe3e6"},
+    {"use": "block", "id": "plug", "at": [35, 103.6], "w": 18.08, "h": 12.6, "tone": "#1b1e21", "r": 0.4, "height": 2.5, "title": {"tr": "Kablonun ucu", "en": "End of the ribbon"}, "info": {"tr": "7 delikli dişi bağlantı, delikler 2,54 mm aralıklı. Erkek uçlu kabloyla karta ya da delikli tahtaya bağlanır.", "en": "A socket with 7 holes, 2.54 mm apart. Use wires with male ends to connect it to the board or a breadboard."}},
+    {"use": "silk-text", "at": [27.38, 102.6], "text": "R1", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [29.92, 102.6], "text": "R2", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [32.46, 102.6], "text": "R3", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [35, 102.6], "text": "R4", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [37.54, 102.6], "text": "C1", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [40.08, 102.6], "text": "C2", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "silk-text", "at": [42.62, 102.6], "text": "C3", "size": 1.1, "weight": 700, "color": "#c9ced3"},
+    {"use": "header", "at": [35, 108.4], "cols": 7, "rows": 1, "kind": "female", "height": 2.6}
+  ],
+  "limits": {
+
+  },
+  "guide": [
+    {"text": {"tr": "Beslemesi yoktur, GND ya da 5 V bağlanmaz. Yedi ucun hepsi kartın dijital pinlerine gider.", "en": "It has no supply; neither GND nor 5 V is connected. All seven ends go to digital pins of the board."}, "pins": ["R1", "R2", "R3", "R4", "C1", "C2", "C3"]},
+    {"text": {"tr": "Ön yüze bakarken soldan sağa ilk dört uç satırlar (R1-R4), son üç uç sütunlardır (C1-C3).", "en": "Looking at the front, the first four ends from the left are the rows (R1 to R4), the last three are the columns (C1 to C3)."}, "pins": ["R1", "R2", "R3", "R4", "C1", "C2", "C3"]},
+    {"text": {"tr": "Programda Keypad kütüphanesine 4 satır ve 3 sütun yaz. Elindeki program 4x4 tuş takımı içinse tuş tablosunun son sütununu sil.", "en": "In the program tell the Keypad library 4 rows and 3 columns. If your program was written for a 4x4 keypad, delete the last column of its key table."}, "pins": ["R1", "R2", "R3", "R4", "C1", "C2", "C3"]},
+    {"text": {"tr": "Şifreli kilitte * tuşunu silmek, # tuşunu onaylamak için kullan. Üç yanlış denemeden sonra birkaç saniye beklet.", "en": "In a lock use * to clear and # to confirm. Make it wait a few seconds after three wrong tries."}},
+    {"text": {"tr": "Aynı anda üç tuşa basılırsa basılmayan dördüncü bir tuş da basılmış görünebilir. Şifre girerken sorun olmaz, oyun için ayrı düğmeler kullan.", "en": "If three keys are pressed at once, a fourth one that nobody touches can look pressed too. That does not matter for a code; for a game use separate buttons."}}
+  ],
+  "sources": [
+    {"id": "shop", "title": "Membrane 3x4 Matrix Keypad + extras, Adafruit product page 419", "url": "https://www.adafruit.com/product/419", "accessed": "2026-12-31"},
+    {"id": "pinout", "title": "Matrix Keypad guide, page Pinouts, Adafruit Learning System", "url": "https://learn.adafruit.com/matrix-keypad/pinouts", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Adafruit product page: keypad 70 x 77 x 1 mm, seven ends 2.54 mm apart; ribbon and connector are 85 mm long and drawn shorter. Order of the ends and colours: photo for product 419 on the page Pinouts. The names on the connector are only in this drawing. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Adafruit gives no voltage or current for the keys, so no limit is written; with a board only a fraction of a milliampere flows. Keypads of other sellers may have another order of ends."
+  }
+}

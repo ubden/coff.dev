@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "vishay/ntc-100k",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "NTCLE100E3104JB0A",
+  "title": {"tr": "Sıcaklık sensörü (100 kΩ NTC)", "en": "Temperature sensor (100 kΩ NTC)"},
+  "category": "sensor",
+  "summary": {"tr": "25 °C'de 100 kΩ olan NTC. 10 kΩ'luk kardeşinin onda biri kadar akım harcar, bu yüzden pille çalışan ölçümlerde ve 100 °C'ye yakın sıcaklıklarda işe yarar. Soğukta direnci çok yükselir ve okuma gürültülü olur.", "en": "An NTC with 100 kΩ at 25 °C. It needs a tenth of the current of its 10 kΩ sister, so it suits measuring on a battery and temperatures near 100 °C. In the cold its resistance gets very high and the reading becomes noisy."},
+  "aliases": ["NTC", "termistör", "thermistor", "100K", "100 kΩ", "NTCLE100E3104JB0", "NTCLE100E3104", "NTCLE100E3", "104", "B4190", "sıcaklık sensörü", "ısı sensörü", "temperature sensor", "3D yazıcı tablası", "heated bed"],
+  "size": [3.8, 11],
+  "pins": [
+    {"id": "1", "at": [0.63, 10.7], "kind": "passive", "style": "lead", "side": "bottom"},
+    {"id": "2", "at": [3.17, 10.7], "kind": "passive", "style": "lead", "side": "bottom"}
+  ],
+  "varies": {"what": {"tr": "Sıcaklık", "en": "Temperature"}, "steps": [{"label": {"tr": "0 °C", "en": "0 °C"}, "ohms": 340900}, {"label": {"tr": "25 °C", "en": "25 °C"}, "ohms": 100000}, {"label": {"tr": "50 °C", "en": "50 °C"}, "ohms": 34310}, {"label": {"tr": "100 °C", "en": "100 °C"}, "ohms": 5835}], "source": "datasheet"},
+  "drawing": [
+    {"use": "leg", "at": [0.63, 5.4], "to": [0, 5.3], "width": 0.6},
+    {"use": "leg", "at": [3.17, 5.4], "to": [0, 5.3], "width": 0.6},
+    {"use": "block", "at": [0.68, 4.75], "w": 0.9, "h": 2.3, "tone": "#b8ad98", "r": 0.42, "height": 2},
+    {"use": "block", "at": [3.12, 4.75], "w": 0.9, "h": 2.3, "tone": "#b8ad98", "r": 0.42, "height": 2},
+    {"use": "block", "id": "bead", "at": [1.9, 2], "w": 3.3, "h": 3.7, "tone": "#2a49c8", "r": 1.6, "height": 2.8, "title": {"tr": "Sıcaklığı ölçen uç", "en": "Tip that measures the temperature"}, "info": {"tr": "Sıcaklığa duyarlı küçük parça boyalı ucun içindedir. Bu uç, ölçmek istediğin yere değmeli. Sıcaklık değişince farkın üçte ikisini yaklaşık 15 saniyede yakalar.", "en": "The small piece that reacts to temperature sits inside the painted tip. This tip has to touch what you want to measure. When the temperature changes it makes up two thirds of the difference in about 15 seconds."}},
+    {"use": "block", "at": [1.9, 3.82], "w": 3.2, "h": 0.55, "tone": "#b8ad98", "r": 0.2, "height": 2.7},
+    {"use": "silk-path", "at": [1.9, 4.4], "w": 3.4, "h": 2.6, "fill": true, "color": "#c3b8a3", "d": "M-1.68 -1.15Q0 -0.65 1.68 -1.15C1.72 -0.4 1.66 0.6 1.52 1.35Q1.27 1.55 0.98 1.35C0.92 0.75 0.95 0.2 0.62 -0.05Q0 -0.42 -0.62 -0.05C-0.95 0.2 -0.92 0.75 -0.98 1.35Q-1.27 1.55 -1.52 1.35C-1.66 0.6 -1.72 -0.4 -1.68 -1.15Z"},
+    {"use": "silk-path", "at": [1.9, 3.25], "w": 3.4, "h": 0.6, "width": 0.12, "color": "#2f8f97", "d": "M-1.66 0Q0 0.5 1.66 0"},
+    {"use": "silk-path", "at": [1.35, 1.35], "w": 0.6, "h": 0.8, "fill": true, "color": "#93a6f0", "d": "M-0.2 0A0.2 0.36 0 1 1 0.2 0A0.2 0.36 0 1 1 -0.2 0Z"}
+  ],
+  "limits": {
+    "voltsMax": {"value": 50, "source": "datasheet", "where": "page 2, note at the power derating curve: voltage on the NTC should always be below 50 V DC", "when": {"tr": "Üst sınırdır. Kartın 3,3 V ya da 5 V'u yeter.", "en": "The upper edge. The 3.3 V or 5 V of the board are enough."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Quick Reference Data, maximum power dissipation at 55 °C: 500 mW; page 2, power derating curve", "when": {"tr": "Kesin üst sınırdır, 0 ile 55 °C arasında geçerlidir; daha sıcakta azalır ve 85 °C'de sıfıra iner. 100 kΩ dirençle ölçerken bunun binlerce kat altında kalırsın.", "en": "The absolute upper edge, valid from 0 to 55 °C; when it is hotter it falls and reaches zero at 85 °C. Measuring with a 100 kΩ resistor you stay thousands of times below it."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yönü yoktur. Bir bacağını kartın 3,3 V pinine, 5 V ile çalışan kartta 5 V pinine bağla.", "en": "It has no direction. Connect one leg to the 3.3 V pin of the board, on a 5 V board to 5 V."}, "pins": ["1"]},
+    {"text": {"tr": "Öbür bacağını analog okuyan bir pine bağla. Bu noktayla GND arasına 100 kΩ direnç koy; 10 kΩ koyarsan oda sıcaklığında okuma çok küçük kalır.", "en": "Connect the other leg to a pin that reads analog values. Put 100 kΩ between this point and GND; with 10 kΩ the reading at room temperature stays very small."}, "pins": ["2"]},
+    {"text": {"tr": "Aynı noktayla GND arasına bir de 100 nF kondansatör koy. Bu kadar büyük dirençlerde kartın ölçümü yoksa oynar.", "en": "Also put a 100 nF capacitor between the same point and GND. With resistors this large the reading of the board jumps about without it."}, "pins": ["2"]},
+    {"text": {"tr": "Hesap yapan kütüphaneye iki sayı yaz: 25 °C'deki direnç 100.000 Ω ve B değeri 4190. 3D yazıcı için satılan 100 kΩ NTC'lerde B başka olabilir; kendi parçanın veri sayfasına bak.", "en": "Give two numbers to the library that does the calculation: 100,000 Ω at 25 °C and a B value of 4190. The 100 kΩ NTCs sold for 3D printers may have another B; look at the sheet of yours."}},
+    {"text": {"tr": "−40 °C ile 125 °C arasında çalışır. Yazıcı tablası için yeter, 200 °C'deki yazıcı ucu için yetmez.", "en": "It works from −40 °C to 125 °C. That is enough for the bed of a printer, not for its nozzle at 200 °C."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "NTCLE100E3 NTC thermistors, radial leaded, standard precision datasheet, Vishay BCcomponents (document 29049, 07-May-2025)", "url": "https://www.vishay.com/docs/29049/ntcle100.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet 29049: page 2 (body 3.3 mm wide, wire 0.6 mm, legs 2.54 mm apart) and the picture on page 1 (blue tip on a gray coating that runs down both legs). The legs are drawn shorter than they are (24 mm). Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "Order number: 104 = 100 kΩ, J = 5 %, B0A = the version the maker prefers for new designs. The resistances are those of the table on page 12. The 100 nF are a rule of thumb."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "id": "onsemi/tip2955",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP2955",
+  "title": {"tr": "PNP güç transistörü (TIP2955)", "en": "PNP power transistor (TIP2955)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TIP3055'in PNP eşi, yani MJ2955'in tek vidayla takılan plastik gövdelisi (en çok 15 A). L7812 gibi bir gerilim sabitleyicinin yanına konur ve 12 V'luk kaynağın verebildiği akımı artırır.", "en": "The PNP partner of the TIP3055, so an MJ2955 in a plastic body held by one screw (15 A at most). It is put next to a voltage regulator such as the L7812 and raises the current that the 12 V supply can give."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "TIP2955G", "MJ2955", "MJE2955T", "TIP3055", "2955", "L7812", "akım yükseltme", "current boost", "pass transistor", "güç kaynağı", "power supply", "TO-247", "güç transistörü", "power transistor"],
+  "size": [16.2, 33],
+  "pins": [
+    {"id": "B", "at": [2.65, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "info", "text": {"tr": "L7812'nin girişi buraya bağlanır. B ile E arasına 3,3 Ω gelir; transistör ancak o dirençte 0,7 V oluşunca açılır.", "en": "The input of the L7812 connects here. 3.3 Ω goes between B and E; the transistor opens only when there are 0.7 V across that resistor."}, "source": "l78"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla geniştir; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too wide for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]},
+    {"id": "C", "at": [8.1, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Bu devrede L7812'nin çıkışı ve yükün artı ucu buraya gelir.", "en": "In this circuit the output of the L7812 and the plus end of the load go here."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Arkadaki metal yüz de C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal face at the back is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [13.55, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.65, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [8.1, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [13.55, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [2.65, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [8.1, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [13.55, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "block", "id": "body", "at": [8.1, 10.45], "w": 16, "h": 20.7, "tone": "#2c2f33", "r": 0.6, "height": 5, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "Arkadaki metal yüz C'dir; bu devrede 12 V'luk çıkışa bağlıdır.", "en": "The metal face at the back is C; in this circuit it is connected to the 12 V output."}},
+    {"use": "block", "at": [0.55, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "block", "at": [15.65, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "disc", "at": [8.1, 6.25], "d": 7.2, "tone": "#34383d", "height": 5.05},
+    {"use": "disc", "at": [8.1, 6.25], "d": 3.6, "tone": "#0b0c0d", "height": 5.1},
+    {"use": "silk-text", "at": [8.1, 13.6], "text": "TIP2955", "size": 2.6, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 15000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 0,2 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 0.2 A."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 20, "source": "datasheet", "where": "page 2, DC current gain at VCE = 4.0 V, IC = 4.0 A, min", "when": {"tr": "4 A geçerken en az bu kadar. Kimi parçada 70'e kadar çıkar.", "en": "At least this much while 4 A flow. Some parts reach 70."}},
+    "baseVolts": {"value": 0.68, "source": "curves", "where": "page 3, Figure 8 of the MJ2955, to which the TIP3055 sheet points: VBE(sat) at IC = 0.3 A, 25 °C, read from the curve", "when": {"tr": "0,3 A geçerken tipik. 4 A'de en çok 1,8 V olur.", "en": "Typical while 0.3 A flow. At 4 A it is 1.8 V at most."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "18 V'luk kaynağın artısını E'ye bağla. E ile B arasına 3,3 Ω (yarım wattlık) koy, B'yi L7812'nin giriş bacağına bağla.", "en": "Connect the plus of an 18 V supply to E. Put 3.3 Ω (half watt) between E and B and connect B to the input leg of an L7812."}, "pins": ["E", "B"]},
+    {"text": {"tr": "C'yi L7812'nin çıkışına bağla; 12 V'luk yük buradan beslenir. L7812'nin kendi kondansatörlerini de tak.", "en": "Connect C to the output of the L7812; the 12 V load is fed from here. Fit the capacitors that the L7812 needs too."}, "pins": ["C"]},
+    {"text": {"tr": "Akım yaklaşık 0,2 A'i aşınca 3,3 Ω'un iki ucunda 0,7 V oluşur ve fazlası TIP2955'ten akar.", "en": "Above about 0.2 A there are 0.7 V across the 3.3 Ω and the rest flows through the TIP2955."}, "pins": ["B", "E"]},
+    {"text": {"tr": "Isıyı hesapla: 1 A'de yaklaşık (18 − 12) × 0,8 = 4,8 W. İkisine de soğutucu tak.", "en": "Work out the heat: at 1 A about (18 − 12) × 0.8 = 4.8 W. Give both of them a heat sink."}, "pins": ["C"]},
+    {"text": {"tr": "Bu devrede TIP2955'i kısa devreden koruyan bir şey yoktur. 18 V'un önüne 2 A'lik bir sigorta koy.", "en": "Nothing protects the TIP2955 from a short circuit here. Put a 2 A fuse in front of the 18 V."}, "pins": ["E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP3055 (NPN), TIP2955 (PNP) complementary silicon power transistors datasheet, onsemi (TIP3055/D, Rev. 8, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip3055-d.pdf", "accessed": "2026-12-31"},
+    {"id": "curves", "title": "2N3055 (NPN), MJ2955 (PNP) complementary silicon power transistors datasheet, onsemi (2N3055/D, Rev. 7, October 2024)", "url": "https://www.onsemi.com/pdf/datasheet/2n3055-d.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet TIP3055/D: page 1 (leg order 1 base, 2 and back collector, 3 emitter) and page 5 (TO-247, case 340L: legs 5.45 mm apart and 1.0 to 1.4 mm wide). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The circuit is Figure 13 on page 24 of the L78 sheet; the currents are worked out. The 0.2 A without a heat sink are judged for this circuit. The 90 W of page 1 need a case kept at 25 °C."
+  }
+}

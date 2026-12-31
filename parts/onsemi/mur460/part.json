@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "onsemi/mur460",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MUR460",
+  "title": {"tr": "Çok hızlı diyot 4 A (MUR460)", "en": "Ultrafast diode 4 A (MUR460)"},
+  "category": "semiconductor",
+  "summary": {"tr": "4 A taşıyan ve 600 V'a dayanan çok hızlı diyot. İnverterlerde ve büyük bobinli devrelerde MOSFET'in yanında durur. 75 ns'de kapanır.", "en": "An ultrafast diode that carries 4 A and survives 600 V. It sits next to the MOSFET in inverters and in circuits with big coils. It closes within 75 ns."},
+  "aliases": ["diyot", "diode", "hızlı diyot", "ultrafast", "MUR420", "MUR440", "UF5406", "DO-201AD", "inverter", "bobin", "coil", "PWM"],
+  "size": [16.44, 5.6],
+  "pins": [
+    {"id": "A", "at": [0.6, 2.8], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [15.84, 2.8], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Gövdedeki açık renkli çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The light line on the body marks this leg. Current leaves here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla kalındır; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too thick for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [8.22, 2.8], "span": 15.24, "kind": "big", "title": {"tr": "Diyot gövdesi", "en": "Diode body"}, "info": {"tr": "Kalın bacakları süs değildir: ısı gövdeden onlarla çıkar.", "en": "Its thick legs have a job: they carry the heat out of the body."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 1.28, "source": "datasheet", "where": "page 2, Electrical Characteristics, maximum instantaneous forward voltage at iF = 4.0 A, TJ = 25 °C, MUR440, MUR460", "when": {"tr": "İçinden 4 A geçerken en çok, çip 25 °C'deyken.", "en": "At most, while 4 A flow and the chip is at 25 °C."}},
+    "forwardMilliampsMax": {"value": 4000, "source": "datasheet", "where": "page 2, Maximum Ratings, average rectified forward current, MUR460 at TA = 40 °C", "when": {"tr": "Ortalama akımın üst sınırı, çalışma değeri değildir.", "en": "The upper edge for the average current, not a working value."}},
+    "reverseVoltsMax": {"value": 600, "source": "datasheet", "where": "page 2, Maximum Ratings, DC blocking voltage, MUR460", "when": {"tr": "Kesin üst sınırdır. MUR420 200 V'a dayanır ama daha az ısınır.", "en": "The absolute upper edge. A MUR420 survives 200 V but stays cooler."}}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the line is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motorun iki ucu arasına ters bağla: K → artı uç, A → öbür uç. Motorun çalışma akımı 4 A'in altında olsun.", "en": "Connect it backwards across the motor: K → plus end, A → the other end. The running current of the motor should be below 4 A."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Isıyı hesapla: 2 A sürekli geçerse 2 × 1,28 = 2,6 W'a kadar ısı çıkar. Gövdeyi karttan birkaç milimetre yukarıda bırak.", "en": "Work out the heat: with 2 A all the time it makes up to 2 × 1.28 = 2.6 W. Keep the body a few millimetres above the board."}, "pins": ["A", "K"]},
+    {"text": {"tr": "12 V ve 24 V'luk işlerde bu dayanıma gerek yoktur; SB360 aynı akımda yaklaşık yarısı kadar ısınır.", "en": "For 12 V and 24 V jobs you do not need such a high limit; an SB360 makes about half the heat at the same current."}},
+    {"text": {"tr": "600 V'a dayanması prizdeki elektrikle kullanabileceğin anlamına gelmez. Bu laboratuvarda yalnız pil ve adaptör gerilimiyle çalış.", "en": "That it survives 600 V does not mean you can use it with electricity from a wall socket. In this lab work only with the voltage of batteries and adapters."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "MUR405 to MUR460 switch-mode power rectifiers datasheet, onsemi (MUR420/D, Rev. 17, October 2025)", "url": "https://www.onsemi.com/pdf/datasheet/mur420-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet, page 9 (case 267-05: body 7.3 to 9.5 mm long and 4.8 to 5.3 mm thick, wire 1.2 to 1.3 mm, band at the cathode). The legs are drawn 15.24 mm apart, in reality each one is at least 25.4 mm long and gets bent. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The recovery time of 75 ns (page 2) has no limit name in the app. The 2.6 W are a worst case; the comparison uses 0.68 V of the Diotec SB360 sheet. The use in inverters is named on page 1."
+  }
+}

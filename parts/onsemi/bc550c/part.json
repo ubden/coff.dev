@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "onsemi/bc550c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BC550C",
+  "title": {"tr": "NPN transistör (BC550C)", "en": "NPN transistor (BC550C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BC547'nin az hışırtılı kardeşi: mikrofon gibi çok zayıf sinyalleri büyütmek için seçilmiş bir NPN transistör. C harfi en çok büyüten gruptur (420 ile 800 kat).", "en": "The brother of the BC547 with little hiss: an NPN transistor picked for making very weak signals bigger, such as those of a microphone. The letter C is the group that amplifies most (420 to 800 times)."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "BC550", "BC550CTA", "BC549C", "BC549", "BC547C", "BC560C", "düşük gürültü", "low noise", "mikrofon", "microphone", "ses", "audio", "yükselteç", "amplifier", "TO-92"],
+  "size": [5.7, 12],
+  "pins": [
+    {"id": "C", "at": [0.31, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}]},
+    {"id": "B", "at": [2.85, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "E", "at": [5.39, 11.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacak sırası her transistörde aynı değildir. Burada soldan sağa C, B, E; onsemi 2N5087'de ise E, B, C.", "en": "The order of the legs is not the same for every transistor. Here it is C, B, E from left to right, but the onsemi 2N5087 has E, B, C."}, "source": "n5087"}]}
+  ],
+  "drawing": [
+    {"use": "to92", "id": "body", "at": [2.85, 2.3], "text": ["BC", "550C"], "reach": 4, "title": {"tr": "Transistör gövdesi (düz yüz)", "en": "Transistor body (flat side)"}, "info": {"tr": "Yazılı yüz düz, arkası yuvarlaktır. BC547 ile aynı kılıftadır; farkı daha az hışırtı ve daha çok büyütmedir.", "en": "The printed side is flat, the back is round. It has the same case as a BC547; the difference is less hiss and more gain."}},
+    {"use": "leg", "at": [0.31, 6.75], "to": [0, 5.25]},
+    {"use": "leg", "at": [2.85, 5], "to": [0, 7]},
+    {"use": "leg", "at": [5.39, 6.75], "to": [0, 5.25]}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 100, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector current (DC)", "when": {"tr": "Kesin üst sınırdır. B'de 1 kΩ varken 5 V'luk kartta 40 mA'e, 3,3 V'luk kartta 25 mA'e kadar tam açılır.", "en": "The absolute upper edge. With 1 kΩ at B it opens fully up to 40 mA from a 5 V board and up to 25 mA from a 3.3 V board."}},
+    "switchVoltsMax": {"value": 45, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector-emitter voltage, BC547 / BC550", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 0.5, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector power dissipation", "when": {"tr": "Çevresindeki hava 25 °C iken kesin üst sınırdır. Sıcak yerde daha azdır.", "en": "The absolute upper edge with the air around it at 25 °C. It is less in a warm place."}},
+    "currentGain": {"value": 420, "source": "datasheet", "where": "page 2, hFE Classification at VCE = 5 V, IC = 2 mA, group C, min", "when": {"tr": "2 mA geçerken en az bu kadar. Kimi parçada 800'e kadar çıkar.", "en": "At least this much while 2 mA flow. Some parts reach 800."}},
+    "baseVolts": {"value": 0.66, "source": "datasheet", "where": "page 2, Electrical Characteristics, base-emitter on voltage at VCE = 5 V, IC = 2 mA, typ", "when": {"tr": "2 mA geçerken tipik.", "en": "Typical while 2 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı düz yüzü kendine, bacakları aşağı çevir. Soldan sağa: C, B, E.", "en": "Turn the flat printed side towards you with the legs pointing down. From left to right: C, B, E."}, "pins": ["C", "B", "E"]},
+    {"text": {"tr": "Mikrofon yükselteci: E → GND, C → 4,7 kΩ → 5V. C ile B arasına da 1 MΩ koy. Bu iki direnç C'yi yaklaşık 2 V'ta tutar; ses bunun çevresinde oynar.", "en": "A microphone amplifier: E → GND, C → 4.7 kΩ → 5V. Also put 1 MΩ between C and B. These two resistors hold C at about 2 V, and the sound moves around that."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "Elektret mikrofonun artısı → 2,2 kΩ → 5V, eksisi → GND. Mikrofonun artısı → 100 nF kondansatör → B.", "en": "Plus of an electret microphone → 2.2 kΩ → 5V, its minus → GND. Plus of the microphone → 100 nF capacitor → B."}, "pins": ["B"]},
+    {"text": {"tr": "C → kartın analog pini. Sessizken değer ortalarda sabit durur, konuşunca aşağı yukarı oynar. Hoparlör bağlama; bu devre onu süremez.", "en": "C → an analog pin of the board. In silence the value stays steady, when you speak it moves up and down. Do not connect a speaker, this circuit cannot drive it."}, "pins": ["C"]},
+    {"text": {"tr": "Yalnız bir LED ya da röle açacaksan buna gerek yok, BC547B yeter. Az hışırtı orada bir şey kazandırmaz.", "en": "If you only switch an LED or a relay you do not need it, a BC547B will do. Little hiss gains nothing there."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BC546, BC547, BC548, BC549, BC550 NPN epitaxial silicon transistor datasheet, onsemi (BC550/D, Rev. 6, February 2026)", "url": "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf", "accessed": "2026-12-31"},
+    {"id": "n5087", "title": "2N5087 PNP amplifier transistor datasheet, onsemi (2N5087/D, Rev. 5, April 2013)", "url": "https://www.onsemi.com/pdf/datasheet/2n5087-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet BC550/D: page 1 (leg order 1 collector, 2 base, 3 emitter and print) and page 6 (TO-92, case 135AN). The legs are drawn bent to 2.54 mm for a breadboard and shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The noise is 1.2 dB typical for BC549 and BC550, 2 dB for the others (page 2). The 2 V at C are worked out and were tried in the app; the circuit is common practice. Some order numbers are discontinued (page 4)."
+  }
+}

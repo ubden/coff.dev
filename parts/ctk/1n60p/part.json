@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "ctk/1n60p",
+  "kind": "part",
+  "brand": "CTK",
+  "name": "1N60P",
+  "title": {"tr": "Sinyal diyodu (1N60P)", "en": "Signal diode (1N60P)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Çok küçük gerilimde açılan diyot: 1 mA'de yaklaşık 0,24 V. Kristal radyo yapımında ve zayıf sinyalleri ölçerken kullanılır. Adı eski germanyum diyottan gelir, içi bugün Schottky'dir.", "en": "A diode that opens at a very small voltage: about 0.24 V at 1 mA. It is used in crystal radios and for measuring weak signals. The name comes from an old germanium diode; today it is a Schottky inside."},
+  "aliases": ["diyot", "diode", "Schottky", "1N60", "1N34A", "germanyum", "germanium", "kristal radyo", "crystal radio", "dedektör", "detector", "DO-35"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot, yani artı taraf. Akım bu bacaktan girer.", "en": "The anode, the plus side. Current enters at this leg."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki siyah çizgi bu bacağı gösterir. Akım buradan çıkar.", "en": "The cathode. The black band on the glass marks this leg. Current leaves here."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "Eski 1N60'larda camın içinde ince bir tel görünür. Bugün satılanların çoğunda küçük bir çip vardır.", "en": "In old 1N60 diodes you see a thin wire inside the glass. Most of those sold today have a small chip instead."}}
+  ],
+  "limits": {
+    "forwardVolts": {"value": 0.24, "source": "datasheet", "where": "page 1, Electrical Characteristics, forward voltage of the 1N60P at IF = 1 mA, typ", "when": {"tr": "İçinden 1 mA geçerken tipik. En çok 0,5 V; 200 mA'de tipik 0,65 V.", "en": "Typical, while 1 mA flows. At most 0.5 V; at 200 mA a typical 0.65 V."}},
+    "forwardMilliampsMax": {"value": 50, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward continuous current of the 1N60P", "when": {"tr": "Kesin üst sınırdır, çalışma değeri değildir.", "en": "The absolute upper edge, not a working value."}},
+    "reverseVoltsMax": {"value": 45, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, repetitive peak reverse voltage of the 1N60P", "when": {"tr": "Kesin üst sınırdır. 1N60 40 V'a dayanır.", "en": "The absolute upper edge. A 1N60 survives 40 V."}},
+    "forwardMilliamps": {"value": 1, "source": "datasheet", "where": "page 1, forward voltage of the 1N60P at IF = 1 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Siyah çizgili uç K (katot), öbür uç A (anot). Akım A'dan K'ye geçer, geri dönemez.", "en": "The end with the black band is K (cathode), the other end is A (anode). Current flows from A to K and cannot go back."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Küçük bir sinyalin tepesini yakala: sinyal → A, K → 100 nF → GND. Kondansatörde sinyalin en yüksek gerilimi kalır; onu kartın analog pininden oku.", "en": "Catch the peak of a small signal: signal → A, K → 100 nF → GND. The capacitor keeps the highest voltage of the signal; read it with an analog pin of your board."}, "pins": ["A", "K"]},
+    {"text": {"tr": "1N4148 ile karşılaştır: o yaklaşık 0,6 V'un altındaki sinyali hiç geçirmez, bu 0,2 V dolayında başlar.", "en": "Compare it with a 1N4148: that one does not let a signal below about 0.6 V through at all, this one starts at around 0.2 V."}, "pins": ["A", "K"]},
+    {"text": {"tr": "Motor, röle ya da besleme hattı için kullanma; en çok 50 mA'e dayanır.", "en": "Do not use it for a motor, a relay or a supply line; it survives 50 mA at most."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N60, 1N60P small signal Schottky barrier diode datasheet, DongGuan Tongke Electronic (CTK)", "url": "https://ctksemi.com/uploads/soft/250214/1N60PDO-35.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "CTK datasheet, page 1 (DO-35: glass up to 4.2 mm long and 2.0 mm thick, wire up to 0.52 mm, colour band at the cathode). The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "What old 1N60 diodes look like, the crystal radio and the comparison with the 1N4148 are common knowledge. The app calculates no radio waves. The sheet carries no revision or date."
+  }
+}

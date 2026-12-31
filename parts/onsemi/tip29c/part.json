@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "onsemi/tip29c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP29C",
+  "title": {"tr": "NPN güç transistörü (TIP29C)", "en": "NPN power transistor (TIP29C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "TIP ailesinin en küçüğü: TO-220 gövdeli, 1 A'lik NPN transistör. Kartın pini onu çoğu işte tek başına sürer; 12 V'luk küçük bir kapı kilidini ya da fanı açmaya uygundur.", "en": "The smallest of the TIP family: a 1 A NPN transistor in a TO-220 body. In most jobs a board pin drives it alone; it suits switching a small 12 V door lock or a fan."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "TIP29", "TIP29B", "TIP29CG", "TIP29A", "TIP30C", "TIP31C", "kilit", "lock", "solenoid", "fan", "12 V", "anahtar", "switch", "yükselteç", "amplifier", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["TIP29C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Büyük gövdesi 1 A'lik bir parça için boldur; küçük yüklerde soğutucu gerekmez.", "en": "The big body is generous for a 1 A part; with small loads it needs no heat sink."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 1000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır. Kartın pini 220 Ω ile onu 5 V'ta yaklaşık 180 mA'e, 3,3 V'ta 100 mA'e kadar tam açar.", "en": "The absolute upper edge. Through 220 Ω a board pin opens it fully up to about 180 mA at 5 V and 100 mA at 3.3 V."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, TIP29C", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "powerWattsMax": {"value": 2, "source": "datasheet", "where": "page 1, Maximum Ratings, total power dissipation at TA = 25 °C", "when": {"tr": "Soğutucusuz ve çevresindeki hava 25 °C iken kesin üst sınırdır.", "en": "The absolute upper edge without a heat sink and with the air around it at 25 °C."}},
+    "currentGain": {"value": 40, "source": "datasheet", "where": "page 2, On Characteristics, DC current gain at IC = 0.2 A, VCE = 4.0 V, min", "when": {"tr": "0,2 A geçerken en az bu kadar. 1 A'de 15'e kadar düşebilir.", "en": "At least this much while 0.2 A flow. At 1 A it can fall to 15."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Kartın pini → 220 Ω direnç → B. 5 V'luk kartta B'ye yaklaşık (5 − 1) ÷ 220 = 18 mA, 3,3 V'luk kartta 10 mA girer. Kartının pini bu kadar veremiyorsa direnci büyüt.", "en": "Board pin → 220 Ω resistor → B. On a 5 V board about (5 − 1) ÷ 220 = 18 mA goes into B, on a 3.3 V board 10 mA. If a pin of your board cannot give that much use a bigger resistor."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Kilidin bobinini 12 V ile C arasına koy. İki ucu arasına bir 1N4007 ekle; çizgili ucu 12 V tarafına gelsin.", "en": "Put the coil of the lock between 12 V and C. Add a 1N4007 across its two ends, with the line towards 12 V."}, "pins": ["C"]},
+    {"text": {"tr": "Kilidin etiketine bak: çoğu 0,3 A'in üstünde çeker. Öyleyse öne bir 2N2222A koy ya da TIP120 kullan.", "en": "Look at the label of the lock: many draw more than 0.3 A. Then put a 2N2222A in front, or use a TIP120."}, "pins": ["C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP29B, TIP29C (NPN), TIP30B, TIP30C (PNP) complementary silicon plastic power transistors datasheet, onsemi (TIP29B/D, Rev. 14, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip29b-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet TIP29B/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 5 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 180 and 100 mA are worked out with a tenth of the load current at the base; the sheet tests full opening with an eighth (page 2). It gives 1.3 V at most at the base at 1 A but no typical value, so that is left out. What locks draw is common knowledge."
+  }
+}

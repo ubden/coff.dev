@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "onsemi/mj2955",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "MJ2955",
+  "title": {"tr": "PNP güç transistörü (MJ2955)", "en": "PNP power transistor (MJ2955)"},
+  "category": "semiconductor",
+  "summary": {"tr": "2N3055'in PNP eşi (en çok 15 A). En sevilen işi, L7805 gibi küçük bir gerilim sabitleyiciye yardım etmektir: fazla akımı kendi üzerine alır ve 5 V'luk kaynak daha çok akım verir.", "en": "The PNP partner of the 2N3055 (15 A at most). Its favourite job is helping a small voltage regulator such as the L7805: it takes over the extra current, so the 5 V supply can give more."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "MJ2955G", "2N3055", "MJE2955T", "TIP2955", "L7805", "akım yükseltme", "current boost", "pass transistor", "güç kaynağı", "power supply", "metal kutu", "metal can", "TO-3", "TO-204", "güç transistörü", "power transistor"],
+  "size": [27.2, 39.8],
+  "pins": [
+    {"id": "B", "at": [8.14, 18.1], "kind": "passive", "style": "lead", "side": "left", "functions": ["BASE"], "notes": [{"level": "info", "text": {"tr": "L7805'in girişi buraya bağlanır. B ile E arasına 4,7 Ω gelir; transistör ancak o dirençte 0,7 V oluşunca açılır.", "en": "The input of the L7805 connects here. 4.7 Ω goes between B and E; the transistor opens only when there are 0.7 V across that resistor."}, "source": "l78"}]},
+    {"id": "E", "at": [19.06, 18.1], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [13.6, 34.98], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Üçüncü bacak yoktur: C, gövdenin kendisidir. Telini vida deliğine bir halka uçla bağla. Bu devrede buraya L7805'in çıkışı ve yükün artı ucu gelir.", "en": "There is no third leg: C is the body itself. Fix its wire at a screw hole with a ring terminal. In this circuit the output of the L7805 and the plus end of the load go here."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Gövdenin her yeri C'ye bağlıdır. Soğutucu başka bir metale değiyorsa araya yalıtkan pul koy.", "en": "All of the body is connected to C. If the heat sink touches other metal put an insulating washer in between."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "silk-path", "id": "body", "at": [13.6, 19.9], "w": 26.7, "h": 39.4, "d": "M-10.87 -7.72L-3.75 -17.74A4.6 4.6 0 0 1 3.75 -17.74L10.87 -7.72A13.33 13.33 0 0 1 10.87 7.72L3.75 17.74A4.6 4.6 0 0 1 -3.75 17.74L-10.87 7.72A13.33 13.33 0 0 1 -10.87 -7.72z", "fill": true, "color": "#aeb4ba", "title": {"tr": "Metal gövde (bacak tarafı)", "en": "Metal body (leg side)"}, "info": {"tr": "Yazı öbür yüzdeki metal kapaktadır. Bu devrede gövde 5 V'luk çıkışa bağlıdır; soğutucu başka metale değmesin.", "en": "The print is on the metal can at the other side. In this circuit the body is connected to the 5 V output; the heat sink must not touch other metal."}},
+    {"use": "silk-path", "at": [13.6, 19.9], "w": 26.7, "h": 39.4, "d": "M-10.87 -7.72L-3.75 -17.74A4.6 4.6 0 0 1 3.75 -17.74L10.87 -7.72A13.33 13.33 0 0 1 10.87 7.72L3.75 17.74A4.6 4.6 0 0 1 -3.75 17.74L-10.87 7.72A13.33 13.33 0 0 1 -10.87 -7.72z", "width": 0.25, "color": "#7e858c"},
+    {"use": "mounting-hole", "at": [13.6, 4.82], "d": 4, "ring": 0},
+    {"use": "mounting-hole", "at": [13.6, 34.98], "d": 4, "ring": 0},
+    {"use": "disc", "at": [8.14, 18.1], "d": 3.2, "tone": "#3c4247", "height": 1.8},
+    {"use": "disc", "at": [8.14, 18.1], "d": 1.1, "tone": "#d9dcdf", "height": 3.5},
+    {"use": "disc", "at": [19.06, 18.1], "d": 3.2, "tone": "#3c4247", "height": 1.8},
+    {"use": "disc", "at": [19.06, 18.1], "d": 1.1, "tone": "#d9dcdf", "height": 3.5}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 15000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 0,2 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 0.2 A."}},
+    "switchVoltsMax": {"value": 60, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 20, "source": "datasheet", "where": "page 2, On Characteristics, DC current gain at IC = 4.0 A, VCE = 4.0 V, min", "when": {"tr": "4 A geçerken en az bu kadar. Kimi parçada 70'e kadar çıkar.", "en": "At least this much while 4 A flow. Some parts reach 70."}},
+    "baseVolts": {"value": 0.68, "source": "datasheet", "where": "page 3, Figure 8, VBE(sat) at IC = 0.3 A, 25 °C, PNP, read from the curve", "when": {"tr": "0,3 A geçerken tipik. 4 A'de en çok 1,5 V olur.", "en": "Typical while 0.3 A flow. At 4 A it is 1.5 V at most."}}
+  },
+  "guide": [
+    {"text": {"tr": "Bacaklar sana baksın ve yakın oldukları vida deliği yukarıda olsun: soldaki B, sağdaki E'dir. Metal gövde C'dir.", "en": "Hold it with the legs towards you and with the screw hole they are closer to at the top: the left one is B, the right one is E. The metal body is C."}, "pins": ["B", "E", "C"]},
+    {"text": {"tr": "9 V'luk adaptörün artısını E'ye bağla. E ile B arasına 4,7 Ω (yarım wattlık) koy, B'yi L7805'in giriş bacağına bağla.", "en": "Connect the plus of a 9 V adapter to E. Put 4.7 Ω (half watt) between E and B and connect B to the input leg of an L7805."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Gövdeyi (C) L7805'in çıkışına bağla. Yük, bu nokta ile GND arasına gelir. L7805'in kendi kondansatörlerini de tak.", "en": "Connect the body (C) to the output of the L7805. The load goes between this point and GND. Fit the capacitors that the L7805 needs too."}, "pins": ["C"]},
+    {"text": {"tr": "Nasıl çalışır: küçük yükte her şey L7805'ten geçer. Akım yaklaşık 0,15 A'i aşınca 4,7 Ω'un iki ucunda 0,7 V oluşur ve fazlası MJ2955'ten akar.", "en": "How it works: a small load is fed by the L7805 alone. Above about 0.15 A there are 0.7 V across the 4.7 Ω and the rest flows through the MJ2955."}, "pins": ["B", "E"]},
+    {"text": {"tr": "Isıyı hesapla: 1 A'de yaklaşık (9 − 5) × 0,85 = 3,4 W. Soğutucu şarttır.", "en": "Work out the heat: at 1 A about (9 − 5) × 0.85 = 3.4 W. A heat sink is a must."}, "pins": ["C"]},
+    {"text": {"tr": "Bu devrede kısa devreye karşı koruma yoktur: L7805 kendini korur, MJ2955 korumaz. 9 V'un önüne 2 A'lik bir sigorta koy.", "en": "This circuit has no protection against a short circuit: the L7805 protects itself, the MJ2955 does not. Put a 2 A fuse in front of the 9 V."}, "pins": ["E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2N3055 (NPN), MJ2955 (PNP) complementary silicon power transistors datasheet, onsemi (2N3055/D, Rev. 7, October 2024)", "url": "https://www.onsemi.com/pdf/datasheet/2n3055-d.pdf", "accessed": "2026-12-31"},
+    {"id": "l78", "title": "L78 positive voltage regulator ICs datasheet, STMicroelectronics (DS0422, Rev. 38, February 2025)", "url": "https://www.st.com/resource/en/datasheet/l78.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet 2N3055/D, page 4 (case 1-07, TO-204AA, style 1: 1 base, 2 emitter, case = collector; flange 39.37 x 26.67 mm, holes 30.15 mm apart, legs 10.92 mm apart, seen from the leg side). The flange is drawn as seen from the legs; the can is behind it. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The circuit is Figure 13 on page 24 of the L78 sheet; the currents are worked out and were tried in the app. The 0.2 A without a heat sink are judged. The 115 W of page 1 need a case kept at 25 °C. The gain is 20 to 70 at 4 A (page 2)."
+  }
+}

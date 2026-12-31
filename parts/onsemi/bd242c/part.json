@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "onsemi/bd242c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "BD242C",
+  "title": {"tr": "PNP güç transistörü (BD242C)", "en": "PNP power transistor (BD242C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "BD241C'nin PNP eşi (en çok 3 A). 12 V'luk bir siren ya da fan gibi eksisi GND'de kalması gereken yüklerin artı tarafını açar. TIP32C yerine de geçer.", "en": "The PNP partner of the BD241C (3 A at most). It switches the plus side of loads whose minus must stay at GND, such as a 12 V siren or fan. It can also stand in for a TIP32C."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "BD242", "BD242CG", "BD242B", "BD241C", "TIP32C", "high side switch", "artı taraf anahtarı", "siren", "fan", "12 V", "anahtar", "switch", "TO-220", "güç transistörü", "power transistor"],
+  "size": [10.2, 24.5],
+  "pins": [
+    {"id": "B", "at": [2.56, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [5.1, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Üstteki metal parça da C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal tab at the top is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [7.64, 24.2], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "to220", "id": "body", "at": [5.1, 7.85], "text": ["BD242C"], "reach": 4, "title": {"tr": "Gövde ve metal sırt", "en": "Body with metal back"}, "info": {"tr": "Üstteki metal parça C'dir; bu devrede yük çalışırken 12 V'ta durur. Kasaya değdirme.", "en": "The metal tab is C; in this circuit it sits at 12 V while the load runs. Do not let it touch the case."}},
+    {"use": "leg", "at": [2.56, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [5.1, 17.95], "to": [0, 6.3], "width": 0.8},
+    {"use": "leg", "at": [7.64, 17.95], "to": [0, 6.3], "width": 0.8}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. B akımının 10 katına kadar tam açılır.", "en": "The absolute upper edge, and only with a big heat sink. It opens fully up to 10 times the current at B."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, BD242C", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 25, "source": "datasheet", "where": "page 2, DC current gain at IC = 1.0 A, VCE = 4.0 V, min", "when": {"tr": "1 A geçerken en az bu kadar. 3 A'de 10'a kadar düşebilir.", "en": "At least this much while 1 A flows. At 3 A it can fall to 10."}},
+    "baseVolts": {"value": 0.65, "source": "datasheet", "where": "page 4, Figure 10, VBE at VCE = 2.0 V, IC = 60 mA, 25 °C, read from the curve", "when": {"tr": "60 mA geçerken tipik.", "en": "Typical while 60 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'yi yükün kaynağının artısına (12 V) bağla. Kaynağın eksisi ile kartın GND'si birleşmeli. B ile E arasına 10 kΩ koy; transistör açılmadığı sürece kapalı kalsın.", "en": "Connect E to the plus of the load supply (12 V). The minus of the supply and the GND of the board must be joined. Put 10 kΩ between B and E, so that the transistor stays off until it is switched on."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Araya küçük bir NPN (2N2222A) koy: kartın pini → 1 kΩ → onun B'si, E'si → GND, C'si → 470 Ω (yarım wattlık) → BD242C'nin B'si.", "en": "Put a small NPN (2N2222A) in between: board pin → 1 kΩ → its B, its E → GND, its C → 470 Ω (half watt) → B of the BD242C."}, "pins": ["B"]},
+    {"text": {"tr": "B'den yaklaşık 23 mA çıkar; bu 230 mA'e kadar olan yüklere yeter. Pine 1 yazınca siren çalar, 0 yazınca susar.", "en": "About 23 mA leaves at B; that is enough for loads up to 230 mA. Write 1 to the pin and the siren sounds, write 0 and it falls silent."}, "pins": ["B"]},
+    {"text": {"tr": "Yükü C ile GND arasına koy. Motorun ya da bobinin iki ucu arasına bir 1N4007 ekle; çizgili ucu C tarafına gelsin. Kaynağın eksisi ile kartın GND'si birleşmeli.", "en": "Put the load between C and GND. Across the two ends of a motor or a coil add a 1N4007, with the line towards C. The minus of the supply and the GND of the board must be joined."}, "pins": ["C"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "BD241C (NPN), BD242B, BD242C (PNP) complementary silicon plastic power transistors datasheet, onsemi (BD241C/D, Rev. 12, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/bd241c-d.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet BD241C/D: page 1 (leg order 1 base, 2 and tab collector, 3 emitter) and page 6 (TO-220, case 221A: legs 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 23 and 230 mA are worked out for 12 V with a tenth of the load current at the base, as in Figure 10 on page 4. The circuit with the NPN and the 10 kΩ are common practice. The 40 W of page 1 need a case kept at 25 °C."
+  }
+}

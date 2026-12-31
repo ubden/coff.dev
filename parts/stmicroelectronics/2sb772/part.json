@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "stmicroelectronics/2sb772",
+  "kind": "part",
+  "brand": "STMicroelectronics",
+  "name": "2SB772",
+  "title": {"tr": "PNP transistör (2SB772)", "en": "PNP transistor (2SB772)"},
+  "category": "semiconductor",
+  "summary": {"tr": "2SD882'nin PNP eşi, üstünde B772 yazar (en çok 3 A). 5 V'luk küçük bir su pompasının artı tarafını kartın piniyle doğrudan açar ve açıkken çok az gerilim yutar.", "en": "The PNP partner of the 2SD882, marked B772 (3 A at most). It switches the plus side of a small 5 V water pump straight from a board pin and loses very little voltage while on."},
+  "aliases": ["transistör", "transistor", "PNP", "BJT", "B772", "KSB772", "2SB772P", "2SD882", "D882", "BD140", "high side switch", "artı taraf anahtarı", "pompa", "pump", "5 V", "anahtar", "switch", "TO-126", "TO-225", "güç transistörü", "power transistor"],
+  "size": [7.8, 18.4],
+  "pins": [
+    {"id": "E", "at": [1.36, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Artı beslemeye bağlanır. Akım buradan girer, C'den çıkar.", "en": "Connects to the plus supply. The current enters here and leaves at C."}, "source": "sparkfun"}, {"level": "danger", "text": {"tr": "E 12 V'tayken kartın pinini B'ye doğrudan bağlama. 5 V'luk pin transistörü kapatamaz ve yük sürekli çalışır; araya bir NPN transistör koy.", "en": "With E at 12 V do not connect the board pin straight to B. A 5 V pin cannot switch the transistor off and the load runs all the time; put an NPN transistor in between."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [3.9, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya, eksi ucu GND'ye gelir.", "en": "The plus end of the load goes here, its minus end to GND."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Gövdenin arkasındaki metal yüzey de C'ye bağlıdır. Başka bir metale değerse kısa devre olabilir.", "en": "The metal surface at the back of the body is connected to C too. If it touches other metal it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "B", "at": [6.44, 18.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [1.36, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [3.9, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "leg", "at": [6.44, 10.9], "to": [0, 7.2], "width": 0.75},
+    {"use": "block", "id": "body", "at": [3.9, 5.7], "w": 7.6, "h": 10.8, "tone": "#2c2f33", "r": 0.35, "height": 2.7, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "2SD882 ile aynı gövdededir; ilk harfe bak: D olan NPN, B olan PNP'dir.", "en": "It has the same body as the 2SD882; look at the first letter: D is the NPN, B is the PNP."}},
+    {"use": "disc", "at": [3.9, 4.25], "d": 3.7, "tone": "#3b3f44", "height": 2.75},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "d": "M-1.55 0A1.55 1.55 0 1 0 1.55 0A1.55 1.55 0 1 0 -1.55 0z", "fill": true, "color": "#050607"},
+    {"use": "silk-path", "at": [3.9, 4.25], "w": 3.1, "h": 3.1, "width": 0.14, "color": "#8c9299", "d": "M-1.4 0.45A1.47 1.47 0 0 0 1.4 0.45"},
+    {"use": "silk-text", "at": [3.9, 8.4], "text": "B772", "size": 1.75, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 3000, "source": "datasheet", "where": "page 2, Table 2, collector current", "when": {"tr": "Kesin üst sınırdır ve ancak soğutucuyla geçerlidir. Kartın pini 220 Ω ile onu 5 V'ta yaklaşık 360 mA'e, 3,3 V'ta 200 mA'e kadar tam açar.", "en": "The absolute upper edge, and only with a heat sink. Through 220 Ω a board pin opens it fully up to about 360 mA at 5 V and 200 mA at 3.3 V."}},
+    "switchVoltsMax": {"value": 30, "source": "datasheet", "where": "page 2, Table 2, collector-emitter voltage, IB = 0", "when": {"tr": "E ile C arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between E and C while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 100, "source": "datasheet", "where": "page 3, Table 4, DC current gain at IC = -100 mA, VCE = -2 V, min", "when": {"tr": "0,1 A geçerken en az bu kadar. Kimi parçada 300'e kadar çıkar, 3 A'de 30'a kadar düşebilir.", "en": "At least this much while 0.1 A flows. Some parts reach 300; at 3 A it can fall to 30."}},
+    "baseVolts": {"value": 0.72, "source": "datasheet", "where": "page 4, Figure 5, base-emitter saturation voltage at IC = 60 mA, 25 °C, read from the curve", "when": {"tr": "60 mA geçerken tipik.", "en": "Typical while 60 mA flow."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: E, C, B.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: E, C, B."}, "pins": ["E", "C", "B"]},
+    {"text": {"tr": "E'yi 5 V'luk bir adaptörün artısına bağla; adaptörün eksisi ile kartın GND'si birleşmeli. B ile E arasına 10 kΩ koy.", "en": "Connect E to the plus of a 5 V adapter; its minus and the GND of the board must be joined. Put 10 kΩ between B and E."}, "pins": ["E", "B"]},
+    {"text": {"tr": "5 V'luk kartın pini → 220 Ω → B. Pine 19 mA'e kadar akım girer; kartının pini bunu kaldırmıyorsa direnci büyüt.", "en": "Pin of a 5 V board → 220 Ω → B. Up to 19 mA flows into the pin; if a pin of your board cannot take it use a bigger resistor."}, "pins": ["B"]},
+    {"text": {"tr": "Yükü C ile GND arasına koy. Motorun ya da bobinin iki ucu arasına bir 1N4007 ekle; çizgili ucu C tarafına gelsin. Kaynağın eksisi ile kartın GND'si birleşmeli.", "en": "Put the load between C and GND. Across the two ends of a motor or a coil add a 1N4007, with the line towards C. The minus of the supply and the GND of the board must be joined."}, "pins": ["C"]},
+    {"text": {"tr": "Pine 0 yazınca pompa çalışır, 1 yazınca durur. 3,3 V'luk kartla 5 V'luk pompayı böyle bağlama: pin 1 iken bile kapanmaz.", "en": "Write 0 to the pin and the pump runs, write 1 and it stops. Do not wire a 5 V pump to a 3.3 V board like this: it does not switch off even when the pin is 1."}, "pins": ["B", "E"]}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2SB772 PNP medium power transistor datasheet, STMicroelectronics (Rev 3, October 2007)", "url": "https://www.st.com/resource/en/datasheet/2sb772.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "ST datasheet: page 1 (picture and leg numbers 1 base, 2 collector, 3 emitter) and page 6 (SOT-32: 7.4 to 7.8 mm wide, 10.5 to 11.05 mm high, legs 2.04 to 2.54 mm apart). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 19, 360 and 200 mA are worked out with the ratio 20 of the test at 1 A (page 3). The 12.5 W of page 2 need a case kept at 25 °C and are left out. The 10 kΩ are common practice. The values of the maker have a minus sign."
+  }
+}

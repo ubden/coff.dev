@@ -1,0 +1,53 @@
+{
+  "format": 1,
+  "id": "onsemi/2sc5200",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "2SC5200",
+  "title": {"tr": "NPN güç transistörü (2SC5200)", "en": "NPN power transistor (2SC5200)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Müzik yükselteçlerinin tanınmış çıkış transistörü (NPN, en çok 17 A, 250 V). Çok akım taşırken bile büyütmesi az değişir, bu yüzden ses bozulmaz. Eşi 2SA1943'tür.", "en": "The well-known output transistor of music amplifiers (NPN, 17 A and 250 V at most). Its gain changes little even with a lot of current, so the sound stays clean. Its partner is the 2SA1943."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "C5200", "2SC5200OTU", "FJL4315", "FJL4315OTU", "2SA1943", "A1943", "ses yükselteci", "audio amplifier", "anfi", "güç kaynağı", "power supply", "TO-264", "güç transistörü", "power transistor"],
+  "size": [20.2, 38.4],
+  "pins": [
+    {"id": "B", "at": [4.65, 38.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kaynağın artısını ya da kartın pinini buraya dirençsiz bağlama. Direnç akımı sınırlamazsa transistör bozulabilir.", "en": "Do not connect the plus of the supply or a board pin here without a resistor. Without one to limit the current the transistor can be damaged."}, "source": "sparkfun"}]},
+    {"id": "C", "at": [10.1, 38.1], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Bu devrede kaynağın artısı buraya gelir. Akım buradan girip E'den çıkar.", "en": "In this circuit the plus of the supply goes here. The current enters here and leaves at E."}, "source": "datasheet"}, {"level": "caution", "text": {"tr": "Arkadaki metal yüz de C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal face at the back is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [15.55, 38.1], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "Yükün artı ucu buraya gelir, eksi ucu GND'ye. E'deki gerilim B'dekinden yaklaşık 0,7 V azdır.", "en": "The plus end of the load goes here, its minus end to GND. The voltage at E is about 0.7 V lower than at B."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [4.65, 26], "to": [0, 4.3], "width": 2.5},
+    {"use": "leg", "at": [10.1, 26], "to": [0, 4.3], "width": 2.5},
+    {"use": "leg", "at": [15.55, 26], "to": [0, 4.3], "width": 2.5},
+    {"use": "leg", "at": [4.65, 30], "to": [0, 8.1], "width": 1.1},
+    {"use": "leg", "at": [10.1, 30], "to": [0, 8.1], "width": 1.1},
+    {"use": "leg", "at": [15.55, 30], "to": [0, 8.1], "width": 1.1},
+    {"use": "block", "id": "body", "at": [10.1, 13.2], "w": 20, "h": 26, "tone": "#2c2f33", "r": 0.6, "height": 5, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "Üstünde C5200 yazar; Japon numaralarında baştaki 2S basılmaz. Çok satıldığı için sahtesi de çoktur; ucuz olanına dikkat et.", "en": "It says C5200; on parts with Japanese numbers the 2S in front is not printed. Because it sells so well there are many fakes; be careful with cheap ones."}},
+    {"use": "disc", "at": [10.1, 6.2], "d": 7.4, "tone": "#34383d", "height": 5.05},
+    {"use": "disc", "at": [10.1, 6.2], "d": 3.3, "tone": "#0b0c0d", "height": 5.1},
+    {"use": "silk-text", "at": [10.1, 15.5], "text": "C5200O", "size": 3, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 17000, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector current (DC)", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 0,3 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 0.3 A."}},
+    "switchVoltsMax": {"value": 250, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, collector-emitter voltage", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 80, "source": "datasheet", "where": "page 1, hFE Classification, group O (80 to 160), min; page 2, DC current gain at VCE = 5 V, IC = 1 A", "when": {"tr": "1 A geçerken en az bu kadar (O grubu). Kimi parçada 160'a kadar çıkar.", "en": "At least this much while 1 A flows (group O). Some parts reach 160."}},
+    "baseVolts": {"value": 0.63, "source": "datasheet", "where": "page 3, Figure 5, base-emitter voltage at IC = 0.3 A, 25 °C, read from the curve", "when": {"tr": "0,3 A geçerken tipik. 7 A'de tipik 1 V olur.", "en": "Typical while 0.3 A flow. At 7 A it is typically 1 V."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Elindeki parçayı denemek için bir gerilim izleyici kur: 5V → 470 Ω → B, C → 5V, E → 47 Ω (yarım wattlık) → GND.", "en": "To test the part you have build a voltage follower: 5V → 470 Ω → B, C → 5V, E → 47 Ω (half watt) → GND."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "E'de yaklaşık 4 V ölçmelisin. B'nin telini çıkarınca 0 V'a inmeli. İkisi de olmuyorsa parça bozuk ya da sahtedir.", "en": "You should measure about 4 V at E. When you take off the wire at B it must fall to 0 V. If not, the part is broken or a fake."}, "pins": ["E", "B"]},
+    {"text": {"tr": "Yükselteçte 2SA1943 ile çift çalışır ve ikisi de büyük bir soğutucuya, araya yalıtkan konarak vidalanır.", "en": "In an amplifier it works as a pair with the 2SA1943, and both are screwed to a big heat sink with an insulator in between."}, "pins": ["C"]},
+    {"text": {"tr": "Yükselteç şemalarındaki 50 V ve üstü gerilimler tehlikelidir. Bu laboratuvarda pil ve adaptör gerilimiyle, en çok 24 V ile çalış.", "en": "The 50 V and more in amplifier diagrams are dangerous. In this lab work with batteries and adapters, at 24 V at most."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "2SC5200, FJL4315 NPN epitaxial silicon transistor datasheet, onsemi (FJL4315/D, Rev. 3, February 2022)", "url": "https://www.onsemi.com/pdf/datasheet/fjl4315-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet FJL4315/D: page 1 (leg order 1 base, 2 collector, 3 emitter, marking C5200) and page 5 (TO-264, case 340CA: body 20 x 26 mm, legs 5.45 mm apart and 0.9 to 1.25 mm wide). The two notches at each side are left out. The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 0.3 A without a heat sink are judged. The 150 W of page 1 need a case kept at 25 °C. The 4 V are worked out and tried in the app. The fakes and the use in pairs are common knowledge. The first page names audio amplifiers."
+  }
+}

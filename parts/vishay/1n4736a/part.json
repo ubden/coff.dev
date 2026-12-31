@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "vishay/1n4736a",
+  "kind": "part",
+  "brand": "Vishay",
+  "name": "1N4736A",
+  "title": {"tr": "Zener diyot 6,8 V (1N4736A)", "en": "Zener diode 6.8 V (1N4736A)"},
+  "category": "semiconductor",
+  "summary": {"tr": "6,8 V'luk zener diyot. Güç transistörüyle birlikte 12 V'tan yaklaşık 6 V yapar; 6 V'luk oyuncak motorları ve lambaları 12 V'luk adaptörle çalıştırmak için uygundur.", "en": "A 6.8 V Zener diode. Together with a power transistor it makes about 6 V from 12 V; that suits running 6 V toy motors and lamps on a 12 V adapter."},
+  "aliases": ["zener", "zener diyot", "Zener diode", "6,8 V zener", "6.8V zener", "6V8", "1N47xx", "1 W zener", "BZX55C6V8", "BZX85C6V8", "6V8 zener", "1N4735A", "1N4737A", "6 V motor", "BD243C", "gerilim düşürücü", "DO-41", "diyot"],
+  "size": [11.36, 2.3],
+  "pins": [
+    {"id": "A", "at": [0.6, 1.15], "kind": "passive", "style": "lead", "side": "left", "notes": [{"level": "info", "text": {"tr": "Anot. Zener olarak kullanırken eksi tarafa bakar, çoğunda GND'ye bağlanır.", "en": "The anode. When it works as a Zener it points to the minus side and mostly goes to GND."}, "source": "datasheet"}]},
+    {"id": "K", "at": [10.76, 1.15], "kind": "passive", "style": "lead", "side": "right", "notes": [{"level": "info", "text": {"tr": "Katot. Camın üstündeki koyu çizgi bu bacağı gösterir. Zener olarak kullanırken artı tarafa bakar.", "en": "The cathode. The dark band on the glass marks this leg. When it works as a Zener it points to plus."}, "source": "datasheet"}, {"level": "danger", "text": {"tr": "Beslemeyi buraya dirençsiz bağlama. Gerilim 6,8 V'u geçince akımı yalnız direnç sınırlar; direnç yoksa diyot yanabilir.", "en": "Never connect a supply here without a resistor. Above 6.8 V only the resistor limits the current; without one the diode can burn out."}, "source": "datasheet"}]}
+  ],
+  "drawing": [
+    {"use": "diode", "id": "body", "at": [5.68, 1.15], "span": 10.16, "kind": "glass", "title": {"tr": "Cam gövde", "en": "Glass body"}, "info": {"tr": "Kalın bir cam boru. 4736 sayısı gerilim değildir; 6,8 V'u tablodan öğrenirsin.", "en": "A thicker glass tube. The number 4736 is not the voltage; you learn the 6.8 V from the table."}}
+  ],
+  "limits": {
+    "tolerancePercent": {"value": 5, "source": "datasheet", "where": "page 1, Features, standard Zener voltage tolerance"},
+    "zenerVolts": {"value": 6.8, "source": "datasheet", "where": "page 2, Electrical Characteristics, Zener voltage nominal at IZT1 = 37 mA, 1N4736A; tolerance 5 % on page 1", "when": {"tr": "37 mA geçerken; diyottan diyoda 6,46 ile 7,14 V arasında değişir.", "en": "At 37 mA; it is between 6.46 and 7.14 V from one diode to the next."}},
+    "forwardVolts": {"value": 1.2, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage (max.) at IF = 200 mA", "when": {"tr": "Ters takılırsa, yani A artıda ise, 200 mA'de en çok. O zaman 6,8 V'ta tutmaz.", "en": "At most at 200 mA when it is the wrong way round, with A at plus. Then it does not hold 6.8 V."}},
+    "powerWattsMax": {"value": 1.3, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, power dissipation, legs 4 mm from the case kept at 25 °C", "when": {"tr": "Kesin üst sınırdır, bacakları 25 °C'de kalırsa. Üretici bu tür için en çok 133 mA'e izin verir.", "en": "The absolute upper edge, while its legs stay at 25 °C. The maker allows 133 mA at most for this type."}},
+    "zenerMilliamps": {"value": 37, "source": "datasheet", "where": "page 2, Electrical Characteristics, test current IZT1, 1N4736A"},
+    "zenerOhms": {"value": 3.5, "source": "datasheet", "where": "page 2, Electrical Characteristics, dynamic resistance ZZT at IZT1, 1N4736A, typ", "when": {"tr": "37 mA'de tipik. Akım azalınca büyür: 1 mA'de 700 Ω'a kadar çıkar.", "en": "Typical at 37 mA. It grows when the current gets smaller, up to 700 Ω at 1 mA."}},
+    "forwardMilliamps": {"value": 200, "source": "datasheet", "where": "page 1, Absolute Maximum Ratings, forward voltage at IF = 200 mA"}
+  },
+  "guide": [
+    {"text": {"tr": "Çizgili uç K'dir ve artı tarafa bakar. Normal diyotla karşılaştırırsan ters durur; doğrusu budur.", "en": "The end with the band is K and points to plus. Compared with a normal diode it sits backwards; that is right."}, "pins": ["K", "A"]},
+    {"text": {"tr": "6 V kaynağı: 12 V → 220 Ω → K, A → GND. K → BD243C'nin B'si, 12 V → C'si. Motor, E ile GND arasına gelir.", "en": "A 6 V supply: 12 V → 220 Ω → K, A → GND. K → B of a BD243C, 12 V → its C. The motor goes between E and GND."}, "pins": ["K", "A"]},
+    {"text": {"tr": "Dirençten (12 − 6,8) ÷ 220 = 24 mA geçer. Bunun birkaç mA'ini transistör alır, kalanı zenerde kalır.", "en": "(12 − 6.8) ÷ 220 = 24 mA flow through the resistor. The transistor takes a few mA of it, the rest stays in the Zener."}, "pins": ["K"]},
+    {"text": {"tr": "Isıyı transistör üretir, zener değil: 0,5 A'de (12 − 6) × 0,5 = 3 W. Transistöre soğutucu tak.", "en": "The transistor makes the heat, not the Zener: at 0.5 A it is (12 − 6) × 0.5 = 3 W. Put a heat sink on the transistor."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "1N4728A to 1N4761A Zener diodes datasheet, Vishay (document 85816, Rev. 2.7, 07-Nov-2024)", "url": "https://www.vishay.com/docs/85816/1n4728a.pdf", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "Vishay datasheet: page 3 (DO-41 glass, 3.3 to 4.1 mm long and 2.1 to 2.6 mm thick, wire 0.7 to 0.86 mm, band at the cathode) and the photo on page 1 (orange glass with a dark band). The body is drawn slightly thinner than it is. The legs are drawn 10.16 mm apart (four breadboard holes) and get bent in reality. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "At about 20 mA the voltage is a little below 6.8 V; the maker measures it at 37 mA. The range of the voltage is worked out from the 5 % of page 1. The circuit is common practice."
+  }
+}

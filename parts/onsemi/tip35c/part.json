@@ -1,0 +1,55 @@
+{
+  "format": 1,
+  "id": "onsemi/tip35c",
+  "kind": "part",
+  "brand": "onsemi",
+  "name": "TIP35C",
+  "title": {"tr": "NPN güç transistörü (TIP35C)", "en": "NPN power transistor (TIP35C)"},
+  "category": "semiconductor",
+  "summary": {"tr": "Büyük gövdeli NPN güç transistörü (en çok 25 A, 100 V). Güçlü ayarlı kaynaklarda ve ses yükselteçlerinde akımı taşır. Kartın piniyle ancak bir ara transistörle sürülür.", "en": "An NPN power transistor in a big body (25 A and 100 V at most). It carries the current in strong adjustable supplies and sound amplifiers. A board pin can drive it only through a second transistor."},
+  "aliases": ["transistör", "transistor", "NPN", "BJT", "TIP35", "TIP35CG", "TIP35A", "TIP36C", "2N3055", "25 A", "ses yükselteci", "audio amplifier", "güç kaynağı", "power supply", "anahtar", "switch", "TO-247", "güç transistörü", "power transistor"],
+  "size": [16.2, 33],
+  "pins": [
+    {"id": "B", "at": [2.65, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["BASE"], "notes": [{"level": "danger", "text": {"tr": "Kartın pinini buraya doğrudan değil, bir dirençle bağla. Direnç olmazsa akımı sınırlayan bir şey kalmaz ve transistör bozulabilir.", "en": "Do not connect the board pin straight to this leg, put a resistor in between. Without it nothing limits the current and the transistor can be damaged."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Bacakları breadboard deliği için fazla geniştir; delik en çok 0,7 mm'lik tel alır. Lehimle ya da klemens kullan.", "en": "Its legs are too wide for a breadboard hole, which takes wires of 0.7 mm at most. Solder them or use a screw terminal."}, "source": "bb830"}]},
+    {"id": "C", "at": [8.1, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "functions": ["SINK"], "notes": [{"level": "info", "text": {"tr": "Yükün eksi ucu buraya gelir. Transistör açılınca bu bacağı E üzerinden GND'ye bağlar ve yük çalışır.", "en": "The minus end of the load goes here. When the transistor switches on it joins this leg with GND through E and the load runs."}, "source": "sparkfun"}, {"level": "caution", "text": {"tr": "Arkadaki metal yüz de C'ye bağlıdır. Başka bir metale ya da kabloya değerse kısa devre olabilir.", "en": "The metal face at the back is connected to C too. If it touches other metal or a wire it can make a short circuit."}, "source": "datasheet"}]},
+    {"id": "E", "at": [13.55, 32.7], "kind": "passive", "style": "lead", "side": "bottom", "notes": [{"level": "info", "text": {"tr": "GND'ye bağlanır.", "en": "Connects to GND."}, "source": "sparkfun"}]}
+  ],
+  "drawing": [
+    {"use": "leg", "at": [2.65, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [8.1, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [13.55, 20.6], "to": [0, 4.3], "width": 2},
+    {"use": "leg", "at": [2.65, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [8.1, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "leg", "at": [13.55, 24.6], "to": [0, 8.1], "width": 1.2},
+    {"use": "block", "id": "body", "at": [8.1, 10.45], "w": 16, "h": 20.7, "tone": "#2c2f33", "r": 0.6, "height": 5, "title": {"tr": "Gövde (yazılı yüz)", "en": "Body (printed side)"}, "info": {"tr": "Arkadaki metal yüz ısıyı atar. Vidası ortadaki delikten geçer; soğutucuya macun sürerek sık.", "en": "The metal face at the back gets rid of the heat. Its screw goes through the hole in the middle; use heat paste when you fix it to the heat sink."}},
+    {"use": "block", "at": [0.55, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "block", "at": [15.65, 5.9], "w": 0.9, "h": 4.9, "tone": "#b9bec4", "r": 0.3, "height": 5.05, "material": "metal"},
+    {"use": "disc", "at": [8.1, 6.25], "d": 7.2, "tone": "#34383d", "height": 5.05},
+    {"use": "disc", "at": [8.1, 6.25], "d": 3.6, "tone": "#0b0c0d", "height": 5.1},
+    {"use": "silk-text", "at": [8.1, 13.6], "text": "TIP35C", "size": 2.6, "weight": 600, "color": "#e3e6e8"}
+  ],
+  "limits": {
+    "switchMilliampsMax": {"value": 25000, "source": "datasheet", "where": "page 1, Maximum Ratings, collector current, continuous", "when": {"tr": "Kesin üst sınırdır ve ancak büyük bir soğutucuyla geçerlidir. Soğutucusuz 1 A'i geçme.", "en": "The absolute upper edge, and only with a big heat sink. Without a heat sink stay below 1 A."}},
+    "switchVoltsMax": {"value": 100, "source": "datasheet", "where": "page 1, Maximum Ratings, collector-emitter voltage, TIP35C", "when": {"tr": "C ile E arasında, transistör kapalıyken. Kesin üst sınırdır.", "en": "Between C and E while the transistor is off. This is the absolute upper edge."}},
+    "currentGain": {"value": 40, "source": "datasheet", "where": "page 1, features, hFE at 15 A, typ", "when": {"tr": "15 A geçerken tipik; 15'e kadar düşebilir. 1,5 A'de en az 25'tir.", "en": "Typical while 15 A flow; it can fall to 15. At 1.5 A it is at least 25."}}
+  },
+  "guide": [
+    {"text": {"tr": "Yazılı yüzü kendine, bacakları aşağı çevir. Soldan sağa: B, C, E.", "en": "Turn the printed side towards you with the legs pointing down. From left to right: B, C, E."}, "pins": ["B", "C", "E"]},
+    {"text": {"tr": "Öne bir BD139 koy: kartın pini → 330 Ω → onun B'si, 5V → 47 Ω (yarım wattlık) → onun C'si, onun E'si → TIP35C'nin B'si. B ile E arasına 1 kΩ koy, transistör tam kapansın.", "en": "Put a BD139 in front: board pin → 330 Ω → its B, 5V → 47 Ω (half watt) → its C, its E → B of the TIP35C. Put 1 kΩ between B and E, so that the transistor closes fully."}, "pins": ["B", "E"]},
+    {"text": {"tr": "B'ye yaklaşık 80 mA girer; bu 0,8 A'e kadar olan yüklere yeter. 5V'u karttan değil, ayrı bir adaptörden al.", "en": "About 80 mA goes into B; that is enough for loads up to 0.8 A. Take the 5V from a separate adapter, not from the board."}, "pins": ["B"]},
+    {"text": {"tr": "E bacağını GND'ye bağla. Yük ayrı bir kaynaktan besleniyorsa o kaynağın eksisini de aynı GND'ye bağla.", "en": "Connect E to GND. If the load has its own supply, connect the minus of that supply to the same GND."}, "pins": ["E"]},
+    {"text": {"tr": "Yükü artı besleme ile C arasına koy. Yük bir motor ya da röle bobiniyse iki ucu arasına bir 1N4007 koy; çizgili ucu artı tarafa gelsin.", "en": "Put the load between the plus supply and C. If the load is a motor or a relay coil put a 1N4007 across its two ends, with the line towards plus."}, "pins": ["C"]},
+    {"text": {"tr": "Üstünde 25 A yazması bir pinle 25 A açabileceğin anlamına gelmez: üretici 15 A'i B'ye 1,5 A vererek ölçer. Büyük akım için IRLB3034 seç.", "en": "The 25 A in the data sheet does not mean that a pin can switch 25 A: the maker tests 15 A with 1.5 A into B. For a big current choose an IRLB3034."}}
+  ],
+  "sources": [
+    {"id": "datasheet", "title": "TIP35A, TIP35B, TIP35C (NPN), TIP36A, TIP36B, TIP36C (PNP) complementary silicon high-power transistors datasheet, onsemi (TIP35/D, Rev. 7, June 2024)", "url": "https://www.onsemi.com/pdf/datasheet/tip35a-d.pdf", "accessed": "2026-12-31"},
+    {"id": "bb830", "title": "BB830 breadboard datasheet Rev 7, BusBoard Prototype Systems", "url": "https://busboard.com/documents/datasheets/BPS-DAT-(BB830)-Datasheet.pdf", "accessed": "2026-12-31"},
+    {"id": "sparkfun", "title": "Transistors, SparkFun tutorial (section Applications I: Switches)", "url": "https://learn.sparkfun.com/tutorials/transistors/all", "accessed": "2026-12-31"}
+  ],
+  "drawingSource": "onsemi datasheet TIP35/D: page 1 (leg order 1 base, 2 and back collector, 3 emitter) and page 8 (TO-247, case 340L: legs 5.45 mm apart and 1.0 to 1.4 mm wide). The legs are drawn shorter than they are. Drawn from scratch.",
+  "review": {
+    "state": "checked",
+    "date": "2026-12-31",
+    "open": "The 80 mA are worked out, the 0.8 A with the ratio 10 of the test (page 2). The 1 A without a heat sink is judged. The 125 W of page 1 need a cooled case. The sheet gives 2.0 V at most at the base at 15 A but no typical value, so that is left out."
+  }
+}
