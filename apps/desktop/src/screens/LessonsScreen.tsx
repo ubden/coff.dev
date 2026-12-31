@@ -15,7 +15,7 @@ import { LessonCards } from '../parts/LessonCards.tsx';
 import { LessonStage, useLessonProject } from '../parts/LessonStage.tsx';
 import { useNeedName } from '../parts/Needs.tsx';
 import { Pager } from '../parts/Pager.tsx';
-import { SearchField } from '../parts/Shelf.tsx';
+import { Instead, SearchField } from '../parts/Shelf.tsx';
 import { openProject, routeHash, useApp, useText, wantSwap } from '../store.ts';
 import { EX, FACET, LEVEL, SORT, TOPIC } from '../texts-examples.ts';
 import { SWAP } from '../texts-swap.ts';
@@ -62,8 +62,8 @@ function ExampleList({ examples, search }: { examples: Listed[]; search: string 
   }, [typed, view]);
 
   const query = useDeferredValue(typed);
-  const { hits, counts } = useMemo(() => findLessons(examples, { ...view, query }, known, lang), [examples, view, query, lang]);
-  const sorted = useMemo(() => sortLessons(hits, view.sort, lang, query), [hits, view.sort, lang, query]);
+  const { hits, counts, instead } = useMemo(() => findLessons(examples, { ...view, query }, known, lang), [examples, view, query, lang]);
+  const sorted = useMemo(() => sortLessons(hits, view.sort, lang, instead ?? query), [hits, view.sort, lang, query, instead]);
   const pages = pagesOf(sorted.length, view.per);
   const page = query.trim() === view.query ? Math.min(view.page, pages) : 1;
   const from = (page - 1) * view.per;
@@ -135,6 +135,7 @@ function ExampleList({ examples, search }: { examples: Listed[]; search: string 
             </label>
           </div>
           {isFiltered(now) && <PickedFilters view={now} onPick={(f) => (toList(), pick(f, undefined))} onClear={() => (toList(), setTyped(''), show({ ...EMPTY, sort: view.sort, per: view.per }))} />}
+          <Instead word={instead} />
           {sorted.length ? (
             <LessonCards lessons={sorted.slice(from, from + view.per)} also={(l) => text(LEVEL[l.level])} numbered={false} />
           ) : (

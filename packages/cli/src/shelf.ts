@@ -1,4 +1,4 @@
-import { fold, titleOf, type Item, type Lang } from '@coff/catalog';
+import { fold, mended, titleOf, vocabularyOf, type Item, type Lang } from '@coff/catalog';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,6 +71,17 @@ export class Shelf {
       .filter((x) => x.points > 0)
       .sort((a, b) => b.points - a.points || Number(b.item.brand === 'Generic') - Number(a.item.brand === 'Generic') || a.item.id.localeCompare(b.item.id))
       .map((x) => x.item);
+  }
+
+  /** The same, and with a slip in the words those for what was most likely meant, which is then in `instead`. */
+  search(words: string, { lang, kind }: { lang: Lang; kind?: Item['kind'] | undefined }): { found: Item[]; instead?: string } {
+    const found = this.find(words, { lang, kind });
+    if (found.length) return { found };
+    const texts = this.all.map((i) => [i.brand, i.name, i.id, ...(i.aliases ?? []), i.chip ?? '', i.category, i.summary.tr, i.summary.en, titleOf(i).tr, titleOf(i).en].join(' '));
+    const folded = texts.map(fold);
+    const right = mended(words, vocabularyOf(texts), (w) => folded.some((t) => t.includes(w)));
+    const others = right ? this.find(right, { lang, kind }) : [];
+    return others.length ? { found: others, instead: right! } : { found };
   }
 
   /** Ids that look like one that does not exist. */

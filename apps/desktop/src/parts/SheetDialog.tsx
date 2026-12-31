@@ -3,7 +3,7 @@ import { partsList, seatList, tellCircuit, toCsv, wireList, type Items, type Pro
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { fileName } from '../files.ts';
 import { handOver } from '../save.ts';
-import { useApp, useText } from '../store.ts';
+import { app, useApp, useText } from '../store.ts';
 import { T, WIRE_COLOR } from '../texts.ts';
 import { Button, CopyButton } from './Button.tsx';
 
@@ -18,7 +18,7 @@ export function SheetDialog({ project, items, onClose }: { project: Project; ite
   const text = useText();
   const lang = useApp((s) => s.lang);
   const box = useRef<HTMLDialogElement>(null);
-  const [ground, setGround] = useState<Ground>('dark');
+  const [ground, setGround] = useState<Ground>(() => (app().look === 'dark' ? 'dark' : 'white'));
   const [shown, setShown] = useState('');
   const [paper, setPaper] = useState('');
   const title = project.name || text(T.untitled);

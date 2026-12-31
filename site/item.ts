@@ -2,6 +2,7 @@
 import { CATEGORY, FIT, FUNCTION_HELP, PIN_KIND } from '../apps/desktop/src/texts.ts';
 import { FEATURES, fold, isLimitName, LIMITS, limitOf, type Item, type Limit, type LimitName, type Pin, type Text } from '../packages/catalog/src/index.ts';
 import { fitPart, type Fit, type Lesson } from '../packages/project/src/index.ts';
+import { doesHere } from '../packages/sketch/src/index.ts';
 import { legNumbers, pinoutPicture } from './drawing.ts';
 import { amount, contactsOf, describe, factsOf, familyOf, grouped, jobsOf, LANGS, number, pinName, SHELF, technical, titlesOf, usablePins, type Entry, type Lang, type Library } from './library.ts';
 import { esc, glue, LICENCE, pick, publisher, REPOSITORY, type Links, type Page } from './page.ts';
@@ -185,6 +186,7 @@ function quick(item: Item, lang: Lang, wires: boolean): [string, string][] {
   else if (family === 'other' && high !== undefined) out.push([LIMITS.supplyVoltsMax.label[lang], amount('supplyVoltsMax', high, lang)]);
   if (item.i2c) out.push([t('I2C adresi', 'I2C address'), item.i2c.addresses.map((a) => `<code>${esc(a)}</code>`).join(' ')]);
   for (const n of wanted[family]) if (has(n) !== undefined && out.length < 9 && !item.limits[n]!.by) out.push([`${esc(LIMITS[n].label[lang])}${technical(n, family) ? ` <span class="soft">${technical(n, family)}</span>` : ''}${short(n)}`, amount(n, has(n)!, lang)]);
+  out.push([t('Simülatörde', 'In the simulator'), doesHere(item)[lang]]);
   if (item.features?.length) out.push([t('Üzerinde', 'On board'), item.features.map((f) => FEATURES[f.what][lang]).join(', ')]);
   if (wires) out.push([t('Arduino Uno ile', 'With an Arduino Uno'), `<a href="#${t('baglanti', 'wiring')}">${t('bağlantı tablosu', 'wiring table')}</a>`]);
   return out;

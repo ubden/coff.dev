@@ -1,4 +1,4 @@
-import { brandOf, fold, titleOf } from '@coff/catalog';
+import { brandOf, fold, mended, titleOf, vocabularyOf } from '@coff/catalog';
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
 import { known } from '../examples.ts';
 import { useApp, useText } from '../store.ts';
@@ -17,23 +17,27 @@ export function PartPicker({ parts, counts, onPick }: { parts: readonly string[]
   const [typed, setTyped] = useState('');
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
-  const all = useMemo(
-    () =>
-      parts.flatMap((id) => {
-        const e = known.get(id);
-        return e ? [{ id, name: titleOf(e)[lang], words: fold(`${brandOf(e) ?? ''} ${e.name} ${titleOf(e)[lang]} ${(e.aliases ?? []).join(' ')}`) }] : [];
-      }),
-    [parts, lang],
-  );
+  const { all, words } = useMemo(() => {
+    const all = parts.flatMap((id) => {
+      const e = known.get(id);
+      if (!e) return [];
+      const said = `${brandOf(e) ?? ''} ${e.name} ${titleOf(e)[lang]} ${(e.aliases ?? []).join(' ')}`;
+      return [{ id, name: titleOf(e)[lang], said, folded: fold(said) }];
+    });
+    return { all, words: vocabularyOf(all.map((p) => p.said)) };
+  }, [parts, lang]);
   const shown = useMemo(() => {
-    const words = fold(typed).split(/\s+/).filter(Boolean);
-    const count = (id: string) => counts.get(id) ?? 0;
-    return all
-      .filter((p) => words.every((w) => p.words.includes(w)))
-      .map((p) => ({ ...p, count: count(p.id) }))
+    const holding = (query: string) => {
+      const wanted = fold(query).split(/\s+/).filter(Boolean);
+      return all.filter((p) => wanted.every((w) => p.folded.includes(w)));
+    };
+    const found = holding(typed);
+    const right = found.length ? undefined : mended(typed, words, (w) => all.some((p) => p.folded.includes(w)));
+    return (right ? holding(right) : found)
+      .map((p) => ({ ...p, count: counts.get(p.id) ?? 0 }))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, lang))
       .slice(0, MOST);
-  }, [all, counts, typed, lang]);
+  }, [all, words, counts, typed, lang]);
   const mark = Math.min(at, shown.length - 1);
 
   const pick = (p: (typeof shown)[number] | undefined) => {

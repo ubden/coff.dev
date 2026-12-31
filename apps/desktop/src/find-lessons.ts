@@ -1,4 +1,4 @@
-import { brandOf, fold, titleOf } from '@coff/catalog';
+import { brandOf, fold, mended, titleOf, vocabularyOf, type Vocabulary } from '@coff/catalog';
 import { LEVELS, TOPICS, type Level, type Topic } from '@coff/project';
 import type { Entry } from 'virtual:catalogue';
 import type { Example } from './example.ts';
@@ -97,30 +97,45 @@ const said = new WeakMap<Listed, Partial<Record<Lang, string>>>();
 function wordsOf(l: Listed, entries: ReadonlyMap<string, Entry>, lang: Lang): string {
   const known = said.get(l) ?? {};
   said.set(l, known);
-  return (known[lang] ??= fold(
-    [
-      l.title[lang],
-      l.summary[lang],
-      ...l.parts.map((id) => {
-        const e = entries.get(id);
-        return e ? `${brandOf(e) ?? ''} ${e.name} ${titleOf(e)[lang]} ${(e.aliases ?? []).join(' ')}` : id;
-      }),
-      ...l.libraries,
-      l.language === 'python' ? 'MicroPython' : '',
-    ].join(' '),
-  ));
+  return (known[lang] ??= fold(spoken(l, entries, lang)));
 }
+const spoken = (l: Listed, entries: ReadonlyMap<string, Entry>, lang: Lang): string =>
+  [
+    l.title[lang],
+    l.summary[lang],
+    ...l.parts.map((id) => {
+      const e = entries.get(id);
+      return e ? `${brandOf(e) ?? ''} ${e.name} ${titleOf(e)[lang]} ${(e.aliases ?? []).join(' ')}` : id;
+    }),
+    ...l.libraries,
+    l.language === 'python' ? 'MicroPython' : '',
+  ].join(' ');
 
 export interface Found {
   /** In the order they came in. */
   hits: Listed[];
   /** For every filter how many there would be with each of its choices, while all other filters stay. */
   counts: Record<Facet, Map<string, number>>;
+  /** What was searched in place of the typed words, when they are found nowhere. */
+  instead?: string;
+}
+
+const vocabularies = new WeakMap<readonly Listed[], Partial<Record<Lang, Vocabulary>>>();
+/** The typed words with their slips put right, if no example holds them as they stand. */
+function meantBy(query: string, all: readonly Listed[], entries: ReadonlyMap<string, Entry>, lang: Lang): string | undefined {
+  const typed = fold(query).split(/\s+/).filter(Boolean);
+  const texts = all.map((l) => wordsOf(l, entries, lang));
+  if (!typed.length || texts.some((t) => typed.every((w) => t.includes(w)))) return undefined;
+  const known = vocabularies.get(all) ?? {};
+  vocabularies.set(all, known);
+  const right = mended(query, (known[lang] ??= vocabularyOf(all.map((l) => spoken(l, entries, lang)))), (w) => texts.some((t) => t.includes(w)));
+  return right && texts.some((t) => fold(right).split(' ').every((w) => t.includes(w))) ? right : undefined;
 }
 
 /** Examples that hold every typed word and fit every filter. */
 export function findLessons(all: readonly Listed[], { query, ...picks }: Wanted, entries: ReadonlyMap<string, Entry>, lang: Lang): Found {
-  const typed = fold(query).split(/\s+/).filter(Boolean);
+  const instead = meantBy(query, all, entries, lang);
+  const typed = fold(instead ?? query).split(/\s+/).filter(Boolean);
   const set = FACETS.filter((f) => picks[f] !== undefined);
   const counts = Object.fromEntries(FACETS.map((f) => [f, new Map<string, number>()])) as Found['counts'];
   const hits = all.filter((l) => {
@@ -133,7 +148,7 @@ export function findLessons(all: readonly Listed[], { query, ...picks }: Wanted,
     for (const f of misses.length ? (misses.length === 1 ? misses : []) : FACETS) for (const v of valuesOf[f](l)) counts[f].set(v, (counts[f].get(v) ?? 0) + 1);
     return !misses.length;
   });
-  return { hits, counts };
+  return { hits, counts, ...(instead && { instead }) };
 }
 
 export const SORTS = ['order', 'new', 'short', 'name'] as const;

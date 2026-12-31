@@ -127,6 +127,7 @@ describe('the command line', { timeout: 60_000 }, () => {
   it('finds parts, tells about them and draws', async () => {
     expect((await coff('find', 'hc-sr04')).out).toMatch(/^generic\/hc-sr04 /);
     expect((await coff('find', 'arduino uno')).out).toMatch(/^arduino\/uno-r3 /);
+    expect(await coff('find', 'potansiometre', '--lang', 'tr')).toMatchObject({ code: 0, out: expect.stringMatching(/potentiometer/), err: expect.stringMatching(/potansiyometre/i) });
     expect((await coff('part', 'generic/ldr-5mm')).out).toMatch(/hold\)[\s\S]*0\.5 = [^;]* 10 lux/);
     expect((await coff('part', 'generic/hc-sr04')).out).toContain('- Trig: input');
     expect(await coff('part', 'generic/hc-sr05')).toMatchObject({ code: 2 });

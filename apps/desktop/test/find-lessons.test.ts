@@ -117,12 +117,19 @@ describe('the filters', () => {
       for (const v of values) expect([f, v, counts[f].get(v) ?? 0]).toEqual([f, v, found({ ...wanted, [f]: v }).length]);
     }
   });
+  it('forgive a slip of the finger and say what was searched instead', () => {
+    expect(find({ query: 'ultrasnic' })).toMatchObject({ instead: expect.stringMatching(/^ultrasonic$/i) });
+    expect(find({ query: 'potansiometre' }, 'tr').hits).toEqual(find({ query: 'potansiyometre' }, 'tr').hits);
+    expect(find({ query: 'servo' })).not.toHaveProperty('instead');
+    expect(find({ query: 'qwertyuiop' })).toEqual(expect.objectContaining({ hits: [] }));
+  });
   it('are quick with a thousand examples', () => {
     const many = Array.from({ length: 1000 }, (_, i) => ({ ...all[i % all.length]!, id: `e${i}`, order: i }));
     findLessons(many, { query: 'x' }, entries, 'en');
     const start = performance.now();
     findLessons(many, { query: 'light', topic: 'light' }, entries, 'en');
-    expect(performance.now() - start).toBeLessThan(300);
+    findLessons(many, { query: 'lihgt' }, entries, 'en');
+    expect(performance.now() - start).toBeLessThan(600);
   });
 });
 

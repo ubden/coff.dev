@@ -1,4 +1,4 @@
-import { fold, titleOf, type Category } from '@coff/catalog';
+import { fold, mended, titleOf, vocabularyOf, type Category, type Lang, type Vocabulary } from '@coff/catalog';
 import { useDeferredValue, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { entries, type Entry } from 'virtual:catalogue';
 import { useApp, useText } from '../store.ts';
@@ -8,14 +8,18 @@ import { Thumb } from './Thumb.tsx';
 
 const ORDER = Object.keys(CATEGORY) as Category[];
 
+/** What an entry is found by, put together once: every key that is typed goes through all of them. */
+const said: Partial<Record<Lang, { e: Entry; name: string; all: string }[]>> = {};
+const known: Partial<Record<Lang, Vocabulary>> = {};
+const wordsOf = (e: Entry, lang: Lang) => [e.brand, e.name, titleOf(e)[lang], e.id, e.chip ?? '', ...(e.aliases ?? []), e.summary[lang], CATEGORY[e.category][lang]].join(' ');
+const saidIn = (lang: Lang) => (said[lang] ??= entries.map((e) => ({ e, name: fold(`${e.brand} ${e.name} ${titleOf(e)[lang]}`), all: fold(wordsOf(e, lang)) })));
+
 /** Entries that hold every typed word somewhere in their name, brand, chip or description. */
-export function searchEntries(query: string, category: Category | null, lang: 'tr' | 'en'): Entry[] {
+function entriesWith(query: string, category: Category | null, lang: Lang): Entry[] {
   const words = fold(query).split(/\s+/).filter(Boolean);
-  return entries
-    .filter((e) => !category || e.category === category)
-    .map((e) => {
-      const name = fold(`${e.brand} ${e.name} ${titleOf(e)[lang]}`);
-      const all = [name, fold(e.id), fold(e.chip ?? ''), ...(e.aliases ?? []).map(fold), fold(e.summary[lang]), fold(CATEGORY[e.category][lang])].join(' ');
+  return saidIn(lang)
+    .filter(({ e }) => !category || e.category === category)
+    .map(({ e, name, all }) => {
       if (!words.every((w) => all.includes(w))) return null;
       return { e, rank: words.length && words.every((w) => name.includes(w)) ? 0 : 1 };
     })
@@ -24,14 +28,30 @@ export function searchEntries(query: string, category: Category | null, lang: 't
     .map((x) => x.e);
 }
 
+/** The entries for a search. With a slip in it, those for what was most likely meant, and what that is in `instead`. */
+export function lookFor(query: string, category: Category | null, lang: Lang): { found: Entry[]; instead?: string } {
+  const found = entriesWith(query, category, lang);
+  if (found.length || !query.trim()) return { found };
+  const right = mended(query, (known[lang] ??= vocabularyOf(entries.map((e) => wordsOf(e, lang)))), (w) => saidIn(lang).some((s) => s.all.includes(w)));
+  const others = right ? entriesWith(right, category, lang) : [];
+  return others.length ? { found: others, instead: right! } : { found };
+}
+export const searchEntries = (query: string, category: Category | null, lang: Lang): Entry[] => lookFor(query, category, lang).found;
+
+/** Says that something else was searched than what was typed. */
+export function Instead({ word }: { word: string | undefined }) {
+  const text = useText();
+  return word ? <p className="instead" role="status">{text(T.searchedInstead).replace('{}', word)}</p> : null;
+}
+
 export function useSearch() {
   const lang = useApp((s) => s.lang);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category | null>(null);
   const later = useDeferredValue(query);
-  const found = useMemo(() => searchEntries(later, category, lang), [later, category, lang]);
+  const { found, instead } = useMemo(() => lookFor(later, category, lang), [later, category, lang]);
   const used = useMemo(() => ORDER.filter((c) => entries.some((e) => e.category === c)), []);
-  return { query, setQuery, category, setCategory, found, used };
+  return { query, setQuery, category, setCategory, found, instead, used };
 }
 
 export function SearchField({ value, onChange, label, autoFocus }: { value: string; onChange: (v: string) => void; label: string; autoFocus?: boolean }) {
@@ -59,7 +79,7 @@ export function CategoryRow({ used, value, onChange }: { used: Category[]; value
 /** Narrow catalogue beside the desk. Entries are dragged out or clicked. */
 export function Shelf({ onTake }: { onTake: (entry: Entry, at: { x: number; y: number } | null) => void }) {
   const text = useText();
-  const { query, setQuery, category, setCategory, found, used } = useSearch();
+  const { query, setQuery, category, setCategory, found, instead, used } = useSearch();
   const [ghost, setGhost] = useState<{ entry: Entry; x: number; y: number } | null>(null);
   const dragged = useRef(false);
 
@@ -98,6 +118,7 @@ export function Shelf({ onTake }: { onTake: (entry: Entry, at: { x: number; y: n
           </option>
         ))}
       </select>
+      <Instead word={instead} />
       <div className="shelf-list">
         {found.map((e) => (
           <button key={e.id} type="button" className="shelf-item" title={text(e.summary)} onPointerDown={drag(e)} onClick={() => !dragged.current && onTake(e, null)}>

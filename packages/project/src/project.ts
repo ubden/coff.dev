@@ -183,6 +183,9 @@ export function freshId(project: Project, prefix: string): string {
   for (let i = 1; ; i++) if (!used.has(`${prefix}${i}`)) return `${prefix}${i}`;
 }
 
+/** The same circuit with this wire in another colour. */
+export const painted = (project: Project, id: string, color: WireColor): Project => ({ ...project, wires: project.wires.map((w) => (w.id === id ? { ...w, color } : w)) });
+
 /** The same board with a program in this language. */
 export function withLanguage(placed: Placed, language: 'arduino' | 'python'): Placed {
   const { language: _, ...rest } = placed;

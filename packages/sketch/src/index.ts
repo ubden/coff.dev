@@ -15,6 +15,7 @@ export { AVR, WIDE, type Sizes } from './types.ts';
 export { fromBytes, toBytes } from './lex.ts';
 export * from './board.ts';
 export * from './rig.ts';
+export * from './support.ts';
 export * from './move.ts';
 export { Tap, type Message } from './tap.ts';
 export * from './wiring.ts';

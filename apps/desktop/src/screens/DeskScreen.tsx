@@ -1,6 +1,6 @@
 import { itemsTarget, uidsOf, type Desk, type Probe, type Target } from '@coff/canvas';
 import type { Point } from '@coff/catalog';
-import { beside, feedOf, freshId, joinWires, keyName, moveItems, nameOf, onlyItems, snap, turnItems, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
+import { beside, feedOf, freshId, joinWires, keyName, moveItems, nameOf, onlyItems, painted, snap, turnItems, WIRE_COLORS, withCopy, withLanguage, withoutItems, writeProject, type AllHands, type End, type Grip, type Placed } from '@coff/project';
 import { fitRobot, placeSuiting } from '@coff/robot';
 import type { Floor, Taken, World } from '@coff/world3d';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -254,6 +254,11 @@ export function DeskScreen() {
         if (current.type === 'feed') return act(() => (edit(withFeed(project, current.uid, 'none')), setPicked(null), setTip(null)));
         if (current.type === 'wire') return act(() => (edit({ ...project, wires: project.wires.filter((w) => w.id !== current.id) }), setPicked(null)));
         return act(() => setPicked(null));
+      }
+      if (current.type === 'wire' && !mod) {
+        // The colours in the order in which the panel shows them.
+        const color = WIRE_COLORS[Number(e.key) - 1];
+        if (color) return act(() => edit(painted(project, current.id, color)));
       }
       if (current.type === 'wire' || current.type === 'feed') return;
       if (mod && low === 'd') return act(() => setPicked(duplicate(project, items, uids)));

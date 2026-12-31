@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildNets, emptyProject, freshId, pluggedHoles, readProject, record, redo, snap, startHistory, toDesk, toItem, undo, writeProject, type Drive, type Placed, type Turn } from '../src/index.ts';
+import { buildNets, emptyProject, freshId, painted, pluggedHoles, readProject, record, redo, snap, startHistory, toDesk, toItem, undo, writeProject, type Drive, type Placed, type Project, type Turn } from '../src/index.ts';
 import { build, catalogue } from './fixtures.ts';
 
 const get = (id: string) => catalogue.get(id)!;
@@ -100,3 +100,9 @@ describe('history', () => {
 });
 
 it('gives ids that are free', () => expect(freshId(build({ i1: 'uno', i3: 'led' }), 'i')).toBe('i2'));
+
+it('paints one wire and leaves the others', () => {
+  const project: Project = { format: 1, name: '', items: [], wires: [{ id: 'w1', from: ['a', '1'], to: ['b', '1'], color: 'red' }, { id: 'w2', from: ['a', '2'], to: ['b', '2'], color: 'red' }] };
+  expect(painted(project, 'w2', 'blue').wires.map((w) => w.color)).toEqual(['red', 'blue']);
+  expect(project.wires[1]!.color).toBe('red');
+});

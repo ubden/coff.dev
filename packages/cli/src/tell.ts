@@ -1,6 +1,6 @@
 import { LIMITS, limitOf, senseOf, titleOf, type Item, type Lang, type LimitName } from '@coff/catalog';
 import { isKnob } from '@coff/project';
-import { boardOf, runsSketches, speaksPython } from '@coff/sketch';
+import { boardOf, doesHere, isIdle, runsSketches, speaksPython } from '@coff/sketch';
 import type { Report, Sight } from './work.ts';
 
 const figure = (n: number, lang: Lang) => n.toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-US', { maximumSignificantDigits: 4 });
@@ -18,6 +18,7 @@ export function tellItem(item: Item, lang: Lang): string {
   const lines = [`# ${item.brand === 'Generic' || item.name.startsWith(item.brand) ? '' : `${item.brand} `}${item.name} (${item.id})`, titleOf(item)[lang], item.summary[lang]];
   const board = item.kind === 'board' ? boardOf(item) : undefined;
   if (item.kind === 'board') lines.push(!runsSketches(item) ? t('Program çalıştırmaz.', 'It runs no programs.') : `${t('Çip', 'Chip')}: ${item.chip}. ${t('Diller', 'Languages')}: Arduino C++${speaksPython(item) ? ', MicroPython' : ''}.`);
+  if (isIdle(item)) lines.push(`${t('Simülatörde', 'In the simulator')}: ${doesHere(item)[lang]}`);
 
   const limits = (Object.keys(item.limits) as LimitName[]).flatMap((name) => {
     const limit = limitOf(item, name);
@@ -27,8 +28,16 @@ export function tellItem(item: Item, lang: Lang): string {
 
   lines.push('', `## ${t('Pinler', 'Pins')}`);
   // The hundreds of holes of a breadboard follow a rule.
-  if (item.category === 'breadboard') lines.push(t(`${item.pins.length} delik: a1–j${Math.max(...item.pins.map((p) => Number(/\d+$/.exec(p.id)?.[0] ?? 0)))}, hatlar L+1, L-1, R+1, R-1 ve devamı. a–e ve f–j her sütunda kendi içinde birleşiktir.`, `${item.pins.length} holes: a1 to j${Math.max(...item.pins.map((p) => Number(/\d+$/.exec(p.id)?.[0] ?? 0)))}, rails L+1, L-1, R+1, R-1 and so on. a to e are one wire in each column, and so are f to j.`));
-  else
+  if (item.category === 'breadboard') {
+    const last = Math.max(...item.pins.map((p) => Number(/\d+$/.exec(p.id)?.[0] ?? 0)));
+    const rails = item.pins.some((p) => p.id === 'L+1');
+    lines.push(
+      t(
+        `${item.pins.length} delik: a1–j${last}, ${rails ? 'hatlar L+1, L-1, R+1, R-1 ve devamı' : 'güç hattı yok'}. a–e ve f–j her sütunda kendi içinde birleşiktir.`,
+        `${item.pins.length} holes: a1 to j${last}, ${rails ? 'rails L+1, L-1, R+1, R-1 and so on' : 'no power rails'}. a to e are one wire in each column, and so are f to j.`,
+      ),
+    );
+  } else
     for (const p of item.pins) {
       const volts = p.volts === undefined ? '' : `, ${figure(p.volts, lang)} V`;
       const uses = [...(p.functions ?? [])].filter((f) => f !== p.id).join(' ');

@@ -50,6 +50,8 @@ describe('the protocol', () => {
 describe('the tools of an assistant', { timeout: 60_000 }, () => {
   it('build a circuit, run it and find the mistake in it', () => {
     expect(use('find_parts', { words: 'light sensor', limit: 5 }).text).toContain('generic/ldr-5mm');
+    expect(use('find_parts', { words: 'ultrasnic sensor' }).text).toMatch(/Results for "ultrasonic sensor"[\s\S]*generic\/hc-sr04/);
+    expect(use('find_examples', { words: 'dorbell' }).text).toContain('example:doorbell-melody');
     expect(use('describe_part', { id: 'generic/ldr-5mm' }).text).toContain('## Pins');
     const program = 'void setup() { pinMode(9, OUTPUT); Serial.begin(9600); }\nvoid loop() { int v = analogRead(A0); Serial.println(v); digitalWrite(9, v < 300); delay(100); }';
     const made = use('write_circuit', {

@@ -1,6 +1,6 @@
 import { drawSheet, sheetSvg } from '../../canvas/src/sheet.ts';
 import { sheetPage } from '../../canvas/src/page.ts';
-import { findFaults, type Fault, type Item, type Lang } from '@coff/catalog';
+import { findFaults, fold, mended, vocabularyOf, type Fault, type Item, type Lang } from '@coff/catalog';
 import { checkProject, emptyProject, tellCircuit, writeProject, type Finding, type Lesson } from '@coff/project';
 import { LIBRARIES, runsSketches } from '@coff/sketch';
 import { existsSync, mkdirSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
@@ -93,9 +93,9 @@ export function toolsOf(shelf: Shelf, folder: string, lang: Lang): Tool[] {
       inputSchema: { type: 'object', properties: { words: { type: 'string', description: 'For example "temperature sensor", "HC-SR04" or "esp32 display"' }, kind: { enum: ['board', 'part'] }, limit: { type: 'integer', minimum: 1, maximum: 100, default: 15 } }, required: ['words'], additionalProperties: false },
       annotations: LOOKS,
       run({ words, kind, limit }) {
-        const found = shelf.find(text(words, 'words'), { lang, kind: kind as Item['kind'] | undefined });
+        const { found, instead } = shelf.search(text(words, 'words'), { lang, kind: kind as Item['kind'] | undefined });
         const most = Number(limit ?? 15);
-        return say(...(found.length ? found.slice(0, most).map((i) => lineOf(i, lang)) : ['Nothing found.']), ...(found.length > most ? [`${found.length - most} more.`] : []));
+        return say(...(instead ? [`Nothing found for these words. Results for "${instead}":`] : []), ...(found.length ? found.slice(0, most).map((i) => lineOf(i, lang)) : ['Nothing found.']), ...(found.length > most ? [`${found.length - most} more.`] : []));
       },
     },
     {
@@ -225,12 +225,13 @@ export function toolsOf(shelf: Shelf, folder: string, lang: Lang): Tool[] {
       inputSchema: { type: 'object', properties: { words: { type: 'string' } }, additionalProperties: false },
       annotations: LOOKS,
       run({ words }) {
-        const wanted = String(words ?? '').toLowerCase().split(/\s+/).filter(Boolean);
-        const found = examples(shelf, lang).filter((l) => {
-          const all = [l.id, l.title.tr, l.title.en, l.summary.tr, l.summary.en, ...l.project.items.map((p) => p.item)].join(' ').toLowerCase();
-          return wanted.every((w) => all.includes(w));
-        });
-        return say(...(found.length ? found.map((l) => `example:${l.id}  ${l.title[lang]}. ${l.summary[lang]}`) : ['Nothing found.']));
+        const all = examples(shelf, lang).map((l) => ({ l, said: [l.id, l.title.tr, l.title.en, l.summary.tr, l.summary.en, ...l.project.items.map((p) => p.item)].join(' ') }));
+        const holding = (query: string) => all.filter(({ said }) => fold(query).split(/\s+/).every((w) => fold(said).includes(w))).map(({ l }) => l);
+        const query = String(words ?? '').trim();
+        let found = holding(query);
+        const instead = found.length ? undefined : mended(query, vocabularyOf(all.map(({ said }) => said)), (w) => all.some(({ said }) => fold(said).includes(w)));
+        if (instead) found = holding(instead);
+        return say(...(instead && found.length ? [`Nothing found for these words. Results for "${instead}":`] : []), ...(found.length ? found.map((l) => `example:${l.id}  ${l.title[lang]}. ${l.summary[lang]}`) : ['Nothing found.']));
       },
     },
     {

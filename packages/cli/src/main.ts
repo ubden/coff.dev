@@ -250,7 +250,8 @@ export async function main(words: string[], say: (text: string) => void = (text)
         return EXIT.good;
       }
       case 'find': {
-        const found = shelf.find([need('<words>'), ...rest.slice(1)].join(' '), { lang });
+        const { found, instead } = shelf.search([need('<words>'), ...rest.slice(1)].join(' '), { lang });
+        if (instead && !v.json) complain(t(`yazdığın bulunamadı, "${instead}" için bulunanlar:`, `what you typed was not found, results for "${instead}":`));
         items(found);
         return found.length ? EXIT.good : EXIT.wrong;
       }

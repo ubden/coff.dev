@@ -1,6 +1,7 @@
 import type { Target } from '@coff/canvas';
 import { brandOf, FEATURES, isFeatureName, titleOf, type Item, type PropValues } from '@coff/catalog';
 import { beside, fitPart, freshId, type End, type Placed, type Project } from '@coff/project';
+import { doesHere, isIdle } from '@coff/sketch';
 import { useMemo, useState } from 'react';
 import { entries } from 'virtual:catalogue';
 import { Button } from '../parts/Button.tsx';
@@ -55,6 +56,12 @@ function Page({ item }: { item: Item }) {
             <Linked words={item.summary} uid="x" />
           </p>
           {!!item.features?.length && <p className="features">{item.features.flatMap((f) => (isFeatureName(f.what) ? <span key={f.what}>{text(FEATURES[f.what])}</span> : []))}</p>}
+          <p className={`does ${isIdle(item) ? 'idle' : ''}`}>
+            <Icon name={isIdle(item) ? 'unknown' : 'good'} size={16} />
+            <span>
+              <strong>{text(T.inSimulator)}:</strong> {text(doesHere(item))}
+            </span>
+          </p>
           <div className="actions">
             <Button look="main" icon="plus" label={text(T.addToDesk)} onClick={() => void place(item, props)} />
             {item.kind === 'board' && <Button label={text(COMPARE.withOthers)} onClick={() => go({ screen: 'compare', ids: [item.id, ...FIRST_BOARDS.filter((id) => id !== item.id)].slice(0, 3) })} />}

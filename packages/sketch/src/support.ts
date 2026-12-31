@@ -1,0 +1,24 @@
+import type { Item, Text } from '@coff/catalog';
+import { runsSketches } from './board.ts';
+import { speaksPython } from './python/index.ts';
+
+/** Parts that are drawn, wired and checked but do not do their work yet. The solver leaves the same ones out. */
+export const isIdle = (item: Item): boolean =>
+  item.kind === 'part' &&
+  !item.works &&
+  (item.pins.some((p) => ['io', 'input', 'output'].includes(p.kind)) ? !item.contacts && item.category !== 'sound' : ['motor', 'sensor'].includes(item.category) && item.pins.length > 2);
+
+/** What a board or a part does in here while the power is on. */
+export function doesHere(item: Item): Text {
+  if (item.kind === 'board') {
+    const [sketch, python] = [runsSketches(item), speaksPython(item)];
+    if (sketch && python) return { tr: 'Arduino C++ ve MicroPython programı çalıştırır.', en: 'Runs programs in Arduino C++ and MicroPython.' };
+    if (sketch) return { tr: 'Arduino C++ programı çalıştırır.', en: 'Runs programs in Arduino C++.' };
+    if (python) return { tr: 'Python programı çalıştırır.', en: 'Runs programs in Python.' };
+    return { tr: 'Henüz program çalıştırmaz. Pinleri, beslemesi ve bağlantıları denetlenir.', en: 'Runs no programs yet. Its pins, its power and its wiring are checked.' };
+  }
+  if (item.category === 'breadboard') return { tr: 'Delikleri içeride gerçekteki gibi bağlıdır.', en: 'Its holes are connected inside like on the real one.' };
+  if (!isIdle(item)) return { tr: 'Elektrik verince işini yapar.', en: 'Does its work when you switch the power on.' };
+  if (item.pins.some((p) => p.kind === 'supply')) return { tr: 'Henüz işini yapmaz. Çektiği akım hesaplanır, bağlantıları denetlenir.', en: 'Does not do its work yet. The current it takes is worked out and its wiring is checked.' };
+  return { tr: 'Henüz işini yapmaz. Bağlantıları denetlenir.', en: 'Does not do its work yet. Its wiring is checked.' };
+}

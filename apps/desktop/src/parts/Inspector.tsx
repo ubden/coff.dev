@@ -1,5 +1,5 @@
 import { brandOf, titleOf, type Item } from '@coff/catalog';
-import { buildNets, checkProject, fitPart, freshId, nameOf, onlyItems, pinKey, powerBudget, turnItems, WIRE_COLORS, withCopy, withoutItems, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
+import { buildNets, checkProject, fitPart, freshId, nameOf, onlyItems, painted, pinKey, powerBudget, turnItems, WIRE_COLORS, withCopy, withoutItems, type End, type Items, type Placed, type Project, type Wire } from '@coff/project';
 import { itemsTarget, WIRE_TONES, type Target } from '@coff/canvas';
 import { useMemo, type ReactNode } from 'react';
 import { MOD } from '../files.ts';
@@ -457,8 +457,8 @@ function WireCard({ project, items, wire, onPick, power }: Props & { wire: Wire 
       )}
       <h3>{text(T.color)}</h3>
       <div className="colors">
-        {WIRE_COLORS.map((c) => (
-          <button key={c} type="button" aria-label={text(WIRE_COLOR[c])} title={text(WIRE_COLOR[c])} aria-pressed={wire.color === c} style={{ background: WIRE_TONES[c] }} onClick={() => edit({ ...project, wires: project.wires.map((w) => (w.id === wire.id ? { ...w, color: c } : w)) })} />
+        {WIRE_COLORS.map((c, i) => (
+          <button key={c} type="button" aria-label={text(WIRE_COLOR[c])} title={`${text(WIRE_COLOR[c])} (${i + 1})`} aria-keyshortcuts={`${i + 1}`} aria-pressed={wire.color === c} style={{ background: WIRE_TONES[c] }} onClick={() => edit(painted(project, wire.id, c))} />
         ))}
       </div>
       <div className="actions">
